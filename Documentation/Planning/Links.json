@@ -885,7 +885,9 @@
       "Exit": "Deterministic views cover registers and catalogues; maintenance instructions and process verification accompany the scoped delivery PR",
       "Branch": "feat/project-todo-review-20261127",
       "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/392",
-      "Blocker": "Bulk project writes repeatedly return HTTP502, connection timeouts and malformed responses across GraphQL and REST. Readback and durable identities retained; missing records and forecast cleanup remain unfinished. Configured reviewer skips actual review because its trial expired and credits are unavailable."
+      "Blocker": "Native import and reconciliation passed for the 4,926-scope inventory audited at 2026-11-27T23:58:09Z; subsequent main additions have not been audited by this receipt. Receipt publication PR398 awaits its own CI and configured review; original code delivery PR392 is merged.",
+      "ReceiptPR": "https://github.com/TryUniCAD/Kit/pull/398",
+      "ReceiptBranch": "feat/planning-import-receipts-20261128"
     },
     {
       "Id": "FusionRevolveContrast",

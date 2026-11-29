@@ -1,0 +1,17 @@
+{
+  "Receipts": [
+    {
+      "Path": "ForecastRemovalEarlier.json",
+      "Sha256": "d838ff8bff5fd4ebe05eb462da4f263bd9c4f0aad95ce760859334925820fad8",
+      "ClearedCount": 115
+    },
+    {
+      "Path": "ForecastRemovalLater.json",
+      "Sha256": "e52e94b4a7ff037afe09e380dbace5b97f20b9591256bc21a2b829c98f3ddfd9",
+      "ClearedCount": 473
+    }
+  ],
+  "UniqueClearedCount": 588,
+  "Policy": "These two immutable run receipts preserve the dated cleanup history; ForecastRemoval.json is the mutable cumulative checkpoint used by ClearForecasts.py",
+  "OverlappingClearedCount": 0
+}

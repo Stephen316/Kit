@@ -1,0 +1,17 @@
+{
+  "ObservedAt": "2026-11-27T23:58:09.850891+00:00",
+  "Project": "https://github.com/orgs/TryUniCAD/projects/1",
+  "ExpectedScopes": 4926,
+  "PresentScopes": 4926,
+  "MissingScopes": [],
+  "IncompleteMetadata": [],
+  "AssignedTodo": {},
+  "DuplicateScopes": {},
+  "NativeStatusCounts": {
+    "In Progress": 142,
+    "Todo": 4754,
+    "Done": 30
+  },
+  "RecordedDoneNotMarked": [],
+  "RecordedActiveNotMarked": []
+}
