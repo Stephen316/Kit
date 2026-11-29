@@ -1300,6 +1300,7 @@ jobs:
           ConfigPath=$(mktemp "${RUNNER_TEMP}/GitleaksPolicy.XXXXXX")
           ScannerPath="${RUNNER_TEMP}/gitleaks"
           git show "${HarnessSha}:.github/config/Gitleaks.toml" > "${ConfigPath}"
+          git fetch --no-tags --no-write-fetch-head origin 5414982f2d7171f7cecfd9d5c716376dfd7c8a55
           Checksum=$(git show '5414982f2d7171f7cecfd9d5c716376dfd7c8a55:tools/ReviewCloudflare/Worker/ReadToken.py' | sha256sum | cut -d ' ' -f 1)
           test "${Checksum}" = '422e7e9751d2a0fb500d692f42ecb07698209e0e25acea9f84432285648b031d'
           mkdir -p "${FixturePath}/Documentation/Changes/Review"

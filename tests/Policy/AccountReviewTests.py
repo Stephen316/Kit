@@ -6,10 +6,22 @@ from pathlib import Path
 
 import pytest as Pytest
 
+from tests.Policy.ReviewSecurity.MakeLinkedInput import MakeLinkedInput
+
 
 # the real validation process must reject malformed or stale reports before any publisher can consume them
 @Pytest.mark.parametrize(
-    "CaseName", ("valid", "stale", "extra", "score", "location", "outside", "symlink")
+    "CaseName",
+    (
+        "valid",
+        "stale",
+        "extra",
+        "score",
+        "location",
+        "outside",
+        "symlink",
+        "symlinkparent",
+    ),
 )
 def CheckReviewCli(CaseName: str) -> None:
     RootPath = Path(__file__).resolve().parents[2]
@@ -52,15 +64,18 @@ def CheckReviewCli(CaseName: str) -> None:
         assert WriteCount > 0
         if CaseName == "symlink":
             (WorkPath / "Report.json").symlink_to(TempPath / "Report.json")
+        ReportPath = (
+            WorkPath / "Report.json"
+            if CaseName == "symlink"
+            else TempPath / "Report.json"
+        )
+        if CaseName == "symlinkparent":
+            ReportPath = MakeLinkedInput(TempPath, Report)
         Result = ProcessTools.run(
             [
                 SysTools.executable,
                 str(RootPath / ".github/scripts/Review/Validate.py"),
-                str(
-                    WorkPath / "Report.json"
-                    if CaseName == "symlink"
-                    else TempPath / "Report.json"
-                ),
+                str(ReportPath),
                 str(WorkPath / "Context.json"),
             ],
             cwd=WorkPath if CaseName in ("outside", "symlink") else TempPath,
@@ -69,4 +84,6 @@ def CheckReviewCli(CaseName: str) -> None:
             check=False,
             timeout=20,
         )
-    assert (Result.returncode == 0) == (CaseName == "valid"), Result.stderr
+    assert (Result.returncode == 0) == (
+        CaseName in ("valid", "symlinkparent")
+    ), Result.stderr

@@ -16,6 +16,10 @@ P1 and P2 need a concrete introduced failure, security exposure, regression, or 
 P3 suggestions are advisory and may coexist with approval. A sound change with minor suggestions can score 4 or 5. Do not require perfection, extra refactors, or evidence for explicitly unclaimed future scope.
 Include a changed file path, positive line number, concise title, and evidence for each finding. Use an applicable line visible in the changed diff when possible, without inventing a location. For removed files, line numbers refer to the before version; otherwise they refer to the after version.
 Return an integer soundness score from 1 to 5: 1 unsafe, 2 major concerns, 3 unresolved concerns, 4 sound, 5 exceptionally well supported.
+Use a practical review standard rather than requiring exhaustive proof or perfect polish.
+A bounded change with complete source coverage, no concrete blocking defects and no material unresolved behavior normally scores 4; advisory P3 notes do not lower it below 4.
+Reserve scores below 4 for specific defects or material unanswered questions about the changed behavior, and explain those questions concretely.
+A score of 5 recognizes unusually strong support; it is never required for approval.
 The score is a review assessment, not a probability or guarantee.
 
 Review even when CI fails, the PR is a draft, or its branches conflict. Those conditions restrict approval, not code analysis.
@@ -25,7 +29,12 @@ When input_complete is false, set complete=false, identify the omitted files or 
 An entry with verified_generated is covered by exact deterministic reconstruction rather than an omitted source. The trusted host rebuilt its before and after bytes using the unchanged default-branch planning generator, unchanged remaining dependencies, and the complete changed inputs supplied in this review. The recorded hashes and byte counts bind both outputs. Review those inputs and their effects; do not treat verified generated entries as missing files or claim that reconstruction proves their semantics are correct.
 Do not invent defects in omitted source or report CI status alone as a code defect.
 
-Set complete=false when source, caller context, binary inspection, requirements, or verification evidence is insufficient for a reliable review.
+Coverage describes whether the supplied sources and necessary context were assessed, not whether every later readiness stage has completed.
+Pending CI, a pending merge queue, or an explicitly unclaimed post-merge rollout is not by itself incomplete source coverage or a reason to reduce soundness.
+The trusted publisher separately checks CI, revisions, drafts, conflicts and the approval deadline before granting approval.
+Set complete=false when specific source, caller context, binary inspection, requirements, or verification evidence necessary to assess changed behavior is missing.
+Name the particular changed contract or unsupported claim that cannot be assessed; do not substitute a generic request for more tests or a future deployment receipt.
+Continue to require mandatory acceptance evidence for claims that the PR actually makes, including the separate CAD policy.
 Set scope_matches=false for incomplete delivery or unexplained scope expansion.
 Do not hide findings to increase the score. Approval permits advisory P3 suggestions but no unresolved P1 or P2 findings.
 Copy head and base exactly from evidence.head_sha and evidence.base_sha.

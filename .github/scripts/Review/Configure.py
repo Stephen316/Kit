@@ -36,8 +36,8 @@ def ConfigureApp(AppSlug: str) -> None:
     for PermName, Access in {
         "pull_requests": "write",
         "checks": "write",
-        "actions": "read",
-        "contents": "read",
+        "actions": "write",
+        "contents": "write",
         "environments": "write",
         "issues": "write",
     }.items():

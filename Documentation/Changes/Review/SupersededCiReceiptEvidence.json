@@ -1,0 +1,53 @@
+{
+  "Before": {
+    "passed": false,
+    "reason": "Other CI checks are pending or unsuccessful"
+  },
+  "After": {
+    "passed": true,
+    "reason": "Current CI passed",
+    "run_id": 46256432880
+  },
+  "Controls": {
+    "NewerAggregateRejectsEarlierSelection": true,
+    "HistoricalFailedHeadBlocked": true
+  },
+  "ImmutableCiEvidence": {
+    "format": "pr-head-tree-v1",
+    "workflow_event": "pull_request_target",
+    "repository_id": 1319351679,
+    "head_repository_id": 1319351679,
+    "pull_number": 401,
+    "head_sha": "be50a9f8c90c19ee52e45604c417bfae8b4b46d9",
+    "base_sha": "8e6feaca7855b83d9b916168739249e0e69d2ff4",
+    "head_tree_sha": "a24400800be24e8d0b581c91da4744e2af7e0f7c",
+    "base_is_ancestor": true,
+    "report_merge_sha": "20d3da63bff08f0b3c4bf6b7e5e6625c4c29997b",
+    "run_id": 46256432880,
+    "run_attempt": 1
+  },
+  "Head": "be50a9f8c90c19ee52e45604c417bfae8b4b46d9",
+  "AcceptedAggregate": 141326000360,
+  "SupersededCancelledAggregate": 141325878799,
+  "ApprovalOrStatusWrites": false,
+  "ModelExecution": false,
+  "ProbeRecordedAt": "2026-11-29T11:40:11.356477+00:00",
+  "ObservedCancelledCheck": {
+    "id": 141325878799,
+    "name": "CI Agg",
+    "status": "completed",
+    "conclusion": "cancelled",
+    "details_url": "https://github.com/TryUniCAD/Kit/actions/runs/46256399557/job/141325878799"
+  },
+  "SourceHashes": [
+    {
+      "Path": ".github/scripts/Review/Approval/HasCiComplete.py",
+      "Sha256": "968d4887ccca738f85b026616a130ace2cbe595b415314aab2821c656b8e14f5"
+    },
+    {
+      "Path": ".github/scripts/Review/Approval/ReadCiGate.py",
+      "Sha256": "811c151de3fe92b64aa7f3a93f33cf70edeb84c152a066cc166d1d0ee4ec9681"
+    }
+  ],
+  "Boundary": "Real GitHub check and immutable artifact reads through the production client; no mocked responses, native approval, model execution or status writes"
+}

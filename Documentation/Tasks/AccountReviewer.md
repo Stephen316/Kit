@@ -10,7 +10,8 @@ The GitHub App posts findings, a five-point soundness score, a native check, and
 The workflow never merges a PR or enrolls it in the merge queue.
 A metadata-only dispatcher requests review only after an authorized mention on an open PR.
 Opening, pushing, editing, ready-for-review events, and scheduled scans do not start model review.
-The dispatcher retains its owner-approved comment-trigger exception and never checks out PR code or reads private credentials.
+The legacy Actions dispatcher retains its owner-approved comment-trigger exception and never checks out PR code or reads private credentials.
+The Cloudflare dispatcher uses encrypted app credentials after signature validation and never receives account authentication.
 Review runs even when CI fails, the PR is a draft, or its branches conflict.
 Agents post the configured mention when work is nearly ready, needs approval, or is being prepared for merge.
 Approval remains a separate, stricter decision.
@@ -35,14 +36,14 @@ Do not place account credentials in chat, source control, artifacts, or logs.
 4. Limit app installation to the owning organization.
 5. Set these repository permissions.
 
-| Permission    | Access | Purpose                                                 |
-| ------------- | ------ | ------------------------------------------------------- |
-| Pull requests | Write  | Publish approving or change-requesting reviews          |
-| Checks        | Write  | Publish the app's own review report                     |
-| Actions       | Write  | Dispatch the protected reviewer and verify CI evidence  |
-| Contents      | Read   | Read repository identity and metadata                   |
-| Environments  | Write  | Persist the refreshed CI login as an environment secret |
-| Issues        | Write  | React to an admitted PR comment as the installed app    |
+| Permission    | Access | Purpose                                                  |
+| ------------- | ------ | -------------------------------------------------------- |
+| Pull requests | Write  | Publish approving or change-requesting reviews           |
+| Checks        | Write  | Publish the app's own review report                      |
+| Actions       | Write  | Dispatch the protected reviewer and verify CI evidence   |
+| Contents      | Write  | Make app approvals eligible for required-review counting |
+| Environments  | Write  | Persist the refreshed CI login as an environment secret  |
+| Issues        | Write  | React to an admitted PR comment as the installed app     |
 
 6. Register the app and install it on Kit only.
 7. Generate a private key and store it outside repository checkouts.
@@ -52,6 +53,12 @@ Do not place account credentials in chat, source control, artifacts, or logs.
 The Actions approval checkbox controls `GITHUB_TOKEN` and is not required for this app.
 The app tokens are restricted separately for credential persistence and review publication.
 The model container receives neither token nor the app private key.
+The app installation needs contents-write access for required-review eligibility.
+The publisher token retains contents-read access; GitHub evaluates the installed app permission for approval counting.
+Contents-write access permits code pushes, although the reviewer performs no code push.
+Accept the installation permission update after saving app permissions.
+Verify native approval and GitHub eligibility separately.
+See [the observed approval permission behavior](../Gotchas/Review/Runtime/ReadOnlyAppApproval.md).
 
 ## Seed account authentication
 
@@ -81,7 +88,7 @@ Admission, source collection and progress reactions can run while another accoun
 2. Replace the previous reviewer in `ReviewBot.json` with those verified identities and the app's native check name.
 3. Configure mention-only review and agent requests near readiness, approval, or merge.
 4. Set repository variable `ACCOUNT_REVIEW_ENABLED` to `true` only after the configuration is accepted.
-5. Open a same-repository PR or submit an authorized mention.
+5. Post a configured authorized mention on an open same-repository PR.
 6. Verify dispatch starts without waiting for CI; successful current CI is required only for approval.
 7. Verify the app's review identity, reviewed head and base, findings, score, and native report.
 
@@ -97,9 +104,11 @@ Bare PR numbers, `force`, and legacy CI run IDs no longer authorize execution.
 
 Mentions inspect the live proposed head and target branch, including failed CI, drafts, and merge conflicts.
 Quotes, longer comments, edited comments, bot comments, and ordinary issue comments are ignored.
-Public comment admission runs without app or account credentials.
+The legacy Actions admission step runs without app or account credentials.
+Cloudflare verifies the signature before minting a repository-scoped app token for live permission checks.
 The app adds eyes after authorization and before source collection.
-GitHub job admission and setup can delay acknowledgement; it is not an immediate webhook response.
+With the Cloudflare dispatcher enabled, acknowledgement precedes hosted-runner admission.
+The legacy Actions fallback can delay acknowledgement until its runner starts.
 A completed approval receives thumbs up, requested changes thumbs down, and a neutral review hooray.
 Runtime or publication failure receives confused instead.
 Each transition removes the app's previous lifecycle reactions.
@@ -130,6 +139,8 @@ Reviews use a [verdict-first presentation](../Changes/Review/ReviewPresentation.
 Malformed output, fork PRs, changed revisions, and unauthorized requests stop publication.
 CI failure, drafts, or conflicts permit review publication but forbid approval.
 CI evidence must match the live target branch ref, and GitHub must report the PR as mergeable.
+After the current aggregate and its immutable evidence are verified, superseded older aggregate attempts cannot override that receipt.
+A newer aggregate invalidates the selection; all other native Actions checks must still finish successfully or be skipped.
 An old `base.sha` in PR metadata does not establish the current target branch revision.
 Model input is bounded to forty files and 900,000 encoded bytes; individual sources are bounded to 160,000 bytes.
 Code is prioritized before generated views. Binary, oversized, and omitted sources are explicitly identified as unavailable.
@@ -149,7 +160,7 @@ No model score guarantees that a change cannot introduce a defect.
 ## Review runtime
 
 `AccountReview.Model`, `AccountReview.ReasoningEffort`, and `AccountReview.ServiceTier` in the reviewer registry define the runtime for every review trigger.
-The runner passes both values explicitly to Codex instead of using the CLI default.
+The runner passes all three values explicitly to Codex instead of using CLI defaults.
 The requested default is `gpt-6.1-terra` with `medium` reasoning and `priority` fast service.
 The registry's 300-second deadline starts at the live mention timestamp and blocks late model execution or approval.
 Queue and completion delays can exceed that deadline; free hosting cannot guarantee a successful review within five minutes.
@@ -178,5 +189,10 @@ Corrected permissions, protected environment secret storage, and a temporary rea
 That token was revoked after verification.
 At the owner's explicit request, initial seeding uses the existing local account session.
 Local and CI refreshes can conflict; reseed CI if either copy can no longer refresh.
-Hosted execution, live credential rotation, and review acceptance remain pending.
+The [live deployment evidence](../Changes/Review/CloudflareLiveDeployment.md) records three completed hosted finding reviews and a clean native approval.
+It also records native inline publication, reactions and credential persistence.
+The public runtime image permits anonymous immutable downloads and contains no execution-time account or app credentials.
+The clean fixture received an actual native approval with complete coverage and no findings.
+A same-head draft reassessment dismissed that approval and published a neutral review.
+Deployment and native queue acceptance of the superseded aggregate repair remain separate requirements.
 Project synchronization is pending because this session's token lacks project scopes.

@@ -1,7 +1,7 @@
 {
   "Url": "https://kit-review-webhook.jdharcourt123.workers.dev",
   "InitialDeploymentVersion": "3da306c6-961a-427e-a2cc-418cc4e52166",
-  "DispatchEnabled": false,
+  "DispatchEnabled": true,
   "WorkerSourceHashes": [
     {
       "Path": "AdmitMention.py",
@@ -66,14 +66,14 @@
     "SignedPing": 200,
     "SecurityHeaders": ["Content-Security-Policy", "Strict-Transport-Security"]
   },
-  "Limits": "Actual signed GitHub ping verified; authorized issue-comment acknowledgement, protected review dispatch and model-to-native-review acceptance remain pending until PR 410 reaches the default branch",
-  "DeploymentVersion": "3d30d6c6-eb89-4bb3-a4e5-c6b75c7806ff",
+  "Limits": "Five live acceptance trials verified finding publication, hosted public digest reuse, clean native approval and same-head approval withdrawal; accepted aggregate repair deployment and native queue acceptance remain pending; free runner latency is not guaranteed",
+  "DeploymentVersion": "83279916-a626-4319-8b71-8cad447fe286",
   "AppKeyStored": true,
   "AppKeyAuthorization": "Explicit owner authorization on 2026-11-29",
   "AppTokenProbe": "Real local workerd signed a JWT and minted an installation token; synthetic inadmissible repository prevented all reactions dispatch reviews and model execution; private probe files deleted",
   "WebhookConfigured": true,
   "GitHubEventsObserved": ["commit_comment", "issue_comment"],
-  "Limit": "Dispatch remains disabled until PR 410 reaches the protected default branch; actual authorized issue-comment acknowledgement and review timing still need acceptance",
+  "Limit": "Five live acceptance trials verified finding publication, hosted public digest reuse, clean native approval and same-head approval withdrawal; accepted aggregate repair deployment and native queue acceptance remain pending; free runner latency is not guaranteed",
   "GitHubSignedPing": {
     "DeliveryId": "3856689270842466304",
     "HttpStatus": 200,
@@ -96,5 +96,7 @@
       "HttpStatus": 200,
       "SecurityHeaders": true
     }
-  }
+  },
+  "PreviousDisabledDeploymentVersion": "3d30d6c6-eb89-4bb3-a4e5-c6b75c7806ff",
+  "ActivationReceipt": "Documentation/Changes/Review/CloudflareLiveDeployment.json"
 }

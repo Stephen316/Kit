@@ -1,0 +1,140 @@
+{
+  "FailedCandidate": "36b8c9039701137a1d631acd80fd7b56053ebcac",
+  "FailedRun": 46264727335,
+  "SourceBase": "b6f30b6fc762d73730af1ea14b28de94a09d419d",
+  "LocalProcessChecks": {
+    "Count": 35,
+    "Result": "passed",
+    "Modules": [
+      "AccountReviewTests",
+      "MentionAdmissionTests",
+      "RuntimeTrustTests",
+      "CodeqlPolicyTests",
+      "ReviewSecurity/ChannelTests",
+      "ReviewSecurity/RouteTests"
+    ],
+    "Node": "22.22.0",
+    "Pytest": "9.1.1"
+  },
+  "GitleaksProcessProbe": {
+    "HarnessRevision": "8e6feaca7855b83d9b916168739249e0e69d2ff4",
+    "PinnedRevision": "5414982f2d7171f7cecfd9d5c716376dfd7c8a55",
+    "PinnedCommitAvailableBeforeFetch": false,
+    "FixtureExitCode": 0,
+    "Controls": "Known path and digest accepted; same digest in another file and changed digest rejected with exit 23",
+    "Scanner": "8.30.1",
+    "PinnedSourceHashMatchesOriginalReceipt": true,
+    "OriginalReceipt": "Documentation/Changes/Review/CloudflareWebhookEvidence.json",
+    "ExecutedProbeScriptSha256": "64b9942e095e594e5eb2f1c45a26691efca795269505e2629e4737546fd26797"
+  },
+  "SourceHashes": [
+    {
+      "Path": ".github/CodeQL/extensions/KitPython/PythonModels.yml",
+      "Sha256": "80e945cc23e261f4d572f0392786feebedf335d3a945bdb691698c1ad2c83e6e"
+    },
+    {
+      "Path": ".github/scripts/Review/ApiCall.py",
+      "Sha256": "bef9cbc8d42a2dcb16c3c7032fbd551c50cbfd6267bd3123ff3d00afc0c2534c"
+    },
+    {
+      "Path": ".github/scripts/Review/Runtime/WriteTrust.cjs",
+      "Sha256": "97291e1bd59492ea0464063b821fee56acd704142b02f737388967687217c740"
+    },
+    {
+      "Path": ".github/scripts/Review/Dockerfile",
+      "Sha256": "e91a4acf607989343ead8065a1cca4e0cba5aa71f8df4cc6255f6ae4e215509b"
+    },
+    {
+      "Path": ".github/scripts/Review/Security/ResolveInput.py",
+      "Sha256": "62c4e44caeaa7fa553c2b6ef1a756563e8c842db2985ce4a9f08765133528b81"
+    },
+    {
+      "Path": ".github/scripts/Review/Security/ResolveChannel.py",
+      "Sha256": "964dfea22f9150f11bdf2d424199cdf67244d90a01956feee2764c448cc3f026"
+    },
+    {
+      "Path": ".github/scripts/Review/Security/ResolveSafe.py",
+      "Sha256": "1c3fceb72c31494d3348581e3c91ea6c468b28a092bb9defdcf38baabcc02acb"
+    },
+    {
+      "Path": "tests/Policy/RuntimeTrustTests.py",
+      "Sha256": "ef7830a4675e2670d355e568e27989b0b035b084e26b9e58d2bf1fdb730a6a32"
+    },
+    {
+      "Path": "tests/Policy/ReviewSecurity/ChannelTests.py",
+      "Sha256": "4997d1d95e29159b0a926b35f677d4121017c9a0cf35ba063821151b2f005855"
+    },
+    {
+      "Path": "tests/Policy/ReviewSecurity/RouteTests.py",
+      "Sha256": "c26e423892b579adced8a2d8653c5c64e3f6f478fef59df65f6bc653e4c651db"
+    },
+    {
+      "Path": ".github/scripts/Review/Configure.py",
+      "Sha256": "edbd9bd952c59addf4f6c57f9eb4b7bde653cb1c2b9262d5559f516234d67e7e"
+    },
+    {
+      "Path": ".github/workflows/MergeQueue.yml",
+      "Sha256": "1f5fd575ade358933f0a7d805032fd5f9f8cd9745c19b10ebdd4b1a8100626f7"
+    },
+    {
+      "Path": "tests/Policy/CodeqlPolicyTests.py",
+      "Sha256": "0a1103c6d1f185c17e66cc149be61a30e045801907e0a00396208815732edeb7"
+    },
+    {
+      "Path": "tests/Policy/AccountReviewTests.py",
+      "Sha256": "3810903959ba0412b4e42a6a45c32b081569412ce06c797ccbdf42b58e080cd1"
+    },
+    {
+      "Path": "tests/Policy/ReviewSecurity/MakeLinkedInput.py",
+      "Sha256": "7f143a0d71dcf922c8ec538f8fd2604c41c56f3374338615aa280357bc5d7526"
+    },
+    {
+      "Path": ".github/scripts/Review/ReviewPrompt.md",
+      "Sha256": "16279bee624d4d2fde8884094cafe5fa57e9e569355ba49f8194bdeab57715a0"
+    },
+    {
+      "Path": "tests/Policy/ReviewSecurity/ContainerTests.py",
+      "Sha256": "f2f51045c70eb8402ef18a86bf69a8abc2bf66ef929a48ed00b04cfabf793a95"
+    }
+  ],
+  "Limits": [
+    "Remote CodeQL and container rebuild not yet verified on this revision",
+    "Native queue acceptance remains required",
+    "No CI query, rule, suppression or required-check configuration changed"
+  ],
+  "SymlinkRegression": {
+    "PriorRevision": "632b835bc9ff5a65ce22e51032e27a38205a8dc5",
+    "Before": "All three real process controls failed against the prior lexical guard in an isolated source copy",
+    "After": "Input selection, output selection and canonical escape rejection pass in the complete 35-check run",
+    "Repair": "Use normalized paths only for containment; return the original absolute path for canonical resolution; derive and verify aliases solely from allowed roots"
+  },
+  "PriorRemoteAudit": {
+    "Run": 46266959022,
+    "Revision": "632b835bc9ff5a65ce22e51032e27a38205a8dc5",
+    "PythonCodeql": "passed",
+    "Gitleaks": "passed",
+    "Bandit": "Fixed alias table triggered B108; replaced with aliases derived from the allowed root paths",
+    "Limit": "Does not establish final revised source or native queue acceptance"
+  },
+  "LocalReviewBandit": {
+    "Version": "1.9.4",
+    "Scope": ".github/scripts/Review",
+    "Result": "passed with unchanged CI rule selection"
+  },
+  "ContainerSmoke": {
+    "Source": "tests/Policy/ReviewSecurity/ContainerTests.py",
+    "ProductionArguments": "Runtime.ModelArguments.ModelArguments",
+    "Execution": "Existing queue planner and Linux shard suite",
+    "AccountCredentialsUsed": false,
+    "ModelExecuted": false,
+    "RemoteResult": "pending"
+  },
+  "CanonicalBoundary": {
+    "PriorRevision": "67865bcacbf548d75560447f8e132325dcb46a18",
+    "Finding": "Intermediate lexical result incorrectly modeled as a complete path barrier",
+    "Repair": "Removed lexical helper and its model; ResolveSafe canonicalizes the original path with realpath and checks permitted roots before returning; callers perform only file type checks after the complete boundary",
+    "ProcessChecks": "35 passed, including preserved symlink-parent semantics and escaping channels",
+    "IsolatedNegativeControl": "Removing canonical containment caused outside, traversal, symlink, hostile root and symlink-parent escape process cases to fail; two valid cases still passed",
+    "Limits": "Current-head remote CodeQL and native acceptance remain pending"
+  }
+}

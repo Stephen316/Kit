@@ -14,9 +14,17 @@ def ApiCall(
 ) -> object:
     Arguments = ["gh", "api", CheckRoute(Route), "--hostname", "github.com"]
     if MethodName is not None:
-        if MethodName not in ("GET", "POST", "PUT", "DELETE"):
+        CheckedMethod = next(
+            (
+                Value
+                for Value in ("GET", "POST", "PUT", "DELETE")
+                if Value == MethodName
+            ),
+            None,
+        )
+        if CheckedMethod is None:
             raise ValueError("Unexpected API method")
-        Arguments.extend(["--method", MethodName])
+        Arguments.extend(["--method", CheckedMethod])
     if Payload is not None:
         if MethodName is None:
             Arguments.extend(["--method", "POST"])

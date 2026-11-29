@@ -22,7 +22,7 @@ def ReadCiGate(RepoName: str, Evidence: dict[str, object]) -> dict[str, object]:
     Latest = max(Checks, key=GetCheckId)
     if Latest["status"] != "completed" or Latest["conclusion"] != "success":
         return {"passed": False, "reason": "CI is pending or unsuccessful"}
-    if not HasCiComplete(RepoName, str(Evidence["head_sha"])):
+    if not HasCiComplete(RepoName, str(Evidence["head_sha"]), GetCheckId(Latest)):
         return {
             "passed": False,
             "reason": "Other CI checks are pending or unsuccessful",

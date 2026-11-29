@@ -5,11 +5,14 @@ from tempfile import TemporaryDirectory
 from urllib.error import HTTPError
 from urllib.request import urlopen
 
+import pytest as Pytest
+
 
 # exported public authorities must establish verified tls before the account runtime can contact its service
-def CheckRuntimeTls() -> None:
+@Pytest.mark.parametrize("CaseName", ("valid", "argument"))
+def CheckRuntimeTls(CaseName: str) -> None:
     with TemporaryDirectory() as TempName:
-        TrustPath = Path(TempName) / "Certificates.pem"
+        TrustPath = Path(TempName) / "ca-certificates.crt"
         Result = run(
             [
                 "node",
@@ -17,12 +20,18 @@ def CheckRuntimeTls() -> None:
                     Path(__file__).resolve().parents[2]
                     / ".github/scripts/Review/Runtime/WriteTrust.cjs"
                 ),
-                str(TrustPath),
-            ],
+            ]
+            + (["Outside.pem"] if CaseName == "argument" else []),
+            cwd=TempName,
             check=False,
             capture_output=True,
             timeout=20,
         )
+        if CaseName == "argument":
+            assert Result.returncode != 0
+            assert not TrustPath.exists()
+            assert not (Path(TempName) / "Outside.pem").exists()
+            return
         assert Result.returncode == 0, Result.stderr
         TrustData = create_default_context(cafile=str(TrustPath))
         assert TrustData.cert_store_stats()["x509_ca"] > 0
