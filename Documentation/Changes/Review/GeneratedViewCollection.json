@@ -1,0 +1,89 @@
+{
+  "Scope": "ReviewerViewCoverage",
+  "SourceRevision": "1f57a328cdeb0c14790c9b1207df82cc741c4538",
+  "Python": "3.14.7",
+  "WorkingDocumentationChanged": true,
+  "TestAndPlannerCodeUnchanged": true,
+  "Collection": {
+    "Command": "python -m pytest --collect-only -q -p no:cacheprovider",
+    "Exit": 0,
+    "TestCount": 8224,
+    "Summary": "8224 tests collected in 6.83s",
+    "Sha256": "90853d0ad45da4e685699a89c412ab28936869e22e8bea7adea54649055db45c"
+  },
+  "Plan": {
+    "Command": "python -m tools.TestShards.PlanShards --collected /tmp/Kit414Collected.txt --max-tests 1200 --output /tmp/Kit414ShardPlan.json",
+    "Exit": 0,
+    "ShardCount": 7,
+    "ScheduledCount": 8224,
+    "ReusedCount": 0,
+    "Sha256": "97f670f60748e6d3f78892e99b7664e01df6c80490a0f53505e7450c967b7dd4"
+  },
+  "NewScenarios": [
+    {
+      "NodeId": "tests/Policy/GeneratedCoverage/ViewCoverageTests.py::CheckViews[views]",
+      "Shard": 1,
+      "Occurrences": 1
+    },
+    {
+      "NodeId": "tests/Policy/GeneratedCoverage/ViewCoverageTests.py::CheckViews[viewtamper]",
+      "Shard": 2,
+      "Occurrences": 1
+    },
+    {
+      "NodeId": "tests/Policy/GeneratedCoverage/ViewCoverageTests.py::CheckViews[viewsymlink]",
+      "Shard": 3,
+      "Occurrences": 1
+    }
+  ],
+  "SharedWorkflow": ".github/workflows/MergeQueue.yml",
+  "Limits": "Actual local full collection and production shared planner execution; no complete suite execution or native merge-group acceptance is claimed",
+  "ContextReplay": {
+    "Method": "Separate production trusted-default BuildContext CLI using immutable Git sources and Git-derived patches with the supplied complete proof-helper description",
+    "Comparisons": [
+      {
+        "CollectorRevision": "8e6feaca7855b83d9b916168739249e0e69d2ff4",
+        "Head": "1f57a328cdeb0c14790c9b1207df82cc741c4538",
+        "Exit": 0,
+        "Error": "",
+        "ChangedFiles": 22,
+        "EncodedBytes": 887097,
+        "Complete": false,
+        "Omitted": ["Documentation/Planning/Generated/Tasks.md"],
+        "Verified": [
+          "Documentation/Planning/Generated/BoardData.js",
+          "Documentation/Planning/Generated/BoardData.json"
+        ]
+      },
+      {
+        "CollectorRevision": "8e6feaca7855b83d9b916168739249e0e69d2ff4",
+        "Head": "95fd2773d4e1110d0d52f99271744fee9376179c",
+        "Exit": 0,
+        "Error": "",
+        "ChangedFiles": 23,
+        "EncodedBytes": 885924,
+        "Complete": true,
+        "Omitted": [],
+        "Verified": [
+          "Documentation/Planning/Generated/BoardData.js",
+          "Documentation/Planning/Generated/BoardData.json"
+        ]
+      }
+    ],
+    "Limits": "Not byte-identical to the hosted request; no native approval or deployed eligibility extension claimed"
+  },
+  "ExpandedCollection": {
+    "SourceRevision": "b2b6912406bfb564261265a363d9157f299dcda8",
+    "CollectedCount": 8241,
+    "ShardCount": 7,
+    "ReusedCount": 0,
+    "Cases": [
+      "tests/Policy/GeneratedCoverage/ViewCoverageTests.py::CheckViews[views]",
+      "tests/Policy/GeneratedCoverage/ViewCoverageTests.py::CheckViews[viewtamper]",
+      "tests/Policy/GeneratedCoverage/ViewCoverageTests.py::CheckViews[viewsymlink]",
+      "tests/Policy/GeneratedCoverage/ViewCoverageTests.py::CheckViews[viewmanifest]",
+      "tests/Policy/GeneratedCoverage/ViewCoverageTests.py::CheckViews[viewhtml]"
+    ],
+    "Limits": "Actual full collection and shared planner execution; fixture refinements preserve these case identifiers; complete suite execution and queue acceptance remain pending"
+  }
+}

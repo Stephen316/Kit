@@ -144,7 +144,7 @@ A newer aggregate invalidates the selection; all other native Actions checks mus
 An old `base.sha` in PR metadata does not establish the current target branch revision.
 Model input is bounded to forty files and 900,000 encoded bytes; individual sources are bounded to 160,000 bytes.
 Code is prioritized before generated views. Binary, oversized, and omitted sources are explicitly identified as unavailable.
-The two generated planning BoardData outputs can instead carry exact reconstruction receipts under the [strict generated coverage requirements](../Changes/Review/GeneratedPlanningCoverage.md).
+The two generated planning BoardData outputs and the explicitly supported `DependencyTiers.svg`, `Gantt.svg`, `Gantt.html`, `Tasks.md` and `Manifest.json` views can instead carry exact reconstruction receipts under the [strict generated coverage requirements](../Changes/Review/GeneratedPlanningCoverage.md) and [view extension](../Changes/Review/GeneratedViewCoverage.md).
 This requires an unchanged trusted generator, unchanged other dependencies, fully supplied supported input changes, matching before and after bytes, and a current trusted base.
 Failed or unsupported reconstruction retains partial coverage and never authorizes approval.
 The available source can still receive a partial review, but the trusted publisher refuses approval whenever source coverage is incomplete.

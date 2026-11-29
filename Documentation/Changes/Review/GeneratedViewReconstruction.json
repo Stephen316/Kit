@@ -1,0 +1,75 @@
+{
+  "Scope": "ReviewerViewCoverage",
+  "Kind": "Independent real generator execution and byte comparisons for PR 409",
+  "Base": "8e6feaca7855b83d9b916168739249e0e69d2ff4",
+  "Head": "6d0b5ef0eaf6b7d86711422e63f6946a27efa4ac",
+  "MergeBase": "8e6feaca7855b83d9b916168739249e0e69d2ff4",
+  "DependenciesChecked": 28,
+  "ChangedDependencies": [
+    "Documentation/Planning/Links.json",
+    "Documentation/Planning/PullRequests.json"
+  ],
+  "GeneratorTreeChanged": false,
+  "Commands": [
+    "python3 <temporary>/re/automation/Planning/Build.py --root <temporary>"
+  ],
+  "BeforeExit": 0,
+  "AfterExit": 0,
+  "Comparisons": [
+    {
+      "Phase": "before",
+      "Path": "Documentation/Planning/Generated/DependencyTiers.svg",
+      "ActualBytes": 24022,
+      "ActualSha256": "9378c19d58e78c440136a7926e924d465ea645a3e98fdc39c5a2473f480f8c2b",
+      "ExpectedBytes": 24022,
+      "ExpectedSha256": "9378c19d58e78c440136a7926e924d465ea645a3e98fdc39c5a2473f480f8c2b",
+      "ByteEqual": true
+    },
+    {
+      "Phase": "before",
+      "Path": "Documentation/Planning/Generated/Gantt.svg",
+      "ActualBytes": 9073,
+      "ActualSha256": "ab1385e8de6fb62cc9389f04a0eff5b352289fa181ba70e177e3c04cd56e6709",
+      "ExpectedBytes": 9073,
+      "ExpectedSha256": "ab1385e8de6fb62cc9389f04a0eff5b352289fa181ba70e177e3c04cd56e6709",
+      "ByteEqual": true
+    },
+    {
+      "Phase": "before",
+      "Path": "Documentation/Planning/Generated/Tasks.md",
+      "ActualBytes": 49771,
+      "ActualSha256": "d6d16944a18e9c19105c422cafb0e4e0832104150660c4a29a7a1149d29d7ca0",
+      "ExpectedBytes": 49771,
+      "ExpectedSha256": "d6d16944a18e9c19105c422cafb0e4e0832104150660c4a29a7a1149d29d7ca0",
+      "ByteEqual": true
+    },
+    {
+      "Phase": "after",
+      "Path": "Documentation/Planning/Generated/DependencyTiers.svg",
+      "ActualBytes": 24822,
+      "ActualSha256": "794d94ea8daa68e26fb09da8d8bd885102c65a92579086fe968695f9d3f37d57",
+      "ExpectedBytes": 24822,
+      "ExpectedSha256": "794d94ea8daa68e26fb09da8d8bd885102c65a92579086fe968695f9d3f37d57",
+      "ByteEqual": true
+    },
+    {
+      "Phase": "after",
+      "Path": "Documentation/Planning/Generated/Gantt.svg",
+      "ActualBytes": 9255,
+      "ActualSha256": "1202a9496dd96693a7e207e1c4dd7d8eff7fae1e4a38253cbf8e21cae926ef4b",
+      "ExpectedBytes": 9255,
+      "ExpectedSha256": "1202a9496dd96693a7e207e1c4dd7d8eff7fae1e4a38253cbf8e21cae926ef4b",
+      "ByteEqual": true
+    },
+    {
+      "Phase": "after",
+      "Path": "Documentation/Planning/Generated/Tasks.md",
+      "ActualBytes": 50489,
+      "ActualSha256": "0a959539aa94b38768013188971500faf0b1e11950ce5986462aabfaf4fcb41c",
+      "ExpectedBytes": 50489,
+      "ExpectedSha256": "0a959539aa94b38768013188971500faf0b1e11950ce5986462aabfaf4fcb41c",
+      "ByteEqual": true
+    }
+  ],
+  "Limits": "Local immutable Git objects and complete input blobs; this does not prove bot input coverage, native approval, CI, queue acceptance or protected deployment"
+}

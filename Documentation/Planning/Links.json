@@ -283,6 +283,36 @@
   "Schedules": [],
   "ExtraTasks": [
     {
+      "Id": "ReviewerViewCoverage",
+      "Name": "Exact reconstruction for omitted generated planning views",
+      "Status": "active",
+      "Owner": "jdharcourt",
+      "Agent": "T3 Code Codex session 68b4931b-911d-41c6-beaa-9fa7a9348e6b",
+      "Runner": "OpenAI",
+      "Parent": "ReviewerCoverage",
+      "Dependencies": ["ReviewerCoverage"],
+      "Source": "Documentation/Changes/Review/GeneratedViewCoverage.md",
+      "Branch": "t3/unified-cad-pr-review",
+      "Exit": "Real context CLI verifies all seven supported outputs before and after with unchanged trusted generator and fully supplied changed inputs; tampering including manifest and html plus symlink dependency and stale base controls refuse coverage; current-head CI and native approval",
+      "Blocker": "Current-base process verification, current-head remote CI/native approval and project synchronization remain pending",
+      "Boundary": "Explicit exact reconstruction eligibility for DependencyTiers.svg Gantt.svg Gantt.html Tasks.md and Manifest.json in addition to the existing two BoardData outputs; unchanged trusted generator complete inputs regular files and byte equality; no limits score gate or queue relaxation",
+      "Verification": {
+        "Revision": "c0d50ee691b72b30775e4a55680f13cebb3b9650",
+        "Process": "10 passed in 88.26 seconds with Python 3.14.7; baseline two output eligibility fails the new pressure scenario in 15.01 seconds; regular output tampering and symlink refusal included",
+        "Source": "Documentation/Changes/Review/GeneratedViewCoverage.md"
+      },
+      "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/414",
+      "ForgeObservation": "Documentation/Planning/ViewReviewObservation.json",
+      "IntegrationBase": "da6ff081ae54bd782ab47ff19588c6e883993b0c",
+      "AcceptedBaseVerification": {
+        "Revision": "74794a17db99d7aec59eec015baaeb7430601615",
+        "Process": "All twelve real reconstruction and refusal cases passed163.31s on Python3.14.7; locked generation/freshness passed",
+        "Source": "Documentation/Changes/Review/GeneratedViewCoverage.md"
+      },
+      "PreviousAgent": "T3 Code Codex session d4a0abca-0c36-4016-86a6-6e5046edcfe1 gpt-6.1-sol high",
+      "Followup": "User explicitly assigned this session to complete #409/#414/#415 readiness; #409 rename repair remains with the active owner; this session owns #414 current-base/generated-view alignment and review"
+    },
+    {
       "Id": "ReviewerCloudflare",
       "Name": "Free webhook acknowledgement and fast hosted account review",
       "Status": "active",
@@ -885,7 +915,7 @@
       "Exit": "Deterministic views cover registers and catalogues; maintenance instructions and process verification accompany the scoped delivery PR",
       "Branch": "feat/project-todo-review-20261127",
       "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/392",
-      "Blocker": "Native import and reconciliation passed for the 4,926-scope inventory audited at 2026-11-27T23:58:09Z; subsequent main additions have not been audited by this receipt. Receipt publication PR398 awaits its own CI and configured review; original code delivery PR392 is merged.",
+      "Blocker": "Native import and reconciliation passed for the 4,926-scope inventory audited at 2026-11-27T23:58:09Z; subsequent main additions have not been audited by this receipt. Receipt publication PR398 merged as e6c899a0821977f34f7168ac04a731eee63a6144; original code delivery PR392 is merged. No broader inventory acceptance is inferred.",
       "ReceiptPR": "https://github.com/TryUniCAD/Kit/pull/398",
       "ReceiptBranch": "feat/planning-import-receipts-20261128"
     },

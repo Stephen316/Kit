@@ -1,0 +1,31 @@
+{
+  "ObservedOn": "2026-11-29",
+  "ScopeId": "ReviewerViewCoverage",
+  "DefaultBranchRevision": "8e6feaca7855b83d9b916168739249e0e69d2ff4",
+  "ParentDelivery": "https://github.com/TryUniCAD/Kit/pull/408",
+  "AffectedDelivery": "https://github.com/TryUniCAD/Kit/pull/409",
+  "AffectedHead": "6d0b5ef0eaf6b7d86711422e63f6946a27efa4ac",
+  "AffectedChecks": "69 passed with no pending or failed checks; bot review commented 3 of 5 incomplete for three omitted generated views",
+  "HistoricalInventory": "Existing rows retain their original observation; this bounded selection does not refresh their evidence",
+  "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/414",
+  "DeliveryHead": "076a2120b11967bd4a78fdc79a5b0fed1cad1d3c",
+  "DeliveryAuthor": "jdharcourt",
+  "DeliveryBase": "main",
+  "HistoricalObservationRevision": "1f57a328cdeb0c14790c9b1207df82cc741c4538",
+  "CurrentReview": "Exact 1f57a328 current PR CI passes; review6103229933 COMMENTED3/5 incomplete with Tasks.md omitted, requesting unchanged BuildProof source and shared suite collection evidence; no concrete defect reported",
+  "Boundary": "Refresh this bounded delivery without restamping or replacing the trusted-base historical global inventory",
+  "IntegrationObservation": {
+    "ObservedOn": "2026-11-29",
+    "DefaultBranchRevision": "e6c899a0821977f34f7168ac04a731eee63a6144",
+    "PreviousDeliveryHead": "beeec11b550572fd3f6186a715f45e0f573ec76f",
+    "MergedDelivery": "https://github.com/TryUniCAD/Kit/pull/398",
+    "ReviewFailure": "Mention7258753806 workflow46283067853 stopped in CheckPull because live base changed after selection; no model review was published",
+    "Remaining": "Fresh current-head CI and configured review, native queue acceptance and deployment; native project sync unavailable"
+  },
+  "AcceptedQueueIntegration": {
+    "DefaultBranchRevision": "5a566e4e066d7cf606f6e8568b2515acc91f2ea2",
+    "MergedPRs": [364, 382, 366],
+    "PreviousDeliveryHead": "8432215b48678be67c251cbd3ea4e8c1b5c6c433",
+    "Boundary": "Keep trusted review base and merge base aligned after accepted queue deliveries; source/test changes from those deliveries retain their own authorship and evidence"
+  }
+}

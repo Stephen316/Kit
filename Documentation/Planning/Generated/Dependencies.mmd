@@ -74,6 +74,8 @@ flowchart LR
   A16["A16: Broader features and additional CAD families"]
   A13 --> A16
   A15 --> A16
+  ReviewerViewCoverage["ReviewerViewCoverage: Exact reconstruction for omitted generated planning views"]
+  ReviewerCoverage --> ReviewerViewCoverage
   ReviewerCloudflare["ReviewerCloudflare: Free webhook acknowledgement and fast hosted account review"]
   ReviewerInline --> ReviewerCloudflare
   ReviewerLatency["ReviewerLatency: Immediate mention response and bounded review runtime"]

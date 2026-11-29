@@ -41,8 +41,10 @@ def CreatePlan(TempPath: Path, CaseName: str) -> tuple[str, str, dict[str, str]]
         ["git", "add", "--", *FileNames], cwd=TempPath, env=EnvState, check=False
     )
     assert ProcessInfo.returncode == 0, ProcessInfo.stderr
-    if CaseName == "symlink":
-        FileName = "Documentation/Planning/Generated/BoardData.js"
+    if CaseName in ("symlink", "viewsymlink"):
+        FileName = "Documentation/Planning/Generated/" + (
+            "BoardData.js" if CaseName == "symlink" else "Gantt.svg"
+        )
         SourceBlob = ProcessTools.run(
             ["git", "rev-parse", f":{FileName}"],
             cwd=TempPath,

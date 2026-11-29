@@ -1,26 +1,26 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 2003" role="img" aria-labelledby="title description">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 2039" role="img" aria-labelledby="title description">
 <title id="title">Kit dependency Gantt</title>
 <desc id="description">Ordinal dependency tiers, not elapsed time or promised delivery dates. Every bar is one task, not a duration. Status and ownership are dated register observations.</desc>
-<rect width="1200" height="2003" fill="#faf9f6"/>
+<rect width="1200" height="2039" fill="#faf9f6"/>
 <g font-family="sans-serif" font-size="12" fill="#242321">
 <text x="16" y="24" font-size="17">Dependency Gantt — no calendar estimates assigned</text>
 <text x="16" y="45">Register observations; source gates and evidence still apply · red blocked · ochre active/checking · green recorded complete</text>
 <text x="610.0" y="70">Tier 0</text>
-<path d="M610.0 80V2003" stroke="#dedbd5"/>
+<path d="M610.0 80V2039" stroke="#dedbd5"/>
 <text x="680.0" y="70">Tier 1</text>
-<path d="M680.0 80V2003" stroke="#dedbd5"/>
+<path d="M680.0 80V2039" stroke="#dedbd5"/>
 <text x="750.0" y="70">Tier 2</text>
-<path d="M750.0 80V2003" stroke="#dedbd5"/>
+<path d="M750.0 80V2039" stroke="#dedbd5"/>
 <text x="820.0" y="70">Tier 3</text>
-<path d="M820.0 80V2003" stroke="#dedbd5"/>
+<path d="M820.0 80V2039" stroke="#dedbd5"/>
 <text x="890.0" y="70">Tier 4</text>
-<path d="M890.0 80V2003" stroke="#dedbd5"/>
+<path d="M890.0 80V2039" stroke="#dedbd5"/>
 <text x="960.0" y="70">Tier 5</text>
-<path d="M960.0 80V2003" stroke="#dedbd5"/>
+<path d="M960.0 80V2039" stroke="#dedbd5"/>
 <text x="1030.0" y="70">Tier 6</text>
-<path d="M1030.0 80V2003" stroke="#dedbd5"/>
+<path d="M1030.0 80V2039" stroke="#dedbd5"/>
 <text x="1100.0" y="70">Tier 7</text>
-<path d="M1100.0 80V2003" stroke="#dedbd5"/>
+<path d="M1100.0 80V2039" stroke="#dedbd5"/>
 <text x="16" y="100">B01 · Supported version, feature and route matrix</text>
 <text x="16" y="114" fill="#66615b" font-size="10">active · Codex B01 matrix worker; scoped delivery below</text>
 <rect x="610.0" y="89" width="62.0" height="22" rx="2" fill="#9b773f"><title>B01: Every intended family has explicit file types, vendor versions, feature scope and directional routes, with evidence or named gaps.</title></rect>
@@ -111,73 +111,76 @@
 <text x="16" y="1144">A16 · Broader features and additional CAD families</text>
 <text x="16" y="1158" fill="#66615b" font-size="10">blocked · jdharcourt</text>
 <rect x="1100.0" y="1133" width="62.0" height="22" rx="2" fill="#8b554e"><title>A16: Each scoped feature/version/route has independent native acceptance; FreeCAD and CATIA use the same contract</title></rect>
-<text x="16" y="1180">ReviewerCloudflare · Free webhook acknowledgement and fast hosted account r…</text>
+<text x="16" y="1180">ReviewerViewCoverage · Exact reconstruction for omitted generated planning …</text>
 <text x="16" y="1194" fill="#66615b" font-size="10">active · jdharcourt</text>
-<rect x="680.0" y="1169" width="62.0" height="22" rx="2" fill="#9b773f"><title>ReviewerCloudflare: Free signed webhook acknowledges authorized mentions and dispatches protected GitHub hosted reviews; actual native verdict and timing evidence; no account authentication on Cloudflare; hard expiry blocks late approval without claiming runner startup guarantee</title></rect>
-<text x="16" y="1216">ReviewerLatency · Immediate mention response and bounded review runtime</text>
+<rect x="680.0" y="1169" width="62.0" height="22" rx="2" fill="#9b773f"><title>ReviewerViewCoverage: Real context CLI verifies all seven supported outputs before and after with unchanged trusted generator and fully supplied changed inputs; tampering including manifest and html plus symlink dependency and stale base controls refuse coverage; current-head CI and native approval</title></rect>
+<text x="16" y="1216">ReviewerCloudflare · Free webhook acknowledgement and fast hosted account r…</text>
 <text x="16" y="1230" fill="#66615b" font-size="10">active · jdharcourt</text>
-<rect x="680.0" y="1205" width="62.0" height="22" rx="2" fill="#9b773f"><title>ReviewerLatency: Measured webhook acknowledgement and bounded model runtime with expiry preventing late approval; GitHub queue delay remains an explicit limitation; visible failure and credential persistence verified</title></rect>
-<text x="16" y="1252">ReviewerInline · Native inline findings and mention driven advisory approval</text>
+<rect x="680.0" y="1205" width="62.0" height="22" rx="2" fill="#9b773f"><title>ReviewerCloudflare: Free signed webhook acknowledges authorized mentions and dispatches protected GitHub hosted reviews; actual native verdict and timing evidence; no account authentication on Cloudflare; hard expiry blocks late approval without claiming runner startup guarantee</title></rect>
+<text x="16" y="1252">ReviewerLatency · Immediate mention response and bounded review runtime</text>
 <text x="16" y="1266" fill="#66615b" font-size="10">active · jdharcourt</text>
-<rect x="610.0" y="1241" width="62.0" height="22" rx="2" fill="#9b773f"><title>ReviewerInline: Native inline findings and P3 advisory approval validated through actual publisher process; review starts only from authorized mentions; agents request near readiness approval or merge; current head CI and configured review pass; deployed acceptance remains separate</title></rect>
-<text x="16" y="1288">ReviewerPresentation · Readable native review verdicts findings and verific…</text>
+<rect x="680.0" y="1241" width="62.0" height="22" rx="2" fill="#9b773f"><title>ReviewerLatency: Measured webhook acknowledgement and bounded model runtime with expiry preventing late approval; GitHub queue delay remains an explicit limitation; visible failure and credential persistence verified</title></rect>
+<text x="16" y="1288">ReviewerInline · Native inline findings and mention driven advisory approval</text>
 <text x="16" y="1302" fill="#66615b" font-size="10">active · jdharcourt</text>
-<rect x="610.0" y="1277" width="62.0" height="22" rx="2" fill="#9b773f"><title>ReviewerPresentation: Native review clearly shows the actual verdict soundness coverage grouped P1 P2 P3 findings and collapsible verification while existing request and approval receipt discovery remains compatible</title></rect>
-<text x="16" y="1324">ReviewerCoverage · Verified generated planning coverage for account reviews</text>
+<rect x="610.0" y="1277" width="62.0" height="22" rx="2" fill="#9b773f"><title>ReviewerInline: Native inline findings and P3 advisory approval validated through actual publisher process; review starts only from authorized mentions; agents request near readiness approval or merge; current head CI and configured review pass; deployed acceptance remains separate</title></rect>
+<text x="16" y="1324">ReviewerPresentation · Readable native review verdicts findings and verific…</text>
 <text x="16" y="1338" fill="#66615b" font-size="10">active · jdharcourt</text>
-<rect x="610.0" y="1313" width="62.0" height="22" rx="2" fill="#9b773f"><title>ReviewerCoverage: Real context process proves exact before and after generated bytes with fully supplied changed inputs and rejects modified generators unsupported inputs stale bases and byte mismatches; deployed reviewer publishes an actual clean current-head approval after matching CI</title></rect>
-<text x="16" y="1360">ReviewerHosted · Hosted reviewer runtime and message lifecycle acceptance</text>
+<rect x="610.0" y="1313" width="62.0" height="22" rx="2" fill="#9b773f"><title>ReviewerPresentation: Native review clearly shows the actual verdict soundness coverage grouped P1 P2 P3 findings and collapsible verification while existing request and approval receipt discovery remains compatible</title></rect>
+<text x="16" y="1360">ReviewerCoverage · Verified generated planning coverage for account reviews</text>
 <text x="16" y="1374" fill="#66615b" font-size="10">active · jdharcourt</text>
-<rect x="610.0" y="1349" width="62.0" height="22" rx="2" fill="#9b773f"><title>ReviewerHosted: Hosted model returns validated review data and the installed app publishes findings ratings and current head approval; real authorized mentions and source commits trigger unattended review and verified progress and completion reactions</title></rect>
-<text x="16" y="1396">ReviewerContinuous · Review each proposed revision independently of approva…</text>
+<rect x="610.0" y="1349" width="62.0" height="22" rx="2" fill="#9b773f"><title>ReviewerCoverage: Real context process proves exact before and after generated bytes with fully supplied changed inputs and rejects modified generators unsupported inputs stale bases and byte mismatches; deployed reviewer publishes an actual clean current-head approval after matching CI</title></rect>
+<text x="16" y="1396">ReviewerHosted · Hosted reviewer runtime and message lifecycle acceptance</text>
 <text x="16" y="1410" fill="#66615b" font-size="10">active · jdharcourt</text>
-<rect x="610.0" y="1385" width="62.0" height="22" rx="2" fill="#9b773f"><title>ReviewerContinuous: Commit changes dispatch a new current-head model review even with failed CI or conflicts; app approval remains gated by current successful CI and mergeability; mentions acknowledge processing and use current trusted policy</title></rect>
-<text x="16" y="1432">ReviewerLiveEvidence · Live review base and mergeability qualification</text>
+<rect x="610.0" y="1385" width="62.0" height="22" rx="2" fill="#9b773f"><title>ReviewerHosted: Hosted model returns validated review data and the installed app publishes findings ratings and current head approval; real authorized mentions and source commits trigger unattended review and verified progress and completion reactions</title></rect>
+<text x="16" y="1432">ReviewerContinuous · Review each proposed revision independently of approva…</text>
 <text x="16" y="1446" fill="#66615b" font-size="10">active · jdharcourt</text>
-<rect x="610.0" y="1421" width="62.0" height="22" rx="2" fill="#9b773f"><title>ReviewerLiveEvidence: Review snapshots bind live head and target revision; approval alone additionally requires successful matching CI and mergeability</title></rect>
-<text x="16" y="1468">ReviewerReactions · Mention review lifecycle reactions</text>
+<rect x="610.0" y="1421" width="62.0" height="22" rx="2" fill="#9b773f"><title>ReviewerContinuous: Commit changes dispatch a new current-head model review even with failed CI or conflicts; app approval remains gated by current successful CI and mergeability; mentions acknowledge processing and use current trusted policy</title></rect>
+<text x="16" y="1468">ReviewerLiveEvidence · Live review base and mergeability qualification</text>
 <text x="16" y="1482" fill="#66615b" font-size="10">active · jdharcourt</text>
-<rect x="610.0" y="1457" width="62.0" height="22" rx="2" fill="#9b773f"><title>ReviewerReactions: Authorized mention receives an app reaction when model review starts and a native outcome reaction after publication or failure without exposing credentials to the model</title></rect>
-<text x="16" y="1504">ReviewerRuntime · Explicit default review model and reasoning</text>
+<rect x="610.0" y="1457" width="62.0" height="22" rx="2" fill="#9b773f"><title>ReviewerLiveEvidence: Review snapshots bind live head and target revision; approval alone additionally requires successful matching CI and mergeability</title></rect>
+<text x="16" y="1504">ReviewerReactions · Mention review lifecycle reactions</text>
 <text x="16" y="1518" fill="#66615b" font-size="10">active · jdharcourt</text>
-<rect x="610.0" y="1493" width="62.0" height="22" rx="2" fill="#9b773f"><title>ReviewerRuntime: Every hosted review passes the configured model and medium reasoning explicitly and reports the requested runtime without fallback</title></rect>
-<text x="16" y="1540">ReviewerBranding · Organization reviewer app name and logo</text>
-<text x="16" y="1554" fill="#66615b" font-size="10">complete · jdharcourt</text>
-<rect x="610.0" y="1529" width="62.0" height="22" rx="2" fill="#526d50"><title>ReviewerBranding: GitHub verifies the requested app display name and organization logo and the reviewer registry matches the actual resulting app and bot identities</title></rect>
-<text x="16" y="1576">ReviewerMentions · Trusted collaborator mention review requests</text>
-<text x="16" y="1590" fill="#66615b" font-size="10">active · jdharcourt</text>
-<rect x="610.0" y="1565" width="62.0" height="22" rx="2" fill="#9b773f"><title>ReviewerMentions: Live authorized mentions select the commented PR with current successful CI while rejected public comments never reach protected app or account credential jobs</title></rect>
-<text x="16" y="1612">AccountReviewer · Account authenticated review and GitHub App approval</text>
+<rect x="610.0" y="1493" width="62.0" height="22" rx="2" fill="#9b773f"><title>ReviewerReactions: Authorized mention receives an app reaction when model review starts and a native outcome reaction after publication or failure without exposing credentials to the model</title></rect>
+<text x="16" y="1540">ReviewerRuntime · Explicit default review model and reasoning</text>
+<text x="16" y="1554" fill="#66615b" font-size="10">active · jdharcourt</text>
+<rect x="610.0" y="1529" width="62.0" height="22" rx="2" fill="#9b773f"><title>ReviewerRuntime: Every hosted review passes the configured model and medium reasoning explicitly and reports the requested runtime without fallback</title></rect>
+<text x="16" y="1576">ReviewerBranding · Organization reviewer app name and logo</text>
+<text x="16" y="1590" fill="#66615b" font-size="10">complete · jdharcourt</text>
+<rect x="610.0" y="1565" width="62.0" height="22" rx="2" fill="#526d50"><title>ReviewerBranding: GitHub verifies the requested app display name and organization logo and the reviewer registry matches the actual resulting app and bot identities</title></rect>
+<text x="16" y="1612">ReviewerMentions · Trusted collaborator mention review requests</text>
 <text x="16" y="1626" fill="#66615b" font-size="10">active · jdharcourt</text>
-<rect x="610.0" y="1601" width="62.0" height="22" rx="2" fill="#9b773f"><title>AccountReviewer: Revision bound end to end review posts priority findings and a five point score and approves only complete clean current head reviews after verified PR CI</title></rect>
-<text x="16" y="1648">PlanningViews · Repository planning register and dependency Gantt</text>
-<text x="16" y="1662" fill="#66615b" font-size="10">active · Codex planning agent</text>
-<rect x="610.0" y="1637" width="62.0" height="22" rx="2" fill="#9b773f"><title>PlanningViews: Deterministic views cover registers and catalogues; maintenance instructions and process verification accompany the scoped delivery PR</title></rect>
-<text x="16" y="1684">FusionRevolveContrast · Unequal two-sided construction-axis revolve contrasts</text>
-<text x="16" y="1698" fill="#66615b" font-size="10">checking · jdharcourt</text>
-<rect x="610.0" y="1673" width="62.0" height="22" rx="2" fill="#9b773f"><title>FusionRevolveContrast: Bounded A08h-FusionUnequalAxis20261127 evidence and unresolved findings are recorded in PR393; strict reads, general constraints, complete reconstruction and editable conversion remain open</title></rect>
-<text x="16" y="1720">UiInspector · Local decoded-document and evidence inspector</text>
-<text x="16" y="1734" fill="#66615b" font-size="10">proposed · Unassigned</text>
-<rect x="680.0" y="1709" width="62.0" height="22" rx="2" fill="#77716a"><title>UiInspector: Proposed scope requiring specification and owner claim; implemented behavior must pass process or browser acceptance and accessibility checks</title></rect>
-<text x="16" y="1756">UiConversion · Conversion setup and route eligibility interface</text>
+<rect x="610.0" y="1601" width="62.0" height="22" rx="2" fill="#9b773f"><title>ReviewerMentions: Live authorized mentions select the commented PR with current successful CI while rejected public comments never reach protected app or account credential jobs</title></rect>
+<text x="16" y="1648">AccountReviewer · Account authenticated review and GitHub App approval</text>
+<text x="16" y="1662" fill="#66615b" font-size="10">active · jdharcourt</text>
+<rect x="610.0" y="1637" width="62.0" height="22" rx="2" fill="#9b773f"><title>AccountReviewer: Revision bound end to end review posts priority findings and a five point score and approves only complete clean current head reviews after verified PR CI</title></rect>
+<text x="16" y="1684">PlanningViews · Repository planning register and dependency Gantt</text>
+<text x="16" y="1698" fill="#66615b" font-size="10">active · Codex planning agent</text>
+<rect x="610.0" y="1673" width="62.0" height="22" rx="2" fill="#9b773f"><title>PlanningViews: Deterministic views cover registers and catalogues; maintenance instructions and process verification accompany the scoped delivery PR</title></rect>
+<text x="16" y="1720">FusionRevolveContrast · Unequal two-sided construction-axis revolve contrasts</text>
+<text x="16" y="1734" fill="#66615b" font-size="10">checking · jdharcourt</text>
+<rect x="610.0" y="1709" width="62.0" height="22" rx="2" fill="#9b773f"><title>FusionRevolveContrast: Bounded A08h-FusionUnequalAxis20261127 evidence and unresolved findings are recorded in PR393; strict reads, general constraints, complete reconstruction and editable conversion remain open</title></rect>
+<text x="16" y="1756">UiInspector · Local decoded-document and evidence inspector</text>
 <text x="16" y="1770" fill="#66615b" font-size="10">proposed · Unassigned</text>
-<rect x="750.0" y="1745" width="62.0" height="22" rx="2" fill="#77716a"><title>UiConversion: Proposed scope requiring specification and owner claim; implemented behavior must pass process or browser acceptance and accessibility checks</title></rect>
-<text x="16" y="1792">UiPreservation · Preservation differences and refusal explanation interface</text>
+<rect x="680.0" y="1745" width="62.0" height="22" rx="2" fill="#77716a"><title>UiInspector: Proposed scope requiring specification and owner claim; implemented behavior must pass process or browser acceptance and accessibility checks</title></rect>
+<text x="16" y="1792">UiConversion · Conversion setup and route eligibility interface</text>
 <text x="16" y="1806" fill="#66615b" font-size="10">proposed · Unassigned</text>
-<rect x="750.0" y="1781" width="62.0" height="22" rx="2" fill="#77716a"><title>UiPreservation: Proposed scope requiring specification and owner claim; implemented behavior must pass process or browser acceptance and accessibility checks</title></rect>
-<text x="16" y="1828">UiResearch · Research queue and blocked-work interface</text>
+<rect x="750.0" y="1781" width="62.0" height="22" rx="2" fill="#77716a"><title>UiConversion: Proposed scope requiring specification and owner claim; implemented behavior must pass process or browser acceptance and accessibility checks</title></rect>
+<text x="16" y="1828">UiPreservation · Preservation differences and refusal explanation interface</text>
 <text x="16" y="1842" fill="#66615b" font-size="10">proposed · Unassigned</text>
-<rect x="750.0" y="1817" width="62.0" height="22" rx="2" fill="#77716a"><title>UiResearch: Proposed scope requiring specification and owner claim; implemented behavior must pass process or browser acceptance and accessibility checks</title></rect>
-<text x="16" y="1864">UxAccessibility · Keyboard navigation and accessible status reporting</text>
+<rect x="750.0" y="1817" width="62.0" height="22" rx="2" fill="#77716a"><title>UiPreservation: Proposed scope requiring specification and owner claim; implemented behavior must pass process or browser acceptance and accessibility checks</title></rect>
+<text x="16" y="1864">UiResearch · Research queue and blocked-work interface</text>
 <text x="16" y="1878" fill="#66615b" font-size="10">proposed · Unassigned</text>
-<rect x="750.0" y="1853" width="62.0" height="22" rx="2" fill="#77716a"><title>UxAccessibility: Proposed scope requiring specification and owner claim; implemented behavior must pass process or browser acceptance and accessibility checks</title></rect>
-<text x="16" y="1900">UxCli · CLI workflow and recovery improvements</text>
+<rect x="750.0" y="1853" width="62.0" height="22" rx="2" fill="#77716a"><title>UiResearch: Proposed scope requiring specification and owner claim; implemented behavior must pass process or browser acceptance and accessibility checks</title></rect>
+<text x="16" y="1900">UxAccessibility · Keyboard navigation and accessible status reporting</text>
 <text x="16" y="1914" fill="#66615b" font-size="10">proposed · Unassigned</text>
-<rect x="680.0" y="1889" width="62.0" height="22" rx="2" fill="#77716a"><title>UxCli: Proposed scope requiring specification and owner claim; implemented behavior must pass process or browser acceptance and accessibility checks</title></rect>
-<text x="16" y="1936">UiPlanning · Planning board schedule editing and scope discovery</text>
-<text x="16" y="1950" fill="#66615b" font-size="10">checking · jdharcourt</text>
-<rect x="610.0" y="1925" width="62.0" height="22" rx="2" fill="#9b773f"><title>UiPlanning: React scope discovery, status filters, prompt copying and optional schedule exports are implemented in PR392; source generation and bundle build pass, configured review and queue acceptance remain pending</title></rect>
-<text x="16" y="1972">AgentDispatch · Direct local and Hoplite agent dispatch</text>
-<text x="16" y="1986" fill="#66615b" font-size="10">proposed · Unassigned</text>
-<rect x="750.0" y="1961" width="62.0" height="22" rx="2" fill="#77716a"><title>AgentDispatch: Supported authenticated runtime adapters launch real jobs from the board, atomically claim and recheck bounded scopes, publish job and agent identities, update native status and assignees, and retain receipts; unavailable adapters stay visibly unavailable and credentials never enter the static client</title></rect>
+<rect x="750.0" y="1889" width="62.0" height="22" rx="2" fill="#77716a"><title>UxAccessibility: Proposed scope requiring specification and owner claim; implemented behavior must pass process or browser acceptance and accessibility checks</title></rect>
+<text x="16" y="1936">UxCli · CLI workflow and recovery improvements</text>
+<text x="16" y="1950" fill="#66615b" font-size="10">proposed · Unassigned</text>
+<rect x="680.0" y="1925" width="62.0" height="22" rx="2" fill="#77716a"><title>UxCli: Proposed scope requiring specification and owner claim; implemented behavior must pass process or browser acceptance and accessibility checks</title></rect>
+<text x="16" y="1972">UiPlanning · Planning board schedule editing and scope discovery</text>
+<text x="16" y="1986" fill="#66615b" font-size="10">checking · jdharcourt</text>
+<rect x="610.0" y="1961" width="62.0" height="22" rx="2" fill="#9b773f"><title>UiPlanning: React scope discovery, status filters, prompt copying and optional schedule exports are implemented in PR392; source generation and bundle build pass, configured review and queue acceptance remain pending</title></rect>
+<text x="16" y="2008">AgentDispatch · Direct local and Hoplite agent dispatch</text>
+<text x="16" y="2022" fill="#66615b" font-size="10">proposed · Unassigned</text>
+<rect x="750.0" y="1997" width="62.0" height="22" rx="2" fill="#77716a"><title>AgentDispatch: Supported authenticated runtime adapters launch real jobs from the board, atomically claim and recheck bounded scopes, publish job and agent identities, update native status and assignees, and retain receipts; unavailable adapters stay visibly unavailable and credentials never enter the static client</title></rect>
 </g></svg>
