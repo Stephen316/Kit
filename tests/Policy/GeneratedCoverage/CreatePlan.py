@@ -24,6 +24,9 @@ def CreatePlan(TempPath: Path, CaseName: str) -> tuple[str, str, dict[str, str]]
     EnvState = {
         "PATH": OsTools.environ.get("PATH", OsTools.defpath),
         "SYSTEMROOT": OsTools.environ.get("SYSTEMROOT", ""),
+        "TEMP": str(TempPath),
+        "TMP": str(TempPath),
+        "PYTHONUTF8": "1",
         "GIT_DIR": GitDir,
         "GIT_WORK_TREE": str(TempPath),
         "GIT_INDEX_FILE": str(TempPath / "Index"),

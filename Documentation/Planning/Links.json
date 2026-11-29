@@ -1011,6 +1011,37 @@
       "Source": "Documentation/Planning/README.md",
       "Area": "UI/UX",
       "Exit": "Supported authenticated runtime adapters launch real jobs from the board, atomically claim and recheck bounded scopes, publish job and agent identities, update native status and assignees, and retain receipts; unavailable adapters stay visibly unavailable and credentials never enter the static client"
+    },
+    {
+      "Id": "ReviewerPatchBudget",
+      "Name": "Complete source snapshots within the encoded review budget",
+      "Status": "active",
+      "Owner": "Codex swarm root 01a22333-c91a-7753-a913-6ea8091aebc5 retained; jdharcourt owns bounded omission repair",
+      "Agent": "T3 Code Codex session d4a0abca-0c36-4016-86a6-6e5046edcfe1 gpt-6.1-sol high",
+      "Runner": "OpenAI",
+      "Blocker": "Rename identity is now retained through trimming, generated receipts and explicit omissions; all20realcontext cases passed72.39s at58b6577111ab7b436608a26da1e6cca0c86287d3. Current-head remote CI, legacy review disposition, native queue acceptance and native project synchronization remain pending.",
+      "FollowupEvidence": "Generated patch pressure reproduces incomplete coverage in the earlier collector; repaired collector and all seventeen context and reconstruction scenarios pass in 65.05 seconds on Python 3.14.7; scoped Mypy Black Ruff and steering pass; local Pyright bootstrap unavailable",
+      "Dependencies": ["ReviewerHosted"],
+      "Source": "Documentation/Changes/Review/CompleteSourceBudget.md",
+      "Exit": "Fifteen real Git/context and generated reconstruction scenarios passed in 120.88 seconds; both final-metadata regressions reproduce the old failure and now publish bounded honest coverage. The frozen PR225 input retains 120 snapshots in 789581 bytes and its two count-limit omissions. Current-head CI, configured approval and remote project synchronization remain pending; no source limit or trust gate changes",
+      "Area": "Infrastructure",
+      "Branch": "codex/review-complete-source-budget",
+      "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/409",
+      "IntegrationBase": "da6ff081ae54bd782ab47ff19588c6e883993b0c",
+      "RenameVerification": {
+        "Revision": "58b6577111ab7b436608a26da1e6cca0c86287d3",
+        "Process": "20 passed72.39s Python3.14.7;3newrenamecases fail oldcollector and pass repairedcollector",
+        "Source": "Documentation/Changes/Review/RetainedRenamePaths.md"
+      },
+      "InventoryExpansion": {
+        "Owner": "jdharcourt",
+        "Agent": "T3 Code Codex session 68b4931b-911d-41c6-beaa-9fa7a9348e6b",
+        "Scope": "Eighty changed candidates with unchanged 900000-byte context and 160000-byte snapshot limits",
+        "Source": "Documentation/Changes/Review/ExpandedSourceInventory.md",
+        "Verification": "All thirteen real Git/collector process scenarios passed locally in 43.84s, including all snapshots for 45 same-base paths, 48 complete paths and the 81-file inventory refusal",
+        "Status": "current-head remote CI and approval pending",
+        "Sharing": "When still over budget after patch removal, identical target and before text share the before bytes via an explicit host-verified reference; different targets remain full snapshots"
+      }
     }
   ],
   "Dependencies": {

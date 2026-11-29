@@ -1,10 +1,34 @@
 # Open delivery collision inventory
 
-Observed 2026-11-28; contacts are PR authors, not inferred owners. Refresh live head/base/checks before starting work.
+Observed 2026-11-29; contacts are PR authors, not inferred owners. Refresh live head/base/checks before starting work.
 
 | PR | Scope | Contact | Head → base |
 | --- | --- | --- | --- |
-| [#410](https://github.com/TryUniCAD/Kit/pull/410) | feat(review): add native inline findings and advisory approvals | jdharcourt | feat/reviewer-inline-findings-20261128 → main |
+| [#409](https://github.com/TryUniCAD/Kit/pull/409) | fix(review): retain complete sources before redundant patches | Stephen316 | codex/review-complete-source-budget → main |
+| [#413](https://github.com/TryUniCAD/Kit/pull/413) | fix(review): repair queue acceptance and approval gates | jdharcourt | feat/reviewer-live-deployment-20261129 → main |
+| [#381](https://github.com/TryUniCAD/Kit/pull/381) | fix(research): recover owned SOLIDWORKS capture sessions | usehoplite | codex/capture-resilience → main |
+| [#366](https://github.com/TryUniCAD/Kit/pull/366) | feat(solidworks): prepare offline blind-boss milestone candidates and tests | usehoplite | hoplite/olynthos-8e5509c7 → main |
+| [#374](https://github.com/TryUniCAD/Kit/pull/374) | docs(research): inventory SOLIDWORKS sketch streams | usehoplite | codex/sketch-stream-inventory → main |
+| [#379](https://github.com/TryUniCAD/Kit/pull/379) | test: verify solidworks analytic carriers offline | usehoplite | hoplite/solidworks-brep-carriers → main |
+| [#382](https://github.com/TryUniCAD/Kit/pull/382) | feat(research): report offline timings and verify advisor opt-in | usehoplite | codex/offline-research-metrics → main |
+| [#385](https://github.com/TryUniCAD/Kit/pull/385) | fix(ci): fail queue CI Agg as soon as a candidate job fails | usehoplite | hoplite/sybaris-29ba7c65 → main |
+| [#200](https://github.com/TryUniCAD/Kit/pull/200) | Read bounded SOLIDWORKS configuration master bridge | odinglyn0 | codex/solidworks-config-direct-owner → main |
+| [#314](https://github.com/TryUniCAD/Kit/pull/314) | feat(research): prepare ordered P03 constrained Boss intent | Stephen316 | codex/p03-constrained-boss-intent → main |
+| [#367](https://github.com/TryUniCAD/Kit/pull/367) | docs(research): reconcile the automation register with merged PR 288 | usehoplite | codex/automation-register-pr288-status → main |
+| [#368](https://github.com/TryUniCAD/Kit/pull/368) | docs(solidworks): add feature-family and version coverage table | usehoplite | codex/solidworks-family-version-coverage → main |
+| [#369](https://github.com/TryUniCAD/Kit/pull/369) | docs(research): record SOLIDWORKS sketch dimension field search | usehoplite | codex/sketch-dimension-fields → main |
+| [#370](https://github.com/TryUniCAD/Kit/pull/370) | docs(research): audit the November 25 capture-failure records | usehoplite | codex/nov25-capture-failures → main |
+| [#371](https://github.com/TryUniCAD/Kit/pull/371) | docs(solidworks): admit the 2026 captured controls | usehoplite | codex/v2026-control-admission → main |
+| [#372](https://github.com/TryUniCAD/Kit/pull/372) | docs(research): group committed SOLIDWORKS unresolved decodes | usehoplite | codex/nov25-unresolved-decodes → main |
+| [#373](https://github.com/TryUniCAD/Kit/pull/373) | docs(research): SOLIDWORKS sketch circle and relation field candidates | usehoplite | codex/sketch-circle-relation-fields → main |
+| [#378](https://github.com/TryUniCAD/Kit/pull/378) | docs(solidworks): identify unresolved feature definition evidence | usehoplite | offline/feature-definitions → main |
+| [#380](https://github.com/TryUniCAD/Kit/pull/380) | Verify SOLIDWORKS sketch dimension record bindings | usehoplite | offline-sketch-dimension-records → main |
+| [#365](https://github.com/TryUniCAD/Kit/pull/365) | chore(deps-dev): bump ruff from 0.17.5 to 0.17.6 | dependabot | dependabot/uv/ruff-0.17.6 → main |
+| [#412](https://github.com/TryUniCAD/Kit/pull/412) | fix(review): clear latent review-script CodeQL findings and aggregation fixture failure | usehoplite | fix/review-latent-codeql-aggregate → main |
+| [#398](https://github.com/TryUniCAD/Kit/pull/398) | docs(planning): publish completed project import receipts | jdharcourt | feat/planning-import-receipts-20261128 → main |
+| [#397](https://github.com/TryUniCAD/Kit/pull/397) | feat(cad): qualify Fusion draft and rim reads with measured CLI parity | jdharcourt | feat/decoded-cad-read-write-20261127 → main |
+| [#383](https://github.com/TryUniCAD/Kit/pull/383) | docs: audit solidworks later-phase coverage | usehoplite | hoplite/tegea-f1d4ae13--later-phases → main |
+| [#411](https://github.com/TryUniCAD/Kit/pull/411) | fix(review): clear runtime security findings blocking the merge queue | usehoplite | fix/review-runtime-scan-findings → main |
 | [#299](https://github.com/TryUniCAD/Kit/pull/299) | feat(fusion): read saved fixed-corner cuboids | Stephen316 | codex/fusion-saved-cuboid-roundtrip → main |
 | [#121](https://github.com/TryUniCAD/Kit/pull/121) | feat(solidworks): build generative archives and native construction research | odinglyn0 | codex/solidworks-2026-native → main |
 | [#225](https://github.com/TryUniCAD/Kit/pull/225) | Model the bounded SOLIDWORKS configuration sheet metal master | odinglyn0 | codex/solidworks-config-sheet-metal → main |
@@ -12,11 +36,8 @@ Observed 2026-11-28; contacts are PR authors, not inferred owners. Refresh live 
 | [#239](https://github.com/TryUniCAD/Kit/pull/239) | Write measured SOLIDWORKS 2026 circular blind bosses | odinglyn0 | codex/solidworks-circle-measured-main → main |
 | [#247](https://github.com/TryUniCAD/Kit/pull/247) | feat(solidworks): publish six measured thin revolutions | odinglyn0 | codex/solidworks-measured-thin-revolve → codex/solidworks-measured-principal-revolve (stack parent #244) |
 | [#406](https://github.com/TryUniCAD/Kit/pull/406) | fix(fusion): bind writer acceptance to exact native measurements | Stephen316 | codex/fusion-writer-native-measurement → main |
-| [#409](https://github.com/TryUniCAD/Kit/pull/409) | fix(review): retain complete sources before redundant patches | Stephen316 | codex/review-complete-source-budget → main |
-| [#401](https://github.com/TryUniCAD/Kit/pull/401) | test(review): temporary live JSON contract review fixture | jdharcourt | feat/reviewer-live-smoke-20261128 → main |
 | [#232](https://github.com/TryUniCAD/Kit/pull/232) | feat(solidworks): read bounded part material visuals | odinglyn0 | codex/solidworks-part-visual-member → main |
 | [#318](https://github.com/TryUniCAD/Kit/pull/318) | feat(research): generate independent Fusion cuboid snapshots | Stephen316 | codex/fusion-generated-snapshot → codex/fusion-saved-cuboid-snapshot-ownership (stack parent #313) |
-| [#398](https://github.com/TryUniCAD/Kit/pull/398) | docs(planning): publish completed project import receipts | jdharcourt | feat/planning-import-receipts-20261128 → main |
 | [#261](https://github.com/TryUniCAD/Kit/pull/261) | Read cold rotated SOLIDWORKS mate groups | odinglyn0 | codex/solidworks-measured-rotated-mates → codex/solidworks-measured-planar-mates (stack parent #242) |
 | [#259](https://github.com/TryUniCAD/Kit/pull/259) | Publish the measured SOLIDWORKS concave local solid | odinglyn0 | codex/solidworks-measured-concave-import → codex/solidworks-measured-local-import (stack parent #254) |
 | [#258](https://github.com/TryUniCAD/Kit/pull/258) | Write the measured native SOLIDWORKS width-to-depth equation | odinglyn0 | codex/solidworks-measured-width-depth → main |
@@ -32,33 +53,14 @@ Observed 2026-11-28; contacts are PR authors, not inferred owners. Refresh live 
 | [#237](https://github.com/TryUniCAD/Kit/pull/237) | feat(solidworks): publish measured native full ellipse bosses | odinglyn0 | codex/solidworks-ellipse-delivery → main |
 | [#236](https://github.com/TryUniCAD/Kit/pull/236) | Write receipt-gated native SOLIDWORKS assemblies | odinglyn0 | codex/solidworks-nested-assembly-delivery → main |
 | [#384](https://github.com/TryUniCAD/Kit/pull/384) | refactor(solidworks): share proven archive field rules | usehoplite | codex/sw-header-bounds → main |
-| [#383](https://github.com/TryUniCAD/Kit/pull/383) | docs: audit solidworks later-phase coverage | usehoplite | hoplite/tegea-f1d4ae13--later-phases → main |
-| [#382](https://github.com/TryUniCAD/Kit/pull/382) | feat(research): report offline timings and verify advisor opt-in | usehoplite | codex/offline-research-metrics → main |
-| [#381](https://github.com/TryUniCAD/Kit/pull/381) | fix(research): recover owned SOLIDWORKS capture sessions | usehoplite | codex/capture-resilience → main |
-| [#380](https://github.com/TryUniCAD/Kit/pull/380) | Verify SOLIDWORKS sketch dimension record bindings | usehoplite | offline-sketch-dimension-records → main |
-| [#379](https://github.com/TryUniCAD/Kit/pull/379) | test: verify solidworks analytic carriers offline | usehoplite | hoplite/solidworks-brep-carriers → main |
-| [#378](https://github.com/TryUniCAD/Kit/pull/378) | docs(solidworks): identify unresolved feature definition evidence | usehoplite | offline/feature-definitions → main |
-| [#374](https://github.com/TryUniCAD/Kit/pull/374) | docs(research): inventory SOLIDWORKS sketch streams | usehoplite | codex/sketch-stream-inventory → main |
-| [#373](https://github.com/TryUniCAD/Kit/pull/373) | docs(research): SOLIDWORKS sketch circle and relation field candidates | usehoplite | codex/sketch-circle-relation-fields → main |
-| [#372](https://github.com/TryUniCAD/Kit/pull/372) | docs(research): group committed SOLIDWORKS unresolved decodes | usehoplite | codex/nov25-unresolved-decodes → main |
-| [#371](https://github.com/TryUniCAD/Kit/pull/371) | docs(solidworks): admit the 2026 captured controls | usehoplite | codex/v2026-control-admission → main |
-| [#370](https://github.com/TryUniCAD/Kit/pull/370) | docs(research): audit the November 25 capture-failure records | usehoplite | codex/nov25-capture-failures → main |
-| [#369](https://github.com/TryUniCAD/Kit/pull/369) | docs(research): record SOLIDWORKS sketch dimension field search | usehoplite | codex/sketch-dimension-fields → main |
-| [#368](https://github.com/TryUniCAD/Kit/pull/368) | docs(solidworks): add feature-family and version coverage table | usehoplite | codex/solidworks-family-version-coverage → main |
-| [#367](https://github.com/TryUniCAD/Kit/pull/367) | docs(research): reconcile the automation register with merged PR 288 | usehoplite | codex/automation-register-pr288-status → main |
-| [#366](https://github.com/TryUniCAD/Kit/pull/366) | feat(solidworks): prepare offline blind-boss milestone candidates and tests | usehoplite | hoplite/olynthos-8e5509c7 → main |
 | [#364](https://github.com/TryUniCAD/Kit/pull/364) | test(supervisor): make CheckWindow wait for a memory sample and outlast slow passes | usehoplite | codex/supervisor-window-sampling → main |
-| [#314](https://github.com/TryUniCAD/Kit/pull/314) | feat(research): prepare ordered P03 constrained Boss intent | Stephen316 | codex/p03-constrained-boss-intent → main |
 | [#240](https://github.com/TryUniCAD/Kit/pull/240) | Write and read measured SOLIDWORKS 2026 distance chamfers | odinglyn0 | codex/solidworks-measured-distance-chamfer → main |
-| [#200](https://github.com/TryUniCAD/Kit/pull/200) | Read bounded SOLIDWORKS configuration master bridge | odinglyn0 | codex/solidworks-config-direct-owner → main |
 | [#330](https://github.com/TryUniCAD/Kit/pull/330) | fix(research): preserve P03 keyword dimension order | Stephen316 | codex/sw-p03-dimension-keyword-order → codex/p03-constrained-boss-candidate (stack parent #325) |
 | [#169](https://github.com/TryUniCAD/Kit/pull/169) | Score how completely both readers decode the pinned corpus | Stephen316 | codex/read-scoreboard → main |
 | [#405](https://github.com/TryUniCAD/Kit/pull/405) | fix(research): restore solidworks native verification dispatch | Stephen316 | codex/solidworks-native-com-accessors → main |
 | [#403](https://github.com/TryUniCAD/Kit/pull/403) | fix(research): report provisional holdout selections | Stephen316 | codex/provisional-inference-survivor → main |
 | [#404](https://github.com/TryUniCAD/Kit/pull/404) | fix(solidworks): honor assembly tessellation opt-out | Stephen316 | codex/solidworks-assembly-tessellation → main |
 | [#396](https://github.com/TryUniCAD/Kit/pull/396) | feat(fusion): read owned offset-start circular extrusions through sdk and cli | jdharcourt | feat/fusion-offset-sdk-reader-20261127 → main |
-| [#397](https://github.com/TryUniCAD/Kit/pull/397) | feat(cad): qualify Fusion draft and rim reads with measured CLI parity | jdharcourt | feat/decoded-cad-read-write-20261127 → main |
-| [#385](https://github.com/TryUniCAD/Kit/pull/385) | fix(ci): fail queue CI Agg as soon as a candidate job fails | usehoplite | hoplite/sybaris-29ba7c65 → main |
 | [#120](https://github.com/TryUniCAD/Kit/pull/120) | chore: publish decode evidence and remove retired branding | Stephen316 | codex/verified-solidworks-decodes → main |
 | [#250](https://github.com/TryUniCAD/Kit/pull/250) | Measure and seal native SOLIDWORKS open-shell sources | odinglyn0 | codex/solidworks-shell-source-evidence → main |
 | [#257](https://github.com/TryUniCAD/Kit/pull/257) | Prove exact retained rollback for saved SOLIDWORKS open shells | odinglyn0 | codex/solidworks-open-shell-rollback → codex/solidworks-open-shell-typed-read (stack parent #255) |
@@ -89,7 +91,8 @@ Observed 2026-11-28; contacts are PR authors, not inferred owners. Refresh live 
 | [#348](https://github.com/TryUniCAD/Kit/pull/348) | fix(solidworks): recover attributed active partition geometry | Stephen316 | codex/sw-p03-attributed-active-brep → codex/sw-active-partition-vertex-read (stack parent #340) |
 | [#244](https://github.com/TryUniCAD/Kit/pull/244) | feat(solidworks): publish measured principal revolutions | odinglyn0 | codex/solidworks-measured-principal-revolve → main |
 | [#242](https://github.com/TryUniCAD/Kit/pull/242) | Write the measured SOLIDWORKS planar mate assembly | odinglyn0 | codex/solidworks-measured-planar-mates → codex/solidworks-nested-assembly-delivery (stack parent #236) |
-| [#365](https://github.com/TryUniCAD/Kit/pull/365) | chore(deps-dev): bump ruff from 0.17.5 to 0.17.6 | dependabot | dependabot/uv/ruff-0.17.6 → main |
+| [#410](https://github.com/TryUniCAD/Kit/pull/410) | feat(review): add native inline findings and advisory approvals | jdharcourt | feat/reviewer-inline-findings-20261128 → main |
+| [#401](https://github.com/TryUniCAD/Kit/pull/401) | test(review): temporary live JSON contract review fixture | jdharcourt | feat/reviewer-live-smoke-20261128 → main |
 | [#408](https://github.com/TryUniCAD/Kit/pull/408) | fix(review): verify planning coverage and clarify review reports | jdharcourt | fix/reviewer-live-acceptance-20261128 → main |
 | [#407](https://github.com/TryUniCAD/Kit/pull/407) | fix(review): restore hosted TLS and responsive mention reactions | jdharcourt | fix/reviewer-hosted-runtime-20261128 → main |
 | [#402](https://github.com/TryUniCAD/Kit/pull/402) | fix(review): review each revision independently of approval readiness | jdharcourt | fix/reviewer-review-on-change-20261128 → main |

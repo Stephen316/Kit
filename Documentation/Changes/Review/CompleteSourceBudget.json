@@ -1,0 +1,112 @@
+{
+  "code_revision": "a58a128400947b1e4efa237d5e0fa8e8ba57810a",
+  "head": "9f2f570a1e83e93fd6b1e9df5c8fdd85c799b498",
+  "policy": "2a11680d389beebd999619fb763b2c7df121b3b6",
+  "source_paths": 40,
+  "changed_file_count": 42,
+  "omitted_file_count": 2,
+  "input_complete": false,
+  "source_omissions": [],
+  "full_snapshots_verified_against_git": 120,
+  "patches_removed": 38,
+  "encoded_json_bytes": 789581,
+  "approval_claimed": false,
+  "baseline_source_omissions": [
+    "re/automation/PairedCaptures/SheetMetal/RunSheetMetalCapture.ps1",
+    "re/solidworks/records/SheetMetalCapture2026.md"
+  ],
+  "fixed_source_omissions": [],
+  "baseline_encoded_json_bytes": 889696,
+  "fixed_encoded_json_bytes": 789581,
+  "baseline_builder_sha256": "8435e9abbb5f3b1f39f8cae5d9e1333b9351bfa303885e78d31678bfe2254047",
+  "same_policy_and_source_order": true,
+  "implementation_sha256": {
+    ".github/scripts/Review/BuildContext.py": "155d89191b82a44569b5b5c715c0235986c23dbbe00b6b5c1ee0bd1ee07a4df2",
+    ".github/scripts/Review/Budget/AddSourceMut.py": "093f86b44405f3798ae23a51eb5a804569aa65df6e259cb224a8027d2564f35f",
+    ".github/scripts/Review/Budget/TrimPatches.py": "1bd1da7fae26dae956de24df8cefb5a0aefb86a0de7cee9da6cec087141c0ed6"
+  },
+  "input_sha256": {
+    "Evidence": "90139012c1f7419517e44ef986147cde25f3e3fd6cfea22a281712b84a645f84",
+    "PullData": "a1e40964bc1b059af97245dbc56875938cbfbec297633b1c9703088f92d1d11c",
+    "FileList": "42536fd2733e7e0228d5210ab6485c0e4744c79fd33b70fb5332e6219ac864bc",
+    "Settings": "206ff520df0bcb11b2b5235b2565a17cb9d88919634388006972dd7790953b07"
+  },
+  "process_checks": {
+    "cases": 6,
+    "passed": 6,
+    "duration_seconds": 29.92,
+    "boundary": "real private git repositories and production context CLI",
+    "model_execution": false,
+    "account_authentication": false
+  },
+  "final_metadata_repair": {
+    "baseline_revision": "1e96211635d28ad1ce82ddd97c7021b93eccaa7a",
+    "cases": [
+      {
+        "case": "footerpatch",
+        "original_complete_bytes": 892955,
+        "padded_unrecovered_bytes": 900010,
+        "baseline_refused_without_context": true,
+        "fixed_context_bytes": 899428,
+        "input_complete": true,
+        "omitted_sources": [],
+        "body_characters": 1201,
+        "before_head_target_equal_git": true
+      },
+      {
+        "case": "footeromit",
+        "original_complete_bytes": 892319,
+        "padded_unrecovered_bytes": 900010,
+        "baseline_refused_without_context": true,
+        "fixed_context_bytes": 603081,
+        "input_complete": false,
+        "omitted_sources": ["Source02.txt"],
+        "body_characters": 1307,
+        "before_head_target_equal_git": true
+      }
+    ],
+    "implementation_sha256": {
+      ".github/scripts/Review/BuildContext.py": "d3a6273c5433ec40d14902bf4269bee481929ce210c2e6255385268b36e95ac5",
+      ".github/scripts/Review/ReadSourcesMut.py": "0e82ed3f068a50eb8036f7a9feec7cf326ee5dc8938543e5a5784548824f4539",
+      ".github/scripts/Review/Planning/PlanCoverage.py": "dbb18d1d10d3dbdb9141d48bace507ca4a24676b4e6cf1228e641e8cf6b1523c",
+      ".github/scripts/Review/Planning/BuildProof.py": "584e342da4c1af41a2fd50b3fbe96f5adfb2080bca7166a508a170e70fcc0868",
+      ".github/scripts/Review/Budget/AddSourceMut.py": "093f86b44405f3798ae23a51eb5a804569aa65df6e259cb224a8027d2564f35f",
+      ".github/scripts/Review/Budget/CoverContextMut.py": "9e37d2b4013e7b017b90647177a78f4b2e67cfaeb47b5024059ed6bb1303569c",
+      ".github/scripts/Review/Budget/FitContextMut.py": "f35b27da1dce1f5a6b9841a4e3b6d71d0584f88ffaae5dafbfa66b7cdf6085a8",
+      ".github/scripts/Review/Budget/TrimPatches.py": "1bd1da7fae26dae956de24df8cefb5a0aefb86a0de7cee9da6cec087141c0ed6"
+    },
+    "process_suite": {
+      "passed": 15,
+      "failed": 0,
+      "duration_seconds": 120.88,
+      "boundary": "real Git, production collector CLI and trusted planning reconstruction"
+    },
+    "initial_generated_suite": {
+      "passed": 0,
+      "failed": 7,
+      "reason": "sanitized Windows environment omitted writable temporary paths for SQLite sorting",
+      "fixed_by": "isolated TEMP and TMP, explicit UTF-8"
+    },
+    "same_frozen_pr225_input": {
+      "head": "9f2f570a1e83e93fd6b1e9df5c8fdd85c799b498",
+      "encoded_bytes": 789581,
+      "verified_snapshots": 120,
+      "omitted_file_count": 2,
+      "input_complete": false
+    },
+    "approval_claimed": false
+  },
+  "RenameIdentityFollowup": {
+    "TestedRevision": "58b6577111ab7b436608a26da1e6cca0c86287d3",
+    "BeforeSourceRevision": "609e549aae5e14286261580e2958207f9b1c282f",
+    "BeforeCollectorBlob": "ebe232284aacb65fce1331a616c8167d0f1e4a26",
+    "BeforeControl": "All three real-Git rename cases failed on missing previous_path in1.24s; no limits or refusal assertions changed",
+    "AfterControl": "The same three cases passed1.26s; all20context/reconstruction process scenarios passed72.39s on Python3.14.7",
+    "ProcessCommand": "python -m pytest tests/Policy/ContextBudget tests/Policy/GeneratedCoverage/CoverageTests.py tests/Policy/GeneratedCoverage/GeneratedBudgetTests.py tests/Policy/ReviewContextBudgetTests.py -q",
+    "Verified": "Real rename diff headers, old-path before/target blobs, new-path head blob, patch trimming, explicit budget omission and oversized-source refusal",
+    "AcceptedMainAfterTest": "da6ff081ae54bd782ab47ff19588c6e883993b0c; later accepted change is two documentation files only, without collector/test changes",
+    "StaticChecks": "Black Ruff strict Mypy Pyright and steering passed; three existing Pyright configuration notices retained",
+    "NativeCIAndQueue": "pending on published follow-up revision",
+    "NativeProjectSync": "unavailable"
+  }
+}

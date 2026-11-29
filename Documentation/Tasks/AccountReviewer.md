@@ -142,7 +142,7 @@ CI evidence must match the live target branch ref, and GitHub must report the PR
 After the current aggregate and its immutable evidence are verified, superseded older aggregate attempts cannot override that receipt.
 A newer aggregate invalidates the selection; all other native Actions checks must still finish successfully or be skipped.
 An old `base.sha` in PR metadata does not establish the current target branch revision.
-Model input is bounded to forty files and 900,000 encoded bytes; individual sources are bounded to 160,000 bytes.
+Model input is bounded to eighty files and 900,000 encoded bytes; individual sources are bounded to 160,000 bytes.
 Code is prioritized before generated views. Binary, oversized, and omitted sources are explicitly identified as unavailable.
 The two generated planning BoardData outputs and the explicitly supported `DependencyTiers.svg`, `Gantt.svg`, `Gantt.html`, `Tasks.md` and `Manifest.json` views can instead carry exact reconstruction receipts under the [strict generated coverage requirements](../Changes/Review/GeneratedPlanningCoverage.md) and [view extension](../Changes/Review/GeneratedViewCoverage.md).
 This requires an unchanged trusted generator, unchanged other dependencies, fully supplied supported input changes, matching before and after bytes, and a current trusted base.
@@ -196,3 +196,11 @@ The clean fixture received an actual native approval with complete coverage and 
 A same-head draft reassessment dismissed that approval and published a neutral review.
 Deployment and native queue acceptance of the superseded aggregate repair remain separate requirements.
 Project synchronization is pending because this session's token lacks project scopes.
+
+## Recover redundant patch capacity
+
+The source collector keeps patches when the context fits. Before rejecting source snapshots for the 900,000-byte encoded budget, it removes duplicate patches for entries whose complete before and after text is retained. Proposed and live-target source text is unchanged. Partial or unavailable source keeps its omission status, and a context that still cannot fit remains incomplete or fails the final byte guard.
+
+The inventory limit is now eighty files; the 160,000-byte per-source limit remains enforced. It does not qualify binary input, change generated-source verification or replace an actual approving review. [Change and verification](../Changes/Review/CompleteSourceBudget.md) · [Duplicate patch gotcha](../Gotchas/Review/RedundantPatchCapacity.md)
+
+Final coverage metadata and generated receipts count toward the same encoded budget. The collector retries patch removal and explicit source omission after finalization, recomputing generated proof from remaining sources. On Windows, isolated proof processes provide their own writable temporary directory for SQLite. See [final coverage limits](../Gotchas/Review/FinalCoverageBudget.md) and [proof temporary files](../Gotchas/Review/IsolatedProofTemporaryFiles.md).

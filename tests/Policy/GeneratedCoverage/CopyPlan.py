@@ -28,6 +28,8 @@ def CopyPlan(
     LinkPath = TempPath / "Documentation/Planning/Links.json"
     LinkData = JsonTools.loads(LinkPath.read_text())
     LinkData["ExtraTasks"][0]["Blocker"] += " Coverage process boundary verification"
+    if CaseName == "budget":
+        LinkData["ExtraTasks"][0]["Exit"] += " Coverage process budget boundary"
     if CaseName.startswith("view"):
         TaskData = LinkData["ExtraTasks"][0]
         TaskData["Status"] = "active" if TaskData["Status"] == "blocked" else "blocked"

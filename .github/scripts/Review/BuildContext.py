@@ -2,10 +2,10 @@ import json as JsonTools
 import sys as SysTools
 
 from ReviewSources import ReviewSources
+from Budget.FitContextMut import FitContextMut
 from Input.MakeContext import MakeContext
 from Input.ReadSource import ReadSource
 from Input.ReadRelations import ReadRelations
-from Planning.PlanCoverage import PlanCoverage
 from Security.ResolveInput import ResolveInput
 
 
@@ -30,38 +30,8 @@ def BuildContext(
             "Documentation/Reference/Operations/CadSuccessCriteria.md",
         )
     }
-    Sources: list[dict[str, object]] = []
-    Context["files"] = Sources
-    for Source in ReviewSources(FileList, Evidence):
-        Sources.append(Source)
-        if len(JsonTools.dumps(Context).encode()) > 900000:
-            Source.update(
-                {
-                    "before": None,
-                    "after": None,
-                    "target": None,
-                    "patch": None,
-                    "omitted": "Complete source exceeds the review context budget",
-                }
-            )
-    ProofData = PlanCoverage(Evidence, Settings, Sources)
-    if ProofData is not None:
-        Context["generated_verification"] = ProofData
-    Context["omitted_file_count"] = int(str(Context["changed_file_count"])) - len(
-        Sources
-    )
-    Context["input_complete"] = Context["omitted_file_count"] == 0 and not any(
-        "omitted" in Source for Source in Sources
-    )
-    Context["related_context"] = ReadRelations(
-        Sources,
-        Evidence,
-        min(80000, max(0, 900000 - len(JsonTools.dumps(Context).encode()))),
-    )
-    Content = JsonTools.dumps(Context)
-    if len(Content.encode()) > 900000:
-        raise ValueError("Review context exceeds the encoded input budget")
-    return Content
+    Sources = ReviewSources(FileList, Evidence)
+    return FitContextMut(Context, Evidence, Settings, Sources)
 
 
 if __name__ == "__main__":

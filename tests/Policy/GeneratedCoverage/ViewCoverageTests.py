@@ -32,6 +32,11 @@ def CheckViews(TmpPath: Path, CaseName: str) -> None:
             Source.update(
                 {"before": None, "after": None, "target": None, "patch": None}
             )
+        elif isinstance(Source.get("target"), str) and Source["target"] == Source.get(
+            "before"
+        ):
+            Source["target"] = None
+            Source["target_matches_before"] = True
     Baseline["related_context"]["sources"] = []
     BodyText = "b" * max(0, 896000 - len(JsonTools.dumps(Baseline).encode()))
     Result = RunViewContext(TmpPath, Revision, HeadSha, EnvState, BodyText)

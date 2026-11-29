@@ -108,8 +108,15 @@ def RunContext(TempPath: Path, Revision: str, BodyText: str) -> str:
 # fixed related context metadata must force source omission before the encoded input can exceed its limit
 def CheckBudget(TmpPath: Path) -> None:
     Revision = CreateSources(TmpPath)
-    Baseline = RunContext(TmpPath, Revision, "")
-    assert JsonTools.loads(Baseline)["input_complete"] is True
+    Initial = JsonTools.loads(RunContext(TmpPath, Revision, ""))
+    assert Initial["input_complete"] is True
+    for Source in Initial["files"]:
+        if isinstance(Source.get("target"), str) and Source["target"] == Source.get(
+            "before"
+        ):
+            Source["target"] = None
+            Source["target_matches_before"] = True
+    Baseline = JsonTools.dumps(Initial)
     Result = RunContext(TmpPath, Revision, "x" * (900064 - len(Baseline.encode())))
     Context = JsonTools.loads(Result)
     assert len(Result.encode()) <= 900000

@@ -8,7 +8,7 @@ def ReviewSources(
     Files: list[dict[str, object]], Evidence: dict[str, object]
 ) -> list[dict[str, object]]:
     Sources: list[dict[str, object]] = []
-    for Entry in sorted(Files, key=SourcePriority)[:40]:
+    for Entry in sorted(Files, key=SourcePriority)[:80]:
         FileName = str(Entry["filename"])
         try:
             Source = {
@@ -51,6 +51,8 @@ def ReviewSources(
                 ),
                 "omitted": str(ErrorInfo),
             }
+        if "previous_filename" in Entry:
+            Source["previous_path"] = str(Entry["previous_filename"])
         Sources.append(Source)
     return Sources
 

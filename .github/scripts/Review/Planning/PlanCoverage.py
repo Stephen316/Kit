@@ -1,6 +1,5 @@
 import subprocess as ProcessTools
 
-from ObjectMap import ObjectMap
 from Planning.BuildProof import BuildProof
 from Planning.ViewOutputs import KViewOutputs
 
@@ -33,17 +32,4 @@ def PlanCoverage(
         ProofData = BuildProof(Revision, str(Evidence["head_sha"]), Sources, FileNames)
     except (ValueError, OSError, ProcessTools.SubprocessError):
         return None
-    Receipts = ObjectMap(ProofData["files"])
-    for Source in Sources:
-        FileName = str(Source["path"])
-        if FileName not in Receipts:
-            continue
-        Source.clear()
-        Source.update(
-            {
-                "path": FileName,
-                "status": "modified",
-                "verified_generated": Receipts[FileName],
-            }
-        )
     return ProofData

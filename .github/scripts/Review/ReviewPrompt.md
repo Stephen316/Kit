@@ -24,6 +24,7 @@ The score is a review assessment, not a probability or guarantee.
 
 Review even when CI fails, the PR is a draft, or its branches conflict. Those conditions restrict approval, not code analysis.
 Before is the proposed change's merge-base content; target is the current target branch; after is the proposed head.
+When target_matches_before is true, the trusted host compared the complete immutable target and before snapshots and found identical text. Reuse before as the target content; this reference is complete source coverage, not an omitted snapshot.
 Project policy comes from the recorded trusted workflow revision, independently of older PR branches.
 When input_complete is false, set complete=false, identify the omitted files or count, and review the available evidence without claiming complete coverage.
 An entry with verified_generated is covered by exact deterministic reconstruction rather than an omitted source. The trusted host rebuilt its before and after bytes using the unchanged default-branch planning generator, unchanged remaining dependencies, and the complete changed inputs supplied in this review. The recorded hashes and byte counts bind both outputs. Review those inputs and their effects; do not treat verified generated entries as missing files or claim that reconstruction proves their semantics are correct.
