@@ -14,7 +14,7 @@ from Security.ResolveChannel import ResolveChannel
 def FindImage(Context: dict[str, object]) -> str | None:
     Context = {
         **Context,
-        "review_deadline": min(float(str(Context["review_deadline"])), time() + 60),
+        "image_deadline": time() + 60,
     }
     RepoName = OsTools.environ["GITHUB_REPOSITORY"]
     EventData = ObjectMap(

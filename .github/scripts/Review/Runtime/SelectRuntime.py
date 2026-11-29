@@ -5,7 +5,6 @@ from pathlib import Path
 from CheckPull import CheckPull
 from HasMention import HasMention
 from ObjectMap import ObjectMap
-from Runtime.ReadDeadline import ReadDeadline
 from Security.ResolveChannel import ResolveChannel
 
 
@@ -25,8 +24,6 @@ def SelectRuntime() -> None:
     )
     Settings = ObjectMap(Config["AccountReview"])
     ShouldRun = not HasMention(RepoName, str(Evidence["head_sha"]), CommentId, Settings)
-    if ShouldRun:
-        ReadDeadline(Context, 40)
     with ResolveChannel(OsTools.environ["GITHUB_OUTPUT"]).open("a") as OutputFile:
         OutputFile.write(f"run={'true' if ShouldRun else 'false'}\n")
 

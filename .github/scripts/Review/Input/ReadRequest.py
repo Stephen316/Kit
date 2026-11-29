@@ -32,10 +32,10 @@ def ReadRequest(RepoName: str) -> tuple[dict[str, object], dict[str, object]] | 
         "UserId": Reviewer["UserId"],
         "PolicyRevision": OsTools.environ["GITHUB_SHA"],
         "TrustedRequest": "comment" in EventData,
-        "ReviewDeadline": datetime.fromisoformat(
+        "ReviewTarget": datetime.fromisoformat(
             str(ObjectMap(EventData["comment"])["created_at"]).replace("Z", "+00:00")
         ).timestamp()
-        + int(str(ObjectMap(Config["AccountReview"])["DeadlineSeconds"])),
+        + int(str(ObjectMap(Config["AccountReview"])["TargetSeconds"])),
     }
     Evidence = SelectReview(RepoName, EventData, Settings)
     if Evidence is None:

@@ -45,28 +45,64 @@ jobs:
           REVIEW_EVENT_NAME: ${{ steps.poll.outputs.mention == 'true' && 'issue_comment' || github.event_name }}
           REVIEW_EVENT_PATH: ${{ steps.poll.outputs.mention == 'true' && format('{0}/ReviewRequest/Event.json', github.workspace) || github.event_path }}
         run: python .github/scripts/Review/Admit.py
-      - name: Preserve admitted request data
-        if: steps.admission.outputs.allowed == 'true' && steps.poll.outputs.mention == 'true'
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with:
-          name: ReviewRequest
-          path: ReviewRequest/Event.json
-          if-no-files-found: error
-          retention-days: 1
 
-  prepare:
-    name: Select verified PR input
+  acknowledge:
+    name: Acknowledge authorized review before the account queue
     needs: admit
     if: needs.admit.outputs.allowed == 'true'
     environment: AccountReview
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      pull-requests: read # Revalidates the live comment and collaborator permission before acknowledgement.
+      checks: read # Avoids acknowledging an already handled request.
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - name: Recheck the live authorized mention
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python .github/scripts/Review/PollMentions.py
+      - name: Obtain mention reaction token
+        id: reaction-token
+        uses: actions/create-github-app-token@fee1f7d63c2ff003460e3d139729b119787bc349 # v2
+        with:
+          app-id: ${{ vars.REVIEW_APP_ID }}
+          private-key: ${{ secrets.REVIEW_APP_PRIVATE_KEY }}
+          repositories: ${{ github.event.repository.name }}
+          permission-issues: write
+          permission-pull-requests: write
+      - name: Acknowledge review in progress
+        env:
+          GH_TOKEN: ${{ steps.reaction-token.outputs.token }}
+        run: python .github/scripts/Review/ReactMention.py started
+
+  review:
+    name: Prepare and review with isolated account runtime
+    needs: admit
+    if: needs.admit.outputs.allowed == 'true'
+    environment: AccountReview
+    concurrency:
+      group: account-review-auth
+      cancel-in-progress: false
+      queue: max
     outputs:
+      run: ${{ steps.runtime.outputs.run }}
+      reused: ${{ steps.runtime.outcome == 'success' && steps.runtime.outputs.run == 'false' }}
+      published: ${{ steps.publish.outcome == 'success' }}
       ready: ${{ steps.input.outputs.ready }}
       selected: ${{ steps.input.outputs.selected }}
       mention: ${{ needs.admit.outputs.mention }}
     runs-on: ubuntu-24.04
-    timeout-minutes: 10
+    timeout-minutes: 50
     permissions:
       contents: read
+      actions: read # Reads protected runtime image build receipts for immutable image reuse.
+      checks: read # Reads native app receipts before restoring account credentials.
+      pull-requests: read # Revalidates live PR revisions and actual app approvals.
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -83,27 +119,10 @@ jobs:
           permission-checks: write
           permission-actions: read
           permission-contents: read
-      - name: Read the admitted mention request
-        if: needs.admit.outputs.mention == 'true'
-        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
-        with:
-          name: ReviewRequest
-          path: ReviewRequest
-      - name: Obtain mention reaction token
-        if: needs.admit.outputs.mention == 'true'
-        id: reaction-token
-        uses: actions/create-github-app-token@fee1f7d63c2ff003460e3d139729b119787bc349 # v2
-        with:
-          app-id: ${{ vars.REVIEW_APP_ID }}
-          private-key: ${{ secrets.REVIEW_APP_PRIVATE_KEY }}
-          repositories: ${{ github.event.repository.name }}
-          permission-issues: write
-          permission-pull-requests: write
-      - name: Acknowledge review in progress
-        if: needs.admit.outputs.mention == 'true'
+      - name: Reload and reauthorize the live mention after queue waiting
         env:
-          GH_TOKEN: ${{ steps.reaction-token.outputs.token }}
-        run: python .github/scripts/Review/ReactMention.py started
+          GH_TOKEN: ${{ github.token }}
+        run: python .github/scripts/Review/PollMentions.py --queued
       - name: Prepare revision bound review input
         id: input
         env:
@@ -117,37 +136,9 @@ jobs:
           if-no-files-found: error
           retention-days: 1
 
-  review:
-    name: Review with isolated account runtime
-    needs: prepare
-    if: needs.prepare.outputs.ready == 'true'
-    environment: AccountReview
-    concurrency:
-      group: account-review-auth
-      cancel-in-progress: false
-      queue: max
-    outputs:
-      run: ${{ steps.runtime.outputs.run }}
-      reused: ${{ steps.runtime.outcome == 'success' && steps.runtime.outputs.run == 'false' }}
-      published: ${{ steps.publish.outcome == 'success' }}
-    runs-on: ubuntu-24.04
-    timeout-minutes: 50
-    permissions:
-      contents: read
-      actions: read # Verifies trusted CI artifacts when reconsidering a queued receipt.
-      checks: read # Reads native app receipts before restoring account credentials.
-      pull-requests: read # Revalidates the live snapshot and actual app approvals.
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          ref: ${{ github.sha }}
-          persist-credentials: false
-      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
-        with:
-          name: ReviewInput
-          path: ReviewInput
       - name: Recheck the queued snapshot and native receipts
         id: runtime
+        if: steps.input.outputs.ready == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
           PYTHONPATH: .github/scripts/Review
@@ -210,8 +201,8 @@ jobs:
 
   react:
     name: Complete review outcome
-    needs: [admit, prepare, review]
-    if: always() && ((needs.prepare.outputs.selected == 'true' && needs.review.outputs.run != 'false') || needs.admit.outputs.mention == 'true')
+    needs: [admit, acknowledge, review]
+    if: always() && ((needs.review.outputs.selected == 'true' && needs.review.outputs.run != 'false') || needs.admit.outputs.mention == 'true')
     environment: AccountReview
     runs-on: ubuntu-24.04
     timeout-minutes: 5
@@ -223,15 +214,10 @@ jobs:
           ref: ${{ github.sha }}
           persist-credentials: false
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
-        if: needs.prepare.outputs.selected == 'true'
+        if: needs.review.outputs.selected == 'true'
         with:
           name: ReviewInput
           path: ReviewInput
-      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
-        if: needs.admit.outputs.mention == 'true'
-        with:
-          name: ReviewRequest
-          path: ReviewRequest
       - name: Obtain completion report and reaction token
         id: reaction-token
         uses: actions/create-github-app-token@fee1f7d63c2ff003460e3d139729b119787bc349 # v2
@@ -243,7 +229,7 @@ jobs:
           permission-pull-requests: write
           permission-checks: write
       - name: Publish failed native report when the workflow did not complete
-        if: needs.prepare.outputs.selected == 'true' && (needs.prepare.result != 'success' || (needs.prepare.outputs.ready == 'true' && needs.review.outputs.reused != 'true' && needs.review.outputs.published != 'true'))
+        if: needs.review.outputs.selected == 'true' && (needs.review.result != 'success' || (needs.review.outputs.ready == 'true' && needs.review.outputs.reused != 'true' && needs.review.outputs.published != 'true'))
         env:
           GH_TOKEN: ${{ steps.reaction-token.outputs.token }}
         run: python .github/scripts/Review/FailReview.py

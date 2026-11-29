@@ -39,8 +39,8 @@ def CreateInput(
         "review_runtime": {"model": "recorded runtime", "reasoning_effort": "medium"},
         "mention_comment": 123,
     }
-    if CaseName in ("expired", "expired-blocking"):
-        Context["review_deadline"] = 0
+    if CaseName in ("late", "late-blocking"):
+        Context["review_target"] = 0
     Report: dict[str, object] = {
         "head": "a" * 40,
         "base": "b" * 40,
@@ -55,7 +55,7 @@ def CreateInput(
                 {
                     "priority": (
                         "P2"
-                        if CaseName == "expired-blocking"
+                        if CaseName == "late-blocking"
                         else CaseName if CaseName in ("P1", "P2") else "P3"
                     ),
                     "path": "Source.py",

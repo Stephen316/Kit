@@ -119,6 +119,7 @@ flowchart LR
   AgentDispatch["AgentDispatch: Direct local and Hoplite agent dispatch"]
   A03 --> AgentDispatch
   UiPlanning --> AgentDispatch
+  ReviewerMateriality["ReviewerMateriality: Proportionate reviewer acceptance"]
   ReviewerPatchBudget["ReviewerPatchBudget: Complete source snapshots within the encoded review budget"]
   ReviewerHosted --> ReviewerPatchBudget
 ```

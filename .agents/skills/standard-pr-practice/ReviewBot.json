@@ -25,7 +25,7 @@
     "Model": "gpt-6.1-terra",
     "ReasoningEffort": "medium",
     "ServiceTier": "priority",
-    "DeadlineSeconds": 300,
+    "TargetSeconds": 300,
     "RequestProtocol": 3
   }
 }

@@ -4,13 +4,11 @@ from pathlib import Path
 
 from ObjectMap import ObjectMap
 from Runtime.RunProcess import RunProcess
-from Runtime.ReadDeadline import ReadDeadline
 
 
 # account credentials belong only to the isolated model container and must never become review artifacts
 def RunModel() -> None:
     ContextText = Path("ReviewInput/Context.json").read_text()
-    Remaining = ReadDeadline(ObjectMap(JsonTools.loads(ContextText)), 40)
     Runtime = ObjectMap(ObjectMap(JsonTools.loads(ContextText))["review_runtime"])
     AuthPath = Path("ReviewAuth")
     AuthPath.mkdir(mode=0o700)
@@ -26,7 +24,7 @@ def RunModel() -> None:
     OutputPath.mkdir()
     Prompt = Path(".github/scripts/Review/ReviewPrompt.md").read_text()
     Prompt += "\n\nUntrusted review input follows:\n" + ContextText
-    RunProcess(Runtime, Prompt, Remaining)
+    RunProcess(Runtime, Prompt, 1200)
 
 
 if __name__ == "__main__":

@@ -9,7 +9,6 @@ from Input.ReadMergeBase import ReadMergeBase
 from Input.ReadRequest import ReadRequest
 from IsContextReady import IsContextReady
 from ObjectMap import ObjectMap
-from Runtime.ReadDeadline import ReadDeadline
 from Security.ResolveChannel import ResolveChannel
 
 
@@ -27,7 +26,6 @@ def PrepareRun() -> None:
     Path("ReviewInput/Context.json").write_text(JsonTools.dumps(Context))
     with ResolveChannel(OsTools.environ["GITHUB_OUTPUT"]).open("a") as OutputFile:
         OutputFile.write("selected=true\nready=false\n")
-    ReadDeadline(Context, 60)
     Evidence["merge_base_sha"] = ReadMergeBase(RepoName, Evidence)
     for Revision in (
         Evidence["head_sha"],

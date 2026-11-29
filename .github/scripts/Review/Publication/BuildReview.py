@@ -5,7 +5,6 @@ from typing import cast
 from Approval.ReadDecision import ReadDecision
 from ObjectMap import ObjectMap
 from Publication.BuildComments import BuildComments
-from Publication.HasBudgetMut import HasBudgetMut
 from ReviewBody import ReviewBody
 from Validate import ValidateReport
 from Security.ResolveInput import ResolveInput
@@ -17,8 +16,6 @@ def BuildReview(
     Report: dict[str, object],
     ChangedFiles: list[dict[str, object]],
 ) -> dict[str, object]:
-    if "review_deadline" in Context:
-        _ = HasBudgetMut(Context)
     Decision = ReadDecision(Report, Context)
     Verdict = str(Decision["verdict"])
     return {

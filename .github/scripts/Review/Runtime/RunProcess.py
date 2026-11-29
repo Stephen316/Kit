@@ -31,7 +31,9 @@ def RunProcess(Runtime: dict[str, object], Prompt: str, Timeout: float) -> None:
                 stdout=ProcessTools.DEVNULL,
                 stderr=ProcessTools.DEVNULL,
             )
-            raise TimeoutError("Model exceeded the request deadline") from None
+            raise TimeoutError(
+                "Model exceeded its twenty minute execution safety limit"
+            ) from None
         if Result.returncode == 0:
             return
         ErrorFile.seek(max(0, ErrorFile.tell() - 65536))

@@ -6,7 +6,10 @@ from ObjectMap import ObjectMap
 
 # polled public records need live admission before their data can select a protected review
 def ReadMention(
-    RepoName: str, Comment: dict[str, object], Settings: dict[str, object]
+    RepoName: str,
+    Comment: dict[str, object],
+    Settings: dict[str, object],
+    QueueMode: bool = False,
 ) -> dict[str, object] | None:
     IssueUrl = str(Comment["issue_url"])
     Prefix = f"https://api.github.com/repos/{RepoName}/issues/"
@@ -39,6 +42,8 @@ def ReadMention(
     HeadData = ObjectMap(PullData["head"])
     if ObjectMap(HeadData["repo"])["full_name"] != RepoName:
         return None
-    if HasMention(RepoName, str(HeadData["sha"]), Comment["id"], Settings):
+    if not QueueMode and HasMention(
+        RepoName, str(HeadData["sha"]), Comment["id"], Settings
+    ):
         return None
     return EventData

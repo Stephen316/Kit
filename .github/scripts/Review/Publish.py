@@ -8,10 +8,9 @@ from ObjectMap import ObjectMap
 from CheckPull import CheckPull
 from Publication.WriteReview import WriteReview
 from Validate import ValidateReport
-from Publication.HasBudgetMut import HasBudgetMut
 
 
-# publishing must recheck live scope ci and identity outside the model runtime
+# publishing must recheck live scope and identity outside the model runtime
 def PublishRun() -> None:
     RepoName = OsTools.environ["GITHUB_REPOSITORY"]
     Context = ObjectMap(JsonTools.loads(Path("ReviewInput/Context.json").read_text()))
@@ -39,8 +38,7 @@ def PublishRun() -> None:
         )
     Reviewer = Matches[0]
     Settings = ObjectMap(Config["AccountReview"])
-    if HasBudgetMut(Context):
-        Context["approval_gate"] = ReadGate(RepoName, Evidence, PullData)
+    Context["approval_gate"] = ReadGate(PullData)
     Context["settings"] = Settings
     Context["repository_name"] = RepoName
     WriteReview(RepoName, Context, Report, Reviewer)

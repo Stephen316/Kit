@@ -10,7 +10,7 @@ from Security.ResolveChannel import ResolveChannel
 
 # only an explicitly named collaborator command may enter the protected account runtime
 def SelectMention(
-    RepoName: str, Settings: dict[str, object]
+    RepoName: str, Settings: dict[str, object], QueueMode: bool = False
 ) -> dict[str, object] | None:
     EventName = OsTools.environ["GITHUB_EVENT_NAME"]
     Inputs = ObjectMap(
@@ -34,7 +34,7 @@ def SelectMention(
         and ObjectMap(ObjectMap(Entry)["user"]).get("type") == "User"
     ]
     for Comment in Candidates:
-        Request = ReadMention(RepoName, Comment, Settings)
+        Request = ReadMention(RepoName, Comment, Settings, QueueMode)
         if Request is not None:
             return Request
     raise ValueError("Requested comment is unauthorized invalid or already handled")

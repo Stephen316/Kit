@@ -80,6 +80,7 @@ The runner writes rotated credentials back after the model process exits.
 Environment secrets load when their job starts, so serialized account jobs receive the latest token bundle.
 The account job queues up to 100 requests and never intentionally cancels an active credential refresh.
 It retains the lock through native publication and rechecks existing reports after acquisition.
+Queued reloads preserve [handled receipt reuse](../Changes/Review/QueuedReceiptReuse.md) while rechecking live comment authorization; initial admission still refuses handled requests.
 Admission, source collection and progress reactions can run while another account job is active.
 
 ## Activate and verify
@@ -89,7 +90,7 @@ Admission, source collection and progress reactions can run while another accoun
 3. Configure mention-only review and agent requests near readiness, approval, or merge.
 4. Set repository variable `ACCOUNT_REVIEW_ENABLED` to `true` only after the configuration is accepted.
 5. Post a configured authorized mention on an open same-repository PR.
-6. Verify dispatch starts without waiting for CI; successful current CI is required only for approval.
+6. Verify dispatch starts without waiting for CI; CI is enforced independently before merge.
 7. Verify the app's review identity, reviewed head and base, findings, score, and native report.
 
 Post one complete `AccountReview.MentionCommands` entry from the registry as a new PR comment.
@@ -98,7 +99,7 @@ Agents request review when bounded work is nearly ready, needs approval, or is b
 Opening, pushing, editing, reopening, and ready-for-review transitions alone do not request it.
 No scheduled scans or unsolicited PR discovery run.
 After material repairs are ready, post a new mention to review the current head.
-If CI prevented approval of a neutral assessment, post a new mention after CI passes.
+Code approval does not wait for CI. A pending or failed CI result still prevents merge readiness.
 A retry through workflow dispatch requires input `comment` naming an authorized unhandled comment.
 Bare PR numbers, `force`, and legacy CI run IDs no longer authorize execution.
 
@@ -133,14 +134,15 @@ Optional polish and unrelated unfinished parent work do not block a sound bounde
 Incomplete coverage or a score below four leaves a neutral review without approval; actual P1 or P2 defects request changes.
 Findings on valid diff lines appear as [native code conversations](../Changes/Review/InlineReviewFindings.md), with GitHub code context and conversation resolution.
 Other findings remain in the summary with source links.
-It also requires a non-draft mergeable PR, completed successful CI, and an immutable trusted CI receipt matching the current head and live target.
+It also requires a non-draft mergeable PR and matching current head and live target revisions.
+CI is independent of code approval; completed successful CI and native queue acceptance remain required for merge.
 The score alone never authorizes approval.
 Reviews use a [verdict-first presentation](../Changes/Review/ReviewPresentation.md) with priority-grouped findings and collapsible verification details; presentation never changes the approval decision.
 Malformed output, fork PRs, changed revisions, and unauthorized requests stop publication.
-CI failure, drafts, or conflicts permit review publication but forbid approval.
-CI evidence must match the live target branch ref, and GitHub must report the PR as mergeable.
-After the current aggregate and its immutable evidence are verified, superseded older aggregate attempts cannot override that receipt.
-A newer aggregate invalidates the selection; all other native Actions checks must still finish successfully or be skipped.
+CI failure permits code approval; drafts and conflicts permit review publication but forbid approval.
+GitHub must report the PR as mergeable.
+The approval publisher no longer selects or verifies CI aggregate receipts.
+The merge workflow still requires every applicable CI check and native queue acceptance.
 An old `base.sha` in PR metadata does not establish the current target branch revision.
 Model input is bounded to eighty files and 900,000 encoded bytes; individual sources are bounded to 160,000 bytes.
 Code is prioritized before generated views. Binary, oversized, and omitted sources are explicitly identified as unavailable.
@@ -162,8 +164,10 @@ No model score guarantees that a change cannot introduce a defect.
 `AccountReview.Model`, `AccountReview.ReasoningEffort`, and `AccountReview.ServiceTier` in the reviewer registry define the runtime for every review trigger.
 The runner passes all three values explicitly to Codex instead of using CLI defaults.
 The requested default is `gpt-6.1-terra` with `medium` reasoning and `priority` fast service.
-The registry's 300-second deadline starts at the live mention timestamp and blocks late model execution or approval.
-Queue and completion delays can exceed that deadline; free hosting cannot guarantee a successful review within five minutes.
+The registry's 300-second target starts at the live mention timestamp and measures desired response time; exceeding it does not block execution or approval.
+Queue and completion delays can exceed that target; free hosting cannot guarantee a successful review within five minutes.
+Preparation and model execution share one protected runner job to avoid an additional runner allocation.
+The model retains a twenty-minute execution safety limit, independent of queue time, and the combined job retains its fifty-minute platform limit.
 Unsupported model or reasoning settings fail the job without selecting another model.
 The published review records the selected model and reasoning alongside its revision evidence.
 The pinned image exports its Node binary's public certificate authorities to a PEM file and supplies it through `CODEX_CA_CERTIFICATE` and `SSL_CERT_FILE`.
@@ -174,7 +178,7 @@ This restores native-client TLS trust without disabling certificate verification
 If token refresh fails, reseed the environment secret using a new dedicated login.
 If persistence fails, stop subsequent runs and reseed before retrying.
 If the PR changed, request review for the new snapshot.
-If CI evidence expired or is stale, refresh CI before approval; review can still run.
+Refresh expired or stale CI evidence before merge; code review and approval can still run.
 If the app identity is absent from the registry, complete verified configuration before activation.
 Do not restore the previous reviewer as an automatic fallback.
 
@@ -196,6 +200,14 @@ The clean fixture received an actual native approval with complete coverage and 
 A same-head draft reassessment dismissed that approval and published a neutral review.
 Deployment and native queue acceptance of the superseded aggregate repair remain separate requirements.
 Project synchronization is pending because this session's token lacks project scopes.
+
+## Review materiality
+
+The reviewer requires a supported failure path and practical impact for blocking findings.
+Minor discrepancies and speculative concerns remain advisory.
+Optional context and exhaustive edge-case proof do not alone make coverage incomplete.
+Missing changed source, material contract evidence and mandatory acceptance obligations still prevent approval.
+The minimum score remains four; complete coverage, scope, revisions and security gates remain enforced. CI remains an independent merge gate.
 
 ## Recover redundant patch capacity
 

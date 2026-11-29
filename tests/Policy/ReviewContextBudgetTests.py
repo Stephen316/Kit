@@ -122,4 +122,4 @@ def CheckBudget(TmpPath: Path) -> None:
     assert len(Result.encode()) <= 900000
     assert Context["input_complete"] is False
     assert any("omitted" in Source for Source in Context["files"])
-    assert "review_deadline" not in Context
+    assert "review_target" not in Context

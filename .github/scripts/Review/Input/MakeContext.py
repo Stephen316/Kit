@@ -11,8 +11,8 @@ def MakeContext(
         "body": PullData["body"],
         "mention_comment": RequestId,
         **(
-            {"review_deadline": Settings["ReviewDeadline"]}
-            if "ReviewDeadline" in Settings
+            {"review_target": Settings["ReviewTarget"]}
+            if "ReviewTarget" in Settings
             else {}
         ),
         "review_runtime": {

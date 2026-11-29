@@ -48,7 +48,7 @@ def CheckDeployCli() -> None:
             ).read_text()
         )
         assert Registry["AccountReview"]["ServiceTier"] == "priority"
-        assert Registry["AccountReview"]["DeadlineSeconds"] == 300
+        assert Registry["AccountReview"]["TargetSeconds"] == 300
         assert "containers" not in Config
         assert "durable_objects" not in Config
         assert Config["main"].startswith("Worker/")

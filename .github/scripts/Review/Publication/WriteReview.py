@@ -6,7 +6,6 @@ from ObjectMap import ObjectMap
 from Publication.BuildReview import BuildReview
 from Publication.WriteCheck import WriteCheck
 from ReadPages import ReadPages
-from Publication.HasBudgetMut import HasBudgetMut
 from Publication.DismissOwn import DismissOwn
 from Publication.FilterNotesMut import FilterNotesMut
 from ReviewBody import ReviewBody
@@ -21,7 +20,6 @@ def WriteReview(
 ) -> None:
     PublishContext = {**Context}
     Evidence = ObjectMap(PublishContext["evidence"])
-    _ = HasBudgetMut(PublishContext)
     PullRoute = f"repos/{RepoName}/pulls/{Evidence['pull_number']}"
     Publication = BuildReview(
         PublishContext,
@@ -31,9 +29,6 @@ def WriteReview(
     Payload = ObjectMap(Publication["review"])
     FilterNotesMut(PullRoute, Payload, Report, Reviewer["UserId"])
     CheckPull(RepoName, Evidence)
-    if Payload["event"] == "APPROVE" and not HasBudgetMut(PublishContext):
-        Payload["event"] = "COMMENT"
-        Payload["body"] = ReviewBody(Report, PublishContext, "COMMENT")
     if Payload["event"] == "COMMENT":
         try:
             DismissOwn(RepoName, Evidence["pull_number"], Reviewer["UserId"])

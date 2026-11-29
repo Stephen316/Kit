@@ -2,7 +2,7 @@
   "MainRevision": "2a11680d389beebd999619fb763b2c7df121b3b6",
   "ObservedOn": "2026-11-28",
   "SourceHashes": {
-    "Documentation/Planning/Links.json": "a9f311053d1c2a6589a96fd48c416f3cda5ca064e63421395a361f62bc6539a2",
+    "Documentation/Planning/Links.json": "9df8baea0617c62bd8315ac35fd4a82d15c96a089c0e066231167469917d70d6",
     "Documentation/Planning/PullRequests.json": "c810ea29347639cef0fee68978c1290bdc6fd2d06b9869d07d371b658f282b56",
     "Documentation/Planning/SdkScopes.json": "f4b9157b835e504d914d71160ee65e19305e69409261226e1179905df12027b5",
     "Documentation/Planning/TaskIdentities.json": "6171959aadd12abdc62c9c7c8099c2de93fc5cc0cb9c8689ebdcab02d9bf31f2",
@@ -18,7 +18,7 @@
     "Documentation/Planning/Generated/Board.js": "415a3e54efd1b737c0884c31d1f9c30ecd66b0878b95d9eee1b8f61089f3797b",
     "Documentation/Planning/Generated/Board.css": "53461e6dd36d9ca1d06a9ae0f3c6af2538e8146cd88bf01f5cbc184664b59dd9"
   },
-  "ParentTasks": 55,
+  "ParentTasks": 56,
   "RegisterRows": 80,
   "Scopes": 4580,
   "OpenPullRequests": 87,

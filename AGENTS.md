@@ -144,8 +144,8 @@ read its complete standards index and every applicable rule before coding.
   ready needs approval or is being prepared for merge post one whole configured
   `AccountReview.MentionCommands` entry as a new PR comment. Inspect an existing
   current head request before posting to avoid duplicates. After repairs request
-  review again when the revision is ready. If an earlier review could not approve
-  because CI was pending request a fresh reassessment after CI passes.
+  review again when the revision is ready. Code approval does not wait for CI;
+  all CI gates remain required before queue enrollment or merge.
   A workflow dispatch retry must name an authorized unhandled comment with input
   `comment`; bare PR numbers or legacy CI run inputs do not authorize review.
   Never invoke removed reviewers or their slash commands.
@@ -170,7 +170,7 @@ read its complete standards index and every applicable rule before coding.
   resolution controls. P1 and P2 findings block approval; P3 suggestions remain
   advisory and may accompany approval. Require evidence for blocking defects,
   not optional polish or speculative concerns. Coverage, scope, minimum score,
-  current CI and revision checks still qualify approval. Partial coverage or a
+  revision checks still qualify approval. CI is an independent merge gate and does not block code approval. Partial coverage or a
   low score alone produces a neutral review without approval. Separately enforced
   conversation-resolution requirements remain applicable.
 - `jdharcourt` and `odinglynn` are repository-policy administrators with merge

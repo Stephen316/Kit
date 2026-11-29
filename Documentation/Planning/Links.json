@@ -1013,6 +1013,30 @@
       "Exit": "Supported authenticated runtime adapters launch real jobs from the board, atomically claim and recheck bounded scopes, publish job and agent identities, update native status and assignees, and retain receipts; unavailable adapters stay visibly unavailable and credentials never enter the static client"
     },
     {
+      "Id": "ReviewerMateriality",
+      "Name": "Proportionate reviewer acceptance",
+      "Status": "active",
+      "Owner": "jdharcourt",
+      "Agent": "T3 Code Codex session 68b4931b-911d-41c6-beaa-9fa7a9348e6b",
+      "Runner": "OpenAI",
+      "Parent": "AccountReviewer",
+      "Dependencies": [],
+      "Source": "Documentation/Changes/Review/ProportionateAcceptance.md",
+      "Branch": "fix/reviewer-acceptance-balance-20261129",
+      "Exit": "Proportionate findings and scope, clean reviews normally score five, code approval independent of CI; all CI and native queue gates retained before merge; current-head review and verification",
+      "Blocker": "Native project synchronization unavailable: credential lacks read:project scope",
+      "Coordination": "PR409 and PR414 own source-budget and generated-source coverage repairs; this change only adjusts the review prompt rubric",
+      "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/415",
+      "TimingChange": {
+        "Source": "Documentation/Changes/Review/LatencyTarget.md",
+        "Authorization": "Owner explicitly requests no timeout at five minutes; optimize speed",
+        "Behavior": "Five minute target only; preparation and review share a runner; model twenty minute execution safety limit; CI and queue gates unchanged",
+        "Verification": "Local publisher process acceptance and policy checks; current-head CI and live deployment pending",
+        "QueueRepair": "Reload and reauthorize live comment after account queue; no request artifact dependency; separate protected acknowledgement outside account lock; completion can recover immutable workflow comment identity",
+        "QueueVerification": "25 publisher process and workflow policy checks passed locally; pedantic Zizmor passed; current-head remote CI and model review pending"
+        }
+      },
+      {
       "Id": "ReviewerPatchBudget",
       "Name": "Complete source snapshots within the encoded review budget",
       "Status": "active",

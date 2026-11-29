@@ -6,7 +6,6 @@ from pathlib import Path
 
 from ObjectMap import ObjectMap
 from Runtime.FindImage import FindImage
-from Runtime.ReadDeadline import ReadDeadline
 
 
 # pinned public images remove repeated installation while initial rollout retains the existing trusted build
@@ -41,7 +40,7 @@ def SelectImage() -> None:
                 ".github/scripts/Review",
             ],
             check=True,
-            timeout=min(120, ReadDeadline(Context, 40)),
+            timeout=120,
         )
         return
     Expected = (
@@ -57,7 +56,7 @@ def SelectImage() -> None:
         ProcessTools.run(
             ["docker", "pull", ImageName],
             check=True,
-            timeout=min(90, ReadDeadline(Context, 40)),
+            timeout=90,
         )
     except ProcessTools.CalledProcessError:
         if Settings.get("RuntimeImage") is not None:
@@ -71,13 +70,13 @@ def SelectImage() -> None:
                 ".github/scripts/Review",
             ],
             check=True,
-            timeout=min(120, ReadDeadline(Context, 40)),
+            timeout=120,
         )
         return
     ProcessTools.run(
         ["docker", "tag", ImageName, "kit-review-runtime"],
         check=True,
-        timeout=min(10, ReadDeadline(Context, 40)),
+        timeout=10,
     )
 
 
