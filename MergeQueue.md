@@ -113,6 +113,9 @@ That job remains required by aggregation and runs in parallel after the same com
 See [parallel queue gates](Documentation/Changes/Ci/Scheduling/ParallelQueueGates.md).
 Both contexts remain required by the
 live ruleset. The aggregate's 80-minute wait remains within its 90-minute limit.
+Between full reads, the queue aggregate also polls job results. A failed job fails
+`CI Agg` within one poll, even while other jobs in its workflow are still queued, so
+GitHub removes the failing entry. See [queue job failure detection](Documentation/Changes/Ci/Scheduling/QueueJobFailureDetection.md).
 
 [MergeQueue.yml](.github/workflows/MergeQueue.yml) reports the required
 `Merge queue acceptance` context on PRs with an explicit deferral summary.
