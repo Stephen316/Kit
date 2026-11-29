@@ -27,6 +27,7 @@ def FormatEvidence(Report: dict[str, object], Context: dict[str, object]) -> str
         ("Reviewed head", Report["head"]),
         ("Reviewed base", Report["base"]),
         ("Model", f"{Runtime['model']} / {Runtime['reasoning_effort']} reasoning"),
+        ("Service tier", Runtime.get("service_tier", "Not recorded")),
         ("Trusted policy", Context["policy_sha"]),
     ]
     if GateInfo.get("run_id") is not None:

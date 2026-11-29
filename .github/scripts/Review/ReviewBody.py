@@ -10,7 +10,7 @@ def ReviewBody(
 ) -> str:
     VerdictText = {
         "APPROVE": "Approved",
-        "COMMENT": "Reviewed; approval pending",
+        "COMMENT": "Reviewed; not approved",
         "REQUEST_CHANGES": "Changes requested",
     }[Verdict]
     Coverage = (

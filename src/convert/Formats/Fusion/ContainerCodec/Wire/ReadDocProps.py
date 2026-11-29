@@ -37,7 +37,10 @@ def ReadDocProps(Payload: bytes) -> DocProps | None:
             Version,
             TypeName,
             Subtype,
-            tuple((KeyName, FlagValue is True) for KeyName, FlagValue in Attributes.items()),
+            tuple(
+                (KeyName, FlagValue is True)
+                for KeyName, FlagValue in Attributes.items()
+            ),
         )
     Result = DocProps(Structure)
     if EmitDocProps(Result) != Payload:

@@ -32,6 +32,7 @@ def ReadSnapshot(
         "policy_sha": Settings["PolicyRevision"],
         "model": Settings["Model"],
         "reasoning_effort": Settings["ReasoningEffort"],
+        "service_tier": Settings["ServiceTier"],
     }
     Evidence["review_id"] = (
         "review:"

@@ -1,0 +1,26 @@
+{
+  "name": "kit-review-webhook",
+  "main": "Worker/Entry.py",
+  "compatibility_date": "2026-11-28",
+  "compatibility_flags": ["python_workers"],
+  "workers_dev": true,
+  "preview_urls": false,
+  "observability": {
+    "enabled": false
+  },
+  "ratelimits": [
+    {
+      "name": "REQUEST_RATE",
+      "namespace_id": "1319351679",
+      "simple": {
+        "limit": 30,
+        "period": 60
+      }
+    }
+  ],
+  "vars": {
+    "REVIEW_REPOSITORY": "TryUniCAD/Kit",
+    "REVIEW_REPOSITORY_ID": "1319351679",
+    "REVIEW_RUNTIME_ENABLED": "false"
+  }
+}

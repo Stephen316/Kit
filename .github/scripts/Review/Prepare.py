@@ -9,6 +9,8 @@ from Input.ReadMergeBase import ReadMergeBase
 from Input.ReadRequest import ReadRequest
 from IsContextReady import IsContextReady
 from ObjectMap import ObjectMap
+from Runtime.ReadDeadline import ReadDeadline
+from Security.ResolveChannel import ResolveChannel
 
 
 # failed preparation still needs revision metadata so native failure reports and reactions can complete
@@ -16,15 +18,16 @@ def PrepareRun() -> None:
     RepoName = OsTools.environ["GITHUB_REPOSITORY"]
     Request = ReadRequest(RepoName)
     if Request is None:
-        with Path(OsTools.environ["GITHUB_OUTPUT"]).open("a") as OutputFile:
+        with ResolveChannel(OsTools.environ["GITHUB_OUTPUT"]).open("a") as OutputFile:
             OutputFile.write("selected=false\nready=false\n")
         return
     Context, Settings = Request
     Evidence = ObjectMap(Context["evidence"])
     Path("ReviewInput").mkdir()
     Path("ReviewInput/Context.json").write_text(JsonTools.dumps(Context))
-    with Path(OsTools.environ["GITHUB_OUTPUT"]).open("a") as OutputFile:
+    with ResolveChannel(OsTools.environ["GITHUB_OUTPUT"]).open("a") as OutputFile:
         OutputFile.write("selected=true\nready=false\n")
+    ReadDeadline(Context, 60)
     Evidence["merge_base_sha"] = ReadMergeBase(RepoName, Evidence)
     for Revision in (
         Evidence["head_sha"],
@@ -43,7 +46,7 @@ def PrepareRun() -> None:
         Settings,
         cast(int | None, Context["mention_comment"]),
     )
-    with Path(OsTools.environ["GITHUB_OUTPUT"]).open("a") as OutputFile:
+    with ResolveChannel(OsTools.environ["GITHUB_OUTPUT"]).open("a") as OutputFile:
         OutputFile.write(f"ready={'true' if IsReady else 'false'}\n")
 
 

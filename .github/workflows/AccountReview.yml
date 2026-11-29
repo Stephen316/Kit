@@ -1,34 +1,17 @@
 name: Account review
 
 on:
-  push:
-    branches: [main]
-  schedule:
-    - cron: "3-58/5 * * * *"
   workflow_dispatch:
     inputs:
-      id:
-        description: Legacy successful PR CI workflow run ID
-        required: false
-        type: string
-      pull:
-        description: Pull request number to review independently of CI
-        required: false
-        type: string
       comment:
         description: Authorized PR conversation comment to process
-        required: false
+        required: true
         type: string
-      force:
-        description: Reassess an already reported snapshot
-        required: false
-        default: false
-        type: boolean
 
 permissions: {}
 
 concurrency:
-  group: account-review-request-${{ inputs.comment && format('comment-{0}', inputs.comment) || inputs.pull && format('pull-{0}', inputs.pull) || github.run_id }}
+  group: account-review-request-comment-${{ inputs.comment || github.run_id }}
   cancel-in-progress: false
   queue: max
 
@@ -50,7 +33,7 @@ jobs:
         with:
           ref: ${{ github.sha }}
           persist-credentials: false
-      - name: Poll authorized mention requests
+      - name: Read the requested authorized mention
         id: poll
         env:
           GH_TOKEN: ${{ github.token }}
@@ -145,6 +128,7 @@ jobs:
       queue: max
     outputs:
       run: ${{ steps.runtime.outputs.run }}
+      reused: ${{ steps.runtime.outcome == 'success' && steps.runtime.outputs.run == 'false' }}
       published: ${{ steps.publish.outcome == 'success' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 50
@@ -168,9 +152,12 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           PYTHONPATH: .github/scripts/Review
         run: python -m Runtime.SelectRuntime
-      - name: Build trusted isolated runtime
+      - name: Restore pinned isolated runtime or build the initial image
         if: steps.runtime.outputs.run == 'true'
-        run: docker build --tag kit-review-runtime .github/scripts/Review
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PYTHONPATH: .github/scripts/Review
+        run: python -m Runtime.SelectImage
       - name: Review data without executing PR code
         if: steps.runtime.outputs.run == 'true'
         env:
@@ -256,7 +243,7 @@ jobs:
           permission-pull-requests: write
           permission-checks: write
       - name: Publish failed native report when the workflow did not complete
-        if: needs.prepare.outputs.selected == 'true' && (needs.prepare.result != 'success' || (needs.prepare.outputs.ready == 'true' && needs.review.outputs.published != 'true'))
+        if: needs.prepare.outputs.selected == 'true' && (needs.prepare.result != 'success' || (needs.prepare.outputs.ready == 'true' && needs.review.outputs.reused != 'true' && needs.review.outputs.published != 'true'))
         env:
           GH_TOKEN: ${{ steps.reaction-token.outputs.token }}
         run: python .github/scripts/Review/FailReview.py
@@ -264,5 +251,5 @@ jobs:
         if: always() && steps.reaction-token.outcome == 'success'
         env:
           GH_TOKEN: ${{ steps.reaction-token.outputs.token }}
-          REVIEW_SUCCEEDED: ${{ needs.review.outputs.published == 'true' }}
+          REVIEW_SUCCEEDED: ${{ needs.review.outputs.published == 'true' || needs.review.outputs.reused == 'true' }}
         run: python .github/scripts/Review/ReactMention.py complete

@@ -20,7 +20,9 @@ def FormatFindings(Report: dict[str, object], Context: dict[str, object]) -> str
         Matches = [Finding for Finding in Findings if Finding["priority"] == Priority]
         if not Matches:
             continue
-        Sections.append(f"#### {Priority}")
+        Sections.append(
+            f"#### {Priority}" + (" · Advisory" if Priority == "P3" else " · Blocking")
+        )
         for Finding in Matches:
             TitleText = SafeText(Finding["title"]).replace("\n", " ")
             FileName = SafeText(Finding["path"]).replace("\n", " ")

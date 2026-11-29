@@ -24,5 +24,8 @@ KCompatDirs = frozenset(
         "src/interchange/serialization",
         "src/interchange/types",
         "typings/defusedxml",
+        "typings/js",
+        "typings/pyodide",
+        "typings/workers",
     }
 )

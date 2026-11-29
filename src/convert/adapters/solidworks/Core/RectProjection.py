@@ -24,7 +24,11 @@ def ProjectRect(
     if Parsed is None:
         return Neutral
     try:
-        Source = SeedLinkedRect(Neutral, Parsed.Profile, StreamName) if SeedEmpty else Neutral
+        Source = (
+            SeedLinkedRect(Neutral, Parsed.Profile, StreamName)
+            if SeedEmpty
+            else Neutral
+        )
         return BuildRect(Source, Parsed, StreamName, Entries)
     except (KeyError, IndexError, ValueError):
         return Neutral

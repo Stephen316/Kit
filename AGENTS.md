@@ -139,11 +139,16 @@ read its complete standards index and every applicable rule before coding.
 - Read every entry in `Reviewers` from
   [ReviewBot.json](.agents/skills/standard-pr-practice/ReviewBot.json), the sole
   source of reviewer identities, report names, and trigger configuration.
-  For `Trigger: schedule`, follow automatic review on each proposed head regardless of CI failures or merge conflicts.
-  Use the configured workflow dispatch with PR input `pull` and optional `force` for manual retries.
-  Use configured `AccountReview.MentionCommands` for explicit reassessment on its current proposed head independently of CI status.
-  Never invoke removed reviewers.
-  For a comment-triggered entry, submit its exact `Comment` once per accepted head.
+  Review is mention only. Opening reopening pushing editing or marking a PR
+  ready does not itself start a model review. When the bounded work is nearly
+  ready needs approval or is being prepared for merge post one whole configured
+  `AccountReview.MentionCommands` entry as a new PR comment. Inspect an existing
+  current head request before posting to avoid duplicates. After repairs request
+  review again when the revision is ready. If an earlier review could not approve
+  because CI was pending request a fresh reassessment after CI passes.
+  A workflow dispatch retry must name an authorized unhandled comment with input
+  `comment`; bare PR numbers or legacy CI run inputs do not authorize review.
+  Never invoke removed reviewers or their slash commands.
   Verify every responding
   account/app and reviewed SHA, and address all findings. Every configured
   reviewer must pass all its native reports and submit an actual `APPROVED`
@@ -161,6 +166,13 @@ read its complete standards index and every applicable rule before coding.
   Present published reviews with a clear native verdict, a score out of five,
   explicit coverage, findings grouped by P1/P2/P3 and collapsible verification
   details. Preserve the canonical receipt markers used for request deduplication.
+  Attach applicable findings to native diff conversations with code context and
+  resolution controls. P1 and P2 findings block approval; P3 suggestions remain
+  advisory and may accompany approval. Require evidence for blocking defects,
+  not optional polish or speculative concerns. Coverage, scope, minimum score,
+  current CI and revision checks still qualify approval. Partial coverage or a
+  low score alone produces a neutral review without approval. Separately enforced
+  conversation-resolution requirements remain applicable.
 - `jdharcourt` and `odinglynn` are repository-policy administrators with merge
   privileges. Either may explicitly authorize agent queue enrollment, auto-merge,
   or merging under the existing readiness gates. Verify the requester’s GitHub

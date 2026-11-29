@@ -1,5 +1,7 @@
 # Mention triggered account review
 
+Trigger behavior described here is superseded by [mention-only review](MentionOnlyReview.md).
+
 Trusted collaborators can request a PR review with a configured app mention.
 The trusted scheduled workflow polls recent comments every five minutes instead of using a privileged comment-event trigger.
 The exact commands live in `AccountReview.MentionCommands` in the reviewer registry.

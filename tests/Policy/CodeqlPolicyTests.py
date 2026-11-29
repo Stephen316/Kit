@@ -47,6 +47,8 @@ KCorePathBarriers = frozenset(
 # specialized path barriers keep strict labels and executable roots explicit
 KEdgePathBarriers = frozenset(
     (
+        ("Security.ResolveInput", "Member[ResolveInput].ReturnValue"),
+        ("Security.ResolveChannel", "Member[ResolveChannel].ReturnValue"),
         (
             "convert",
             "Member[Security].Member[PathBoundary].Member[ValidateLabel].ReturnValue",
@@ -64,6 +66,8 @@ KPathBarriers = KCorePathBarriers | KEdgePathBarriers
 # modeled command barriers correspond only to strict allowlist validation functions
 KCommandBarriers = frozenset(
     (
+        ("Security.CheckRoute", "Member[CheckRoute].ReturnValue"),
+        ("Security.CheckModel", "Member[CheckModel].ReturnValue"),
         (
             "convert",
             "Member[Security].Member[PathBoundary].Member[ValidateLabel].ReturnValue",

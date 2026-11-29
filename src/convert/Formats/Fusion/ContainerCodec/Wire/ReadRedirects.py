@@ -40,7 +40,11 @@ def ReadDesignRow(Entry: KJsonValue) -> RedirectDesign:
 def ReadReferRow(Entry: KJsonValue) -> RedirectRef:
     if not isinstance(Entry, dict) or tuple(Entry) != KReferKeys:
         raise ValueError("Unsupported Fusion redirection reference")
-    SourceName, TargetName, Fields = Entry["from"], Entry["relativePath"], Entry["properties"]
+    SourceName, TargetName, Fields = (
+        Entry["from"],
+        Entry["relativePath"],
+        Entry["properties"],
+    )
     if (
         not isinstance(SourceName, str)
         or not isinstance(TargetName, str)
@@ -71,9 +75,11 @@ def ReadRedirects(Payload: bytes) -> DocRedirects:
         raise ValueError("Unsupported Fusion redirection stream")
     Result = DocRedirects(
         tuple(ReadDesignRow(Entry) for Entry in Designs),
-        tuple(ReadReferRow(Entry) for Entry in References)
-        if isinstance(References, list)
-        else (),
+        (
+            tuple(ReadReferRow(Entry) for Entry in References)
+            if isinstance(References, list)
+            else ()
+        ),
     )
     if EmitRedirects(Result) != Payload:
         raise ValueError("Unsupported Fusion redirection stream encoding")

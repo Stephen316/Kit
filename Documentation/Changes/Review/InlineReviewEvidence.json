@@ -1,0 +1,23 @@
+{
+  "Revision": "689bd574eef0bf4a770b30a8d41110b2ebea684a",
+  "Run": "https://github.com/TryUniCAD/Kit/actions/runs/46202395085",
+  "DurationArtifact": 15285919354,
+  "CompleteSuiteReportJob": 141159887643,
+  "PassedPublicationScenarios": {
+    "tests/Policy/ReviewPublication/ReviewPublicationTests.py::CheckPublisher[P1]": 0.0313,
+    "tests/Policy/ReviewPublication/ReviewPublicationTests.py::CheckPublisher[P2]": 0.0538,
+    "tests/Policy/ReviewPublication/ReviewPublicationTests.py::CheckPublisher[P3]": 0.0455,
+    "tests/Policy/ReviewPublication/ReviewPublicationTests.py::CheckPublisher[added]": 0.036,
+    "tests/Policy/ReviewPublication/ReviewPublicationTests.py::CheckPublisher[clean]": 0.039,
+    "tests/Policy/ReviewPublication/ReviewPublicationTests.py::CheckPublisher[missing]": 0.0693,
+    "tests/Policy/ReviewPublication/ReviewPublicationTests.py::CheckPublisher[outside]": 0.0454,
+    "tests/Policy/ReviewPublication/ReviewPublicationTests.py::CheckPublisher[partial]": 0.039,
+    "tests/Policy/ReviewPublication/ReviewPublicationTests.py::CheckPublisher[pending]": 0.0465,
+    "tests/Policy/ReviewPublication/ReviewPublicationTests.py::CheckPublisher[removed]": 0.0628,
+    "tests/Policy/ReviewPublication/ReviewPublicationTests.py::CheckPublisher[renamed]": 0.0446,
+    "tests/Policy/ReviewPublication/ReviewPublicationTests.py::CheckPublisher[scope]": 0.0574,
+    "tests/Policy/ReviewPublication/ReviewPublicationTests.py::CheckPublisher[score]": 0.0602,
+    "tests/Policy/ReviewPublication/ReviewPublicationTests.py::CheckPublisher[truncated]": 0.0744
+  },
+  "Limit": "Offline native payload publication process coverage; no live GitHub submission or Cloudflare deployment acceptance; complete audit failed Bandit on container scratch paths repaired subsequently"
+}

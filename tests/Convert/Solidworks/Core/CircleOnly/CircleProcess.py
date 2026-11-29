@@ -51,7 +51,9 @@ def RunCircleProof() -> None:
     from interchange.serialization.JsonCodec import DumpJson, LoadJson
 
     if ArgValues[1] == "read":
-        Document = OpenDocument(FilePath("Source.SLDPRT"), IncludeBrep=False, IncludeTess=False)
+        Document = OpenDocument(
+            FilePath("Source.SLDPRT"), IncludeBrep=False, IncludeTess=False
+        )
         _ = FilePath("Model.json").write_text(DumpJson(Document), encoding="utf-8")
     elif ArgValues[1] == "replay":
         Decoded = LoadJson(FilePath("Model.json").read_text(encoding="utf-8"))

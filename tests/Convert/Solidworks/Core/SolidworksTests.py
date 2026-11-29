@@ -25,7 +25,14 @@ from interchange import (
 from interchange.geometry.Models.GeometryCurves import CircleGeometry, LineGeometry
 
 # centralizes shared evidence so every related assertion uses one value
-KSample = FilePath(__file__).parents[4] / "re" / "solidworks" / "examples" / ".SLDPRT" / "example.SLDPRT"
+KSample = (
+    FilePath(__file__).parents[4]
+    / "re"
+    / "solidworks"
+    / "examples"
+    / ".SLDPRT"
+    / "example.SLDPRT"
+)
 
 
 # keeps this focused behavior isolated so regressions remain immediately visible

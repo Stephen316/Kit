@@ -1,9 +1,9 @@
 import json as JsonTools
 import sys as SysTools
-from pathlib import Path
 from typing import cast
 
 from ObjectMap import ObjectMap
+from Security.ResolveInput import ResolveInput
 
 
 # model output is untrusted and must not directly select a github approval action
@@ -22,7 +22,7 @@ def ValidateReport(Value: object, Context: dict[str, object]) -> dict[str, objec
     Evidence = ObjectMap(Context["evidence"])
     if Report["head"] != Evidence["head_sha"] or Report["base"] != Evidence["base_sha"]:
         raise ValueError("Report revision mismatch")
-    if type(Report["score"]) is not int or not 1 <= cast(int, Report["score"]) <= 5:
+    if type(Report["score"]) is not int or not 1 <= Report["score"] <= 5:
         raise ValueError("Score must be an integer between one and five")
     if (
         type(Report["complete"]) is not bool
@@ -47,7 +47,7 @@ def ValidateReport(Value: object, Context: dict[str, object]) -> dict[str, objec
             or Finding["path"] not in Paths
         ):
             raise ValueError("Invalid finding location or priority")
-        if type(Finding["line"]) is not int or cast(int, Finding["line"]) < 1:
+        if type(Finding["line"]) is not int or Finding["line"] < 1:
             raise ValueError("Invalid finding line")
         for Field in ("title", "body"):
             if (
@@ -60,6 +60,6 @@ def ValidateReport(Value: object, Context: dict[str, object]) -> dict[str, objec
 
 if __name__ == "__main__":
     ValidateReport(
-        JsonTools.loads(Path(SysTools.argv[1]).read_text()),
-        ObjectMap(JsonTools.loads(Path(SysTools.argv[2]).read_text())),
+        JsonTools.loads(ResolveInput(SysTools.argv[1]).read_text()),
+        ObjectMap(JsonTools.loads(ResolveInput(SysTools.argv[2]).read_text())),
     )

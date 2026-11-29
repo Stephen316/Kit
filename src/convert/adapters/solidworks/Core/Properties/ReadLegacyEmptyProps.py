@@ -1,6 +1,8 @@
 from re import fullmatch as MatchName
 
-from convert.adapters.solidworks.Archive.Properties.ReadPropManager import ReadPropManager
+from convert.adapters.solidworks.Archive.Properties.ReadPropManager import (
+    ReadPropManager,
+)
 from convert.adapters.solidworks.Container.Container import SldprtArchive
 from convert.adapters.solidworks.Core.Properties.ReadCoreProps import ReadCoreProps
 from convert.adapters.solidworks.Core.Properties.ReadCustomProps import ReadCustomProps
@@ -15,15 +17,26 @@ def ReadLegacyProps(Archive: SldprtArchive) -> None:
             ReadPropManager(DataValue, 18000)
         elif NameValue == "docProps/core.xml":
             if ReadCoreProps(DataValue):
-                raise ValueError("legacy SOLIDWORKS part contains authored summary text")
+                raise ValueError(
+                    "legacy SOLIDWORKS part contains authored summary text"
+                )
         elif NameValue == "docProps/custom.xml":
             if ReadCustomProps(DataValue, False):
-                raise ValueError("legacy SOLIDWORKS part contains authored document text")
+                raise ValueError(
+                    "legacy SOLIDWORKS part contains authored document text"
+                )
         elif NameValue.startswith("docProps/Config-"):
-            if MatchName(r"docProps/Config-(0|[1-9][0-9]*)-Properties\.xml", NameValue) is None:
-                raise ValueError("legacy part configuration text stream has an unsupported name")
+            if (
+                MatchName(r"docProps/Config-(0|[1-9][0-9]*)-Properties\.xml", NameValue)
+                is None
+            ):
+                raise ValueError(
+                    "legacy part configuration text stream has an unsupported name"
+                )
             if ReadCustomProps(DataValue, True):
-                raise ValueError("legacy SOLIDWORKS part contains authored configuration text")
+                raise ValueError(
+                    "legacy SOLIDWORKS part contains authored configuration text"
+                )
         else:
             continue
         if NameValue in SeenNames:

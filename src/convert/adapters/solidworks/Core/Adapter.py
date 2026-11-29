@@ -174,8 +174,12 @@ from convert.adapters.solidworks.Core.Records.XmlFeature import XmlFeature
 from convert.adapters.solidworks.Core.Records.NativeRule import NativeRule
 from convert.adapters.solidworks.Core.TypedResolved.Geometry.ColdPrism import ColdPrism
 from convert.adapters.solidworks.Core.TypedResolved.Lines.LineSketch import LineSketch
-from convert.adapters.solidworks.Core.TypedResolved.TypedProvenance import TypedProvenance
-from convert.adapters.solidworks.Core.TypedResolved.WithTypedNative import WithTypedNative
+from convert.adapters.solidworks.Core.TypedResolved.TypedProvenance import (
+    TypedProvenance,
+)
+from convert.adapters.solidworks.Core.TypedResolved.WithTypedNative import (
+    WithTypedNative,
+)
 from convert.adapters.solidworks.Core.Native import (
     NativeDimension,
     NativeFeature,
@@ -2342,8 +2346,10 @@ def Parameters(
                     ),
                     owner_id=FeatureId(Feature.object_id),
                     provenance=TypedProvenance(
-                        Dimension.TypedOwner or {}, f"{Feature.object_id}:{Dimension.name}"
-                    ) or (
+                        Dimension.TypedOwner or {},
+                        f"{Feature.object_id}:{Dimension.name}",
+                    )
+                    or (
                         ProvenanceA(
                             f"{Feature.object_id}:{Dimension.name}",
                             Dimension.native_offset,

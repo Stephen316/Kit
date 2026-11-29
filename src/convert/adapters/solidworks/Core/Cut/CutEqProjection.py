@@ -10,8 +10,16 @@ from convert.adapters.solidworks.Core.OrdinaryRead import AttachRectPlane
 from convert.adapters.solidworks.Core.Cut.CutOpProjection import AttachCutOp
 from convert.adapters.solidworks.Core.Cut.CutRuleSource import CutRuleSource
 from convert.adapters.solidworks.Core.Cut.CutSource import CutSource
-from convert.adapters.solidworks.Core.Native import NativeEquation, NativeFeature, NativeModel
-from convert.adapters.solidworks.Resolved.Cut.CutLinks import KCutListCount, CutLinks, ReadCutLinks
+from convert.adapters.solidworks.Core.Native import (
+    NativeEquation,
+    NativeFeature,
+    NativeModel,
+)
+from convert.adapters.solidworks.Resolved.Cut.CutLinks import (
+    KCutListCount,
+    CutLinks,
+    ReadCutLinks,
+)
 from convert.adapters.solidworks.Resolved.Cut.CutProof import ReadCutProof
 from convert.adapters.solidworks.Resolved.Cut.LinkedProfile import LinkedProfile
 
@@ -23,7 +31,10 @@ def BuildCutEq(Equation: CutEquation, StreamName: str, ConfigId: int) -> NativeE
         source=Equation.SourceText,
         lhs=Equation.Target.LabelValue[1:-1],
         rhs=Expression,
-        references=(Equation.OuterTerm.LabelValue[1:-1], Equation.InnerTerm.LabelValue[1:-1]),
+        references=(
+            Equation.OuterTerm.LabelValue[1:-1],
+            Equation.InnerTerm.LabelValue[1:-1],
+        ),
         native_offset=Equation.TextStart,
         native_length=Equation.TextEnd - Equation.TextStart,
         configuration_id=ConfigId,
@@ -38,8 +49,11 @@ def BuildCutEq(Equation: CutEquation, StreamName: str, ConfigId: int) -> NativeE
 
 # authored length values retain the established parameter ids through the native feature
 def UpdateEqOwner(
-    Features: tuple[NativeFeature, ...], Profile: LinkedProfile,
-    Terms: tuple[EquationDim, ...], Config: CutConfig, StreamName: str,
+    Features: tuple[NativeFeature, ...],
+    Profile: LinkedProfile,
+    Terms: tuple[EquationDim, ...],
+    Config: CutConfig,
+    StreamName: str,
 ) -> tuple[NativeFeature, NativeFeature] | None:
     Matches = tuple(
         Feature
@@ -52,29 +66,37 @@ def UpdateEqOwner(
     Values = {
         TermValue.ParamName: (
             TermValue.Metres,
-            Config.Sketches[TermValue.SketchIndex].SketchData.Members.Distances[TermValue.DimensionSlot].ScalarOffset,
+            Config.Sketches[TermValue.SketchIndex]
+            .SketchData.Members.Distances[TermValue.DimensionSlot]
+            .ScalarOffset,
         )
         for TermValue in Terms
     }
     Dimensions = tuple(
         Dimension for Dimension in Owner.dimensions if Dimension.name in Values
     )
-    if len(Dimensions) != len(Values) or {Value.name for Value in Dimensions} != Values.keys():
+    if (
+        len(Dimensions) != len(Values)
+        or {Value.name for Value in Dimensions} != Values.keys()
+    ):
         return None
     if any(Dimension.kind != "length" for Dimension in Dimensions):
         return None
     Updated = Replace(
         Owner,
         dimensions=tuple(
-            Replace(
-                Dimension,
-                value_mm=Values[Dimension.name][0] * 1000,
-                native_value=Values[Dimension.name][0],
-                native_offset=Values[Dimension.name][1],
-                native_stream=StreamName,
-                native_role="native",
+            (
+                Replace(
+                    Dimension,
+                    value_mm=Values[Dimension.name][0] * 1000,
+                    native_value=Values[Dimension.name][0],
+                    native_offset=Values[Dimension.name][1],
+                    native_stream=StreamName,
+                    native_role="native",
+                )
+                if Dimension.name in Values
+                else Dimension
             )
-            if Dimension.name in Values else Dimension
             for Dimension in Owner.dimensions
         ),
     )
@@ -87,11 +109,18 @@ def AttachCutEqs(
 ) -> NativeModel:
     First, Second = Config.Equations
     Outer = UpdateEqOwner(
-        Model.features, Links.Rectangle, (First.OuterTerm, Second.OuterTerm), Config, StreamName,
+        Model.features,
+        Links.Rectangle,
+        (First.OuterTerm, Second.OuterTerm),
+        Config,
+        StreamName,
     )
     Inner = UpdateEqOwner(
-        Model.features, Links.CutProfile,
-        (First.Target, First.InnerTerm, Second.Target, Second.InnerTerm), Config, StreamName,
+        Model.features,
+        Links.CutProfile,
+        (First.Target, First.InnerTerm, Second.Target, Second.InnerTerm),
+        Config,
+        StreamName,
     )
     if Outer is None or Inner is None or Model.active_configuration_id is None:
         return Model
@@ -102,10 +131,16 @@ def AttachCutEqs(
     )
     return Replace(
         Model,
-        features=tuple(Owners.get(Feature.object_id, Feature) for Feature in Model.features),
+        features=tuple(
+            Owners.get(Feature.object_id, Feature) for Feature in Model.features
+        ),
         sketches=tuple(
-            Replace(Sketch, dimensions=Owners[Sketch.object_id].dimensions)
-            if Sketch.object_id in Owners else Sketch for Sketch in Model.sketches
+            (
+                Replace(Sketch, dimensions=Owners[Sketch.object_id].dimensions)
+                if Sketch.object_id in Owners
+                else Sketch
+            )
+            for Sketch in Model.sketches
         ),
         equations=Equations,
     )
@@ -113,10 +148,17 @@ def AttachCutEqs(
 
 # other schema families keep their existing equation reader when this archive shape fails
 def ReadCutArchive(
-    Model: NativeModel, ConfigBlob: bytes, Resolved: bytes,
-    Generation: int | None, StreamName: str, ResolvedStream: str,
+    Model: NativeModel,
+    ConfigBlob: bytes,
+    Resolved: bytes,
+    Generation: int | None,
+    StreamName: str,
+    ResolvedStream: str,
 ) -> NativeModel:
-    if Generation != KConfigGen or int.from_bytes(Resolved[4:6], "little") != KCutListCount:
+    if (
+        Generation != KConfigGen
+        or int.from_bytes(Resolved[4:6], "little") != KCutListCount
+    ):
         return Model
     try:
         Config = ReadCutConfig(ConfigBlob, Generation)
@@ -135,8 +177,13 @@ def ReadCutArchive(
     if Operation is Result or SketchValue is None:
         return Operation
     Rules = CutRuleSource(
-        SketchValue.SketchData, Links.CutProfile.FeatureId, Links.RectPart.Origin,
-        Config.Equations, Links.Rectangle.FeatureId, StreamName, ResolvedStream,
+        SketchValue.SketchData,
+        Links.CutProfile.FeatureId,
+        Links.RectPart.Origin,
+        Config.Equations,
+        Links.Rectangle.FeatureId,
+        StreamName,
+        ResolvedStream,
     )
     return Replace(
         Operation,

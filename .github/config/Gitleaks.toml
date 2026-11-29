@@ -32,3 +32,9 @@ description = "Public SHA256 of the reviewed readable WorkOS verification standa
 condition = "AND"
 paths = ['''^\.github/workflows/SteeringSync\.yml$''']
 regexes = ['''^5034005417c0910a0582e6d6d099a177ca363a2934b8166647cdc7fbd602eb4b$''']
+
+[[rules.allowlists]]
+description = "Public SHA256 of the historical reviewed webhook token source"
+condition = "AND"
+paths = ['''^Documentation/Changes/Review/CloudflareWebhookEvidence\.json$''']
+regexes = ['''^422e7e9751d2a0fb500d692f42ecb07698209e0e25acea9f84432285648b031d$''']

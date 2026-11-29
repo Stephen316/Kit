@@ -1,7 +1,8 @@
 {
   "Reviewers": [
     {
-      "Trigger": "schedule",
+      "Trigger": "comment",
+      "Comment": "@unifiedcad review",
       "Workflow": ".github/workflows/AccountReview.yml",
       "AppId": 5966452,
       "AppSlug": "unifiedcad",
@@ -15,12 +16,16 @@
   "ExcludedReports": [],
   "AccountReview": {
     "AppId": 5966452,
+    "InstallationId": 186823517,
     "MentionCommands": ["@unifiedcad", "@unifiedcad review"],
     "CheckName": "Account review result",
     "MinimumScore": 4,
+    "BlockingPriorities": ["P1", "P2"],
     "Workflow": ".github/workflows/AccountReview.yml",
     "Model": "gpt-6.1-terra",
     "ReasoningEffort": "medium",
-    "RequestProtocol": 2
+    "ServiceTier": "priority",
+    "DeadlineSeconds": 300,
+    "RequestProtocol": 3
   }
 }

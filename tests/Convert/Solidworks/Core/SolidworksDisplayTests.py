@@ -9,11 +9,14 @@ from convert.adapters.solidworks.Core.Display import (
 )
 
 # centralizes shared evidence so every related assertion uses one value
-KAssembly = FilePath(__file__).parents[4] / "re" / "solidworks" / "examples" / "Random" / "V8_engine.SLDASM"
-
-
-
-
+KAssembly = (
+    FilePath(__file__).parents[4]
+    / "re"
+    / "solidworks"
+    / "examples"
+    / "Random"
+    / "V8_engine.SLDASM"
+)
 
 
 # keeps this focused behavior isolated so regressions remain immediately visible

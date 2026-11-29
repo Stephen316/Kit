@@ -30,7 +30,8 @@ def TetraMoment(
 
 # opposing loop orientations subtract the openings and retain the first moments
 def PlanarMoments(
-    ModelValue: BrepModel, Anchor: SpaceVector,
+    ModelValue: BrepModel,
+    Anchor: SpaceVector,
 ) -> tuple[float, float, float, float]:
     Records: list[tuple[float, float, float, float]] = []
     for RingValue in ReadMassRings(ModelValue):
@@ -58,7 +59,11 @@ def ReadPartMass(ModelValue: BrepModel, Bounds: BoundingBox) -> PartMass | None:
         return None
     Minimum = (Anchor.x, Anchor.y, Anchor.z)
     Maximum = (Bounds.maximum.x, Bounds.maximum.y, Bounds.maximum.z)
-    Centroid = Anchor.x + XValue / Signed, Anchor.y + YValue / Signed, Anchor.z + ZValue / Signed
+    Centroid = (
+        Anchor.x + XValue / Signed,
+        Anchor.y + YValue / Signed,
+        Anchor.z + ZValue / Signed,
+    )
     if not all(
         IsFinite(Value) and Lower <= Value <= Upper
         for Value, Lower, Upper in zip(Centroid, Minimum, Maximum, strict=True)

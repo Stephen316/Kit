@@ -19,9 +19,13 @@ from convert.Formats.Fusion.GraphicsCodec.Model.Values.StyleValue import StyleVa
 from convert.Formats.Fusion.GraphicsCodec.Model.Values.RenderMesh import RenderMesh
 from convert.Formats.Fusion.GraphicsCodec.Model.Values.VertexData import VertexData
 from convert.Formats.Fusion.GraphicsCodec.Geometry.XferRenderMut import XferRenderMut
-from convert.Formats.Fusion.GraphicsCodec.Geometry.XferVerticesMut import XferVerticesMut
+from convert.Formats.Fusion.GraphicsCodec.Geometry.XferVerticesMut import (
+    XferVerticesMut,
+)
 
-from convert.Formats.Fusion.GraphicsCodec.Model.Values.CircleArcValue import CircleArcValue
+from convert.Formats.Fusion.GraphicsCodec.Model.Values.CircleArcValue import (
+    CircleArcValue,
+)
 from convert.Formats.Fusion.GraphicsCodec.Geometry.XferCircleMut import XferCircleMut
 from convert.Formats.Fusion.GraphicsCodec.Model.Values.QualifierValue import (
     QualifierValue,
@@ -38,7 +42,9 @@ if TYPE_CHECKING:
 def XferObjectMut(
     State: SceneCodec, ClassName: str, Value: KObjectValue | None
 ) -> KObjectValue:
-    if ClassName == "CircleArc<double>" and (Value is None or isinstance(Value, CircleArcValue)):
+    if ClassName == "CircleArc<double>" and (
+        Value is None or isinstance(Value, CircleArcValue)
+    ):
         return XferCircleMut(State, Value)
     if ClassName == "SimpleMesh" and (Value is None or isinstance(Value, RenderMesh)):
         return XferRenderMut(State, Value)

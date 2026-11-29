@@ -22,7 +22,10 @@ def AssertCircle(
     (PropertyInfo,) = Document.diagnostics
     assert PropertyInfo.code == "solidworks.part_text_properties_unavailable"
     assert PropertyInfo.severity == Severity.INFO
-    assert PropertyInfo.message == "part properties require an empty compatible native manager"
+    assert (
+        PropertyInfo.message
+        == "part properties require an empty compatible native manager"
+    )
     assert Document.metadata["source_display_units"] == DisplayUnit
     (SketchValue,) = Document.sketches
     Circle, Origin = SketchValue.entities

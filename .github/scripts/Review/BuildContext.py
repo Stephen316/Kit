@@ -1,11 +1,12 @@
 import json as JsonTools
 import sys as SysTools
-from pathlib import Path
 
 from ReviewSources import ReviewSources
 from Input.MakeContext import MakeContext
 from Input.ReadSource import ReadSource
+from Input.ReadRelations import ReadRelations
 from Planning.PlanCoverage import PlanCoverage
+from Security.ResolveInput import ResolveInput
 
 
 # bounded source coverage must remain explicit so incomplete input can never receive automatic approval
@@ -17,6 +18,7 @@ def BuildContext(
     RequestId: int | None = None,
 ) -> str:
     Context = MakeContext(Evidence, PullData, Settings, RequestId)
+    Context["related_context"] = ReadRelations([], Evidence, 0)
     Context["policy"] = {
         FileName: ReadSource(str(Settings["PolicyRevision"]), FileName)
         for FileName in (
@@ -51,6 +53,11 @@ def BuildContext(
     Context["input_complete"] = Context["omitted_file_count"] == 0 and not any(
         "omitted" in Source for Source in Sources
     )
+    Context["related_context"] = ReadRelations(
+        Sources,
+        Evidence,
+        min(80000, max(0, 900000 - len(JsonTools.dumps(Context).encode()))),
+    )
     Content = JsonTools.dumps(Context)
     if len(Content.encode()) > 900000:
         raise ValueError("Review context exceeds the encoded input budget")
@@ -58,4 +65,4 @@ def BuildContext(
 
 
 if __name__ == "__main__":
-    print(BuildContext(**JsonTools.loads(Path(SysTools.argv[1]).read_text())))
+    print(BuildContext(**JsonTools.loads(ResolveInput(SysTools.argv[1]).read_text())))

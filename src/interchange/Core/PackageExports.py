@@ -1,4 +1,3 @@
-
 # package exports stay isolated because the compatibility facade should only compose public identities
 KPackageExports = (
     "AdapterCapabilities",

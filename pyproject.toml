@@ -70,7 +70,7 @@ collect_imported_tests = false
 [tool.black]
 line-length = 88
 target-version = ["py311"]
-force-exclude = "(examples|modules|re)/"
+force-exclude = "(^|/)(examples|modules|re)/"
 
 [dependency-groups]
 codec-promotion = ["numpy<2.5"]
@@ -127,7 +127,7 @@ enable_error_code = [
 explicit_package_bases = true
 files = ["src", "Cli", "tests", "tools"]
 exclude = '^(\.venv|examples|modules|re)/'
-mypy_path = ["src", "Cli", "typings", ".", "re/tooling/ghidra/Generation"]
+mypy_path = ["src", "Cli", "typings", ".", "re/tooling/ghidra/Generation", "tools/ReviewCloudflare/Worker"]
 warn_unused_configs = true
 show_error_codes = true
 pretty = true

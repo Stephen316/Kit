@@ -1,0 +1,100 @@
+{
+  "Url": "https://kit-review-webhook.jdharcourt123.workers.dev",
+  "InitialDeploymentVersion": "3da306c6-961a-427e-a2cc-418cc4e52166",
+  "DispatchEnabled": false,
+  "WorkerSourceHashes": [
+    {
+      "Path": "AdmitMention.py",
+      "Sha256": "259cbc28a78587169dee501e0bf2fa1aa00f49e3dc8de267476978bf01f70ed8"
+    },
+    {
+      "Path": "DispatchReview.py",
+      "Sha256": "2c56dcdc9df30dce35606520e41b9421784da406b532a7b9008f2dc31ce10be2"
+    },
+    {
+      "Path": "Entry.py",
+      "Sha256": "bd548521eebe4395894a8e0f284190ea86ff95d5e1c50424aac16645e23a0a8e"
+    },
+    {
+      "Path": "GithubCall.py",
+      "Sha256": "c12efed96b67aea673c9ddb285589891b79e796163e90ee424a1980c8ae1a1d6"
+    },
+    {
+      "Path": "HandleWebhook.py",
+      "Sha256": "5cd09e65b78776fa259d6db304c49e5466058e35114a8feb9d4993709a7050a0"
+    },
+    {
+      "Path": "ReadBody.py",
+      "Sha256": "676d77308bc24923cb51c1feb5ad99e40cb05f45b909abea9c9f8e356bb86a86"
+    },
+    {
+      "Path": "ReadComment.py",
+      "Sha256": "0886d7dea17afb20c3523561fc36ce91a8c680ec4b294617c9a3ebb727b5d050"
+    },
+    {
+      "Path": "ReadDelivery.py",
+      "Sha256": "b4e512b307952e13a0eed15f3da333f4a36f472bf6c95735473cdb6203f092cf"
+    },
+    {
+      "Path": "ReadEvent.py",
+      "Sha256": "df0c21fa70643a1391d7aa004439a6ebd03b12061983d4c7ef54cdb41d25bedd"
+    },
+    {
+      "Path": "ReadObject.py",
+      "Sha256": "0283bf05a1e9a038c247a40d421536005a414b280d5287686cd7919c44d9a6f1"
+    },
+    {
+      "Path": "ReadPull.py",
+      "Sha256": "3e25672c8ebee53eb1eabaf814dbd687080841f85200ae371abe90a95d1ffe09"
+    },
+    {
+      "Path": "ReadRegistry.py",
+      "Sha256": "490d625f8fcb79132490938b0e3ab7c9cdcfcef8ae34a150039c8e1c8c2e7446"
+    },
+    {
+      "Path": "ReadResponse.py",
+      "Sha256": "ea14bc31dd9160fc2a79fb3ac02127018e36d3f5baccd4f577dd71fb9a4a556e"
+    },
+    {
+      "Path": "ReadToken.py",
+      "Sha256": "422e7e9751d2a0fb500d692f42ecb07698209e0e25acea9f84432285648b031d"
+    }
+  ],
+  "LiveChecks": {
+    "Health": 200,
+    "UnsignedPost": 401,
+    "SignedPing": 200,
+    "SecurityHeaders": ["Content-Security-Policy", "Strict-Transport-Security"]
+  },
+  "Limits": "Actual signed GitHub ping verified; authorized issue-comment acknowledgement, protected review dispatch and model-to-native-review acceptance remain pending until PR 410 reaches the default branch",
+  "DeploymentVersion": "3d30d6c6-eb89-4bb3-a4e5-c6b75c7806ff",
+  "AppKeyStored": true,
+  "AppKeyAuthorization": "Explicit owner authorization on 2026-11-29",
+  "AppTokenProbe": "Real local workerd signed a JWT and minted an installation token; synthetic inadmissible repository prevented all reactions dispatch reviews and model execution; private probe files deleted",
+  "WebhookConfigured": true,
+  "GitHubEventsObserved": ["commit_comment", "issue_comment"],
+  "Limit": "Dispatch remains disabled until PR 410 reaches the protected default branch; actual authorized issue-comment acknowledgement and review timing still need acceptance",
+  "GitHubSignedPing": {
+    "DeliveryId": "3856689270842466304",
+    "HttpStatus": 200,
+    "DurationSeconds": 0.49,
+    "DeliveredAt": "2026-11-29T00:08:10.651Z"
+  },
+  "RuntimeSdk": "1.9.6",
+  "DependencyCooldownDays": 7,
+  "DisabledRedeploymentChecks": {
+    "Health": {
+      "HttpStatus": 200,
+      "SecurityHeaders": true,
+      "Body": "{\"status\": \"dispatch disabled\"}"
+    },
+    "UnsignedPost": {
+      "HttpStatus": 401,
+      "SecurityHeaders": true
+    },
+    "SignedPing": {
+      "HttpStatus": 200,
+      "SecurityHeaders": true
+    }
+  }
+}

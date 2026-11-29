@@ -3,9 +3,15 @@
 Follow [AGENTS.md](AGENTS.md). Agents MUST activate the repository's only skill,
 [standard-pr-practice](.agents/skills/standard-pr-practice/SKILL.md), every time they
 work on this repository, before any task, including investigation, documentation,
-skill edits, implementation, and PR follow-up. Read every reviewer and its exact request comment
+skill edits, implementation, and PR follow-up. Read every reviewer and its trigger
 from the `Reviewers` array in the sole source of truth,
 [ReviewBot.json](.agents/skills/standard-pr-practice/ReviewBot.json).
+Review runs only after an authorized mention. Opening or updating a PR does not request it.
+When work is nearly ready, needs approval, or is being prepared for merge,
+post one complete `AccountReview.MentionCommands` entry from that registry as a new PR comment.
+Check for an existing request on the current head before posting; request again after material repairs are ready.
+Never invoke removed reviewers or slash commands.
+Verify the configured app reviewed the current head; a request or reaction is not approval.
 
 Follow the [documentation and gotcha rules](AGENTS.md#documentation-and-gotchas).
 

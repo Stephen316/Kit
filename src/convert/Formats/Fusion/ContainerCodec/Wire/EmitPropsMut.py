@@ -6,7 +6,9 @@ from convert.Formats.Fusion.SegmentCodec.Manifest.ManifestSink import ManifestSi
 
 
 # the props operation needs a consistent construction rule so archive members retain their native ownership and reference relationships
-def EmitPropsMut(SinkValue: ManifestSink, Properties: tuple[tuple[str, str], ...]) -> None:
+def EmitPropsMut(
+    SinkValue: ManifestSink, Properties: tuple[tuple[str, str], ...]
+) -> None:
     SinkValue.AddCount(Properties, KMaxProperties)
     Names: set[str] = set()
     for Entry in Properties:

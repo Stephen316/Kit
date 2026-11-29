@@ -31,11 +31,22 @@ from interchange.geometry.Models.Sketch import SketchEntity
 
 # centralizes shared evidence so every related assertion uses one value
 KSample = (
-    FilePath(__file__).resolve().parents[4] / "re" / "solidworks" / "examples" / ".SLDPRT" / "example.SLDPRT"
+    FilePath(__file__).resolve().parents[4]
+    / "re"
+    / "solidworks"
+    / "examples"
+    / ".SLDPRT"
+    / "example.SLDPRT"
 )
 
 # centralizes shared evidence so every related assertion uses one value
-KCorpus = FilePath(__file__).resolve().parents[4] / "re" / "solidworks" / "examples" / "Random"
+KCorpus = (
+    FilePath(__file__).resolve().parents[4]
+    / "re"
+    / "solidworks"
+    / "examples"
+    / "Random"
+)
 
 # centralizes shared evidence so every related assertion uses one value
 KTwoZeroTwoSix = frozenset(
@@ -45,10 +56,6 @@ KTwoZeroTwoSix = frozenset(
         if ItemValueA
     )
 )
-
-
-
-
 
 
 # keeps this focused behavior isolated so regressions remain immediately visible
@@ -73,10 +80,6 @@ def TestPCRTDD() -> None:
         Capability.BREP,
         Capability.NATIVE_PAYLOADS,
     }
-
-
-
-
 
 
 # keeps this focused behavior isolated so regressions remain immediately visible
@@ -105,22 +108,6 @@ def TestPSDDNDOIN() -> None:
     )
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 # keeps this focused behavior isolated so regressions remain immediately visible
 def TestCDSDNRDTON() -> None:
     Archive = SldprtArchive.open(KSample)
@@ -138,8 +125,6 @@ def TestCDSDNRDTON() -> None:
     assert SketchA.profiles[0].dimension_kind == "diameter"
     assert SketchA.dimensions[0].kind == "diameter"
     assert SketchA.dimensions[0].native_offset is not None
-
-
 
 
 # keeps this focused behavior isolated so regressions remain immediately visible
@@ -450,16 +435,6 @@ def TestARLEBNMI() -> None:
         assert (Geometry.end.x, Geometry.end.y) == PytestLib.approx(EndInfo)
 
 
-
-
-
-
-
-
-
-
-
-
 # keeps this focused behavior isolated so regressions remain immediately visible
 @PytestLib.mark.skipif(
     not (KCorpus / "Engine_Block.SLDPRT").is_file(),
@@ -504,8 +479,6 @@ def TestEFWTSHAND() -> None:
     assert any((Definition.object_data["record_data"] for Definition in NativeA))
 
 
-
-
 # keeps this focused behavior isolated so regressions remain immediately visible
 def TestAAMARNJ() -> None:
     SourceDoc = KSample.read_bytes()
@@ -524,7 +497,9 @@ def TestAAMARNJ() -> None:
     reason="the SOLIDWORKS corpus is not present in this checkout",
 )
 def TestELSCD() -> None:
-    Examples = FilePath(__file__).resolve().parents[4] / "re" / "solidworks" / "examples"
+    Examples = (
+        FilePath(__file__).resolve().parents[4] / "re" / "solidworks" / "examples"
+    )
     Parts = sorted(
         (
             TargetPath

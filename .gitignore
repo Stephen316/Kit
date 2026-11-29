@@ -2,6 +2,7 @@
 .hoplite/**
 !.hoplite/
 .env.local
+/ReviewAuth/
 .vercel/
 .metadata
 bin/

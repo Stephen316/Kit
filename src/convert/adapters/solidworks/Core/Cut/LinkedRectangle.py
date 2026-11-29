@@ -9,7 +9,12 @@ from convert.adapters.solidworks.Sketch.InlineSketch import InlineRead
 from interchange.Core.Common import FreezeMapping
 from interchange.Enums.EnumGeometry import GeometryKind
 from interchange.geometry.Models.GeometryCurves import PointGeometry
-from interchange.geometry.Models.Sketch import ConstraintRef, Sketch, SketchEntity, SketchRelation
+from interchange.geometry.Models.Sketch import (
+    ConstraintRef,
+    Sketch,
+    SketchEntity,
+    SketchRelation,
+)
 from interchange.geometry.Models.VectorPlane import PlaneVector
 
 
@@ -20,14 +25,20 @@ def LinkedRectPts(
     Report = Profile.Geometry
     return tuple(
         SketchEntity(
-            f"{SketchId}:native-point:{PointValue['id'][1]}", GeometryKind.KPoint,
+            f"{SketchId}:native-point:{PointValue['id'][1]}",
+            GeometryKind.KPoint,
             PointGeometry(PlaneVector(*Position)),
             provenance=RectSource(
-                str(PointValue["id"][1]), StreamName, Source, "sketch-point",
+                str(PointValue["id"][1]),
+                StreamName,
+                Source,
+                "sketch-point",
             ),
         )
         for PointValue, Position, Source in zip(
-            Report["point_relation_tallies"], ReadMmPoints(Profile), Profile.Members.Points,
+            Report["point_relation_tallies"],
+            ReadMmPoints(Profile),
+            Profile.Members.Points,
             strict=True,
         )
     )
@@ -49,29 +60,41 @@ def LinkedRectAxes(
 
 
 # configuration owned members seed the same checked projection used by ordinary rectangles
-def SeedLinkedRect(SketchValue: Sketch, Profile: ProfileSketch, StreamName: str) -> Sketch:
+def SeedLinkedRect(
+    SketchValue: Sketch, Profile: ProfileSketch, StreamName: str
+) -> Sketch:
     RequireArch(
-        (SketchValue.entities, SketchValue.closed_profile_entity_ids), ((), ()),
+        (SketchValue.entities, SketchValue.closed_profile_entity_ids),
+        ((), ()),
         "empty linked rectangle before materialization",
     )
     RequireArch(
-        all(Value.kind not in ("horizontal", "vertical") for Value in SketchValue.constraints),
-        True, "only saved axis identities can seed the empty perimeter",
+        all(
+            Value.kind not in ("horizontal", "vertical")
+            for Value in SketchValue.constraints
+        ),
+        True,
+        "only saved axis identities can seed the empty perimeter",
     )
     DataValue = InlineRead(Profile.Geometry, Profile.Coincidences, Profile.Members)
     Lines = BuildCutLoop(DataValue, SketchValue.id, StreamName)
     Points = LinkedRectPts(Profile, SketchValue.id, StreamName)
     RequireArch(
-        len({Value.id for Value in Points}), len(Points), "unique linked rectangle point identities"
+        len({Value.id for Value in Points}),
+        len(Points),
+        "unique linked rectangle point identities",
     )
     return Replace(
-        SketchValue, entities=(*Lines, *Points),
+        SketchValue,
+        entities=(*Lines, *Points),
         closed_profile_entity_ids=(tuple(Value.id for Value in Lines),),
         constraints=(*SketchValue.constraints, *LinkedRectAxes(Profile, Lines)),
-        attributes=FreezeMapping({
-            **SketchValue.attributes,
-            "native_geometry_source": "typed-config-rectangle",
-            "native_profile_count": 1,
-            "native_sketch_object_id": Profile.SketchIndex,
-        }),
+        attributes=FreezeMapping(
+            {
+                **SketchValue.attributes,
+                "native_geometry_source": "typed-config-rectangle",
+                "native_profile_count": 1,
+                "native_sketch_object_id": Profile.SketchIndex,
+            }
+        ),
     )

@@ -1,37 +1,33 @@
 import json as JsonTools
 import os as OsTools
 from pathlib import Path
-from typing import cast
 
 from CheckPull import CheckPull
-from HasReport import HasReport
+from HasMention import HasMention
 from ObjectMap import ObjectMap
+from Runtime.ReadDeadline import ReadDeadline
+from Security.ResolveChannel import ResolveChannel
 
 
-# queued automatic requests must reuse published receipts without delaying acknowledgement or rotating stale account credentials
+# queued duplicate mention requests must not rotate account credentials after their native receipt exists
 def SelectRuntime() -> None:
     Context = ObjectMap(JsonTools.loads(Path("ReviewInput/Context.json").read_text()))
     Evidence = ObjectMap(Context["evidence"])
     RepoName = OsTools.environ["GITHUB_REPOSITORY"]
     PullData = CheckPull(RepoName, Evidence)
-    EventData = ObjectMap(
-        JsonTools.loads(Path(OsTools.environ["GITHUB_EVENT_PATH"]).read_text())
-    )
-    Inputs = ObjectMap(EventData.get("inputs", {}))
+    CommentId = Context.get("mention_comment")
+    if PullData["state"] != "open" or type(CommentId) is not int or CommentId < 1:
+        raise ValueError("Account runtime requires an admitted mention")
     Config = ObjectMap(
         JsonTools.loads(
             Path(".agents/skills/standard-pr-practice/ReviewBot.json").read_text()
         )
     )
     Settings = ObjectMap(Config["AccountReview"])
-    Settings["UserId"] = ObjectMap(cast(list[object], Config["Reviewers"])[0])["UserId"]
-    ShouldRun = (
-        Context.get("mention_comment") is not None
-        or str(Inputs.get("force", "false")).lower() == "true"
-        or bool(Inputs.get("id"))
-        or not HasReport(RepoName, Evidence, Settings, PullData)
-    )
-    with Path(OsTools.environ["GITHUB_OUTPUT"]).open("a") as OutputFile:
+    ShouldRun = not HasMention(RepoName, str(Evidence["head_sha"]), CommentId, Settings)
+    if ShouldRun:
+        ReadDeadline(Context, 40)
+    with ResolveChannel(OsTools.environ["GITHUB_OUTPUT"]).open("a") as OutputFile:
         OutputFile.write(f"run={'true' if ShouldRun else 'false'}\n")
 
 

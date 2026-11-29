@@ -10,7 +10,7 @@ Activate this skill before every repository task, including work on this skill i
 
 For an authorized repository change, implement the user's requested change, open its own scoped PR, clear every existing readiness gate on the current remote revision, and leave it open unless a verified repository administrator explicitly asks the agent to merge it. Stay with it through verified PR readiness, an authorized merge, or a specific external or authorization blocker. Do the work in the active task; do not stop at a plan, diagnosis, first push, or PR link.
 
-This incorporates CI repair, review follow-up, and merge-conflict resolution; no separate skills need to be installed or invoked. Read [ReviewBot.json](ReviewBot.json) at activation and again before requesting review. Its `Reviewers` array is the sole source of reviewer identities, native report names, and trigger configuration. For an entry with `Trigger: schedule`, follow the automatic workflow on each proposed head through event dispatch and scheduled recovery regardless of CI failures or merge conflicts. For explicit reassessment, post one exact command from `AccountReview.MentionCommands` as the complete new PR comment; the commenter must have current write, maintain, or admin permission. Use the configured workflow dispatch with input `pull` and optional `force` for manual retries or input `comment` for an authorized mention. For a comment-triggered entry, submit its `Comment` verbatim once per accepted head. Follow the review timing below and never invoke a removed reviewer as a fallback. Add or change reviewers in that file alone. Missing, invalid, or empty configuration is a blocker, never permission to guess a trigger. Keep reviewer brands, handles, app slugs, account IDs, report names, and wake words out of other instructions, scripts, tests, and docs. All configured reviewers must pass their native reports and submit an actual `APPROVED` review on the current head before the PR is ready. Address every finding from every verified account or app, including top-level and advisory reports. Do not invoke an unconfigured fallback. Report independently enforced repository requirements separately. The canonical skill lives in `.agents/skills/standard-pr-practice`; Claude Code follows the root `CLAUDE.md` link to that same canonical skill. This repo does not register a separate native Claude Code slash command; use the plain-text request `use standard-pr-practice to <requested change>`. Keep one repository source rather than separate global Codex or Claude Code copies.
+This incorporates CI repair, review follow-up, and merge-conflict resolution; no separate skills need to be installed or invoked. Read [ReviewBot.json](ReviewBot.json) at activation and again before requesting review. Its `Reviewers` array is the sole source of reviewer identities, native report names, and trigger configuration. Reviews run only after an authorized mention. When work is nearly ready, needs approval, or is being prepared for merge, post one exact command from `AccountReview.MentionCommands` as the whole new PR comment. The commenter must have current write, maintain, or admin permission. Check for an existing current-head request before posting; request again after material repairs are ready or a prior neutral review needs reassessment after CI passes. Opening, pushing, editing, ready-for-review transitions and scheduled scans do not start reviews. A workflow dispatch retry must identify an authorized unhandled mention with input `comment`; no bare PR or legacy CI input is supported. Follow the review timing below and never invoke a removed reviewer as a fallback. Add or change reviewers in that file alone. Missing, invalid, or empty configuration is a blocker, never permission to guess a trigger. Keep reviewer brands, handles, app slugs, account IDs, report names, and wake words out of other instructions, scripts, tests, and docs. All configured reviewers must pass their native reports and submit an actual `APPROVED` review on the current head before the PR is ready. Address every finding from every verified account or app, including top-level and advisory reports. Do not invoke an unconfigured fallback. Report independently enforced repository requirements separately. The canonical skill lives in `.agents/skills/standard-pr-practice`; Claude Code follows the root `CLAUDE.md` link to that same canonical skill. This repo does not register a separate native Claude Code slash command; use the plain-text request `use standard-pr-practice to <requested change>`. Keep one repository source rather than separate global Codex or Claude Code copies.
 
 ## Review coverage and bounded delivery
 
@@ -31,6 +31,11 @@ The model still assesses semantics and every other readiness gate remains requir
 Publish reviews with the actual native verdict, a score out of five, explicit coverage,
 findings grouped by P1/P2/P3 and collapsible revision and approval verification.
 Preserve the final canonical mention and snapshot receipts used for deduplication.
+Attach applicable findings to native diff conversations with code context and resolution controls.
+P1 and P2 findings block approval; P3 suggestions are advisory and may accompany approval.
+Require concrete evidence for blocking defects rather than optional polish or speculative concerns.
+Coverage, scope, minimum score, current CI, identity and revision checks still qualify approval.
+Partial coverage or a low score alone produces a neutral review without approval.
 
 ## Complete coding and quality standards
 
@@ -184,7 +189,7 @@ classifies it as `HIGH` or `EXTREME`.
   research artifact policy.
 - Retain needed evidence and close completed task-owned Hopper documents
   promptly. Coordinate use of the shared REA connection when applicable.
-- Start CI and automatic revision reviews as work proceeds. After the full
+- Start CI as work proceeds and request review when work is nearly ready. After the full
   requested scope and its pre-review acceptance evidence are complete, require
   current-head review and follow up on every configuration entry and finding.
   Current-head approval and passing native reports remain required before
@@ -223,9 +228,11 @@ Open the PR with explicit base and head and a description of the final problem, 
 
 ## 2. Start CI and schedule review
 
-Opening the PR begins CI and mergeability follow-up for the observed head/base pair. A newly opened PR with no results is waiting.
+Opening the PR begins CI and mergeability follow-up for its observed head and base. It does not start model review.
 
-For ordinary PRs, review is due at opening; workflow-triggered review executes on every proposed head independently of CI status. Large PRs also receive revision reviews while work continues; readiness still requires complete scope and every existing gate. Once review is due, inventory each configured reviewer's results and threads and follow [the review request procedure](references/ReviewFindings.md#request-review-for-the-current-head) for the current head and every accepted revision. Verify that the resulting review covers that head. Report an unavailable result without switching bots or changing repository settings.
+When the bounded work is nearly ready, needs approval, or is being prepared for merge, request the configured reviewer with one complete `AccountReview.MentionCommands` entry as a new PR comment. Verify no request is already pending on that head. After material repairs, request again when ready. A fresh mention may reassess a neutral report once CI is successful. Mentions can run while CI fails or branches conflict; those conditions still restrict approval. Never invoke removed reviewer slash commands.
+
+Follow [the review request procedure](references/ReviewFindings.md#request-review-for-the-current-head), verify the responding app and exact reviewed head, and address its blocking findings. Missing approval remains a readiness blocker.
 
 Track a compact live record: target identity, accepted head SHA, current base SHA, applicable check/run/attempt IDs and URLs, the verified reviewer login or app identity, last observed review or trigger head, current result from every configured reviewer and its revision evidence, each finding and disposition, and mergeability/queue state. Refresh from GitHub whenever the head or base changes.
 
@@ -255,7 +262,7 @@ Immediately before handoff, refresh PR identity, exact head/base SHAs, the full 
 
 - Every expected applicable CI check has completed successfully for the current revision, including external and non-required CI; any legitimate skip/neutral is explained from unchanged conditional configuration
 - Every entry in `Reviewers` has successful current-head native reports and an actual `APPROVED` review on the current head, with every reported finding either fixed or answered with concrete evidence; a comment, green reviewer check, stale approval, or human approval cannot substitute, and no invented score requirement is added
-- All actionable findings from every configured reviewer are addressed, including findings in top-level comments and outdated threads; no unresolved threads from the bot or unevaluated concerns remain, and no blocking verdict is silently dismissed. A green or neutral check alone cannot clear a report containing findings
+- All blocking P1 and P2 findings from every configured reviewer are fixed or answered with evidence, including top-level comments and outdated threads. P3 suggestions remain visible and advisory; separately enforced conversation-resolution requirements still apply. No blocking verdict is silently dismissed, and a green or neutral check alone cannot clear a blocking finding
 - GitHub reports `MERGEABLE` or `mergeable: true` for the fresh head/base pair; `UNKNOWN`/`null` is pending, and `BLOCKED` is investigated for approvals/checks rather than assumed to mean conflicts
 - Required approvals and repository merge requirements are satisfied before merging; before queue enrollment, every gate that can run outside the queue must pass, and applicable merge-group checks must pass before the queued PR merges
 

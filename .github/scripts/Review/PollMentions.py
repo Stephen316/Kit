@@ -3,6 +3,7 @@ import os as OsTools
 from pathlib import Path
 from Input.SelectMention import SelectMention
 from ObjectMap import ObjectMap
+from Security.ResolveChannel import ResolveChannel
 
 
 # trusted polling admits mentions without exposing privileged workflows to public comment events
@@ -18,10 +19,10 @@ def PollMentions() -> None:
     if EventData is not None:
         Path("ReviewRequest").mkdir()
         Path("ReviewRequest/Event.json").write_text(JsonTools.dumps(EventData))
-        with Path(OsTools.environ["GITHUB_OUTPUT"]).open("a") as OutputFile:
+        with ResolveChannel(OsTools.environ["GITHUB_OUTPUT"]).open("a") as OutputFile:
             OutputFile.write("mention=true\n")
         return
-    with Path(OsTools.environ["GITHUB_OUTPUT"]).open("a") as OutputFile:
+    with ResolveChannel(OsTools.environ["GITHUB_OUTPUT"]).open("a") as OutputFile:
         OutputFile.write("mention=false\n")
 
 

@@ -1291,6 +1291,46 @@ jobs:
             test "$?" -eq 23
           fi
 
+      - name: Verify historical webhook checksum classification stays narrow
+        env:
+          HarnessSha: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          FixturePath=$(mktemp -d "${RUNNER_TEMP}/GitleaksWebhook.XXXXXX")
+          ConfigPath=$(mktemp "${RUNNER_TEMP}/GitleaksPolicy.XXXXXX")
+          ScannerPath="${RUNNER_TEMP}/gitleaks"
+          git show "${HarnessSha}:.github/config/Gitleaks.toml" > "${ConfigPath}"
+          Checksum=$(git show '5414982f2d7171f7cecfd9d5c716376dfd7c8a55:tools/ReviewCloudflare/Worker/ReadToken.py' | sha256sum | cut -d ' ' -f 1)
+          test "${Checksum}" = '422e7e9751d2a0fb500d692f42ecb07698209e0e25acea9f84432285648b031d'
+          mkdir -p "${FixturePath}/Documentation/Changes/Review"
+          EvidencePath="${FixturePath}/Documentation/Changes/Review/CloudflareWebhookEvidence.json"
+          printf '{"ReadToken.py":"%s"}\n' "${Checksum}" > "${EvidencePath}"
+          (
+            cd "${FixturePath}"
+            "${ScannerPath}" dir . --config "${ConfigPath}" --redact --exit-code 23
+          )
+          cp "${EvidencePath}" "${FixturePath}/Other.json"
+          if (
+            cd "${FixturePath}"
+            "${ScannerPath}" dir . --config "${ConfigPath}" --redact --exit-code 23
+          ); then
+            echo "::error::The webhook checksum classification accepted another file"
+            exit 1
+          else
+            test "$?" -eq 23
+          fi
+          rm -- "${FixturePath}/Other.json"
+          printf '{"ReadToken.py":"%s"}\n' "0${Checksum:1}" > "${EvidencePath}"
+          if (
+            cd "${FixturePath}"
+            "${ScannerPath}" dir . --config "${ConfigPath}" --redact --exit-code 23
+          ); then
+            echo "::error::The webhook checksum classification accepted an unknown value"
+            exit 1
+          else
+            test "$?" -eq 23
+          fi
+
       - name: Run Gitleaks history secret audit
         run: >-
           "${RUNNER_TEMP}/gitleaks" git

@@ -20,3 +20,10 @@ planning views. Copy-prompt and dispatch recipients must recheck ownership befor
 starting; do not run a scope already taken by another owner.
 
 Follow [the agent planning workflow](../Documentation/Planning/AgentWorkflow.md) at task start, state changes and handoff.
+
+Follow the configured account reviewer in the root instructions for every research PR.
+Review is mention only; opening or updating the PR does not start review.
+When the bounded delivery is nearly ready, needs approval, or is being prepared for merge, request review.
+For explicit reassessment, post one whole `AccountReview.MentionCommands` entry from
+[the reviewer registry](../.agents/skills/standard-pr-practice/ReviewBot.json) as a new PR comment.
+Never invoke removed reviewers or their slash commands.

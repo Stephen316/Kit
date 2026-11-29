@@ -4,13 +4,15 @@ import subprocess as ProcessTools
 from pathlib import Path
 
 from ObjectMap import ObjectMap
+from Security.ResolveInput import ResolveInput
 
 
 # rotated session tokens must replace the stored copy before another hosted job begins
 def SaveAuth() -> None:
-    AuthPath = Path(OsTools.environ["RUNNER_TEMP"]) / "ReviewAuth/auth.json"
+    AuthPath = Path("ReviewAuth/auth.json")
     if not AuthPath.exists():
         return
+    AuthPath = ResolveInput(str(AuthPath))
     try:
         AuthText = AuthPath.read_text()
         AuthData = ObjectMap(JsonTools.loads(AuthText))

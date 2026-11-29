@@ -12,9 +12,12 @@ including investigation, documentation, and edits to the skill itself.
 
 Read every entry in `Reviewers` from
 [ReviewBot.json](skills/standard-pr-practice/ReviewBot.json), the only source of
-reviewer identities, native report names, and exact request comments. Submit each
-entry's `Comment` verbatim once per head unless that reviewer already has a
-request or review for that head. Every configured reviewer must pass its native
+reviewer identities, native report names, and triggers. Review is mention only.
+When a PR is nearly ready, needs approval, or is being prepared for merge,
+post one complete `AccountReview.MentionCommands` entry from that registry as a new PR comment.
+Check for an existing current-head request first; opening or pushing alone does not request review.
+Never invoke removed reviewers or slash commands.
+Every configured reviewer must pass its native
 reports and submit an actual current-head `APPROVED` review before the PR is
 ready. Only an explicit
 request from a verified repository administrator authorizes agent queue

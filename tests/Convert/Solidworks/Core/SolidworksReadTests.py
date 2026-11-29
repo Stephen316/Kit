@@ -23,11 +23,24 @@ from convert.Geometry.Parasolid import (
 from tests.Interchange.Brep.BrepTests import triangle_brep as TriangleBrep
 
 # centralizes shared evidence so every related assertion uses one value
-KSample = FilePath(__file__).parents[4] / "re" / "solidworks" / "examples" / ".SLDPRT" / "example.SLDPRT"
+KSample = (
+    FilePath(__file__).parents[4]
+    / "re"
+    / "solidworks"
+    / "examples"
+    / ".SLDPRT"
+    / "example.SLDPRT"
+)
 
 # centralizes shared evidence so every related assertion uses one value
 KAssembly = (
-    FilePath(__file__).parents[4] / "re" / "solidworks" / "examples" / "Random" / "Pistons" / "Piston.SLDASM"
+    FilePath(__file__).parents[4]
+    / "re"
+    / "solidworks"
+    / "examples"
+    / "Random"
+    / "Pistons"
+    / "Piston.SLDASM"
 )
 
 

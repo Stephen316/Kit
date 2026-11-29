@@ -35,14 +35,16 @@ from tests.Convert.Solidworks.Core.RejectWrites import RejectWrites
 @TestMark.parametrize("IsNested", (False, True))
 @TestMark.parametrize("RelabelSource", (False, True))
 def TestSupportGate(
-    TmpPath: FilePath, NativePath: str, SupportSources: tuple[str, ...],
-    IsNested: bool, RelabelSource: bool
+    TmpPath: FilePath,
+    NativePath: str,
+    SupportSources: tuple[str, ...],
+    IsNested: bool,
+    RelabelSource: bool,
 ) -> None:
     Marked = OpenDocument(KRootPath / "re/automation/PairedCaptures" / NativePath)
     assert Marked.metadata.get(KResearchReadStatus) != "unqualified"
     assert any(
-        Sketch.attributes.get("support_plane_source")
-        in SupportSources
+        Sketch.attributes.get("support_plane_source") in SupportSources
         for Sketch in Marked.sketches
     )
     if RelabelSource:

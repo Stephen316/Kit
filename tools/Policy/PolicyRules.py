@@ -29,7 +29,15 @@ KToolPathSet = frozenset(
         "pyproject.toml",
         "src/convert/__main__.py",
         "uv.lock",
+        "tools/ReviewCloudflare/package.json",
+        "tools/ReviewCloudflare/package-lock.json",
+        "tools/ReviewCloudflare/pyproject.toml",
+        "tools/ReviewCloudflare/uv.lock",
         "typings/defusedxml/__init__.pyi",
+        "typings/js/__init__.pyi",
+        "typings/pyodide/__init__.pyi",
+        "typings/pyodide/ffi.pyi",
+        "typings/workers/__init__.pyi",
     }
 )
 

@@ -13,6 +13,10 @@ The [PR #272 merge-group plan](https://github.com/TryUniCAD/Kit/actions/runs/451
 The application and shared-coordination directories both supplied that basename.
 Collection stopped after discovering 7,758 cases; the shared dispatch scenario did not execute.
 
+The [reviewer audit at `8227d854`](https://github.com/TryUniCAD/Kit/actions/runs/46200887416) repeated this failure for `PublicationTests.py`.
+The new reviewer suite and the existing SOLIDWORKS research suite supplied the same basename.
+Collection stopped with 8,211 cases discovered; the fourteen new publication process scenarios did not execute.
+
 ## Workaround
 
 Give the new grouped fence module the unique basename `GroupedFenceTests.py`. Keep both test selections and every existing fence assertion.
@@ -20,3 +24,6 @@ The [grouped-session change](../../../Changes/Research/Supervisor/GroupedSmallFi
 
 The shared-coordination module uses `SharedQueueDispatchTests.py` to retain both dispatch scenarios in the complete suite.
 Its process command and assertions remain unchanged.
+
+The reviewer module uses `ReviewPublicationTests.py` to retain both publication suites.
+Verify the repair through complete-suite collection and execution, not source checks alone.

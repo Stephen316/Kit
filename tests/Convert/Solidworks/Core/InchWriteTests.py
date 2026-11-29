@@ -8,7 +8,9 @@ from convert import open_document as OpenDocument
 from convert import write_document as WriteDocument
 from convert.adapters.solidworks import SldprtArchive
 from convert.adapters.solidworks import build_sldprt as BuildSldprt
-from convert.adapters.solidworks.Container.Container import container_signatures as ContainerSignatures
+from convert.adapters.solidworks.Container.Container import (
+    container_signatures as ContainerSignatures,
+)
 from convert.adapters.solidworks.Core.Inch.BindInch import KUnresolvedInchDimension
 from tests.Convert.Api.ApiTestPaths import KRootPath
 
@@ -30,7 +32,9 @@ def UnboundInch(TmpPath: FilePath) -> FilePath:
     SourcePath = TmpPath / "Unbound.SLDPRT"
     _ = SourcePath.write_bytes(
         BuildSldprt(
-            Streams, file_id=Archive.file_id, format_version=Archive.format_version,
+            Streams,
+            file_id=Archive.file_id,
+            format_version=Archive.format_version,
             signatures=ContainerSignatures(Original),
         )
     )

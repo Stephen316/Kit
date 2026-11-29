@@ -1,0 +1,7 @@
+{
+  "name": "kit-review-cloudflare",
+  "private": true,
+  "devDependencies": {
+    "wrangler": "4.169.0"
+  }
+}

@@ -9,12 +9,26 @@ from typing import cast
 import pytest as Pytest
 
 
+# admission fixtures need their event and canonical registry inside one contained process directory
+def WriteInputs(
+    TempPath: Path, EventData: dict[str, object], Config: dict[str, object]
+) -> None:
+    WriteCount = (TempPath / "Event.json").write_text(JsonTools.dumps(EventData))
+    assert WriteCount > 0
+    RegistryPath = TempPath / ".agents/skills/standard-pr-practice/ReviewBot.json"
+    RegistryPath.parent.mkdir(parents=True)
+    WriteCount = RegistryPath.write_text(JsonTools.dumps(Config))
+    assert WriteCount > 0
+
+
 # the real admission command must reject public comment shapes without accessing protected credentials
 @Pytest.mark.parametrize(
     "CaseName",
     (
         "schedule",
         "workflow_dispatch",
+        "push",
+        "pull_request_target",
         "quoted",
         "issue",
         "bot",
@@ -61,16 +75,20 @@ def CheckMentionCli(CaseName: str) -> None:
         Comment["body"] = Command + " " * 129
     with TempTools.TemporaryDirectory() as TempName:
         TempPath = Path(TempName)
-        WriteCount = (TempPath / "Event.json").write_text(JsonTools.dumps(EventData))
-        assert WriteCount > 0
+        WriteInputs(TempPath, EventData, Config)
         Result = ProcessTools.run(
             [SysTools.executable, str(RootPath / ".github/scripts/Review/Admit.py")],
-            cwd=RootPath,
+            cwd=TempPath,
             env={
-                **OsTools.environ,
+                **{
+                    FieldName: FieldValue
+                    for FieldName, FieldValue in OsTools.environ.items()
+                    if FieldName not in ("REVIEW_EVENT_NAME", "REVIEW_EVENT_PATH")
+                },
                 "GITHUB_EVENT_NAME": (
                     CaseName
-                    if CaseName in ("schedule", "workflow_dispatch")
+                    if CaseName
+                    in ("schedule", "workflow_dispatch", "push", "pull_request_target")
                     else "issue_comment"
                 ),
                 "GITHUB_EVENT_PATH": str(TempPath / "Event.json"),
@@ -84,8 +102,4 @@ def CheckMentionCli(CaseName: str) -> None:
             timeout=20,
         )
         assert Result.returncode == 0, Result.stderr
-        assert (TempPath / "Output.txt").read_text() == (
-            "allowed=true\n"
-            if CaseName in ("schedule", "workflow_dispatch")
-            else "allowed=false\n"
-        )
+        assert (TempPath / "Output.txt").read_text() == "allowed=false\n"

@@ -17,8 +17,12 @@ def EmitAtom(Value: KEntityValue, Shape: WireType) -> bytes:
             Numeric = float(Value)
         except OverflowError:
             raise ValueError("Fusion entity scalar exceeds binary64 range") from None
-        if not IsFinite(Numeric) or (Shape.KindValue == "f32" and abs(Numeric) > 3.4028234663852886e38):
-            raise ValueError("Fusion entity floating scalar is nonfinite or out of range")
+        if not IsFinite(Numeric) or (
+            Shape.KindValue == "f32" and abs(Numeric) > 3.4028234663852886e38
+        ):
+            raise ValueError(
+                "Fusion entity floating scalar is nonfinite or out of range"
+            )
         return PackValue("<" + Format, Numeric)
     if Shape.KindValue == "bool":
         if type(Value) is not bool:

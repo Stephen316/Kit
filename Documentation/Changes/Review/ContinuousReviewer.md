@@ -1,5 +1,7 @@
 # Review every proposed revision
 
+Trigger behavior described here is superseded by [mention-only review](MentionOnlyReview.md).
+
 PR creation, source commits, description edits and draft changes request review through a metadata-only dispatcher.
 The account workflow runs trusted default-branch code in its protected environment.
 Failed CI, draft status and merge conflicts do not prevent analysis or publication of findings.

@@ -15,7 +15,6 @@ from interchange.Core.Reflection import GetFieldMap
 from interchange.serialization.RecordType import DataRecord
 from interchange.serialization.Wire import ResolveField
 
-
 # model decorators preserve each concrete class identity through dataclass transformation
 KModelValue = TypeVar("KModelValue")
 
@@ -90,7 +89,9 @@ def ModelDataMut(
     DefaultMap: TypeMap[str, object] | None = None,
     FactoryMap: TypeMap[str, ValueFactory[[], object]] | None = None,
     KeywordOnly: frozenset[str] = KEmptyKeywords,
-) -> ValueFactory[[type[KModelValue]], type[KModelValue]]: ...  # lgtm[py/ineffectual-statement]
+) -> ValueFactory[
+    [type[KModelValue]], type[KModelValue]
+]: ...  # lgtm[py/ineffectual-statement]
 
 
 # dynamic defaults keep instance fields distinct from true class constants during static checks
