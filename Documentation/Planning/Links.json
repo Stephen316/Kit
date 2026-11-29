@@ -283,6 +283,25 @@
   "Schedules": [],
   "ExtraTasks": [
     {
+      "Id": "CaptureRpcRecovery",
+      "Name": "Count SOLIDWORKS RPC recovery independently of unrelated retries",
+      "Status": "active",
+      "Owner": "jdharcourt bounded repair; original PR author usehoplite retained",
+      "Agent": "T3 Code Codex session d4a0abca-0c36-4016-86a6-6e5046edcfe1 gpt-6.1-sol high",
+      "Runner": "OpenAI",
+      "Dependencies": [
+        "A03",
+        "A08"
+      ],
+      "Source": "Documentation/Changes/Research/Supervisor/Catalogue/SolidWorksRpcAttemptHistory.md",
+      "Branch": "codex/capture-resilience",
+      "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/381",
+      "Exit": "Real controller and supervisor process scenarios cover unrelated failure before first RPC loss and rejection after repeated RPC loss; current head CI and configured approval; native capture acceptance remains open",
+      "Blocker": "Integrated accepted main 78a22a3df6eafb54b6b2eba36e462bbec9e8f27c with RPC-specific accounting preserved; recovery controller process passed 27.86s on Python3.14.7 and planning freshness passed. Fresh remote CI, review disposition and native merge-queue acceptance remain pending; native Windows COM/CAD qualification remains unclaimed.",
+      "Verification": "Actual controller and supervisor process scenario passed on Python 3.14.7 in 23.37 seconds at code revision 6ace52426b895d550f4a10813e359e8734ddabfa; all nonreview PR checks passed on that head; native CAD acceptance and queue execution remain unclaimed",
+      "ForgeObservation": "Documentation/Planning/CaptureRepairObservation.json"
+    },
+    {
       "Id": "ReviewerViewCoverage",
       "Name": "Exact reconstruction for omitted generated planning views",
       "Status": "active",
@@ -290,7 +309,9 @@
       "Agent": "T3 Code Codex session 68b4931b-911d-41c6-beaa-9fa7a9348e6b",
       "Runner": "OpenAI",
       "Parent": "ReviewerCoverage",
-      "Dependencies": ["ReviewerCoverage"],
+      "Dependencies": [
+        "ReviewerCoverage"
+      ],
       "Source": "Documentation/Changes/Review/GeneratedViewCoverage.md",
       "Branch": "t3/unified-cad-pr-review",
       "Exit": "Real context CLI verifies all seven supported outputs before and after with unchanged trusted generator and fully supplied changed inputs; tampering including manifest and html plus symlink dependency and stale base controls refuse coverage; current-head CI and native approval",
@@ -320,7 +341,9 @@
       "Agent": "T3 Code Codex session feat/reviewer-live-deployment-20261129",
       "Runner": "OpenAI",
       "Parent": "AccountReviewer",
-      "Dependencies": ["ReviewerInline"],
+      "Dependencies": [
+        "ReviewerInline"
+      ],
       "Source": "Documentation/Changes/Review/CloudflareAccountReviewer.md",
       "Branch": "feat/reviewer-live-deployment-20261129",
       "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/413",
@@ -359,7 +382,11 @@
         "Receipt": "Documentation/Changes/Review/CloudflareLiveDeployment.json",
         "EvidenceBranch": "feat/reviewer-live-deployment-20261129",
         "PublicImageVerified": true,
-        "CompletedFindingTrials": [46255782018, 46255982588, 46256777293],
+        "CompletedFindingTrials": [
+          46255782018,
+          46255982588,
+          46256777293
+        ],
         "CleanApproval": {
           "Run": 46258676465,
           "Head": "be50a9f8c90c19ee52e45604c417bfae8b4b46d9",
@@ -458,7 +485,9 @@
       "Agent": "T3 Code Codex session feat/reviewer-inline-findings-20261128",
       "Runner": "OpenAI",
       "Parent": "AccountReviewer",
-      "Dependencies": ["ReviewerInline"],
+      "Dependencies": [
+        "ReviewerInline"
+      ],
       "Source": "Documentation/Changes/Review/MentionOnlyReview.md",
       "Branch": "feat/reviewer-inline-findings-20261128",
       "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/410",
@@ -648,11 +677,21 @@
       },
       "QueueRecovery": {
         "cancelled_unstarted_obsolete_runs": [
-          46177357162, 46176540985, 46176257774, 46176229256, 46176052748,
-          46175967452, 46175866883, 46175661252, 46175618779, 46175384057,
+          46177357162,
+          46176540985,
+          46176257774,
+          46176229256,
+          46176052748,
+          46175967452,
+          46175866883,
+          46175661252,
+          46175618779,
+          46175384057,
           46173702647
         ],
-        "skipped_runs": [46175271964],
+        "skipped_runs": [
+          46175271964
+        ],
         "obsolete_revision": "68cec987d0b720762ae95f2f92799eb113d23b44",
         "fixed_revision": "141f396f183220e691194907cdcacb7ba56d9ce6",
         "active_account_run_cancelled": false,
@@ -674,7 +713,8 @@
         "QueueRecovery": {
           "reason": "Confirmed account refresh failure; new admission temporarily disabled for safe recovery",
           "cancelled_requests_without_active_account_job": [
-            46182044945, 46181993657
+            46182044945,
+            46181993657
           ],
           "active_account_jobs_preserved": [],
           "other_runs_skipped": [],
@@ -935,7 +975,9 @@
       "Name": "Local decoded-document and evidence inspector",
       "Status": "proposed",
       "Owner": "Unassigned",
-      "Dependencies": ["B01"],
+      "Dependencies": [
+        "B01"
+      ],
       "Source": "Documentation/Planning/README.md",
       "Exit": "Proposed scope requiring specification and owner claim; implemented behavior must pass process or browser acceptance and accessibility checks",
       "Area": "UI/UX"
@@ -945,7 +987,10 @@
       "Name": "Conversion setup and route eligibility interface",
       "Status": "proposed",
       "Owner": "Unassigned",
-      "Dependencies": ["B01", "B12"],
+      "Dependencies": [
+        "B01",
+        "B12"
+      ],
       "Source": "Documentation/Planning/README.md",
       "Exit": "Proposed scope requiring specification and owner claim; implemented behavior must pass process or browser acceptance and accessibility checks",
       "Area": "UI/UX"
@@ -955,7 +1000,9 @@
       "Name": "Preservation differences and refusal explanation interface",
       "Status": "proposed",
       "Owner": "Unassigned",
-      "Dependencies": ["B12"],
+      "Dependencies": [
+        "B12"
+      ],
       "Source": "Documentation/Planning/README.md",
       "Exit": "Proposed scope requiring specification and owner claim; implemented behavior must pass process or browser acceptance and accessibility checks",
       "Area": "UI/UX"
@@ -965,7 +1012,9 @@
       "Name": "Research queue and blocked-work interface",
       "Status": "proposed",
       "Owner": "Unassigned",
-      "Dependencies": ["A03"],
+      "Dependencies": [
+        "A03"
+      ],
       "Source": "Documentation/Planning/README.md",
       "Exit": "Proposed scope requiring specification and owner claim; implemented behavior must pass process or browser acceptance and accessibility checks",
       "Area": "UI/UX"
@@ -975,7 +1024,9 @@
       "Name": "Keyboard navigation and accessible status reporting",
       "Status": "proposed",
       "Owner": "Unassigned",
-      "Dependencies": ["UiInspector"],
+      "Dependencies": [
+        "UiInspector"
+      ],
       "Source": "Documentation/Planning/README.md",
       "Exit": "Proposed scope requiring specification and owner claim; implemented behavior must pass process or browser acceptance and accessibility checks",
       "Area": "UI/UX"
@@ -985,7 +1036,9 @@
       "Name": "CLI workflow and recovery improvements",
       "Status": "proposed",
       "Owner": "Unassigned",
-      "Dependencies": ["B10"],
+      "Dependencies": [
+        "B10"
+      ],
       "Source": "Documentation/Planning/README.md",
       "Exit": "Proposed scope requiring specification and owner claim; implemented behavior must pass process or browser acceptance and accessibility checks",
       "Area": "UI/UX"
@@ -1007,7 +1060,10 @@
       "Name": "Direct local and Hoplite agent dispatch",
       "Status": "proposed",
       "Owner": "Unassigned",
-      "Dependencies": ["A03", "UiPlanning"],
+      "Dependencies": [
+        "A03",
+        "UiPlanning"
+      ],
       "Source": "Documentation/Planning/README.md",
       "Area": "UI/UX",
       "Exit": "Supported authenticated runtime adapters launch real jobs from the board, atomically claim and recheck bounded scopes, publish job and agent identities, update native status and assignees, and retain receipts; unavailable adapters stay visibly unavailable and credentials never enter the static client"
@@ -1034,9 +1090,9 @@
         "Verification": "Local publisher process acceptance and policy checks; current-head CI and live deployment pending",
         "QueueRepair": "Reload and reauthorize live comment after account queue; no request artifact dependency; separate protected acknowledgement outside account lock; completion can recover immutable workflow comment identity",
         "QueueVerification": "25 publisher process and workflow policy checks passed locally; pedantic Zizmor passed; current-head remote CI and model review pending"
-        }
-      },
-      {
+      }
+    },
+    {
       "Id": "ReviewerPatchBudget",
       "Name": "Complete source snapshots within the encoded review budget",
       "Status": "active",
@@ -1045,7 +1101,9 @@
       "Runner": "OpenAI",
       "Blocker": "Rename identity is now retained through trimming, generated receipts and explicit omissions; all20realcontext cases passed72.39s at58b6577111ab7b436608a26da1e6cca0c86287d3. Current-head remote CI, legacy review disposition, native queue acceptance and native project synchronization remain pending.",
       "FollowupEvidence": "Generated patch pressure reproduces incomplete coverage in the earlier collector; repaired collector and all seventeen context and reconstruction scenarios pass in 65.05 seconds on Python 3.14.7; scoped Mypy Black Ruff and steering pass; local Pyright bootstrap unavailable",
-      "Dependencies": ["ReviewerHosted"],
+      "Dependencies": [
+        "ReviewerHosted"
+      ],
       "Source": "Documentation/Changes/Review/CompleteSourceBudget.md",
       "Exit": "Fifteen real Git/context and generated reconstruction scenarios passed in 120.88 seconds; both final-metadata regressions reproduce the old failure and now publish bounded honest coverage. The frozen PR225 input retains 120 snapshots in 789581 bytes and its two count-limit omissions. Current-head CI, configured approval and remote project synchronization remain pending; no source limit or trust gate changes",
       "Area": "Infrastructure",
@@ -1071,34 +1129,102 @@
   "Dependencies": {
     "B01": [],
     "B02": [],
-    "B03": ["B02"],
-    "B04": ["B03"],
-    "B05": ["B02", "B03", "B04"],
-    "B06": ["B05"],
-    "B07": ["B06"],
+    "B03": [
+      "B02"
+    ],
+    "B04": [
+      "B03"
+    ],
+    "B05": [
+      "B02",
+      "B03",
+      "B04"
+    ],
+    "B06": [
+      "B05"
+    ],
+    "B07": [
+      "B06"
+    ],
     "B08": [],
-    "B09": ["B01", "B05"],
+    "B09": [
+      "B01",
+      "B05"
+    ],
     "B10": [],
     "B11": [],
-    "B12": ["B01"],
-    "B13": ["A07", "A08", "A14"],
-    "B14": ["B10", "B11", "B12"],
+    "B12": [
+      "B01"
+    ],
+    "B13": [
+      "A07",
+      "A08",
+      "A14"
+    ],
+    "B14": [
+      "B10",
+      "B11",
+      "B12"
+    ],
     "A01": [],
-    "A02": ["A01"],
-    "A03": ["A01"],
-    "A04": ["A01"],
-    "A05": ["A01"],
-    "A06": ["A04", "A05"],
-    "A07": ["A03", "A06"],
+    "A02": [
+      "A01"
+    ],
+    "A03": [
+      "A01"
+    ],
+    "A04": [
+      "A01"
+    ],
+    "A05": [
+      "A01"
+    ],
+    "A06": [
+      "A04",
+      "A05"
+    ],
+    "A07": [
+      "A03",
+      "A06"
+    ],
     "A08": [],
-    "A09": ["A07"],
-    "A10": ["A07", "A08", "A09"],
-    "A11": ["A01", "A06", "A09"],
-    "A12": ["A01", "A06", "A09"],
-    "A13": ["A04", "A05", "A08", "A11", "A12"],
-    "A14": ["A03"],
-    "A15": ["A07", "A08", "A14"],
-    "A16": ["A13", "A15"]
+    "A09": [
+      "A07"
+    ],
+    "A10": [
+      "A07",
+      "A08",
+      "A09"
+    ],
+    "A11": [
+      "A01",
+      "A06",
+      "A09"
+    ],
+    "A12": [
+      "A01",
+      "A06",
+      "A09"
+    ],
+    "A13": [
+      "A04",
+      "A05",
+      "A08",
+      "A11",
+      "A12"
+    ],
+    "A14": [
+      "A03"
+    ],
+    "A15": [
+      "A07",
+      "A08",
+      "A14"
+    ],
+    "A16": [
+      "A13",
+      "A15"
+    ]
   },
   "DependencyPolicy": "These are parent-level prerequisite edges only; all detailed source dependency cells and external/native gates remain binding. A missing graph edge never makes a task runnable. B12 and B14 may qualify narrow subsets before all routes are complete.",
   "SchedulePolicy": {

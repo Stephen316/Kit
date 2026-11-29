@@ -74,6 +74,9 @@ flowchart LR
   A16["A16: Broader features and additional CAD families"]
   A13 --> A16
   A15 --> A16
+  CaptureRpcRecovery["CaptureRpcRecovery: Count SOLIDWORKS RPC recovery independently of unrelated retries"]
+  A03 --> CaptureRpcRecovery
+  A08 --> CaptureRpcRecovery
   ReviewerViewCoverage["ReviewerViewCoverage: Exact reconstruction for omitted generated planning views"]
   ReviewerCoverage --> ReviewerViewCoverage
   ReviewerCloudflare["ReviewerCloudflare: Free webhook acknowledgement and fast hosted account review"]

@@ -1,0 +1,71 @@
+{
+  "Task": "CaptureRpcRecovery",
+  "ProcessVerification": {
+    "Revision": "c5408dc7bf2b14ac0089bfef936a0fc3c44c3775",
+    "Python": "3.14.7",
+    "Command": "uv run --active --locked --no-sync python -m pytest tests/Research/CaptureResilience/CaptureRecoveryTests.py -q",
+    "Passed": 1,
+    "Seconds": 18.94
+  },
+  "ContextReplays": [
+    {
+      "Collector": "trusted_default",
+      "Head": "c5408dc7bf2b14ac0089bfef936a0fc3c44c3775",
+      "PolicyRevision": "8e6feaca7855b83d9b916168739249e0e69d2ff4",
+      "ChangedFiles": 31,
+      "Exit": 0,
+      "Error": "",
+      "EncodedBytes": 896921,
+      "Complete": false,
+      "Omitted": [
+        "Documentation/Planning/Generated/Manifest.json",
+        "Documentation/Planning/Generated/StatusAudit.json",
+        "Documentation/Planning/Generated/Deliveries.md",
+        "Documentation/Planning/Generated/Dependencies.mmd",
+        "Documentation/Planning/Generated/DependencyTiers.svg",
+        "Documentation/Planning/Generated/Gantt.html",
+        "Documentation/Planning/Generated/Gantt.md",
+        "Documentation/Planning/Generated/Gantt.svg",
+        "Documentation/Planning/Generated/Tasks.md"
+      ],
+      "Verified": [
+        "Documentation/Planning/Generated/BoardData.js",
+        "Documentation/Planning/Generated/BoardData.json"
+      ]
+    },
+    {
+      "Collector": "trusted_default",
+      "Head": "7b2eaa32d882a31885b3b7c8db6a914fd227c4a6",
+      "PolicyRevision": "8e6feaca7855b83d9b916168739249e0e69d2ff4",
+      "ChangedFiles": 30,
+      "Exit": 0,
+      "Error": "",
+      "EncodedBytes": 871247,
+      "Complete": false,
+      "Omitted": ["Documentation/Planning/Generated/Tasks.md"],
+      "Verified": [
+        "Documentation/Planning/Generated/BoardData.js",
+        "Documentation/Planning/Generated/BoardData.json"
+      ]
+    },
+    {
+      "Collector": "proposed_414_experiment",
+      "CandidateCollectorRevision": "1f57a328cdeb0c14790c9b1207df82cc741c4538",
+      "Head": "7b2eaa32d882a31885b3b7c8db6a914fd227c4a6",
+      "PolicyRevision": "8e6feaca7855b83d9b916168739249e0e69d2ff4",
+      "ChangedFiles": 30,
+      "Exit": 0,
+      "Error": "",
+      "EncodedBytes": 871613,
+      "Complete": true,
+      "Omitted": [],
+      "Verified": [
+        "Documentation/Planning/Generated/BoardData.js",
+        "Documentation/Planning/Generated/BoardData.json",
+        "Documentation/Planning/Generated/Tasks.md"
+      ]
+    }
+  ],
+  "Protocol": "Actual production BuildContext CLI in separate process with immutable Git snapshots and Git-derived unified patches; exact trusted default source except the explicitly labelled two-file candidate extension experiment; full unchanged ResourceOccupancy and StoreRead supplied in description",
+  "Limits": "Not a byte-identical replay of the hosted request; candidate collector is not deployed policy; no current-head native approval, queue acceptance, live Windows COM or CAD acceptance established"
+}

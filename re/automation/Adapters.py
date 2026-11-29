@@ -208,6 +208,11 @@ class A03Adapter:
             items += ["--after", label(after)]
         return self.Invoke(*items)
 
+    def CountRpcLoss(self, claim):
+        from SolidRpcHistory import count_rpc_losses
+
+        return count_rpc_losses(self, claim)
+
     def ReadCapacity(self):
         database = self.store / "ledger.sqlite3"
         try:

@@ -1,0 +1,14 @@
+{
+  "ObservedOn": "2026-11-29",
+  "ScopeId": "CaptureRpcRecovery",
+  "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/381",
+  "ObservedHead": "c5408dc7bf2b14ac0089bfef936a0fc3c44c3775",
+  "ObservedBase": "8e6feaca7855b83d9b916168739249e0e69d2ff4",
+  "Author": "usehoplite",
+  "RepairOwner": "jdharcourt",
+  "Branch": "codex/capture-resilience",
+  "Checks": "All 69 PR checks passed at observed head; configured review COMMENTED 3/5 incomplete with eight omitted planning views; queue acceptance not established",
+  "HistoricalInventoryRevision": "c5408dc7bf2b14ac0089bfef936a0fc3c44c3775",
+  "HistoricalInventoryPath": "Documentation/Planning/PullRequests.json",
+  "Boundary": "Keep the trusted-base dated inventory and its original date; this scoped observation refreshes only the active repair and does not restamp the historical list or infer readiness of other deliveries"
+}
