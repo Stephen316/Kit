@@ -1293,6 +1293,21 @@
       "Branch": "fix/review-source-pages-20261130",
       "Exit": "Exact full-source MCP coverage and transport bounds pass; hosted review completes under the unchanged one-dollar cap; current-head approval and native queue acceptance pass",
       "Blocker": "Candidate 78c5fb3f8 failed client transport and transient supervisor observation; fixture output arguments and bounded log observer handshake repaired; real supervisor integration and delayed observation passed locally; fresh CI and approval plus native queue acceptance and cost measurements pending; native project synchronization unavailable"
+    },
+    {
+      "Id": "ReviewerBudgetBootstrap",
+      "Name": "Bootstrap the authorized 120 cent review allowance",
+      "Status": "active",
+      "Owner": "jdharcourt",
+      "Agent": "T3 Code Codex session fix/review-budget-bootstrap-20261130",
+      "Runner": "OpenAI",
+      "Parent": "AccountReviewer",
+      "Dependencies": [],
+      "Source": "Documentation/Changes/Review/Runtime/ReviewBudgetBootstrap.md",
+      "Branch": "fix/review-budget-bootstrap-20261130",
+      "Exit": "120-cent run reservations retain the 4000-cent shared daily cap; exact-head configured approval and native queue acceptance pass",
+      "Blocker": "Configured review and native queue evidence pending; native project sync unavailable without read:project",
+      "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/433"
     }
   ],
   "Dependencies": {

@@ -138,6 +138,7 @@ flowchart LR
   ReviewerAuthorizedLimits["ReviewerAuthorizedLimits: Authorize one-dollar reviews and forty-dollar daily pool"]
   Pr403QueueSecurity["Pr403QueueSecurity: Repair PR 403 inherited queue security and process fixtures"]
   ReviewerSourcePages["ReviewerSourcePages: Reduce review round trips with larger bounded source pages"]
+  ReviewerBudgetBootstrap["ReviewerBudgetBootstrap: Bootstrap the authorized 120 cent review allowance"]
 ```
 
 Source gates and detailed child prerequisites remain binding.

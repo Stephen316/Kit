@@ -18,7 +18,7 @@ def BudgetFixture(WorkPath: Path, CaseName: str) -> None:
             else (
                 640000000
                 if CaseName == "reconciled"
-                else 39000000000 if CaseName == "lastslot" else 0
+                else 38800000000 if CaseName == "lastslot" else 0
             )
         ),
         "reservations": Reservations,

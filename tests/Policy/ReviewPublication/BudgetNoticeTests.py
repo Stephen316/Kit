@@ -63,7 +63,7 @@ def CheckBudgetNote(TmpPath: Path, CaseName: str) -> None:
         assert Result.returncode == 0, Result.stderr
     State = JsonTools.loads((TmpPath / "Forge.json").read_text())
     assert len(State["comments"]) == 1
-    assert ("$40.00" if CaseName == "daily" else "$1.00") in State["comments"][0][
+    assert ("$40.00" if CaseName == "daily" else "$1.20") in State["comments"][0][
         "body"
     ]
     assert "no code approval" in State["comments"][0]["body"].lower()
