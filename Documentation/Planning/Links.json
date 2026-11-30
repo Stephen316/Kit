@@ -1266,6 +1266,21 @@
       "Blocker": "Current-head CI and native queue acceptance pending; old trusted 25-cent cap prevents configured approval, with administrator bootstrap authorization retained; native project synchronization unavailable"
     },
     {
+      "Id": "Pr403QueueSecurity",
+      "Name": "Repair PR 403 inherited queue security and process fixtures",
+      "Status": "active",
+      "Owner": "jdharcourt",
+      "Agent": "T3 Code Codex session fix/merge-queue-monitor-20261130",
+      "Runner": "OpenAI",
+      "Parent": "AccountReviewer",
+      "Dependencies": [],
+      "Source": "Documentation/Changes/Ci/NativeDispatchQueueSecurity.md",
+      "Branch": "codex/provisional-inference-survivor",
+      "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/403",
+      "Exit": "Inherited CodeQL and process-fixture failures repaired; exact planning output regenerated; current-head PR CI and configured approval pass before reenrolment; fresh candidate acceptance remains required",
+      "Blocker": "Current-head remote CI and configured review pending; reviewer spending limit unchanged; native project sync unavailable"
+    },
+    {
       "Id": "ReviewerSourcePages",
       "Name": "Reduce review round trips with larger bounded source pages",
       "Status": "active",
