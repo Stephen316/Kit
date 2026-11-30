@@ -399,6 +399,45 @@
           "Revision": ""
         }
       }
+    },
+    {
+      "ScopeId": "fusion:api:adsk.fusion.BRepBody",
+      "TaskId": "A11b-GeneratedSnapshot20261126",
+      "Boundary": "One independently generated fixed-corner cuboid snapshot and reciprocal owners only; no complete BRepBody, saved-source writing or native acceptance claim",
+      "Stages": {
+        "write": {
+          "Status": "checking",
+          "Evidence": "Documentation/Changes/Research/Encoder/SavedState/FusionGeneratedCuboidSnapshot.md",
+          "Revision": "382af3ea57c5fdbe74b8271c9cb6711aa96ec18a"
+        },
+        "native": {
+          "Status": "unverified",
+          "Evidence": "re/Fusion/GeneratedSnapshot/NativeLifecycleEvidence.json",
+          "Revision": ""
+        }
+      }
+    },
+    {
+      "ScopeId": "fusion:api:adsk.core.Appearance",
+      "TaskId": "A05c-FusionLegacyAppearanceDescriptor20261126",
+      "Boundary": "Untextured GenericSchema legacy definition and instance logical streams only; full schema/package generation, resource and alias semantics, native and held-out acceptance remain open",
+      "Stages": {
+        "decode": {
+          "Status": "checking",
+          "Evidence": "re/Fusion/LegacyBodyAppearance/Task.md",
+          "Revision": "b83d253b1876d027655e79384058ebd5b9a0dda5"
+        },
+        "write": {
+          "Status": "blocked",
+          "Evidence": "re/Fusion/LegacyBodyAppearance/Task.md",
+          "Revision": ""
+        },
+        "native": {
+          "Status": "unverified",
+          "Evidence": "re/Fusion/LegacyBodyAppearance/Task.md",
+          "Revision": ""
+        }
+      }
     }
   ],
   "Policy": "Historical task states and bounded active contributions are distinct from full feature qualification"

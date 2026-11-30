@@ -3,10 +3,10 @@ const os = require("node:os");
 const path = require("node:path");
 const crypto = require("node:crypto");
 const readline = require("node:readline");
-const { execFileSync, spawn, spawnSync } = require("node:child_process");
+const { execFileSync, spawn } = require("node:child_process");
 const assert = require("node:assert/strict");
 
-async function RunBundle() {
+async function RunBundle(ContainerCheck = async () => {}) {
   const scripts = path.resolve(
     __dirname,
     "../../../.github/scripts/Review/Bundle",
@@ -182,6 +182,17 @@ async function RunBundle() {
         );
       });
     assert.ok((await call("initialize", {})).result.capabilities.tools);
+    assert.ok((await call("tools/list", {})).result.tools.length > 0);
+    require("./CheckStartup.cjs").CheckStartup(
+      fs.readFileSync(receipt, "utf8"),
+      summary.sha256,
+    );
+    assert.throws(() =>
+      require("./CheckStartup.cjs").CheckStartup(
+        fs.readFileSync(receipt, "utf8"),
+        "0".repeat(64),
+      ),
+    );
     const unicodePath = manifest.entries.find(
       (entry) => entry.path === "Unicode-µ.md",
     );
@@ -195,6 +206,12 @@ async function RunBundle() {
       ).result.content[0].text,
     );
     assert.equal(unicodeRead.text, "unicode path fixture\n");
+    assert.throws(() =>
+      require("./CheckStartup.cjs").CheckStartup(
+        fs.readFileSync(receipt, "utf8"),
+        summary.sha256,
+      ),
+    );
 
     assert.ok(
       (
@@ -449,216 +466,18 @@ async function RunBundle() {
       request.FileList = files;
       write("Request.json", JSON.stringify(request));
     }
-    if (process.env.KIT_BUNDLE_DOCKER === "1") {
-      for (const name of [
-        "ReviewAuth",
-        "ReviewOutput",
-        "ReviewCoverage",
-        "ReviewInput",
-        ".github/scripts/Review",
-      ])
-        fs.mkdirSync(path.join(root, name), { recursive: true });
-      fs.cpSync(
-        path.join(root, "Bundle"),
-        path.join(root, "ReviewInput/Bundle"),
-        { recursive: true },
-      );
-      fs.writeFileSync(
-        path.join(root, "ReviewAuth/auth.json"),
-        "private account sentinel",
-      );
-      fs.writeFileSync(
-        path.join(root, ".github/scripts/Review/ReviewSchema.json"),
-        "{}",
-      );
-      const settings = JSON.parse(
-        fs.readFileSync(registry, "utf8"),
-      ).AccountReview;
-      const runtime = {
-        model: settings.Model,
-        reasoning_effort: settings.ReasoningEffort,
-        service_tier: settings.ServiceTier,
-        bundle_sha256: summary.sha256,
-      };
-      const code =
-        "import json,sys;from Runtime.ModelArguments import ModelArguments;print(json.dumps(ModelArguments(json.loads(sys.argv[1]))))";
-      const args = JSON.parse(
-        execFileSync(python, ["-c", code, JSON.stringify(runtime)], {
-          cwd: root,
-          encoding: "utf8",
-          env: {
-            ...process.env,
-            PYTHONPATH: path.dirname(scripts),
-            GITHUB_RUN_ID: String(Date.now()),
-            GITHUB_RUN_ATTEMPT: "1",
-          },
-        }),
-      );
-      const prefix = args.slice(0, args.indexOf("kit-review-runtime") + 1);
-      const request =
-        JSON.stringify({
-          jsonrpc: "2.0",
-          id: 1,
-          method: "tools/call",
-          params: {
-            name: "read",
-            arguments: { id: large.id, start: 0, length: 100 },
-          },
-        }) + "\n";
-      const result = execFileSync(
-        prefix[0],
-        [
-          ...prefix.slice(1),
-          "node",
-          "/opt/kit-review/Reader.cjs",
-          "/sources",
-          "/coverage/Reads.jsonl",
-          summary.sha256,
-        ],
-        { input: request, encoding: "utf8", timeout: 60000 },
-      );
-      assert.ok(JSON.parse(result).result.content[0].text.includes(large.id));
-      assert.ok(!result.includes("private account sentinel"));
-      assert.throws(() =>
-        validate(
-          "Bundle",
-          path.join(root, "ReviewCoverage/Reads.jsonl"),
-          summary.sha256,
-        ),
-      );
-      const manifestFile = path.join(root, "ReviewInput/Bundle/Manifest.json");
-      fs.renameSync(manifestFile, manifestFile + ".saved");
-      fs.symlinkSync("Manifest.json.saved", manifestFile);
-      try {
-        assert.throws(() =>
-          execFileSync(
-            prefix[0],
-            [
-              ...prefix.slice(1),
-              "node",
-              "/opt/kit-review/Reader.cjs",
-              "/sources",
-              "/coverage/SymlinkReads.jsonl",
-              summary.sha256,
-            ],
-            {
-              input: request,
-              encoding: "utf8",
-              timeout: 60000,
-              stdio: ["pipe", "pipe", "pipe"],
-            },
-          ),
-        );
-      } finally {
-        fs.unlinkSync(manifestFile);
-        fs.renameSync(manifestFile + ".saved", manifestFile);
-      }
-      const configuration = [];
-      for (let index = 0; index < args.length - 1; index++)
-        if (args[index] === "-c" && args[index + 1].startsWith("mcp_servers."))
-          configuration.push("-c", args[index + 1]);
-      const loaded = JSON.parse(
-        execFileSync(
-          prefix[0],
-          [
-            ...prefix.slice(1),
-            "codex",
-            ...configuration,
-            "mcp",
-            "get",
-            "review_source",
-            "--json",
-          ],
-          { encoding: "utf8", timeout: 60000 },
-        ),
-      );
-      assert.equal(loaded.transport.command, "node");
-      assert.ok(loaded.transport.args.includes(summary.sha256));
-      fs.renameSync(
-        path.join(root, "ReviewCoverage/Reads.jsonl"),
-        path.join(root, "ReviewCoverage/ProbeReads.jsonl"),
-      );
-      fs.writeFileSync(
-        path.join(root, "ReviewAuth/auth.json"),
-        JSON.stringify({ OPENAI_API_KEY: "reviewer-process-test-not-real" }),
-      );
-      const bootstrap = spawnSync(args[0], args.slice(1), {
-        input:
-          "Do not execute tools or produce a review; this unauthenticated transport probe must fail authentication.\n",
-        encoding: "utf8",
-        timeout: 45000,
-        maxBuffer: 131072,
-      });
-      assert.notEqual(bootstrap.status, 0);
-      assert.ok(
-        fs.existsSync(path.join(root, "ReviewCoverage/Reads.jsonl")),
-        "actual codex startup did not launch the required source reader",
-      );
-      assert.match(bootstrap.stderr, /401|invalid.*key|authentication/i);
-      const events = fs
-        .readFileSync(path.join(root, "ReviewCoverage/Reads.jsonl"), "utf8")
-        .trim()
-        .split("\n")
-        .map((line) => JSON.parse(line).event);
-      assert.ok(events.includes("initialize"));
-      assert.ok(events.includes("tools/list"));
-      assert.doesNotMatch(bootstrap.stderr, /Code Mode is unavailable/);
-      const container = execFileSync(
-        "docker",
-        ["create", "kit-review-runtime"],
-        { encoding: "utf8" },
-      ).trim();
-      try {
-        if (!process.env.KIT_DIRECT_CODEX)
-          execFileSync("docker", [
-            "cp",
-            `${container}:/usr/local/lib/node_modules/@openai/codex`,
-            path.join(root, "Codex"),
-          ]);
-        execFileSync("docker", [
-          "cp",
-          `${container}:/opt/kit-review/Models.json`,
-          path.join(root, "Models.json"),
-        ]);
-      } finally {
-        execFileSync("docker", ["rm", container]);
-      }
-      const directRequest = JSON.parse(
-        fs.readFileSync(path.join(root, "Request.json")),
-      );
-      directRequest.FileList = files.filter((file) =>
-        ["Large.md", "Escaped.md", "Evidence.bin"].includes(file.filename),
-      );
-      write("Request.json", JSON.stringify(directRequest));
-      const direct = collect("DirectBundle");
-      for (const scenario of ["complete", "incomplete", "exhausted"]) {
-        const scenarioRoot = fs.mkdtempSync(path.join(root, "Continuation-"));
-        fs.cpSync(
-          path.join(root, "DirectBundle"),
-          path.join(scenarioRoot, "DirectBundle"),
-          { recursive: true },
-        );
-        fs.mkdirSync(path.join(scenarioRoot, "DirectAuth"));
-        const result = await require("./DirectClient.cjs")(
-          scenarioRoot,
-          scripts,
-          direct,
-          path.join(root, "Models.json"),
-          "container",
-          scenario,
-        );
-        if (scenario === "exhausted")
-          assert.throws(() => validate("DirectBundle", result, direct.sha256));
-        else
-          assert.equal(
-            JSON.parse(validate("DirectBundle", result, direct.sha256))
-              .complete,
-            true,
-          );
-      }
-      directRequest.FileList = files;
-      write("Request.json", JSON.stringify(directRequest));
-    }
+    await ContainerCheck({
+      root,
+      scripts,
+      large,
+      summary,
+      registry,
+      python,
+      files,
+      write,
+      collect,
+      validate,
+    });
     const second = collect("BundleAgain");
     assert.equal(second.sha256, summary.sha256);
     const cached = path.join(root, "ReviewBlobCache", large.oid);
@@ -724,7 +543,10 @@ async function RunBundle() {
   }
 }
 
-RunBundle().catch((error) => {
-  console.error(error);
-  process.exitCode = 1;
-});
+exports.RunBundle = RunBundle;
+
+if (require.main === module)
+  RunBundle().catch((error) => {
+    console.error(error);
+    process.exitCode = 1;
+  });

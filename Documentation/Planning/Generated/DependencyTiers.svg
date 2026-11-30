@@ -1,26 +1,26 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 2255" role="img" aria-labelledby="title description">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 2327" role="img" aria-labelledby="title description">
 <title id="title">Kit dependency Gantt</title>
 <desc id="description">Ordinal dependency tiers, not elapsed time or promised delivery dates. Every bar is one task, not a duration. Status and ownership are dated register observations.</desc>
-<rect width="1200" height="2255" fill="#faf9f6"/>
+<rect width="1200" height="2327" fill="#faf9f6"/>
 <g font-family="sans-serif" font-size="12" fill="#242321">
 <text x="16" y="24" font-size="17">Dependency Gantt — no calendar estimates assigned</text>
 <text x="16" y="45">Register observations; source gates and evidence still apply · red blocked · ochre active/checking · green recorded complete</text>
 <text x="610.0" y="70">Tier 0</text>
-<path d="M610.0 80V2255" stroke="#dedbd5"/>
+<path d="M610.0 80V2327" stroke="#dedbd5"/>
 <text x="680.0" y="70">Tier 1</text>
-<path d="M680.0 80V2255" stroke="#dedbd5"/>
+<path d="M680.0 80V2327" stroke="#dedbd5"/>
 <text x="750.0" y="70">Tier 2</text>
-<path d="M750.0 80V2255" stroke="#dedbd5"/>
+<path d="M750.0 80V2327" stroke="#dedbd5"/>
 <text x="820.0" y="70">Tier 3</text>
-<path d="M820.0 80V2255" stroke="#dedbd5"/>
+<path d="M820.0 80V2327" stroke="#dedbd5"/>
 <text x="890.0" y="70">Tier 4</text>
-<path d="M890.0 80V2255" stroke="#dedbd5"/>
+<path d="M890.0 80V2327" stroke="#dedbd5"/>
 <text x="960.0" y="70">Tier 5</text>
-<path d="M960.0 80V2255" stroke="#dedbd5"/>
+<path d="M960.0 80V2327" stroke="#dedbd5"/>
 <text x="1030.0" y="70">Tier 6</text>
-<path d="M1030.0 80V2255" stroke="#dedbd5"/>
+<path d="M1030.0 80V2327" stroke="#dedbd5"/>
 <text x="1100.0" y="70">Tier 7</text>
-<path d="M1100.0 80V2255" stroke="#dedbd5"/>
+<path d="M1100.0 80V2327" stroke="#dedbd5"/>
 <text x="16" y="100">B01 · Supported version, feature and route matrix</text>
 <text x="16" y="114" fill="#66615b" font-size="10">active · Codex B01 matrix worker; scoped delivery below</text>
 <rect x="610.0" y="89" width="62.0" height="22" rx="2" fill="#9b773f"><title>B01: Every intended family has explicit file types, vendor versions, feature scope and directional routes, with evidence or named gaps.</title></rect>
@@ -198,7 +198,13 @@
 <text x="16" y="2188">ReviewerExecutionResume · Resume unfinished source assessment in the exact …</text>
 <text x="16" y="2202" fill="#66615b" font-size="10">active · jdharcourt</text>
 <rect x="610.0" y="2177" width="62.0" height="22" rx="2" fill="#9b773f"><title>ReviewerExecutionResume: Exact pinned client resumes prior source assessment and completes required reads; no progress retains incomplete coverage; all current-head review and CI gates remain enforced</title></rect>
-<text x="16" y="2224">ReviewerConcurrency · Fifteen independently authenticated review slots</text>
-<text x="16" y="2238" fill="#66615b" font-size="10">active · jdharcourt</text>
-<rect x="610.0" y="2213" width="62.0" height="22" rx="2" fill="#9b773f"><title>ReviewerConcurrency: Fifteen independent account sessions execute concurrent reviews and persist their own rotated credentials under separate locks; current-head CI and configured review pass</title></rect>
+<text x="16" y="2224">A11b-GeneratedSnapshot20261126 · Independent fixed-corner Fusion snapshot r…</text>
+<text x="16" y="2238" fill="#66615b" font-size="10">blocked · Stephen316 original delivery; jdharcourt bounded merge and evidence repair</text>
+<rect x="750.0" y="2213" width="62.0" height="22" rx="2" fill="#8b554e"><title>A11b-GeneratedSnapshot20261126: Independently generated snapshot preserves the bounded requested geometry, owner graph and JSON state; current-head CI and configured approval. Native qualification separately requires auditable raw controls, measurements, edits and save/reopen evidence. Full graphics, previews, face selection and public publication remain open.</title></rect>
+<text x="16" y="2260">A05c-FusionLegacyAppearanceDescriptor20261126 · Fusion legacy appearance de…</text>
+<text x="16" y="2274" fill="#66615b" font-size="10">blocked · Fusion encoder swarm worker 3; verified delivery author Stephen316</text>
+<rect x="750.0" y="2249" width="62.0" height="22" rx="2" fill="#8b554e"><title>A05c-FusionLegacyAppearanceDescriptor20261126: Bounded property streams: 48 named values, exact binary64 and absent links, real process replay and malformed input refusal; full descriptor/package exit separately requires schema resource identity alias semantics and independent native and held-out acceptance</title></rect>
+<text x="16" y="2296">ReviewerConcurrency · Fifteen independently authenticated review slots</text>
+<text x="16" y="2310" fill="#66615b" font-size="10">active · jdharcourt</text>
+<rect x="610.0" y="2285" width="62.0" height="22" rx="2" fill="#9b773f"><title>ReviewerConcurrency: Fifteen independent account sessions execute concurrent reviews and persist their own rotated credentials under separate locks; current-head CI and configured review pass</title></rect>
 </g></svg>

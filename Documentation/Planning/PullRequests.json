@@ -425,8 +425,9 @@
       "state": "open",
       "isDraft": false,
       "reviewDecision": "changes-requested",
-      "checksState": "failing",
-      "updatedAt": "2026-11-28T21:48:38Z"
+      "checksState": "passing",
+      "updatedAt": "2026-11-28T21:48:38Z",
+      "Observation": "Only PR318 refreshed during merge follow-up: accepted head 66af55daa8314e255a8e022aa5c06e24f550ae20; all64 checks passed, no current-head approval; other entries retain their original observations"
     },
     {
       "number": 261,
@@ -929,9 +930,10 @@
       "baseBranch": "codex/fusion-design-texture-placement",
       "state": "open",
       "isDraft": false,
-      "reviewDecision": "approved",
-      "checksState": "passing",
-      "updatedAt": "2026-11-27T17:31:25Z"
+      "reviewDecision": "changes-requested",
+      "checksState": "failing",
+      "updatedAt": "2026-11-27T17:31:25Z",
+      "Observation": "PR344 alone refreshed during its planning-link repair; other entries retain their recorded snapshot observations"
     },
     {
       "number": 341,

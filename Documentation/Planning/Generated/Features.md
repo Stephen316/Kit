@@ -843,7 +843,7 @@ Inventory declarations are research obligations, not qualified support. No autom
 | Fusion | API type declarations / unmapped | fusion:api:adsk.core.ActiveSelectionEventArgs | ActiveSelectionEventArgs | Unmapped — check current claims |
 | Fusion | API type declarations / unmapped | fusion:api:adsk.core.ActiveSelectionEventHandler | ActiveSelectionEventHandler | Unmapped — check current claims |
 | Fusion | API type declarations / unmapped | fusion:api:adsk.core.AngleValueCommandInput | AngleValueCommandInput | Unmapped — check current claims |
-| Fusion | API type declarations / unmapped | fusion:api:adsk.core.Appearance | Appearance | PR337 |
+| Fusion | API type declarations / unmapped | fusion:api:adsk.core.Appearance | Appearance | PR337, A05c-FusionLegacyAppearanceDescriptor20261126 |
 | Fusion | API type declarations / unmapped | fusion:api:adsk.core.AppearanceSourceTypes | AppearanceSourceTypes | Unmapped — check current claims |
 | Fusion | API type declarations / unmapped | fusion:api:adsk.core.AppearanceSurfaceTypes | AppearanceSurfaceTypes | Unmapped — check current claims |
 | Fusion | API type declarations / unmapped | fusion:api:adsk.core.AppearanceTexture | AppearanceTexture | Unmapped — check current claims |
@@ -1530,7 +1530,7 @@ Inventory declarations are research obligations, not qualified support. No autom
 | Fusion | API type declarations / unmapped | fusion:api:adsk.fusion.AutoConstrainResultTypes | AutoConstrainResultTypes | Unmapped — check current claims |
 | Fusion | API type declarations / unmapped | fusion:api:adsk.fusion.AutoLookAtSketchSettings | AutoLookAtSketchSettings | Unmapped — check current claims |
 | Fusion | API type declarations / unmapped | fusion:api:adsk.fusion.BRepBodies | BRepBodies | Unmapped — check current claims |
-| Fusion | API type declarations / unmapped | fusion:api:adsk.fusion.BRepBody | BRepBody | Unmapped — check current claims |
+| Fusion | API type declarations / unmapped | fusion:api:adsk.fusion.BRepBody | BRepBody | A11b-GeneratedSnapshot20261126 |
 | Fusion | API type declarations / unmapped | fusion:api:adsk.fusion.BRepBodyDefinition | BRepBodyDefinition | Unmapped — check current claims |
 | Fusion | API type declarations / unmapped | fusion:api:adsk.fusion.BRepCell | BRepCell | Unmapped — check current claims |
 | Fusion | API type declarations / unmapped | fusion:api:adsk.fusion.BRepCells | BRepCells | Unmapped — check current claims |

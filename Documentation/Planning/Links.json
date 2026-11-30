@@ -278,6 +278,45 @@
           "Revision": ""
         }
       }
+    },
+    {
+      "ScopeId": "fusion:api:adsk.fusion.BRepBody",
+      "TaskId": "A11b-GeneratedSnapshot20261126",
+      "Boundary": "One independently generated fixed-corner cuboid snapshot and reciprocal owners only; no complete BRepBody, saved-source writing or native acceptance claim",
+      "Stages": {
+        "write": {
+          "Status": "checking",
+          "Evidence": "Documentation/Changes/Research/Encoder/SavedState/FusionGeneratedCuboidSnapshot.md",
+          "Revision": "382af3ea57c5fdbe74b8271c9cb6711aa96ec18a"
+        },
+        "native": {
+          "Status": "unverified",
+          "Evidence": "re/Fusion/GeneratedSnapshot/NativeLifecycleEvidence.json",
+          "Revision": ""
+        }
+      }
+    },
+    {
+      "ScopeId": "fusion:api:adsk.core.Appearance",
+      "TaskId": "A05c-FusionLegacyAppearanceDescriptor20261126",
+      "Boundary": "Untextured GenericSchema legacy definition and instance logical streams only; full schema/package generation, resource and alias semantics, native and held-out acceptance remain open",
+      "Stages": {
+        "decode": {
+          "Status": "checking",
+          "Evidence": "re/Fusion/LegacyBodyAppearance/Task.md",
+          "Revision": "b83d253b1876d027655e79384058ebd5b9a0dda5"
+        },
+        "write": {
+          "Status": "blocked",
+          "Evidence": "re/Fusion/LegacyBodyAppearance/Task.md",
+          "Revision": ""
+        },
+        "native": {
+          "Status": "unverified",
+          "Evidence": "re/Fusion/LegacyBodyAppearance/Task.md",
+          "Revision": ""
+        }
+      }
     }
   ],
   "Schedules": [],
@@ -1116,6 +1155,55 @@
       "Exit": "Exact pinned client resumes prior source assessment and completes required reads; no progress retains incomplete coverage; all current-head review and CI gates remain enforced",
       "Blocker": "Native project sync unavailable because credential lacks read:project; original early stopping cause remains unproven; no existing PR repairs claimed",
       "Area": "Infrastructure"
+    },
+    {
+      "Id": "A11b-GeneratedSnapshot20261126",
+      "Name": "Independent fixed-corner Fusion snapshot research",
+      "Status": "blocked",
+      "Owner": "Stephen316 original delivery; jdharcourt bounded merge and evidence repair",
+      "Agent": "T3 Code Codex session 7c7c9f21-c0a8-4401-9e6b-f585d2f09669",
+      "Runner": "OpenAI",
+      "Parent": "A11b",
+      "Dependencies": [
+        "A05"
+      ],
+      "Source": "Documentation/Changes/Research/Encoder/SavedState/FusionGeneratedCuboidSnapshot.md",
+      "Branch": "codex/fusion-generated-snapshot",
+      "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/318",
+      "Exit": "Independently generated snapshot preserves the bounded requested geometry, owner graph and JSON state; current-head CI and configured approval. Native qualification separately requires auditable raw controls, measurements, edits and save/reopen evidence. Full graphics, previews, face selection and public publication remain open.",
+      "Blocker": "Original twelve stage receipts and bound artifacts not recovered; historical native claims unverified_missing_originals. Native project status, Agent/Runner and assignee synchronization pending because authenticated token lacks read:project. No native host reserved or capture performed.",
+      "Evidence": "re/Fusion/GeneratedSnapshot/NativeLifecycleEvidence.json",
+      "VerificationRevision": "382af3ea57c5fdbe74b8271c9cb6711aa96ec18a"
+    },
+    {
+      "Id": "A05c-FusionLegacyAppearanceDescriptor20261126",
+      "Name": "Fusion legacy appearance declaration and logical property streams",
+      "Status": "blocked",
+      "Owner": "Fusion encoder swarm worker 3; verified delivery author Stephen316",
+      "Agent": "T3 Code Codex session t3-200d02f6-b33e332937145a5b; bounded PR 344 integration repair",
+      "Runner": "OpenAI",
+      "Parent": "A05",
+      "Dependencies": [
+        "A05"
+      ],
+      "Source": "re/Fusion/LegacyBodyAppearance/Task.md",
+      "Area": "Fusion",
+      "Branch": "codex/fusion-legacy-appearance-descriptor",
+      "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/344",
+      "Exit": "Bounded property streams: 48 named values, exact binary64 and absent links, real process replay and malformed input refusal; full descriptor/package exit separately requires schema resource identity alias semantics and independent native and held-out acceptance",
+      "Blocker": "Complete descriptor declarations, resource and catalog resolution, alias/physical bindings and independent native and held-out acceptance remain open. Native project synchronization unavailable: credential lacks read:project scope.",
+      "Evidence": [
+        {
+          "Revision": "b83d253b1876d027655e79384058ebd5b9a0dda5",
+          "Source": "Documentation/Changes/Research/Encoder/SavedState/FusionLegacyPropertyStreams.md",
+          "Stage": "offline logical property-stream process verification; no native acceptance"
+        }
+      ],
+      "PrerequisiteDeliveries": [
+        "https://github.com/TryUniCAD/Kit/pull/337",
+        "https://github.com/TryUniCAD/Kit/pull/341"
+      ],
+      "Resource": "No native CAD resource claimed by the planning/merge follow-up"
     },
     {
       "Id": "ReviewerConcurrency",
