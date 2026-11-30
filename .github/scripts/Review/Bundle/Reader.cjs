@@ -31,8 +31,30 @@ const manifest = JSON.parse(raw);
 const entries = new Map(manifest.entries.map((entry) => [entry.id, entry]));
 if (entries.size !== manifest.entries.length)
   throw Error("Duplicate source identity");
-const output = fs.openSync(receipt, "wx", 0o600);
-fs.writeSync(output, JSON.stringify({ manifest: expected }) + "\n");
+let output;
+try {
+  output = fs.openSync(receipt, "wx", 0o600);
+  fs.writeSync(output, JSON.stringify({ manifest: expected }) + "\n");
+  fs.fsyncSync(output);
+} catch (error) {
+  if (error.code !== "EEXIST") throw error;
+  output = fs.openSync(
+    receipt,
+    fs.constants.O_RDWR |
+      fs.constants.O_APPEND |
+      fs.constants.O_NOFOLLOW |
+      fs.constants.O_NONBLOCK,
+  );
+  const info = fs.fstatSync(output);
+  if (!info.isFile() || info.size > 134217728)
+    throw Error("Invalid coverage receipt");
+  const existing = fs.readFileSync(output, "utf8");
+  if (
+    !existing.endsWith("\n") ||
+    JSON.parse(existing.split("\n", 1)[0]).manifest !== expected
+  )
+    throw Error("Coverage receipt binding mismatch");
+}
 function integer(value, maximum) {
   if (!Number.isSafeInteger(value) || value < 0 || value > maximum)
     throw Error("Invalid bounded range");

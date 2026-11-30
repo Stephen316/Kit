@@ -1,6 +1,7 @@
 import json as JsonTools
 import os as OsTools
 import subprocess as ProcessTools
+import shutil as FileTools
 from pathlib import Path
 
 from ObjectMap import ObjectMap
@@ -39,7 +40,7 @@ def SaveAuth() -> None:
             stderr=ProcessTools.DEVNULL,
         )
     finally:
-        AuthPath.unlink(missing_ok=True)
+        FileTools.rmtree(AuthPath.parent)
 
 
 if __name__ == "__main__":

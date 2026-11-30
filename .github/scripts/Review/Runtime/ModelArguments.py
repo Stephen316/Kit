@@ -90,7 +90,7 @@ def ModelArguments(Runtime: dict[str, object]) -> list[str]:
         "tool_output_token_limit=32768",
         "--ignore-user-config",
         "--ignore-rules",
-        "--ephemeral",
+        "--json",
         "--skip-git-repo-check",
         "--sandbox",
         "read-only",

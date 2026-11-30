@@ -399,21 +399,51 @@ async function RunBundle() {
         scripts,
         direct,
         process.env.KIT_DIRECT_CATALOG,
-        process.env.KIT_DIRECT_CODEX === "codex" ? "installed" : "local",
+        process.env.KIT_DIRECT_DOCKER === "1"
+          ? "container"
+          : process.env.KIT_DIRECT_CODEX === "codex"
+            ? "installed"
+            : "local",
       );
       assert.equal(
         JSON.parse(validate("DirectBundle", directReceipt, direct.sha256))
           .complete,
         true,
       );
+      const directEvidence = fs.readFileSync(directReceipt, "utf8");
+      if (process.env.KIT_DIRECT_DOCKER === "1") {
+        for (const scenario of ["incomplete", "exhausted"]) {
+          const scenarioRoot = fs.mkdtempSync(path.join(root, "Scenario-"));
+          fs.cpSync(
+            path.join(root, "DirectBundle"),
+            path.join(scenarioRoot, "DirectBundle"),
+            { recursive: true },
+          );
+          fs.mkdirSync(path.join(scenarioRoot, "DirectAuth"));
+          const partial = await require("./DirectClient.cjs")(
+            scenarioRoot,
+            scripts,
+            direct,
+            process.env.KIT_DIRECT_CATALOG,
+            "container",
+            scenario,
+          );
+          if (scenario === "exhausted")
+            assert.throws(() =>
+              validate("DirectBundle", partial, direct.sha256),
+            );
+          else
+            assert.equal(
+              JSON.parse(validate("DirectBundle", partial, direct.sha256))
+                .complete,
+              true,
+            );
+        }
+      }
       const truncated = path.join(root, "DirectTruncated.jsonl");
       fs.writeFileSync(
         truncated,
-        fs
-          .readFileSync(directReceipt, "utf8")
-          .split("\n")
-          .slice(0, -3)
-          .join("\n") + "\n",
+        directEvidence.split("\n").slice(0, -3).join("\n") + "\n",
       );
       assert.throws(() => validate("DirectBundle", truncated, direct.sha256));
       request.FileList = files;
@@ -601,33 +631,31 @@ async function RunBundle() {
       );
       write("Request.json", JSON.stringify(directRequest));
       const direct = collect("DirectBundle");
-      fs.mkdirSync(path.join(root, "DirectAuth"));
-      const directReceipt = await require("./DirectClient.cjs")(
-        root,
-        scripts,
-        direct,
-        path.join(root, "Models.json"),
-        process.env.KIT_DIRECT_CODEX === "codex"
-          ? "installed"
-          : process.env.KIT_DIRECT_CODEX
-            ? "local"
-            : "copied",
-      );
-      assert.equal(
-        JSON.parse(validate("DirectBundle", directReceipt, direct.sha256))
-          .complete,
-        true,
-      );
-      const truncated = path.join(root, "DirectTruncated.jsonl");
-      fs.writeFileSync(
-        truncated,
-        fs
-          .readFileSync(directReceipt, "utf8")
-          .split("\n")
-          .slice(0, -3)
-          .join("\n") + "\n",
-      );
-      assert.throws(() => validate("DirectBundle", truncated, direct.sha256));
+      for (const scenario of ["complete", "incomplete", "exhausted"]) {
+        const scenarioRoot = fs.mkdtempSync(path.join(root, "Continuation-"));
+        fs.cpSync(
+          path.join(root, "DirectBundle"),
+          path.join(scenarioRoot, "DirectBundle"),
+          { recursive: true },
+        );
+        fs.mkdirSync(path.join(scenarioRoot, "DirectAuth"));
+        const result = await require("./DirectClient.cjs")(
+          scenarioRoot,
+          scripts,
+          direct,
+          path.join(root, "Models.json"),
+          "container",
+          scenario,
+        );
+        if (scenario === "exhausted")
+          assert.throws(() => validate("DirectBundle", result, direct.sha256));
+        else
+          assert.equal(
+            JSON.parse(validate("DirectBundle", result, direct.sha256))
+              .complete,
+            true,
+          );
+      }
       directRequest.FileList = files;
       write("Request.json", JSON.stringify(directRequest));
     }

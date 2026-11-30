@@ -1,6 +1,7 @@
 const crypto = require("node:crypto");
 const { BundlePath, ReadFile } = require("./BundlePath.cjs");
-const [manifestPath, receiptPath, expectedDigest] = process.argv.slice(2);
+const [manifestPath, receiptPath, expectedDigest, mode] = process.argv.slice(2);
+if (mode !== undefined && mode !== "--missing") throw Error("Invalid mode");
 const raw = ReadFile(BundlePath(manifestPath, [process.cwd()], true));
 if (
   !/^[a-f0-9]{64}$/.test(expectedDigest) ||
@@ -10,7 +11,7 @@ if (
 const manifest = JSON.parse(raw);
 if (
   !Array.isArray(manifest.generated_unverified) ||
-  manifest.generated_unverified.length
+  (manifest.generated_unverified.length && mode !== "--missing")
 )
   throw Error("Required generated reconstruction is incomplete");
 const required = manifest.required;
@@ -51,29 +52,35 @@ for (const line of lines) {
   if (!ranges.has(entry.oid)) ranges.set(entry.oid, []);
   ranges.get(entry.oid).push([record.start, record.end]);
 }
+const missing = [];
 for (const id of required) {
   const entry = entries.get(id);
-  if (
-    !entry ||
-    entry.type !== "blob" ||
-    !manifest.blobs[entry.oid] ||
-    manifest.blobs[entry.oid].unavailable
-  )
+  if (!entry || entry.type !== "blob" || !manifest.blobs[entry.oid])
     throw Error("Required source missing");
   const info = manifest.blobs[entry.oid];
+  if (info.unavailable) {
+    if (mode === "--missing") continue;
+    throw Error("Required source missing");
+  }
   const reads = (ranges.get(entry.oid) || []).sort((a, b) => a[0] - b[0]);
-  if (!reads.length) throw Error(`Missing source coverage: ${id}`);
+  if (!reads.length && info.bytes === 0) missing.push({ id, start: 0, end: 0 });
   let end = 0;
   for (const [start, finish] of reads) {
-    if (start > end) throw Error(`Missing source range: ${id}`);
+    if (start > end) missing.push({ id, start: end, end: start });
     end = Math.max(end, finish);
   }
-  if (end !== info.bytes) throw Error(`Incomplete source coverage: ${id}`);
+  if (end < info.bytes) missing.push({ id, start: end, end: info.bytes });
 }
+if (missing.length && mode !== "--missing")
+  throw Error("Incomplete source coverage");
 process.stdout.write(
   JSON.stringify({
     manifest: expectedDigest,
     required: required.length,
-    complete: true,
+    complete:
+      missing.length === 0 &&
+      !manifest.generated_unverified.length &&
+      !required.some((id) => manifest.blobs[entries.get(id).oid].unavailable),
+    ...(mode === "--missing" ? { missing } : {}),
   }),
 );

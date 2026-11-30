@@ -219,3 +219,5 @@ The source collector keeps patches when the context fits. Before rejecting sourc
 The inventory limit is now eighty files; the 160,000-byte per-source limit remains enforced. It does not qualify binary input, change generated-source verification or replace an actual approving review. [Change and verification](../Changes/Review/CompleteSourceBudget.md) · [Duplicate patch gotcha](../Gotchas/Review/RedundantPatchCapacity.md)
 
 Final coverage metadata and generated receipts count toward the same encoded budget. The collector retries patch removal and explicit source omission after finalization, recomputing generated proof from remaining sources. On Windows, isolated proof processes provide their own writable temporary directory for SQLite. See [final coverage limits](../Gotchas/Review/FinalCoverageBudget.md) and [proof temporary files](../Gotchas/Review/IsolatedProofTemporaryFiles.md).
+
+Unfinished source assessment resumes in the exact session using [trusted unread ranges](../Changes/Review/Runtime/SourceAssessmentContinuation.md), with one shared runtime deadline and unchanged coverage and approval gates.

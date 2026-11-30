@@ -1,62 +1,43 @@
-import subprocess as ProcessTools
-from tempfile import TemporaryFile
+import json as JsonTools
+import time as TimeTools
+from pathlib import Path
 
 from Runtime.ModelArguments import ModelArguments
+from Runtime.RunAttempt import RunAttempt
+from Runtime.ReadMissing import ReadMissing
+from Runtime.ContinuePrompt import ContinuePrompt
 
 
 # hosted failures need actionable categories without exposing account credentials or untrusted model output
 def RunProcess(Runtime: dict[str, object], Prompt: str, Timeout: float) -> None:
     Arguments = ModelArguments(Runtime)
-    with TemporaryFile() as ErrorFile:
-        try:
-            Result = ProcessTools.run(
-                Arguments,
-                input=Prompt,
-                text=True,
-                check=False,
-                timeout=Timeout,
-                stdout=ProcessTools.DEVNULL,
-                stderr=ErrorFile,
-            )
-        except ProcessTools.TimeoutExpired:
-            ProcessTools.run(
-                [
-                    "docker",
-                    "stop",
-                    "--time=10",
-                    Arguments[Arguments.index("--name") + 1],
-                ],
-                timeout=20,
-                check=True,
-                stdout=ProcessTools.DEVNULL,
-                stderr=ProcessTools.DEVNULL,
-            )
-            raise TimeoutError(
-                "Model exceeded its twenty minute execution safety limit"
-            ) from None
-        if Result.returncode == 0:
+    Deadline = TimeTools.monotonic() + Timeout
+    Session = None
+    ContextRetried = False
+    Previous = None
+    for Attempt in range(64):
+        Current = Arguments.copy()
+        ReportPath = Path(f"ReviewOutput/Report-{Attempt}.json")
+        Current[Current.index("--output-last-message") + 1] = (
+            f"/output/Report-{Attempt}.json"
+        )
+        Current[Current.index("--name") + 1] += f"-{Attempt}"
+        if Session is not None:
+            Current[-1:] = ["resume", Session, "-"]
+        Session = RunAttempt(
+            Current, Prompt, max(0.001, Deadline - TimeTools.monotonic()), Session
+        )
+        Report = JsonTools.loads(ReportPath.read_text())
+        if type(Report.get("complete")) is not bool:
+            raise ValueError("Invalid review completion state")
+        Missing = ReadMissing(Runtime, Deadline)
+        if (
+            Attempt == 63
+            or Missing == Previous
+            or (not Missing and (Report["complete"] or ContextRetried))
+        ):
+            ReportPath.replace("ReviewOutput/Report.json")
             return
-        ErrorFile.seek(max(0, ErrorFile.tell() - 65536))
-        ErrorText = ErrorFile.read().decode(errors="replace").lower()
-    for Marker, Category in (
-        ("refresh_token_reused", "account refresh token was already rotated"),
-        ("refresh token", "account refresh failed"),
-        ("401 unauthorized", "account authentication was rejected"),
-        ("model_not_found", "requested model is unavailable"),
-        ("not supported", "requested capability is unsupported"),
-        ("unknown feature", "runtime feature configuration was rejected"),
-        ("unexpected argument", "runtime command configuration was rejected"),
-        ("permission denied", "runtime filesystem or sandbox permission was denied"),
-        ("bwrap:", "linux sandbox initialization failed"),
-        ("landlock", "linux sandbox initialization failed"),
-        ("operation not permitted", "container operation was denied"),
-        ("unknownissuer", "runtime certificate authority is unavailable"),
-        ("certificate verify failed", "runtime certificate verification failed"),
-        ("invalid peer certificate", "runtime certificate verification failed"),
-        ("error sending request", "account service connection failed"),
-        ("rate limit", "account service rate limit was reached"),
-        ("quota", "account service quota was reached"),
-    ):
-        if Marker in ErrorText:
-            raise RuntimeError(f"Review runtime failed: {Category}") from None
-    raise RuntimeError(f"Review runtime exited with status {Result.returncode}")
+        Previous = Missing
+        ContextRetried = not Missing
+        Prompt = ContinuePrompt(Missing)
