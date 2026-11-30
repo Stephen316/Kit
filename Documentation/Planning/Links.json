@@ -1246,6 +1246,20 @@
       "Branch": "fix/reviewer-budget-limits-20261130",
       "Exit": "Parallel reviewers retain hard 100-cent run reservations and a shared 4000-cent daily pool; reached caps publish deduplicated bot comments without approval; trusted deployment and resumed current-head reviews verified",
       "Blocker": "Current-head CI and native queue acceptance pending; old trusted 25-cent cap prevents configured approval, with administrator bootstrap authorization retained; native project synchronization unavailable"
+    },
+    {
+      "Id": "ReviewerSourcePages",
+      "Name": "Reduce review round trips with larger bounded source pages",
+      "Status": "active",
+      "Owner": "jdharcourt",
+      "Agent": "T3 Code Codex session fix/merge-queue-monitor-20261130",
+      "Runner": "OpenAI",
+      "Parent": "AccountReviewer",
+      "Dependencies": [],
+      "Source": "Documentation/Changes/Review/Runtime/LargerSourcePages.md",
+      "Branch": "fix/review-source-pages-20261130",
+      "Exit": "Exact full-source MCP coverage and transport bounds pass; hosted review completes under the unchanged one-dollar cap; current-head approval and native queue acceptance pass",
+      "Blocker": "Candidate 78c5fb3f8 failed client transport and transient supervisor observation; fixture output arguments and bounded log observer handshake repaired; real supervisor integration and delayed observation passed locally; fresh CI and approval plus native queue acceptance and cost measurements pending; native project synchronization unavailable"
     }
   ],
   "Dependencies": {

@@ -201,7 +201,7 @@ async function RunBundle(ContainerCheck = async () => {}) {
       (
         await call("tools/call", {
           name: "read",
-          arguments: { id: unicodePath.id, start: 0, length: 16384 },
+          arguments: { id: unicodePath.id, start: 0, length: 65536 },
         })
       ).result.content[0].text,
     );
@@ -219,7 +219,7 @@ async function RunBundle(ContainerCheck = async () => {}) {
       (
         await call("tools/call", {
           name: "read",
-          arguments: { id: unavailable.id, start: 0, length: 16384 },
+          arguments: { id: unavailable.id, start: 0, length: 65536 },
         })
       ).error,
     );
@@ -261,7 +261,7 @@ async function RunBundle(ContainerCheck = async () => {}) {
       (
         await call("tools/call", {
           name: "read",
-          arguments: { id: large.id, start: 0, length: 20000 },
+          arguments: { id: large.id, start: 0, length: 65537 },
         })
       ).error,
     );
@@ -273,6 +273,16 @@ async function RunBundle(ContainerCheck = async () => {}) {
         })
       ).result.content[0].text,
     );
+    const largePage = JSON.parse(
+      (
+        await call("tools/call", {
+          name: "read",
+          arguments: { id: large.id, start: 0, length: 65536 },
+        })
+      ).result.content[0].text,
+    );
+    assert.equal(largePage.end, 65536);
+    assert.equal(Buffer.byteLength(largePage.text), 65536);
     assert.equal(first.end, 4094);
     assert.equal(first.text, "µ".repeat(2047));
     assert.throws(() => validate("Bundle", receipt, summary.sha256));
@@ -284,10 +294,10 @@ async function RunBundle(ContainerCheck = async () => {}) {
       do {
         const response = await call("tools/call", {
           name: "read",
-          arguments: { id, start: offset, length: 16384 },
+          arguments: { id, start: offset, length: 65536 },
         });
         assert.equal(response.error, undefined);
-        assert.ok(Buffer.byteLength(response.result.content[0].text) <= 24000);
+        assert.ok(Buffer.byteLength(response.result.content[0].text) <= 98304);
         const content = JSON.parse(response.result.content[0].text);
         assert.equal(
           (content.encoding === "utf8"

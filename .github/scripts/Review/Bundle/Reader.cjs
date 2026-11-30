@@ -130,7 +130,7 @@ function call(name, args) {
     };
   }
   if (name !== "read") throw Error("Unknown tool");
-  const length = integer(args.length, 16384);
+  const length = integer(args.length, 65536);
   if (!length && bytes.length) throw Error("Empty range");
   let end = Math.min(bytes.length, start + length);
   if (manifest.blobs[entry.oid].text) {
@@ -153,7 +153,7 @@ function call(name, args) {
         : { content: bytes.subarray(start, end).toString("base64") }),
       next: end < bytes.length ? end : null,
     };
-    if (Buffer.byteLength(JSON.stringify(result)) <= 24000) {
+    if (Buffer.byteLength(JSON.stringify(result)) <= 98304) {
       fs.writeSync(
         output,
         JSON.stringify({
@@ -195,11 +195,11 @@ const schemas = [
   ],
   [
     "read",
-    "Read up to 16384 immutable source bytes; text is delivered once as UTF-8 and binary as base64",
+    "Read up to 65536 immutable source bytes; text is delivered once as UTF-8 and binary as base64",
     {
       id: { type: "string" },
       start: { type: "integer", minimum: 0 },
-      length: { type: "integer", minimum: 0, maximum: 16384 },
+      length: { type: "integer", minimum: 0, maximum: 65536 },
     },
     ["id", "start", "length"],
   ],

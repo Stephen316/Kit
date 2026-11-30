@@ -225,6 +225,8 @@ The minimum score remains four; complete coverage, scope, revisions and security
 
 The following limits apply to the retained offline compatibility collector, not production bundle preparation.
 
+The restricted source reader supports 65,536-byte pages with a 98,304-byte encoded response ceiling and a matching runtime output allowance. [Larger source pages](../Changes/Review/Runtime/LargerSourcePages.md) reduce repeated model round trips while preserving exact coverage receipts.
+
 The source collector keeps patches when the context fits. Before rejecting source snapshots for the 900,000-byte encoded budget, it removes duplicate patches for entries whose complete before and after text is retained. Proposed and live-target source text is unchanged. Partial or unavailable source keeps its omission status, and a context that still cannot fit remains incomplete or fails the final byte guard.
 
 The inventory limit is now eighty files; the 160,000-byte per-source limit remains enforced. It does not qualify binary input, change generated-source verification or replace an actual approving review. [Change and verification](../Changes/Review/CompleteSourceBudget.md) · [Duplicate patch gotcha](../Gotchas/Review/RedundantPatchCapacity.md)

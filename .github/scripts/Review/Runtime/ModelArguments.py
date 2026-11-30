@@ -99,7 +99,7 @@ def ModelArguments(Runtime: dict[str, object]) -> list[str]:
         "-c",
         'mcp_servers.review_source.enabled_tools=["inventory","read","search","references"]',
         "-c",
-        "tool_output_token_limit=32768",
+        "tool_output_token_limit=131072",
         "--ignore-user-config",
         "--ignore-rules",
         "--json",

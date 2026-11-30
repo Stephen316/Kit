@@ -190,7 +190,7 @@ module.exports = async function (
             arguments: JSON.stringify({
               id: required[index],
               start: offset,
-              length: 16384,
+              length: 65536,
             }),
             status: "completed",
           };
@@ -294,6 +294,8 @@ module.exports = async function (
       "hooks",
       "-c",
       'web_search="disabled"',
+      "-c",
+      "tool_output_token_limit=131072",
       "-c",
       `model_catalog_json=${JSON.stringify(catalog)}`,
       "-c",
