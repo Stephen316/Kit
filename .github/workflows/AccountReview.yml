@@ -146,7 +146,7 @@ jobs:
           private-key: ${{ secrets.REVIEW_APP_PRIVATE_KEY }}
           repositories: ${{ github.event.repository.name }}
           permission-checks: write
-          permission-pull-requests: read
+          permission-pull-requests: write
       - name: Report the shared daily spending limit on the requested PR
         if: steps.request.outputs.mention == 'true'
         env:

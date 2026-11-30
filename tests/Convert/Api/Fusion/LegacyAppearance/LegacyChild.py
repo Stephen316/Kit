@@ -1,7 +1,7 @@
 from json import dumps as DumpJson, loads as LoadJson
 from pathlib import Path as FilePath
 from runpy import run_path as RunPath
-from sys import argv as ArgValues, stderr as ErrorOutput
+from sys import stdin as InputStream, stderr as ErrorOutput
 from typing import Callable, cast as CastValue
 
 
@@ -14,14 +14,13 @@ def LegacyChild() -> int:
         Callable[[object], tuple[bytes, bytes]], Symbols["build_legacy_values"]
     )
     try:
-        Request = LoadJson(FilePath(ArgValues[1]).read_text(encoding="utf-8"))
+        Request = LoadJson(InputStream.read())
         Definition, Properties = BuildLegacy(Request)
     except ValueError as Failure:
         print(str(Failure), file=ErrorOutput)
         return 1
-    Output = FilePath(ArgValues[2])
-    _ = (Output / "Definition.bin").write_bytes(Definition)
-    _ = (Output / "Properties.bin").write_bytes(Properties)
+    _ = FilePath("Definition.bin").write_bytes(Definition)
+    _ = FilePath("Properties.bin").write_bytes(Properties)
     print(
         DumpJson(
             {"definition_bytes": len(Definition), "property_bytes": len(Properties)}

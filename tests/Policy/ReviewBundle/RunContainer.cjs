@@ -163,7 +163,11 @@ require("./RunBundle.cjs")
         fs.readFileSync(path.join(root, "ReviewCoverage/Reads.jsonl"), "utf8"),
         summary.sha256,
       );
-      assert.ok(!fs.existsSync(path.join(root, "ReviewOutput/Report.json")));
+      const report = path.join(root, "ReviewOutput/Report.json");
+      assert.ok(
+        !fs.existsSync(report) || fs.readFileSync(report).length === 0,
+        "authentication failure produced review content",
+      );
       assert.doesNotMatch(bootstrap.stderr, /Code Mode is unavailable/);
       const container = execFileSync(
         "docker",

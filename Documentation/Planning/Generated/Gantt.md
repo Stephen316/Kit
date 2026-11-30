@@ -134,6 +134,7 @@ flowchart LR
   A05 --> A05c-FusionLegacyAppearanceDescriptor20261126
   ReviewerConcurrency["ReviewerConcurrency: Fifteen independently authenticated review slots"]
   ReviewerContextBudget["ReviewerContextBudget: Bound review context and retain safe usage counters"]
+  ReviewerAuthorizedLimits["ReviewerAuthorizedLimits: Authorize one-dollar reviews and forty-dollar daily pool"]
 ```
 
 Source gates and detailed child prerequisites remain binding.

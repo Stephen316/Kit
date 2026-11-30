@@ -1,9 +1,11 @@
 import json as JsonTools
 import os as OsTools
 from pathlib import Path
+from typing import cast as CastValue
 
 from ApiCall import ApiCall
 from ObjectMap import ObjectMap
+from Usage.PostBudget import PostBudget
 
 
 # failed runtime jobs need a native result instead of leaving contributors waiting for an absent review
@@ -27,7 +29,7 @@ def FailReview() -> None:
         f"[Workflow log](https://github.com/{OsTools.environ['GITHUB_REPOSITORY']}/actions/runs/{OsTools.environ['GITHUB_RUN_ID']})"
     )
     if IsBudget:
-        Summary = f"Review paused at its ${int(str(Settings['ReviewBudgetCents'])) / 100:.2f} API-equivalent spending limit. Source data has not been omitted; no code approval has been issued. A larger explicitly authorized budget is required to continue.\n\n[Usage report](https://github.com/{OsTools.environ['GITHUB_REPOSITORY']}/actions/runs/{OsTools.environ['GITHUB_RUN_ID']})"
+        Summary = f"The requested review reached its ${int(str(Settings['ReviewBudgetCents'])) / 100:.2f} API-equivalent hard spending limit before completing. Source data has not been omitted; no code approval has been issued. Reduce review cost or scope before another attempt.\n\n[Usage report](https://github.com/{OsTools.environ['GITHUB_REPOSITORY']}/actions/runs/{OsTools.environ['GITHUB_RUN_ID']})"
     if Context.get("mention_comment") is not None:
         Summary += f"\n\nMention comment: {Context['mention_comment']}"
     Summary += f"\n\nReview snapshot: {Evidence['review_id']}"
@@ -42,7 +44,7 @@ def FailReview() -> None:
                 "conclusion": "neutral" if IsBudget else "failure",
                 "output": {
                     "title": (
-                        "Review paused at spending limit"
+                        "Review spending limit reached"
                         if IsBudget
                         else "Review workflow failed"
                     ),
@@ -53,6 +55,17 @@ def FailReview() -> None:
     )
     if ObjectMap(CheckData["app"])["id"] != Settings["AppId"]:
         raise ValueError("Unexpected failure report identity")
+    if IsBudget:
+        PostBudget(
+            OsTools.environ["GITHUB_REPOSITORY"],
+            int(str(Evidence["pull_number"])),
+            Summary,
+            int(
+                str(
+                    ObjectMap(CastValue(list[object], Config["Reviewers"])[0])["UserId"]
+                )
+            ),
+        )
 
 
 if __name__ == "__main__":

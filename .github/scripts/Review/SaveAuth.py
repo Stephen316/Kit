@@ -1,5 +1,6 @@
 import json as JsonTools
 import os as OsTools
+import re as RegexTools
 import subprocess as ProcessTools
 import shutil as FileTools
 from pathlib import Path
@@ -15,10 +16,11 @@ def SaveAuth() -> None:
         return
     AuthPath = ResolveInput(str(AuthPath))
     try:
-        SecretName = OsTools.environ.get("REVIEW_AUTH_SECRET", "CODEX_AUTH_JSON")
-        if SecretName not in ["CODEX_AUTH_JSON"] + [
-            f"CODEX_AUTH_JSON_{Index:02d}" for Index in range(1, 16)
-        ]:
+        SlotName = OsTools.environ.get("REVIEW_AUTH_SECRET", "CODEX_AUTH_JSON")
+        if (
+            RegexTools.fullmatch(r"CODEX_AUTH_JSON(?:_0[1-9]|_1[0-5])?", SlotName)
+            is None
+        ):
             raise ValueError("Invalid account slot secret")
         AuthText = AuthPath.read_text()
         AuthData = ObjectMap(JsonTools.loads(AuthText))
@@ -31,7 +33,7 @@ def SaveAuth() -> None:
                 "gh",
                 "secret",
                 "set",
-                SecretName,
+                SlotName,
                 "--env",
                 "AccountReview",
                 "--repo",
