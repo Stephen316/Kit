@@ -28,6 +28,8 @@ jobs:
     outputs:
       allowed: ${{ steps.admission.outputs.allowed }}
       mention: ${{ steps.poll.outputs.mention }}
+      secret: ${{ steps.slot.outputs.secret }}
+      group: ${{ steps.slot.outputs.group }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -45,6 +47,12 @@ jobs:
           REVIEW_EVENT_NAME: ${{ steps.poll.outputs.mention == 'true' && 'issue_comment' || github.event_name }}
           REVIEW_EVENT_PATH: ${{ steps.poll.outputs.mention == 'true' && format('{0}/ReviewRequest/Event.json', github.workspace) || github.event_path }}
         run: python .github/scripts/Review/Admit.py
+      - name: Assign an independent account slot
+        id: slot
+        if: steps.admission.outputs.allowed == 'true'
+        env:
+          REVIEW_CAPACITY: ${{ vars.ACCOUNT_REVIEW_CAPACITY }}
+        run: python .github/scripts/Review/SelectSlot.py
 
   acknowledge:
     name: Acknowledge authorized review before the account queue
@@ -86,7 +94,7 @@ jobs:
     if: needs.admit.outputs.allowed == 'true'
     environment: AccountReview
     concurrency:
-      group: account-review-auth
+      group: ${{ needs.admit.outputs.group }}
       cancel-in-progress: false
       queue: max
     outputs:
@@ -166,7 +174,24 @@ jobs:
       - name: Review data without executing PR code
         if: steps.runtime.outputs.run == 'true'
         env:
-          CODEX_AUTH_JSON: ${{ secrets.CODEX_AUTH_JSON }}
+          CODEX_AUTH_JSON: >-
+            ${{ (needs.admit.outputs.secret == 'CODEX_AUTH_JSON_01' && secrets.CODEX_AUTH_JSON_01) ||
+              (needs.admit.outputs.secret == 'CODEX_AUTH_JSON_02' && secrets.CODEX_AUTH_JSON_02) ||
+              (needs.admit.outputs.secret == 'CODEX_AUTH_JSON_03' && secrets.CODEX_AUTH_JSON_03) ||
+              (needs.admit.outputs.secret == 'CODEX_AUTH_JSON_04' && secrets.CODEX_AUTH_JSON_04) ||
+              (needs.admit.outputs.secret == 'CODEX_AUTH_JSON_05' && secrets.CODEX_AUTH_JSON_05) ||
+              (needs.admit.outputs.secret == 'CODEX_AUTH_JSON_06' && secrets.CODEX_AUTH_JSON_06) ||
+              (needs.admit.outputs.secret == 'CODEX_AUTH_JSON_07' && secrets.CODEX_AUTH_JSON_07) ||
+              (needs.admit.outputs.secret == 'CODEX_AUTH_JSON_08' && secrets.CODEX_AUTH_JSON_08) ||
+              (needs.admit.outputs.secret == 'CODEX_AUTH_JSON_09' && secrets.CODEX_AUTH_JSON_09) ||
+              (needs.admit.outputs.secret == 'CODEX_AUTH_JSON_10' && secrets.CODEX_AUTH_JSON_10) ||
+              (needs.admit.outputs.secret == 'CODEX_AUTH_JSON_11' && secrets.CODEX_AUTH_JSON_11) ||
+              (needs.admit.outputs.secret == 'CODEX_AUTH_JSON_12' && secrets.CODEX_AUTH_JSON_12) ||
+              (needs.admit.outputs.secret == 'CODEX_AUTH_JSON_13' && secrets.CODEX_AUTH_JSON_13) ||
+              (needs.admit.outputs.secret == 'CODEX_AUTH_JSON_14' && secrets.CODEX_AUTH_JSON_14) ||
+              (needs.admit.outputs.secret == 'CODEX_AUTH_JSON_15' && secrets.CODEX_AUTH_JSON_15) ||
+              (needs.admit.outputs.secret == 'CODEX_AUTH_JSON' && secrets.CODEX_AUTH_JSON) ||
+              '' }}
         run: python .github/scripts/Review/RunModel.py
       - name: Obtain credential persistence token
         if: always() && steps.runtime.outputs.run == 'true'
@@ -181,6 +206,7 @@ jobs:
         if: always() && steps.runtime.outputs.run == 'true' && steps.auth-token.outcome == 'success'
         env:
           GH_TOKEN: ${{ steps.auth-token.outputs.token }}
+          REVIEW_AUTH_SECRET: ${{ needs.admit.outputs.secret }}
         run: python .github/scripts/Review/SaveAuth.py
       - name: Validate untrusted report
         if: steps.runtime.outputs.run == 'true'

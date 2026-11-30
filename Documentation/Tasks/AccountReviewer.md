@@ -78,7 +78,17 @@ CODEX_HOME=/private/tmp/KitReviewLogin codex -c 'cli_auth_credentials_store="fil
 Use a private secret channel or GitHub's secret interface for credential transfer.
 The runner writes rotated credentials back after the model process exits.
 Environment secrets load when their job starts, so serialized account jobs receive the latest token bundle.
-The account job queues up to 100 requests and never intentionally cancels an active credential refresh.
+The account job queues up to 100 requests per slot and never intentionally cancels an active credential refresh.
+`ACCOUNT_REVIEW_CAPACITY` defaults to one and accepts values from one through fifteen.
+The admission job distributes workflow run numbers round robin across that many independent streams.
+Each stream queues separately; this is bounded distribution, not a work-stealing scheduler.
+Single-worker mode retains `CODEX_AUTH_JSON`; pooled mode uses `CODEX_AUTH_JSON_01` through `CODEX_AUTH_JSON_15`.
+Slot one retains the original lock for rollout compatibility; the other slots have separate locks.
+Create each credential through a separate login; copying one login into several slots is unsafe.
+Persist each refreshed login only to its selected environment secret.
+Raise capacity only after every enabled slot has its own validated login.
+All sessions still share the account usage limits.
+See [independent slot verification](../Changes/Review/Runtime/IndependentAccountSlots.md).
 It retains the lock through native publication and rechecks existing reports after acquisition.
 Queued reloads preserve [handled receipt reuse](../Changes/Review/QueuedReceiptReuse.md) while rechecking live comment authorization; initial admission still refuses handled requests.
 Admission, source collection and progress reactions can run while another account job is active.

@@ -19,7 +19,10 @@ def CheckQueueFlow() -> None:
     assert "needs: admit" in JobMaps["review"]
     assert "needs: [admit, acknowledge, review]" in JobMaps["react"]
     assert "environment: AccountReview" in JobMaps["review"]
-    assert "group: account-review-auth" in JobMaps["review"]
+    assert "group: ${{ needs.admit.outputs.group }}" in JobMaps["review"]
+    assert "secrets.CODEX_AUTH_JSON_15" in JobMaps["review"]
+    assert "secrets[" not in JobMaps["review"]
+    assert "REVIEW_AUTH_SECRET: ${{ needs.admit.outputs.secret }}" in JobMaps["review"]
     assert (
         JobMaps["review"].index("run: python .github/scripts/Review/PollMentions.py")
         < JobMaps["review"].index("run: python .github/scripts/Review/Prepare.py")

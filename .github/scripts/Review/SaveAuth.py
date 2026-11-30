@@ -15,6 +15,11 @@ def SaveAuth() -> None:
         return
     AuthPath = ResolveInput(str(AuthPath))
     try:
+        SecretName = OsTools.environ.get("REVIEW_AUTH_SECRET", "CODEX_AUTH_JSON")
+        if SecretName not in ["CODEX_AUTH_JSON"] + [
+            f"CODEX_AUTH_JSON_{Index:02d}" for Index in range(1, 16)
+        ]:
+            raise ValueError("Invalid account slot secret")
         AuthText = AuthPath.read_text()
         AuthData = ObjectMap(JsonTools.loads(AuthText))
         if AuthData.get("auth_mode") != "chatgpt" or not ObjectMap(
@@ -26,7 +31,7 @@ def SaveAuth() -> None:
                 "gh",
                 "secret",
                 "set",
-                "CODEX_AUTH_JSON",
+                SecretName,
                 "--env",
                 "AccountReview",
                 "--repo",
