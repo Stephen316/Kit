@@ -1,49 +1,17 @@
-import json as JsonTools
-import time as TimeTools
-from pathlib import Path
-
-from Runtime.ModelArguments import ModelArguments
-from Runtime.ResumeBudget import ResumeBudget
-from Runtime.RunAttempt import RunAttempt
-from Runtime.ReadMissing import ReadMissing
-from Runtime.ContinuePrompt import ContinuePrompt
+from Runtime.RunTurns import RunTurns
+from Runtime.Diagnostics.EventCounts import EventCounts
+from Runtime.Diagnostics.WriteDiagnostic import WriteDiagnostic
 
 
 # hosted failures need actionable categories without exposing account credentials or untrusted model output
 def RunProcess(Runtime: dict[str, object], Prompt: str, Timeout: float) -> None:
-    CurrentRuntime = {**Runtime}
-    Deadline = TimeTools.monotonic() + Timeout
-    Session = None
-    ContextRetried = False
-    Previous = None
-    for Attempt in range(2):
-        Current = ModelArguments(CurrentRuntime)
-        ReportPath = Path(f"ReviewOutput/Report-{Attempt}.json")
-        Current[Current.index("--output-last-message") + 1] = (
-            f"/output/Report-{Attempt}.json"
-        )
-        Current[Current.index("--name") + 1] += f"-{Attempt}"
-        if Session is not None:
-            Current[-1:] = ["resume", Session, "-"]
-        Session = RunAttempt(
-            Current, Prompt, max(0.001, Deadline - TimeTools.monotonic()), Session
-        )
-        Report = JsonTools.loads(ReportPath.read_text())
-        if type(Report.get("complete")) is not bool:
-            raise ValueError("Invalid review completion state")
-        Missing = ReadMissing(Runtime, Deadline)
-        CurrentRuntime["budget_units"] = ResumeBudget(
-            Runtime, Missing, Report["complete"]
-        )
-        CanContinue = int(str(CurrentRuntime["budget_units"])) > 0
-        if (
-            Attempt == 1
-            or not CanContinue
-            or Missing == Previous
-            or (not Missing and (Report["complete"] or ContextRetried))
-        ):
-            ReportPath.replace("ReviewOutput/Report.json")
-            return
-        Previous = Missing
-        ContextRetried = not Missing
-        Prompt = ContinuePrompt(Missing)
+    Counts = EventCounts()
+    Outcome = "failure"
+    try:
+        RunTurns(Runtime, Prompt, Timeout, Counts)
+        Outcome = "success"
+    except TimeoutError:
+        Outcome = "timeout"
+        raise
+    finally:
+        WriteDiagnostic(Counts, Outcome, str(Runtime["bundle_sha256"]))

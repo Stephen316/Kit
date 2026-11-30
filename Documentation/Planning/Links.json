@@ -1,7 +1,7 @@
 {
   "SchemaVersion": 1,
   "ObservedOn": "2026-11-30",
-  "MainRevision": "7154eb154fa58e591d74f5ec1d1eb8c7d62bdf61",
+  "MainRevision": "54e4a19ce6539ca69fcaeb2e7507bb3770f5c32e",
   "ScopeLinks": [
     {
       "ScopeId": "sw:family:sketchconics:circle",
@@ -1138,6 +1138,24 @@
         "Status": "current-head remote CI and approval pending",
         "Sharing": "When still over budget after patch removal, identical target and before text share the before bytes via an explicit host-verified reference; different targets remain full snapshots"
       }
+    },
+    {
+      "Id": "ReviewerDiagnostics",
+      "Name": "Sanitized model execution diagnostics",
+      "Status": "checking",
+      "Owner": "jdharcourt",
+      "Agent": "T3 Code Codex /root t3-10ae21c3-ad5226f86b82651c, integration fix/pr421-main423-integration-20261130",
+      "Runner": "OpenAI",
+      "Parent": "AccountReviewer",
+      "Dependencies": [],
+      "Source": "Documentation/Changes/Review/Runtime/ExecutionDiagnostics.md",
+      "Branch": "fix/review-coverage-continuation-20261130",
+      "Area": "Infrastructure",
+      "Exit": "Bounded allowlisted event and ledger metadata retained on success and failure with process integration evidence; model settings and approval gates unchanged",
+      "Blocker": "Native project synchronization pending unavailable project access; real model execution requires protected CI runtime; first queue candidate3452adfc failed five CodeQL fixture findings; fixed destinations and accurate synthetic marker now pass process checks, fresh CodeQL and queue acceptance pending; shared native-container authentication probe now uses controlled HTTP401; temporarily dequeued to avoid the known public transport failure, fresh CI review and container acceptance pending",
+      "Verification": "16 combined process integration checks and pinned Codex 0.171.0 real client fake service continuation fixture passed locally; steering27files Black Prettier planningcheck passed; native Docker unavailable; current head CI and configured review pending; follow-up shared fixture repair removes environment-selected container execution and validates the manifest header separately; actual Reader startup, wrong-digest and source-read rejection process checks passed locally; fresh container and CodeQL candidate acceptance remain pending; integration8992f2299e8f1da4f32057f8f9df7fc0d27e3932 preserves merged PR423 fifteen-slot selection and persistence; all16 diagnostics/slot/workflow/bundle checks passed25.86s, path19634 and planning freshness passed",
+      "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/421",
+      "EvidenceRevision": "8992f2299e8f1da4f32057f8f9df7fc0d27e3932"
     },
     {
       "Id": "ReviewerExecutionResume",

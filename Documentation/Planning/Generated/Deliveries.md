@@ -1,6 +1,6 @@
 # Open delivery collision inventory
 
-Observed 2026-11-29; contacts are PR authors, not inferred owners. Refresh live head/base/checks before starting work.
+Observed 2026-11-30; contacts are PR authors, not inferred owners. Refresh live head/base/checks before starting work.
 
 | PR | Scope | Contact | Head → base |
 | --- | --- | --- | --- |
@@ -114,3 +114,7 @@ Observed 2026-11-29; contacts are PR authors, not inferred owners. Refresh live 
 | [#388](https://github.com/TryUniCAD/Kit/pull/388) | perf(ci): run redundant queue gates in parallel | usehoplite | codex/queue-gate-tail → main |
 | [#389](https://github.com/TryUniCAD/Kit/pull/389) | perf(ci): select trusted phases inside light check jobs | usehoplite | codex/pr-inline-phase → main |
 | [#375](https://github.com/TryUniCAD/Kit/pull/375) | docs(planning): consolidate format and route support evidence | jdharcourt | feat/project-next-steps-20261127 → main |
+| [#420](https://github.com/TryUniCAD/Kit/pull/420) | chore(deps-dev): bump types-pywin32 from 312.0.0.20261104 to 312.0.0.20261122 | dependabot | dependabot/uv/types-pywin32-312.0.0.20261122 → main |
+| [#419](https://github.com/TryUniCAD/Kit/pull/419) | chore(deps-dev): bump zizmor from 1.32.0 to 1.33.1 | dependabot | dependabot/uv/zizmor-1.33.1 → main |
+| [#418](https://github.com/TryUniCAD/Kit/pull/418) | chore(deps): bump actions/create-github-app-token from 2.2.2 to 3.4.0 | dependabot | dependabot/github_actions/actions/create-github-app-token-3.4.0 → main |
+| [#417](https://github.com/TryUniCAD/Kit/pull/417) | fix(review): resume incomplete source reviews | jdharcourt | fix/reviewer-continuation-20261130-2 → main |

@@ -1,5 +1,5 @@
 {
-  "ObservedOn": "2026-11-29",
+  "ObservedOn": "2026-11-30",
   "Repository": "TryUniCAD/Kit",
   "Purpose": "Fresh native open PR inventory and refreshed state of previously open deliveries; retained closed history preserves scope links; approvals and acceptance require fresh revision-bound evidence",
   "PullRequests": [
@@ -256,9 +256,9 @@
       "baseBranch": "main",
       "state": "open",
       "isDraft": false,
-      "reviewDecision": "approved",
+      "reviewDecision": "review-required",
       "checksState": "passing",
-      "updatedAt": "2026-11-29T21:18:52Z"
+      "updatedAt": "2026-11-30T02:06:29Z"
     },
     {
       "number": 398,
@@ -307,9 +307,9 @@
       "baseBranch": "main",
       "state": "open",
       "isDraft": false,
-      "reviewDecision": "approved",
+      "reviewDecision": "review-required",
       "checksState": "passing",
-      "updatedAt": "2026-11-29T21:23:17Z"
+      "updatedAt": "2026-11-30T02:03:59Z"
     },
     {
       "number": 299,
@@ -321,8 +321,8 @@
       "state": "open",
       "isDraft": false,
       "reviewDecision": "changes-requested",
-      "checksState": "failing",
-      "updatedAt": "2026-11-28T23:06:03Z"
+      "checksState": "passing",
+      "updatedAt": "2026-11-30T10:51:50Z"
     },
     {
       "number": 121,
@@ -426,8 +426,7 @@
       "isDraft": false,
       "reviewDecision": "changes-requested",
       "checksState": "passing",
-      "updatedAt": "2026-11-28T21:48:38Z",
-      "Observation": "Only PR318 refreshed during merge follow-up: accepted head 66af55daa8314e255a8e022aa5c06e24f550ae20; all64 checks passed, no current-head approval; other entries retain their original observations"
+      "updatedAt": "2026-11-30T10:33:16Z"
     },
     {
       "number": 261,
@@ -776,7 +775,7 @@
       "isDraft": false,
       "reviewDecision": "approved",
       "checksState": "passing",
-      "updatedAt": "2026-11-27T17:31:29Z"
+      "updatedAt": "2026-11-30T02:02:22Z"
     },
     {
       "number": 262,
@@ -826,9 +825,9 @@
       "baseBranch": "codex/fusion-saved-cuboid-writer",
       "state": "open",
       "isDraft": false,
-      "reviewDecision": "approved",
+      "reviewDecision": "changes-requested",
       "checksState": "passing",
-      "updatedAt": "2026-11-27T17:31:28Z"
+      "updatedAt": "2026-11-30T02:01:31Z"
     },
     {
       "number": 313,
@@ -839,9 +838,9 @@
       "baseBranch": "codex/fusion-saved-cuboid-generation",
       "state": "open",
       "isDraft": false,
-      "reviewDecision": "approved",
+      "reviewDecision": "changes-requested",
       "checksState": "passing",
-      "updatedAt": "2026-11-27T17:31:28Z"
+      "updatedAt": "2026-11-30T01:56:49Z"
     },
     {
       "number": 326,
@@ -854,7 +853,7 @@
       "isDraft": false,
       "reviewDecision": "approved",
       "checksState": "passing",
-      "updatedAt": "2026-11-27T17:31:28Z"
+      "updatedAt": "2026-11-30T10:57:35Z"
     },
     {
       "number": 327,
@@ -867,7 +866,7 @@
       "isDraft": false,
       "reviewDecision": "approved",
       "checksState": "passing",
-      "updatedAt": "2026-11-27T17:31:27Z"
+      "updatedAt": "2026-11-30T10:59:49Z"
     },
     {
       "number": 331,
@@ -878,9 +877,9 @@
       "baseBranch": "codex/fusion-saved-named-cameras",
       "state": "open",
       "isDraft": false,
-      "reviewDecision": "approved",
+      "reviewDecision": "changes-requested",
       "checksState": "passing",
-      "updatedAt": "2026-11-27T17:31:27Z"
+      "updatedAt": "2026-11-30T10:59:26Z"
     },
     {
       "number": 337,
@@ -891,9 +890,9 @@
       "baseBranch": "codex/fusion-saved-material-properties",
       "state": "open",
       "isDraft": false,
-      "reviewDecision": null,
+      "reviewDecision": "approved",
       "checksState": "passing",
-      "updatedAt": "2026-11-27T17:31:26Z"
+      "updatedAt": "2026-11-30T01:25:57Z"
     },
     {
       "number": 336,
@@ -917,9 +916,9 @@
       "baseBranch": "codex/fusion-saved-config-envelope",
       "state": "open",
       "isDraft": false,
-      "reviewDecision": null,
-      "checksState": "passing",
-      "updatedAt": "2026-11-27T17:31:26Z"
+      "reviewDecision": "approved",
+      "checksState": "pending",
+      "updatedAt": "2026-11-30T11:01:26Z"
     },
     {
       "number": 344,
@@ -932,8 +931,7 @@
       "isDraft": false,
       "reviewDecision": "changes-requested",
       "checksState": "failing",
-      "updatedAt": "2026-11-27T17:31:25Z",
-      "Observation": "PR344 alone refreshed during its planning-link repair; other entries retain their recorded snapshot observations"
+      "updatedAt": "2026-11-30T04:42:06Z"
     },
     {
       "number": 341,
@@ -944,9 +942,9 @@
       "baseBranch": "codex/fusion-distinct-material-appearances",
       "state": "open",
       "isDraft": false,
-      "reviewDecision": null,
+      "reviewDecision": "approved",
       "checksState": "passing",
-      "updatedAt": "2026-11-27T17:31:25Z"
+      "updatedAt": "2026-11-30T01:28:39Z"
     },
     {
       "number": 329,
@@ -1050,7 +1048,7 @@
       "isDraft": false,
       "reviewDecision": null,
       "checksState": "passing",
-      "updatedAt": "2026-11-27T17:31:21Z"
+      "updatedAt": "2026-11-29T23:19:18Z"
     },
     {
       "number": 345,
@@ -1415,6 +1413,58 @@
       "reviewDecision": "approved",
       "checksState": "passing",
       "updatedAt": "2026-11-27T13:32:04Z"
+    },
+    {
+      "number": 420,
+      "title": "chore(deps-dev): bump types-pywin32 from 312.0.0.20261104 to 312.0.0.20261122",
+      "url": "https://github.com/TryUniCAD/Kit/pull/420",
+      "author": "dependabot",
+      "headBranch": "dependabot/uv/types-pywin32-312.0.0.20261122",
+      "baseBranch": "main",
+      "state": "open",
+      "isDraft": false,
+      "reviewDecision": "review-required",
+      "checksState": "passing",
+      "updatedAt": "2026-11-30T08:36:24Z"
+    },
+    {
+      "number": 419,
+      "title": "chore(deps-dev): bump zizmor from 1.32.0 to 1.33.1",
+      "url": "https://github.com/TryUniCAD/Kit/pull/419",
+      "author": "dependabot",
+      "headBranch": "dependabot/uv/zizmor-1.33.1",
+      "baseBranch": "main",
+      "state": "open",
+      "isDraft": false,
+      "reviewDecision": "review-required",
+      "checksState": "passing",
+      "updatedAt": "2026-11-30T08:36:18Z"
+    },
+    {
+      "number": 418,
+      "title": "chore(deps): bump actions/create-github-app-token from 2.2.2 to 3.4.0",
+      "url": "https://github.com/TryUniCAD/Kit/pull/418",
+      "author": "dependabot",
+      "headBranch": "dependabot/github_actions/actions/create-github-app-token-3.4.0",
+      "baseBranch": "main",
+      "state": "open",
+      "isDraft": false,
+      "reviewDecision": "review-required",
+      "checksState": "passing",
+      "updatedAt": "2026-11-30T08:35:47Z"
+    },
+    {
+      "number": 417,
+      "title": "fix(review): resume incomplete source reviews",
+      "url": "https://github.com/TryUniCAD/Kit/pull/417",
+      "author": "jdharcourt",
+      "headBranch": "fix/reviewer-continuation-20261130-2",
+      "baseBranch": "main",
+      "state": "open",
+      "isDraft": false,
+      "reviewDecision": "review-required",
+      "checksState": "passing",
+      "updatedAt": "2026-11-30T02:27:02Z"
     }
   ]
 }

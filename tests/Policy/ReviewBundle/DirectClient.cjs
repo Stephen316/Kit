@@ -423,7 +423,7 @@ module.exports = async function (
         ? path.join(root, ".venv/bin/python")
         : "python3";
       const code =
-        "import json,os;import Runtime.RunProcess as r;r.ModelArguments=lambda _:json.loads(os.environ['FIXTURE_ARGS']);r.RunProcess({'bundle_sha256':os.environ['FIXTURE_DIGEST']},'Read every source',120)";
+        "import json,os;import Runtime.RunTurns as r;from Runtime.RunProcess import RunProcess;r.ModelArguments=lambda _:json.loads(os.environ['FIXTURE_ARGS']);RunProcess({'bundle_sha256':os.environ['FIXTURE_DIGEST']},'Read every source',120)";
       await new Promise((resolve, reject) => {
         const child = spawn(python, ["-c", code], {
           cwd: root,
@@ -460,6 +460,17 @@ module.exports = async function (
         scenario === "complete",
       );
       assert.ok(resumed);
+      const diagnosticText = fs.readFileSync(
+        path.join(root, "ReviewOutput/Diagnostics.json"),
+        "utf8",
+      );
+      const diagnostic = JSON.parse(diagnosticText);
+      assert.equal(diagnostic.process, "success");
+      assert.equal(diagnostic.report_available, true);
+      assert.ok(diagnostic.events["thread.started"] >= 2);
+      assert.ok(diagnostic.events.tool_calls > 0);
+      assert.ok(!diagnosticText.includes("fixture-first-incomplete"));
+      assert.ok(!diagnosticText.includes("thread_id"));
       const usage = JSON.parse(
         fs.readFileSync(path.join(root, "ReviewUsage/Usage.json")),
       );

@@ -314,6 +314,7 @@ jobs:
         with:
           name: ReviewCoverage
           path: |
+            ReviewOutput/Diagnostics.json
             ReviewCoverage/Reads.jsonl
             ReviewInput/Bundle/Manifest.json
           if-no-files-found: error

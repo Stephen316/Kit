@@ -24,8 +24,9 @@ def CheckUsageFlow(CaseName: str) -> None:
             [
                 SysTools.executable,
                 "-c",
-                "import sys;from Runtime.RunAttempt import RunAttempt\ntry: RunAttempt([sys.executable,sys.argv[1],'--name','kit-review-budget-fixture'],'',10,None)\nexcept RuntimeError: pass",
+                "import sys;from Runtime.RunAttempt import RunAttempt;from Runtime.Diagnostics.EventCounts import EventCounts\ntry: RunAttempt([sys.executable,sys.argv[1],'--name','kit-review-budget-fixture'],'',10,None,EventCounts())\nexcept RuntimeError: pass\nexcept ValueError:\n if sys.argv[2] != 'truncated': raise",
                 str(Producer),
+                CaseName,
             ],
             cwd=WorkPath,
             env={
