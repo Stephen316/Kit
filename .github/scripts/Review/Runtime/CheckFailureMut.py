@@ -6,6 +6,7 @@ def CheckFailureMut(ErrorFile: BinaryIO, ReturnCode: int) -> None:
     ErrorFile.seek(max(0, ErrorFile.tell() - 65536))
     ErrorText = ErrorFile.read().decode(errors="replace").lower()
     for Marker, Category in (
+        ("session budget", "review spending budget exhausted"),
         (
             "refresh_token_reused",
             "account refresh token was already rotated",

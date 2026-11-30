@@ -201,11 +201,13 @@ async function RunBundle(ContainerCheck = async () => {}) {
       (
         await call("tools/call", {
           name: "read",
-          arguments: { id: unicodePath.id, start: 0, length: 4096 },
+          arguments: { id: unicodePath.id, start: 0, length: 16384 },
         })
       ).result.content[0].text,
     );
     assert.equal(unicodeRead.text, "unicode path fixture\n");
+    assert.equal(unicodeRead.encoding, "utf8");
+    assert.equal(Object.hasOwn(unicodeRead, "content"), false);
     assert.throws(() =>
       require("./CheckStartup.cjs").CheckStartup(
         fs.readFileSync(receipt, "utf8"),
@@ -217,7 +219,7 @@ async function RunBundle(ContainerCheck = async () => {}) {
       (
         await call("tools/call", {
           name: "read",
-          arguments: { id: unavailable.id, start: 0, length: 4096 },
+          arguments: { id: unavailable.id, start: 0, length: 16384 },
         })
       ).error,
     );
@@ -282,13 +284,16 @@ async function RunBundle(ContainerCheck = async () => {}) {
       do {
         const response = await call("tools/call", {
           name: "read",
-          arguments: { id, start: offset, length: 4096 },
+          arguments: { id, start: offset, length: 16384 },
         });
         assert.equal(response.error, undefined);
-        assert.ok(Buffer.byteLength(response.result.content[0].text) <= 14000);
+        assert.ok(Buffer.byteLength(response.result.content[0].text) <= 24000);
         const content = JSON.parse(response.result.content[0].text);
         assert.equal(
-          Buffer.from(content.content, "base64").length,
+          (content.encoding === "utf8"
+            ? Buffer.from(content.text, "utf8")
+            : Buffer.from(content.content, "base64")
+          ).length,
           content.end - content.start,
         );
         offset = content.next;
@@ -334,6 +339,7 @@ async function RunBundle(ContainerCheck = async () => {}) {
       ),
     );
     assert.ok(prepared.bundle.required > 80);
+    require("./PromptProcess.cjs")(root, scripts, prepared);
     fs.rmSync(path.join(root, "ReviewInput"), { recursive: true, force: true });
     const originalRequest = fs.readFileSync(
       path.join(root, "Request.json"),

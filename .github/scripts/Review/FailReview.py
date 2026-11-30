@@ -16,10 +16,18 @@ def FailReview() -> None:
         )
     )
     Settings = ObjectMap(Config["AccountReview"])
+    UsagePath = Path("ReviewUsage/Usage.json")
+    IsBudget = (
+        UsagePath.exists()
+        and ObjectMap(JsonTools.loads(UsagePath.read_text())).get("status")
+        == "budget_exhausted"
+    )
     Summary = (
         "The review workflow did not complete successfully. This failed report must be resolved before readiness.\n\n"
         f"[Workflow log](https://github.com/{OsTools.environ['GITHUB_REPOSITORY']}/actions/runs/{OsTools.environ['GITHUB_RUN_ID']})"
     )
+    if IsBudget:
+        Summary = f"Review paused at its ${int(str(Settings['ReviewBudgetCents'])) / 100:.2f} API-equivalent spending limit. Source data has not been omitted; no code approval has been issued. A larger explicitly authorized budget is required to continue.\n\n[Usage report](https://github.com/{OsTools.environ['GITHUB_REPOSITORY']}/actions/runs/{OsTools.environ['GITHUB_RUN_ID']})"
     if Context.get("mention_comment") is not None:
         Summary += f"\n\nMention comment: {Context['mention_comment']}"
     Summary += f"\n\nReview snapshot: {Evidence['review_id']}"
@@ -31,8 +39,15 @@ def FailReview() -> None:
                 "head_sha": Evidence["head_sha"],
                 "external_id": str(Evidence["review_id"]),
                 "status": "completed",
-                "conclusion": "failure",
-                "output": {"title": "Review workflow failed", "summary": Summary},
+                "conclusion": "neutral" if IsBudget else "failure",
+                "output": {
+                    "title": (
+                        "Review paused at spending limit"
+                        if IsBudget
+                        else "Review workflow failed"
+                    ),
+                    "summary": Summary,
+                },
             },
         )
     )

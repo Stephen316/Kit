@@ -24,8 +24,11 @@
     "Workflow": ".github/workflows/AccountReview.yml",
     "Model": "gpt-6.1-terra",
     "ReasoningEffort": "medium",
-    "ServiceTier": "priority",
+    "ServiceTier": "default",
     "TargetSeconds": 300,
+    "ReviewBudgetCents": 25,
+    "ReviewTargetCents": 20,
+    "DailyBudgetCents": 800,
     "RequestProtocol": 3
   }
 }

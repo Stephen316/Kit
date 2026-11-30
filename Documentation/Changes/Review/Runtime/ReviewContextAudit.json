@@ -1,0 +1,20 @@
+{
+  "WorkflowRun": "https://github.com/TryUniCAD/Kit/actions/runs/46449867787",
+  "ManifestSha256": "951e80ede9c299d7a03c5f2ded1028c630445b3753e3e3a2f53e28f6d2ba6440",
+  "ChangedPaths": 15,
+  "InitialContextBytes": 11639,
+  "MandatoryPolicyBytes": 166815,
+  "DeliveredSourceBytes": 234335,
+  "SourceReadCalls": 70,
+  "RedundantBase64Characters": 312596,
+  "HistoricalTokenCountersAvailable": false,
+  "NewLiveModelCallsPerformed": false,
+  "Pause": {
+    "AccountReviewWorkflow": "disabled_manually",
+    "ReviewRequestWorkflow": "disabled_manually",
+    "AdmissionEnabled": false,
+    "RestartCapacity": 1,
+    "CancelledActiveModelRuns": 8,
+    "CredentialPersistenceSucceeded": 8
+  }
+}

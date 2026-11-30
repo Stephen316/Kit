@@ -174,11 +174,12 @@ No model score guarantees that a change cannot introduce a defect.
 
 `AccountReview.Model`, `AccountReview.ReasoningEffort`, and `AccountReview.ServiceTier` in the reviewer registry define the runtime for every review trigger.
 The runner passes all three values explicitly to Codex instead of using CLI defaults.
-The requested default is `gpt-6.1-terra` with `medium` reasoning and `priority` fast service.
+The requested default is `gpt-6.1-terra` with `medium` reasoning and Standard (`default`) service.
 The registry's 300-second target starts at the live mention timestamp and measures desired response time; exceeding it does not block execution or approval.
 Queue and completion delays can exceed that target; free hosting cannot guarantee a successful review within five minutes.
 Preparation and model execution share one protected runner job to avoid an additional runner allocation.
-The model retains a twenty-minute execution safety limit, independent of queue time, and the combined job retains its fifty-minute platform limit.
+The model has a five-minute total execution safety limit and at most one continuation, independent of queue time. The combined job retains its fifty-minute platform limit.
+The [context and usage limits](../Changes/Review/Runtime/BoundedReviewContext.md) retain complete source access, put full policies in a stable cacheable prefix, monitor running token counters, and enforce a single shared daily spending ledger. Reaching a budget never substitutes for complete coverage or grants approval.
 Unsupported model or reasoning settings fail the job without selecting another model.
 The published review records the selected model and reasoning alongside its revision evidence.
 The pinned image exports its Node binary's public certificate authorities to a PEM file and supplies it through `CODEX_CA_CERTIFICATE` and `SSL_CERT_FILE`.

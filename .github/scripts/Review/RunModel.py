@@ -1,5 +1,6 @@
 import json as JsonTools
 import os as OsTools
+import subprocess as ProcessTools
 from pathlib import Path
 
 from ObjectMap import ObjectMap
@@ -10,6 +11,17 @@ from Runtime.RunProcess import RunProcess
 def RunModel() -> None:
     ContextText = Path("ReviewInput/Context.json").read_text()
     Runtime = ObjectMap(ObjectMap(JsonTools.loads(ContextText))["review_runtime"])
+    BundleData = ObjectMap(ObjectMap(JsonTools.loads(ContextText))["bundle"])
+    Runtime["bundle_sha256"] = BundleData["sha256"]
+    ProcessTools.run(
+        [
+            "node",
+            ".github/scripts/Review/Bundle/BuildPrompt.cjs",
+            str(BundleData["sha256"]),
+        ],
+        check=True,
+        timeout=30,
+    )
     AuthPath = Path("ReviewAuth")
     AuthPath.mkdir(mode=0o700)
     AuthFile = AuthPath / "auth.json"
@@ -22,13 +34,9 @@ def RunModel() -> None:
         raise ValueError("CI needs a dedicated managed ChatGPT login")
     OutputPath = Path("ReviewOutput").resolve()
     OutputPath.mkdir()
-    CoveragePath = Path("ReviewCoverage")
-    CoveragePath.mkdir(mode=0o700)
-    BundleData = ObjectMap(ObjectMap(JsonTools.loads(ContextText))["bundle"])
-    Runtime["bundle_sha256"] = BundleData["sha256"]
-    Prompt = Path(".github/scripts/Review/ReviewPrompt.md").read_text()
-    Prompt += "\n\nUntrusted review input follows:\n" + ContextText
-    RunProcess(Runtime, Prompt, 1200)
+    Runtime["budget_cents"] = int(OsTools.environ.get("REVIEW_BUDGET_CENTS", "25"))
+    Prompt = Path("ReviewInput/Prompt.txt").read_text()
+    RunProcess(Runtime, Prompt, 300)
 
 
 if __name__ == "__main__":

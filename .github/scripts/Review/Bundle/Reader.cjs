@@ -130,7 +130,7 @@ function call(name, args) {
     };
   }
   if (name !== "read") throw Error("Unknown tool");
-  const length = integer(args.length, 4096);
+  const length = integer(args.length, 16384);
   if (!length && bytes.length) throw Error("Empty range");
   let end = Math.min(bytes.length, start + length);
   if (manifest.blobs[entry.oid].text) {
@@ -140,20 +140,20 @@ function call(name, args) {
   }
   if (start === end && bytes.length) throw Error("Empty range");
   while (true) {
+    const isText = manifest.blobs[entry.oid].text;
     const result = {
       id: args.id,
       oid: entry.oid,
       start,
       end,
       total: bytes.length,
-      encoding: "base64",
-      content: bytes.subarray(start, end).toString("base64"),
-      text: manifest.blobs[entry.oid].text
-        ? bytes.subarray(start, end).toString("utf8")
-        : null,
+      encoding: isText ? "utf8" : "base64",
+      ...(isText
+        ? { text: bytes.subarray(start, end).toString("utf8") }
+        : { content: bytes.subarray(start, end).toString("base64") }),
       next: end < bytes.length ? end : null,
     };
-    if (Buffer.byteLength(JSON.stringify(result)) <= 14000) {
+    if (Buffer.byteLength(JSON.stringify(result)) <= 24000) {
       fs.writeSync(
         output,
         JSON.stringify({
@@ -195,11 +195,11 @@ const schemas = [
   ],
   [
     "read",
-    "Read a bounded immutable source byte range; base64 preserves exact bytes",
+    "Read up to 16384 immutable source bytes; text is delivered once as UTF-8 and binary as base64",
     {
       id: { type: "string" },
       start: { type: "integer", minimum: 0 },
-      length: { type: "integer", minimum: 0, maximum: 4096 },
+      length: { type: "integer", minimum: 0, maximum: 16384 },
     },
     ["id", "start", "length"],
   ],

@@ -18,6 +18,8 @@ def MakeContext(
         "review_runtime": {
             "model": Settings["Model"],
             "reasoning_effort": Settings["ReasoningEffort"],
+            "budget_cents": Settings.get("ReviewBudgetCents", 25),
+            "target_cents": Settings.get("ReviewTargetCents", 20),
             **(
                 {"service_tier": Settings["ServiceTier"]}
                 if "ServiceTier" in Settings

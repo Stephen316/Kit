@@ -1220,6 +1220,22 @@
       "Blocker": "All fifteen independent sessions passed concurrent configured-model calls and independent refresh recovery; current-head CI/review, deployment and hosted fifteen-way review acceptance remain pending; native project synchronization lacks read:project",
       "Evidence": "Documentation/Changes/Review/Runtime/IndependentAccountSlotsEvidence.json",
       "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/423"
+    },
+    {
+      "Id": "ReviewerContextBudget",
+      "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/428",
+      "Name": "Bound review context and retain safe usage counters",
+      "Status": "active",
+      "Owner": "jdharcourt",
+      "Agent": "T3 Code Codex session fix/review-context-budget-20261130",
+      "Runner": "OpenAI",
+      "Parent": "AccountReviewer",
+      "Dependencies": [],
+      "Source": "Documentation/Changes/Review/Runtime/BoundedReviewContext.md",
+      "Branch": "fix/review-context-budget-20261130",
+      "Exit": "Complete source is preserved, shared policy context is cacheable, live guards enforce the requested $0.20/$0.25 per-review and shared $8 daily estimates, safe usage survives failures, and unchanged approval gates pass process-boundary validation",
+      "Blocker": "User requested a review pause: both review workflows are disabled and admission is false; live model calls and bot approval are intentionally unavailable; native project synchronization lacks read:project",
+      "Evidence": "Documentation/Changes/Review/Runtime/ReviewContextAudit.json"
     }
   ],
   "Dependencies": {
