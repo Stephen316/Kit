@@ -1,7 +1,7 @@
 {
   "ObservedOn": "2026-11-29",
   "Repository": "TryUniCAD/Kit",
-  "Purpose": "Refreshed open PR collision inventory with retained historical closed deliveries required by scope links; authors are contacts rather than scope owners; checks and approvals need fresh revision evidence",
+  "Purpose": "Fresh native open PR inventory and refreshed state of previously open deliveries; retained closed history preserves scope links; approvals and acceptance require fresh revision-bound evidence",
   "PullRequests": [
     {
       "number": 409,
@@ -10,11 +10,10 @@
       "author": "Stephen316",
       "headBranch": "codex/review-complete-source-budget",
       "baseBranch": "main",
-      "state": "open",
+      "state": "merged",
       "isDraft": false,
       "reviewDecision": "changes-requested",
-      "checksState": "failing",
-      "updatedAt": "2026-11-29T13:28:47Z"
+      "checksState": "passing"
     },
     {
       "number": 413,
@@ -23,11 +22,10 @@
       "author": "jdharcourt",
       "headBranch": "feat/reviewer-live-deployment-20261129",
       "baseBranch": "main",
-      "state": "open",
+      "state": "merged",
       "isDraft": false,
       "reviewDecision": "changes-requested",
-      "checksState": "failing",
-      "updatedAt": "2026-11-29T13:26:09Z"
+      "checksState": "passing"
     },
     {
       "number": 381,
@@ -36,11 +34,10 @@
       "author": "usehoplite",
       "headBranch": "codex/capture-resilience",
       "baseBranch": "main",
-      "state": "open",
+      "state": "merged",
       "isDraft": false,
       "reviewDecision": "changes-requested",
-      "checksState": "failing",
-      "updatedAt": "2026-11-29T13:24:22Z"
+      "checksState": "passing"
     },
     {
       "number": 366,
@@ -49,11 +46,10 @@
       "author": "usehoplite",
       "headBranch": "hoplite/olynthos-8e5509c7",
       "baseBranch": "main",
-      "state": "open",
+      "state": "merged",
       "isDraft": false,
       "reviewDecision": "approved",
-      "checksState": "failing",
-      "updatedAt": "2026-11-29T13:12:47Z"
+      "checksState": "failing"
     },
     {
       "number": 374,
@@ -62,11 +58,10 @@
       "author": "usehoplite",
       "headBranch": "codex/sketch-stream-inventory",
       "baseBranch": "main",
-      "state": "open",
+      "state": "merged",
       "isDraft": false,
       "reviewDecision": "approved",
-      "checksState": "failing",
-      "updatedAt": "2026-11-29T13:12:45Z"
+      "checksState": "failing"
     },
     {
       "number": 379,
@@ -75,11 +70,10 @@
       "author": "usehoplite",
       "headBranch": "hoplite/solidworks-brep-carriers",
       "baseBranch": "main",
-      "state": "open",
+      "state": "merged",
       "isDraft": false,
       "reviewDecision": "approved",
-      "checksState": "failing",
-      "updatedAt": "2026-11-29T13:12:44Z"
+      "checksState": "failing"
     },
     {
       "number": 382,
@@ -88,11 +82,10 @@
       "author": "usehoplite",
       "headBranch": "codex/offline-research-metrics",
       "baseBranch": "main",
-      "state": "open",
+      "state": "merged",
       "isDraft": false,
       "reviewDecision": "approved",
-      "checksState": "passing",
-      "updatedAt": "2026-11-29T13:09:41Z"
+      "checksState": "passing"
     },
     {
       "number": 385,
@@ -103,9 +96,9 @@
       "baseBranch": "main",
       "state": "open",
       "isDraft": false,
-      "reviewDecision": "review-required",
-      "checksState": "failing",
-      "updatedAt": "2026-11-29T13:06:56Z"
+      "reviewDecision": "approved",
+      "checksState": "passing",
+      "updatedAt": "2026-11-29T21:22:09Z"
     },
     {
       "number": 200,
@@ -127,11 +120,10 @@
       "author": "Stephen316",
       "headBranch": "codex/p03-constrained-boss-intent",
       "baseBranch": "main",
-      "state": "open",
+      "state": "merged",
       "isDraft": false,
       "reviewDecision": "approved",
-      "checksState": "failing",
-      "updatedAt": "2026-11-29T13:06:51Z"
+      "checksState": "failing"
     },
     {
       "number": 367,
@@ -142,9 +134,9 @@
       "baseBranch": "main",
       "state": "open",
       "isDraft": false,
-      "reviewDecision": "approved",
+      "reviewDecision": "changes-requested",
       "checksState": "failing",
-      "updatedAt": "2026-11-29T13:06:33Z"
+      "updatedAt": "2026-11-29T17:19:45Z"
     },
     {
       "number": 368,
@@ -153,11 +145,10 @@
       "author": "usehoplite",
       "headBranch": "codex/solidworks-family-version-coverage",
       "baseBranch": "main",
-      "state": "open",
+      "state": "merged",
       "isDraft": false,
       "reviewDecision": "approved",
-      "checksState": "failing",
-      "updatedAt": "2026-11-29T13:06:31Z"
+      "checksState": "failing"
     },
     {
       "number": 369,
@@ -166,11 +157,10 @@
       "author": "usehoplite",
       "headBranch": "codex/sketch-dimension-fields",
       "baseBranch": "main",
-      "state": "open",
+      "state": "merged",
       "isDraft": false,
       "reviewDecision": "approved",
-      "checksState": "failing",
-      "updatedAt": "2026-11-29T13:06:30Z"
+      "checksState": "failing"
     },
     {
       "number": 370,
@@ -179,11 +169,10 @@
       "author": "usehoplite",
       "headBranch": "codex/nov25-capture-failures",
       "baseBranch": "main",
-      "state": "open",
+      "state": "merged",
       "isDraft": false,
       "reviewDecision": "approved",
-      "checksState": "failing",
-      "updatedAt": "2026-11-29T13:06:28Z"
+      "checksState": "failing"
     },
     {
       "number": 371,
@@ -192,11 +181,10 @@
       "author": "usehoplite",
       "headBranch": "codex/v2026-control-admission",
       "baseBranch": "main",
-      "state": "open",
+      "state": "merged",
       "isDraft": false,
       "reviewDecision": "approved",
-      "checksState": "failing",
-      "updatedAt": "2026-11-29T13:06:27Z"
+      "checksState": "failing"
     },
     {
       "number": 372,
@@ -205,11 +193,10 @@
       "author": "usehoplite",
       "headBranch": "codex/nov25-unresolved-decodes",
       "baseBranch": "main",
-      "state": "open",
+      "state": "merged",
       "isDraft": false,
       "reviewDecision": "approved",
-      "checksState": "failing",
-      "updatedAt": "2026-11-29T13:06:25Z"
+      "checksState": "failing"
     },
     {
       "number": 373,
@@ -218,11 +205,10 @@
       "author": "usehoplite",
       "headBranch": "codex/sketch-circle-relation-fields",
       "baseBranch": "main",
-      "state": "open",
+      "state": "merged",
       "isDraft": false,
       "reviewDecision": "approved",
-      "checksState": "failing",
-      "updatedAt": "2026-11-29T13:06:23Z"
+      "checksState": "failing"
     },
     {
       "number": 378,
@@ -231,11 +217,10 @@
       "author": "usehoplite",
       "headBranch": "offline/feature-definitions",
       "baseBranch": "main",
-      "state": "open",
+      "state": "merged",
       "isDraft": false,
       "reviewDecision": "approved",
-      "checksState": "failing",
-      "updatedAt": "2026-11-29T13:06:11Z"
+      "checksState": "failing"
     },
     {
       "number": 380,
@@ -244,11 +229,10 @@
       "author": "usehoplite",
       "headBranch": "offline-sketch-dimension-records",
       "baseBranch": "main",
-      "state": "open",
+      "state": "merged",
       "isDraft": false,
       "reviewDecision": "approved",
-      "checksState": "failing",
-      "updatedAt": "2026-11-29T13:06:10Z"
+      "checksState": "failing"
     },
     {
       "number": 365,
@@ -272,9 +256,9 @@
       "baseBranch": "main",
       "state": "open",
       "isDraft": false,
-      "reviewDecision": "changes-requested",
-      "checksState": "failing",
-      "updatedAt": "2026-11-29T12:57:58Z"
+      "reviewDecision": "approved",
+      "checksState": "passing",
+      "updatedAt": "2026-11-29T21:18:52Z"
     },
     {
       "number": 398,
@@ -283,11 +267,10 @@
       "author": "jdharcourt",
       "headBranch": "feat/planning-import-receipts-20261128",
       "baseBranch": "main",
-      "state": "open",
+      "state": "merged",
       "isDraft": false,
       "reviewDecision": "approved",
-      "checksState": "passing",
-      "updatedAt": "2026-11-29T12:04:16Z"
+      "checksState": "passing"
     },
     {
       "number": 397,
@@ -298,9 +281,9 @@
       "baseBranch": "main",
       "state": "open",
       "isDraft": false,
-      "reviewDecision": "review-required",
-      "checksState": "failing",
-      "updatedAt": "2026-11-29T11:21:43Z"
+      "reviewDecision": "changes-requested",
+      "checksState": "passing",
+      "updatedAt": "2026-11-29T21:35:04Z"
     },
     {
       "number": 383,
@@ -312,8 +295,8 @@
       "state": "open",
       "isDraft": false,
       "reviewDecision": "changes-requested",
-      "checksState": "failing",
-      "updatedAt": "2026-11-29T11:13:52Z"
+      "checksState": "passing",
+      "updatedAt": "2026-11-29T20:10:56Z"
     },
     {
       "number": 411,
@@ -326,7 +309,7 @@
       "isDraft": false,
       "reviewDecision": "approved",
       "checksState": "passing",
-      "updatedAt": "2026-11-29T00:48:29Z"
+      "updatedAt": "2026-11-29T21:23:17Z"
     },
     {
       "number": 299,
@@ -391,7 +374,7 @@
       "isDraft": false,
       "reviewDecision": "changes-requested",
       "checksState": "failing",
-      "updatedAt": "2026-11-28T22:42:00Z"
+      "updatedAt": "2026-11-29T16:30:05Z"
     },
     {
       "number": 247,
@@ -416,8 +399,8 @@
       "state": "open",
       "isDraft": false,
       "reviewDecision": "changes-requested",
-      "checksState": "failing",
-      "updatedAt": "2026-11-28T22:38:41Z"
+      "checksState": "passing",
+      "updatedAt": "2026-11-29T21:27:41Z"
     },
     {
       "number": 232,
@@ -634,11 +617,10 @@
       "author": "usehoplite",
       "headBranch": "codex/sw-header-bounds",
       "baseBranch": "main",
-      "state": "open",
+      "state": "merged",
       "isDraft": false,
       "reviewDecision": "changes-requested",
-      "checksState": "failing",
-      "updatedAt": "2026-11-28T19:46:29Z"
+      "checksState": "passing"
     },
     {
       "number": 364,
@@ -647,11 +629,10 @@
       "author": "usehoplite",
       "headBranch": "codex/supervisor-window-sampling",
       "baseBranch": "main",
-      "state": "open",
+      "state": "merged",
       "isDraft": false,
       "reviewDecision": "approved",
-      "checksState": "passing",
-      "updatedAt": "2026-11-28T19:45:45Z"
+      "checksState": "passing"
     },
     {
       "number": 240,
@@ -702,8 +683,8 @@
       "state": "open",
       "isDraft": false,
       "reviewDecision": "review-required",
-      "checksState": "failing",
-      "updatedAt": "2026-11-28T18:01:23Z"
+      "checksState": "passing",
+      "updatedAt": "2026-11-29T21:20:17Z"
     },
     {
       "number": 403,
@@ -715,8 +696,8 @@
       "state": "open",
       "isDraft": false,
       "reviewDecision": "review-required",
-      "checksState": "failing",
-      "updatedAt": "2026-11-28T17:54:45Z"
+      "checksState": "passing",
+      "updatedAt": "2026-11-29T20:16:34Z"
     },
     {
       "number": 404,
@@ -728,8 +709,8 @@
       "state": "open",
       "isDraft": false,
       "reviewDecision": "review-required",
-      "checksState": "failing",
-      "updatedAt": "2026-11-28T17:49:02Z"
+      "checksState": "passing",
+      "updatedAt": "2026-11-29T20:13:57Z"
     },
     {
       "number": 396,
@@ -742,7 +723,7 @@
       "isDraft": false,
       "reviewDecision": "review-required",
       "checksState": "passing",
-      "updatedAt": "2026-11-28T00:17:02Z"
+      "updatedAt": "2026-11-29T21:24:53Z"
     },
     {
       "number": 120,
@@ -984,12 +965,12 @@
       "url": "https://github.com/TryUniCAD/Kit/pull/325",
       "author": "Stephen316",
       "headBranch": "codex/p03-constrained-boss-candidate",
-      "baseBranch": "codex/p03-constrained-boss-intent",
+      "baseBranch": "main",
       "state": "open",
       "isDraft": false,
-      "reviewDecision": "approved",
+      "reviewDecision": "review-required",
       "checksState": "passing",
-      "updatedAt": "2026-11-27T17:31:24Z"
+      "updatedAt": "2026-11-29T17:12:35Z"
     },
     {
       "number": 328,

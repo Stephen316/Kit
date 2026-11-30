@@ -42,8 +42,15 @@ def CheckContainer(TmpPath: Path) -> None:
         "model": Settings["Model"],
         "reasoning_effort": Settings["ReasoningEffort"],
         "service_tier": Settings["ServiceTier"],
+        "bundle_sha256": "0" * 64,
     }
-    for NameValue in ("ReviewAuth", "ReviewOutput", ".github/scripts/Review"):
+    for NameValue in (
+        "ReviewAuth",
+        "ReviewOutput",
+        "ReviewCoverage",
+        "ReviewInput/Bundle",
+        ".github/scripts/Review",
+    ):
         (TmpPath / NameValue).mkdir(parents=True)
     _ = (TmpPath / ".github/scripts/Review/ReviewSchema.json").write_bytes(
         (ReviewPath / "ReviewSchema.json").read_bytes()
@@ -106,3 +113,21 @@ def CheckContainer(TmpPath: Path) -> None:
     assert Result.returncode == 0, Result.stderr
     assert (TmpPath / "ReviewAuth/Written").is_file()
     assert "codex-cli" in (TmpPath / "ReviewOutput/Version.txt").read_text()
+
+    BundleProbe = ProcessTools.run(
+        [
+            "node",
+            str(RootPath / "tests/Policy/ReviewBundle/RunBundle.cjs"),
+            str(ReviewPath / "Bundle"),
+        ],
+        env={
+            **OsTools.environ,
+            "KIT_BUNDLE_DOCKER": "1",
+            "KIT_BUNDLE_PYTHON": SysTools.executable,
+        },
+        capture_output=True,
+        text=True,
+        check=False,
+        timeout=180,
+    )
+    assert BundleProbe.returncode == 0, BundleProbe.stdout + BundleProbe.stderr

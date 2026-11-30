@@ -1,5 +1,6 @@
 # view eligibility stays explicit while every accepted output still requires exact trusted reconstruction
 KViewOutputs = (
+    "Documentation/Planning/Generated/Board.html",
     "Documentation/Planning/Generated/BoardData.json",
     "Documentation/Planning/Generated/BoardData.js",
     "Documentation/Planning/Generated/DependencyTiers.svg",
@@ -7,4 +8,15 @@ KViewOutputs = (
     "Documentation/Planning/Generated/Gantt.html",
     "Documentation/Planning/Generated/Manifest.json",
     "Documentation/Planning/Generated/Tasks.md",
+    "Documentation/Planning/Generated/Tasks.jsonl",
+    "Documentation/Planning/Generated/Claims.jsonl",
+    "Documentation/Planning/Generated/Scopes.jsonl",
+    "Documentation/Planning/Generated/NativeInventory.jsonl",
+    "Documentation/Planning/Generated/StatusAudit.json",
+    "Documentation/Planning/Generated/Coverage.json",
+    "Documentation/Planning/Generated/Features.md",
+    "Documentation/Planning/Generated/Deliveries.md",
+    "Documentation/Planning/Generated/Dependencies.mmd",
+    "Documentation/Planning/Generated/Calendar.md",
+    "Documentation/Planning/Generated/Gantt.md",
 )

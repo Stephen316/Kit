@@ -144,9 +144,10 @@ GitHub must report the PR as mergeable.
 The approval publisher no longer selects or verifies CI aggregate receipts.
 The merge workflow still requires every applicable CI check and native queue acceptance.
 An old `base.sha` in PR metadata does not establish the current target branch revision.
-Model input is bounded to eighty files and 900,000 encoded bytes; individual sources are bounded to 160,000 bytes.
-Code is prioritized before generated views. Binary, oversized, and omitted sources are explicitly identified as unavailable.
-The two generated planning BoardData outputs and the explicitly supported `DependencyTiers.svg`, `Gantt.svg`, `Gantt.html`, `Tasks.md` and `Manifest.json` views can instead carry exact reconstruction receipts under the [strict generated coverage requirements](../Changes/Review/GeneratedPlanningCoverage.md) and [view extension](../Changes/Review/GeneratedViewCoverage.md).
+Production input uses a [complete immutable source bundle](../Changes/Review/Context/CompleteReviewInputs.md), with every changed path and complete before, after and target identities.
+The restricted source reader provides full paged text/binary reads, literal searches and dependency discovery without shell, network or arbitrary host-file access. The pinned client discovers and calls these tools directly; code mode is disabled.
+The host verifies required read coverage before accepting a complete verdict. Verified immutable blob caches avoid repeated collection; they never reuse approvals or model conclusions.
+Generated planning views can instead carry exact reconstruction receipts under the [strict generated coverage requirements](../Changes/Review/GeneratedPlanningCoverage.md). All nineteen explicit generator outputs are eligible when the unchanged trusted generator reproduces both revisions from fully supplied changed inputs; a generated filename or cached hash alone never establishes coverage.
 This requires an unchanged trusted generator, unchanged other dependencies, fully supplied supported input changes, matching before and after bytes, and a current trusted base.
 Failed or unsupported reconstruction retains partial coverage and never authorizes approval.
 The available source can still receive a partial review, but the trusted publisher refuses approval whenever source coverage is incomplete.
@@ -209,7 +210,9 @@ Optional context and exhaustive edge-case proof do not alone make coverage incom
 Missing changed source, material contract evidence and mandatory acceptance obligations still prevent approval.
 The minimum score remains four; complete coverage, scope, revisions and security gates remain enforced. CI remains an independent merge gate.
 
-## Recover redundant patch capacity
+## Legacy bounded context CLI
+
+The following limits apply to the retained offline compatibility collector, not production bundle preparation.
 
 The source collector keeps patches when the context fits. Before rejecting source snapshots for the 900,000-byte encoded budget, it removes duplicate patches for entries whose complete before and after text is retained. Proposed and live-target source text is unchanged. Partial or unavailable source keeps its omission status, and a context that still cannot fit remains incomplete or fails the final byte guard.
 

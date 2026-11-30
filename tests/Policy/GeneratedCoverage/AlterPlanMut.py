@@ -32,10 +32,11 @@ def AlterPlanMut(TempPath: Path, CaseName: str, CodeNames: list[str]) -> None:
         InputData["CoverageProcess"] = True
         WriteCount = TargetPath.write_text(JsonTools.dumps(InputData))
         assert WriteCount > 0
+    if CaseName == "removedinput":
+        (TempPath / "Documentation/Planning/SdkScopes.json").unlink()
     if CaseName == "added":
         TargetPath = TempPath / "re/automation/Planning/hashlib.py"
-        WriteCount = TargetPath.write_text(
-            'raise SystemExit("proposed module executed")\n'
+        assert (
+            TargetPath.write_text('raise SystemExit("proposed module executed")\n') > 0
         )
-        assert WriteCount > 0
         CodeNames.append(str(TargetPath.relative_to(TempPath)))

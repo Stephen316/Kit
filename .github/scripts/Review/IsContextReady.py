@@ -1,8 +1,8 @@
 from pathlib import Path
 
 from ApiCall import ApiCall
-from BuildContext import BuildContext
-from ReadPages import ReadPages
+from Bundle.BuildBundle import BuildBundle
+from Bundle.ReadChanges import ReadChanges
 
 
 # unsupported inputs must publish failure instead of becoming partial model context or blocking later selection
@@ -13,11 +13,9 @@ def IsContextReady(
     Settings: dict[str, object],
     RequestId: int | None,
 ) -> bool:
-    FileList = ReadPages(f"repos/{RepoName}/pulls/{Evidence['pull_number']}/files")
-    if len(FileList) != PullData["changed_files"]:
-        raise ValueError("Changed file inventory is incomplete")
+    FileList = ReadChanges(Evidence)
     try:
-        Content = BuildContext(Evidence, PullData, FileList, Settings, RequestId)
+        Content = BuildBundle(Evidence, PullData, FileList, Settings, RequestId)
     except ValueError as ErrorInfo:
         ApiCall(
             f"repos/{RepoName}/check-runs",

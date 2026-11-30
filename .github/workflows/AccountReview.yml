@@ -123,11 +123,25 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: python .github/scripts/Review/PollMentions.py --queued
+      - name: Restore immutable source cache
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ReviewBlobCache
+          key: review-source-v1-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: |
+            review-source-v1-${{ github.sha }}-
+            review-source-v1-
       - name: Prepare revision bound review input
         id: input
         env:
           GH_TOKEN: ${{ steps.input-token.outputs.token }}
         run: python .github/scripts/Review/Prepare.py
+      - name: Save verified immutable source cache
+        if: steps.input.outputs.ready == 'true'
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ReviewBlobCache
+          key: review-source-v1-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: always() && steps.input.outputs.selected == 'true'
         with:
@@ -176,6 +190,17 @@ jobs:
         with:
           name: ReviewOutput
           path: ReviewOutput/Report.json
+          if-no-files-found: error
+          retention-days: 1
+
+      - name: Retain immutable coverage evidence
+        if: always() && steps.runtime.outputs.run == 'true'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: ReviewCoverage
+          path: |
+            ReviewCoverage/Reads.jsonl
+            ReviewInput/Bundle/Manifest.json
           if-no-files-found: error
           retention-days: 1
 

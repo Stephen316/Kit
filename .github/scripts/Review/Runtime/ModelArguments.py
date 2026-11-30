@@ -1,4 +1,5 @@
 import os as OsTools
+import re as RegexTools
 from pathlib import Path
 
 from Security.CheckModel import CheckModel
@@ -24,6 +25,13 @@ def ModelArguments(Runtime: dict[str, object]) -> list[str]:
     )
     if EffortName is None or ServiceName is None:
         raise ValueError("Invalid review runtime configuration")
+    if Runtime["model"] != "gpt-6.1-terra":
+        raise ValueError(
+            "Configured review model is absent from the pinned direct catalog"
+        )
+    BundleHash = str(Runtime.get("bundle_sha256", ""))
+    if not RegexTools.fullmatch(r"[a-f0-9]{64}", BundleHash):
+        raise ValueError("Review requires an immutable source bundle")
     return [
         "docker",
         "run",
@@ -46,6 +54,10 @@ def ModelArguments(Runtime: dict[str, object]) -> list[str]:
         "--mount",
         f"type=bind,src={Path('ReviewOutput').resolve()},dst=/output",
         "--mount",
+        f"type=bind,src={Path('ReviewInput/Bundle').resolve()},dst=/sources,readonly",
+        "--mount",
+        f"type=bind,src={Path('ReviewCoverage').resolve()},dst=/coverage",
+        "--mount",
         f"type=bind,src={Path('.github/scripts/Review/ReviewSchema.json').resolve()},dst=/schema/ReviewSchema.json,readonly",
         "--env",
         "CODEX_HOME=/auth",
@@ -64,6 +76,18 @@ def ModelArguments(Runtime: dict[str, object]) -> list[str]:
         f'model_reasoning_effort="{EffortName}"',
         "-c",
         f'service_tier="{ServiceName}"',
+        "-c",
+        'mcp_servers.review_source.command="node"',
+        "-c",
+        'mcp_servers.review_source.args=["/opt/kit-review/Reader.cjs","/sources","/coverage/Reads.jsonl","'
+        + BundleHash
+        + '"]',
+        "-c",
+        "mcp_servers.review_source.required=true",
+        "-c",
+        'mcp_servers.review_source.enabled_tools=["inventory","read","search","references"]',
+        "-c",
+        "tool_output_token_limit=32768",
         "--ignore-user-config",
         "--ignore-rules",
         "--ephemeral",
@@ -83,7 +107,11 @@ def ModelArguments(Runtime: dict[str, object]) -> list[str]:
         "--disable",
         "computer_use",
         "--disable",
+        "code_mode",
+        "--disable",
         "code_mode_host",
+        "-c",
+        'model_catalog_json="/opt/kit-review/Models.json"',
         "--disable",
         "multi_agent",
         "--disable",

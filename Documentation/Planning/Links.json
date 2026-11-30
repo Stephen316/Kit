@@ -1,7 +1,7 @@
 {
   "SchemaVersion": 1,
-  "ObservedOn": "2026-11-28",
-  "MainRevision": "2a11680d389beebd999619fb763b2c7df121b3b6",
+  "ObservedOn": "2026-11-30",
+  "MainRevision": "7154eb154fa58e591d74f5ec1d1eb8c7d62bdf61",
   "ScopeLinks": [
     {
       "ScopeId": "sw:family:sketchconics:circle",
@@ -282,6 +282,25 @@
   ],
   "Schedules": [],
   "ExtraTasks": [
+    {
+      "Id": "ReviewerCompleteInputs20261129",
+      "Name": "Complete immutable source access and verified input caching",
+      "Status": "active",
+      "Owner": "jdharcourt",
+      "Agent": "T3 Code Codex session 35f4eae9-0c26-4494-81bc-446f70f8226e",
+      "Runner": "OpenAI",
+      "Parent": "AccountReviewer",
+      "Dependencies": [
+        "ReviewerCoverage"
+      ],
+      "Source": "Documentation/Changes/Review/Context/CompleteReviewInputs.md",
+      "Branch": "fix/reviewer-complete-context-root-20261129",
+      "Exit": "All necessary immutable sources available through restricted reader with revision bound coverage validation and verified blob cache; process and container checks pass; current head CI and configured approval; protected deployment verified separately",
+      "Blocker": "Four-PR merge cycle: #385 merged; #416 candidate cfd57b54e0108a0dca1bcb7005cd0ffef70354df reported seven remaining path findings; explicit storage-capability construction now passes host/container/real-client regression (35.37s), refreshed CI/review and native scan acceptance pending; #411/#412 await integration; native project sync lacks read:project",
+      "Evidence": "Documentation/Changes/Review/Context/CompleteReviewInputs.json",
+      "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/416",
+      "VerificationRevision": "6f4ce46781a55b6de825d9486928b84994bc7531"
+    },
     {
       "Id": "CaptureRpcRecovery",
       "Name": "Count SOLIDWORKS RPC recovery independently of unrelated retries",

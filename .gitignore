@@ -1150,3 +1150,8 @@ hs_err_pid*
 /re/Fusion/External/cadmpeg/
 *.[dD][lL][lL]
 *.[dD][mM][gG]
+/ReviewAuth/
+/ReviewInput/
+/ReviewOutput/
+/ReviewCoverage/
+/ReviewBlobCache/

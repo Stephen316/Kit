@@ -4,36 +4,14 @@ from typing import cast
 
 from ObjectMap import ObjectMap
 from Security.ResolveInput import ResolveInput
+from Bundle.CheckCoverage import CheckCoverage
+from Validation.CheckEnvelope import CheckEnvelope
 
 
 # model output is untrusted and must not directly select a github approval action
 def ValidateReport(Value: object, Context: dict[str, object]) -> dict[str, object]:
     Report = ObjectMap(Value)
-    if set(Report) != {
-        "head",
-        "base",
-        "complete",
-        "scope_matches",
-        "score",
-        "summary",
-        "findings",
-    }:
-        raise ValueError("Unexpected report fields")
-    Evidence = ObjectMap(Context["evidence"])
-    if Report["head"] != Evidence["head_sha"] or Report["base"] != Evidence["base_sha"]:
-        raise ValueError("Report revision mismatch")
-    if type(Report["score"]) is not int or not 1 <= Report["score"] <= 5:
-        raise ValueError("Score must be an integer between one and five")
-    if (
-        type(Report["complete"]) is not bool
-        or type(Report["scope_matches"]) is not bool
-    ):
-        raise ValueError("Invalid report verdicts")
-    if (
-        not isinstance(Report["summary"], str)
-        or not 1 <= len(Report["summary"]) <= 6000
-    ):
-        raise ValueError("Invalid review summary")
+    CheckEnvelope(Report, Context)
     Findings = Report["findings"]
     if not isinstance(Findings, list) or len(Findings) > 50:
         raise ValueError("Invalid findings inventory")
@@ -55,6 +33,8 @@ def ValidateReport(Value: object, Context: dict[str, object]) -> dict[str, objec
                 or not 1 <= len(cast(str, Finding[Field])) <= 3000
             ):
                 raise ValueError("Invalid finding text")
+    if Report["complete"] and "bundle" in Context:
+        CheckCoverage(Context)
     return Report
 
 

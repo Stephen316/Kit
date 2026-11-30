@@ -9,5 +9,9 @@ def ImageHashes() -> dict[str, str]:
         for FileName in (
             ".github/scripts/Review/Dockerfile",
             ".github/scripts/Review/Runtime/WriteTrust.cjs",
+            ".github/scripts/Review/Runtime/InstallCatalog.cjs",
+            ".github/scripts/Review/Bundle/Reader.cjs",
+            ".github/scripts/Review/Bundle/References.cjs",
+            ".github/scripts/Review/Bundle/BundlePath.cjs",
         )
     }

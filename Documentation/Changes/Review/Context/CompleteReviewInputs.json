@@ -1,0 +1,115 @@
+{
+  "Stage": "source availability only",
+  "Collector": "complete immutable Git bundle",
+  "NativeAcceptance": "unclaimed",
+  "ModelExecution": "not run by these probes",
+  "Cases": [
+    {
+      "pr": 403,
+      "head": "31169b8a4265625487d5ae41d60d8fe97e6ddd32",
+      "base": "e86229cc996a710f4556c9401a0eb3d5b095a4c1",
+      "merge_base": "68cec987d0b720762ae95f2f92799eb113d23b44",
+      "changed_files": 6,
+      "bundle_sources": 58252,
+      "unique_blobs": 19016,
+      "uncompressed_bytes": 1196852489,
+      "manifest_sha256": "ef10e1b27b3a023992d8777fefca9f9056ab7e349c263f8129cfc00c003878ee",
+      "seconds": 324.95,
+      "omitted_sources": 0,
+      "raw_generated_outputs_awaiting_reconstruction": []
+    },
+    {
+      "pr": 404,
+      "head": "3aaa79623e3cfb8e004831b2a2091f562c3e3dd2",
+      "base": "e86229cc996a710f4556c9401a0eb3d5b095a4c1",
+      "merge_base": "68cec987d0b720762ae95f2f92799eb113d23b44",
+      "changed_files": 6,
+      "bundle_sources": 58252,
+      "unique_blobs": 19016,
+      "uncompressed_bytes": 1196888733,
+      "manifest_sha256": "4d348dbafbbbc1c9b46687f86816dcf1bfee70d866d0193c440891e3c9b75d08",
+      "seconds": 26.06,
+      "omitted_sources": 0,
+      "raw_generated_outputs_awaiting_reconstruction": []
+    },
+    {
+      "pr": 405,
+      "head": "e1ac642401818a0abaad1cb09e6704318257b5ab",
+      "base": "e86229cc996a710f4556c9401a0eb3d5b095a4c1",
+      "merge_base": "68cec987d0b720762ae95f2f92799eb113d23b44",
+      "changed_files": 8,
+      "bundle_sources": 58253,
+      "unique_blobs": 19018,
+      "uncompressed_bytes": 1196849466,
+      "manifest_sha256": "a13f1f85974fb103dec5fc215f2bea7c350ac6e0a13cecc6b681db83c7f1dd8c",
+      "seconds": 34.1,
+      "omitted_sources": 0,
+      "raw_generated_outputs_awaiting_reconstruction": []
+    },
+    {
+      "pr": 396,
+      "head": "db8f98f207352c69ea7bca2680ef835790b10c23",
+      "base": "e86229cc996a710f4556c9401a0eb3d5b095a4c1",
+      "merge_base": "a994c0c94c1b9fbf62125649b2f3fecf924b0820",
+      "changed_files": 84,
+      "bundle_sources": 58743,
+      "unique_blobs": 18946,
+      "uncompressed_bytes": 1223611908,
+      "manifest_sha256": "d27bfb480fb0a2dd144d8a278ec39cc9748611cf948e85535717c04504b1d31e",
+      "seconds": 26.92,
+      "omitted_sources": 0,
+      "raw_generated_outputs_awaiting_reconstruction": [
+        "Documentation/Planning/Generated/BoardData.js",
+        "Documentation/Planning/Generated/BoardData.json",
+        "Documentation/Planning/Generated/Features.md",
+        "Documentation/Planning/Generated/Scopes.jsonl"
+      ]
+    },
+    {
+      "pr": 397,
+      "head": "26f05f34d6f0d883343d7c7acbc893ad1edc8ab2",
+      "base": "e86229cc996a710f4556c9401a0eb3d5b095a4c1",
+      "merge_base": "a994c0c94c1b9fbf62125649b2f3fecf924b0820",
+      "changed_files": 861,
+      "bundle_sources": 59501,
+      "unique_blobs": 19683,
+      "uncompressed_bytes": 1299636365,
+      "manifest_sha256": "e232603fd34210911a7997c3e4aceaff722f49c07af6ce0f2e94acf3c5bbf346",
+      "seconds": 49.62,
+      "omitted_sources": 0,
+      "raw_generated_outputs_awaiting_reconstruction": [
+        "Documentation/Planning/Generated/BoardData.js",
+        "Documentation/Planning/Generated/BoardData.json",
+        "Documentation/Planning/Generated/Features.md",
+        "Documentation/Planning/Generated/Scopes.jsonl"
+      ]
+    },
+    {
+      "pr": 406,
+      "head": "9855fa954b695ee7ea03e49df7af7e6dfb041dbe",
+      "base": "e86229cc996a710f4556c9401a0eb3d5b095a4c1",
+      "merge_base": "a994c0c94c1b9fbf62125649b2f3fecf924b0820",
+      "changed_files": 69,
+      "bundle_sources": 58716,
+      "unique_blobs": 18951,
+      "uncompressed_bytes": 1203537136,
+      "manifest_sha256": "e5e7a334e6574a8eb22c6cf4659e56271cfcca1ea0798c009a2b3c7201137fdc",
+      "seconds": 19.72,
+      "omitted_sources": 0,
+      "raw_generated_outputs_awaiting_reconstruction": [
+        "Documentation/Planning/Generated/BoardData.js",
+        "Documentation/Planning/Generated/BoardData.json",
+        "Documentation/Planning/Generated/Features.md",
+        "Documentation/Planning/Generated/Scopes.jsonl"
+      ]
+    }
+  ],
+  "ProcessVerification": {
+    "Revision": "8e74f337804d0ec091611395cf56415b83d5306f",
+    "Result": "Full process and production-container transport and isolation integration passed in 31.91 seconds",
+    "RuntimeImage": "sha256:87034c978d1f6dea170b53295356dcc167b5a2ae8a8a59afbffc969d81a6d774",
+    "ModelAuthentication": "Intentionally invalid credential; no authenticated model execution",
+    "OtherChecks": "20 existing reviewer workflow and security checks passed; scoped Ruff Black Pyright and Python steering passed; planning freshness passed",
+    "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/416"
+  }
+}
