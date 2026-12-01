@@ -39,9 +39,21 @@ Replace it with its absolute path; the installed CLI checkout can be different.
 Replace example output paths with unused directories that you own.
 Preserve the original CAD files.
 
+## Short workflow commands
+
+From a trusted research checkout, run `kit run solidworks` or `kit run fusion`.
+Saved presets retain precedence; an unconfigured command uses the selected checkout catalogue.
+Results go to fresh directories below `~/.kit/Runs`.
+Native host configuration and feature qualification retain their existing requirements.
+See [automatic workflow commands](../Changes/Commands/AutomaticWorkflow.md) for checkout selection and limits.
+
 ## Compare decoded JSON exports
 
-From a trusted checkout with the comparison command, run:
+Use `kit compare SolidWorks Fusion` for two folders of decoded documents.
+Reports go to a fresh directory below `~/.kit/Comparisons`.
+The shortcut assumes millimeter geometry; declare other units with the unit flags.
+
+For explicit research routing, run:
 
 ```sh
 kit research --root . compare SolidWorks Fusion --unit mm -o NewComparison

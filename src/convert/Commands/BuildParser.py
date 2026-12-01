@@ -50,6 +50,11 @@ def BuildParser(VersionText: str | None = None) -> ArgumentParser:
     )
     _ = Decode.add_argument("Source", type=FilePath, metavar="SOURCE")
     AddDecodeMut(Decode)
+    _ = Commands.add_parser(
+        "compare",
+        help="Cross check two decoded folders with kit compare LEFT RIGHT",
+        allow_abbrev=False,
+    )
     Research = Commands.add_parser(
         "research",
         help="Run PR94 deterministic research tools from a trusted checkout",

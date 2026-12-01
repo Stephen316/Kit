@@ -2,6 +2,7 @@ from pathlib import Path as FilePath
 from uuid import uuid4 as NewIdentity
 
 from KitCli.RunDefaults.LoadPreset import LoadPreset
+from KitCli.RunDefaults.LocalPreset import LocalPreset
 
 
 # explicit command arguments must retain precedence while configured catalogue runs get fresh destinations
@@ -14,8 +15,9 @@ def ApplyDefaults(Arguments: list[str]) -> list[str]:
         return Arguments
     FormatName = Arguments[1]
     Preset = LoadPreset(FormatName)
+    IsLocal = Preset is None
     if Preset is None:
-        return Arguments
+        Preset = LocalPreset(FormatName)
     ExtraArgs = Arguments[2:]
     Names = {Value.split("=", 1)[0] for Value in ExtraArgs if Value.startswith("-")}
     Prefix = ["run", "--root", Preset.RootPath, FormatName]
@@ -33,6 +35,8 @@ def ApplyDefaults(Arguments: list[str]) -> list[str]:
         if isinstance(Setting, str):
             ExtraArgs.append(Setting)
     if "--directory" not in Names:
+        if IsLocal:
+            FilePath(Preset.OutputRoot).mkdir(mode=0o700, parents=True, exist_ok=True)
         OutputPath = FilePath(Preset.OutputRoot) / (
             FormatName + "-" + NewIdentity().hex
         )

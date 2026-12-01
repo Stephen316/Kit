@@ -53,6 +53,19 @@ kit --help
 For a published release that includes the CLI, use `uv tool install unicad-kit`.
 In a development environment, use `uv run --frozen kit` or `uv run --frozen python -m KitCli`.
 
+### Run and compare decoding workflows
+
+```sh
+kit run solidworks
+kit run fusion
+kit compare "/path/to/SolidWorksDecodes" "/path/to/FusionDecodes"
+```
+
+Run commands use the selected research checkout and its catalogue, or saved host presets.
+Compare arguments name two folders of decoded JSON documents with matching relative paths.
+Reports use fresh directories below `~/.kit`.
+See [workflow commands](Documentation/Changes/Commands/AutomaticWorkflow.md) for requirements, units, and acceptance limits.
+
 ### List formats, convert, and inspect files
 
 These commands use local input files. Replace the example filenames with your own paths.

@@ -52,7 +52,8 @@ Each catalogue invocation generates a unique output directory below `output_root
 `--input`, `--pause`, `--resume`, and help use only the configured root.
 Supply their usual operation arguments, including `--directory` where required.
 An explicit `kit run --root CHECKOUT ...` bypasses presets entirely.
-Unconfigured formats retain the existing explicit-root requirement.
+Unconfigured formats use the selected trusted checkout and its catalogue.
+See [automatic workflow commands](AutomaticWorkflow.md).
 Other CLI commands do not read this file.
 
 ## Verification and limits

@@ -1,7 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 2072" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 2106" role="img" aria-labelledby="title desc">
 <title id="title">Kit scope and status</title>
 <desc id="desc">Calendar Gantt of explicitly supplied windows; undated work has no duration assumption. Current open deliveries and detailed scopes are available in the scheduling board.</desc>
-<rect width="1200" height="2072" fill="#faf9f6"/><g font-family="sans-serif" font-size="12" fill="#262522">
+<rect width="1200" height="2106" fill="#faf9f6"/><g font-family="sans-serif" font-size="12" fill="#262522">
 <text x="16" y="26" font-size="18">Repository scope and status</text>
 <text x="16" y="48">Only explicit windows are dated · source prerequisites still bind · no assumed duration or delivery commitment</text>
 <text x="16" y="104">B01 · Supported version, feature and route matrix</text>
@@ -64,60 +64,62 @@
 <text x="610" y="1056" fill="#615c54">planned · no date asserted</text>
 <text x="16" y="1090">A16 · Broader features and additional CAD families</text>
 <text x="610" y="1090" fill="#615c54">blocked · no date asserted</text>
-<text x="16" y="1124">ReviewerCompleteInputs20261129 · Complete immutable source access and verified </text>
-<text x="610" y="1124" fill="#615c54">active · no date asserted</text>
-<text x="16" y="1158">CaptureRpcRecovery · Count SOLIDWORKS RPC recovery independently of unrelated r</text>
+<text x="16" y="1124">CliAutomaticWorkflow · Automatic catalogue run and decode folder comparison sho</text>
+<text x="610" y="1124" fill="#615c54">checking · no date asserted</text>
+<text x="16" y="1158">ReviewerCompleteInputs20261129 · Complete immutable source access and verified </text>
 <text x="610" y="1158" fill="#615c54">active · no date asserted</text>
-<text x="16" y="1192">ReviewerViewCoverage · Exact reconstruction for omitted generated planning view</text>
+<text x="16" y="1192">CaptureRpcRecovery · Count SOLIDWORKS RPC recovery independently of unrelated r</text>
 <text x="610" y="1192" fill="#615c54">active · no date asserted</text>
-<text x="16" y="1226">ReviewerCloudflare · Free webhook acknowledgement and fast hosted account revie</text>
+<text x="16" y="1226">ReviewerViewCoverage · Exact reconstruction for omitted generated planning view</text>
 <text x="610" y="1226" fill="#615c54">active · no date asserted</text>
-<text x="16" y="1260">ReviewerLatency · Immediate mention response and bounded review runtime</text>
+<text x="16" y="1260">ReviewerCloudflare · Free webhook acknowledgement and fast hosted account revie</text>
 <text x="610" y="1260" fill="#615c54">active · no date asserted</text>
-<text x="16" y="1294">ReviewerInline · Native inline findings and mention driven advisory approval</text>
+<text x="16" y="1294">ReviewerLatency · Immediate mention response and bounded review runtime</text>
 <text x="610" y="1294" fill="#615c54">active · no date asserted</text>
-<text x="16" y="1328">ReviewerPresentation · Readable native review verdicts findings and verificatio</text>
+<text x="16" y="1328">ReviewerInline · Native inline findings and mention driven advisory approval</text>
 <text x="610" y="1328" fill="#615c54">active · no date asserted</text>
-<text x="16" y="1362">ReviewerCoverage · Verified generated planning coverage for account reviews</text>
+<text x="16" y="1362">ReviewerPresentation · Readable native review verdicts findings and verificatio</text>
 <text x="610" y="1362" fill="#615c54">active · no date asserted</text>
-<text x="16" y="1396">ReviewerHosted · Hosted reviewer runtime and message lifecycle acceptance</text>
+<text x="16" y="1396">ReviewerCoverage · Verified generated planning coverage for account reviews</text>
 <text x="610" y="1396" fill="#615c54">active · no date asserted</text>
-<text x="16" y="1430">ReviewerContinuous · Review each proposed revision independently of approval ga</text>
+<text x="16" y="1430">ReviewerHosted · Hosted reviewer runtime and message lifecycle acceptance</text>
 <text x="610" y="1430" fill="#615c54">active · no date asserted</text>
-<text x="16" y="1464">ReviewerLiveEvidence · Live review base and mergeability qualification</text>
+<text x="16" y="1464">ReviewerContinuous · Review each proposed revision independently of approval ga</text>
 <text x="610" y="1464" fill="#615c54">active · no date asserted</text>
-<text x="16" y="1498">ReviewerReactions · Mention review lifecycle reactions</text>
+<text x="16" y="1498">ReviewerLiveEvidence · Live review base and mergeability qualification</text>
 <text x="610" y="1498" fill="#615c54">active · no date asserted</text>
-<text x="16" y="1532">ReviewerRuntime · Explicit default review model and reasoning</text>
+<text x="16" y="1532">ReviewerReactions · Mention review lifecycle reactions</text>
 <text x="610" y="1532" fill="#615c54">active · no date asserted</text>
-<text x="16" y="1566">ReviewerBranding · Organization reviewer app name and logo</text>
-<text x="610" y="1566" fill="#615c54">complete · no date asserted</text>
-<text x="16" y="1600">ReviewerMentions · Trusted collaborator mention review requests</text>
-<text x="610" y="1600" fill="#615c54">active · no date asserted</text>
-<text x="16" y="1634">AccountReviewer · Account authenticated review and GitHub App approval</text>
+<text x="16" y="1566">ReviewerRuntime · Explicit default review model and reasoning</text>
+<text x="610" y="1566" fill="#615c54">active · no date asserted</text>
+<text x="16" y="1600">ReviewerBranding · Organization reviewer app name and logo</text>
+<text x="610" y="1600" fill="#615c54">complete · no date asserted</text>
+<text x="16" y="1634">ReviewerMentions · Trusted collaborator mention review requests</text>
 <text x="610" y="1634" fill="#615c54">active · no date asserted</text>
-<text x="16" y="1668">PlanningViews · Repository planning register and dependency Gantt</text>
+<text x="16" y="1668">AccountReviewer · Account authenticated review and GitHub App approval</text>
 <text x="610" y="1668" fill="#615c54">active · no date asserted</text>
-<text x="16" y="1702">FusionRevolveContrast · Unequal two-sided construction-axis revolve contrasts</text>
-<text x="610" y="1702" fill="#615c54">checking · no date asserted</text>
-<text x="16" y="1736">UiInspector · Local decoded-document and evidence inspector</text>
-<text x="610" y="1736" fill="#615c54">proposed · no date asserted</text>
-<text x="16" y="1770">UiConversion · Conversion setup and route eligibility interface</text>
+<text x="16" y="1702">PlanningViews · Repository planning register and dependency Gantt</text>
+<text x="610" y="1702" fill="#615c54">active · no date asserted</text>
+<text x="16" y="1736">FusionRevolveContrast · Unequal two-sided construction-axis revolve contrasts</text>
+<text x="610" y="1736" fill="#615c54">checking · no date asserted</text>
+<text x="16" y="1770">UiInspector · Local decoded-document and evidence inspector</text>
 <text x="610" y="1770" fill="#615c54">proposed · no date asserted</text>
-<text x="16" y="1804">UiPreservation · Preservation differences and refusal explanation interface</text>
+<text x="16" y="1804">UiConversion · Conversion setup and route eligibility interface</text>
 <text x="610" y="1804" fill="#615c54">proposed · no date asserted</text>
-<text x="16" y="1838">UiResearch · Research queue and blocked-work interface</text>
+<text x="16" y="1838">UiPreservation · Preservation differences and refusal explanation interface</text>
 <text x="610" y="1838" fill="#615c54">proposed · no date asserted</text>
-<text x="16" y="1872">UxAccessibility · Keyboard navigation and accessible status reporting</text>
+<text x="16" y="1872">UiResearch · Research queue and blocked-work interface</text>
 <text x="610" y="1872" fill="#615c54">proposed · no date asserted</text>
-<text x="16" y="1906">UxCli · CLI workflow and recovery improvements</text>
+<text x="16" y="1906">UxAccessibility · Keyboard navigation and accessible status reporting</text>
 <text x="610" y="1906" fill="#615c54">proposed · no date asserted</text>
-<text x="16" y="1940">UiPlanning · Planning board schedule editing and scope discovery</text>
-<text x="610" y="1940" fill="#615c54">checking · no date asserted</text>
-<text x="16" y="1974">AgentDispatch · Direct local and Hoplite agent dispatch</text>
-<text x="610" y="1974" fill="#615c54">proposed · no date asserted</text>
-<text x="16" y="2008">ReviewerMateriality · Proportionate reviewer acceptance</text>
-<text x="610" y="2008" fill="#615c54">active · no date asserted</text>
-<text x="16" y="2042">ReviewerPatchBudget · Complete source snapshots within the encoded review budge</text>
+<text x="16" y="1940">UxCli · CLI workflow and recovery improvements</text>
+<text x="610" y="1940" fill="#615c54">proposed · no date asserted</text>
+<text x="16" y="1974">UiPlanning · Planning board schedule editing and scope discovery</text>
+<text x="610" y="1974" fill="#615c54">checking · no date asserted</text>
+<text x="16" y="2008">AgentDispatch · Direct local and Hoplite agent dispatch</text>
+<text x="610" y="2008" fill="#615c54">proposed · no date asserted</text>
+<text x="16" y="2042">ReviewerMateriality · Proportionate reviewer acceptance</text>
 <text x="610" y="2042" fill="#615c54">active · no date asserted</text>
+<text x="16" y="2076">ReviewerPatchBudget · Complete source snapshots within the encoded review budge</text>
+<text x="610" y="2076" fill="#615c54">active · no date asserted</text>
 </g></svg>

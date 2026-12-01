@@ -22,6 +22,8 @@ def MainEntry(ResearchRunner: Callable[[CliOptions], NoReturn] | None = None) ->
             )
         Options = CliOptions()
         _ = BuildParser(ReadVersion()).parse_args(namespace=Options)
+        if Options.Command == "compare":
+            raise ValueError("Compare decoded folders with kit compare LEFT RIGHT")
         Options.Source = Options.Source.expanduser()
         if Options.Destination is not None:
             Options.Destination = Options.Destination.expanduser()
