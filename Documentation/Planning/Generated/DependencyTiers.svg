@@ -111,9 +111,9 @@
 <text x="16" y="1144">A16 · Broader features and additional CAD families</text>
 <text x="16" y="1158" fill="#66615b" font-size="10">blocked · jdharcourt</text>
 <rect x="1100.0" y="1133" width="62.0" height="22" rx="2" fill="#8b554e"><title>A16: Each scoped feature/version/route has independent native acceptance; FreeCAD and CATIA use the same contract</title></rect>
-<text x="16" y="1180">CliAutomaticWorkflow · Automatic catalogue run and decode folder comparison…</text>
+<text x="16" y="1180">CliAutomaticWorkflow · Automatic catalogue workflow and cross platform nati…</text>
 <text x="16" y="1194" fill="#66615b" font-size="10">checking · Codex</text>
-<rect x="680.0" y="1169" width="62.0" height="22" rx="2" fill="#9b773f"><title>CliAutomaticWorkflow: Both format shortcuts start the existing real catalogue without a preset and folder comparison preserves equality difference and error exits through installed processes</title></rect>
+<rect x="680.0" y="1169" width="62.0" height="22" rx="2" fill="#9b773f"><title>CliAutomaticWorkflow: CLI process acceptance plus revision bound SSH evidence transport; native host bootstrap and application acceptance on Windows macOS and Linux clients require PR test machine evidence</title></rect>
 <text x="16" y="1216">ReviewerCompleteInputs20261129 · Complete immutable source access and verif…</text>
 <text x="16" y="1230" fill="#66615b" font-size="10">active · jdharcourt</text>
 <rect x="680.0" y="1205" width="62.0" height="22" rx="2" fill="#9b773f"><title>ReviewerCompleteInputs20261129: All necessary immutable sources available through restricted reader with revision bound coverage validation and verified blob cache; process and container checks pass; current head CI and configured approval; protected deployment verified separately</title></rect>

@@ -27,10 +27,17 @@ def EnableFusion(root):
     target = base / "KitVerify"
     source = root / "re/automation/NativeAcceptance/KitVerify"
     target.mkdir(parents=True, exist_ok=True)
+    previous = {}
+    if (endpoint / "config.json").is_file():
+        from NativeAcceptance.Records import ReadJson
+
+        previous = ReadJson(endpoint / "config.json").get("sources", {})
     for name in ("KitVerify.py", "KitVerify.manifest"):
         destination = target / name
         if destination.exists() and destination.read_bytes() != (source / name).read_bytes():
-            raise ValueError(f"existing add-in differs; remove or review {destination} before installation")
+            expected = previous.get("re/automation/NativeAcceptance/KitVerify/" + name)
+            if expected is None or FileHash(destination) != expected:
+                raise ValueError(f"existing add-in differs; remove or review {destination} before installation")
         shutil.copyfile(source / name, destination)
     sources = {
         str(path.relative_to(root)): FileHash(path)

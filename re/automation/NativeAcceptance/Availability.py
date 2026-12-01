@@ -22,6 +22,8 @@ def ApiStatus(application):
         return {"status": "available"}
     if application != "fusion":
         raise ValueError("unsupported native verification application")
+    if sys.platform not in ("darwin", "win32"):
+        return {"status": "unavailable", "action": "Configure a Windows or macOS Fusion host in ~/.kit/verification/Hosts.json"}
     action = "Run kit research --root CHECKOUT api enable fusion, run KitVerify once and select Run on Startup in Fusion Scripts and Add-Ins, then close Fusion"
     try:
         directory(Endpoint())

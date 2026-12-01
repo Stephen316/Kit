@@ -55,7 +55,18 @@ def HealthyControl(result):
     return CheckMeasurement(result) and len(result["rebuilt"]["bodies"]) == 1 and NumericEqual(result["rebuilt"]["bodies"][0]["volume_mm3"], 8000.0) and SameValues(result["rebuilt"]["bodies"][0]["center_mm"], [20.0, 10.0, 5.0])
 
 
-def VerifyBatch(root, application, samples, output):
+def VerifyBatch(root, application, samples, output, *, local_only=False):
+    if not local_only:
+        from NativeAcceptance.RemoteBatch import RemoteBatch
+
+        remote = RemoteBatch(root, application, samples, output)
+        if remote is not None:
+            return remote
+    from NativeAcceptance.SetupFusion import SetupFusion
+
+    if application == "fusion":
+        SetupFusion(root)
+
     from contextlib import closing
     from convert import open_document
     from interchange.document.Models.DocumentModel import CadDocument

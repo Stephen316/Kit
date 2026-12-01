@@ -284,7 +284,7 @@
   "ExtraTasks": [
     {
       "Id": "CliAutomaticWorkflow",
-      "Name": "Automatic catalogue run and decode folder comparison shortcuts",
+      "Name": "Automatic catalogue workflow and cross platform native verification hosts",
       "Status": "checking",
       "Owner": "Codex",
       "Agent": "T3 Code Codex automatic kit run session",
@@ -293,8 +293,8 @@
       "Dependencies": ["B10"],
       "Source": "Documentation/Changes/Commands/AutomaticWorkflow.md",
       "Branch": "codex/automatic-kit-run",
-      "Exit": "Both format shortcuts start the existing real catalogue without a preset and folder comparison preserves equality difference and error exits through installed processes",
-      "Blocker": "Native project synchronization pending because no GitHub project connector is available; native CAD availability and broader codec qualification remain separate"
+      "Exit": "CLI process acceptance plus revision bound SSH evidence transport; native host bootstrap and application acceptance on Windows macOS and Linux clients require PR test machine evidence",
+      "Blocker": "Live native acceptance deferred by the user to PR test machines; Windows SOLIDWORKS and Windows/macOS Fusion plus Linux remote dispatch remain unexecuted; native project synchronization pending"
     },
     {
       "Id": "ReviewerCompleteInputs20261129",

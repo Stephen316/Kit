@@ -59,6 +59,7 @@ Process checks cover real catalogue startup for both formats without saved prese
 Comparison checks cover equal exports, differing exports, missing folders, and input preservation.
 Existing saved-default and comparison process checks remain part of the complete suite.
 Native application acceptance is outside this CLI startup change.
+See [native host automation](AutomaticNativeHosts.md) for cross-platform dispatch and required live PR checks.
 
 Task `CliAutomaticWorkflow` is recorded in the planning links on branch `codex/automatic-kit-run`.
 Native project synchronization and remote acceptance remain pending.

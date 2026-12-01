@@ -79,6 +79,14 @@ def run(context):
     if context.get("IsApplicationStartup", True) and nonce is None:
         return
     endpoint = Setup()
+    if nonce is not None and os.environ.get("KIT_NATIVE_VERIFY_BOOTSTRAP") == "1":
+        from NativeAcceptance.ProcessState import QuitCurrent
+
+        app = adsk.core.Application.get()
+        if any(document.isModified or document.dataFile is not None for document in app.documents):
+            raise ValueError("bootstrap cannot close a session containing user documents")
+        QuitCurrent()
+        return
     if nonce is None:
         return
     (endpoint / "jobs").mkdir(mode=0o700, exist_ok=True)
