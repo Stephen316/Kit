@@ -1,3 +1,4 @@
+import json as JsonCodec
 import os as OsModule
 import tempfile as TempFiles
 from concurrent.futures import ThreadPoolExecutor
@@ -31,3 +32,23 @@ def CheckFusionSet() -> None:
     assert Control["outcome"] == "decoded"
     assert Control["reader_mode"] == "strict"
     ReportCensus(Entries)
+
+
+# unsupported legacy offsets must retain their pinned diagnostic through the real reader process
+def CheckOffsetCase(TmpPath: FilePath) -> None:
+    AssetPath = "re/Fusion/Study/extents-f0f33a9a605f/offset_negative.f3d"
+    AssetMap = {str(Asset["path"]): Asset for Asset in FusionAssets()}
+    TargetPath, Outcome = ReadChunk(TmpPath / "Reader", [AssetPath])
+    assert Outcome.returncode in (0, 3), Outcome.stderr
+    (Entry,) = VerifyChunk(TargetPath, AssetMap)
+    assert Entry["path"] == AssetPath
+    assert Entry["outcome"] == "decoded" and Entry["reader_mode"] == "partial"
+    Receipt = JsonCodec.loads(
+        (TargetPath / Entry["directory"] / "receipt.json").read_text()
+    )
+    assert Receipt["strict_rejection"] == (
+        "Unsupported native Fusion DcExtrudeFeature.profileLocaltionType"
+    )
+    assert Receipt["semantic_qualification"] == "unverified"
+    assert Receipt["native_acceptance"] == "not_established"
+    assert Receipt["portable_complete"] is False

@@ -159,6 +159,7 @@ flowchart LR
   A06 --> SwarmSharedClosure
   A08 --> SwarmSharedClosure
   A13 --> SwarmSharedClosure
+  A05c-FusionOffsetReader20261127["A05c-FusionOffsetReader20261127: Bounded signed offset circular SDK and CLI reader"]
 ```
 
 Source gates and detailed child prerequisites remain binding.
