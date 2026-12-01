@@ -1295,6 +1295,21 @@
       "Blocker": "Candidate 78c5fb3f8 failed client transport and transient supervisor observation; fixture output arguments and bounded log observer handshake repaired; real supervisor integration and delayed observation passed locally; fresh CI and approval plus native queue acceptance and cost measurements pending; native project synchronization unavailable"
     },
     {
+      "Id": "ReviewerBudgetCompletion",
+      "Name": "Budget sized review completion and one dollar twenty allowance",
+      "Status": "active",
+      "Owner": "jdharcourt",
+      "Agent": "T3 Code Codex session fix/review-budget-completion-20261130",
+      "Runner": "OpenAI",
+      "Parent": "AccountReviewer",
+      "Dependencies": [],
+      "Source": "Documentation/Changes/Review/Runtime/BudgetSizedReview.md",
+      "Branch": "fix/review-budget-completion-20261130",
+      "Exit": "Budget-sized diff assessment delivers trusted policy, complete reconstructed planning inputs and material referenced evidence within declared bounds; qualifying scoped verdicts may approve; missing evidence and unavailable verdicts complete without fabricated approval; 120-cent run and 4000-cent daily reservation caps remain; current-head review, hosted measurements and native queue acceptance verified",
+      "Blocker": "Old-runtime run 46639152730 hit its allowance after all 59 required sources were read; PR 432 now fits scope before spending, reserves final output, uses low effort and the default tier, and finalizes scoped outcomes; formatting, typing, steering and syntax passed; current-head CI and native process acceptance pending; hosted cost and semantic quality unmeasured until trusted deployment; native project synchronization unavailable without read:project",
+      "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/432"
+    },
+    {
       "Id": "ReviewerExecutionDeadline",
       "Name": "Bound review execution and publish failures",
       "Status": "active",
@@ -1307,7 +1322,7 @@
       "Branch": "fix/review-execution-deadline-20261201",
       "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/436",
       "Exit": "Trusted execution deadline and explicit failure publication pass exact-head approval and native queue process coverage under unchanged 120-cent run and 4000-cent daily caps",
-      "Blocker": "Configured review and native queue acceptance pending; native project synchronization unavailable without read:project"
+      "Blocker": "User merged PR 436 as 304b8b6ec5914c0cfcc3aca4fcc0c88d905e6887; current-head configured review and native queue acceptance were not verified before that merge; hosted execution under the new deadline pending; native project synchronization unavailable without read:project"
     },
     {
       "Id": "ReviewerBudgetBootstrap",

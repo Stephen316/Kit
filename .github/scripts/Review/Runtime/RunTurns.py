@@ -7,12 +7,16 @@ from Runtime.ResumeBudget import ResumeBudget
 from Runtime.RunAttempt import RunAttempt
 from Runtime.ReadMissing import ReadMissing
 from Runtime.ContinuePrompt import ContinuePrompt
+from Runtime.Scoped.RunScoped import RunScoped
 
 
 # hosted failures need actionable categories without exposing account credentials or untrusted model output
 def RunTurns(
     Runtime: dict[str, object], Prompt: str, Timeout: float, Counts: dict[str, int]
 ) -> None:
+    if Runtime.get("review_mode") == "adaptive-diff":
+        RunScoped(Runtime, Prompt, Timeout, Counts)
+        return
     CurrentRuntime = {**Runtime}
     Deadline = TimeTools.monotonic() + Timeout
     Session = None

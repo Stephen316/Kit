@@ -3,6 +3,7 @@ const path = require("node:path");
 const zlib = require("node:zlib");
 const crypto = require("node:crypto");
 const { BundlePath, ReadFile } = require("./BundlePath.cjs");
+const { BuildScoped } = require("./Scoped/BuildScoped.cjs");
 const root = process.cwd();
 const read = (name) => ReadFile(BundlePath(name, [root], true));
 const digest = (bytes) =>
@@ -11,6 +12,10 @@ const raw = read("ReviewInput/Bundle/Manifest.json");
 if (digest(raw) !== process.argv[2]) throw Error("Manifest digest mismatch");
 const manifest = JSON.parse(raw);
 const context = JSON.parse(read("ReviewInput/Context.json"));
+if (context.review_scope) {
+  BuildScoped(context, manifest, process.argv[2]);
+  process.exit(0);
+}
 const entries = new Map(manifest.entries.map((entry) => [entry.id, entry]));
 const records = [];
 let prefix = fs.readFileSync(

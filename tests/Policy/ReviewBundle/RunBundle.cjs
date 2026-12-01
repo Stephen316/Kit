@@ -324,6 +324,7 @@ async function RunBundle(ContainerCheck = async () => {}) {
       "request=json.load(open('Request.json'))",
       "settings=json.load(open(sys.argv[1]))['AccountReview']",
       "settings['PolicyRevision']=request['Settings']['PolicyRevision']",
+      "settings['ReviewMode']='full-source'",
       "files=ReadChanges(request['Evidence'])",
       "print(BuildBundle(request['Evidence'],{'title':'Complete source process','body':'Process boundary fixture','changed_files':999},files,settings,None))",
     ].join("\n");

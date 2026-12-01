@@ -35,7 +35,23 @@ Attach applicable findings to native diff conversations with code context and re
 P1 and P2 findings block approval; P3 suggestions are advisory and may accompany approval.
 Require concrete evidence for blocking defects rather than optional polish or speculative concerns.
 Coverage, scope, minimum score, identity and revision checks still qualify approval. CI is an independent merge gate and does not block code approval.
-Partial coverage or a low score alone produces a neutral review without approval.
+The owner authorized adaptive diff-focused review on 2026-11-30. When the trusted
+registry selects `ReviewMode: adaptive-diff`, completeness means completion of the
+declared budget-sized diff assessment. Such a review may approve without reading
+every whole file, provided its immutable scope delivery is verified, its actual
+model assessment qualifies, and every other approval gate passes. Publish selected
+file counts and excerpt limitations. Never claim excluded source was reviewed or
+that approval proves absence of bugs. Full-source mode retains its complete-source
+receipt requirements. A low score or unavailable reliable verdict still produces
+a nonapproving completed outcome; budget exhaustion alone must not discard a valid
+completed verdict or blocking findings. The per-run allowance is 120 cents and the
+shared daily allowance is 4000 cents, with parallel live reservations retained.
+Fit scope before model execution, reserving final-answer and client overhead
+capacity. Use one low-effort pass at the default service tier, with no source
+browsing, continuation or automatic transport retry. Finalize every scoped run
+with an explicit completed outcome while preserving qualified verdicts and real
+findings. The daily pool may still refuse admission. Integrity, semantic evidence
+and approval requirements remain independent of execution completion.
 
 ## Complete coding and quality standards
 

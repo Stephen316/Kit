@@ -57,7 +57,15 @@ def RunAttempt(
             if ReturnCode:
                 ErrorFile.seek(0)
                 ErrorText = ErrorFile.read().lower()
-                if b"session budget" in ErrorText or b"budget exceeded" in ErrorText:
+                if any(
+                    Marker in ErrorText
+                    for Marker in (
+                        b"session budget",
+                        b"budget exceeded",
+                        b"token budget exhausted",
+                        b"rollout budget exhausted",
+                    )
+                ):
                     Outcome = "budget_exhausted"
         finally:
             OutputFile.close()

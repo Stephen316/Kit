@@ -23,11 +23,12 @@
     "BlockingPriorities": ["P1", "P2"],
     "Workflow": ".github/workflows/AccountReview.yml",
     "Model": "gpt-6.1-terra",
-    "ReasoningEffort": "medium",
+    "ReasoningEffort": "low",
     "ServiceTier": "default",
     "TargetSeconds": 300,
     "ExecutionSeconds": 600,
     "ReviewBudgetCents": 120,
+    "ReviewMode": "adaptive-diff",
     "ReviewTargetCents": 20,
     "DailyBudgetCents": 4000,
     "RequestProtocol": 3

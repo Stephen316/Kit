@@ -4,6 +4,12 @@ const crypto = require("node:crypto");
 const { execFileSync } = require("node:child_process");
 const { StoreBlob } = require("./StoreBlob.cjs");
 const { BundlePath, ReadFile } = require("./BundlePath.cjs");
+const { ScopeDiff } = require("./Scoped/ScopeDiff.cjs");
+const { ScopeReferences } = require("./Scoped/ScopeReferences.cjs");
+const { ScopeInputs } = require("./Scoped/ScopeInputs.cjs");
+const { ScopePolicy } = require("./Scoped/ScopePolicy.cjs");
+const { ScopeBudget } = require("./Scoped/ScopeBudget.cjs");
+const { ScopeMaterial } = require("./Scoped/ScopeMaterial.cjs");
 
 const hash = (bytes) => crypto.createHash("sha256").update(bytes).digest("hex");
 const [input, destination] = process.argv.slice(2);
@@ -129,9 +135,10 @@ const files = request.FileList.map((file) => {
   if (
     file.filename.startsWith("Documentation/Planning/Generated/") &&
     !Object.hasOwn(request.GeneratedProof?.files || {}, file.filename) &&
-    Object.values(sources).some(
-      (id) => id && manifest.blobs[objects.get(id)]?.bytes > 160000,
-    )
+    (request.Settings.ReviewMode === "adaptive-diff" ||
+      Object.values(sources).some(
+        (id) => id && manifest.blobs[objects.get(id)]?.bytes > 160000,
+      ))
   )
     manifest.generated_unverified.push(file.filename);
   return {
@@ -188,6 +195,27 @@ for (const entry of manifest.entries) {
 const unavailable = manifest.entries.filter(
   (entry) => required.has(entry.id) && entry.unavailable,
 );
+if (request.Settings.ReviewMode === "adaptive-diff") {
+  manifest.review_scope = ScopeDiff(request);
+  manifest.scoped_inputs = ScopeInputs(manifest, request, root);
+  manifest.scoped_references = ScopeReferences(manifest, request, root);
+  manifest.review_scope.generated_inputs_complete =
+    manifest.scoped_inputs.complete;
+  manifest.review_scope.planning_input_files =
+    manifest.scoped_inputs.files.length;
+  manifest.scoped_policy = ScopePolicy(manifest, policy, root);
+  const material = ScopeMaterial(manifest, files);
+  ScopeBudget(manifest, request, unavailable, material.required);
+  const selected = new Set(
+    manifest.review_scope.files
+      .filter((entry) => !entry.truncated)
+      .map((entry) => entry.path),
+  );
+  const unconditional = new Set(material.unconditional);
+  manifest.review_scope.material_excluded = material.required.filter(
+    (name) => unconditional.has(name) || !selected.has(name),
+  );
+}
 const content = JSON.stringify(manifest);
 fs.writeFileSync(path.join(root, "Manifest.json"), content, {
   flag: "wx",
@@ -205,6 +233,13 @@ process.stdout.write(
       .size,
     generated_unverified: manifest.generated_unverified,
     policy,
+    ...(manifest.review_scope
+      ? {
+          review_scope: manifest.review_scope,
+          scope_policy_complete: manifest.scoped_policy.complete,
+          scope_references_complete: manifest.scoped_references.complete,
+        }
+      : {}),
     files,
   }),
 );

@@ -16,10 +16,22 @@ def ReviewBody(
     Coverage = (
         "complete" if Report["complete"] and Context["input_complete"] else "incomplete"
     )
+    if "review_scope" in Context:
+        Coverage = "scoped diff assessment"
     Sections = [
         f"## {VerdictText}",
         f"**Soundness: {Report['score']}/5** · Coverage: **{Coverage}**",
         SafeText(Report["summary"]),
+        *(
+            [
+                "This is a budget-sized diff review, not exhaustive whole-file or repository verification. "
+                + f"Selected files: {ObjectMap(Context['review_scope'])['selected_files']} of {ObjectMap(Context['review_scope'])['changed_files']}. "
+                + f"Complete planning inputs: {ObjectMap(Context['review_scope'])['planning_input_files']}. "
+                + "Excerpts may be partial; unselected source is outside this review."
+            ]
+            if "review_scope" in Context
+            else []
+        ),
         FormatFindings(Report, Context),
         FormatEvidence(Report, Context),
     ]
