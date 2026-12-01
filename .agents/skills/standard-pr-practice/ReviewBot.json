@@ -30,7 +30,7 @@
     "ReviewBudgetCents": 120,
     "ReviewMode": "adaptive-diff",
     "ReviewTargetCents": 20,
-    "DailyBudgetCents": 4000,
+    "DailyBudgetCents": 10000,
     "RequestProtocol": 3
   }
 }

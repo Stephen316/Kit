@@ -253,7 +253,7 @@ exhaustive whole-file coverage. Publish its scope and limitations explicitly.
 Never represent excluded source as reviewed or claim approval proves bug-free
 code. Preserve actual findings, minimum score, reviewer identity, exact revisions,
 CI, native acceptance and merge-queue gates. Full-source review mode retains its
-existing coverage requirements. The run cap is $1.20; the shared daily cap is $40.
+existing coverage requirements. The run cap is $1.20; the shared daily cap is $100.
 Fit the scope before execution and reserve final-answer capacity. Adaptive runs
 use low reasoning effort, the default service tier and one pass without source
 browsing or transport retries. Finalize scoped runs with a completed outcome;

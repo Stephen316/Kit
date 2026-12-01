@@ -141,6 +141,7 @@ flowchart LR
   ReviewerBudgetCompletion["ReviewerBudgetCompletion: Budget sized review completion and one dollar twenty allowance"]
   ReviewerExecutionDeadline["ReviewerExecutionDeadline: Bound review execution and publish failures"]
   ReviewerBudgetBootstrap["ReviewerBudgetBootstrap: Bootstrap the authorized 120 cent review allowance"]
+  ReviewerDailyBudget100["ReviewerDailyBudget100: Raise the shared daily review allowance to one hundred dollars"]
 ```
 
 Source gates and detailed child prerequisites remain binding.
