@@ -1,0 +1,36 @@
+{
+  "tested_revision": "136b82fba4694f32760c5bcc598c1f6e6831a3c3",
+  "test_file_blob": "ed8c65c759f1f39ad4d0a601a7698b94cb60dfac",
+  "runtime": "Python3.14.7",
+  "process_command": [
+    "python",
+    "-m",
+    "pytest",
+    "tests/Convert/Solidworks/LaterPhases/DocumentStateTests.py",
+    "-q"
+  ],
+  "process_environment": "PYTHONPATH=<repo>/src:<repo>/Cli:<repo>",
+  "process_result": {
+    "passed": 2,
+    "seconds": 6.24
+  },
+  "negative_control": {
+    "mutation": "ignore configuration in JSON reader without changing test",
+    "result": "TestPickConfig fails on active-state assertions",
+    "exit": 1,
+    "process_seconds": 5.37,
+    "production_source_restored_and_verified": true
+  },
+  "static_checks": {
+    "black": "passed",
+    "ruff": "passed",
+    "mypy": "passed, one scoped source file",
+    "pyright": "zero errors and warnings; three pre-existing unsupported configuration notices",
+    "python_steering": "passed, one file"
+  },
+  "suite_path": "existing tests/Convert/Solidworks/LaterPhases module and shared complete-suite discovery; remote planner execution and candidate acceptance remain pending",
+  "native_configuration_switching": "unverified; only the saved neutral control demonstrates inactive selection",
+  "native_acceptance": "not_established",
+  "current_head_remote_ci": "pending after publication",
+  "project_sync": "unavailable"
+}

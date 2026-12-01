@@ -1,0 +1,5028 @@
+{
+  "left": "state",
+  "right": "catia",
+  "command": [
+    "/tmp/KitPr381Repair/.venv/bin/python",
+    "re/automation/SemanticComparison.py",
+    "--first",
+    "/tmp/Kit383AuditEvidence/state.document.json",
+    "--first-sha256",
+    "18766e779feea259a412caac95e581c08df7bfc1266e86255550d2849f59addb",
+    "--first-geometry-unit",
+    "mm",
+    "--second",
+    "/tmp/Kit383AuditEvidence/catia.document.json",
+    "--second-sha256",
+    "6517881162ee70cb534d9926419022366591236c34617e641617453649c04e97",
+    "--second-geometry-unit",
+    "mm",
+    "--tolerances",
+    "/tmp/Kit383AuditEvidence/tolerances.json",
+    "--tolerances-sha256",
+    "cec06bf828d508c567b23a61a1d3bfc7bc15cfaa7a3bdf5219257191ec4b602d",
+    "--max-candidates",
+    "20000"
+  ],
+  "exit": 2,
+  "stderr": "",
+  "elapsed_seconds": 0.45,
+  "report": {
+    "absolute_tolerances": {
+      "angle_rad": 0,
+      "area_mm2": 0,
+      "dimensionless": 0,
+      "length_mm": 0,
+      "volume_mm3": 0
+    },
+    "comparison": {
+      "ambiguous": [],
+      "candidate_evaluations": 88,
+      "issues": [
+        {
+          "issue": {
+            "evidence_sha256": "6f5a37c18ba8e9ea7049d507b6fb35535533651e1926186ec8d75a358317c39b",
+            "path": "/source/attributes",
+            "reason": "unclassified_native_or_extension_fields"
+          },
+          "side": "left"
+        },
+        {
+          "issue": {
+            "evidence_sha256": "f56054bd4dd8ee79961fcbd26ad296aafa6252eb29d340bd544774decf72774b",
+            "path": "/configurations/0/attributes",
+            "reason": "unclassified_native_or_extension_fields"
+          },
+          "side": "left"
+        },
+        {
+          "issue": {
+            "evidence_sha256": "df36de51ea73c99387999f9d71697cbc72671058fb8628592d21bc2353a8e399",
+            "path": "/parameters/0/attributes",
+            "reason": "unclassified_native_or_extension_fields"
+          },
+          "side": "left"
+        },
+        {
+          "issue": {
+            "evidence_sha256": "6b5dbabf1d682682c4d203e3ea5c8d1366c4858c948eb2acda7393cf0510d61a",
+            "path": "/parameters/1/attributes",
+            "reason": "unclassified_native_or_extension_fields"
+          },
+          "side": "left"
+        },
+        {
+          "issue": {
+            "evidence_sha256": "622a17ea4f758c070e3deae31c36d7aa7870bda4c625f831cc5c5f4fc59adf58",
+            "path": "/support_planes/0/attributes",
+            "reason": "unclassified_native_or_extension_fields"
+          },
+          "side": "left"
+        },
+        {
+          "issue": {
+            "evidence_sha256": "82ad8a82ca43d7a1ad952b3fff24db3e0d866078bbaaaba53f80c0cae83b9385",
+            "path": "/support_planes/1/attributes",
+            "reason": "unclassified_native_or_extension_fields"
+          },
+          "side": "left"
+        },
+        {
+          "issue": {
+            "evidence_sha256": "d3de25f7d1dd5caf7d9dbd259851f3dc8211ef1c2921d9c425d9666f743aabe2",
+            "path": "/support_planes/2/attributes",
+            "reason": "unclassified_native_or_extension_fields"
+          },
+          "side": "left"
+        },
+        {
+          "issue": {
+            "evidence_sha256": "0d8ce31a6b427152725d6cd679255e3bb65f7f4a0190917c1702b1251de0fdee",
+            "path": "/sketches/0/attributes",
+            "reason": "unclassified_native_or_extension_fields"
+          },
+          "side": "left"
+        },
+        {
+          "issue": {
+            "evidence_sha256": "f1e229c129be63348ee62de59b1e8f5d9b9fb933b06b09e7c345697da707bbb8",
+            "path": "/sketches/0/entities/0/attributes",
+            "reason": "unclassified_native_or_extension_fields"
+          },
+          "side": "left"
+        },
+        {
+          "issue": {
+            "evidence_sha256": "b463bbc92bdf6cdac7f3e60c8f39a8a55f8f9f3b0f247e97bd2499a93e88ac90",
+            "path": "/sketches/0/entities/1/attributes",
+            "reason": "unclassified_native_or_extension_fields"
+          },
+          "side": "left"
+        },
+        {
+          "issue": {
+            "evidence_sha256": "aec3e8b6de4458e4f7a62be8a1e133aa581e97df93fff8012f01135964f01217",
+            "path": "/sketches/0/constraints/0/attributes",
+            "reason": "unclassified_native_or_extension_fields"
+          },
+          "side": "left"
+        },
+        {
+          "issue": {
+            "evidence_sha256": "4333d880d7e2f1bfe343268c0e1f99165f38b5fd1bc812aed41cec0477f8246e",
+            "path": "/selections/0/path/0/entity_kind",
+            "reason": "uninterpreted_native_value"
+          },
+          "side": "left"
+        },
+        {
+          "issue": {
+            "evidence_sha256": "654ef72f2af9f15671e4581d8cfd93484c2dcea51f716de5e7ddd5f76b7b3a49",
+            "path": "/selections/0/query",
+            "reason": "unclassified_reference_semantics"
+          },
+          "side": "left"
+        },
+        {
+          "issue": {
+            "evidence_sha256": "a121e32ea5c72754950b290992d60c4802e78a2df6f548d4d38c4903d1cd92ab",
+            "path": "/feature_timeline/0/kind",
+            "reason": "uninterpreted_native_value"
+          },
+          "side": "left"
+        },
+        {
+          "issue": {
+            "path": "/feature_timeline/0/definition",
+            "reason": "native_only_record"
+          },
+          "side": "left"
+        },
+        {
+          "issue": {
+            "evidence_sha256": "d0f8133adc263194f43b79c42e9c2fb65d255ff0585c3f5e4b59c6837a9154b3",
+            "path": "/feature_timeline/0/definition/format_id",
+            "reason": "unclassified_reference_semantics"
+          },
+          "side": "left"
+        },
+        {
+          "issue": {
+            "evidence_sha256": "e7e71da0dc9abb1d3c8c5405f114f1a5d8bc65316464e3c110af77110d650280",
+            "path": "/feature_timeline/0/definition/type_id",
+            "reason": "unclassified_reference_semantics"
+          },
+          "side": "left"
+        },
+        {
+          "issue": {
+            "path": "/feature_timeline/0/definition/object_data/record_data",
+            "reason": "retained_bytes_are_not_portable_semantics"
+          },
+          "side": "left"
+        },
+        {
+          "issue": {
+            "evidence_sha256": "8f79612c8bc80a1f5b75d67f39342e60873d2b26a725ed5a7abc4debf4536ce9",
+            "path": "/feature_timeline/0/attributes",
+            "reason": "unclassified_native_or_extension_fields"
+          },
+          "side": "left"
+        },
+        {
+          "issue": {
+            "evidence_sha256": "a121e32ea5c72754950b290992d60c4802e78a2df6f548d4d38c4903d1cd92ab",
+            "path": "/feature_timeline/1/kind",
+            "reason": "uninterpreted_native_value"
+          },
+          "side": "left"
+        },
+        {
+          "issue": {
+            "path": "/feature_timeline/1/definition",
+            "reason": "native_only_record"
+          },
+          "side": "left"
+        },
+        {
+          "issue": {
+            "evidence_sha256": "d0f8133adc263194f43b79c42e9c2fb65d255ff0585c3f5e4b59c6837a9154b3",
+            "path": "/feature_timeline/1/definition/format_id",
+            "reason": "unclassified_reference_semantics"
+          },
+          "side": "left"
+        },
+        {
+          "issue": {
+            "evidence_sha256": "fe1f8148e322a164f80228629f9dbd9cc0a6ebaae2d9f60fcffdc309701b23a8",
+            "path": "/feature_timeline/1/definition/type_id",
+            "reason": "unclassified_reference_semantics"
+          },
+          "side": "left"
+        },
+        {
+          "issue": {
+            "path": "/feature_timeline/1/definition/object_data/record_data",
+            "reason": "retained_bytes_are_not_portable_semantics"
+          },
+          "side": "left"
+        },
+        {
+          "issue": {
+            "evidence_sha256": "3f07c458fe27f6becd9b7a09cfddaafe52ba0a274100908ae12d82c22a3ed87c",
+            "path": "/feature_timeline/1/attributes",
+            "reason": "unclassified_native_or_extension_fields"
+          },
+          "side": "left"
+        },
+        {
+          "issue": {
+            "evidence_sha256": "a121e32ea5c72754950b290992d60c4802e78a2df6f548d4d38c4903d1cd92ab",
+            "path": "/feature_timeline/2/kind",
+            "reason": "uninterpreted_native_value"
+          },
+          "side": "left"
+        },
+        {
+          "issue": {
+            "path": "/feature_timeline/2/definition",
+            "reason": "native_only_record"
+          },
+          "side": "left"
+        },
+        {
+          "issue": {
+            "evidence_sha256": "d0f8133adc263194f43b79c42e9c2fb65d255ff0585c3f5e4b59c6837a9154b3",
+            "path": "/feature_timeline/2/definition/format_id",
+            "reason": "unclassified_reference_semantics"
+          },
+          "side": "left"
+        },
+        {
+          "issue": {
+            "evidence_sha256": "4a420f71fffa9e49c8005d8a8715c7bc2f5de506928eeeb96a0dae0b93966d70",
+            "path": "/feature_timeline/2/definition/type_id",
+            "reason": "unclassified_reference_semantics"
+          },
+          "side": "left"
+        },
+        {
+          "issue": {
+            "path": "/feature_timeline/2/definition/object_data/record_data",
+            "reason": "retained_bytes_are_not_portable_semantics"
+          },
+          "side": "left"
+        },
+        {
+          "issue": {
+            "evidence_sha256": "3757e90286510fc1544b7dfa317e7d25dfcf57b669a0ec4968536dab6ea23efb",
+            "path": "/feature_timeline/2/attributes",
+            "reason": "unclassified_native_or_extension_fields"
+          },
+          "side": "left"
+        },
+        {
+          "issue": {
+            "evidence_sha256": "a121e32ea5c72754950b290992d60c4802e78a2df6f548d4d38c4903d1cd92ab",
+            "path": "/feature_timeline/3/kind",
+            "reason": "uninterpreted_native_value"
+          },
+          "side": "left"
+        },
+        {
+          "issue": {
+            "path": "/feature_timeline/3/definition",
+            "reason": "native_only_record"
+          },
+          "side": "left"
+        },
+        {
+          "issue": {
+            "evidence_sha256": "d0f8133adc263194f43b79c42e9c2fb65d255ff0585c3f5e4b59c6837a9154b3",
+            "path": "/feature_timeline/3/definition/format_id",
+            "reason": "unclassified_reference_semantics"
+          },
+          "side": "left"
+        },
+        {
+          "issue": {
+            "evidence_sha256": "4326739a89042780cba37dc759d0d536b825cea5fa47946adcd021ba00193f12",
+            "path": "/feature_timeline/3/definition/type_id",
+            "reason": "unclassified_reference_semantics"
+          },
+          "side": "left"
+        },
+        {
+          "issue": {
+            "path": "/feature_timeline/3/definition/object_data/record_data",
+            "reason": "retained_bytes_are_not_portable_semantics"
+          },
+          "side": "left"
+        },
+        {
+          "issue": {
+            "evidence_sha256": "7d2dbb0bc1d262fd3494bab0526f955da26c53daca12be981f1954a313d58778",
+            "path": "/feature_timeline/3/attributes",
+            "reason": "unclassified_native_or_extension_fields"
+          },
+          "side": "left"
+        },
+        {
+          "issue": {
+            "evidence_sha256": "a121e32ea5c72754950b290992d60c4802e78a2df6f548d4d38c4903d1cd92ab",
+            "path": "/feature_timeline/4/kind",
+            "reason": "uninterpreted_native_value"
+          },
+          "side": "left"
+        },
+        {
+          "issue": {
+            "path": "/feature_timeline/4/definition",
+            "reason": "native_only_record"
+          },
+          "side": "left"
+        },
+        {
+          "issue": {
+            "evidence_sha256": "d0f8133adc263194f43b79c42e9c2fb65d255ff0585c3f5e4b59c6837a9154b3",
+            "path": "/feature_timeline/4/definition/format_id",
+            "reason": "unclassified_reference_semantics"
+          },
+          "side": "left"
+        },
+        {
+          "issue": {
+            "evidence_sha256": "3bc80eb469b2c2caed852ffa3d3418664e8b48fc02ec99fe8aea11ae37228501",
+            "path": "/feature_timeline/4/definition/type_id",
+            "reason": "unclassified_reference_semantics"
+          },
+          "side": "left"
+        },
+        {
+          "issue": {
+            "path": "/feature_timeline/4/definition/object_data/record_data",
+            "reason": "retained_bytes_are_not_portable_semantics"
+          },
+          "side": "left"
+        },
+        {
+          "issue": {
+            "evidence_sha256": "bdcab676cd24cd7e43f4aef8281241ef51e8dc34610d7cb90bfc59e6c300a222",
+            "path": "/feature_timeline/4/attributes",
+            "reason": "unclassified_native_or_extension_fields"
+          },
+          "side": "left"
+        },
+        {
+          "issue": {
+            "evidence_sha256": "a121e32ea5c72754950b290992d60c4802e78a2df6f548d4d38c4903d1cd92ab",
+            "path": "/feature_timeline/5/kind",
+            "reason": "uninterpreted_native_value"
+          },
+          "side": "left"
+        },
+        {
+          "issue": {
+            "path": "/feature_timeline/5/definition",
+            "reason": "native_only_record"
+          },
+          "side": "left"
+        },
+        {
+          "issue": {
+            "evidence_sha256": "d0f8133adc263194f43b79c42e9c2fb65d255ff0585c3f5e4b59c6837a9154b3",
+            "path": "/feature_timeline/5/definition/format_id",
+            "reason": "unclassified_reference_semantics"
+          },
+          "side": "left"
+        },
+        {
+          "issue": {
+            "evidence_sha256": "989602c490ebfd5fbd66a747a59d6c0f9a44b0e72c6d33116fe35447755f19f9",
+            "path": "/feature_timeline/5/definition/type_id",
+            "reason": "unclassified_reference_semantics"
+          },
+          "side": "left"
+        },
+        {
+          "issue": {
+            "path": "/feature_timeline/5/definition/object_data/record_data",
+            "reason": "retained_bytes_are_not_portable_semantics"
+          },
+          "side": "left"
+        },
+        {
+          "issue": {
+            "evidence_sha256": "fdc42c9c6a592163ada9b99f430e0e9f5b974dccf3f68423af0a70d03a0b9f97",
+            "path": "/feature_timeline/5/attributes",
+            "reason": "unclassified_native_or_extension_fields"
+          },
+          "side": "left"
+        },
+        {
+          "issue": {
+            "evidence_sha256": "a121e32ea5c72754950b290992d60c4802e78a2df6f548d4d38c4903d1cd92ab",
+            "path": "/feature_timeline/6/kind",
+            "reason": "uninterpreted_native_value"
+          },
+          "side": "left"
+        },
+        {
+          "issue": {
+            "path": "/feature_timeline/6/definition",
+            "reason": "native_only_record"
+          },
+          "side": "left"
+        },
+        {
+          "issue": {
+            "evidence_sha256": "d0f8133adc263194f43b79c42e9c2fb65d255ff0585c3f5e4b59c6837a9154b3",
+            "path": "/feature_timeline/6/definition/format_id",
+            "reason": "unclassified_reference_semantics"
+          },
+          "side": "left"
+        },
+        {
+          "issue": {
+            "evidence_sha256": "60eb1905fdb8ae175912fb9af0081cf3087dd285254ed48a3a7fa19565859847",
+            "path": "/feature_timeline/6/definition/type_id",
+            "reason": "unclassified_reference_semantics"
+          },
+          "side": "left"
+        },
+        {
+          "issue": {
+            "path": "/feature_timeline/6/definition/object_data/record_data",
+            "reason": "retained_bytes_are_not_portable_semantics"
+          },
+          "side": "left"
+        },
+        {
+          "issue": {
+            "evidence_sha256": "bc01a72662e27c1372a90e1eab34164c0a4adc3aae9f063dd2b4dd302a88a69e",
+            "path": "/feature_timeline/6/attributes",
+            "reason": "unclassified_native_or_extension_fields"
+          },
+          "side": "left"
+        },
+        {
+          "issue": {
+            "evidence_sha256": "a121e32ea5c72754950b290992d60c4802e78a2df6f548d4d38c4903d1cd92ab",
+            "path": "/feature_timeline/7/kind",
+            "reason": "uninterpreted_native_value"
+          },
+          "side": "left"
+        },
+        {
+          "issue": {
+            "path": "/feature_timeline/7/definition",
+            "reason": "native_only_record"
+          },
+          "side": "left"
+        },
+        {
+          "issue": {
+            "evidence_sha256": "d0f8133adc263194f43b79c42e9c2fb65d255ff0585c3f5e4b59c6837a9154b3",
+            "path": "/feature_timeline/7/definition/format_id",
+            "reason": "unclassified_reference_semantics"
+          },
+          "side": "left"
+        },
+        {
+          "issue": {
+            "evidence_sha256": "2a8ba1f795b28bcfa5169559a28a1f526318daf2eb423fd9fa53200cbf8fa532",
+            "path": "/feature_timeline/7/definition/type_id",
+            "reason": "unclassified_reference_semantics"
+          },
+          "side": "left"
+        },
+        {
+          "issue": {
+            "path": "/feature_timeline/7/definition/object_data/record_data",
+            "reason": "retained_bytes_are_not_portable_semantics"
+          },
+          "side": "left"
+        },
+        {
+          "issue": {
+            "evidence_sha256": "037fa9687d534939edcc7d3a10393dcf73685e9f76a769e3678666ce80698c1b",
+            "path": "/feature_timeline/7/attributes",
+            "reason": "unclassified_native_or_extension_fields"
+          },
+          "side": "left"
+        },
+        {
+          "issue": {
+            "evidence_sha256": "a121e32ea5c72754950b290992d60c4802e78a2df6f548d4d38c4903d1cd92ab",
+            "path": "/feature_timeline/8/kind",
+            "reason": "uninterpreted_native_value"
+          },
+          "side": "left"
+        },
+        {
+          "issue": {
+            "path": "/feature_timeline/8/definition",
+            "reason": "native_only_record"
+          },
+          "side": "left"
+        },
+        {
+          "issue": {
+            "evidence_sha256": "d0f8133adc263194f43b79c42e9c2fb65d255ff0585c3f5e4b59c6837a9154b3",
+            "path": "/feature_timeline/8/definition/format_id",
+            "reason": "unclassified_reference_semantics"
+          },
+          "side": "left"
+        },
+        {
+          "issue": {
+            "evidence_sha256": "294a781de5538a06d9fb1cbcc3c8f5fcb7c4bd269bfa4009f220d76227371fdb",
+            "path": "/feature_timeline/8/definition/type_id",
+            "reason": "unclassified_reference_semantics"
+          },
+          "side": "left"
+        },
+        {
+          "issue": {
+            "path": "/feature_timeline/8/definition/object_data/record_data",
+            "reason": "retained_bytes_are_not_portable_semantics"
+          },
+          "side": "left"
+        },
+        {
+          "issue": {
+            "evidence_sha256": "dd657075923b2b28228e783178414d16391999dd7b2348e17f032a14af3695f4",
+            "path": "/feature_timeline/8/attributes",
+            "reason": "unclassified_native_or_extension_fields"
+          },
+          "side": "left"
+        },
+        {
+          "issue": {
+            "evidence_sha256": "a121e32ea5c72754950b290992d60c4802e78a2df6f548d4d38c4903d1cd92ab",
+            "path": "/feature_timeline/9/kind",
+            "reason": "uninterpreted_native_value"
+          },
+          "side": "left"
+        },
+        {
+          "issue": {
+            "path": "/feature_timeline/9/definition",
+            "reason": "native_only_record"
+          },
+          "side": "left"
+        },
+        {
+          "issue": {
+            "evidence_sha256": "d0f8133adc263194f43b79c42e9c2fb65d255ff0585c3f5e4b59c6837a9154b3",
+            "path": "/feature_timeline/9/definition/format_id",
+            "reason": "unclassified_reference_semantics"
+          },
+          "side": "left"
+        },
+        {
+          "issue": {
+            "evidence_sha256": "a4c215d826c2f2037c79119985444a8c7750f2e3d23461645919f69657522961",
+            "path": "/feature_timeline/9/definition/type_id",
+            "reason": "unclassified_reference_semantics"
+          },
+          "side": "left"
+        },
+        {
+          "issue": {
+            "path": "/feature_timeline/9/definition/object_data/record_data",
+            "reason": "retained_bytes_are_not_portable_semantics"
+          },
+          "side": "left"
+        },
+        {
+          "issue": {
+            "evidence_sha256": "d08cc97855df428aca9f505e8a36b270aa572230fd06d51df189df67aa1cf1e8",
+            "path": "/feature_timeline/9/attributes",
+            "reason": "unclassified_native_or_extension_fields"
+          },
+          "side": "left"
+        },
+        {
+          "issue": {
+            "evidence_sha256": "a121e32ea5c72754950b290992d60c4802e78a2df6f548d4d38c4903d1cd92ab",
+            "path": "/feature_timeline/10/kind",
+            "reason": "uninterpreted_native_value"
+          },
+          "side": "left"
+        },
+        {
+          "issue": {
+            "path": "/feature_timeline/10/definition",
+            "reason": "native_only_record"
+          },
+          "side": "left"
+        },
+        {
+          "issue": {
+            "evidence_sha256": "d0f8133adc263194f43b79c42e9c2fb65d255ff0585c3f5e4b59c6837a9154b3",
+            "path": "/feature_timeline/10/definition/format_id",
+            "reason": "unclassified_reference_semantics"
+          },
+          "side": "left"
+        },
+        {
+          "issue": {
+            "evidence_sha256": "98e7051809aa929ed1cfe4983ddbd106b766632fec09eb31c017abf03f74cc51",
+            "path": "/feature_timeline/10/definition/type_id",
+            "reason": "unclassified_reference_semantics"
+          },
+          "side": "left"
+        },
+        {
+          "issue": {
+            "path": "/feature_timeline/10/definition/object_data/record_data",
+            "reason": "retained_bytes_are_not_portable_semantics"
+          },
+          "side": "left"
+        },
+        {
+          "issue": {
+            "evidence_sha256": "2a837270dbef75c7a7a467c4851273149e7b1451a0f53e5fcd9b086c1b5fb5ec",
+            "path": "/feature_timeline/10/attributes",
+            "reason": "unclassified_native_or_extension_fields"
+          },
+          "side": "left"
+        },
+        {
+          "issue": {
+            "evidence_sha256": "a121e32ea5c72754950b290992d60c4802e78a2df6f548d4d38c4903d1cd92ab",
+            "path": "/feature_timeline/11/kind",
+            "reason": "uninterpreted_native_value"
+          },
+          "side": "left"
+        },
+        {
+          "issue": {
+            "path": "/feature_timeline/11/definition",
+            "reason": "native_only_record"
+          },
+          "side": "left"
+        },
+        {
+          "issue": {
+            "evidence_sha256": "d0f8133adc263194f43b79c42e9c2fb65d255ff0585c3f5e4b59c6837a9154b3",
+            "path": "/feature_timeline/11/definition/format_id",
+            "reason": "unclassified_reference_semantics"
+          },
+          "side": "left"
+        },
+        {
+          "issue": {
+            "evidence_sha256": "71ac024649f2dca9a3f08ddd666bdd55df18e802edda41009225ae93528aafd5",
+            "path": "/feature_timeline/11/definition/type_id",
+            "reason": "unclassified_reference_semantics"
+          },
+          "side": "left"
+        },
+        {
+          "issue": {
+            "path": "/feature_timeline/11/definition/object_data/record_data",
+            "reason": "retained_bytes_are_not_portable_semantics"
+          },
+          "side": "left"
+        },
+        {
+          "issue": {
+            "evidence_sha256": "063eb69e886f522d4aad5e8bc7d93cf39942a28c8d74c932503a2e9dce831284",
+            "path": "/feature_timeline/11/attributes",
+            "reason": "unclassified_native_or_extension_fields"
+          },
+          "side": "left"
+        },
+        {
+          "issue": {
+            "path": "/feature_timeline/12/definition",
+            "reason": "native_only_record"
+          },
+          "side": "left"
+        },
+        {
+          "issue": {
+            "evidence_sha256": "d0f8133adc263194f43b79c42e9c2fb65d255ff0585c3f5e4b59c6837a9154b3",
+            "path": "/feature_timeline/12/definition/format_id",
+            "reason": "unclassified_reference_semantics"
+          },
+          "side": "left"
+        },
+        {
+          "issue": {
+            "evidence_sha256": "c97d612d5680537e7b2997c2474b6ef53dd94206ea3c8c3f88f3f966f5dc4cd2",
+            "path": "/feature_timeline/12/definition/type_id",
+            "reason": "unclassified_reference_semantics"
+          },
+          "side": "left"
+        },
+        {
+          "issue": {
+            "path": "/feature_timeline/12/definition/object_data/record_data",
+            "reason": "retained_bytes_are_not_portable_semantics"
+          },
+          "side": "left"
+        },
+        {
+          "issue": {
+            "evidence_sha256": "097ffdd8942eb62ab550d608306fc9d76c9776b2565a47a3f396296cc7e93be3",
+            "path": "/feature_timeline/12/attributes",
+            "reason": "unclassified_native_or_extension_fields"
+          },
+          "side": "left"
+        },
+        {
+          "issue": {
+            "path": "/feature_timeline/13/definition",
+            "reason": "native_only_record"
+          },
+          "side": "left"
+        },
+        {
+          "issue": {
+            "evidence_sha256": "d0f8133adc263194f43b79c42e9c2fb65d255ff0585c3f5e4b59c6837a9154b3",
+            "path": "/feature_timeline/13/definition/format_id",
+            "reason": "unclassified_reference_semantics"
+          },
+          "side": "left"
+        },
+        {
+          "issue": {
+            "evidence_sha256": "c97d612d5680537e7b2997c2474b6ef53dd94206ea3c8c3f88f3f966f5dc4cd2",
+            "path": "/feature_timeline/13/definition/type_id",
+            "reason": "unclassified_reference_semantics"
+          },
+          "side": "left"
+        },
+        {
+          "issue": {
+            "path": "/feature_timeline/13/definition/object_data/record_data",
+            "reason": "retained_bytes_are_not_portable_semantics"
+          },
+          "side": "left"
+        },
+        {
+          "issue": {
+            "evidence_sha256": "70fe98a9d188c38ea83d7e25cfd91806b433cc98b90b2d0aea185d2ec6f7b8af",
+            "path": "/feature_timeline/13/attributes",
+            "reason": "unclassified_native_or_extension_fields"
+          },
+          "side": "left"
+        },
+        {
+          "issue": {
+            "path": "/feature_timeline/14/definition",
+            "reason": "native_only_record"
+          },
+          "side": "left"
+        },
+        {
+          "issue": {
+            "evidence_sha256": "d0f8133adc263194f43b79c42e9c2fb65d255ff0585c3f5e4b59c6837a9154b3",
+            "path": "/feature_timeline/14/definition/format_id",
+            "reason": "unclassified_reference_semantics"
+          },
+          "side": "left"
+        },
+        {
+          "issue": {
+            "evidence_sha256": "c97d612d5680537e7b2997c2474b6ef53dd94206ea3c8c3f88f3f966f5dc4cd2",
+            "path": "/feature_timeline/14/definition/type_id",
+            "reason": "unclassified_reference_semantics"
+          },
+          "side": "left"
+        },
+        {
+          "issue": {
+            "path": "/feature_timeline/14/definition/object_data/record_data",
+            "reason": "retained_bytes_are_not_portable_semantics"
+          },
+          "side": "left"
+        },
+        {
+          "issue": {
+            "evidence_sha256": "1dfcbfa48dd820fb2f8853ff326dad5a16a82b446a6f89fb058763cc7abdc1d1",
+            "path": "/feature_timeline/14/attributes",
+            "reason": "unclassified_native_or_extension_fields"
+          },
+          "side": "left"
+        },
+        {
+          "issue": {
+            "path": "/feature_timeline/15/definition",
+            "reason": "native_only_record"
+          },
+          "side": "left"
+        },
+        {
+          "issue": {
+            "evidence_sha256": "d0f8133adc263194f43b79c42e9c2fb65d255ff0585c3f5e4b59c6837a9154b3",
+            "path": "/feature_timeline/15/definition/format_id",
+            "reason": "unclassified_reference_semantics"
+          },
+          "side": "left"
+        },
+        {
+          "issue": {
+            "evidence_sha256": "a0596eae75b78c87d9ec027c2bb0bee6289199bc68262109e759e2ecfa182e2d",
+            "path": "/feature_timeline/15/definition/type_id",
+            "reason": "unclassified_reference_semantics"
+          },
+          "side": "left"
+        },
+        {
+          "issue": {
+            "path": "/feature_timeline/15/definition/object_data/record_data",
+            "reason": "retained_bytes_are_not_portable_semantics"
+          },
+          "side": "left"
+        },
+        {
+          "issue": {
+            "evidence_sha256": "3449d589307604a1f6ae7a6dbd225b416bd1df4dca124d60d3eea5a9c110004f",
+            "path": "/feature_timeline/15/attributes",
+            "reason": "unclassified_native_or_extension_fields"
+          },
+          "side": "left"
+        },
+        {
+          "issue": {
+            "path": "/feature_timeline/16/definition",
+            "reason": "native_only_record"
+          },
+          "side": "left"
+        },
+        {
+          "issue": {
+            "evidence_sha256": "d0f8133adc263194f43b79c42e9c2fb65d255ff0585c3f5e4b59c6837a9154b3",
+            "path": "/feature_timeline/16/definition/format_id",
+            "reason": "unclassified_reference_semantics"
+          },
+          "side": "left"
+        },
+        {
+          "issue": {
+            "evidence_sha256": "a0596eae75b78c87d9ec027c2bb0bee6289199bc68262109e759e2ecfa182e2d",
+            "path": "/feature_timeline/16/definition/type_id",
+            "reason": "unclassified_reference_semantics"
+          },
+          "side": "left"
+        },
+        {
+          "issue": {
+            "path": "/feature_timeline/16/definition/object_data/record_data",
+            "reason": "retained_bytes_are_not_portable_semantics"
+          },
+          "side": "left"
+        },
+        {
+          "issue": {
+            "evidence_sha256": "f6ef76e98bc1578ab1a593a69dc8110756bd5361291a063f10fd0cbed41a01db",
+            "path": "/feature_timeline/16/attributes",
+            "reason": "unclassified_native_or_extension_fields"
+          },
+          "side": "left"
+        },
+        {
+          "issue": {
+            "evidence_sha256": "c73f78f275a639f30d837475580c94b75a17ed389aeb1581f262f0d522fb5d8e",
+            "path": "/feature_timeline/17/attributes",
+            "reason": "unclassified_native_or_extension_fields"
+          },
+          "side": "left"
+        },
+        {
+          "issue": {
+            "evidence_sha256": "a121e32ea5c72754950b290992d60c4802e78a2df6f548d4d38c4903d1cd92ab",
+            "path": "/feature_timeline/18/kind",
+            "reason": "uninterpreted_native_value"
+          },
+          "side": "left"
+        },
+        {
+          "issue": {
+            "path": "/feature_timeline/18/definition",
+            "reason": "native_only_record"
+          },
+          "side": "left"
+        },
+        {
+          "issue": {
+            "evidence_sha256": "d0f8133adc263194f43b79c42e9c2fb65d255ff0585c3f5e4b59c6837a9154b3",
+            "path": "/feature_timeline/18/definition/format_id",
+            "reason": "unclassified_reference_semantics"
+          },
+          "side": "left"
+        },
+        {
+          "issue": {
+            "evidence_sha256": "28a939dccbff00d72d3f023442a9d16f293da56937e299cd36513b64f6760570",
+            "path": "/feature_timeline/18/definition/type_id",
+            "reason": "unclassified_reference_semantics"
+          },
+          "side": "left"
+        },
+        {
+          "issue": {
+            "path": "/feature_timeline/18/definition/object_data/record_data",
+            "reason": "retained_bytes_are_not_portable_semantics"
+          },
+          "side": "left"
+        },
+        {
+          "issue": {
+            "evidence_sha256": "3725a70e3858a49e635fb1fd0107b5b01263fe626ddfa06b069502926e3fd661",
+            "path": "/feature_timeline/18/attributes",
+            "reason": "unclassified_native_or_extension_fields"
+          },
+          "side": "left"
+        },
+        {
+          "issue": {
+            "evidence_sha256": "a121e32ea5c72754950b290992d60c4802e78a2df6f548d4d38c4903d1cd92ab",
+            "path": "/feature_timeline/19/kind",
+            "reason": "uninterpreted_native_value"
+          },
+          "side": "left"
+        },
+        {
+          "issue": {
+            "path": "/feature_timeline/19/definition",
+            "reason": "native_only_record"
+          },
+          "side": "left"
+        },
+        {
+          "issue": {
+            "evidence_sha256": "d0f8133adc263194f43b79c42e9c2fb65d255ff0585c3f5e4b59c6837a9154b3",
+            "path": "/feature_timeline/19/definition/format_id",
+            "reason": "unclassified_reference_semantics"
+          },
+          "side": "left"
+        },
+        {
+          "issue": {
+            "evidence_sha256": "28a939dccbff00d72d3f023442a9d16f293da56937e299cd36513b64f6760570",
+            "path": "/feature_timeline/19/definition/type_id",
+            "reason": "unclassified_reference_semantics"
+          },
+          "side": "left"
+        },
+        {
+          "issue": {
+            "path": "/feature_timeline/19/definition/object_data/record_data",
+            "reason": "retained_bytes_are_not_portable_semantics"
+          },
+          "side": "left"
+        },
+        {
+          "issue": {
+            "evidence_sha256": "01daeaf313d3b7aaec380037a6212ac8a7f395ffccab1f9c48d04a21127693b6",
+            "path": "/feature_timeline/19/attributes",
+            "reason": "unclassified_native_or_extension_fields"
+          },
+          "side": "left"
+        },
+        {
+          "issue": {
+            "evidence_sha256": "a121e32ea5c72754950b290992d60c4802e78a2df6f548d4d38c4903d1cd92ab",
+            "path": "/feature_timeline/20/kind",
+            "reason": "uninterpreted_native_value"
+          },
+          "side": "left"
+        },
+        {
+          "issue": {
+            "path": "/feature_timeline/20/definition",
+            "reason": "native_only_record"
+          },
+          "side": "left"
+        },
+        {
+          "issue": {
+            "evidence_sha256": "d0f8133adc263194f43b79c42e9c2fb65d255ff0585c3f5e4b59c6837a9154b3",
+            "path": "/feature_timeline/20/definition/format_id",
+            "reason": "unclassified_reference_semantics"
+          },
+          "side": "left"
+        },
+        {
+          "issue": {
+            "evidence_sha256": "c93544b3a0fd8f3112113a3e69f4b39f2779c958ad046f3a24063f925f44f14a",
+            "path": "/feature_timeline/20/definition/type_id",
+            "reason": "unclassified_reference_semantics"
+          },
+          "side": "left"
+        },
+        {
+          "issue": {
+            "path": "/feature_timeline/20/definition/object_data/record_data",
+            "reason": "retained_bytes_are_not_portable_semantics"
+          },
+          "side": "left"
+        },
+        {
+          "issue": {
+            "evidence_sha256": "b4af4e0d40391d3a00179d935c63b7e15ba8cd3dfa29f218dedc270bd3eb3e79",
+            "path": "/feature_timeline/20/provenance/confidence",
+            "reason": "unverified_source_confidence"
+          },
+          "side": "left"
+        },
+        {
+          "issue": {
+            "evidence_sha256": "2c1304b6fb2e68459ec825e041f69ae048376b510b463b552bfb89d1a6cfd412",
+            "path": "/feature_timeline/20/attributes",
+            "reason": "unclassified_native_or_extension_fields"
+          },
+          "side": "left"
+        },
+        {
+          "issue": {
+            "evidence_sha256": "a121e32ea5c72754950b290992d60c4802e78a2df6f548d4d38c4903d1cd92ab",
+            "path": "/feature_timeline/21/kind",
+            "reason": "uninterpreted_native_value"
+          },
+          "side": "left"
+        },
+        {
+          "issue": {
+            "path": "/feature_timeline/21/definition",
+            "reason": "native_only_record"
+          },
+          "side": "left"
+        },
+        {
+          "issue": {
+            "evidence_sha256": "d0f8133adc263194f43b79c42e9c2fb65d255ff0585c3f5e4b59c6837a9154b3",
+            "path": "/feature_timeline/21/definition/format_id",
+            "reason": "unclassified_reference_semantics"
+          },
+          "side": "left"
+        },
+        {
+          "issue": {
+            "evidence_sha256": "8c734c41dd2b2954c60c34826e2f3950fe2a2aaeb88278675fff52a92340bc9d",
+            "path": "/feature_timeline/21/definition/type_id",
+            "reason": "unclassified_reference_semantics"
+          },
+          "side": "left"
+        },
+        {
+          "issue": {
+            "path": "/feature_timeline/21/definition/object_data/record_data",
+            "reason": "retained_bytes_are_not_portable_semantics"
+          },
+          "side": "left"
+        },
+        {
+          "issue": {
+            "evidence_sha256": "b4af4e0d40391d3a00179d935c63b7e15ba8cd3dfa29f218dedc270bd3eb3e79",
+            "path": "/feature_timeline/21/provenance/confidence",
+            "reason": "unverified_source_confidence"
+          },
+          "side": "left"
+        },
+        {
+          "issue": {
+            "evidence_sha256": "78b960be7b8f06c5075cb43defeb11115a3a19ba49c7bf021fe8271143555038",
+            "path": "/feature_timeline/21/attributes",
+            "reason": "unclassified_native_or_extension_fields"
+          },
+          "side": "left"
+        },
+        {
+          "issue": {
+            "evidence_sha256": "a121e32ea5c72754950b290992d60c4802e78a2df6f548d4d38c4903d1cd92ab",
+            "path": "/feature_timeline/22/kind",
+            "reason": "uninterpreted_native_value"
+          },
+          "side": "left"
+        },
+        {
+          "issue": {
+            "path": "/feature_timeline/22/definition",
+            "reason": "native_only_record"
+          },
+          "side": "left"
+        },
+        {
+          "issue": {
+            "evidence_sha256": "d0f8133adc263194f43b79c42e9c2fb65d255ff0585c3f5e4b59c6837a9154b3",
+            "path": "/feature_timeline/22/definition/format_id",
+            "reason": "unclassified_reference_semantics"
+          },
+          "side": "left"
+        },
+        {
+          "issue": {
+            "evidence_sha256": "0ed8ca0fd65435ea2be56d2f19a04388074e3404350f250d0cb7389af87018e9",
+            "path": "/feature_timeline/22/definition/type_id",
+            "reason": "unclassified_reference_semantics"
+          },
+          "side": "left"
+        },
+        {
+          "issue": {
+            "path": "/feature_timeline/22/definition/object_data/record_data",
+            "reason": "retained_bytes_are_not_portable_semantics"
+          },
+          "side": "left"
+        },
+        {
+          "issue": {
+            "evidence_sha256": "b4af4e0d40391d3a00179d935c63b7e15ba8cd3dfa29f218dedc270bd3eb3e79",
+            "path": "/feature_timeline/22/provenance/confidence",
+            "reason": "unverified_source_confidence"
+          },
+          "side": "left"
+        },
+        {
+          "issue": {
+            "evidence_sha256": "d3416f67b99aa0f2eabb9b14dd5279f3fb915b36124d018da56baec56ae31a52",
+            "path": "/feature_timeline/22/attributes",
+            "reason": "unclassified_native_or_extension_fields"
+          },
+          "side": "left"
+        },
+        {
+          "issue": {
+            "evidence_sha256": "a121e32ea5c72754950b290992d60c4802e78a2df6f548d4d38c4903d1cd92ab",
+            "path": "/feature_timeline/23/kind",
+            "reason": "uninterpreted_native_value"
+          },
+          "side": "left"
+        },
+        {
+          "issue": {
+            "path": "/feature_timeline/23/definition",
+            "reason": "native_only_record"
+          },
+          "side": "left"
+        },
+        {
+          "issue": {
+            "evidence_sha256": "d0f8133adc263194f43b79c42e9c2fb65d255ff0585c3f5e4b59c6837a9154b3",
+            "path": "/feature_timeline/23/definition/format_id",
+            "reason": "unclassified_reference_semantics"
+          },
+          "side": "left"
+        },
+        {
+          "issue": {
+            "evidence_sha256": "55cb84f78da671788f513f748eb0b577657baa013be739962a4192aa2dadcf34",
+            "path": "/feature_timeline/23/definition/type_id",
+            "reason": "unclassified_reference_semantics"
+          },
+          "side": "left"
+        },
+        {
+          "issue": {
+            "path": "/feature_timeline/23/definition/object_data/record_data",
+            "reason": "retained_bytes_are_not_portable_semantics"
+          },
+          "side": "left"
+        },
+        {
+          "issue": {
+            "evidence_sha256": "b4af4e0d40391d3a00179d935c63b7e15ba8cd3dfa29f218dedc270bd3eb3e79",
+            "path": "/feature_timeline/23/provenance/confidence",
+            "reason": "unverified_source_confidence"
+          },
+          "side": "left"
+        },
+        {
+          "issue": {
+            "evidence_sha256": "32c9f1d320412e04397181071a6bb9c6ce6854df92ce5dbf0a8cc1191e0507a7",
+            "path": "/feature_timeline/23/attributes",
+            "reason": "unclassified_native_or_extension_fields"
+          },
+          "side": "left"
+        },
+        {
+          "issue": {
+            "evidence_sha256": "a121e32ea5c72754950b290992d60c4802e78a2df6f548d4d38c4903d1cd92ab",
+            "path": "/feature_timeline/24/kind",
+            "reason": "uninterpreted_native_value"
+          },
+          "side": "left"
+        },
+        {
+          "issue": {
+            "path": "/feature_timeline/24/definition",
+            "reason": "native_only_record"
+          },
+          "side": "left"
+        },
+        {
+          "issue": {
+            "evidence_sha256": "d0f8133adc263194f43b79c42e9c2fb65d255ff0585c3f5e4b59c6837a9154b3",
+            "path": "/feature_timeline/24/definition/format_id",
+            "reason": "unclassified_reference_semantics"
+          },
+          "side": "left"
+        },
+        {
+          "issue": {
+            "evidence_sha256": "55cb84f78da671788f513f748eb0b577657baa013be739962a4192aa2dadcf34",
+            "path": "/feature_timeline/24/definition/type_id",
+            "reason": "unclassified_reference_semantics"
+          },
+          "side": "left"
+        },
+        {
+          "issue": {
+            "path": "/feature_timeline/24/definition/object_data/record_data",
+            "reason": "retained_bytes_are_not_portable_semantics"
+          },
+          "side": "left"
+        },
+        {
+          "issue": {
+            "evidence_sha256": "b4af4e0d40391d3a00179d935c63b7e15ba8cd3dfa29f218dedc270bd3eb3e79",
+            "path": "/feature_timeline/24/provenance/confidence",
+            "reason": "unverified_source_confidence"
+          },
+          "side": "left"
+        },
+        {
+          "issue": {
+            "evidence_sha256": "513f373392a6f68b89c7e47071ad06ea98aac8bf0973a1f7ee047ce4aa19ea99",
+            "path": "/feature_timeline/24/attributes",
+            "reason": "unclassified_native_or_extension_fields"
+          },
+          "side": "left"
+        },
+        {
+          "issue": {
+            "evidence_sha256": "a121e32ea5c72754950b290992d60c4802e78a2df6f548d4d38c4903d1cd92ab",
+            "path": "/feature_timeline/25/kind",
+            "reason": "uninterpreted_native_value"
+          },
+          "side": "left"
+        },
+        {
+          "issue": {
+            "path": "/feature_timeline/25/definition",
+            "reason": "native_only_record"
+          },
+          "side": "left"
+        },
+        {
+          "issue": {
+            "evidence_sha256": "d0f8133adc263194f43b79c42e9c2fb65d255ff0585c3f5e4b59c6837a9154b3",
+            "path": "/feature_timeline/25/definition/format_id",
+            "reason": "unclassified_reference_semantics"
+          },
+          "side": "left"
+        },
+        {
+          "issue": {
+            "evidence_sha256": "55cb84f78da671788f513f748eb0b577657baa013be739962a4192aa2dadcf34",
+            "path": "/feature_timeline/25/definition/type_id",
+            "reason": "unclassified_reference_semantics"
+          },
+          "side": "left"
+        },
+        {
+          "issue": {
+            "path": "/feature_timeline/25/definition/object_data/record_data",
+            "reason": "retained_bytes_are_not_portable_semantics"
+          },
+          "side": "left"
+        },
+        {
+          "issue": {
+            "evidence_sha256": "b4af4e0d40391d3a00179d935c63b7e15ba8cd3dfa29f218dedc270bd3eb3e79",
+            "path": "/feature_timeline/25/provenance/confidence",
+            "reason": "unverified_source_confidence"
+          },
+          "side": "left"
+        },
+        {
+          "issue": {
+            "evidence_sha256": "db99031941d02ae71fcc1149e79b723c2e277706dfb5b402927f6942f66fcff1",
+            "path": "/feature_timeline/25/attributes",
+            "reason": "unclassified_native_or_extension_fields"
+          },
+          "side": "left"
+        },
+        {
+          "issue": {
+            "evidence_sha256": "a121e32ea5c72754950b290992d60c4802e78a2df6f548d4d38c4903d1cd92ab",
+            "path": "/feature_timeline/26/kind",
+            "reason": "uninterpreted_native_value"
+          },
+          "side": "left"
+        },
+        {
+          "issue": {
+            "path": "/feature_timeline/26/definition",
+            "reason": "native_only_record"
+          },
+          "side": "left"
+        },
+        {
+          "issue": {
+            "evidence_sha256": "d0f8133adc263194f43b79c42e9c2fb65d255ff0585c3f5e4b59c6837a9154b3",
+            "path": "/feature_timeline/26/definition/format_id",
+            "reason": "unclassified_reference_semantics"
+          },
+          "side": "left"
+        },
+        {
+          "issue": {
+            "evidence_sha256": "d5d243e569fd2cda6b60e855e4b4d1c4a14b0520d3b89dee3e80deeeb528aa85",
+            "path": "/feature_timeline/26/definition/type_id",
+            "reason": "unclassified_reference_semantics"
+          },
+          "side": "left"
+        },
+        {
+          "issue": {
+            "path": "/feature_timeline/26/definition/object_data/record_data",
+            "reason": "retained_bytes_are_not_portable_semantics"
+          },
+          "side": "left"
+        },
+        {
+          "issue": {
+            "evidence_sha256": "b4af4e0d40391d3a00179d935c63b7e15ba8cd3dfa29f218dedc270bd3eb3e79",
+            "path": "/feature_timeline/26/provenance/confidence",
+            "reason": "unverified_source_confidence"
+          },
+          "side": "left"
+        },
+        {
+          "issue": {
+            "evidence_sha256": "f528d73649f1a1b18312ff8ad2b990b23bbbaf620a127b025854486f6f12a211",
+            "path": "/feature_timeline/26/attributes",
+            "reason": "unclassified_native_or_extension_fields"
+          },
+          "side": "left"
+        },
+        {
+          "issue": {
+            "evidence_sha256": "fe8816344659502a9e2762fe447da826069d0ae936b3033f4d7b248c6d6789f2",
+            "path": "/bodies/0/attributes",
+            "reason": "unclassified_native_or_extension_fields"
+          },
+          "side": "left"
+        },
+        {
+          "issue": {
+            "evidence_sha256": "64ec51c88dc8300763a0d591bf91355d9aae5caabcfa04e382e9596df9893d3e",
+            "path": "/brep",
+            "reason": "domain_requires_independent_comparison"
+          },
+          "side": "left"
+        },
+        {
+          "issue": {
+            "evidence_sha256": "5b2c87a0400e29790bcf7896665359edfa83a4c83229aa3030e29656ae93f7c2",
+            "path": "/brep_payloads",
+            "reason": "domain_requires_independent_comparison"
+          },
+          "side": "left"
+        },
+        {
+          "issue": {
+            "evidence_sha256": "9602b01d0b771362a39edc7e9e6957201517dad500f421ff9a32ccd65c682083",
+            "path": "/diagnostics",
+            "reason": "domain_requires_independent_comparison"
+          },
+          "side": "left"
+        },
+        {
+          "issue": {
+            "evidence_sha256": "9bb479aa5766c7cbf40e66a4ccbafb748b9f5395bb1eccf80e840af9f884c9be",
+            "path": "/metadata",
+            "reason": "domain_requires_independent_comparison"
+          },
+          "side": "left"
+        },
+        {
+          "issue": {
+            "evidence_sha256": "07b5af473a7a884ebc29e846fe13bafd8d4f879f9269f9d86d493e20ade60113",
+            "path": "/selections/0/path/0/entity_id",
+            "reason": "unresolved_reference"
+          },
+          "side": "left"
+        },
+        {
+          "issue": {
+            "evidence_sha256": "171ff72214d956e230847b810b77fa2a7300da7c222aac76ce9bd12dc74f0442",
+            "path": "/support_planes/0/attributes",
+            "reason": "unclassified_native_or_extension_fields"
+          },
+          "side": "right"
+        },
+        {
+          "issue": {
+            "evidence_sha256": "bbaaceb00e865b2963f6f18502ca01a800627e631fd20dada9e908bf2d3de509",
+            "path": "/support_planes/1/attributes",
+            "reason": "unclassified_native_or_extension_fields"
+          },
+          "side": "right"
+        },
+        {
+          "issue": {
+            "evidence_sha256": "4b975208819bc0740996d0610088ed9eb9519e38c49a5135567608970968d9b7",
+            "path": "/support_planes/2/attributes",
+            "reason": "unclassified_native_or_extension_fields"
+          },
+          "side": "right"
+        },
+        {
+          "issue": {
+            "evidence_sha256": "a121e32ea5c72754950b290992d60c4802e78a2df6f548d4d38c4903d1cd92ab",
+            "path": "/feature_timeline/0/kind",
+            "reason": "uninterpreted_native_value"
+          },
+          "side": "right"
+        },
+        {
+          "issue": {
+            "path": "/feature_timeline/0/definition",
+            "reason": "native_only_record"
+          },
+          "side": "right"
+        },
+        {
+          "issue": {
+            "evidence_sha256": "261e05f89171121eed0a95aacb0c74f08bf71063d2fbb010790f0089fd9fcd4b",
+            "path": "/feature_timeline/0/definition/format_id",
+            "reason": "unclassified_reference_semantics"
+          },
+          "side": "right"
+        },
+        {
+          "issue": {
+            "evidence_sha256": "e6397f3e903d92a349af3e0f723ae734ab7895020403bda553df470071619c11",
+            "path": "/feature_timeline/0/definition/type_id",
+            "reason": "unclassified_reference_semantics"
+          },
+          "side": "right"
+        },
+        {
+          "issue": {
+            "evidence_sha256": "201d9675a94d93d0373233cc1c4902818a10484a9ed6bd578f700108dc589f22",
+            "path": "/feature_timeline/0/attributes",
+            "reason": "unclassified_native_or_extension_fields"
+          },
+          "side": "right"
+        },
+        {
+          "issue": {
+            "evidence_sha256": "c6e7ab67c71075bb0cb13cc2f7536d2715421574704a69434457a4bef5afa8e4",
+            "path": "/bodies/0/attributes",
+            "reason": "unclassified_native_or_extension_fields"
+          },
+          "side": "right"
+        },
+        {
+          "issue": {
+            "evidence_sha256": "67bb2be0ad3508bbf653ef920f4dbd21eebedbb9a7156387089d4f3f882c5bab",
+            "path": "/brep_payloads",
+            "reason": "domain_requires_independent_comparison"
+          },
+          "side": "right"
+        },
+        {
+          "issue": {
+            "evidence_sha256": "5e9bb8580f6334d734a288d779b5a7c6e47166b69c69b1925d4d22f9b792d390",
+            "path": "/diagnostics",
+            "reason": "domain_requires_independent_comparison"
+          },
+          "side": "right"
+        },
+        {
+          "issue": {
+            "evidence_sha256": "92846da6065ad935b1bcff42ef01b63ed98f9427c3a9d62ded9278f499f280f8",
+            "path": "/metadata",
+            "reason": "domain_requires_independent_comparison"
+          },
+          "side": "right"
+        }
+      ],
+      "limited_candidates": [],
+      "matches": [
+        {
+          "differences": [
+            {
+              "left": {
+                "quantity": "exact",
+                "value": "support_planes"
+              },
+              "pointer": "/capabilities/10",
+              "reason": "missing_right",
+              "right": null
+            },
+            {
+              "left": {
+                "quantity": "exact",
+                "value": "editable_sketches"
+              },
+              "pointer": "/capabilities/3",
+              "reason": "value",
+              "right": {
+                "quantity": "exact",
+                "value": "native_payloads"
+              }
+            },
+            {
+              "left": {
+                "quantity": "exact",
+                "value": "native_payloads"
+              },
+              "pointer": "/capabilities/4",
+              "reason": "value",
+              "right": {
+                "quantity": "exact",
+                "value": "parametric_history"
+              }
+            },
+            {
+              "left": {
+                "quantity": "exact",
+                "value": "parameters"
+              },
+              "pointer": "/capabilities/5",
+              "reason": "value",
+              "right": {
+                "quantity": "exact",
+                "value": "provenance"
+              }
+            },
+            {
+              "left": {
+                "quantity": "exact",
+                "value": "parametric_history"
+              },
+              "pointer": "/capabilities/6",
+              "reason": "value",
+              "right": {
+                "quantity": "exact",
+                "value": "roundtrip_metadata"
+              }
+            },
+            {
+              "left": {
+                "quantity": "exact",
+                "value": "provenance"
+              },
+              "pointer": "/capabilities/7",
+              "reason": "value",
+              "right": {
+                "quantity": "exact",
+                "value": "support_planes"
+              }
+            },
+            {
+              "left": {
+                "quantity": "exact",
+                "value": "roundtrip_metadata"
+              },
+              "pointer": "/capabilities/8",
+              "reason": "value",
+              "right": {
+                "quantity": "exact",
+                "value": "tessellation"
+              }
+            },
+            {
+              "left": {
+                "quantity": "exact",
+                "value": "selections"
+              },
+              "pointer": "/capabilities/9",
+              "reason": "missing_right",
+              "right": null
+            },
+            {
+              "left": {
+                "quantity": "exact",
+                "value": 11
+              },
+              "pointer": "/capabilities/count",
+              "reason": "value",
+              "right": {
+                "quantity": "exact",
+                "value": 9
+              }
+            },
+            {
+              "left": {
+                "quantity": "exact",
+                "value": 27
+              },
+              "pointer": "/feature_timeline/count",
+              "reason": "value",
+              "right": {
+                "quantity": "exact",
+                "value": 1
+              }
+            },
+            {
+              "left": {
+                "quantity": "exact",
+                "value": 2
+              },
+              "pointer": "/parameters/count",
+              "reason": "value",
+              "right": {
+                "quantity": "exact",
+                "value": 0
+              }
+            },
+            {
+              "left": {
+                "quantity": "exact",
+                "value": 1
+              },
+              "pointer": "/selections/count",
+              "reason": "value",
+              "right": {
+                "quantity": "exact",
+                "value": 0
+              }
+            },
+            {
+              "left": {
+                "quantity": "exact",
+                "value": 1
+              },
+              "pointer": "/sketches/count",
+              "reason": "value",
+              "right": {
+                "quantity": "exact",
+                "value": 0
+              }
+            }
+          ],
+          "left": "@document",
+          "right": "@document",
+          "source_records": {
+            "left": {
+              "label": null,
+              "path": ""
+            },
+            "right": {
+              "label": null,
+              "path": ""
+            }
+          }
+        },
+        {
+          "differences": [
+            {
+              "left": null,
+              "pointer": "/topology/bounding_box",
+              "reason": "missing_left",
+              "right": {
+                "quantity": "exact",
+                "value": null
+              }
+            },
+            {
+              "left": {
+                "quantity": "exact",
+                "value": "SpaceVector"
+              },
+              "pointer": "/topology/bounding_box/maximum/record_type",
+              "reason": "missing_right",
+              "right": null
+            },
+            {
+              "left": {
+                "exact_ratio": [
+                  "93",
+                  "5"
+                ],
+                "quantity": "length_mm",
+                "value": 18.6
+              },
+              "pointer": "/topology/bounding_box/maximum/x",
+              "reason": "missing_right",
+              "right": null
+            },
+            {
+              "left": {
+                "exact_ratio": [
+                  "29",
+                  "5"
+                ],
+                "quantity": "length_mm",
+                "value": 5.8
+              },
+              "pointer": "/topology/bounding_box/maximum/y",
+              "reason": "missing_right",
+              "right": null
+            },
+            {
+              "left": {
+                "exact_ratio": [
+                  "713",
+                  "40"
+                ],
+                "quantity": "length_mm",
+                "value": 17.825
+              },
+              "pointer": "/topology/bounding_box/maximum/z",
+              "reason": "missing_right",
+              "right": null
+            },
+            {
+              "left": {
+                "quantity": "exact",
+                "value": "SpaceVector"
+              },
+              "pointer": "/topology/bounding_box/minimum/record_type",
+              "reason": "missing_right",
+              "right": null
+            },
+            {
+              "left": {
+                "exact_ratio": [
+                  "-87",
+                  "20"
+                ],
+                "quantity": "length_mm",
+                "value": -4.35
+              },
+              "pointer": "/topology/bounding_box/minimum/x",
+              "reason": "missing_right",
+              "right": null
+            },
+            {
+              "left": {
+                "exact_ratio": [
+                  "-343",
+                  "20"
+                ],
+                "quantity": "length_mm",
+                "value": -17.15
+              },
+              "pointer": "/topology/bounding_box/minimum/y",
+              "reason": "missing_right",
+              "right": null
+            },
+            {
+              "left": {
+                "exact_ratio": [
+                  "0",
+                  "1"
+                ],
+                "quantity": "length_mm",
+                "value": 0.0
+              },
+              "pointer": "/topology/bounding_box/minimum/z",
+              "reason": "missing_right",
+              "right": null
+            },
+            {
+              "left": {
+                "quantity": "exact",
+                "value": "BoundingBox"
+              },
+              "pointer": "/topology/bounding_box/record_type",
+              "reason": "missing_right",
+              "right": null
+            },
+            {
+              "left": {
+                "quantity": "exact",
+                "value": 1
+              },
+              "pointer": "/topology/solid_count",
+              "reason": "value",
+              "right": {
+                "quantity": "exact",
+                "value": 0
+              }
+            }
+          ],
+          "left": "sldprt:body:1",
+          "right": "catia:body:1",
+          "source_records": {
+            "left": {
+              "label": "Body 1",
+              "path": "/bodies/0"
+            },
+            "right": {
+              "label": "Body.2",
+              "path": "/bodies/0"
+            }
+          }
+        },
+        {
+          "differences": [],
+          "left": "sldprt:configuration:0",
+          "right": "catia:default",
+          "source_records": {
+            "left": {
+              "label": "modeled default",
+              "path": "/configurations/0"
+            },
+            "right": {
+              "label": "Default",
+              "path": "/configurations/0"
+            }
+          }
+        },
+        {
+          "differences": [
+            {
+              "left": {
+                "quantity": "exact",
+                "value": "solidworks.sldprt"
+              },
+              "pointer": "/definition/format_id",
+              "reason": "value",
+              "right": {
+                "quantity": "exact",
+                "value": "catia.v5.osmx"
+              }
+            },
+            {
+              "left": {
+                "quantity": "exact",
+                "value": 8
+              },
+              "pointer": "/definition/object_data/count",
+              "reason": "value",
+              "right": {
+                "quantity": "exact",
+                "value": 5
+              }
+            },
+            {
+              "left": {
+                "quantity": "exact",
+                "value": 0
+              },
+              "pointer": "/definition/object_data/dimensions/count",
+              "reason": "missing_right",
+              "right": null
+            },
+            {
+              "left": {
+                "quantity": "exact",
+                "value": "moCommentsFolder_c"
+              },
+              "pointer": "/definition/object_data/native_class",
+              "reason": "missing_right",
+              "right": null
+            },
+            {
+              "left": {
+                "quantity": "exact",
+                "value": 1
+              },
+              "pointer": "/definition/object_data/native_object_id",
+              "reason": "missing_right",
+              "right": null
+            },
+            {
+              "left": null,
+              "pointer": "/definition/object_data/native_payload_id",
+              "reason": "missing_left",
+              "right": {
+                "quantity": "exact",
+                "value": "catia:native-feature-graph"
+              }
+            },
+            {
+              "left": {
+                "quantity": "exact",
+                "value": "Contents/Config-0-ResolvedFeatures"
+              },
+              "pointer": "/definition/object_data/native_stream",
+              "reason": "missing_right",
+              "right": null
+            },
+            {
+              "left": {
+                "quantity": "exact",
+                "value": null
+              },
+              "pointer": "/definition/object_data/operation",
+              "reason": "missing_right",
+              "right": null
+            },
+            {
+              "left": {
+                "quantity": "exact",
+                "value": "Comments"
+              },
+              "pointer": "/definition/object_data/properties/Name",
+              "reason": "missing_right",
+              "right": null
+            },
+            {
+              "left": {
+                "quantity": "exact",
+                "value": "Comments"
+              },
+              "pointer": "/definition/object_data/properties/Type",
+              "reason": "missing_right",
+              "right": null
+            },
+            {
+              "left": {
+                "quantity": "exact",
+                "value": 3
+              },
+              "pointer": "/definition/object_data/properties/count",
+              "reason": "missing_right",
+              "right": null
+            },
+            {
+              "left": {
+                "quantity": "exact",
+                "value": "1"
+              },
+              "pointer": "/definition/object_data/properties/id",
+              "reason": "missing_right",
+              "right": null
+            },
+            {
+              "left": {
+                "quantity": "exact",
+                "value": "1b5b36712d1efd7b7b33ef0f3f9d49057383a63bfe96068b374f4b58a7cda5fa"
+              },
+              "pointer": "/definition/object_data/record_data/sha256",
+              "reason": "missing_right",
+              "right": null
+            },
+            {
+              "left": {
+                "quantity": "exact",
+                "value": 197
+              },
+              "pointer": "/definition/object_data/record_data/size_bytes",
+              "reason": "missing_right",
+              "right": null
+            },
+            {
+              "left": null,
+              "pointer": "/definition/object_data/symbol_data_offset",
+              "reason": "missing_left",
+              "right": {
+                "quantity": "exact",
+                "value": 3417
+              }
+            },
+            {
+              "left": null,
+              "pointer": "/definition/object_data/symbol_table_offset",
+              "reason": "missing_left",
+              "right": {
+                "quantity": "exact",
+                "value": 3410
+              }
+            },
+            {
+              "left": null,
+              "pointer": "/definition/object_data/symbols/0",
+              "reason": "missing_left",
+              "right": {
+                "quantity": "exact",
+                "value": "CATCatalogManager"
+              }
+            },
+            {
+              "left": null,
+              "pointer": "/definition/object_data/symbols/1",
+              "reason": "missing_left",
+              "right": {
+                "quantity": "exact",
+                "value": "catalogManager"
+              }
+            },
+            {
+              "left": null,
+              "pointer": "/definition/object_data/symbols/10",
+              "reason": "missing_left",
+              "right": {
+                "quantity": "exact",
+                "value": "_ReferencePlanes"
+              }
+            },
+            {
+              "left": null,
+              "pointer": "/definition/object_data/symbols/11",
+              "reason": "missing_left",
+              "right": {
+                "quantity": "exact",
+                "value": "CurrentFeature"
+              }
+            },
+            {
+              "left": null,
+              "pointer": "/definition/object_data/symbols/12",
+              "reason": "missing_left",
+              "right": {
+                "quantity": "exact",
+                "value": "MainTool"
+              }
+            },
+            {
+              "left": null,
+              "pointer": "/definition/object_data/symbols/13",
+              "reason": "missing_left",
+              "right": {
+                "quantity": "exact",
+                "value": "MechanicalTool"
+              }
+            },
+            {
+              "left": null,
+              "pointer": "/definition/object_data/symbols/14",
+              "reason": "missing_left",
+              "right": {
+                "quantity": "exact",
+                "value": "ExternalPartInputs"
+              }
+            },
+            {
+              "left": null,
+              "pointer": "/definition/object_data/symbols/15",
+              "reason": "missing_left",
+              "right": {
+                "quantity": "exact",
+                "value": "_UpdateRegister"
+              }
+            },
+            {
+              "left": null,
+              "pointer": "/definition/object_data/symbols/16",
+              "reason": "missing_left",
+              "right": {
+                "quantity": "exact",
+                "value": "PartAlgoConfigs"
+              }
+            },
+            {
+              "left": null,
+              "pointer": "/definition/object_data/symbols/17",
+              "reason": "missing_left",
+              "right": {
+                "quantity": "exact",
+                "value": "HybridBody"
+              }
+            },
+            {
+              "left": null,
+              "pointer": "/definition/object_data/symbols/18",
+              "reason": "missing_left",
+              "right": {
+                "quantity": "exact",
+                "value": "MMAlias"
+              }
+            },
+            {
+              "left": null,
+              "pointer": "/definition/object_data/symbols/19",
+              "reason": "missing_left",
+              "right": {
+                "quantity": "exact",
+                "value": "Body.2"
+              }
+            },
+            {
+              "left": null,
+              "pointer": "/definition/object_data/symbols/2",
+              "reason": "missing_left",
+              "right": {
+                "quantity": "exact",
+                "value": "catalogLinks"
+              }
+            },
+            {
+              "left": null,
+              "pointer": "/definition/object_data/symbols/20",
+              "reason": "missing_left",
+              "right": {
+                "quantity": "exact",
+                "value": "DefaultValuesBag"
+              }
+            },
+            {
+              "left": null,
+              "pointer": "/definition/object_data/symbols/21",
+              "reason": "missing_left",
+              "right": {
+                "quantity": "exact",
+                "value": "MechanicalPartProperties"
+              }
+            },
+            {
+              "left": null,
+              "pointer": "/definition/object_data/symbols/22",
+              "reason": "missing_left",
+              "right": {
+                "quantity": "exact",
+                "value": "WetArea"
+              }
+            },
+            {
+              "left": null,
+              "pointer": "/definition/object_data/symbols/23",
+              "reason": "missing_left",
+              "right": {
+                "quantity": "exact",
+                "value": "ResultIN"
+              }
+            },
+            {
+              "left": null,
+              "pointer": "/definition/object_data/symbols/24",
+              "reason": "missing_left",
+              "right": {
+                "quantity": "exact",
+                "value": "Volume"
+              }
+            },
+            {
+              "left": null,
+              "pointer": "/definition/object_data/symbols/25",
+              "reason": "missing_left",
+              "right": {
+                "quantity": "exact",
+                "value": "Density"
+              }
+            },
+            {
+              "left": null,
+              "pointer": "/definition/object_data/symbols/26",
+              "reason": "missing_left",
+              "right": {
+                "quantity": "exact",
+                "value": "Mass"
+              }
+            },
+            {
+              "left": null,
+              "pointer": "/definition/object_data/symbols/27",
+              "reason": "missing_left",
+              "right": {
+                "quantity": "exact",
+                "value": "VOLUME"
+              }
+            },
+            {
+              "left": null,
+              "pointer": "/definition/object_data/symbols/28",
+              "reason": "missing_left",
+              "right": {
+                "quantity": "exact",
+                "value": "AREA"
+              }
+            },
+            {
+              "left": null,
+              "pointer": "/definition/object_data/symbols/29",
+              "reason": "missing_left",
+              "right": {
+                "quantity": "exact",
+                "value": "MASS"
+              }
+            },
+            {
+              "left": null,
+              "pointer": "/definition/object_data/symbols/3",
+              "reason": "missing_left",
+              "right": {
+                "quantity": "exact",
+                "value": ""
+              }
+            },
+            {
+              "left": null,
+              "pointer": "/definition/object_data/symbols/30",
+              "reason": "missing_left",
+              "right": {
+                "quantity": "exact",
+                "value": "GSMPlane"
+              }
+            },
+            {
+              "left": null,
+              "pointer": "/definition/object_data/symbols/31",
+              "reason": "missing_left",
+              "right": {
+                "quantity": "exact",
+                "value": "xy-plane"
+              }
+            },
+            {
+              "left": null,
+              "pointer": "/definition/object_data/symbols/32",
+              "reason": "missing_left",
+              "right": {
+                "quantity": "exact",
+                "value": "fixed"
+              }
+            },
+            {
+              "left": null,
+              "pointer": "/definition/object_data/symbols/33",
+              "reason": "missing_left",
+              "right": {
+                "quantity": "exact",
+                "value": "Type"
+              }
+            },
+            {
+              "left": null,
+              "pointer": "/definition/object_data/symbols/34",
+              "reason": "missing_left",
+              "right": {
+                "quantity": "exact",
+                "value": "FromExternalSpecification"
+              }
+            },
+            {
+              "left": null,
+              "pointer": "/definition/object_data/symbols/35",
+              "reason": "missing_left",
+              "right": {
+                "quantity": "exact",
+                "value": "NO_MODIFY"
+              }
+            },
+            {
+              "left": null,
+              "pointer": "/definition/object_data/symbols/36",
+              "reason": "missing_left",
+              "right": {
+                "quantity": "exact",
+                "value": "TypeObject"
+              }
+            },
+            {
+              "left": null,
+              "pointer": "/definition/object_data/symbols/37",
+              "reason": "missing_left",
+              "right": {
+                "quantity": "exact",
+                "value": "Activity"
+              }
+            },
+            {
+              "left": null,
+              "pointer": "/definition/object_data/symbols/38",
+              "reason": "missing_left",
+              "right": {
+                "quantity": "exact",
+                "value": "Position"
+              }
+            },
+            {
+              "left": null,
+              "pointer": "/definition/object_data/symbols/39",
+              "reason": "missing_left",
+              "right": {
+                "quantity": "exact",
+                "value": "NewActivity"
+              }
+            },
+            {
+              "left": null,
+              "pointer": "/definition/object_data/symbols/4",
+              "reason": "missing_left",
+              "right": {
+                "quantity": "exact",
+                "value": "MechanicalPart"
+              }
+            },
+            {
+              "left": null,
+              "pointer": "/definition/object_data/symbols/40",
+              "reason": "missing_left",
+              "right": {
+                "quantity": "exact",
+                "value": "Activity2"
+              }
+            },
+            {
+              "left": null,
+              "pointer": "/definition/object_data/symbols/41",
+              "reason": "missing_left",
+              "right": {
+                "quantity": "exact",
+                "value": "NewTMLayDownTolerance"
+              }
+            },
+            {
+              "left": null,
+              "pointer": "/definition/object_data/symbols/42",
+              "reason": "missing_left",
+              "right": {
+                "quantity": "exact",
+                "value": "GSMApproximation"
+              }
+            },
+            {
+              "left": null,
+              "pointer": "/definition/object_data/symbols/43",
+              "reason": "missing_left",
+              "right": {
+                "quantity": "exact",
+                "value": "GSMInternal"
+              }
+            },
+            {
+              "left": null,
+              "pointer": "/definition/object_data/symbols/44",
+              "reason": "missing_left",
+              "right": {
+                "quantity": "exact",
+                "value": "Component"
+              }
+            },
+            {
+              "left": null,
+              "pointer": "/definition/object_data/symbols/45",
+              "reason": "missing_left",
+              "right": {
+                "quantity": "exact",
+                "value": "_AlgorithmConfiguration"
+              }
+            },
+            {
+              "left": null,
+              "pointer": "/definition/object_data/symbols/46",
+              "reason": "missing_left",
+              "right": {
+                "quantity": "exact",
+                "value": "yz-plane"
+              }
+            },
+            {
+              "left": null,
+              "pointer": "/definition/object_data/symbols/47",
+              "reason": "missing_left",
+              "right": {
+                "quantity": "exact",
+                "value": "zx-plane"
+              }
+            },
+            {
+              "left": null,
+              "pointer": "/definition/object_data/symbols/48",
+              "reason": "missing_left",
+              "right": {
+                "quantity": "exact",
+                "value": "_PartAlgoConfigUUID"
+              }
+            },
+            {
+              "left": null,
+              "pointer": "/definition/object_data/symbols/49",
+              "reason": "missing_left",
+              "right": {
+                "quantity": "exact",
+                "value": "$OSM_Xts"
+              }
+            },
+            {
+              "left": null,
+              "pointer": "/definition/object_data/symbols/5",
+              "reason": "missing_left",
+              "right": {
+                "quantity": "exact",
+                "value": "Part18"
+              }
+            },
+            {
+              "left": null,
+              "pointer": "/definition/object_data/symbols/50",
+              "reason": "missing_left",
+              "right": {
+                "quantity": "exact",
+                "value": "_AlgoConfigStream"
+              }
+            },
+            {
+              "left": null,
+              "pointer": "/definition/object_data/symbols/51",
+              "reason": "missing_left",
+              "right": {
+                "quantity": "exact",
+                "value": "GSMTool"
+              }
+            },
+            {
+              "left": null,
+              "pointer": "/definition/object_data/symbols/52",
+              "reason": "missing_left",
+              "right": {
+                "quantity": "exact",
+                "value": "Open_body"
+              }
+            },
+            {
+              "left": null,
+              "pointer": "/definition/object_data/symbols/53",
+              "reason": "missing_left",
+              "right": {
+                "quantity": "exact",
+                "value": "Solid"
+              }
+            },
+            {
+              "left": null,
+              "pointer": "/definition/object_data/symbols/54",
+              "reason": "missing_left",
+              "right": {
+                "quantity": "exact",
+                "value": "VPGlobal"
+              }
+            },
+            {
+              "left": null,
+              "pointer": "/definition/object_data/symbols/55",
+              "reason": "missing_left",
+              "right": {
+                "quantity": "exact",
+                "value": "FromArtToShape"
+              }
+            },
+            {
+              "left": null,
+              "pointer": "/definition/object_data/symbols/56",
+              "reason": "missing_left",
+              "right": {
+                "quantity": "exact",
+                "value": "VPMesh"
+              }
+            },
+            {
+              "left": null,
+              "pointer": "/definition/object_data/symbols/6",
+              "reason": "missing_left",
+              "right": {
+                "quantity": "exact",
+                "value": "_PartProperties"
+              }
+            },
+            {
+              "left": null,
+              "pointer": "/definition/object_data/symbols/7",
+              "reason": "missing_left",
+              "right": {
+                "quantity": "exact",
+                "value": "ShowNoShowStamp"
+              }
+            },
+            {
+              "left": null,
+              "pointer": "/definition/object_data/symbols/8",
+              "reason": "missing_left",
+              "right": {
+                "quantity": "exact",
+                "value": "_FtrList"
+              }
+            },
+            {
+              "left": null,
+              "pointer": "/definition/object_data/symbols/9",
+              "reason": "missing_left",
+              "right": {
+                "quantity": "exact",
+                "value": "_DefaultValuesObject"
+              }
+            },
+            {
+              "left": null,
+              "pointer": "/definition/object_data/symbols/count",
+              "reason": "missing_left",
+              "right": {
+                "quantity": "exact",
+                "value": 57
+              }
+            },
+            {
+              "left": null,
+              "pointer": "/definition/object_data/version",
+              "reason": "missing_left",
+              "right": {
+                "quantity": "exact",
+                "value": "V5R28SP6HF0"
+              }
+            },
+            {
+              "left": {
+                "quantity": "exact",
+                "value": "Feature"
+              },
+              "pointer": "/definition/object_data/xml_tag",
+              "reason": "missing_right",
+              "right": null
+            },
+            {
+              "left": {
+                "quantity": "exact",
+                "value": "Comments"
+              },
+              "pointer": "/definition/type_id",
+              "reason": "value",
+              "right": {
+                "quantity": "exact",
+                "value": "CATPrtCont"
+              }
+            }
+          ],
+          "left": "sldprt:feature:1",
+          "right": "catia:feature:graph",
+          "source_records": {
+            "left": {
+              "label": "Comments",
+              "path": "/feature_timeline/0"
+            },
+            "right": {
+              "label": "CATIA native feature graph",
+              "path": "/feature_timeline/0"
+            }
+          }
+        },
+        {
+          "differences": [],
+          "left": "sldprt:plane:14",
+          "right": "catia:plane:1",
+          "source_records": {
+            "left": {
+              "label": "Front Plane",
+              "path": "/support_planes/0"
+            },
+            "right": {
+              "label": "xy-plane",
+              "path": "/support_planes/0"
+            }
+          }
+        },
+        {
+          "differences": [
+            {
+              "left": {
+                "exact_ratio": [
+                  "1",
+                  "1"
+                ],
+                "quantity": "dimensionless",
+                "value": 1.0
+              },
+              "pointer": "/transform/x_axis/x",
+              "reason": "value",
+              "right": {
+                "exact_ratio": [
+                  "0",
+                  "1"
+                ],
+                "quantity": "dimensionless",
+                "value": 0.0
+              }
+            },
+            {
+              "left": {
+                "exact_ratio": [
+                  "0",
+                  "1"
+                ],
+                "quantity": "dimensionless",
+                "value": 0.0
+              },
+              "pointer": "/transform/x_axis/z",
+              "reason": "value",
+              "right": {
+                "exact_ratio": [
+                  "1",
+                  "1"
+                ],
+                "quantity": "dimensionless",
+                "value": 1.0
+              }
+            },
+            {
+              "left": {
+                "exact_ratio": [
+                  "0",
+                  "1"
+                ],
+                "quantity": "dimensionless",
+                "value": 0.0
+              },
+              "pointer": "/transform/y_axis/x",
+              "reason": "value",
+              "right": {
+                "exact_ratio": [
+                  "1",
+                  "1"
+                ],
+                "quantity": "dimensionless",
+                "value": 1.0
+              }
+            },
+            {
+              "left": {
+                "exact_ratio": [
+                  "-1",
+                  "1"
+                ],
+                "quantity": "dimensionless",
+                "value": -1.0
+              },
+              "pointer": "/transform/y_axis/z",
+              "reason": "value",
+              "right": {
+                "exact_ratio": [
+                  "0",
+                  "1"
+                ],
+                "quantity": "dimensionless",
+                "value": 0.0
+              }
+            }
+          ],
+          "left": "sldprt:plane:15",
+          "right": "catia:plane:3",
+          "source_records": {
+            "left": {
+              "label": "Top Plane",
+              "path": "/support_planes/1"
+            },
+            "right": {
+              "label": "zx-plane",
+              "path": "/support_planes/2"
+            }
+          }
+        },
+        {
+          "differences": [
+            {
+              "left": {
+                "exact_ratio": [
+                  "0",
+                  "1"
+                ],
+                "quantity": "dimensionless",
+                "value": 0.0
+              },
+              "pointer": "/transform/x_axis/y",
+              "reason": "value",
+              "right": {
+                "exact_ratio": [
+                  "1",
+                  "1"
+                ],
+                "quantity": "dimensionless",
+                "value": 1.0
+              }
+            },
+            {
+              "left": {
+                "exact_ratio": [
+                  "-1",
+                  "1"
+                ],
+                "quantity": "dimensionless",
+                "value": -1.0
+              },
+              "pointer": "/transform/x_axis/z",
+              "reason": "value",
+              "right": {
+                "exact_ratio": [
+                  "0",
+                  "1"
+                ],
+                "quantity": "dimensionless",
+                "value": 0.0
+              }
+            },
+            {
+              "left": {
+                "exact_ratio": [
+                  "1",
+                  "1"
+                ],
+                "quantity": "dimensionless",
+                "value": 1.0
+              },
+              "pointer": "/transform/y_axis/y",
+              "reason": "value",
+              "right": {
+                "exact_ratio": [
+                  "0",
+                  "1"
+                ],
+                "quantity": "dimensionless",
+                "value": 0.0
+              }
+            },
+            {
+              "left": {
+                "exact_ratio": [
+                  "0",
+                  "1"
+                ],
+                "quantity": "dimensionless",
+                "value": 0.0
+              },
+              "pointer": "/transform/y_axis/z",
+              "reason": "value",
+              "right": {
+                "exact_ratio": [
+                  "1",
+                  "1"
+                ],
+                "quantity": "dimensionless",
+                "value": 1.0
+              }
+            }
+          ],
+          "left": "sldprt:plane:16",
+          "right": "catia:plane:2",
+          "source_records": {
+            "left": {
+              "label": "Right Plane",
+              "path": "/support_planes/2"
+            },
+            "right": {
+              "label": "yz-plane",
+              "path": "/support_planes/1"
+            }
+          }
+        }
+      ],
+      "reference_differences": [
+        {
+          "left": "@document",
+          "left_count": 1,
+          "left_target": "sldprt:feature:-1",
+          "reason": "unmatched_target",
+          "right": "@document",
+          "right_count": 0,
+          "right_target": null,
+          "role": "feature_timeline"
+        },
+        {
+          "left": "@document",
+          "left_count": 1,
+          "left_target": "sldprt:feature:10",
+          "reason": "unmatched_target",
+          "right": "@document",
+          "right_count": 0,
+          "right_target": null,
+          "role": "feature_timeline"
+        },
+        {
+          "left": "@document",
+          "left_count": 1,
+          "left_target": "sldprt:feature:11",
+          "reason": "unmatched_target",
+          "right": "@document",
+          "right_count": 0,
+          "right_target": null,
+          "role": "feature_timeline"
+        },
+        {
+          "left": "@document",
+          "left_count": 1,
+          "left_target": "sldprt:feature:12",
+          "reason": "unmatched_target",
+          "right": "@document",
+          "right_count": 0,
+          "right_target": null,
+          "role": "feature_timeline"
+        },
+        {
+          "left": "@document",
+          "left_count": 1,
+          "left_target": "sldprt:feature:13",
+          "reason": "unmatched_target",
+          "right": "@document",
+          "right_count": 0,
+          "right_target": null,
+          "role": "feature_timeline"
+        },
+        {
+          "left": "@document",
+          "left_count": 1,
+          "left_target": "sldprt:feature:14",
+          "reason": "unmatched_target",
+          "right": "@document",
+          "right_count": 0,
+          "right_target": null,
+          "role": "feature_timeline"
+        },
+        {
+          "left": "@document",
+          "left_count": 1,
+          "left_target": "sldprt:feature:15",
+          "reason": "unmatched_target",
+          "right": "@document",
+          "right_count": 0,
+          "right_target": null,
+          "role": "feature_timeline"
+        },
+        {
+          "left": "@document",
+          "left_count": 1,
+          "left_target": "sldprt:feature:16",
+          "reason": "unmatched_target",
+          "right": "@document",
+          "right_count": 0,
+          "right_target": null,
+          "role": "feature_timeline"
+        },
+        {
+          "left": "@document",
+          "left_count": 1,
+          "left_target": "sldprt:feature:17",
+          "reason": "unmatched_target",
+          "right": "@document",
+          "right_count": 0,
+          "right_target": null,
+          "role": "feature_timeline"
+        },
+        {
+          "left": "@document",
+          "left_count": 1,
+          "left_target": "sldprt:feature:18",
+          "reason": "unmatched_target",
+          "right": "@document",
+          "right_count": 0,
+          "right_target": null,
+          "role": "feature_timeline"
+        },
+        {
+          "left": "@document",
+          "left_count": 1,
+          "left_target": "sldprt:feature:2",
+          "reason": "unmatched_target",
+          "right": "@document",
+          "right_count": 0,
+          "right_target": null,
+          "role": "feature_timeline"
+        },
+        {
+          "left": "@document",
+          "left_count": 1,
+          "left_target": "sldprt:feature:20",
+          "reason": "unmatched_target",
+          "right": "@document",
+          "right_count": 0,
+          "right_target": null,
+          "role": "feature_timeline"
+        },
+        {
+          "left": "@document",
+          "left_count": 1,
+          "left_target": "sldprt:feature:26",
+          "reason": "unmatched_target",
+          "right": "@document",
+          "right_count": 0,
+          "right_target": null,
+          "role": "feature_timeline"
+        },
+        {
+          "left": "@document",
+          "left_count": 1,
+          "left_target": "sldprt:feature:27",
+          "reason": "unmatched_target",
+          "right": "@document",
+          "right_count": 0,
+          "right_target": null,
+          "role": "feature_timeline"
+        },
+        {
+          "left": "@document",
+          "left_count": 1,
+          "left_target": "sldprt:feature:28",
+          "reason": "unmatched_target",
+          "right": "@document",
+          "right_count": 0,
+          "right_target": null,
+          "role": "feature_timeline"
+        },
+        {
+          "left": "@document",
+          "left_count": 1,
+          "left_target": "sldprt:feature:29",
+          "reason": "unmatched_target",
+          "right": "@document",
+          "right_count": 0,
+          "right_target": null,
+          "role": "feature_timeline"
+        },
+        {
+          "left": "@document",
+          "left_count": 1,
+          "left_target": "sldprt:feature:3",
+          "reason": "unmatched_target",
+          "right": "@document",
+          "right_count": 0,
+          "right_target": null,
+          "role": "feature_timeline"
+        },
+        {
+          "left": "@document",
+          "left_count": 1,
+          "left_target": "sldprt:feature:30",
+          "reason": "unmatched_target",
+          "right": "@document",
+          "right_count": 0,
+          "right_target": null,
+          "role": "feature_timeline"
+        },
+        {
+          "left": "@document",
+          "left_count": 1,
+          "left_target": "sldprt:feature:31",
+          "reason": "unmatched_target",
+          "right": "@document",
+          "right_count": 0,
+          "right_target": null,
+          "role": "feature_timeline"
+        },
+        {
+          "left": "@document",
+          "left_count": 1,
+          "left_target": "sldprt:feature:32",
+          "reason": "unmatched_target",
+          "right": "@document",
+          "right_count": 0,
+          "right_target": null,
+          "role": "feature_timeline"
+        },
+        {
+          "left": "@document",
+          "left_count": 1,
+          "left_target": "sldprt:feature:4",
+          "reason": "unmatched_target",
+          "right": "@document",
+          "right_count": 0,
+          "right_target": null,
+          "role": "feature_timeline"
+        },
+        {
+          "left": "@document",
+          "left_count": 1,
+          "left_target": "sldprt:feature:5",
+          "reason": "unmatched_target",
+          "right": "@document",
+          "right_count": 0,
+          "right_target": null,
+          "role": "feature_timeline"
+        },
+        {
+          "left": "@document",
+          "left_count": 1,
+          "left_target": "sldprt:feature:6",
+          "reason": "unmatched_target",
+          "right": "@document",
+          "right_count": 0,
+          "right_target": null,
+          "role": "feature_timeline"
+        },
+        {
+          "left": "@document",
+          "left_count": 1,
+          "left_target": "sldprt:feature:7",
+          "reason": "unmatched_target",
+          "right": "@document",
+          "right_count": 0,
+          "right_target": null,
+          "role": "feature_timeline"
+        },
+        {
+          "left": "@document",
+          "left_count": 1,
+          "left_target": "sldprt:feature:8",
+          "reason": "unmatched_target",
+          "right": "@document",
+          "right_count": 0,
+          "right_target": null,
+          "role": "feature_timeline"
+        },
+        {
+          "left": "@document",
+          "left_count": 1,
+          "left_target": "sldprt:feature:9",
+          "reason": "unmatched_target",
+          "right": "@document",
+          "right_count": 0,
+          "right_target": null,
+          "role": "feature_timeline"
+        },
+        {
+          "left": "@document",
+          "left_count": 1,
+          "left_target": "sldprt:parameter:18:D1",
+          "reason": "unmatched_target",
+          "right": "@document",
+          "right_count": 0,
+          "right_target": null,
+          "role": "parameters"
+        },
+        {
+          "left": "@document",
+          "left_count": 1,
+          "left_target": "sldprt:parameter:20:D1",
+          "reason": "unmatched_target",
+          "right": "@document",
+          "right_count": 0,
+          "right_target": null,
+          "role": "parameters"
+        },
+        {
+          "left": "@document",
+          "left_count": 1,
+          "left_target": "sldprt:selection:20:axis:18:N_Axis",
+          "reason": "unmatched_target",
+          "right": "@document",
+          "right_count": 0,
+          "right_target": null,
+          "role": "selections"
+        },
+        {
+          "left": "@document",
+          "left_count": 1,
+          "left_target": "sldprt:sketch:18",
+          "reason": "unmatched_target",
+          "right": "@document",
+          "right_count": 0,
+          "right_target": null,
+          "role": "sketches"
+        },
+        {
+          "left": "sldprt:body:1",
+          "left_count": 1,
+          "left_target": "sldprt:feature:20",
+          "reason": "unmatched_target",
+          "right": "catia:body:1",
+          "right_count": 0,
+          "right_target": null,
+          "role": "/final_feature_id"
+        },
+        {
+          "left": "sldprt:body:1",
+          "left_count": 0,
+          "left_target": "sldprt:feature:1",
+          "reason": "target_multiplicity",
+          "right": "catia:body:1",
+          "right_count": 1,
+          "right_target": "catia:feature:graph",
+          "role": "/final_feature_id"
+        },
+        {
+          "count": 1,
+          "node": "sldprt:constraint:18:profile:0:diameter",
+          "reason": "unmatched_node",
+          "role": "/parameter_id",
+          "side": "left",
+          "target": "sldprt:parameter:18:D1"
+        },
+        {
+          "count": 1,
+          "node": "sldprt:constraint:18:profile:0:diameter",
+          "reason": "unmatched_node",
+          "role": "/references/0/entity_id",
+          "side": "left",
+          "target": "sldprt:sketch:18:profile:0"
+        },
+        {
+          "count": 1,
+          "node": "sldprt:constraint:18:profile:0:diameter",
+          "reason": "unmatched_node",
+          "role": "owned_by",
+          "side": "left",
+          "target": "sldprt:sketch:18"
+        },
+        {
+          "count": 1,
+          "node": "sldprt:feature:-1",
+          "reason": "unmatched_node",
+          "role": "owned_by",
+          "side": "left",
+          "target": "@document"
+        },
+        {
+          "count": 1,
+          "node": "sldprt:feature:10",
+          "reason": "unmatched_node",
+          "role": "owned_by",
+          "side": "left",
+          "target": "@document"
+        },
+        {
+          "count": 1,
+          "node": "sldprt:feature:11",
+          "reason": "unmatched_node",
+          "role": "owned_by",
+          "side": "left",
+          "target": "@document"
+        },
+        {
+          "count": 1,
+          "node": "sldprt:feature:12",
+          "reason": "unmatched_node",
+          "role": "owned_by",
+          "side": "left",
+          "target": "@document"
+        },
+        {
+          "count": 1,
+          "node": "sldprt:feature:13",
+          "reason": "unmatched_node",
+          "role": "owned_by",
+          "side": "left",
+          "target": "@document"
+        },
+        {
+          "count": 1,
+          "node": "sldprt:feature:14",
+          "reason": "unmatched_node",
+          "role": "owned_by",
+          "side": "left",
+          "target": "@document"
+        },
+        {
+          "count": 1,
+          "node": "sldprt:feature:15",
+          "reason": "unmatched_node",
+          "role": "owned_by",
+          "side": "left",
+          "target": "@document"
+        },
+        {
+          "count": 1,
+          "node": "sldprt:feature:16",
+          "reason": "unmatched_node",
+          "role": "owned_by",
+          "side": "left",
+          "target": "@document"
+        },
+        {
+          "count": 1,
+          "node": "sldprt:feature:17",
+          "reason": "unmatched_node",
+          "role": "owned_by",
+          "side": "left",
+          "target": "@document"
+        },
+        {
+          "count": 1,
+          "node": "sldprt:feature:18",
+          "reason": "unmatched_node",
+          "role": "/input_feature_ids/0",
+          "side": "left",
+          "target": "sldprt:feature:14"
+        },
+        {
+          "count": 1,
+          "node": "sldprt:feature:18",
+          "reason": "unmatched_node",
+          "role": "/parameter_ids/member",
+          "side": "left",
+          "target": "sldprt:parameter:18:D1"
+        },
+        {
+          "count": 1,
+          "node": "sldprt:feature:18",
+          "reason": "unmatched_node",
+          "role": "/sketch_id",
+          "side": "left",
+          "target": "sldprt:sketch:18"
+        },
+        {
+          "count": 1,
+          "node": "sldprt:feature:18",
+          "reason": "unmatched_node",
+          "role": "owned_by",
+          "side": "left",
+          "target": "@document"
+        },
+        {
+          "count": 1,
+          "node": "sldprt:feature:2",
+          "reason": "unmatched_node",
+          "role": "owned_by",
+          "side": "left",
+          "target": "@document"
+        },
+        {
+          "count": 1,
+          "node": "sldprt:feature:20",
+          "reason": "unmatched_node",
+          "role": "/input_feature_ids/0",
+          "side": "left",
+          "target": "sldprt:feature:18"
+        },
+        {
+          "count": 1,
+          "node": "sldprt:feature:20",
+          "reason": "unmatched_node",
+          "role": "/parameter_ids/member",
+          "side": "left",
+          "target": "sldprt:parameter:20:D1"
+        },
+        {
+          "count": 1,
+          "node": "sldprt:feature:20",
+          "reason": "unmatched_node",
+          "role": "/sketch_id",
+          "side": "left",
+          "target": "sldprt:sketch:18"
+        },
+        {
+          "count": 1,
+          "node": "sldprt:feature:20",
+          "reason": "unmatched_node",
+          "role": "owned_by",
+          "side": "left",
+          "target": "@document"
+        },
+        {
+          "count": 1,
+          "node": "sldprt:feature:26",
+          "reason": "unmatched_node",
+          "role": "owned_by",
+          "side": "left",
+          "target": "@document"
+        },
+        {
+          "count": 1,
+          "node": "sldprt:feature:27",
+          "reason": "unmatched_node",
+          "role": "owned_by",
+          "side": "left",
+          "target": "@document"
+        },
+        {
+          "count": 1,
+          "node": "sldprt:feature:28",
+          "reason": "unmatched_node",
+          "role": "owned_by",
+          "side": "left",
+          "target": "@document"
+        },
+        {
+          "count": 1,
+          "node": "sldprt:feature:29",
+          "reason": "unmatched_node",
+          "role": "owned_by",
+          "side": "left",
+          "target": "@document"
+        },
+        {
+          "count": 1,
+          "node": "sldprt:feature:3",
+          "reason": "unmatched_node",
+          "role": "owned_by",
+          "side": "left",
+          "target": "@document"
+        },
+        {
+          "count": 1,
+          "node": "sldprt:feature:30",
+          "reason": "unmatched_node",
+          "role": "owned_by",
+          "side": "left",
+          "target": "@document"
+        },
+        {
+          "count": 1,
+          "node": "sldprt:feature:31",
+          "reason": "unmatched_node",
+          "role": "owned_by",
+          "side": "left",
+          "target": "@document"
+        },
+        {
+          "count": 1,
+          "node": "sldprt:feature:32",
+          "reason": "unmatched_node",
+          "role": "owned_by",
+          "side": "left",
+          "target": "@document"
+        },
+        {
+          "count": 1,
+          "node": "sldprt:feature:4",
+          "reason": "unmatched_node",
+          "role": "owned_by",
+          "side": "left",
+          "target": "@document"
+        },
+        {
+          "count": 1,
+          "node": "sldprt:feature:5",
+          "reason": "unmatched_node",
+          "role": "owned_by",
+          "side": "left",
+          "target": "@document"
+        },
+        {
+          "count": 1,
+          "node": "sldprt:feature:6",
+          "reason": "unmatched_node",
+          "role": "owned_by",
+          "side": "left",
+          "target": "@document"
+        },
+        {
+          "count": 1,
+          "node": "sldprt:feature:7",
+          "reason": "unmatched_node",
+          "role": "owned_by",
+          "side": "left",
+          "target": "@document"
+        },
+        {
+          "count": 1,
+          "node": "sldprt:feature:8",
+          "reason": "unmatched_node",
+          "role": "owned_by",
+          "side": "left",
+          "target": "@document"
+        },
+        {
+          "count": 1,
+          "node": "sldprt:feature:9",
+          "reason": "unmatched_node",
+          "role": "owned_by",
+          "side": "left",
+          "target": "@document"
+        },
+        {
+          "count": 1,
+          "node": "sldprt:parameter:18:D1",
+          "reason": "unmatched_node",
+          "role": "/owner_id",
+          "side": "left",
+          "target": "sldprt:feature:18"
+        },
+        {
+          "count": 1,
+          "node": "sldprt:parameter:18:D1",
+          "reason": "unmatched_node",
+          "role": "owned_by",
+          "side": "left",
+          "target": "@document"
+        },
+        {
+          "count": 1,
+          "node": "sldprt:parameter:20:D1",
+          "reason": "unmatched_node",
+          "role": "/owner_id",
+          "side": "left",
+          "target": "sldprt:feature:20"
+        },
+        {
+          "count": 1,
+          "node": "sldprt:parameter:20:D1",
+          "reason": "unmatched_node",
+          "role": "owned_by",
+          "side": "left",
+          "target": "@document"
+        },
+        {
+          "count": 1,
+          "node": "sldprt:selection:20:axis:18:N_Axis",
+          "reason": "unresolved_target",
+          "role": "/path/0/entity_id",
+          "side": "left",
+          "target": "Sketch1"
+        },
+        {
+          "count": 1,
+          "node": "sldprt:selection:20:axis:18:N_Axis",
+          "reason": "unmatched_node",
+          "role": "owned_by",
+          "side": "left",
+          "target": "@document"
+        },
+        {
+          "count": 1,
+          "node": "sldprt:sketch:18",
+          "reason": "unmatched_node",
+          "role": "/closed_profile_entity_ids/0/0",
+          "side": "left",
+          "target": "sldprt:sketch:18:profile:0"
+        },
+        {
+          "count": 1,
+          "node": "sldprt:sketch:18",
+          "reason": "unmatched_node",
+          "role": "/parameter_ids/member",
+          "side": "left",
+          "target": "sldprt:parameter:18:D1"
+        },
+        {
+          "count": 1,
+          "node": "sldprt:sketch:18",
+          "reason": "unmatched_node",
+          "role": "/support_plane_id",
+          "side": "left",
+          "target": "sldprt:plane:14"
+        },
+        {
+          "count": 1,
+          "node": "sldprt:sketch:18",
+          "reason": "unmatched_node",
+          "role": "constraints",
+          "side": "left",
+          "target": "sldprt:constraint:18:profile:0:diameter"
+        },
+        {
+          "count": 1,
+          "node": "sldprt:sketch:18",
+          "reason": "unmatched_node",
+          "role": "entities",
+          "side": "left",
+          "target": "sldprt:sketch:18:native:6096"
+        },
+        {
+          "count": 1,
+          "node": "sldprt:sketch:18",
+          "reason": "unmatched_node",
+          "role": "entities",
+          "side": "left",
+          "target": "sldprt:sketch:18:profile:0"
+        },
+        {
+          "count": 1,
+          "node": "sldprt:sketch:18",
+          "reason": "unmatched_node",
+          "role": "owned_by",
+          "side": "left",
+          "target": "@document"
+        },
+        {
+          "count": 1,
+          "node": "sldprt:sketch:18:native:6096",
+          "reason": "unmatched_node",
+          "role": "owned_by",
+          "side": "left",
+          "target": "sldprt:sketch:18"
+        },
+        {
+          "count": 1,
+          "node": "sldprt:sketch:18:profile:0",
+          "reason": "unmatched_node",
+          "role": "owned_by",
+          "side": "left",
+          "target": "sldprt:sketch:18"
+        }
+      ],
+      "search_limited": false,
+      "unmatched_left": [
+        "sldprt:constraint:18:profile:0:diameter",
+        "sldprt:feature:-1",
+        "sldprt:feature:10",
+        "sldprt:feature:11",
+        "sldprt:feature:12",
+        "sldprt:feature:13",
+        "sldprt:feature:14",
+        "sldprt:feature:15",
+        "sldprt:feature:16",
+        "sldprt:feature:17",
+        "sldprt:feature:18",
+        "sldprt:feature:2",
+        "sldprt:feature:20",
+        "sldprt:feature:26",
+        "sldprt:feature:27",
+        "sldprt:feature:28",
+        "sldprt:feature:29",
+        "sldprt:feature:3",
+        "sldprt:feature:30",
+        "sldprt:feature:31",
+        "sldprt:feature:32",
+        "sldprt:feature:4",
+        "sldprt:feature:5",
+        "sldprt:feature:6",
+        "sldprt:feature:7",
+        "sldprt:feature:8",
+        "sldprt:feature:9",
+        "sldprt:parameter:18:D1",
+        "sldprt:parameter:20:D1",
+        "sldprt:selection:20:axis:18:N_Axis",
+        "sldprt:sketch:18",
+        "sldprt:sketch:18:native:6096",
+        "sldprt:sketch:18:profile:0"
+      ],
+      "unmatched_right": []
+    },
+    "comparison_version": 1,
+    "implementation_sha256": {
+      "SemanticComparison.py": "52d47ab2a86563dcdd395b88f1f8f3ac012989c724d0662ce832fe893c2a22ed",
+      "SemanticGraph.py": "80a2f08a14279e44282715e7178a33815dd45c9b45f46aa1c0fdc87081475db6",
+      "SemanticMatching.py": "af5fbff05be950c7570de6f8a3f727728b2a3cd642908d55c076d21ce47085cf"
+    },
+    "independent_source_inventory": "not_supplied",
+    "input_sha256": {
+      "left": "18766e779feea259a412caac95e581c08df7bfc1266e86255550d2849f59addb",
+      "right": "6517881162ee70cb534d9926419022366591236c34617e641617453649c04e97",
+      "tolerances": "cec06bf828d508c567b23a61a1d3bfc7bc15cfaa7a3bdf5219257191ec4b602d"
+    },
+    "native_acceptance": "not_established",
+    "scope": "portable_semantic_graph_observation",
+    "semantic_qualification": "unverified",
+    "sources": {
+      "left": {
+        "application_version": "",
+        "container_version": "4",
+        "declared_geometry_unit": "mm",
+        "fields": 900,
+        "format": "solidworks.sldprt",
+        "nodes": 40,
+        "observations": [
+          {
+            "original_unit": "mm",
+            "path": "/units"
+          },
+          {
+            "evidence_sha256": "3ac915bb878965eab142a1009888849dd6a32026d3d2ed394fa2d35512fd0cd9",
+            "path": "/configurations/0/id"
+          },
+          {
+            "evidence_sha256": "bd4e5ed698535167389883233c5c736858feb35a478d818acc9e6b4680508a41",
+            "path": "/configurations/0/name"
+          },
+          {
+            "evidence_sha256": "864b4232f2d2f79ba113366afd37e3b5d87f2c9d106c60ceaac0090eac3e537e",
+            "path": "/parameters/0/id"
+          },
+          {
+            "evidence_sha256": "fa5df88acfdb856b6bf765f9286e5082c6f0256fffd49f1cf19bc053c7f22c89",
+            "path": "/parameters/0/name"
+          },
+          {
+            "original_unit": "mm",
+            "path": "/parameters/0/value"
+          },
+          {
+            "evidence_sha256": "2c074c0ad02a1dd9f26139b9bf615bc4df12d3cd85e158d1c80fc600bfe12e8b",
+            "path": "/parameters/0/provenance"
+          },
+          {
+            "evidence_sha256": "81c68ac3c62055e7c9751d7e16939abee2f2bcb5302bfa07ee1ba2a2185a74eb",
+            "path": "/parameters/1/id"
+          },
+          {
+            "evidence_sha256": "fa5df88acfdb856b6bf765f9286e5082c6f0256fffd49f1cf19bc053c7f22c89",
+            "path": "/parameters/1/name"
+          },
+          {
+            "original_unit": "mm",
+            "path": "/parameters/1/value"
+          },
+          {
+            "evidence_sha256": "edb02fd43e1d05e507745abec8d97aa027d44e9e34f0ea6542f70f14b97585d3",
+            "path": "/parameters/1/provenance"
+          },
+          {
+            "evidence_sha256": "5d90ce0e7c01d1c92a3c291b17db3bc469f35039c64b282c8ea13a135f5313f6",
+            "path": "/support_planes/0/id"
+          },
+          {
+            "evidence_sha256": "24ed2f7a774003dc85ee188ea3d9390f4deaf9f9e33d6fd7547aaf54d757e604",
+            "path": "/support_planes/0/name"
+          },
+          {
+            "evidence_sha256": "05e44dc200f983e8065d1b308ff55a6a51dd4e66f815eee80825a5e546fb7ca1",
+            "path": "/support_planes/0/provenance"
+          },
+          {
+            "evidence_sha256": "c3afb76ea20dfd2a9b5ccf09f4141b795695bcf9490668a5df0c5b123af25986",
+            "path": "/support_planes/1/id"
+          },
+          {
+            "evidence_sha256": "1fb471083499caf173fdbb863270c94813205bd30855322289a9e606a1b5c924",
+            "path": "/support_planes/1/name"
+          },
+          {
+            "evidence_sha256": "da3b8b369c682e27c9a07a0365471b402876fc396ff7496bb03916cc88609c2e",
+            "path": "/support_planes/1/provenance"
+          },
+          {
+            "evidence_sha256": "35f91837e1f646aeb5ffb03ab6e8b6924fe477ab62c64399c37566f1bc7b26fc",
+            "path": "/support_planes/2/id"
+          },
+          {
+            "evidence_sha256": "4ff7011771f12b429eb63f0181a14a1a081f47f890a2eabe6966b4842a6d396d",
+            "path": "/support_planes/2/name"
+          },
+          {
+            "evidence_sha256": "747a5fce5c7be67126ba54c47931b88f56b43c2ca2db2560fb9ae74a6f3061d6",
+            "path": "/support_planes/2/provenance"
+          },
+          {
+            "evidence_sha256": "a031a1fdd893cedc5af0479493b100edd58cbd870b3c606e58457fa30ceb6c51",
+            "path": "/sketches/0/id"
+          },
+          {
+            "evidence_sha256": "07b5af473a7a884ebc29e846fe13bafd8d4f879f9269f9d86d493e20ade60113",
+            "path": "/sketches/0/name"
+          },
+          {
+            "evidence_sha256": "8f7b43447149cce6fd24773f7f465b9c4e5e7b04a0e670f0f061db7228671814",
+            "path": "/sketches/0/provenance"
+          },
+          {
+            "evidence_sha256": "2671b84575bb35671e2116fbdf443fb806edadd1d4431ee5f258d4b2746939f6",
+            "path": "/sketches/0/entities/0/id"
+          },
+          {
+            "evidence_sha256": "361f126a003e3dafe75803858bf695ed953fa7704cbd056cbf949499b786e1c1",
+            "path": "/sketches/0/entities/0/provenance"
+          },
+          {
+            "evidence_sha256": "1ac11d24a2c6d26d0c020830e7af5b2081aae5feb9a7b97bf04970f15a593331",
+            "path": "/sketches/0/entities/1/id"
+          },
+          {
+            "evidence_sha256": "b15e0eef96fda6d29b52f7affc42cbdd56ca2cbfe917f0f57970e28f76790acd",
+            "path": "/sketches/0/entities/1/provenance"
+          },
+          {
+            "evidence_sha256": "93aad91e0033ac3d3e84625d8275c24d927bac23145fca979ee4bef99af55448",
+            "path": "/sketches/0/constraints/0/id"
+          },
+          {
+            "evidence_sha256": "db42cc23d29c05cfb8ecb6ccf9ce11e3ecac7156d1845a93e5c2e031b5396928",
+            "path": "/sketches/0/constraints/0/provenance"
+          },
+          {
+            "evidence_sha256": "2f730822c161361f00dd6a3712deecc12eccd5c7a26e8ca13d460918e821574c",
+            "path": "/selections/0/id"
+          },
+          {
+            "evidence_sha256": "ceb67820276036b55be1d8ac1e1577da7daa4a8a80af0e2457a6f5e6e5f2f921",
+            "path": "/selections/0/name"
+          },
+          {
+            "evidence_sha256": "0e8cee46cd5d3ce5bca4f220070f0d6ba4ef277427ecdf61955c43cbf9d1f346",
+            "path": "/selections/0/provenance"
+          },
+          {
+            "evidence_sha256": "bce08ba7dd03081ea934ce5ff2bc2df53ecd99b7365a1493926b4879985aa1b9",
+            "path": "/feature_timeline/0/id"
+          },
+          {
+            "evidence_sha256": "e7e71da0dc9abb1d3c8c5405f114f1a5d8bc65316464e3c110af77110d650280",
+            "path": "/feature_timeline/0/name"
+          },
+          {
+            "evidence_sha256": "977640790f98a4f2896b6e4b3748e0259b67cbefc5089f117aa6800506de5446",
+            "path": "/feature_timeline/0/provenance"
+          },
+          {
+            "evidence_sha256": "a2c530a797629375b0e1b5896b1f8e50775e0a386d35bf116253ef5a17b1e4bb",
+            "path": "/feature_timeline/1/id"
+          },
+          {
+            "evidence_sha256": "fe1f8148e322a164f80228629f9dbd9cc0a6ebaae2d9f60fcffdc309701b23a8",
+            "path": "/feature_timeline/1/name"
+          },
+          {
+            "evidence_sha256": "c2b158a82adb0e9c58a24697d49f78fa3dcc48ef0558823d57020d228c14d228",
+            "path": "/feature_timeline/1/provenance"
+          },
+          {
+            "evidence_sha256": "0e6ada0d5f5b3730fa258abd3aac444d133e75960c063144236c2d76d7269347",
+            "path": "/feature_timeline/2/id"
+          },
+          {
+            "evidence_sha256": "4a420f71fffa9e49c8005d8a8715c7bc2f5de506928eeeb96a0dae0b93966d70",
+            "path": "/feature_timeline/2/name"
+          },
+          {
+            "evidence_sha256": "65f8e55b5c58fcbbdb560c2ab108378d9d345473de75111a2fbe36c9c94308ba",
+            "path": "/feature_timeline/2/provenance"
+          },
+          {
+            "evidence_sha256": "9e251b9d58c65958e0e7604c594e7c481a18f51c78783fc0f08704dae83903df",
+            "path": "/feature_timeline/3/id"
+          },
+          {
+            "evidence_sha256": "4326739a89042780cba37dc759d0d536b825cea5fa47946adcd021ba00193f12",
+            "path": "/feature_timeline/3/name"
+          },
+          {
+            "evidence_sha256": "45d869c5c7581da45c61c33537a9ae180f6c3011751bf48816ed257e4cf2d6cb",
+            "path": "/feature_timeline/3/provenance"
+          },
+          {
+            "evidence_sha256": "20999a2ba01c3bf879be90a4a93b6c37447e9cf1125b0eef578cc01df4ee5f1c",
+            "path": "/feature_timeline/4/id"
+          },
+          {
+            "evidence_sha256": "3bc80eb469b2c2caed852ffa3d3418664e8b48fc02ec99fe8aea11ae37228501",
+            "path": "/feature_timeline/4/name"
+          },
+          {
+            "evidence_sha256": "1c85cade4bb8b63d4ef08f20ebc7cde8cf634f0ed0a3493273243eef0405e846",
+            "path": "/feature_timeline/4/provenance"
+          },
+          {
+            "evidence_sha256": "4f52142e6192321f060026b809f397a3884d894d50aea1f426b0b6b30cd26e1c",
+            "path": "/feature_timeline/5/id"
+          },
+          {
+            "evidence_sha256": "989602c490ebfd5fbd66a747a59d6c0f9a44b0e72c6d33116fe35447755f19f9",
+            "path": "/feature_timeline/5/name"
+          },
+          {
+            "evidence_sha256": "fd2ac3adf7ef469b69a73c08a3106c785cf0c204fa30c379c7c9f68cdb8b3b55",
+            "path": "/feature_timeline/5/provenance"
+          },
+          {
+            "evidence_sha256": "f589912341c0f0f3ed2023a17c4992f20395f03db139cd17aa1215761655be29",
+            "path": "/feature_timeline/6/id"
+          },
+          {
+            "evidence_sha256": "60eb1905fdb8ae175912fb9af0081cf3087dd285254ed48a3a7fa19565859847",
+            "path": "/feature_timeline/6/name"
+          },
+          {
+            "evidence_sha256": "28aba6088dbbbd47936c919c908bc40c045d54ec870a69faa0d55785cbd9e974",
+            "path": "/feature_timeline/6/provenance"
+          },
+          {
+            "evidence_sha256": "217d8f23412d8eaf7f93625f13dcbb3969faf95739728558301a3eb178e33085",
+            "path": "/feature_timeline/7/id"
+          },
+          {
+            "evidence_sha256": "2a8ba1f795b28bcfa5169559a28a1f526318daf2eb423fd9fa53200cbf8fa532",
+            "path": "/feature_timeline/7/name"
+          },
+          {
+            "evidence_sha256": "90a5b00fc94013c764c9460e810f7b28dc0522a7807fa0b1d262d881addd3dcb",
+            "path": "/feature_timeline/7/provenance"
+          },
+          {
+            "evidence_sha256": "1931fb1d039556197dd06c18fa287cbe23c53472745e09eade7e2bb75ff7cc6a",
+            "path": "/feature_timeline/8/id"
+          },
+          {
+            "evidence_sha256": "294a781de5538a06d9fb1cbcc3c8f5fcb7c4bd269bfa4009f220d76227371fdb",
+            "path": "/feature_timeline/8/name"
+          },
+          {
+            "evidence_sha256": "0502b62abacb446257312248628bd4bf5e374045e12b181c246df06225a877eb",
+            "path": "/feature_timeline/8/provenance"
+          },
+          {
+            "evidence_sha256": "64c9905b05124e52d5c28f25cb00ff074514641ad181fc308ce30a770682ce19",
+            "path": "/feature_timeline/9/id"
+          },
+          {
+            "evidence_sha256": "a4c215d826c2f2037c79119985444a8c7750f2e3d23461645919f69657522961",
+            "path": "/feature_timeline/9/name"
+          },
+          {
+            "evidence_sha256": "b71527b2c30a92fb6ac2aa377c60d0bfe9e9aa226b298566e75da5e47a2f4ea6",
+            "path": "/feature_timeline/9/provenance"
+          },
+          {
+            "evidence_sha256": "461245c39ce02438d9f2db1f447be7823761cbd9e9516fe150f4df7ca12036ff",
+            "path": "/feature_timeline/10/id"
+          },
+          {
+            "evidence_sha256": "98e7051809aa929ed1cfe4983ddbd106b766632fec09eb31c017abf03f74cc51",
+            "path": "/feature_timeline/10/name"
+          },
+          {
+            "evidence_sha256": "88a20fb4037e67171aa7454a07aced43f26bef4b697322b649657b04a1138d60",
+            "path": "/feature_timeline/10/provenance"
+          },
+          {
+            "evidence_sha256": "89ca14947eb21b9b07346f796d2d4e4b8bdc79dfd7d246fb78ac9be7773ecd90",
+            "path": "/feature_timeline/11/id"
+          },
+          {
+            "evidence_sha256": "2bb16bb6c18cf667177ba62182a07f92cd26a1e76d60271ceb266b7c7230efaa",
+            "path": "/feature_timeline/11/name"
+          },
+          {
+            "evidence_sha256": "365094bad1068bf8bad6761dd22ecb463b0f4625c692303b2642944ebe339bcb",
+            "path": "/feature_timeline/11/provenance"
+          },
+          {
+            "evidence_sha256": "21b66af403cca95720a95cd628d67aaadfaf1e14eb8db95a559067d04d00af77",
+            "path": "/feature_timeline/12/id"
+          },
+          {
+            "evidence_sha256": "24ed2f7a774003dc85ee188ea3d9390f4deaf9f9e33d6fd7547aaf54d757e604",
+            "path": "/feature_timeline/12/name"
+          },
+          {
+            "evidence_sha256": "80fa4248d35c6c2be73308e9db004fd68b9f00ee96feb13fccecded3db5c2fa1",
+            "path": "/feature_timeline/12/provenance"
+          },
+          {
+            "evidence_sha256": "7bad5e82c85a94855af4b36874f6ad1629ef77beef348eee8ad8ac674b5f41b0",
+            "path": "/feature_timeline/13/id"
+          },
+          {
+            "evidence_sha256": "1fb471083499caf173fdbb863270c94813205bd30855322289a9e606a1b5c924",
+            "path": "/feature_timeline/13/name"
+          },
+          {
+            "evidence_sha256": "be92b7f78226f1b392139b7559660d1cca4997a95966450baca6a48ad299f5df",
+            "path": "/feature_timeline/13/provenance"
+          },
+          {
+            "evidence_sha256": "38e0a7a100f33c96f3f1d08314249cd9755053032c2850b6b0e9ddfc7131f11e",
+            "path": "/feature_timeline/14/id"
+          },
+          {
+            "evidence_sha256": "4ff7011771f12b429eb63f0181a14a1a081f47f890a2eabe6966b4842a6d396d",
+            "path": "/feature_timeline/14/name"
+          },
+          {
+            "evidence_sha256": "afe8db31c32d7c61f908a7b13141c1ec70701504ccae5fb9d16cc9b6ff27e32f",
+            "path": "/feature_timeline/14/provenance"
+          },
+          {
+            "evidence_sha256": "b40e0f84e39b65cb546149ad978903817fe7038c6b0f0ec778b08a829c4f1013",
+            "path": "/feature_timeline/15/id"
+          },
+          {
+            "evidence_sha256": "26de7310884abe176deaebd21505bd5a9655ff594e0430abe22d3dd1bb1c6c2f",
+            "path": "/feature_timeline/15/name"
+          },
+          {
+            "evidence_sha256": "538a49a75a33f973434e8c55cc90d14adb95eaf959571a83e2207322342d4cde",
+            "path": "/feature_timeline/15/provenance"
+          },
+          {
+            "evidence_sha256": "cc8ad4e0ad3d2193a106f0af69db9ccbc8224a7936f62e0852985ed460e87bd2",
+            "path": "/feature_timeline/16/id"
+          },
+          {
+            "evidence_sha256": "07b5af473a7a884ebc29e846fe13bafd8d4f879f9269f9d86d493e20ade60113",
+            "path": "/feature_timeline/16/name"
+          },
+          {
+            "evidence_sha256": "4a9ef7919e1b4f078ae6194a06b4190fc3c179185d937b43e0dfc6e8f8767ddf",
+            "path": "/feature_timeline/16/provenance"
+          },
+          {
+            "evidence_sha256": "6bc600fde148e696bda8bac53b5bbbc0f773e421c5bc571d4233e2599f963649",
+            "path": "/feature_timeline/17/id"
+          },
+          {
+            "evidence_sha256": "326726f6387c03ddfa530e7ddfc67fa1ac01df58551ab42d7dd01a503c1b50f3",
+            "path": "/feature_timeline/17/name"
+          },
+          {
+            "original_unit": "mm",
+            "path": "/feature_timeline/17/definition/length"
+          },
+          {
+            "evidence_sha256": "874e34fe3399f7472268774d91d8c386552da1855c653c5d3e87095567fd479d",
+            "path": "/feature_timeline/17/provenance"
+          },
+          {
+            "evidence_sha256": "6ac989f52156bc0320e32514f05c745ed5fe8eb2b73c3cab72ea4298f0d38262",
+            "path": "/feature_timeline/18/id"
+          },
+          {
+            "evidence_sha256": "28a939dccbff00d72d3f023442a9d16f293da56937e299cd36513b64f6760570",
+            "path": "/feature_timeline/18/name"
+          },
+          {
+            "evidence_sha256": "460a2206a8c8ee4217cb61165601d1c44e946e790ab3a8acb0c08f5c83830c68",
+            "path": "/feature_timeline/18/provenance"
+          },
+          {
+            "evidence_sha256": "19c342edc19fff831056f3f30dbef927bc06b3141e6c406b99074839d5e55332",
+            "path": "/feature_timeline/19/id"
+          },
+          {
+            "evidence_sha256": "27344eb4b8b472667718d1cfc4a151a232ae02c33907093ef95dea4b4d9da153",
+            "path": "/feature_timeline/19/name"
+          },
+          {
+            "evidence_sha256": "13988f07a6e647ecf90fc917be97340ac955193a91d45ced34027d4f327a49af",
+            "path": "/feature_timeline/19/provenance"
+          },
+          {
+            "evidence_sha256": "114e41ca1e6b50c46d8d7520823a245f804c71cbc2c5e9d634cd617897558d53",
+            "path": "/feature_timeline/20/id"
+          },
+          {
+            "evidence_sha256": "d3a6cae8535fb27f0628b90904edbaf2a7a76701b9b964bb134b29acdd61566f",
+            "path": "/feature_timeline/20/name"
+          },
+          {
+            "evidence_sha256": "f0a84b384ad81ff60f1397d51ecdfc356f81d5934d4d83e26723edd3c4734330",
+            "path": "/feature_timeline/20/provenance"
+          },
+          {
+            "evidence_sha256": "c145586ef4c150d5a44c1dbf72bfb3bd9ec2bccf94e8c4064a750372c09f60ac",
+            "path": "/feature_timeline/21/id"
+          },
+          {
+            "evidence_sha256": "8c734c41dd2b2954c60c34826e2f3950fe2a2aaeb88278675fff52a92340bc9d",
+            "path": "/feature_timeline/21/name"
+          },
+          {
+            "evidence_sha256": "91e662fde34bcc9d4c46bd3cba5d732f0d112d4ad3ef181be381593278973591",
+            "path": "/feature_timeline/21/provenance"
+          },
+          {
+            "evidence_sha256": "5597568a8ffcc2c6b4464a86f6f53c7b91a4d47fc379ed6652264935e4c018cb",
+            "path": "/feature_timeline/22/id"
+          },
+          {
+            "evidence_sha256": "0ed8ca0fd65435ea2be56d2f19a04388074e3404350f250d0cb7389af87018e9",
+            "path": "/feature_timeline/22/name"
+          },
+          {
+            "evidence_sha256": "a1e4cac8887720db5378a08e4db798a8fcb67d4a8a3087942c809eae54959fec",
+            "path": "/feature_timeline/22/provenance"
+          },
+          {
+            "evidence_sha256": "46c8154c07028806bafc95f81f0aa1cf6d05db13ff9dab863962cdf10b5fdcf6",
+            "path": "/feature_timeline/23/id"
+          },
+          {
+            "evidence_sha256": "abd1010ba3aa8a6e48d61055c5b23ef628c20f75a4f8f36d63415cf05a18b062",
+            "path": "/feature_timeline/23/name"
+          },
+          {
+            "evidence_sha256": "2c2b69e9b2319931dd666d91935ab4ed4f6e2324ff647e1b76248bea0c0f4f13",
+            "path": "/feature_timeline/23/provenance"
+          },
+          {
+            "evidence_sha256": "cf4e7d9df3810307deb9fcbeba69fb36624753bc46e8784b53bd91eea7d75c5f",
+            "path": "/feature_timeline/24/id"
+          },
+          {
+            "evidence_sha256": "d5fa84ae9ba8182c6238e398cfdd66a79bc7015d5124f5f4b17e93d42b556374",
+            "path": "/feature_timeline/24/name"
+          },
+          {
+            "evidence_sha256": "99a177cb2dfb2b678db598133268bb8d4e18893d9b805b84c7d46502d9886dce",
+            "path": "/feature_timeline/24/provenance"
+          },
+          {
+            "evidence_sha256": "939e6443240dd164f1d74cda3eb107c0a8885f7f2cae1d5ef02aac0b29361a73",
+            "path": "/feature_timeline/25/id"
+          },
+          {
+            "evidence_sha256": "f62b9eb02c089fe5a76c2a6dbf821d030b0ea1c9cbd6b04ab6c27dd5b35d2f48",
+            "path": "/feature_timeline/25/name"
+          },
+          {
+            "evidence_sha256": "e2d2678c91d91026d0c84059c83761522a768a7329b46f6ed9cf95c8b32f9b9e",
+            "path": "/feature_timeline/25/provenance"
+          },
+          {
+            "evidence_sha256": "0b3fe618aa8f3c1d3ed0dff9cc4582c714c7e72788103faf469fe6a631b9ffaa",
+            "path": "/feature_timeline/26/id"
+          },
+          {
+            "evidence_sha256": "dccaa4c3d6975b5a8d0603b96c25854c388a18b492258f148331de038254763d",
+            "path": "/feature_timeline/26/name"
+          },
+          {
+            "evidence_sha256": "7b73737d705b871b52dfa5fa4fe86ee126da6282b41c7c69432f3384b9974f0b",
+            "path": "/feature_timeline/26/provenance"
+          },
+          {
+            "evidence_sha256": "52c3a5dfb2b836ca7d77079aa3e2adfef78ad9bd427e424b580178ca198c76ce",
+            "path": "/bodies/0/id"
+          },
+          {
+            "evidence_sha256": "0b33464d0e68d58a7d1b503aaad6e38f615241cf8f942476b86554f11d2aa1ab",
+            "path": "/bodies/0/name"
+          },
+          {
+            "evidence_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+            "path": "/bodies/0/provenance"
+          },
+          {
+            "classification": "reader_reported_native_sketch_owner",
+            "constraints": [
+              {
+                "constraint_id": "sldprt:constraint:18:profile:0:diameter",
+                "kind": "diameter",
+                "parameter_id": "sldprt:parameter:18:D1",
+                "references": [
+                  {
+                    "entity_id": "sldprt:sketch:18:profile:0",
+                    "point": ""
+                  }
+                ]
+              }
+            ],
+            "owner_id": "sldprt:feature:18",
+            "path": "/feature_timeline/16/sketch_id",
+            "sketch_id": "sldprt:sketch:18",
+            "source_span": {
+              "length": 3044,
+              "offset": 5578,
+              "stream": "Contents/Config-0-ResolvedFeatures"
+            }
+          }
+        ],
+        "source_identity_sha256": "25937509aac7c0ff816b21656b15579d191fad406a3505bf1a79c6170a715327",
+        "source_sha256": "1c1bc718661b88a119bc3ac041f97d56cf5b4a06e290e1ac1afc79d423e42d23",
+        "unresolved": [
+          {
+            "evidence_sha256": "6f5a37c18ba8e9ea7049d507b6fb35535533651e1926186ec8d75a358317c39b",
+            "path": "/source/attributes",
+            "reason": "unclassified_native_or_extension_fields"
+          },
+          {
+            "evidence_sha256": "f56054bd4dd8ee79961fcbd26ad296aafa6252eb29d340bd544774decf72774b",
+            "path": "/configurations/0/attributes",
+            "reason": "unclassified_native_or_extension_fields"
+          },
+          {
+            "evidence_sha256": "df36de51ea73c99387999f9d71697cbc72671058fb8628592d21bc2353a8e399",
+            "path": "/parameters/0/attributes",
+            "reason": "unclassified_native_or_extension_fields"
+          },
+          {
+            "evidence_sha256": "6b5dbabf1d682682c4d203e3ea5c8d1366c4858c948eb2acda7393cf0510d61a",
+            "path": "/parameters/1/attributes",
+            "reason": "unclassified_native_or_extension_fields"
+          },
+          {
+            "evidence_sha256": "622a17ea4f758c070e3deae31c36d7aa7870bda4c625f831cc5c5f4fc59adf58",
+            "path": "/support_planes/0/attributes",
+            "reason": "unclassified_native_or_extension_fields"
+          },
+          {
+            "evidence_sha256": "82ad8a82ca43d7a1ad952b3fff24db3e0d866078bbaaaba53f80c0cae83b9385",
+            "path": "/support_planes/1/attributes",
+            "reason": "unclassified_native_or_extension_fields"
+          },
+          {
+            "evidence_sha256": "d3de25f7d1dd5caf7d9dbd259851f3dc8211ef1c2921d9c425d9666f743aabe2",
+            "path": "/support_planes/2/attributes",
+            "reason": "unclassified_native_or_extension_fields"
+          },
+          {
+            "evidence_sha256": "0d8ce31a6b427152725d6cd679255e3bb65f7f4a0190917c1702b1251de0fdee",
+            "path": "/sketches/0/attributes",
+            "reason": "unclassified_native_or_extension_fields"
+          },
+          {
+            "evidence_sha256": "f1e229c129be63348ee62de59b1e8f5d9b9fb933b06b09e7c345697da707bbb8",
+            "path": "/sketches/0/entities/0/attributes",
+            "reason": "unclassified_native_or_extension_fields"
+          },
+          {
+            "evidence_sha256": "b463bbc92bdf6cdac7f3e60c8f39a8a55f8f9f3b0f247e97bd2499a93e88ac90",
+            "path": "/sketches/0/entities/1/attributes",
+            "reason": "unclassified_native_or_extension_fields"
+          },
+          {
+            "evidence_sha256": "aec3e8b6de4458e4f7a62be8a1e133aa581e97df93fff8012f01135964f01217",
+            "path": "/sketches/0/constraints/0/attributes",
+            "reason": "unclassified_native_or_extension_fields"
+          },
+          {
+            "evidence_sha256": "4333d880d7e2f1bfe343268c0e1f99165f38b5fd1bc812aed41cec0477f8246e",
+            "path": "/selections/0/path/0/entity_kind",
+            "reason": "uninterpreted_native_value"
+          },
+          {
+            "evidence_sha256": "654ef72f2af9f15671e4581d8cfd93484c2dcea51f716de5e7ddd5f76b7b3a49",
+            "path": "/selections/0/query",
+            "reason": "unclassified_reference_semantics"
+          },
+          {
+            "evidence_sha256": "a121e32ea5c72754950b290992d60c4802e78a2df6f548d4d38c4903d1cd92ab",
+            "path": "/feature_timeline/0/kind",
+            "reason": "uninterpreted_native_value"
+          },
+          {
+            "path": "/feature_timeline/0/definition",
+            "reason": "native_only_record"
+          },
+          {
+            "evidence_sha256": "d0f8133adc263194f43b79c42e9c2fb65d255ff0585c3f5e4b59c6837a9154b3",
+            "path": "/feature_timeline/0/definition/format_id",
+            "reason": "unclassified_reference_semantics"
+          },
+          {
+            "evidence_sha256": "e7e71da0dc9abb1d3c8c5405f114f1a5d8bc65316464e3c110af77110d650280",
+            "path": "/feature_timeline/0/definition/type_id",
+            "reason": "unclassified_reference_semantics"
+          },
+          {
+            "path": "/feature_timeline/0/definition/object_data/record_data",
+            "reason": "retained_bytes_are_not_portable_semantics"
+          },
+          {
+            "evidence_sha256": "8f79612c8bc80a1f5b75d67f39342e60873d2b26a725ed5a7abc4debf4536ce9",
+            "path": "/feature_timeline/0/attributes",
+            "reason": "unclassified_native_or_extension_fields"
+          },
+          {
+            "evidence_sha256": "a121e32ea5c72754950b290992d60c4802e78a2df6f548d4d38c4903d1cd92ab",
+            "path": "/feature_timeline/1/kind",
+            "reason": "uninterpreted_native_value"
+          },
+          {
+            "path": "/feature_timeline/1/definition",
+            "reason": "native_only_record"
+          },
+          {
+            "evidence_sha256": "d0f8133adc263194f43b79c42e9c2fb65d255ff0585c3f5e4b59c6837a9154b3",
+            "path": "/feature_timeline/1/definition/format_id",
+            "reason": "unclassified_reference_semantics"
+          },
+          {
+            "evidence_sha256": "fe1f8148e322a164f80228629f9dbd9cc0a6ebaae2d9f60fcffdc309701b23a8",
+            "path": "/feature_timeline/1/definition/type_id",
+            "reason": "unclassified_reference_semantics"
+          },
+          {
+            "path": "/feature_timeline/1/definition/object_data/record_data",
+            "reason": "retained_bytes_are_not_portable_semantics"
+          },
+          {
+            "evidence_sha256": "3f07c458fe27f6becd9b7a09cfddaafe52ba0a274100908ae12d82c22a3ed87c",
+            "path": "/feature_timeline/1/attributes",
+            "reason": "unclassified_native_or_extension_fields"
+          },
+          {
+            "evidence_sha256": "a121e32ea5c72754950b290992d60c4802e78a2df6f548d4d38c4903d1cd92ab",
+            "path": "/feature_timeline/2/kind",
+            "reason": "uninterpreted_native_value"
+          },
+          {
+            "path": "/feature_timeline/2/definition",
+            "reason": "native_only_record"
+          },
+          {
+            "evidence_sha256": "d0f8133adc263194f43b79c42e9c2fb65d255ff0585c3f5e4b59c6837a9154b3",
+            "path": "/feature_timeline/2/definition/format_id",
+            "reason": "unclassified_reference_semantics"
+          },
+          {
+            "evidence_sha256": "4a420f71fffa9e49c8005d8a8715c7bc2f5de506928eeeb96a0dae0b93966d70",
+            "path": "/feature_timeline/2/definition/type_id",
+            "reason": "unclassified_reference_semantics"
+          },
+          {
+            "path": "/feature_timeline/2/definition/object_data/record_data",
+            "reason": "retained_bytes_are_not_portable_semantics"
+          },
+          {
+            "evidence_sha256": "3757e90286510fc1544b7dfa317e7d25dfcf57b669a0ec4968536dab6ea23efb",
+            "path": "/feature_timeline/2/attributes",
+            "reason": "unclassified_native_or_extension_fields"
+          },
+          {
+            "evidence_sha256": "a121e32ea5c72754950b290992d60c4802e78a2df6f548d4d38c4903d1cd92ab",
+            "path": "/feature_timeline/3/kind",
+            "reason": "uninterpreted_native_value"
+          },
+          {
+            "path": "/feature_timeline/3/definition",
+            "reason": "native_only_record"
+          },
+          {
+            "evidence_sha256": "d0f8133adc263194f43b79c42e9c2fb65d255ff0585c3f5e4b59c6837a9154b3",
+            "path": "/feature_timeline/3/definition/format_id",
+            "reason": "unclassified_reference_semantics"
+          },
+          {
+            "evidence_sha256": "4326739a89042780cba37dc759d0d536b825cea5fa47946adcd021ba00193f12",
+            "path": "/feature_timeline/3/definition/type_id",
+            "reason": "unclassified_reference_semantics"
+          },
+          {
+            "path": "/feature_timeline/3/definition/object_data/record_data",
+            "reason": "retained_bytes_are_not_portable_semantics"
+          },
+          {
+            "evidence_sha256": "7d2dbb0bc1d262fd3494bab0526f955da26c53daca12be981f1954a313d58778",
+            "path": "/feature_timeline/3/attributes",
+            "reason": "unclassified_native_or_extension_fields"
+          },
+          {
+            "evidence_sha256": "a121e32ea5c72754950b290992d60c4802e78a2df6f548d4d38c4903d1cd92ab",
+            "path": "/feature_timeline/4/kind",
+            "reason": "uninterpreted_native_value"
+          },
+          {
+            "path": "/feature_timeline/4/definition",
+            "reason": "native_only_record"
+          },
+          {
+            "evidence_sha256": "d0f8133adc263194f43b79c42e9c2fb65d255ff0585c3f5e4b59c6837a9154b3",
+            "path": "/feature_timeline/4/definition/format_id",
+            "reason": "unclassified_reference_semantics"
+          },
+          {
+            "evidence_sha256": "3bc80eb469b2c2caed852ffa3d3418664e8b48fc02ec99fe8aea11ae37228501",
+            "path": "/feature_timeline/4/definition/type_id",
+            "reason": "unclassified_reference_semantics"
+          },
+          {
+            "path": "/feature_timeline/4/definition/object_data/record_data",
+            "reason": "retained_bytes_are_not_portable_semantics"
+          },
+          {
+            "evidence_sha256": "bdcab676cd24cd7e43f4aef8281241ef51e8dc34610d7cb90bfc59e6c300a222",
+            "path": "/feature_timeline/4/attributes",
+            "reason": "unclassified_native_or_extension_fields"
+          },
+          {
+            "evidence_sha256": "a121e32ea5c72754950b290992d60c4802e78a2df6f548d4d38c4903d1cd92ab",
+            "path": "/feature_timeline/5/kind",
+            "reason": "uninterpreted_native_value"
+          },
+          {
+            "path": "/feature_timeline/5/definition",
+            "reason": "native_only_record"
+          },
+          {
+            "evidence_sha256": "d0f8133adc263194f43b79c42e9c2fb65d255ff0585c3f5e4b59c6837a9154b3",
+            "path": "/feature_timeline/5/definition/format_id",
+            "reason": "unclassified_reference_semantics"
+          },
+          {
+            "evidence_sha256": "989602c490ebfd5fbd66a747a59d6c0f9a44b0e72c6d33116fe35447755f19f9",
+            "path": "/feature_timeline/5/definition/type_id",
+            "reason": "unclassified_reference_semantics"
+          },
+          {
+            "path": "/feature_timeline/5/definition/object_data/record_data",
+            "reason": "retained_bytes_are_not_portable_semantics"
+          },
+          {
+            "evidence_sha256": "fdc42c9c6a592163ada9b99f430e0e9f5b974dccf3f68423af0a70d03a0b9f97",
+            "path": "/feature_timeline/5/attributes",
+            "reason": "unclassified_native_or_extension_fields"
+          },
+          {
+            "evidence_sha256": "a121e32ea5c72754950b290992d60c4802e78a2df6f548d4d38c4903d1cd92ab",
+            "path": "/feature_timeline/6/kind",
+            "reason": "uninterpreted_native_value"
+          },
+          {
+            "path": "/feature_timeline/6/definition",
+            "reason": "native_only_record"
+          },
+          {
+            "evidence_sha256": "d0f8133adc263194f43b79c42e9c2fb65d255ff0585c3f5e4b59c6837a9154b3",
+            "path": "/feature_timeline/6/definition/format_id",
+            "reason": "unclassified_reference_semantics"
+          },
+          {
+            "evidence_sha256": "60eb1905fdb8ae175912fb9af0081cf3087dd285254ed48a3a7fa19565859847",
+            "path": "/feature_timeline/6/definition/type_id",
+            "reason": "unclassified_reference_semantics"
+          },
+          {
+            "path": "/feature_timeline/6/definition/object_data/record_data",
+            "reason": "retained_bytes_are_not_portable_semantics"
+          },
+          {
+            "evidence_sha256": "bc01a72662e27c1372a90e1eab34164c0a4adc3aae9f063dd2b4dd302a88a69e",
+            "path": "/feature_timeline/6/attributes",
+            "reason": "unclassified_native_or_extension_fields"
+          },
+          {
+            "evidence_sha256": "a121e32ea5c72754950b290992d60c4802e78a2df6f548d4d38c4903d1cd92ab",
+            "path": "/feature_timeline/7/kind",
+            "reason": "uninterpreted_native_value"
+          },
+          {
+            "path": "/feature_timeline/7/definition",
+            "reason": "native_only_record"
+          },
+          {
+            "evidence_sha256": "d0f8133adc263194f43b79c42e9c2fb65d255ff0585c3f5e4b59c6837a9154b3",
+            "path": "/feature_timeline/7/definition/format_id",
+            "reason": "unclassified_reference_semantics"
+          },
+          {
+            "evidence_sha256": "2a8ba1f795b28bcfa5169559a28a1f526318daf2eb423fd9fa53200cbf8fa532",
+            "path": "/feature_timeline/7/definition/type_id",
+            "reason": "unclassified_reference_semantics"
+          },
+          {
+            "path": "/feature_timeline/7/definition/object_data/record_data",
+            "reason": "retained_bytes_are_not_portable_semantics"
+          },
+          {
+            "evidence_sha256": "037fa9687d534939edcc7d3a10393dcf73685e9f76a769e3678666ce80698c1b",
+            "path": "/feature_timeline/7/attributes",
+            "reason": "unclassified_native_or_extension_fields"
+          },
+          {
+            "evidence_sha256": "a121e32ea5c72754950b290992d60c4802e78a2df6f548d4d38c4903d1cd92ab",
+            "path": "/feature_timeline/8/kind",
+            "reason": "uninterpreted_native_value"
+          },
+          {
+            "path": "/feature_timeline/8/definition",
+            "reason": "native_only_record"
+          },
+          {
+            "evidence_sha256": "d0f8133adc263194f43b79c42e9c2fb65d255ff0585c3f5e4b59c6837a9154b3",
+            "path": "/feature_timeline/8/definition/format_id",
+            "reason": "unclassified_reference_semantics"
+          },
+          {
+            "evidence_sha256": "294a781de5538a06d9fb1cbcc3c8f5fcb7c4bd269bfa4009f220d76227371fdb",
+            "path": "/feature_timeline/8/definition/type_id",
+            "reason": "unclassified_reference_semantics"
+          },
+          {
+            "path": "/feature_timeline/8/definition/object_data/record_data",
+            "reason": "retained_bytes_are_not_portable_semantics"
+          },
+          {
+            "evidence_sha256": "dd657075923b2b28228e783178414d16391999dd7b2348e17f032a14af3695f4",
+            "path": "/feature_timeline/8/attributes",
+            "reason": "unclassified_native_or_extension_fields"
+          },
+          {
+            "evidence_sha256": "a121e32ea5c72754950b290992d60c4802e78a2df6f548d4d38c4903d1cd92ab",
+            "path": "/feature_timeline/9/kind",
+            "reason": "uninterpreted_native_value"
+          },
+          {
+            "path": "/feature_timeline/9/definition",
+            "reason": "native_only_record"
+          },
+          {
+            "evidence_sha256": "d0f8133adc263194f43b79c42e9c2fb65d255ff0585c3f5e4b59c6837a9154b3",
+            "path": "/feature_timeline/9/definition/format_id",
+            "reason": "unclassified_reference_semantics"
+          },
+          {
+            "evidence_sha256": "a4c215d826c2f2037c79119985444a8c7750f2e3d23461645919f69657522961",
+            "path": "/feature_timeline/9/definition/type_id",
+            "reason": "unclassified_reference_semantics"
+          },
+          {
+            "path": "/feature_timeline/9/definition/object_data/record_data",
+            "reason": "retained_bytes_are_not_portable_semantics"
+          },
+          {
+            "evidence_sha256": "d08cc97855df428aca9f505e8a36b270aa572230fd06d51df189df67aa1cf1e8",
+            "path": "/feature_timeline/9/attributes",
+            "reason": "unclassified_native_or_extension_fields"
+          },
+          {
+            "evidence_sha256": "a121e32ea5c72754950b290992d60c4802e78a2df6f548d4d38c4903d1cd92ab",
+            "path": "/feature_timeline/10/kind",
+            "reason": "uninterpreted_native_value"
+          },
+          {
+            "path": "/feature_timeline/10/definition",
+            "reason": "native_only_record"
+          },
+          {
+            "evidence_sha256": "d0f8133adc263194f43b79c42e9c2fb65d255ff0585c3f5e4b59c6837a9154b3",
+            "path": "/feature_timeline/10/definition/format_id",
+            "reason": "unclassified_reference_semantics"
+          },
+          {
+            "evidence_sha256": "98e7051809aa929ed1cfe4983ddbd106b766632fec09eb31c017abf03f74cc51",
+            "path": "/feature_timeline/10/definition/type_id",
+            "reason": "unclassified_reference_semantics"
+          },
+          {
+            "path": "/feature_timeline/10/definition/object_data/record_data",
+            "reason": "retained_bytes_are_not_portable_semantics"
+          },
+          {
+            "evidence_sha256": "2a837270dbef75c7a7a467c4851273149e7b1451a0f53e5fcd9b086c1b5fb5ec",
+            "path": "/feature_timeline/10/attributes",
+            "reason": "unclassified_native_or_extension_fields"
+          },
+          {
+            "evidence_sha256": "a121e32ea5c72754950b290992d60c4802e78a2df6f548d4d38c4903d1cd92ab",
+            "path": "/feature_timeline/11/kind",
+            "reason": "uninterpreted_native_value"
+          },
+          {
+            "path": "/feature_timeline/11/definition",
+            "reason": "native_only_record"
+          },
+          {
+            "evidence_sha256": "d0f8133adc263194f43b79c42e9c2fb65d255ff0585c3f5e4b59c6837a9154b3",
+            "path": "/feature_timeline/11/definition/format_id",
+            "reason": "unclassified_reference_semantics"
+          },
+          {
+            "evidence_sha256": "71ac024649f2dca9a3f08ddd666bdd55df18e802edda41009225ae93528aafd5",
+            "path": "/feature_timeline/11/definition/type_id",
+            "reason": "unclassified_reference_semantics"
+          },
+          {
+            "path": "/feature_timeline/11/definition/object_data/record_data",
+            "reason": "retained_bytes_are_not_portable_semantics"
+          },
+          {
+            "evidence_sha256": "063eb69e886f522d4aad5e8bc7d93cf39942a28c8d74c932503a2e9dce831284",
+            "path": "/feature_timeline/11/attributes",
+            "reason": "unclassified_native_or_extension_fields"
+          },
+          {
+            "path": "/feature_timeline/12/definition",
+            "reason": "native_only_record"
+          },
+          {
+            "evidence_sha256": "d0f8133adc263194f43b79c42e9c2fb65d255ff0585c3f5e4b59c6837a9154b3",
+            "path": "/feature_timeline/12/definition/format_id",
+            "reason": "unclassified_reference_semantics"
+          },
+          {
+            "evidence_sha256": "c97d612d5680537e7b2997c2474b6ef53dd94206ea3c8c3f88f3f966f5dc4cd2",
+            "path": "/feature_timeline/12/definition/type_id",
+            "reason": "unclassified_reference_semantics"
+          },
+          {
+            "path": "/feature_timeline/12/definition/object_data/record_data",
+            "reason": "retained_bytes_are_not_portable_semantics"
+          },
+          {
+            "evidence_sha256": "097ffdd8942eb62ab550d608306fc9d76c9776b2565a47a3f396296cc7e93be3",
+            "path": "/feature_timeline/12/attributes",
+            "reason": "unclassified_native_or_extension_fields"
+          },
+          {
+            "path": "/feature_timeline/13/definition",
+            "reason": "native_only_record"
+          },
+          {
+            "evidence_sha256": "d0f8133adc263194f43b79c42e9c2fb65d255ff0585c3f5e4b59c6837a9154b3",
+            "path": "/feature_timeline/13/definition/format_id",
+            "reason": "unclassified_reference_semantics"
+          },
+          {
+            "evidence_sha256": "c97d612d5680537e7b2997c2474b6ef53dd94206ea3c8c3f88f3f966f5dc4cd2",
+            "path": "/feature_timeline/13/definition/type_id",
+            "reason": "unclassified_reference_semantics"
+          },
+          {
+            "path": "/feature_timeline/13/definition/object_data/record_data",
+            "reason": "retained_bytes_are_not_portable_semantics"
+          },
+          {
+            "evidence_sha256": "70fe98a9d188c38ea83d7e25cfd91806b433cc98b90b2d0aea185d2ec6f7b8af",
+            "path": "/feature_timeline/13/attributes",
+            "reason": "unclassified_native_or_extension_fields"
+          },
+          {
+            "path": "/feature_timeline/14/definition",
+            "reason": "native_only_record"
+          },
+          {
+            "evidence_sha256": "d0f8133adc263194f43b79c42e9c2fb65d255ff0585c3f5e4b59c6837a9154b3",
+            "path": "/feature_timeline/14/definition/format_id",
+            "reason": "unclassified_reference_semantics"
+          },
+          {
+            "evidence_sha256": "c97d612d5680537e7b2997c2474b6ef53dd94206ea3c8c3f88f3f966f5dc4cd2",
+            "path": "/feature_timeline/14/definition/type_id",
+            "reason": "unclassified_reference_semantics"
+          },
+          {
+            "path": "/feature_timeline/14/definition/object_data/record_data",
+            "reason": "retained_bytes_are_not_portable_semantics"
+          },
+          {
+            "evidence_sha256": "1dfcbfa48dd820fb2f8853ff326dad5a16a82b446a6f89fb058763cc7abdc1d1",
+            "path": "/feature_timeline/14/attributes",
+            "reason": "unclassified_native_or_extension_fields"
+          },
+          {
+            "path": "/feature_timeline/15/definition",
+            "reason": "native_only_record"
+          },
+          {
+            "evidence_sha256": "d0f8133adc263194f43b79c42e9c2fb65d255ff0585c3f5e4b59c6837a9154b3",
+            "path": "/feature_timeline/15/definition/format_id",
+            "reason": "unclassified_reference_semantics"
+          },
+          {
+            "evidence_sha256": "a0596eae75b78c87d9ec027c2bb0bee6289199bc68262109e759e2ecfa182e2d",
+            "path": "/feature_timeline/15/definition/type_id",
+            "reason": "unclassified_reference_semantics"
+          },
+          {
+            "path": "/feature_timeline/15/definition/object_data/record_data",
+            "reason": "retained_bytes_are_not_portable_semantics"
+          },
+          {
+            "evidence_sha256": "3449d589307604a1f6ae7a6dbd225b416bd1df4dca124d60d3eea5a9c110004f",
+            "path": "/feature_timeline/15/attributes",
+            "reason": "unclassified_native_or_extension_fields"
+          },
+          {
+            "path": "/feature_timeline/16/definition",
+            "reason": "native_only_record"
+          },
+          {
+            "evidence_sha256": "d0f8133adc263194f43b79c42e9c2fb65d255ff0585c3f5e4b59c6837a9154b3",
+            "path": "/feature_timeline/16/definition/format_id",
+            "reason": "unclassified_reference_semantics"
+          },
+          {
+            "evidence_sha256": "a0596eae75b78c87d9ec027c2bb0bee6289199bc68262109e759e2ecfa182e2d",
+            "path": "/feature_timeline/16/definition/type_id",
+            "reason": "unclassified_reference_semantics"
+          },
+          {
+            "path": "/feature_timeline/16/definition/object_data/record_data",
+            "reason": "retained_bytes_are_not_portable_semantics"
+          },
+          {
+            "evidence_sha256": "f6ef76e98bc1578ab1a593a69dc8110756bd5361291a063f10fd0cbed41a01db",
+            "path": "/feature_timeline/16/attributes",
+            "reason": "unclassified_native_or_extension_fields"
+          },
+          {
+            "evidence_sha256": "c73f78f275a639f30d837475580c94b75a17ed389aeb1581f262f0d522fb5d8e",
+            "path": "/feature_timeline/17/attributes",
+            "reason": "unclassified_native_or_extension_fields"
+          },
+          {
+            "evidence_sha256": "a121e32ea5c72754950b290992d60c4802e78a2df6f548d4d38c4903d1cd92ab",
+            "path": "/feature_timeline/18/kind",
+            "reason": "uninterpreted_native_value"
+          },
+          {
+            "path": "/feature_timeline/18/definition",
+            "reason": "native_only_record"
+          },
+          {
+            "evidence_sha256": "d0f8133adc263194f43b79c42e9c2fb65d255ff0585c3f5e4b59c6837a9154b3",
+            "path": "/feature_timeline/18/definition/format_id",
+            "reason": "unclassified_reference_semantics"
+          },
+          {
+            "evidence_sha256": "28a939dccbff00d72d3f023442a9d16f293da56937e299cd36513b64f6760570",
+            "path": "/feature_timeline/18/definition/type_id",
+            "reason": "unclassified_reference_semantics"
+          },
+          {
+            "path": "/feature_timeline/18/definition/object_data/record_data",
+            "reason": "retained_bytes_are_not_portable_semantics"
+          },
+          {
+            "evidence_sha256": "3725a70e3858a49e635fb1fd0107b5b01263fe626ddfa06b069502926e3fd661",
+            "path": "/feature_timeline/18/attributes",
+            "reason": "unclassified_native_or_extension_fields"
+          },
+          {
+            "evidence_sha256": "a121e32ea5c72754950b290992d60c4802e78a2df6f548d4d38c4903d1cd92ab",
+            "path": "/feature_timeline/19/kind",
+            "reason": "uninterpreted_native_value"
+          },
+          {
+            "path": "/feature_timeline/19/definition",
+            "reason": "native_only_record"
+          },
+          {
+            "evidence_sha256": "d0f8133adc263194f43b79c42e9c2fb65d255ff0585c3f5e4b59c6837a9154b3",
+            "path": "/feature_timeline/19/definition/format_id",
+            "reason": "unclassified_reference_semantics"
+          },
+          {
+            "evidence_sha256": "28a939dccbff00d72d3f023442a9d16f293da56937e299cd36513b64f6760570",
+            "path": "/feature_timeline/19/definition/type_id",
+            "reason": "unclassified_reference_semantics"
+          },
+          {
+            "path": "/feature_timeline/19/definition/object_data/record_data",
+            "reason": "retained_bytes_are_not_portable_semantics"
+          },
+          {
+            "evidence_sha256": "01daeaf313d3b7aaec380037a6212ac8a7f395ffccab1f9c48d04a21127693b6",
+            "path": "/feature_timeline/19/attributes",
+            "reason": "unclassified_native_or_extension_fields"
+          },
+          {
+            "evidence_sha256": "a121e32ea5c72754950b290992d60c4802e78a2df6f548d4d38c4903d1cd92ab",
+            "path": "/feature_timeline/20/kind",
+            "reason": "uninterpreted_native_value"
+          },
+          {
+            "path": "/feature_timeline/20/definition",
+            "reason": "native_only_record"
+          },
+          {
+            "evidence_sha256": "d0f8133adc263194f43b79c42e9c2fb65d255ff0585c3f5e4b59c6837a9154b3",
+            "path": "/feature_timeline/20/definition/format_id",
+            "reason": "unclassified_reference_semantics"
+          },
+          {
+            "evidence_sha256": "c93544b3a0fd8f3112113a3e69f4b39f2779c958ad046f3a24063f925f44f14a",
+            "path": "/feature_timeline/20/definition/type_id",
+            "reason": "unclassified_reference_semantics"
+          },
+          {
+            "path": "/feature_timeline/20/definition/object_data/record_data",
+            "reason": "retained_bytes_are_not_portable_semantics"
+          },
+          {
+            "evidence_sha256": "b4af4e0d40391d3a00179d935c63b7e15ba8cd3dfa29f218dedc270bd3eb3e79",
+            "path": "/feature_timeline/20/provenance/confidence",
+            "reason": "unverified_source_confidence"
+          },
+          {
+            "evidence_sha256": "2c1304b6fb2e68459ec825e041f69ae048376b510b463b552bfb89d1a6cfd412",
+            "path": "/feature_timeline/20/attributes",
+            "reason": "unclassified_native_or_extension_fields"
+          },
+          {
+            "evidence_sha256": "a121e32ea5c72754950b290992d60c4802e78a2df6f548d4d38c4903d1cd92ab",
+            "path": "/feature_timeline/21/kind",
+            "reason": "uninterpreted_native_value"
+          },
+          {
+            "path": "/feature_timeline/21/definition",
+            "reason": "native_only_record"
+          },
+          {
+            "evidence_sha256": "d0f8133adc263194f43b79c42e9c2fb65d255ff0585c3f5e4b59c6837a9154b3",
+            "path": "/feature_timeline/21/definition/format_id",
+            "reason": "unclassified_reference_semantics"
+          },
+          {
+            "evidence_sha256": "8c734c41dd2b2954c60c34826e2f3950fe2a2aaeb88278675fff52a92340bc9d",
+            "path": "/feature_timeline/21/definition/type_id",
+            "reason": "unclassified_reference_semantics"
+          },
+          {
+            "path": "/feature_timeline/21/definition/object_data/record_data",
+            "reason": "retained_bytes_are_not_portable_semantics"
+          },
+          {
+            "evidence_sha256": "b4af4e0d40391d3a00179d935c63b7e15ba8cd3dfa29f218dedc270bd3eb3e79",
+            "path": "/feature_timeline/21/provenance/confidence",
+            "reason": "unverified_source_confidence"
+          },
+          {
+            "evidence_sha256": "78b960be7b8f06c5075cb43defeb11115a3a19ba49c7bf021fe8271143555038",
+            "path": "/feature_timeline/21/attributes",
+            "reason": "unclassified_native_or_extension_fields"
+          },
+          {
+            "evidence_sha256": "a121e32ea5c72754950b290992d60c4802e78a2df6f548d4d38c4903d1cd92ab",
+            "path": "/feature_timeline/22/kind",
+            "reason": "uninterpreted_native_value"
+          },
+          {
+            "path": "/feature_timeline/22/definition",
+            "reason": "native_only_record"
+          },
+          {
+            "evidence_sha256": "d0f8133adc263194f43b79c42e9c2fb65d255ff0585c3f5e4b59c6837a9154b3",
+            "path": "/feature_timeline/22/definition/format_id",
+            "reason": "unclassified_reference_semantics"
+          },
+          {
+            "evidence_sha256": "0ed8ca0fd65435ea2be56d2f19a04388074e3404350f250d0cb7389af87018e9",
+            "path": "/feature_timeline/22/definition/type_id",
+            "reason": "unclassified_reference_semantics"
+          },
+          {
+            "path": "/feature_timeline/22/definition/object_data/record_data",
+            "reason": "retained_bytes_are_not_portable_semantics"
+          },
+          {
+            "evidence_sha256": "b4af4e0d40391d3a00179d935c63b7e15ba8cd3dfa29f218dedc270bd3eb3e79",
+            "path": "/feature_timeline/22/provenance/confidence",
+            "reason": "unverified_source_confidence"
+          },
+          {
+            "evidence_sha256": "d3416f67b99aa0f2eabb9b14dd5279f3fb915b36124d018da56baec56ae31a52",
+            "path": "/feature_timeline/22/attributes",
+            "reason": "unclassified_native_or_extension_fields"
+          },
+          {
+            "evidence_sha256": "a121e32ea5c72754950b290992d60c4802e78a2df6f548d4d38c4903d1cd92ab",
+            "path": "/feature_timeline/23/kind",
+            "reason": "uninterpreted_native_value"
+          },
+          {
+            "path": "/feature_timeline/23/definition",
+            "reason": "native_only_record"
+          },
+          {
+            "evidence_sha256": "d0f8133adc263194f43b79c42e9c2fb65d255ff0585c3f5e4b59c6837a9154b3",
+            "path": "/feature_timeline/23/definition/format_id",
+            "reason": "unclassified_reference_semantics"
+          },
+          {
+            "evidence_sha256": "55cb84f78da671788f513f748eb0b577657baa013be739962a4192aa2dadcf34",
+            "path": "/feature_timeline/23/definition/type_id",
+            "reason": "unclassified_reference_semantics"
+          },
+          {
+            "path": "/feature_timeline/23/definition/object_data/record_data",
+            "reason": "retained_bytes_are_not_portable_semantics"
+          },
+          {
+            "evidence_sha256": "b4af4e0d40391d3a00179d935c63b7e15ba8cd3dfa29f218dedc270bd3eb3e79",
+            "path": "/feature_timeline/23/provenance/confidence",
+            "reason": "unverified_source_confidence"
+          },
+          {
+            "evidence_sha256": "32c9f1d320412e04397181071a6bb9c6ce6854df92ce5dbf0a8cc1191e0507a7",
+            "path": "/feature_timeline/23/attributes",
+            "reason": "unclassified_native_or_extension_fields"
+          },
+          {
+            "evidence_sha256": "a121e32ea5c72754950b290992d60c4802e78a2df6f548d4d38c4903d1cd92ab",
+            "path": "/feature_timeline/24/kind",
+            "reason": "uninterpreted_native_value"
+          },
+          {
+            "path": "/feature_timeline/24/definition",
+            "reason": "native_only_record"
+          },
+          {
+            "evidence_sha256": "d0f8133adc263194f43b79c42e9c2fb65d255ff0585c3f5e4b59c6837a9154b3",
+            "path": "/feature_timeline/24/definition/format_id",
+            "reason": "unclassified_reference_semantics"
+          },
+          {
+            "evidence_sha256": "55cb84f78da671788f513f748eb0b577657baa013be739962a4192aa2dadcf34",
+            "path": "/feature_timeline/24/definition/type_id",
+            "reason": "unclassified_reference_semantics"
+          },
+          {
+            "path": "/feature_timeline/24/definition/object_data/record_data",
+            "reason": "retained_bytes_are_not_portable_semantics"
+          },
+          {
+            "evidence_sha256": "b4af4e0d40391d3a00179d935c63b7e15ba8cd3dfa29f218dedc270bd3eb3e79",
+            "path": "/feature_timeline/24/provenance/confidence",
+            "reason": "unverified_source_confidence"
+          },
+          {
+            "evidence_sha256": "513f373392a6f68b89c7e47071ad06ea98aac8bf0973a1f7ee047ce4aa19ea99",
+            "path": "/feature_timeline/24/attributes",
+            "reason": "unclassified_native_or_extension_fields"
+          },
+          {
+            "evidence_sha256": "a121e32ea5c72754950b290992d60c4802e78a2df6f548d4d38c4903d1cd92ab",
+            "path": "/feature_timeline/25/kind",
+            "reason": "uninterpreted_native_value"
+          },
+          {
+            "path": "/feature_timeline/25/definition",
+            "reason": "native_only_record"
+          },
+          {
+            "evidence_sha256": "d0f8133adc263194f43b79c42e9c2fb65d255ff0585c3f5e4b59c6837a9154b3",
+            "path": "/feature_timeline/25/definition/format_id",
+            "reason": "unclassified_reference_semantics"
+          },
+          {
+            "evidence_sha256": "55cb84f78da671788f513f748eb0b577657baa013be739962a4192aa2dadcf34",
+            "path": "/feature_timeline/25/definition/type_id",
+            "reason": "unclassified_reference_semantics"
+          },
+          {
+            "path": "/feature_timeline/25/definition/object_data/record_data",
+            "reason": "retained_bytes_are_not_portable_semantics"
+          },
+          {
+            "evidence_sha256": "b4af4e0d40391d3a00179d935c63b7e15ba8cd3dfa29f218dedc270bd3eb3e79",
+            "path": "/feature_timeline/25/provenance/confidence",
+            "reason": "unverified_source_confidence"
+          },
+          {
+            "evidence_sha256": "db99031941d02ae71fcc1149e79b723c2e277706dfb5b402927f6942f66fcff1",
+            "path": "/feature_timeline/25/attributes",
+            "reason": "unclassified_native_or_extension_fields"
+          },
+          {
+            "evidence_sha256": "a121e32ea5c72754950b290992d60c4802e78a2df6f548d4d38c4903d1cd92ab",
+            "path": "/feature_timeline/26/kind",
+            "reason": "uninterpreted_native_value"
+          },
+          {
+            "path": "/feature_timeline/26/definition",
+            "reason": "native_only_record"
+          },
+          {
+            "evidence_sha256": "d0f8133adc263194f43b79c42e9c2fb65d255ff0585c3f5e4b59c6837a9154b3",
+            "path": "/feature_timeline/26/definition/format_id",
+            "reason": "unclassified_reference_semantics"
+          },
+          {
+            "evidence_sha256": "d5d243e569fd2cda6b60e855e4b4d1c4a14b0520d3b89dee3e80deeeb528aa85",
+            "path": "/feature_timeline/26/definition/type_id",
+            "reason": "unclassified_reference_semantics"
+          },
+          {
+            "path": "/feature_timeline/26/definition/object_data/record_data",
+            "reason": "retained_bytes_are_not_portable_semantics"
+          },
+          {
+            "evidence_sha256": "b4af4e0d40391d3a00179d935c63b7e15ba8cd3dfa29f218dedc270bd3eb3e79",
+            "path": "/feature_timeline/26/provenance/confidence",
+            "reason": "unverified_source_confidence"
+          },
+          {
+            "evidence_sha256": "f528d73649f1a1b18312ff8ad2b990b23bbbaf620a127b025854486f6f12a211",
+            "path": "/feature_timeline/26/attributes",
+            "reason": "unclassified_native_or_extension_fields"
+          },
+          {
+            "evidence_sha256": "fe8816344659502a9e2762fe447da826069d0ae936b3033f4d7b248c6d6789f2",
+            "path": "/bodies/0/attributes",
+            "reason": "unclassified_native_or_extension_fields"
+          },
+          {
+            "evidence_sha256": "64ec51c88dc8300763a0d591bf91355d9aae5caabcfa04e382e9596df9893d3e",
+            "path": "/brep",
+            "reason": "domain_requires_independent_comparison"
+          },
+          {
+            "evidence_sha256": "5b2c87a0400e29790bcf7896665359edfa83a4c83229aa3030e29656ae93f7c2",
+            "path": "/brep_payloads",
+            "reason": "domain_requires_independent_comparison"
+          },
+          {
+            "evidence_sha256": "9602b01d0b771362a39edc7e9e6957201517dad500f421ff9a32ccd65c682083",
+            "path": "/diagnostics",
+            "reason": "domain_requires_independent_comparison"
+          },
+          {
+            "evidence_sha256": "9bb479aa5766c7cbf40e66a4ccbafb748b9f5395bb1eccf80e840af9f884c9be",
+            "path": "/metadata",
+            "reason": "domain_requires_independent_comparison"
+          },
+          {
+            "evidence_sha256": "07b5af473a7a884ebc29e846fe13bafd8d4f879f9269f9d86d493e20ade60113",
+            "path": "/selections/0/path/0/entity_id",
+            "reason": "unresolved_reference"
+          }
+        ]
+      },
+      "right": {
+        "application_version": "V5R28SP6HF0",
+        "container_version": "V5_CFV2",
+        "declared_geometry_unit": "mm",
+        "fields": 173,
+        "format": "catia.v5",
+        "nodes": 7,
+        "observations": [
+          {
+            "original_unit": "mm",
+            "path": "/units"
+          },
+          {
+            "evidence_sha256": "75ab929e7ad8cb7802db656829e655e51ab077512d32c9847f027f3bb3d60d13",
+            "path": "/configurations/0/id"
+          },
+          {
+            "evidence_sha256": "4ca0e0e73229540cc109b407b56d325b34def70f33f84982ed53de640d81ef49",
+            "path": "/configurations/0/name"
+          },
+          {
+            "evidence_sha256": "77d856a5dea01f244131512f1445c57b010dfd01c246ffa4804d2df4835603b0",
+            "path": "/support_planes/0/id"
+          },
+          {
+            "evidence_sha256": "dfab00d2af90d33694fd6c343d4caa6b61900e42675efcb9692f2efc24178b4f",
+            "path": "/support_planes/0/name"
+          },
+          {
+            "evidence_sha256": "7c8cef52f795c96e07924ac87dab191b8638c5c7d5b72bf3bc895d185de7f423",
+            "path": "/support_planes/0/provenance"
+          },
+          {
+            "evidence_sha256": "912f1c494aa528119c04b542e9ce3976ca87951c322ffd0c5408222e964650e9",
+            "path": "/support_planes/1/id"
+          },
+          {
+            "evidence_sha256": "c9df72d5d6892663572f46be19a51303a86d997a4b19366d1e42db1d8725b1f2",
+            "path": "/support_planes/1/name"
+          },
+          {
+            "evidence_sha256": "adc915b33ad2a6137bdd89f96281dff36d47a65edec744c10a8969984a4cd197",
+            "path": "/support_planes/1/provenance"
+          },
+          {
+            "evidence_sha256": "95e8ee43ac264ab5813d0e5d65398c22567d535a468abaf717196e3828692ca8",
+            "path": "/support_planes/2/id"
+          },
+          {
+            "evidence_sha256": "a6b19c30a5568acb923d43721deddefefa859657d0e09d99cb3a8608640fc89f",
+            "path": "/support_planes/2/name"
+          },
+          {
+            "evidence_sha256": "d596dfec4d70bd3088e6627183a2802906f84e2a98b2068f8ca2134bf07a7f70",
+            "path": "/support_planes/2/provenance"
+          },
+          {
+            "evidence_sha256": "9f9ac7b4dbedbe3ed8462321383335f607bbdd9f89b420677fa6bd68dc2be456",
+            "path": "/feature_timeline/0/id"
+          },
+          {
+            "evidence_sha256": "373fb53976c7e18a1d4683b049795eaf85ef9062cd556b08fcbb7ea7a9086fab",
+            "path": "/feature_timeline/0/name"
+          },
+          {
+            "evidence_sha256": "fe1ebd032c3d1635cb149ce8c57d1b67d75152ce13d4c6892a543a986a5b1c51",
+            "path": "/feature_timeline/0/provenance"
+          },
+          {
+            "evidence_sha256": "88a5a821aef005ec3f14a7778a681c80eee30f776078c4057cd58d28ce658ac6",
+            "path": "/bodies/0/id"
+          },
+          {
+            "evidence_sha256": "24633049fec4e2174d73d918c7eda612b7b6141e20a586535d6e0f62700ee09a",
+            "path": "/bodies/0/name"
+          },
+          {
+            "evidence_sha256": "55990c92dc841d797782b8e44fa98500affd1a4271c37995a057e02ee8183b01",
+            "path": "/bodies/0/provenance"
+          }
+        ],
+        "source_identity_sha256": "07fbb31445c86278a5c2f92914aaf5f6a65c91f01d20ddac1a3dba922722d910",
+        "source_sha256": "36145cabe70ad322a4256b6263df30f75aa208ce7b1957dd68485cfec2bad9dc",
+        "unresolved": [
+          {
+            "evidence_sha256": "171ff72214d956e230847b810b77fa2a7300da7c222aac76ce9bd12dc74f0442",
+            "path": "/support_planes/0/attributes",
+            "reason": "unclassified_native_or_extension_fields"
+          },
+          {
+            "evidence_sha256": "bbaaceb00e865b2963f6f18502ca01a800627e631fd20dada9e908bf2d3de509",
+            "path": "/support_planes/1/attributes",
+            "reason": "unclassified_native_or_extension_fields"
+          },
+          {
+            "evidence_sha256": "4b975208819bc0740996d0610088ed9eb9519e38c49a5135567608970968d9b7",
+            "path": "/support_planes/2/attributes",
+            "reason": "unclassified_native_or_extension_fields"
+          },
+          {
+            "evidence_sha256": "a121e32ea5c72754950b290992d60c4802e78a2df6f548d4d38c4903d1cd92ab",
+            "path": "/feature_timeline/0/kind",
+            "reason": "uninterpreted_native_value"
+          },
+          {
+            "path": "/feature_timeline/0/definition",
+            "reason": "native_only_record"
+          },
+          {
+            "evidence_sha256": "261e05f89171121eed0a95aacb0c74f08bf71063d2fbb010790f0089fd9fcd4b",
+            "path": "/feature_timeline/0/definition/format_id",
+            "reason": "unclassified_reference_semantics"
+          },
+          {
+            "evidence_sha256": "e6397f3e903d92a349af3e0f723ae734ab7895020403bda553df470071619c11",
+            "path": "/feature_timeline/0/definition/type_id",
+            "reason": "unclassified_reference_semantics"
+          },
+          {
+            "evidence_sha256": "201d9675a94d93d0373233cc1c4902818a10484a9ed6bd578f700108dc589f22",
+            "path": "/feature_timeline/0/attributes",
+            "reason": "unclassified_native_or_extension_fields"
+          },
+          {
+            "evidence_sha256": "c6e7ab67c71075bb0cb13cc2f7536d2715421574704a69434457a4bef5afa8e4",
+            "path": "/bodies/0/attributes",
+            "reason": "unclassified_native_or_extension_fields"
+          },
+          {
+            "evidence_sha256": "67bb2be0ad3508bbf653ef920f4dbd21eebedbb9a7156387089d4f3f882c5bab",
+            "path": "/brep_payloads",
+            "reason": "domain_requires_independent_comparison"
+          },
+          {
+            "evidence_sha256": "5e9bb8580f6334d734a288d779b5a7c6e47166b69c69b1925d4d22f9b792d390",
+            "path": "/diagnostics",
+            "reason": "domain_requires_independent_comparison"
+          },
+          {
+            "evidence_sha256": "92846da6065ad935b1bcff42ef01b63ed98f9427c3a9d62ded9278f499f280f8",
+            "path": "/metadata",
+            "reason": "domain_requires_independent_comparison"
+          }
+        ]
+      }
+    },
+    "status": "different"
+  }
+}
