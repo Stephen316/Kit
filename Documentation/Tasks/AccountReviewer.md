@@ -254,4 +254,12 @@ The trusted registry selects `ReviewMode: adaptive-diff` with a $1.20 per-run al
 
 The scoped path uses one model assessment with source exploration disabled. Budget interruptions preserve a valid report and blocking findings. If no reliable semantic verdict exists, a completed nonapproving outcome is published instead of inventing approval. Authentication, provider, timeout and integrity errors remain explicit. [Behavior and verification](../Changes/Review/Runtime/BudgetSizedReview.md).
 
-Adaptive review reserves separate spaces for diff excerpts, complete reconstructed planning inputs and referenced evidence. The $1.20 allowance includes a 30-cent final-answer reserve and client overhead. The complete prompt fits the remaining allowance and at most 830,000 encoded bytes; low-priority excerpts are removed first. Full planning snapshots retain their 512,000-byte allocation and references their 64,000-byte allocation, subject to the combined fit. Missing mandatory evidence yields a completed nonapproving outcome. Context that cannot support an affordable semantic assessment finishes without a paid request. External links alone do not establish acceptance.
+Adaptive review reserves separate spaces for diff excerpts, complete reconstructed planning inputs and referenced evidence. The $1.20 allowance includes a 30-cent final-answer reserve and client overhead. The complete prompt fits the remaining allowance and at most 830,000 encoded bytes; low-priority excerpts are removed first. Full planning snapshots retain their 512,000-byte allocation and references their 64,000-byte allocation, subject to the combined fit. Missing mandatory evidence is disclosed; it does not alone block a completed 5/5 changed-code approval. Context that cannot support an affordable semantic assessment finishes without a paid request. External links alone do not establish acceptance.
+
+## Five-point changed-code approval
+
+A completed 5/5 adaptive review without blocking findings approves its declared
+changed-code scope even when context or evidence is omitted. Published limitations
+remain explicit; code approval does not certify reconstruction, excluded source or
+native acceptance. Integrity, live revision, identity, CI and queue gates remain.
+See [changed-code approval](../Changes/Review/Runtime/ChangedCodeApproval.md).

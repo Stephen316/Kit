@@ -34,6 +34,26 @@ def MakeApproval(
     if CaseName == "partial":
         Context["input_complete"] = False
         Report["complete"] = False
+    if CaseName.startswith("scoped-"):
+        cast(dict[str, object], Context["review_runtime"])[
+            "review_mode"
+        ] = "adaptive-diff"
+        Context["input_complete"] = False
+        Report.update(
+            score=4 if CaseName == "scoped-four" else 5,
+            scope_matches=False,
+            complete=CaseName != "scoped-incomplete",
+        )
+        if CaseName == "scoped-blocking":
+            Report["findings"] = [
+                {
+                    "priority": "P2",
+                    "path": "Source.py",
+                    "line": 2,
+                    "title": "Introduced error",
+                    "body": "Concrete changed-code process finding",
+                }
+            ]
     RepoData = {"full_name": "example/repository", "id": 123}
     Fixture: dict[str, object] = {
         "ci": "failed" if CaseName == "failed" else "pending",

@@ -53,6 +53,17 @@ with an explicit completed outcome while preserving qualified verdicts and real
 findings. The daily pool may still refuse admission. Integrity, semantic evidence
 and approval requirements remain independent of execution completion.
 
+On 2026-12-01 the owner explicitly required completed 5/5 adaptive reviews with
+no blocking findings to approve based on new and changed code. Missing or partial
+context, planning inputs, references and acceptance evidence must be disclosed,
+but do not alone block that scoped code approval. This exception overrides
+complete-source, material-evidence and whole-delivery scope prerequisites only
+for that 5/5 adaptive verdict. It does not assert that excluded sources, generated
+reconstruction or native CAD acceptance were verified. Preserve immutable packet
+validation, live revision and reviewer identity, actual P1/P2 findings, CI, native
+acceptance and merge-queue gates. Other verdicts and full-source mode retain their
+existing requirements.
+
 ## Complete coding and quality standards
 
 The previous repository standards are incorporated into this skill **in full**,

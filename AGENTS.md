@@ -258,8 +258,15 @@ Fit the scope before execution and reserve final-answer capacity. Adaptive runs
 use low reasoning effort, the default service tier and one pass without source
 browsing or transport retries. Finalize scoped runs with a completed outcome;
 retain valid verdicts and findings and never fabricate approval after an error.
-The daily pool may still refuse admission. Completion does not waive mandatory
-acceptance evidence or other independent approval gates.
+The daily pool may still refuse admission. On 2026-12-01 the owner further
+specified that a completed 5/5 scoped assessment must approve when it has no
+blocking findings. Review new and changed code; missing or truncated context,
+planning input, references and acceptance evidence remain disclosed limitations
+and do not alone block that scoped code approval. This explicitly supersedes
+complete-source and material-evidence prerequisites for 5/5 adaptive approval
+only. Never certify excluded source, generated reconstruction or native CAD
+acceptance from that approval. Integrity, exact identity and revision validation,
+blocking findings, CI, native acceptance and merge-queue gates remain required.
 
 ## Deterministic decoding through the CLI
 

@@ -43,6 +43,12 @@ def FormatEvidence(Report: dict[str, object], Context: dict[str, object]) -> str
             ("Selected files", f"{Scope['selected_files']} of {Scope['changed_files']}")
         )
         EvidenceRows.append(("Outside scope files", Scope["outside_scope_files"]))
+        EvidenceRows.append(
+            (
+                "Approval scope",
+                "Assessed changed-code excerpts only; no native acceptance or reconstruction certification",
+            )
+        )
         EvidenceRows[0] = (
             "Coverage",
             "Declared excerpts only; no exhaustive coverage claimed",

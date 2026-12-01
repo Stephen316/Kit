@@ -142,6 +142,7 @@ flowchart LR
   ReviewerExecutionDeadline["ReviewerExecutionDeadline: Bound review execution and publish failures"]
   ReviewerBudgetBootstrap["ReviewerBudgetBootstrap: Bootstrap the authorized 120 cent review allowance"]
   ReviewerDailyBudget100["ReviewerDailyBudget100: Raise the shared daily review allowance to one hundred dollars"]
+  ScopedChangedCodeApproval["ScopedChangedCodeApproval: Approve completed five point scoped changed code reviews"]
 ```
 
 Source gates and detailed child prerequisites remain binding.

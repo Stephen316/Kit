@@ -92,7 +92,8 @@ function CheckEvidence(root, scripts, request) {
     ],
   ]) {
     const result = PrepareEvidence(root, scripts, request, filename, body);
-    assert.equal(result.eligible, complete);
+    assert.equal(result.eligible, true);
+    assert.equal(result.context.input_complete, complete);
     CheckPacket(root, scripts, result.context, complete);
   }
 }

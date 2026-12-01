@@ -23,6 +23,10 @@ from tests.Policy.ReviewPublication.MakeApproval import MakeApproval
         "stale",
         "late",
         "partial",
+        "scoped-five",
+        "scoped-four",
+        "scoped-blocking",
+        "scoped-incomplete",
     ),
 )
 def CheckApproval(CaseName: str) -> None:
@@ -84,7 +88,13 @@ def CheckApproval(CaseName: str) -> None:
     assert Result.returncode == 0, Result.stderr
     assert len(Reviews) == 1
     assert Reviews[0]["event"] == (
-        "APPROVE" if CaseName in ("pending", "failed", "late") else "COMMENT"
+        "REQUEST_CHANGES"
+        if CaseName == "scoped-blocking"
+        else (
+            "APPROVE"
+            if CaseName in ("pending", "failed", "late", "scoped-five")
+            else "COMMENT"
+        )
     )
     Checks = [
         Entry["payload"]
@@ -93,5 +103,11 @@ def CheckApproval(CaseName: str) -> None:
     ]
     assert len(Checks) == 1
     assert Checks[0]["conclusion"] == (
-        "success" if CaseName in ("pending", "failed", "late") else "neutral"
+        "failure"
+        if CaseName == "scoped-blocking"
+        else (
+            "success"
+            if CaseName in ("pending", "failed", "late", "scoped-five")
+            else "neutral"
+        )
     )
