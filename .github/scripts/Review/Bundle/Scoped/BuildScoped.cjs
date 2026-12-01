@@ -71,3 +71,20 @@ function BuildScoped(context, manifest, digest) {
 }
 
 module.exports = { BuildScoped };
+
+if (require.main === module) {
+  const crypto = require("node:crypto");
+  const { BundlePath, ReadFile } = require("../BundlePath.cjs");
+  const raw = ReadFile(
+    BundlePath("ReviewInput/Bundle/Manifest.json", [process.cwd()], true),
+  );
+  if (crypto.createHash("sha256").update(raw).digest("hex") !== process.argv[2])
+    throw Error("Manifest digest mismatch");
+  BuildScoped(
+    JSON.parse(
+      ReadFile(BundlePath("ReviewInput/Context.json", [process.cwd()], true)),
+    ),
+    JSON.parse(raw),
+    process.argv[2],
+  );
+}

@@ -1266,8 +1266,8 @@
       "Blocker": "Current-head CI and native queue acceptance pending; old trusted 25-cent cap prevents configured approval, with administrator bootstrap authorization retained; native project synchronization unavailable"
     },
     {
-      "Id": "Pr403QueueSecurity",
-      "Name": "Repair PR 403 inherited queue security and process fixtures",
+      "Id": "Pr404QueueSecurity",
+      "Name": "Repair PR 404 queue gates and embedded assembly mesh filtering",
       "Status": "active",
       "Owner": "jdharcourt",
       "Agent": "T3 Code Codex session fix/merge-queue-monitor-20261130",
@@ -1275,10 +1275,10 @@
       "Parent": "AccountReviewer",
       "Dependencies": [],
       "Source": "Documentation/Changes/Ci/NativeDispatchQueueSecurity.md",
-      "Branch": "codex/provisional-inference-survivor",
-      "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/403",
+      "Branch": "codex/solidworks-assembly-tessellation",
+      "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/404",
       "Exit": "Inherited CodeQL and process-fixture failures repaired; exact planning output regenerated; current-head PR CI and configured approval pass before reenrolment; fresh candidate acceptance remains required",
-      "Blocker": "Current-head remote CI and configured review pending; reviewer spending limit unchanged; native project sync unavailable"
+      "Blocker": "Owner authorized dependency-only quality classification on 2026-12-01 after candidate 8e350914e2d05555fd1fd2138dedc0d949eaa1aa reported 57 dependency findings. Exact rebuilt source-map ownership, security/first-party fail-closed classifier and original SARIF receipts implemented; process coverage added; static verification and hosted queue acceptance pending; native project synchronization unavailable"
     },
     {
       "Id": "ReviewerSourcePages",
@@ -1293,6 +1293,21 @@
       "Branch": "fix/review-source-pages-20261130",
       "Exit": "Exact full-source MCP coverage and transport bounds pass; hosted review completes under the unchanged one-dollar cap; current-head approval and native queue acceptance pass",
       "Blocker": "Candidate 78c5fb3f8 failed client transport and transient supervisor observation; fixture output arguments and bounded log observer handshake repaired; real supervisor integration and delayed observation passed locally; fresh CI and approval plus native queue acceptance and cost measurements pending; native project synchronization unavailable"
+    },
+    {
+      "Id": "Pr403QueueSecurity",
+      "Name": "Repair PR 403 inherited queue security and process fixtures",
+      "Status": "active",
+      "Owner": "jdharcourt",
+      "Agent": "T3 Code Codex session fix/merge-queue-monitor-20261130",
+      "Runner": "OpenAI",
+      "Parent": "AccountReviewer",
+      "Dependencies": [],
+      "Source": "Documentation/Changes/Ci/NativeDispatchQueueSecurity.md",
+      "Branch": "codex/provisional-inference-survivor",
+      "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/403",
+      "Exit": "Inherited CodeQL and process-fixture failures repaired; exact planning output regenerated; current-head PR CI and configured approval pass before reenrolment; fresh candidate acceptance remains required",
+      "Blocker": "Current-head remote CI and configured review pending; reviewer spending limit unchanged; native project sync unavailable"
     },
     {
       "Id": "ReviewerBudgetCompletion",

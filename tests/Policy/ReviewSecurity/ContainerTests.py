@@ -122,7 +122,9 @@ def CheckContainer(TmpPath: Path) -> None:
         ],
         env={
             **OsTools.environ,
-            "KIT_BUNDLE_PYTHON": SysTools.executable,
+            "PATH": str(Path(SysTools.executable).parent)
+            + OsTools.pathsep
+            + OsTools.environ.get("PATH", ""),
         },
         capture_output=True,
         text=True,

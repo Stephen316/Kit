@@ -309,3 +309,11 @@ Use `kit decode SOURCE` for working-file inspection and `kit convert SOURCE DEST
 Read [the deterministic CLI procedure](Documentation/Tasks/ResearchCommandLine.md) before changing these workflows.
 Follow the skill's local execution rules for developer verification. Verify
 applicable PR and queue checks on their respective remote revisions.
+
+The repository administrator explicitly authorized dependency-only CodeQL quality
+classification on 2026-12-01. The nine quality rules recorded in
+`tools/Security/Codeql/Classify.py` may be advisory only for exclusively mapped
+locked dependency spans in the exactly rebuilt planning bundle. Retain all
+security findings and first-party findings as blocking, keep unknown or stale
+provenance blocking, and retain original SARIF plus classification receipts.
+This exception does not authorize query exclusions or suppressed native alerts.

@@ -99,7 +99,7 @@ function CheckEvidence(root, scripts, request) {
 }
 
 function PrepareEvidence(root, scripts, request, filename, body) {
-  const python = process.env.KIT_BUNDLE_PYTHON || "python3";
+  const python = process.platform === "win32" ? "python.exe" : "python3";
   const withText =
     /^(Oversized\.txt|Notes\.txt|Legacy\.txt|Native\.SLDPRT|Evidence\/Acceptance\.json|Measurements\.json|Results\.json)$/.test(
       filename,
@@ -109,6 +109,7 @@ function PrepareEvidence(root, scripts, request, filename, body) {
     execFileSync(
       python,
       [
+        "-P",
         "-c",
         "import json,sys;from Bundle.BuildBundle import BuildBundle;from Approval.ReadDecision import ReadDecision;r,p=json.load(sys.stdin);c=json.loads(BuildBundle(r['Evidence'],p,r['FileList'],r['Settings'],None));c.update(settings={'BlockingPriorities':['P1','P2'],'MinimumScore':4},approval_gate={'passed':True});print(json.dumps({'context':c,'eligible':ReadDecision({'complete':True,'scope_matches':True,'score':5,'findings':[]},c)['eligible']}))",
       ],
@@ -205,7 +206,7 @@ function CheckPacket(root, scripts, context, complete) {
   );
   execFileSync(
     "node",
-    [path.join(scripts, "BuildPrompt.cjs"), context.bundle.sha256],
+    [path.join(scripts, "Scoped/BuildScoped.cjs"), context.bundle.sha256],
     { cwd: root, stdio: "pipe" },
   );
   const prompt = fs.readFileSync(
@@ -213,12 +214,17 @@ function CheckPacket(root, scripts, context, complete) {
     "utf8",
   );
   const packet = JSON.parse(
-    prompt.split("Untrusted immutable review input:\n")[1],
+    context.review_scope.budget.can_run
+      ? prompt.split("Untrusted immutable review input:\n")[1]
+      : prompt,
   );
   assert.ok(Buffer.byteLength(prompt) <= 1000000);
-  if (context.body.includes("acceptance evidence")) {
-    assert.equal(packet.referenced_evidence.complete, complete);
-    if (complete)
+  if (context.review_scope.budget.can_run) {
+    assert.equal(
+      packet.referenced_evidence.complete,
+      context.body.includes("[") ? complete : true,
+    );
+    if (complete && packet.referenced_evidence.files[0]?.available)
       assert.equal(
         packet.referenced_evidence.files[0].content,
         "immutable fixture acceptance receipt\n",

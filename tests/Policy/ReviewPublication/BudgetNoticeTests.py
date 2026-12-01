@@ -78,7 +78,7 @@ def CheckBudgetNote(TmpPath: Path, CaseName: str) -> None:
         else (
             "did not complete successfully"
             if CaseName == "runtime"
-            else "$40.00" if CaseName == "daily" else "$1.20"
+            else "$100.00" if CaseName == "daily" else "$1.20"
         )
     ) in State["comments"][0]["body"]
     assert "no code approval" in State["comments"][0]["body"].lower()

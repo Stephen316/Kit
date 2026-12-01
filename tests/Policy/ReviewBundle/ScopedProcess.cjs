@@ -7,7 +7,7 @@ const { CheckEvidence } = require("./ScopedEvidence.cjs");
 const root = fs.mkdtempSync(path.join(os.tmpdir(), "KitScopedReview-"));
 const scripts = path.resolve(process.argv[2]);
 const run = (args) =>
-  execFileSync("node", [path.join(scripts, ...args)], {
+  execFileSync("node", [path.join(scripts, args[0]), ...args.slice(1)], {
     cwd: root,
     encoding: "utf8",
     stdio: "pipe",
@@ -135,7 +135,8 @@ try {
     files: summary.files,
   };
   write("ReviewInput/Context.json", JSON.stringify(context));
-  run(["BuildPrompt.cjs", summary.sha256]);
+  assert.throws(() => run(["Scoped/BuildScoped.cjs", "0".repeat(64)]));
+  run(["Scoped/BuildScoped.cjs", summary.sha256]);
   const prompt = fs.readFileSync(
     path.join(root, "ReviewInput/Prompt.txt"),
     "utf8",
@@ -150,7 +151,7 @@ try {
   assert.ok(prompt.includes('"policy_complete":true'));
   assert.ok(prompt.includes("required acceptance at the end"));
   assert.ok(prompt.includes('"description_complete":true'));
-  assert.match(prompt, /not exhaustive|exhaustive repository coverage/);
+  assert.match(prompt, /never claim excluded material was reviewed/);
   assert.equal(
     JSON.parse(run(["Scoped/CheckScope.cjs", summary.sha256])).complete,
     true,
@@ -170,12 +171,10 @@ try {
   };
   write("ReviewInput/Context.json", JSON.stringify(context));
   if (process.platform !== "win32") {
-    const python = process.env.KIT_BUNDLE_PYTHON || "python3";
+    const python = process.platform === "win32" ? "python.exe" : "python3";
     write(
       "docker",
-      "#!" +
-        python +
-        "\n" +
+      "#!/usr/bin/env python3\n" +
         fs.readFileSync(
           path.resolve(__dirname, "../ReviewRuntime/ScopedTransport.py"),
           "utf8",
@@ -206,15 +205,16 @@ try {
       execFileSync(
         python,
         [
+          "-P",
           "-c",
-          "import json,os,sys;from Runtime.RunProcess import RunProcess;RunProcess(json.loads(sys.argv[1]),sys.argv[2],0.1 if os.environ['KIT_SCOPED_CASE']=='timeout' else 30)",
+          "import json,os,sys;from Runtime.RunProcess import RunProcess;RunProcess(json.loads(sys.argv[1]),sys.stdin.read(),0.1 if os.environ['KIT_SCOPED_CASE']=='timeout' else 30)",
           JSON.stringify(runtime),
-          prompt,
         ],
         {
           cwd: root,
           stdio: "pipe",
           timeout: 60000,
+          input: prompt,
           env: {
             ...process.env,
             PATH: root + path.delimiter + process.env.PATH,

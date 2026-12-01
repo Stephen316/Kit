@@ -6,7 +6,12 @@ from interchange.Features.Offsets.FaceOffset import FaceOffset
 
 
 # filtered offset views record intentional geometry omission only after their complete graph validates
-def FilterMetadata(Document: CadDocument, IncludeBrep: bool) -> TypeMap[str, object]:
+def FilterMetadata(
+    Document: CadDocument, IncludeBrep: bool, IncludeMesh: bool
+) -> TypeMap[str, object]:
+    Metadata = Document.metadata
+    if not IncludeMesh and "assembly_mesh_count" in Metadata:
+        Metadata = FreezeMapping({**Metadata, "assembly_mesh_count": 0})
     if (
         not IncludeBrep
         and Document.brep is not None
@@ -16,5 +21,5 @@ def FilterMetadata(Document: CadDocument, IncludeBrep: bool) -> TypeMap[str, obj
         )
     ):
         Document.assert_valid()
-        return FreezeMapping({**Document.metadata, "kit.omitted_brep": True})
-    return Document.metadata
+        return FreezeMapping({**Metadata, "kit.omitted_brep": True})
+    return Metadata

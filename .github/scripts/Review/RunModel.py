@@ -19,7 +19,11 @@ def RunModel() -> None:
     ProcessTools.run(
         [
             "node",
-            ".github/scripts/Review/Bundle/BuildPrompt.cjs",
+            (
+                ".github/scripts/Review/Bundle/Scoped/BuildScoped.cjs"
+                if Runtime.get("review_mode") == "adaptive-diff"
+                else ".github/scripts/Review/Bundle/BuildPrompt.cjs"
+            ),
             str(BundleData["sha256"]),
         ],
         check=True,

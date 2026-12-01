@@ -60,7 +60,7 @@ def CheckBudgetFlow(CaseName: str) -> None:
         if CaseName in ("empty", "reconciled", "lastslot"):
             assert cast(dict[str, int], State["reservations"])["9999:1"] == 1200000000
     assert Report["allowed"] is (CaseName in ("empty", "reconciled", "lastslot"))
-    assert Report["daily_budget_cents"] == 4000
+    assert Report["daily_budget_cents"] == 10000
     assert Report["review_budget_cents"] == 120
     assert Report["observed_and_reserved_nano_usd"] == (
         0
@@ -68,7 +68,7 @@ def CheckBudgetFlow(CaseName: str) -> None:
         else (
             640000000
             if CaseName == "reconciled"
-            else 38800000000 if CaseName == "lastslot" else 40000000000
+            else 98800000000 if CaseName == "lastslot" else 100000000000
         )
     )
 
@@ -138,5 +138,5 @@ def CheckSettlement() -> None:
             )
             assert Result.returncode == 0, Result.stderr
             State = JsonTools.loads((WorkPath / "State.json").read_text())
-            assert State["spent_nano_usd"] == 38900000000
+            assert State["spent_nano_usd"] == 98900000000
             assert State["reservations"] == {}

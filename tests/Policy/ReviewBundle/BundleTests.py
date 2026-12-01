@@ -13,7 +13,12 @@ def CheckBundle() -> None:
             str(Path(__file__).with_name("RunBundle.cjs")),
             str(RootPath / ".github/scripts/Review/Bundle"),
         ],
-        env={**OsTools.environ, "KIT_BUNDLE_PYTHON": SysTools.executable},
+        env={
+            **OsTools.environ,
+            "PATH": str(Path(SysTools.executable).parent)
+            + OsTools.pathsep
+            + OsTools.environ.get("PATH", ""),
+        },
         check=False,
         capture_output=True,
         text=True,
@@ -31,7 +36,12 @@ def CheckScoped() -> None:
             str(Path(__file__).with_name("ScopedProcess.cjs")),
             str(RootPath / ".github/scripts/Review/Bundle"),
         ],
-        env={**OsTools.environ, "KIT_BUNDLE_PYTHON": SysTools.executable},
+        env={
+            **OsTools.environ,
+            "PATH": str(Path(SysTools.executable).parent)
+            + OsTools.pathsep
+            + OsTools.environ.get("PATH", ""),
+        },
         check=False,
         capture_output=True,
         text=True,

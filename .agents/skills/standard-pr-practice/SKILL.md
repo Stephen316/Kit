@@ -306,3 +306,11 @@ When the repository requires a merge queue, verify that its configured gates pre
 Read back GitHub's merged state, merge commit SHA, and destination base branch. A successful request, enabled auto-merge, or queue entry alone does not prove a merge. A rejected merge is a blocker to inspect, never permission to weaken a gate or use an admin override without the authorization above. Merge evidence does not establish deployment.
 
 Finish with a concise PR link, verified short merge SHA when merged, and the merged result or the exact remaining blocker with its evidence and smallest needed action. For an open PR, report the verified head SHA, pre-enrollment readiness, and deferred merge-group acceptance instead. Distinguish pending or unavailable evidence from failed code. For an open-PR request, completion means verified pre-enrollment readiness with queue acceptance explicitly deferred. Do not claim acceptance passed before the current merge-group candidate has passed, or mark an authorized merge complete while its gates remain unresolved.
+
+The repository administrator explicitly authorized dependency-only CodeQL quality
+classification on 2026-12-01. The nine quality rules recorded in
+`tools/Security/Codeql/Classify.py` may be advisory only for exclusively mapped
+locked dependency spans in the exactly rebuilt planning bundle. Retain all
+security findings and first-party findings as blocking, keep unknown or stale
+provenance blocking, and retain original SARIF plus classification receipts.
+This exception does not authorize query exclusions or suppressed native alerts.

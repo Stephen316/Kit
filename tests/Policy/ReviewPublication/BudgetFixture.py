@@ -6,7 +6,7 @@ from pathlib import Path
 # real reservation processes share one server shaped ledger regardless of which worker starts them
 def BudgetFixture(WorkPath: Path, CaseName: str) -> None:
     Reservations: dict[str, int] = (
-        {f"{100 + Index}:1": 1000000000 for Index in range(40)}
+        {f"{100 + Index}:1": 1000000000 for Index in range(100)}
         if CaseName == "sharedfull"
         else {}
     )
@@ -18,7 +18,7 @@ def BudgetFixture(WorkPath: Path, CaseName: str) -> None:
             else (
                 640000000
                 if CaseName == "reconciled"
-                else 38800000000 if CaseName == "lastslot" else 0
+                else 98800000000 if CaseName == "lastslot" else 0
             )
         ),
         "reservations": Reservations,
