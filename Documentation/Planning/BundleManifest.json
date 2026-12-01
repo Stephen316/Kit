@@ -1,8 +1,10 @@
 {
+  "re/automation/Planning/Board/Build.mjs": "e26fa856454e5233c4ea09839a34e76423face26cc057d3950af08e3a43b1a0e",
   "re/automation/Planning/Board/Board.jsx": "f621e0d9972d3ac35c09aaea97658b3e5d13b96f18d14d356cde3d3c04c47d5e",
   "re/automation/Planning/Board/Board.css": "e131a719522da71d588b5a8750bffed948264e81d6b6b2cb8f727d775a8e2e76",
   "re/automation/Planning/Board/package.json": "2092945748c03a30a1e0b2d82a3846a04a5090c83dacff8897d2499e9d9b4cb7",
   "re/automation/Planning/Board/package-lock.json": "0bcdaebbd8c59f432c8d35c05f5aeeb1d4a866a48844ed0e824252bb26bb8e0a",
-  "Documentation/Planning/Generated/Board.js": "415a3e54efd1b737c0884c31d1f9c30ecd66b0878b95d9eee1b8f61089f3797b",
-  "Documentation/Planning/Generated/Board.css": "53461e6dd36d9ca1d06a9ae0f3c6af2538e8146cd88bf01f5cbc184664b59dd9"
+  "Documentation/Planning/Generated/Board.js": "0f63470e4c1645a6c3bff9333383078ddb7103e45e0a889fb34d6e23ac1f600f",
+  "Documentation/Planning/Generated/BoardSourceMap.json": "0b6e1155ef6b4362dc9b3ed60752ff7d7c859cc954504a5362cf285ca122bdd1",
+  "Documentation/Planning/Generated/Board.css": "78c1deda735d24df9be803cb0fdc321657ebf5a4d133f02c2fc9fbe28ff42148"
 }

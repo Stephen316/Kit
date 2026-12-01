@@ -68,7 +68,46 @@ M6 requires all promised routes, not merely the first narrow release subset.
 B14 can qualify earlier subsets while B06–B09 continue.
 B03's parent is not complete merely because its deterministic scheduler has process evidence.
 B04's parent is not complete merely because controlled constructor probes exist.
-The [P03 constraint intent scope](../Reference/Research/AutomationSteps.md#a12-solidworks-writer-research) covers source-bound logical input for one constrained rectangle in [PR #314](https://github.com/TryUniCAD/Kit/pull/314). The [Fusion cuboid generator](https://github.com/TryUniCAD/Kit/pull/307) and [native SOLIDWORKS plane witness](https://github.com/TryUniCAD/Kit/pull/310) cover separate bounded research milestones. Full source and public writer qualification remain open.
+The [P03 constraint intent scope](../Reference/Research/AutomationSteps.md#a12-solidworks-writer-research) covers source-bound logical input for one constrained rectangle in [PR #314](https://github.com/TryUniCAD/Kit/pull/314). [PR #325](https://github.com/TryUniCAD/Kit/pull/325) generates the bounded candidate from a persisted request. Its [independent SDK readback](../Changes/Research/Encoder/ConstrainedBoss/ConstrainedBossSdkReadback.md) records the default geometry refusal and the design-only relation-order difference. The [Fusion cuboid generator](https://github.com/TryUniCAD/Kit/pull/307) and [native SOLIDWORKS plane witness](https://github.com/TryUniCAD/Kit/pull/310) cover separate bounded research milestones. The [installed P03 admission matrix](../Changes/Research/Readers/Comparison/PinnedPublicAdmission.md) records the current native-history and material refusals. Full source and public writer qualification remain open. [PR #335](https://github.com/TryUniCAD/Kit/pull/335)
+
+`A13-P03FusionBossRequest` verifies a source-free replay through the existing Fusion research Boss writer. The shared encoder worker owns request custody. The agreed scope includes the existing Fusion research probe files. The scope keeps the source Origin, ordered sketch relations and Boss operation distinct from the generated target roles. Two fresh processes reproduce the archive, and public strict readback returns a read-only document. Full history and vendor acceptance remain open. [PR #339](https://github.com/TryUniCAD/Kit/pull/339) · [Replay evidence](../Changes/Research/Readers/Comparison/FusionBossRequestReplay.md) · [Owning register](../Reference/Research/AutomationSteps.md#step-register)
+
+`B04-SW2026-PARTITION-VERTEX-BOUNDARIES` is active in the SOLIDWORKS reader lane on `codex/sw-active-partition-vertex-read`. The [separate delivery PR #340](https://github.com/TryUniCAD/Kit/pull/340) is open. It depends on the [PR #121 reader](https://github.com/TryUniCAD/Kit/pull/121) at `c0a401a607` and the existing B04 partition proof. It must validate whole-owned vertex boundaries through the existing complete graph check and recover only absent active partitions. Existing legacy and terminal-fin behavior remain required. [Child claim](https://github.com/TryUniCAD/Kit/pull/334#issuecomment-7183089655) [B04 partition proof](https://github.com/TryUniCAD/Kit/blob/c0a401a607759fb0c2589647c2a22af65ebb7ce1/re/solidworks/records/SdkPrismPartition2026.md)
+
+`A13-P03FusionNativePlan` adds a sealed preparation path for the exact [generated Fusion Boss](https://github.com/TryUniCAD/Kit/pull/339). The shared owner verifies the request, archive, report, helper code and healthy control for the existing two-phase witness. Preparation produces a plan for later native execution. Non-macOS preparation remains offline only. [PR #342](https://github.com/TryUniCAD/Kit/pull/342) · [Verified offline plan](../Changes/Research/Readers/Comparison/FusionBossNativePlan.md) · [Owning register](../Reference/Research/AutomationSteps.md#step-register)
+
+## B08-ReaderWriterSwarm
+
+Task `A16-ReaderWriterSwarm` is active under the
+[automation register](../Reference/Research/AutomationSteps.md#a16-readerwriterswarm-reader-and-writer-implementation).
+Codex session `01a2312a-51f2-7e61-8a76-99cd097a511f` coordinates three implementation workers.
+The SOLIDWORKS, Fusion and shared-conversion packages retain separate ownership.
+Delivery is consolidated into [PR #437](https://github.com/TryUniCAD/Kit/pull/437),
+[PR #440](https://github.com/TryUniCAD/Kit/pull/440) and [PR #441](https://github.com/TryUniCAD/Kit/pull/441).
+Superseded PRs #438 and #439 are closed after verified content preservation.
+Their dependencies and observable exits remain in that register.
+
+Existing PRs retain their scoped implementations.
+The collision snapshot records refreshed forge states and exact head/base revisions.
+A branch implementation is distinct from integrated production support.
+Each new delivery retains missing source semantics, native evidence and held-out requirements explicitly.
+B02–B07 remain unfinished until their own acceptance conditions pass.
+The [compatibility refresh](../Changes/Planning/ReaderWriterCompatibilityRefresh.md) records 152 passing checks on exact newer source revisions and preserves the earlier 137-check record.
+Selected native edit evidence and research constructors retain their own narrower qualification limits.
+The [expanded verification checkpoint](../Changes/Planning/ReaderWriterVerificationExpansion.md) retains the original checkout failures, independent source-value defect and repaired preparation checks.
+Public candidate preparation remains separate from qualified native publication; exact material ownership, general color behavior and broader source semantics remain active work.
+The [intake verification checkpoint](../Changes/Planning/ReaderWriterIntakeVerification.md) records 205 selected cases verified across the initial run and a fixture-complete retry.
+It preserves both original reports and does not qualify later source revisions or native publication.
+The [publication admission checkpoint](../Changes/Planning/ReaderWriterPublicationVerification.md) records 38 selected SDK/CLI cases across retained attempts.
+The checked route still has no qualified native receipt.
+The SOLIDWORKS reader owns binary analysis separately from the shared native application's sole owner.
+The [measured progress checkpoint](../Changes/Planning/ReaderWriterMeasuredProgress.md) adds a passing 27-case SDK/CLI composition and independently checked native reports.
+It retains the unfinished input-handle alias repair, annular circle/profile/radial projection and saved-body ownership.
+Separate material-role diagnostics do not qualify the new blue/green production candidates.
+The [linked-reader checkpoint](../Changes/Planning/ReaderWriterLinkedReaderVerification.md) records the verified handle-alias repair, sixteen annular reads and the twelve-case targeted follow-up after two retained first-body assertion failures.
+Blue now has an eight-lifetime two-driver native bracket with independent root replay; legacy appearance, texture mapping and two linked material identity differences still block publication.
+Independent green native and mapping-rule held-out evidence, selected annular regions and saved-body partition ownership remain open.
+See the [delivery record](../Changes/Planning/ReaderWriterSwarmDelivery.md).
 
 ## B14-RecordDecodeCache: JSON reconstruction performance
 
@@ -80,6 +119,22 @@ The [change entry](../Changes/Research/Readers/Performance/RecordLayoutCache.md)
 This task does not change the supported format boundary or close B14 release qualification.
 
 ## Important gap boundaries
+
+### B08-SW-ASSEMBLY-TESSELLATION
+
+The reader verification swarm owns the SOLIDWORKS assembly inspection repair
+on `codex/solidworks-assembly-tessellation`, delivered in [PR #404](https://github.com/TryUniCAD/Kit/pull/404).
+The repair depends on the existing strict component resolution path and tracked
+assembly controls. It omits returned meshes when the caller disables tessellation
+and preserves the cached evidence required for source resolution.
+The exit requires valid public SDK results for path, isolated bytes, and linked
+assemblies, plus current revision CI and configured review. Three focused SDK
+integration cases passed on Python 3.14.6. The bounded reviewer repair is owned by
+jdharcourt under `Pr404QueueSecurity`: the shared recursive filter also clears mesh
+references from embedded and linked embedded assembly definitions. Two additional
+SDK/archive integration cases passed against the repaired checkout. Fresh revision
+CI and configured review remain pending; merge-group acceptance remains separate.
+[Change entry](../Changes/Solidworks/Inspection/Assemblies/SolidworksAssemblyTessellation.md)
 
 ### B10-RunDefaults
 

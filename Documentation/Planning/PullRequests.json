@@ -1,7 +1,7 @@
 {
-  "ObservedOn": "2026-11-29",
+  "ObservedOn": "2026-12-01",
   "Repository": "TryUniCAD/Kit",
-  "Purpose": "Fresh native open PR inventory and refreshed state of previously open deliveries; retained closed history preserves scope links; approvals and acceptance require fresh revision-bound evidence",
+  "Purpose": "Three active swarm package PRs refreshed at 2026-12-01 15:55:44 UTC; other rows retain previous recorded observations; this is a checkpoint, not live status or acceptance evidence Rows retain individually recorded observation times; newer accepted main observations are preserved.",
   "PullRequests": [
     {
       "number": 409,
@@ -9,11 +9,15 @@
       "url": "https://github.com/TryUniCAD/Kit/pull/409",
       "author": "Stephen316",
       "headBranch": "codex/review-complete-source-budget",
+      "headSha": "fa2d6fe5e2ea4e25ffa985a47dc73aba44aa9244",
       "baseBranch": "main",
+      "baseSha": "ddbc0f51970a8112913961b1638fa5a0ba227af3",
       "state": "merged",
       "isDraft": false,
-      "reviewDecision": "changes-requested",
-      "checksState": "passing"
+      "observedOn": "2026-12-01",
+      "reviewDecision": "approved",
+      "checksState": "passing",
+      "updatedAt": "2026-11-29T19:23:18Z"
     },
     {
       "number": 413,
@@ -21,11 +25,15 @@
       "url": "https://github.com/TryUniCAD/Kit/pull/413",
       "author": "jdharcourt",
       "headBranch": "feat/reviewer-live-deployment-20261129",
+      "headSha": "5e3e413030e4cc233bbe018a69eebd9f3fe93053",
       "baseBranch": "main",
+      "baseSha": "8e6feaca7855b83d9b916168739249e0e69d2ff4",
       "state": "merged",
       "isDraft": false,
-      "reviewDecision": "changes-requested",
-      "checksState": "passing"
+      "observedOn": "2026-12-01",
+      "reviewDecision": "approved",
+      "checksState": "passing",
+      "updatedAt": "2026-11-29T15:50:20Z"
     },
     {
       "number": 381,
@@ -33,11 +41,15 @@
       "url": "https://github.com/TryUniCAD/Kit/pull/381",
       "author": "usehoplite",
       "headBranch": "codex/capture-resilience",
+      "headSha": "fbe83758d02a008cf5a50045b3ea6d7ac139483f",
       "baseBranch": "main",
+      "baseSha": "78a22a3df6eafb54b6b2eba36e462bbec9e8f27c",
       "state": "merged",
       "isDraft": false,
-      "reviewDecision": "changes-requested",
-      "checksState": "passing"
+      "observedOn": "2026-12-01",
+      "reviewDecision": "approved",
+      "checksState": "passing",
+      "updatedAt": "2026-11-29T20:40:17Z"
     },
     {
       "number": 366,
@@ -45,11 +57,15 @@
       "url": "https://github.com/TryUniCAD/Kit/pull/366",
       "author": "usehoplite",
       "headBranch": "hoplite/olynthos-8e5509c7",
+      "headSha": "461272beaf3416f187821b817477395e1063cc01",
       "baseBranch": "main",
+      "baseSha": "1619f00bf532caad262d1557bd69281179e5c497",
       "state": "merged",
       "isDraft": false,
+      "observedOn": "2026-12-01",
       "reviewDecision": "approved",
-      "checksState": "failing"
+      "checksState": "failing",
+      "updatedAt": "2026-11-29T16:45:17Z"
     },
     {
       "number": 374,
@@ -57,11 +73,15 @@
       "url": "https://github.com/TryUniCAD/Kit/pull/374",
       "author": "usehoplite",
       "headBranch": "codex/sketch-stream-inventory",
+      "headSha": "021e569809e700ff4928f65f6e1ceb5c45b5965c",
       "baseBranch": "main",
+      "baseSha": "1619f00bf532caad262d1557bd69281179e5c497",
       "state": "merged",
       "isDraft": false,
+      "observedOn": "2026-12-01",
       "reviewDecision": "approved",
-      "checksState": "failing"
+      "checksState": "failing",
+      "updatedAt": "2026-11-29T17:12:35Z"
     },
     {
       "number": 379,
@@ -69,11 +89,15 @@
       "url": "https://github.com/TryUniCAD/Kit/pull/379",
       "author": "usehoplite",
       "headBranch": "hoplite/solidworks-brep-carriers",
+      "headSha": "1fa27078af3bdbc5261e29693a3a31d22433b00b",
       "baseBranch": "main",
+      "baseSha": "1619f00bf532caad262d1557bd69281179e5c497",
       "state": "merged",
       "isDraft": false,
+      "observedOn": "2026-12-01",
       "reviewDecision": "approved",
-      "checksState": "failing"
+      "checksState": "failing",
+      "updatedAt": "2026-11-29T17:12:34Z"
     },
     {
       "number": 382,
@@ -81,11 +105,15 @@
       "url": "https://github.com/TryUniCAD/Kit/pull/382",
       "author": "usehoplite",
       "headBranch": "codex/offline-research-metrics",
+      "headSha": "c3306ea4a5c99b805faa5cf9d20ba413f28eacc2",
       "baseBranch": "main",
+      "baseSha": "b48f5b98a135883905558f85b3d29efa2e3c4187",
       "state": "merged",
       "isDraft": false,
+      "observedOn": "2026-12-01",
       "reviewDecision": "approved",
-      "checksState": "passing"
+      "checksState": "passing",
+      "updatedAt": "2026-11-29T16:45:17Z"
     },
     {
       "number": 385,
@@ -93,12 +121,15 @@
       "url": "https://github.com/TryUniCAD/Kit/pull/385",
       "author": "usehoplite",
       "headBranch": "hoplite/sybaris-29ba7c65",
+      "headSha": "ebc532413582877777f60e62a9327fb014108443",
       "baseBranch": "main",
-      "state": "open",
+      "baseSha": "91a73de348894a5791a51b977cd6fe0fe677a617",
+      "state": "merged",
       "isDraft": false,
+      "observedOn": "2026-12-01",
       "reviewDecision": "approved",
       "checksState": "passing",
-      "updatedAt": "2026-11-29T21:22:09Z"
+      "updatedAt": "2026-11-29T23:33:36Z"
     },
     {
       "number": 200,
@@ -106,12 +137,12 @@
       "url": "https://github.com/TryUniCAD/Kit/pull/200",
       "author": "odinglyn0",
       "headBranch": "codex/solidworks-config-direct-owner",
+      "headSha": "2512755540a65f835db2f6077892afec9566fb7e",
       "baseBranch": "main",
+      "baseSha": "b48f5b98a135883905558f85b3d29efa2e3c4187",
       "state": "open",
       "isDraft": false,
-      "reviewDecision": "approved",
-      "checksState": "failing",
-      "updatedAt": "2026-11-29T13:06:54Z"
+      "observedOn": "2026-12-01"
     },
     {
       "number": 314,
@@ -119,24 +150,28 @@
       "url": "https://github.com/TryUniCAD/Kit/pull/314",
       "author": "Stephen316",
       "headBranch": "codex/p03-constrained-boss-intent",
+      "headSha": "21888e435c9f6a1b2a1c1e2fcfbf3468b8e9cf3e",
       "baseBranch": "main",
+      "baseSha": "1619f00bf532caad262d1557bd69281179e5c497",
       "state": "merged",
       "isDraft": false,
+      "observedOn": "2026-12-01",
       "reviewDecision": "approved",
-      "checksState": "failing"
+      "checksState": "failing",
+      "updatedAt": "2026-11-29T17:12:36Z"
     },
     {
       "number": 367,
       "title": "docs(research): reconcile the automation register with merged PR 288",
       "url": "https://github.com/TryUniCAD/Kit/pull/367",
-      "author": "usehoplite",
+      "author": "usehoplite[bot]",
       "headBranch": "codex/automation-register-pr288-status",
+      "headSha": "d5eca450817266e24bfe8a39762e54cb08d56f11",
       "baseBranch": "main",
+      "baseSha": "54e4a19ce6539ca69fcaeb2e7507bb3770f5c32e",
       "state": "open",
       "isDraft": false,
-      "reviewDecision": "changes-requested",
-      "checksState": "failing",
-      "updatedAt": "2026-11-29T17:19:45Z"
+      "observedOn": "2026-12-01"
     },
     {
       "number": 368,
@@ -144,11 +179,15 @@
       "url": "https://github.com/TryUniCAD/Kit/pull/368",
       "author": "usehoplite",
       "headBranch": "codex/solidworks-family-version-coverage",
+      "headSha": "f52ab1f00c2106bfb0e85ed0f3f2a1c0e9b5e9d2",
       "baseBranch": "main",
+      "baseSha": "1619f00bf532caad262d1557bd69281179e5c497",
       "state": "merged",
       "isDraft": false,
+      "observedOn": "2026-12-01",
       "reviewDecision": "approved",
-      "checksState": "failing"
+      "checksState": "failing",
+      "updatedAt": "2026-11-29T17:25:09Z"
     },
     {
       "number": 369,
@@ -156,11 +195,15 @@
       "url": "https://github.com/TryUniCAD/Kit/pull/369",
       "author": "usehoplite",
       "headBranch": "codex/sketch-dimension-fields",
+      "headSha": "72ff3aa752a1812c2a5b480b4b48b8260bf19676",
       "baseBranch": "main",
+      "baseSha": "1619f00bf532caad262d1557bd69281179e5c497",
       "state": "merged",
       "isDraft": false,
+      "observedOn": "2026-12-01",
       "reviewDecision": "approved",
-      "checksState": "failing"
+      "checksState": "failing",
+      "updatedAt": "2026-11-29T17:07:52Z"
     },
     {
       "number": 370,
@@ -168,11 +211,15 @@
       "url": "https://github.com/TryUniCAD/Kit/pull/370",
       "author": "usehoplite",
       "headBranch": "codex/nov25-capture-failures",
+      "headSha": "73dd648118e662b16835a9ea6d67273ec2b7f796",
       "baseBranch": "main",
+      "baseSha": "1619f00bf532caad262d1557bd69281179e5c497",
       "state": "merged",
       "isDraft": false,
+      "observedOn": "2026-12-01",
       "reviewDecision": "approved",
-      "checksState": "failing"
+      "checksState": "failing",
+      "updatedAt": "2026-11-29T17:10:31Z"
     },
     {
       "number": 371,
@@ -180,11 +227,15 @@
       "url": "https://github.com/TryUniCAD/Kit/pull/371",
       "author": "usehoplite",
       "headBranch": "codex/v2026-control-admission",
+      "headSha": "b49b3816d8d04db2c24c7fdd1c59f65b9224acc7",
       "baseBranch": "main",
+      "baseSha": "1619f00bf532caad262d1557bd69281179e5c497",
       "state": "merged",
       "isDraft": false,
+      "observedOn": "2026-12-01",
       "reviewDecision": "approved",
-      "checksState": "failing"
+      "checksState": "failing",
+      "updatedAt": "2026-11-29T17:10:31Z"
     },
     {
       "number": 372,
@@ -192,11 +243,15 @@
       "url": "https://github.com/TryUniCAD/Kit/pull/372",
       "author": "usehoplite",
       "headBranch": "codex/nov25-unresolved-decodes",
+      "headSha": "6564656af724a48928ff12c6aa32381881ffe810",
       "baseBranch": "main",
+      "baseSha": "1619f00bf532caad262d1557bd69281179e5c497",
       "state": "merged",
       "isDraft": false,
+      "observedOn": "2026-12-01",
       "reviewDecision": "approved",
-      "checksState": "failing"
+      "checksState": "failing",
+      "updatedAt": "2026-11-29T17:12:34Z"
     },
     {
       "number": 373,
@@ -204,11 +259,15 @@
       "url": "https://github.com/TryUniCAD/Kit/pull/373",
       "author": "usehoplite",
       "headBranch": "codex/sketch-circle-relation-fields",
+      "headSha": "0644b65c2c79170682d98d2f3b8722dadad84b5f",
       "baseBranch": "main",
+      "baseSha": "1619f00bf532caad262d1557bd69281179e5c497",
       "state": "merged",
       "isDraft": false,
+      "observedOn": "2026-12-01",
       "reviewDecision": "approved",
-      "checksState": "failing"
+      "checksState": "failing",
+      "updatedAt": "2026-11-29T17:12:34Z"
     },
     {
       "number": 378,
@@ -216,11 +275,15 @@
       "url": "https://github.com/TryUniCAD/Kit/pull/378",
       "author": "usehoplite",
       "headBranch": "offline/feature-definitions",
+      "headSha": "74e3c4900bfe5195ff62828adcaa01c329af2217",
       "baseBranch": "main",
+      "baseSha": "1619f00bf532caad262d1557bd69281179e5c497",
       "state": "merged",
       "isDraft": false,
+      "observedOn": "2026-12-01",
       "reviewDecision": "approved",
-      "checksState": "failing"
+      "checksState": "failing",
+      "updatedAt": "2026-11-29T17:12:34Z"
     },
     {
       "number": 380,
@@ -228,37 +291,41 @@
       "url": "https://github.com/TryUniCAD/Kit/pull/380",
       "author": "usehoplite",
       "headBranch": "offline-sketch-dimension-records",
+      "headSha": "2cec5726f6197463c0fa84199cbc82b53f24dcd2",
       "baseBranch": "main",
+      "baseSha": "1619f00bf532caad262d1557bd69281179e5c497",
       "state": "merged",
       "isDraft": false,
+      "observedOn": "2026-12-01",
       "reviewDecision": "approved",
-      "checksState": "failing"
+      "checksState": "failing",
+      "updatedAt": "2026-11-29T17:12:34Z"
     },
     {
       "number": 365,
       "title": "chore(deps-dev): bump ruff from 0.17.5 to 0.17.6",
       "url": "https://github.com/TryUniCAD/Kit/pull/365",
-      "author": "dependabot",
+      "author": "dependabot[bot]",
       "headBranch": "dependabot/uv/ruff-0.17.6",
+      "headSha": "e7048434b6306a433812bc232b80e9f01bc9f83d",
       "baseBranch": "main",
+      "baseSha": "8e6feaca7855b83d9b916168739249e0e69d2ff4",
       "state": "open",
       "isDraft": false,
-      "reviewDecision": "review-required",
-      "checksState": "failing",
-      "updatedAt": "2026-11-29T13:06:04Z"
+      "observedOn": "2026-12-01"
     },
     {
       "number": 412,
       "title": "fix(review): clear latent review-script CodeQL findings and aggregation fixture failure",
       "url": "https://github.com/TryUniCAD/Kit/pull/412",
-      "author": "usehoplite",
+      "author": "usehoplite[bot]",
       "headBranch": "fix/review-latent-codeql-aggregate",
+      "headSha": "4f8f2507ecede8354e5ac25d5a2f1de62843a76b",
       "baseBranch": "main",
+      "baseSha": "78a22a3df6eafb54b6b2eba36e462bbec9e8f27c",
       "state": "open",
       "isDraft": false,
-      "reviewDecision": "approved",
-      "checksState": "passing",
-      "updatedAt": "2026-11-29T21:18:52Z"
+      "observedOn": "2026-12-01"
     },
     {
       "number": 398,
@@ -266,11 +333,15 @@
       "url": "https://github.com/TryUniCAD/Kit/pull/398",
       "author": "jdharcourt",
       "headBranch": "feat/planning-import-receipts-20261128",
+      "headSha": "151265849ffd7ffedacc7f91294b426d2c032395",
       "baseBranch": "main",
+      "baseSha": "638f5dadba5fcb9d540c06f1917916e84db5adb5",
       "state": "merged",
       "isDraft": false,
-      "reviewDecision": "approved",
-      "checksState": "passing"
+      "observedOn": "2026-12-01",
+      "reviewDecision": "review-required",
+      "checksState": "passing",
+      "updatedAt": "2026-11-29T16:17:39Z"
     },
     {
       "number": 397,
@@ -278,51 +349,54 @@
       "url": "https://github.com/TryUniCAD/Kit/pull/397",
       "author": "jdharcourt",
       "headBranch": "feat/decoded-cad-read-write-20261127",
+      "headSha": "a0ef4d2e03122a02a0d12b3762263f86d014c913",
       "baseBranch": "main",
+      "baseSha": "a994c0c94c1b9fbf62125649b2f3fecf924b0820",
       "state": "open",
       "isDraft": false,
-      "reviewDecision": "changes-requested",
-      "checksState": "passing",
-      "updatedAt": "2026-11-29T21:35:04Z"
+      "observedOn": "2026-12-01"
     },
     {
       "number": 383,
       "title": "docs: audit solidworks later-phase coverage",
       "url": "https://github.com/TryUniCAD/Kit/pull/383",
-      "author": "usehoplite",
+      "author": "usehoplite[bot]",
       "headBranch": "hoplite/tegea-f1d4ae13--later-phases",
+      "headSha": "54bd84c96e1fb580b084529e0ed3003606adaac4",
       "baseBranch": "main",
+      "baseSha": "b48f5b98a135883905558f85b3d29efa2e3c4187",
       "state": "open",
       "isDraft": false,
-      "reviewDecision": "changes-requested",
-      "checksState": "passing",
-      "updatedAt": "2026-11-29T20:10:56Z"
+      "observedOn": "2026-12-01"
     },
     {
       "number": 411,
       "title": "fix(review): clear runtime security findings blocking the merge queue",
       "url": "https://github.com/TryUniCAD/Kit/pull/411",
-      "author": "usehoplite",
+      "author": "usehoplite[bot]",
       "headBranch": "fix/review-runtime-scan-findings",
+      "headSha": "89c99ec41acdb4c62ea0031b191bea3d2631e35b",
       "baseBranch": "main",
+      "baseSha": "304b8b6ec5914c0cfcc3aca4fcc0c88d905e6887",
       "state": "open",
       "isDraft": false,
-      "reviewDecision": "approved",
-      "checksState": "passing",
-      "updatedAt": "2026-11-29T21:23:17Z"
+      "observedOn": "2026-12-01"
     },
     {
       "number": 299,
       "title": "feat(fusion): read saved fixed-corner cuboids",
-      "url": "https://github.com/TryUniCAD/Kit/pull/299",
+      "url": "https://github.com/tryunicad/kit/pull/299",
       "author": "Stephen316",
       "headBranch": "codex/fusion-saved-cuboid-roundtrip",
+      "headSha": "b517b8dc4a4995a6cb63f84a12b27cb64255609d",
       "baseBranch": "main",
-      "state": "open",
+      "baseSha": "05de907b907b010d8bbb88667004f344f4b644cd",
+      "state": "merged",
       "isDraft": false,
-      "reviewDecision": "changes-requested",
-      "checksState": "failing",
-      "updatedAt": "2026-11-28T23:06:03Z"
+      "observedOn": "2026-12-01",
+      "reviewDecision": null,
+      "checksState": "passing",
+      "ObservedOn": "2026-11-30"
     },
     {
       "number": 121,
@@ -330,12 +404,12 @@
       "url": "https://github.com/TryUniCAD/Kit/pull/121",
       "author": "odinglyn0",
       "headBranch": "codex/solidworks-2026-native",
+      "headSha": "9e622542ab662366a47eb45f7b4761c2e5682694",
       "baseBranch": "main",
+      "baseSha": "2a11680d389beebd999619fb763b2c7df121b3b6",
       "state": "open",
       "isDraft": false,
-      "reviewDecision": "review-required",
-      "checksState": "failing",
-      "updatedAt": "2026-11-28T22:49:56Z"
+      "observedOn": "2026-12-01"
     },
     {
       "number": 225,
@@ -343,12 +417,12 @@
       "url": "https://github.com/TryUniCAD/Kit/pull/225",
       "author": "odinglyn0",
       "headBranch": "codex/solidworks-config-sheet-metal",
+      "headSha": "dcafdde163986b8a5f85515b82152215c42b5e6b",
       "baseBranch": "main",
+      "baseSha": "b48f5b98a135883905558f85b3d29efa2e3c4187",
       "state": "open",
       "isDraft": false,
-      "reviewDecision": "changes-requested",
-      "checksState": "failing",
-      "updatedAt": "2026-11-28T22:44:25Z"
+      "observedOn": "2026-12-01"
     },
     {
       "number": 238,
@@ -356,12 +430,12 @@
       "url": "https://github.com/TryUniCAD/Kit/pull/238",
       "author": "odinglyn0",
       "headBranch": "codex/solidworks-sweep-main-delivery",
+      "headSha": "3c55f9f0b30e67b4645774953c1684c1a198de16",
       "baseBranch": "main",
+      "baseSha": "2a11680d389beebd999619fb763b2c7df121b3b6",
       "state": "open",
       "isDraft": false,
-      "reviewDecision": "changes-requested",
-      "checksState": "failing",
-      "updatedAt": "2026-11-28T22:42:02Z"
+      "observedOn": "2026-12-01"
     },
     {
       "number": 239,
@@ -369,12 +443,12 @@
       "url": "https://github.com/TryUniCAD/Kit/pull/239",
       "author": "odinglyn0",
       "headBranch": "codex/solidworks-circle-measured-main",
+      "headSha": "c0f28702d0ee167fd67fc144bf4e9f8fa42c2210",
       "baseBranch": "main",
+      "baseSha": "2a11680d389beebd999619fb763b2c7df121b3b6",
       "state": "open",
       "isDraft": false,
-      "reviewDecision": "changes-requested",
-      "checksState": "failing",
-      "updatedAt": "2026-11-29T16:30:05Z"
+      "observedOn": "2026-12-01"
     },
     {
       "number": 247,
@@ -382,12 +456,12 @@
       "url": "https://github.com/TryUniCAD/Kit/pull/247",
       "author": "odinglyn0",
       "headBranch": "codex/solidworks-measured-thin-revolve",
+      "headSha": "2d8318b28c46119da0283f7254baf85137cd3ac2",
       "baseBranch": "codex/solidworks-measured-principal-revolve",
+      "baseSha": "fe199c82dbdfd50a9655a2868d94dbc783919e15",
       "state": "open",
       "isDraft": true,
-      "reviewDecision": "changes-requested",
-      "checksState": "failing",
-      "updatedAt": "2026-11-28T22:41:57Z"
+      "observedOn": "2026-12-01"
     },
     {
       "number": 406,
@@ -395,12 +469,12 @@
       "url": "https://github.com/TryUniCAD/Kit/pull/406",
       "author": "Stephen316",
       "headBranch": "codex/fusion-writer-native-measurement",
+      "headSha": "3c56f031986e5189fb43570f0ec8026f7e492974",
       "baseBranch": "main",
+      "baseSha": "ccd3e28ac6c300805a2da2f723d6cc6207d5de19",
       "state": "open",
       "isDraft": false,
-      "reviewDecision": "changes-requested",
-      "checksState": "passing",
-      "updatedAt": "2026-11-29T21:27:41Z"
+      "observedOn": "2026-12-01"
     },
     {
       "number": 232,
@@ -408,12 +482,12 @@
       "url": "https://github.com/TryUniCAD/Kit/pull/232",
       "author": "odinglyn0",
       "headBranch": "codex/solidworks-part-visual-member",
+      "headSha": "201db51ab16b8e8bec876423e7ef120bf95ee7f4",
       "baseBranch": "main",
+      "baseSha": "141f396f183220e691194907cdcacb7ba56d9ce6",
       "state": "open",
       "isDraft": false,
-      "reviewDecision": "changes-requested",
-      "checksState": "failing",
-      "updatedAt": "2026-11-28T21:55:49Z"
+      "observedOn": "2026-12-01"
     },
     {
       "number": 318,
@@ -421,12 +495,12 @@
       "url": "https://github.com/TryUniCAD/Kit/pull/318",
       "author": "Stephen316",
       "headBranch": "codex/fusion-generated-snapshot",
-      "baseBranch": "codex/fusion-saved-cuboid-snapshot-ownership",
-      "state": "open",
+      "headSha": "8a303365c300ed4c27f48acc3a3c2b654a094531",
+      "baseBranch": "codex/fusion-saved-cuboid-roundtrip",
+      "baseSha": "757bd29e8138fa0a3c8e460c50d59bb1c14b0fc5",
+      "state": "merged",
       "isDraft": false,
-      "reviewDecision": "changes-requested",
-      "checksState": "failing",
-      "updatedAt": "2026-11-28T21:48:38Z"
+      "observedOn": "2026-12-01"
     },
     {
       "number": 261,
@@ -434,12 +508,12 @@
       "url": "https://github.com/TryUniCAD/Kit/pull/261",
       "author": "odinglyn0",
       "headBranch": "codex/solidworks-measured-rotated-mates",
+      "headSha": "b4f273578fd83e66b0c7d95703ced106dbd17eac",
       "baseBranch": "codex/solidworks-measured-planar-mates",
+      "baseSha": "f45f428e27536fff961facd6143e6645fb45e91e",
       "state": "open",
       "isDraft": true,
-      "reviewDecision": null,
-      "checksState": "passing",
-      "updatedAt": "2026-11-28T19:54:59Z"
+      "observedOn": "2026-12-01"
     },
     {
       "number": 259,
@@ -447,12 +521,12 @@
       "url": "https://github.com/TryUniCAD/Kit/pull/259",
       "author": "odinglyn0",
       "headBranch": "codex/solidworks-measured-concave-import",
+      "headSha": "e6a83ad0204253dfb977fad503f9659a8aa77829",
       "baseBranch": "codex/solidworks-measured-local-import",
+      "baseSha": "3581b9a58d9150ad02d226e6d305bb9d3163d7cc",
       "state": "open",
       "isDraft": true,
-      "reviewDecision": null,
-      "checksState": "pending",
-      "updatedAt": "2026-11-28T19:54:54Z"
+      "observedOn": "2026-12-01"
     },
     {
       "number": 258,
@@ -460,12 +534,12 @@
       "url": "https://github.com/TryUniCAD/Kit/pull/258",
       "author": "odinglyn0",
       "headBranch": "codex/solidworks-measured-width-depth",
+      "headSha": "8ca1b7a0fe44b0bc028bc093de8cb90fb89a7d90",
       "baseBranch": "main",
+      "baseSha": "b48f5b98a135883905558f85b3d29efa2e3c4187",
       "state": "open",
       "isDraft": true,
-      "reviewDecision": "review-required",
-      "checksState": "passing",
-      "updatedAt": "2026-11-28T19:54:51Z"
+      "observedOn": "2026-12-01"
     },
     {
       "number": 256,
@@ -473,12 +547,12 @@
       "url": "https://github.com/TryUniCAD/Kit/pull/256",
       "author": "odinglyn0",
       "headBranch": "codex/solidworks-attached-radius-child",
+      "headSha": "6cd3f2cab279f64e632618d2b6068ee4406d7c4a",
       "baseBranch": "codex/solidworks-circle-measured-main",
+      "baseSha": "8d98c4e347c5ee1cfdbeae52a09eb243517540b7",
       "state": "open",
       "isDraft": true,
-      "reviewDecision": null,
-      "checksState": "passing",
-      "updatedAt": "2026-11-28T19:54:46Z"
+      "observedOn": "2026-12-01"
     },
     {
       "number": 255,
@@ -486,12 +560,12 @@
       "url": "https://github.com/TryUniCAD/Kit/pull/255",
       "author": "odinglyn0",
       "headBranch": "codex/solidworks-open-shell-typed-read",
+      "headSha": "2a0510659fc18386cec6daffd09e288c7034f44c",
       "baseBranch": "codex/solidworks-measured-distance-chamfer",
+      "baseSha": "48da1cc86a14490a10253ffe2782d7cf2415d895",
       "state": "open",
       "isDraft": true,
-      "reviewDecision": null,
-      "checksState": "passing",
-      "updatedAt": "2026-11-28T19:54:43Z"
+      "observedOn": "2026-12-01"
     },
     {
       "number": 254,
@@ -499,12 +573,12 @@
       "url": "https://github.com/TryUniCAD/Kit/pull/254",
       "author": "odinglyn0",
       "headBranch": "codex/solidworks-measured-local-import",
+      "headSha": "cefe5ce977e26a770455b35d1ef18b72cc6c107b",
       "baseBranch": "main",
+      "baseSha": "b48f5b98a135883905558f85b3d29efa2e3c4187",
       "state": "open",
       "isDraft": true,
-      "reviewDecision": "review-required",
-      "checksState": "passing",
-      "updatedAt": "2026-11-28T19:54:37Z"
+      "observedOn": "2026-12-01"
     },
     {
       "number": 252,
@@ -512,12 +586,12 @@
       "url": "https://github.com/TryUniCAD/Kit/pull/252",
       "author": "odinglyn0",
       "headBranch": "codex/solidworks-open-shell-construction",
+      "headSha": "80d2751243650487d8b800c46bf9e669c8138ced",
       "baseBranch": "codex/solidworks-measured-distance-chamfer",
+      "baseSha": "48da1cc86a14490a10253ffe2782d7cf2415d895",
       "state": "open",
       "isDraft": true,
-      "reviewDecision": null,
-      "checksState": "passing",
-      "updatedAt": "2026-11-28T19:54:28Z"
+      "observedOn": "2026-12-01"
     },
     {
       "number": 249,
@@ -525,12 +599,12 @@
       "url": "https://github.com/TryUniCAD/Kit/pull/249",
       "author": "odinglyn0",
       "headBranch": "codex/solidworks-measured-two-stock-circle",
+      "headSha": "856f8040b1e1a5ebdf3c882698295428b6ce8ff7",
       "baseBranch": "codex/solidworks-circle-measured-main",
+      "baseSha": "6881cf4529cd505f073eef72c62287ee82a3ecf3",
       "state": "open",
       "isDraft": true,
-      "reviewDecision": null,
-      "checksState": "passing",
-      "updatedAt": "2026-11-28T19:54:23Z"
+      "observedOn": "2026-12-01"
     },
     {
       "number": 248,
@@ -538,12 +612,12 @@
       "url": "https://github.com/TryUniCAD/Kit/pull/248",
       "author": "odinglyn0",
       "headBranch": "codex/solidworks-measured-revolve-ends",
+      "headSha": "cf9182d82c8abe374725dd66f60d0c5bdd61a38e",
       "baseBranch": "codex/solidworks-measured-principal-revolve",
+      "baseSha": "fe199c82dbdfd50a9655a2868d94dbc783919e15",
       "state": "open",
       "isDraft": true,
-      "reviewDecision": null,
-      "checksState": "passing",
-      "updatedAt": "2026-11-28T19:54:18Z"
+      "observedOn": "2026-12-01"
     },
     {
       "number": 246,
@@ -551,12 +625,12 @@
       "url": "https://github.com/TryUniCAD/Kit/pull/246",
       "author": "odinglyn0",
       "headBranch": "codex/solidworks-measured-fcstd-box",
+      "headSha": "7f95fd201171fcfa9a8d9e530cf62b0c1ba14369",
       "baseBranch": "main",
+      "baseSha": "c8d85d713dc357770115329e9f1bcb027dbfca4f",
       "state": "open",
       "isDraft": true,
-      "reviewDecision": "review-required",
-      "checksState": "pending",
-      "updatedAt": "2026-11-28T19:54:10Z"
+      "observedOn": "2026-12-01"
     },
     {
       "number": 245,
@@ -564,12 +638,12 @@
       "url": "https://github.com/TryUniCAD/Kit/pull/245",
       "author": "odinglyn0",
       "headBranch": "codex/solidworks-saved-sweep-read",
+      "headSha": "213009565de5fe1c8b25d57a6a45ad5db1ce55cf",
       "baseBranch": "codex/solidworks-sweep-main-delivery",
+      "baseSha": "228576933623a72fd547444950db922c2edd22a7",
       "state": "open",
       "isDraft": true,
-      "reviewDecision": null,
-      "checksState": "failing",
-      "updatedAt": "2026-11-28T19:54:07Z"
+      "observedOn": "2026-12-01"
     },
     {
       "number": 243,
@@ -577,12 +651,12 @@
       "url": "https://github.com/TryUniCAD/Kit/pull/243",
       "author": "odinglyn0",
       "headBranch": "codex/solidworks-measured-linear-pattern",
+      "headSha": "885921675984748ade5b7aa53aac21e5df3a0299",
       "baseBranch": "main",
+      "baseSha": "b48f5b98a135883905558f85b3d29efa2e3c4187",
       "state": "open",
       "isDraft": true,
-      "reviewDecision": "review-required",
-      "checksState": "passing",
-      "updatedAt": "2026-11-28T19:53:55Z"
+      "observedOn": "2026-12-01"
     },
     {
       "number": 237,
@@ -590,12 +664,12 @@
       "url": "https://github.com/TryUniCAD/Kit/pull/237",
       "author": "odinglyn0",
       "headBranch": "codex/solidworks-ellipse-delivery",
+      "headSha": "99213dfd00378610401d47d6fb88e761430915f6",
       "baseBranch": "main",
+      "baseSha": "b48f5b98a135883905558f85b3d29efa2e3c4187",
       "state": "open",
       "isDraft": true,
-      "reviewDecision": "review-required",
-      "checksState": "passing",
-      "updatedAt": "2026-11-28T19:53:52Z"
+      "observedOn": "2026-12-01"
     },
     {
       "number": 236,
@@ -603,12 +677,12 @@
       "url": "https://github.com/TryUniCAD/Kit/pull/236",
       "author": "odinglyn0",
       "headBranch": "codex/solidworks-nested-assembly-delivery",
+      "headSha": "7c8d6759274ee6174acdeeac069c1a2539d8cd14",
       "baseBranch": "main",
+      "baseSha": "b48f5b98a135883905558f85b3d29efa2e3c4187",
       "state": "open",
       "isDraft": true,
-      "reviewDecision": "review-required",
-      "checksState": "passing",
-      "updatedAt": "2026-11-28T19:53:49Z"
+      "observedOn": "2026-12-01"
     },
     {
       "number": 384,
@@ -616,11 +690,15 @@
       "url": "https://github.com/TryUniCAD/Kit/pull/384",
       "author": "usehoplite",
       "headBranch": "codex/sw-header-bounds",
+      "headSha": "360ff96a4b221f1623799b4ab572ccb91ca16d53",
       "baseBranch": "main",
+      "baseSha": "e6c899a0821977f34f7168ac04a731eee63a6144",
       "state": "merged",
       "isDraft": false,
-      "reviewDecision": "changes-requested",
-      "checksState": "passing"
+      "observedOn": "2026-12-01",
+      "reviewDecision": "approved",
+      "checksState": "passing",
+      "updatedAt": "2026-11-29T21:39:02Z"
     },
     {
       "number": 364,
@@ -628,11 +706,15 @@
       "url": "https://github.com/TryUniCAD/Kit/pull/364",
       "author": "usehoplite",
       "headBranch": "codex/supervisor-window-sampling",
+      "headSha": "bb5a9329a4e2a5d711a470e20c649a7686344075",
       "baseBranch": "main",
+      "baseSha": "1619f00bf532caad262d1557bd69281179e5c497",
       "state": "merged",
       "isDraft": false,
+      "observedOn": "2026-12-01",
       "reviewDecision": "approved",
-      "checksState": "passing"
+      "checksState": "passing",
+      "updatedAt": "2026-11-29T16:44:39Z"
     },
     {
       "number": 240,
@@ -640,12 +722,12 @@
       "url": "https://github.com/TryUniCAD/Kit/pull/240",
       "author": "odinglyn0",
       "headBranch": "codex/solidworks-measured-distance-chamfer",
+      "headSha": "559f3b74d68ab988ef0d2cc32fa8e7898d68afd3",
       "baseBranch": "main",
+      "baseSha": "68cec987d0b720762ae95f2f92799eb113d23b44",
       "state": "open",
       "isDraft": false,
-      "reviewDecision": "approved",
-      "checksState": "passing",
-      "updatedAt": "2026-11-28T19:45:39Z"
+      "observedOn": "2026-12-01"
     },
     {
       "number": 330,
@@ -653,12 +735,12 @@
       "url": "https://github.com/TryUniCAD/Kit/pull/330",
       "author": "Stephen316",
       "headBranch": "codex/sw-p03-dimension-keyword-order",
+      "headSha": "c5665fc5edd894cf80cea207be76dfc29a77c659",
       "baseBranch": "codex/p03-constrained-boss-candidate",
-      "state": "open",
+      "baseSha": "91069da35b02ccbd0c7cc7a543c9a6fd016adb52",
+      "state": "merged",
       "isDraft": false,
-      "reviewDecision": "changes-requested",
-      "checksState": "failing",
-      "updatedAt": "2026-11-28T19:10:39Z"
+      "observedOn": "2026-12-01"
     },
     {
       "number": 169,
@@ -666,12 +748,12 @@
       "url": "https://github.com/TryUniCAD/Kit/pull/169",
       "author": "Stephen316",
       "headBranch": "codex/read-scoreboard",
+      "headSha": "0c738898af66a49ba43c36ddff7f19e44500f695",
       "baseBranch": "main",
+      "baseSha": "bd16f35d5a8e5c9440c62f8c4809265ec60dd130",
       "state": "open",
       "isDraft": true,
-      "reviewDecision": "review-required",
-      "checksState": "failing",
-      "updatedAt": "2026-11-28T18:07:49Z"
+      "observedOn": "2026-12-01"
     },
     {
       "number": 405,
@@ -679,12 +761,12 @@
       "url": "https://github.com/TryUniCAD/Kit/pull/405",
       "author": "Stephen316",
       "headBranch": "codex/solidworks-native-com-accessors",
+      "headSha": "ec05c4ee740f38cda0041677a18d59d0e5f040e3",
       "baseBranch": "main",
+      "baseSha": "304b8b6ec5914c0cfcc3aca4fcc0c88d905e6887",
       "state": "open",
       "isDraft": false,
-      "reviewDecision": "review-required",
-      "checksState": "passing",
-      "updatedAt": "2026-11-29T21:20:17Z"
+      "observedOn": "2026-12-01"
     },
     {
       "number": 403,
@@ -692,12 +774,12 @@
       "url": "https://github.com/TryUniCAD/Kit/pull/403",
       "author": "Stephen316",
       "headBranch": "codex/provisional-inference-survivor",
+      "headSha": "3f75751f520a0629d059114bfda4bb40610bf1c4",
       "baseBranch": "main",
-      "state": "open",
+      "baseSha": "45134c149a82c4cf012ab2fcab8de3641ab1d18c",
+      "state": "merged",
       "isDraft": false,
-      "reviewDecision": "review-required",
-      "checksState": "passing",
-      "updatedAt": "2026-11-29T20:16:34Z"
+      "observedOn": "2026-12-01"
     },
     {
       "number": 404,
@@ -705,12 +787,12 @@
       "url": "https://github.com/TryUniCAD/Kit/pull/404",
       "author": "Stephen316",
       "headBranch": "codex/solidworks-assembly-tessellation",
+      "headSha": "61eaf933e00720944f63754fd27d2f37790b2a0a",
       "baseBranch": "main",
+      "baseSha": "304b8b6ec5914c0cfcc3aca4fcc0c88d905e6887",
       "state": "open",
       "isDraft": false,
-      "reviewDecision": "review-required",
-      "checksState": "passing",
-      "updatedAt": "2026-11-29T20:13:57Z"
+      "observedOn": "2026-12-01"
     },
     {
       "number": 396,
@@ -718,12 +800,12 @@
       "url": "https://github.com/TryUniCAD/Kit/pull/396",
       "author": "jdharcourt",
       "headBranch": "feat/fusion-offset-sdk-reader-20261127",
+      "headSha": "db8f98f207352c69ea7bca2680ef835790b10c23",
       "baseBranch": "main",
+      "baseSha": "a994c0c94c1b9fbf62125649b2f3fecf924b0820",
       "state": "open",
       "isDraft": false,
-      "reviewDecision": "review-required",
-      "checksState": "passing",
-      "updatedAt": "2026-11-29T21:24:53Z"
+      "observedOn": "2026-12-01"
     },
     {
       "number": 120,
@@ -731,12 +813,12 @@
       "url": "https://github.com/TryUniCAD/Kit/pull/120",
       "author": "Stephen316",
       "headBranch": "codex/verified-solidworks-decodes",
+      "headSha": "2ed31a763c93c1fc05dc67a53dc030c491856d87",
       "baseBranch": "main",
+      "baseSha": "21d2abc9fda02e3a217c44c06b9e2e2deb0b8e5c",
       "state": "open",
       "isDraft": false,
-      "reviewDecision": "changes-requested",
-      "checksState": "passing",
-      "updatedAt": "2026-11-27T17:31:32Z"
+      "observedOn": "2026-12-01"
     },
     {
       "number": 250,
@@ -744,12 +826,12 @@
       "url": "https://github.com/TryUniCAD/Kit/pull/250",
       "author": "odinglyn0",
       "headBranch": "codex/solidworks-shell-source-evidence",
+      "headSha": "e0f4201c2ffe6e2c6c2c753a18c6e12d31f68f1e",
       "baseBranch": "main",
+      "baseSha": "e5294382aad0c04ba26554dfe381fd03daec110a",
       "state": "open",
       "isDraft": true,
-      "reviewDecision": "review-required",
-      "checksState": "passing",
-      "updatedAt": "2026-11-27T17:31:31Z"
+      "observedOn": "2026-12-01"
     },
     {
       "number": 257,
@@ -757,25 +839,28 @@
       "url": "https://github.com/TryUniCAD/Kit/pull/257",
       "author": "odinglyn0",
       "headBranch": "codex/solidworks-open-shell-rollback",
+      "headSha": "9810079614b14edd7ed61101b2505bad9dc94b09",
       "baseBranch": "codex/solidworks-open-shell-typed-read",
+      "baseSha": "31254df08b173d8cd218cf6b0b81b9703ae23fea",
       "state": "open",
       "isDraft": true,
-      "reviewDecision": null,
-      "checksState": "passing",
-      "updatedAt": "2026-11-27T17:31:31Z"
+      "observedOn": "2026-12-01"
     },
     {
       "number": 303,
       "title": "feat(research): record Fusion saved-cuboid writer evidence",
-      "url": "https://github.com/TryUniCAD/Kit/pull/303",
+      "url": "https://github.com/tryunicad/kit/pull/303",
       "author": "Stephen316",
       "headBranch": "codex/fusion-saved-cuboid-writer",
+      "headSha": "6b71f25cf3bca3eef4824e24fff07eeab4defb0d",
       "baseBranch": "codex/fusion-saved-cuboid-roundtrip",
-      "state": "open",
+      "baseSha": "44e4c090fd5f52574158ebf849069cb6a780ceaa",
+      "state": "merged",
       "isDraft": false,
-      "reviewDecision": "approved",
-      "checksState": "passing",
-      "updatedAt": "2026-11-27T17:31:29Z"
+      "observedOn": "2026-12-01",
+      "reviewDecision": null,
+      "checksState": "failing",
+      "ObservedOn": "2026-11-30"
     },
     {
       "number": 262,
@@ -783,12 +868,12 @@
       "url": "https://github.com/TryUniCAD/Kit/pull/262",
       "author": "odinglyn0",
       "headBranch": "codex/solidworks-cold-open-shell-read",
+      "headSha": "89c882da4769c686023b71d128ae37ab8cf89ee7",
       "baseBranch": "codex/solidworks-open-shell-typed-read",
+      "baseSha": "15749182cdb3142fcab0fbe9719bea21d4a44ee7",
       "state": "open",
       "isDraft": true,
-      "reviewDecision": null,
-      "checksState": "passing",
-      "updatedAt": "2026-11-27T17:31:29Z"
+      "observedOn": "2026-12-01"
     },
     {
       "number": 260,
@@ -796,12 +881,12 @@
       "url": "https://github.com/TryUniCAD/Kit/pull/260",
       "author": "odinglyn0",
       "headBranch": "codex/solidworks-sdk-assigned-material",
+      "headSha": "92867e73232c291cefed42ee6c03832db3b9937a",
       "baseBranch": "main",
+      "baseSha": "c8d85d713dc357770115329e9f1bcb027dbfca4f",
       "state": "open",
       "isDraft": true,
-      "reviewDecision": "review-required",
-      "checksState": "passing",
-      "updatedAt": "2026-11-27T17:31:29Z"
+      "observedOn": "2026-12-01"
     },
     {
       "number": 296,
@@ -809,77 +894,92 @@
       "url": "https://github.com/TryUniCAD/Kit/pull/296",
       "author": "Stephen316",
       "headBranch": "docs/solidworks-reader-writer-plan",
+      "headSha": "82682592bfe42de08d7248ac6ce345fbb4c0f408",
       "baseBranch": "main",
+      "baseSha": "e256f46be00f033df297b769d39ad7309c00d5d7",
       "state": "open",
       "isDraft": false,
-      "reviewDecision": "approved",
-      "checksState": "passing",
-      "updatedAt": "2026-11-27T17:31:29Z"
+      "observedOn": "2026-12-01"
     },
     {
       "number": 307,
       "title": "feat(research): generate source-free Fusion cuboid candidates",
-      "url": "https://github.com/TryUniCAD/Kit/pull/307",
+      "url": "https://github.com/tryunicad/kit/pull/307",
       "author": "Stephen316",
       "headBranch": "codex/fusion-saved-cuboid-generation",
-      "baseBranch": "codex/fusion-saved-cuboid-writer",
-      "state": "open",
+      "headSha": "ca511520e64ed6b58884ab2bff7b0a8b1bbdc516",
+      "baseBranch": "codex/fusion-saved-cuboid-roundtrip",
+      "baseSha": "58e9ccb39c38567021da9eb97a07cfa8eab9174e",
+      "state": "merged",
       "isDraft": false,
-      "reviewDecision": "approved",
-      "checksState": "passing",
-      "updatedAt": "2026-11-27T17:31:28Z"
+      "observedOn": "2026-12-01",
+      "reviewDecision": null,
+      "checksState": "failing",
+      "ObservedOn": "2026-11-30"
     },
     {
       "number": 313,
       "title": "fix(fusion): validate saved cuboid snapshot ownership",
-      "url": "https://github.com/TryUniCAD/Kit/pull/313",
+      "url": "https://github.com/tryunicad/kit/pull/313",
       "author": "Stephen316",
       "headBranch": "codex/fusion-saved-cuboid-snapshot-ownership",
-      "baseBranch": "codex/fusion-saved-cuboid-generation",
-      "state": "open",
+      "headSha": "f6134f77a6a00336e8167f65a64f430270e60cc9",
+      "baseBranch": "codex/fusion-saved-cuboid-roundtrip",
+      "baseSha": "c313ca2d3fc1a05097889ff756d4506ae39c21ca",
+      "state": "merged",
       "isDraft": false,
-      "reviewDecision": "approved",
-      "checksState": "passing",
-      "updatedAt": "2026-11-27T17:31:28Z"
+      "observedOn": "2026-12-01",
+      "reviewDecision": null,
+      "checksState": "failing",
+      "ObservedOn": "2026-11-30"
     },
     {
       "number": 326,
       "title": "feat(research): preserve saved Fusion cuboid parameter bindings",
-      "url": "https://github.com/TryUniCAD/Kit/pull/326",
+      "url": "https://github.com/tryunicad/kit/pull/326",
       "author": "Stephen316",
       "headBranch": "codex/fusion-saved-parameter-bindings",
-      "baseBranch": "codex/fusion-generated-snapshot",
-      "state": "open",
+      "headSha": "c2d3c592b87c6375d9297aa680515ff62ec30122",
+      "baseBranch": "codex/fusion-saved-cuboid-roundtrip",
+      "baseSha": "7519fcd78609986d39735e0d77163d915bc1e866",
+      "state": "merged",
       "isDraft": false,
-      "reviewDecision": "approved",
-      "checksState": "passing",
-      "updatedAt": "2026-11-27T17:31:28Z"
+      "observedOn": "2026-12-01",
+      "reviewDecision": null,
+      "checksState": "failing",
+      "ObservedOn": "2026-11-30"
     },
     {
       "number": 327,
       "title": "feat(research): preserve saved Fusion named cameras",
-      "url": "https://github.com/TryUniCAD/Kit/pull/327",
+      "url": "https://github.com/tryunicad/kit/pull/327",
       "author": "Stephen316",
       "headBranch": "codex/fusion-saved-named-cameras",
-      "baseBranch": "codex/fusion-saved-parameter-bindings",
-      "state": "open",
+      "headSha": "e1bd590510915c3222270e404b033319638fa265",
+      "baseBranch": "codex/fusion-saved-cuboid-roundtrip",
+      "baseSha": "0dd458c747509c2b1a1783dfe503bfb105c23b23",
+      "state": "merged",
       "isDraft": false,
-      "reviewDecision": "approved",
-      "checksState": "passing",
-      "updatedAt": "2026-11-27T17:31:27Z"
+      "observedOn": "2026-12-01",
+      "reviewDecision": null,
+      "checksState": "failing",
+      "ObservedOn": "2026-11-30"
     },
     {
       "number": 331,
       "title": "feat(research): regenerate empty Fusion configuration envelope",
-      "url": "https://github.com/TryUniCAD/Kit/pull/331",
+      "url": "https://github.com/tryunicad/kit/pull/331",
       "author": "Stephen316",
       "headBranch": "codex/fusion-saved-config-envelope",
-      "baseBranch": "codex/fusion-saved-named-cameras",
-      "state": "open",
+      "headSha": "bc589173cd478a5cb8ad5a48e687ba7da9facd03",
+      "baseBranch": "codex/fusion-saved-cuboid-roundtrip",
+      "baseSha": "6bf6a53d01487ec83b6c3be8a8ad3f6088445009",
+      "state": "merged",
       "isDraft": false,
-      "reviewDecision": "approved",
-      "checksState": "passing",
-      "updatedAt": "2026-11-27T17:31:27Z"
+      "observedOn": "2026-12-01",
+      "reviewDecision": null,
+      "checksState": "failing",
+      "ObservedOn": "2026-11-30"
     },
     {
       "number": 337,
@@ -887,12 +987,12 @@
       "url": "https://github.com/TryUniCAD/Kit/pull/337",
       "author": "Stephen316",
       "headBranch": "codex/fusion-distinct-material-appearances",
-      "baseBranch": "codex/fusion-saved-material-properties",
-      "state": "open",
+      "headSha": "510070e7e31fcfdf827bb0a314f895e8844b73cc",
+      "baseBranch": "codex/fusion-saved-cuboid-roundtrip",
+      "baseSha": "87c94edcc3b255c4b8b7046f78406f9eb052af09",
+      "state": "merged",
       "isDraft": false,
-      "reviewDecision": null,
-      "checksState": "passing",
-      "updatedAt": "2026-11-27T17:31:26Z"
+      "observedOn": "2026-12-01"
     },
     {
       "number": 336,
@@ -900,38 +1000,44 @@
       "url": "https://github.com/TryUniCAD/Kit/pull/336",
       "author": "Stephen316",
       "headBranch": "codex/fusion-material-folder-json",
-      "baseBranch": "codex/fusion-saved-config-envelope",
+      "headSha": "8a6b9246b5a32721326d2730ceae8226217078d5",
+      "baseBranch": "main",
+      "baseSha": "e256f46be00f033df297b769d39ad7309c00d5d7",
       "state": "open",
       "isDraft": false,
-      "reviewDecision": null,
-      "checksState": "passing",
-      "updatedAt": "2026-11-27T17:31:26Z"
+      "observedOn": "2026-12-01"
     },
     {
       "number": 333,
       "title": "feat(research): generate authored Fusion material properties",
-      "url": "https://github.com/TryUniCAD/Kit/pull/333",
+      "url": "https://github.com/tryunicad/kit/pull/333",
       "author": "Stephen316",
       "headBranch": "codex/fusion-saved-material-properties",
-      "baseBranch": "codex/fusion-saved-config-envelope",
-      "state": "open",
+      "headSha": "ffb89f2ee53e198f75856b0540de94f624ff9d3d",
+      "baseBranch": "codex/fusion-saved-cuboid-roundtrip",
+      "baseSha": "03a5ef099189637c14ba9d6ece0358a1696f0b24",
+      "state": "merged",
       "isDraft": false,
+      "observedOn": "2026-12-01",
       "reviewDecision": null,
       "checksState": "passing",
-      "updatedAt": "2026-11-27T17:31:26Z"
+      "ObservedOn": "2026-11-30"
     },
     {
       "number": 344,
       "title": "feat(research): author Fusion legacy property streams",
-      "url": "https://github.com/TryUniCAD/Kit/pull/344",
+      "url": "https://github.com/tryunicad/kit/pull/344",
       "author": "Stephen316",
       "headBranch": "codex/fusion-legacy-appearance-descriptor",
-      "baseBranch": "codex/fusion-design-texture-placement",
-      "state": "open",
+      "headSha": "08af79183a04cc9447b57d44222f51a5c5fd7c59",
+      "baseBranch": "codex/fusion-saved-cuboid-roundtrip",
+      "baseSha": "13fa0130dd877d1ae5740331554a4692adb547de",
+      "state": "merged",
       "isDraft": false,
-      "reviewDecision": "approved",
+      "observedOn": "2026-12-01",
+      "reviewDecision": null,
       "checksState": "passing",
-      "updatedAt": "2026-11-27T17:31:25Z"
+      "ObservedOn": "2026-11-30"
     },
     {
       "number": 341,
@@ -939,12 +1045,12 @@
       "url": "https://github.com/TryUniCAD/Kit/pull/341",
       "author": "Stephen316",
       "headBranch": "codex/fusion-design-texture-placement",
-      "baseBranch": "codex/fusion-distinct-material-appearances",
-      "state": "open",
+      "headSha": "816ec6a470e8bc1bf75a83b71ea3a76f9bc856e9",
+      "baseBranch": "codex/fusion-saved-cuboid-roundtrip",
+      "baseSha": "4b2d3e60c7c957b73d5709a776d8525751944398",
+      "state": "merged",
       "isDraft": false,
-      "reviewDecision": null,
-      "checksState": "passing",
-      "updatedAt": "2026-11-27T17:31:25Z"
+      "observedOn": "2026-12-01"
     },
     {
       "number": 329,
@@ -952,12 +1058,12 @@
       "url": "https://github.com/TryUniCAD/Kit/pull/329",
       "author": "Stephen316",
       "headBranch": "codex/p03-direction-owner-evidence",
-      "baseBranch": "codex/p03-independent-sdk-readback",
-      "state": "open",
+      "headSha": "cc5e75ac33bc3cefd77c9300e03b8f18fdb44ac7",
+      "baseBranch": "codex/p03-constrained-boss-candidate",
+      "baseSha": "35523cbaefefba0f21b34596bd42bbf2f6d7a857",
+      "state": "merged",
       "isDraft": false,
-      "reviewDecision": "approved",
-      "checksState": "passing",
-      "updatedAt": "2026-11-27T17:31:24Z"
+      "observedOn": "2026-12-01"
     },
     {
       "number": 325,
@@ -965,12 +1071,12 @@
       "url": "https://github.com/TryUniCAD/Kit/pull/325",
       "author": "Stephen316",
       "headBranch": "codex/p03-constrained-boss-candidate",
+      "headSha": "653e7e38e1a105aeb067cd62a7e73c6c5bf9c9c2",
       "baseBranch": "main",
+      "baseSha": "e256f46be00f033df297b769d39ad7309c00d5d7",
       "state": "open",
       "isDraft": false,
-      "reviewDecision": "review-required",
-      "checksState": "passing",
-      "updatedAt": "2026-11-29T17:12:35Z"
+      "observedOn": "2026-12-01"
     },
     {
       "number": 328,
@@ -978,12 +1084,12 @@
       "url": "https://github.com/TryUniCAD/Kit/pull/328",
       "author": "Stephen316",
       "headBranch": "codex/p03-independent-sdk-readback",
+      "headSha": "33d7e5e10eca892d7c3e8830c4c1a0983f375f83",
       "baseBranch": "codex/p03-constrained-boss-candidate",
-      "state": "open",
+      "baseSha": "91069da35b02ccbd0c7cc7a543c9a6fd016adb52",
+      "state": "merged",
       "isDraft": false,
-      "reviewDecision": "approved",
-      "checksState": "passing",
-      "updatedAt": "2026-11-27T17:31:23Z"
+      "observedOn": "2026-12-01"
     },
     {
       "number": 338,
@@ -991,12 +1097,12 @@
       "url": "https://github.com/TryUniCAD/Kit/pull/338",
       "author": "Stephen316",
       "headBranch": "codex/sw-p03-native-lifecycle-evidence",
-      "baseBranch": "codex/sw-p03-dimension-keyword-order",
-      "state": "open",
+      "headSha": "1646b1506e6fd6cee3328d41e910c2c40599d113",
+      "baseBranch": "codex/p03-constrained-boss-candidate",
+      "baseSha": "f5dfb071487338dea9b683fad5ec8f032785d2b0",
+      "state": "merged",
       "isDraft": false,
-      "reviewDecision": null,
-      "checksState": "passing",
-      "updatedAt": "2026-11-27T17:31:23Z"
+      "observedOn": "2026-12-01"
     },
     {
       "number": 339,
@@ -1004,12 +1110,12 @@
       "url": "https://github.com/TryUniCAD/Kit/pull/339",
       "author": "Stephen316",
       "headBranch": "codex/p03-fusion-boss-request",
-      "baseBranch": "codex/p03-public-admission-matrix",
-      "state": "open",
+      "headSha": "559b00782b480eb8cd60fbc132c9b9c43311f9e9",
+      "baseBranch": "codex/p03-constrained-boss-candidate",
+      "baseSha": "c9479708a934fddcc5ecbaaf9642f556381f1b35",
+      "state": "merged",
       "isDraft": false,
-      "reviewDecision": null,
-      "checksState": "passing",
-      "updatedAt": "2026-11-27T17:31:22Z"
+      "observedOn": "2026-12-01"
     },
     {
       "number": 335,
@@ -1017,12 +1123,12 @@
       "url": "https://github.com/TryUniCAD/Kit/pull/335",
       "author": "Stephen316",
       "headBranch": "codex/p03-public-admission-matrix",
-      "baseBranch": "codex/p03-direction-owner-evidence",
-      "state": "open",
+      "headSha": "c8f65e8500644cd0784c394cad46403b3dad43e1",
+      "baseBranch": "codex/p03-constrained-boss-candidate",
+      "baseSha": "9c7c91fe2aa399bb723f092cd9bcc84d3f4673c0",
+      "state": "merged",
       "isDraft": false,
-      "reviewDecision": null,
-      "checksState": "passing",
-      "updatedAt": "2026-11-27T17:31:22Z"
+      "observedOn": "2026-12-01"
     },
     {
       "number": 342,
@@ -1030,12 +1136,12 @@
       "url": "https://github.com/TryUniCAD/Kit/pull/342",
       "author": "Stephen316",
       "headBranch": "codex/p03-fusion-native-plan",
-      "baseBranch": "codex/p03-fusion-boss-request",
-      "state": "open",
+      "headSha": "3933e5d8ef8d46712f4d07cd15c09021223462dc",
+      "baseBranch": "codex/p03-constrained-boss-candidate",
+      "baseSha": "711894fe7414ddec201d6792aaf5e37b9d117381",
+      "state": "merged",
       "isDraft": false,
-      "reviewDecision": null,
-      "checksState": "passing",
-      "updatedAt": "2026-11-27T17:31:22Z"
+      "observedOn": "2026-12-01"
     },
     {
       "number": 340,
@@ -1043,12 +1149,12 @@
       "url": "https://github.com/TryUniCAD/Kit/pull/340",
       "author": "Stephen316",
       "headBranch": "codex/sw-active-partition-vertex-read",
+      "headSha": "e363096b3180a3e9ff9da94e2fd5a6b4031e0629",
       "baseBranch": "codex/solidworks-2026-native",
+      "baseSha": "6cf4d8a9ec216fdb82a873f5fffd3f2aa48d586b",
       "state": "open",
       "isDraft": false,
-      "reviewDecision": null,
-      "checksState": "passing",
-      "updatedAt": "2026-11-27T17:31:21Z"
+      "observedOn": "2026-12-01"
     },
     {
       "number": 345,
@@ -1056,12 +1162,12 @@
       "url": "https://github.com/TryUniCAD/Kit/pull/345",
       "author": "Stephen316",
       "headBranch": "codex/sw-p03-active-owner-boundary",
+      "headSha": "c1a14e3f2cc9c751adb44fb21e28d4dc468ca0e0",
       "baseBranch": "codex/sw-p03-trimmed-carrier-boundary",
+      "baseSha": "d57ebb378c7f7e0e55617ca68a0b79a0622458b6",
       "state": "open",
       "isDraft": false,
-      "reviewDecision": null,
-      "checksState": "passing",
-      "updatedAt": "2026-11-27T17:31:20Z"
+      "observedOn": "2026-12-01"
     },
     {
       "number": 343,
@@ -1069,12 +1175,12 @@
       "url": "https://github.com/TryUniCAD/Kit/pull/343",
       "author": "Stephen316",
       "headBranch": "codex/sw-p03-trimmed-carrier-boundary",
+      "headSha": "d57ebb378c7f7e0e55617ca68a0b79a0622458b6",
       "baseBranch": "codex/sw-active-partition-vertex-read",
+      "baseSha": "e97ece6bf26ca1163fcc24b40333b5ddcb316c4b",
       "state": "open",
       "isDraft": false,
-      "reviewDecision": null,
-      "checksState": "passing",
-      "updatedAt": "2026-11-27T17:31:20Z"
+      "observedOn": "2026-12-01"
     },
     {
       "number": 348,
@@ -1082,12 +1188,15 @@
       "url": "https://github.com/TryUniCAD/Kit/pull/348",
       "author": "Stephen316",
       "headBranch": "codex/sw-p03-attributed-active-brep",
+      "headSha": "66188764241fdfa7ce17d54764b866ac16ec150f",
       "baseBranch": "codex/sw-active-partition-vertex-read",
-      "state": "open",
+      "baseSha": "e97ece6bf26ca1163fcc24b40333b5ddcb316c4b",
+      "state": "merged",
       "isDraft": false,
+      "observedOn": "2026-12-01",
       "reviewDecision": "approved",
       "checksState": "passing",
-      "updatedAt": "2026-11-27T17:31:20Z"
+      "updatedAt": "2026-11-29T23:19:05Z"
     },
     {
       "number": 244,
@@ -1095,12 +1204,12 @@
       "url": "https://github.com/TryUniCAD/Kit/pull/244",
       "author": "odinglyn0",
       "headBranch": "codex/solidworks-measured-principal-revolve",
+      "headSha": "873e54b02059a5a6b590261ad38d3eb38f13ae69",
       "baseBranch": "main",
+      "baseSha": "b48f5b98a135883905558f85b3d29efa2e3c4187",
       "state": "open",
       "isDraft": true,
-      "reviewDecision": "review-required",
-      "checksState": "passing",
-      "updatedAt": "2026-11-27T17:31:16Z"
+      "observedOn": "2026-12-01"
     },
     {
       "number": 242,
@@ -1108,25 +1217,28 @@
       "url": "https://github.com/TryUniCAD/Kit/pull/242",
       "author": "odinglyn0",
       "headBranch": "codex/solidworks-measured-planar-mates",
+      "headSha": "e2f86fd7225dc3a6872da2b4c259aed1476de33a",
       "baseBranch": "codex/solidworks-nested-assembly-delivery",
+      "baseSha": "7c8d6759274ee6174acdeeac069c1a2539d8cd14",
       "state": "open",
       "isDraft": true,
-      "reviewDecision": null,
-      "checksState": "passing",
-      "updatedAt": "2026-11-27T17:31:12Z"
+      "observedOn": "2026-12-01"
     },
     {
       "number": 410,
-      "title": "feat(review): add native inline findings and advisory approvals",
+      "title": "feat(review): add free webhook dispatch and fast mention-only reviews",
       "url": "https://github.com/TryUniCAD/Kit/pull/410",
       "author": "jdharcourt",
       "headBranch": "feat/reviewer-inline-findings-20261128",
+      "headSha": "fc73122c4267f0689f6c79ead94e269615abe4a4",
       "baseBranch": "main",
+      "baseSha": "2a11680d389beebd999619fb763b2c7df121b3b6",
       "state": "merged",
       "isDraft": false,
-      "reviewDecision": "review-required",
-      "checksState": "pending",
-      "VerificationRevision": "7c2f2778dc145e42d43b2ed3dcf96facdbfb1702"
+      "observedOn": "2026-12-01",
+      "reviewDecision": "changes-requested",
+      "checksState": "failing",
+      "updatedAt": "2026-11-29T11:02:45Z"
     },
     {
       "number": 401,
@@ -1134,12 +1246,15 @@
       "url": "https://github.com/TryUniCAD/Kit/pull/401",
       "author": "jdharcourt",
       "headBranch": "feat/reviewer-live-smoke-20261128",
+      "headSha": "be50a9f8c90c19ee52e45604c417bfae8b4b46d9",
       "baseBranch": "main",
+      "baseSha": "8e6feaca7855b83d9b916168739249e0e69d2ff4",
       "state": "closed",
-      "isDraft": false,
-      "reviewDecision": "changes-requested",
-      "checksState": "failing",
-      "updatedAt": "2026-11-28T22:14:38Z"
+      "isDraft": true,
+      "observedOn": "2026-12-01",
+      "reviewDecision": "review-required",
+      "checksState": "passing",
+      "updatedAt": "2026-11-29T11:51:46Z"
     },
     {
       "number": 408,
@@ -1147,12 +1262,15 @@
       "url": "https://github.com/TryUniCAD/Kit/pull/408",
       "author": "jdharcourt",
       "headBranch": "fix/reviewer-live-acceptance-20261128",
+      "headSha": "f23994a8f3e47fed26970fe7ebff5298d3ab2f4f",
       "baseBranch": "main",
+      "baseSha": "141f396f183220e691194907cdcacb7ba56d9ce6",
       "state": "merged",
       "isDraft": false,
+      "observedOn": "2026-12-01",
       "reviewDecision": "review-required",
       "checksState": "failing",
-      "VerificationRevision": "f23994a8f3e47fed26970fe7ebff5298d3ab2f4f"
+      "updatedAt": "2026-11-28T19:59:05Z"
     },
     {
       "number": 407,
@@ -1160,12 +1278,15 @@
       "url": "https://github.com/TryUniCAD/Kit/pull/407",
       "author": "jdharcourt",
       "headBranch": "fix/reviewer-hosted-runtime-20261128",
+      "headSha": "d4164603ed1cc58f9a5a51fab13225de1b8d558f",
       "baseBranch": "main",
+      "baseSha": "68cec987d0b720762ae95f2f92799eb113d23b44",
       "state": "merged",
       "isDraft": false,
+      "observedOn": "2026-12-01",
       "reviewDecision": "review-required",
-      "checksState": "passing",
-      "updatedAt": "2026-11-28T18:02:03Z"
+      "checksState": "failing",
+      "updatedAt": "2026-11-28T18:47:22Z"
     },
     {
       "number": 402,
@@ -1173,12 +1294,12 @@
       "url": "https://github.com/TryUniCAD/Kit/pull/402",
       "author": "jdharcourt",
       "headBranch": "fix/reviewer-review-on-change-20261128",
+      "headSha": "f993c54ad3350a7688683434dd89fd861048049a",
       "baseBranch": "main",
+      "baseSha": "9415b79e4e2c23171440fe43560a39575d34aed5",
       "state": "merged",
       "isDraft": false,
-      "reviewDecision": "review-required",
-      "checksState": "passing",
-      "updatedAt": "2026-11-28T17:33:29Z"
+      "observedOn": "2026-12-01"
     },
     {
       "number": 400,
@@ -1186,12 +1307,12 @@
       "url": "https://github.com/TryUniCAD/Kit/pull/400",
       "author": "jdharcourt",
       "headBranch": "feat/reviewer-model-reactions-20261128",
+      "headSha": "b8ed476a834559982a1e8802d3d3fa6bc84683d1",
       "baseBranch": "main",
+      "baseSha": "5d9c6a5f5a41e03d07368a5ef11f90b60caff4c2",
       "state": "merged",
       "isDraft": false,
-      "reviewDecision": "review-required",
-      "checksState": "passing",
-      "updatedAt": "2026-11-28T16:01:40Z"
+      "observedOn": "2026-12-01"
     },
     {
       "number": 399,
@@ -1199,12 +1320,12 @@
       "url": "https://github.com/TryUniCAD/Kit/pull/399",
       "author": "jdharcourt",
       "headBranch": "feat/codex-reviewer-20261128-setup",
+      "headSha": "224ddfa4fd9654cf15073b59698d13f89e8f978c",
       "baseBranch": "main",
+      "baseSha": "2df599a77d33a9c994855766f4471d88539bf394",
       "state": "merged",
       "isDraft": false,
-      "reviewDecision": "review-required",
-      "checksState": "passing",
-      "updatedAt": "2026-11-28T15:17:51Z"
+      "observedOn": "2026-12-01"
     },
     {
       "number": 395,
@@ -1212,12 +1333,12 @@
       "url": "https://github.com/TryUniCAD/Kit/pull/395",
       "author": "jdharcourt",
       "headBranch": "feat/fusion-offset-start-20261127",
+      "headSha": "26db5212b15e30bbed41f3c8964bed9490280d41",
       "baseBranch": "main",
+      "baseSha": "91a73de348894a5791a51b977cd6fe0fe677a617",
       "state": "merged",
       "isDraft": false,
-      "reviewDecision": "approved",
-      "checksState": "passing",
-      "updatedAt": "2026-11-28T00:10:16Z"
+      "observedOn": "2026-12-01"
     },
     {
       "number": 392,
@@ -1225,12 +1346,12 @@
       "url": "https://github.com/TryUniCAD/Kit/pull/392",
       "author": "jdharcourt",
       "headBranch": "feat/project-todo-review-20261127",
+      "headSha": "605a5c7c9265a8f8925ce3442d2ac3a887e01d91",
       "baseBranch": "main",
+      "baseSha": "18b41b98c96fd123a11d1ae0d1cda29b9d9746ed",
       "state": "merged",
       "isDraft": false,
-      "reviewDecision": "approved",
-      "checksState": "passing",
-      "updatedAt": "2026-11-27T22:56:08Z"
+      "observedOn": "2026-12-01"
     },
     {
       "number": 301,
@@ -1238,12 +1359,12 @@
       "url": "https://github.com/TryUniCAD/Kit/pull/301",
       "author": "jdharcourt",
       "headBranch": "feat/native-conversion-campaign-20261125",
+      "headSha": "8b94ad2ef8bbfbd658804de0b8742e10c3662755",
       "baseBranch": "main",
+      "baseSha": "66d4f5b856833833bbf67fe62a61c3450d8dc76f",
       "state": "merged",
       "isDraft": false,
-      "reviewDecision": "approved",
-      "checksState": "passing",
-      "updatedAt": "2026-11-27T21:56:50Z"
+      "observedOn": "2026-12-01"
     },
     {
       "number": 94,
@@ -1251,12 +1372,12 @@
       "url": "https://github.com/TryUniCAD/Kit/pull/94",
       "author": "Stephen316",
       "headBranch": "docs/automation-plan",
+      "headSha": "fb723e0a920b4d03ad2d5635882860b800a9b61c",
       "baseBranch": "main",
+      "baseSha": "1d294381340a36ce8e4d9e288e73d995da12fcd7",
       "state": "closed",
       "isDraft": false,
-      "reviewDecision": "review-required",
-      "checksState": "failing",
-      "updatedAt": "2026-11-27T20:07:52Z"
+      "observedOn": "2026-12-01"
     },
     {
       "number": 376,
@@ -1264,12 +1385,12 @@
       "url": "https://github.com/TryUniCAD/Kit/pull/376",
       "author": "jdharcourt",
       "headBranch": "feat/b10-cli-usability-20261127",
+      "headSha": "f10c9d60b9e7f4fbab32857bf0db256bef57c848",
       "baseBranch": "main",
+      "baseSha": "18b41b98c96fd123a11d1ae0d1cda29b9d9746ed",
       "state": "merged",
       "isDraft": false,
-      "reviewDecision": "approved",
-      "checksState": "passing",
-      "updatedAt": "2026-11-27T17:31:34Z"
+      "observedOn": "2026-12-01"
     },
     {
       "number": 377,
@@ -1277,12 +1398,12 @@
       "url": "https://github.com/TryUniCAD/Kit/pull/377",
       "author": "jdharcourt",
       "headBranch": "feat/b11-documentation-usability-20261127",
+      "headSha": "8c2a2affc8d1e0526eab6d058fcfc529769c4b5f",
       "baseBranch": "main",
+      "baseSha": "1619f00bf532caad262d1557bd69281179e5c497",
       "state": "merged",
       "isDraft": false,
-      "reviewDecision": "approved",
-      "checksState": "passing",
-      "updatedAt": "2026-11-27T17:31:32Z"
+      "observedOn": "2026-12-01"
     },
     {
       "number": 393,
@@ -1290,12 +1411,16 @@
       "url": "https://github.com/TryUniCAD/Kit/pull/393",
       "author": "jdharcourt",
       "headBranch": "feat/fusion-unequal-revolve-20261127",
+      "headSha": "03b8a1a9a4189e25e746bfe95f129db7a1de00bd",
       "baseBranch": "main",
+      "baseSha": "18b41b98c96fd123a11d1ae0d1cda29b9d9746ed",
       "state": "merged",
       "isDraft": false,
+      "observedOn": "2026-12-01",
       "reviewDecision": "approved",
       "checksState": "passing",
-      "updatedAt": "2026-11-27T17:31:12Z"
+      "updatedAt": "2026-11-27T17:31:12Z",
+      "ObservedOn": "2026-11-29"
     },
     {
       "number": 394,
@@ -1303,12 +1428,16 @@
       "url": "https://github.com/TryUniCAD/Kit/pull/394",
       "author": "jdharcourt",
       "headBranch": "feat/fusion-two-sided-draft-20261127",
+      "headSha": "31ac0bdd0b5c0c3a823e3a7bfff859e7d75a28f6",
       "baseBranch": "main",
+      "baseSha": "cdee122fd647511c635758ea14fe9c9bbc964796",
       "state": "merged",
       "isDraft": false,
+      "observedOn": "2026-12-01",
       "reviewDecision": "approved",
       "checksState": "passing",
-      "updatedAt": "2026-11-27T17:31:12Z"
+      "updatedAt": "2026-11-27T17:31:12Z",
+      "ObservedOn": "2026-11-29"
     },
     {
       "number": 158,
@@ -1316,12 +1445,16 @@
       "url": "https://github.com/TryUniCAD/Kit/pull/158",
       "author": "jdharcourt",
       "headBranch": "feat/pr94-automation-only-20261117",
+      "headSha": "774df35c85cf46461395b75815fe1625cfef086c",
       "baseBranch": "main",
+      "baseSha": "e3a7969b167ed632dce5a8e88b3b7f03be43cc0f",
       "state": "merged",
       "isDraft": false,
+      "observedOn": "2026-12-01",
       "reviewDecision": "approved",
       "checksState": "failing",
-      "updatedAt": "2026-11-27T17:29:27Z"
+      "updatedAt": "2026-11-27T17:29:27Z",
+      "ObservedOn": "2026-11-29"
     },
     {
       "number": 391,
@@ -1329,12 +1462,16 @@
       "url": "https://github.com/TryUniCAD/Kit/pull/391",
       "author": "usehoplite",
       "headBranch": "codex/windows-fixture-cache",
+      "headSha": "a89dbe6a8cca389b80ca19979957bdfad76d524a",
       "baseBranch": "main",
+      "baseSha": "223306c074340e718c2852d9b965c00a47369192",
       "state": "merged",
       "isDraft": false,
+      "observedOn": "2026-12-01",
       "reviewDecision": "approved",
       "checksState": "passing",
-      "updatedAt": "2026-11-27T16:43:56Z"
+      "updatedAt": "2026-11-27T16:43:56Z",
+      "ObservedOn": "2026-11-29"
     },
     {
       "number": 387,
@@ -1342,12 +1479,16 @@
       "url": "https://github.com/TryUniCAD/Kit/pull/387",
       "author": "usehoplite",
       "headBranch": "codex/queue-early-poll",
+      "headSha": "8f080339b3d9f549bde8f232ff91c598e367ed49",
       "baseBranch": "main",
+      "baseSha": "b48f5b98a135883905558f85b3d29efa2e3c4187",
       "state": "merged",
       "isDraft": false,
+      "observedOn": "2026-12-01",
       "reviewDecision": "approved",
       "checksState": "passing",
-      "updatedAt": "2026-11-27T15:40:07Z"
+      "updatedAt": "2026-11-27T15:40:07Z",
+      "ObservedOn": "2026-11-29"
     },
     {
       "number": 390,
@@ -1355,12 +1496,16 @@
       "url": "https://github.com/TryUniCAD/Kit/pull/390",
       "author": "usehoplite",
       "headBranch": "codex/pr-label-supersession",
+      "headSha": "1a8efee91d9b8f43979063c85ae71964795925fa",
       "baseBranch": "main",
+      "baseSha": "b48f5b98a135883905558f85b3d29efa2e3c4187",
       "state": "merged",
       "isDraft": false,
+      "observedOn": "2026-12-01",
       "reviewDecision": "approved",
       "checksState": "passing",
-      "updatedAt": "2026-11-27T15:37:49Z"
+      "updatedAt": "2026-11-27T15:37:49Z",
+      "ObservedOn": "2026-11-29"
     },
     {
       "number": 386,
@@ -1368,12 +1513,16 @@
       "url": "https://github.com/TryUniCAD/Kit/pull/386",
       "author": "usehoplite",
       "headBranch": "codex/enterprise-runtime-activation",
+      "headSha": "ff5682716131abad19735769845d4876ee2a5a12",
       "baseBranch": "main",
+      "baseSha": "b48f5b98a135883905558f85b3d29efa2e3c4187",
       "state": "merged",
       "isDraft": false,
+      "observedOn": "2026-12-01",
       "reviewDecision": "approved",
       "checksState": "passing",
-      "updatedAt": "2026-11-27T15:26:41Z"
+      "updatedAt": "2026-11-27T15:26:41Z",
+      "ObservedOn": "2026-11-29"
     },
     {
       "number": 388,
@@ -1381,12 +1530,16 @@
       "url": "https://github.com/TryUniCAD/Kit/pull/388",
       "author": "usehoplite",
       "headBranch": "codex/queue-gate-tail",
+      "headSha": "3b52e4fc86d7e248f362607c864d578929fb2635",
       "baseBranch": "main",
+      "baseSha": "b48f5b98a135883905558f85b3d29efa2e3c4187",
       "state": "merged",
       "isDraft": false,
+      "observedOn": "2026-12-01",
       "reviewDecision": "approved",
       "checksState": "passing",
-      "updatedAt": "2026-11-27T15:24:13Z"
+      "updatedAt": "2026-11-27T15:24:13Z",
+      "ObservedOn": "2026-11-29"
     },
     {
       "number": 389,
@@ -1394,12 +1547,16 @@
       "url": "https://github.com/TryUniCAD/Kit/pull/389",
       "author": "usehoplite",
       "headBranch": "codex/pr-inline-phase",
+      "headSha": "8f19423054951d20e170eed7127de8427a952497",
       "baseBranch": "main",
+      "baseSha": "b48f5b98a135883905558f85b3d29efa2e3c4187",
       "state": "merged",
       "isDraft": false,
+      "observedOn": "2026-12-01",
       "reviewDecision": "approved",
       "checksState": "passing",
-      "updatedAt": "2026-11-27T15:22:45Z"
+      "updatedAt": "2026-11-27T15:22:45Z",
+      "ObservedOn": "2026-11-29"
     },
     {
       "number": 375,
@@ -1407,12 +1564,185 @@
       "url": "https://github.com/TryUniCAD/Kit/pull/375",
       "author": "jdharcourt",
       "headBranch": "feat/project-next-steps-20261127",
+      "headSha": "2db6a17ab3edbc61e54c760e886507f0d710a706",
+      "baseBranch": "main",
+      "baseSha": "1619f00bf532caad262d1557bd69281179e5c497",
+      "state": "merged",
+      "isDraft": false,
+      "observedOn": "2026-12-01",
+      "reviewDecision": "approved",
+      "checksState": "passing",
+      "updatedAt": "2026-11-27T13:32:04Z",
+      "ObservedOn": "2026-11-29"
+    },
+    {
+      "number": 416,
+      "title": "fix: give reviewers complete immutable source access and verified caching",
+      "url": "https://github.com/TryUniCAD/Kit/pull/416",
+      "author": "jdharcourt",
+      "headBranch": "fix/reviewer-complete-context-root-20261129",
       "baseBranch": "main",
       "state": "merged",
       "isDraft": false,
       "reviewDecision": "approved",
       "checksState": "passing",
-      "updatedAt": "2026-11-27T13:32:04Z"
+      "updatedAt": "2026-11-30T01:27:42Z"
+    },
+    {
+      "number": 420,
+      "title": "chore(deps-dev): bump types-pywin32 from 312.0.0.20261104 to 312.0.0.20261122",
+      "url": "https://github.com/TryUniCAD/Kit/pull/420",
+      "author": "dependabot[bot]",
+      "headBranch": "dependabot/uv/types-pywin32-312.0.0.20261122",
+      "headSha": "84d667ffa8e0999efe04d4578a7b7ae1e0cffb70",
+      "baseBranch": "main",
+      "baseSha": "54e4a19ce6539ca69fcaeb2e7507bb3770f5c32e",
+      "state": "open",
+      "isDraft": false,
+      "observedOn": "2026-12-01"
+    },
+    {
+      "number": 419,
+      "title": "chore(deps-dev): bump zizmor from 1.32.0 to 1.33.1",
+      "url": "https://github.com/TryUniCAD/Kit/pull/419",
+      "author": "dependabot[bot]",
+      "headBranch": "dependabot/uv/zizmor-1.33.1",
+      "headSha": "a66d70efd95eface9949e9cb5b8bed5d763a99c1",
+      "baseBranch": "main",
+      "baseSha": "54e4a19ce6539ca69fcaeb2e7507bb3770f5c32e",
+      "state": "open",
+      "isDraft": false,
+      "observedOn": "2026-12-01"
+    },
+    {
+      "number": 418,
+      "title": "chore(deps): bump actions/create-github-app-token from 2.2.2 to 3.4.0",
+      "url": "https://github.com/TryUniCAD/Kit/pull/418",
+      "author": "dependabot[bot]",
+      "headBranch": "dependabot/github_actions/actions/create-github-app-token-3.4.0",
+      "headSha": "8421a4872b673ddbcb7326a56fd0fdd0b60b039b",
+      "baseBranch": "main",
+      "baseSha": "e256f46be00f033df297b769d39ad7309c00d5d7",
+      "state": "open",
+      "isDraft": false,
+      "observedOn": "2026-12-01"
+    },
+    {
+      "number": 417,
+      "title": "fix(review): resume incomplete source reviews",
+      "url": "https://github.com/TryUniCAD/Kit/pull/417",
+      "author": "jdharcourt",
+      "headBranch": "fix/reviewer-continuation-20261130-2",
+      "headSha": "0d2d208e2bb400cec244dd9bea2eee3740ebf5e4",
+      "baseBranch": "main",
+      "baseSha": "54e4a19ce6539ca69fcaeb2e7507bb3770f5c32e",
+      "state": "open",
+      "isDraft": false,
+      "observedOn": "2026-12-01"
+    },
+    {
+      "number": 441,
+      "title": "feat(fusion): extend strict reads and verify measured circular spans",
+      "url": "https://github.com/TryUniCAD/Kit/pull/441",
+      "author": "Stephen316",
+      "headBranch": "codex/fusion-closure-20261201",
+      "headSha": "13a25915cddb72b117ae37354bd86ccfea9deebf",
+      "baseBranch": "feat/decoded-cad-read-write-20261127",
+      "baseSha": "a0ef4d2e03122a02a0d12b3762263f86d014c913",
+      "state": "open",
+      "isDraft": false,
+      "observedOn": "2026-12-01"
+    },
+    {
+      "number": 440,
+      "title": "feat(solidworks): preserve boss ownership and measured readback",
+      "url": "https://github.com/TryUniCAD/Kit/pull/440",
+      "author": "Stephen316",
+      "headBranch": "codex/swarm-sw-semantic-closure",
+      "headSha": "0e40fbef3e1e845f5fcda95065ddb6821c453699",
+      "baseBranch": "main",
+      "baseSha": "304b8b6ec5914c0cfcc3aca4fcc0c88d905e6887",
+      "state": "open",
+      "isDraft": false,
+      "observedOn": "2026-12-01"
+    },
+    {
+      "number": 439,
+      "title": "fix: preserve directory conflicts during bundle overwrite",
+      "url": "https://github.com/TryUniCAD/Kit/pull/439",
+      "author": "Stephen316",
+      "headBranch": "codex/swarm-shared-sdk-cli-20261201",
+      "headSha": "f7a46bed85e6532b61dc116f2bc4c4058ebef491",
+      "baseBranch": "main",
+      "baseSha": "304b8b6ec5914c0cfcc3aca4fcc0c88d905e6887",
+      "state": "closed",
+      "isDraft": false,
+      "observedOn": "2026-12-01"
+    },
+    {
+      "number": 438,
+      "title": "docs: record reader writer swarm delivery",
+      "url": "https://github.com/TryUniCAD/Kit/pull/438",
+      "author": "Stephen316",
+      "headBranch": "codex/swarm-reader-writer-registers",
+      "headSha": "70c15cab06a3d87f549890402730bf22d552882a",
+      "baseBranch": "main",
+      "baseSha": "304b8b6ec5914c0cfcc3aca4fcc0c88d905e6887",
+      "state": "closed",
+      "isDraft": false,
+      "observedOn": "2026-12-01"
+    },
+    {
+      "number": 437,
+      "title": "feat(research): consolidate reader and writer verification",
+      "url": "https://github.com/TryUniCAD/Kit/pull/437",
+      "author": "Stephen316",
+      "headBranch": "codex/swarm-shared-semantic-20261201",
+      "headSha": "bbf6043131aaa77f277cee9dca6e30906ca06e10",
+      "baseBranch": "main",
+      "baseSha": "1fd8c71979baabf6034a6e9de88362d468b73a15",
+      "state": "open",
+      "isDraft": false,
+      "observedOn": "2026-12-01"
+    },
+    {
+      "number": 435,
+      "title": "chore(deps-dev): bump cyclonedx-bom from 4.6.1 to 9.0.0",
+      "url": "https://github.com/TryUniCAD/Kit/pull/435",
+      "author": "dependabot[bot]",
+      "headBranch": "dependabot/uv/cyclonedx-bom-9.0.0",
+      "headSha": "ff3daebedb425601bcee1af0dc77dbc708c323f3",
+      "baseBranch": "main",
+      "baseSha": "f776bbc8b7be819ae13dc35ce94d38f5bd96bb15",
+      "state": "open",
+      "isDraft": false,
+      "observedOn": "2026-12-01"
+    },
+    {
+      "number": 434,
+      "title": "chore(deps-dev): bump checkov from 3.4.6 to 3.4.8",
+      "url": "https://github.com/TryUniCAD/Kit/pull/434",
+      "author": "dependabot[bot]",
+      "headBranch": "dependabot/uv/checkov-3.4.8",
+      "headSha": "59537fc27dce07f5e07783f53fd2fc88608be27d",
+      "baseBranch": "main",
+      "baseSha": "f776bbc8b7be819ae13dc35ce94d38f5bd96bb15",
+      "state": "open",
+      "isDraft": false,
+      "observedOn": "2026-12-01"
+    },
+    {
+      "number": 432,
+      "title": "fix(review): complete budget-sized diff assessments with scoped approval",
+      "url": "https://github.com/TryUniCAD/Kit/pull/432",
+      "author": "jdharcourt",
+      "headBranch": "fix/review-budget-completion-20261130",
+      "headSha": "2491b0e4add6b98a785fd47896af2d6eb2a59f24",
+      "baseBranch": "main",
+      "baseSha": "304b8b6ec5914c0cfcc3aca4fcc0c88d905e6887",
+      "state": "open",
+      "isDraft": false,
+      "observedOn": "2026-12-01"
     }
   ]
 }

@@ -1,6 +1,7 @@
 import json as JsonCodec
 import os as OsLayer
 import sys as System
+import time as TimeClock
 from tests.Research.Supervisor.SessionRoot import SessionRoot
 
 
@@ -11,6 +12,12 @@ def WriteNoise() -> None:
         Content = b"x" * 2097152
         while Content:
             Content = Content[OsLayer.write(StreamId, Content) :]
+    (SessionPath / "logs-ready").touch()
+    UntilTime = TimeClock.monotonic() + 40
+    while not (SessionPath / "logs-observed").exists():
+        if TimeClock.monotonic() >= UntilTime:
+            raise TimeoutError("parent did not inspect saturated logs")
+        TimeClock.sleep(0.05)
     ResultInfo: dict[str, object] = {
         "outcome": "completed",
         "reason": "noise finished",

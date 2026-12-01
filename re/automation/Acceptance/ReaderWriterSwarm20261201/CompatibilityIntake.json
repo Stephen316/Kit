@@ -1,0 +1,115 @@
+{
+  "SchemaVersion": 1,
+  "Run": "reader-writer-20261201-01",
+  "ObservedOn": "2026-12-01",
+  "Owner": "Codex original session 01a2312a-51f2-7e61-8a76-99cd097a511f",
+  "Purpose": "Independent conversion-intake, source-extension, save-provenance and preparation verification on the combined published source revisions",
+  "Composition": {
+    "PreviousRecord": "CompatibilityExpansion.json",
+    "PreviousResultTree": "170a541e759996bd69422cdbf1ee167f9435431c",
+    "LocalPreviousFreeze": "d28e4924c6f041e6e516fbd3bf1e7333a86df6f1",
+    "OverlayPathPrefixes": [
+      "src",
+      "Cli",
+      "re",
+      "tests",
+      "tools"
+    ],
+    "OverlayRanges": [
+      {
+        "From": "41a1285f65a99394e9c773ab386df12a39c53954",
+        "To": "c6e7ba00741258418015b6d969ef6785cacee09e"
+      },
+      {
+        "From": "f5b5bc1656df639d9d4f6fd1553f0aa50c73a287",
+        "To": "81669d72aaf919e3950f9ab47a0a5bda9162117f"
+      },
+      {
+        "From": "5db8d7467b364aaefccfe3a3049aa07449b8f978",
+        "To": "2423c715605a4d47c3c5ca6cc2ac99d8b03bc427"
+      }
+    ],
+    "Method": "Reconstruct the previous record's repaired result tree, then apply each full-index binary delta in order with git apply --3way --index; no conflicts",
+    "ResultTree": "499195b6cf7e64c0aa196eab1b91ded000cdf150",
+    "ResultTreeUnchangedAfterAttempts": true,
+    "RemoteMergeOrQueueAction": false
+  },
+  "Runtime": {
+    "Platform": "native Windows",
+    "Python": "3.14.6",
+    "PythonLauncherSha256": "0e88c01f0bef4c1216d0f3e990662128163e5e932c2fdac75777084cd4b769e3",
+    "Pytest": "9.1.1",
+    "PythonUtf8": true,
+    "PythonPath": [
+      "src",
+      "Cli"
+    ]
+  },
+  "Invocation": {
+    "Module": "pytest",
+    "Arguments": [
+      "tests/Convert/Solidworks/Core/FirstBossOperation/FirstBossOperationTests.py",
+      "tests/Convert/Solidworks/Core/ConstrainedBossBrep",
+      "tests/Convert/Solidworks/Configuration/Complete/GhostConfigTests.py",
+      "tests/Convert/Solidworks/Properties/BinaryTextTests.py",
+      "tests/Convert/Solidworks/Properties/SummarySaveTests.py",
+      "tests/Convert/Solidworks/PlainWriting/PlainReadTests.py",
+      "tests/Convert/Registry",
+      "tests/Convert/Api/JsonIntake",
+      "tests/Convert/Api/Fusion/SourceAttributes",
+      "tests/Research/Archives/Comparison/SemanticComparisonTests.py",
+      "tests/Research/Archives/Comparison/Materials/MaterialBijectionTests.py",
+      "tests/Convert/Integration/Fusion/Offsets",
+      "tests/Convert/Integration/Fusion/SemanticClosure",
+      "tests/Convert/Integration/Fusion/SpanAuthoring",
+      "-q",
+      "--tb=short",
+      "--junitxml=.CompatibilityReportFourth.xml"
+    ]
+  },
+  "Attempts": [
+    {
+      "Report": ".CompatibilityReportFourth.xml",
+      "Tests": 205,
+      "Passed": 192,
+      "Failures": 13,
+      "Errors": 0,
+      "Skipped": 0,
+      "ReportedSeconds": 394.06,
+      "JUnitSeconds": 392.939,
+      "JUnitSha256": "53041cd3c4500e4e3fbf11ca34a135ac98d18bfd1a92f285a0b98e3fc9ad1968",
+      "Failure": "Sparse selection reapplication removed the tracked ConstrainedBossSourceOrder fixture previously materialized by the source delta"
+    },
+    {
+      "Report": ".CompatibilityReportFourthRetry.xml",
+      "Tests": 13,
+      "Passed": 13,
+      "Failures": 0,
+      "Errors": 0,
+      "Skipped": 0,
+      "ReportedSeconds": 7.14,
+      "JUnitSeconds": 7.107,
+      "JUnitSha256": "0b54f1503b4183f85d2e7c858645af0597499a6c885d09afbadb95c7ec42e36a",
+      "Change": "Added /re/solidworks/Fixtures/ConstrainedBossSourceOrder/ to the persistent sparse selection; no source or index change",
+      "Suites": [
+        "tests/Convert/Solidworks/Core/ConstrainedBossBrep",
+        "tests/Convert/Solidworks/Configuration/Complete/GhostConfigTests.py",
+        "tests/Convert/Solidworks/Properties/SummarySaveTests.py"
+      ]
+    }
+  ],
+  "Result": {
+    "SelectedCasesVerifiedAcrossAttempts": 205,
+    "SingleGreenFullRun": false,
+    "WholeSourceOrNativeQualification": false
+  },
+  "Limits": [
+    "Only the named published source revisions and selected integration boundaries were checked",
+    "The first run failed; both original report digests remain retained",
+    "The local freeze is not a published or accepted production revision; reconstruct from the earlier records and ordered public source deltas",
+    "Later source changes require applicable fresh verification",
+    "The checkout correction did not repair or change production source",
+    "No new native CAD measurement was performed by the coordinator",
+    "No B02-B07 requirement, production format boundary or full reader/writer milestone closes through this record"
+  ]
+}

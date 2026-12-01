@@ -28,6 +28,8 @@ jobs:
     outputs:
       allowed: ${{ steps.admission.outputs.allowed }}
       mention: ${{ steps.poll.outputs.mention }}
+      secret: ${{ steps.slot.outputs.secret }}
+      group: ${{ steps.slot.outputs.group }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -45,6 +47,12 @@ jobs:
           REVIEW_EVENT_NAME: ${{ steps.poll.outputs.mention == 'true' && 'issue_comment' || github.event_name }}
           REVIEW_EVENT_PATH: ${{ steps.poll.outputs.mention == 'true' && format('{0}/ReviewRequest/Event.json', github.workspace) || github.event_path }}
         run: python .github/scripts/Review/Admit.py
+      - name: Assign an independent account slot
+        id: slot
+        if: steps.admission.outputs.allowed == 'true'
+        env:
+          REVIEW_CAPACITY: ${{ vars.ACCOUNT_REVIEW_CAPACITY }}
+        run: python .github/scripts/Review/SelectSlot.py
 
   acknowledge:
     name: Acknowledge authorized review before the account queue
@@ -80,13 +88,79 @@ jobs:
           GH_TOKEN: ${{ steps.reaction-token.outputs.token }}
         run: python .github/scripts/Review/ReactMention.py started
 
+  budget:
+    name: Reserve shared account review budget
+    needs: admit
+    environment: AccountReview
+    if: needs.admit.outputs.allowed == 'true'
+    concurrency:
+      group: account-review-spending-ledger
+      cancel-in-progress: false
+      queue: max
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      pull-requests: read # Revalidates the authorized mention before a budget notification.
+      checks: read # Reads handled request receipts before publishing a budget pause.
+    outputs:
+      allowed: ${{ steps.reserve.outputs.allowed }}
+      review_cents: ${{ steps.reserve.outputs.review_cents }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - name: Obtain shared spending ledger token
+        id: ledger-token
+        uses: actions/create-github-app-token@fee1f7d63c2ff003460e3d139729b119787bc349 # v2
+        with:
+          app-id: ${{ vars.REVIEW_APP_ID }}
+          private-key: ${{ secrets.REVIEW_APP_PRIVATE_KEY }}
+          repositories: ${{ github.event.repository.name }}
+          permission-environments: write
+      - name: Reserve from the single daily account budget
+        id: reserve
+        env:
+          GH_TOKEN: ${{ steps.ledger-token.outputs.token }}
+          PYTHONPATH: .github/scripts/Review
+        run: python -m Usage.ReserveBudget
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: ReviewBudget
+          path: ReviewBudget/Budget.json
+          if-no-files-found: error
+          retention-days: 30
+      - name: Reauthorize a request paused by the shared daily budget
+        id: request
+        if: steps.reserve.outputs.allowed != 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python .github/scripts/Review/PollMentions.py --queued
+      - name: Obtain budget notification token
+        id: budget-token
+        if: steps.request.outputs.mention == 'true'
+        uses: actions/create-github-app-token@fee1f7d63c2ff003460e3d139729b119787bc349 # v2
+        with:
+          app-id: ${{ vars.REVIEW_APP_ID }}
+          private-key: ${{ secrets.REVIEW_APP_PRIVATE_KEY }}
+          repositories: ${{ github.event.repository.name }}
+          permission-checks: write
+          permission-pull-requests: write
+      - name: Report the shared daily spending limit on the requested PR
+        if: steps.request.outputs.mention == 'true'
+        env:
+          GH_TOKEN: ${{ steps.budget-token.outputs.token }}
+          PYTHONPATH: .github/scripts/Review
+        run: python -m Usage.ReportBudget
+
   review:
     name: Prepare and review with isolated account runtime
-    needs: admit
-    if: needs.admit.outputs.allowed == 'true'
+    needs: [admit, budget]
+    if: needs.admit.outputs.allowed == 'true' && needs.budget.outputs.allowed == 'true'
     environment: AccountReview
     concurrency:
-      group: account-review-auth
+      group: ${{ needs.admit.outputs.group }}
       cancel-in-progress: false
       queue: max
     outputs:
@@ -96,6 +170,7 @@ jobs:
       ready: ${{ steps.input.outputs.ready }}
       selected: ${{ steps.input.outputs.selected }}
       mention: ${{ needs.admit.outputs.mention }}
+      usage: ${{ steps.usage-artifact.outputs.artifact-id }}
     runs-on: ubuntu-24.04
     timeout-minutes: 50
     permissions:
@@ -164,11 +239,31 @@ jobs:
           PYTHONPATH: .github/scripts/Review
         run: python -m Runtime.SelectImage
       - name: Review data without executing PR code
+        id: model
         if: steps.runtime.outputs.run == 'true'
         env:
-          CODEX_AUTH_JSON: ${{ secrets.CODEX_AUTH_JSON }}
+          REVIEW_BUDGET_CENTS: ${{ needs.budget.outputs.review_cents }}
+          CODEX_AUTH_JSON: >-
+            ${{ (needs.admit.outputs.secret == 'CODEX_AUTH_JSON_01' && secrets.CODEX_AUTH_JSON_01) ||
+              (needs.admit.outputs.secret == 'CODEX_AUTH_JSON_02' && secrets.CODEX_AUTH_JSON_02) ||
+              (needs.admit.outputs.secret == 'CODEX_AUTH_JSON_03' && secrets.CODEX_AUTH_JSON_03) ||
+              (needs.admit.outputs.secret == 'CODEX_AUTH_JSON_04' && secrets.CODEX_AUTH_JSON_04) ||
+              (needs.admit.outputs.secret == 'CODEX_AUTH_JSON_05' && secrets.CODEX_AUTH_JSON_05) ||
+              (needs.admit.outputs.secret == 'CODEX_AUTH_JSON_06' && secrets.CODEX_AUTH_JSON_06) ||
+              (needs.admit.outputs.secret == 'CODEX_AUTH_JSON_07' && secrets.CODEX_AUTH_JSON_07) ||
+              (needs.admit.outputs.secret == 'CODEX_AUTH_JSON_08' && secrets.CODEX_AUTH_JSON_08) ||
+              (needs.admit.outputs.secret == 'CODEX_AUTH_JSON_09' && secrets.CODEX_AUTH_JSON_09) ||
+              (needs.admit.outputs.secret == 'CODEX_AUTH_JSON_10' && secrets.CODEX_AUTH_JSON_10) ||
+              (needs.admit.outputs.secret == 'CODEX_AUTH_JSON_11' && secrets.CODEX_AUTH_JSON_11) ||
+              (needs.admit.outputs.secret == 'CODEX_AUTH_JSON_12' && secrets.CODEX_AUTH_JSON_12) ||
+              (needs.admit.outputs.secret == 'CODEX_AUTH_JSON_13' && secrets.CODEX_AUTH_JSON_13) ||
+              (needs.admit.outputs.secret == 'CODEX_AUTH_JSON_14' && secrets.CODEX_AUTH_JSON_14) ||
+              (needs.admit.outputs.secret == 'CODEX_AUTH_JSON_15' && secrets.CODEX_AUTH_JSON_15) ||
+              (needs.admit.outputs.secret == 'CODEX_AUTH_JSON' && secrets.CODEX_AUTH_JSON) ||
+              '' }}
         run: python .github/scripts/Review/RunModel.py
       - name: Obtain credential persistence token
+        timeout-minutes: 2
         if: always() && steps.runtime.outputs.run == 'true'
         id: auth-token
         uses: actions/create-github-app-token@fee1f7d63c2ff003460e3d139729b119787bc349 # v2
@@ -178,10 +273,32 @@ jobs:
           repositories: ${{ github.event.repository.name }}
           permission-environments: write
       - name: Persist refreshed login and remove local credentials
+        timeout-minutes: 2
         if: always() && steps.runtime.outputs.run == 'true' && steps.auth-token.outcome == 'success'
         env:
           GH_TOKEN: ${{ steps.auth-token.outputs.token }}
+          REVIEW_AUTH_SECRET: ${{ needs.admit.outputs.secret }}
         run: python .github/scripts/Review/SaveAuth.py
+      - name: Record a model step that never started
+        if: always()
+        env:
+          REVIEW_MODEL_STATUS: ${{ steps.model.outcome }}
+          PYTHONPATH: .github/scripts/Review
+        run: python -m Usage.RecordIdle
+      - name: Report cache use and review spending thresholds
+        if: always()
+        env:
+          PYTHONPATH: .github/scripts/Review
+        run: python -m Usage.ReportUsage
+      - name: Retain safe model usage counters
+        id: usage-artifact
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: ReviewUsage
+          path: ReviewUsage/Usage.json
+          if-no-files-found: warn
+          retention-days: 30
       - name: Validate untrusted report
         if: steps.runtime.outputs.run == 'true'
         run: python .github/scripts/Review/Validate.py ReviewOutput/Report.json ReviewInput/Context.json
@@ -199,8 +316,10 @@ jobs:
         with:
           name: ReviewCoverage
           path: |
+            ReviewOutput/Diagnostics.json
             ReviewCoverage/Reads.jsonl
             ReviewInput/Bundle/Manifest.json
+            ReviewInput/ScopeProof.json
           if-no-files-found: error
           retention-days: 1
 
@@ -224,9 +343,46 @@ jobs:
           REVIEW_APP_ID: ${{ vars.REVIEW_APP_ID }}
         run: python .github/scripts/Review/Publish.py
 
+  settle:
+    name: Settle shared review spending
+    needs: [admit, budget, review]
+    if: always() && needs.budget.outputs.allowed == 'true'
+    environment: AccountReview
+    concurrency:
+      group: account-review-spending-ledger
+      cancel-in-progress: false
+      queue: max
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        if: needs.review.outputs.usage != ''
+        with:
+          name: ReviewUsage
+          path: ReviewUsage
+      - name: Obtain shared settlement token
+        id: ledger-token
+        uses: actions/create-github-app-token@fee1f7d63c2ff003460e3d139729b119787bc349 # v2
+        with:
+          app-id: ${{ vars.REVIEW_APP_ID }}
+          private-key: ${{ secrets.REVIEW_APP_PRIVATE_KEY }}
+          repositories: ${{ github.event.repository.name }}
+          permission-environments: write
+      - name: Commit actual usage or retain the unknown charge
+        env:
+          GH_TOKEN: ${{ steps.ledger-token.outputs.token }}
+          PYTHONPATH: .github/scripts/Review
+        run: python -m Usage.SettleBudget
+
   react:
     name: Complete review outcome
-    needs: [admit, acknowledge, review]
+    needs: [admit, acknowledge, budget, review]
     if: always() && ((needs.review.outputs.selected == 'true' && needs.review.outputs.run != 'false') || needs.admit.outputs.mention == 'true')
     environment: AccountReview
     runs-on: ubuntu-24.04
@@ -239,10 +395,16 @@ jobs:
           ref: ${{ github.sha }}
           persist-credentials: false
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
-        if: needs.review.outputs.selected == 'true'
+        if: needs.review.outputs.selected == 'true' || (needs.admit.outputs.allowed == 'true' && needs.budget.outputs.allowed == 'true' && contains(fromJSON('["failure", "cancelled"]'), needs.review.result))
+        continue-on-error: true
         with:
           name: ReviewInput
           path: ReviewInput
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        if: needs.review.outputs.usage != ''
+        with:
+          name: ReviewUsage
+          path: ReviewUsage
       - name: Obtain completion report and reaction token
         id: reaction-token
         uses: actions/create-github-app-token@fee1f7d63c2ff003460e3d139729b119787bc349 # v2
@@ -254,7 +416,7 @@ jobs:
           permission-pull-requests: write
           permission-checks: write
       - name: Publish failed native report when the workflow did not complete
-        if: needs.review.outputs.selected == 'true' && (needs.review.result != 'success' || (needs.review.outputs.ready == 'true' && needs.review.outputs.reused != 'true' && needs.review.outputs.published != 'true'))
+        if: (needs.admit.outputs.allowed == 'true' && needs.budget.outputs.allowed == 'true' && contains(fromJSON('["failure", "cancelled"]'), needs.review.result)) || (needs.review.outputs.selected == 'true' && (needs.review.outputs.ready != 'true' || (needs.review.outputs.reused != 'true' && needs.review.outputs.published != 'true')))
         env:
           GH_TOKEN: ${{ steps.reaction-token.outputs.token }}
         run: python .github/scripts/Review/FailReview.py

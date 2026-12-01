@@ -1,0 +1,213 @@
+{
+  "scope": "exact failed graph equality following native Fusion rebuild and save",
+  "candidate_sha256": "9d2482da7de05d026ecb05193eaf9d522e0c85d8ab181a47d6e15ba0561c3af2",
+  "native_build": "2706.1.17",
+  "raw_candidate_stage_sha256": "81667c2044b78541c03d2b8e186a6b476f3c2c6dbacaf6ef87308000eb0d0a10",
+  "sdk_revision": "a0ef4d2e03122a02a0d12b3762263f86d014c913",
+  "native_observations": {
+    "opened": {
+      "expression": "12.625 mm",
+      "value_cm": 1.2625000000000002,
+      "value_binary64": "0x1.4333333333334p+0",
+      "min_z_cm": -1.2625,
+      "min_z_binary64": "-0x1.4333333333333p+0"
+    },
+    "rebuilt": {
+      "expression": "12.625 mm",
+      "value_cm": 1.2625000000000002,
+      "value_binary64": "0x1.4333333333334p+0",
+      "min_z_cm": -1.2625000000000002,
+      "min_z_binary64": "-0x1.4333333333334p+0"
+    },
+    "restored": {
+      "expression": "12.625 mm",
+      "value_cm": 1.2625000000000002,
+      "value_binary64": "0x1.4333333333334p+0",
+      "min_z_cm": -1.2625000000000002,
+      "min_z_binary64": "-0x1.4333333333334p+0"
+    }
+  },
+  "normalized_graph_equality": false,
+  "sdk_observations": {
+    "Probe1Edited": {
+      "sdk_report_sha256": "dfc55cc50a34732f64c6532f70da6453ff9f56e70893610c1e07b31fd0c2814b",
+      "vendor_save_sha256": "866134059637fbc80ab7532ef5bafadc3ae5579d68beffb8a1f1221b58fa4af6",
+      "differences": [
+        {
+          "pointer": "/bodies/$tuple/0/topology/bounding_box/minimum/z",
+          "expected": -12.625,
+          "actual": -12.625000000000002,
+          "expected_binary64": "-0x1.9400000000000p+3",
+          "actual_binary64": "-0x1.9400000000001p+3",
+          "absolute_difference": 1.7763568394002505e-15,
+          "within_tolerance": true
+        },
+        {
+          "pointer": "/brep/curves/$tuple/0/center/z",
+          "expected": -12.625,
+          "actual": -12.625000000000002,
+          "expected_binary64": "-0x1.9400000000000p+3",
+          "actual_binary64": "-0x1.9400000000001p+3",
+          "absolute_difference": 1.7763568394002505e-15,
+          "within_tolerance": true
+        },
+        {
+          "pointer": "/brep/surfaces/$tuple/0/origin/z",
+          "expected": -12.625,
+          "actual": -12.625000000000002,
+          "expected_binary64": "-0x1.9400000000000p+3",
+          "actual_binary64": "-0x1.9400000000001p+3",
+          "absolute_difference": 1.7763568394002505e-15,
+          "within_tolerance": true
+        },
+        {
+          "pointer": "/brep/surfaces/$tuple/1/origin/z",
+          "expected": -12.625,
+          "actual": -12.625000000000002,
+          "expected_binary64": "-0x1.9400000000000p+3",
+          "actual_binary64": "-0x1.9400000000001p+3",
+          "absolute_difference": 1.7763568394002505e-15,
+          "within_tolerance": true
+        },
+        {
+          "pointer": "/brep/vertices/$tuple/0/point/z",
+          "expected": -12.625,
+          "actual": -12.625000000000002,
+          "expected_binary64": "-0x1.9400000000000p+3",
+          "actual_binary64": "-0x1.9400000000001p+3",
+          "absolute_difference": 1.7763568394002505e-15,
+          "within_tolerance": true
+        },
+        {
+          "pointer": "/parameters/$tuple/2/value/value",
+          "expected": 12.625,
+          "actual": 12.625000000000002,
+          "expected_binary64": "0x1.9400000000000p+3",
+          "actual_binary64": "0x1.9400000000001p+3",
+          "absolute_difference": 1.7763568394002505e-15,
+          "within_tolerance": true
+        }
+      ]
+    },
+    "Probe1Restored": {
+      "sdk_report_sha256": "c583cb399a2bf704ceb575cb8eb0d89de8a1d01e8cd6e32566062722756c8915",
+      "vendor_save_sha256": "7324746f97a9d380fcae79b285e49faf8fbbeb9040c147bbd8ec54a43bbc6a8c",
+      "differences": [
+        {
+          "pointer": "/bodies/$tuple/0/topology/bounding_box/minimum/z",
+          "expected": -12.625,
+          "actual": -12.625000000000002,
+          "expected_binary64": "-0x1.9400000000000p+3",
+          "actual_binary64": "-0x1.9400000000001p+3",
+          "absolute_difference": 1.7763568394002505e-15,
+          "within_tolerance": true
+        },
+        {
+          "pointer": "/brep/curves/$tuple/0/center/z",
+          "expected": -12.625,
+          "actual": -12.625000000000002,
+          "expected_binary64": "-0x1.9400000000000p+3",
+          "actual_binary64": "-0x1.9400000000001p+3",
+          "absolute_difference": 1.7763568394002505e-15,
+          "within_tolerance": true
+        },
+        {
+          "pointer": "/brep/surfaces/$tuple/0/origin/z",
+          "expected": -12.625,
+          "actual": -12.625000000000002,
+          "expected_binary64": "-0x1.9400000000000p+3",
+          "actual_binary64": "-0x1.9400000000001p+3",
+          "absolute_difference": 1.7763568394002505e-15,
+          "within_tolerance": true
+        },
+        {
+          "pointer": "/brep/surfaces/$tuple/1/origin/z",
+          "expected": -12.625,
+          "actual": -12.625000000000002,
+          "expected_binary64": "-0x1.9400000000000p+3",
+          "actual_binary64": "-0x1.9400000000001p+3",
+          "absolute_difference": 1.7763568394002505e-15,
+          "within_tolerance": true
+        },
+        {
+          "pointer": "/brep/vertices/$tuple/0/point/z",
+          "expected": -12.625,
+          "actual": -12.625000000000002,
+          "expected_binary64": "-0x1.9400000000000p+3",
+          "actual_binary64": "-0x1.9400000000001p+3",
+          "absolute_difference": 1.7763568394002505e-15,
+          "within_tolerance": true
+        },
+        {
+          "pointer": "/parameters/$tuple/2/value/value",
+          "expected": 12.625,
+          "actual": 12.625000000000002,
+          "expected_binary64": "0x1.9400000000000p+3",
+          "actual_binary64": "0x1.9400000000001p+3",
+          "absolute_difference": 1.7763568394002505e-15,
+          "within_tolerance": true
+        }
+      ]
+    },
+    "Probe2Restored": {
+      "sdk_report_sha256": "1a4e430707cdcb37ec8417be4e84502344a33655818d31e3ca44717ea9e4119a",
+      "vendor_save_sha256": "66dad8114d8f6efbf9484bbf6c485425a305701e07bcafcd14497c45caad0e95",
+      "differences": [
+        {
+          "pointer": "/bodies/$tuple/0/topology/bounding_box/minimum/z",
+          "expected": -12.625,
+          "actual": -12.625000000000002,
+          "expected_binary64": "-0x1.9400000000000p+3",
+          "actual_binary64": "-0x1.9400000000001p+3",
+          "absolute_difference": 1.7763568394002505e-15,
+          "within_tolerance": true
+        },
+        {
+          "pointer": "/brep/curves/$tuple/0/center/z",
+          "expected": -12.625,
+          "actual": -12.625000000000002,
+          "expected_binary64": "-0x1.9400000000000p+3",
+          "actual_binary64": "-0x1.9400000000001p+3",
+          "absolute_difference": 1.7763568394002505e-15,
+          "within_tolerance": true
+        },
+        {
+          "pointer": "/brep/surfaces/$tuple/0/origin/z",
+          "expected": -12.625,
+          "actual": -12.625000000000002,
+          "expected_binary64": "-0x1.9400000000000p+3",
+          "actual_binary64": "-0x1.9400000000001p+3",
+          "absolute_difference": 1.7763568394002505e-15,
+          "within_tolerance": true
+        },
+        {
+          "pointer": "/brep/surfaces/$tuple/1/origin/z",
+          "expected": -12.625,
+          "actual": -12.625000000000002,
+          "expected_binary64": "-0x1.9400000000000p+3",
+          "actual_binary64": "-0x1.9400000000001p+3",
+          "absolute_difference": 1.7763568394002505e-15,
+          "within_tolerance": true
+        },
+        {
+          "pointer": "/brep/vertices/$tuple/0/point/z",
+          "expected": -12.625,
+          "actual": -12.625000000000002,
+          "expected_binary64": "-0x1.9400000000000p+3",
+          "actual_binary64": "-0x1.9400000000001p+3",
+          "absolute_difference": 1.7763568394002505e-15,
+          "within_tolerance": true
+        },
+        {
+          "pointer": "/parameters/$tuple/2/value/value",
+          "expected": 12.625,
+          "actual": 12.625000000000002,
+          "expected_binary64": "0x1.9400000000000p+3",
+          "actual_binary64": "0x1.9400000000001p+3",
+          "absolute_difference": 1.7763568394002505e-15,
+          "within_tolerance": true
+        }
+      ]
+    }
+  }
+}

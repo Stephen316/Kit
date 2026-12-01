@@ -1,6 +1,8 @@
 import json as JsonTools
 import os as OsTools
+import re as RegexTools
 import subprocess as ProcessTools
+import shutil as FileTools
 from pathlib import Path
 
 from ObjectMap import ObjectMap
@@ -14,6 +16,12 @@ def SaveAuth() -> None:
         return
     AuthPath = ResolveInput(str(AuthPath))
     try:
+        SlotName = OsTools.environ.get("REVIEW_AUTH_SECRET", "CODEX_AUTH_JSON")
+        if (
+            RegexTools.fullmatch(r"CODEX_AUTH_JSON(?:_0[1-9]|_1[0-5])?", SlotName)
+            is None
+        ):
+            raise ValueError("Invalid account slot secret")
         AuthText = AuthPath.read_text()
         AuthData = ObjectMap(JsonTools.loads(AuthText))
         if AuthData.get("auth_mode") != "chatgpt" or not ObjectMap(
@@ -25,7 +33,7 @@ def SaveAuth() -> None:
                 "gh",
                 "secret",
                 "set",
-                "CODEX_AUTH_JSON",
+                SlotName,
                 "--env",
                 "AccountReview",
                 "--repo",
@@ -39,7 +47,7 @@ def SaveAuth() -> None:
             stderr=ProcessTools.DEVNULL,
         )
     finally:
-        AuthPath.unlink(missing_ok=True)
+        FileTools.rmtree(AuthPath.parent)
 
 
 if __name__ == "__main__":

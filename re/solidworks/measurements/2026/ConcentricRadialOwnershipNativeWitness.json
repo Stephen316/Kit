@@ -1,0 +1,989 @@
+{
+  "scope": "vendor-authored concentric blind-boss discovery and sealed holdout plus separate annotation contrast",
+  "native_build": "34.4.1.1011",
+  "discovery_rule_sha256": "15673ab6957bcd97ee0024835b3ee4a470f19bfa68de64a5389d3ed34c845f84",
+  "collector_revision": "dd53f8a7c7dd5bf6174bb9b3ee9a5ce77b4b6ee3",
+  "collector_sha256": "632eced073447fe395cc2f37888184e93881f51f216f3ec36cd916fa24db9568",
+  "frozen_predictions": {
+    "scope": "fully defined concentric circle sketch on Front Plane driving one-sided blind boss. One solid; roles identified by actual radii regardless of insertion order or run-local IDs.",
+    "inner_radius_mm": "The smaller co-centered circle has its own driving radius dimension under ConcentricProfile. If visible attachment is observed, it points only to this actual inner circle.",
+    "outer_radius_mm": "The larger co-centered circle has its own driving radius dimension under ConcentricProfile. If visible attachment is observed, it points only to this actual outer circle.",
+    "depth_mm": "Independent driving blind depth under ConcentricBoss, whose active parent includes ConcentricProfile.",
+    "driver_edits": "Each driver changes only its own observable geometry and responds to independent edit, restore, save and fresh open/rebuild. Frozen expected analytic geometry follows pi*(outer\u00b2-inner\u00b2), volume=area*depth, surface=2*area+2*pi*(outer+inner)*depth, centroid=[cx,cy,depth/2].",
+    "critical_refusal": "Wrong owner or wrong attached segment fails. A missing visible attachment or text position remains unresolved as a separate annotation projection; absence never proves annotation preservation.",
+    "process_and_controls": "Existing verified lifecycle must bind strictly distinct chronological owned processes, both stock controls and all byte digests. Source authoring validates no Kit-emitted archive."
+  },
+  "heldout_was_hash_only_before_discovery_rule_freeze": true,
+  "pre_native_launcher_refusals": [
+    {
+      "description": "ModuleNotFoundError: No module named 'CaptureTools'. Loader stopped before invoking any native phase. Capture directory was created but empty.",
+      "sha256": "92e0160639035bc270e9b267f259f5d21799c7ff15524e93c98a71d77ef8ef01"
+    },
+    {
+      "description": "Overlay integrity refused Python bytecode created by dependency import preflight. No native phase started.",
+      "sha256": "6d04e16d3766239681866d6be683f6a029febb5ae18540d60f28701f74023994"
+    }
+  ],
+  "discovery": {
+    "verified_summary_sha256": "06745aa20f6410e8ef421f41dbd7a810b3787ddefa970c34ea3db3162a7fdafa",
+    "request_sha256": "b52d53af8d27c8aaa60781c5c858ba7de5be3b37ed30e309af24ca419412b8ab",
+    "inputs": {
+      "center_xy_mm": [
+        0,
+        0
+      ],
+      "depth_mm": 16.5,
+      "inner_radius_mm": 3.25,
+      "outer_radius_mm": 8.75
+    },
+    "insertion_order": "outer-first",
+    "role_creation_trace": [
+      {
+        "role": "outer_radius_mm",
+        "id": [
+          0,
+          1
+        ]
+      },
+      {
+        "role": "inner_radius_mm",
+        "id": [
+          1,
+          2
+        ]
+      }
+    ],
+    "driver_bindings": [
+      {
+        "role": "inner_radius_mm",
+        "full_name": "inner_radius_mm@ConcentricProfile@Part1.Part",
+        "driven_state": 2,
+        "value_mm": 3.2500000000000004,
+        "text_world_mm": [
+          -19,
+          13,
+          0.1
+        ],
+        "attached_segment_ids": [
+          [
+            1,
+            2
+          ]
+        ]
+      },
+      {
+        "role": "outer_radius_mm",
+        "full_name": "outer_radius_mm@ConcentricProfile@Part1.Part",
+        "driven_state": 2,
+        "value_mm": 8.75,
+        "text_world_mm": [
+          19,
+          13,
+          0.1
+        ],
+        "attached_segment_ids": [
+          [
+            0,
+            1
+          ]
+        ]
+      },
+      {
+        "role": "depth_mm",
+        "full_name": "depth_mm@ConcentricBoss@Part1.Part",
+        "driven_state": 2,
+        "value_mm": 16.5,
+        "text_world_mm": [
+          10.5,
+          0.1,
+          8.25
+        ],
+        "attached_segment_ids": []
+      }
+    ],
+    "healthy_control_before": {
+      "label": "concentric before",
+      "units_code": 5,
+      "configuration": "Default",
+      "body_count": 1,
+      "volume_mm3": 881814.3482038013,
+      "center_of_mass_mm": [
+        0.034225857556208834,
+        -0.017878227577793657,
+        9.88216068003808
+      ],
+      "native_sha256": "d1bbca099ccac1330024619390df3c6b76320a6a6c281a5009578b2fb63e7408",
+      "open_status": {
+        "errors": 0,
+        "warnings": 0
+      }
+    },
+    "healthy_control_after": {
+      "label": "concentric after",
+      "units_code": 5,
+      "configuration": "Default",
+      "body_count": 1,
+      "volume_mm3": 881814.3482038013,
+      "center_of_mass_mm": [
+        0.034225857556208654,
+        -0.017878227577793636,
+        9.88216068003808
+      ],
+      "native_sha256": "d1bbca099ccac1330024619390df3c6b76320a6a6c281a5009578b2fb63e7408",
+      "open_status": {
+        "errors": 0,
+        "warnings": 0
+      }
+    },
+    "baseline": {
+      "bodies": 1,
+      "volume_mm3": 3421.1943997592857,
+      "center_mm": [
+        3.22940937324664e-16,
+        0,
+        8.25
+      ],
+      "surface_mm2": 1658.760921095411,
+      "section_mm2": 207.34511513692635
+    },
+    "edits": {
+      "inner_radius_mm": {
+        "new_mm": 4.875,
+        "native_edit_restore_status": [
+          0,
+          0
+        ],
+        "edited_geometry": {
+          "bodies": 1,
+          "volume_mm3": 2736.793531436228,
+          "center_mm": [
+            2.7421292214961277e-16,
+            0,
+            8.249999999999998
+          ],
+          "surface_mm2": 1744.2711461353083,
+          "section_mm2": 165.86627463249863
+        },
+        "restored_geometry": {
+          "bodies": 1,
+          "volume_mm3": 3421.1943997592857,
+          "center_mm": [
+            3.22940937324664e-16,
+            0,
+            8.25
+          ],
+          "surface_mm2": 1658.760921095411,
+          "section_mm2": 207.34511513692635
+        },
+        "fresh_reopened_edit_geometry": {
+          "bodies": 1,
+          "volume_mm3": 2736.793531436228,
+          "center_mm": [
+            2.7421292214961277e-16,
+            0,
+            8.249999999999998
+          ],
+          "surface_mm2": 1744.2711461353083,
+          "section_mm2": 165.86627463249863
+        }
+      },
+      "outer_radius_mm": {
+        "new_mm": 10.375,
+        "native_edit_restore_status": [
+          0,
+          0
+        ],
+        "edited_geometry": {
+          "bodies": 1,
+          "volume_mm3": 5032.168751350481,
+          "center_mm": [
+            8.644401397405638e-17,
+            0,
+            8.25
+          ],
+          "surface_mm2": 2022.4984455188537,
+          "section_mm2": 304.9799243242716
+        },
+        "restored_geometry": {
+          "bodies": 1,
+          "volume_mm3": 3421.194399759287,
+          "center_mm": [
+            3.229409373246637e-16,
+            0,
+            8.25
+          ],
+          "surface_mm2": 1658.7609210954113,
+          "section_mm2": 207.34511513692644
+        },
+        "fresh_reopened_edit_geometry": {
+          "bodies": 1,
+          "volume_mm3": 5032.168751350481,
+          "center_mm": [
+            8.644401397405638e-17,
+            0,
+            8.25
+          ],
+          "surface_mm2": 2022.4984455188537,
+          "section_mm2": 304.9799243242716
+        }
+      },
+      "depth_mm": {
+        "new_mm": 21.625,
+        "native_edit_restore_status": [
+          0,
+          0
+        ],
+        "edited_geometry": {
+          "bodies": 1,
+          "volume_mm3": 4483.838114836035,
+          "center_mm": [
+            3.229409373246638e-16,
+            0,
+            10.812500000000002
+          ],
+          "surface_mm2": 2045.1768174869558,
+          "section_mm2": 207.34511513692644
+        },
+        "restored_geometry": {
+          "bodies": 1,
+          "volume_mm3": 3421.1943997592866,
+          "center_mm": [
+            3.2294093732466374e-16,
+            0,
+            8.25
+          ],
+          "surface_mm2": 1658.7609210954113,
+          "section_mm2": 207.34511513692644
+        },
+        "fresh_reopened_edit_geometry": {
+          "bodies": 1,
+          "volume_mm3": 4483.838114836035,
+          "center_mm": [
+            3.229409373246638e-16,
+            0,
+            10.812500000000002
+          ],
+          "surface_mm2": 2045.1768174869558,
+          "section_mm2": 207.34511513692644
+        }
+      }
+    },
+    "fresh_final_restored_geometry": {
+      "bodies": 1,
+      "volume_mm3": 3421.1943997592866,
+      "center_mm": [
+        3.2294093732466374e-16,
+        0,
+        8.25
+      ],
+      "surface_mm2": 1658.7609210954113,
+      "section_mm2": 207.34511513692644
+    },
+    "verified_native_witness": {
+      "archives": {
+        "baseline.SLDPRT": {
+          "sha256": "5493e2761ff262bc93d744eecd9d7a6f857d2549ec3e59b961649cea8105bacd",
+          "size_bytes": 71556
+        },
+        "edit-depth_mm.SLDPRT": {
+          "sha256": "86361936c2c08f53c1f1e37fd1eb37fbaf6d3f4ca3493aa750bde3cb67f7a9e8",
+          "size_bytes": 72754
+        },
+        "edit-inner_radius_mm.SLDPRT": {
+          "sha256": "d605429279b76bca70e4c51dd77166dbb6434f8f9bdfd11ea5caa4d514820baf",
+          "size_bytes": 74928
+        },
+        "edit-outer_radius_mm.SLDPRT": {
+          "sha256": "570968617ebdd4f44f7e14ce4250e01af3ee19974b1dc6a79c7c8a9482096d6d",
+          "size_bytes": 71691
+        },
+        "final-restored.SLDPRT": {
+          "sha256": "8e150f67edcbe5b0c8253d8aab38f191f29f92e44aa77db027a6743e485460ab",
+          "size_bytes": 72881
+        },
+        "unchanged-rebuilt.SLDPRT": {
+          "sha256": "d10d3674f90045963935c91a2f7fa8078987bc24d16c63c8b85da6bf7d5fc1a5",
+          "size_bytes": 72905
+        }
+      },
+      "case": "same_solid_circle_extrusion",
+      "kit_writer_evaluated": false,
+      "owned_processes": {
+        "concentric-author": {
+          "created": 134406092510460793,
+          "forced_owned_cleanup": false,
+          "owned_process_exit_observed": true,
+          "phase": "concentric-author",
+          "pid": 36548,
+          "window_close_requested": false
+        },
+        "concentric-edit": {
+          "created": 134406092898017474,
+          "forced_owned_cleanup": false,
+          "owned_process_exit_observed": true,
+          "phase": "concentric-edit",
+          "pid": 31900,
+          "window_close_requested": false
+        },
+        "concentric-reopen": {
+          "created": 134406093367374835,
+          "forced_owned_cleanup": false,
+          "owned_process_exit_observed": true,
+          "phase": "concentric-reopen",
+          "pid": 37704,
+          "window_close_requested": false
+        }
+      },
+      "packet_sha256": "407a79e81d27dd38531010d4b150120dd2e69fbf6fcae41b98bd868e92b91658",
+      "receipts": {
+        "concentric-author-native.json": "05d3f4f4a6340f4b4d151025e1447b3048ff654c509e50d4b8d721b1c70f57ff",
+        "concentric-author-owner.json": "2052cdb682b2b092429a02bcbd0a644e490a619cfae6d69b418ce30f5d0ed56f",
+        "concentric-author.json": "3cf35a71f31c5bf399ae01eff85555905db07e6cb115920f100cd8ea519553df",
+        "concentric-edit-native.json": "7c8ee3dadf468aba621d1c001901ea42b76e821ac9527a7cf2bf2807df0e1136",
+        "concentric-edit-owner.json": "8ca7839544fcdf82178e0e570b65bfffaba70080798182b315b01de4f561a81a",
+        "concentric-edit.json": "7f44725567796ab3295532c559ee2b6c989d7edc3fdba72a5e12b334edf37980",
+        "concentric-reopen-native.json": "08d2507ab0bf58768e124be52bfe8a967daef74fa249c4d654386aeb07a73926",
+        "concentric-reopen-owner.json": "62b09401687f89a2dc12384e6c787772830d951f4e1c82531935591edb777457",
+        "concentric-reopen.json": "944f6d0a12df6aaaa13e29e659a7ac58d32e8369e52c6fb33cfd14338fb8fc19"
+      },
+      "split": "discovery",
+      "unresolved_annotation_projection": []
+    }
+  },
+  "holdout": {
+    "verified_summary_sha256": "fde945d33135f8b2f811d6fcb006b241b1468ca6b515768933bfe0b5a6681801",
+    "request_sha256": "08069acc0db91446df51a6a8f131b7a39d8bf2585428dd59440658ca5101e09b",
+    "inputs": {
+      "center_xy_mm": [
+        4.125,
+        -2.75
+      ],
+      "depth_mm": 16.5,
+      "inner_radius_mm": 3.25,
+      "outer_radius_mm": 8.75
+    },
+    "insertion_order": "inner-first",
+    "role_creation_trace": [
+      {
+        "role": "inner_radius_mm",
+        "id": [
+          0,
+          1
+        ]
+      },
+      {
+        "role": "outer_radius_mm",
+        "id": [
+          1,
+          2
+        ]
+      }
+    ],
+    "driver_bindings": [
+      {
+        "role": "inner_radius_mm",
+        "full_name": "inner_radius_mm@ConcentricProfile@Part1.Part",
+        "driven_state": 2,
+        "value_mm": 3.2500000000000004,
+        "text_world_mm": [
+          -14.875,
+          10.249999999999998,
+          0.1
+        ],
+        "attached_segment_ids": [
+          [
+            0,
+            1
+          ]
+        ]
+      },
+      {
+        "role": "outer_radius_mm",
+        "full_name": "outer_radius_mm@ConcentricProfile@Part1.Part",
+        "driven_state": 2,
+        "value_mm": 8.75,
+        "text_world_mm": [
+          23.125,
+          10.249999999999998,
+          0.1
+        ],
+        "attached_segment_ids": [
+          [
+            1,
+            2
+          ]
+        ]
+      },
+      {
+        "role": "depth_mm",
+        "full_name": "depth_mm@ConcentricBoss@Part1.Part",
+        "driven_state": 2,
+        "value_mm": 16.5,
+        "text_world_mm": [
+          15.450000000000001,
+          -2.65,
+          8.25
+        ],
+        "attached_segment_ids": []
+      }
+    ],
+    "healthy_control_before": {
+      "label": "concentric before",
+      "units_code": 5,
+      "configuration": "Default",
+      "body_count": 1,
+      "volume_mm3": 881814.3482038013,
+      "center_of_mass_mm": [
+        0.03422585755621106,
+        -0.017878227577792095,
+        9.88216068003808
+      ],
+      "native_sha256": "d1bbca099ccac1330024619390df3c6b76320a6a6c281a5009578b2fb63e7408",
+      "open_status": {
+        "errors": 0,
+        "warnings": 0
+      }
+    },
+    "healthy_control_after": {
+      "label": "concentric after",
+      "units_code": 5,
+      "configuration": "Default",
+      "body_count": 1,
+      "volume_mm3": 881814.3482038013,
+      "center_of_mass_mm": [
+        0.03422585755621039,
+        -0.017878227577792664,
+        9.882160680038078
+      ],
+      "native_sha256": "d1bbca099ccac1330024619390df3c6b76320a6a6c281a5009578b2fb63e7408",
+      "open_status": {
+        "errors": 0,
+        "warnings": 0
+      }
+    },
+    "baseline": {
+      "bodies": 1,
+      "volume_mm3": 3421.1943997592857,
+      "center_mm": [
+        4.125000000000001,
+        -2.75,
+        8.25
+      ],
+      "surface_mm2": 1658.760921095411,
+      "section_mm2": 207.34511513692635
+    },
+    "edits": {
+      "inner_radius_mm": {
+        "new_mm": 5.125,
+        "native_edit_restore_status": [
+          0,
+          0
+        ],
+        "edited_geometry": {
+          "bodies": 1,
+          "volume_mm3": 2607.2028344756495,
+          "center_mm": [
+            4.125,
+            -2.75,
+            8.249999999999998
+          ],
+          "surface_mm2": 1754.481322259475,
+          "section_mm2": 158.01229299852417
+        },
+        "restored_geometry": {
+          "bodies": 1,
+          "volume_mm3": 3421.1943997592857,
+          "center_mm": [
+            4.125000000000001,
+            -2.75,
+            8.25
+          ],
+          "surface_mm2": 1658.760921095411,
+          "section_mm2": 207.34511513692635
+        },
+        "fresh_reopened_edit_geometry": {
+          "bodies": 1,
+          "volume_mm3": 2607.2028344756495,
+          "center_mm": [
+            4.125,
+            -2.75,
+            8.249999999999998
+          ],
+          "surface_mm2": 1754.481322259475,
+          "section_mm2": 158.01229299852417
+        }
+      },
+      "outer_radius_mm": {
+        "new_mm": 11.125,
+        "native_edit_restore_status": [
+          0,
+          0
+        ],
+        "edited_geometry": {
+          "bodies": 1,
+          "volume_mm3": 5868.028746746218,
+          "center_mm": [
+            4.124999999999998,
+            -2.75,
+            8.25
+          ],
+          "surface_mm2": 2201.569226773473,
+          "section_mm2": 355.63810586340713
+        },
+        "restored_geometry": {
+          "bodies": 1,
+          "volume_mm3": 3421.194399759287,
+          "center_mm": [
+            4.125000000000001,
+            -2.75,
+            8.25
+          ],
+          "surface_mm2": 1658.7609210954113,
+          "section_mm2": 207.34511513692644
+        },
+        "fresh_reopened_edit_geometry": {
+          "bodies": 1,
+          "volume_mm3": 5868.028746746218,
+          "center_mm": [
+            4.124999999999998,
+            -2.75,
+            8.25
+          ],
+          "surface_mm2": 2201.569226773473,
+          "section_mm2": 355.63810586340713
+        }
+      },
+      "depth_mm": {
+        "new_mm": 19.875,
+        "native_edit_restore_status": [
+          0,
+          0
+        ],
+        "edited_geometry": {
+          "bodies": 1,
+          "volume_mm3": 4120.984163346413,
+          "center_mm": [
+            4.125,
+            -2.75,
+            9.937500000000002
+          ],
+          "surface_mm2": 1913.2299260361842,
+          "section_mm2": 207.34511513692644
+        },
+        "restored_geometry": {
+          "bodies": 1,
+          "volume_mm3": 3421.194399759287,
+          "center_mm": [
+            4.125000000000001,
+            -2.75,
+            8.25
+          ],
+          "surface_mm2": 1658.7609210954113,
+          "section_mm2": 207.34511513692644
+        },
+        "fresh_reopened_edit_geometry": {
+          "bodies": 1,
+          "volume_mm3": 4120.984163346413,
+          "center_mm": [
+            4.125,
+            -2.75,
+            9.937500000000002
+          ],
+          "surface_mm2": 1913.2299260361842,
+          "section_mm2": 207.34511513692644
+        }
+      }
+    },
+    "fresh_final_restored_geometry": {
+      "bodies": 1,
+      "volume_mm3": 3421.194399759287,
+      "center_mm": [
+        4.125000000000001,
+        -2.75,
+        8.25
+      ],
+      "surface_mm2": 1658.7609210954113,
+      "section_mm2": 207.34511513692644
+    },
+    "verified_native_witness": {
+      "archives": {
+        "baseline.SLDPRT": {
+          "sha256": "e2354eb3afd9f999148d3310e777140e2345efa9a319f5964f6fc89d59396eee",
+          "size_bytes": 71064
+        },
+        "edit-depth_mm.SLDPRT": {
+          "sha256": "5a52edc192fabaa3a8c3cf85011f86ed7066ec3d3f52c33056dea04958d12464",
+          "size_bytes": 72718
+        },
+        "edit-inner_radius_mm.SLDPRT": {
+          "sha256": "729b3daeb1db9966c8d6a20998983c6491338d4f26acc70c6d3985cbb9596735",
+          "size_bytes": 74533
+        },
+        "edit-outer_radius_mm.SLDPRT": {
+          "sha256": "bb6b0ff600cba599c4c2a452d59e7c9cc76c3bdf243fa3ac727cbea85be9c15b",
+          "size_bytes": 70288
+        },
+        "final-restored.SLDPRT": {
+          "sha256": "2542ac31400d8441535e62b4364d79cfc12cea5466a2992410a05b3270b6e3e0",
+          "size_bytes": 72755
+        },
+        "unchanged-rebuilt.SLDPRT": {
+          "sha256": "2bc96df683d4a7a4671cc64a1665fd5f86010b8ee3f24781edfd01ccfbadff63",
+          "size_bytes": 72163
+        }
+      },
+      "case": "offset_circle_extrusion",
+      "kit_writer_evaluated": false,
+      "owned_processes": {
+        "concentric-author": {
+          "created": 134406096021391133,
+          "forced_owned_cleanup": false,
+          "owned_process_exit_observed": true,
+          "phase": "concentric-author",
+          "pid": 42872,
+          "window_close_requested": false
+        },
+        "concentric-edit": {
+          "created": 134406096532312778,
+          "forced_owned_cleanup": false,
+          "owned_process_exit_observed": true,
+          "phase": "concentric-edit",
+          "pid": 39988,
+          "window_close_requested": false
+        },
+        "concentric-reopen": {
+          "created": 134406097172834988,
+          "forced_owned_cleanup": false,
+          "owned_process_exit_observed": true,
+          "phase": "concentric-reopen",
+          "pid": 2576,
+          "window_close_requested": false
+        }
+      },
+      "packet_sha256": "44be4f6f7398bb65dcd7b42c3189ff5405fe7ca69bb5537d3406cef874c0b11b",
+      "receipts": {
+        "concentric-author-native.json": "108acf009451f480917d6235f4ba2ad4b5f2748eaa1c95818ac04f61d2e46041",
+        "concentric-author-owner.json": "6acfa15fe4a4713e54a57b3fef3ea32330cba92de0da3bebb566861999dee2fd",
+        "concentric-author.json": "5fbd15d59b3441adb8fba16f48444bcb39b17204f28f4a26717c275e23a87bbc",
+        "concentric-edit-native.json": "dd0f39e2399979417ca9fa2338bd061c74f99b26e1430de0e3d3d0909f3eb48a",
+        "concentric-edit-owner.json": "1de4c19beb490618dafaf2fe289d747068139254cac590684550a8e1eebbf635",
+        "concentric-edit.json": "ea288852a184de566d8afcd5895a6bf8aecda96586e496c9c2048824a435aa75",
+        "concentric-reopen-native.json": "1377c9543f9582fc161befc0ab9368908badbfa0fe3ee74a40c9a3a2dc1c2c5b",
+        "concentric-reopen-owner.json": "a6369c2307f80371c67f3831e9a283b497d1a5320bd6e09f7a16a8fbbe607ea0",
+        "concentric-reopen.json": "e959dea6e3247aea2e1a44922ebe19cd775c70f781af82b1543a936e72493668"
+      },
+      "split": "holdout",
+      "unresolved_annotation_projection": []
+    }
+  },
+  "annotation": {
+    "verified_witness_sha256": "03ca823f7aeafd98203477fa3b83ec77463acb59f7cdea6cca2488946a5b7ece",
+    "request_sha256": "11cef94fa37f1ed53ba7bb988183f4a51c89dfa8b82e530e2f4fa6958c1c2162",
+    "collector_sha256": "731003266641a5881615a1b89a3419e601a92573ed940c05410c4f91468ca4f3",
+    "collector_revision": "7df5d5f357d373bf7dd1336870663f1455128aa8",
+    "measured_slot_release": true,
+    "text_delta_sketch_mm": [
+      2.5,
+      -1.25,
+      0
+    ],
+    "healthy_control_before": {
+      "label": "concentric annotation before",
+      "units_code": 5,
+      "configuration": "Default",
+      "body_count": 1,
+      "volume_mm3": 881814.3482038013,
+      "center_of_mass_mm": [
+        0.034225857556210215,
+        -0.01787822757779265,
+        9.88216068003808
+      ],
+      "native_sha256": "d1bbca099ccac1330024619390df3c6b76320a6a6c281a5009578b2fb63e7408",
+      "open_status": {
+        "errors": 0,
+        "warnings": 0
+      }
+    },
+    "healthy_control_after": {
+      "label": "concentric annotation after",
+      "units_code": 5,
+      "configuration": "Default",
+      "body_count": 1,
+      "volume_mm3": 881814.3482038013,
+      "center_of_mass_mm": [
+        0.034225857556210215,
+        -0.01787822757779264,
+        9.88216068003808
+      ],
+      "native_sha256": "d1bbca099ccac1330024619390df3c6b76320a6a6c281a5009578b2fb63e7408",
+      "open_status": {
+        "errors": 0,
+        "warnings": 0
+      }
+    },
+    "edit_process": {
+      "before": {
+        "dimension_full_name": "outer_radius_mm@ConcentricProfile@discovery-source.Part",
+        "annotation_name": "outer_radius_mm",
+        "arc_id": [
+          0,
+          1
+        ],
+        "attached_arc_id": [
+          0,
+          1
+        ],
+        "driver_value_mm": 8.75,
+        "text_sketch_mm": [
+          19,
+          13,
+          0.1
+        ],
+        "text_world_mm": [
+          19,
+          13,
+          0.1
+        ],
+        "inner_text_sketch_mm": [
+          -19,
+          13,
+          0.1
+        ],
+        "requested_sketch_mm": null
+      },
+      "moved": {
+        "dimension_full_name": "outer_radius_mm@ConcentricProfile@discovery-source.Part",
+        "annotation_name": "outer_radius_mm",
+        "arc_id": [
+          0,
+          1
+        ],
+        "attached_arc_id": [
+          0,
+          1
+        ],
+        "driver_value_mm": 8.75,
+        "text_sketch_mm": [
+          21.5,
+          11.75,
+          0.1
+        ],
+        "text_world_mm": [
+          21.5,
+          11.75,
+          0.1
+        ],
+        "inner_text_sketch_mm": [
+          -19,
+          13,
+          0.1
+        ],
+        "requested_sketch_mm": [
+          21.5,
+          11.75,
+          0.1
+        ]
+      },
+      "restored": {
+        "dimension_full_name": "outer_radius_mm@ConcentricProfile@discovery-source.Part",
+        "annotation_name": "outer_radius_mm",
+        "arc_id": [
+          0,
+          1
+        ],
+        "attached_arc_id": [
+          0,
+          1
+        ],
+        "driver_value_mm": 8.75,
+        "text_sketch_mm": [
+          18.999999999999996,
+          13.000000000000002,
+          0.1
+        ],
+        "text_world_mm": [
+          18.999999999999996,
+          13.000000000000002,
+          0.1
+        ],
+        "inner_text_sketch_mm": [
+          -19,
+          13,
+          0.1
+        ],
+        "requested_sketch_mm": [
+          19,
+          13.000000000000002,
+          0.1
+        ]
+      }
+    },
+    "fresh_reopen_process": {
+      "moved": {
+        "open_status": {
+          "errors": 0,
+          "warnings": 0
+        },
+        "annotation": {
+          "dimension_full_name": "outer_radius_mm@ConcentricProfile@annotation-moved.Part",
+          "annotation_name": "outer_radius_mm",
+          "arc_id": [
+            0,
+            1
+          ],
+          "attached_arc_id": [
+            0,
+            1
+          ],
+          "driver_value_mm": 8.75,
+          "text_sketch_mm": [
+            21.5,
+            11.75,
+            0.1
+          ],
+          "text_world_mm": [
+            21.5,
+            11.75,
+            0.1
+          ],
+          "inner_text_sketch_mm": [
+            -19,
+            13,
+            0.1
+          ],
+          "requested_sketch_mm": null
+        },
+        "rebuilt_annotation": {
+          "dimension_full_name": "outer_radius_mm@ConcentricProfile@annotation-moved.Part",
+          "annotation_name": "outer_radius_mm",
+          "arc_id": [
+            0,
+            1
+          ],
+          "attached_arc_id": [
+            0,
+            1
+          ],
+          "driver_value_mm": 8.75,
+          "text_sketch_mm": [
+            21.5,
+            11.75,
+            0.1
+          ],
+          "text_world_mm": [
+            21.5,
+            11.75,
+            0.1
+          ],
+          "inner_text_sketch_mm": [
+            -19,
+            13,
+            0.1
+          ],
+          "requested_sketch_mm": null
+        }
+      },
+      "restored": {
+        "open_status": {
+          "errors": 0,
+          "warnings": 0
+        },
+        "annotation": {
+          "dimension_full_name": "outer_radius_mm@ConcentricProfile@annotation-restored.Part",
+          "annotation_name": "outer_radius_mm",
+          "arc_id": [
+            0,
+            1
+          ],
+          "attached_arc_id": [
+            0,
+            1
+          ],
+          "driver_value_mm": 8.75,
+          "text_sketch_mm": [
+            18.999999999999996,
+            13.000000000000002,
+            0.1
+          ],
+          "text_world_mm": [
+            18.999999999999996,
+            13.000000000000002,
+            0.1
+          ],
+          "inner_text_sketch_mm": [
+            -19,
+            13,
+            0.1
+          ],
+          "requested_sketch_mm": null
+        },
+        "rebuilt_annotation": {
+          "dimension_full_name": "outer_radius_mm@ConcentricProfile@annotation-restored.Part",
+          "annotation_name": "outer_radius_mm",
+          "arc_id": [
+            0,
+            1
+          ],
+          "attached_arc_id": [
+            0,
+            1
+          ],
+          "driver_value_mm": 8.75,
+          "text_sketch_mm": [
+            18.999999999999996,
+            13.000000000000002,
+            0.1
+          ],
+          "text_world_mm": [
+            18.999999999999996,
+            13.000000000000002,
+            0.1
+          ],
+          "inner_text_sketch_mm": [
+            -19,
+            13,
+            0.1
+          ],
+          "requested_sketch_mm": null
+        }
+      }
+    },
+    "verified_native_witness": {
+      "archives": {
+        "annotation-moved.SLDPRT": {
+          "sha256": "d926b8df31e3e534012431a1810d2c36592cb23652f2e2232f3d658befb6afb0",
+          "size_bytes": 72303
+        },
+        "annotation-restored.SLDPRT": {
+          "sha256": "2b3d8587c6338d9f768037d5163a04b9723cac7d12c696a7ffb21b5bce88180e",
+          "size_bytes": 71988
+        }
+      },
+      "kit_writer_evaluated": false,
+      "packet_sha256": "fe723222522a6e1a4561fd3807f641ae5c344050176a5e84b339af00eb75c6a0",
+      "phases": [
+        {
+          "created": 134406098598681445,
+          "pid": 42744
+        },
+        {
+          "created": 134406099061182369,
+          "pid": 9588
+        }
+      ],
+      "prior_packet_sha256": "407a79e81d27dd38531010d4b150120dd2e69fbf6fcae41b98bd868e92b91658",
+      "receipts": {
+        "concentric-annotation-edit-native.json": "303e4cbfa1809b0cbeada95d14e420175b2a09444a21ebf6add415469c407719",
+        "concentric-annotation-edit-owner.json": "9d634a2440ec194067f8d21d6d93385c806ce6ac3d3357811c1cf16ef977f8d9",
+        "concentric-annotation-edit.json": "2a197a05061e01761ab3655ad68945c215c256014bf799e51860f472a3cace50",
+        "concentric-annotation-reopen-native.json": "a51dd2517c300967d9e28206798f1e7c5b110fc56179d98ffcf388d3599858cc",
+        "concentric-annotation-reopen-owner.json": "17c3488c108abdb80cf91659d9538dca749788bfd3ab8c99f6a7683f53ff0fb6",
+        "concentric-annotation-reopen.json": "71edf0ec7631751e5f875e934ae4087986aa2e14a14d04e27e8c2dad97077300"
+      },
+      "schema": "kit.research.solidworks.concentric-annotation-evidence.v1",
+      "source_sha256": "8e150f67edcbe5b0c8253d8aab38f191f29f92e44aa77db027a6743e485460ab"
+    }
+  },
+  "kit_writer_evaluated": false,
+  "public_conversion_qualified": false
+}

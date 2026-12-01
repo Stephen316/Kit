@@ -27,3 +27,5 @@ Its process command and assertions remain unchanged.
 
 The reviewer module uses `ReviewPublicationTests.py` to retain both publication suites.
 Verify the repair through complete-suite collection and execution, not source checks alone.
+
+The [PR #299 queue planner](https://github.com/TryUniCAD/Kit/actions/runs/46419290150/job/141849963224) failed on candidate `f7d9d0d59189f1e805847abbdccdec23f14c2729` because the saved-cuboid API and saved-corpus codec suites both used `SavedReadTests.py`. The API module now uses `SavedCuboidReadTests.py`; its cases and assertions are unchanged. Queue acceptance must verify complete collection and execution on the repaired candidate.

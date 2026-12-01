@@ -1,0 +1,436 @@
+{
+  "scope": "observation-only AddToDB first-phase 135-degree rectangle with disposable document",
+  "native_build": "34.4.1.1011",
+  "collector_revision": "5631ffbfaddfa142c4e9c3449d70a54415751fa0",
+  "collector_source_sha256": "a57b2e500da70ad76239f206d43279b9ea13ed1d1b597a934c4edebd1b7050c3",
+  "wrapper_sha256": "df3950f5ea7e2f03b7e48331a07092e28ac9c496db9183c71b869eeb5aff60b0",
+  "request_sha256": "60ea873070dd7d253d9e1d02cd5bcf3b70c7dce0976fd61e76fdae6390707c88",
+  "raw_summary_sha256": "b99ac52ca2b764b8f7df3135878edcdde363827746f8961d2ae67da1a7e42d20",
+  "prior_legacy_creation_geometry": {
+    "scope": "previous bracket used the legacy creation call without overriding AddToDB",
+    "native_summary_sha256": "b936d664eba590c08f842f58bffca53befe54526621e3decf41546a9f1381576",
+    "inner_selector_sha256": "8fcecd60fc0867cdc55d17e8144b52dc6e758348dbdcdc4686f53bbec8699c7e",
+    "observed_inner_x_m": 0
+  },
+  "input": {
+    "sha256": "75753e6848a72df597cb6326360c1c0dc8f70a4e4f38aaea546c7131d30db79d",
+    "observation": {
+      "options": {
+        "basis": "XZ",
+        "direction": 1,
+        "termination": "blind"
+      },
+      "parameters": {
+        "angle_deg": 135,
+        "height_mm": 9.5,
+        "inner_radius_mm": 1.75,
+        "outer_radius_mm": 7.25
+      },
+      "recipe": "P05"
+    }
+  },
+  "setting": {
+    "sha256": "a5a4aca873a9091cac7f3561233ad94946244b43bec0e26090aed08fa43681f7",
+    "observation": {
+      "initial": false,
+      "during_creation": true,
+      "after": false,
+      "same_setting_after_restoration": true
+    }
+  },
+  "geometry_observations": {
+    "annular-selector-addtodb_inner_corner_before_constraints.json": {
+      "sha256": "1b729c7ffcc70a36a990ee0843a793031e6759be26a8cd7390b6c01e8469e63b",
+      "observation": {
+        "phase": "addtodb_inner_corner_before_constraints",
+        "expected_radius_m": 0.00175,
+        "expected_baseline_local_m": [
+          0.00175,
+          0,
+          0
+        ],
+        "sketch_points": [
+          {
+            "local_m": [
+              0.00175,
+              0,
+              0
+            ],
+            "world_m": [
+              0.00175,
+              0,
+              0
+            ],
+            "candidate_at_expected_baseline": true
+          },
+          {
+            "local_m": [
+              0.00725,
+              -0.0095,
+              0
+            ],
+            "world_m": [
+              0.00725,
+              0,
+              0.0095
+            ],
+            "candidate_at_expected_baseline": false
+          },
+          {
+            "local_m": [
+              0.00175,
+              -0.0095,
+              0
+            ],
+            "world_m": [
+              0.00175,
+              0,
+              0.0095
+            ],
+            "candidate_at_expected_baseline": false
+          },
+          {
+            "local_m": [
+              0.00725,
+              0,
+              0
+            ],
+            "world_m": [
+              0.00725,
+              0,
+              0
+            ],
+            "candidate_at_expected_baseline": false
+          }
+        ],
+        "outline": [
+          {
+            "start_world_m": [
+              0.00175,
+              0,
+              0
+            ],
+            "end_world_m": [
+              0.00725,
+              0,
+              0
+            ],
+            "candidate_at_expected_radius": false
+          },
+          {
+            "start_world_m": [
+              0.00175,
+              0,
+              0
+            ],
+            "end_world_m": [
+              0.00175,
+              0,
+              0.0095
+            ],
+            "candidate_at_expected_radius": true
+          },
+          {
+            "start_world_m": [
+              0.00175,
+              0,
+              0.0095
+            ],
+            "end_world_m": [
+              0.00725,
+              0,
+              0.0095
+            ],
+            "candidate_at_expected_radius": false
+          },
+          {
+            "start_world_m": [
+              0.00725,
+              0,
+              0
+            ],
+            "end_world_m": [
+              0.00725,
+              0,
+              0.0095
+            ],
+            "candidate_at_expected_radius": false
+          }
+        ]
+      }
+    },
+    "annular-selector-addtodb_outer_corner_before_constraints.json": {
+      "sha256": "68c9de1fb1d84f05bbcf3d53d1362a96dc231abb97709391b9d54cd14ad025dc",
+      "observation": {
+        "phase": "addtodb_outer_corner_before_constraints",
+        "expected_radius_m": 0.00725,
+        "expected_baseline_local_m": [
+          0.00725,
+          0,
+          0
+        ],
+        "sketch_points": [
+          {
+            "local_m": [
+              0.00175,
+              0,
+              0
+            ],
+            "world_m": [
+              0.00175,
+              0,
+              0
+            ],
+            "candidate_at_expected_baseline": false
+          },
+          {
+            "local_m": [
+              0.00725,
+              -0.0095,
+              0
+            ],
+            "world_m": [
+              0.00725,
+              0,
+              0.0095
+            ],
+            "candidate_at_expected_baseline": false
+          },
+          {
+            "local_m": [
+              0.00175,
+              -0.0095,
+              0
+            ],
+            "world_m": [
+              0.00175,
+              0,
+              0.0095
+            ],
+            "candidate_at_expected_baseline": false
+          },
+          {
+            "local_m": [
+              0.00725,
+              0,
+              0
+            ],
+            "world_m": [
+              0.00725,
+              0,
+              0
+            ],
+            "candidate_at_expected_baseline": true
+          }
+        ],
+        "outline": [
+          {
+            "start_world_m": [
+              0.00175,
+              0,
+              0
+            ],
+            "end_world_m": [
+              0.00725,
+              0,
+              0
+            ],
+            "candidate_at_expected_radius": false
+          },
+          {
+            "start_world_m": [
+              0.00175,
+              0,
+              0
+            ],
+            "end_world_m": [
+              0.00175,
+              0,
+              0.0095
+            ],
+            "candidate_at_expected_radius": false
+          },
+          {
+            "start_world_m": [
+              0.00175,
+              0,
+              0.0095
+            ],
+            "end_world_m": [
+              0.00725,
+              0,
+              0.0095
+            ],
+            "candidate_at_expected_radius": false
+          },
+          {
+            "start_world_m": [
+              0.00725,
+              0,
+              0
+            ],
+            "end_world_m": [
+              0.00725,
+              0,
+              0.0095
+            ],
+            "candidate_at_expected_radius": true
+          }
+        ]
+      }
+    }
+  },
+  "stock_before": {
+    "native_pins": {
+      "role": "StockBefore",
+      "passed": true,
+      "oracle_identity": {
+        "pid": 13440,
+        "started": "windows:134406100162287654",
+        "build": "34.4.1.1011",
+        "revision": "34.4.1",
+        "sha256": "200ac2597814daaead89c1de698a45341850fa2fe0d8c094debb316009e7ea7f"
+      },
+      "stock_control": {
+        "source_sha256": "d1bbca099ccac1330024619390df3c6b76320a6a6c281a5009578b2fb63e7408",
+        "read_only": true,
+        "open_errors": 0,
+        "open_warnings": 0,
+        "states": {
+          "opened": {
+            "body_count": 1,
+            "volume_mm3": 881814.3482038013,
+            "center_of_mass_mm": [
+              0.034225857556210215,
+              -0.017878227577792647,
+              9.882160680038078
+            ]
+          },
+          "rebuilt": {
+            "body_count": 1,
+            "volume_mm3": 881814.3482038013,
+            "center_of_mass_mm": [
+              0.03422585755621045,
+              -0.017878227577792657,
+              9.88216068003808
+            ]
+          }
+        }
+      },
+      "exit": {
+        "observation": "windows_process_exit_handle",
+        "pid": 13440,
+        "started": "windows:134406100162287654",
+        "exit_filetime": 134406100293700349,
+        "exit_code": 0
+      }
+    },
+    "request_sha256": "c3452eea16c6b5e5bf0f1003a22866cb9bc4a5e63590e33886a17362d8f81454",
+    "process_sha256": "7f69eefd65566c7798557ab342f3a0c669ae31db955f1243a3710cc66c011545",
+    "passed": true
+  },
+  "stock_after": {
+    "native_pins": {
+      "role": "StockAfter",
+      "passed": true,
+      "oracle_identity": {
+        "pid": 10292,
+        "started": "windows:134406100695717780",
+        "build": "34.4.1.1011",
+        "revision": "34.4.1",
+        "sha256": "200ac2597814daaead89c1de698a45341850fa2fe0d8c094debb316009e7ea7f"
+      },
+      "stock_control": {
+        "source_sha256": "d1bbca099ccac1330024619390df3c6b76320a6a6c281a5009578b2fb63e7408",
+        "read_only": true,
+        "open_errors": 0,
+        "open_warnings": 0,
+        "states": {
+          "opened": {
+            "body_count": 1,
+            "volume_mm3": 881814.3482038013,
+            "center_of_mass_mm": [
+              0.034225857556210215,
+              -0.017878227577792647,
+              9.882160680038078
+            ]
+          },
+          "rebuilt": {
+            "body_count": 1,
+            "volume_mm3": 881814.3482038013,
+            "center_of_mass_mm": [
+              0.03422585755620775,
+              -0.0178782275777931,
+              9.882160680038078
+            ]
+          }
+        }
+      },
+      "exit": {
+        "observation": "windows_process_exit_handle",
+        "pid": 10292,
+        "started": "windows:134406100695717780",
+        "exit_filetime": 134406100811095876,
+        "exit_code": 0
+      }
+    },
+    "request_sha256": "16bb4e5f83814a45bcf45a5f2353696236f20dde22b6562df9c318ffd06ebaa6",
+    "process_sha256": "cdef8a5c80c4eb6ccae68e126f8337c7813734241d7f8a165bcdb4ecf85cfa1c",
+    "passed": true
+  },
+  "observed_geometry_passed": true,
+  "separate_operational_terminal": {
+    "owned_PID_exit_observed_without_force": true,
+    "normal_native_exit_requested": false,
+    "launcher_exit": 71,
+    "unexpected_failure": "SOLIDWORKS COM 0x800706BA at ISldWorks.SetUserPreferenceToggle during cleanup; native cleanup also reported RPC unavailability at GetProcessID.",
+    "raw_owners": {
+      "first-owner.json": {
+        "sha256": "889d5bf9638f7922fee94cd503ef9f71f4734b035053d6ec4b34b0e2c6c1eeda",
+        "observation": {
+          "phase": "first",
+          "pid": 9316,
+          "created": 134406100321734970,
+          "owned_process_exit_observed": true,
+          "forced_owned_cleanup": false,
+          "window_close_requested": false
+        }
+      },
+      "first-native.json": {
+        "sha256": "f935660d622884601f395013f26814e18b97a08cff6703708e2cb2e13ef2f260",
+        "observation": {
+          "pid": 9316,
+          "phase": "first",
+          "normal_exit_requested": false,
+          "initial_documents": 0,
+          "background_control": true,
+          "cleanup_errors": [
+            "System.Runtime.InteropServices.COMException (0x800706BA): The RPC server is unavailable. (Exception from HRESULT: 0x800706BA)\r\n   at SolidWorks.Interop.sldworks.ISldWorks.GetProcessID()\r\n   at SolidOwner.RunOwnedCore(Process process, String executable, String repository, String output, String configuration, String phase, Boolean batch)"
+          ],
+          "failure": "System.Runtime.InteropServices.COMException (0x800706BA): The RPC server is unavailable. (Exception from HRESULT: 0x800706BA)\r\n   at SolidWorks.Interop.sldworks.ISldWorks.SetUserPreferenceToggle(Int32 UserPreferenceValue, Boolean OnFlag)\r\n   at SolidWorksCapture.RunConfigured(Object application, String repo, String output, String configuration, String phase)\r\n   at SolidOwner.RunOwnedCore(Process process, String executable, String repository, String output, String configuration, String phase, Boolean batch)"
+        }
+      },
+      "first-startup.json": {
+        "sha256": "8f72f1bb1c69d5a0c342b1e37d2541d71b3c240ce4d01193dfc2588d29bef18c",
+        "observation": {
+          "max_attempts": 3,
+          "seconds": 9.1914533,
+          "attempts": [
+            {
+              "attempt": 1,
+              "ready": true,
+              "pid": 9316,
+              "created": 134406100321734970,
+              "seconds": 9.174993899999999
+            }
+          ]
+        }
+      }
+    },
+    "raw_stderr_sha256": "d08793291918e54a46bff936e3dd7f497587c10d4f1932fadae7117c2811d09f",
+    "intentional_stop_verified": false,
+    "archive_present": false,
+    "slot_release_rechecked": true
+  },
+  "public_conversion_qualified": false
+}

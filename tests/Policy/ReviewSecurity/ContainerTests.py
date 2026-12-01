@@ -117,13 +117,14 @@ def CheckContainer(TmpPath: Path) -> None:
     BundleProbe = ProcessTools.run(
         [
             "node",
-            str(RootPath / "tests/Policy/ReviewBundle/RunBundle.cjs"),
+            str(RootPath / "tests/Policy/ReviewBundle/RunContainer.cjs"),
             str(ReviewPath / "Bundle"),
         ],
         env={
             **OsTools.environ,
-            "KIT_BUNDLE_DOCKER": "1",
-            "KIT_BUNDLE_PYTHON": SysTools.executable,
+            "PATH": str(Path(SysTools.executable).parent)
+            + OsTools.pathsep
+            + OsTools.environ.get("PATH", ""),
         },
         capture_output=True,
         text=True,

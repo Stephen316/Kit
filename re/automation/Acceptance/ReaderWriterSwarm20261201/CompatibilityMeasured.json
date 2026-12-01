@@ -1,0 +1,161 @@
+{
+  "SchemaVersion": 1,
+  "Run": "reader-writer-20261201-01",
+  "ObservedOn": "2026-12-01",
+  "Owner": "Codex original session 01a2312a-51f2-7e61-8a76-99cd097a511f",
+  "Purpose": "Independent SDK/CLI and offline native-evidence verification, preserving unresolved semantic and qualification findings",
+  "Compatibility": {
+    "PreviousRecord": "CompatibilityPublication.json",
+    "PreviousResultTree": "fe29c7fe9b4bd92eaa2c5829d51a2fd67efc83c9",
+    "LocalPreviousFreeze": "7d6be07ccf63024966117a6451ae8f96c3b521bc",
+    "OverlayPathPrefixes": [
+      "src",
+      "Cli",
+      "re",
+      "tests",
+      "tools"
+    ],
+    "OverlayRanges": [
+      {
+        "From": "35efae58cec3b65ea6d44822a57d4d86be01ce12",
+        "To": "6dc98d177bccb28fc6f97d88b34f84c258fbd1d9"
+      },
+      {
+        "From": "486c051342c6e38f146375ad9e7f25978f1f454f",
+        "To": "01d7a652a849adee76c962c5221d6cf00307e910"
+      },
+      {
+        "From": "525d11bde671df07ada9c95fba5f9a582b9cbc75",
+        "To": "73478d86b9e16d2384b2fbbab5fc0fffddc694bd"
+      }
+    ],
+    "Method": "Reconstruct the previous record's tree, then apply the ordered full-index binary deltas with git apply --3way --index; no conflicts",
+    "ResultTree": "d095937b294738be2b803d6cd978e68c5e621753",
+    "ResultTreeUnchangedAfterChecks": true,
+    "Suites": [
+      "tests/Convert/Integration/Fusion/SpanAuthoring",
+      "tests/Convert/Integration/Fusion/SpanMeasurement"
+    ],
+    "Report": ".MetricMaterialCompatibility.xml",
+    "Tests": 27,
+    "Passed": 27,
+    "Failures": 0,
+    "Errors": 0,
+    "Skipped": 0,
+    "ReportedSeconds": 126.19,
+    "JUnitSeconds": 125.982,
+    "JUnitSha256": "48d0ad2e6c2ef52dd7366f760ac9475076bbdd19d77e5f5b0a359998671a9368",
+    "Python": "3.14.6",
+    "Pytest": "9.1.1",
+    "PythonUtf8": true,
+    "PythonPath": [
+      "src",
+      "Cli"
+    ]
+  },
+  "MetricReplay": {
+    "source": "73478d86b9e16d2384b2fbbab5fc0fffddc694bd",
+    "scriptSHA256": "179b28868445c831c40c0e67b9cdacf9de27dc3232c91f6e62db80dc6507ebb4",
+    "reportSHA256": "64623514c68fd534516cdecdae085ed8e957360db1d89fe5d4dab28a7ebbd3bc",
+    "matchesCommittedBytes": true,
+    "observations": 44,
+    "aabbZDifferences": 6,
+    "nativeAcceptance": false
+  },
+  "ModernFinish": {
+    "summarySHA256": "f5279cefea13246c00148047fcb52b70104b566c41d6ea030bbe67451e5ddea8",
+    "auditSHA256": "88f7bf010e95bcf9cfbaec3ab543da53fe92894d4a3c7116ea968af5a44c8597",
+    "stageCount": 6,
+    "distinctNativeLifetimes": 6,
+    "stageDispatchTransportHashes": 18,
+    "splitCandidate": "fd1086fc0387d3f49fea70104a0c6deba4c0fe3aec9f8a5b4c8556e59c3341c5",
+    "colorEditRestoreReopens": true,
+    "fullTwoDriverQualification": false,
+    "matchedNativeMaterialControl": false,
+    "publicConversionQualified": false,
+    "Scope": "Exact model-generated shared and split material-reference diagnostic, including independent active-color edit and restored fresh reopens",
+    "OriginalSummaryFile": "DirectModernBodyFinishNativeDiagnostic/DiagnosticSummary.json",
+    "PublishedReport": "https://github.com/TryUniCAD/Kit/blob/ff1b9e1392f50d6cfd5e4703a278193ad6ba86bb/re/Fusion/LocalOracle/CircularSpanLifecycle/DirectModernBodyFinishLifecycle.json",
+    "AuthoredNeutralMaterial": "Physical name and SI density plus the body's effective RGBA; separate native intrinsic/active asset links are checked against the declared target construction policy",
+    "IndependentControlLimit": "The healthy external contrast has different geometry and density; it is not a matched source/material control"
+  },
+  "AnnularWitnesses": {
+    "audit": "D:/KitRuns/SwarmIndependentAnnularWitnessAudit20261201/RootAudit.json",
+    "auditSHA256": "d44fa0cebd2955a0849c78152d83f5b2e9ade2c02ed62549db40bce813330fa2",
+    "discovery": {
+      "witnessSHA256": "06745aa20f6410e8ef421f41dbd7a810b3787ddefa970c34ea3db3162a7fdafa",
+      "receipts": 9,
+      "archives": 6,
+      "processes": 3
+    },
+    "heldout": {
+      "witnessSHA256": "fde945d33135f8b2f811d6fcb006b241b1468ca6b515768933bfe0b5a6681801",
+      "receipts": 9,
+      "archives": 6,
+      "processes": 3
+    },
+    "annotation": {
+      "witnessSHA256": "03ca823f7aeafd98203477fa3b83ec77463acb59f7cdea6cca2488946a5b7ece",
+      "receipts": 6,
+      "archives": 2,
+      "processes": 2
+    },
+    "kitWriterEvaluated": false
+  },
+  "OpenFindings": {
+    "InputHandleAliases": {
+      "sdk": "4d5635f451e5b433a24ba9387892e7fabe2966c7",
+      "report": "D:/KitRuns/SwarmIndependentAliasHandleAudit20261201/Audit.json",
+      "reportSHA256": "06bf58bbb8ab8f9de5423565a03b885486a8b1e33e6e09d7ace4fefe158b186d",
+      "cases": [
+        "distinct open handles to same file",
+        "path source to own open destination stream"
+      ],
+      "accepted": true,
+      "inputBytesReplaced": true,
+      "originalSHA256": "29f70738c26cab17f8abab536b08fa9ece6381c53608e6530295209f7e206797",
+      "outputSHA256": "79ac0a9d19650b02a08577344d331e067a1d763a67149bd920550f5b82f2c08f",
+      "ownerNotified": true
+    },
+    "AnnularSourceProjection": {
+      "SourceSdkRevision": "7df5d5f357d373bf7dd1336870663f1455128aa8",
+      "ClassificationSha256": "69ac33d955cbb2e683bcbf1f86c0c5f24cbb0050a81f9715a871b5553b3770d6",
+      "VerifiedImportFiles": 3775,
+      "Finding": "The shared worker's exact SDK audit retains radii and depth but marks both native circles as construction and omits the closed profile and radial references in both source cases",
+      "CoordinatorCheck": "Matched the classification file digest and inspected its native-witness/source-revision bindings; did not rerun this decoder audit",
+      "Status": "Unfinished source-reader work owned by PR440"
+    }
+  },
+  "PendingNativePacket": {
+    "directory": "D:/KitRuns/SwarmFusionDirectModernNativeIntake20261201",
+    "intakeSHA256": "7e95c57e6dc4dee47ae76bd34b2f4839645352fea668fc333aba3546b84b2e3f",
+    "producerAndSDK": "1ec688c8007977f23b6b0f403dd30fa4267d1904",
+    "discoverySHA256": "0454ebb1429c50a67c9ce67390a832e141025ecc6b97aa8b9588c74d3fae5106",
+    "heldoutSHA256": "23f2faa5f5d4516f79101df9c45c6d0978d05f08d99d76f30a992c9a4200daba",
+    "rootHashesMatch": true,
+    "nativeQualification": false
+  },
+  "StorageRecovery": {
+    "bareRepository": "D:/KitRuns/SwarmReaderWriterRepository20261201.git",
+    "independentObjects": true,
+    "alternates": false,
+    "verifiedOrigin": "https://github.com/TryUniCAD/Kit.git",
+    "originalRepositoryPreserved": true,
+    "originalWorktreesPreserved": true,
+    "rootNewWorktree": "D:/KitRuns/SwarmReaderWriterRegistersStorage20261201",
+    "rootCopiedHead": "427f42bec550e61be9bdb534ee87e987b9c4c550",
+    "rootBytecodeRemovedFiles": 5450,
+    "rootBytecodeRemovedBytes": 22073307
+  },
+  "Limits": [
+    "Earlier immutable compatibility records and failed reports remain unchanged",
+    "Only the exact selected source revisions and boundaries were checked",
+    "The 27-case result does not verify later body-material, alias-handle or reader repairs",
+    "Offline comparison and matched hashes do not substitute for native application acceptance",
+    "The modern finish diagnostic tests color ownership; it is not full two-driver publication acceptance",
+    "The annular witnesses evaluate independently authored native controls; no Kit-generated annular part writer was evaluated",
+    "The new blue/green packet is pinned input for future qualification, not acceptance evidence",
+    "No B02-B07 requirement or supported production conversion boundary closes",
+    "No merge, queue enrollment or auto-merge was authorized or performed"
+  ]
+}

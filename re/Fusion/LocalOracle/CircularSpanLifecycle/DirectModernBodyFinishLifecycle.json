@@ -1,0 +1,1279 @@
+{
+  "scope": "Fusion 2706.1.17 single direct modern body appearance discriminator",
+  "recipe_sha256": "949a918b89f60af42f9e7b9087c9bb5774974e04ff281bff8571a572a4258df9",
+  "packet_sha256": "aa5eda79c9fd3f946b0a6286ce2896257b6698be96ab23c7554191d386a80d4f",
+  "probe_sha256": "2c77906c1122847170c364ed10524397140ca793b3c79c02b9d846f332ed6f08",
+  "producer_revision": "fae2634aef30bc3c62966732256df93577c7f6c2",
+  "sdk_revision": "5db8d7467b364aaefccfe3a3049aa07449b8f978",
+  "pinned_native_plan_sha256": "c63ab8382d31d946b62219367773f7bb6aa05fd9a987bfcea6961524670c0999",
+  "launcher_sha256": "1dc65a5e40dd96be420f67d952aefa8a6e8187962cb6ee23f629a4cb4a1b6d8a",
+  "observer_sha256": "4dd8d325ae08027fe3c4e8ea746995158e99850ba6fe2ec8a8d14df5a722a0f8",
+  "full_wire_audit_runner_sha256": "14db02d77edccf171ac409151b97a16b6970326ebe3ade0a5bf70b058dbdc251",
+  "native_summary_sha256": "f5279cefea13246c00148047fcb52b70104b566c41d6ea030bbe67451e5ddea8",
+  "full_wire_audit_sha256": "c09d1b8712888a63017aef17654b212b5b517545e6e20f4dea0b8662422fb9fd",
+  "stages": [
+    {
+      "stage": "ContrastBefore",
+      "native_status": "passed",
+      "input": "62d118ae7cc3878b1f5df48b38f1ac8cf533041b59ef1bddd850d180b5403663",
+      "native_stage_sha256": "697811f61d00705c3a89eed8171638be191607e2d7cd82da635289b3d05dade1",
+      "dispatch_sha256": "c1390cd9d2aca21be8b89cc47256e86fee6183c4d9cc80167f104b4f5588bfd1",
+      "terminal_transport_sha256": "8bc1e201a5cf3eaaf110309470a9baf055a0ad0a96364acda2f6de7de73ad03f",
+      "archives": {},
+      "process": {
+        "pid": 32792,
+        "creation_filetime": 134406088858974559
+      },
+      "documents_closed": true,
+      "observations": {
+        "opened": {
+          "body_appearance_source": {
+            "value": 1,
+            "name": "BodyAppearanceSource"
+          },
+          "face_appearance_source": [
+            1,
+            1,
+            1
+          ],
+          "active": [
+            "Endpoint cyan feasibility Appearance",
+            "Prism-1169",
+            [
+              0,
+              255,
+              255,
+              255
+            ]
+          ],
+          "intrinsic": [
+            "ABS (White)",
+            "PrismMaterial-022_physmat_aspects:Prism-374",
+            [
+              245,
+              245,
+              243,
+              255
+            ]
+          ],
+          "physical": [
+            "PrismMaterial-022",
+            "Endpoint cyan feasibility",
+            1600.0
+          ],
+          "mass_kg": 0.0020428206229967188,
+          "volume_cm3": 1.2767628893729217,
+          "body_bounds_cm": [
+            [
+              0.5375000000000001,
+              -1.1625,
+              -0.75
+            ],
+            [
+              1.3875,
+              -0.3125000000000001,
+              1.5
+            ]
+          ]
+        },
+        "rebuilt": {
+          "body_appearance_source": {
+            "value": 1,
+            "name": "BodyAppearanceSource"
+          },
+          "face_appearance_source": [
+            1,
+            1,
+            1
+          ],
+          "active": [
+            "Endpoint cyan feasibility Appearance",
+            "Prism-1169",
+            [
+              0,
+              255,
+              255,
+              255
+            ]
+          ],
+          "intrinsic": [
+            "ABS (White)",
+            "PrismMaterial-022_physmat_aspects:Prism-374",
+            [
+              245,
+              245,
+              243,
+              255
+            ]
+          ],
+          "physical": [
+            "PrismMaterial-022",
+            "Endpoint cyan feasibility",
+            1600.0
+          ],
+          "mass_kg": 0.0020428206229967188,
+          "volume_cm3": 1.2767628893729217,
+          "body_bounds_cm": [
+            [
+              0.5375000000000001,
+              -1.1625,
+              -0.75
+            ],
+            [
+              1.3875,
+              -0.3125000000000001,
+              1.5
+            ]
+          ]
+        }
+      },
+      "driver_cap_density_observation_template": "native_contrast"
+    },
+    {
+      "stage": "SharedOpen",
+      "native_status": "passed",
+      "input": "62f8298130587b5ce98a55037f5d9319b823d0fcef0b7c6a1d9edf2b47d7ca72",
+      "native_stage_sha256": "bc7238d9d3ee7872cb30cb09799a23b01202a311dd0784b8d96b3c13baa31443",
+      "dispatch_sha256": "ba40fba75f68a4a1257b6af82893ece34b3c4539d24e16d7cdd565be3deeabf0",
+      "terminal_transport_sha256": "321887af88dc68451fd270846d34967dd757eb4ccc43154f839db02a2295fba7",
+      "archives": {},
+      "process": {
+        "pid": 24028,
+        "creation_filetime": 134406089306022200
+      },
+      "documents_closed": true,
+      "observations": {
+        "opened": {
+          "body_appearance_source": {
+            "value": 0,
+            "name": "MaterialAppearanceSource"
+          },
+          "face_appearance_source": [
+            0,
+            0,
+            0
+          ],
+          "active": [
+            "Preparation endpoint cyan Appearance",
+            "bb1acbec-dbc1-41fd-85cf-98ab59ba9fbe",
+            [
+              0,
+              255,
+              255,
+              255
+            ]
+          ],
+          "intrinsic": [
+            "Preparation endpoint cyan Appearance",
+            "bb1acbec-dbc1-41fd-85cf-98ab59ba9fbe",
+            [
+              0,
+              255,
+              255,
+              255
+            ]
+          ],
+          "physical": [
+            "094654d7-3f0b-4402-861f-0267756f8e27",
+            "Preparation endpoint cyan",
+            1685.0
+          ],
+          "mass_kg": 0.0032855850886802733,
+          "volume_cm3": 1.949902129780536,
+          "body_bounds_cm": [
+            [
+              -2.88125,
+              0.8375,
+              -0.9625
+            ],
+            [
+              -1.99375,
+              1.725,
+              2.1895000000000002
+            ]
+          ]
+        },
+        "rebuilt": {
+          "body_appearance_source": {
+            "value": 0,
+            "name": "MaterialAppearanceSource"
+          },
+          "face_appearance_source": [
+            0,
+            0,
+            0
+          ],
+          "active": [
+            "Preparation endpoint cyan Appearance",
+            "bb1acbec-dbc1-41fd-85cf-98ab59ba9fbe",
+            [
+              0,
+              255,
+              255,
+              255
+            ]
+          ],
+          "intrinsic": [
+            "Preparation endpoint cyan Appearance",
+            "bb1acbec-dbc1-41fd-85cf-98ab59ba9fbe",
+            [
+              0,
+              255,
+              255,
+              255
+            ]
+          ],
+          "physical": [
+            "094654d7-3f0b-4402-861f-0267756f8e27",
+            "Preparation endpoint cyan",
+            1685.0
+          ],
+          "mass_kg": 0.0032855850886802746,
+          "volume_cm3": 1.9499021297805366,
+          "body_bounds_cm": [
+            [
+              -2.88125,
+              0.8374999999999999,
+              -0.9625
+            ],
+            [
+              -1.99375,
+              1.725,
+              2.1895000000000002
+            ]
+          ]
+        }
+      },
+      "driver_cap_density_observation_template": "model_geometry"
+    },
+    {
+      "stage": "SplitOpenEditRestore",
+      "native_status": "passed",
+      "input": "fd1086fc0387d3f49fea70104a0c6deba4c0fe3aec9f8a5b4c8556e59c3341c5",
+      "native_stage_sha256": "d06a5c855341bf3817f6fe4be4083f4581d09b26a6b731945e8530bffaa485dc",
+      "dispatch_sha256": "6d13c19632f635ba64b3f432f30e9cbf8d69cdd8bf01baa5e6b4abae4c6c4159",
+      "terminal_transport_sha256": "e82a5b33ccaed76fe6aa4775b6594f9b6a710a0cff00d866dcf8d60d32cd226d",
+      "archives": {
+        "Edited.f3d": "79c6319bf904477165904558a035d82058c4329102eba4378b37b58a6885fd66",
+        "Restored.f3d": "15c578dfa33e49d3b491d26c03436268d65befa5c96c671cd7d66aa0c2f6b01e"
+      },
+      "process": {
+        "pid": 42848,
+        "creation_filetime": 134406089638740775
+      },
+      "documents_closed": true,
+      "observations": {
+        "opened": {
+          "body_appearance_source": {
+            "value": 1,
+            "name": "BodyAppearanceSource"
+          },
+          "face_appearance_source": [
+            1,
+            1,
+            1
+          ],
+          "active": [
+            "Preparation endpoint cyan Appearance",
+            "94d0f045-273f-5e14-a53b-6cc85fd42731",
+            [
+              0,
+              255,
+              255,
+              255
+            ]
+          ],
+          "intrinsic": [
+            "Preparation endpoint cyan Intrinsic",
+            "8921faca-428c-4f9e-8a0c-991f865e18fb",
+            [
+              255,
+              0,
+              255,
+              255
+            ]
+          ],
+          "physical": [
+            "dbd2e10c-5260-47d4-8c58-e47cab5a294d",
+            "Preparation endpoint cyan",
+            1685.0
+          ],
+          "mass_kg": 0.0032855850886802733,
+          "volume_cm3": 1.949902129780536,
+          "body_bounds_cm": [
+            [
+              -2.88125,
+              0.8375,
+              -0.9625
+            ],
+            [
+              -1.99375,
+              1.725,
+              2.1895000000000002
+            ]
+          ]
+        },
+        "rebuilt": {
+          "body_appearance_source": {
+            "value": 1,
+            "name": "BodyAppearanceSource"
+          },
+          "face_appearance_source": [
+            1,
+            1,
+            1
+          ],
+          "active": [
+            "Preparation endpoint cyan Appearance",
+            "94d0f045-273f-5e14-a53b-6cc85fd42731",
+            [
+              0,
+              255,
+              255,
+              255
+            ]
+          ],
+          "intrinsic": [
+            "Preparation endpoint cyan Intrinsic",
+            "8921faca-428c-4f9e-8a0c-991f865e18fb",
+            [
+              255,
+              0,
+              255,
+              255
+            ]
+          ],
+          "physical": [
+            "dbd2e10c-5260-47d4-8c58-e47cab5a294d",
+            "Preparation endpoint cyan",
+            1685.0
+          ],
+          "mass_kg": 0.0032855850886802746,
+          "volume_cm3": 1.9499021297805366,
+          "body_bounds_cm": [
+            [
+              -2.88125,
+              0.8374999999999999,
+              -0.9625
+            ],
+            [
+              -1.99375,
+              1.725,
+              2.1895000000000002
+            ]
+          ]
+        },
+        "active_color_edited": {
+          "body_appearance_source": {
+            "value": 1,
+            "name": "BodyAppearanceSource"
+          },
+          "face_appearance_source": [
+            1,
+            1,
+            1
+          ],
+          "active": [
+            "Preparation endpoint cyan Appearance",
+            "94d0f045-273f-5e14-a53b-6cc85fd42731",
+            [
+              255,
+              255,
+              0,
+              255
+            ]
+          ],
+          "intrinsic": [
+            "Preparation endpoint cyan Intrinsic",
+            "8921faca-428c-4f9e-8a0c-991f865e18fb",
+            [
+              255,
+              0,
+              255,
+              255
+            ]
+          ],
+          "physical": [
+            "dbd2e10c-5260-47d4-8c58-e47cab5a294d",
+            "Preparation endpoint cyan",
+            1685.0
+          ],
+          "mass_kg": 0.0032855850886802746,
+          "volume_cm3": 1.9499021297805366,
+          "body_bounds_cm": [
+            [
+              -2.88125,
+              0.8374999999999999,
+              -0.9625
+            ],
+            [
+              -1.99375,
+              1.725,
+              2.1895000000000002
+            ]
+          ]
+        },
+        "active_color_restored": {
+          "body_appearance_source": {
+            "value": 1,
+            "name": "BodyAppearanceSource"
+          },
+          "face_appearance_source": [
+            1,
+            1,
+            1
+          ],
+          "active": [
+            "Preparation endpoint cyan Appearance",
+            "94d0f045-273f-5e14-a53b-6cc85fd42731",
+            [
+              0,
+              255,
+              255,
+              255
+            ]
+          ],
+          "intrinsic": [
+            "Preparation endpoint cyan Intrinsic",
+            "8921faca-428c-4f9e-8a0c-991f865e18fb",
+            [
+              255,
+              0,
+              255,
+              255
+            ]
+          ],
+          "physical": [
+            "dbd2e10c-5260-47d4-8c58-e47cab5a294d",
+            "Preparation endpoint cyan",
+            1685.0
+          ],
+          "mass_kg": 0.0032855850886802746,
+          "volume_cm3": 1.9499021297805366,
+          "body_bounds_cm": [
+            [
+              -2.88125,
+              0.8374999999999999,
+              -0.9625
+            ],
+            [
+              -1.99375,
+              1.725,
+              2.1895000000000002
+            ]
+          ]
+        }
+      },
+      "active_mutation_guard": {
+        "all_appearances_and_material_in_current_document": true,
+        "appearance_source": {
+          "value": 1,
+          "name": "BodyAppearanceSource"
+        },
+        "active_id": "94d0f045-273f-5e14-a53b-6cc85fd42731",
+        "intrinsic_id": "8921faca-428c-4f9e-8a0c-991f865e18fb",
+        "property_writable": true
+      },
+      "driver_cap_density_observation_template": "model_geometry"
+    },
+    {
+      "stage": "SplitReopenEdit",
+      "native_status": "passed",
+      "input": "79c6319bf904477165904558a035d82058c4329102eba4378b37b58a6885fd66",
+      "native_stage_sha256": "c39dd786efba919cdb268f2833c46044c2638455e55ababec515eefc00e4db4e",
+      "dispatch_sha256": "684e938182a350ccb9611a0bc2c02d379fdf0313c8fd3f48a9670a6ac4ada3d2",
+      "terminal_transport_sha256": "8f1cfe5bcbdebb3d2654b27908a7d68b06d52357dae1f71f1140ea2f7fda020e",
+      "archives": {},
+      "process": {
+        "pid": 25672,
+        "creation_filetime": 134406089992853398
+      },
+      "documents_closed": true,
+      "observations": {
+        "opened": {
+          "body_appearance_source": {
+            "value": 1,
+            "name": "BodyAppearanceSource"
+          },
+          "face_appearance_source": [
+            1,
+            1,
+            1
+          ],
+          "active": [
+            "Preparation endpoint cyan Appearance",
+            "94d0f045-273f-5e14-a53b-6cc85fd42731",
+            [
+              255,
+              255,
+              0,
+              255
+            ]
+          ],
+          "intrinsic": [
+            "Preparation endpoint cyan Intrinsic",
+            "8921faca-428c-4f9e-8a0c-991f865e18fb",
+            [
+              255,
+              0,
+              255,
+              255
+            ]
+          ],
+          "physical": [
+            "dbd2e10c-5260-47d4-8c58-e47cab5a294d",
+            "Preparation endpoint cyan",
+            1685.0
+          ],
+          "mass_kg": 0.0032855850886802746,
+          "volume_cm3": 1.9499021297805366,
+          "body_bounds_cm": [
+            [
+              -2.88125,
+              0.8374999999999999,
+              -0.9625
+            ],
+            [
+              -1.99375,
+              1.725,
+              2.1895000000000002
+            ]
+          ]
+        },
+        "rebuilt": {
+          "body_appearance_source": {
+            "value": 1,
+            "name": "BodyAppearanceSource"
+          },
+          "face_appearance_source": [
+            1,
+            1,
+            1
+          ],
+          "active": [
+            "Preparation endpoint cyan Appearance",
+            "94d0f045-273f-5e14-a53b-6cc85fd42731",
+            [
+              255,
+              255,
+              0,
+              255
+            ]
+          ],
+          "intrinsic": [
+            "Preparation endpoint cyan Intrinsic",
+            "8921faca-428c-4f9e-8a0c-991f865e18fb",
+            [
+              255,
+              0,
+              255,
+              255
+            ]
+          ],
+          "physical": [
+            "dbd2e10c-5260-47d4-8c58-e47cab5a294d",
+            "Preparation endpoint cyan",
+            1685.0
+          ],
+          "mass_kg": 0.0032855850886802746,
+          "volume_cm3": 1.9499021297805366,
+          "body_bounds_cm": [
+            [
+              -2.88125,
+              0.8374999999999999,
+              -0.9625
+            ],
+            [
+              -1.99375,
+              1.725,
+              2.1895000000000002
+            ]
+          ]
+        }
+      },
+      "driver_cap_density_observation_template": "model_geometry"
+    },
+    {
+      "stage": "SplitReopenRestore",
+      "native_status": "passed",
+      "input": "15c578dfa33e49d3b491d26c03436268d65befa5c96c671cd7d66aa0c2f6b01e",
+      "native_stage_sha256": "6b13f47cc737892ca25ce813cdd41f9187dbb9deaaffd4c7390246100eb91d73",
+      "dispatch_sha256": "3398f99edd815cafeb9e422a139b72c522ca909edda25d60097229371eb24b5c",
+      "terminal_transport_sha256": "00e14ae44813201c7a25a4de7aacfc7248a7b4694b321cd60428c2cfab60d643",
+      "archives": {},
+      "process": {
+        "pid": 39372,
+        "creation_filetime": 134406090344094926
+      },
+      "documents_closed": true,
+      "observations": {
+        "opened": {
+          "body_appearance_source": {
+            "value": 1,
+            "name": "BodyAppearanceSource"
+          },
+          "face_appearance_source": [
+            1,
+            1,
+            1
+          ],
+          "active": [
+            "Preparation endpoint cyan Appearance",
+            "94d0f045-273f-5e14-a53b-6cc85fd42731",
+            [
+              0,
+              255,
+              255,
+              255
+            ]
+          ],
+          "intrinsic": [
+            "Preparation endpoint cyan Intrinsic",
+            "8921faca-428c-4f9e-8a0c-991f865e18fb",
+            [
+              255,
+              0,
+              255,
+              255
+            ]
+          ],
+          "physical": [
+            "dbd2e10c-5260-47d4-8c58-e47cab5a294d",
+            "Preparation endpoint cyan",
+            1685.0
+          ],
+          "mass_kg": 0.0032855850886802746,
+          "volume_cm3": 1.9499021297805366,
+          "body_bounds_cm": [
+            [
+              -2.88125,
+              0.8374999999999999,
+              -0.9625
+            ],
+            [
+              -1.99375,
+              1.725,
+              2.1895000000000002
+            ]
+          ]
+        },
+        "rebuilt": {
+          "body_appearance_source": {
+            "value": 1,
+            "name": "BodyAppearanceSource"
+          },
+          "face_appearance_source": [
+            1,
+            1,
+            1
+          ],
+          "active": [
+            "Preparation endpoint cyan Appearance",
+            "94d0f045-273f-5e14-a53b-6cc85fd42731",
+            [
+              0,
+              255,
+              255,
+              255
+            ]
+          ],
+          "intrinsic": [
+            "Preparation endpoint cyan Intrinsic",
+            "8921faca-428c-4f9e-8a0c-991f865e18fb",
+            [
+              255,
+              0,
+              255,
+              255
+            ]
+          ],
+          "physical": [
+            "dbd2e10c-5260-47d4-8c58-e47cab5a294d",
+            "Preparation endpoint cyan",
+            1685.0
+          ],
+          "mass_kg": 0.0032855850886802746,
+          "volume_cm3": 1.9499021297805366,
+          "body_bounds_cm": [
+            [
+              -2.88125,
+              0.8374999999999999,
+              -0.9625
+            ],
+            [
+              -1.99375,
+              1.725,
+              2.1895000000000002
+            ]
+          ]
+        }
+      },
+      "driver_cap_density_observation_template": "model_geometry"
+    },
+    {
+      "stage": "ContrastAfter",
+      "native_status": "passed",
+      "input": "62d118ae7cc3878b1f5df48b38f1ac8cf533041b59ef1bddd850d180b5403663",
+      "native_stage_sha256": "f862f4fb71b577f0b79d3e1c20e24be303dbc420ce8fd846d7b67600013f96ce",
+      "dispatch_sha256": "4ac2db584820a34e125a7aadec73be588b2f2be73ad43373d8801b06fdf04c00",
+      "terminal_transport_sha256": "a77d5a64d6a2822dd75618ca974e07e00c73531ea918a2dda69e0da013ad342b",
+      "archives": {},
+      "process": {
+        "pid": 40092,
+        "creation_filetime": 134406090665557380
+      },
+      "documents_closed": true,
+      "observations": {
+        "opened": {
+          "body_appearance_source": {
+            "value": 1,
+            "name": "BodyAppearanceSource"
+          },
+          "face_appearance_source": [
+            1,
+            1,
+            1
+          ],
+          "active": [
+            "Endpoint cyan feasibility Appearance",
+            "Prism-1169",
+            [
+              0,
+              255,
+              255,
+              255
+            ]
+          ],
+          "intrinsic": [
+            "ABS (White)",
+            "PrismMaterial-022_physmat_aspects:Prism-374",
+            [
+              245,
+              245,
+              243,
+              255
+            ]
+          ],
+          "physical": [
+            "PrismMaterial-022",
+            "Endpoint cyan feasibility",
+            1600.0
+          ],
+          "mass_kg": 0.0020428206229967188,
+          "volume_cm3": 1.2767628893729217,
+          "body_bounds_cm": [
+            [
+              0.5375000000000001,
+              -1.1625,
+              -0.75
+            ],
+            [
+              1.3875,
+              -0.3125000000000001,
+              1.5
+            ]
+          ]
+        },
+        "rebuilt": {
+          "body_appearance_source": {
+            "value": 1,
+            "name": "BodyAppearanceSource"
+          },
+          "face_appearance_source": [
+            1,
+            1,
+            1
+          ],
+          "active": [
+            "Endpoint cyan feasibility Appearance",
+            "Prism-1169",
+            [
+              0,
+              255,
+              255,
+              255
+            ]
+          ],
+          "intrinsic": [
+            "ABS (White)",
+            "PrismMaterial-022_physmat_aspects:Prism-374",
+            [
+              245,
+              245,
+              243,
+              255
+            ]
+          ],
+          "physical": [
+            "PrismMaterial-022",
+            "Endpoint cyan feasibility",
+            1600.0
+          ],
+          "mass_kg": 0.0020428206229967188,
+          "volume_cm3": 1.2767628893729217,
+          "body_bounds_cm": [
+            [
+              0.5375000000000001,
+              -1.1625,
+              -0.75
+            ],
+            [
+              1.3875,
+              -0.3125000000000001,
+              1.5
+            ]
+          ]
+        }
+      },
+      "driver_cap_density_observation_template": "native_contrast"
+    }
+  ],
+  "wire": {
+    "SharedControl.f3d": {
+      "strict_graph_sha256": "136390f37be59ea7193d481867f4b9794bd708bba7ecadff990c7dc372d9587e",
+      "native_archive_sha256": "62f8298130587b5ce98a55037f5d9319b823d0fcef0b7c6a1d9edf2b47d7ca72",
+      "physical_typed_density": 1685.0,
+      "active_color": {
+        "RedValue": 0.0,
+        "GreenValue": 1.0,
+        "BlueValue": 1.0,
+        "AlphaValue": 1.0
+      },
+      "intrinsic_color": {
+        "RedValue": 0.0,
+        "GreenValue": 1.0,
+        "BlueValue": 1.0,
+        "AlphaValue": 1.0
+      },
+      "physical_appearance_shared": true,
+      "manager_counts": {
+        "PhysicalMaterialAssetReferences": 1,
+        "VisualMaterialAssetReferences": 1
+      },
+      "assets": [
+        {
+          "AssetRole": "physicalmaterial",
+          "SchemaName": "PhysMatSchema",
+          "DefinitionId": "094654d7-3f0b-4402-861f-0267756f8e27",
+          "InstanceId": "1ffe76ab-e9ac-4a3e-9c2c-b48d61aee861"
+        },
+        {
+          "AssetRole": "Structural",
+          "SchemaName": "StructuralBasicSchema",
+          "DefinitionId": "42915a45-272e-470f-8392-83372d0d4a60",
+          "InstanceId": "451e4623-c64a-4d4e-9bfe-9db98db52933"
+        },
+        {
+          "AssetRole": "materialappearance",
+          "SchemaName": "PrismOpaqueSchema",
+          "DefinitionId": "bb1acbec-dbc1-41fd-85cf-98ab59ba9fbe",
+          "InstanceId": "7d1c2866-e290-4014-891c-f08ca3ed23c6"
+        }
+      ],
+      "body_visual_group": {
+        "CustomizedColor": {
+          "red": 0.0,
+          "green": 1.0,
+          "blue": 1.0,
+          "alpha": 1.0
+        },
+        "ProteinAssetManager": "fusion:0:1001",
+        "UseCustomizedColor": false,
+        "assetReference": "7d1c2866-e290-4014-891c-f08ca3ed23c6",
+        "libraryID": "65be9f8c-4a7f-4194-bcd6-28edc01e46ea",
+        "name": "",
+        "proteinMaterialID": "bb1acbec-dbc1-41fd-85cf-98ab59ba9fbe",
+        "proteinMaterialRotation": 0.0,
+        "proteinMaterialScale": 1.0
+      },
+      "body_physical_group": {
+        "ProteinAssetManager": "fusion:0:1001",
+        "assetReference": "1ffe76ab-e9ac-4a3e-9c2c-b48d61aee861",
+        "libraryID": "65be9f8c-4a7f-4194-bcd6-28edc01e46ea",
+        "name": "",
+        "proteinMaterialID": "094654d7-3f0b-4402-861f-0267756f8e27"
+      },
+      "journal_entity_counts": [
+        {
+          "AsmRoot": 1,
+          "BodyNode": 1,
+          "TimeAttrib": 1,
+          "LumpNode": 1,
+          "TagAttrib": 6,
+          "ShellNode": 1,
+          "FaceNode": 3,
+          "ConeNode": 1,
+          "LoopNode": 4,
+          "CoedgeNode": 4,
+          "PlaneNode": 2,
+          "EdgeNode": 2,
+          "EllipseNode": 2,
+          "VertexNode": 2,
+          "PointNode": 2
+        }
+      ],
+      "document_mapping_nodes": []
+    },
+    "DistinctCandidate.f3d": {
+      "strict_graph_sha256": "a599f7f7c139f4890be61214bac6e8bbad583597a8c6ebacc75fcb5f95d788e0",
+      "native_archive_sha256": "fd1086fc0387d3f49fea70104a0c6deba4c0fe3aec9f8a5b4c8556e59c3341c5",
+      "physical_typed_density": 1685.0,
+      "active_color": {
+        "RedValue": 0.0,
+        "GreenValue": 1.0,
+        "BlueValue": 1.0,
+        "AlphaValue": 1.0
+      },
+      "intrinsic_color": {
+        "RedValue": 1.0,
+        "GreenValue": 0.0,
+        "BlueValue": 1.0,
+        "AlphaValue": 1.0
+      },
+      "physical_appearance_shared": false,
+      "manager_counts": {
+        "PhysicalMaterialAssetReferences": 1,
+        "VisualMaterialAssetReferences": 1
+      },
+      "assets": [
+        {
+          "AssetRole": "physicalmaterial",
+          "SchemaName": "PhysMatSchema",
+          "DefinitionId": "dbd2e10c-5260-47d4-8c58-e47cab5a294d",
+          "InstanceId": "828b9203-c62d-4192-9656-c2b85488afa6"
+        },
+        {
+          "AssetRole": "Structural",
+          "SchemaName": "StructuralBasicSchema",
+          "DefinitionId": "2b602712-e9c6-4c8b-9efa-013fe1930a35",
+          "InstanceId": "49be9a50-cda9-4f8b-81a8-02b66c884965"
+        },
+        {
+          "AssetRole": "materialappearance",
+          "SchemaName": "PrismOpaqueSchema",
+          "DefinitionId": "8921faca-428c-4f9e-8a0c-991f865e18fb",
+          "InstanceId": "1ace5a6f-7120-4e44-98be-5fd0c78918a5"
+        },
+        {
+          "AssetRole": "materialappearance",
+          "SchemaName": "PrismOpaqueSchema",
+          "DefinitionId": "94d0f045-273f-5e14-a53b-6cc85fd42731",
+          "InstanceId": "43bed796-88aa-500c-846d-7feb35c5bb56"
+        }
+      ],
+      "body_visual_group": {
+        "CustomizedColor": {
+          "red": 0.0,
+          "green": 1.0,
+          "blue": 1.0,
+          "alpha": 1.0
+        },
+        "ProteinAssetManager": "fusion:0:1001",
+        "UseCustomizedColor": false,
+        "assetReference": "43bed796-88aa-500c-846d-7feb35c5bb56",
+        "libraryID": "d0bbe84a-f44a-4c47-8d0c-3ed1e09ec710",
+        "name": "",
+        "proteinMaterialID": "94d0f045-273f-5e14-a53b-6cc85fd42731",
+        "proteinMaterialRotation": 0.0,
+        "proteinMaterialScale": 1.0
+      },
+      "body_physical_group": {
+        "ProteinAssetManager": "fusion:0:1001",
+        "assetReference": "828b9203-c62d-4192-9656-c2b85488afa6",
+        "libraryID": "d0bbe84a-f44a-4c47-8d0c-3ed1e09ec710",
+        "name": "",
+        "proteinMaterialID": "dbd2e10c-5260-47d4-8c58-e47cab5a294d"
+      },
+      "journal_entity_counts": [
+        {
+          "AsmRoot": 1,
+          "BodyNode": 1,
+          "TimeAttrib": 1,
+          "LumpNode": 1,
+          "TagAttrib": 6,
+          "ShellNode": 1,
+          "FaceNode": 3,
+          "ConeNode": 1,
+          "LoopNode": 4,
+          "CoedgeNode": 4,
+          "PlaneNode": 2,
+          "EdgeNode": 2,
+          "EllipseNode": 2,
+          "VertexNode": 2,
+          "PointNode": 2
+        }
+      ],
+      "document_mapping_nodes": []
+    },
+    "Edited.f3d": {
+      "strict_graph_sha256": "8c6f4fb053cbba12937e75d508c0cf8b27665c3e690a7b5b265efb6583346616",
+      "native_archive_sha256": "79c6319bf904477165904558a035d82058c4329102eba4378b37b58a6885fd66",
+      "physical_typed_density": 1685.0,
+      "active_color": {
+        "RedValue": 1.0,
+        "GreenValue": 1.0,
+        "BlueValue": 0.0,
+        "AlphaValue": 1.0
+      },
+      "intrinsic_color": {
+        "RedValue": 1.0,
+        "GreenValue": 0.0,
+        "BlueValue": 1.0,
+        "AlphaValue": 1.0
+      },
+      "physical_appearance_shared": false,
+      "manager_counts": {
+        "PhysicalMaterialAssetReferences": 1,
+        "VisualMaterialAssetReferences": 1
+      },
+      "assets": [
+        {
+          "AssetRole": "materialappearance",
+          "SchemaName": "PrismOpaqueSchema",
+          "DefinitionId": "8921faca-428c-4f9e-8a0c-991f865e18fb",
+          "InstanceId": "58C2E422-24DE-4F16-8CA2-045B0A9A5388"
+        },
+        {
+          "AssetRole": "physicalmaterial",
+          "SchemaName": "PhysMatSchema",
+          "DefinitionId": "dbd2e10c-5260-47d4-8c58-e47cab5a294d",
+          "InstanceId": "828b9203-c62d-4192-9656-c2b85488afa6"
+        },
+        {
+          "AssetRole": "Structural",
+          "SchemaName": "StructuralBasicSchema",
+          "DefinitionId": "2b602712-e9c6-4c8b-9efa-013fe1930a35",
+          "InstanceId": "8DC174A6-EA07-44B2-9210-FB3D161CF542"
+        },
+        {
+          "AssetRole": "materialappearance",
+          "SchemaName": "GenericSchema",
+          "DefinitionId": "Generic",
+          "InstanceId": "C6482949-2C51-420E-9F60-D4EA0B77B3D5"
+        },
+        {
+          "AssetRole": "materialappearance",
+          "SchemaName": "PrismOpaqueSchema",
+          "DefinitionId": "94d0f045-273f-5e14-a53b-6cc85fd42731",
+          "InstanceId": "C6482949-2C51-420E-9F60-D4EA0B77B3D5_Post2015"
+        }
+      ],
+      "body_visual_group": {
+        "CustomizedColor": {
+          "red": 0.0,
+          "green": 0.0,
+          "blue": 0.0,
+          "alpha": 1.0
+        },
+        "ProteinAssetManager": "fusion:0:1001",
+        "UseCustomizedColor": false,
+        "assetReference": "C6482949-2C51-420E-9F60-D4EA0B77B3D5",
+        "libraryID": "d0bbe84a-f44a-4c47-8d0c-3ed1e09ec710",
+        "name": "",
+        "proteinMaterialID": "94d0f045-273f-5e14-a53b-6cc85fd42731",
+        "proteinMaterialRotation": 0.0,
+        "proteinMaterialScale": 1.0
+      },
+      "body_physical_group": {
+        "ProteinAssetManager": "fusion:0:1001",
+        "assetReference": "828b9203-c62d-4192-9656-c2b85488afa6",
+        "libraryID": "d0bbe84a-f44a-4c47-8d0c-3ed1e09ec710",
+        "name": "",
+        "proteinMaterialID": "dbd2e10c-5260-47d4-8c58-e47cab5a294d"
+      },
+      "journal_entity_counts": [
+        {
+          "AsmRoot": 1,
+          "BodyNode": 1,
+          "TimeAttrib": 1,
+          "LumpNode": 1,
+          "TagAttrib": 6,
+          "ShellNode": 1,
+          "FaceNode": 3,
+          "LoopNode": 4,
+          "PlaneNode": 2,
+          "ConeNode": 1,
+          "CoedgeNode": 4,
+          "EdgeNode": 2,
+          "VertexNode": 2,
+          "EllipseNode": 2,
+          "PointNode": 2
+        }
+      ],
+      "document_mapping_nodes": [
+        "ASMTextureMapping",
+        "ProceduralWoodTextureMapping",
+        "LayeredTextureMapping"
+      ]
+    },
+    "Restored.f3d": {
+      "strict_graph_sha256": "1d8e7205531ad30a2df2fc3c065a299cc7d61e1f3d984a3c7908c7a119f01fa5",
+      "native_archive_sha256": "15c578dfa33e49d3b491d26c03436268d65befa5c96c671cd7d66aa0c2f6b01e",
+      "physical_typed_density": 1685.0,
+      "active_color": {
+        "RedValue": 0.0,
+        "GreenValue": 1.0,
+        "BlueValue": 1.0,
+        "AlphaValue": 1.0
+      },
+      "intrinsic_color": {
+        "RedValue": 1.0,
+        "GreenValue": 0.0,
+        "BlueValue": 1.0,
+        "AlphaValue": 1.0
+      },
+      "physical_appearance_shared": false,
+      "manager_counts": {
+        "PhysicalMaterialAssetReferences": 1,
+        "VisualMaterialAssetReferences": 1
+      },
+      "assets": [
+        {
+          "AssetRole": "materialappearance",
+          "SchemaName": "PrismOpaqueSchema",
+          "DefinitionId": "8921faca-428c-4f9e-8a0c-991f865e18fb",
+          "InstanceId": "19624472-C1DD-4C44-B14C-CF64F5908100"
+        },
+        {
+          "AssetRole": "materialappearance",
+          "SchemaName": "GenericSchema",
+          "DefinitionId": "Generic",
+          "InstanceId": "4C79FA83-9793-464E-9B6A-FCF6B67D9775"
+        },
+        {
+          "AssetRole": "materialappearance",
+          "SchemaName": "PrismOpaqueSchema",
+          "DefinitionId": "94d0f045-273f-5e14-a53b-6cc85fd42731",
+          "InstanceId": "4C79FA83-9793-464E-9B6A-FCF6B67D9775_Post2015"
+        },
+        {
+          "AssetRole": "Structural",
+          "SchemaName": "StructuralBasicSchema",
+          "DefinitionId": "2b602712-e9c6-4c8b-9efa-013fe1930a35",
+          "InstanceId": "77E519AC-1CE7-4C81-953E-16EE2FF4CAE7"
+        },
+        {
+          "AssetRole": "physicalmaterial",
+          "SchemaName": "PhysMatSchema",
+          "DefinitionId": "dbd2e10c-5260-47d4-8c58-e47cab5a294d",
+          "InstanceId": "828b9203-c62d-4192-9656-c2b85488afa6"
+        }
+      ],
+      "body_visual_group": {
+        "CustomizedColor": {
+          "red": 0.0,
+          "green": 0.0,
+          "blue": 0.0,
+          "alpha": 1.0
+        },
+        "ProteinAssetManager": "fusion:0:1001",
+        "UseCustomizedColor": false,
+        "assetReference": "4C79FA83-9793-464E-9B6A-FCF6B67D9775",
+        "libraryID": "d0bbe84a-f44a-4c47-8d0c-3ed1e09ec710",
+        "name": "",
+        "proteinMaterialID": "94d0f045-273f-5e14-a53b-6cc85fd42731",
+        "proteinMaterialRotation": 0.0,
+        "proteinMaterialScale": 1.0
+      },
+      "body_physical_group": {
+        "ProteinAssetManager": "fusion:0:1001",
+        "assetReference": "828b9203-c62d-4192-9656-c2b85488afa6",
+        "libraryID": "d0bbe84a-f44a-4c47-8d0c-3ed1e09ec710",
+        "name": "",
+        "proteinMaterialID": "dbd2e10c-5260-47d4-8c58-e47cab5a294d"
+      },
+      "journal_entity_counts": [
+        {
+          "AsmRoot": 1,
+          "BodyNode": 1,
+          "TimeAttrib": 1,
+          "LumpNode": 1,
+          "TagAttrib": 6,
+          "ShellNode": 1,
+          "FaceNode": 3,
+          "LoopNode": 4,
+          "PlaneNode": 2,
+          "ConeNode": 1,
+          "CoedgeNode": 4,
+          "EdgeNode": 2,
+          "VertexNode": 2,
+          "EllipseNode": 2,
+          "PointNode": 2
+        }
+      ],
+      "document_mapping_nodes": [
+        "ASMTextureMapping",
+        "ProceduralWoodTextureMapping",
+        "LayeredTextureMapping"
+      ]
+    }
+  },
+  "native_contrast_material_matches": false,
+  "public_conversion_qualified": false,
+  "heldout_exercised": false,
+  "slots_idle": true,
+  "same_observed_driver_cap_density_at_each_listed_phase": {
+    "native_contrast": {
+      "driver_cap_measurement": {
+        "driver_cm": {
+          "d1": "0x1.8000000000000p+0",
+          "d3": "0x1.8000000000000p-1"
+        },
+        "driver_expression": {
+          "d1": "15 mm",
+          "d3": "7.5 mm"
+        },
+        "cap_cm": {
+          "planar_face_origins": [
+            "-0x1.8000000000000p-1",
+            "0x1.8000000000000p+0"
+          ],
+          "rim_curve_centers": [
+            "-0x1.8000000000000p-1",
+            "0x1.8000000000000p+0"
+          ],
+          "seam_vertex_positions": [
+            "-0x1.8000000000000p-1",
+            "0x1.8000000000000p+0"
+          ],
+          "body_bounds": [
+            "-0x1.8000000000000p-1",
+            "0x1.8000000000000p+0"
+          ]
+        }
+      },
+      "body_density_kg_cm3_hex": "0x1.a36e2eb1c432dp-10"
+    },
+    "model_geometry": {
+      "driver_cap_measurement": {
+        "driver_cm": {
+          "d1": "0x1.184189374bc6bp+1",
+          "d3": "0x1.ecccccccccccdp-1"
+        },
+        "driver_expression": {
+          "d1": "21.89500 mm",
+          "d3": "9.625 mm"
+        },
+        "cap_cm": {
+          "planar_face_origins": [
+            "-0x1.ecccccccccccdp-1",
+            "0x1.184189374bc6bp+1"
+          ],
+          "rim_curve_centers": [
+            "-0x1.ecccccccccccdp-1",
+            "0x1.184189374bc6bp+1"
+          ],
+          "seam_vertex_positions": [
+            "-0x1.ecccccccccccdp-1",
+            "0x1.184189374bc6bp+1"
+          ],
+          "body_bounds": [
+            "-0x1.ecccccccccccdp-1",
+            "0x1.184189374bc6bp+1"
+          ]
+        }
+      },
+      "body_density_kg_cm3_hex": "0x1.b9b66f9335d24p-10"
+    }
+  }
+}

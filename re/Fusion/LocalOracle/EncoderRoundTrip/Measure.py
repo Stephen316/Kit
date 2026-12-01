@@ -47,7 +47,20 @@ def export(design, filename):
     return digest(filename)
 
 
-def native_control(document, width_mm, depth_mm, height_mm):
+def assign_control_material(app, design, body, expected):
+    library = app.materialLibraries.itemByName("Fusion Material Library")
+    require(library is not None, "Fusion Material Library is unavailable")
+    seed = library.materials.itemByName("ABS Plastic")
+    require(seed is not None, "Fusion ABS Plastic material is unavailable")
+    material = design.materials.addByCopy(seed, expected["name"])
+    require(material is not None, "Could not create document-local control material")
+    body.material = material
+    density = adsk.core.FloatProperty.cast(material.materialProperties.itemById("structural_Density"))
+    require(density is not None and not density.isReadOnly, "Control material density is not writable")
+    density.value = expected["density_kg_m3"]
+
+
+def native_control(app, document, width_mm, depth_mm, height_mm, material):
     design = design_for(document)
     design.designType = adsk.fusion.DesignTypes.ParametricDesignType
     component = design.rootComponent
@@ -87,7 +100,10 @@ def native_control(document, width_mm, depth_mm, height_mm):
     extrusion = extrusions.add(feature_input)
     require(extrusion is not None, "Could not create independent control extrusion")
     extrusion.name = EXTRUSION_NAME
-    extrusion.bodies.item(0).name = BODY_NAME
+    body = extrusion.bodies.item(0)
+    body.name = BODY_NAME
+    if material is not None:
+        assign_control_material(app, design, body, material)
     return design
 
 
@@ -143,7 +159,7 @@ def observe(design):
     }
 
 
-def require_shape(state, width_mm, depth_mm, height_mm, candidate):
+def require_shape(state, width_mm, depth_mm, height_mm, candidate, material):
     width, depth, height = width_mm / 10, depth_mm / 10, height_mm / 10
     require(state["parametric"], "Design history is disabled")
     require(len(state["sketches"]) == len(state["bodies"]) == 1, "Expected one sketch and one body")
@@ -178,6 +194,11 @@ def require_shape(state, width_mm, depth_mm, height_mm, candidate):
         require(all(close(a, b) for a, b in zip(body[label], wanted, strict=True)), f"Body {label} differs")
     require(body["material"] is not None and body["density_kg_per_cm3"] > 0, "Invalid native body material")
     require(close(body["mass_kg"], body["volume_cm3"] * body["density_kg_per_cm3"]), "Body mass and density disagree")
+    if material is not None:
+        density = material["density_kg_m3"] / 1_000_000
+        require(body["material"] == material["name"], "Measured physical material name differs")
+        require(isclose(body["density_kg_per_cm3"], density, abs_tol=1e-12, rel_tol=1e-8), "Measured physical density differs")
+        require(isclose(body["mass_kg"], width * depth * height * density, abs_tol=1e-12, rel_tol=1e-8), "Measured mass differs")
 
 
 def measure(config_path, stage):
@@ -189,6 +210,7 @@ def measure(config_path, stage):
     control_file = root / "VendorControl.f3d"
     edited_file = root / "VendorEdited.f3d"
     restored_file = root / "VendorRestored.f3d"
+    material = config.get("physical_material")
     report = {
         "stage": stage,
         "case": config["case"],
@@ -201,6 +223,7 @@ def measure(config_path, stage):
         "pid": os.getpid(),
         "documents_before": app.documents.count,
         "status": "running",
+        "physical_material": material,
         "measurements": {},
         "archives": {},
     }
@@ -222,7 +245,7 @@ def measure(config_path, stage):
         state = observe(design)
         report["measurements"][label] = state
         checkpoint()
-        require_shape(state, width_mm, depth_mm, height, stage in ("Candidate", "Reopen"))
+        require_shape(state, width_mm, depth_mm, height, stage in ("Candidate", "Reopen"), material)
 
     def open_archive(filename, expected_digest):
         nonlocal document
@@ -269,7 +292,7 @@ def measure(config_path, stage):
         if stage == "ControlBefore":
             at("author control through Fusion API")
             document = app.documents.add(adsk.core.DocumentTypes.FusionDesignDocumentType)
-            design = native_control(document, width_mm, depth_mm, encoded_height)
+            design = native_control(app, document, width_mm, depth_mm, encoded_height, material)
             check("authored", design, encoded_height, rebuild=True)
             save(design, control_file)
             close_document()

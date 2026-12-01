@@ -1,6 +1,7 @@
 import argparse
 from hashlib import sha256
 import json
+from math import isfinite
 from pathlib import Path
 
 
@@ -18,7 +19,15 @@ def main():
     parser.add_argument("output", type=Path)
     parser.add_argument("--source", type=Path, required=True)
     parser.add_argument("--role", choices=("reconstruction", "edited"), default="edited")
+    parser.add_argument("--material-name", help="expected physical material name for the candidate and independent control")
+    parser.add_argument("--material-density-kg-m3", type=float, help="expected physical material density in kg/m³")
     args = parser.parse_args()
+    if (args.material_name is None) != (args.material_density_kg_m3 is None):
+        parser.error("material name and density must be supplied together")
+    if args.material_name is not None and (not args.material_name.strip() or not isfinite(args.material_density_kg_m3) or args.material_density_kg_m3 <= 0):
+        parser.error("material name and density must be nonempty and positive, respectively")
+    material = ({"name": args.material_name, "density_kg_m3": args.material_density_kg_m3}
+                if args.material_name is not None else None)
     candidate = args.candidate.resolve()
     output = args.output.resolve()
     source = args.source.resolve()
@@ -43,6 +52,7 @@ def main():
         "source_height_mm": original_height,
         "encoded_height_mm": encoded_height,
         "native_edit_mm": native_edit,
+        "physical_material": material,
     }, indent=2) + "\n", encoding="utf-8")
     for stage in STAGES:
         folder = output / stage

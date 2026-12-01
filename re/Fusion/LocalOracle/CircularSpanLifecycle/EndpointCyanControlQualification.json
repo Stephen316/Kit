@@ -1,0 +1,155 @@
+{
+  "scope": "Independently authored opaque endpoint color control. No candidate archive on the native slot.",
+  "request_sha256": "c9150cdee3f966d1eb059b68da1dd5032d634c3bfe0ec3eead6cef8162584dd2",
+  "native_archive_sha256": "62d118ae7cc3878b1f5df48b38f1ac8cf533041b59ef1bddd850d180b5403663",
+  "fusion_build": "2706.1.17",
+  "fusion_executable_sha256": "2cbbbc14ab4dd4dd40c21ba85861317d2d6f532abbc1b71c37835e22e7090abc",
+  "raw_control_stage_sha256": "e039a121b2197582df066b088cd88ec30ee55b81899d9421ac276ee0a12be1bf",
+  "native_process_pid": 9316,
+  "native_process_creation_filetime": 134406040544758087,
+  "private_native_receipt_sha256": "35220def681d583950f8029f34dccde8814e4484cc449c83386853610b7db07a",
+  "private_native_dispatch_sha256": "80fa7dd3808f9daa94dad52538dd63fe3edcdb103dc7d08f165a3e8508461476",
+  "private_native_transport_sha256": "ea8eed6923a929fe8019d403dd6dabaa08c5264437c9a93d1eabcab8b108f797",
+  "strict_sdk_revision": "5db8d7467b364aaefccfe3a3049aa07449b8f978",
+  "strict_sdk_graph_sha256": "4ffde53f5cbacc23e88e59d44d14f300c1354604b8d7bb27128b2b69136a36fb",
+  "private_typed_reread_sha256": "536387b4b05067433736c7789d6473f5fb1dd82d1ab4f8b98aa40dfeadffa809",
+  "private_complete_material_inventory_audit_sha256": "0c8012dd6356fb3fcd729f7e86fef74de1809b97410d5dd98c3088f099c110b9",
+  "stored_active_body_appearance": {
+    "id": "058CA6FB-4376-407F-AE9F-95CE6B151D31_Post2015",
+    "rgba": [
+      0.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    "rgba_binary64": [
+      "0x0.0p+0",
+      "0x1.0000000000000p+0",
+      "0x1.0000000000000p+0",
+      "0x1.0000000000000p+0"
+    ],
+    "roughness": 0.2,
+    "reflectance": 0.02
+  },
+  "strict_body_material_binding": true,
+  "physical_material_intrinsic_appearance": {
+    "physical_id": "B7BA8AB1-57E4-4B55-8448-40B64EBC3BE8",
+    "name": "Prism-374",
+    "rgba": [
+      0.963976232744,
+      0.963976232744,
+      0.954687171886,
+      1.0
+    ],
+    "roughness": 0.264575131106,
+    "same_asset_as_body_appearance": false
+  },
+  "native_control_states": {
+    "authored": {
+      "appearance_effective_rgba": [
+        0,
+        255,
+        255,
+        255
+      ],
+      "opaque_albedo_colorproperty_rgba": [
+        0,
+        255,
+        255,
+        255
+      ],
+      "roughness": 0.2,
+      "reflectance": 0.02,
+      "density_kg_per_cm3": 0.0016,
+      "scope_checks": {
+        "parameter_owner_and_backlinks": true,
+        "feature_result_and_body_name": true,
+        "effective_appearance_name_and_rgba": true,
+        "physical_name_bound": true,
+        "sealed_scalar_appearance_properties": true,
+        "opaque_color_property": true,
+        "no_public_appearance_textures": true
+      },
+      "driver_and_literal_cap_checks": {
+        "driver_cm_exact": true,
+        "driver_expression_exact": true,
+        "planar_face_origins_exact": true,
+        "rim_curve_centers_exact": true,
+        "seam_vertex_positions_exact": true,
+        "body_bounds_exact": true
+      }
+    },
+    "opened": {
+      "appearance_effective_rgba": [
+        0,
+        255,
+        255,
+        255
+      ],
+      "opaque_albedo_colorproperty_rgba": [
+        0,
+        255,
+        255,
+        255
+      ],
+      "roughness": 0.2,
+      "reflectance": 0.02,
+      "density_kg_per_cm3": 0.0016,
+      "scope_checks": {
+        "parameter_owner_and_backlinks": true,
+        "feature_result_and_body_name": true,
+        "effective_appearance_name_and_rgba": true,
+        "physical_name_bound": true,
+        "sealed_scalar_appearance_properties": true,
+        "opaque_color_property": true,
+        "no_public_appearance_textures": true
+      },
+      "driver_and_literal_cap_checks": {
+        "driver_cm_exact": true,
+        "driver_expression_exact": true,
+        "planar_face_origins_exact": true,
+        "rim_curve_centers_exact": true,
+        "seam_vertex_positions_exact": true,
+        "body_bounds_exact": true
+      }
+    },
+    "rebuilt": {
+      "appearance_effective_rgba": [
+        0,
+        255,
+        255,
+        255
+      ],
+      "opaque_albedo_colorproperty_rgba": [
+        0,
+        255,
+        255,
+        255
+      ],
+      "roughness": 0.2,
+      "reflectance": 0.02,
+      "density_kg_per_cm3": 0.0016,
+      "scope_checks": {
+        "parameter_owner_and_backlinks": true,
+        "feature_result_and_body_name": true,
+        "effective_appearance_name_and_rgba": true,
+        "physical_name_bound": true,
+        "sealed_scalar_appearance_properties": true,
+        "opaque_color_property": true,
+        "no_public_appearance_textures": true
+      },
+      "driver_and_literal_cap_checks": {
+        "driver_cm_exact": true,
+        "driver_expression_exact": true,
+        "planar_face_origins_exact": true,
+        "rim_curve_centers_exact": true,
+        "seam_vertex_positions_exact": true,
+        "body_bounds_exact": true
+      }
+    }
+  },
+  "candidate_archive_supplied": false,
+  "complete_material_aspect_equivalence_qualified": false,
+  "public_conversion_qualified": false,
+  "both_slots_idle_after": true
+}

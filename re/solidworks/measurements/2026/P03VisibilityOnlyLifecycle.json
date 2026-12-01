@@ -1,0 +1,838 @@
+{
+  "scope": "Measured visibility-only P03 candidate native lifecycle with separate COM presentation and archive representation checks",
+  "candidate_sha256": "7616a0a7298ff1dfaece5713c3a8268055c92efa47c2dfe34ac7e02c5b23c6b8",
+  "request_sha256": "cd52c23acad913f25a127242f061244b8e5efd26ce43b83d443a48c00cf6bd50",
+  "native_build": "34.4.1.1011",
+  "native_executable_sha256": "200ac2597814daaead89c1de698a45341850fa2fe0d8c094debb316009e7ea7f",
+  "sdk_and_offline_construction_revision": "81427f5122ac5442a3e603ddd449d4c750cbaacd",
+  "native_plan_sha256": "fd7a8011f0802d13f5f595e072cd47242cceac619b7cc3ef91bff81898c29524",
+  "native_request_proof_sha256": "78e9a0c391854fab28472f660f040d82060981c184e40bcfaf8c2f931b24b049",
+  "terminal_native_cohort_sha256": "ab4925b90cbc962821b80bd2f5e71c0bb382a1e268ae29011d7b007584e39c12",
+  "strict_saved_read_audit_sha256": "3c397d99e6928383cfcf0fa8c81a1990c69b73254055c5214df6fc613b635bf7",
+  "independent_anchored_tail_diagnostic_sha256": "043baae7577bd0f7df2e590a606eed23d6d3a60d7c5de3ea4b4074839bdd5603",
+  "prior_separate_combined_case_sha256": "fc0298f868f8ae0df0c2c6f1c22436648bfeb78792482ff5e9386d7b939cee8a",
+  "prior_failed_source_projection_assumption": {
+    "terminal_sha256": "33383b81f48504b92781d599a40300f298eb3f90333f906a1a7b11e78a845cf9",
+    "before_stage_sha256": "d9bb27eb77fb7274ff34710492db8a03968fdef47f820a73a7d6d242ab4a2df2",
+    "after_stage_sha256": "c1c82fa0625b1643e8096b6a9dc48674b1053e8425c1871d8562dbd48eec03ca",
+    "typed_source_visibility": false,
+    "observed_live_document_toggle": true,
+    "ran_candidate": false
+  },
+  "before_and_after_source_control_archive_sha256": "db1390476325f5817e6f80fb4067a3c6df5cc063315604c133ccbeaafdeac357",
+  "typed_true_visibility_contrast_archive_sha256": "29b581feaf693b2a5e38e2f8bac70d2f3ab2b7f3f4f56be104e64701e0c0a62a",
+  "before_rebuild_native_projection_in_all_stages": {
+    "document_display_sketches": true,
+    "extension_display_sketches": true,
+    "document_hide_all_types": false,
+    "extension_hide_all_types": false,
+    "document_title": "source.SLDPRT",
+    "sketch_feature_display": [
+      {
+        "name": "RectangleSketch",
+        "feature_type": "ProfileFeature",
+        "per_feature_visibility": 1,
+        "per_feature_visibility_label": "swVisibilityStateHide"
+      }
+    ]
+  },
+  "opened_stored_control_and_contrast_have_same_live_native_projection": true,
+  "native_stage_records": [
+    {
+      "stage": "ControlBefore",
+      "input_sha256": "db1390476325f5817e6f80fb4067a3c6df5cc063315604c133ccbeaafdeac357",
+      "native_stage_sha256": "066a4d0169e4df984b7ebda0fd4be5cc0a878d85ea6d702cf5b0d2a16d92818c",
+      "native_process_receipt_sha256": "41db1673c6d78dd180f79e2da18ef817da9fc12322dbca35e5f42d2e79b756df",
+      "native_stage_request_sha256": "131b68eb4a1e770991beb614b42877deb176091eaddebf2b25bc1ffd0920e516",
+      "native_pid": 40864,
+      "native_creation_filetime": 134406068361207705,
+      "exit_filetime": 134406068529402492,
+      "exit_code": 0
+    },
+    {
+      "stage": "ContrastTypedHeaderTrue",
+      "input_sha256": "29b581feaf693b2a5e38e2f8bac70d2f3ab2b7f3f4f56be104e64701e0c0a62a",
+      "native_stage_sha256": "46fddbb49a62d9173892c3c0525b9b0b327b0d1e0ee31a4eb8ba92d5005c6393",
+      "native_process_receipt_sha256": "d9e5e5d125811c550fce8fc9f4c1d7ea6670dfde83a1dc9dafb229851870edad",
+      "native_stage_request_sha256": "49cb72f1b02c3a610f63928d9c0c49ffd7326dfda9c1a72e0ca2897fd7d88d75",
+      "native_pid": 24060,
+      "native_creation_filetime": 134406068542560501,
+      "exit_filetime": 134406068714373752,
+      "exit_code": 0
+    },
+    {
+      "stage": "Probe1IndependentReference",
+      "input_sha256": "282cb1feca699fc8d51a638b474624ed9ef935ddbb56f257f33a1069fc492abd",
+      "native_stage_sha256": "031f253a138f537364c09af0942e328f03cd8e72ef4d7dfd06b92232b14e5b43",
+      "native_process_receipt_sha256": "8071e0d69c9bbb580066d8339b0eb3e88d8672c287db44659edd48a03df52d7f",
+      "native_stage_request_sha256": "5993112766683e30d8be1ae94d174e79be2ab2c65dd35a9533f8b7d7f3562478",
+      "native_pid": 42004,
+      "native_creation_filetime": 134406068727447314,
+      "exit_filetime": 134406068965099377,
+      "exit_code": 0
+    },
+    {
+      "stage": "Probe1Candidate",
+      "input_sha256": "7616a0a7298ff1dfaece5713c3a8268055c92efa47c2dfe34ac7e02c5b23c6b8",
+      "native_stage_sha256": "7706145777c257e3c2ad45ff3f587b4c91a00c6597970ee2d7d04d3ef140f8af",
+      "native_process_receipt_sha256": "c5c3fe25d21aa3e71b15b9e16fac77b6772a731f555f89683bb2362b5703e1bd",
+      "native_stage_request_sha256": "bb8b23b916d1625ed6b47ca02689675e4524f547f9d0ebf07ede90f103a259ee",
+      "native_pid": 40820,
+      "native_creation_filetime": 134406069064324880,
+      "exit_filetime": 134406069266949981,
+      "exit_code": 0
+    },
+    {
+      "stage": "Probe1ReopenEdited",
+      "input_sha256": "2512a7fd4305c82e0bf25e23578902d4f585175e1247b167c3e7f461e9cdfa6c",
+      "native_stage_sha256": "316fa6da272f66dc936c8349fa08d65c87e600cf0a6ed55e77e8dcd492625ac0",
+      "native_process_receipt_sha256": "0621a16f195de5b472319e64b11d77dc46efd46cb4c3d57f1c636591802e918d",
+      "native_stage_request_sha256": "7b94d54f91653f0ae3a1850669586f80ad0f053ff1b80447b0781ba46c589b45",
+      "native_pid": 18764,
+      "native_creation_filetime": 134406069281094985,
+      "exit_filetime": 134406069430126266,
+      "exit_code": 0
+    },
+    {
+      "stage": "Probe1ReopenRestored",
+      "input_sha256": "3785fdd0928b28d59682c76073987a4b4f613935aa7580639dbd5fc51063c2bf",
+      "native_stage_sha256": "9a8eabf39e4831efe746a8064414d3d20bd4e28aa16844745414d34890841647",
+      "native_process_receipt_sha256": "91ed7ab3fb183948f6547ec487fdf0f056aa64459f92c89859d6accb8b9b467d",
+      "native_stage_request_sha256": "8bd41d352d08bc4377e58522d9b29a5e53a83f033ccf40048b66ece174913050",
+      "native_pid": 38408,
+      "native_creation_filetime": 134406069443823403,
+      "exit_filetime": 134406069576004523,
+      "exit_code": 0
+    },
+    {
+      "stage": "Probe2IndependentReference",
+      "input_sha256": "b2b06e6d22b4cd1da5f354a63306b5990c4ffd97dc59353696d90e48ec9a6c3e",
+      "native_stage_sha256": "a2db040672b6cbb74a501ca1bd53bf7c29422edcb3bacf6cd7daf19dc76187e3",
+      "native_process_receipt_sha256": "f43963a75fa45517e6bde58361657e22a3da1b8f4bd19045da5a1dbfc0e57c7b",
+      "native_stage_request_sha256": "cf62b8ec84766fe459ef1376abcd0429da6e427f5faffef239aa87f43d869e7e",
+      "native_pid": 15256,
+      "native_creation_filetime": 134406069586507274,
+      "exit_filetime": 134406069709132539,
+      "exit_code": 0
+    },
+    {
+      "stage": "Probe2Candidate",
+      "input_sha256": "7616a0a7298ff1dfaece5713c3a8268055c92efa47c2dfe34ac7e02c5b23c6b8",
+      "native_stage_sha256": "542a9169d9e515c75b0e446e35c94735ff72430133ea971b9555a19c5e4c8358",
+      "native_process_receipt_sha256": "b5754600be6c1fe64caa705bc83feec9f2ab77d21fd4d198cf015da7904764ed",
+      "native_stage_request_sha256": "8b88cfda66aae1eb73357a4299ec27e1a622a55615fbb171a34d9cf3357f25b1",
+      "native_pid": 26612,
+      "native_creation_filetime": 134406069719831463,
+      "exit_filetime": 134406069877082579,
+      "exit_code": 0
+    },
+    {
+      "stage": "Probe2ReopenEdited",
+      "input_sha256": "b3cd7e70680f6180645b886b86c7182a7c61288960ee24943dd10472960d563c",
+      "native_stage_sha256": "d1cbb43127edc9b3c1b2725af868c80ae977eed58e661132bf49948ed0c839a2",
+      "native_process_receipt_sha256": "2f743c1a6c709947cba4c7f505854a8c385c565ea27ba1c195bf8025800e27a9",
+      "native_stage_request_sha256": "ba8423a8d91476403abeb6fc2c136beac0c5d0e9add58341198b077401929b78",
+      "native_pid": 38312,
+      "native_creation_filetime": 134406069887772715,
+      "exit_filetime": 134406070008121007,
+      "exit_code": 0
+    },
+    {
+      "stage": "Probe2ReopenRestored",
+      "input_sha256": "90d9dcbbbfd557cb269c8da926ae130553c17ea977705546ee42c58d61517d0a",
+      "native_stage_sha256": "f4593c151fcd8dbb4799d947321d6b710d98839b617480893f4d9199adb85c84",
+      "native_process_receipt_sha256": "81ffe6b3f3039895395128fa1a75af3a182a18cc9fd359681628bb4d4dcf1c79",
+      "native_stage_request_sha256": "afed1af377e8d46c49fd570221ab1cb28ee30c01c43ce68dbabdbc72ad5980fe",
+      "native_pid": 36904,
+      "native_creation_filetime": 134406070017423825,
+      "exit_filetime": 134406070163392992,
+      "exit_code": 0
+    },
+    {
+      "stage": "Probe3IndependentReference",
+      "input_sha256": "fbb7e64901270cb4e7e9e6906590d94cba12d0d94c13fbe3c25426513ae1df43",
+      "native_stage_sha256": "ef4826a4115dec809c4f9c0801db576c1de69b67e21f8fcab2f6bab1333b061f",
+      "native_process_receipt_sha256": "4054e2fddd370427c6dce8cda120687f177ddccc4127ee3a578c816938da813d",
+      "native_stage_request_sha256": "bb0274407ab2d8ddc3a25d74a2993fe097705a8c8fb156e8157d1375529e36d8",
+      "native_pid": 33544,
+      "native_creation_filetime": 134406070175097992,
+      "exit_filetime": 134406070313948334,
+      "exit_code": 0
+    },
+    {
+      "stage": "Probe3Candidate",
+      "input_sha256": "7616a0a7298ff1dfaece5713c3a8268055c92efa47c2dfe34ac7e02c5b23c6b8",
+      "native_stage_sha256": "6c5ccb800128285e3b2991cd7deaa4dee5928a5d86ba896aca12beea0e933348",
+      "native_process_receipt_sha256": "211612dfe4a2a985f61733705f93f030362b008dde96b717c5dbc679162b25c0",
+      "native_stage_request_sha256": "a68a06f4dd9ebd1422126fe5fe767913da67506bc79179490b7481fbad3f9b2f",
+      "native_pid": 42264,
+      "native_creation_filetime": 134406070325691246,
+      "exit_filetime": 134406070481448347,
+      "exit_code": 0
+    },
+    {
+      "stage": "Probe3ReopenEdited",
+      "input_sha256": "214e5c405bb252447df3dc51465535dfeaeb88f9defd813bd5bbe093546046a3",
+      "native_stage_sha256": "1862817f5ad98003a3e3bb4dceac2cd46a9235e5511bfea78231abb9a941b194",
+      "native_process_receipt_sha256": "588fc90fd2d4f1615644ade01ee5b4b2ea77422685fa7e01c9a9f7cc81c91c02",
+      "native_stage_request_sha256": "0d71a5685490621d35594da9a76112a06118ad80ee9be809973118124db4671c",
+      "native_pid": 24140,
+      "native_creation_filetime": 134406070491206052,
+      "exit_filetime": 134406070616277778,
+      "exit_code": 0
+    },
+    {
+      "stage": "Probe3ReopenRestored",
+      "input_sha256": "a9a152f7dd32f70aa992dc96a0b1b33023261ba0f150f03bbf27dfd394ee29c4",
+      "native_stage_sha256": "4573c81ef8350e67d47567ab1f5500569e66f628a2b6c86de7b8853dfaab384d",
+      "native_process_receipt_sha256": "4a5143c64b9c60618a9d7b619bce845e12808ba7024fe9d44e85664ff5976c6f",
+      "native_stage_request_sha256": "2eedc0d75e2b39eadf37912944bfa638cc32cbe0c2be64d345dc7d12af33ebae",
+      "native_pid": 25660,
+      "native_creation_filetime": 134406070626204848,
+      "exit_filetime": 134406070747238030,
+      "exit_code": 0
+    },
+    {
+      "stage": "ControlAfter",
+      "input_sha256": "db1390476325f5817e6f80fb4067a3c6df5cc063315604c133ccbeaafdeac357",
+      "native_stage_sha256": "75a5a6c18516d09938f0ee9888342b65048a6565991bf2940ccb041eeb770ec0",
+      "native_process_receipt_sha256": "6b307d1e9603018c56a450256c788357b86d7565853b6b54ec8f47138a9d224e",
+      "native_stage_request_sha256": "5446f47f1b4b8494d124e576c03b93cea3d0aac0cba4ec40f7ca1d5f611b3b82",
+      "native_pid": 20352,
+      "native_creation_filetime": 134406070757958105,
+      "exit_filetime": 134406070892696470,
+      "exit_code": 0
+    }
+  ],
+  "native_candidate_measurements": {
+    "Probe1Candidate": {
+      "opened": {
+        "dimensions_mm": {
+          "width_mm": 40.0,
+          "height_mm": 20.0,
+          "depth_mm": 10.0
+        },
+        "volume_mm3": 8000.000000000001,
+        "centroid_mm": [
+          20.0,
+          10.0,
+          5.0
+        ],
+        "topology": [
+          6,
+          12,
+          8
+        ],
+        "configuration": "Default",
+        "native_material_folder": "Material <not specified>",
+        "native_geometry_observation_sha256": "d91164216295fcf516335eef8ff9d30ed15f17e4c5f8306ad153f2cafa0ec68e"
+      },
+      "rebuilt": {
+        "dimensions_mm": {
+          "width_mm": 40.0,
+          "height_mm": 20.0,
+          "depth_mm": 10.0
+        },
+        "volume_mm3": 8000.000000000001,
+        "centroid_mm": [
+          20.0,
+          10.0,
+          5.0
+        ],
+        "topology": [
+          6,
+          12,
+          8
+        ],
+        "configuration": "Default",
+        "native_material_folder": "Material <not specified>",
+        "native_geometry_observation_sha256": "d91164216295fcf516335eef8ff9d30ed15f17e4c5f8306ad153f2cafa0ec68e"
+      },
+      "edited": {
+        "dimensions_mm": {
+          "width_mm": 41.0,
+          "height_mm": 20.0,
+          "depth_mm": 10.0
+        },
+        "volume_mm3": 8200.000000000002,
+        "centroid_mm": [
+          20.5,
+          10.0,
+          5.0
+        ],
+        "topology": [
+          6,
+          12,
+          8
+        ],
+        "configuration": "Default",
+        "native_material_folder": "Material <not specified>",
+        "native_geometry_observation_sha256": "c102e91ef0eb40e1e5849f7a76adaf13e370b1915c316b704cdcfcd01bcc34a8"
+      },
+      "restored": {
+        "dimensions_mm": {
+          "width_mm": 40.0,
+          "height_mm": 20.0,
+          "depth_mm": 10.0
+        },
+        "volume_mm3": 8000.000000000001,
+        "centroid_mm": [
+          20.0,
+          10.0,
+          5.0
+        ],
+        "topology": [
+          6,
+          12,
+          8
+        ],
+        "configuration": "Default",
+        "native_material_folder": "Material <not specified>",
+        "native_geometry_observation_sha256": "d91164216295fcf516335eef8ff9d30ed15f17e4c5f8306ad153f2cafa0ec68e"
+      }
+    },
+    "Probe2Candidate": {
+      "opened": {
+        "dimensions_mm": {
+          "width_mm": 40.0,
+          "height_mm": 20.0,
+          "depth_mm": 10.0
+        },
+        "volume_mm3": 8000.000000000001,
+        "centroid_mm": [
+          20.0,
+          10.0,
+          5.0
+        ],
+        "topology": [
+          6,
+          12,
+          8
+        ],
+        "configuration": "Default",
+        "native_material_folder": "Material <not specified>",
+        "native_geometry_observation_sha256": "d91164216295fcf516335eef8ff9d30ed15f17e4c5f8306ad153f2cafa0ec68e"
+      },
+      "rebuilt": {
+        "dimensions_mm": {
+          "width_mm": 40.0,
+          "height_mm": 20.0,
+          "depth_mm": 10.0
+        },
+        "volume_mm3": 8000.000000000001,
+        "centroid_mm": [
+          20.0,
+          10.0,
+          5.0
+        ],
+        "topology": [
+          6,
+          12,
+          8
+        ],
+        "configuration": "Default",
+        "native_material_folder": "Material <not specified>",
+        "native_geometry_observation_sha256": "d91164216295fcf516335eef8ff9d30ed15f17e4c5f8306ad153f2cafa0ec68e"
+      },
+      "edited": {
+        "dimensions_mm": {
+          "width_mm": 40.0,
+          "height_mm": 23.0,
+          "depth_mm": 10.0
+        },
+        "volume_mm3": 9200.0,
+        "centroid_mm": [
+          20.0,
+          11.500000000000002,
+          5.0
+        ],
+        "topology": [
+          6,
+          12,
+          8
+        ],
+        "configuration": "Default",
+        "native_material_folder": "Material <not specified>",
+        "native_geometry_observation_sha256": "9e32fbadad630e9cad0b4db9b6dbbe75fda233a983cc4f5b35289f2e7228d3f8"
+      },
+      "restored": {
+        "dimensions_mm": {
+          "width_mm": 40.0,
+          "height_mm": 20.0,
+          "depth_mm": 10.0
+        },
+        "volume_mm3": 8000.000000000001,
+        "centroid_mm": [
+          20.0,
+          10.0,
+          5.0
+        ],
+        "topology": [
+          6,
+          12,
+          8
+        ],
+        "configuration": "Default",
+        "native_material_folder": "Material <not specified>",
+        "native_geometry_observation_sha256": "d91164216295fcf516335eef8ff9d30ed15f17e4c5f8306ad153f2cafa0ec68e"
+      }
+    },
+    "Probe3Candidate": {
+      "opened": {
+        "dimensions_mm": {
+          "width_mm": 40.0,
+          "height_mm": 20.0,
+          "depth_mm": 10.0
+        },
+        "volume_mm3": 8000.000000000001,
+        "centroid_mm": [
+          20.0,
+          10.0,
+          5.0
+        ],
+        "topology": [
+          6,
+          12,
+          8
+        ],
+        "configuration": "Default",
+        "native_material_folder": "Material <not specified>",
+        "native_geometry_observation_sha256": "d91164216295fcf516335eef8ff9d30ed15f17e4c5f8306ad153f2cafa0ec68e"
+      },
+      "rebuilt": {
+        "dimensions_mm": {
+          "width_mm": 40.0,
+          "height_mm": 20.0,
+          "depth_mm": 10.0
+        },
+        "volume_mm3": 8000.000000000001,
+        "centroid_mm": [
+          20.0,
+          10.0,
+          5.0
+        ],
+        "topology": [
+          6,
+          12,
+          8
+        ],
+        "configuration": "Default",
+        "native_material_folder": "Material <not specified>",
+        "native_geometry_observation_sha256": "d91164216295fcf516335eef8ff9d30ed15f17e4c5f8306ad153f2cafa0ec68e"
+      },
+      "edited": {
+        "dimensions_mm": {
+          "width_mm": 40.0,
+          "height_mm": 20.0,
+          "depth_mm": 12.0
+        },
+        "volume_mm3": 9600.000000000002,
+        "centroid_mm": [
+          20.0,
+          10.0,
+          6.0
+        ],
+        "topology": [
+          6,
+          12,
+          8
+        ],
+        "configuration": "Default",
+        "native_material_folder": "Material <not specified>",
+        "native_geometry_observation_sha256": "17e58b8ab9cd53147da5171335fbbe303e4143ee093a9f2b71ca17ab0bf45c89"
+      },
+      "restored": {
+        "dimensions_mm": {
+          "width_mm": 40.0,
+          "height_mm": 20.0,
+          "depth_mm": 10.0
+        },
+        "volume_mm3": 8000.000000000001,
+        "centroid_mm": [
+          20.0,
+          10.0,
+          5.0
+        ],
+        "topology": [
+          6,
+          12,
+          8
+        ],
+        "configuration": "Default",
+        "native_material_folder": "Material <not specified>",
+        "native_geometry_observation_sha256": "d91164216295fcf516335eef8ff9d30ed15f17e4c5f8306ad153f2cafa0ec68e"
+      }
+    }
+  },
+  "independent_source_typed_initial_header": {
+    "header_copies_equal": true,
+    "clear_owner_header_sha256": "ca9903271fec44cad545934a7b2250fa3ed5e34511346320ca185b134973812c",
+    "visible_sketches": false,
+    "history_tree_zero_name": "Part1",
+    "header_self_identity": {
+      "Title": "Part11"
+    }
+  },
+  "candidate_typed_initial_header": {
+    "header_copies_equal": true,
+    "clear_owner_header_sha256": "baf492b96abaa767d1da9b291394180f61e14b440cf8d28a49d3f02d29802a15",
+    "visible_sketches": false,
+    "history_tree_zero_name": "P03IndependentRequestAudit",
+    "header_self_identity": {
+      "Title": "P03IndependentRequestAudit"
+    }
+  },
+  "strict_native_saved_reads": {
+    "Probe1Edited": {
+      "archive_sha256": "2512a7fd4305c82e0bf25e23578902d4f585175e1247b167c3e7f461e9cdfa6c",
+      "strict_sdk_document_sha256": "538c7fbb9f762b6dc3e41a568496cff915aca08cc51acddd76f775d94fda78bf",
+      "strict_sdk_drivers": {
+        "width_mm": {
+          "value": 41.0,
+          "unit": "mm"
+        },
+        "height_mm": {
+          "value": 20.0,
+          "unit": "mm"
+        },
+        "depth_mm": {
+          "value": 10.0,
+          "unit": "mm"
+        }
+      },
+      "strict_sdk_brep_projected": true,
+      "strict_sdk_retained_brep_payload_count": 3,
+      "strict_sdk_projected_topology": {
+        "volume_mm3": null,
+        "faces": 0,
+        "edges": 0,
+        "vertices": 0,
+        "solids": 1
+      },
+      "strict_saved_typed_header_refusal": "ArchiveError: ModelHeader user count: got (2,), expected (1,)",
+      "separate_anchored_tail_diagnostic": {
+        "archive_sha256": "2512a7fd4305c82e0bf25e23578902d4f585175e1247b167c3e7f461e9cdfa6c",
+        "clear_header_copies_match": true,
+        "clear_header_sha256": "6c8e3b4931d42071ee22f1472d04118e2e6c0d39765937e898aee0ca18edcaa9",
+        "trailing_160_bytes_sha256": "7c2f458fc101b8471f8244a28e4d443ff3ff84937692620085f22e260f5f70cc",
+        "tail_frame_min_mm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "tail_frame_max_mm": [
+          41.0,
+          20.0,
+          10.0
+        ],
+        "exact_anchored_ref_flag_words": [
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        "diagnostic_word_16_from_end": 0,
+        "final_four_i32": [
+          0,
+          0,
+          0,
+          1
+        ]
+      }
+    },
+    "Probe1Restored": {
+      "archive_sha256": "3785fdd0928b28d59682c76073987a4b4f613935aa7580639dbd5fc51063c2bf",
+      "strict_sdk_document_sha256": "267606543c146b0f8276044ceef9e8fe93d467cc6889daea9088330641630fb4",
+      "strict_sdk_drivers": {
+        "width_mm": {
+          "value": 40.0,
+          "unit": "mm"
+        },
+        "height_mm": {
+          "value": 20.0,
+          "unit": "mm"
+        },
+        "depth_mm": {
+          "value": 10.0,
+          "unit": "mm"
+        }
+      },
+      "strict_sdk_brep_projected": true,
+      "strict_sdk_retained_brep_payload_count": 3,
+      "strict_sdk_projected_topology": {
+        "volume_mm3": null,
+        "faces": 0,
+        "edges": 0,
+        "vertices": 0,
+        "solids": 1
+      },
+      "strict_saved_typed_header_refusal": "ArchiveError: ModelHeader user count: got (2,), expected (1,)",
+      "separate_anchored_tail_diagnostic": {
+        "archive_sha256": "3785fdd0928b28d59682c76073987a4b4f613935aa7580639dbd5fc51063c2bf",
+        "clear_header_copies_match": true,
+        "clear_header_sha256": "94f9ab06a56cf5c9cb1be89985a1b93748907db143770bc7ad4ff9481bd7e2f2",
+        "trailing_160_bytes_sha256": "61f805278dde7c8d41c4ef0cce85ec25901cfac8bc99b244e146d14d8b057aa7",
+        "tail_frame_min_mm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "tail_frame_max_mm": [
+          40.0,
+          20.0,
+          10.0
+        ],
+        "exact_anchored_ref_flag_words": [
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        "diagnostic_word_16_from_end": 0,
+        "final_four_i32": [
+          0,
+          0,
+          0,
+          1
+        ]
+      }
+    },
+    "Probe2Edited": {
+      "archive_sha256": "b3cd7e70680f6180645b886b86c7182a7c61288960ee24943dd10472960d563c",
+      "strict_sdk_document_sha256": "9efd5ab14e71b3f1cf8acf786a1d3d13f9eae5593adae8e1329d5047aa8d6691",
+      "strict_sdk_drivers": {
+        "width_mm": {
+          "value": 40.0,
+          "unit": "mm"
+        },
+        "height_mm": {
+          "value": 23.0,
+          "unit": "mm"
+        },
+        "depth_mm": {
+          "value": 10.0,
+          "unit": "mm"
+        }
+      },
+      "strict_sdk_brep_projected": true,
+      "strict_sdk_retained_brep_payload_count": 3,
+      "strict_sdk_projected_topology": {
+        "volume_mm3": null,
+        "faces": 0,
+        "edges": 0,
+        "vertices": 0,
+        "solids": 1
+      },
+      "strict_saved_typed_header_refusal": "ArchiveError: ModelHeader user count: got (2,), expected (1,)",
+      "separate_anchored_tail_diagnostic": {
+        "archive_sha256": "b3cd7e70680f6180645b886b86c7182a7c61288960ee24943dd10472960d563c",
+        "clear_header_copies_match": true,
+        "clear_header_sha256": "6b8e6482b1b005a53431a5797f399070b360d0be671f905cd89d04ecff892976",
+        "trailing_160_bytes_sha256": "be871304b43a2baf430bfcdad97c21d09bb4d6fc3d0c8d7a8c3545d5750bb747",
+        "tail_frame_min_mm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "tail_frame_max_mm": [
+          40.0,
+          23.0,
+          10.0
+        ],
+        "exact_anchored_ref_flag_words": [
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        "diagnostic_word_16_from_end": 0,
+        "final_four_i32": [
+          0,
+          0,
+          0,
+          1
+        ]
+      }
+    },
+    "Probe2Restored": {
+      "archive_sha256": "90d9dcbbbfd557cb269c8da926ae130553c17ea977705546ee42c58d61517d0a",
+      "strict_sdk_document_sha256": "a0c3c465551100b2dd70b63d643a7a85c57b00413fb64447075444d8678bf601",
+      "strict_sdk_drivers": {
+        "width_mm": {
+          "value": 40.0,
+          "unit": "mm"
+        },
+        "height_mm": {
+          "value": 20.0,
+          "unit": "mm"
+        },
+        "depth_mm": {
+          "value": 10.0,
+          "unit": "mm"
+        }
+      },
+      "strict_sdk_brep_projected": true,
+      "strict_sdk_retained_brep_payload_count": 3,
+      "strict_sdk_projected_topology": {
+        "volume_mm3": null,
+        "faces": 0,
+        "edges": 0,
+        "vertices": 0,
+        "solids": 1
+      },
+      "strict_saved_typed_header_refusal": "ArchiveError: ModelHeader user count: got (2,), expected (1,)",
+      "separate_anchored_tail_diagnostic": {
+        "archive_sha256": "90d9dcbbbfd557cb269c8da926ae130553c17ea977705546ee42c58d61517d0a",
+        "clear_header_copies_match": true,
+        "clear_header_sha256": "f3730ddb243a5b4f465b1d9f0fe413ca45df8f749edf9002815ea1d45dfa3f46",
+        "trailing_160_bytes_sha256": "61f805278dde7c8d41c4ef0cce85ec25901cfac8bc99b244e146d14d8b057aa7",
+        "tail_frame_min_mm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "tail_frame_max_mm": [
+          40.0,
+          20.0,
+          10.0
+        ],
+        "exact_anchored_ref_flag_words": [
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        "diagnostic_word_16_from_end": 0,
+        "final_four_i32": [
+          0,
+          0,
+          0,
+          1
+        ]
+      }
+    },
+    "Probe3Edited": {
+      "archive_sha256": "214e5c405bb252447df3dc51465535dfeaeb88f9defd813bd5bbe093546046a3",
+      "strict_sdk_document_sha256": "6d565e14244f3c91cb8fc3abf23c64666a6e4520377cd40e47f5025e70b7a31b",
+      "strict_sdk_drivers": {
+        "width_mm": {
+          "value": 40.0,
+          "unit": "mm"
+        },
+        "height_mm": {
+          "value": 20.0,
+          "unit": "mm"
+        },
+        "depth_mm": {
+          "value": 12.0,
+          "unit": "mm"
+        }
+      },
+      "strict_sdk_brep_projected": true,
+      "strict_sdk_retained_brep_payload_count": 3,
+      "strict_sdk_projected_topology": {
+        "volume_mm3": null,
+        "faces": 0,
+        "edges": 0,
+        "vertices": 0,
+        "solids": 1
+      },
+      "strict_saved_typed_header_refusal": "ArchiveError: ModelHeader user count: got (2,), expected (1,)",
+      "separate_anchored_tail_diagnostic": {
+        "archive_sha256": "214e5c405bb252447df3dc51465535dfeaeb88f9defd813bd5bbe093546046a3",
+        "clear_header_copies_match": true,
+        "clear_header_sha256": "124bac2de91dbcbfef2be8e05a2378905b03cae52c5e7c58fa55f096a9f6f82c",
+        "trailing_160_bytes_sha256": "0cd8d86fcf6a5b4973a51f5709f103489632611bfd7c44e29da3e6798f8967b4",
+        "tail_frame_min_mm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "tail_frame_max_mm": [
+          40.0,
+          20.0,
+          12.0
+        ],
+        "exact_anchored_ref_flag_words": [
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        "diagnostic_word_16_from_end": 0,
+        "final_four_i32": [
+          0,
+          0,
+          0,
+          1
+        ]
+      }
+    },
+    "Probe3Restored": {
+      "archive_sha256": "a9a152f7dd32f70aa992dc96a0b1b33023261ba0f150f03bbf27dfd394ee29c4",
+      "strict_sdk_document_sha256": "17dc1a463fa07448f1c63dca8bcd5f98365e2fd2f2f83681c810bf8fedd7d11f",
+      "strict_sdk_drivers": {
+        "width_mm": {
+          "value": 40.0,
+          "unit": "mm"
+        },
+        "height_mm": {
+          "value": 20.0,
+          "unit": "mm"
+        },
+        "depth_mm": {
+          "value": 10.0,
+          "unit": "mm"
+        }
+      },
+      "strict_sdk_brep_projected": true,
+      "strict_sdk_retained_brep_payload_count": 3,
+      "strict_sdk_projected_topology": {
+        "volume_mm3": null,
+        "faces": 0,
+        "edges": 0,
+        "vertices": 0,
+        "solids": 1
+      },
+      "strict_saved_typed_header_refusal": "ArchiveError: ModelHeader user count: got (2,), expected (1,)",
+      "separate_anchored_tail_diagnostic": {
+        "archive_sha256": "a9a152f7dd32f70aa992dc96a0b1b33023261ba0f150f03bbf27dfd394ee29c4",
+        "clear_header_copies_match": true,
+        "clear_header_sha256": "d0182477bf346671ac43a54afcb0e02870ab4e89b0e2faab9c81d7816f3597de",
+        "trailing_160_bytes_sha256": "61f805278dde7c8d41c4ef0cce85ec25901cfac8bc99b244e146d14d8b057aa7",
+        "tail_frame_min_mm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "tail_frame_max_mm": [
+          40.0,
+          20.0,
+          10.0
+        ],
+        "exact_anchored_ref_flag_words": [
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        "diagnostic_word_16_from_end": 0,
+        "final_four_i32": [
+          0,
+          0,
+          0,
+          1
+        ]
+      }
+    }
+  },
+  "native_lifecycle_completed": true,
+  "strict_saved_header_qualified": false,
+  "whole_source_and_public_conversion_qualified": false
+}

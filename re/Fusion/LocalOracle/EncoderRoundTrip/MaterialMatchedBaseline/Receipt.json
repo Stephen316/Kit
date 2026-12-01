@@ -1,0 +1,1128 @@
+{
+  "schema": 1,
+  "application": "fusion",
+  "role": "edited",
+  "run_fingerprint": "d234a305703e8e9abb6c8d9c27503a0208fe841d0bf91d5e7606b3557c30ace8",
+  "source_sha256": "dc2e0269311de79c13c3617b6febe9cd47a707d92968903b1c4ed5dfff9625e7",
+  "candidate_sha256": "8865a3153326e52034c9110ccfe5c14ec857d2bde524a723c8144bd8907abc8a",
+  "sdk_revision": "a529ff98cb7624982bb05a41c1ab7c07eaed6a38",
+  "controls": {
+    "before": {
+      "application": "fusion",
+      "build": "2706.1.17",
+      "pid": 11140,
+      "source_sha256": "f5b50725f6f2337223e5d492f7dc801ec4e18896c3caba05c5f317afa26c6469",
+      "status": "measured",
+      "load_errors": [],
+      "edits": [],
+      "documents_after": 0,
+      "opened": {
+        "features": [
+          {
+            "name": "Encoder Rectangle",
+            "type": "adsk::fusion::Sketch",
+            "suppressed": false,
+            "health": 0,
+            "message": ""
+          },
+          {
+            "name": "Encoder Extrusion",
+            "type": "adsk::fusion::ExtrudeFeature",
+            "suppressed": false,
+            "health": 0,
+            "message": ""
+          }
+        ],
+        "bodies": [
+          {
+            "name": "Encoder Cuboid",
+            "solid": true,
+            "volume_mm3": 10044.344000000001,
+            "material": "Kit Generic Material",
+            "density_kg_per_cm3": 0.001,
+            "mass_kg": 0.010044344,
+            "center_mm": [
+              8.2,
+              13.55,
+              11.3
+            ],
+            "faces": 6,
+            "edges": 12,
+            "vertices": 8,
+            "bounds_mm": [
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                16.4,
+                27.1,
+                22.6
+              ]
+            ]
+          }
+        ],
+        "sketches": [
+          {
+            "name": "Encoder Rectangle",
+            "entities": 4,
+            "constraints": 4,
+            "dimensions": 2
+          }
+        ],
+        "parameters": [
+          {
+            "name": "kitWidth",
+            "value": 1.64,
+            "display_unit": "mm",
+            "unit": "cm",
+            "expression": "16.4 mm"
+          },
+          {
+            "name": "kitDepth",
+            "value": 2.7100000000000004,
+            "display_unit": "mm",
+            "unit": "cm",
+            "expression": "27.1 mm"
+          },
+          {
+            "name": "kitHeight",
+            "value": 2.2600000000000002,
+            "display_unit": "mm",
+            "unit": "cm",
+            "expression": "22.6 mm"
+          },
+          {
+            "name": "d4",
+            "value": 1.64,
+            "display_unit": "mm",
+            "unit": "cm",
+            "expression": "kitWidth"
+          },
+          {
+            "name": "d5",
+            "value": 2.7100000000000004,
+            "display_unit": "mm",
+            "unit": "cm",
+            "expression": "kitDepth"
+          },
+          {
+            "name": "d6",
+            "value": 2.2600000000000002,
+            "display_unit": "mm",
+            "unit": "cm",
+            "expression": "kitHeight"
+          },
+          {
+            "name": "d7",
+            "value": 0.0,
+            "display_unit": "deg",
+            "unit": "rad",
+            "expression": "0.0 deg"
+          }
+        ]
+      },
+      "rebuilt": {
+        "features": [
+          {
+            "name": "Encoder Rectangle",
+            "type": "adsk::fusion::Sketch",
+            "suppressed": false,
+            "health": 0,
+            "message": ""
+          },
+          {
+            "name": "Encoder Extrusion",
+            "type": "adsk::fusion::ExtrudeFeature",
+            "suppressed": false,
+            "health": 0,
+            "message": ""
+          }
+        ],
+        "bodies": [
+          {
+            "name": "Encoder Cuboid",
+            "solid": true,
+            "volume_mm3": 10044.344000000001,
+            "material": "Kit Generic Material",
+            "density_kg_per_cm3": 0.001,
+            "mass_kg": 0.010044344,
+            "center_mm": [
+              8.2,
+              13.55,
+              11.3
+            ],
+            "faces": 6,
+            "edges": 12,
+            "vertices": 8,
+            "bounds_mm": [
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                16.4,
+                27.1,
+                22.6
+              ]
+            ]
+          }
+        ],
+        "sketches": [
+          {
+            "name": "Encoder Rectangle",
+            "entities": 4,
+            "constraints": 4,
+            "dimensions": 2
+          }
+        ],
+        "parameters": [
+          {
+            "name": "kitWidth",
+            "value": 1.64,
+            "display_unit": "mm",
+            "unit": "cm",
+            "expression": "16.4 mm"
+          },
+          {
+            "name": "kitDepth",
+            "value": 2.7100000000000004,
+            "display_unit": "mm",
+            "unit": "cm",
+            "expression": "27.1 mm"
+          },
+          {
+            "name": "kitHeight",
+            "value": 2.2600000000000002,
+            "display_unit": "mm",
+            "unit": "cm",
+            "expression": "22.6 mm"
+          },
+          {
+            "name": "d4",
+            "value": 1.64,
+            "display_unit": "mm",
+            "unit": "cm",
+            "expression": "kitWidth"
+          },
+          {
+            "name": "d5",
+            "value": 2.7100000000000004,
+            "display_unit": "mm",
+            "unit": "cm",
+            "expression": "kitDepth"
+          },
+          {
+            "name": "d6",
+            "value": 2.2600000000000002,
+            "display_unit": "mm",
+            "unit": "cm",
+            "expression": "kitHeight"
+          },
+          {
+            "name": "d7",
+            "value": 0.0,
+            "display_unit": "deg",
+            "unit": "rad",
+            "expression": "0.0 deg"
+          }
+        ]
+      }
+    },
+    "after": {
+      "application": "fusion",
+      "build": "2706.1.17",
+      "pid": 26612,
+      "source_sha256": "f5b50725f6f2337223e5d492f7dc801ec4e18896c3caba05c5f317afa26c6469",
+      "status": "measured",
+      "load_errors": [],
+      "edits": [],
+      "documents_after": 0,
+      "opened": {
+        "features": [
+          {
+            "name": "Encoder Rectangle",
+            "type": "adsk::fusion::Sketch",
+            "suppressed": false,
+            "health": 0,
+            "message": ""
+          },
+          {
+            "name": "Encoder Extrusion",
+            "type": "adsk::fusion::ExtrudeFeature",
+            "suppressed": false,
+            "health": 0,
+            "message": ""
+          }
+        ],
+        "bodies": [
+          {
+            "name": "Encoder Cuboid",
+            "solid": true,
+            "volume_mm3": 10044.344000000001,
+            "material": "Kit Generic Material",
+            "density_kg_per_cm3": 0.001,
+            "mass_kg": 0.010044344,
+            "center_mm": [
+              8.2,
+              13.55,
+              11.3
+            ],
+            "faces": 6,
+            "edges": 12,
+            "vertices": 8,
+            "bounds_mm": [
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                16.4,
+                27.1,
+                22.6
+              ]
+            ]
+          }
+        ],
+        "sketches": [
+          {
+            "name": "Encoder Rectangle",
+            "entities": 4,
+            "constraints": 4,
+            "dimensions": 2
+          }
+        ],
+        "parameters": [
+          {
+            "name": "kitWidth",
+            "value": 1.64,
+            "display_unit": "mm",
+            "unit": "cm",
+            "expression": "16.4 mm"
+          },
+          {
+            "name": "kitDepth",
+            "value": 2.7100000000000004,
+            "display_unit": "mm",
+            "unit": "cm",
+            "expression": "27.1 mm"
+          },
+          {
+            "name": "kitHeight",
+            "value": 2.2600000000000002,
+            "display_unit": "mm",
+            "unit": "cm",
+            "expression": "22.6 mm"
+          },
+          {
+            "name": "d4",
+            "value": 1.64,
+            "display_unit": "mm",
+            "unit": "cm",
+            "expression": "kitWidth"
+          },
+          {
+            "name": "d5",
+            "value": 2.7100000000000004,
+            "display_unit": "mm",
+            "unit": "cm",
+            "expression": "kitDepth"
+          },
+          {
+            "name": "d6",
+            "value": 2.2600000000000002,
+            "display_unit": "mm",
+            "unit": "cm",
+            "expression": "kitHeight"
+          },
+          {
+            "name": "d7",
+            "value": 0.0,
+            "display_unit": "deg",
+            "unit": "rad",
+            "expression": "0.0 deg"
+          }
+        ]
+      },
+      "rebuilt": {
+        "features": [
+          {
+            "name": "Encoder Rectangle",
+            "type": "adsk::fusion::Sketch",
+            "suppressed": false,
+            "health": 0,
+            "message": ""
+          },
+          {
+            "name": "Encoder Extrusion",
+            "type": "adsk::fusion::ExtrudeFeature",
+            "suppressed": false,
+            "health": 0,
+            "message": ""
+          }
+        ],
+        "bodies": [
+          {
+            "name": "Encoder Cuboid",
+            "solid": true,
+            "volume_mm3": 10044.344000000001,
+            "material": "Kit Generic Material",
+            "density_kg_per_cm3": 0.001,
+            "mass_kg": 0.010044344,
+            "center_mm": [
+              8.2,
+              13.55,
+              11.3
+            ],
+            "faces": 6,
+            "edges": 12,
+            "vertices": 8,
+            "bounds_mm": [
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                16.4,
+                27.1,
+                22.6
+              ]
+            ]
+          }
+        ],
+        "sketches": [
+          {
+            "name": "Encoder Rectangle",
+            "entities": 4,
+            "constraints": 4,
+            "dimensions": 2
+          }
+        ],
+        "parameters": [
+          {
+            "name": "kitWidth",
+            "value": 1.64,
+            "display_unit": "mm",
+            "unit": "cm",
+            "expression": "16.4 mm"
+          },
+          {
+            "name": "kitDepth",
+            "value": 2.7100000000000004,
+            "display_unit": "mm",
+            "unit": "cm",
+            "expression": "27.1 mm"
+          },
+          {
+            "name": "kitHeight",
+            "value": 2.2600000000000002,
+            "display_unit": "mm",
+            "unit": "cm",
+            "expression": "22.6 mm"
+          },
+          {
+            "name": "d4",
+            "value": 1.64,
+            "display_unit": "mm",
+            "unit": "cm",
+            "expression": "kitWidth"
+          },
+          {
+            "name": "d5",
+            "value": 2.7100000000000004,
+            "display_unit": "mm",
+            "unit": "cm",
+            "expression": "kitDepth"
+          },
+          {
+            "name": "d6",
+            "value": 2.2600000000000002,
+            "display_unit": "mm",
+            "unit": "cm",
+            "expression": "kitHeight"
+          },
+          {
+            "name": "d7",
+            "value": 0.0,
+            "display_unit": "deg",
+            "unit": "rad",
+            "expression": "0.0 deg"
+          }
+        ]
+      }
+    }
+  },
+  "candidate": {
+    "application": "fusion",
+    "build": "2706.1.17",
+    "pid": 22976,
+    "source_sha256": "8865a3153326e52034c9110ccfe5c14ec857d2bde524a723c8144bd8907abc8a",
+    "status": "measured",
+    "load_errors": [],
+    "edits": [
+      {
+        "parameter": "kitHeight",
+        "original_value": 2.2600000000000002,
+        "edited_value": 2.83,
+        "unit": "cm",
+        "measured": {
+          "features": [
+            {
+              "name": "Encoder Rectangle",
+              "type": "adsk::fusion::Sketch",
+              "suppressed": false,
+              "health": 0,
+              "message": ""
+            },
+            {
+              "name": "Encoder Extrusion",
+              "type": "adsk::fusion::ExtrudeFeature",
+              "suppressed": false,
+              "health": 0,
+              "message": ""
+            }
+          ],
+          "bodies": [
+            {
+              "name": "Encoder Cuboid",
+              "solid": true,
+              "volume_mm3": 12577.652,
+              "material": "Kit Generic Material",
+              "density_kg_per_cm3": 0.001,
+              "mass_kg": 0.012577652,
+              "center_mm": [
+                8.2,
+                13.549999999999997,
+                14.150000000000002
+              ],
+              "faces": 6,
+              "edges": 12,
+              "vertices": 8,
+              "bounds_mm": [
+                [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  16.4,
+                  27.1,
+                  28.3
+                ]
+              ]
+            }
+          ],
+          "sketches": [
+            {
+              "name": "Encoder Rectangle",
+              "entities": 4,
+              "constraints": 4,
+              "dimensions": 2
+            }
+          ],
+          "parameters": [
+            {
+              "name": "kitHeight",
+              "value": 2.83,
+              "display_unit": "mm",
+              "unit": "cm",
+              "expression": "28.3 mm"
+            },
+            {
+              "name": "kitWidth",
+              "value": 1.64,
+              "display_unit": "mm",
+              "unit": "cm",
+              "expression": "16.4 mm"
+            },
+            {
+              "name": "kitDepth",
+              "value": 2.7100000000000004,
+              "display_unit": "mm",
+              "unit": "cm",
+              "expression": "27.1 mm"
+            },
+            {
+              "name": "d6",
+              "value": 1.64,
+              "display_unit": "mm",
+              "unit": "cm",
+              "expression": "kitWidth"
+            },
+            {
+              "name": "d7",
+              "value": 2.7100000000000004,
+              "display_unit": "mm",
+              "unit": "cm",
+              "expression": "kitDepth"
+            },
+            {
+              "name": "d2",
+              "value": 2.83,
+              "display_unit": "mm",
+              "unit": "cm",
+              "expression": "kitHeight"
+            },
+            {
+              "name": "d3",
+              "value": 0.0,
+              "display_unit": "deg",
+              "unit": "rad",
+              "expression": "0 deg"
+            }
+          ]
+        },
+        "saved": "VendorEdited.f3d",
+        "saved_sha256": "fcde45f3d219bde71855c9fe7729b8f06ab873543bd80802f4b60d63dbae173f",
+        "restored": {
+          "features": [
+            {
+              "name": "Encoder Rectangle",
+              "type": "adsk::fusion::Sketch",
+              "suppressed": false,
+              "health": 0,
+              "message": ""
+            },
+            {
+              "name": "Encoder Extrusion",
+              "type": "adsk::fusion::ExtrudeFeature",
+              "suppressed": false,
+              "health": 0,
+              "message": ""
+            }
+          ],
+          "bodies": [
+            {
+              "name": "Encoder Cuboid",
+              "solid": true,
+              "volume_mm3": 10044.344000000001,
+              "material": "Kit Generic Material",
+              "density_kg_per_cm3": 0.001,
+              "mass_kg": 0.010044344,
+              "center_mm": [
+                8.2,
+                13.55,
+                11.3
+              ],
+              "faces": 6,
+              "edges": 12,
+              "vertices": 8,
+              "bounds_mm": [
+                [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  16.4,
+                  27.1,
+                  22.6
+                ]
+              ]
+            }
+          ],
+          "sketches": [
+            {
+              "name": "Encoder Rectangle",
+              "entities": 4,
+              "constraints": 4,
+              "dimensions": 2
+            }
+          ],
+          "parameters": [
+            {
+              "name": "kitHeight",
+              "value": 2.2600000000000002,
+              "display_unit": "mm",
+              "unit": "cm",
+              "expression": "22.6 mm"
+            },
+            {
+              "name": "kitWidth",
+              "value": 1.64,
+              "display_unit": "mm",
+              "unit": "cm",
+              "expression": "16.4 mm"
+            },
+            {
+              "name": "kitDepth",
+              "value": 2.7100000000000004,
+              "display_unit": "mm",
+              "unit": "cm",
+              "expression": "27.1 mm"
+            },
+            {
+              "name": "d6",
+              "value": 1.64,
+              "display_unit": "mm",
+              "unit": "cm",
+              "expression": "kitWidth"
+            },
+            {
+              "name": "d7",
+              "value": 2.7100000000000004,
+              "display_unit": "mm",
+              "unit": "cm",
+              "expression": "kitDepth"
+            },
+            {
+              "name": "d2",
+              "value": 2.2600000000000002,
+              "display_unit": "mm",
+              "unit": "cm",
+              "expression": "kitHeight"
+            },
+            {
+              "name": "d3",
+              "value": 0.0,
+              "display_unit": "deg",
+              "unit": "rad",
+              "expression": "0 deg"
+            }
+          ]
+        },
+        "restored_sha256": "07324fb27c51c848c234ca002ad02bf6b0d7554a1ad35f64d46c7230a37b349d",
+        "reopen_pid": 17816,
+        "reopened": {
+          "features": [
+            {
+              "name": "Encoder Rectangle",
+              "type": "adsk::fusion::Sketch",
+              "suppressed": false,
+              "health": 0,
+              "message": ""
+            },
+            {
+              "name": "Encoder Extrusion",
+              "type": "adsk::fusion::ExtrudeFeature",
+              "suppressed": false,
+              "health": 0,
+              "message": ""
+            }
+          ],
+          "bodies": [
+            {
+              "name": "Encoder Cuboid",
+              "solid": true,
+              "volume_mm3": 12577.652,
+              "material": "Kit Generic Material",
+              "density_kg_per_cm3": 0.001,
+              "mass_kg": 0.012577652,
+              "center_mm": [
+                8.2,
+                13.549999999999997,
+                14.150000000000002
+              ],
+              "faces": 6,
+              "edges": 12,
+              "vertices": 8,
+              "bounds_mm": [
+                [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  16.4,
+                  27.1,
+                  28.3
+                ]
+              ]
+            }
+          ],
+          "sketches": [
+            {
+              "name": "Encoder Rectangle",
+              "entities": 4,
+              "constraints": 4,
+              "dimensions": 2
+            }
+          ],
+          "parameters": [
+            {
+              "name": "kitHeight",
+              "value": 2.83,
+              "display_unit": "mm",
+              "unit": "cm",
+              "expression": "28.3 mm"
+            },
+            {
+              "name": "kitWidth",
+              "value": 1.64,
+              "display_unit": "mm",
+              "unit": "cm",
+              "expression": "16.4 mm"
+            },
+            {
+              "name": "kitDepth",
+              "value": 2.7100000000000004,
+              "display_unit": "mm",
+              "unit": "cm",
+              "expression": "27.1 mm"
+            },
+            {
+              "name": "d6",
+              "value": 1.64,
+              "display_unit": "mm",
+              "unit": "cm",
+              "expression": "kitWidth"
+            },
+            {
+              "name": "d7",
+              "value": 2.7100000000000004,
+              "display_unit": "mm",
+              "unit": "cm",
+              "expression": "kitDepth"
+            },
+            {
+              "name": "d2",
+              "value": 2.83,
+              "display_unit": "mm",
+              "unit": "cm",
+              "expression": "kitHeight"
+            },
+            {
+              "name": "d3",
+              "value": 0.0,
+              "display_unit": "deg",
+              "unit": "rad",
+              "expression": "0 deg"
+            }
+          ]
+        },
+        "restored_reopened": {
+          "features": [
+            {
+              "name": "Encoder Rectangle",
+              "type": "adsk::fusion::Sketch",
+              "suppressed": false,
+              "health": 0,
+              "message": ""
+            },
+            {
+              "name": "Encoder Extrusion",
+              "type": "adsk::fusion::ExtrudeFeature",
+              "suppressed": false,
+              "health": 0,
+              "message": ""
+            }
+          ],
+          "bodies": [
+            {
+              "name": "Encoder Cuboid",
+              "solid": true,
+              "volume_mm3": 10044.344000000001,
+              "material": "Kit Generic Material",
+              "density_kg_per_cm3": 0.001,
+              "mass_kg": 0.010044344,
+              "center_mm": [
+                8.2,
+                13.55,
+                11.3
+              ],
+              "faces": 6,
+              "edges": 12,
+              "vertices": 8,
+              "bounds_mm": [
+                [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  16.4,
+                  27.1,
+                  22.6
+                ]
+              ]
+            }
+          ],
+          "sketches": [
+            {
+              "name": "Encoder Rectangle",
+              "entities": 4,
+              "constraints": 4,
+              "dimensions": 2
+            }
+          ],
+          "parameters": [
+            {
+              "name": "kitHeight",
+              "value": 2.2600000000000002,
+              "display_unit": "mm",
+              "unit": "cm",
+              "expression": "22.6 mm"
+            },
+            {
+              "name": "kitWidth",
+              "value": 1.64,
+              "display_unit": "mm",
+              "unit": "cm",
+              "expression": "16.4 mm"
+            },
+            {
+              "name": "kitDepth",
+              "value": 2.7100000000000004,
+              "display_unit": "mm",
+              "unit": "cm",
+              "expression": "27.1 mm"
+            },
+            {
+              "name": "d6",
+              "value": 1.64,
+              "display_unit": "mm",
+              "unit": "cm",
+              "expression": "kitWidth"
+            },
+            {
+              "name": "d7",
+              "value": 2.7100000000000004,
+              "display_unit": "mm",
+              "unit": "cm",
+              "expression": "kitDepth"
+            },
+            {
+              "name": "d2",
+              "value": 2.2600000000000002,
+              "display_unit": "mm",
+              "unit": "cm",
+              "expression": "kitHeight"
+            },
+            {
+              "name": "d3",
+              "value": 0.0,
+              "display_unit": "deg",
+              "unit": "rad",
+              "expression": "0 deg"
+            }
+          ]
+        }
+      }
+    ],
+    "documents_after": 0,
+    "opened": {
+      "features": [
+        {
+          "name": "Encoder Rectangle",
+          "type": "adsk::fusion::Sketch",
+          "suppressed": false,
+          "health": 0,
+          "message": ""
+        },
+        {
+          "name": "Encoder Extrusion",
+          "type": "adsk::fusion::ExtrudeFeature",
+          "suppressed": false,
+          "health": 0,
+          "message": ""
+        }
+      ],
+      "bodies": [
+        {
+          "name": "Encoder Cuboid",
+          "solid": true,
+          "volume_mm3": 10044.344000000001,
+          "material": "Kit Generic Material",
+          "density_kg_per_cm3": 0.001,
+          "mass_kg": 0.010044344,
+          "center_mm": [
+            8.2,
+            13.55,
+            11.3
+          ],
+          "faces": 6,
+          "edges": 12,
+          "vertices": 8,
+          "bounds_mm": [
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              16.4,
+              27.1,
+              22.6
+            ]
+          ]
+        }
+      ],
+      "sketches": [
+        {
+          "name": "Encoder Rectangle",
+          "entities": 4,
+          "constraints": 4,
+          "dimensions": 2
+        }
+      ],
+      "parameters": [
+        {
+          "name": "kitHeight",
+          "value": 2.2600000000000002,
+          "display_unit": "mm",
+          "unit": "cm",
+          "expression": "22.6 mm"
+        },
+        {
+          "name": "kitWidth",
+          "value": 1.64,
+          "display_unit": "mm",
+          "unit": "cm",
+          "expression": "16.4 mm"
+        },
+        {
+          "name": "kitDepth",
+          "value": 2.7100000000000004,
+          "display_unit": "mm",
+          "unit": "cm",
+          "expression": "27.1 mm"
+        },
+        {
+          "name": "d6",
+          "value": 1.64,
+          "display_unit": "mm",
+          "unit": "cm",
+          "expression": "kitWidth"
+        },
+        {
+          "name": "d7",
+          "value": 2.7100000000000004,
+          "display_unit": "mm",
+          "unit": "cm",
+          "expression": "kitDepth"
+        },
+        {
+          "name": "d2",
+          "value": 2.2600000000000002,
+          "display_unit": "mm",
+          "unit": "cm",
+          "expression": "kitHeight"
+        },
+        {
+          "name": "d3",
+          "value": 0.0,
+          "display_unit": "deg",
+          "unit": "rad",
+          "expression": "0 deg"
+        }
+      ]
+    },
+    "rebuilt": {
+      "features": [
+        {
+          "name": "Encoder Rectangle",
+          "type": "adsk::fusion::Sketch",
+          "suppressed": false,
+          "health": 0,
+          "message": ""
+        },
+        {
+          "name": "Encoder Extrusion",
+          "type": "adsk::fusion::ExtrudeFeature",
+          "suppressed": false,
+          "health": 0,
+          "message": ""
+        }
+      ],
+      "bodies": [
+        {
+          "name": "Encoder Cuboid",
+          "solid": true,
+          "volume_mm3": 10044.344000000001,
+          "material": "Kit Generic Material",
+          "density_kg_per_cm3": 0.001,
+          "mass_kg": 0.010044344,
+          "center_mm": [
+            8.2,
+            13.55,
+            11.3
+          ],
+          "faces": 6,
+          "edges": 12,
+          "vertices": 8,
+          "bounds_mm": [
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              16.4,
+              27.1,
+              22.6
+            ]
+          ]
+        }
+      ],
+      "sketches": [
+        {
+          "name": "Encoder Rectangle",
+          "entities": 4,
+          "constraints": 4,
+          "dimensions": 2
+        }
+      ],
+      "parameters": [
+        {
+          "name": "kitHeight",
+          "value": 2.2600000000000002,
+          "display_unit": "mm",
+          "unit": "cm",
+          "expression": "22.6 mm"
+        },
+        {
+          "name": "kitWidth",
+          "value": 1.64,
+          "display_unit": "mm",
+          "unit": "cm",
+          "expression": "16.4 mm"
+        },
+        {
+          "name": "kitDepth",
+          "value": 2.7100000000000004,
+          "display_unit": "mm",
+          "unit": "cm",
+          "expression": "27.1 mm"
+        },
+        {
+          "name": "d6",
+          "value": 1.64,
+          "display_unit": "mm",
+          "unit": "cm",
+          "expression": "kitWidth"
+        },
+        {
+          "name": "d7",
+          "value": 2.7100000000000004,
+          "display_unit": "mm",
+          "unit": "cm",
+          "expression": "kitDepth"
+        },
+        {
+          "name": "d2",
+          "value": 2.2600000000000002,
+          "display_unit": "mm",
+          "unit": "cm",
+          "expression": "kitHeight"
+        },
+        {
+          "name": "d3",
+          "value": 0.0,
+          "display_unit": "deg",
+          "unit": "rad",
+          "expression": "0 deg"
+        }
+      ]
+    }
+  },
+  "fusion_oracle_stage_sha256": {
+    "ControlBefore": "3baf60f46087b7b7568acd466554ee6ada5fd2a8124b43e6f2d28a71388f5df0",
+    "Candidate": "8d0d9e9104d553c0ed7c82ca3d264d7c1ab76e5b01be24c916f6b9f0f14c3b9a",
+    "Reopen": "657201cbac0b5ba2ea074fdfd6decc08f924b2b18148b53a223fda3d22beb0ec",
+    "ControlAfter": "ffb7060d9f18289fd44026232a10d839aa2d17ed5610c69f61c5dcf162539c30"
+  }
+}

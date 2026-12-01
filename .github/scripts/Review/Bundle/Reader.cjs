@@ -31,8 +31,30 @@ const manifest = JSON.parse(raw);
 const entries = new Map(manifest.entries.map((entry) => [entry.id, entry]));
 if (entries.size !== manifest.entries.length)
   throw Error("Duplicate source identity");
-const output = fs.openSync(receipt, "wx", 0o600);
-fs.writeSync(output, JSON.stringify({ manifest: expected }) + "\n");
+let output;
+try {
+  output = fs.openSync(receipt, "wx", 0o600);
+  fs.writeSync(output, JSON.stringify({ manifest: expected }) + "\n");
+  fs.fsyncSync(output);
+} catch (error) {
+  if (error.code !== "EEXIST") throw error;
+  output = fs.openSync(
+    receipt,
+    fs.constants.O_RDWR |
+      fs.constants.O_APPEND |
+      fs.constants.O_NOFOLLOW |
+      fs.constants.O_NONBLOCK,
+  );
+  const info = fs.fstatSync(output);
+  if (!info.isFile() || info.size > 134217728)
+    throw Error("Invalid coverage receipt");
+  const existing = fs.readFileSync(output, "utf8");
+  if (
+    !existing.endsWith("\n") ||
+    JSON.parse(existing.split("\n", 1)[0]).manifest !== expected
+  )
+    throw Error("Coverage receipt binding mismatch");
+}
 function integer(value, maximum) {
   if (!Number.isSafeInteger(value) || value < 0 || value > maximum)
     throw Error("Invalid bounded range");
@@ -108,7 +130,7 @@ function call(name, args) {
     };
   }
   if (name !== "read") throw Error("Unknown tool");
-  const length = integer(args.length, 4096);
+  const length = integer(args.length, 65536);
   if (!length && bytes.length) throw Error("Empty range");
   let end = Math.min(bytes.length, start + length);
   if (manifest.blobs[entry.oid].text) {
@@ -118,20 +140,20 @@ function call(name, args) {
   }
   if (start === end && bytes.length) throw Error("Empty range");
   while (true) {
+    const isText = manifest.blobs[entry.oid].text;
     const result = {
       id: args.id,
       oid: entry.oid,
       start,
       end,
       total: bytes.length,
-      encoding: "base64",
-      content: bytes.subarray(start, end).toString("base64"),
-      text: manifest.blobs[entry.oid].text
-        ? bytes.subarray(start, end).toString("utf8")
-        : null,
+      encoding: isText ? "utf8" : "base64",
+      ...(isText
+        ? { text: bytes.subarray(start, end).toString("utf8") }
+        : { content: bytes.subarray(start, end).toString("base64") }),
       next: end < bytes.length ? end : null,
     };
-    if (Buffer.byteLength(JSON.stringify(result)) <= 14000) {
+    if (Buffer.byteLength(JSON.stringify(result)) <= 98304) {
       fs.writeSync(
         output,
         JSON.stringify({
@@ -173,11 +195,11 @@ const schemas = [
   ],
   [
     "read",
-    "Read a bounded immutable source byte range; base64 preserves exact bytes",
+    "Read up to 65536 immutable source bytes; text is delivered once as UTF-8 and binary as base64",
     {
       id: { type: "string" },
       start: { type: "integer", minimum: 0 },
-      length: { type: "integer", minimum: 0, maximum: 4096 },
+      length: { type: "integer", minimum: 0, maximum: 65536 },
     },
     ["id", "start", "length"],
   ],

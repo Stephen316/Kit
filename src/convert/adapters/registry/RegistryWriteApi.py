@@ -7,14 +7,11 @@ from typing import Protocol
 from interchange import CadDocument
 
 from convert.adapters.base.AdapterProtocols import CadWriterAdapter
-from convert.adapters.base.Materials.CheckMatWrites import CheckMatWrites
 from convert.adapters.base.ContractTypes import KTargetType
 from convert.adapters.Staging.PathStaging import WritePathStaged
-from convert.adapters.registry.EquationWrite import CheckEquations
-from convert.adapters.registry.InchWrite import CheckInchWrite
-from convert.adapters.registry.ResearchWrite import CheckResearch
-from convert.adapters.registry.SupportWrite import CheckSupports
-from convert.adapters.registry.NativeHistory import CheckHistory
+from convert.adapters.registry.CheckCustody import CheckCustody
+from convert.adapters.registry.CheckProfLinks import CheckProfLinks
+from convert.adapters.registry.CheckWriteInput import CheckWriteInput
 from convert.adapters.registry.NativeReadOnly import CheckReadOnly
 from convert.adapters.registry.RegistryErrors import CapLossError
 from convert.adapters.registry.RegistryErrors import NotFoundError
@@ -24,7 +21,6 @@ from convert.adapters.base.WriteOptions import WriteOptions
 from convert.adapters.base.WritePolicy import GetDocumentCaps
 from convert.adapters.base.WritePolicy import GetWriteOptions
 from convert.adapters.base.WriteResult import WriteResult
-from convert.Formats.CheckSourceText import CheckSourceText
 
 # historical destination annotations need local resolution after public methods move to the registry facade
 Destination = KTargetType
@@ -99,7 +95,11 @@ class WriteSelectApi(WriteCatalog):
         DocumentData: CadDocument,
         TargetData: KTargetType,
     ) -> CadWriterAdapter:
-        return SelectWriter(self.GetWriters(), DocumentData, TargetData)
+        try:
+            return SelectWriter(self.GetWriters(), DocumentData, TargetData)
+        except NotFoundError:
+            CheckCustody(DocumentData)
+            raise
 
 
 # write orchestration owns validation policy before transactional output staging
@@ -112,25 +112,13 @@ class WriteApi(WriteLookup):
         TargetData: KTargetType,
         **NamedValues: object,
     ) -> WriteResult:
-        from convert.adapters.solidworks.Core.Preparation.Readback.IsColdRead import (
-            IsColdRead,
-        )
-        from convert.adapters.solidworks.Core.Writing.SldprtWriter import SldprtWriter
-
         FormatId, OptionsData = GetWriteArgs(NamedValues)
         AdapterData = (
             self.GetWriter(FormatId)
             if FormatId
             else self.PickWriter(DocumentData, TargetData)
         )
-        CheckMatWrites(DocumentData, AdapterData)
-        CheckResearch(DocumentData)
-        CheckInchWrite(DocumentData)
-        CheckEquations(DocumentData)
-        CheckSupports(DocumentData)
-        CheckSourceText(DocumentData)
-        if type(AdapterData) is not SldprtWriter or not IsColdRead(DocumentData):
-            CheckHistory(DocumentData)
+        CheckWriteInput(DocumentData, AdapterData)
         SelectedOpts = OptionsData or WriteOptions()
         if FormatId is not None:
             SelectedOpts = ReplaceValue(SelectedOpts, destination_format=FormatId)
@@ -140,6 +128,7 @@ class WriteApi(WriteLookup):
                 f"{AdapterData.info.FormatId} does not support the destination"
             )
         CheckReadOnly(DocumentData)
+        CheckProfLinks(DocumentData, AdapterData.info.FormatId)
         if SelectedOpts.Validate:
             DocumentData.AssertValid()
         UnsupportedCaps = GetDocumentCaps(DocumentData) - AdapterData.info.Capabilities

@@ -11,6 +11,15 @@ def WatchLogFiles(Running: Subprocess.Popen[str], SessionPath: FilePath) -> None
         for LogFile in SessionPath.glob("*.log"):
             with Suppress(FileNotFoundError):
                 assert LogFile.stat().st_size <= 8192
+        if (
+            (SessionPath / "logs-ready").exists()
+            and not (SessionPath / "logs-observed").exists()
+            and all(
+                (SessionPath / LogName).stat().st_size == 8192
+                for LogName in ("stdout.log", "stderr.log")
+            )
+        ):
+            (SessionPath / "logs-observed").touch()
         TimeClock.sleep(0.05)
     OutputText, ErrorText = Running.communicate(timeout=30)
     assert Running.returncode == 0, (OutputText, ErrorText)

@@ -35,12 +35,16 @@
     "A05",
     "A06",
     "A08",
+    "A13-P03AdmissionMatrix",
+    "A13-P03FusionBossRequest",
+    "A13-P03FusionNativePlan",
     "A14",
     "A04c",
     "A05c",
     "A06a",
     "A06c",
     "A06d",
+    "A06d-P03DirectionOwner",
     "A11a",
     "A16a",
     "A16b",
@@ -54,7 +58,6 @@
     "A14b"
   ],
   "OpenDeliveryPRs": [
-    385,
     200,
     367,
     365,
@@ -62,7 +65,6 @@
     397,
     383,
     411,
-    299,
     121,
     225,
     238,
@@ -70,7 +72,6 @@
     247,
     406,
     232,
-    318,
     261,
     259,
     258,
@@ -86,42 +87,33 @@
     237,
     236,
     240,
-    330,
     169,
     405,
-    403,
     404,
     396,
     120,
     250,
     257,
-    303,
     262,
     260,
     296,
-    307,
-    313,
-    326,
-    327,
-    331,
-    337,
     336,
-    333,
-    344,
-    341,
-    329,
     325,
-    328,
-    338,
-    339,
-    335,
-    342,
     340,
     345,
     343,
-    348,
     244,
-    242
+    242,
+    420,
+    419,
+    418,
+    417,
+    441,
+    440,
+    437,
+    435,
+    434,
+    432
   ],
   "ExplicitActiveScopeLinks": [
     {
@@ -396,6 +388,69 @@
         "capture": {
           "Status": "checking",
           "Evidence": "https://github.com/TryUniCAD/Kit/pull/394",
+          "Revision": ""
+        }
+      }
+    },
+    {
+      "ScopeId": "fusion:api:adsk.fusion.BRepBody",
+      "TaskId": "A11b-GeneratedSnapshot20261126",
+      "Boundary": "One independently generated fixed-corner cuboid snapshot and reciprocal owners only; no complete BRepBody, saved-source writing or native acceptance claim",
+      "Stages": {
+        "write": {
+          "Status": "checking",
+          "Evidence": "Documentation/Changes/Research/Encoder/SavedState/FusionGeneratedCuboidSnapshot.md",
+          "Revision": "382af3ea57c5fdbe74b8271c9cb6711aa96ec18a"
+        },
+        "native": {
+          "Status": "unverified",
+          "Evidence": "re/Fusion/GeneratedSnapshot/NativeLifecycleEvidence.json",
+          "Revision": ""
+        }
+      }
+    },
+    {
+      "ScopeId": "fusion:api:adsk.core.Appearance",
+      "TaskId": "A05c-FusionLegacyAppearanceDescriptor20261126",
+      "Boundary": "Untextured GenericSchema legacy definition and instance logical streams only; full schema/package generation, resource and alias semantics, native and held-out acceptance remain open",
+      "Stages": {
+        "decode": {
+          "Status": "checking",
+          "Evidence": "re/Fusion/LegacyBodyAppearance/Task.md",
+          "Revision": "b83d253b1876d027655e79384058ebd5b9a0dda5"
+        },
+        "write": {
+          "Status": "blocked",
+          "Evidence": "re/Fusion/LegacyBodyAppearance/Task.md",
+          "Revision": ""
+        },
+        "native": {
+          "Status": "unverified",
+          "Evidence": "re/Fusion/LegacyBodyAppearance/Task.md",
+          "Revision": ""
+        }
+      }
+    },
+    {
+      "ScopeId": "sw:family:extrude:boss-base-extrude",
+      "TaskId": "SwarmSolidworksClosure",
+      "Boundary": "Selected saved-part semantic and generative increments; existing PR ownership and full family qualification remain separate",
+      "Stages": {
+        "semantics": {
+          "Status": "active",
+          "Evidence": "Documentation/Reference/Research/AutomationSteps.md",
+          "Revision": ""
+        }
+      }
+    },
+    {
+      "ScopeId": "fusion:api:adsk.fusion.ExtrudeFeature",
+      "TaskId": "SwarmFusionClosure",
+      "Boundary": "Selected decoded-family reader and source-free writer increments; no blanket extrusion or native qualification claim",
+      "Stages": {
+        "semantics": {
+          "Status": "active",
+          "Evidence": "Documentation/Reference/Research/AutomationSteps.md",
           "Revision": ""
         }
       }

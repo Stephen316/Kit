@@ -1,0 +1,67 @@
+{
+  "SchemaVersion": 1,
+  "Run": "reader-writer-20261201-01",
+  "ObservedOn": "2026-12-01",
+  "Owner": "Codex original session 01a2312a-51f2-7e61-8a76-99cd097a511f",
+  "Purpose": "Independent compatibility verification of selected real SDK, CLI, staging and semantic-comparison boundaries",
+  "Composition": {
+    "BaselineFusionHead": "5a2ac07c5001a19acae6d1a450c89321f349bc3a",
+    "OverlayBase": "304b8b6ec5914c0cfcc3aca4fcc0c88d905e6887",
+    "SharedHead": "6ab95e4eff6a2baa8e619a2819c86039dc6d8afd",
+    "SolidworksHead": "2bec5024398af58ba0b5b5b82c7fbec4a7daee6c",
+    "OverlayPathPrefixes": [
+      "src",
+      "Cli",
+      "re",
+      "tests",
+      "tools"
+    ],
+    "Method": "Apply each full-index binary diff from OverlayBase to SharedHead and SolidworksHead with git apply --3way --index, on BaselineFusionHead; no source conflicts",
+    "ResultTree": "6b2fcaf62eaffae45e8301c06d2f46066a7744ea",
+    "ResultTreeUnchangedAfterChecks": true,
+    "PublishedBranchModified": false,
+    "RemoteMergeOrQueueAction": false
+  },
+  "Runtime": {
+    "Platform": "native Windows",
+    "Python": "3.14.6",
+    "PythonLauncherSha256": "0e88c01f0bef4c1216d0f3e990662128163e5e932c2fdac75777084cd4b769e3",
+    "Pytest": "9.1.1",
+    "PythonUtf8": true,
+    "PythonPath": [
+      "src",
+      "Cli"
+    ]
+  },
+  "Invocation": {
+    "Module": "pytest",
+    "Arguments": [
+      "tests/Convert/Solidworks/Core/FirstBossOperation/FirstBossOperationTests.py",
+      "tests/Convert/Solidworks/PlainWriting/PlainReadTests.py",
+      "tests/Convert/Registry",
+      "tests/Research/Archives/Comparison/SemanticComparisonTests.py",
+      "tests/Convert/Integration/Fusion/Offsets",
+      "tests/Convert/Integration/Fusion/SemanticClosure",
+      "-q",
+      "--tb=short",
+      "--junitxml=CompatibilityReport.xml"
+    ]
+  },
+  "Result": {
+    "ExitCode": 0,
+    "Passed": 137,
+    "Failures": 0,
+    "Errors": 0,
+    "Skipped": 0,
+    "ReportedElapsedSeconds": 263.29,
+    "JUnitSuiteSeconds": 263.149,
+    "JUnitSha256": "1a8cbfed6e251bce8f8737c86ca3913a3b5f763fe1251897c60f8ba9efcfa421"
+  },
+  "Limits": [
+    "Only the named source revisions and selected integration boundaries were checked",
+    "This is a synthetic compatibility tree, not a merged or accepted production revision",
+    "No new native CAD measurement was performed by the coordinator",
+    "The result does not qualify whole-source preservation, general native writing or a cross-format route",
+    "Later package changes require applicable fresh verification"
+  ]
+}

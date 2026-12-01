@@ -111,6 +111,14 @@ edits are exported as a draft `Links.json` and require review and regeneration.
 They are estimates, not acceptance dates. Label research windows as investigations and retain unknown completion dates. Inspect the dependency chart and task
 exit conditions when estimating dependent work.
 
+On Windows, set UTF-8 mode before generation and freshness checks:
+
+```powershell
+$env:PYTHONUTF8 = "1"
+```
+
+The [UTF-8 mode gotcha](../Gotchas/Research/Planning/PlanningBuilderUtfMode.md) records the observed locale-dependent mismatch.
+
 ## Decoding campaign handoff
 
 `FusionRevolveContrast` now links the bounded campaign in [PR #393](https://github.com/TryUniCAD/Kit/pull/393),

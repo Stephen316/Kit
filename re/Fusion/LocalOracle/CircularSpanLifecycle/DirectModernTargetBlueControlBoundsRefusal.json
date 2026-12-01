@@ -1,0 +1,256 @@
+{
+  "scope": "separately sealed Fusion Blue role-specific authored-control eligibility",
+  "exact_review_contract_sha256": "19b17108a9456d6248eeed8b240987368235b6c1985279b36c90d4832b3756fa",
+  "launcher_sha256": "74c485d2ef31f199ec9ec7a5d6942de5e91079ad56e32d8ca979d461f42b4791",
+  "observer_sha256": "d1e134abb5c63af05c656cdabecfb41ccb5d67df57b93c6052561170acb4061a",
+  "native_terminal_summary_sha256": "2d9a9cd71197a8cb59e315403d4e6545fc7a9601daffb914c46657bbd3c1fea1",
+  "prior_stock_search_refusal_sha256": "b1e9b19732d018300afe297e956381ac763d567cf2316761c542521efa0b2a57",
+  "identical_raw_geometry_and_role_channels_observed_in_both_controls": {
+    "body_source": {
+      "value": 1,
+      "name": "BodyAppearanceSource"
+    },
+    "face_sources": [
+      1,
+      1,
+      1
+    ],
+    "effective_rgba": [
+      0,
+      0,
+      255,
+      255
+    ],
+    "physical_name": "Preparation target blue",
+    "structural_density": 1415.0,
+    "stock_intrinsic_effective_rgba": [
+      245,
+      245,
+      243,
+      255
+    ],
+    "original_driver_and_cap_gate": {
+      "actual": {
+        "driver_cm": {
+          "d1": "0x1.a428f5c28f5c4p+0",
+          "d3": "0x1.799999999999ap-1"
+        },
+        "driver_expression": {
+          "d1": "16.41250 mm",
+          "d3": "7.37500 mm"
+        },
+        "cap_cm": {
+          "planar_face_origins": [
+            "-0x1.799999999999ap-1",
+            "0x1.a428f5c28f5c4p+0"
+          ],
+          "rim_curve_centers": [
+            "-0x1.799999999999ap-1",
+            "0x1.a428f5c28f5c4p+0"
+          ],
+          "seam_vertex_positions": [
+            "-0x1.799999999999ap-1",
+            "0x1.a428f5c28f5c4p+0"
+          ],
+          "body_bounds": [
+            "-0x1.799999999999ap-1",
+            "0x1.a428f5c28f5c3p+0"
+          ]
+        }
+      },
+      "expected": {
+        "driver_cm": {
+          "d1": "0x1.a428f5c28f5c4p+0",
+          "d3": "0x1.799999999999ap-1"
+        },
+        "cap_cm": [
+          "-0x1.799999999999ap-1",
+          "0x1.a428f5c28f5c4p+0"
+        ]
+      },
+      "expected_expressions": {
+        "d1": "16.41250 mm",
+        "d3": "7.37500 mm"
+      },
+      "checks": {
+        "driver_cm_exact": true,
+        "driver_expression_exact": true,
+        "planar_face_origins_exact": true,
+        "rim_curve_centers_exact": true,
+        "seam_vertex_positions_exact": true,
+        "body_bounds_exact": false
+      },
+      "exact": false
+    },
+    "auxiliary_binary64_checks": {
+      "bounding_box_native_cm_hex": false,
+      "precise_bounding_box_native_cm_hex": false,
+      "cap_plane_origins_cm_hex": true,
+      "rim_centers_cm_hex": true,
+      "seam_point_carriers_cm_hex": true,
+      "rim_radius_cm_hex": true
+    },
+    "qualified_authored_material_checks": {
+      "parameter_owner_and_backlinks": true,
+      "feature_result_and_body_name": true,
+      "effective_appearance_name_and_rgba": true,
+      "physical_name_bound": true,
+      "sealed_scalar_appearance_properties": true,
+      "opaque_color_property": true,
+      "no_public_appearance_textures": true
+    },
+    "native_role_and_bounds_checks": {
+      "body_appearance_source": true,
+      "face_appearance_source": true,
+      "face_appearance_same_effective_role": true,
+      "active_surface_albedo": true,
+      "distinct_intrinsic_visual_reference": true,
+      "structural_density_exact": true,
+      "original_literal_cap_checks": false,
+      "control_intrinsic_and_structural_inventory_measurable": true
+    },
+    "geometry_raw_channels": {
+      "bbox_cm_hex": [
+        [
+          "-0x1.0333333333333p+1",
+          "0x1.0666666666666p+1",
+          "-0x1.799999999999ap-1"
+        ],
+        [
+          "-0x1.6666666666666p+0",
+          "0x1.5666666666666p+1",
+          "0x1.a428f5c28f5c3p+0"
+        ]
+      ],
+      "precise_bbox_cm_hex": [
+        [
+          "-0x1.0333333333333p+1",
+          "0x1.0666666666666p+1",
+          "-0x1.799999999999ap-1"
+        ],
+        [
+          "-0x1.6666666666666p+0",
+          "0x1.5666666666666p+1",
+          "0x1.a428f5c28f5c3p+0"
+        ]
+      ],
+      "cap_plane_origins_cm_hex": [
+        [
+          "-0x1.b666666666666p+0",
+          "0x1.2e66666666666p+1",
+          "-0x1.799999999999ap-1"
+        ],
+        [
+          "-0x1.b666666666666p+0",
+          "0x1.2e66666666666p+1",
+          "0x1.a428f5c28f5c4p+0"
+        ]
+      ],
+      "rim_centers_cm_hex": [
+        [
+          "-0x1.b666666666666p+0",
+          "0x1.2e66666666666p+1",
+          "-0x1.799999999999ap-1"
+        ],
+        [
+          "-0x1.b666666666666p+0",
+          "0x1.2e66666666666p+1",
+          "0x1.a428f5c28f5c4p+0"
+        ]
+      ],
+      "rim_radii_cm_hex": [
+        "0x1.4000000000000p-2",
+        "0x1.4000000000000p-2"
+      ],
+      "seam_point_carriers_cm_hex": [
+        [
+          "-0x1.0333333333333p+1",
+          "0x1.2e66666666666p+1",
+          "-0x1.799999999999ap-1"
+        ],
+        [
+          "-0x1.0333333333333p+1",
+          "0x1.2e66666666666p+1",
+          "0x1.a428f5c28f5c4p+0"
+        ]
+      ],
+      "very_high_physical_properties": {
+        "area_cm2": 5.284257018108457,
+        "volume_cm3": 0.7297913598365626,
+        "mass_kg": 0.001032654774168736,
+        "density_kg_per_cm3": 0.001415,
+        "density_projected_kg_per_m3_hex": "0x1.61c0000000000p+10",
+        "center_cm": [
+          -1.7125000000653547,
+          2.3625,
+          0.45187500000000014
+        ]
+      }
+    }
+  },
+  "expected_analytic_bounding_box_binary64": [
+    [
+      "-0x1.0333333333333p+1",
+      "0x1.0666666666666p+1",
+      "-0x1.799999999999ap-1"
+    ],
+    [
+      "-0x1.6666666666666p+0",
+      "0x1.5666666666666p+1",
+      "0x1.a428f5c28f5c4p+0"
+    ]
+  ],
+  "strict_control_saved_read_performed": false,
+  "candidate_archive_was_opened_in_Fusion": false,
+  "plan_sha256": "eab9b892177effbff8866a8abdbf492195165a114dd4822377e4bdc116a4e30d",
+  "offline_candidate_sdk_receipt_sha256": "e9f3717db3ef0020f3ef3474d382d8beff2d3559014f8df31ec74db45bb573dc",
+  "exact_sdk_revision": "e897926963a3da57560518fe37e14018e2b9b2e1",
+  "producer_revision": "1ec688c8007977f23b6b0f403dd30fa4267d1904",
+  "original_candidate_untouched_and_unopened": true,
+  "no_candidate_supplied_to_fusion": true,
+  "holdout_unopened": true,
+  "eligibility_only": true,
+  "public_conversion_qualified": false,
+  "slot_released": true,
+  "both_controls_eligible": false,
+  "stages": [
+    {
+      "phase": "ControlBefore",
+      "native_status": "failed",
+      "submitted_archive_sha256": null,
+      "native_stage_sha256": "ac6e444c82dd662f16f65cf227afba73c6d437bcbc61dff6afd660791588160d",
+      "dispatch_sha256": "9a0e43c6039843471969ddfdc6ed4cde4b4d5a283d34607b97cd2c3b6e8ed249",
+      "transport_sha256": "e460f79c86c33c67f956e6a28284b704ff426b9fd423b9cee01acf7e76d26436",
+      "all_role_specific_gates": false,
+      "pid": 20948,
+      "process_creation_filetime": 134406120186674867,
+      "native_failure_stage": "author_control",
+      "documents_before_after": [
+        0,
+        0
+      ],
+      "terminal_managed_status": "completed",
+      "fusion_build": "2706.1.17",
+      "control_archive_exported": false
+    },
+    {
+      "phase": "ControlAfter",
+      "native_status": "failed",
+      "submitted_archive_sha256": null,
+      "native_stage_sha256": "960c10d690507d7f2436c95d3589f6227dd06a6b8e7cdaab60e0a555ce50ae05",
+      "dispatch_sha256": "80720bdaee9eaba38b2b108bc9cc349a630a1e30589e4d7f40ef477ba1458312",
+      "transport_sha256": "3260494d5047291700451abbcd64f52197da5372f7c042ca980fb7cec4586470",
+      "all_role_specific_gates": false,
+      "pid": 39160,
+      "process_creation_filetime": 134406120535455762,
+      "native_failure_stage": "author_control",
+      "documents_before_after": [
+        0,
+        0
+      ],
+      "terminal_managed_status": "completed",
+      "fusion_build": "2706.1.17",
+      "control_archive_exported": false
+    }
+  ]
+}

@@ -1,0 +1,69 @@
+{
+  "scope": "observer and process-custody behavior during native Fusion measurements",
+  "fusion_build": "2706.1.17",
+  "circular_span_intake_sha256": "7216c827fa4450ff10b5f266c4304bfb95709e414bd82d08f8f9ec6bd098d243",
+  "pid_reuse": [
+    {
+      "case": "Original_DiscSymmetric_along",
+      "stage": "ControlAfter",
+      "input_sha256": "fc7535cd906a7017ada4b1b9493106bebab4c57b071b6f644a2be3de71d73bf8",
+      "pid": 10228,
+      "raw_sha256": "eccb1886787d08c97858c89ec5cb099f1999d7c479af947249762734478ddf01",
+      "native_status": "passed",
+      "documents_before": 0,
+      "documents_after": 0,
+      "service_job_identity_sha256": "d328ecf642201cee67230d0d62c772382980999d183fbefc24810d17c0a47c29",
+      "dispatch_record_utc": "2026-12-01T11:10:56.067243+00:00",
+      "raw_copy_record_utc": "2026-12-01T11:11:34.172174+00:00",
+      "process_creation_filetime": null
+    },
+    {
+      "case": "Original_DiscTwoSided_against",
+      "stage": "ReopenRestored",
+      "input_sha256": "7324746f97a9d380fcae79b285e49faf8fbbeb9040c147bbd8ec54a43bbc6a8c",
+      "pid": 10228,
+      "raw_sha256": "efe512b25aee6836f2e717121abe4742737081ffa2926a8792a036e7d96d8cfe",
+      "native_status": "passed",
+      "documents_before": 0,
+      "documents_after": 0,
+      "service_job_identity_sha256": "9255787ed91371b86de8d8fd333a7dc4b00655af4c18501f10eb1cb4d9d2a6e5",
+      "dispatch_record_utc": "2026-12-01T11:18:32.879408+00:00",
+      "raw_copy_record_utc": "2026-12-01T11:19:07.008504+00:00",
+      "process_creation_filetime": null
+    }
+  ],
+  "creation_time_capture": {
+    "case": "Original_DiscTwoSided_against",
+    "stage": "Candidate",
+    "input_sha256": "9d2482da7de05d026ecb05193eaf9d522e0c85d8ab181a47d6e15ba0561c3af2",
+    "pid": 24712,
+    "raw_sha256": "f422a48f13ba5abfab7fc198206ab64abbc744a5e52e5d2a7e49e255f79b8a50",
+    "native_status": "passed",
+    "documents_before": 0,
+    "documents_after": 0,
+    "service_job_identity_sha256": "1166232e9e3e13bd3091e1d0a72a0a89683cf5c3e5ebc2458401735c38ae5d4b",
+    "dispatch_record_utc": "2026-12-01T11:22:30.717265+00:00",
+    "raw_copy_record_utc": "2026-12-01T11:23:00.798535+00:00",
+    "process_creation_filetime": 134405977511542960
+  },
+  "historical_zero_coordinate_type_rejection": {
+    "case": "Original_DiscFlip_along",
+    "stage": "Candidate",
+    "input_sha256": "cfea2a3ebfcabffa629616df635b2759865f6babb465ddb81268e7d943d0f6df",
+    "pid": 20976,
+    "raw_sha256": "60af119f1e06af2f222d0f883b3884a41dbedf84108523c12bfec5385cdfbe4d",
+    "native_status": "failed",
+    "documents_before": 0,
+    "documents_after": 0,
+    "service_job_identity_sha256": "9832c44154dd3300e086bd58f50ba7887b5dba16040ecbb452dcfb0e20c395be",
+    "dispatch_record_utc": "2026-12-01T11:20:26.199617+00:00",
+    "raw_copy_record_utc": "2026-12-01T11:21:04.330941+00:00",
+    "process_creation_filetime": null
+  },
+  "historical_occurred_at": "opened/bodies/0/max_cm/2",
+  "historical_numeric_observed": 0.0,
+  "historical_numeric_expected": 0,
+  "original_stage_source_sha256": "8df983548db4f405c8a8579aa200c9866d9bb37e5b65621af587f85a31b8b3d0",
+  "numeric_geometry_stage_source_sha256": "6bfd1b45b20f03fdd0ff93df3a9c4c3abfcb24ab04d437b6deeec3e0dc511b98",
+  "resumed_controller_source_sha256": "5beb32ff6111199183ec2816487047373522ca13a5db0345609904266ea0d83d"
+}

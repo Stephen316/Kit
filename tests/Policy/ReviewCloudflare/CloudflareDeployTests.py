@@ -47,7 +47,7 @@ def CheckDeployCli() -> None:
                 RepoRoot / ".agents/skills/standard-pr-practice/ReviewBot.json"
             ).read_text()
         )
-        assert Registry["AccountReview"]["ServiceTier"] == "priority"
+        assert Registry["AccountReview"]["ServiceTier"] == "default"
         assert Registry["AccountReview"]["TargetSeconds"] == 300
         assert "containers" not in Config
         assert "durable_objects" not in Config

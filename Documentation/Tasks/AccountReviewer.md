@@ -2,6 +2,10 @@
 
 ## Purpose
 
+`AccountReview.ExecutionSeconds` sets the model execution deadline separately
+from the reporting target and spending caps. See
+[review execution deadline](../Changes/Review/Runtime/ReviewExecutionDeadline.md).
+
 Run automated reviews on GitHub-hosted runners without an always-on server.
 The [free Cloudflare webhook](../Changes/Review/CloudflareAccountReviewer.md) acknowledges signed authorized mentions and dispatches the same protected runtime.
 GitHub Container Registry can store the public digest-pinned runtime image; standard GitHub runners execute it.
@@ -78,7 +82,17 @@ CODEX_HOME=/private/tmp/KitReviewLogin codex -c 'cli_auth_credentials_store="fil
 Use a private secret channel or GitHub's secret interface for credential transfer.
 The runner writes rotated credentials back after the model process exits.
 Environment secrets load when their job starts, so serialized account jobs receive the latest token bundle.
-The account job queues up to 100 requests and never intentionally cancels an active credential refresh.
+The account job queues up to 100 requests per slot and never intentionally cancels an active credential refresh.
+`ACCOUNT_REVIEW_CAPACITY` defaults to one and accepts values from one through fifteen.
+The admission job distributes workflow run numbers round robin across that many independent streams.
+Each stream queues separately; this is bounded distribution, not a work-stealing scheduler.
+Single-worker mode retains `CODEX_AUTH_JSON`; pooled mode uses `CODEX_AUTH_JSON_01` through `CODEX_AUTH_JSON_15`.
+Slot one retains the original lock for rollout compatibility; the other slots have separate locks.
+Create each credential through a separate login; copying one login into several slots is unsafe.
+Persist each refreshed login only to its selected environment secret.
+Raise capacity only after every enabled slot has its own validated login.
+All sessions still share the account usage limits.
+See [independent slot verification](../Changes/Review/Runtime/IndependentAccountSlots.md).
 It retains the lock through native publication and rechecks existing reports after acquisition.
 Queued reloads preserve [handled receipt reuse](../Changes/Review/QueuedReceiptReuse.md) while rechecking live comment authorization; initial admission still refuses handled requests.
 Admission, source collection and progress reactions can run while another account job is active.
@@ -164,15 +178,21 @@ No model score guarantees that a change cannot introduce a defect.
 
 `AccountReview.Model`, `AccountReview.ReasoningEffort`, and `AccountReview.ServiceTier` in the reviewer registry define the runtime for every review trigger.
 The runner passes all three values explicitly to Codex instead of using CLI defaults.
-The requested default is `gpt-6.1-terra` with `medium` reasoning and `priority` fast service.
+The requested default is `gpt-6.1-terra` with `medium` reasoning and Standard (`default`) service.
 The registry's 300-second target starts at the live mention timestamp and measures desired response time; exceeding it does not block execution or approval.
 Queue and completion delays can exceed that target; free hosting cannot guarantee a successful review within five minutes.
 Preparation and model execution share one protected runner job to avoid an additional runner allocation.
-The model retains a twenty-minute execution safety limit, independent of queue time, and the combined job retains its fifty-minute platform limit.
+The model uses the trusted `AccountReview.ExecutionSeconds` safety limit, currently ten minutes, independently of queue time. Full-source mode permits at most one continuation. Adaptive mode uses one pre-sized, low-effort pass at the default service tier, with no source-browsing history or transport retries. The 120-cent hard spending limit remains separate. The combined job retains its fifty-minute platform limit.
+The [context and usage limits](../Changes/Review/Runtime/BoundedReviewContext.md) retain immutable source evidence and the shared daily ledger. Current hard allowances are $1.20 per run and $100 per UTC day; the $0.20 target remains a goal. Adaptive execution fits its scope before spending, reserves final-answer capacity and publishes a completed outcome. A valid semantic verdict can approve; a spending interruption never invents one. Only the daily pool blocks admission for spending, with its existing deduplicated notification. [Current behavior](../Changes/Review/Runtime/BudgetSizedReview.md).
 Unsupported model or reasoning settings fail the job without selecting another model.
 The published review records the selected model and reasoning alongside its revision evidence.
 The pinned image exports its Node binary's public certificate authorities to a PEM file and supplies it through `CODEX_CA_CERTIFICATE` and `SSL_CERT_FILE`.
 This restores native-client TLS trust without disabling certificate verification or downloading another authority bundle.
+The image runs as the non-root `node` user, and the workflow overrides it with the runner's own UID and GID.
+The readonly container has a private `/run/kit-review` tmpfs as `HOME`, `TMPDIR` and its working directory, and has no writable shared temporary path.
+It can also write to the `/auth` mount, which persists the rotated login, and the `/output` mount, which receives the report, and the `/coverage` mount, which records immutable source reads.
+The `/sources` bundle and schema mounts remain read only.
+The complete suite builds this image and runs it with the production isolation flags.
 
 ## If the task fails
 
@@ -214,8 +234,37 @@ The minimum score remains four; complete coverage, scope, revisions and security
 
 The following limits apply to the retained offline compatibility collector, not production bundle preparation.
 
+The restricted source reader supports 65,536-byte pages with a 98,304-byte encoded response ceiling and a matching runtime output allowance. [Larger source pages](../Changes/Review/Runtime/LargerSourcePages.md) reduce repeated model round trips while preserving exact coverage receipts.
+
 The source collector keeps patches when the context fits. Before rejecting source snapshots for the 900,000-byte encoded budget, it removes duplicate patches for entries whose complete before and after text is retained. Proposed and live-target source text is unchanged. Partial or unavailable source keeps its omission status, and a context that still cannot fit remains incomplete or fails the final byte guard.
 
 The inventory limit is now eighty files; the 160,000-byte per-source limit remains enforced. It does not qualify binary input, change generated-source verification or replace an actual approving review. [Change and verification](../Changes/Review/CompleteSourceBudget.md) · [Duplicate patch gotcha](../Gotchas/Review/RedundantPatchCapacity.md)
 
 Final coverage metadata and generated receipts count toward the same encoded budget. The collector retries patch removal and explicit source omission after finalization, recomputing generated proof from remaining sources. On Windows, isolated proof processes provide their own writable temporary directory for SQLite. See [final coverage limits](../Gotchas/Review/FinalCoverageBudget.md) and [proof temporary files](../Gotchas/Review/IsolatedProofTemporaryFiles.md).
+
+## Execution diagnostics
+
+Download `Diagnostics.json` from the one-day `ReviewCoverage` artifact for model runs, including failed executions.
+Inspect aggregate event counters across resumed attempts, usage, completed tool calls, process outcome, final-report availability and recorded source-delivery counts.
+Unknown events and all payload text are excluded. No account credentials or raw execution streams are published.
+A completed turn with a successful process distinguishes a normal final response from an observable turn failure or timeout.
+It does not explain every model or service stopping decision.
+Source-delivery counts remain separate from model assessment and the independent complete-coverage validator.
+See [behavior and verification limits](../Changes/Review/Runtime/ExecutionDiagnostics.md) and [the successful-exit gotcha](../Gotchas/Review/Runtime/SuccessfulExitLosesDiagnostics.md).
+Unfinished source assessment resumes in the exact session using [trusted unread ranges](../Changes/Review/Runtime/SourceAssessmentContinuation.md), with one shared runtime deadline and unchanged coverage and approval gates.
+
+## Adaptive diff review
+
+The trusted registry selects `ReviewMode: adaptive-diff` with a $1.20 per-run allowance and a $100 shared daily pool. Reviews vary depth within a risk-prioritized, budget-sized immutable diff packet. They can approve a sound completed scoped assessment without reading every whole file. Published coverage states selected-file counts and excerpt limitations; it does not certify excluded code or replace CI and native acceptance.
+
+The scoped path uses one model assessment with source exploration disabled. Budget interruptions preserve a valid report and blocking findings. If no reliable semantic verdict exists, a completed nonapproving outcome is published instead of inventing approval. Authentication, provider, timeout and integrity errors remain explicit. [Behavior and verification](../Changes/Review/Runtime/BudgetSizedReview.md).
+
+Adaptive review reserves separate spaces for diff excerpts, complete reconstructed planning inputs and referenced evidence. The $1.20 allowance includes a 30-cent final-answer reserve and client overhead. The complete prompt fits the remaining allowance and at most 830,000 encoded bytes; low-priority excerpts are removed first. Full planning snapshots retain their 512,000-byte allocation and references their 64,000-byte allocation, subject to the combined fit. Missing mandatory evidence is disclosed; it does not alone block a completed 5/5 changed-code approval. Context that cannot support an affordable semantic assessment finishes without a paid request. External links alone do not establish acceptance.
+
+## Five-point changed-code approval
+
+A completed 5/5 adaptive review without blocking findings approves its declared
+changed-code scope even when context or evidence is omitted. Published limitations
+remain explicit; code approval does not certify reconstruction, excluded source or
+native acceptance. Integrity, live revision, identity, CI and queue gates remain.
+See [changed-code approval](../Changes/Review/Runtime/ChangedCodeApproval.md).

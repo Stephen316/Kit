@@ -17,8 +17,14 @@ def ReadDecision(
     )
     IsEligible = bool(
         Report["complete"]
-        and Context["input_complete"]
-        and Report["scope_matches"]
+        and (
+            (Context["input_complete"] and Report["scope_matches"])
+            or (
+                ObjectMap(Context["review_runtime"]).get("review_mode")
+                == "adaptive-diff"
+                and Report["score"] == 5
+            )
+        )
         and cast(int, Report["score"]) >= int(str(Settings["MinimumScore"]))
         and not HasBlocking
     )

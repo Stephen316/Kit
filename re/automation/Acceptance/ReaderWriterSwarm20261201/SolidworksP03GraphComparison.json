@@ -1,0 +1,168 @@
+{
+  "SchemaVersion": 1,
+  "Run": "reader-writer-20261201-01",
+  "ObservedOn": "2026-12-01",
+  "Scope": "Offline observation of one same-format P03 SOLIDWORKS source archive, generated candidate and requested neutral intent",
+  "Revisions": {
+    "SnapshotSdk": "71b8b9dbdd30dac893cb2414bff924c3d874e58c",
+    "CandidateRequestReplay": "6666c84e819b6de6d5affabff86057c75fbfa2bf",
+    "SharedComparator": "0be0305a60a69158c356b9ba5718206172cfec7d"
+  },
+  "Runtime": {
+    "Platform": "Windows",
+    "Python": "3.14.6",
+    "GeometryUnit": "mm",
+    "CandidateBudget": 20000
+  },
+  "ArchiveAndRequestSha256": {
+    "P03-solidworks-baseline-a.SLDPRT": "db1390476325f5817e6f80fb4067a3c6df5cc063315604c133ccbeaafdeac357",
+    "SourceOrder.SLDPRT": "29b581feaf693b2a5e38e2f8bac70d2f3ab2b7f3f4f56be104e64701e0c0a62a",
+    "Request.json": "d460d8352b7e34526a5e95d451d5671454d8b30d8ef96e5adf90111d67812a49",
+    "Source.json": "c8154291b1d769558d8ad1a23bf17e6997270eadca934e263b1b6a8fa50d8e50"
+  },
+  "SnapshotHandoffSha256": {
+    "Manifest.json": "4988e81dd71c1907e94c64af930d5271b08954868715f754db2db8c0fd1d9be2",
+    "SourceDesign.json": "f67db5a1035b4ce3c917de0b38b89e77344c8d3a9307965341dd3e29c5a98a18",
+    "SourceFull.json": "9183ec4830a9d33f1fe9be8b97b6042db861644a8504128330415ab219cffcde",
+    "CandidateDesign.json": "61c7fc90a8cab1c562bdc1837491e72c67ca68c9eca5ac72b9b605aa4f05e3ad",
+    "CandidateFull.json": "5ed22fe2ee0984402c19791a0dfa7442c60d9c75f1c0cfd1b62b7b82cb12368a",
+    "TargetIntent.json": "b2cd911972485b67c42db890154ed5e1dda0a1aa1f2d30f0cd1a7ecf44fe5f1b",
+    "IntentComparison.json": "bf9f34a672b89a9625556434fa8de476b65020e9c937192d645396316a3b0c15"
+  },
+  "ComparatorFileSha256": {
+    "SemanticComparison.py": "52d47ab2a86563dcdd395b88f1f8f3ac012989c724d0662ce832fe893c2a22ed",
+    "SemanticGraph.py": "495363bcbe8da7bd29daed663220e051511e6ce1cb763c456d8fcc6502c36d02",
+    "SemanticMatching.py": "af5fbff05be950c7570de6f8a3f727728b2a3cd642908d55c076d21ce47085cf"
+  },
+  "Replay": {
+    "ReportProducer": "The four comparison reports come from the shared CLI at SharedComparator. The snapshot handoff's IntentComparison.json is a separate worker report.",
+    "SnapshotProcedure": [
+      "At SnapshotSdk, open the sealed archive bytes with open_document(source_format='solidworks.sldprt', strict=True). Use default geometry options for full snapshots and include_brep=False, include_tessellation=False for design snapshots.",
+      "Serialize each snapshot with CadDocument.to_json() encoded as UTF-8 without an added newline. Extract TargetIntent.json verbatim from the request's target_document string. Verify snapshot byte seals before comparing."
+    ],
+    "TolerancePayloadUtf8": "{\"angle_rad\":0,\"area_mm2\":0,\"dimensionless\":0,\"length_mm\":0,\"volume_mm3\":0}\n",
+    "ToleranceSha256": "513a2235e7fbfee00bc21779a8f2ac784f46fce723263e7454477e464be21ff6",
+    "Command": "python -B re/automation/SemanticComparison.py --first <left-snapshot> --first-sha256 <left-sha256> --first-geometry-unit mm --second <right-snapshot> --second-sha256 <right-sha256> --second-geometry-unit mm --tolerances <tolerances-file> --tolerances-sha256 <tolerances-sha256> --max-candidates 20000",
+    "ReportBytes": "Retain standard output bytes exactly, including the terminal newline, before hashing."
+  },
+  "Comparisons": [
+    {
+      "Left": "SourceDesign.json",
+      "Right": "CandidateDesign.json",
+      "Report": "DesignBaseline.json",
+      "ReportSha256": "9a174b48eec9d6f027a6b36012ec75d5f90b792f810b3a9b63c996c60f1da85a",
+      "ExitCode": 2,
+      "Status": "different",
+      "Matched": 57,
+      "MatchesWithFieldDifferences": 19,
+      "UnmatchedLeft": 0,
+      "UnmatchedRight": 0,
+      "Ambiguous": 0,
+      "ReferenceDifferences": 0,
+      "Issues": 376
+    },
+    {
+      "Left": "SourceFull.json",
+      "Right": "CandidateFull.json",
+      "Report": "FullBaseline.json",
+      "ReportSha256": "61ecb11a2521f863d6b45ae00e09010a65abbc1a65c9d2d07f26c25e72b3c91d",
+      "ExitCode": 2,
+      "Status": "different",
+      "Matched": 57,
+      "MatchesWithFieldDifferences": 20,
+      "UnmatchedLeft": 0,
+      "UnmatchedRight": 0,
+      "Ambiguous": 0,
+      "ReferenceDifferences": 0,
+      "Issues": 379
+    },
+    {
+      "Left": "SourceDesign.json",
+      "Right": "TargetIntent.json",
+      "Report": "SourceIntentBaseline.json",
+      "ReportSha256": "739158e26c7ebd9e5cd016e0e2347666d88770df468f88e30ecdf73c6e9bf496",
+      "ExitCode": 2,
+      "Status": "different",
+      "Matched": 26,
+      "MatchesWithFieldDifferences": 5,
+      "UnmatchedLeft": 31,
+      "UnmatchedRight": 0,
+      "Ambiguous": 0,
+      "ReferenceDifferences": 65,
+      "Issues": 188
+    },
+    {
+      "Left": "TargetIntent.json",
+      "Right": "CandidateDesign.json",
+      "Report": "IntentBaseline.json",
+      "ReportSha256": "7c2c539c89fec07d9054d28cf82d9b11eaec54c89c49720c04bece52dee31801",
+      "ExitCode": 2,
+      "Status": "different",
+      "Matched": 26,
+      "MatchesWithFieldDifferences": 5,
+      "UnmatchedLeft": 0,
+      "UnmatchedRight": 31,
+      "Ambiguous": 0,
+      "ReferenceDifferences": 65,
+      "Issues": 188
+    }
+  ],
+  "IntentReferenceResiduals": [
+    {
+      "Role": "feature_timeline",
+      "Reason": "unmatched_target",
+      "Count": 24,
+      "Evidence": "The intent omits four datum and Origin timeline records and 20 native management or presentation records. Both decoded archives retain all 24 records. Raw record contents remain unqualified."
+    },
+    {
+      "Role": "entities",
+      "Reason": "unmatched_target",
+      "Count": 4,
+      "Evidence": "The intent omits four separately identified corner-point marker records. Both decoded archives retain them."
+    },
+    {
+      "Role": "support_planes",
+      "Reason": "unmatched_target",
+      "Count": 2,
+      "Evidence": "The intent retains the selected Front Plane. Both decoded archives also retain Top and Right principal support frames."
+    },
+    {
+      "Role": "selections",
+      "Reason": "unmatched_target",
+      "Count": 1,
+      "Evidence": "The intent omits the native normal-axis selection retained by both archives."
+    },
+    {
+      "Role": "owned_by",
+      "Reason": "unmatched_node",
+      "Count": 31,
+      "Evidence": "These inverse ownership rows correspond to the 31 omitted memberships."
+    },
+    {
+      "Role": "/path/0/entity_id",
+      "Reason": "unmatched_node",
+      "Count": 1,
+      "Evidence": "The unmatched axis selection points to the resolved source sketch sldprt:sketch:26 or candidate sketch sldprt:sketch:57."
+    },
+    {
+      "Role": "/input_feature_ids/0",
+      "Reason": "unmatched_target",
+      "Count": 1,
+      "Evidence": "The intent sketch retains its support-plane ID but omits the owning sketch feature's dependency on the Front Plane feature."
+    },
+    {
+      "Role": "/definition/AlongParameterId",
+      "Reason": "target_multiplicity",
+      "Count": 1,
+      "Evidence": "The intent has an explicit DistanceExtrude along-depth role. The decoded extrusion retains the depth scalar and feature parameter link without that definition-level role."
+    }
+  ],
+  "Qualification": {
+    "SemanticQualification": "unverified",
+    "IndependentSourceInventory": "not_supplied",
+    "NativeAcceptance": "not_established",
+    "WholeSourcePreservation": "unverified",
+    "CrossFormatQualification": "unverified",
+    "RawReportCustody": "Private original reports retained by the run operator"
+  }
+}

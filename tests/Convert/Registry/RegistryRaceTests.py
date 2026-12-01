@@ -1,10 +1,17 @@
+from json import loads as LoadJson
 from pathlib import Path as FilePath
+from subprocess import run as RunProcess
 from sys import addaudithook as AddAuditHook
+from sys import executable as KPythonPath
 
 import pytest as Pytest
 
 from convert.adapters import AdapterInfo, AdapterRegistry, WriteOptions
-from interchange import Capability
+from convert.api.ApiContext import GetRegistry
+from convert.Commands.MainEntry import MainEntry
+from convert.Formats.Fusion.DocumentCodec.EmitDocument import EmitDocument
+from convert.Formats.Fusion.DocumentCodec.Model.DocumentSpec import DocumentSpec
+from interchange.Enums.EnumDocument import Capability
 from tests.Convert.Registry.RegistryPolicyTests import BundleAdapter
 from tests.Convert.Registry.RegistryTestSupport import BuildSource
 
@@ -26,6 +33,62 @@ def MakeBundle() -> AdapterRegistry:
         )
     )
     return RegistryData
+
+
+# a fresh command process can exercise the shared boundary with a registered bundle format
+def RunBundleCli() -> int:
+    GetRegistry().register(MakeBundle().GetWriter("format.bundle"))
+    return MainEntry()
+
+
+# an overwrite refusal must preserve existing output and unrelated files under a companion name
+def CheckBundleDir(TmpPath: FilePath) -> None:
+    Source = TmpPath / "source.f3d"
+    Target = TmpPath / "target.bundle"
+    Component = TmpPath / "component.bin"
+    Component.mkdir()
+    Existing = Component / "keep.txt"
+    Original = EmitDocument(
+        DocumentSpec(
+            "Bundle case",
+            "height",
+            17.0,
+            ProfileKind="rectangle",
+            ConstrainRectangle=True,
+        )
+    )
+    _ = Source.write_bytes(Original)
+    _ = Target.write_bytes(b"original bundle")
+    _ = Existing.write_bytes(b"unrelated companion contents")
+    Outcome = RunProcess(
+        (
+            KPythonPath,
+            "-c",
+            "from tests.Convert.Registry.RegistryRaceTests import RunBundleCli; "
+            + "raise SystemExit(RunBundleCli())",
+            "convert",
+            str(Source),
+            str(Target),
+            "--from",
+            "fusion.f3d",
+            "--overwrite",
+            "--json",
+        ),
+        cwd=FilePath(__file__).resolve().parents[3],
+        check=False,
+        capture_output=True,
+        text=True,
+        timeout=90,
+    )
+    assert Outcome.returncode == 1, Outcome.stdout + Outcome.stderr
+    assert Outcome.stdout == ""
+    Failure = LoadJson(Outcome.stderr)
+    assert Failure["error"] == "IsADirectoryError"
+    assert "component.bin" in Failure["message"]
+    assert Source.read_bytes() == Original
+    assert Target.read_bytes() == b"original bundle"
+    assert Existing.read_bytes() == b"unrelated companion contents"
+    assert set(TmpPath.iterdir()) == {Source, Target, Component}
 
 
 # a peer that creates the companion during publication owns its data after rollback
@@ -58,6 +121,49 @@ def CheckFileRace(TmpPath: FilePath) -> None:
     assert HasCreated and not TargetPath.exists()
     assert PeerPath.read_bytes() == b"peer component"
     assert tuple(TmpPath.iterdir()) == (PeerPath,)
+
+
+# a directory that appears during backup must return to its original path with its contents
+def CheckBundleRace(TmpPath: FilePath) -> None:
+    RegistryData = MakeBundle()
+    Target = TmpPath / "saved.bundle"
+    Component = TmpPath / "component.bin"
+    Existing = Component / "keep.txt"
+    _ = Target.write_bytes(b"original bundle")
+    _ = Component.write_bytes(b"old companion file")
+    IsActive = True
+    HasChanged = False
+
+    # the peer directory must arrive after preflight but before the filesystem moves the companion
+    def ChangeKind(EventName: str, Arguments: tuple[object, ...]) -> None:
+        nonlocal HasChanged
+        if (
+            IsActive
+            and not HasChanged
+            and EventName == "os.rename"
+            and Arguments[0] == str(Component)
+            and FilePath(str(Arguments[1])).parent.name == ".kit-backup"
+        ):
+            HasChanged = True
+            Component.unlink()
+            Component.mkdir()
+            _ = Existing.write_bytes(b"peer directory contents")
+
+    AddAuditHook(ChangeKind)
+    try:
+        with Pytest.raises(IsADirectoryError, match="component.bin"):
+            _ = RegistryData.write(
+                BuildSource(),
+                Target,
+                format_id="format.bundle",
+                options=WriteOptions(overwrite=True),
+            )
+    finally:
+        IsActive = False
+    assert HasChanged
+    assert Target.read_bytes() == b"original bundle"
+    assert Existing.read_bytes() == b"peer directory contents"
+    assert set(TmpPath.iterdir()) == {Target, Component}
 
 
 # incomplete backup must restore every earlier file before staging cleanup deletes temporary data

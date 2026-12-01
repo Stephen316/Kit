@@ -1,0 +1,30 @@
+{
+  "left": "assembly",
+  "right": "freecad",
+  "command": [
+    "/tmp/KitPr381Repair/.venv/bin/python",
+    "re/automation/SemanticComparison.py",
+    "--first",
+    "/tmp/Kit383AuditEvidence/assembly.document.json",
+    "--first-sha256",
+    "73eda717a1e8b63bba2519138d4426624ce51a6766de581f2192e8e97a8a0a16",
+    "--first-geometry-unit",
+    "mm",
+    "--second",
+    "/tmp/Kit383AuditEvidence/freecad.document.json",
+    "--second-sha256",
+    "813c8f57f1ae3789bccfcd482d56abfa760c79f71fa0935d5927653fee7da52b",
+    "--second-geometry-unit",
+    "mm",
+    "--tolerances",
+    "/tmp/Kit383AuditEvidence/tolerances.json",
+    "--tolerances-sha256",
+    "cec06bf828d508c567b23a61a1d3bfc7bc15cfaa7a3bdf5219257191ec4b602d",
+    "--max-candidates",
+    "20000"
+  ],
+  "exit": 1,
+  "stderr": "semantic comparison refused: comparison JSON exceeds its structural limit\n",
+  "elapsed_seconds": 1.71,
+  "report": null
+}

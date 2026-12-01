@@ -1,0 +1,143 @@
+{
+  "cli": "0.171.0",
+  "model": "gpt-6.1-terra",
+  "reasoning": "medium",
+  "service": "priority",
+  "results": [
+    {
+      "slot": "KitReviewSlot01-20261130",
+      "exit": 0,
+      "token_rotated": true,
+      "access_replaced": true,
+      "reply_ok": true,
+      "start": 1796047751.372681,
+      "end": 1796047767.7670279
+    },
+    {
+      "slot": "KitReviewSlot02-20261130",
+      "exit": 0,
+      "token_rotated": true,
+      "access_replaced": true,
+      "reply_ok": true,
+      "start": 1796047751.3736682,
+      "end": 1796047766.165905
+    },
+    {
+      "slot": "KitReviewSlot03-20261130",
+      "exit": 0,
+      "token_rotated": true,
+      "access_replaced": true,
+      "reply_ok": true,
+      "start": 1796047751.380086,
+      "end": 1796047765.829459
+    },
+    {
+      "slot": "KitReviewSlot04-20261130",
+      "exit": 0,
+      "token_rotated": true,
+      "access_replaced": true,
+      "reply_ok": true,
+      "start": 1796047751.373466,
+      "end": 1796047768.2424378
+    },
+    {
+      "slot": "KitReviewSlot05-20261130",
+      "exit": 0,
+      "token_rotated": true,
+      "access_replaced": true,
+      "reply_ok": true,
+      "start": 1796047751.404286,
+      "end": 1796047767.58756
+    },
+    {
+      "slot": "KitReviewSlot06-20261130",
+      "exit": 0,
+      "token_rotated": true,
+      "access_replaced": true,
+      "reply_ok": true,
+      "start": 1796047751.380481,
+      "end": 1796047767.7668118
+    },
+    {
+      "slot": "KitReviewSlot07-20261130",
+      "exit": 0,
+      "token_rotated": true,
+      "access_replaced": true,
+      "reply_ok": true,
+      "start": 1796047751.384728,
+      "end": 1796047766.839561
+    },
+    {
+      "slot": "KitReviewSlot08-20261130",
+      "exit": 0,
+      "token_rotated": true,
+      "access_replaced": true,
+      "reply_ok": true,
+      "start": 1796047751.3960478,
+      "end": 1796047768.9050932
+    },
+    {
+      "slot": "KitReviewSlot09-20261130",
+      "exit": 0,
+      "token_rotated": true,
+      "access_replaced": true,
+      "reply_ok": true,
+      "start": 1796047751.408853,
+      "end": 1796047767.5673778
+    },
+    {
+      "slot": "KitReviewSlot10-20261130",
+      "exit": 0,
+      "token_rotated": true,
+      "access_replaced": true,
+      "reply_ok": true,
+      "start": 1796047751.4274712,
+      "end": 1796047767.7447512
+    },
+    {
+      "slot": "KitReviewSlot11-20261130",
+      "exit": 0,
+      "token_rotated": true,
+      "access_replaced": true,
+      "reply_ok": true,
+      "start": 1796047751.683865,
+      "end": 1796047769.425607
+    },
+    {
+      "slot": "KitReviewSlot12-20261130",
+      "exit": 0,
+      "token_rotated": true,
+      "access_replaced": true,
+      "reply_ok": true,
+      "start": 1796047751.477979,
+      "end": 1796047766.596079
+    },
+    {
+      "slot": "KitReviewSlot13-20261130",
+      "exit": 0,
+      "token_rotated": true,
+      "access_replaced": true,
+      "reply_ok": true,
+      "start": 1796047751.539215,
+      "end": 1796047767.707486
+    },
+    {
+      "slot": "KitReviewSlot14-20261130",
+      "exit": 0,
+      "token_rotated": true,
+      "access_replaced": true,
+      "reply_ok": true,
+      "start": 1796047751.478956,
+      "end": 1796047767.567244
+    },
+    {
+      "slot": "KitReviewSlot15-20261130",
+      "exit": 0,
+      "token_rotated": true,
+      "access_replaced": true,
+      "reply_ok": true,
+      "start": 1796047751.936882,
+      "end": 1796047766.6454551
+    }
+  ]
+}

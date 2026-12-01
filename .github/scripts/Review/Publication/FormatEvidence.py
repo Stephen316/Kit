@@ -36,6 +36,23 @@ def FormatEvidence(Report: dict[str, object], Context: dict[str, object]) -> str
         EvidenceRows.append(
             ("Generated sources", "Exact trusted reconstruction verified")
         )
+    if "review_scope" in Context:
+        Scope = ObjectMap(Context["review_scope"])
+        EvidenceRows.append(("Review mode", "Budget sized diff assessment"))
+        EvidenceRows.append(
+            ("Selected files", f"{Scope['selected_files']} of {Scope['changed_files']}")
+        )
+        EvidenceRows.append(("Outside scope files", Scope["outside_scope_files"]))
+        EvidenceRows.append(
+            (
+                "Approval scope",
+                "Assessed changed-code excerpts only; no native acceptance or reconstruction certification",
+            )
+        )
+        EvidenceRows[0] = (
+            "Coverage",
+            "Declared excerpts only; no exhaustive coverage claimed",
+        )
     Content = [
         "<details>",
         "<summary>Verification and approval checks</summary>",

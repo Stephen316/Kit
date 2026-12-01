@@ -1,5 +1,6 @@
 from convert.adapters.base import ReadOptions
 from convert.adapters.base import Source
+from convert.adapters.json.MarkJsonCustody import MarkJsonCustody
 from convert.adapters.json.ReadConfigJson import ReadConfigJson
 from convert.adapters.json.StreamIo import ReadText
 from interchange import CadDocument
@@ -21,7 +22,7 @@ class JsonReader:
             else ReadConfigJson(TextValue, Settings.configuration)
         )
         Document = FilterDocument(
-            Document,
+            MarkJsonCustody(Document, Settings),
             include_brep=Settings.include_brep,
             include_tessellation=Settings.include_tessellation,
             keep_payload_records=False,

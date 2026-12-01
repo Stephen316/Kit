@@ -135,7 +135,7 @@ Inventory declarations are research obligations, not qualified support. No autom
 | SOLIDWORKS | Sketch patterns and blocks / solid | sw:family:sketchpattern:sketch-block-instance | Sketch block instance | Unmapped — check current claims |
 | SOLIDWORKS | Sketch patterns and blocks / solid | sw:family:sketchpattern:sketch-text | Sketch text | Unmapped — check current claims |
 | SOLIDWORKS | Sketch patterns and blocks / solid | sw:family:sketchpattern:sketch-picture | Sketch picture | Unmapped — check current claims |
-| SOLIDWORKS | Extrusion family / alpha | sw:family:extrude:boss-base-extrude | Boss base extrude | PR366, PR314 |
+| SOLIDWORKS | Extrusion family / alpha | sw:family:extrude:boss-base-extrude | Boss base extrude | PR366, PR314, SwarmSolidworksClosure |
 | SOLIDWORKS | Extrusion family / alpha | sw:family:extrude:cut-extrude | Cut extrude | Unmapped — check current claims |
 | SOLIDWORKS | Extrusion family / alpha | sw:family:extrude:thin-extrude | Thin extrude | Unmapped — check current claims |
 | SOLIDWORKS | Extrusion family / alpha | sw:family:extrude:surface-extrude | Surface extrude | Unmapped — check current claims |
@@ -843,7 +843,7 @@ Inventory declarations are research obligations, not qualified support. No autom
 | Fusion | API type declarations / unmapped | fusion:api:adsk.core.ActiveSelectionEventArgs | ActiveSelectionEventArgs | Unmapped — check current claims |
 | Fusion | API type declarations / unmapped | fusion:api:adsk.core.ActiveSelectionEventHandler | ActiveSelectionEventHandler | Unmapped — check current claims |
 | Fusion | API type declarations / unmapped | fusion:api:adsk.core.AngleValueCommandInput | AngleValueCommandInput | Unmapped — check current claims |
-| Fusion | API type declarations / unmapped | fusion:api:adsk.core.Appearance | Appearance | PR337 |
+| Fusion | API type declarations / unmapped | fusion:api:adsk.core.Appearance | Appearance | PR337, A05c-FusionLegacyAppearanceDescriptor20261126 |
 | Fusion | API type declarations / unmapped | fusion:api:adsk.core.AppearanceSourceTypes | AppearanceSourceTypes | Unmapped — check current claims |
 | Fusion | API type declarations / unmapped | fusion:api:adsk.core.AppearanceSurfaceTypes | AppearanceSurfaceTypes | Unmapped — check current claims |
 | Fusion | API type declarations / unmapped | fusion:api:adsk.core.AppearanceTexture | AppearanceTexture | Unmapped — check current claims |
@@ -1530,7 +1530,7 @@ Inventory declarations are research obligations, not qualified support. No autom
 | Fusion | API type declarations / unmapped | fusion:api:adsk.fusion.AutoConstrainResultTypes | AutoConstrainResultTypes | Unmapped — check current claims |
 | Fusion | API type declarations / unmapped | fusion:api:adsk.fusion.AutoLookAtSketchSettings | AutoLookAtSketchSettings | Unmapped — check current claims |
 | Fusion | API type declarations / unmapped | fusion:api:adsk.fusion.BRepBodies | BRepBodies | Unmapped — check current claims |
-| Fusion | API type declarations / unmapped | fusion:api:adsk.fusion.BRepBody | BRepBody | Unmapped — check current claims |
+| Fusion | API type declarations / unmapped | fusion:api:adsk.fusion.BRepBody | BRepBody | A11b-GeneratedSnapshot20261126 |
 | Fusion | API type declarations / unmapped | fusion:api:adsk.fusion.BRepBodyDefinition | BRepBodyDefinition | Unmapped — check current claims |
 | Fusion | API type declarations / unmapped | fusion:api:adsk.fusion.BRepCell | BRepCell | Unmapped — check current claims |
 | Fusion | API type declarations / unmapped | fusion:api:adsk.fusion.BRepCells | BRepCells | Unmapped — check current claims |
@@ -1874,7 +1874,7 @@ Inventory declarations are research obligations, not qualified support. No autom
 | Fusion | API type declarations / unmapped | fusion:api:adsk.fusion.ExtendFeatures | ExtendFeatures | Unmapped — check current claims |
 | Fusion | API type declarations / unmapped | fusion:api:adsk.fusion.ExtentDefinition | ExtentDefinition | Unmapped — check current claims |
 | Fusion | API type declarations / unmapped | fusion:api:adsk.fusion.ExtentDirections | ExtentDirections | Unmapped — check current claims |
-| Fusion | API type declarations / unmapped | fusion:api:adsk.fusion.ExtrudeFeature | ExtrudeFeature | PR299, PR303, PR339, PR394 |
+| Fusion | API type declarations / unmapped | fusion:api:adsk.fusion.ExtrudeFeature | ExtrudeFeature | PR299, PR303, PR339, PR394, SwarmFusionClosure |
 | Fusion | API type declarations / unmapped | fusion:api:adsk.fusion.ExtrudeFeatureInput | ExtrudeFeatureInput | Unmapped — check current claims |
 | Fusion | API type declarations / unmapped | fusion:api:adsk.fusion.ExtrudeFeatures | ExtrudeFeatures | Unmapped — check current claims |
 | Fusion | API type declarations / unmapped | fusion:api:adsk.fusion.FaceGroup | FaceGroup | Unmapped — check current claims |

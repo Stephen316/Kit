@@ -76,18 +76,16 @@ from convert.adapters.Fusion.Native.Projection.ProjectRectangle import (
 from convert.adapters.Fusion.Native.Projection.ReadMaterial import ReadMaterial
 from convert.adapters.Fusion.Native.Rectangle.OrderLines import OrderLines
 from convert.adapters.Fusion.Native.Rectangle.ReadRectangle import ReadRectangle
+from convert.adapters.Fusion.Native.Rectangle.CheckDimFrame import CheckDimFrame
+from convert.adapters.Fusion.Native.Rectangle.CheckDimLayout import CheckDimLayout
+from convert.adapters.Fusion.Native.Rectangle.CheckRectDeps import CheckRectDeps
 from convert.adapters.Fusion.Native.Rectangle.ReadRectDims import (
-    CheckDimFrame,
-    CheckDimLayout,
     CheckRectBind,
-    CheckRectDeps,
     CheckRectIndex,
 )
-from convert.adapters.Fusion.Native.Rectangle.ReadRectRules import (
-    ReadRectAnchor,
-    ReadRectAxes,
-    ReadRectUnits,
-)
+from convert.adapters.Fusion.Native.Rectangle.ReadRectRules import ReadRectAnchor
+from convert.adapters.Fusion.Native.Rectangle.ReadRectAxes import ReadRectAxes
+from convert.adapters.Fusion.Native.Rectangle.ReadRectUnits import ReadRectUnits
 from convert.adapters.Fusion.Native.Rectangle.RectSketchProof import RectSketchProof
 from convert.adapters.Fusion.Native.SignedPrism.ReadSignedBody import CheckSignedMass
 from convert.adapters.Fusion.State.EncodeState import EncodeState
@@ -392,7 +390,7 @@ def check_dim_cache(dimension, parameter, start, end, axis, amount):
         and SeriesItems(dimension.Fields["RefPositions"]) == (0.0, 1.0),
         "YZ dimension annotation disagrees with its retained local driver",
     )
-    CheckDimLayout(info, start, end, axis)
+    CheckDimLayout(info, start, end, axis, False)
 
 
 # The existing neutral builder can instantiate the checked plane without native state loss.

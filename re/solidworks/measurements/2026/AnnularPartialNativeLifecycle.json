@@ -1,0 +1,630 @@
+{
+  "scope": "separately sealed 135-degree SOLIDWORKS vendor-authored annular lifecycle",
+  "native_build": "34.4.1.1011",
+  "verifier_revision": "81669d72aaf919e3950f9ab47a0a5bda9162117f",
+  "first_source_authoring_summary_sha256": "9c080fdaa30fdf7e69b77f7831cff922ee7b96de377f578bdffbd23d7dac4f4a",
+  "local_native_source_catalogue_verifier_sha256": "3b8a58c2ebd2b6f9012688f3f64f8fa976a5078020373a9d16c3c150f7931541",
+  "first_source_archive_sha256": "c4299e7cf4b5844493848f8fa475c8a2c2557e1d97dab9515aadc00598c21151",
+  "separate_first_attempt": {
+    "request_sha256": "8e35c70bc2a8fa2907bc7eef31b017dbfae8bba47759000bcf94b4b3e70981fd",
+    "summary_sha256": "23c3979be3a81c89b5818ef88ffda4d633ef9c704a180b7a554410ba2eafec9d",
+    "measured_geometry_only_audit_sha256": "604d7e53eb53b708f2b4ec945791ab3f327e556eb6e7834944707dc696b7cc20",
+    "native_phases": [
+      {
+        "phase": "second",
+        "receipt_sha256s": {
+          "second-owner.json": "8521a6a8899c11071b5dcbd81e183b10e7f1ea872c91d20d1b612466053a9a9c",
+          "second-native.json": "ebc14ddb56ecb9c285467630df9abf9e7fde8acced159fd4abd7c143aa1280b0",
+          "second-startup.json": "f87818ba48888d1797490d7205c1773e94179a3d2a4f562721d94001c9aec654",
+          "second-timings.json": "f5948a1e0f1d9700ad8f021483a536be587f2166fd91882ea8698a468f43e065",
+          "second.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "P05/measurements.json": "87c78a88f72626b1ed966ebd4c0f8f5854da5076d65677016445a68734bfb073",
+          "P05/receipt.json": "4e61bc45bbd7d71f1891719c8787ce341547a314cfecf9ce410cf73230cb22c7"
+        }
+      },
+      {
+        "phase": "annular-restore",
+        "receipt_sha256s": {
+          "annular-restore-owner.json": "1d35ed332ffb80d5d38f8daee05e388c1fd81e88b9de96482b12216ae854c5f8",
+          "annular-restore-native.json": "dd38c1c23d263ff2814dd8f7503ce5964303dd9d0a2484fee2957341dfa2daa3",
+          "annular-restore-startup.json": "7e7cb77a75050c396f14d96cd6b3cf120d6a5d930e7ec2de415d763cacbecd89",
+          "annular-restore-timings.json": "e3313c7ad87367f9c3859238b2e9821c882e719e233e5b7f5e402bc34cc244f6",
+          "annular-restore.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "P05/annular-restore.json": "a8973bb1eeded767e600f55f62901d92a84c8c095c6d5eda9e0b6f557925c75a"
+        }
+      },
+      {
+        "phase": "annular-reopen",
+        "receipt_sha256s": {
+          "annular-reopen-owner.json": "0900fa4754e9f6feaa07cac93447573f0839f09c13883286cec1137b00b89b09",
+          "annular-reopen-native.json": "8c53726b9ad1edc25949a3f06d3be9ed6d14340d712beb2dce99d9a4ffa12188",
+          "annular-reopen-startup.json": "c33e5b67b3ffe711ee819d5f5f992a5a02f753d66959271b34a65e602ecc4fc0",
+          "annular-reopen-timings.json": "156a37caf0370b68816230ac0ba9359f6276f1601d075686ea55e5402e4b1ded",
+          "annular-reopen.stderr.log": "62685f732ac39d278cf2fc145678529c65cff6b8e36564485f9296d9322f6eb2",
+          "P05/annular-reopen.json": "dca19b340ed9ad77cd1e7f9adf4b3eaafea9d16fcf20fd98f2d18b8976ad55a5"
+        }
+      }
+    ],
+    "measured_drivers": {
+      "angle_deg": {
+        "value": 67.5,
+        "edited": {
+          "volume_mm3": 277.00011475323754,
+          "center_of_mass_mm": [
+            3.968264540783126,
+            2.6515095957639216,
+            4.75
+          ],
+          "body_count": 1,
+          "axis": {
+            "id": [
+              5,
+              5
+            ],
+            "construction": true,
+            "selection_type": 10,
+            "is_boss": true,
+            "operation_type": 0,
+            "thin": false,
+            "feature_parents": [
+              "AnnulusProfile",
+              "Top Plane",
+              "Origin"
+            ]
+          }
+        },
+        "restored": {
+          "volume_mm3": 554.0002295064751,
+          "center_of_mass_mm": [
+            1.5185890949995633,
+            3.6661983888198306,
+            4.75
+          ],
+          "body_count": 1,
+          "axis": {
+            "id": [
+              5,
+              5
+            ],
+            "construction": true,
+            "selection_type": 10,
+            "is_boss": true,
+            "operation_type": 0,
+            "thin": false,
+            "feature_parents": [
+              "AnnulusProfile",
+              "Top Plane",
+              "Origin"
+            ]
+          }
+        },
+        "owner_name": "angle_deg@Revolution@P05-solidworks-baseline-a.Part"
+      },
+      "height_mm": {
+        "value": 10.450000000000001,
+        "edited": {
+          "volume_mm3": 609.4002524571226,
+          "center_of_mass_mm": [
+            1.5185890949995635,
+            3.66619838881983,
+            5.2250000000000005
+          ],
+          "body_count": 1,
+          "axis": {
+            "id": [
+              5,
+              5
+            ],
+            "construction": true,
+            "selection_type": 10,
+            "is_boss": true,
+            "operation_type": 0,
+            "thin": false,
+            "feature_parents": [
+              "AnnulusProfile",
+              "Top Plane",
+              "Origin"
+            ]
+          }
+        },
+        "restored": {
+          "volume_mm3": 554.0002295064751,
+          "center_of_mass_mm": [
+            1.5185890949995637,
+            3.6661983888198306,
+            4.75
+          ],
+          "body_count": 1,
+          "axis": {
+            "id": [
+              5,
+              5
+            ],
+            "construction": true,
+            "selection_type": 10,
+            "is_boss": true,
+            "operation_type": 0,
+            "thin": false,
+            "feature_parents": [
+              "AnnulusProfile",
+              "Top Plane",
+              "Origin"
+            ]
+          }
+        },
+        "owner_name": "height_mm@AnnulusProfile@P05-solidworks-baseline-a.Part"
+      },
+      "inner_radius_mm": {
+        "value": 4.5,
+        "edited": {
+          "volume_mm3": 361.63903870561563,
+          "center_of_mass_mm": [
+            1.7953116138972083,
+            4.3342656469565695,
+            4.75
+          ],
+          "body_count": 1,
+          "axis": {
+            "id": [
+              5,
+              5
+            ],
+            "construction": true,
+            "selection_type": 10,
+            "is_boss": true,
+            "operation_type": 0,
+            "thin": false,
+            "feature_parents": [
+              "AnnulusProfile",
+              "Top Plane",
+              "Origin"
+            ]
+          }
+        },
+        "restored": {
+          "volume_mm3": 554.0002295064752,
+          "center_of_mass_mm": [
+            1.5185890949995635,
+            3.6661983888198297,
+            4.75
+          ],
+          "body_count": 1,
+          "axis": {
+            "id": [
+              5,
+              5
+            ],
+            "construction": true,
+            "selection_type": 10,
+            "is_boss": true,
+            "operation_type": 0,
+            "thin": false,
+            "feature_parents": [
+              "AnnulusProfile",
+              "Top Plane",
+              "Origin"
+            ]
+          }
+        },
+        "owner_name": "inner_radius_mm@AnnulusProfile@P05-solidworks-baseline-a.Part"
+      },
+      "outer_radius_mm": {
+        "value": 7.9750000000000005,
+        "edited": {
+          "volume_mm3": 677.5380837149837,
+          "center_of_mass_mm": [
+            1.6585647234707412,
+            4.004129449476645,
+            4.75
+          ],
+          "body_count": 1,
+          "axis": {
+            "id": [
+              5,
+              5
+            ],
+            "construction": true,
+            "selection_type": 10,
+            "is_boss": true,
+            "operation_type": 0,
+            "thin": false,
+            "feature_parents": [
+              "AnnulusProfile",
+              "Top Plane",
+              "Origin"
+            ]
+          }
+        },
+        "restored": {
+          "volume_mm3": 554.0002295064751,
+          "center_of_mass_mm": [
+            1.5185890949995635,
+            3.6661983888198306,
+            4.75
+          ],
+          "body_count": 1,
+          "axis": {
+            "id": [
+              5,
+              5
+            ],
+            "construction": true,
+            "selection_type": 10,
+            "is_boss": true,
+            "operation_type": 0,
+            "thin": false,
+            "feature_parents": [
+              "AnnulusProfile",
+              "Top Plane",
+              "Origin"
+            ]
+          }
+        },
+        "owner_name": "outer_radius_mm@AnnulusProfile@P05-solidworks-baseline-a.Part"
+      }
+    },
+    "original_driver_edit_archives": {
+      "angle_deg": {
+        "native_archive": {
+          "file": "P05-solidworks-edit-angle_deg-67.5.SLDPRT",
+          "sha256": "b48816426d82ef551cdcbae582ff1e8ca11eb3294c8ba3a7966a8816fa902958",
+          "size_bytes": 68501,
+          "save_errors": 0,
+          "save_warnings": 0
+        },
+        "cold_reopened_metrics": {
+          "volume_mm3": 277.00011475323754,
+          "center_of_mass_mm": [
+            3.968264540783126,
+            2.6515095957639216,
+            4.75
+          ],
+          "body_count": 1
+        }
+      },
+      "height_mm": {
+        "native_archive": {
+          "file": "P05-solidworks-edit-height_mm-10.45.SLDPRT",
+          "sha256": "6131864a361766a6a5f6103f3aa527d85e6cb78d5bc8bacb85c784e62e5eee6b",
+          "size_bytes": 73509,
+          "save_errors": 0,
+          "save_warnings": 0
+        },
+        "cold_reopened_metrics": {
+          "volume_mm3": 609.4002524571226,
+          "center_of_mass_mm": [
+            1.5185890949995635,
+            3.66619838881983,
+            5.2250000000000005
+          ],
+          "body_count": 1
+        }
+      },
+      "inner_radius_mm": {
+        "native_archive": {
+          "file": "P05-solidworks-edit-inner_radius_mm-4.5.SLDPRT",
+          "sha256": "f4c04f81562be345780be082366cde88f9004a8c5fd3c5ed805e7d000d2b4e23",
+          "size_bytes": 72383,
+          "save_errors": 0,
+          "save_warnings": 0
+        },
+        "cold_reopened_metrics": {
+          "volume_mm3": 361.63903870561563,
+          "center_of_mass_mm": [
+            1.7953116138972083,
+            4.3342656469565695,
+            4.75
+          ],
+          "body_count": 1
+        }
+      },
+      "outer_radius_mm": {
+        "native_archive": {
+          "file": "P05-solidworks-edit-outer_radius_mm-7.975.SLDPRT",
+          "sha256": "dc755c58c2299a8a427019a2a59395a08e9e77f06232f96c44d1dd10cd1dd69c",
+          "size_bytes": 73006,
+          "save_errors": 0,
+          "save_warnings": 0
+        },
+        "cold_reopened_metrics": {
+          "volume_mm3": 677.5380837149838,
+          "center_of_mass_mm": [
+            1.658564723470741,
+            4.004129449476645,
+            4.75
+          ],
+          "body_count": 1
+        }
+      }
+    },
+    "external_controls": {
+      "stock_before": {
+        "native_process_sha256": "b391ac35e519e39e1d4c39ea79685d5877cb7c19a4058975e17fe41384225650",
+        "native_request_sha256": "24f581bfd45a78a51915e49a1a7fe0dfdd10b5591167ceda689d40568cc31c5f",
+        "passed": true,
+        "observation": {
+          "source_sha256": "d1bbca099ccac1330024619390df3c6b76320a6a6c281a5009578b2fb63e7408",
+          "read_only": true,
+          "open_errors": 0,
+          "open_warnings": 0,
+          "states": {
+            "opened": {
+              "body_count": 1,
+              "volume_mm3": 881814.3482038013,
+              "center_of_mass_mm": [
+                0.034225857556210215,
+                -0.017878227577792647,
+                9.882160680038078
+              ]
+            },
+            "rebuilt": {
+              "body_count": 1,
+              "volume_mm3": 881814.3482038013,
+              "center_of_mass_mm": [
+                0.03422585755621045,
+                -0.017878227577793608,
+                9.88216068003808
+              ]
+            }
+          }
+        }
+      },
+      "stock_after": {
+        "native_process_sha256": "157b05a65fcbe12994af4039c4d9518ea51a264df655969e02c6a0a90f2c9f5c",
+        "native_request_sha256": "8c1c2caab01167f21eaa6a4d0fafce9243fdc6483c4b0dc3d99f65161e66619a",
+        "passed": true,
+        "observation": {
+          "source_sha256": "d1bbca099ccac1330024619390df3c6b76320a6a6c281a5009578b2fb63e7408",
+          "read_only": true,
+          "open_errors": 0,
+          "open_warnings": 0,
+          "states": {
+            "opened": {
+              "body_count": 1,
+              "volume_mm3": 881814.3482038013,
+              "center_of_mass_mm": [
+                0.034225857556210215,
+                -0.017878227577792647,
+                9.882160680038078
+              ]
+            },
+            "rebuilt": {
+              "body_count": 1,
+              "volume_mm3": 881814.3482038013,
+              "center_of_mass_mm": [
+                0.03422585755621039,
+                -0.017878227577792657,
+                9.88216068003808
+              ]
+            }
+          }
+        }
+      }
+    },
+    "forced_reopen_owner": {
+      "phase": "annular-reopen",
+      "pid": 18960,
+      "created": 134406117923180446,
+      "owned_process_exit_observed": false,
+      "forced_owned_cleanup": true,
+      "window_close_requested": true
+    },
+    "forced_reopen_volume_and_centroid": {
+      "volume_mm3": 554.0002295064752,
+      "center_of_mass_mm": [
+        1.5185890949995635,
+        3.6661983888198297,
+        4.75
+      ],
+      "body_count": 1,
+      "axis": {
+        "id": [
+          5,
+          5
+        ],
+        "construction": true,
+        "selection_type": 10,
+        "is_boss": true,
+        "operation_type": 0,
+        "thin": false,
+        "feature_parents": [
+          "AnnulusProfile",
+          "Top Plane",
+          "Origin"
+        ]
+      }
+    },
+    "measured_shape_and_bindings_pass": true,
+    "normal_exit_gate_pass": false,
+    "native_shutdown_grace_seconds": [
+      10,
+      20
+    ],
+    "watchdog_result_exit_code": 72
+  },
+  "separate_readonly_reopen_retry": {
+    "request_sha256": "0f17e9ce6cfcf3acd7f278fc4625c2d1aa2515e2d4e13e639df0c80d919c8798",
+    "summary_sha256": "50fe49fa23d472cf13f19e568c3418479dd9f1107d8458d086073e6ae3917895",
+    "old_refusal_preserved": true,
+    "native_phase": [
+      {
+        "phase": "annular-reopen",
+        "receipt_sha256s": {
+          "annular-reopen-owner.json": "d46ba4ef3164623401ac451ac5561415cee8e2de82eb4a336e75e840be361b15",
+          "annular-reopen-native.json": "07610a5ac311560ea119ef0dcd8119f2623414984cbd260a296745c6c301059a",
+          "annular-reopen-startup.json": "bc5da8800beee8d838b071e5538290ee5ec23da4e973d8fa92026c2307e46f81",
+          "annular-reopen-timings.json": "5040df520eedafd9f1633cf34f45c57cc86025ab064255954f1128eebfc5f31f",
+          "annular-reopen.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "P05/annular-reopen.json": "c2d41f64cb8b25307494d04f5ee51fc9f3c5dfb5f9b4087684520baf5fd5827e"
+        }
+      }
+    ],
+    "external_controls": {
+      "stock_before": {
+        "native_process_sha256": "30fd2477cf885f3a215dfa12677057417c9562d7bb44e4d8ff146e1d73355ec4",
+        "native_request_sha256": "24f581bfd45a78a51915e49a1a7fe0dfdd10b5591167ceda689d40568cc31c5f",
+        "passed": true,
+        "observation": {
+          "source_sha256": "d1bbca099ccac1330024619390df3c6b76320a6a6c281a5009578b2fb63e7408",
+          "read_only": true,
+          "open_errors": 0,
+          "open_warnings": 0,
+          "states": {
+            "opened": {
+              "body_count": 1,
+              "volume_mm3": 881814.3482038013,
+              "center_of_mass_mm": [
+                0.034225857556210215,
+                -0.017878227577792647,
+                9.882160680038078
+              ]
+            },
+            "rebuilt": {
+              "body_count": 1,
+              "volume_mm3": 881814.3482038013,
+              "center_of_mass_mm": [
+                0.03422585755621166,
+                -0.017878227577792637,
+                9.88216068003808
+              ]
+            }
+          }
+        }
+      },
+      "stock_after": {
+        "native_process_sha256": "d50821c6fb9666fe0ae73fe4a9740d93a0529e91e5e86ec55dcf5bf71e4aaaab",
+        "native_request_sha256": "8c1c2caab01167f21eaa6a4d0fafce9243fdc6483c4b0dc3d99f65161e66619a",
+        "passed": true,
+        "observation": {
+          "source_sha256": "d1bbca099ccac1330024619390df3c6b76320a6a6c281a5009578b2fb63e7408",
+          "read_only": true,
+          "open_errors": 0,
+          "open_warnings": 0,
+          "states": {
+            "opened": {
+              "body_count": 1,
+              "volume_mm3": 881814.3482038013,
+              "center_of_mass_mm": [
+                0.034225857556210215,
+                -0.017878227577792647,
+                9.882160680038078
+              ]
+            },
+            "rebuilt": {
+              "body_count": 1,
+              "volume_mm3": 881814.3482038013,
+              "center_of_mass_mm": [
+                0.03422585755621027,
+                -0.0178782275777927,
+                9.88216068003808
+              ]
+            }
+          }
+        }
+      }
+    },
+    "opened": {
+      "volume_mm3": 554.0002295064751,
+      "center_of_mass_mm": [
+        1.5185890949995635,
+        3.6661983888198306,
+        4.75
+      ],
+      "body_count": 1,
+      "axis": {
+        "id": [
+          5,
+          5
+        ],
+        "construction": true,
+        "selection_type": 10,
+        "is_boss": true,
+        "operation_type": 0,
+        "thin": false,
+        "feature_parents": [
+          "AnnulusProfile",
+          "Top Plane",
+          "Origin"
+        ]
+      }
+    },
+    "rebuilt": {
+      "volume_mm3": 554.0002295064751,
+      "center_of_mass_mm": [
+        1.5185890949995635,
+        3.6661983888198297,
+        4.75
+      ],
+      "body_count": 1,
+      "axis": {
+        "id": [
+          5,
+          5
+        ],
+        "construction": true,
+        "selection_type": 10,
+        "is_boss": true,
+        "operation_type": 0,
+        "thin": false,
+        "feature_parents": [
+          "AnnulusProfile",
+          "Top Plane",
+          "Origin"
+        ]
+      }
+    },
+    "open_codes": {
+      "errors": 0,
+      "warnings": 0
+    },
+    "complete_original_and_new_phase_custody": {
+      "restored_archive": {
+        "file": "P05-solidworks-final-restored.SLDPRT",
+        "sha256": "bccef5109384751b7f106b4bec21ff2e7d8a7d2c44804fa6513306edea269205",
+        "size_bytes": 72877,
+        "save_errors": 0,
+        "save_warnings": 0
+      },
+      "receipts": {
+        "ConfiguredCase.json": "75753e6848a72df597cb6326360c1c0dc8f70a4e4f38aaea546c7131d30db79d",
+        "P05/measurements.json": "87c78a88f72626b1ed966ebd4c0f8f5854da5076d65677016445a68734bfb073",
+        "P05/receipt.json": "4e61bc45bbd7d71f1891719c8787ce341547a314cfecf9ce410cf73230cb22c7",
+        "first-owner.json": "3974a2879280ffda421bf38c7dd6b8563bb7a20283a815c9045082eee59ac4f2",
+        "first-native.json": "9ab432636cb2a9a922df6859c0b1dff47770f8d749c2609b33c5fb2f1badbc50",
+        "second-owner.json": "8521a6a8899c11071b5dcbd81e183b10e7f1ea872c91d20d1b612466053a9a9c",
+        "second-native.json": "ebc14ddb56ecb9c285467630df9abf9e7fde8acced159fd4abd7c143aa1280b0",
+        "annular-restore-owner.json": "1d35ed332ffb80d5d38f8daee05e388c1fd81e88b9de96482b12216ae854c5f8",
+        "annular-restore-native.json": "dd38c1c23d263ff2814dd8f7503ce5964303dd9d0a2484fee2957341dfa2daa3",
+        "annular-reopen-owner.json": "d46ba4ef3164623401ac451ac5561415cee8e2de82eb4a336e75e840be361b15",
+        "annular-reopen-native.json": "07610a5ac311560ea119ef0dcd8119f2623414984cbd260a296745c6c301059a",
+        "P05/annular-restore.json": "a8973bb1eeded767e600f55f62901d92a84c8c095c6d5eda9e0b6f557925c75a",
+        "P05/annular-reopen.json": "c2d41f64cb8b25307494d04f5ee51fc9f3c5dfb5f9b4087684520baf5fd5827e"
+      },
+      "baseline_sha256": "c4299e7cf4b5844493848f8fa475c8a2c2557e1d97dab9515aadc00598c21151",
+      "phases": [
+        {
+          "pid": 31996,
+          "created": 134406113606484087
+        },
+        {
+          "pid": 9240,
+          "created": 134406116306439583
+        },
+        {
+          "pid": 24428,
+          "created": 134406117467664517
+        },
+        {
+          "pid": 17464,
+          "created": 134406122266371897
+        }
+      ]
+    },
+    "ordinary_release_verified": true,
+    "earlier_bytes_rehashed_unchanged": true
+  },
+  "verified_vendor_authored_source_lifecycle": true,
+  "sdk_qualification": false,
+  "public_conversion_qualified": false,
+  "original_two_case_managed_refusal_unchanged": true
+}

@@ -18,7 +18,20 @@ def ServeRecorded() -> None:
     if Route.endswith("/git/ref/heads/main"):
         print(JsonTools.dumps({"object": {"sha": "b" * 40}}))
         return
-    if "/reviews?" in Route:
+    if "/files?" in Route:
+        print(
+            JsonTools.dumps(
+                [
+                    {
+                        "filename": "Source.py",
+                        "status": "modified",
+                        "patch": "@@ -1,3 +1,3 @@\n before\n-old\n+new\n after",
+                    }
+                ]
+            )
+        )
+        return
+    if "/reviews?" in Route or "/comments?" in Route:
         print("[]")
         return
     if Route.endswith("/reviews") and Payload is not None:

@@ -1,0 +1,525 @@
+{
+  "scope": "AmberDiscovery public-route native diagnostic with independently frozen byte-color controls",
+  "candidate_sha256": "be6ffaa0424e7e127ce74bc00ec3968edcec7e28e4579a485f90bf006bb443de",
+  "request_sha256": "97eb3697c44ad9c38309c31e86a206a0f19c1284d0ec20c0d971b5adb3824466",
+  "intake_sha256": "e625dd3b8d3081761fbe0820dfb5c2203901d626251df75c2ef9b36aff6499f9",
+  "producer_revision": "e0b6017a47af8991ef9326fec10e0b0ff799c33d",
+  "producer_entry_git_blob_sha256": "ca93de4cc393c339f54a9d0699dd07d3c743f3088e80ed579afce903cc2b7eb3",
+  "source_plan_sha256": "9a1ed305b4dee506472663119a4c5e2cb88c76eade12b3cdab9d7ddf3973b81a",
+  "source_expectations_sha256": "1b9633043b6f63ce7122ce3c1eb72a76d302ad3f740961eb3c7d826ee44fa53e",
+  "frozen_native_plan_sha256": "a01d69909e51ebc02d5212d65f332966e691290b3aec69d9b1eee731bb2063a0",
+  "case": "AmberDiscovery",
+  "sdk_revision": "e0b6017a47af8991ef9326fec10e0b0ff799c33d",
+  "native_build": "2706.1.17",
+  "fusion_executable_sha256": "2cbbbc14ab4dd4dd40c21ba85861317d2d6f532abbc1b71c37835e22e7090abc",
+  "private_lifecycle_sha256": "d45d019eb3d9a7c71abafa7bd28fbc29fd676f9367424668e9a486b4a03150cd",
+  "private_diagnostic_sha256": "976d559889ba12dbb59333467f272cb3f0976b368dd82e647599911904ed9095",
+  "exact_strict_original_archive_color_rgba": [
+    0.75,
+    0.5,
+    0.25,
+    1.0
+  ],
+  "exact_strict_original_archive_color_binary64": [
+    "0x1.8000000000000p-1",
+    "0x1.0000000000000p-1",
+    "0x1.0000000000000p-2",
+    "0x1.0000000000000p+0"
+  ],
+  "exact_typed_original_archive_cap_bits": {
+    "EllipseNode": [
+      "-0x1.48f5c28f5c290p-1",
+      "0x1.d62b6ae7d566dp+0"
+    ],
+    "PlaneNode": [
+      "-0x1.48f5c28f5c290p-1",
+      "0x1.d62b6ae7d566dp+0"
+    ],
+    "PointNode": [
+      "-0x1.48f5c28f5c290p-1",
+      "0x1.d62b6ae7d566dp+0"
+    ]
+  },
+  "effective_color_control_rule": "integer RGBA byte = floor(normalized value * 255 + 0.5), independently fixed before native inspection; exact normalized typed RGBA remains separately compared",
+  "independent_exact_normalized_control_available": false,
+  "stages": [
+    {
+      "phase": "ControlBefore",
+      "input_archive_sha256": null,
+      "process_pid": 42444,
+      "process_creation_filetime": 134406031588720710,
+      "raw_stage_sha256": "4e0fdb521271425e2cac5d08f94701571c17b1e8372aea2a7833e1ee16332e18",
+      "stage_dispatch_sha256": "fea35a2c4557cdd90f2a0defab5bbfd16f1b7f2b289d1e042e5f27aba7c53942",
+      "native_stage_status": "passed",
+      "observations": {
+        "authored": {
+          "literal_d1_d3_and_planar_rim_vertex_cap_exact": true,
+          "native_bbox_stations_cm": [
+            "-0x1.48f5c28f5c290p-1",
+            "0x1.d62b6ae7d566cp+0"
+          ],
+          "owner_backlinks": true,
+          "physical_material": {
+            "id": "PrismMaterial-022",
+            "name": "Preparation amber matte"
+          },
+          "density_kg_per_cm3": 0.00126,
+          "appearance": {
+            "id": "Prism-1169",
+            "name": "Preparation amber matte Appearance"
+          },
+          "effective_appearance_color_rgba": [
+            191,
+            128,
+            64,
+            255
+          ],
+          "opaque_albedo_colorproperty_rgba": [
+            191,
+            128,
+            64,
+            255
+          ],
+          "appearance_traits": {
+            "roughness": 0.1225,
+            "hasTexture": false,
+            "isUsed": true,
+            "isValid": true,
+            "colorTexture_connected": false,
+            "normalTexture_connected": false,
+            "roughnessTexture_connected": false
+          }
+        },
+        "opened": {
+          "literal_d1_d3_and_planar_rim_vertex_cap_exact": true,
+          "native_bbox_stations_cm": [
+            "-0x1.48f5c28f5c290p-1",
+            "0x1.d62b6ae7d566cp+0"
+          ],
+          "owner_backlinks": true,
+          "physical_material": {
+            "id": "PrismMaterial-022",
+            "name": "Preparation amber matte"
+          },
+          "density_kg_per_cm3": 0.00126,
+          "appearance": {
+            "id": "Prism-1169",
+            "name": "Preparation amber matte Appearance"
+          },
+          "effective_appearance_color_rgba": [
+            191,
+            128,
+            64,
+            255
+          ],
+          "opaque_albedo_colorproperty_rgba": [
+            191,
+            128,
+            64,
+            255
+          ],
+          "appearance_traits": {
+            "roughness": 0.1225,
+            "hasTexture": false,
+            "isUsed": true,
+            "isValid": true,
+            "colorTexture_connected": false,
+            "normalTexture_connected": false,
+            "roughnessTexture_connected": false
+          }
+        },
+        "rebuilt": {
+          "literal_d1_d3_and_planar_rim_vertex_cap_exact": true,
+          "native_bbox_stations_cm": [
+            "-0x1.48f5c28f5c290p-1",
+            "0x1.d62b6ae7d566cp+0"
+          ],
+          "owner_backlinks": true,
+          "physical_material": {
+            "id": "PrismMaterial-022",
+            "name": "Preparation amber matte"
+          },
+          "density_kg_per_cm3": 0.00126,
+          "appearance": {
+            "id": "Prism-1169",
+            "name": "Preparation amber matte Appearance"
+          },
+          "effective_appearance_color_rgba": [
+            191,
+            128,
+            64,
+            255
+          ],
+          "opaque_albedo_colorproperty_rgba": [
+            191,
+            128,
+            64,
+            255
+          ],
+          "appearance_traits": {
+            "roughness": 0.1225,
+            "hasTexture": false,
+            "isUsed": true,
+            "isValid": true,
+            "colorTexture_connected": false,
+            "normalTexture_connected": false,
+            "roughnessTexture_connected": false
+          }
+        }
+      },
+      "independent_control_archive_sdk_read": {
+        "archive_sha256": "8410931cb90616a8ce29473f097726e36affd2d9409c6ab5e48f7ef19692c2e9",
+        "typed_archive_color": [
+          {
+            "asset_id": "3B258B93-891A-4A97-9AEC-148EF2F17F19_Post2015",
+            "rgba": [
+              0.7490196228027344,
+              0.501960813999176,
+              0.250980406999588,
+              1.0
+            ]
+          }
+        ],
+        "strict_read": "passed",
+        "strict_read_colors": [
+          [
+            0.7490196228027344,
+            0.501960813999176,
+            0.250980406999588,
+            1.0
+          ]
+        ]
+      }
+    },
+    {
+      "phase": "Probe1Candidate",
+      "input_archive_sha256": "be6ffaa0424e7e127ce74bc00ec3968edcec7e28e4579a485f90bf006bb443de",
+      "process_pid": 1572,
+      "process_creation_filetime": 134406031917356596,
+      "raw_stage_sha256": "d020ee462e498e0b17df8f043c161be947a9723c4f663a1938f7c1099d039716",
+      "stage_dispatch_sha256": "ae76193c564f172f1e37b99fb453ab6c08a7399e6757a10848fa8d891703d4f0",
+      "native_stage_status": "failed",
+      "observations": {
+        "opened": {
+          "literal_d1_d3_and_planar_rim_vertex_cap_exact": true,
+          "native_bbox_stations_cm": [
+            "-0x1.48f5c28f5c290p-1",
+            "0x1.d62b6ae7d566cp+0"
+          ],
+          "owner_backlinks": true,
+          "physical_material": {
+            "id": "a1684e66-e060-4254-aaa1-1130b4f1cfa3",
+            "name": "Preparation amber matte"
+          },
+          "density_kg_per_cm3": 0.0012599999999999998,
+          "appearance": {
+            "id": "61e33e3c-2215-49d0-822f-9d15b6c27d7e",
+            "name": "Preparation amber matte Appearance"
+          },
+          "effective_appearance_color_rgba": [
+            191,
+            127,
+            63,
+            255
+          ],
+          "opaque_albedo_colorproperty_rgba": [
+            191,
+            128,
+            64,
+            255
+          ],
+          "appearance_traits": {
+            "roughness": 0.2,
+            "hasTexture": false,
+            "isUsed": true,
+            "isValid": true,
+            "colorTexture_connected": false,
+            "normalTexture_connected": false,
+            "roughnessTexture_connected": false
+          }
+        },
+        "rebuilt": {
+          "literal_d1_d3_and_planar_rim_vertex_cap_exact": true,
+          "native_bbox_stations_cm": [
+            "-0x1.48f5c28f5c290p-1",
+            "0x1.d62b6ae7d566cp+0"
+          ],
+          "owner_backlinks": true,
+          "physical_material": {
+            "id": "a1684e66-e060-4254-aaa1-1130b4f1cfa3",
+            "name": "Preparation amber matte"
+          },
+          "density_kg_per_cm3": 0.00126,
+          "appearance": {
+            "id": "61e33e3c-2215-49d0-822f-9d15b6c27d7e",
+            "name": "Preparation amber matte Appearance"
+          },
+          "effective_appearance_color_rgba": [
+            191,
+            127,
+            63,
+            255
+          ],
+          "opaque_albedo_colorproperty_rgba": [
+            191,
+            128,
+            64,
+            255
+          ],
+          "appearance_traits": {
+            "roughness": 0.2,
+            "hasTexture": false,
+            "isUsed": true,
+            "isValid": true,
+            "colorTexture_connected": false,
+            "normalTexture_connected": false,
+            "roughnessTexture_connected": false
+          }
+        }
+      },
+      "failed_before_edit": true
+    },
+    {
+      "phase": "Probe2Candidate",
+      "input_archive_sha256": "be6ffaa0424e7e127ce74bc00ec3968edcec7e28e4579a485f90bf006bb443de",
+      "process_pid": 41840,
+      "process_creation_filetime": 134406032206471511,
+      "raw_stage_sha256": "db07740a4ba93f88bfcc419bfc8444bb5de09ea283d754e06770d8e096adcade",
+      "stage_dispatch_sha256": "ed2ff9c3378c07d3bb425c223c5abb2ccc780c979df31e0aa76b9325e797d96d",
+      "native_stage_status": "failed",
+      "observations": {
+        "opened": {
+          "literal_d1_d3_and_planar_rim_vertex_cap_exact": true,
+          "native_bbox_stations_cm": [
+            "-0x1.48f5c28f5c290p-1",
+            "0x1.d62b6ae7d566cp+0"
+          ],
+          "owner_backlinks": true,
+          "physical_material": {
+            "id": "a1684e66-e060-4254-aaa1-1130b4f1cfa3",
+            "name": "Preparation amber matte"
+          },
+          "density_kg_per_cm3": 0.0012599999999999998,
+          "appearance": {
+            "id": "61e33e3c-2215-49d0-822f-9d15b6c27d7e",
+            "name": "Preparation amber matte Appearance"
+          },
+          "effective_appearance_color_rgba": [
+            191,
+            127,
+            63,
+            255
+          ],
+          "opaque_albedo_colorproperty_rgba": [
+            191,
+            128,
+            64,
+            255
+          ],
+          "appearance_traits": {
+            "roughness": 0.2,
+            "hasTexture": false,
+            "isUsed": true,
+            "isValid": true,
+            "colorTexture_connected": false,
+            "normalTexture_connected": false,
+            "roughnessTexture_connected": false
+          }
+        },
+        "rebuilt": {
+          "literal_d1_d3_and_planar_rim_vertex_cap_exact": true,
+          "native_bbox_stations_cm": [
+            "-0x1.48f5c28f5c290p-1",
+            "0x1.d62b6ae7d566cp+0"
+          ],
+          "owner_backlinks": true,
+          "physical_material": {
+            "id": "a1684e66-e060-4254-aaa1-1130b4f1cfa3",
+            "name": "Preparation amber matte"
+          },
+          "density_kg_per_cm3": 0.00126,
+          "appearance": {
+            "id": "61e33e3c-2215-49d0-822f-9d15b6c27d7e",
+            "name": "Preparation amber matte Appearance"
+          },
+          "effective_appearance_color_rgba": [
+            191,
+            127,
+            63,
+            255
+          ],
+          "opaque_albedo_colorproperty_rgba": [
+            191,
+            128,
+            64,
+            255
+          ],
+          "appearance_traits": {
+            "roughness": 0.2,
+            "hasTexture": false,
+            "isUsed": true,
+            "isValid": true,
+            "colorTexture_connected": false,
+            "normalTexture_connected": false,
+            "roughnessTexture_connected": false
+          }
+        }
+      },
+      "failed_before_edit": true
+    },
+    {
+      "phase": "ControlAfter",
+      "input_archive_sha256": null,
+      "process_pid": 24268,
+      "process_creation_filetime": 134406032493504037,
+      "raw_stage_sha256": "9f4ce038f67397ca7643743ec6f335581923fa1a5116dcedafa5f59e8d0a9d0f",
+      "stage_dispatch_sha256": "4b09660a7a232a6919dd95da36dfa3d142618e3058a86b34311507627ab1cf5e",
+      "native_stage_status": "passed",
+      "observations": {
+        "authored": {
+          "literal_d1_d3_and_planar_rim_vertex_cap_exact": true,
+          "native_bbox_stations_cm": [
+            "-0x1.48f5c28f5c290p-1",
+            "0x1.d62b6ae7d566cp+0"
+          ],
+          "owner_backlinks": true,
+          "physical_material": {
+            "id": "PrismMaterial-022",
+            "name": "Preparation amber matte"
+          },
+          "density_kg_per_cm3": 0.00126,
+          "appearance": {
+            "id": "Prism-1169",
+            "name": "Preparation amber matte Appearance"
+          },
+          "effective_appearance_color_rgba": [
+            191,
+            128,
+            64,
+            255
+          ],
+          "opaque_albedo_colorproperty_rgba": [
+            191,
+            128,
+            64,
+            255
+          ],
+          "appearance_traits": {
+            "roughness": 0.1225,
+            "hasTexture": false,
+            "isUsed": true,
+            "isValid": true,
+            "colorTexture_connected": false,
+            "normalTexture_connected": false,
+            "roughnessTexture_connected": false
+          }
+        },
+        "opened": {
+          "literal_d1_d3_and_planar_rim_vertex_cap_exact": true,
+          "native_bbox_stations_cm": [
+            "-0x1.48f5c28f5c290p-1",
+            "0x1.d62b6ae7d566cp+0"
+          ],
+          "owner_backlinks": true,
+          "physical_material": {
+            "id": "PrismMaterial-022",
+            "name": "Preparation amber matte"
+          },
+          "density_kg_per_cm3": 0.00126,
+          "appearance": {
+            "id": "Prism-1169",
+            "name": "Preparation amber matte Appearance"
+          },
+          "effective_appearance_color_rgba": [
+            191,
+            128,
+            64,
+            255
+          ],
+          "opaque_albedo_colorproperty_rgba": [
+            191,
+            128,
+            64,
+            255
+          ],
+          "appearance_traits": {
+            "roughness": 0.1225,
+            "hasTexture": false,
+            "isUsed": true,
+            "isValid": true,
+            "colorTexture_connected": false,
+            "normalTexture_connected": false,
+            "roughnessTexture_connected": false
+          }
+        },
+        "rebuilt": {
+          "literal_d1_d3_and_planar_rim_vertex_cap_exact": true,
+          "native_bbox_stations_cm": [
+            "-0x1.48f5c28f5c290p-1",
+            "0x1.d62b6ae7d566cp+0"
+          ],
+          "owner_backlinks": true,
+          "physical_material": {
+            "id": "PrismMaterial-022",
+            "name": "Preparation amber matte"
+          },
+          "density_kg_per_cm3": 0.00126,
+          "appearance": {
+            "id": "Prism-1169",
+            "name": "Preparation amber matte Appearance"
+          },
+          "effective_appearance_color_rgba": [
+            191,
+            128,
+            64,
+            255
+          ],
+          "opaque_albedo_colorproperty_rgba": [
+            191,
+            128,
+            64,
+            255
+          ],
+          "appearance_traits": {
+            "roughness": 0.1225,
+            "hasTexture": false,
+            "isUsed": true,
+            "isValid": true,
+            "colorTexture_connected": false,
+            "normalTexture_connected": false,
+            "roughnessTexture_connected": false
+          }
+        }
+      },
+      "independent_control_archive_sdk_read": {
+        "archive_sha256": "168112dd6d60bb229fe2173a3e8a810f216abdf2bb93302bba2b7961877890a3",
+        "typed_archive_color": [
+          {
+            "asset_id": "74618BB7-441B-4AD0-8EA1-B3CE5F02426B_Post2015",
+            "rgba": [
+              0.7490196228027344,
+              0.501960813999176,
+              0.250980406999588,
+              1.0
+            ]
+          }
+        ],
+        "strict_read": "passed",
+        "strict_read_colors": [
+          [
+            0.7490196228027344,
+            0.501960813999176,
+            0.250980406999588,
+            1.0
+          ]
+        ]
+      }
+    }
+  ],
+  "native_probe_edits_executed": 0,
+  "candidate_archives_exported": 0,
+  "public_conversion_qualified": false,
+  "both_slots_idle_after": true,
+  "original_teal_candidate_dispatched": false,
+  "original_teal_candidate_sha256": "13fee293466ae2aeffd3bbd3f4a1150ec22ecba8dee8164956f71b707ccbf9d5"
+}

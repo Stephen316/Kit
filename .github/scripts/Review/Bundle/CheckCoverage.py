@@ -10,9 +10,19 @@ def CheckCoverage(Context: dict[str, object]) -> None:
     ProcessTools.run(
         [
             "node",
-            str(Path(__file__).with_name("Validate.cjs")),
-            "ReviewInput/Bundle/Manifest.json",
-            "ReviewCoverage/Reads.jsonl",
+            (
+                str(Path(__file__).with_name("Scoped") / "CheckScope.cjs")
+                if "review_scope" in Context
+                else str(Path(__file__).with_name("Validate.cjs"))
+            ),
+            *(
+                []
+                if "review_scope" in Context
+                else [
+                    "ReviewInput/Bundle/Manifest.json",
+                    "ReviewCoverage/Reads.jsonl",
+                ]
+            ),
             str(BundleData["sha256"]),
         ],
         check=True,

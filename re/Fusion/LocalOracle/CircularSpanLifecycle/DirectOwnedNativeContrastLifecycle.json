@@ -1,0 +1,481 @@
+{
+  "scope": "One source-free, model-derived, two-sided Fusion lifecycle with independent material and appearance controls",
+  "case": "OwnedNativeContrast",
+  "packet_sha256": "34d4bd68a1f0192d8c0320e44de5bfd93c9f4dd20c8edfaf4014e7f581691c6a",
+  "producer_revision": "ad03a5c3becaaf1730b88c7b0ca90b462da26d3d",
+  "producer_receipt_sha256": "56b24a943a052225224df5071002539d92d9a19f14ceffd517738f4f20a28e99",
+  "producer_sdk_revision": "1550ab5097b6faa16507fb504052ca64d90ddfed",
+  "candidate_sha256": "bb8d0da3371d877c3e44ec241a0e7038fffeaf23b3bcd6f80956ad76f7b5e732",
+  "request_sha256": "b0f7b71e0f5a1a572f7f15259af7a42c710e82b76c9a36d938f1eebb5a4e187f",
+  "fresh_sdk_revision": "9f84f440e464e9cfc74f2fb92cc1f2a026ab3c02",
+  "fresh_offline_preflight_sha256": "a28c0e7a793aebc8a25c3f37bafe35584ec39fd16145dcee5cd87a0a2ec74356",
+  "fresh_strict_sdk_read_receipt_sha256": "916c18c24ed170fd99ee107a775872a1b97d785dcbeb046cef9fe5ca1b823261",
+  "private_native_summary_sha256": "c8605ba558b512cc7c568a8d97b03445d2011efcd8b92b2d2454846df17e25a5",
+  "fusion_build": "2706.1.17",
+  "fusion_executable_sha256": "2cbbbc14ab4dd4dd40c21ba85861317d2d6f532abbc1b71c37835e22e7090abc",
+  "ordered_native_stages": [
+    {
+      "phase": "ControlBefore",
+      "input_sha256": null,
+      "raw_stage_sha256": "2bb4ca244042a5b2750c6196a1c9df3eb7be66807bf0ff98fdaebcd2f1be5ae8",
+      "dispatch_sha256": "1858ad21029d1b23d02955762f5b23402c58ead3bff164fbc792cfbf4f7293bd",
+      "process_pid": 34616,
+      "process_creation_filetime": 134406011937877578,
+      "archive_sha256": {
+        "Control.f3d": "2ca2509d56f4c65b180ca90c4fa75990c5a287bbc41ba3061e4298f29e1d7e7d"
+      },
+      "measurements": {
+        "authored": {
+          "drivers": {
+            "d1": [
+              "20 mm",
+              2.0
+            ],
+            "d3": [
+              "5 mm",
+              0.5
+            ]
+          },
+          "volume_cm3": 7.853981633974148,
+          "area_cm2": 21.991148575128552,
+          "center_cm": [
+            2.0,
+            1.4999999999999998,
+            0.75
+          ],
+          "mass_kg": 0.007853981633974485,
+          "density_kg_per_cm3": 0.001,
+          "material_name": "Kit Generic Material",
+          "appearance_name": "Kit Generic Material Appearance",
+          "appearance_rgba": [
+            204,
+            204,
+            204,
+            255
+          ],
+          "timeline": [
+            "Circle sketch",
+            "Circular two-sided extrusion"
+          ]
+        }
+      }
+    },
+    {
+      "phase": "Probe1Candidate",
+      "input_sha256": "bb8d0da3371d877c3e44ec241a0e7038fffeaf23b3bcd6f80956ad76f7b5e732",
+      "raw_stage_sha256": "a276cbade5c371b32d891806b41d41528649ac1d8c0fb622a84139c1d850e206",
+      "dispatch_sha256": "1141aea6a554a128c13c965b9a461991a25c3ca1e188e2788dcedf28d8076e6b",
+      "process_pid": 26532,
+      "process_creation_filetime": 134406012345675032,
+      "archive_sha256": {
+        "Edited.f3d": "920c633d490201d3aff83d63df22beb075dcf79b07a7627f227a5870b8528ba5",
+        "Restored.f3d": "001cfaa3c5191e9e1224eb45deadecfac18c78672affaf80d21bbc60ee6efe97"
+      },
+      "measurements": {
+        "rebuilt": {
+          "drivers": {
+            "d1": [
+              "20 mm",
+              2.0
+            ],
+            "d3": [
+              "5 mm",
+              0.5
+            ]
+          },
+          "volume_cm3": 7.853981633974148,
+          "area_cm2": 21.991148575128552,
+          "center_cm": [
+            2.0,
+            1.4999999999999998,
+            0.75
+          ],
+          "mass_kg": 0.007853981633974485,
+          "density_kg_per_cm3": 0.001
+        },
+        "edited": {
+          "drivers": {
+            "d1": [
+              "23.125 mm",
+              2.3125
+            ],
+            "d3": [
+              "5 mm",
+              0.5
+            ]
+          },
+          "volume_cm3": 8.835729338220917,
+          "area_cm2": 23.954643983622173,
+          "center_cm": [
+            2.0000000000000004,
+            1.5,
+            0.90625
+          ],
+          "mass_kg": 0.008835729338221293,
+          "density_kg_per_cm3": 0.001
+        },
+        "restored": {
+          "drivers": {
+            "d1": [
+              "20 mm",
+              2.0
+            ],
+            "d3": [
+              "5 mm",
+              0.5
+            ]
+          },
+          "volume_cm3": 7.853981633974148,
+          "area_cm2": 21.991148575128552,
+          "center_cm": [
+            2.0,
+            1.4999999999999998,
+            0.75
+          ],
+          "mass_kg": 0.007853981633974485,
+          "density_kg_per_cm3": 0.001
+        }
+      }
+    },
+    {
+      "phase": "Probe1ReopenEdited",
+      "input_sha256": "920c633d490201d3aff83d63df22beb075dcf79b07a7627f227a5870b8528ba5",
+      "raw_stage_sha256": "12925711972d5aa752f58449e031041c10056e961a2e82d554127b6a616b6de6",
+      "dispatch_sha256": "05b8b93567ae786c04f085e6a22e5635684864156fa477e3faba2e93e30ebc76",
+      "process_pid": 38748,
+      "process_creation_filetime": 134406012613917881,
+      "archive_sha256": {}
+    },
+    {
+      "phase": "Probe1ReopenRestored",
+      "input_sha256": "001cfaa3c5191e9e1224eb45deadecfac18c78672affaf80d21bbc60ee6efe97",
+      "raw_stage_sha256": "35f5bbd2207bfe5b4cb787da6b17f3f12490c15ff0ea3adcbf9cc5382e5e7518",
+      "dispatch_sha256": "82e1722a776079ae9981aa3a8fe1f6abba34192dc8c3cb00ac5df314999728f4",
+      "process_pid": 39644,
+      "process_creation_filetime": 134406012883160032,
+      "archive_sha256": {}
+    },
+    {
+      "phase": "Probe2Candidate",
+      "input_sha256": "bb8d0da3371d877c3e44ec241a0e7038fffeaf23b3bcd6f80956ad76f7b5e732",
+      "raw_stage_sha256": "d64a0e0f3a204fd78ba60b3cff81af5b1a3727c332bca014a44ed398e2c3e988",
+      "dispatch_sha256": "ce0c3829b6acbe4d40cf400d42e36c9728eaae1170779552b9aef692c4813111",
+      "process_pid": 34624,
+      "process_creation_filetime": 134406013191801759,
+      "archive_sha256": {
+        "Edited.f3d": "2c3d68ce43be7bb918267e225115d6ff3f1bb0d35a3c00e0712575de6ba59f96",
+        "Restored.f3d": "5e45c1e6576a30f7471f8c74d2a7ba22b300b14f75cc0a9e33615a350d02549d"
+      },
+      "measurements": {
+        "rebuilt": {
+          "drivers": {
+            "d1": [
+              "20 mm",
+              2.0
+            ],
+            "d3": [
+              "5 mm",
+              0.5
+            ]
+          },
+          "volume_cm3": 7.853981633974148,
+          "area_cm2": 21.991148575128552,
+          "center_cm": [
+            2.0,
+            1.4999999999999998,
+            0.75
+          ],
+          "mass_kg": 0.007853981633974485,
+          "density_kg_per_cm3": 0.001
+        },
+        "edited": {
+          "drivers": {
+            "d1": [
+              "20 mm",
+              2.0
+            ],
+            "d3": [
+              "10.375 mm",
+              1.0375
+            ]
+          },
+          "volume_cm3": 9.542587685278589,
+          "area_cm2": 25.36836067773758,
+          "center_cm": [
+            2.0,
+            1.4999999999999998,
+            0.48124999999999996
+          ],
+          "mass_kg": 0.009542587685278998,
+          "density_kg_per_cm3": 0.001
+        },
+        "restored": {
+          "drivers": {
+            "d1": [
+              "20 mm",
+              2.0
+            ],
+            "d3": [
+              "5 mm",
+              0.5
+            ]
+          },
+          "volume_cm3": 7.853981633974148,
+          "area_cm2": 21.991148575128552,
+          "center_cm": [
+            2.0,
+            1.4999999999999998,
+            0.75
+          ],
+          "mass_kg": 0.007853981633974485,
+          "density_kg_per_cm3": 0.001
+        }
+      }
+    },
+    {
+      "phase": "Probe2ReopenEdited",
+      "input_sha256": "2c3d68ce43be7bb918267e225115d6ff3f1bb0d35a3c00e0712575de6ba59f96",
+      "raw_stage_sha256": "1a7d4a0c98ec89af43b0bc4d1c84a044a01e5e2cba27b130d28103210c514f1e",
+      "dispatch_sha256": "ba8e61916f71abc5e706a709d234b08dc10144395bb8b087a45d8aacd034c0bd",
+      "process_pid": 21264,
+      "process_creation_filetime": 134406013478796056,
+      "archive_sha256": {}
+    },
+    {
+      "phase": "Probe2ReopenRestored",
+      "input_sha256": "5e45c1e6576a30f7471f8c74d2a7ba22b300b14f75cc0a9e33615a350d02549d",
+      "raw_stage_sha256": "e9e4adb730b9538ddac6cd0b565f6488ef002cdca6cb768bcbbf96a594cf27f0",
+      "dispatch_sha256": "e91372bc0154cc55fab3021d516801cc5ac745bc729e5e20516fdca4dfaaaad6",
+      "process_pid": 38944,
+      "process_creation_filetime": 134406013747505758,
+      "archive_sha256": {}
+    },
+    {
+      "phase": "ControlAfter",
+      "input_sha256": null,
+      "raw_stage_sha256": "b563d7770b123b83831dfcbe287d60c7702ca286485d7b9d1de1d6535413c567",
+      "dispatch_sha256": "ee7a08bef9ae30676339085836bec19d9b550a38b09149e28faa58a6ebbe9a1b",
+      "process_pid": 35868,
+      "process_creation_filetime": 134406014059376335,
+      "archive_sha256": {
+        "Control.f3d": "9f14cab948194ec743e0b45ad18ce8c43d9d5b473e45b53918fc83fbf80e7c76"
+      },
+      "measurements": {
+        "authored": {
+          "drivers": {
+            "d1": [
+              "20 mm",
+              2.0
+            ],
+            "d3": [
+              "5 mm",
+              0.5
+            ]
+          },
+          "volume_cm3": 7.853981633974148,
+          "area_cm2": 21.991148575128552,
+          "center_cm": [
+            2.0,
+            1.4999999999999998,
+            0.75
+          ],
+          "mass_kg": 0.007853981633974485,
+          "density_kg_per_cm3": 0.001,
+          "material_name": "Kit Generic Material",
+          "appearance_name": "Kit Generic Material Appearance",
+          "appearance_rgba": [
+            204,
+            204,
+            204,
+            255
+          ],
+          "timeline": [
+            "Circle sketch",
+            "Circular two-sided extrusion"
+          ]
+        }
+      }
+    }
+  ],
+  "strict_sdk_reads": {
+    "Probe1Edited": {
+      "save_sha256": "920c633d490201d3aff83d63df22beb075dcf79b07a7627f227a5870b8528ba5",
+      "status": "read",
+      "exact_baseline_graph": false,
+      "baseline_graph_differences": [
+        {
+          "path": "/bodies/$tuple/0/material_id",
+          "difference_type": "changed_value"
+        },
+        {
+          "path": "/bodies/$tuple/0/topology/bounding_box/maximum/z",
+          "candidate_value": 20.0,
+          "save_value": 23.125,
+          "ulp_delta": 879609302220800
+        },
+        {
+          "path": "/bodies/$tuple/0/topology/surface_area",
+          "candidate_value": 2199.114857512855,
+          "save_value": 2395.4643983622173,
+          "ulp_delta": 431777206544705
+        },
+        {
+          "path": "/bodies/$tuple/0/topology/volume",
+          "candidate_value": 7853.981633974483,
+          "save_value": 8835.729338221294,
+          "ulp_delta": 725549070104331
+        },
+        {
+          "path": "/brep/curves/$tuple/1/center/z",
+          "candidate_value": 20.0,
+          "save_value": 23.125,
+          "ulp_delta": 879609302220800
+        },
+        {
+          "path": "/brep/surfaces/$tuple/2/origin/z",
+          "candidate_value": 20.0,
+          "save_value": 23.125,
+          "ulp_delta": 879609302220800
+        },
+        {
+          "path": "/brep/vertices/$tuple/1/point/z",
+          "candidate_value": 20.0,
+          "save_value": 23.125,
+          "ulp_delta": 879609302220800
+        },
+        {
+          "path": "/materials/$tuple/0/id",
+          "difference_type": "changed_value"
+        },
+        {
+          "path": "/parameters/$tuple/0/expression/source",
+          "difference_type": "changed_value"
+        },
+        {
+          "path": "/parameters/$tuple/0/value/value",
+          "candidate_value": 20.0,
+          "save_value": 23.125,
+          "ulp_delta": 879609302220800
+        }
+      ],
+      "baseline_graph_difference_count": 10,
+      "normalized_graph_sha256": "14d274dda1d7e3a8bdb1f47ab03a9971ec886991eb01dcb984e19cdf921c7ff6",
+      "pinned_semantic_fields_match": true,
+      "checked_physical_metrics_max_ulp": 0
+    },
+    "Probe1Restored": {
+      "save_sha256": "001cfaa3c5191e9e1224eb45deadecfac18c78672affaf80d21bbc60ee6efe97",
+      "status": "read",
+      "exact_baseline_graph": false,
+      "baseline_graph_differences": [
+        {
+          "path": "/bodies/$tuple/0/material_id",
+          "difference_type": "changed_value"
+        },
+        {
+          "path": "/materials/$tuple/0/id",
+          "difference_type": "changed_value"
+        }
+      ],
+      "baseline_graph_difference_count": 2,
+      "normalized_graph_sha256": "929bd5afcda0a83759ba4afd11b3e4ad1cd1ecb04f4c9f15bbc1d840625ff311",
+      "pinned_semantic_fields_match": true,
+      "checked_physical_metrics_max_ulp": 0
+    },
+    "Probe2Edited": {
+      "save_sha256": "2c3d68ce43be7bb918267e225115d6ff3f1bb0d35a3c00e0712575de6ba59f96",
+      "status": "read",
+      "exact_baseline_graph": false,
+      "baseline_graph_differences": [
+        {
+          "path": "/bodies/$tuple/0/material_id",
+          "difference_type": "changed_value"
+        },
+        {
+          "path": "/bodies/$tuple/0/topology/bounding_box/minimum/z",
+          "candidate_value": -5.0,
+          "save_value": -10.375,
+          "ulp_delta": 4714705859903488
+        },
+        {
+          "path": "/bodies/$tuple/0/topology/surface_area",
+          "candidate_value": 2199.114857512855,
+          "save_value": 2536.836067773758,
+          "ulp_delta": 742656795256892
+        },
+        {
+          "path": "/bodies/$tuple/0/topology/volume",
+          "candidate_value": 7853.981633974483,
+          "save_value": 9542.587685278997,
+          "ulp_delta": 1114148555994565
+        },
+        {
+          "path": "/brep/curves/$tuple/0/center/z",
+          "candidate_value": -5.0,
+          "save_value": -10.375,
+          "ulp_delta": 4714705859903488
+        },
+        {
+          "path": "/brep/surfaces/$tuple/0/origin/z",
+          "candidate_value": -5.0,
+          "save_value": -10.375,
+          "ulp_delta": 4714705859903488
+        },
+        {
+          "path": "/brep/surfaces/$tuple/1/origin/z",
+          "candidate_value": -5.0,
+          "save_value": -10.375,
+          "ulp_delta": 4714705859903488
+        },
+        {
+          "path": "/brep/vertices/$tuple/0/point/z",
+          "candidate_value": -5.0,
+          "save_value": -10.375,
+          "ulp_delta": 4714705859903488
+        },
+        {
+          "path": "/materials/$tuple/0/id",
+          "difference_type": "changed_value"
+        },
+        {
+          "path": "/parameters/$tuple/2/expression/source",
+          "difference_type": "changed_value"
+        },
+        {
+          "path": "/parameters/$tuple/2/value/value",
+          "candidate_value": 5.0,
+          "save_value": 10.375,
+          "ulp_delta": 4714705859903488
+        }
+      ],
+      "baseline_graph_difference_count": 11,
+      "normalized_graph_sha256": "1df536c1d33f931f2a0dba0bcf44c85b383bbf02b639079a31cac5807f6c53ae",
+      "pinned_semantic_fields_match": true,
+      "checked_physical_metrics_max_ulp": 0
+    },
+    "Probe2Restored": {
+      "save_sha256": "5e45c1e6576a30f7471f8c74d2a7ba22b300b14f75cc0a9e33615a350d02549d",
+      "status": "read",
+      "exact_baseline_graph": false,
+      "baseline_graph_differences": [
+        {
+          "path": "/bodies/$tuple/0/material_id",
+          "difference_type": "changed_value"
+        },
+        {
+          "path": "/materials/$tuple/0/id",
+          "difference_type": "changed_value"
+        }
+      ],
+      "baseline_graph_difference_count": 2,
+      "normalized_graph_sha256": "929bd5afcda0a83759ba4afd11b3e4ad1cd1ecb04f4c9f15bbc1d840625ff311",
+      "pinned_semantic_fields_match": true,
+      "checked_physical_metrics_max_ulp": 0
+    }
+  },
+  "control_bracket_chronology_verified": true,
+  "idle_slot_after": true,
+  "native_bracket_completed": true,
+  "exact_restored_graph_equal": false,
+  "full_source_and_public_conversion_qualification": false
+}

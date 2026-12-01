@@ -886,52 +886,32 @@ jobs:
           upload: never
           upload-database: false
 
+      - name: Verify exact dependency ownership build
+        run: |
+          npm ci --ignore-scripts --prefix re/automation/Planning/Board
+          npm run build --prefix re/automation/Planning/Board
+          git diff --exit-code -- Documentation/Planning/Generated/Board.js Documentation/Planning/Generated/Board.css Documentation/Planning/Generated/BoardSourceMap.json Documentation/Planning/BundleManifest.json
+
       - name: Block reported findings
         run: |
-          mapfile -d '' SarifFiles < <(
-            find CodeqlResults -type f -name '*.sarif' -print0
-          )
-          if [ "${#SarifFiles[@]}" -eq 0 ]; then
-            echo "::error::CodeQL produced no SARIF output"
-            exit 1
+          Status=0
+          python3 -m tools.Security.Codeql.CheckFindings || Status=$?
+          if [ -f CodeqlSummary.md ]; then
+            cat CodeqlSummary.md >> "$GITHUB_STEP_SUMMARY"
           fi
-          FindingCount="$(
-            jq -s '[
-              .[].runs[]?.results[]?
-              | select(any(.suppressions[]?; .kind == "inSource") | not)
-            ] | length' "${SarifFiles[@]}"
-          )"
-          if [ "$FindingCount" -ne 0 ]; then
-            jq -rs '
-              .[]
-              | .runs[]?
-              | .results[]?
-              | select(any(.suppressions[]?; .kind == "inSource") | not)
-              | {
-                  Rule: (.ruleId // "unknown-rule"),
-                  Level: (.level // "warning"),
-                  Message: (
-                    (.message.text // .message.markdown // "No message")
-                    | gsub("[\\r\\n]+"; " ")
-                  ),
-                  Uri: (
-                    .locations[0].physicalLocation.artifactLocation.uri
-                    // "unknown-location"
-                  ),
-                  Line: (
-                    .locations[0].physicalLocation.region.startLine // 0
-                  ),
-                  Column: (
-                    .locations[0].physicalLocation.region.startColumn // 0
-                  )
-                }
-              | "\(.Uri):\(.Line):\(.Column): "
-                + "[\(.Level)] \(.Rule): \(.Message)"
-            ' "${SarifFiles[@]}"
-            echo "::error::CodeQL reported $FindingCount blocking findings"
-            exit 1
-          fi
-          echo "CodeQL reported no findings"
+          exit "$Status"
+
+      - name: Retain all findings and dependency classifications
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: CodeqlEvidence-${{ matrix.language }}
+          path: |
+            CodeqlResults
+            CodeqlClassification.json
+            CodeqlSummary.md
+          if-no-files-found: warn
+          retention-days: 14
 
   bandit:
     needs: test-plan

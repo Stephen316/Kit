@@ -1,0 +1,53 @@
+{
+  "scope": "Two separately sealed control-only intrinsic appearance authoring trials",
+  "fusion_build": "2706.1.17",
+  "attempts": [
+    {
+      "case": "EndpointInheritedAppearanceTrial",
+      "scope": "observer guarded for a design object before accounting for the actual FusionDocument parent",
+      "request_sha256": "57bd73c6f02740c4d50a3ad926a1f4d1f0a741cff2106e7e145c49b339346d88",
+      "observer_sha256": "34b1f7a5c1a976c3e4b702b66492f697f778bf9f7d3344026b53f59af81504af",
+      "dispatch_sha256": "b554b7338a72bbcfd260b8ba9887f33f4555632f4acc162dd4f27479ca3633ac",
+      "terminal_summary_sha256": "4daabd0b0a0fb3350eb80645f05d13abd73d80190e9aec947700e833123d08e1",
+      "native_stage_sha256": "89cb28c1350afec53a2a17b366b82555bd7976a7e53552bd0858b2d76d302cdf",
+      "source_archives_supplied": 0,
+      "control_archives_saved": 0,
+      "native_process_pid": 27876,
+      "native_process_creation_filetime": 134406050697872984,
+      "measured_checkpoints_reached": [
+        "single fresh document",
+        "copied body physical material supplies a native appearance object"
+      ],
+      "terminal_diagnostic": "RuntimeError: intrinsic appearance parent is outside the task design: adsk::fusion::FusionDocument",
+      "failed_operation": "author_control",
+      "idle_after": true
+    },
+    {
+      "case": "EndpointInheritedAppearanceDocumentOwnerTrial",
+      "scope": "the requested intrinsic appearance label did not read back after assigning Appearance.name",
+      "request_sha256": "e7445aeb85e8e4c0732946102d321c2f53ed9982c94fd0ed77b96bf8e38e40d5",
+      "observer_sha256": "ccb4769baf9b344afe8d8786b6d58138a8694e04fd74404eb4506c2af2453fe8",
+      "dispatch_sha256": "255ffff515374ee649bbad406aff801652ac5d8b7770c410c099dba73d211216",
+      "terminal_summary_sha256": "42b375b9c876a00361adfa523c325ea14791f02e5f1875fcdca9dd77cf233249",
+      "native_stage_sha256": "eee20bfec5552578168ec45e980f0be448dfc7258b0251f51392e7414a9fab92",
+      "source_archives_supplied": 0,
+      "control_archives_saved": 0,
+      "native_process_pid": 7184,
+      "native_process_creation_filetime": 134406053892596087,
+      "measured_checkpoints_reached": [
+        "appearance parent is the new unsaved task-owned FusionDocument object",
+        "appearance owner document creation ID equals the sole open task document",
+        "copied physical material parent is the exact task document and document materials locate the copy",
+        "no distinct material in this task document shares the intrinsic appearance ID",
+        "body source reports MaterialAppearanceSource and links the same intrinsic appearance instance before edit",
+        "opaque albedo ColorProperty exists and is not read-only before rename"
+      ],
+      "terminal_diagnostic": "RuntimeError: task-owned intrinsic appearance rename refused",
+      "failed_operation": "author_control",
+      "idle_after": true
+    }
+  ],
+  "reversible_intrinsic_color_change_executed": false,
+  "saved_material_appearance_reference_graph_available": false,
+  "public_conversion_qualified": false
+}
