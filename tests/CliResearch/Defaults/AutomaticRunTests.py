@@ -35,3 +35,24 @@ def CheckLocalRun(TmpPath: FilePath, FormatName: str) -> None:
     Result = FilePath(Outcome["result"])
     assert Result.is_file() and Result.is_relative_to(TmpPath / ".kit/Runs")
     assert LoadJson(Result.read_bytes())["features"].get(FormatName)
+
+
+# explicit checkout selection must refuse missing tools rather than silently executing another checkout
+def CheckBadRoot(TmpPath: FilePath) -> None:
+    Reply = RunProcess(
+        (KPythonPath, "-m", "KitCli", "run", "fusion"),
+        cwd=TmpPath,
+        env={
+            **KEnvironment,
+            "KIT_RESEARCH_CHECKOUT": str(TmpPath / "missing"),
+            "HOME": str(TmpPath),
+            "USERPROFILE": str(TmpPath),
+        },
+        capture_output=True,
+        text=True,
+        timeout=30,
+        check=False,
+    )
+    assert Reply.returncode == 1
+    assert "trusted Kit checkout" in Reply.stderr
+    assert not (TmpPath / ".kit/Runs").exists()

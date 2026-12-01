@@ -14,10 +14,13 @@ from os import environ as KEnvironment
 def FindCheckout() -> FilePath:
     Configured = KEnvironment.get("KIT_RESEARCH_CHECKOUT")
     Candidates: tuple[FilePath, ...] = (
-        *((FilePath(Configured).expanduser(),) if Configured else ()),
-        FilePath.cwd(),
-        *FilePath.cwd().parents,
-        FilePath(__file__).resolve().parents[3],
+        (FilePath(Configured).expanduser(),)
+        if Configured
+        else (
+            FilePath.cwd(),
+            *FilePath.cwd().parents,
+            FilePath(__file__).resolve().parents[3],
+        )
     )
     for Candidate in Candidates:
         if (
