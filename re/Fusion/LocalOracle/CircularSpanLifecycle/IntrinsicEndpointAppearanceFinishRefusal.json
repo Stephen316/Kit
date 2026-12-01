@@ -1,0 +1,22 @@
+{
+  "scope": "Inherited native color control retaining the task-owned stock intrinsic name and requesting the public finish scalar contract",
+  "fusion_build": "2706.1.17",
+  "request_sha256": "122b58f08491e29f160b2091a2a5abbf500ed8775e1cf9a3740cbfe0a4d7c766",
+  "raw_stage_sha256": "018e2e757bfdd90614286138cf1f125b0a05ae1a1ffcf02239bc479497ad5645",
+  "terminal_summary_sha256": "58cc3b6b9e6b4b275895db5c3aa8dd81ca3cb054abb04c56133a0fc58da433e5",
+  "native_dispatch_sha256": "f68288b87fd364b9c330944ca3b98038b0ee71e903ee01628ee43c0051aaa72a",
+  "native_transport_sha256": "6a42ae53820009e4456e8a0a19845a052ba0693fa69feb6fbccfc7b2559f1004",
+  "process_pid": 38412,
+  "process_creation_filetime": 134406055873915426,
+  "retained_pinned_rename_refusal_sha256": "eee20bfec5552578168ec45e980f0be448dfc7258b0251f51392e7414a9fab92",
+  "native_finish_choice": "surface_albedo_colorspace",
+  "requested_choice": "colorspace_not_specified",
+  "native_ownership_guard_reached": true,
+  "initial_color_assignment_call_reached": true,
+  "saved_color_or_reopen_evidence_present": false,
+  "source_archives_supplied": 0,
+  "control_archives_saved": 0,
+  "final_diagnostic": "RuntimeError: schema-frozen appearance setter did not persist value: surface_albedo_colorspace",
+  "idle_after": true,
+  "public_conversion_qualified": false
+}

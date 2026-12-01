@@ -1,0 +1,117 @@
+{
+  "SchemaVersion": 1,
+  "Run": "reader-writer-20261201-01",
+  "ObservedOn": "2026-12-01",
+  "Owner": "Codex original session 01a2312a-51f2-7e61-8a76-99cd097a511f",
+  "Purpose": "Independent integration of the public two-driver publication admission and source-preserving property changes, with original environment failures retained",
+  "Composition": {
+    "PreviousRecord": "CompatibilityIntake.json",
+    "PreviousResultTree": "499195b6cf7e64c0aa196eab1b91ded000cdf150",
+    "LocalPreviousFreeze": "3965363d520e91d4fa32365eddf633842de9e674",
+    "OverlayPathPrefixes": [
+      "src",
+      "Cli",
+      "re",
+      "tests",
+      "tools"
+    ],
+    "OverlayRanges": [
+      {
+        "From": "c6e7ba00741258418015b6d969ef6785cacee09e",
+        "To": "35efae58cec3b65ea6d44822a57d4d86be01ce12"
+      },
+      {
+        "From": "81669d72aaf919e3950f9ab47a0a5bda9162117f",
+        "To": "486c051342c6e38f146375ad9e7f25978f1f454f"
+      },
+      {
+        "From": "2423c715605a4d47c3c5ca6cc2ac99d8b03bc427",
+        "To": "525d11bde671df07ada9c95fba5f9a582b9cbc75"
+      }
+    ],
+    "Method": "Reconstruct the previous record's tree, then apply the ordered full-index binary deltas with git apply --3way --index; no conflicts",
+    "ResultTree": "fe29c7fe9b4bd92eaa2c5829d51a2fd67efc83c9",
+    "ResultTreeUnchangedAfterAttempts": true,
+    "RemoteMergeOrQueueAction": false
+  },
+  "Runtime": {
+    "Platform": "native Windows",
+    "Python": "3.14.6",
+    "PythonLauncherSha256": "0e88c01f0bef4c1216d0f3e990662128163e5e932c2fdac75777084cd4b769e3",
+    "Pytest": "9.1.1",
+    "PythonUtf8": true,
+    "PythonPath": [
+      "src",
+      "Cli"
+    ]
+  },
+  "Invocation": {
+    "Module": "pytest",
+    "Arguments": [
+      "tests/Convert/Solidworks/Properties/SummarySaveTests.py",
+      "tests/Convert/Integration/Fusion/SpanAuthoring",
+      "tests/Convert/Integration/Fusion/SpanMeasurement",
+      "tests/Convert/Api/Fusion/SourceAttributes",
+      "-q",
+      "--tb=short",
+      "--junitxml=.MeasuredPublicationCompatibility.xml"
+    ]
+  },
+  "Attempts": [
+    {
+      "Report": ".MeasuredPublicationCompatibility.xml",
+      "Tests": 38,
+      "Passed": 36,
+      "Failures": 2,
+      "Errors": 0,
+      "Skipped": 0,
+      "ReportedSeconds": 163.93,
+      "JUnitSeconds": 163.73,
+      "JUnitSha256": "9fb213eadd98eaef1600cbf3add53e0cf58303c5281cf68aadd1af508def8e10",
+      "Failure": "Two publication cases could not read tracked EndpointColor research receipt fixtures outside the persistent sparse selection"
+    },
+    {
+      "Report": ".MeasuredPublicationCompatibilityRetry.xml",
+      "Tests": 2,
+      "Passed": 2,
+      "Failures": 0,
+      "Errors": 0,
+      "Skipped": 0,
+      "ReportedSeconds": 29.96,
+      "JUnitSeconds": 29.885,
+      "JUnitSha256": "781d760b97ab500a36065afd41ec76167e2f98e7ee6e02cba4a828ce022aa819",
+      "Change": "Added /re/Fusion/SwarmSpanNativeAudit/SpanPreparation/EndpointColor/ to persistent sparse selection; no source or index change",
+      "Cases": [
+        "tests/Convert/Integration/Fusion/SpanMeasurement/PublishCliTests.py::TestPublishCli",
+        "tests/Convert/Integration/Fusion/SpanMeasurement/SpanProofTests.py::TestSpanRecords"
+      ]
+    }
+  ],
+  "Result": {
+    "SelectedCasesVerifiedAcrossAttempts": 38,
+    "SingleGreenFullRun": false,
+    "PublicNativePublicationQualified": false
+  },
+  "IndependentNativeHashVerification": {
+    "Scope": "Recorded restoration of one independently authored full-angle native annular control; not a Kit-generated writer candidate",
+    "ReportFile": "FullAngleOnlyRestorationSummary.json",
+    "ReportSha256": "ceaede3f92661baac60f8f333dacc3748452b6b203474b55877c3235e3daec3b",
+    "MatchingReferencedReceipts": 13,
+    "AllReferencedReceiptHashesMatch": true,
+    "RestoredArchiveSha256": "d70891948a9a96355de9a6f2c8de4e1c429c2627bb422d83fbe15a879f3b4ab5",
+    "Method": "Hash each retained named receipt and final archive independently, then compare against the sealed report; matching duplicates retained",
+    "SdkAndCollectorRevision": "81669d72aaf919e3950f9ab47a0a5bda9162117f",
+    "PublicConversionQualified": false,
+    "Partial135DegreeCaseQualified": false
+  },
+  "Limits": [
+    "Only the named published source revisions and selected integration boundaries were checked",
+    "The initial report failed; both original report digests remain retained",
+    "No single green38-case run is claimed",
+    "The qualification set in the tested Fusion publication source is empty; refusal is unfinished native publication work",
+    "Later analytic metric, material correspondence, loader and contour changes are outside this source composition",
+    "No new native CAD process was run by the coordinator",
+    "The independent native control hash check does not qualify generative writing or unresolved portable decoding",
+    "No B02-B07 requirement, production format boundary or full reader/writer milestone closes through this record"
+  ]
+}

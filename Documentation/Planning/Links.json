@@ -1,7 +1,7 @@
 {
   "SchemaVersion": 1,
-  "ObservedOn": "2026-11-30",
-  "MainRevision": "54e4a19ce6539ca69fcaeb2e7507bb3770f5c32e",
+  "ObservedOn": "2026-12-01",
+  "MainRevision": "304b8b6ec5914c0cfcc3aca4fcc0c88d905e6887",
   "ScopeLinks": [
     {
       "ScopeId": "sw:family:sketchconics:circle",
@@ -314,6 +314,30 @@
         "native": {
           "Status": "unverified",
           "Evidence": "re/Fusion/LegacyBodyAppearance/Task.md",
+          "Revision": ""
+        }
+      }
+    },
+    {
+      "ScopeId": "sw:family:extrude:boss-base-extrude",
+      "TaskId": "SwarmSolidworksClosure",
+      "Boundary": "Selected saved-part semantic and generative increments; existing PR ownership and full family qualification remain separate",
+      "Stages": {
+        "semantics": {
+          "Status": "active",
+          "Evidence": "Documentation/Reference/Research/AutomationSteps.md",
+          "Revision": ""
+        }
+      }
+    },
+    {
+      "ScopeId": "fusion:api:adsk.fusion.ExtrudeFeature",
+      "TaskId": "SwarmFusionClosure",
+      "Boundary": "Selected decoded-family reader and source-free writer increments; no blanket extrusion or native qualification claim",
+      "Stages": {
+        "semantics": {
+          "Status": "active",
+          "Evidence": "Documentation/Reference/Research/AutomationSteps.md",
           "Revision": ""
         }
       }
@@ -1466,6 +1490,147 @@
       "VerificationRevision": "9a12a61abcd43844fdba92f48ae044bb7d589c9c",
       "Verification": "Shared-flag container smoke plus trust-export processes: 3 passed in 1.15s; immutable bundle and real Codex direct MCP container regression: 1 passed in 23.92s; scoped Black, steering and Pyright passed",
       "Blocker": "Current-head remote CI, configured review and native queue acceptance pending; native project sync lacks read:project"
+    },
+    {
+      "Id": "ReaderWriterSwarmDelivery",
+      "Name": "Coordinate complete reader and writer implementation",
+      "Status": "active",
+      "Owner": "Codex original session",
+      "Agent": "Codex session 01a2312a-51f2-7e61-8a76-99cd097a511f",
+      "Runner": "OpenAI",
+      "Parent": "B08",
+      "Dependencies": [],
+      "Source": "Documentation/Reference/Research/AutomationSteps.md",
+      "Branch": "codex/swarm-shared-semantic-20261201",
+      "Exit": "Every assigned increment has source-owner and generative implementation, revision-bound process and native acceptance, current PR approval and applicable CI; full parent CAD requirements remain explicit",
+      "Blocker": "Full source semantics, selected annular regions and saved-body ownership, broader generative writing, material alias/texture roles and independent held-out/native/public cross-format qualification remain unfinished",
+      "CoordinationBranch": "codex/swarm-reader-writer-registers",
+      "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/437",
+      "PublicationPolicy": "Three consolidated package PRs; larger coherent follow-up commits; push authorized; no merge/queue/auto-merge authorization; further automated review requests only when necessary under the user's later instruction",
+      "Verification": {
+        "Initial": "re/automation/Acceptance/ReaderWriterSwarm20261201/Compatibility.json",
+        "Refresh": "re/automation/Acceptance/ReaderWriterSwarm20261201/CompatibilityRefresh.json",
+        "Expansion": "re/automation/Acceptance/ReaderWriterSwarm20261201/CompatibilityExpansion.json",
+        "Result": "137 and 152 selected checks passed on their pinned compositions; expanded188-case run passed187 initially and the missing-dependency case passed after two retained sparse-checkout retries; later17 preparation SDK/CLI checks passed on the repaired tree; later205-case intake composition passed192 initially and all13 fixture-dependent cases after persistent sparse selection restoration; publication admission composition verified38 selected cases across36 initial passes and two receipt-fixture retries, with qualification set still empty; later27 SDK/CLI cases passed on the exact measured composition and independent audits retained native discrepancies and unfinished source defects; later35 direct-finish/alias cases and38 handle-alias cases passed on their pinned trees; source-bound140-case run passed138 with two retained first-body assertion failures, followed by12 targeted passes on a newer tree;16 annular full/design/JSON/CLI reads passed; blue8-lifetime native evidence remains blocked from publication by alias/texture and linked material identity differences",
+        "LatestPreparationTree": "170a541e759996bd69422cdbf1ee167f9435431c",
+        "Qualification": "Selected process evidence only; no full-source, public native publication or merged revision acceptance",
+        "Intake": "re/automation/Acceptance/ReaderWriterSwarm20261201/CompatibilityIntake.json",
+        "LatestIntakeTree": "499195b6cf7e64c0aa196eab1b91ded000cdf150",
+        "PublicationAdmission": "re/automation/Acceptance/ReaderWriterSwarm20261201/CompatibilityPublication.json",
+        "PublicationAdmissionTree": "fe29c7fe9b4bd92eaa2c5829d51a2fd67efc83c9",
+        "Measured": "re/automation/Acceptance/ReaderWriterSwarm20261201/CompatibilityMeasured.json",
+        "MeasuredTree": "d095937b294738be2b803d6cd978e68c5e621753",
+        "LinkedReaders": "re/automation/Acceptance/ReaderWriterSwarm20261201/CompatibilityLinkedReaders.json",
+        "LinkedReaderTree": "252e72637fe74794887c2dca76b80e5bc659d42c",
+        "TargetedFollowupTree": "eed4b33856c3fa3e05d5aaf6afff57046eae7e63"
+      },
+      "SupersededDeliveries": [
+        {
+          "PullRequest": 438,
+          "FilesRetained": 22,
+          "PreservedIn": "0db73db48d731b26942a97ce2b1beb3c84841e8a"
+        },
+        {
+          "PullRequest": 439,
+          "FilesRetained": 5,
+          "PreservedIn": "0db73db48d731b26942a97ce2b1beb3c84841e8a"
+        }
+      ],
+      "ResourceOwners": {
+        "CadApplications": "01a23134-cf29-7a63-bfee-a7a928a39683",
+        "SolidworksReaHopper": "01a23134-a141-7d00-973c-1d0a0494edf5 (static analysis only)",
+        "ReaHopperRelease": "Confirmed no prior sessions, documents or leases on2026-12-01",
+        "FusionBinaryAnalysis": "prohibited",
+        "DynamicDebuggerAndCad": "01a23134-cf29-7a63-bfee-a7a928a39683"
+      },
+      "StorageRecovery": {
+        "Repository": "independent D: Git object and linked-worktree metadata storage",
+        "OriginalRepositoryAndWorktrees": "preserved",
+        "Source": "re/automation/Acceptance/ReaderWriterSwarm20261201/CompatibilityMeasured.json"
+      }
+    },
+    {
+      "Id": "SwarmSolidworksClosure",
+      "Name": "Implement SOLIDWORKS reader and writer semantic closure",
+      "Status": "active",
+      "Owner": "Codex SOLIDWORKS worker",
+      "Agent": "Codex session 01a23132-f692-7e31-8f06-65199d49523b gpt-6.2-sol medium",
+      "Runner": "OpenAI",
+      "Parent": "ReaderWriterSwarmDelivery",
+      "Dependencies": [
+        "A04",
+        "A12"
+      ],
+      "Source": "Documentation/Reference/Research/AutomationSteps.md",
+      "Branch": "codex/swarm-sw-semantic-closure",
+      "Exit": "Selected saved-part semantic and generative-writer increments preserve source ownership and pass SDK, held-out and measured editable-native acceptance",
+      "Blocker": "Selected annular feature-region/hole ownership, saved-body producer/partition ownership, populated configuration/property writing and generated-annular native qualification remain unfinished; exact loop, radius, centre and first-body subset checks pass",
+      "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/440",
+      "ObservedHead": "0e40fbef3e1e845f5fcda95065ddb6821c453699",
+      "Verification": "Owner reports 43 SDK/CLI integration cases and CI Agg at 81669d72aaf919e3950f9ab47a0a5bda9162117f; direct pinned P03 source/candidate graphs match 57 nodes with 0 reference differences, while raw native fields remain unresolved. Exact 29b581feaf693b2a5e38e2f8bac70d2f3ab2b7f3f4f56be104e64701e0c0a62a passed width/height native edits and fresh reopens in 10 processes with saved-state SDK c0a401a607759fb0c2589647c2a22af65ebb7ce1. Coordinator matched24 native receipt and14 archive digests across independent annular controls; no Kit writer evaluated. Newer header/annular/loader changes retain their own required verification. Coordinator independently verified16 full/design/JSON/CLI reads of four pinned annular archives and12 targeted annular/P03/P04/material SDK/CLI cases on tree eed4b33856c3fa3e05d5aaf6afff57046eae7e63; saved Merge request is preserved separately from first-body Create effect",
+      "CompatibilityLimit": "Expanded root record pins f5b5bc1656df639d9d4f6fd1553f0aa50c73a287; later summary-provenance and collector changes require applicable fresh checks; no native receipt transfers to a changed archive. Later intake verification pins 81669d72aaf919e3950f9ab47a0a5bda9162117f on tree499195b6cf7e64c0aa196eab1b91ded000cdf150 with all205 selected cases verified across attempts; later changes remain unverified by this record"
+    },
+    {
+      "Id": "SwarmFusionClosure",
+      "Name": "Implement Fusion reader and writer semantic closure",
+      "Status": "active",
+      "Owner": "Codex Fusion worker",
+      "Agent": "Codex session 01a23133-1074-7432-8cfd-fad42ae14a55 gpt-6.2-sol medium",
+      "Runner": "OpenAI",
+      "Parent": "ReaderWriterSwarmDelivery",
+      "Dependencies": [
+        "A05",
+        "A11"
+      ],
+      "Source": "Documentation/Reference/Research/AutomationSteps.md",
+      "Exit": "Selected portable-reader and source-free writer increments pass complete semantic preservation, SDK/CLI compatibility and measured editable-native acceptance",
+      "Blocker": "Saved legacy appearance and texture mapping rules, independent green held-out evidence, general color precision, remaining portable feature semantics and cross-format acceptance remain unfinished; blue exact candidate passed its two-driver native bracket but no public receipt qualifies",
+      "Branch": "codex/fusion-closure-20261201",
+      "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/441",
+      "ObservedHead": "13a25915cddb72b117ae37354bd86ccfea9deebf",
+      "StackBase": "https://github.com/TryUniCAD/Kit/pull/397",
+      "SourceDependencies": "PR397 depends on396; exact native receipt work406 remains separate",
+      "Verification": "139 strict source reads and 2780 comparisons retained with 109 prior XY documents unchanged and 20 non-XY held-outs sharing campaign lineage. Public PrepareNeutral/prepare-fusion source at 5db8d7467b364aaefccfe3a3049aa07449b8f978 independently passed 17 SDK/CLI integration checks at tree 170a541e759996bd69422cdbf1ee167f9435431c. Separate native source-free and public endpoint-color runs retain exact geometry/driver results, raw identity/reference differences and material limits; they do not establish whole-archive publication. Intake verification pins 2423c715605a4d47c3c5ca6cc2ac99d8b03bc427 on tree499195b6cf7e64c0aa196eab1b91ded000cdf150 across205 selected cases; later measured-publication changes are outside that result. Coordinator independently passed27 preparation/publication SDK/CLI cases at73478d8 on treed095937b294738be2b803d6cd978e68c5e621753 and reproduced the44-observation metric report byte-for-byte; modern material diagnostic6lifetimes remains separate from production qualification. Root matched blue8 native receipt sets and6 archive hashes, replayed22 geometry and16 candidate material observations plus4 saved-material comparisons at69ba composed source; all4 saves retain legacy_appearance/body_texture_mapping. Later716613a1 restored-material SDK/CLI process test passed in the12-case targeted composition; no whole-source or publication qualification"
+    },
+    {
+      "Id": "SwarmSharedClosure",
+      "Name": "Implement shared conversion and independent native verification",
+      "Status": "active",
+      "Owner": "Codex shared worker",
+      "Agent": "Codex session 01a23133-3809-7da0-97f0-943cd6292b52 gpt-6.2-sol medium",
+      "Runner": "OpenAI",
+      "Parent": "ReaderWriterSwarmDelivery",
+      "Dependencies": [
+        "A03",
+        "A06",
+        "A08",
+        "A13"
+      ],
+      "Source": "Documentation/Reference/Research/AutomationSteps.md",
+      "Branch": "codex/swarm-shared-semantic-20261201",
+      "Exit": "Shared correspondence and SDK/CLI publication pass real-process checks; each claimed native result binds exact candidates and healthy control/edit/restore/rebuild/save/reopen evidence",
+      "Blocker": "Complete shared/source qualification, alias/texture material-role proof, remaining native held-outs, current-revision CI and necessary configured review remain unfinished; regular-file input aliases now refuse before source reads or writes",
+      "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/437",
+      "ObservedHead": "bbf6043131aaa77f277cee9dca6e30906ca06e10",
+      "Verification": {
+        "Source": "re/automation/Acceptance/ReaderWriterSwarm20261201/CompatibilityLinkedReaders.json",
+        "EarlierSources": [
+          "re/automation/Acceptance/ReaderWriterSwarm20261201/Compatibility.json",
+          "re/automation/Acceptance/ReaderWriterSwarm20261201/CompatibilityRefresh.json",
+          "re/automation/Acceptance/ReaderWriterSwarm20261201/CompatibilityExpansion.json",
+          "re/automation/Acceptance/ReaderWriterSwarm20261201/CompatibilityIntake.json",
+          "re/automation/Acceptance/ReaderWriterSwarm20261201/CompatibilityPublication.json",
+          "re/automation/Acceptance/ReaderWriterSwarm20261201/CompatibilityMeasured.json"
+        ],
+        "MaterialProof": "re/automation/Acceptance/ReaderWriterSwarm20261201/FusionMaterialBijection.json",
+        "SourceFreeNative": "re/Fusion/LocalOracle/CircularSpanLifecycle/DirectOwnedNativeContrastLifecycle.json",
+        "SourceFreeEvidenceRevision": "41a1285f65a99394e9c773ab386df12a39c53954",
+        "SourceFreeCandidateSha256": "bb8d0da3371d877c3e44ec241a0e7038fffeaf23b3bcd6f80956ad76f7b5e732",
+        "NativeScope": "One source-free candidate completed 8 distinct native processes and 4 strict saved reads; exact restored graph equality remains false, with explicit scoped material correspondence and whole publication qualification false",
+        "PriorCuboid": "re/Fusion/LocalOracle/EncoderRoundTrip/MaterialMatchedBaseline/RunRecord.json",
+        "AliasRepair": "38 selected API/registry process cases passed at6b41; four independent path/handle/hard-link counterexamples now refuse before input reads or mutation",
+        "BlueNative": "Root verified8 receipt sets,6 archive digests and8 ordered native lifetimes with22 geometry/16 candidate material replays; four saved material checks retain both unresolved groups; complete restored graph has two linked material-id differences; no publication receipt"
+      }
     }
   ],
   "Dependencies": {

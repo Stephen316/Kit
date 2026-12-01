@@ -1,5 +1,7 @@
 from pathlib import Path as FilePath
 
+from convert.engine.CheckInputAlias import CheckInputAlias
+
 
 # conversion and inspection must preserve source files and bound input resource use
 def CheckPaths(Source: FilePath, Destination: FilePath | None) -> None:
@@ -9,9 +11,5 @@ def CheckPaths(Source: FilePath, Destination: FilePath | None) -> None:
         raise ValueError(
             "CLI source size exceeds the 256 MiB limit; use the SDK for larger inputs"
         )
-    if Destination is None:
-        return
-    if Source.resolve() == Destination.resolve() or (
-        Destination.exists() and Source.samefile(Destination)
-    ):
-        raise ValueError("Source and destination must be different files")
+    if Destination is not None:
+        CheckInputAlias(Source, Destination)

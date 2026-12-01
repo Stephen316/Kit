@@ -72,7 +72,6 @@
     247,
     406,
     232,
-    318,
     261,
     259,
     258,
@@ -88,10 +87,8 @@
     237,
     236,
     240,
-    330,
     169,
     405,
-    403,
     404,
     396,
     120,
@@ -100,16 +97,8 @@
     262,
     260,
     296,
-    337,
     336,
-    341,
-    329,
     325,
-    328,
-    338,
-    339,
-    335,
-    342,
     340,
     345,
     343,
@@ -118,7 +107,13 @@
     420,
     419,
     418,
-    417
+    417,
+    441,
+    440,
+    437,
+    435,
+    434,
+    432
   ],
   "ExplicitActiveScopeLinks": [
     {
@@ -432,6 +427,30 @@
         "native": {
           "Status": "unverified",
           "Evidence": "re/Fusion/LegacyBodyAppearance/Task.md",
+          "Revision": ""
+        }
+      }
+    },
+    {
+      "ScopeId": "sw:family:extrude:boss-base-extrude",
+      "TaskId": "SwarmSolidworksClosure",
+      "Boundary": "Selected saved-part semantic and generative increments; existing PR ownership and full family qualification remain separate",
+      "Stages": {
+        "semantics": {
+          "Status": "active",
+          "Evidence": "Documentation/Reference/Research/AutomationSteps.md",
+          "Revision": ""
+        }
+      }
+    },
+    {
+      "ScopeId": "fusion:api:adsk.fusion.ExtrudeFeature",
+      "TaskId": "SwarmFusionClosure",
+      "Boundary": "Selected decoded-family reader and source-free writer increments; no blanket extrusion or native qualification claim",
+      "Stages": {
+        "semantics": {
+          "Status": "active",
+          "Evidence": "Documentation/Reference/Research/AutomationSteps.md",
           "Revision": ""
         }
       }

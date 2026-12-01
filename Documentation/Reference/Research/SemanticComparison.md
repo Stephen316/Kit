@@ -82,6 +82,15 @@ Every report retains `semantic_qualification: unverified` and `native_acceptance
 Reader agreement cannot prove that both readers preserved every required source relationship.
 The report does not authorize a writer to remove retained source evidence.
 
+For a Fusion candidate and its restored save, a separate process can verify a single measured material identity mapping.
+It retains the original graph report and requires identical wire fields outside the two material slots and the archive digest.
+See the [sealed Fusion material proof](../../Changes/Research/Readers/Comparison/FusionMaterialIdentityBijection.md).
+
+For the P03 SOLIDWORKS Boss, compare the saved source and candidate separately from the requested neutral intent.
+The saved archive pair matched 57 nodes with zero reference differences and retained unresolved native observations.
+The source-to-intent and intent-to-candidate comparisons each retained 65 reference differences.
+See the [sealed P03 replay roster](../../../re/automation/Acceptance/ReaderWriterSwarm20261201/SolidworksP03GraphComparison.json) for the input hashes and residual groups.
+
 The [Boss direction-owner observation](../../Changes/Research/Readers/Comparison/ConstrainedBossDirectionOwner.md) can record one supported SOLIDWORKS P03 direction reference per source. It uses local record identities and leaves correspondence, unresolved links and native qualification under the existing rules.
 
 ## Limits and failures
@@ -109,6 +118,10 @@ The [sketch-reference rule](../../Changes/Research/Readers/Comparison/SemanticSk
 Full B-rep, meshes, payloads and assembly graphs require separate comparison.
 Different inline and linked definitions remain different until their driving relationships have independent equivalence evidence.
 Constraint operands and closed-profile sequence are preserved.
+A closed-profile member identity must resolve to a typed entity in its own sketch.
+Inspect `profile_member_outside_sketch` for the member path and a digest of its declared target.
+Use the input hash and member path to find that operand in the original document.
+See the [profile ownership change](../../Changes/Research/Readers/Comparison/SemanticProfileMemberOwnership.md).
 
 For a changed pin, restore the intended immutable input or seal a new comparison request.
 For ambiguity, obtain distinguishing ownership or relationship evidence.

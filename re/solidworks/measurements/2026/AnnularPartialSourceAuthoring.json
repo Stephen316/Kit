@@ -1,0 +1,821 @@
+{
+  "scope": "versioned SOLIDWORKS first-stage native source authoring of exact 135-degree annular case",
+  "native_build": "34.4.1.1011",
+  "pinned_overlay_manifest_sha256": "44682ed4dedcd1c05d209c2d39165b911cb7620fa2fb6078d26e52c56a662dbb",
+  "collector_source_sha256": "a61e10f6e38687ba02d1e0c2d575525e93f218dbcebe2702e57e0f626a9620c8",
+  "collector_source_base": "overlay derived from exact 5631ffbfaddfa142c4e9c3449d70a54415751fa0",
+  "managed_native_runner_sha256": "6c8b2ede0360a947fabc7781b3f29a61ea52bdf2b3d1cc1d02f353f7d5ca81f1",
+  "exact_request_sha256": "7b52659576d2f7a7d6ac490e830b0db204b9e81009b4925635b1937e53208d95",
+  "native_summary_sha256": "9c080fdaa30fdf7e69b77f7831cff922ee7b96de377f578bdffbd23d7dac4f4a",
+  "earlier_legacy_selector_refusal_sha256": "b936d664eba590c08f842f58bffca53befe54526621e3decf41546a9f1381576",
+  "earlier_AddToDB_points_with_COM_cleanup_refusal_sha256": "b99ac52ca2b764b8f7df3135878edcdde363827746f8961d2ae67da1a7e42d20",
+  "independent_geometry_expectations": {
+    "inner_mm": 1.75,
+    "outer_mm": 7.25,
+    "height_mm": 9.5,
+    "theta_rad": 2.356194490192345,
+    "volume_mm3": 554.0002295064751,
+    "radial_centroid_mm": 3.9682645407831254,
+    "center_z_mm": 4.75,
+    "sketch_section_mm2": 52.25
+  },
+  "stock_before": {
+    "native_pins": {
+      "role": "StockBefore",
+      "passed": true,
+      "oracle_identity": {
+        "pid": 40516,
+        "started": "windows:134406113454405404",
+        "build": "34.4.1.1011",
+        "revision": "34.4.1",
+        "sha256": "200ac2597814daaead89c1de698a45341850fa2fe0d8c094debb316009e7ea7f"
+      },
+      "stock_control": {
+        "source_sha256": "d1bbca099ccac1330024619390df3c6b76320a6a6c281a5009578b2fb63e7408",
+        "read_only": true,
+        "open_errors": 0,
+        "open_warnings": 0,
+        "states": {
+          "opened": {
+            "body_count": 1,
+            "volume_mm3": 881814.3482038013,
+            "center_of_mass_mm": [
+              0.034225857556210215,
+              -0.017878227577792647,
+              9.882160680038078
+            ]
+          },
+          "rebuilt": {
+            "body_count": 1,
+            "volume_mm3": 881814.3482038013,
+            "center_of_mass_mm": [
+              0.03422585755621027,
+              -0.017878227577792154,
+              9.882160680038078
+            ]
+          }
+        }
+      },
+      "exit": {
+        "observation": "windows_process_exit_handle",
+        "pid": 40516,
+        "started": "windows:134406113454405404",
+        "exit_filetime": 134406113582477283,
+        "exit_code": 0
+      }
+    },
+    "request_sha256": "c3452eea16c6b5e5bf0f1003a22866cb9bc4a5e63590e33886a17362d8f81454",
+    "process_sha256": "86399e6fc29cee0ef135a1a241d864a5b0979ec7bc7a5df382eb0270dfe2c991",
+    "passed": true
+  },
+  "stock_after": {
+    "native_pins": {
+      "role": "StockAfter",
+      "passed": true,
+      "oracle_identity": {
+        "pid": 30680,
+        "started": "windows:134406113979681346",
+        "build": "34.4.1.1011",
+        "revision": "34.4.1",
+        "sha256": "200ac2597814daaead89c1de698a45341850fa2fe0d8c094debb316009e7ea7f"
+      },
+      "stock_control": {
+        "source_sha256": "d1bbca099ccac1330024619390df3c6b76320a6a6c281a5009578b2fb63e7408",
+        "read_only": true,
+        "open_errors": 0,
+        "open_warnings": 0,
+        "states": {
+          "opened": {
+            "body_count": 1,
+            "volume_mm3": 881814.3482038013,
+            "center_of_mass_mm": [
+              0.034225857556210215,
+              -0.017878227577792647,
+              9.882160680038078
+            ]
+          },
+          "rebuilt": {
+            "body_count": 1,
+            "volume_mm3": 881814.3482038013,
+            "center_of_mass_mm": [
+              0.03422585755620961,
+              -0.017878227577793615,
+              9.882160680038078
+            ]
+          }
+        }
+      },
+      "exit": {
+        "observation": "windows_process_exit_handle",
+        "pid": 30680,
+        "started": "windows:134406113979681346",
+        "exit_filetime": 134406114094357096,
+        "exit_code": 0
+      }
+    },
+    "request_sha256": "16bb4e5f83814a45bcf45a5f2353696236f20dde22b6562df9c318ffd06ebaa6",
+    "process_sha256": "4d6a2919fa2bc6131089ae9d2f96281a232c83dbcd1333a5ae90a69677dd5981",
+    "passed": true
+  },
+  "source_case_archive_and_process": {
+    "case": {
+      "sha256": "75753e6848a72df597cb6326360c1c0dc8f70a4e4f38aaea546c7131d30db79d",
+      "observation": {
+        "options": {
+          "basis": "XZ",
+          "direction": 1,
+          "termination": "blind"
+        },
+        "parameters": {
+          "angle_deg": 135,
+          "height_mm": 9.5,
+          "inner_radius_mm": 1.75,
+          "outer_radius_mm": 7.25
+        },
+        "recipe": "P05"
+      }
+    },
+    "first_phase_sha256": "1165612551d40c3e78eec534b1955fcccb12f8e875cdf38c6e49076f0b1f657b",
+    "original_native_archive": {
+      "file": "P05-solidworks-baseline-a.SLDPRT",
+      "sha256": "c4299e7cf4b5844493848f8fa475c8a2c2557e1d97dab9515aadc00598c21151",
+      "size_bytes": 71219,
+      "save_errors": 0,
+      "save_warnings": 0
+    },
+    "owner": {
+      "sha256": "3974a2879280ffda421bf38c7dd6b8563bb7a20283a815c9045082eee59ac4f2",
+      "observation": {
+        "phase": "first",
+        "pid": 31996,
+        "created": 134406113606484087,
+        "owned_process_exit_observed": true,
+        "forced_owned_cleanup": false,
+        "window_close_requested": false
+      }
+    },
+    "native_exit_receipt": {
+      "sha256": "9ab432636cb2a9a922df6859c0b1dff47770f8d749c2609b33c5fb2f1badbc50",
+      "observation": {
+        "pid": 31996,
+        "phase": "first",
+        "normal_exit_requested": true,
+        "initial_documents": 0,
+        "background_control": true,
+        "cleanup_errors": [],
+        "frame_handle": 5509898,
+        "documents_after_final_quit": 0,
+        "empty_session_exit_app_requested": true,
+        "normal_exit_method": "last_background_document"
+      }
+    },
+    "timings_sha256": "373810e769bbe9f1dc09d89cdd4e8d212c7e3d2bd1060bb3e6d44ec1679738ad"
+  },
+  "setting_and_sketch_relations": {
+    "annular-addtodb-setting.json": {
+      "sha256": "a5a4aca873a9091cac7f3561233ad94946244b43bec0e26090aed08fa43681f7",
+      "observation": {
+        "initial": false,
+        "during_creation": true,
+        "after": false,
+        "same_setting_after_restoration": true
+      }
+    },
+    "annular-recovery-relations-before_constraints.json": {
+      "sha256": "55a829f16f6bdad7c16fa021083347e6a83379461d437c576135c15aed767003",
+      "observation": {
+        "phase": "before_constraints",
+        "constraint_status": 2,
+        "relations": [
+          {
+            "type": 5,
+            "entities": [
+              {
+                "segment_type": 0,
+                "id": [
+                  2,
+                  2
+                ]
+              }
+            ]
+          },
+          {
+            "type": 4,
+            "entities": [
+              {
+                "segment_type": 0,
+                "id": [
+                  1,
+                  1
+                ]
+              }
+            ]
+          },
+          {
+            "type": 5,
+            "entities": [
+              {
+                "segment_type": 0,
+                "id": [
+                  4,
+                  4
+                ]
+              }
+            ]
+          },
+          {
+            "type": 4,
+            "entities": [
+              {
+                "segment_type": 0,
+                "id": [
+                  3,
+                  3
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "annular-recovery-relations-before_end_sketch.json": {
+      "sha256": "263da578817daa535507f01fd14a32220b1e13fd3eaabd96b3f8d95d03f8d2b2",
+      "observation": {
+        "phase": "before_end_sketch",
+        "constraint_status": 3,
+        "relations": [
+          {
+            "type": 25,
+            "entities": [
+              {
+                "point_local_mm": [
+                  0,
+                  0,
+                  0
+                ],
+                "id": [
+                  8,
+                  5
+                ]
+              },
+              {
+                "point_local_mm": [
+                  1.75,
+                  0,
+                  0
+                ],
+                "id": [
+                  0,
+                  1
+                ]
+              }
+            ]
+          },
+          {
+            "type": 5,
+            "entities": [
+              {
+                "segment_type": 0,
+                "id": [
+                  2,
+                  2
+                ]
+              }
+            ]
+          },
+          {
+            "type": 4,
+            "entities": [
+              {
+                "segment_type": 0,
+                "id": [
+                  1,
+                  1
+                ]
+              }
+            ]
+          },
+          {
+            "type": 5,
+            "entities": [
+              {
+                "segment_type": 0,
+                "id": [
+                  4,
+                  4
+                ]
+              }
+            ]
+          },
+          {
+            "type": 4,
+            "entities": [
+              {
+                "segment_type": 0,
+                "id": [
+                  3,
+                  3
+                ]
+              }
+            ]
+          },
+          {
+            "type": 17,
+            "entities": [
+              {
+                "segment_type": 0,
+                "id": [
+                  5,
+                  5
+                ]
+              }
+            ]
+          },
+          {
+            "type": 1,
+            "entities": [
+              {
+                "point_local_mm": [
+                  0,
+                  0,
+                  0
+                ],
+                "id": [
+                  8,
+                  5
+                ]
+              },
+              {
+                "point_local_mm": [
+                  1.75,
+                  0,
+                  0
+                ],
+                "id": [
+                  0,
+                  1
+                ]
+              }
+            ]
+          },
+          {
+            "type": 1,
+            "entities": [
+              {
+                "point_local_mm": [
+                  0,
+                  0,
+                  0
+                ],
+                "id": [
+                  8,
+                  5
+                ]
+              },
+              {
+                "point_local_mm": [
+                  7.25,
+                  0,
+                  0
+                ],
+                "id": [
+                  7,
+                  4
+                ]
+              }
+            ]
+          },
+          {
+            "type": 1,
+            "entities": [
+              {
+                "point_local_mm": [
+                  1.75,
+                  0,
+                  0
+                ],
+                "id": [
+                  0,
+                  1
+                ]
+              },
+              {
+                "point_local_mm": [
+                  1.75,
+                  -9.5,
+                  0
+                ],
+                "id": [
+                  6,
+                  3
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "corner_receipt_sha256s": {
+    "annular-selector-addtodb_inner_corner_before_constraints.json": "1b729c7ffcc70a36a990ee0843a793031e6759be26a8cd7390b6c01e8469e63b",
+    "annular-selector-addtodb_outer_corner_before_constraints.json": "68c9de1fb1d84f05bbcf3d53d1362a96dc231abb97709391b9d54cd14ad025dc",
+    "annular-selector-inner_corner_before_constraints.json": "eeb1810a1d72563a0c77de388850ebac8243c95c39e1e1ad3227610cbe828587",
+    "annular-selector-inner_height_edge_after_radius_constraints.json": "c32ad9abd17a7874d81bce4d5682d75b9e506754c9ccb6108ae1ed96c5b0eb3e",
+    "annular-selector-outer_corner_before_constraints.json": "ee10fe5a4536cc51a8e6717bf35cd1cce273920080ffabf4c481bad74fb04141"
+  },
+  "native_geometry": {
+    "volume_mm3": 554.0002295064751,
+    "center_of_mass_mm": [
+      1.5185890949995633,
+      3.6661983888198306,
+      4.75
+    ],
+    "body_count": 1,
+    "sketches": [
+      {
+        "name": "AnnulusProfile",
+        "support_type": 4,
+        "support_name": "Top Plane",
+        "model_to_sketch_transform": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          -1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        "entities": [
+          {
+            "type": 0,
+            "id": [
+              1,
+              1
+            ],
+            "construction": false,
+            "length_mm": 5.500000000000001,
+            "start_world_mm": [
+              1.75,
+              0,
+              0
+            ],
+            "end_world_mm": [
+              7.25,
+              0,
+              0
+            ]
+          },
+          {
+            "type": 0,
+            "id": [
+              2,
+              2
+            ],
+            "construction": false,
+            "length_mm": 9.5,
+            "start_world_mm": [
+              1.75,
+              0,
+              0
+            ],
+            "end_world_mm": [
+              1.75,
+              0,
+              9.5
+            ]
+          },
+          {
+            "type": 0,
+            "id": [
+              3,
+              3
+            ],
+            "construction": false,
+            "length_mm": 5.500000000000001,
+            "start_world_mm": [
+              1.75,
+              0,
+              9.5
+            ],
+            "end_world_mm": [
+              7.25,
+              0,
+              9.5
+            ]
+          },
+          {
+            "type": 0,
+            "id": [
+              4,
+              4
+            ],
+            "construction": false,
+            "length_mm": 9.5,
+            "start_world_mm": [
+              7.25,
+              0,
+              0
+            ],
+            "end_world_mm": [
+              7.25,
+              0,
+              9.5
+            ]
+          },
+          {
+            "type": 0,
+            "id": [
+              5,
+              5
+            ],
+            "construction": true,
+            "length_mm": 20,
+            "start_world_mm": [
+              0,
+              0,
+              0
+            ],
+            "end_world_mm": [
+              0,
+              0,
+              20
+            ]
+          }
+        ],
+        "relations": [
+          {
+            "type": 25,
+            "entity_types": [
+              2,
+              2
+            ],
+            "entities": [
+              {
+                "point_local_mm": [
+                  0,
+                  0,
+                  0
+                ],
+                "id": [
+                  8,
+                  5
+                ]
+              },
+              {
+                "point_local_mm": [
+                  1.75,
+                  0,
+                  0
+                ],
+                "id": [
+                  0,
+                  1
+                ]
+              }
+            ]
+          },
+          {
+            "type": 5,
+            "entity_types": [
+              3
+            ],
+            "entities": [
+              {
+                "segment_type": 0,
+                "id": [
+                  2,
+                  2
+                ]
+              }
+            ]
+          },
+          {
+            "type": 4,
+            "entity_types": [
+              3
+            ],
+            "entities": [
+              {
+                "segment_type": 0,
+                "id": [
+                  1,
+                  1
+                ]
+              }
+            ]
+          },
+          {
+            "type": 5,
+            "entity_types": [
+              3
+            ],
+            "entities": [
+              {
+                "segment_type": 0,
+                "id": [
+                  4,
+                  4
+                ]
+              }
+            ]
+          },
+          {
+            "type": 4,
+            "entity_types": [
+              3
+            ],
+            "entities": [
+              {
+                "segment_type": 0,
+                "id": [
+                  3,
+                  3
+                ]
+              }
+            ]
+          },
+          {
+            "type": 17,
+            "entity_types": [
+              3
+            ],
+            "entities": [
+              {
+                "segment_type": 0,
+                "id": [
+                  5,
+                  5
+                ]
+              }
+            ]
+          },
+          {
+            "type": 1,
+            "entity_types": [
+              2,
+              2
+            ],
+            "entities": [
+              {
+                "point_local_mm": [
+                  0,
+                  0,
+                  0
+                ],
+                "id": [
+                  8,
+                  5
+                ]
+              },
+              {
+                "point_local_mm": [
+                  1.75,
+                  0,
+                  0
+                ],
+                "id": [
+                  0,
+                  1
+                ]
+              }
+            ]
+          },
+          {
+            "type": 1,
+            "entity_types": [
+              2,
+              2
+            ],
+            "entities": [
+              {
+                "point_local_mm": [
+                  0,
+                  0,
+                  0
+                ],
+                "id": [
+                  8,
+                  5
+                ]
+              },
+              {
+                "point_local_mm": [
+                  7.25,
+                  0,
+                  0
+                ],
+                "id": [
+                  7,
+                  4
+                ]
+              }
+            ]
+          },
+          {
+            "type": 1,
+            "entity_types": [
+              2,
+              2
+            ],
+            "entities": [
+              {
+                "point_local_mm": [
+                  1.75,
+                  0,
+                  0
+                ],
+                "id": [
+                  0,
+                  1
+                ]
+              },
+              {
+                "point_local_mm": [
+                  1.75,
+                  -9.5,
+                  0
+                ],
+                "id": [
+                  6,
+                  3
+                ]
+              }
+            ]
+          }
+        ],
+        "constraint_status": 3,
+        "fully_defined": true,
+        "region_count": 1,
+        "section_area_mm2": 52.25,
+        "section_center_world_mm": [
+          4.500000000000001,
+          0,
+          4.750000000000001
+        ]
+      }
+    ]
+  },
+  "checked_feature_owners": [
+    {
+      "name": "AnnulusProfile",
+      "type": "ProfileFeature",
+      "suppressed": false,
+      "error_code": 0,
+      "warning": false,
+      "dimensions": [
+        {
+          "name": "inner_radius_mm",
+          "full_name": "inner_radius_mm@AnnulusProfile@Part1.Part",
+          "driven_state": 2,
+          "system_value": 0.00175
+        },
+        {
+          "name": "outer_radius_mm",
+          "full_name": "outer_radius_mm@AnnulusProfile@Part1.Part",
+          "driven_state": 2,
+          "system_value": 0.00725
+        },
+        {
+          "name": "height_mm",
+          "full_name": "height_mm@AnnulusProfile@Part1.Part",
+          "driven_state": 2,
+          "system_value": 0.0095
+        }
+      ],
+      "operation": null
+    },
+    {
+      "name": "Revolution",
+      "type": "Revolution",
+      "suppressed": false,
+      "error_code": 0,
+      "warning": false,
+      "dimensions": [
+        {
+          "name": "angle_deg",
+          "full_name": "angle_deg@Revolution@Part1.Part",
+          "driven_state": 2,
+          "system_value": 2.356194490192345
+        }
+      ],
+      "operation": {
+        "angle_rad": 2.356194490192345,
+        "reverse_direction": false,
+        "axis_type": 10
+      }
+    }
+  ],
+  "native_source_authoring_verified": true,
+  "native_slot_idle_after": true,
+  "fresh_reopen_edits_restore_unperformed_at_this_stage": true,
+  "public_conversion_qualified": false
+}

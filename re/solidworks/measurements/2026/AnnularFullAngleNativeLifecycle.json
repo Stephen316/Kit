@@ -1,0 +1,297 @@
+{
+  "scope": "Independently authored P05 full-angle SOLIDWORKS source-only native evidence",
+  "sample": "solidworks:0f217b533742f470",
+  "native_build": "34.4.1.1011",
+  "native_image_sha256": "200ac2597814daaead89c1de698a45341850fa2fe0d8c094debb316009e7ea7f",
+  "collector_revision": "81669d72aaf919e3950f9ab47a0a5bda9162117f",
+  "native_authoring_plan_sha256": "6ff6af8ef1ef23cda3af401abb9917f1bc86602134110338642296f310bfb52a",
+  "native_catalogue_report_sha256": "aa0d595d84944a6334efa3d51b5d854d0c35475f2861d72829833c94d68de3d4",
+  "native_catalogue_capture_result_sha256": "af56c733fc079c05656bc15b45856ad10ecc0f1777c386698ec1f156603847f8",
+  "native_catalogue_capture_receipt_sha256": "10354d7356e66c491f47702f134320407f2095757779c187306956d3ff9cc6e4",
+  "portable_catalogue_decode_result_sha256": "2168262ef7ece53f7d04950ee917095cb7a02108f4fe2b14b58a4abd892ac5ee",
+  "native_catalogue_state": "coverage_incomplete",
+  "independent_stock_controls": {
+    "healthy_control_before": {
+      "native_sha256": "d1bbca099ccac1330024619390df3c6b76320a6a6c281a5009578b2fb63e7408",
+      "open_status": {
+        "errors": 0,
+        "warnings": 0
+      },
+      "body_count": 1,
+      "volume_mm3": 881814.3482038013,
+      "center_of_mass_mm": [
+        0.034225857556209556,
+        -0.017878227577793622,
+        9.88216068003808
+      ]
+    },
+    "healthy_control_after": {
+      "native_sha256": "d1bbca099ccac1330024619390df3c6b76320a6a6c281a5009578b2fb63e7408",
+      "open_status": {
+        "errors": 0,
+        "warnings": 0
+      },
+      "body_count": 1,
+      "volume_mm3": 881814.3482038013,
+      "center_of_mass_mm": [
+        0.03422585755621039,
+        -0.017878227577793608,
+        9.882160680038078
+      ]
+    }
+  },
+  "native_owners": {
+    "first": {
+      "native_pid": 41468,
+      "creation_filetime": 134406075321071365,
+      "owner_sha256": "f4cdae17958a7eb0f3d1dc29ac7c6b146fac729bf340aa0bd9d2167247bb6951",
+      "native_sha256": "a65948bc131aad4a8d991b055bbf736b4b5811c314c3ebf020afac00ad5a5cec"
+    },
+    "second": {
+      "native_pid": 41532,
+      "creation_filetime": 134406075710507893,
+      "owner_sha256": "8530510e68396fdeebf296d362be821d49a6504b96c274e2295c944454078e8a",
+      "native_sha256": "f8ae6e71a2752c63a8c43c4b19f5b134cb42d271bc5ea5c5e0d4afcb8444789d"
+    }
+  },
+  "original_native_measurements_sha256": "3bedf31e996e372be04317fbf3ba23edcd8372e7fff0f47a05d308973874592f",
+  "baseline_geometry": {
+    "volume_mm3": 3421.1943997592857,
+    "centroid_mm": [
+      -2.910258140961558e-16,
+      -1.7333424551867884e-32,
+      8.250000000000002
+    ],
+    "body_count": 1
+  },
+  "baseline_fresh_reopen": {
+    "volume_mm3": 3421.1943997592857,
+    "centroid_mm": [
+      -2.910258140961558e-16,
+      -1.7333424551867884e-32,
+      8.250000000000002
+    ],
+    "body_count": 1
+  },
+  "edit_and_reopen_geometry": {
+    "angle_deg": {
+      "edited": {
+        "volume_mm3": 1710.597199879643,
+        "centroid_mm": [
+          -1.8133592743470551e-16,
+          4.087187358012701,
+          8.25
+        ],
+        "body_count": 1
+      },
+      "restored": {
+        "volume_mm3": 3421.1943997592857,
+        "centroid_mm": [
+          -2.910258140961558e-16,
+          -1.7333424551867884e-32,
+          8.250000000000002
+        ],
+        "body_count": 1
+      },
+      "fresh_reopened": {
+        "volume_mm3": 1710.597199879643,
+        "centroid_mm": [
+          -1.8133592743470551e-16,
+          4.087187358012701,
+          8.25
+        ],
+        "body_count": 1
+      },
+      "archive_sha256": "b49f025ead7ac49929bd755241950411b910208ebd4aba1114b68003b2dbdc0d"
+    },
+    "height_mm": {
+      "edited": {
+        "volume_mm3": 3763.3138397352145,
+        "centroid_mm": [
+          -2.9102581409615585e-16,
+          -1.7333424551867886e-32,
+          9.075000000000003
+        ],
+        "body_count": 1
+      },
+      "restored": {
+        "volume_mm3": 3421.1943997592857,
+        "centroid_mm": [
+          -2.910258140961558e-16,
+          -1.733342455186789e-32,
+          8.250000000000002
+        ],
+        "body_count": 1
+      },
+      "fresh_reopened": {
+        "volume_mm3": 3763.3138397352145,
+        "centroid_mm": [
+          -2.9102581409615585e-16,
+          -1.7333424551867886e-32,
+          9.075000000000003
+        ],
+        "body_count": 1
+      },
+      "archive_sha256": "04c3c68ca3cf9b055659670cab9f85372f01474a396e2ccd5e70be033de63597"
+    },
+    "inner_radius_mm": {
+      "edited": {
+        "volume_mm3": 2102.609058185394,
+        "centroid_mm": [
+          -1.973216080913507e-16,
+          -4.8086055694992796e-32,
+          8.250000000000002
+        ],
+        "body_count": 1
+      },
+      "restored": {
+        "volume_mm3": 3421.1943997592857,
+        "centroid_mm": [
+          -2.910258140961558e-16,
+          -1.733342455186789e-32,
+          8.250000000000002
+        ],
+        "body_count": 1
+      },
+      "fresh_reopened": {
+        "volume_mm3": 2102.609058185394,
+        "centroid_mm": [
+          -1.9732160809135074e-16,
+          -4.8086055694992796e-32,
+          8.250000000000002
+        ],
+        "body_count": 1
+      },
+      "archive_sha256": "4d1b0e6ca207e3575251b782d85dc905695fb4f72195720ef689634993205afb"
+    },
+    "outer_radius_mm": {
+      "edited": {
+        "volume_mm3": 4254.624569587009,
+        "centroid_mm": [
+          -1.7170590059476554e-18,
+          -1.760901434958551e-32,
+          8.25
+        ],
+        "body_count": 1
+      },
+      "restored": {
+        "volume_mm3": 3421.1943997592857,
+        "centroid_mm": [
+          -2.910258140961558e-16,
+          -1.733342455186789e-32,
+          8.250000000000002
+        ],
+        "body_count": 1
+      },
+      "fresh_reopened": {
+        "volume_mm3": 4254.624569587009,
+        "centroid_mm": [
+          -1.7170590059476773e-18,
+          -1.760901434958551e-32,
+          8.25
+        ],
+        "body_count": 1
+      },
+      "archive_sha256": "6cc84d6a18f1cb217be2ee100607669627f5cd61cfb42808a5ea0721cc3f8cf7"
+    }
+  },
+  "deterministic_portable_decode_unresolved_counts": {
+    "P05-solidworks-baseline-a.SLDPRT": 59,
+    "P05-solidworks-baseline-b.SLDPRT": 59,
+    "P05-solidworks-edit-angle_deg-180.SLDPRT": 59,
+    "P05-solidworks-edit-height_mm-18.15.SLDPRT": 59,
+    "P05-solidworks-edit-inner_radius_mm-6.SLDPRT": 59,
+    "P05-solidworks-edit-outer_radius_mm-9.625.SLDPRT": 59,
+    "P05-solidworks-units-inch.SLDPRT": 59
+  },
+  "genuinely_post_final_restore_continuation": {
+    "sha256": "2d91a8e0ade0273ffb401197737b3c3333ea3cb82fa7af12870420f93f9f66ee",
+    "launcher_sha256": "bcbf68861862f425e18c76908d42a80d8de012b14043b02b13d2f56be9750c4b",
+    "native_owner_summary_sha256": "ceaede3f92661baac60f8f333dacc3748452b6b203474b55877c3235e3daec3b",
+    "result_verified": true,
+    "error": null,
+    "fresh_native_phases": [
+      {
+        "phase": "annular-restore",
+        "native_process_owner_sha256": "d3097aea4af55254ae5a560487bc215badd2388097449eb6b56d94a8dd4944db",
+        "native_process_raw_receipt_sha256": "9fef43736f866d595a750b0e9ec810297678a7bcf3364cf22032d7a3879db6a7",
+        "raw_trial_sha256": "422f14b590b6a855673a5419d98e457bb865405b0698b33d12bfaf036b2d3c71"
+      },
+      {
+        "phase": "annular-reopen",
+        "native_process_owner_sha256": "ca010a0a2e8bdf7836738e3a2081a1da96a3cf02beb1f61c1ff1a0b2926c57c1",
+        "native_process_raw_receipt_sha256": "def188c95b2dd3668a7c4a42d3336d708c3ab4eadec46ded65ddcbe65035023d",
+        "raw_trial_sha256": "b81194f97ce15d259465fbd5460801754bca9a56891387009287bbc12995cace"
+      }
+    ],
+    "final_restored_archive": {
+      "file": "P05-solidworks-final-restored.SLDPRT",
+      "sha256": "d70891948a9a96355de9a6f2c8de4e1c429c2627bb422d83fbe15a879f3b4ab5",
+      "size_bytes": 73141,
+      "save_errors": 0,
+      "save_warnings": 0
+    },
+    "four_independent_ordered_phases": [
+      {
+        "pid": 41468,
+        "created": 134406075321071365
+      },
+      {
+        "pid": 41532,
+        "created": 134406075710507893
+      },
+      {
+        "pid": 25956,
+        "created": 134406077546110277
+      },
+      {
+        "pid": 24424,
+        "created": 134406077978076974
+      }
+    ],
+    "saved_measurement_pins": {
+      "ConfiguredCase.json": "d1b7e3a81493e52ad39216b3ae18f189aa645b2737983de8d91fa5b66b65d51b",
+      "P05/measurements.json": "3bedf31e996e372be04317fbf3ba23edcd8372e7fff0f47a05d308973874592f",
+      "P05/receipt.json": "277f2ef4a563696150c95dce81132bf55fa2b676fea33f5662254b027d566d58",
+      "first-owner.json": "f4cdae17958a7eb0f3d1dc29ac7c6b146fac729bf340aa0bd9d2167247bb6951",
+      "first-native.json": "a65948bc131aad4a8d991b055bbf736b4b5811c314c3ebf020afac00ad5a5cec",
+      "second-owner.json": "8530510e68396fdeebf296d362be821d49a6504b96c274e2295c944454078e8a",
+      "second-native.json": "f8ae6e71a2752c63a8c43c4b19f5b134cb42d271bc5ea5c5e0d4afcb8444789d",
+      "annular-restore-owner.json": "d3097aea4af55254ae5a560487bc215badd2388097449eb6b56d94a8dd4944db",
+      "annular-restore-native.json": "9fef43736f866d595a750b0e9ec810297678a7bcf3364cf22032d7a3879db6a7",
+      "annular-reopen-owner.json": "ca010a0a2e8bdf7836738e3a2081a1da96a3cf02beb1f61c1ff1a0b2926c57c1",
+      "annular-reopen-native.json": "def188c95b2dd3668a7c4a42d3336d708c3ab4eadec46ded65ddcbe65035023d",
+      "P05/annular-restore.json": "422f14b590b6a855673a5419d98e457bb865405b0698b33d12bfaf036b2d3c71",
+      "P05/annular-reopen.json": "b81194f97ce15d259465fbd5460801754bca9a56891387009287bbc12995cace"
+    },
+    "fresh_as_opened": {
+      "volume_mm3": 3421.1943997592857,
+      "centroid_mm": [
+        -2.910258140961558e-16,
+        -1.733342455186789e-32,
+        8.250000000000002
+      ],
+      "body_count": 1
+    },
+    "fresh_rebuild": {
+      "volume_mm3": 3421.1943997592857,
+      "centroid_mm": [
+        -2.910258140961558e-16,
+        -1.733342455186789e-32,
+        8.250000000000002
+      ],
+      "body_count": 1
+    },
+    "final_restored_before_save": {
+      "volume_mm3": 3421.1943997592857,
+      "centroid_mm": [
+        -2.910258140961558e-16,
+        -1.733342455186789e-32,
+        8.250000000000002
+      ],
+      "body_count": 1
+    }
+  },
+  "partial_angle_source_qualified": false,
+  "public_conversion_qualified": false
+}

@@ -1,0 +1,159 @@
+{
+  "scope": "Managed independent P05 two-case native authoring refusal",
+  "collector_revision": "71b8b9dbdd30dac893cb2414bff924c3d874e58c",
+  "native_authoring_plan_sha256": "d60e0670f411da4009743d65b4583dd2124446766b08978374858ac8227bac72",
+  "private_catalogue_terminal_report_sha256": "02bea94c85c3a3fe0a031acf98fe6ac11cf67287c74f00de48e4840620444fdf",
+  "verified_native_samples": 0,
+  "attempt_count": 3,
+  "attempts": [
+    {
+      "attempt": 1,
+      "batch_manifest_sha256": "b666cdf2568c9240f962797628378b7c1225613f5f190984b3c876c5aabb2a77",
+      "native_stage_sha256": "cef1ed278b0fe2020a29c72b116f12dce1fcf2b431ab05a8faeb8b5dd4a09fff",
+      "native_owner_receipt_sha256": "5ed810f7fbc6259f541aa574e3a3da05c437bafe7ffb480b04a3b0b1e72b5a66",
+      "native_pid": 42992,
+      "native_creation_filetime": 134406071072607197,
+      "normal_owned_exit_observed": true,
+      "native_failure": "System.InvalidOperationException: Sequence contains no matching element",
+      "failure_call_boundary": "SolidWorksCapture.Build",
+      "captures": {
+        "135": {
+          "angle_deg": 135,
+          "configured_case_sha256": "75753e6848a72df597cb6326360c1c0dc8f70a4e4f38aaea546c7131d30db79d",
+          "archive_count": 0,
+          "blocked_native_stage": "baseline_authoring"
+        },
+        "360": {
+          "angle_deg": 360,
+          "configured_case_sha256": "d1b7e3a81493e52ad39216b3ae18f189aa645b2737983de8d91fa5b66b65d51b",
+          "archive_count": 1,
+          "native_baseline_a_sha256": "78df2d45ddbe9d9714e744ed706100a841385470e419a900623e12d81889492b",
+          "native_first_report_sha256": "b6e875b2f82e3c83d2e34c16de03a4c048704acc90f4f0514184f7355686a8be",
+          "native_baseline_measurements": {
+            "body_count": 1,
+            "volume_mm3": 3421.1943997592857,
+            "center_of_mass_mm": [
+              -2.910258140961558e-16,
+              -1.7333424551867884e-32,
+              8.250000000000002
+            ]
+          },
+          "stock_before": {
+            "native_sha256": "d1bbca099ccac1330024619390df3c6b76320a6a6c281a5009578b2fb63e7408",
+            "body_count": 1,
+            "volume_mm3": 881814.3482038013,
+            "center_of_mass_mm": [
+              0.03422585755620397,
+              -0.01787822757779362,
+              9.882160680038078
+            ],
+            "open_status": {
+              "errors": 0,
+              "warnings": 0
+            }
+          }
+        }
+      }
+    },
+    {
+      "attempt": 2,
+      "batch_manifest_sha256": "d02dbd20d322d1a1d61df78cfc981f73c33ed8ebe1de2fda0c6ae25dab0b94ef",
+      "native_stage_sha256": "7eca2151174235dfbdd2bbb93eb0f45251220f0d31e15604e2572cfd2c541b8a",
+      "native_owner_receipt_sha256": "2a89795f8aff3c5907e4cda59f5666ca5a12d1d432affa127638b540b0ffd0f6",
+      "native_pid": 31364,
+      "native_creation_filetime": 134406071649859997,
+      "normal_owned_exit_observed": true,
+      "native_failure": "System.InvalidOperationException: Sequence contains no matching element",
+      "failure_call_boundary": "SolidWorksCapture.Build",
+      "captures": {
+        "135": {
+          "angle_deg": 135,
+          "configured_case_sha256": "75753e6848a72df597cb6326360c1c0dc8f70a4e4f38aaea546c7131d30db79d",
+          "archive_count": 0,
+          "blocked_native_stage": "baseline_authoring"
+        },
+        "360": {
+          "angle_deg": 360,
+          "configured_case_sha256": "d1b7e3a81493e52ad39216b3ae18f189aa645b2737983de8d91fa5b66b65d51b",
+          "archive_count": 1,
+          "native_baseline_a_sha256": "1449936e830a38751e7ad9f4af09eea11b8a7b33f576eaaecfbc7f86fba7f6b8",
+          "native_first_report_sha256": "d8f1214485039a3bd5d2020ebd4fe16b1ae6b9b63c59ce0c93f3a5551a8224c5",
+          "native_baseline_measurements": {
+            "body_count": 1,
+            "volume_mm3": 3421.1943997592857,
+            "center_of_mass_mm": [
+              -2.910258140961558e-16,
+              -1.7333424551867884e-32,
+              8.250000000000002
+            ]
+          },
+          "stock_before": {
+            "native_sha256": "d1bbca099ccac1330024619390df3c6b76320a6a6c281a5009578b2fb63e7408",
+            "body_count": 1,
+            "volume_mm3": 881814.3482038013,
+            "center_of_mass_mm": [
+              0.034225857556210514,
+              -0.01787822757779364,
+              9.88216068003808
+            ],
+            "open_status": {
+              "errors": 0,
+              "warnings": 0
+            }
+          }
+        }
+      }
+    },
+    {
+      "attempt": 3,
+      "batch_manifest_sha256": "6555c17528c4687b049c33a35fd9ce3c321e96e453e301f31a82b64fddcb7cf5",
+      "native_stage_sha256": "f886c76c8d95c8b38e4e10fa9d4a5556502410f1d13728f30dc08447df571aa3",
+      "native_owner_receipt_sha256": "3c5292ab8ba6427d815b1266d00905856a9b00d1645fa27f594bac144daa99cd",
+      "native_pid": 37212,
+      "native_creation_filetime": 134406072149871876,
+      "normal_owned_exit_observed": true,
+      "native_failure": "System.InvalidOperationException: Sequence contains no matching element",
+      "failure_call_boundary": "SolidWorksCapture.Build",
+      "captures": {
+        "135": {
+          "angle_deg": 135,
+          "configured_case_sha256": "75753e6848a72df597cb6326360c1c0dc8f70a4e4f38aaea546c7131d30db79d",
+          "archive_count": 0,
+          "blocked_native_stage": "baseline_authoring"
+        },
+        "360": {
+          "angle_deg": 360,
+          "configured_case_sha256": "d1b7e3a81493e52ad39216b3ae18f189aa645b2737983de8d91fa5b66b65d51b",
+          "archive_count": 1,
+          "native_baseline_a_sha256": "15d4a1de689201fe6b1f2779ff5e5e12e01e3ffa27b942c875b09ce5e36b56c4",
+          "native_first_report_sha256": "acfcece15a77c32908724090d0e16d89449a2ee998a782b9f435fe1622c43e24",
+          "native_baseline_measurements": {
+            "body_count": 1,
+            "volume_mm3": 3421.1943997592857,
+            "center_of_mass_mm": [
+              -2.910258140961558e-16,
+              -1.7333424551867884e-32,
+              8.250000000000002
+            ]
+          },
+          "stock_before": {
+            "native_sha256": "d1bbca099ccac1330024619390df3c6b76320a6a6c281a5009578b2fb63e7408",
+            "body_count": 1,
+            "volume_mm3": 881814.3482038013,
+            "center_of_mass_mm": [
+              0.034225857556208175,
+              -0.01787822757779359,
+              9.88216068003808
+            ],
+            "open_status": {
+              "errors": 0,
+              "warnings": 0
+            }
+          }
+        }
+      }
+    }
+  ],
+  "second_native_phase_entered": false,
+  "public_conversion_qualified": false
+}

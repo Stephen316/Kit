@@ -1,0 +1,4869 @@
+{
+  "scope": "Fusion 2706.1.17 revision-bound Blue direct-modern discovery",
+  "control_retry_v2_request_sha256": "3399bc6e6fbc25a3ca43ff79b03954d516537b8c942c39bc95c494dd46e5cd5a",
+  "immutable_rule_sha256": "a47f2e6dbef8b95c31f56e1988187c5eab71bd610401d13faea1d3c630ac8b4f",
+  "immutable_rule": {
+    "rule": "Use the identical live observer and 69ba exact geometry/material comparators, one case at a time. Independently authored controls qualify only after their live/reopen and strict saved body-owned labels, density and full active finish. Keep their stock intrinsic and document naming separate and readable.",
+    "geometry": "Both controls and every candidate snapshot require exact four parameter roles, literal strings, stored values, and all 3D planar, seam and rim carriers/radii. Keep exact binary64 normal and precise bounds independent, finite and ordered within the frozen analytic coordinate envelope; ordinary repeated raw observations must agree bit-for-bit. Both measured physical channels independently pass 69ba C6.",
+    "material": "Original candidate and all derivatives use explicit source 1 on body/all faces with reciprocal visual ownership, exact model density/effective active color and finish, and distinct white candidate intrinsic. Controls use the independently authored commercial stock copy and explicit role 1; match active control finish across their independent processes. A live empty control label requires the exact body-bound saved UIName and live physical definition witness.",
+    "cold_save": "Strict producer SDK 1ec688 plus exact reviewer SDK 69ba independently retain all saved title, material role, cap/driver and raw archive checks. Candidate/restore graph comparison excludes and separately reports archive path and hash only. Compatibility layers remain independent evidence gaps.",
+    "publication": "Passing this rule only establishes the measured scope of the exact case. The still-unknown Green outcomes must be reported independently; no existing saved layer, material ID change, or publication gate is waived."
+  },
+  "terminal_exact_result_sha256": "a9744aeebb6273a2fc4d34ae019b6ec62cdd0e46076cb5e131c111da1d014dd4",
+  "complete_private_raw_comparison_sha256": "5b9cfb4cc630a3db014666310a0c3635a978cc4111c12d4ac0b37ef951ac5cef",
+  "execution_plan_sha256": "4eb1d768c4e62294c10676c3bfbcdcb04118b6d70fda562ae2d053af6887fcc1",
+  "fusion_native_observer_sha256": "75e47ec30cad21bfd8563411c40cec528884e6966752a6c7e39b07d89e399cc9",
+  "native_launcher_sha256": "42ea352990fe166f5065863d244f3088cf24229f0d466a7ed1c16970c641df97",
+  "native_reviewer_wrapper_sha256": "bd8e7581c81a2118930c729abfff3cb3215d286d7df8efbf9ea8dc46d3ff2bc9",
+  "private_comparison_script_sha256": "8e220d4d2b87ad1e2b4d5a790880888341888337d6df488a49144be6fea2cf44",
+  "independent_control_active_finishes_agree": true,
+  "previous_stock_and_authoring_bounds_refusals_persist": true,
+  "all_4_requirement_bound_saves_strictly_read": true,
+  "native_summary_sha256": "a9744aeebb6273a2fc4d34ae019b6ec62cdd0e46076cb5e131c111da1d014dd4",
+  "reviewer_rev": "69ba8d57b25028a8e4325c6b5e0468890f40fc32",
+  "producer_rev": "1ec688c8007977f23b6b0f403dd30fa4267d1904",
+  "original_sdk_receipt_sha256": "f2d83f56c728e818a4b49fb8568ec15396102d1f641ea800e6fd976f90a30aba",
+  "fresh_import_origins_sha256": "64ece996503224b34c31be6759c0758c8863c06d313310609fe0540ffad0d662",
+  "candidate_sha256": "0454ebb1429c50a67c9ce67390a832e141025ecc6b97aa8b9588c74d3fae5106",
+  "stages": [
+    {
+      "phase": "ControlBefore",
+      "archives": {
+        "Control.f3d": "ef1d89c767155523c7ca28e1769f602b2acd3c46e73e2d48d37ecf768c5acc85"
+      },
+      "process": [
+        40208,
+        134406134214635948
+      ],
+      "receipt_pins": {
+        "phase": "ControlBefore",
+        "native_status": "passed",
+        "submitted_archive_sha256": null,
+        "native_stage_sha256": "23b7c67348c1d891ad5c5e7cc11bdeae38dddbdab9386fb3ef984c4425111d01",
+        "dispatch_sha256": "179155835559689ba090fd063321ab4bf53dd5e535d2edcada4b99c1bbc1b619",
+        "transport_sha256": "1ff245efb8aeae68f74de931c3e0ece540765bea16e28160890114b68cb2c5e7",
+        "archives": {
+          "Control.f3d": "ef1d89c767155523c7ca28e1769f602b2acd3c46e73e2d48d37ecf768c5acc85"
+        },
+        "all_reviewed_live_gates": true,
+        "strict_saved_control_exact": true,
+        "strict_control_wire_sha256": "799bbf1f6a3b7bbbc169badb7a77ca162a1d99c5102f36608654a2056befd694",
+        "control_native_title": [
+          ""
+        ],
+        "exact_69ba_review_sha256": "a6f1c1cd8300196f4bb6e52e0f1ab170e1ca475b5f49dbce43cdd00ae4e9e70a"
+      },
+      "snapshots": {
+        "authored": {
+          "ordinary_raw_and_precise_boxes_cm_hex": {
+            "bbox_cm_hex": [
+              [
+                "-0x1.0333333333333p+1",
+                "0x1.0666666666666p+1",
+                "-0x1.799999999999ap-1"
+              ],
+              [
+                "-0x1.6666666666666p+0",
+                "0x1.5666666666666p+1",
+                "0x1.a428f5c28f5c3p+0"
+              ]
+            ],
+            "precise_bbox_cm_hex": [
+              [
+                "-0x1.0333333333333p+1",
+                "0x1.0666666666666p+1",
+                "-0x1.799999999999ap-1"
+              ],
+              [
+                "-0x1.6666666666666p+0",
+                "0x1.5666666666666p+1",
+                "0x1.a428f5c28f5c3p+0"
+              ]
+            ]
+          },
+          "exact_live_driver_caps": {
+            "driver_cm": {
+              "d1": "0x1.a428f5c28f5c4p+0",
+              "d3": "0x1.799999999999ap-1"
+            },
+            "driver_expression": {
+              "d1": "16.41250 mm",
+              "d3": "7.37500 mm"
+            },
+            "cap_cm": {
+              "planar_face_origins": [
+                "-0x1.799999999999ap-1",
+                "0x1.a428f5c28f5c4p+0"
+              ],
+              "rim_curve_centers": [
+                "-0x1.799999999999ap-1",
+                "0x1.a428f5c28f5c4p+0"
+              ],
+              "seam_vertex_positions": [
+                "-0x1.799999999999ap-1",
+                "0x1.a428f5c28f5c4p+0"
+              ],
+              "body_bounds": [
+                "-0x1.799999999999ap-1",
+                "0x1.a428f5c28f5c3p+0"
+              ]
+            }
+          },
+          "raw_3d_cap_rim_seam": {
+            "cap_plane_origins_cm_hex": [
+              [
+                "-0x1.b666666666666p+0",
+                "0x1.2e66666666666p+1",
+                "-0x1.799999999999ap-1"
+              ],
+              [
+                "-0x1.b666666666666p+0",
+                "0x1.2e66666666666p+1",
+                "0x1.a428f5c28f5c4p+0"
+              ]
+            ],
+            "rim_centers_cm_hex": [
+              [
+                "-0x1.b666666666666p+0",
+                "0x1.2e66666666666p+1",
+                "-0x1.799999999999ap-1"
+              ],
+              [
+                "-0x1.b666666666666p+0",
+                "0x1.2e66666666666p+1",
+                "0x1.a428f5c28f5c4p+0"
+              ]
+            ],
+            "rim_radii_cm_hex": [
+              "0x1.4000000000000p-2",
+              "0x1.4000000000000p-2"
+            ],
+            "seam_point_carriers_cm_hex": [
+              [
+                "-0x1.0333333333333p+1",
+                "0x1.2e66666666666p+1",
+                "-0x1.799999999999ap-1"
+              ],
+              [
+                "-0x1.0333333333333p+1",
+                "0x1.2e66666666666p+1",
+                "0x1.a428f5c28f5c4p+0"
+              ]
+            ]
+          },
+          "raw_very_high_body_metrics": {
+            "area_cm2": 5.284257018108457,
+            "volume_cm3": 0.7297913598365626,
+            "mass_kg": 0.001032654774168736,
+            "density_kg_per_cm3": 0.001415,
+            "density_projected_kg_per_m3_hex": "0x1.61c0000000000p+10",
+            "center_cm": [
+              -1.7125000000653547,
+              2.3625,
+              0.45187500000000014
+            ]
+          },
+          "body_raw_metrics": {
+            "volume_cm3": 0.7297913598365626,
+            "area_cm2": 5.284257018108457,
+            "density_kg_per_cm3": 0.001415,
+            "mass_kg": 0.001032654774168736,
+            "center_cm": [
+              -1.7125000000653547,
+              2.3625,
+              0.45187500000000014
+            ]
+          },
+          "native_physical_id": "PrismMaterial-022",
+          "native_material_label": "Preparation target blue",
+          "structural_density_si": 1415.0,
+          "native_active_appearance": [
+            "Prism-1169",
+            "Preparation target blue Appearance",
+            [
+              0,
+              0,
+              255,
+              255
+            ]
+          ],
+          "native_intrinsic_appearance": [
+            "PrismMaterial-022_physmat_aspects:Prism-374",
+            "ABS (White)",
+            [
+              245,
+              245,
+              243,
+              255
+            ]
+          ],
+          "body_and_face_sources": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "authoring_checks": {
+            "body_appearance_source": true,
+            "face_appearance_source": true,
+            "face_appearance_same_effective_role": true,
+            "active_surface_albedo": true,
+            "distinct_intrinsic_visual_reference": true,
+            "structural_density_exact": true,
+            "all_original_literal_non_bounds_checks": true,
+            "all_exact_3d_carriers_including_radius": true,
+            "ordinary_bounds_within_predeclared_axis_envelope": true,
+            "precise_bounds_within_predeclared_axis_envelope": true,
+            "ordinary_observations_bitwise_reciprocal": true,
+            "driver_expressions_and_exact_4_parameter_bits": true,
+            "control_intrinsic_and_structural_inventory_measurable": true
+          }
+        },
+        "opened": {
+          "ordinary_raw_and_precise_boxes_cm_hex": {
+            "bbox_cm_hex": [
+              [
+                "-0x1.0333333333333p+1",
+                "0x1.0666666666666p+1",
+                "-0x1.799999999999ap-1"
+              ],
+              [
+                "-0x1.6666666666666p+0",
+                "0x1.5666666666666p+1",
+                "0x1.a428f5c28f5c3p+0"
+              ]
+            ],
+            "precise_bbox_cm_hex": [
+              [
+                "-0x1.0333333333333p+1",
+                "0x1.0666666666666p+1",
+                "-0x1.799999999999ap-1"
+              ],
+              [
+                "-0x1.6666666666666p+0",
+                "0x1.5666666666666p+1",
+                "0x1.a428f5c28f5c3p+0"
+              ]
+            ]
+          },
+          "exact_live_driver_caps": {
+            "driver_cm": {
+              "d1": "0x1.a428f5c28f5c4p+0",
+              "d3": "0x1.799999999999ap-1"
+            },
+            "driver_expression": {
+              "d1": "16.41250 mm",
+              "d3": "7.37500 mm"
+            },
+            "cap_cm": {
+              "planar_face_origins": [
+                "-0x1.799999999999ap-1",
+                "0x1.a428f5c28f5c4p+0"
+              ],
+              "rim_curve_centers": [
+                "-0x1.799999999999ap-1",
+                "0x1.a428f5c28f5c4p+0"
+              ],
+              "seam_vertex_positions": [
+                "-0x1.799999999999ap-1",
+                "0x1.a428f5c28f5c4p+0"
+              ],
+              "body_bounds": [
+                "-0x1.799999999999ap-1",
+                "0x1.a428f5c28f5c3p+0"
+              ]
+            }
+          },
+          "raw_3d_cap_rim_seam": {
+            "cap_plane_origins_cm_hex": [
+              [
+                "-0x1.b666666666666p+0",
+                "0x1.2e66666666666p+1",
+                "-0x1.799999999999ap-1"
+              ],
+              [
+                "-0x1.b666666666666p+0",
+                "0x1.2e66666666666p+1",
+                "0x1.a428f5c28f5c4p+0"
+              ]
+            ],
+            "rim_centers_cm_hex": [
+              [
+                "-0x1.b666666666666p+0",
+                "0x1.2e66666666666p+1",
+                "-0x1.799999999999ap-1"
+              ],
+              [
+                "-0x1.b666666666666p+0",
+                "0x1.2e66666666666p+1",
+                "0x1.a428f5c28f5c4p+0"
+              ]
+            ],
+            "rim_radii_cm_hex": [
+              "0x1.4000000000000p-2",
+              "0x1.4000000000000p-2"
+            ],
+            "seam_point_carriers_cm_hex": [
+              [
+                "-0x1.0333333333333p+1",
+                "0x1.2e66666666666p+1",
+                "-0x1.799999999999ap-1"
+              ],
+              [
+                "-0x1.0333333333333p+1",
+                "0x1.2e66666666666p+1",
+                "0x1.a428f5c28f5c4p+0"
+              ]
+            ]
+          },
+          "raw_very_high_body_metrics": {
+            "area_cm2": 5.284257018108457,
+            "volume_cm3": 0.7297913598365626,
+            "mass_kg": 0.001032654774168736,
+            "density_kg_per_cm3": 0.001415,
+            "density_projected_kg_per_m3_hex": "0x1.61c0000000000p+10",
+            "center_cm": [
+              -1.7125000000653547,
+              2.3625,
+              0.45187500000000014
+            ]
+          },
+          "body_raw_metrics": {
+            "volume_cm3": 0.7297913598365626,
+            "area_cm2": 5.284257018108457,
+            "density_kg_per_cm3": 0.001415,
+            "mass_kg": 0.001032654774168736,
+            "center_cm": [
+              -1.7125000000653547,
+              2.3625,
+              0.45187500000000014
+            ]
+          },
+          "native_physical_id": "PrismMaterial-022",
+          "native_material_label": "Preparation target blue",
+          "structural_density_si": 1415.0,
+          "native_active_appearance": [
+            "Prism-1169",
+            "Preparation target blue Appearance",
+            [
+              0,
+              0,
+              255,
+              255
+            ]
+          ],
+          "native_intrinsic_appearance": [
+            "PrismMaterial-022_physmat_aspects:Prism-374",
+            "ABS (White)",
+            [
+              245,
+              245,
+              243,
+              255
+            ]
+          ],
+          "body_and_face_sources": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "authoring_checks": {
+            "body_appearance_source": true,
+            "face_appearance_source": true,
+            "face_appearance_same_effective_role": true,
+            "active_surface_albedo": true,
+            "distinct_intrinsic_visual_reference": true,
+            "structural_density_exact": true,
+            "all_original_literal_non_bounds_checks": true,
+            "all_exact_3d_carriers_including_radius": true,
+            "ordinary_bounds_within_predeclared_axis_envelope": true,
+            "precise_bounds_within_predeclared_axis_envelope": true,
+            "ordinary_observations_bitwise_reciprocal": true,
+            "driver_expressions_and_exact_4_parameter_bits": true,
+            "control_intrinsic_and_structural_inventory_measurable": true
+          }
+        },
+        "rebuilt": {
+          "ordinary_raw_and_precise_boxes_cm_hex": {
+            "bbox_cm_hex": [
+              [
+                "-0x1.0333333333333p+1",
+                "0x1.0666666666666p+1",
+                "-0x1.799999999999ap-1"
+              ],
+              [
+                "-0x1.6666666666666p+0",
+                "0x1.5666666666666p+1",
+                "0x1.a428f5c28f5c3p+0"
+              ]
+            ],
+            "precise_bbox_cm_hex": [
+              [
+                "-0x1.0333333333333p+1",
+                "0x1.0666666666666p+1",
+                "-0x1.799999999999ap-1"
+              ],
+              [
+                "-0x1.6666666666666p+0",
+                "0x1.5666666666666p+1",
+                "0x1.a428f5c28f5c3p+0"
+              ]
+            ]
+          },
+          "exact_live_driver_caps": {
+            "driver_cm": {
+              "d1": "0x1.a428f5c28f5c4p+0",
+              "d3": "0x1.799999999999ap-1"
+            },
+            "driver_expression": {
+              "d1": "16.41250 mm",
+              "d3": "7.37500 mm"
+            },
+            "cap_cm": {
+              "planar_face_origins": [
+                "-0x1.799999999999ap-1",
+                "0x1.a428f5c28f5c4p+0"
+              ],
+              "rim_curve_centers": [
+                "-0x1.799999999999ap-1",
+                "0x1.a428f5c28f5c4p+0"
+              ],
+              "seam_vertex_positions": [
+                "-0x1.799999999999ap-1",
+                "0x1.a428f5c28f5c4p+0"
+              ],
+              "body_bounds": [
+                "-0x1.799999999999ap-1",
+                "0x1.a428f5c28f5c3p+0"
+              ]
+            }
+          },
+          "raw_3d_cap_rim_seam": {
+            "cap_plane_origins_cm_hex": [
+              [
+                "-0x1.b666666666666p+0",
+                "0x1.2e66666666666p+1",
+                "-0x1.799999999999ap-1"
+              ],
+              [
+                "-0x1.b666666666666p+0",
+                "0x1.2e66666666666p+1",
+                "0x1.a428f5c28f5c4p+0"
+              ]
+            ],
+            "rim_centers_cm_hex": [
+              [
+                "-0x1.b666666666666p+0",
+                "0x1.2e66666666666p+1",
+                "-0x1.799999999999ap-1"
+              ],
+              [
+                "-0x1.b666666666666p+0",
+                "0x1.2e66666666666p+1",
+                "0x1.a428f5c28f5c4p+0"
+              ]
+            ],
+            "rim_radii_cm_hex": [
+              "0x1.4000000000000p-2",
+              "0x1.4000000000000p-2"
+            ],
+            "seam_point_carriers_cm_hex": [
+              [
+                "-0x1.0333333333333p+1",
+                "0x1.2e66666666666p+1",
+                "-0x1.799999999999ap-1"
+              ],
+              [
+                "-0x1.0333333333333p+1",
+                "0x1.2e66666666666p+1",
+                "0x1.a428f5c28f5c4p+0"
+              ]
+            ]
+          },
+          "raw_very_high_body_metrics": {
+            "area_cm2": 5.284257018108457,
+            "volume_cm3": 0.7297913598365626,
+            "mass_kg": 0.001032654774168736,
+            "density_kg_per_cm3": 0.001415,
+            "density_projected_kg_per_m3_hex": "0x1.61c0000000000p+10",
+            "center_cm": [
+              -1.7125000000653547,
+              2.3625,
+              0.45187500000000014
+            ]
+          },
+          "body_raw_metrics": {
+            "volume_cm3": 0.7297913598365626,
+            "area_cm2": 5.284257018108457,
+            "density_kg_per_cm3": 0.001415,
+            "mass_kg": 0.001032654774168736,
+            "center_cm": [
+              -1.7125000000653547,
+              2.3625,
+              0.45187500000000014
+            ]
+          },
+          "native_physical_id": "PrismMaterial-022",
+          "native_material_label": "Preparation target blue",
+          "structural_density_si": 1415.0,
+          "native_active_appearance": [
+            "Prism-1169",
+            "Preparation target blue Appearance",
+            [
+              0,
+              0,
+              255,
+              255
+            ]
+          ],
+          "native_intrinsic_appearance": [
+            "PrismMaterial-022_physmat_aspects:Prism-374",
+            "ABS (White)",
+            [
+              245,
+              245,
+              243,
+              255
+            ]
+          ],
+          "body_and_face_sources": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "authoring_checks": {
+            "body_appearance_source": true,
+            "face_appearance_source": true,
+            "face_appearance_same_effective_role": true,
+            "active_surface_albedo": true,
+            "distinct_intrinsic_visual_reference": true,
+            "structural_density_exact": true,
+            "all_original_literal_non_bounds_checks": true,
+            "all_exact_3d_carriers_including_radius": true,
+            "ordinary_bounds_within_predeclared_axis_envelope": true,
+            "precise_bounds_within_predeclared_axis_envelope": true,
+            "ordinary_observations_bitwise_reciprocal": true,
+            "driver_expressions_and_exact_4_parameter_bits": true,
+            "control_intrinsic_and_structural_inventory_measurable": true
+          }
+        }
+      },
+      "stock_choice": "ABS Plastic",
+      "strict_control_wire_at_named_receipt": "799bbf1f6a3b7bbbc169badb7a77ca162a1d99c5102f36608654a2056befd694",
+      "body_bound_saved_control_label_witness": {
+        "passed": true,
+        "returned": [
+          "PrismMaterial-022",
+          "Preparation target blue"
+        ]
+      }
+    },
+    {
+      "phase": "ProbeD1Candidate",
+      "archives": {
+        "Edited.f3d": "8f5480dab7b95f9e90049e5c4673f35faecf2ecd8a1c6eb7c43648471f25064b",
+        "Restored.f3d": "b86c1a553c689282dc18c7ef74d0ece6d7e44a4879ace323fa518d4139a2063a"
+      },
+      "process": [
+        6440,
+        134406134661347242
+      ],
+      "receipt_pins": {
+        "phase": "ProbeD1Candidate",
+        "native_status": "passed",
+        "submitted_archive_sha256": "0454ebb1429c50a67c9ce67390a832e141025ecc6b97aa8b9588c74d3fae5106",
+        "native_stage_sha256": "32bf0bbede398c71d0526950736495ae7875fcc86e4b4f69bddfc759c6cb19fa",
+        "dispatch_sha256": "2e26ea1dcdca3e29542d79798f21d67e4d39e70eac4f5da81fe07c7cf22457c4",
+        "transport_sha256": "08cac3a37274d12ebe7f63301f0854c6dee574d43634d03ed5bdcc8b2aef23ff",
+        "archives": {
+          "Edited.f3d": "8f5480dab7b95f9e90049e5c4673f35faecf2ecd8a1c6eb7c43648471f25064b",
+          "Restored.f3d": "b86c1a553c689282dc18c7ef74d0ece6d7e44a4879ace323fa518d4139a2063a"
+        },
+        "all_reviewed_live_gates": true,
+        "exact_69ba_review_sha256": "77b62a172b7603d12ae1245ea369a2aa1701053f0010548d11002c9814f4ef0a"
+      },
+      "snapshots": {
+        "opened": {
+          "ordinary_raw_and_precise_boxes_cm_hex": {
+            "bbox_cm_hex": [
+              [
+                "-0x1.0333333333333p+1",
+                "0x1.0666666666666p+1",
+                "-0x1.799999999999ap-1"
+              ],
+              [
+                "-0x1.6666666666666p+0",
+                "0x1.5666666666666p+1",
+                "0x1.a428f5c28f5c3p+0"
+              ]
+            ],
+            "precise_bbox_cm_hex": [
+              [
+                "-0x1.0333333333333p+1",
+                "0x1.0666666666666p+1",
+                "-0x1.799999999999ap-1"
+              ],
+              [
+                "-0x1.6666666666666p+0",
+                "0x1.5666666666666p+1",
+                "0x1.a428f5c28f5c3p+0"
+              ]
+            ]
+          },
+          "exact_live_driver_caps": {
+            "driver_cm": {
+              "d1": "0x1.a428f5c28f5c4p+0",
+              "d3": "0x1.799999999999ap-1"
+            },
+            "driver_expression": {
+              "d1": "16.41250 mm",
+              "d3": "7.37500 mm"
+            },
+            "cap_cm": {
+              "planar_face_origins": [
+                "-0x1.799999999999ap-1",
+                "0x1.a428f5c28f5c4p+0"
+              ],
+              "rim_curve_centers": [
+                "-0x1.799999999999ap-1",
+                "0x1.a428f5c28f5c4p+0"
+              ],
+              "seam_vertex_positions": [
+                "-0x1.799999999999ap-1",
+                "0x1.a428f5c28f5c4p+0"
+              ],
+              "body_bounds": [
+                "-0x1.799999999999ap-1",
+                "0x1.a428f5c28f5c3p+0"
+              ]
+            }
+          },
+          "raw_3d_cap_rim_seam": {
+            "cap_plane_origins_cm_hex": [
+              [
+                "-0x1.b666666666666p+0",
+                "0x1.2e66666666666p+1",
+                "-0x1.799999999999ap-1"
+              ],
+              [
+                "-0x1.b666666666666p+0",
+                "0x1.2e66666666666p+1",
+                "0x1.a428f5c28f5c4p+0"
+              ]
+            ],
+            "rim_centers_cm_hex": [
+              [
+                "-0x1.b666666666666p+0",
+                "0x1.2e66666666666p+1",
+                "-0x1.799999999999ap-1"
+              ],
+              [
+                "-0x1.b666666666666p+0",
+                "0x1.2e66666666666p+1",
+                "0x1.a428f5c28f5c4p+0"
+              ]
+            ],
+            "rim_radii_cm_hex": [
+              "0x1.4000000000000p-2",
+              "0x1.4000000000000p-2"
+            ],
+            "seam_point_carriers_cm_hex": [
+              [
+                "-0x1.0333333333333p+1",
+                "0x1.2e66666666666p+1",
+                "-0x1.799999999999ap-1"
+              ],
+              [
+                "-0x1.0333333333333p+1",
+                "0x1.2e66666666666p+1",
+                "0x1.a428f5c28f5c4p+0"
+              ]
+            ]
+          },
+          "raw_very_high_body_metrics": {
+            "area_cm2": 5.284257018108457,
+            "volume_cm3": 0.7297913598365627,
+            "mass_kg": 0.0010326547741687363,
+            "density_kg_per_cm3": 0.001415,
+            "density_projected_kg_per_m3_hex": "0x1.61c0000000000p+10",
+            "center_cm": [
+              -1.712500000065354,
+              2.3625,
+              0.4518750000000001
+            ]
+          },
+          "body_raw_metrics": {
+            "volume_cm3": 0.7297913598365627,
+            "area_cm2": 5.284257018108457,
+            "density_kg_per_cm3": 0.001415,
+            "mass_kg": 0.0010326547741687363,
+            "center_cm": [
+              -1.712500000065354,
+              2.3625,
+              0.4518750000000001
+            ]
+          },
+          "native_physical_id": "7816ffdc-a7ed-4b5a-8d75-434ab6221f73",
+          "native_material_label": "Preparation target blue",
+          "structural_density_si": 1415.0,
+          "native_active_appearance": [
+            "5eb30179-99af-517a-ac58-81a3cfa20cb8",
+            "Preparation target blue Appearance",
+            [
+              0,
+              0,
+              255,
+              255
+            ]
+          ],
+          "native_intrinsic_appearance": [
+            "2c48264d-04a8-41a7-8a4c-b4681e12da7a",
+            "Preparation target blue Intrinsic",
+            [
+              255,
+              255,
+              255,
+              255
+            ]
+          ],
+          "body_and_face_sources": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "authoring_checks": {
+            "body_appearance_source": true,
+            "face_appearance_source": true,
+            "face_appearance_same_effective_role": true,
+            "active_surface_albedo": true,
+            "distinct_intrinsic_visual_reference": true,
+            "structural_density_exact": true,
+            "all_original_literal_non_bounds_checks": true,
+            "all_exact_3d_carriers_including_radius": true,
+            "ordinary_bounds_within_predeclared_axis_envelope": true,
+            "precise_bounds_within_predeclared_axis_envelope": true,
+            "ordinary_observations_bitwise_reciprocal": true,
+            "driver_expressions_and_exact_4_parameter_bits": true,
+            "candidate_intrinsic_effective_white": true,
+            "candidate_intrinsic_white_color_property": true
+          }
+        },
+        "rebuilt": {
+          "ordinary_raw_and_precise_boxes_cm_hex": {
+            "bbox_cm_hex": [
+              [
+                "-0x1.0333333333333p+1",
+                "0x1.0666666666666p+1",
+                "-0x1.799999999999ap-1"
+              ],
+              [
+                "-0x1.6666666666666p+0",
+                "0x1.5666666666666p+1",
+                "0x1.a428f5c28f5c3p+0"
+              ]
+            ],
+            "precise_bbox_cm_hex": [
+              [
+                "-0x1.0333333333333p+1",
+                "0x1.0666666666666p+1",
+                "-0x1.799999999999ap-1"
+              ],
+              [
+                "-0x1.6666666666666p+0",
+                "0x1.5666666666666p+1",
+                "0x1.a428f5c28f5c3p+0"
+              ]
+            ]
+          },
+          "exact_live_driver_caps": {
+            "driver_cm": {
+              "d1": "0x1.a428f5c28f5c4p+0",
+              "d3": "0x1.799999999999ap-1"
+            },
+            "driver_expression": {
+              "d1": "16.41250 mm",
+              "d3": "7.37500 mm"
+            },
+            "cap_cm": {
+              "planar_face_origins": [
+                "-0x1.799999999999ap-1",
+                "0x1.a428f5c28f5c4p+0"
+              ],
+              "rim_curve_centers": [
+                "-0x1.799999999999ap-1",
+                "0x1.a428f5c28f5c4p+0"
+              ],
+              "seam_vertex_positions": [
+                "-0x1.799999999999ap-1",
+                "0x1.a428f5c28f5c4p+0"
+              ],
+              "body_bounds": [
+                "-0x1.799999999999ap-1",
+                "0x1.a428f5c28f5c3p+0"
+              ]
+            }
+          },
+          "raw_3d_cap_rim_seam": {
+            "cap_plane_origins_cm_hex": [
+              [
+                "-0x1.b666666666666p+0",
+                "0x1.2e66666666666p+1",
+                "-0x1.799999999999ap-1"
+              ],
+              [
+                "-0x1.b666666666666p+0",
+                "0x1.2e66666666666p+1",
+                "0x1.a428f5c28f5c4p+0"
+              ]
+            ],
+            "rim_centers_cm_hex": [
+              [
+                "-0x1.b666666666666p+0",
+                "0x1.2e66666666666p+1",
+                "-0x1.799999999999ap-1"
+              ],
+              [
+                "-0x1.b666666666666p+0",
+                "0x1.2e66666666666p+1",
+                "0x1.a428f5c28f5c4p+0"
+              ]
+            ],
+            "rim_radii_cm_hex": [
+              "0x1.4000000000000p-2",
+              "0x1.4000000000000p-2"
+            ],
+            "seam_point_carriers_cm_hex": [
+              [
+                "-0x1.0333333333333p+1",
+                "0x1.2e66666666666p+1",
+                "-0x1.799999999999ap-1"
+              ],
+              [
+                "-0x1.0333333333333p+1",
+                "0x1.2e66666666666p+1",
+                "0x1.a428f5c28f5c4p+0"
+              ]
+            ]
+          },
+          "raw_very_high_body_metrics": {
+            "area_cm2": 5.284257018108457,
+            "volume_cm3": 0.7297913598365626,
+            "mass_kg": 0.001032654774168736,
+            "density_kg_per_cm3": 0.001415,
+            "density_projected_kg_per_m3_hex": "0x1.61c0000000000p+10",
+            "center_cm": [
+              -1.7125000000653547,
+              2.3625,
+              0.45187500000000014
+            ]
+          },
+          "body_raw_metrics": {
+            "volume_cm3": 0.7297913598365626,
+            "area_cm2": 5.284257018108457,
+            "density_kg_per_cm3": 0.001415,
+            "mass_kg": 0.001032654774168736,
+            "center_cm": [
+              -1.7125000000653547,
+              2.3625,
+              0.45187500000000014
+            ]
+          },
+          "native_physical_id": "7816ffdc-a7ed-4b5a-8d75-434ab6221f73",
+          "native_material_label": "Preparation target blue",
+          "structural_density_si": 1415.0,
+          "native_active_appearance": [
+            "5eb30179-99af-517a-ac58-81a3cfa20cb8",
+            "Preparation target blue Appearance",
+            [
+              0,
+              0,
+              255,
+              255
+            ]
+          ],
+          "native_intrinsic_appearance": [
+            "2c48264d-04a8-41a7-8a4c-b4681e12da7a",
+            "Preparation target blue Intrinsic",
+            [
+              255,
+              255,
+              255,
+              255
+            ]
+          ],
+          "body_and_face_sources": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "authoring_checks": {
+            "body_appearance_source": true,
+            "face_appearance_source": true,
+            "face_appearance_same_effective_role": true,
+            "active_surface_albedo": true,
+            "distinct_intrinsic_visual_reference": true,
+            "structural_density_exact": true,
+            "all_original_literal_non_bounds_checks": true,
+            "all_exact_3d_carriers_including_radius": true,
+            "ordinary_bounds_within_predeclared_axis_envelope": true,
+            "precise_bounds_within_predeclared_axis_envelope": true,
+            "ordinary_observations_bitwise_reciprocal": true,
+            "driver_expressions_and_exact_4_parameter_bits": true,
+            "candidate_intrinsic_effective_white": true,
+            "candidate_intrinsic_white_color_property": true
+          }
+        },
+        "edited": {
+          "ordinary_raw_and_precise_boxes_cm_hex": {
+            "bbox_cm_hex": [
+              [
+                "-0x1.0333333333333p+1",
+                "0x1.0666666666666p+1",
+                "-0x1.799999999999ap-1"
+              ],
+              [
+                "-0x1.6666666666666p+0",
+                "0x1.5666666666666p+1",
+                "0x1.f91d14e3bcd37p+0"
+              ]
+            ],
+            "precise_bbox_cm_hex": [
+              [
+                "-0x1.0333333333333p+1",
+                "0x1.0666666666666p+1",
+                "-0x1.799999999999ap-1"
+              ],
+              [
+                "-0x1.6666666666666p+0",
+                "0x1.5666666666666p+1",
+                "0x1.f91d14e3bcd37p+0"
+              ]
+            ]
+          },
+          "exact_live_driver_caps": {
+            "driver_cm": {
+              "d1": "0x1.f91d14e3bcd37p+0",
+              "d3": "0x1.799999999999ap-1"
+            },
+            "driver_expression": {
+              "d1": "19.731 mm",
+              "d3": "7.37500 mm"
+            },
+            "cap_cm": {
+              "planar_face_origins": [
+                "-0x1.799999999999ap-1",
+                "0x1.f91d14e3bcd37p+0"
+              ],
+              "rim_curve_centers": [
+                "-0x1.799999999999ap-1",
+                "0x1.f91d14e3bcd37p+0"
+              ],
+              "seam_vertex_positions": [
+                "-0x1.799999999999ap-1",
+                "0x1.f91d14e3bcd37p+0"
+              ],
+              "body_bounds": [
+                "-0x1.799999999999ap-1",
+                "0x1.f91d14e3bcd37p+0"
+              ]
+            }
+          },
+          "raw_3d_cap_rim_seam": {
+            "cap_plane_origins_cm_hex": [
+              [
+                "-0x1.b666666666666p+0",
+                "0x1.2e66666666666p+1",
+                "-0x1.799999999999ap-1"
+              ],
+              [
+                "-0x1.b666666666666p+0",
+                "0x1.2e66666666666p+1",
+                "0x1.f91d14e3bcd37p+0"
+              ]
+            ],
+            "rim_centers_cm_hex": [
+              [
+                "-0x1.b666666666666p+0",
+                "0x1.2e66666666666p+1",
+                "-0x1.799999999999ap-1"
+              ],
+              [
+                "-0x1.b666666666666p+0",
+                "0x1.2e66666666666p+1",
+                "0x1.f91d14e3bcd37p+0"
+              ]
+            ],
+            "rim_radii_cm_hex": [
+              "0x1.4000000000000p-2",
+              "0x1.4000000000000p-2"
+            ],
+            "seam_point_carriers_cm_hex": [
+              [
+                "-0x1.0333333333333p+1",
+                "0x1.2e66666666666p+1",
+                "-0x1.799999999999ap-1"
+              ],
+              [
+                "-0x1.0333333333333p+1",
+                "0x1.2e66666666666p+1",
+                "0x1.f91d14e3bcd37p+0"
+              ]
+            ]
+          },
+          "raw_very_high_body_metrics": {
+            "area_cm2": 5.935842969417066,
+            "volume_cm3": 0.8316016647285459,
+            "mass_kg": 0.0011767163555908924,
+            "density_kg_per_cm3": 0.001415,
+            "density_projected_kg_per_m3_hex": "0x1.61c0000000000p+10",
+            "center_cm": [
+              -1.7125000000326775,
+              2.3625000000000003,
+              0.6177999999999858
+            ]
+          },
+          "body_raw_metrics": {
+            "volume_cm3": 0.8316016647285283,
+            "area_cm2": 5.935842969417066,
+            "density_kg_per_cm3": 0.001415,
+            "mass_kg": 0.0011767163555908924,
+            "center_cm": [
+              -1.7125000000326775,
+              2.3625000000000003,
+              0.6177999999999858
+            ]
+          },
+          "native_physical_id": "7816ffdc-a7ed-4b5a-8d75-434ab6221f73",
+          "native_material_label": "Preparation target blue",
+          "structural_density_si": 1415.0,
+          "native_active_appearance": [
+            "5eb30179-99af-517a-ac58-81a3cfa20cb8",
+            "Preparation target blue Appearance",
+            [
+              0,
+              0,
+              255,
+              255
+            ]
+          ],
+          "native_intrinsic_appearance": [
+            "2c48264d-04a8-41a7-8a4c-b4681e12da7a",
+            "Preparation target blue Intrinsic",
+            [
+              255,
+              255,
+              255,
+              255
+            ]
+          ],
+          "body_and_face_sources": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "authoring_checks": {
+            "body_appearance_source": true,
+            "face_appearance_source": true,
+            "face_appearance_same_effective_role": true,
+            "active_surface_albedo": true,
+            "distinct_intrinsic_visual_reference": true,
+            "structural_density_exact": true,
+            "all_original_literal_non_bounds_checks": true,
+            "all_exact_3d_carriers_including_radius": true,
+            "ordinary_bounds_within_predeclared_axis_envelope": true,
+            "precise_bounds_within_predeclared_axis_envelope": true,
+            "ordinary_observations_bitwise_reciprocal": true,
+            "driver_expressions_and_exact_4_parameter_bits": true,
+            "candidate_intrinsic_effective_white": true,
+            "candidate_intrinsic_white_color_property": true
+          }
+        },
+        "restored": {
+          "ordinary_raw_and_precise_boxes_cm_hex": {
+            "bbox_cm_hex": [
+              [
+                "-0x1.0333333333333p+1",
+                "0x1.0666666666666p+1",
+                "-0x1.799999999999ap-1"
+              ],
+              [
+                "-0x1.6666666666666p+0",
+                "0x1.5666666666666p+1",
+                "0x1.a428f5c28f5c3p+0"
+              ]
+            ],
+            "precise_bbox_cm_hex": [
+              [
+                "-0x1.0333333333333p+1",
+                "0x1.0666666666666p+1",
+                "-0x1.799999999999ap-1"
+              ],
+              [
+                "-0x1.6666666666666p+0",
+                "0x1.5666666666666p+1",
+                "0x1.a428f5c28f5c3p+0"
+              ]
+            ]
+          },
+          "exact_live_driver_caps": {
+            "driver_cm": {
+              "d1": "0x1.a428f5c28f5c4p+0",
+              "d3": "0x1.799999999999ap-1"
+            },
+            "driver_expression": {
+              "d1": "16.41250 mm",
+              "d3": "7.37500 mm"
+            },
+            "cap_cm": {
+              "planar_face_origins": [
+                "-0x1.799999999999ap-1",
+                "0x1.a428f5c28f5c4p+0"
+              ],
+              "rim_curve_centers": [
+                "-0x1.799999999999ap-1",
+                "0x1.a428f5c28f5c4p+0"
+              ],
+              "seam_vertex_positions": [
+                "-0x1.799999999999ap-1",
+                "0x1.a428f5c28f5c4p+0"
+              ],
+              "body_bounds": [
+                "-0x1.799999999999ap-1",
+                "0x1.a428f5c28f5c3p+0"
+              ]
+            }
+          },
+          "raw_3d_cap_rim_seam": {
+            "cap_plane_origins_cm_hex": [
+              [
+                "-0x1.b666666666666p+0",
+                "0x1.2e66666666666p+1",
+                "-0x1.799999999999ap-1"
+              ],
+              [
+                "-0x1.b666666666666p+0",
+                "0x1.2e66666666666p+1",
+                "0x1.a428f5c28f5c4p+0"
+              ]
+            ],
+            "rim_centers_cm_hex": [
+              [
+                "-0x1.b666666666666p+0",
+                "0x1.2e66666666666p+1",
+                "-0x1.799999999999ap-1"
+              ],
+              [
+                "-0x1.b666666666666p+0",
+                "0x1.2e66666666666p+1",
+                "0x1.a428f5c28f5c4p+0"
+              ]
+            ],
+            "rim_radii_cm_hex": [
+              "0x1.4000000000000p-2",
+              "0x1.4000000000000p-2"
+            ],
+            "seam_point_carriers_cm_hex": [
+              [
+                "-0x1.0333333333333p+1",
+                "0x1.2e66666666666p+1",
+                "-0x1.799999999999ap-1"
+              ],
+              [
+                "-0x1.0333333333333p+1",
+                "0x1.2e66666666666p+1",
+                "0x1.a428f5c28f5c4p+0"
+              ]
+            ]
+          },
+          "raw_very_high_body_metrics": {
+            "area_cm2": 5.284257018108457,
+            "volume_cm3": 0.7297913598365626,
+            "mass_kg": 0.001032654774168736,
+            "density_kg_per_cm3": 0.001415,
+            "density_projected_kg_per_m3_hex": "0x1.61c0000000000p+10",
+            "center_cm": [
+              -1.7125000000653547,
+              2.3625,
+              0.45187500000000014
+            ]
+          },
+          "body_raw_metrics": {
+            "volume_cm3": 0.7297913598365626,
+            "area_cm2": 5.284257018108457,
+            "density_kg_per_cm3": 0.001415,
+            "mass_kg": 0.001032654774168736,
+            "center_cm": [
+              -1.7125000000653547,
+              2.3625,
+              0.45187500000000014
+            ]
+          },
+          "native_physical_id": "7816ffdc-a7ed-4b5a-8d75-434ab6221f73",
+          "native_material_label": "Preparation target blue",
+          "structural_density_si": 1415.0,
+          "native_active_appearance": [
+            "5eb30179-99af-517a-ac58-81a3cfa20cb8",
+            "Preparation target blue Appearance",
+            [
+              0,
+              0,
+              255,
+              255
+            ]
+          ],
+          "native_intrinsic_appearance": [
+            "2c48264d-04a8-41a7-8a4c-b4681e12da7a",
+            "Preparation target blue Intrinsic",
+            [
+              255,
+              255,
+              255,
+              255
+            ]
+          ],
+          "body_and_face_sources": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "authoring_checks": {
+            "body_appearance_source": true,
+            "face_appearance_source": true,
+            "face_appearance_same_effective_role": true,
+            "active_surface_albedo": true,
+            "distinct_intrinsic_visual_reference": true,
+            "structural_density_exact": true,
+            "all_original_literal_non_bounds_checks": true,
+            "all_exact_3d_carriers_including_radius": true,
+            "ordinary_bounds_within_predeclared_axis_envelope": true,
+            "precise_bounds_within_predeclared_axis_envelope": true,
+            "ordinary_observations_bitwise_reciprocal": true,
+            "driver_expressions_and_exact_4_parameter_bits": true,
+            "candidate_intrinsic_effective_white": true,
+            "candidate_intrinsic_white_color_property": true
+          }
+        }
+      }
+    },
+    {
+      "phase": "ProbeD1ReopenEdited",
+      "archives": {},
+      "process": [
+        27272,
+        134406135031845538
+      ],
+      "receipt_pins": {
+        "phase": "ProbeD1ReopenEdited",
+        "native_status": "passed",
+        "submitted_archive_sha256": "8f5480dab7b95f9e90049e5c4673f35faecf2ecd8a1c6eb7c43648471f25064b",
+        "native_stage_sha256": "b5eb9db09986283812a0d5e03d94bd65714983164a917528375e273a07d976b6",
+        "dispatch_sha256": "a8899dadc7f8beb3f59670380197a69960ec41752e1f7195e713b53e6ea154d2",
+        "transport_sha256": "5d63ed6be2f1fea4ebdff94f0c7819ec6feabedefe0f4ba571557d2c92bde128",
+        "archives": {},
+        "all_reviewed_live_gates": true,
+        "exact_69ba_review_sha256": "4e0805fc852dcc304e973ea21b6f9971eeaa14283204498d6e895e6737ecca42"
+      },
+      "snapshots": {
+        "opened": {
+          "ordinary_raw_and_precise_boxes_cm_hex": {
+            "bbox_cm_hex": [
+              [
+                "-0x1.0333333333333p+1",
+                "0x1.0666666666666p+1",
+                "-0x1.799999999999ap-1"
+              ],
+              [
+                "-0x1.6666666666666p+0",
+                "0x1.5666666666666p+1",
+                "0x1.f91d14e3bcd37p+0"
+              ]
+            ],
+            "precise_bbox_cm_hex": [
+              [
+                "-0x1.0333333333333p+1",
+                "0x1.0666666666666p+1",
+                "-0x1.799999999999ap-1"
+              ],
+              [
+                "-0x1.6666666666666p+0",
+                "0x1.5666666666666p+1",
+                "0x1.f91d14e3bcd37p+0"
+              ]
+            ]
+          },
+          "exact_live_driver_caps": {
+            "driver_cm": {
+              "d1": "0x1.f91d14e3bcd37p+0",
+              "d3": "0x1.799999999999ap-1"
+            },
+            "driver_expression": {
+              "d1": "19.731 mm",
+              "d3": "7.37500 mm"
+            },
+            "cap_cm": {
+              "planar_face_origins": [
+                "-0x1.799999999999ap-1",
+                "0x1.f91d14e3bcd37p+0"
+              ],
+              "rim_curve_centers": [
+                "-0x1.799999999999ap-1",
+                "0x1.f91d14e3bcd37p+0"
+              ],
+              "seam_vertex_positions": [
+                "-0x1.799999999999ap-1",
+                "0x1.f91d14e3bcd37p+0"
+              ],
+              "body_bounds": [
+                "-0x1.799999999999ap-1",
+                "0x1.f91d14e3bcd37p+0"
+              ]
+            }
+          },
+          "raw_3d_cap_rim_seam": {
+            "cap_plane_origins_cm_hex": [
+              [
+                "-0x1.b666666666666p+0",
+                "0x1.2e66666666666p+1",
+                "-0x1.799999999999ap-1"
+              ],
+              [
+                "-0x1.b666666666666p+0",
+                "0x1.2e66666666666p+1",
+                "0x1.f91d14e3bcd37p+0"
+              ]
+            ],
+            "rim_centers_cm_hex": [
+              [
+                "-0x1.b666666666666p+0",
+                "0x1.2e66666666666p+1",
+                "-0x1.799999999999ap-1"
+              ],
+              [
+                "-0x1.b666666666666p+0",
+                "0x1.2e66666666666p+1",
+                "0x1.f91d14e3bcd37p+0"
+              ]
+            ],
+            "rim_radii_cm_hex": [
+              "0x1.4000000000000p-2",
+              "0x1.4000000000000p-2"
+            ],
+            "seam_point_carriers_cm_hex": [
+              [
+                "-0x1.0333333333333p+1",
+                "0x1.2e66666666666p+1",
+                "-0x1.799999999999ap-1"
+              ],
+              [
+                "-0x1.0333333333333p+1",
+                "0x1.2e66666666666p+1",
+                "0x1.f91d14e3bcd37p+0"
+              ]
+            ]
+          },
+          "raw_very_high_body_metrics": {
+            "area_cm2": 5.935842969417066,
+            "volume_cm3": 0.8316016647285459,
+            "mass_kg": 0.0011767163555908924,
+            "density_kg_per_cm3": 0.001415,
+            "density_projected_kg_per_m3_hex": "0x1.61c0000000000p+10",
+            "center_cm": [
+              -1.7125000000326775,
+              2.3625000000000003,
+              0.6177999999999858
+            ]
+          },
+          "body_raw_metrics": {
+            "volume_cm3": 0.8316016647285283,
+            "area_cm2": 5.935842969417066,
+            "density_kg_per_cm3": 0.001415,
+            "mass_kg": 0.0011767163555908924,
+            "center_cm": [
+              -1.7125000000326775,
+              2.3625000000000003,
+              0.6177999999999858
+            ]
+          },
+          "native_physical_id": "7816ffdc-a7ed-4b5a-8d75-434ab6221f73",
+          "native_material_label": "Preparation target blue",
+          "structural_density_si": 1415.0,
+          "native_active_appearance": [
+            "5eb30179-99af-517a-ac58-81a3cfa20cb8",
+            "Preparation target blue Appearance",
+            [
+              0,
+              0,
+              255,
+              255
+            ]
+          ],
+          "native_intrinsic_appearance": [
+            "2c48264d-04a8-41a7-8a4c-b4681e12da7a",
+            "Preparation target blue Intrinsic",
+            [
+              255,
+              255,
+              255,
+              255
+            ]
+          ],
+          "body_and_face_sources": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "authoring_checks": {
+            "body_appearance_source": true,
+            "face_appearance_source": true,
+            "face_appearance_same_effective_role": true,
+            "active_surface_albedo": true,
+            "distinct_intrinsic_visual_reference": true,
+            "structural_density_exact": true,
+            "all_original_literal_non_bounds_checks": true,
+            "all_exact_3d_carriers_including_radius": true,
+            "ordinary_bounds_within_predeclared_axis_envelope": true,
+            "precise_bounds_within_predeclared_axis_envelope": true,
+            "ordinary_observations_bitwise_reciprocal": true,
+            "driver_expressions_and_exact_4_parameter_bits": true,
+            "candidate_intrinsic_effective_white": true,
+            "candidate_intrinsic_white_color_property": true
+          }
+        },
+        "rebuilt": {
+          "ordinary_raw_and_precise_boxes_cm_hex": {
+            "bbox_cm_hex": [
+              [
+                "-0x1.0333333333333p+1",
+                "0x1.0666666666666p+1",
+                "-0x1.799999999999ap-1"
+              ],
+              [
+                "-0x1.6666666666666p+0",
+                "0x1.5666666666666p+1",
+                "0x1.f91d14e3bcd37p+0"
+              ]
+            ],
+            "precise_bbox_cm_hex": [
+              [
+                "-0x1.0333333333333p+1",
+                "0x1.0666666666666p+1",
+                "-0x1.799999999999ap-1"
+              ],
+              [
+                "-0x1.6666666666666p+0",
+                "0x1.5666666666666p+1",
+                "0x1.f91d14e3bcd37p+0"
+              ]
+            ]
+          },
+          "exact_live_driver_caps": {
+            "driver_cm": {
+              "d1": "0x1.f91d14e3bcd37p+0",
+              "d3": "0x1.799999999999ap-1"
+            },
+            "driver_expression": {
+              "d1": "19.731 mm",
+              "d3": "7.37500 mm"
+            },
+            "cap_cm": {
+              "planar_face_origins": [
+                "-0x1.799999999999ap-1",
+                "0x1.f91d14e3bcd37p+0"
+              ],
+              "rim_curve_centers": [
+                "-0x1.799999999999ap-1",
+                "0x1.f91d14e3bcd37p+0"
+              ],
+              "seam_vertex_positions": [
+                "-0x1.799999999999ap-1",
+                "0x1.f91d14e3bcd37p+0"
+              ],
+              "body_bounds": [
+                "-0x1.799999999999ap-1",
+                "0x1.f91d14e3bcd37p+0"
+              ]
+            }
+          },
+          "raw_3d_cap_rim_seam": {
+            "cap_plane_origins_cm_hex": [
+              [
+                "-0x1.b666666666666p+0",
+                "0x1.2e66666666666p+1",
+                "-0x1.799999999999ap-1"
+              ],
+              [
+                "-0x1.b666666666666p+0",
+                "0x1.2e66666666666p+1",
+                "0x1.f91d14e3bcd37p+0"
+              ]
+            ],
+            "rim_centers_cm_hex": [
+              [
+                "-0x1.b666666666666p+0",
+                "0x1.2e66666666666p+1",
+                "-0x1.799999999999ap-1"
+              ],
+              [
+                "-0x1.b666666666666p+0",
+                "0x1.2e66666666666p+1",
+                "0x1.f91d14e3bcd37p+0"
+              ]
+            ],
+            "rim_radii_cm_hex": [
+              "0x1.4000000000000p-2",
+              "0x1.4000000000000p-2"
+            ],
+            "seam_point_carriers_cm_hex": [
+              [
+                "-0x1.0333333333333p+1",
+                "0x1.2e66666666666p+1",
+                "-0x1.799999999999ap-1"
+              ],
+              [
+                "-0x1.0333333333333p+1",
+                "0x1.2e66666666666p+1",
+                "0x1.f91d14e3bcd37p+0"
+              ]
+            ]
+          },
+          "raw_very_high_body_metrics": {
+            "area_cm2": 5.935842969417066,
+            "volume_cm3": 0.8316016647285459,
+            "mass_kg": 0.0011767163555908924,
+            "density_kg_per_cm3": 0.001415,
+            "density_projected_kg_per_m3_hex": "0x1.61c0000000000p+10",
+            "center_cm": [
+              -1.7125000000326775,
+              2.3625000000000003,
+              0.6177999999999858
+            ]
+          },
+          "body_raw_metrics": {
+            "volume_cm3": 0.8316016647285283,
+            "area_cm2": 5.935842969417066,
+            "density_kg_per_cm3": 0.001415,
+            "mass_kg": 0.0011767163555908924,
+            "center_cm": [
+              -1.7125000000326775,
+              2.3625000000000003,
+              0.6177999999999858
+            ]
+          },
+          "native_physical_id": "7816ffdc-a7ed-4b5a-8d75-434ab6221f73",
+          "native_material_label": "Preparation target blue",
+          "structural_density_si": 1415.0,
+          "native_active_appearance": [
+            "5eb30179-99af-517a-ac58-81a3cfa20cb8",
+            "Preparation target blue Appearance",
+            [
+              0,
+              0,
+              255,
+              255
+            ]
+          ],
+          "native_intrinsic_appearance": [
+            "2c48264d-04a8-41a7-8a4c-b4681e12da7a",
+            "Preparation target blue Intrinsic",
+            [
+              255,
+              255,
+              255,
+              255
+            ]
+          ],
+          "body_and_face_sources": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "authoring_checks": {
+            "body_appearance_source": true,
+            "face_appearance_source": true,
+            "face_appearance_same_effective_role": true,
+            "active_surface_albedo": true,
+            "distinct_intrinsic_visual_reference": true,
+            "structural_density_exact": true,
+            "all_original_literal_non_bounds_checks": true,
+            "all_exact_3d_carriers_including_radius": true,
+            "ordinary_bounds_within_predeclared_axis_envelope": true,
+            "precise_bounds_within_predeclared_axis_envelope": true,
+            "ordinary_observations_bitwise_reciprocal": true,
+            "driver_expressions_and_exact_4_parameter_bits": true,
+            "candidate_intrinsic_effective_white": true,
+            "candidate_intrinsic_white_color_property": true
+          }
+        }
+      }
+    },
+    {
+      "phase": "ProbeD1ReopenRestored",
+      "archives": {},
+      "process": [
+        19920,
+        134406135382432512
+      ],
+      "receipt_pins": {
+        "phase": "ProbeD1ReopenRestored",
+        "native_status": "passed",
+        "submitted_archive_sha256": "b86c1a553c689282dc18c7ef74d0ece6d7e44a4879ace323fa518d4139a2063a",
+        "native_stage_sha256": "251a1110fbe78994ac5546137b15991731d9c630b37a09ce34676e28af3e8bc5",
+        "dispatch_sha256": "f2254d748808f5c718de1d5a35c4fcf44bc94b19b981cb786d261d9e85f2c980",
+        "transport_sha256": "e603bb2d4a9328d42d58f4575bb17f094892f748ca2e5aed6c6c36a39090630b",
+        "archives": {},
+        "all_reviewed_live_gates": true,
+        "exact_69ba_review_sha256": "484d6e0172e3786080d573c7f0090d47973878736a93b5d629b49fd9fc30e4e8"
+      },
+      "snapshots": {
+        "opened": {
+          "ordinary_raw_and_precise_boxes_cm_hex": {
+            "bbox_cm_hex": [
+              [
+                "-0x1.0333333333333p+1",
+                "0x1.0666666666666p+1",
+                "-0x1.799999999999ap-1"
+              ],
+              [
+                "-0x1.6666666666666p+0",
+                "0x1.5666666666666p+1",
+                "0x1.a428f5c28f5c3p+0"
+              ]
+            ],
+            "precise_bbox_cm_hex": [
+              [
+                "-0x1.0333333333333p+1",
+                "0x1.0666666666666p+1",
+                "-0x1.799999999999ap-1"
+              ],
+              [
+                "-0x1.6666666666666p+0",
+                "0x1.5666666666666p+1",
+                "0x1.a428f5c28f5c3p+0"
+              ]
+            ]
+          },
+          "exact_live_driver_caps": {
+            "driver_cm": {
+              "d1": "0x1.a428f5c28f5c4p+0",
+              "d3": "0x1.799999999999ap-1"
+            },
+            "driver_expression": {
+              "d1": "16.41250 mm",
+              "d3": "7.37500 mm"
+            },
+            "cap_cm": {
+              "planar_face_origins": [
+                "-0x1.799999999999ap-1",
+                "0x1.a428f5c28f5c4p+0"
+              ],
+              "rim_curve_centers": [
+                "-0x1.799999999999ap-1",
+                "0x1.a428f5c28f5c4p+0"
+              ],
+              "seam_vertex_positions": [
+                "-0x1.799999999999ap-1",
+                "0x1.a428f5c28f5c4p+0"
+              ],
+              "body_bounds": [
+                "-0x1.799999999999ap-1",
+                "0x1.a428f5c28f5c3p+0"
+              ]
+            }
+          },
+          "raw_3d_cap_rim_seam": {
+            "cap_plane_origins_cm_hex": [
+              [
+                "-0x1.b666666666666p+0",
+                "0x1.2e66666666666p+1",
+                "-0x1.799999999999ap-1"
+              ],
+              [
+                "-0x1.b666666666666p+0",
+                "0x1.2e66666666666p+1",
+                "0x1.a428f5c28f5c4p+0"
+              ]
+            ],
+            "rim_centers_cm_hex": [
+              [
+                "-0x1.b666666666666p+0",
+                "0x1.2e66666666666p+1",
+                "-0x1.799999999999ap-1"
+              ],
+              [
+                "-0x1.b666666666666p+0",
+                "0x1.2e66666666666p+1",
+                "0x1.a428f5c28f5c4p+0"
+              ]
+            ],
+            "rim_radii_cm_hex": [
+              "0x1.4000000000000p-2",
+              "0x1.4000000000000p-2"
+            ],
+            "seam_point_carriers_cm_hex": [
+              [
+                "-0x1.0333333333333p+1",
+                "0x1.2e66666666666p+1",
+                "-0x1.799999999999ap-1"
+              ],
+              [
+                "-0x1.0333333333333p+1",
+                "0x1.2e66666666666p+1",
+                "0x1.a428f5c28f5c4p+0"
+              ]
+            ]
+          },
+          "raw_very_high_body_metrics": {
+            "area_cm2": 5.284257018108457,
+            "volume_cm3": 0.7297913598365626,
+            "mass_kg": 0.001032654774168736,
+            "density_kg_per_cm3": 0.001415,
+            "density_projected_kg_per_m3_hex": "0x1.61c0000000000p+10",
+            "center_cm": [
+              -1.7125000000653547,
+              2.3625,
+              0.45187500000000014
+            ]
+          },
+          "body_raw_metrics": {
+            "volume_cm3": 0.7297913598365626,
+            "area_cm2": 5.284257018108457,
+            "density_kg_per_cm3": 0.001415,
+            "mass_kg": 0.001032654774168736,
+            "center_cm": [
+              -1.7125000000653547,
+              2.3625,
+              0.45187500000000014
+            ]
+          },
+          "native_physical_id": "7816ffdc-a7ed-4b5a-8d75-434ab6221f73",
+          "native_material_label": "Preparation target blue",
+          "structural_density_si": 1415.0,
+          "native_active_appearance": [
+            "5eb30179-99af-517a-ac58-81a3cfa20cb8",
+            "Preparation target blue Appearance",
+            [
+              0,
+              0,
+              255,
+              255
+            ]
+          ],
+          "native_intrinsic_appearance": [
+            "2c48264d-04a8-41a7-8a4c-b4681e12da7a",
+            "Preparation target blue Intrinsic",
+            [
+              255,
+              255,
+              255,
+              255
+            ]
+          ],
+          "body_and_face_sources": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "authoring_checks": {
+            "body_appearance_source": true,
+            "face_appearance_source": true,
+            "face_appearance_same_effective_role": true,
+            "active_surface_albedo": true,
+            "distinct_intrinsic_visual_reference": true,
+            "structural_density_exact": true,
+            "all_original_literal_non_bounds_checks": true,
+            "all_exact_3d_carriers_including_radius": true,
+            "ordinary_bounds_within_predeclared_axis_envelope": true,
+            "precise_bounds_within_predeclared_axis_envelope": true,
+            "ordinary_observations_bitwise_reciprocal": true,
+            "driver_expressions_and_exact_4_parameter_bits": true,
+            "candidate_intrinsic_effective_white": true,
+            "candidate_intrinsic_white_color_property": true
+          }
+        },
+        "rebuilt": {
+          "ordinary_raw_and_precise_boxes_cm_hex": {
+            "bbox_cm_hex": [
+              [
+                "-0x1.0333333333333p+1",
+                "0x1.0666666666666p+1",
+                "-0x1.799999999999ap-1"
+              ],
+              [
+                "-0x1.6666666666666p+0",
+                "0x1.5666666666666p+1",
+                "0x1.a428f5c28f5c3p+0"
+              ]
+            ],
+            "precise_bbox_cm_hex": [
+              [
+                "-0x1.0333333333333p+1",
+                "0x1.0666666666666p+1",
+                "-0x1.799999999999ap-1"
+              ],
+              [
+                "-0x1.6666666666666p+0",
+                "0x1.5666666666666p+1",
+                "0x1.a428f5c28f5c3p+0"
+              ]
+            ]
+          },
+          "exact_live_driver_caps": {
+            "driver_cm": {
+              "d1": "0x1.a428f5c28f5c4p+0",
+              "d3": "0x1.799999999999ap-1"
+            },
+            "driver_expression": {
+              "d1": "16.41250 mm",
+              "d3": "7.37500 mm"
+            },
+            "cap_cm": {
+              "planar_face_origins": [
+                "-0x1.799999999999ap-1",
+                "0x1.a428f5c28f5c4p+0"
+              ],
+              "rim_curve_centers": [
+                "-0x1.799999999999ap-1",
+                "0x1.a428f5c28f5c4p+0"
+              ],
+              "seam_vertex_positions": [
+                "-0x1.799999999999ap-1",
+                "0x1.a428f5c28f5c4p+0"
+              ],
+              "body_bounds": [
+                "-0x1.799999999999ap-1",
+                "0x1.a428f5c28f5c3p+0"
+              ]
+            }
+          },
+          "raw_3d_cap_rim_seam": {
+            "cap_plane_origins_cm_hex": [
+              [
+                "-0x1.b666666666666p+0",
+                "0x1.2e66666666666p+1",
+                "-0x1.799999999999ap-1"
+              ],
+              [
+                "-0x1.b666666666666p+0",
+                "0x1.2e66666666666p+1",
+                "0x1.a428f5c28f5c4p+0"
+              ]
+            ],
+            "rim_centers_cm_hex": [
+              [
+                "-0x1.b666666666666p+0",
+                "0x1.2e66666666666p+1",
+                "-0x1.799999999999ap-1"
+              ],
+              [
+                "-0x1.b666666666666p+0",
+                "0x1.2e66666666666p+1",
+                "0x1.a428f5c28f5c4p+0"
+              ]
+            ],
+            "rim_radii_cm_hex": [
+              "0x1.4000000000000p-2",
+              "0x1.4000000000000p-2"
+            ],
+            "seam_point_carriers_cm_hex": [
+              [
+                "-0x1.0333333333333p+1",
+                "0x1.2e66666666666p+1",
+                "-0x1.799999999999ap-1"
+              ],
+              [
+                "-0x1.0333333333333p+1",
+                "0x1.2e66666666666p+1",
+                "0x1.a428f5c28f5c4p+0"
+              ]
+            ]
+          },
+          "raw_very_high_body_metrics": {
+            "area_cm2": 5.284257018108457,
+            "volume_cm3": 0.7297913598365626,
+            "mass_kg": 0.001032654774168736,
+            "density_kg_per_cm3": 0.001415,
+            "density_projected_kg_per_m3_hex": "0x1.61c0000000000p+10",
+            "center_cm": [
+              -1.7125000000653547,
+              2.3625,
+              0.45187500000000014
+            ]
+          },
+          "body_raw_metrics": {
+            "volume_cm3": 0.7297913598365626,
+            "area_cm2": 5.284257018108457,
+            "density_kg_per_cm3": 0.001415,
+            "mass_kg": 0.001032654774168736,
+            "center_cm": [
+              -1.7125000000653547,
+              2.3625,
+              0.45187500000000014
+            ]
+          },
+          "native_physical_id": "7816ffdc-a7ed-4b5a-8d75-434ab6221f73",
+          "native_material_label": "Preparation target blue",
+          "structural_density_si": 1415.0,
+          "native_active_appearance": [
+            "5eb30179-99af-517a-ac58-81a3cfa20cb8",
+            "Preparation target blue Appearance",
+            [
+              0,
+              0,
+              255,
+              255
+            ]
+          ],
+          "native_intrinsic_appearance": [
+            "2c48264d-04a8-41a7-8a4c-b4681e12da7a",
+            "Preparation target blue Intrinsic",
+            [
+              255,
+              255,
+              255,
+              255
+            ]
+          ],
+          "body_and_face_sources": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "authoring_checks": {
+            "body_appearance_source": true,
+            "face_appearance_source": true,
+            "face_appearance_same_effective_role": true,
+            "active_surface_albedo": true,
+            "distinct_intrinsic_visual_reference": true,
+            "structural_density_exact": true,
+            "all_original_literal_non_bounds_checks": true,
+            "all_exact_3d_carriers_including_radius": true,
+            "ordinary_bounds_within_predeclared_axis_envelope": true,
+            "precise_bounds_within_predeclared_axis_envelope": true,
+            "ordinary_observations_bitwise_reciprocal": true,
+            "driver_expressions_and_exact_4_parameter_bits": true,
+            "candidate_intrinsic_effective_white": true,
+            "candidate_intrinsic_white_color_property": true
+          }
+        }
+      }
+    },
+    {
+      "phase": "ProbeD3Candidate",
+      "archives": {
+        "Edited.f3d": "8f6b6b984692895cd295f6249fd41725d04d4d4db72c541bdce92f10ffccb47d",
+        "Restored.f3d": "ba93ac68c595de8aefcc7704398f2dfbab821257e96bd1295834517dfe037724"
+      },
+      "process": [
+        42368,
+        134406135739729764
+      ],
+      "receipt_pins": {
+        "phase": "ProbeD3Candidate",
+        "native_status": "passed",
+        "submitted_archive_sha256": "0454ebb1429c50a67c9ce67390a832e141025ecc6b97aa8b9588c74d3fae5106",
+        "native_stage_sha256": "7542a3cafd1b0f4b3197a9625bedea7dfb5d8102f0a8e8aaabcba12af308a50b",
+        "dispatch_sha256": "e6763000fd2e7c0636ff69937ae16918dbee19e730d6021e9def4aee77fdedfd",
+        "transport_sha256": "c4c9e1359e8973f2491f57b62c3d64384009e99a258c10297887ae9d737bbac3",
+        "archives": {
+          "Edited.f3d": "8f6b6b984692895cd295f6249fd41725d04d4d4db72c541bdce92f10ffccb47d",
+          "Restored.f3d": "ba93ac68c595de8aefcc7704398f2dfbab821257e96bd1295834517dfe037724"
+        },
+        "all_reviewed_live_gates": true,
+        "exact_69ba_review_sha256": "83185cced4b3a390c6d00f49528e80d4d25890b3a56ccd60335c347d9f30d187"
+      },
+      "snapshots": {
+        "opened": {
+          "ordinary_raw_and_precise_boxes_cm_hex": {
+            "bbox_cm_hex": [
+              [
+                "-0x1.0333333333333p+1",
+                "0x1.0666666666666p+1",
+                "-0x1.799999999999ap-1"
+              ],
+              [
+                "-0x1.6666666666666p+0",
+                "0x1.5666666666666p+1",
+                "0x1.a428f5c28f5c3p+0"
+              ]
+            ],
+            "precise_bbox_cm_hex": [
+              [
+                "-0x1.0333333333333p+1",
+                "0x1.0666666666666p+1",
+                "-0x1.799999999999ap-1"
+              ],
+              [
+                "-0x1.6666666666666p+0",
+                "0x1.5666666666666p+1",
+                "0x1.a428f5c28f5c3p+0"
+              ]
+            ]
+          },
+          "exact_live_driver_caps": {
+            "driver_cm": {
+              "d1": "0x1.a428f5c28f5c4p+0",
+              "d3": "0x1.799999999999ap-1"
+            },
+            "driver_expression": {
+              "d1": "16.41250 mm",
+              "d3": "7.37500 mm"
+            },
+            "cap_cm": {
+              "planar_face_origins": [
+                "-0x1.799999999999ap-1",
+                "0x1.a428f5c28f5c4p+0"
+              ],
+              "rim_curve_centers": [
+                "-0x1.799999999999ap-1",
+                "0x1.a428f5c28f5c4p+0"
+              ],
+              "seam_vertex_positions": [
+                "-0x1.799999999999ap-1",
+                "0x1.a428f5c28f5c4p+0"
+              ],
+              "body_bounds": [
+                "-0x1.799999999999ap-1",
+                "0x1.a428f5c28f5c3p+0"
+              ]
+            }
+          },
+          "raw_3d_cap_rim_seam": {
+            "cap_plane_origins_cm_hex": [
+              [
+                "-0x1.b666666666666p+0",
+                "0x1.2e66666666666p+1",
+                "-0x1.799999999999ap-1"
+              ],
+              [
+                "-0x1.b666666666666p+0",
+                "0x1.2e66666666666p+1",
+                "0x1.a428f5c28f5c4p+0"
+              ]
+            ],
+            "rim_centers_cm_hex": [
+              [
+                "-0x1.b666666666666p+0",
+                "0x1.2e66666666666p+1",
+                "-0x1.799999999999ap-1"
+              ],
+              [
+                "-0x1.b666666666666p+0",
+                "0x1.2e66666666666p+1",
+                "0x1.a428f5c28f5c4p+0"
+              ]
+            ],
+            "rim_radii_cm_hex": [
+              "0x1.4000000000000p-2",
+              "0x1.4000000000000p-2"
+            ],
+            "seam_point_carriers_cm_hex": [
+              [
+                "-0x1.0333333333333p+1",
+                "0x1.2e66666666666p+1",
+                "-0x1.799999999999ap-1"
+              ],
+              [
+                "-0x1.0333333333333p+1",
+                "0x1.2e66666666666p+1",
+                "0x1.a428f5c28f5c4p+0"
+              ]
+            ]
+          },
+          "raw_very_high_body_metrics": {
+            "area_cm2": 5.284257018108457,
+            "volume_cm3": 0.7297913598365627,
+            "mass_kg": 0.0010326547741687363,
+            "density_kg_per_cm3": 0.001415,
+            "density_projected_kg_per_m3_hex": "0x1.61c0000000000p+10",
+            "center_cm": [
+              -1.712500000065354,
+              2.3625,
+              0.4518750000000001
+            ]
+          },
+          "body_raw_metrics": {
+            "volume_cm3": 0.7297913598365627,
+            "area_cm2": 5.284257018108457,
+            "density_kg_per_cm3": 0.001415,
+            "mass_kg": 0.0010326547741687363,
+            "center_cm": [
+              -1.712500000065354,
+              2.3625,
+              0.4518750000000001
+            ]
+          },
+          "native_physical_id": "7816ffdc-a7ed-4b5a-8d75-434ab6221f73",
+          "native_material_label": "Preparation target blue",
+          "structural_density_si": 1415.0,
+          "native_active_appearance": [
+            "5eb30179-99af-517a-ac58-81a3cfa20cb8",
+            "Preparation target blue Appearance",
+            [
+              0,
+              0,
+              255,
+              255
+            ]
+          ],
+          "native_intrinsic_appearance": [
+            "2c48264d-04a8-41a7-8a4c-b4681e12da7a",
+            "Preparation target blue Intrinsic",
+            [
+              255,
+              255,
+              255,
+              255
+            ]
+          ],
+          "body_and_face_sources": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "authoring_checks": {
+            "body_appearance_source": true,
+            "face_appearance_source": true,
+            "face_appearance_same_effective_role": true,
+            "active_surface_albedo": true,
+            "distinct_intrinsic_visual_reference": true,
+            "structural_density_exact": true,
+            "all_original_literal_non_bounds_checks": true,
+            "all_exact_3d_carriers_including_radius": true,
+            "ordinary_bounds_within_predeclared_axis_envelope": true,
+            "precise_bounds_within_predeclared_axis_envelope": true,
+            "ordinary_observations_bitwise_reciprocal": true,
+            "driver_expressions_and_exact_4_parameter_bits": true,
+            "candidate_intrinsic_effective_white": true,
+            "candidate_intrinsic_white_color_property": true
+          }
+        },
+        "rebuilt": {
+          "ordinary_raw_and_precise_boxes_cm_hex": {
+            "bbox_cm_hex": [
+              [
+                "-0x1.0333333333333p+1",
+                "0x1.0666666666666p+1",
+                "-0x1.799999999999ap-1"
+              ],
+              [
+                "-0x1.6666666666666p+0",
+                "0x1.5666666666666p+1",
+                "0x1.a428f5c28f5c3p+0"
+              ]
+            ],
+            "precise_bbox_cm_hex": [
+              [
+                "-0x1.0333333333333p+1",
+                "0x1.0666666666666p+1",
+                "-0x1.799999999999ap-1"
+              ],
+              [
+                "-0x1.6666666666666p+0",
+                "0x1.5666666666666p+1",
+                "0x1.a428f5c28f5c3p+0"
+              ]
+            ]
+          },
+          "exact_live_driver_caps": {
+            "driver_cm": {
+              "d1": "0x1.a428f5c28f5c4p+0",
+              "d3": "0x1.799999999999ap-1"
+            },
+            "driver_expression": {
+              "d1": "16.41250 mm",
+              "d3": "7.37500 mm"
+            },
+            "cap_cm": {
+              "planar_face_origins": [
+                "-0x1.799999999999ap-1",
+                "0x1.a428f5c28f5c4p+0"
+              ],
+              "rim_curve_centers": [
+                "-0x1.799999999999ap-1",
+                "0x1.a428f5c28f5c4p+0"
+              ],
+              "seam_vertex_positions": [
+                "-0x1.799999999999ap-1",
+                "0x1.a428f5c28f5c4p+0"
+              ],
+              "body_bounds": [
+                "-0x1.799999999999ap-1",
+                "0x1.a428f5c28f5c3p+0"
+              ]
+            }
+          },
+          "raw_3d_cap_rim_seam": {
+            "cap_plane_origins_cm_hex": [
+              [
+                "-0x1.b666666666666p+0",
+                "0x1.2e66666666666p+1",
+                "-0x1.799999999999ap-1"
+              ],
+              [
+                "-0x1.b666666666666p+0",
+                "0x1.2e66666666666p+1",
+                "0x1.a428f5c28f5c4p+0"
+              ]
+            ],
+            "rim_centers_cm_hex": [
+              [
+                "-0x1.b666666666666p+0",
+                "0x1.2e66666666666p+1",
+                "-0x1.799999999999ap-1"
+              ],
+              [
+                "-0x1.b666666666666p+0",
+                "0x1.2e66666666666p+1",
+                "0x1.a428f5c28f5c4p+0"
+              ]
+            ],
+            "rim_radii_cm_hex": [
+              "0x1.4000000000000p-2",
+              "0x1.4000000000000p-2"
+            ],
+            "seam_point_carriers_cm_hex": [
+              [
+                "-0x1.0333333333333p+1",
+                "0x1.2e66666666666p+1",
+                "-0x1.799999999999ap-1"
+              ],
+              [
+                "-0x1.0333333333333p+1",
+                "0x1.2e66666666666p+1",
+                "0x1.a428f5c28f5c4p+0"
+              ]
+            ]
+          },
+          "raw_very_high_body_metrics": {
+            "area_cm2": 5.284257018108457,
+            "volume_cm3": 0.7297913598365626,
+            "mass_kg": 0.001032654774168736,
+            "density_kg_per_cm3": 0.001415,
+            "density_projected_kg_per_m3_hex": "0x1.61c0000000000p+10",
+            "center_cm": [
+              -1.7125000000653547,
+              2.3625,
+              0.45187500000000014
+            ]
+          },
+          "body_raw_metrics": {
+            "volume_cm3": 0.7297913598365626,
+            "area_cm2": 5.284257018108457,
+            "density_kg_per_cm3": 0.001415,
+            "mass_kg": 0.001032654774168736,
+            "center_cm": [
+              -1.7125000000653547,
+              2.3625,
+              0.45187500000000014
+            ]
+          },
+          "native_physical_id": "7816ffdc-a7ed-4b5a-8d75-434ab6221f73",
+          "native_material_label": "Preparation target blue",
+          "structural_density_si": 1415.0,
+          "native_active_appearance": [
+            "5eb30179-99af-517a-ac58-81a3cfa20cb8",
+            "Preparation target blue Appearance",
+            [
+              0,
+              0,
+              255,
+              255
+            ]
+          ],
+          "native_intrinsic_appearance": [
+            "2c48264d-04a8-41a7-8a4c-b4681e12da7a",
+            "Preparation target blue Intrinsic",
+            [
+              255,
+              255,
+              255,
+              255
+            ]
+          ],
+          "body_and_face_sources": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "authoring_checks": {
+            "body_appearance_source": true,
+            "face_appearance_source": true,
+            "face_appearance_same_effective_role": true,
+            "active_surface_albedo": true,
+            "distinct_intrinsic_visual_reference": true,
+            "structural_density_exact": true,
+            "all_original_literal_non_bounds_checks": true,
+            "all_exact_3d_carriers_including_radius": true,
+            "ordinary_bounds_within_predeclared_axis_envelope": true,
+            "precise_bounds_within_predeclared_axis_envelope": true,
+            "ordinary_observations_bitwise_reciprocal": true,
+            "driver_expressions_and_exact_4_parameter_bits": true,
+            "candidate_intrinsic_effective_white": true,
+            "candidate_intrinsic_white_color_property": true
+          }
+        },
+        "edited": {
+          "ordinary_raw_and_precise_boxes_cm_hex": {
+            "bbox_cm_hex": [
+              [
+                "-0x1.0333333333333p+1",
+                "0x1.0666666666666p+1",
+                "-0x1.b8f5c28f5c290p-1"
+              ],
+              [
+                "-0x1.6666666666666p+0",
+                "0x1.5666666666666p+1",
+                "0x1.a428f5c28f5c4p+0"
+              ]
+            ],
+            "precise_bbox_cm_hex": [
+              [
+                "-0x1.0333333333333p+1",
+                "0x1.0666666666666p+1",
+                "-0x1.b8f5c28f5c290p-1"
+              ],
+              [
+                "-0x1.6666666666666p+0",
+                "0x1.5666666666666p+1",
+                "0x1.a428f5c28f5c4p+0"
+              ]
+            ]
+          },
+          "exact_live_driver_caps": {
+            "driver_cm": {
+              "d1": "0x1.a428f5c28f5c4p+0",
+              "d3": "0x1.b8f5c28f5c290p-1"
+            },
+            "driver_expression": {
+              "d1": "16.41250 mm",
+              "d3": "8.6125 mm"
+            },
+            "cap_cm": {
+              "planar_face_origins": [
+                "-0x1.b8f5c28f5c290p-1",
+                "0x1.a428f5c28f5c4p+0"
+              ],
+              "rim_curve_centers": [
+                "-0x1.b8f5c28f5c290p-1",
+                "0x1.a428f5c28f5c4p+0"
+              ],
+              "seam_vertex_positions": [
+                "-0x1.b8f5c28f5c290p-1",
+                "0x1.a428f5c28f5c4p+0"
+              ],
+              "body_bounds": [
+                "-0x1.b8f5c28f5c290p-1",
+                "0x1.a428f5c28f5c4p+0"
+              ]
+            }
+          },
+          "raw_3d_cap_rim_seam": {
+            "cap_plane_origins_cm_hex": [
+              [
+                "-0x1.b666666666666p+0",
+                "0x1.2e66666666666p+1",
+                "-0x1.b8f5c28f5c290p-1"
+              ],
+              [
+                "-0x1.b666666666666p+0",
+                "0x1.2e66666666666p+1",
+                "0x1.a428f5c28f5c4p+0"
+              ]
+            ],
+            "rim_centers_cm_hex": [
+              [
+                "-0x1.b666666666666p+0",
+                "0x1.2e66666666666p+1",
+                "-0x1.b8f5c28f5c290p-1"
+              ],
+              [
+                "-0x1.b666666666666p+0",
+                "0x1.2e66666666666p+1",
+                "0x1.a428f5c28f5c4p+0"
+              ]
+            ],
+            "rim_radii_cm_hex": [
+              "0x1.4000000000000p-2",
+              "0x1.4000000000000p-2"
+            ],
+            "seam_point_carriers_cm_hex": [
+              [
+                "-0x1.0333333333333p+1",
+                "0x1.2e66666666666p+1",
+                "-0x1.b8f5c28f5c290p-1"
+              ],
+              [
+                "-0x1.0333333333333p+1",
+                "0x1.2e66666666666p+1",
+                "0x1.a428f5c28f5c4p+0"
+              ]
+            ]
+          },
+          "raw_very_high_body_metrics": {
+            "area_cm2": 5.527239574909544,
+            "volume_cm3": 0.7677573843367306,
+            "mass_kg": 0.0010863766988364737,
+            "density_kg_per_cm3": 0.001415,
+            "density_projected_kg_per_m3_hex": "0x1.61c0000000000p+10",
+            "center_cm": [
+              -1.712500000065355,
+              2.3625,
+              0.3900000000000001
+            ]
+          },
+          "body_raw_metrics": {
+            "volume_cm3": 0.7677573843367306,
+            "area_cm2": 5.527239574909544,
+            "density_kg_per_cm3": 0.001415,
+            "mass_kg": 0.0010863766988364737,
+            "center_cm": [
+              -1.712500000065355,
+              2.3625,
+              0.3900000000000001
+            ]
+          },
+          "native_physical_id": "7816ffdc-a7ed-4b5a-8d75-434ab6221f73",
+          "native_material_label": "Preparation target blue",
+          "structural_density_si": 1415.0,
+          "native_active_appearance": [
+            "5eb30179-99af-517a-ac58-81a3cfa20cb8",
+            "Preparation target blue Appearance",
+            [
+              0,
+              0,
+              255,
+              255
+            ]
+          ],
+          "native_intrinsic_appearance": [
+            "2c48264d-04a8-41a7-8a4c-b4681e12da7a",
+            "Preparation target blue Intrinsic",
+            [
+              255,
+              255,
+              255,
+              255
+            ]
+          ],
+          "body_and_face_sources": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "authoring_checks": {
+            "body_appearance_source": true,
+            "face_appearance_source": true,
+            "face_appearance_same_effective_role": true,
+            "active_surface_albedo": true,
+            "distinct_intrinsic_visual_reference": true,
+            "structural_density_exact": true,
+            "all_original_literal_non_bounds_checks": true,
+            "all_exact_3d_carriers_including_radius": true,
+            "ordinary_bounds_within_predeclared_axis_envelope": true,
+            "precise_bounds_within_predeclared_axis_envelope": true,
+            "ordinary_observations_bitwise_reciprocal": true,
+            "driver_expressions_and_exact_4_parameter_bits": true,
+            "candidate_intrinsic_effective_white": true,
+            "candidate_intrinsic_white_color_property": true
+          }
+        },
+        "restored": {
+          "ordinary_raw_and_precise_boxes_cm_hex": {
+            "bbox_cm_hex": [
+              [
+                "-0x1.0333333333333p+1",
+                "0x1.0666666666666p+1",
+                "-0x1.799999999999ap-1"
+              ],
+              [
+                "-0x1.6666666666666p+0",
+                "0x1.5666666666666p+1",
+                "0x1.a428f5c28f5c3p+0"
+              ]
+            ],
+            "precise_bbox_cm_hex": [
+              [
+                "-0x1.0333333333333p+1",
+                "0x1.0666666666666p+1",
+                "-0x1.799999999999ap-1"
+              ],
+              [
+                "-0x1.6666666666666p+0",
+                "0x1.5666666666666p+1",
+                "0x1.a428f5c28f5c3p+0"
+              ]
+            ]
+          },
+          "exact_live_driver_caps": {
+            "driver_cm": {
+              "d1": "0x1.a428f5c28f5c4p+0",
+              "d3": "0x1.799999999999ap-1"
+            },
+            "driver_expression": {
+              "d1": "16.41250 mm",
+              "d3": "7.37500 mm"
+            },
+            "cap_cm": {
+              "planar_face_origins": [
+                "-0x1.799999999999ap-1",
+                "0x1.a428f5c28f5c4p+0"
+              ],
+              "rim_curve_centers": [
+                "-0x1.799999999999ap-1",
+                "0x1.a428f5c28f5c4p+0"
+              ],
+              "seam_vertex_positions": [
+                "-0x1.799999999999ap-1",
+                "0x1.a428f5c28f5c4p+0"
+              ],
+              "body_bounds": [
+                "-0x1.799999999999ap-1",
+                "0x1.a428f5c28f5c3p+0"
+              ]
+            }
+          },
+          "raw_3d_cap_rim_seam": {
+            "cap_plane_origins_cm_hex": [
+              [
+                "-0x1.b666666666666p+0",
+                "0x1.2e66666666666p+1",
+                "-0x1.799999999999ap-1"
+              ],
+              [
+                "-0x1.b666666666666p+0",
+                "0x1.2e66666666666p+1",
+                "0x1.a428f5c28f5c4p+0"
+              ]
+            ],
+            "rim_centers_cm_hex": [
+              [
+                "-0x1.b666666666666p+0",
+                "0x1.2e66666666666p+1",
+                "-0x1.799999999999ap-1"
+              ],
+              [
+                "-0x1.b666666666666p+0",
+                "0x1.2e66666666666p+1",
+                "0x1.a428f5c28f5c4p+0"
+              ]
+            ],
+            "rim_radii_cm_hex": [
+              "0x1.4000000000000p-2",
+              "0x1.4000000000000p-2"
+            ],
+            "seam_point_carriers_cm_hex": [
+              [
+                "-0x1.0333333333333p+1",
+                "0x1.2e66666666666p+1",
+                "-0x1.799999999999ap-1"
+              ],
+              [
+                "-0x1.0333333333333p+1",
+                "0x1.2e66666666666p+1",
+                "0x1.a428f5c28f5c4p+0"
+              ]
+            ]
+          },
+          "raw_very_high_body_metrics": {
+            "area_cm2": 5.284257018108457,
+            "volume_cm3": 0.7297913598365626,
+            "mass_kg": 0.001032654774168736,
+            "density_kg_per_cm3": 0.001415,
+            "density_projected_kg_per_m3_hex": "0x1.61c0000000000p+10",
+            "center_cm": [
+              -1.7125000000653547,
+              2.3625,
+              0.45187500000000014
+            ]
+          },
+          "body_raw_metrics": {
+            "volume_cm3": 0.7297913598365626,
+            "area_cm2": 5.284257018108457,
+            "density_kg_per_cm3": 0.001415,
+            "mass_kg": 0.001032654774168736,
+            "center_cm": [
+              -1.7125000000653547,
+              2.3625,
+              0.45187500000000014
+            ]
+          },
+          "native_physical_id": "7816ffdc-a7ed-4b5a-8d75-434ab6221f73",
+          "native_material_label": "Preparation target blue",
+          "structural_density_si": 1415.0,
+          "native_active_appearance": [
+            "5eb30179-99af-517a-ac58-81a3cfa20cb8",
+            "Preparation target blue Appearance",
+            [
+              0,
+              0,
+              255,
+              255
+            ]
+          ],
+          "native_intrinsic_appearance": [
+            "2c48264d-04a8-41a7-8a4c-b4681e12da7a",
+            "Preparation target blue Intrinsic",
+            [
+              255,
+              255,
+              255,
+              255
+            ]
+          ],
+          "body_and_face_sources": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "authoring_checks": {
+            "body_appearance_source": true,
+            "face_appearance_source": true,
+            "face_appearance_same_effective_role": true,
+            "active_surface_albedo": true,
+            "distinct_intrinsic_visual_reference": true,
+            "structural_density_exact": true,
+            "all_original_literal_non_bounds_checks": true,
+            "all_exact_3d_carriers_including_radius": true,
+            "ordinary_bounds_within_predeclared_axis_envelope": true,
+            "precise_bounds_within_predeclared_axis_envelope": true,
+            "ordinary_observations_bitwise_reciprocal": true,
+            "driver_expressions_and_exact_4_parameter_bits": true,
+            "candidate_intrinsic_effective_white": true,
+            "candidate_intrinsic_white_color_property": true
+          }
+        }
+      }
+    },
+    {
+      "phase": "ProbeD3ReopenEdited",
+      "archives": {},
+      "process": [
+        30020,
+        134406136266381012
+      ],
+      "receipt_pins": {
+        "phase": "ProbeD3ReopenEdited",
+        "native_status": "passed",
+        "submitted_archive_sha256": "8f6b6b984692895cd295f6249fd41725d04d4d4db72c541bdce92f10ffccb47d",
+        "native_stage_sha256": "cd581c7762ee3ab9f0b95372dee3c19742ab00243615a4699f0d26433d811115",
+        "dispatch_sha256": "29e0f2f14b468829178f683274f420cb0142368af99ee21c258f8a3f78b5d56b",
+        "transport_sha256": "fc633cbe1d7f1b9fd62851acfdabba69f0b7a758b0a3cdce9f3326b6e775dce0",
+        "archives": {},
+        "all_reviewed_live_gates": true,
+        "exact_69ba_review_sha256": "b830a23dcfe314d466a236949390605717a4ac4f552bea6f52f290128ccaf26e"
+      },
+      "snapshots": {
+        "opened": {
+          "ordinary_raw_and_precise_boxes_cm_hex": {
+            "bbox_cm_hex": [
+              [
+                "-0x1.0333333333333p+1",
+                "0x1.0666666666666p+1",
+                "-0x1.b8f5c28f5c290p-1"
+              ],
+              [
+                "-0x1.6666666666666p+0",
+                "0x1.5666666666666p+1",
+                "0x1.a428f5c28f5c4p+0"
+              ]
+            ],
+            "precise_bbox_cm_hex": [
+              [
+                "-0x1.0333333333333p+1",
+                "0x1.0666666666666p+1",
+                "-0x1.b8f5c28f5c290p-1"
+              ],
+              [
+                "-0x1.6666666666666p+0",
+                "0x1.5666666666666p+1",
+                "0x1.a428f5c28f5c4p+0"
+              ]
+            ]
+          },
+          "exact_live_driver_caps": {
+            "driver_cm": {
+              "d1": "0x1.a428f5c28f5c4p+0",
+              "d3": "0x1.b8f5c28f5c290p-1"
+            },
+            "driver_expression": {
+              "d1": "16.41250 mm",
+              "d3": "8.6125 mm"
+            },
+            "cap_cm": {
+              "planar_face_origins": [
+                "-0x1.b8f5c28f5c290p-1",
+                "0x1.a428f5c28f5c4p+0"
+              ],
+              "rim_curve_centers": [
+                "-0x1.b8f5c28f5c290p-1",
+                "0x1.a428f5c28f5c4p+0"
+              ],
+              "seam_vertex_positions": [
+                "-0x1.b8f5c28f5c290p-1",
+                "0x1.a428f5c28f5c4p+0"
+              ],
+              "body_bounds": [
+                "-0x1.b8f5c28f5c290p-1",
+                "0x1.a428f5c28f5c4p+0"
+              ]
+            }
+          },
+          "raw_3d_cap_rim_seam": {
+            "cap_plane_origins_cm_hex": [
+              [
+                "-0x1.b666666666666p+0",
+                "0x1.2e66666666666p+1",
+                "-0x1.b8f5c28f5c290p-1"
+              ],
+              [
+                "-0x1.b666666666666p+0",
+                "0x1.2e66666666666p+1",
+                "0x1.a428f5c28f5c4p+0"
+              ]
+            ],
+            "rim_centers_cm_hex": [
+              [
+                "-0x1.b666666666666p+0",
+                "0x1.2e66666666666p+1",
+                "-0x1.b8f5c28f5c290p-1"
+              ],
+              [
+                "-0x1.b666666666666p+0",
+                "0x1.2e66666666666p+1",
+                "0x1.a428f5c28f5c4p+0"
+              ]
+            ],
+            "rim_radii_cm_hex": [
+              "0x1.4000000000000p-2",
+              "0x1.4000000000000p-2"
+            ],
+            "seam_point_carriers_cm_hex": [
+              [
+                "-0x1.0333333333333p+1",
+                "0x1.2e66666666666p+1",
+                "-0x1.b8f5c28f5c290p-1"
+              ],
+              [
+                "-0x1.0333333333333p+1",
+                "0x1.2e66666666666p+1",
+                "0x1.a428f5c28f5c4p+0"
+              ]
+            ]
+          },
+          "raw_very_high_body_metrics": {
+            "area_cm2": 5.527239574909544,
+            "volume_cm3": 0.7677573843367306,
+            "mass_kg": 0.0010863766988364737,
+            "density_kg_per_cm3": 0.001415,
+            "density_projected_kg_per_m3_hex": "0x1.61c0000000000p+10",
+            "center_cm": [
+              -1.712500000065355,
+              2.3625,
+              0.3900000000000001
+            ]
+          },
+          "body_raw_metrics": {
+            "volume_cm3": 0.7677573843367306,
+            "area_cm2": 5.527239574909544,
+            "density_kg_per_cm3": 0.001415,
+            "mass_kg": 0.0010863766988364737,
+            "center_cm": [
+              -1.712500000065355,
+              2.3625,
+              0.3900000000000001
+            ]
+          },
+          "native_physical_id": "7816ffdc-a7ed-4b5a-8d75-434ab6221f73",
+          "native_material_label": "Preparation target blue",
+          "structural_density_si": 1415.0,
+          "native_active_appearance": [
+            "5eb30179-99af-517a-ac58-81a3cfa20cb8",
+            "Preparation target blue Appearance",
+            [
+              0,
+              0,
+              255,
+              255
+            ]
+          ],
+          "native_intrinsic_appearance": [
+            "2c48264d-04a8-41a7-8a4c-b4681e12da7a",
+            "Preparation target blue Intrinsic",
+            [
+              255,
+              255,
+              255,
+              255
+            ]
+          ],
+          "body_and_face_sources": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "authoring_checks": {
+            "body_appearance_source": true,
+            "face_appearance_source": true,
+            "face_appearance_same_effective_role": true,
+            "active_surface_albedo": true,
+            "distinct_intrinsic_visual_reference": true,
+            "structural_density_exact": true,
+            "all_original_literal_non_bounds_checks": true,
+            "all_exact_3d_carriers_including_radius": true,
+            "ordinary_bounds_within_predeclared_axis_envelope": true,
+            "precise_bounds_within_predeclared_axis_envelope": true,
+            "ordinary_observations_bitwise_reciprocal": true,
+            "driver_expressions_and_exact_4_parameter_bits": true,
+            "candidate_intrinsic_effective_white": true,
+            "candidate_intrinsic_white_color_property": true
+          }
+        },
+        "rebuilt": {
+          "ordinary_raw_and_precise_boxes_cm_hex": {
+            "bbox_cm_hex": [
+              [
+                "-0x1.0333333333333p+1",
+                "0x1.0666666666666p+1",
+                "-0x1.b8f5c28f5c290p-1"
+              ],
+              [
+                "-0x1.6666666666666p+0",
+                "0x1.5666666666666p+1",
+                "0x1.a428f5c28f5c4p+0"
+              ]
+            ],
+            "precise_bbox_cm_hex": [
+              [
+                "-0x1.0333333333333p+1",
+                "0x1.0666666666666p+1",
+                "-0x1.b8f5c28f5c290p-1"
+              ],
+              [
+                "-0x1.6666666666666p+0",
+                "0x1.5666666666666p+1",
+                "0x1.a428f5c28f5c4p+0"
+              ]
+            ]
+          },
+          "exact_live_driver_caps": {
+            "driver_cm": {
+              "d1": "0x1.a428f5c28f5c4p+0",
+              "d3": "0x1.b8f5c28f5c290p-1"
+            },
+            "driver_expression": {
+              "d1": "16.41250 mm",
+              "d3": "8.6125 mm"
+            },
+            "cap_cm": {
+              "planar_face_origins": [
+                "-0x1.b8f5c28f5c290p-1",
+                "0x1.a428f5c28f5c4p+0"
+              ],
+              "rim_curve_centers": [
+                "-0x1.b8f5c28f5c290p-1",
+                "0x1.a428f5c28f5c4p+0"
+              ],
+              "seam_vertex_positions": [
+                "-0x1.b8f5c28f5c290p-1",
+                "0x1.a428f5c28f5c4p+0"
+              ],
+              "body_bounds": [
+                "-0x1.b8f5c28f5c290p-1",
+                "0x1.a428f5c28f5c4p+0"
+              ]
+            }
+          },
+          "raw_3d_cap_rim_seam": {
+            "cap_plane_origins_cm_hex": [
+              [
+                "-0x1.b666666666666p+0",
+                "0x1.2e66666666666p+1",
+                "-0x1.b8f5c28f5c290p-1"
+              ],
+              [
+                "-0x1.b666666666666p+0",
+                "0x1.2e66666666666p+1",
+                "0x1.a428f5c28f5c4p+0"
+              ]
+            ],
+            "rim_centers_cm_hex": [
+              [
+                "-0x1.b666666666666p+0",
+                "0x1.2e66666666666p+1",
+                "-0x1.b8f5c28f5c290p-1"
+              ],
+              [
+                "-0x1.b666666666666p+0",
+                "0x1.2e66666666666p+1",
+                "0x1.a428f5c28f5c4p+0"
+              ]
+            ],
+            "rim_radii_cm_hex": [
+              "0x1.4000000000000p-2",
+              "0x1.4000000000000p-2"
+            ],
+            "seam_point_carriers_cm_hex": [
+              [
+                "-0x1.0333333333333p+1",
+                "0x1.2e66666666666p+1",
+                "-0x1.b8f5c28f5c290p-1"
+              ],
+              [
+                "-0x1.0333333333333p+1",
+                "0x1.2e66666666666p+1",
+                "0x1.a428f5c28f5c4p+0"
+              ]
+            ]
+          },
+          "raw_very_high_body_metrics": {
+            "area_cm2": 5.527239574909544,
+            "volume_cm3": 0.7677573843367306,
+            "mass_kg": 0.0010863766988364737,
+            "density_kg_per_cm3": 0.001415,
+            "density_projected_kg_per_m3_hex": "0x1.61c0000000000p+10",
+            "center_cm": [
+              -1.712500000065355,
+              2.3625,
+              0.3900000000000001
+            ]
+          },
+          "body_raw_metrics": {
+            "volume_cm3": 0.7677573843367306,
+            "area_cm2": 5.527239574909544,
+            "density_kg_per_cm3": 0.001415,
+            "mass_kg": 0.0010863766988364737,
+            "center_cm": [
+              -1.712500000065355,
+              2.3625,
+              0.3900000000000001
+            ]
+          },
+          "native_physical_id": "7816ffdc-a7ed-4b5a-8d75-434ab6221f73",
+          "native_material_label": "Preparation target blue",
+          "structural_density_si": 1415.0,
+          "native_active_appearance": [
+            "5eb30179-99af-517a-ac58-81a3cfa20cb8",
+            "Preparation target blue Appearance",
+            [
+              0,
+              0,
+              255,
+              255
+            ]
+          ],
+          "native_intrinsic_appearance": [
+            "2c48264d-04a8-41a7-8a4c-b4681e12da7a",
+            "Preparation target blue Intrinsic",
+            [
+              255,
+              255,
+              255,
+              255
+            ]
+          ],
+          "body_and_face_sources": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "authoring_checks": {
+            "body_appearance_source": true,
+            "face_appearance_source": true,
+            "face_appearance_same_effective_role": true,
+            "active_surface_albedo": true,
+            "distinct_intrinsic_visual_reference": true,
+            "structural_density_exact": true,
+            "all_original_literal_non_bounds_checks": true,
+            "all_exact_3d_carriers_including_radius": true,
+            "ordinary_bounds_within_predeclared_axis_envelope": true,
+            "precise_bounds_within_predeclared_axis_envelope": true,
+            "ordinary_observations_bitwise_reciprocal": true,
+            "driver_expressions_and_exact_4_parameter_bits": true,
+            "candidate_intrinsic_effective_white": true,
+            "candidate_intrinsic_white_color_property": true
+          }
+        }
+      }
+    },
+    {
+      "phase": "ProbeD3ReopenRestored",
+      "archives": {},
+      "process": [
+        5460,
+        134406136830867911
+      ],
+      "receipt_pins": {
+        "phase": "ProbeD3ReopenRestored",
+        "native_status": "passed",
+        "submitted_archive_sha256": "ba93ac68c595de8aefcc7704398f2dfbab821257e96bd1295834517dfe037724",
+        "native_stage_sha256": "f61530890a49dea045e2580afd84df0286e26ef64cf56088c1b77b6a94c660c4",
+        "dispatch_sha256": "754f879c87d953e1e5d2b166d0a04e1aae3f9f42a738db1623628fe097ebc6a9",
+        "transport_sha256": "fe939e96718b71bc0b0fccb90365edb1b8267856906dc7bd6f9b20eedc6f98aa",
+        "archives": {},
+        "all_reviewed_live_gates": true,
+        "exact_69ba_review_sha256": "92736afa2860e7675c64730e77115ba7eaf7d9fb42f3872a2f99d3ceb8dd975f"
+      },
+      "snapshots": {
+        "opened": {
+          "ordinary_raw_and_precise_boxes_cm_hex": {
+            "bbox_cm_hex": [
+              [
+                "-0x1.0333333333333p+1",
+                "0x1.0666666666666p+1",
+                "-0x1.799999999999ap-1"
+              ],
+              [
+                "-0x1.6666666666666p+0",
+                "0x1.5666666666666p+1",
+                "0x1.a428f5c28f5c3p+0"
+              ]
+            ],
+            "precise_bbox_cm_hex": [
+              [
+                "-0x1.0333333333333p+1",
+                "0x1.0666666666666p+1",
+                "-0x1.799999999999ap-1"
+              ],
+              [
+                "-0x1.6666666666666p+0",
+                "0x1.5666666666666p+1",
+                "0x1.a428f5c28f5c3p+0"
+              ]
+            ]
+          },
+          "exact_live_driver_caps": {
+            "driver_cm": {
+              "d1": "0x1.a428f5c28f5c4p+0",
+              "d3": "0x1.799999999999ap-1"
+            },
+            "driver_expression": {
+              "d1": "16.41250 mm",
+              "d3": "7.37500 mm"
+            },
+            "cap_cm": {
+              "planar_face_origins": [
+                "-0x1.799999999999ap-1",
+                "0x1.a428f5c28f5c4p+0"
+              ],
+              "rim_curve_centers": [
+                "-0x1.799999999999ap-1",
+                "0x1.a428f5c28f5c4p+0"
+              ],
+              "seam_vertex_positions": [
+                "-0x1.799999999999ap-1",
+                "0x1.a428f5c28f5c4p+0"
+              ],
+              "body_bounds": [
+                "-0x1.799999999999ap-1",
+                "0x1.a428f5c28f5c3p+0"
+              ]
+            }
+          },
+          "raw_3d_cap_rim_seam": {
+            "cap_plane_origins_cm_hex": [
+              [
+                "-0x1.b666666666666p+0",
+                "0x1.2e66666666666p+1",
+                "-0x1.799999999999ap-1"
+              ],
+              [
+                "-0x1.b666666666666p+0",
+                "0x1.2e66666666666p+1",
+                "0x1.a428f5c28f5c4p+0"
+              ]
+            ],
+            "rim_centers_cm_hex": [
+              [
+                "-0x1.b666666666666p+0",
+                "0x1.2e66666666666p+1",
+                "-0x1.799999999999ap-1"
+              ],
+              [
+                "-0x1.b666666666666p+0",
+                "0x1.2e66666666666p+1",
+                "0x1.a428f5c28f5c4p+0"
+              ]
+            ],
+            "rim_radii_cm_hex": [
+              "0x1.4000000000000p-2",
+              "0x1.4000000000000p-2"
+            ],
+            "seam_point_carriers_cm_hex": [
+              [
+                "-0x1.0333333333333p+1",
+                "0x1.2e66666666666p+1",
+                "-0x1.799999999999ap-1"
+              ],
+              [
+                "-0x1.0333333333333p+1",
+                "0x1.2e66666666666p+1",
+                "0x1.a428f5c28f5c4p+0"
+              ]
+            ]
+          },
+          "raw_very_high_body_metrics": {
+            "area_cm2": 5.284257018108457,
+            "volume_cm3": 0.7297913598365626,
+            "mass_kg": 0.001032654774168736,
+            "density_kg_per_cm3": 0.001415,
+            "density_projected_kg_per_m3_hex": "0x1.61c0000000000p+10",
+            "center_cm": [
+              -1.7125000000653547,
+              2.3625,
+              0.45187500000000014
+            ]
+          },
+          "body_raw_metrics": {
+            "volume_cm3": 0.7297913598365626,
+            "area_cm2": 5.284257018108457,
+            "density_kg_per_cm3": 0.001415,
+            "mass_kg": 0.001032654774168736,
+            "center_cm": [
+              -1.7125000000653547,
+              2.3625,
+              0.45187500000000014
+            ]
+          },
+          "native_physical_id": "7816ffdc-a7ed-4b5a-8d75-434ab6221f73",
+          "native_material_label": "Preparation target blue",
+          "structural_density_si": 1415.0,
+          "native_active_appearance": [
+            "5eb30179-99af-517a-ac58-81a3cfa20cb8",
+            "Preparation target blue Appearance",
+            [
+              0,
+              0,
+              255,
+              255
+            ]
+          ],
+          "native_intrinsic_appearance": [
+            "2c48264d-04a8-41a7-8a4c-b4681e12da7a",
+            "Preparation target blue Intrinsic",
+            [
+              255,
+              255,
+              255,
+              255
+            ]
+          ],
+          "body_and_face_sources": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "authoring_checks": {
+            "body_appearance_source": true,
+            "face_appearance_source": true,
+            "face_appearance_same_effective_role": true,
+            "active_surface_albedo": true,
+            "distinct_intrinsic_visual_reference": true,
+            "structural_density_exact": true,
+            "all_original_literal_non_bounds_checks": true,
+            "all_exact_3d_carriers_including_radius": true,
+            "ordinary_bounds_within_predeclared_axis_envelope": true,
+            "precise_bounds_within_predeclared_axis_envelope": true,
+            "ordinary_observations_bitwise_reciprocal": true,
+            "driver_expressions_and_exact_4_parameter_bits": true,
+            "candidate_intrinsic_effective_white": true,
+            "candidate_intrinsic_white_color_property": true
+          }
+        },
+        "rebuilt": {
+          "ordinary_raw_and_precise_boxes_cm_hex": {
+            "bbox_cm_hex": [
+              [
+                "-0x1.0333333333333p+1",
+                "0x1.0666666666666p+1",
+                "-0x1.799999999999ap-1"
+              ],
+              [
+                "-0x1.6666666666666p+0",
+                "0x1.5666666666666p+1",
+                "0x1.a428f5c28f5c3p+0"
+              ]
+            ],
+            "precise_bbox_cm_hex": [
+              [
+                "-0x1.0333333333333p+1",
+                "0x1.0666666666666p+1",
+                "-0x1.799999999999ap-1"
+              ],
+              [
+                "-0x1.6666666666666p+0",
+                "0x1.5666666666666p+1",
+                "0x1.a428f5c28f5c3p+0"
+              ]
+            ]
+          },
+          "exact_live_driver_caps": {
+            "driver_cm": {
+              "d1": "0x1.a428f5c28f5c4p+0",
+              "d3": "0x1.799999999999ap-1"
+            },
+            "driver_expression": {
+              "d1": "16.41250 mm",
+              "d3": "7.37500 mm"
+            },
+            "cap_cm": {
+              "planar_face_origins": [
+                "-0x1.799999999999ap-1",
+                "0x1.a428f5c28f5c4p+0"
+              ],
+              "rim_curve_centers": [
+                "-0x1.799999999999ap-1",
+                "0x1.a428f5c28f5c4p+0"
+              ],
+              "seam_vertex_positions": [
+                "-0x1.799999999999ap-1",
+                "0x1.a428f5c28f5c4p+0"
+              ],
+              "body_bounds": [
+                "-0x1.799999999999ap-1",
+                "0x1.a428f5c28f5c3p+0"
+              ]
+            }
+          },
+          "raw_3d_cap_rim_seam": {
+            "cap_plane_origins_cm_hex": [
+              [
+                "-0x1.b666666666666p+0",
+                "0x1.2e66666666666p+1",
+                "-0x1.799999999999ap-1"
+              ],
+              [
+                "-0x1.b666666666666p+0",
+                "0x1.2e66666666666p+1",
+                "0x1.a428f5c28f5c4p+0"
+              ]
+            ],
+            "rim_centers_cm_hex": [
+              [
+                "-0x1.b666666666666p+0",
+                "0x1.2e66666666666p+1",
+                "-0x1.799999999999ap-1"
+              ],
+              [
+                "-0x1.b666666666666p+0",
+                "0x1.2e66666666666p+1",
+                "0x1.a428f5c28f5c4p+0"
+              ]
+            ],
+            "rim_radii_cm_hex": [
+              "0x1.4000000000000p-2",
+              "0x1.4000000000000p-2"
+            ],
+            "seam_point_carriers_cm_hex": [
+              [
+                "-0x1.0333333333333p+1",
+                "0x1.2e66666666666p+1",
+                "-0x1.799999999999ap-1"
+              ],
+              [
+                "-0x1.0333333333333p+1",
+                "0x1.2e66666666666p+1",
+                "0x1.a428f5c28f5c4p+0"
+              ]
+            ]
+          },
+          "raw_very_high_body_metrics": {
+            "area_cm2": 5.284257018108457,
+            "volume_cm3": 0.7297913598365626,
+            "mass_kg": 0.001032654774168736,
+            "density_kg_per_cm3": 0.001415,
+            "density_projected_kg_per_m3_hex": "0x1.61c0000000000p+10",
+            "center_cm": [
+              -1.7125000000653547,
+              2.3625,
+              0.45187500000000014
+            ]
+          },
+          "body_raw_metrics": {
+            "volume_cm3": 0.7297913598365626,
+            "area_cm2": 5.284257018108457,
+            "density_kg_per_cm3": 0.001415,
+            "mass_kg": 0.001032654774168736,
+            "center_cm": [
+              -1.7125000000653547,
+              2.3625,
+              0.45187500000000014
+            ]
+          },
+          "native_physical_id": "7816ffdc-a7ed-4b5a-8d75-434ab6221f73",
+          "native_material_label": "Preparation target blue",
+          "structural_density_si": 1415.0,
+          "native_active_appearance": [
+            "5eb30179-99af-517a-ac58-81a3cfa20cb8",
+            "Preparation target blue Appearance",
+            [
+              0,
+              0,
+              255,
+              255
+            ]
+          ],
+          "native_intrinsic_appearance": [
+            "2c48264d-04a8-41a7-8a4c-b4681e12da7a",
+            "Preparation target blue Intrinsic",
+            [
+              255,
+              255,
+              255,
+              255
+            ]
+          ],
+          "body_and_face_sources": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "authoring_checks": {
+            "body_appearance_source": true,
+            "face_appearance_source": true,
+            "face_appearance_same_effective_role": true,
+            "active_surface_albedo": true,
+            "distinct_intrinsic_visual_reference": true,
+            "structural_density_exact": true,
+            "all_original_literal_non_bounds_checks": true,
+            "all_exact_3d_carriers_including_radius": true,
+            "ordinary_bounds_within_predeclared_axis_envelope": true,
+            "precise_bounds_within_predeclared_axis_envelope": true,
+            "ordinary_observations_bitwise_reciprocal": true,
+            "driver_expressions_and_exact_4_parameter_bits": true,
+            "candidate_intrinsic_effective_white": true,
+            "candidate_intrinsic_white_color_property": true
+          }
+        }
+      }
+    },
+    {
+      "phase": "ControlAfter",
+      "archives": {
+        "Control.f3d": "1a305e648d3934abb6cb414074715f7ef018d7994d9b286ac1cb30332884244e"
+      },
+      "process": [
+        38112,
+        134406137124996894
+      ],
+      "receipt_pins": {
+        "phase": "ControlAfter",
+        "native_status": "passed",
+        "submitted_archive_sha256": null,
+        "native_stage_sha256": "6204e4e79d026242dc3c9de911a1b3467a77566e445d98190de93fa86606afb3",
+        "dispatch_sha256": "68a5b6f870014aeb8d498531530ec3fe3ad6ca439d7e2899ac3101319bfa1d4c",
+        "transport_sha256": "a530894ecfa69ca90105fdf280c2741e9621235ebb973a6695827c098814948c",
+        "archives": {
+          "Control.f3d": "1a305e648d3934abb6cb414074715f7ef018d7994d9b286ac1cb30332884244e"
+        },
+        "all_reviewed_live_gates": true,
+        "strict_saved_control_exact": true,
+        "strict_control_wire_sha256": "d344f71cc44d9fc7de623b40bca929d32cbba4a8c2270bfbf61328a814e3f6e4",
+        "control_native_title": [
+          ""
+        ],
+        "exact_69ba_review_sha256": "4c803ddb7ee606ba1702a50fbb9343803874227798b3fda90da5fb8df9eb878f"
+      },
+      "snapshots": {
+        "authored": {
+          "ordinary_raw_and_precise_boxes_cm_hex": {
+            "bbox_cm_hex": [
+              [
+                "-0x1.0333333333333p+1",
+                "0x1.0666666666666p+1",
+                "-0x1.799999999999ap-1"
+              ],
+              [
+                "-0x1.6666666666666p+0",
+                "0x1.5666666666666p+1",
+                "0x1.a428f5c28f5c3p+0"
+              ]
+            ],
+            "precise_bbox_cm_hex": [
+              [
+                "-0x1.0333333333333p+1",
+                "0x1.0666666666666p+1",
+                "-0x1.799999999999ap-1"
+              ],
+              [
+                "-0x1.6666666666666p+0",
+                "0x1.5666666666666p+1",
+                "0x1.a428f5c28f5c3p+0"
+              ]
+            ]
+          },
+          "exact_live_driver_caps": {
+            "driver_cm": {
+              "d1": "0x1.a428f5c28f5c4p+0",
+              "d3": "0x1.799999999999ap-1"
+            },
+            "driver_expression": {
+              "d1": "16.41250 mm",
+              "d3": "7.37500 mm"
+            },
+            "cap_cm": {
+              "planar_face_origins": [
+                "-0x1.799999999999ap-1",
+                "0x1.a428f5c28f5c4p+0"
+              ],
+              "rim_curve_centers": [
+                "-0x1.799999999999ap-1",
+                "0x1.a428f5c28f5c4p+0"
+              ],
+              "seam_vertex_positions": [
+                "-0x1.799999999999ap-1",
+                "0x1.a428f5c28f5c4p+0"
+              ],
+              "body_bounds": [
+                "-0x1.799999999999ap-1",
+                "0x1.a428f5c28f5c3p+0"
+              ]
+            }
+          },
+          "raw_3d_cap_rim_seam": {
+            "cap_plane_origins_cm_hex": [
+              [
+                "-0x1.b666666666666p+0",
+                "0x1.2e66666666666p+1",
+                "-0x1.799999999999ap-1"
+              ],
+              [
+                "-0x1.b666666666666p+0",
+                "0x1.2e66666666666p+1",
+                "0x1.a428f5c28f5c4p+0"
+              ]
+            ],
+            "rim_centers_cm_hex": [
+              [
+                "-0x1.b666666666666p+0",
+                "0x1.2e66666666666p+1",
+                "-0x1.799999999999ap-1"
+              ],
+              [
+                "-0x1.b666666666666p+0",
+                "0x1.2e66666666666p+1",
+                "0x1.a428f5c28f5c4p+0"
+              ]
+            ],
+            "rim_radii_cm_hex": [
+              "0x1.4000000000000p-2",
+              "0x1.4000000000000p-2"
+            ],
+            "seam_point_carriers_cm_hex": [
+              [
+                "-0x1.0333333333333p+1",
+                "0x1.2e66666666666p+1",
+                "-0x1.799999999999ap-1"
+              ],
+              [
+                "-0x1.0333333333333p+1",
+                "0x1.2e66666666666p+1",
+                "0x1.a428f5c28f5c4p+0"
+              ]
+            ]
+          },
+          "raw_very_high_body_metrics": {
+            "area_cm2": 5.284257018108457,
+            "volume_cm3": 0.7297913598365626,
+            "mass_kg": 0.001032654774168736,
+            "density_kg_per_cm3": 0.001415,
+            "density_projected_kg_per_m3_hex": "0x1.61c0000000000p+10",
+            "center_cm": [
+              -1.7125000000653547,
+              2.3625,
+              0.45187500000000014
+            ]
+          },
+          "body_raw_metrics": {
+            "volume_cm3": 0.7297913598365626,
+            "area_cm2": 5.284257018108457,
+            "density_kg_per_cm3": 0.001415,
+            "mass_kg": 0.001032654774168736,
+            "center_cm": [
+              -1.7125000000653547,
+              2.3625,
+              0.45187500000000014
+            ]
+          },
+          "native_physical_id": "PrismMaterial-022",
+          "native_material_label": "Preparation target blue",
+          "structural_density_si": 1415.0,
+          "native_active_appearance": [
+            "Prism-1169",
+            "Preparation target blue Appearance",
+            [
+              0,
+              0,
+              255,
+              255
+            ]
+          ],
+          "native_intrinsic_appearance": [
+            "PrismMaterial-022_physmat_aspects:Prism-374",
+            "ABS (White)",
+            [
+              245,
+              245,
+              243,
+              255
+            ]
+          ],
+          "body_and_face_sources": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "authoring_checks": {
+            "body_appearance_source": true,
+            "face_appearance_source": true,
+            "face_appearance_same_effective_role": true,
+            "active_surface_albedo": true,
+            "distinct_intrinsic_visual_reference": true,
+            "structural_density_exact": true,
+            "all_original_literal_non_bounds_checks": true,
+            "all_exact_3d_carriers_including_radius": true,
+            "ordinary_bounds_within_predeclared_axis_envelope": true,
+            "precise_bounds_within_predeclared_axis_envelope": true,
+            "ordinary_observations_bitwise_reciprocal": true,
+            "driver_expressions_and_exact_4_parameter_bits": true,
+            "control_intrinsic_and_structural_inventory_measurable": true
+          }
+        },
+        "opened": {
+          "ordinary_raw_and_precise_boxes_cm_hex": {
+            "bbox_cm_hex": [
+              [
+                "-0x1.0333333333333p+1",
+                "0x1.0666666666666p+1",
+                "-0x1.799999999999ap-1"
+              ],
+              [
+                "-0x1.6666666666666p+0",
+                "0x1.5666666666666p+1",
+                "0x1.a428f5c28f5c3p+0"
+              ]
+            ],
+            "precise_bbox_cm_hex": [
+              [
+                "-0x1.0333333333333p+1",
+                "0x1.0666666666666p+1",
+                "-0x1.799999999999ap-1"
+              ],
+              [
+                "-0x1.6666666666666p+0",
+                "0x1.5666666666666p+1",
+                "0x1.a428f5c28f5c3p+0"
+              ]
+            ]
+          },
+          "exact_live_driver_caps": {
+            "driver_cm": {
+              "d1": "0x1.a428f5c28f5c4p+0",
+              "d3": "0x1.799999999999ap-1"
+            },
+            "driver_expression": {
+              "d1": "16.41250 mm",
+              "d3": "7.37500 mm"
+            },
+            "cap_cm": {
+              "planar_face_origins": [
+                "-0x1.799999999999ap-1",
+                "0x1.a428f5c28f5c4p+0"
+              ],
+              "rim_curve_centers": [
+                "-0x1.799999999999ap-1",
+                "0x1.a428f5c28f5c4p+0"
+              ],
+              "seam_vertex_positions": [
+                "-0x1.799999999999ap-1",
+                "0x1.a428f5c28f5c4p+0"
+              ],
+              "body_bounds": [
+                "-0x1.799999999999ap-1",
+                "0x1.a428f5c28f5c3p+0"
+              ]
+            }
+          },
+          "raw_3d_cap_rim_seam": {
+            "cap_plane_origins_cm_hex": [
+              [
+                "-0x1.b666666666666p+0",
+                "0x1.2e66666666666p+1",
+                "-0x1.799999999999ap-1"
+              ],
+              [
+                "-0x1.b666666666666p+0",
+                "0x1.2e66666666666p+1",
+                "0x1.a428f5c28f5c4p+0"
+              ]
+            ],
+            "rim_centers_cm_hex": [
+              [
+                "-0x1.b666666666666p+0",
+                "0x1.2e66666666666p+1",
+                "-0x1.799999999999ap-1"
+              ],
+              [
+                "-0x1.b666666666666p+0",
+                "0x1.2e66666666666p+1",
+                "0x1.a428f5c28f5c4p+0"
+              ]
+            ],
+            "rim_radii_cm_hex": [
+              "0x1.4000000000000p-2",
+              "0x1.4000000000000p-2"
+            ],
+            "seam_point_carriers_cm_hex": [
+              [
+                "-0x1.0333333333333p+1",
+                "0x1.2e66666666666p+1",
+                "-0x1.799999999999ap-1"
+              ],
+              [
+                "-0x1.0333333333333p+1",
+                "0x1.2e66666666666p+1",
+                "0x1.a428f5c28f5c4p+0"
+              ]
+            ]
+          },
+          "raw_very_high_body_metrics": {
+            "area_cm2": 5.284257018108457,
+            "volume_cm3": 0.7297913598365626,
+            "mass_kg": 0.001032654774168736,
+            "density_kg_per_cm3": 0.001415,
+            "density_projected_kg_per_m3_hex": "0x1.61c0000000000p+10",
+            "center_cm": [
+              -1.7125000000653547,
+              2.3625,
+              0.45187500000000014
+            ]
+          },
+          "body_raw_metrics": {
+            "volume_cm3": 0.7297913598365626,
+            "area_cm2": 5.284257018108457,
+            "density_kg_per_cm3": 0.001415,
+            "mass_kg": 0.001032654774168736,
+            "center_cm": [
+              -1.7125000000653547,
+              2.3625,
+              0.45187500000000014
+            ]
+          },
+          "native_physical_id": "PrismMaterial-022",
+          "native_material_label": "Preparation target blue",
+          "structural_density_si": 1415.0,
+          "native_active_appearance": [
+            "Prism-1169",
+            "Preparation target blue Appearance",
+            [
+              0,
+              0,
+              255,
+              255
+            ]
+          ],
+          "native_intrinsic_appearance": [
+            "PrismMaterial-022_physmat_aspects:Prism-374",
+            "ABS (White)",
+            [
+              245,
+              245,
+              243,
+              255
+            ]
+          ],
+          "body_and_face_sources": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "authoring_checks": {
+            "body_appearance_source": true,
+            "face_appearance_source": true,
+            "face_appearance_same_effective_role": true,
+            "active_surface_albedo": true,
+            "distinct_intrinsic_visual_reference": true,
+            "structural_density_exact": true,
+            "all_original_literal_non_bounds_checks": true,
+            "all_exact_3d_carriers_including_radius": true,
+            "ordinary_bounds_within_predeclared_axis_envelope": true,
+            "precise_bounds_within_predeclared_axis_envelope": true,
+            "ordinary_observations_bitwise_reciprocal": true,
+            "driver_expressions_and_exact_4_parameter_bits": true,
+            "control_intrinsic_and_structural_inventory_measurable": true
+          }
+        },
+        "rebuilt": {
+          "ordinary_raw_and_precise_boxes_cm_hex": {
+            "bbox_cm_hex": [
+              [
+                "-0x1.0333333333333p+1",
+                "0x1.0666666666666p+1",
+                "-0x1.799999999999ap-1"
+              ],
+              [
+                "-0x1.6666666666666p+0",
+                "0x1.5666666666666p+1",
+                "0x1.a428f5c28f5c3p+0"
+              ]
+            ],
+            "precise_bbox_cm_hex": [
+              [
+                "-0x1.0333333333333p+1",
+                "0x1.0666666666666p+1",
+                "-0x1.799999999999ap-1"
+              ],
+              [
+                "-0x1.6666666666666p+0",
+                "0x1.5666666666666p+1",
+                "0x1.a428f5c28f5c3p+0"
+              ]
+            ]
+          },
+          "exact_live_driver_caps": {
+            "driver_cm": {
+              "d1": "0x1.a428f5c28f5c4p+0",
+              "d3": "0x1.799999999999ap-1"
+            },
+            "driver_expression": {
+              "d1": "16.41250 mm",
+              "d3": "7.37500 mm"
+            },
+            "cap_cm": {
+              "planar_face_origins": [
+                "-0x1.799999999999ap-1",
+                "0x1.a428f5c28f5c4p+0"
+              ],
+              "rim_curve_centers": [
+                "-0x1.799999999999ap-1",
+                "0x1.a428f5c28f5c4p+0"
+              ],
+              "seam_vertex_positions": [
+                "-0x1.799999999999ap-1",
+                "0x1.a428f5c28f5c4p+0"
+              ],
+              "body_bounds": [
+                "-0x1.799999999999ap-1",
+                "0x1.a428f5c28f5c3p+0"
+              ]
+            }
+          },
+          "raw_3d_cap_rim_seam": {
+            "cap_plane_origins_cm_hex": [
+              [
+                "-0x1.b666666666666p+0",
+                "0x1.2e66666666666p+1",
+                "-0x1.799999999999ap-1"
+              ],
+              [
+                "-0x1.b666666666666p+0",
+                "0x1.2e66666666666p+1",
+                "0x1.a428f5c28f5c4p+0"
+              ]
+            ],
+            "rim_centers_cm_hex": [
+              [
+                "-0x1.b666666666666p+0",
+                "0x1.2e66666666666p+1",
+                "-0x1.799999999999ap-1"
+              ],
+              [
+                "-0x1.b666666666666p+0",
+                "0x1.2e66666666666p+1",
+                "0x1.a428f5c28f5c4p+0"
+              ]
+            ],
+            "rim_radii_cm_hex": [
+              "0x1.4000000000000p-2",
+              "0x1.4000000000000p-2"
+            ],
+            "seam_point_carriers_cm_hex": [
+              [
+                "-0x1.0333333333333p+1",
+                "0x1.2e66666666666p+1",
+                "-0x1.799999999999ap-1"
+              ],
+              [
+                "-0x1.0333333333333p+1",
+                "0x1.2e66666666666p+1",
+                "0x1.a428f5c28f5c4p+0"
+              ]
+            ]
+          },
+          "raw_very_high_body_metrics": {
+            "area_cm2": 5.284257018108457,
+            "volume_cm3": 0.7297913598365626,
+            "mass_kg": 0.001032654774168736,
+            "density_kg_per_cm3": 0.001415,
+            "density_projected_kg_per_m3_hex": "0x1.61c0000000000p+10",
+            "center_cm": [
+              -1.7125000000653547,
+              2.3625,
+              0.45187500000000014
+            ]
+          },
+          "body_raw_metrics": {
+            "volume_cm3": 0.7297913598365626,
+            "area_cm2": 5.284257018108457,
+            "density_kg_per_cm3": 0.001415,
+            "mass_kg": 0.001032654774168736,
+            "center_cm": [
+              -1.7125000000653547,
+              2.3625,
+              0.45187500000000014
+            ]
+          },
+          "native_physical_id": "PrismMaterial-022",
+          "native_material_label": "Preparation target blue",
+          "structural_density_si": 1415.0,
+          "native_active_appearance": [
+            "Prism-1169",
+            "Preparation target blue Appearance",
+            [
+              0,
+              0,
+              255,
+              255
+            ]
+          ],
+          "native_intrinsic_appearance": [
+            "PrismMaterial-022_physmat_aspects:Prism-374",
+            "ABS (White)",
+            [
+              245,
+              245,
+              243,
+              255
+            ]
+          ],
+          "body_and_face_sources": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "authoring_checks": {
+            "body_appearance_source": true,
+            "face_appearance_source": true,
+            "face_appearance_same_effective_role": true,
+            "active_surface_albedo": true,
+            "distinct_intrinsic_visual_reference": true,
+            "structural_density_exact": true,
+            "all_original_literal_non_bounds_checks": true,
+            "all_exact_3d_carriers_including_radius": true,
+            "ordinary_bounds_within_predeclared_axis_envelope": true,
+            "precise_bounds_within_predeclared_axis_envelope": true,
+            "ordinary_observations_bitwise_reciprocal": true,
+            "driver_expressions_and_exact_4_parameter_bits": true,
+            "control_intrinsic_and_structural_inventory_measurable": true
+          }
+        }
+      },
+      "stock_choice": "ABS Plastic",
+      "strict_control_wire_at_named_receipt": "d344f71cc44d9fc7de623b40bca929d32cbba4a8c2270bfbf61328a814e3f6e4",
+      "body_bound_saved_control_label_witness": {
+        "passed": true,
+        "returned": [
+          "PrismMaterial-022",
+          "Preparation target blue"
+        ]
+      }
+    }
+  ],
+  "strict_saves": {
+    "ProbeD1Edited": {
+      "archive_provenance_fields": {
+        "initial": {
+          "path": "",
+          "sha256": "0454ebb1429c50a67c9ce67390a832e141025ecc6b97aa8b9588c74d3fae5106"
+        },
+        "compared": {
+          "path": "",
+          "sha256": "8f5480dab7b95f9e90049e5c4673f35faecf2ecd8a1c6eb7c43648471f25064b"
+        }
+      },
+      "independent_source_metadata_differences": [],
+      "complete_graph_differences_excluding_archive_only_fields": [
+        {
+          "path": "/bodies/$tuple/0/material_id",
+          "candidate": "fusion:0:1001:material:6bd5e2b0-3ed1-4fad-a10d-c41bc45a3309:274880a2-d837-5b36-ba18-cd1089b081f1",
+          "comparison": "fusion:0:1001:material:6bd5e2b0-3ed1-4fad-a10d-c41bc45a3309:274880a2-d837-5b36-ba18-cd1089b081f1_Post2015"
+        },
+        {
+          "path": "/bodies/$tuple/0/topology/bounding_box/maximum/z",
+          "candidate": 16.4125,
+          "comparison": 19.731,
+          "candidate_type": "float",
+          "comparison_type": "float",
+          "candidate_binary64": "0x1.069999999999ap+4",
+          "comparison_binary64": "0x1.3bb22d0e56042p+4",
+          "ulp_differences": 934074710214312
+        },
+        {
+          "path": "/bodies/$tuple/0/topology/surface_area",
+          "candidate": 528.4257018108457,
+          "comparison": 593.5842969417065,
+          "candidate_type": "float",
+          "comparison_type": "float",
+          "candidate_binary64": "0x1.08367d659db71p+9",
+          "comparison_binary64": "0x1.28caca3dffe42p+9",
+          "ulp_differences": 573141063967441
+        },
+        {
+          "path": "/bodies/$tuple/0/topology/volume",
+          "candidate": 729.7913598365938,
+          "comparison": 831.601664728564,
+          "candidate_type": "float",
+          "comparison_type": "float",
+          "candidate_binary64": "0x1.6ce54b4774c4ep+9",
+          "comparison_binary64": "0x1.9fcd03598e2b6p+9",
+          "ulp_differences": 895532912449128
+        },
+        {
+          "path": "/brep/curves/$tuple/1/center/z",
+          "candidate": 16.4125,
+          "comparison": 19.731,
+          "candidate_type": "float",
+          "comparison_type": "float",
+          "candidate_binary64": "0x1.069999999999ap+4",
+          "comparison_binary64": "0x1.3bb22d0e56042p+4",
+          "ulp_differences": 934074710214312
+        },
+        {
+          "path": "/brep/surfaces/$tuple/2/origin/z",
+          "candidate": 16.4125,
+          "comparison": 19.731,
+          "candidate_type": "float",
+          "comparison_type": "float",
+          "candidate_binary64": "0x1.069999999999ap+4",
+          "comparison_binary64": "0x1.3bb22d0e56042p+4",
+          "ulp_differences": 934074710214312
+        },
+        {
+          "path": "/brep/vertices/$tuple/1/point/z",
+          "candidate": 16.4125,
+          "comparison": 19.731,
+          "candidate_type": "float",
+          "comparison_type": "float",
+          "candidate_binary64": "0x1.069999999999ap+4",
+          "comparison_binary64": "0x1.3bb22d0e56042p+4",
+          "ulp_differences": 934074710214312
+        },
+        {
+          "path": "/materials/$tuple/0/id",
+          "candidate": "fusion:0:1001:material:6bd5e2b0-3ed1-4fad-a10d-c41bc45a3309:274880a2-d837-5b36-ba18-cd1089b081f1",
+          "comparison": "fusion:0:1001:material:6bd5e2b0-3ed1-4fad-a10d-c41bc45a3309:274880a2-d837-5b36-ba18-cd1089b081f1_Post2015"
+        },
+        {
+          "path": "/parameters/$tuple/0/expression/source",
+          "candidate": "16.41250 mm",
+          "comparison": "19.731 mm"
+        },
+        {
+          "path": "/parameters/$tuple/0/value/value",
+          "candidate": 16.4125,
+          "comparison": 19.731,
+          "candidate_type": "float",
+          "comparison_type": "float",
+          "candidate_binary64": "0x1.069999999999ap+4",
+          "comparison_binary64": "0x1.3bb22d0e56042p+4",
+          "ulp_differences": 934074710214312
+        }
+      ],
+      "initial_and_compared_title": [
+        [
+          "Distinct finish blue discovery"
+        ],
+        [
+          "Distinct finish blue discovery"
+        ]
+      ],
+      "typed_geometry": {
+        "cap_snapshot_cm_hex": {
+          "EllipseNode": [
+            "-0x1.799999999999ap-1",
+            "0x1.f91d14e3bcd37p+0"
+          ],
+          "PlaneNode": [
+            "-0x1.799999999999ap-1",
+            "0x1.f91d14e3bcd37p+0"
+          ],
+          "PointNode": [
+            "-0x1.799999999999ap-1",
+            "0x1.f91d14e3bcd37p+0"
+          ]
+        },
+        "cap_history_cm_hex": {
+          "EllipseNode": [
+            "-0x1.799999999999ap-1",
+            "0x1.f91d14e3bcd37p+0"
+          ],
+          "PlaneNode": [
+            "-0x1.799999999999ap-1",
+            "0x1.f91d14e3bcd37p+0"
+          ],
+          "PointNode": [
+            "-0x1.799999999999ap-1",
+            "0x1.f91d14e3bcd37p+0"
+          ]
+        },
+        "expected_caps": [
+          "-0x1.799999999999ap-1",
+          "0x1.f91d14e3bcd37p+0"
+        ],
+        "drivers": {
+          "d1": {
+            "control": "fusion:0:1121",
+            "parameter": "fusion:0:1123",
+            "expression": "19.731 mm",
+            "native_value": "0x1.f91d14e3bcd37p+0",
+            "parameter_value": "0x1.f91d14e3bcd37p+0",
+            "reciprocal_owner": true,
+            "exact": true
+          },
+          "d2": {
+            "control": "fusion:0:1124",
+            "parameter": "fusion:0:1126",
+            "expression": "0.0 deg",
+            "native_value": "0x0.0p+0",
+            "parameter_value": "0x0.0p+0",
+            "reciprocal_owner": true,
+            "exact": true
+          },
+          "d3": {
+            "control": "fusion:0:1127",
+            "parameter": "fusion:0:1129",
+            "expression": "7.37500 mm",
+            "native_value": "0x1.799999999999ap-1",
+            "parameter_value": "0x1.799999999999ap-1",
+            "reciprocal_owner": true,
+            "exact": true
+          },
+          "d4": {
+            "control": "fusion:0:1130",
+            "parameter": "fusion:0:1132",
+            "expression": "0.0 deg",
+            "native_value": "0x0.0p+0",
+            "parameter_value": "0x0.0p+0",
+            "reciprocal_owner": true,
+            "exact": true
+          }
+        },
+        "cap_bits_exact": true,
+        "drivers_exact_and_owned": true
+      },
+      "selected_material_roundtrip": {
+        "passed": true,
+        "returned": [
+          "body_texture_mapping",
+          "legacy_appearance"
+        ]
+      },
+      "saved_product_reference_names": {
+        "physical_reference": "6bd5e2b0-3ed1-4fad-a10d-c41bc45a3309",
+        "visual_reference": "274880a2-d837-5b36-ba18-cd1089b081f1",
+        "modern_instance": "274880a2-d837-5b36-ba18-cd1089b081f1_Post2015",
+        "modern_definition": "5eb30179-99af-517a-ac58-81a3cfa20cb8",
+        "physical_intrinsic_color": {
+          "RedValue": 1.0,
+          "GreenValue": 1.0,
+          "BlueValue": 1.0,
+          "AlphaValue": 1.0
+        },
+        "archive_typed_roles": [
+          [
+            "Structural",
+            "StructuralBasicSchema",
+            "25BC77E8-5650-4B67-B5E3-A5D818506820",
+            "5673f66d-5338-45c6-a093-916fa021475f"
+          ],
+          [
+            "materialappearance",
+            "GenericSchema",
+            "274880a2-d837-5b36-ba18-cd1089b081f1",
+            "Generic"
+          ],
+          [
+            "materialappearance",
+            "PrismOpaqueSchema",
+            "274880a2-d837-5b36-ba18-cd1089b081f1_Post2015",
+            "5eb30179-99af-517a-ac58-81a3cfa20cb8"
+          ],
+          [
+            "physicalmaterial",
+            "PhysMatSchema",
+            "6bd5e2b0-3ed1-4fad-a10d-c41bc45a3309",
+            "7816ffdc-a7ed-4b5a-8d75-434ab6221f73"
+          ],
+          [
+            "materialappearance",
+            "PrismOpaqueSchema",
+            "F9D3E8BE-B8C3-4E1C-BE24-E38601CB87E7",
+            "2c48264d-04a8-41a7-8a4c-b4681e12da7a"
+          ]
+        ]
+      },
+      "saved_material_title_correct": true,
+      "typed_saved_visual_color_custom_flag_and_cache": {
+        "CustomizedColor": {
+          "type": "ValueStruct",
+          "value": {
+            "Fields": [
+              {
+                "FieldName": "red",
+                "Value": 0.0
+              },
+              {
+                "FieldName": "green",
+                "Value": 0.0
+              },
+              {
+                "FieldName": "blue",
+                "Value": 1.0
+              },
+              {
+                "FieldName": "alpha",
+                "Value": 1.0
+              }
+            ]
+          }
+        },
+        "ProteinAssetManager": {
+          "type": "LocalRef",
+          "value": {
+            "ObjectId": 1001
+          }
+        },
+        "UseCustomizedColor": false,
+        "assetReference": "274880a2-d837-5b36-ba18-cd1089b081f1",
+        "libraryID": "0eff2486-cd5c-4979-a9d9-508369c170e4",
+        "name": "",
+        "proteinMaterialID": "5eb30179-99af-517a-ac58-81a3cfa20cb8",
+        "proteinMaterialRotation": 0.0,
+        "proteinMaterialScale": 1.0
+      },
+      "typed_saved_document_mapping_classes": [
+        "ASMTextureMapping",
+        "ProceduralWoodTextureMapping",
+        "LayeredTextureMapping"
+      ],
+      "strict_audit_sha256": "fe778928e4797571a1ae4565ee732587d74fc792d2115b2ca6006f3fed078ef3"
+    },
+    "ProbeD1Restored": {
+      "archive_provenance_fields": {
+        "initial": {
+          "path": "",
+          "sha256": "0454ebb1429c50a67c9ce67390a832e141025ecc6b97aa8b9588c74d3fae5106"
+        },
+        "compared": {
+          "path": "",
+          "sha256": "b86c1a553c689282dc18c7ef74d0ece6d7e44a4879ace323fa518d4139a2063a"
+        }
+      },
+      "independent_source_metadata_differences": [],
+      "complete_graph_differences_excluding_archive_only_fields": [
+        {
+          "path": "/bodies/$tuple/0/material_id",
+          "candidate": "fusion:0:1001:material:6bd5e2b0-3ed1-4fad-a10d-c41bc45a3309:274880a2-d837-5b36-ba18-cd1089b081f1",
+          "comparison": "fusion:0:1001:material:6bd5e2b0-3ed1-4fad-a10d-c41bc45a3309:274880a2-d837-5b36-ba18-cd1089b081f1_Post2015"
+        },
+        {
+          "path": "/materials/$tuple/0/id",
+          "candidate": "fusion:0:1001:material:6bd5e2b0-3ed1-4fad-a10d-c41bc45a3309:274880a2-d837-5b36-ba18-cd1089b081f1",
+          "comparison": "fusion:0:1001:material:6bd5e2b0-3ed1-4fad-a10d-c41bc45a3309:274880a2-d837-5b36-ba18-cd1089b081f1_Post2015"
+        }
+      ],
+      "initial_and_compared_title": [
+        [
+          "Distinct finish blue discovery"
+        ],
+        [
+          "Distinct finish blue discovery"
+        ]
+      ],
+      "typed_geometry": {
+        "cap_snapshot_cm_hex": {
+          "EllipseNode": [
+            "-0x1.799999999999ap-1",
+            "0x1.a428f5c28f5c4p+0"
+          ],
+          "PlaneNode": [
+            "-0x1.799999999999ap-1",
+            "0x1.a428f5c28f5c4p+0"
+          ],
+          "PointNode": [
+            "-0x1.799999999999ap-1",
+            "0x1.a428f5c28f5c4p+0"
+          ]
+        },
+        "cap_history_cm_hex": {
+          "EllipseNode": [
+            "-0x1.799999999999ap-1",
+            "0x1.a428f5c28f5c4p+0"
+          ],
+          "PlaneNode": [
+            "-0x1.799999999999ap-1",
+            "0x1.a428f5c28f5c4p+0"
+          ],
+          "PointNode": [
+            "-0x1.799999999999ap-1",
+            "0x1.a428f5c28f5c4p+0"
+          ]
+        },
+        "expected_caps": [
+          "-0x1.799999999999ap-1",
+          "0x1.a428f5c28f5c4p+0"
+        ],
+        "drivers": {
+          "d1": {
+            "control": "fusion:0:1121",
+            "parameter": "fusion:0:1123",
+            "expression": "16.41250 mm",
+            "native_value": "0x1.a428f5c28f5c4p+0",
+            "parameter_value": "0x1.a428f5c28f5c4p+0",
+            "reciprocal_owner": true,
+            "exact": true
+          },
+          "d2": {
+            "control": "fusion:0:1124",
+            "parameter": "fusion:0:1126",
+            "expression": "0.0 deg",
+            "native_value": "0x0.0p+0",
+            "parameter_value": "0x0.0p+0",
+            "reciprocal_owner": true,
+            "exact": true
+          },
+          "d3": {
+            "control": "fusion:0:1127",
+            "parameter": "fusion:0:1129",
+            "expression": "7.37500 mm",
+            "native_value": "0x1.799999999999ap-1",
+            "parameter_value": "0x1.799999999999ap-1",
+            "reciprocal_owner": true,
+            "exact": true
+          },
+          "d4": {
+            "control": "fusion:0:1130",
+            "parameter": "fusion:0:1132",
+            "expression": "0.0 deg",
+            "native_value": "0x0.0p+0",
+            "parameter_value": "0x0.0p+0",
+            "reciprocal_owner": true,
+            "exact": true
+          }
+        },
+        "cap_bits_exact": true,
+        "drivers_exact_and_owned": true
+      },
+      "selected_material_roundtrip": {
+        "passed": true,
+        "returned": [
+          "body_texture_mapping",
+          "legacy_appearance"
+        ]
+      },
+      "saved_product_reference_names": {
+        "physical_reference": "6bd5e2b0-3ed1-4fad-a10d-c41bc45a3309",
+        "visual_reference": "274880a2-d837-5b36-ba18-cd1089b081f1",
+        "modern_instance": "274880a2-d837-5b36-ba18-cd1089b081f1_Post2015",
+        "modern_definition": "5eb30179-99af-517a-ac58-81a3cfa20cb8",
+        "physical_intrinsic_color": {
+          "RedValue": 1.0,
+          "GreenValue": 1.0,
+          "BlueValue": 1.0,
+          "AlphaValue": 1.0
+        },
+        "archive_typed_roles": [
+          [
+            "materialappearance",
+            "GenericSchema",
+            "274880a2-d837-5b36-ba18-cd1089b081f1",
+            "Generic"
+          ],
+          [
+            "materialappearance",
+            "PrismOpaqueSchema",
+            "274880a2-d837-5b36-ba18-cd1089b081f1_Post2015",
+            "5eb30179-99af-517a-ac58-81a3cfa20cb8"
+          ],
+          [
+            "Structural",
+            "StructuralBasicSchema",
+            "3C853E61-5542-404B-8A93-FE60FE00689A",
+            "5673f66d-5338-45c6-a093-916fa021475f"
+          ],
+          [
+            "physicalmaterial",
+            "PhysMatSchema",
+            "6bd5e2b0-3ed1-4fad-a10d-c41bc45a3309",
+            "7816ffdc-a7ed-4b5a-8d75-434ab6221f73"
+          ],
+          [
+            "materialappearance",
+            "PrismOpaqueSchema",
+            "73205D5A-63F5-4CD9-A733-079181A56B53",
+            "2c48264d-04a8-41a7-8a4c-b4681e12da7a"
+          ]
+        ]
+      },
+      "saved_material_title_correct": true,
+      "typed_saved_visual_color_custom_flag_and_cache": {
+        "CustomizedColor": {
+          "type": "ValueStruct",
+          "value": {
+            "Fields": [
+              {
+                "FieldName": "red",
+                "Value": 0.0
+              },
+              {
+                "FieldName": "green",
+                "Value": 0.0
+              },
+              {
+                "FieldName": "blue",
+                "Value": 1.0
+              },
+              {
+                "FieldName": "alpha",
+                "Value": 1.0
+              }
+            ]
+          }
+        },
+        "ProteinAssetManager": {
+          "type": "LocalRef",
+          "value": {
+            "ObjectId": 1001
+          }
+        },
+        "UseCustomizedColor": false,
+        "assetReference": "274880a2-d837-5b36-ba18-cd1089b081f1",
+        "libraryID": "0eff2486-cd5c-4979-a9d9-508369c170e4",
+        "name": "",
+        "proteinMaterialID": "5eb30179-99af-517a-ac58-81a3cfa20cb8",
+        "proteinMaterialRotation": 0.0,
+        "proteinMaterialScale": 1.0
+      },
+      "typed_saved_document_mapping_classes": [
+        "ASMTextureMapping",
+        "ProceduralWoodTextureMapping",
+        "LayeredTextureMapping"
+      ],
+      "strict_audit_sha256": "6f1fe670165d6a6d7faa139c6b94ec80f979fd1fb7039fdec9f41c5d4a806752"
+    },
+    "ProbeD3Edited": {
+      "archive_provenance_fields": {
+        "initial": {
+          "path": "",
+          "sha256": "0454ebb1429c50a67c9ce67390a832e141025ecc6b97aa8b9588c74d3fae5106"
+        },
+        "compared": {
+          "path": "",
+          "sha256": "8f6b6b984692895cd295f6249fd41725d04d4d4db72c541bdce92f10ffccb47d"
+        }
+      },
+      "independent_source_metadata_differences": [],
+      "complete_graph_differences_excluding_archive_only_fields": [
+        {
+          "path": "/bodies/$tuple/0/material_id",
+          "candidate": "fusion:0:1001:material:6bd5e2b0-3ed1-4fad-a10d-c41bc45a3309:274880a2-d837-5b36-ba18-cd1089b081f1",
+          "comparison": "fusion:0:1001:material:6bd5e2b0-3ed1-4fad-a10d-c41bc45a3309:274880a2-d837-5b36-ba18-cd1089b081f1_Post2015"
+        },
+        {
+          "path": "/bodies/$tuple/0/topology/bounding_box/minimum/z",
+          "candidate": -7.375,
+          "comparison": -8.6125,
+          "candidate_type": "float",
+          "comparison_type": "float",
+          "candidate_binary64": "-0x1.d800000000000p+2",
+          "comparison_binary64": "-0x1.139999999999ap+3",
+          "ulp_differences": 1048494288247194
+        },
+        {
+          "path": "/bodies/$tuple/0/topology/surface_area",
+          "candidate": 528.4257018108457,
+          "comparison": 552.7239574909543,
+          "candidate_type": "float",
+          "comparison_type": "float",
+          "candidate_binary64": "0x1.08367d659db71p+9",
+          "comparison_binary64": "0x1.145caaa399abep+9",
+          "ulp_differences": 213729717239629
+        },
+        {
+          "path": "/bodies/$tuple/0/topology/volume",
+          "candidate": 729.7913598365938,
+          "comparison": 767.7573843367634,
+          "candidate_type": "float",
+          "comparison_type": "float",
+          "candidate_binary64": "0x1.6ce54b4774c4ep+9",
+          "comparison_binary64": "0x1.7fe0f1f84e736p+9",
+          "ulp_differences": 333952683186920
+        },
+        {
+          "path": "/brep/curves/$tuple/0/center/z",
+          "candidate": -7.375,
+          "comparison": -8.6125,
+          "candidate_type": "float",
+          "comparison_type": "float",
+          "candidate_binary64": "-0x1.d800000000000p+2",
+          "comparison_binary64": "-0x1.139999999999ap+3",
+          "ulp_differences": 1048494288247194
+        },
+        {
+          "path": "/brep/surfaces/$tuple/0/origin/z",
+          "candidate": -7.375,
+          "comparison": -8.6125,
+          "candidate_type": "float",
+          "comparison_type": "float",
+          "candidate_binary64": "-0x1.d800000000000p+2",
+          "comparison_binary64": "-0x1.139999999999ap+3",
+          "ulp_differences": 1048494288247194
+        },
+        {
+          "path": "/brep/surfaces/$tuple/1/origin/z",
+          "candidate": -7.375,
+          "comparison": -8.6125,
+          "candidate_type": "float",
+          "comparison_type": "float",
+          "candidate_binary64": "-0x1.d800000000000p+2",
+          "comparison_binary64": "-0x1.139999999999ap+3",
+          "ulp_differences": 1048494288247194
+        },
+        {
+          "path": "/brep/vertices/$tuple/0/point/z",
+          "candidate": -7.375,
+          "comparison": -8.6125,
+          "candidate_type": "float",
+          "comparison_type": "float",
+          "candidate_binary64": "-0x1.d800000000000p+2",
+          "comparison_binary64": "-0x1.139999999999ap+3",
+          "ulp_differences": 1048494288247194
+        },
+        {
+          "path": "/materials/$tuple/0/id",
+          "candidate": "fusion:0:1001:material:6bd5e2b0-3ed1-4fad-a10d-c41bc45a3309:274880a2-d837-5b36-ba18-cd1089b081f1",
+          "comparison": "fusion:0:1001:material:6bd5e2b0-3ed1-4fad-a10d-c41bc45a3309:274880a2-d837-5b36-ba18-cd1089b081f1_Post2015"
+        },
+        {
+          "path": "/parameters/$tuple/2/expression/source",
+          "candidate": "7.37500 mm",
+          "comparison": "8.6125 mm"
+        },
+        {
+          "path": "/parameters/$tuple/2/value/value",
+          "candidate": 7.375,
+          "comparison": 8.6125,
+          "candidate_type": "float",
+          "comparison_type": "float",
+          "candidate_binary64": "0x1.d800000000000p+2",
+          "comparison_binary64": "0x1.139999999999ap+3",
+          "ulp_differences": 1048494288247194
+        }
+      ],
+      "initial_and_compared_title": [
+        [
+          "Distinct finish blue discovery"
+        ],
+        [
+          "Distinct finish blue discovery"
+        ]
+      ],
+      "typed_geometry": {
+        "cap_snapshot_cm_hex": {
+          "EllipseNode": [
+            "-0x1.b8f5c28f5c290p-1",
+            "0x1.a428f5c28f5c4p+0"
+          ],
+          "PlaneNode": [
+            "-0x1.b8f5c28f5c290p-1",
+            "0x1.a428f5c28f5c4p+0"
+          ],
+          "PointNode": [
+            "-0x1.b8f5c28f5c290p-1",
+            "0x1.a428f5c28f5c4p+0"
+          ]
+        },
+        "cap_history_cm_hex": {
+          "EllipseNode": [
+            "-0x1.b8f5c28f5c290p-1",
+            "0x1.a428f5c28f5c4p+0"
+          ],
+          "PlaneNode": [
+            "-0x1.b8f5c28f5c290p-1",
+            "0x1.a428f5c28f5c4p+0"
+          ],
+          "PointNode": [
+            "-0x1.b8f5c28f5c290p-1",
+            "0x1.a428f5c28f5c4p+0"
+          ]
+        },
+        "expected_caps": [
+          "-0x1.b8f5c28f5c290p-1",
+          "0x1.a428f5c28f5c4p+0"
+        ],
+        "drivers": {
+          "d1": {
+            "control": "fusion:0:1121",
+            "parameter": "fusion:0:1123",
+            "expression": "16.41250 mm",
+            "native_value": "0x1.a428f5c28f5c4p+0",
+            "parameter_value": "0x1.a428f5c28f5c4p+0",
+            "reciprocal_owner": true,
+            "exact": true
+          },
+          "d2": {
+            "control": "fusion:0:1124",
+            "parameter": "fusion:0:1126",
+            "expression": "0.0 deg",
+            "native_value": "0x0.0p+0",
+            "parameter_value": "0x0.0p+0",
+            "reciprocal_owner": true,
+            "exact": true
+          },
+          "d3": {
+            "control": "fusion:0:1127",
+            "parameter": "fusion:0:1129",
+            "expression": "8.6125 mm",
+            "native_value": "0x1.b8f5c28f5c290p-1",
+            "parameter_value": "0x1.b8f5c28f5c290p-1",
+            "reciprocal_owner": true,
+            "exact": true
+          },
+          "d4": {
+            "control": "fusion:0:1130",
+            "parameter": "fusion:0:1132",
+            "expression": "0.0 deg",
+            "native_value": "0x0.0p+0",
+            "parameter_value": "0x0.0p+0",
+            "reciprocal_owner": true,
+            "exact": true
+          }
+        },
+        "cap_bits_exact": true,
+        "drivers_exact_and_owned": true
+      },
+      "selected_material_roundtrip": {
+        "passed": true,
+        "returned": [
+          "body_texture_mapping",
+          "legacy_appearance"
+        ]
+      },
+      "saved_product_reference_names": {
+        "physical_reference": "6bd5e2b0-3ed1-4fad-a10d-c41bc45a3309",
+        "visual_reference": "274880a2-d837-5b36-ba18-cd1089b081f1",
+        "modern_instance": "274880a2-d837-5b36-ba18-cd1089b081f1_Post2015",
+        "modern_definition": "5eb30179-99af-517a-ac58-81a3cfa20cb8",
+        "physical_intrinsic_color": {
+          "RedValue": 1.0,
+          "GreenValue": 1.0,
+          "BlueValue": 1.0,
+          "AlphaValue": 1.0
+        },
+        "archive_typed_roles": [
+          [
+            "materialappearance",
+            "GenericSchema",
+            "274880a2-d837-5b36-ba18-cd1089b081f1",
+            "Generic"
+          ],
+          [
+            "materialappearance",
+            "PrismOpaqueSchema",
+            "274880a2-d837-5b36-ba18-cd1089b081f1_Post2015",
+            "5eb30179-99af-517a-ac58-81a3cfa20cb8"
+          ],
+          [
+            "Structural",
+            "StructuralBasicSchema",
+            "5E0FA1A2-3E67-45CA-9527-E2895572DC50",
+            "5673f66d-5338-45c6-a093-916fa021475f"
+          ],
+          [
+            "physicalmaterial",
+            "PhysMatSchema",
+            "6bd5e2b0-3ed1-4fad-a10d-c41bc45a3309",
+            "7816ffdc-a7ed-4b5a-8d75-434ab6221f73"
+          ],
+          [
+            "materialappearance",
+            "PrismOpaqueSchema",
+            "C20F8155-F6CB-4B1E-B138-CC544497E3C8",
+            "2c48264d-04a8-41a7-8a4c-b4681e12da7a"
+          ]
+        ]
+      },
+      "saved_material_title_correct": true,
+      "typed_saved_visual_color_custom_flag_and_cache": {
+        "CustomizedColor": {
+          "type": "ValueStruct",
+          "value": {
+            "Fields": [
+              {
+                "FieldName": "red",
+                "Value": 0.0
+              },
+              {
+                "FieldName": "green",
+                "Value": 0.0
+              },
+              {
+                "FieldName": "blue",
+                "Value": 1.0
+              },
+              {
+                "FieldName": "alpha",
+                "Value": 1.0
+              }
+            ]
+          }
+        },
+        "ProteinAssetManager": {
+          "type": "LocalRef",
+          "value": {
+            "ObjectId": 1001
+          }
+        },
+        "UseCustomizedColor": false,
+        "assetReference": "274880a2-d837-5b36-ba18-cd1089b081f1",
+        "libraryID": "0eff2486-cd5c-4979-a9d9-508369c170e4",
+        "name": "",
+        "proteinMaterialID": "5eb30179-99af-517a-ac58-81a3cfa20cb8",
+        "proteinMaterialRotation": 0.0,
+        "proteinMaterialScale": 1.0
+      },
+      "typed_saved_document_mapping_classes": [
+        "ASMTextureMapping",
+        "ProceduralWoodTextureMapping",
+        "LayeredTextureMapping"
+      ],
+      "strict_audit_sha256": "0dd513d406ec4b5dc662f0610f2375662f919cbcba230f13a324fa24dddae01d"
+    },
+    "ProbeD3Restored": {
+      "archive_provenance_fields": {
+        "initial": {
+          "path": "",
+          "sha256": "0454ebb1429c50a67c9ce67390a832e141025ecc6b97aa8b9588c74d3fae5106"
+        },
+        "compared": {
+          "path": "",
+          "sha256": "ba93ac68c595de8aefcc7704398f2dfbab821257e96bd1295834517dfe037724"
+        }
+      },
+      "independent_source_metadata_differences": [],
+      "complete_graph_differences_excluding_archive_only_fields": [
+        {
+          "path": "/bodies/$tuple/0/material_id",
+          "candidate": "fusion:0:1001:material:6bd5e2b0-3ed1-4fad-a10d-c41bc45a3309:274880a2-d837-5b36-ba18-cd1089b081f1",
+          "comparison": "fusion:0:1001:material:6bd5e2b0-3ed1-4fad-a10d-c41bc45a3309:274880a2-d837-5b36-ba18-cd1089b081f1_Post2015"
+        },
+        {
+          "path": "/materials/$tuple/0/id",
+          "candidate": "fusion:0:1001:material:6bd5e2b0-3ed1-4fad-a10d-c41bc45a3309:274880a2-d837-5b36-ba18-cd1089b081f1",
+          "comparison": "fusion:0:1001:material:6bd5e2b0-3ed1-4fad-a10d-c41bc45a3309:274880a2-d837-5b36-ba18-cd1089b081f1_Post2015"
+        }
+      ],
+      "initial_and_compared_title": [
+        [
+          "Distinct finish blue discovery"
+        ],
+        [
+          "Distinct finish blue discovery"
+        ]
+      ],
+      "typed_geometry": {
+        "cap_snapshot_cm_hex": {
+          "EllipseNode": [
+            "-0x1.799999999999ap-1",
+            "0x1.a428f5c28f5c4p+0"
+          ],
+          "PlaneNode": [
+            "-0x1.799999999999ap-1",
+            "0x1.a428f5c28f5c4p+0"
+          ],
+          "PointNode": [
+            "-0x1.799999999999ap-1",
+            "0x1.a428f5c28f5c4p+0"
+          ]
+        },
+        "cap_history_cm_hex": {
+          "EllipseNode": [
+            "-0x1.799999999999ap-1",
+            "0x1.a428f5c28f5c4p+0"
+          ],
+          "PlaneNode": [
+            "-0x1.799999999999ap-1",
+            "0x1.a428f5c28f5c4p+0"
+          ],
+          "PointNode": [
+            "-0x1.799999999999ap-1",
+            "0x1.a428f5c28f5c4p+0"
+          ]
+        },
+        "expected_caps": [
+          "-0x1.799999999999ap-1",
+          "0x1.a428f5c28f5c4p+0"
+        ],
+        "drivers": {
+          "d1": {
+            "control": "fusion:0:1121",
+            "parameter": "fusion:0:1123",
+            "expression": "16.41250 mm",
+            "native_value": "0x1.a428f5c28f5c4p+0",
+            "parameter_value": "0x1.a428f5c28f5c4p+0",
+            "reciprocal_owner": true,
+            "exact": true
+          },
+          "d2": {
+            "control": "fusion:0:1124",
+            "parameter": "fusion:0:1126",
+            "expression": "0.0 deg",
+            "native_value": "0x0.0p+0",
+            "parameter_value": "0x0.0p+0",
+            "reciprocal_owner": true,
+            "exact": true
+          },
+          "d3": {
+            "control": "fusion:0:1127",
+            "parameter": "fusion:0:1129",
+            "expression": "7.37500 mm",
+            "native_value": "0x1.799999999999ap-1",
+            "parameter_value": "0x1.799999999999ap-1",
+            "reciprocal_owner": true,
+            "exact": true
+          },
+          "d4": {
+            "control": "fusion:0:1130",
+            "parameter": "fusion:0:1132",
+            "expression": "0.0 deg",
+            "native_value": "0x0.0p+0",
+            "parameter_value": "0x0.0p+0",
+            "reciprocal_owner": true,
+            "exact": true
+          }
+        },
+        "cap_bits_exact": true,
+        "drivers_exact_and_owned": true
+      },
+      "selected_material_roundtrip": {
+        "passed": true,
+        "returned": [
+          "body_texture_mapping",
+          "legacy_appearance"
+        ]
+      },
+      "saved_product_reference_names": {
+        "physical_reference": "6bd5e2b0-3ed1-4fad-a10d-c41bc45a3309",
+        "visual_reference": "274880a2-d837-5b36-ba18-cd1089b081f1",
+        "modern_instance": "274880a2-d837-5b36-ba18-cd1089b081f1_Post2015",
+        "modern_definition": "5eb30179-99af-517a-ac58-81a3cfa20cb8",
+        "physical_intrinsic_color": {
+          "RedValue": 1.0,
+          "GreenValue": 1.0,
+          "BlueValue": 1.0,
+          "AlphaValue": 1.0
+        },
+        "archive_typed_roles": [
+          [
+            "materialappearance",
+            "GenericSchema",
+            "274880a2-d837-5b36-ba18-cd1089b081f1",
+            "Generic"
+          ],
+          [
+            "materialappearance",
+            "PrismOpaqueSchema",
+            "274880a2-d837-5b36-ba18-cd1089b081f1_Post2015",
+            "5eb30179-99af-517a-ac58-81a3cfa20cb8"
+          ],
+          [
+            "Structural",
+            "StructuralBasicSchema",
+            "45571647-E389-45B6-BE36-7AAB1646A4B5",
+            "5673f66d-5338-45c6-a093-916fa021475f"
+          ],
+          [
+            "physicalmaterial",
+            "PhysMatSchema",
+            "6bd5e2b0-3ed1-4fad-a10d-c41bc45a3309",
+            "7816ffdc-a7ed-4b5a-8d75-434ab6221f73"
+          ],
+          [
+            "materialappearance",
+            "PrismOpaqueSchema",
+            "D386E07F-A405-43F0-97D1-8E87EA21BB06",
+            "2c48264d-04a8-41a7-8a4c-b4681e12da7a"
+          ]
+        ]
+      },
+      "saved_material_title_correct": true,
+      "typed_saved_visual_color_custom_flag_and_cache": {
+        "CustomizedColor": {
+          "type": "ValueStruct",
+          "value": {
+            "Fields": [
+              {
+                "FieldName": "red",
+                "Value": 0.0
+              },
+              {
+                "FieldName": "green",
+                "Value": 0.0
+              },
+              {
+                "FieldName": "blue",
+                "Value": 1.0
+              },
+              {
+                "FieldName": "alpha",
+                "Value": 1.0
+              }
+            ]
+          }
+        },
+        "ProteinAssetManager": {
+          "type": "LocalRef",
+          "value": {
+            "ObjectId": 1001
+          }
+        },
+        "UseCustomizedColor": false,
+        "assetReference": "274880a2-d837-5b36-ba18-cd1089b081f1",
+        "libraryID": "0eff2486-cd5c-4979-a9d9-508369c170e4",
+        "name": "",
+        "proteinMaterialID": "5eb30179-99af-517a-ac58-81a3cfa20cb8",
+        "proteinMaterialRotation": 0.0,
+        "proteinMaterialScale": 1.0
+      },
+      "typed_saved_document_mapping_classes": [
+        "ASMTextureMapping",
+        "ProceduralWoodTextureMapping",
+        "LayeredTextureMapping"
+      ],
+      "strict_audit_sha256": "39d48bb0633fc11b434c3c0733b67372411689d8af3e7b2f67212f10fb35dc61"
+    }
+  },
+  "all_returned_native_stage_measurements_in_scope": true,
+  "holdout_unopened": true,
+  "public_conversion_qualified": false
+}

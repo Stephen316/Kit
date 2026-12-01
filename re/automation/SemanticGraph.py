@@ -12,7 +12,12 @@ from interchange.Features.FeatureExtrude import ExtrudeFeature
 from interchange.Features.FeatureKinds import NativeFeature
 from interchange.Features.FeatureStep import FeatureStep
 from interchange.geometry.Models.Selection import SelectPathElem
-from interchange.geometry.Models.Sketch import ConstraintRef, Sketch, SketchRelation
+from interchange.geometry.Models.Sketch import (
+    ConstraintRef,
+    Sketch,
+    SketchEntity,
+    SketchRelation,
+)
 from interchange.geometry.Models.VectorSpace import SpaceVector
 from interchange.Records.RecordParameter import ParameterValue
 from interchange.Core.Reflection import CanonName
@@ -783,6 +788,21 @@ def build_graph(document, geometry_unit, *, max_nodes=4096, max_fields=100000):
             for collection in ("entities", "constraints"):
                 for index, child in enumerate(getattr(value, collection)):
                     add(child, path + f"/{collection}/{index}", identity, collection)
+            entity_ids = {
+                entity.id
+                for entity in value.entities
+                if isinstance(entity, SketchEntity)
+            }
+            for link in node["links"]:
+                if (
+                    link["role"].startswith("/closed_profile_entity_ids/")
+                    and link["target"] not in entity_ids
+                ):
+                    issue(
+                        path + link["role"],
+                        "profile_member_outside_sketch",
+                        link["target"],
+                    )
 
     root = {"kind": "CadDocument", "fields": {}, "links": [], "path": ""}
     graph["nodes"]["@document"] = root

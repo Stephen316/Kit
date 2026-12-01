@@ -1,0 +1,68 @@
+{
+  "SchemaVersion": 1,
+  "Run": "reader-writer-20261201-01",
+  "ObservedOn": "2026-12-01",
+  "Scope": "Offline observation of a single body and material identity mapping on two exact restored Fusion archives",
+  "SdkRevision": "9f84f440e464e9cfc74f2fb92cc1f2a026ab3c02",
+  "ComparatorRevision": "8b4737a3e848008ed141719e1b9f8ccac6406bfd",
+  "ProofScriptSha256": "c2c7e5ed13388edadd3dccd84b066732b9c9830f6d8e73f9a2566c679ebeb26f",
+  "ArtifactPins": {
+    "OriginalArchive": "bb8d0da3371d877c3e44ec241a0e7038fffeaf23b3bcd6f80956ad76f7b5e732",
+    "OriginalNeutralJson": "7ff0f4edf743c419c0ef82d91fa2f2a35e49b2f99e396e2c99f26887726d63ec",
+    "PinnedSdkReads": "916c18c24ed170fd99ee107a775872a1b97d785dcbeb046cef9fe5ca1b823261",
+    "NativeSummary": "c8605ba558b512cc7c568a8d97b03445d2011efcd8b92b2d2454846df17e25a5",
+    "PrivateAuditProducer": "f13ca76413fe9e27d802c0b34f47286406de6986aa3bc85bd46c59b0a0d5a245",
+    "PrivateAuditReport": "1a7b603031106a63708c48f21362487caf70339d4908aa51c2356571c70cffb8"
+  },
+  "Cases": [
+    {
+      "Name": "Probe1Restored",
+      "RestoredArchiveSha256": "001cfaa3c5191e9e1224eb45deadecfac18c78672affaf80d21bbc60ee6efe97",
+      "RestoredNeutralSha256": "9b4327f51d736fadfa800bea58523d274bd2053057e8e32cf14b57a540300bc0",
+      "CandidateStageSha256": "a276cbade5c371b32d891806b41d41528649ac1d8c0fb622a84139c1d850e206",
+      "RestoredReopenStageSha256": "35f5bbd2207bfe5b4cb787da6b17f3f12490c15ff0ea3adcbf9cc5382e5e7518",
+      "ProofReportSha256": "7c37385138f2183c634edf751c9b2b5af12215766550c52ef805dbe6864bdc3d"
+    },
+    {
+      "Name": "Probe2Restored",
+      "RestoredArchiveSha256": "5e45c1e6576a30f7471f8c74d2a7ba22b300b14f75cc0a9e33615a350d02549d",
+      "RestoredNeutralSha256": "4e670aa6764e268580afe880a9e57b1274f6718ba75f538465033064ae93fa2b",
+      "CandidateStageSha256": "d64a0e0f3a204fd78ba60b3cff81af5b1a3727c332bca014a44ed398e2c3e988",
+      "RestoredReopenStageSha256": "e9e4adb730b9538ddac6cd0b565f6488ef002cdca6cb768bcbbf96a594cf27f0",
+      "ProofReportSha256": "d9584770bd1fa9771fd8cb8a7932f1303c748d427f2973a5774da429549a44fb"
+    }
+  ],
+  "Observation": {
+    "ExitCode": 0,
+    "Status": "observed_local_bijection",
+    "ExactGraphEqual": false,
+    "RawGraphStatus": "unresolved",
+    "RawIssuesPerCase": 24,
+    "BodyId": "fusion:0:1140",
+    "OriginalMaterialId": "fusion:0:1001:material:2e0b9a30-9570-46b3-ab3a-b7a8ec946745:65cf213b-9024-438f-a55f-049c72ce8087",
+    "RestoredMaterialId": "fusion:0:1001:material:2e0b9a30-9570-46b3-ab3a-b7a8ec946745:65cf213b-9024-438f-a55f-049c72ce8087_Post2015",
+    "ChangedMaterialFields": [
+      "/bodies/$tuple/0/material_id",
+      "/materials/$tuple/0/id"
+    ],
+    "SeparateArchiveProvenanceField": "/source/sha256",
+    "MeasurementsPerCase": 5,
+    "ApplicationBuild": "2706.1.17",
+    "MeasuredMaterialId": "83fd27c0-1901-4deb-b405-7f90623ec33c",
+    "MeasuredAppearanceId": "abaad18c-be86-4ba1-a038-833c7fe9bc2c",
+    "MeasuredDensityKgPerCm3": 0.001,
+    "MeasuredRgba": [204, 204, 204, 255]
+  },
+  "Replay": {
+    "Command": "python -B re/automation/MaterialBijection.py --first <original-neutral> --first-sha256 <original-neutral-sha> --second <restored-neutral> --second-sha256 <restored-neutral-sha> --candidate-stage <candidate-stage> --candidate-stage-sha256 <candidate-stage-sha> --reopen-stage <restored-reopen-stage> --reopen-stage-sha256 <restored-reopen-stage-sha> --first-material-id <original-material-id> --second-material-id <restored-material-id>",
+    "Runtime": "Windows Python 3.14.6",
+    "Custody": "Original vendor archives, strict neutral snapshots, measurement stages and raw proof reports remain with their operators. Report digests include the terminal newline."
+  },
+  "Limits": {
+    "SemanticQualification": "unverified",
+    "NativeAcceptance": "not_established",
+    "WholeSourcePreservation": "unverified",
+    "PublicWriterAdmission": "not_evaluated",
+    "HistoricAudit": "Earlier private evidence aligned the entire source record for those exact cases. This proof instead compares every source field except the separately reported archive digest."
+  }
+}

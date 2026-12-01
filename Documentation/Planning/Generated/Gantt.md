@@ -147,6 +147,18 @@ flowchart LR
   Pr405QueueSecurity["Pr405QueueSecurity: Repair native dispatch queue security and integration findings"]
   ReviewRuntimeScannerIntegration["ReviewRuntimeScannerIntegration: Integrate shared runtime isolation flags with complete source delivery"]
   ReviewerCompleteInputs20261129 --> ReviewRuntimeScannerIntegration
+  ReaderWriterSwarmDelivery["ReaderWriterSwarmDelivery: Coordinate complete reader and writer implementation"]
+  SwarmSolidworksClosure["SwarmSolidworksClosure: Implement SOLIDWORKS reader and writer semantic closure"]
+  A04 --> SwarmSolidworksClosure
+  A12 --> SwarmSolidworksClosure
+  SwarmFusionClosure["SwarmFusionClosure: Implement Fusion reader and writer semantic closure"]
+  A05 --> SwarmFusionClosure
+  A11 --> SwarmFusionClosure
+  SwarmSharedClosure["SwarmSharedClosure: Implement shared conversion and independent native verification"]
+  A03 --> SwarmSharedClosure
+  A06 --> SwarmSharedClosure
+  A08 --> SwarmSharedClosure
+  A13 --> SwarmSharedClosure
 ```
 
 Source gates and detailed child prerequisites remain binding.

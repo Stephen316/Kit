@@ -1,0 +1,2932 @@
+{
+  "scope": "Fusion 2706.1.17 revision-bound Green heldout native process and geometric results",
+  "control_retry_v2_request_sha256": "3399bc6e6fbc25a3ca43ff79b03954d516537b8c942c39bc95c494dd46e5cd5a",
+  "blue_frozen_discovery_rule_sha256": "a47f2e6dbef8b95c31f56e1988187c5eab71bd610401d13faea1d3c630ac8b4f",
+  "terminal_exact_result_sha256": "9e4c7fbb3c2a09b8627893a1e0a626016c5819ac918bfdaf02dc55b67da36350",
+  "complete_private_raw_comparison_sha256": "4fc33afb705583844e69443deea1d2003e4efadb01746508cf7c24c4fcdca7c0",
+  "execution_plan_sha256": "c0d552ada9ec6fb64bd22c3a47e7e9ee85d61f297847b880c3491d668a1e14a2",
+  "fusion_native_observer_sha256": "75e47ec30cad21bfd8563411c40cec528884e6966752a6c7e39b07d89e399cc9",
+  "native_launcher_sha256": "d0d81fa454065bdeabb0286caa1dc0cb6526dbeba08d082152b7233aee0d1d0c",
+  "native_reviewer_wrapper_sha256": "1efd3d74fa8cb630025c3cd31af757c9e6989e4b7eb9598b45885014f0afcf37",
+  "exact_original_strict_sdk_receipt_sha256": "a4272c1f4740981c0d9de66a35302ed04e02971f7aaf6dbdb5bb4d8c577ae379",
+  "reviewer_revision": "69ba8d57b25028a8e4325c6b5e0468890f40fc32",
+  "candidate_sdk_revision": "1ec688c8007977f23b6b0f403dd30fa4267d1904",
+  "exact_candidate_sha256": "23f2faa5f5d4516f79101df9c45c6d0978d05f08d99d76f30a992c9a4200daba",
+  "stages": [
+    {
+      "phase": "ControlBefore",
+      "archives": {
+        "Control.f3d": "8c1a5ab7fd896d519f6a6296128666b80e7a317f887822a1dede79814fc8df10"
+      },
+      "process": [
+        22592,
+        134406139386507499
+      ],
+      "receipt_pins": {
+        "phase": "ControlBefore",
+        "native_status": "passed",
+        "submitted_archive_sha256": null,
+        "native_stage_sha256": "74c0df4986c9b9f39a0c8448052cf258973ceddd5b4552cdfbd65fe607d981d2",
+        "dispatch_sha256": "a9f59417d072cdadad4c5656a92c7179753ffe566df18d71b0e25452f0a872e4",
+        "transport_sha256": "43b90b64038264065560acc90d759200ff9b4c5820f81a7e717a0849f0943e86",
+        "archives": {
+          "Control.f3d": "8c1a5ab7fd896d519f6a6296128666b80e7a317f887822a1dede79814fc8df10"
+        },
+        "all_reviewed_live_gates": true,
+        "strict_saved_control_exact": true,
+        "strict_control_wire_sha256": "cd87379d39978fe68676852a7ef9f3450dddc644e687759d0ae5d973f6659518",
+        "control_native_title": [
+          ""
+        ],
+        "exact_69ba_review_sha256": "dfeab21812b08544afcb699deadf8673ef8069fa116d1d37641fa05bab6c4605"
+      },
+      "dispatch_task_sha256": "c0aed21f64c358cf90e6fa045e383f4ac9b0f4385f6fa19704a65df9b95537ea",
+      "geometry": {
+        "authored": {
+          "ordinary_raw_and_precise_boxes_cm_hex": {
+            "bbox_cm_hex": [
+              [
+                "0x1.5000000000000p+1",
+                "-0x1.3800000000000p+2",
+                "-0x1.773b645a1cac1p+1"
+              ],
+              [
+                "0x1.e000000000000p+1",
+                "-0x1.e000000000000p+1",
+                "0x1.c99999999999cp-1"
+              ]
+            ],
+            "precise_bbox_cm_hex": [
+              [
+                "0x1.5000000000000p+1",
+                "-0x1.3800000000000p+2",
+                "-0x1.773b645a1cac1p+1"
+              ],
+              [
+                "0x1.e000000000000p+1",
+                "-0x1.e000000000000p+1",
+                "0x1.c99999999999cp-1"
+              ]
+            ]
+          },
+          "exact_live_driver_caps": {
+            "driver_cm": {
+              "d1": "0x1.c99999999999ap-1",
+              "d3": "0x1.773b645a1cac1p+1"
+            },
+            "driver_expression": {
+              "d1": "8.93750 mm",
+              "d3": "29.31500 mm"
+            },
+            "cap_cm": {
+              "planar_face_origins": [
+                "-0x1.773b645a1cac1p+1",
+                "0x1.c99999999999ap-1"
+              ],
+              "rim_curve_centers": [
+                "-0x1.773b645a1cac1p+1",
+                "0x1.c99999999999ap-1"
+              ],
+              "seam_vertex_positions": [
+                "-0x1.773b645a1cac1p+1",
+                "0x1.c99999999999ap-1"
+              ],
+              "body_bounds": [
+                "-0x1.773b645a1cac1p+1",
+                "0x1.c99999999999cp-1"
+              ]
+            }
+          },
+          "raw_3d_cap_rim_seam": {
+            "cap_plane_origins_cm_hex": [
+              [
+                "0x1.9800000000000p+1",
+                "-0x1.1400000000000p+2",
+                "-0x1.773b645a1cac1p+1"
+              ],
+              [
+                "0x1.9800000000000p+1",
+                "-0x1.1400000000000p+2",
+                "0x1.c99999999999ap-1"
+              ]
+            ],
+            "rim_centers_cm_hex": [
+              [
+                "0x1.9800000000000p+1",
+                "-0x1.1400000000000p+2",
+                "-0x1.773b645a1cac1p+1"
+              ],
+              [
+                "0x1.9800000000000p+1",
+                "-0x1.1400000000000p+2",
+                "0x1.c99999999999ap-1"
+              ]
+            ],
+            "rim_radii_cm_hex": [
+              "0x1.2000000000000p-1",
+              "0x1.2000000000000p-1"
+            ],
+            "seam_point_carriers_cm_hex": [
+              [
+                "0x1.5000000000000p+1",
+                "-0x1.1400000000000p+2",
+                "-0x1.773b645a1cac1p+1"
+              ],
+              [
+                "0x1.5000000000000p+1",
+                "-0x1.1400000000000p+2",
+                "0x1.c99999999999ap-1"
+              ]
+            ]
+          },
+          "raw_very_high_body_metrics": {
+            "area_cm2": 15.507588561512193,
+            "volume_cm3": 3.802373285740988,
+            "mass_kg": 0.008992612820777436,
+            "density_kg_per_cm3": 0.002365,
+            "density_projected_kg_per_m3_hex": "0x1.27a0000000000p+11",
+            "center_cm": [
+              3.1875,
+              -4.3125,
+              -1.0188750000000004
+            ]
+          },
+          "body_raw_metrics": {
+            "volume_cm3": 3.802373285740824,
+            "area_cm2": 15.507588561512193,
+            "density_kg_per_cm3": 0.002365,
+            "mass_kg": 0.008992612820777436,
+            "center_cm": [
+              3.1875,
+              -4.3125,
+              -1.0188750000000004
+            ]
+          }
+        },
+        "opened": {
+          "ordinary_raw_and_precise_boxes_cm_hex": {
+            "bbox_cm_hex": [
+              [
+                "0x1.5000000000000p+1",
+                "-0x1.3800000000000p+2",
+                "-0x1.773b645a1cac1p+1"
+              ],
+              [
+                "0x1.e000000000000p+1",
+                "-0x1.e000000000000p+1",
+                "0x1.c99999999999cp-1"
+              ]
+            ],
+            "precise_bbox_cm_hex": [
+              [
+                "0x1.5000000000000p+1",
+                "-0x1.3800000000000p+2",
+                "-0x1.773b645a1cac1p+1"
+              ],
+              [
+                "0x1.e000000000000p+1",
+                "-0x1.e000000000000p+1",
+                "0x1.c99999999999cp-1"
+              ]
+            ]
+          },
+          "exact_live_driver_caps": {
+            "driver_cm": {
+              "d1": "0x1.c99999999999ap-1",
+              "d3": "0x1.773b645a1cac1p+1"
+            },
+            "driver_expression": {
+              "d1": "8.93750 mm",
+              "d3": "29.31500 mm"
+            },
+            "cap_cm": {
+              "planar_face_origins": [
+                "-0x1.773b645a1cac1p+1",
+                "0x1.c99999999999ap-1"
+              ],
+              "rim_curve_centers": [
+                "-0x1.773b645a1cac1p+1",
+                "0x1.c99999999999ap-1"
+              ],
+              "seam_vertex_positions": [
+                "-0x1.773b645a1cac1p+1",
+                "0x1.c99999999999ap-1"
+              ],
+              "body_bounds": [
+                "-0x1.773b645a1cac1p+1",
+                "0x1.c99999999999cp-1"
+              ]
+            }
+          },
+          "raw_3d_cap_rim_seam": {
+            "cap_plane_origins_cm_hex": [
+              [
+                "0x1.9800000000000p+1",
+                "-0x1.1400000000000p+2",
+                "-0x1.773b645a1cac1p+1"
+              ],
+              [
+                "0x1.9800000000000p+1",
+                "-0x1.1400000000000p+2",
+                "0x1.c99999999999ap-1"
+              ]
+            ],
+            "rim_centers_cm_hex": [
+              [
+                "0x1.9800000000000p+1",
+                "-0x1.1400000000000p+2",
+                "-0x1.773b645a1cac1p+1"
+              ],
+              [
+                "0x1.9800000000000p+1",
+                "-0x1.1400000000000p+2",
+                "0x1.c99999999999ap-1"
+              ]
+            ],
+            "rim_radii_cm_hex": [
+              "0x1.2000000000000p-1",
+              "0x1.2000000000000p-1"
+            ],
+            "seam_point_carriers_cm_hex": [
+              [
+                "0x1.5000000000000p+1",
+                "-0x1.1400000000000p+2",
+                "-0x1.773b645a1cac1p+1"
+              ],
+              [
+                "0x1.5000000000000p+1",
+                "-0x1.1400000000000p+2",
+                "0x1.c99999999999ap-1"
+              ]
+            ]
+          },
+          "raw_very_high_body_metrics": {
+            "area_cm2": 15.507588561512193,
+            "volume_cm3": 3.802373285740988,
+            "mass_kg": 0.008992612820777436,
+            "density_kg_per_cm3": 0.002365,
+            "density_projected_kg_per_m3_hex": "0x1.27a0000000000p+11",
+            "center_cm": [
+              3.1875,
+              -4.3125,
+              -1.0188750000000004
+            ]
+          },
+          "body_raw_metrics": {
+            "volume_cm3": 3.802373285740824,
+            "area_cm2": 15.507588561512193,
+            "density_kg_per_cm3": 0.002365,
+            "mass_kg": 0.008992612820777436,
+            "center_cm": [
+              3.1875,
+              -4.3125,
+              -1.0188750000000004
+            ]
+          }
+        },
+        "rebuilt": {
+          "ordinary_raw_and_precise_boxes_cm_hex": {
+            "bbox_cm_hex": [
+              [
+                "0x1.5000000000000p+1",
+                "-0x1.3800000000000p+2",
+                "-0x1.773b645a1cac1p+1"
+              ],
+              [
+                "0x1.e000000000000p+1",
+                "-0x1.e000000000000p+1",
+                "0x1.c99999999999cp-1"
+              ]
+            ],
+            "precise_bbox_cm_hex": [
+              [
+                "0x1.5000000000000p+1",
+                "-0x1.3800000000000p+2",
+                "-0x1.773b645a1cac1p+1"
+              ],
+              [
+                "0x1.e000000000000p+1",
+                "-0x1.e000000000000p+1",
+                "0x1.c99999999999cp-1"
+              ]
+            ]
+          },
+          "exact_live_driver_caps": {
+            "driver_cm": {
+              "d1": "0x1.c99999999999ap-1",
+              "d3": "0x1.773b645a1cac1p+1"
+            },
+            "driver_expression": {
+              "d1": "8.93750 mm",
+              "d3": "29.31500 mm"
+            },
+            "cap_cm": {
+              "planar_face_origins": [
+                "-0x1.773b645a1cac1p+1",
+                "0x1.c99999999999ap-1"
+              ],
+              "rim_curve_centers": [
+                "-0x1.773b645a1cac1p+1",
+                "0x1.c99999999999ap-1"
+              ],
+              "seam_vertex_positions": [
+                "-0x1.773b645a1cac1p+1",
+                "0x1.c99999999999ap-1"
+              ],
+              "body_bounds": [
+                "-0x1.773b645a1cac1p+1",
+                "0x1.c99999999999cp-1"
+              ]
+            }
+          },
+          "raw_3d_cap_rim_seam": {
+            "cap_plane_origins_cm_hex": [
+              [
+                "0x1.9800000000000p+1",
+                "-0x1.1400000000000p+2",
+                "-0x1.773b645a1cac1p+1"
+              ],
+              [
+                "0x1.9800000000000p+1",
+                "-0x1.1400000000000p+2",
+                "0x1.c99999999999ap-1"
+              ]
+            ],
+            "rim_centers_cm_hex": [
+              [
+                "0x1.9800000000000p+1",
+                "-0x1.1400000000000p+2",
+                "-0x1.773b645a1cac1p+1"
+              ],
+              [
+                "0x1.9800000000000p+1",
+                "-0x1.1400000000000p+2",
+                "0x1.c99999999999ap-1"
+              ]
+            ],
+            "rim_radii_cm_hex": [
+              "0x1.2000000000000p-1",
+              "0x1.2000000000000p-1"
+            ],
+            "seam_point_carriers_cm_hex": [
+              [
+                "0x1.5000000000000p+1",
+                "-0x1.1400000000000p+2",
+                "-0x1.773b645a1cac1p+1"
+              ],
+              [
+                "0x1.5000000000000p+1",
+                "-0x1.1400000000000p+2",
+                "0x1.c99999999999ap-1"
+              ]
+            ]
+          },
+          "raw_very_high_body_metrics": {
+            "area_cm2": 15.507588561512193,
+            "volume_cm3": 3.802373285740988,
+            "mass_kg": 0.008992612820777436,
+            "density_kg_per_cm3": 0.002365,
+            "density_projected_kg_per_m3_hex": "0x1.27a0000000000p+11",
+            "center_cm": [
+              3.1875,
+              -4.3125,
+              -1.0188750000000004
+            ]
+          },
+          "body_raw_metrics": {
+            "volume_cm3": 3.802373285740824,
+            "area_cm2": 15.507588561512193,
+            "density_kg_per_cm3": 0.002365,
+            "mass_kg": 0.008992612820777436,
+            "center_cm": [
+              3.1875,
+              -4.3125,
+              -1.0188750000000004
+            ]
+          }
+        }
+      },
+      "stock_choice": "ABS Plastic",
+      "saved_bound_active_label": {
+        "passed": true,
+        "returned": [
+          "PrismMaterial-022",
+          "Preparation target green"
+        ]
+      }
+    },
+    {
+      "phase": "ProbeD1Candidate",
+      "archives": {
+        "Edited.f3d": "78c3c2b6876da9800d542efc304f3aded4e812eb2c61c2ce6c9b0c1402a726af",
+        "Restored.f3d": "ee670fee30890f76b9049ed7c035a677e556c979507407b9376074f07e9f917d"
+      },
+      "process": [
+        29948,
+        134406139707111000
+      ],
+      "receipt_pins": {
+        "phase": "ProbeD1Candidate",
+        "native_status": "passed",
+        "submitted_archive_sha256": "23f2faa5f5d4516f79101df9c45c6d0978d05f08d99d76f30a992c9a4200daba",
+        "native_stage_sha256": "716e4b7691e5a7a16ca27fc1e1d87c270034cd13b4ec32f8e451ad5a90df7720",
+        "dispatch_sha256": "a9e2ca04340ad46eaeb3377dcb8e8d9f83191f1444fa13f5c73f12e4f320d338",
+        "transport_sha256": "678c31bf6db2ce6b4363173cf7d2ee8224b96d11885551a06e20ba4291f1b019",
+        "archives": {
+          "Edited.f3d": "78c3c2b6876da9800d542efc304f3aded4e812eb2c61c2ce6c9b0c1402a726af",
+          "Restored.f3d": "ee670fee30890f76b9049ed7c035a677e556c979507407b9376074f07e9f917d"
+        },
+        "all_reviewed_live_gates": true,
+        "exact_69ba_review_sha256": "36edc3b494cfe3c817817d406b458577acedd01adf99c230fd0e91f62cdc60b1"
+      },
+      "dispatch_task_sha256": "671f9f978c8f09e2b16abbe1c3c9b2a6d119d32b6f779047ae4574266e3011e8",
+      "geometry": {
+        "opened": {
+          "ordinary_raw_and_precise_boxes_cm_hex": {
+            "bbox_cm_hex": [
+              [
+                "0x1.5000000000000p+1",
+                "-0x1.3800000000000p+2",
+                "-0x1.773b645a1cac1p+1"
+              ],
+              [
+                "0x1.e000000000000p+1",
+                "-0x1.e000000000000p+1",
+                "0x1.c99999999999cp-1"
+              ]
+            ],
+            "precise_bbox_cm_hex": [
+              [
+                "0x1.5000000000000p+1",
+                "-0x1.3800000000000p+2",
+                "-0x1.773b645a1cac1p+1"
+              ],
+              [
+                "0x1.e000000000000p+1",
+                "-0x1.e000000000000p+1",
+                "0x1.c99999999999cp-1"
+              ]
+            ]
+          },
+          "exact_live_driver_caps": {
+            "driver_cm": {
+              "d1": "0x1.c99999999999ap-1",
+              "d3": "0x1.773b645a1cac1p+1"
+            },
+            "driver_expression": {
+              "d1": "8.93750 mm",
+              "d3": "29.31500 mm"
+            },
+            "cap_cm": {
+              "planar_face_origins": [
+                "-0x1.773b645a1cac1p+1",
+                "0x1.c99999999999ap-1"
+              ],
+              "rim_curve_centers": [
+                "-0x1.773b645a1cac1p+1",
+                "0x1.c99999999999ap-1"
+              ],
+              "seam_vertex_positions": [
+                "-0x1.773b645a1cac1p+1",
+                "0x1.c99999999999ap-1"
+              ],
+              "body_bounds": [
+                "-0x1.773b645a1cac1p+1",
+                "0x1.c99999999999cp-1"
+              ]
+            }
+          },
+          "raw_3d_cap_rim_seam": {
+            "cap_plane_origins_cm_hex": [
+              [
+                "0x1.9800000000000p+1",
+                "-0x1.1400000000000p+2",
+                "-0x1.773b645a1cac1p+1"
+              ],
+              [
+                "0x1.9800000000000p+1",
+                "-0x1.1400000000000p+2",
+                "0x1.c99999999999ap-1"
+              ]
+            ],
+            "rim_centers_cm_hex": [
+              [
+                "0x1.9800000000000p+1",
+                "-0x1.1400000000000p+2",
+                "-0x1.773b645a1cac1p+1"
+              ],
+              [
+                "0x1.9800000000000p+1",
+                "-0x1.1400000000000p+2",
+                "0x1.c99999999999ap-1"
+              ]
+            ],
+            "rim_radii_cm_hex": [
+              "0x1.2000000000000p-1",
+              "0x1.2000000000000p-1"
+            ],
+            "seam_point_carriers_cm_hex": [
+              [
+                "0x1.5000000000000p+1",
+                "-0x1.1400000000000p+2",
+                "-0x1.773b645a1cac1p+1"
+              ],
+              [
+                "0x1.5000000000000p+1",
+                "-0x1.1400000000000p+2",
+                "0x1.c99999999999ap-1"
+              ]
+            ]
+          },
+          "raw_very_high_body_metrics": {
+            "area_cm2": 15.507588561512193,
+            "volume_cm3": 3.802373285740987,
+            "mass_kg": 0.008992612820777434,
+            "density_kg_per_cm3": 0.002365,
+            "density_projected_kg_per_m3_hex": "0x1.27a0000000000p+11",
+            "center_cm": [
+              3.1875000000000004,
+              -4.312500000000002,
+              -1.0188750000000006
+            ]
+          },
+          "body_raw_metrics": {
+            "volume_cm3": 3.802373285740825,
+            "area_cm2": 15.507588561512193,
+            "density_kg_per_cm3": 0.002365,
+            "mass_kg": 0.008992612820777434,
+            "center_cm": [
+              3.1875000000000004,
+              -4.312500000000002,
+              -1.0188750000000006
+            ]
+          }
+        },
+        "rebuilt": {
+          "ordinary_raw_and_precise_boxes_cm_hex": {
+            "bbox_cm_hex": [
+              [
+                "0x1.5000000000000p+1",
+                "-0x1.3800000000000p+2",
+                "-0x1.773b645a1cac1p+1"
+              ],
+              [
+                "0x1.e000000000000p+1",
+                "-0x1.e000000000000p+1",
+                "0x1.c99999999999cp-1"
+              ]
+            ],
+            "precise_bbox_cm_hex": [
+              [
+                "0x1.5000000000000p+1",
+                "-0x1.3800000000000p+2",
+                "-0x1.773b645a1cac1p+1"
+              ],
+              [
+                "0x1.e000000000000p+1",
+                "-0x1.e000000000000p+1",
+                "0x1.c99999999999cp-1"
+              ]
+            ]
+          },
+          "exact_live_driver_caps": {
+            "driver_cm": {
+              "d1": "0x1.c99999999999ap-1",
+              "d3": "0x1.773b645a1cac1p+1"
+            },
+            "driver_expression": {
+              "d1": "8.93750 mm",
+              "d3": "29.31500 mm"
+            },
+            "cap_cm": {
+              "planar_face_origins": [
+                "-0x1.773b645a1cac1p+1",
+                "0x1.c99999999999ap-1"
+              ],
+              "rim_curve_centers": [
+                "-0x1.773b645a1cac1p+1",
+                "0x1.c99999999999ap-1"
+              ],
+              "seam_vertex_positions": [
+                "-0x1.773b645a1cac1p+1",
+                "0x1.c99999999999ap-1"
+              ],
+              "body_bounds": [
+                "-0x1.773b645a1cac1p+1",
+                "0x1.c99999999999cp-1"
+              ]
+            }
+          },
+          "raw_3d_cap_rim_seam": {
+            "cap_plane_origins_cm_hex": [
+              [
+                "0x1.9800000000000p+1",
+                "-0x1.1400000000000p+2",
+                "-0x1.773b645a1cac1p+1"
+              ],
+              [
+                "0x1.9800000000000p+1",
+                "-0x1.1400000000000p+2",
+                "0x1.c99999999999ap-1"
+              ]
+            ],
+            "rim_centers_cm_hex": [
+              [
+                "0x1.9800000000000p+1",
+                "-0x1.1400000000000p+2",
+                "-0x1.773b645a1cac1p+1"
+              ],
+              [
+                "0x1.9800000000000p+1",
+                "-0x1.1400000000000p+2",
+                "0x1.c99999999999ap-1"
+              ]
+            ],
+            "rim_radii_cm_hex": [
+              "0x1.2000000000000p-1",
+              "0x1.2000000000000p-1"
+            ],
+            "seam_point_carriers_cm_hex": [
+              [
+                "0x1.5000000000000p+1",
+                "-0x1.1400000000000p+2",
+                "-0x1.773b645a1cac1p+1"
+              ],
+              [
+                "0x1.5000000000000p+1",
+                "-0x1.1400000000000p+2",
+                "0x1.c99999999999ap-1"
+              ]
+            ]
+          },
+          "raw_very_high_body_metrics": {
+            "area_cm2": 15.507588561512193,
+            "volume_cm3": 3.802373285740988,
+            "mass_kg": 0.008992612820777436,
+            "density_kg_per_cm3": 0.002365,
+            "density_projected_kg_per_m3_hex": "0x1.27a0000000000p+11",
+            "center_cm": [
+              3.1875,
+              -4.3125,
+              -1.0188750000000004
+            ]
+          },
+          "body_raw_metrics": {
+            "volume_cm3": 3.802373285740824,
+            "area_cm2": 15.507588561512193,
+            "density_kg_per_cm3": 0.002365,
+            "mass_kg": 0.008992612820777436,
+            "center_cm": [
+              3.1875,
+              -4.3125,
+              -1.0188750000000004
+            ]
+          }
+        },
+        "edited": {
+          "ordinary_raw_and_precise_boxes_cm_hex": {
+            "bbox_cm_hex": [
+              [
+                "0x1.5000000000000p+1",
+                "-0x1.3800000000000p+2",
+                "-0x1.773b645a1cac1p+1"
+              ],
+              [
+                "0x1.e000000000000p+1",
+                "-0x1.e000000000000p+1",
+                "0x1.1e48e8a71de6ap+0"
+              ]
+            ],
+            "precise_bbox_cm_hex": [
+              [
+                "0x1.5000000000000p+1",
+                "-0x1.3800000000000p+2",
+                "-0x1.773b645a1cac1p+1"
+              ],
+              [
+                "0x1.e000000000000p+1",
+                "-0x1.e000000000000p+1",
+                "0x1.1e48e8a71de6ap+0"
+              ]
+            ]
+          },
+          "exact_live_driver_caps": {
+            "driver_cm": {
+              "d1": "0x1.1e48e8a71de6ap+0",
+              "d3": "0x1.773b645a1cac1p+1"
+            },
+            "driver_expression": {
+              "d1": "11.183 mm",
+              "d3": "29.31500 mm"
+            },
+            "cap_cm": {
+              "planar_face_origins": [
+                "-0x1.773b645a1cac1p+1",
+                "0x1.1e48e8a71de6ap+0"
+              ],
+              "rim_curve_centers": [
+                "-0x1.773b645a1cac1p+1",
+                "0x1.1e48e8a71de6ap+0"
+              ],
+              "seam_vertex_positions": [
+                "-0x1.773b645a1cac1p+1",
+                "0x1.1e48e8a71de6ap+0"
+              ],
+              "body_bounds": [
+                "-0x1.773b645a1cac1p+1",
+                "0x1.1e48e8a71de6ap+0"
+              ]
+            }
+          },
+          "raw_3d_cap_rim_seam": {
+            "cap_plane_origins_cm_hex": [
+              [
+                "0x1.9800000000000p+1",
+                "-0x1.1400000000000p+2",
+                "-0x1.773b645a1cac1p+1"
+              ],
+              [
+                "0x1.9800000000000p+1",
+                "-0x1.1400000000000p+2",
+                "0x1.1e48e8a71de6ap+0"
+              ]
+            ],
+            "rim_centers_cm_hex": [
+              [
+                "0x1.9800000000000p+1",
+                "-0x1.1400000000000p+2",
+                "-0x1.773b645a1cac1p+1"
+              ],
+              [
+                "0x1.9800000000000p+1",
+                "-0x1.1400000000000p+2",
+                "0x1.1e48e8a71de6ap+0"
+              ]
+            ],
+            "rim_radii_cm_hex": [
+              "0x1.2000000000000p-1",
+              "0x1.2000000000000p-1"
+            ],
+            "seam_point_carriers_cm_hex": [
+              [
+                "0x1.5000000000000p+1",
+                "-0x1.1400000000000p+2",
+                "-0x1.773b645a1cac1p+1"
+              ],
+              [
+                "0x1.5000000000000p+1",
+                "-0x1.1400000000000p+2",
+                "0x1.1e48e8a71de6ap+0"
+              ]
+            ]
+          },
+          "raw_very_high_body_metrics": {
+            "area_cm2": 16.30121377067123,
+            "volume_cm3": 4.025580375816966,
+            "mass_kg": 0.009520497588807124,
+            "density_kg_per_cm3": 0.002365,
+            "density_projected_kg_per_m3_hex": "0x1.27a0000000000p+11",
+            "center_cm": [
+              3.1875000000000013,
+              -4.312500000000002,
+              -0.9066000000000004
+            ]
+          },
+          "body_raw_metrics": {
+            "volume_cm3": 4.025580375816793,
+            "area_cm2": 16.30121377067123,
+            "density_kg_per_cm3": 0.002365,
+            "mass_kg": 0.009520497588807124,
+            "center_cm": [
+              3.1875000000000013,
+              -4.312500000000002,
+              -0.9066000000000004
+            ]
+          }
+        },
+        "restored": {
+          "ordinary_raw_and_precise_boxes_cm_hex": {
+            "bbox_cm_hex": [
+              [
+                "0x1.5000000000000p+1",
+                "-0x1.3800000000000p+2",
+                "-0x1.773b645a1cac1p+1"
+              ],
+              [
+                "0x1.e000000000000p+1",
+                "-0x1.e000000000000p+1",
+                "0x1.c99999999999cp-1"
+              ]
+            ],
+            "precise_bbox_cm_hex": [
+              [
+                "0x1.5000000000000p+1",
+                "-0x1.3800000000000p+2",
+                "-0x1.773b645a1cac1p+1"
+              ],
+              [
+                "0x1.e000000000000p+1",
+                "-0x1.e000000000000p+1",
+                "0x1.c99999999999cp-1"
+              ]
+            ]
+          },
+          "exact_live_driver_caps": {
+            "driver_cm": {
+              "d1": "0x1.c99999999999ap-1",
+              "d3": "0x1.773b645a1cac1p+1"
+            },
+            "driver_expression": {
+              "d1": "8.93750 mm",
+              "d3": "29.31500 mm"
+            },
+            "cap_cm": {
+              "planar_face_origins": [
+                "-0x1.773b645a1cac1p+1",
+                "0x1.c99999999999ap-1"
+              ],
+              "rim_curve_centers": [
+                "-0x1.773b645a1cac1p+1",
+                "0x1.c99999999999ap-1"
+              ],
+              "seam_vertex_positions": [
+                "-0x1.773b645a1cac1p+1",
+                "0x1.c99999999999ap-1"
+              ],
+              "body_bounds": [
+                "-0x1.773b645a1cac1p+1",
+                "0x1.c99999999999cp-1"
+              ]
+            }
+          },
+          "raw_3d_cap_rim_seam": {
+            "cap_plane_origins_cm_hex": [
+              [
+                "0x1.9800000000000p+1",
+                "-0x1.1400000000000p+2",
+                "-0x1.773b645a1cac1p+1"
+              ],
+              [
+                "0x1.9800000000000p+1",
+                "-0x1.1400000000000p+2",
+                "0x1.c99999999999ap-1"
+              ]
+            ],
+            "rim_centers_cm_hex": [
+              [
+                "0x1.9800000000000p+1",
+                "-0x1.1400000000000p+2",
+                "-0x1.773b645a1cac1p+1"
+              ],
+              [
+                "0x1.9800000000000p+1",
+                "-0x1.1400000000000p+2",
+                "0x1.c99999999999ap-1"
+              ]
+            ],
+            "rim_radii_cm_hex": [
+              "0x1.2000000000000p-1",
+              "0x1.2000000000000p-1"
+            ],
+            "seam_point_carriers_cm_hex": [
+              [
+                "0x1.5000000000000p+1",
+                "-0x1.1400000000000p+2",
+                "-0x1.773b645a1cac1p+1"
+              ],
+              [
+                "0x1.5000000000000p+1",
+                "-0x1.1400000000000p+2",
+                "0x1.c99999999999ap-1"
+              ]
+            ]
+          },
+          "raw_very_high_body_metrics": {
+            "area_cm2": 15.507588561512193,
+            "volume_cm3": 3.802373285740988,
+            "mass_kg": 0.008992612820777436,
+            "density_kg_per_cm3": 0.002365,
+            "density_projected_kg_per_m3_hex": "0x1.27a0000000000p+11",
+            "center_cm": [
+              3.1875,
+              -4.3125,
+              -1.0188750000000004
+            ]
+          },
+          "body_raw_metrics": {
+            "volume_cm3": 3.802373285740824,
+            "area_cm2": 15.507588561512193,
+            "density_kg_per_cm3": 0.002365,
+            "mass_kg": 0.008992612820777436,
+            "center_cm": [
+              3.1875,
+              -4.3125,
+              -1.0188750000000004
+            ]
+          }
+        }
+      }
+    },
+    {
+      "phase": "ProbeD1ReopenEdited",
+      "archives": {},
+      "process": [
+        1604,
+        134406140054034977
+      ],
+      "receipt_pins": {
+        "phase": "ProbeD1ReopenEdited",
+        "native_status": "passed",
+        "submitted_archive_sha256": "78c3c2b6876da9800d542efc304f3aded4e812eb2c61c2ce6c9b0c1402a726af",
+        "native_stage_sha256": "af52690c1488208df4045bc18c28bf8aadf8511225ec504ad7738e8a567ee4f1",
+        "dispatch_sha256": "81d672bbaaf7ed3902584a3a3e7e2e9059ac5a8f299c33fdc59d27bd60e0c538",
+        "transport_sha256": "87216e71d5a081e8142ceb5309227b16359454f4142ac3306299a7d0536b7508",
+        "archives": {},
+        "all_reviewed_live_gates": true,
+        "exact_69ba_review_sha256": "57a19109a4f40da0e13728a422683efcf7dc353b29a719813e5f282b792ea4a3"
+      },
+      "dispatch_task_sha256": "710a76d581b27877fe3aeed7c69f93948c72d3539b1c003d7515a922ae10d2e8",
+      "geometry": {
+        "opened": {
+          "ordinary_raw_and_precise_boxes_cm_hex": {
+            "bbox_cm_hex": [
+              [
+                "0x1.5000000000000p+1",
+                "-0x1.3800000000000p+2",
+                "-0x1.773b645a1cac1p+1"
+              ],
+              [
+                "0x1.e000000000000p+1",
+                "-0x1.e000000000000p+1",
+                "0x1.1e48e8a71de6ap+0"
+              ]
+            ],
+            "precise_bbox_cm_hex": [
+              [
+                "0x1.5000000000000p+1",
+                "-0x1.3800000000000p+2",
+                "-0x1.773b645a1cac1p+1"
+              ],
+              [
+                "0x1.e000000000000p+1",
+                "-0x1.e000000000000p+1",
+                "0x1.1e48e8a71de6ap+0"
+              ]
+            ]
+          },
+          "exact_live_driver_caps": {
+            "driver_cm": {
+              "d1": "0x1.1e48e8a71de6ap+0",
+              "d3": "0x1.773b645a1cac1p+1"
+            },
+            "driver_expression": {
+              "d1": "11.183 mm",
+              "d3": "29.31500 mm"
+            },
+            "cap_cm": {
+              "planar_face_origins": [
+                "-0x1.773b645a1cac1p+1",
+                "0x1.1e48e8a71de6ap+0"
+              ],
+              "rim_curve_centers": [
+                "-0x1.773b645a1cac1p+1",
+                "0x1.1e48e8a71de6ap+0"
+              ],
+              "seam_vertex_positions": [
+                "-0x1.773b645a1cac1p+1",
+                "0x1.1e48e8a71de6ap+0"
+              ],
+              "body_bounds": [
+                "-0x1.773b645a1cac1p+1",
+                "0x1.1e48e8a71de6ap+0"
+              ]
+            }
+          },
+          "raw_3d_cap_rim_seam": {
+            "cap_plane_origins_cm_hex": [
+              [
+                "0x1.9800000000000p+1",
+                "-0x1.1400000000000p+2",
+                "-0x1.773b645a1cac1p+1"
+              ],
+              [
+                "0x1.9800000000000p+1",
+                "-0x1.1400000000000p+2",
+                "0x1.1e48e8a71de6ap+0"
+              ]
+            ],
+            "rim_centers_cm_hex": [
+              [
+                "0x1.9800000000000p+1",
+                "-0x1.1400000000000p+2",
+                "-0x1.773b645a1cac1p+1"
+              ],
+              [
+                "0x1.9800000000000p+1",
+                "-0x1.1400000000000p+2",
+                "0x1.1e48e8a71de6ap+0"
+              ]
+            ],
+            "rim_radii_cm_hex": [
+              "0x1.2000000000000p-1",
+              "0x1.2000000000000p-1"
+            ],
+            "seam_point_carriers_cm_hex": [
+              [
+                "0x1.5000000000000p+1",
+                "-0x1.1400000000000p+2",
+                "-0x1.773b645a1cac1p+1"
+              ],
+              [
+                "0x1.5000000000000p+1",
+                "-0x1.1400000000000p+2",
+                "0x1.1e48e8a71de6ap+0"
+              ]
+            ]
+          },
+          "raw_very_high_body_metrics": {
+            "area_cm2": 16.30121377067123,
+            "volume_cm3": 4.025580375816966,
+            "mass_kg": 0.009520497588807124,
+            "density_kg_per_cm3": 0.002365,
+            "density_projected_kg_per_m3_hex": "0x1.27a0000000000p+11",
+            "center_cm": [
+              3.1875000000000013,
+              -4.312500000000002,
+              -0.9066000000000004
+            ]
+          },
+          "body_raw_metrics": {
+            "volume_cm3": 4.025580375816793,
+            "area_cm2": 16.30121377067123,
+            "density_kg_per_cm3": 0.002365,
+            "mass_kg": 0.009520497588807124,
+            "center_cm": [
+              3.1875000000000013,
+              -4.312500000000002,
+              -0.9066000000000004
+            ]
+          }
+        },
+        "rebuilt": {
+          "ordinary_raw_and_precise_boxes_cm_hex": {
+            "bbox_cm_hex": [
+              [
+                "0x1.5000000000000p+1",
+                "-0x1.3800000000000p+2",
+                "-0x1.773b645a1cac1p+1"
+              ],
+              [
+                "0x1.e000000000000p+1",
+                "-0x1.e000000000000p+1",
+                "0x1.1e48e8a71de6ap+0"
+              ]
+            ],
+            "precise_bbox_cm_hex": [
+              [
+                "0x1.5000000000000p+1",
+                "-0x1.3800000000000p+2",
+                "-0x1.773b645a1cac1p+1"
+              ],
+              [
+                "0x1.e000000000000p+1",
+                "-0x1.e000000000000p+1",
+                "0x1.1e48e8a71de6ap+0"
+              ]
+            ]
+          },
+          "exact_live_driver_caps": {
+            "driver_cm": {
+              "d1": "0x1.1e48e8a71de6ap+0",
+              "d3": "0x1.773b645a1cac1p+1"
+            },
+            "driver_expression": {
+              "d1": "11.183 mm",
+              "d3": "29.31500 mm"
+            },
+            "cap_cm": {
+              "planar_face_origins": [
+                "-0x1.773b645a1cac1p+1",
+                "0x1.1e48e8a71de6ap+0"
+              ],
+              "rim_curve_centers": [
+                "-0x1.773b645a1cac1p+1",
+                "0x1.1e48e8a71de6ap+0"
+              ],
+              "seam_vertex_positions": [
+                "-0x1.773b645a1cac1p+1",
+                "0x1.1e48e8a71de6ap+0"
+              ],
+              "body_bounds": [
+                "-0x1.773b645a1cac1p+1",
+                "0x1.1e48e8a71de6ap+0"
+              ]
+            }
+          },
+          "raw_3d_cap_rim_seam": {
+            "cap_plane_origins_cm_hex": [
+              [
+                "0x1.9800000000000p+1",
+                "-0x1.1400000000000p+2",
+                "-0x1.773b645a1cac1p+1"
+              ],
+              [
+                "0x1.9800000000000p+1",
+                "-0x1.1400000000000p+2",
+                "0x1.1e48e8a71de6ap+0"
+              ]
+            ],
+            "rim_centers_cm_hex": [
+              [
+                "0x1.9800000000000p+1",
+                "-0x1.1400000000000p+2",
+                "-0x1.773b645a1cac1p+1"
+              ],
+              [
+                "0x1.9800000000000p+1",
+                "-0x1.1400000000000p+2",
+                "0x1.1e48e8a71de6ap+0"
+              ]
+            ],
+            "rim_radii_cm_hex": [
+              "0x1.2000000000000p-1",
+              "0x1.2000000000000p-1"
+            ],
+            "seam_point_carriers_cm_hex": [
+              [
+                "0x1.5000000000000p+1",
+                "-0x1.1400000000000p+2",
+                "-0x1.773b645a1cac1p+1"
+              ],
+              [
+                "0x1.5000000000000p+1",
+                "-0x1.1400000000000p+2",
+                "0x1.1e48e8a71de6ap+0"
+              ]
+            ]
+          },
+          "raw_very_high_body_metrics": {
+            "area_cm2": 16.30121377067123,
+            "volume_cm3": 4.025580375816966,
+            "mass_kg": 0.009520497588807124,
+            "density_kg_per_cm3": 0.002365,
+            "density_projected_kg_per_m3_hex": "0x1.27a0000000000p+11",
+            "center_cm": [
+              3.1875000000000013,
+              -4.312500000000002,
+              -0.9066000000000004
+            ]
+          },
+          "body_raw_metrics": {
+            "volume_cm3": 4.025580375816793,
+            "area_cm2": 16.30121377067123,
+            "density_kg_per_cm3": 0.002365,
+            "mass_kg": 0.009520497588807124,
+            "center_cm": [
+              3.1875000000000013,
+              -4.312500000000002,
+              -0.9066000000000004
+            ]
+          }
+        }
+      }
+    },
+    {
+      "phase": "ProbeD1ReopenRestored",
+      "archives": {},
+      "process": [
+        38236,
+        134406140417838606
+      ],
+      "receipt_pins": {
+        "phase": "ProbeD1ReopenRestored",
+        "native_status": "passed",
+        "submitted_archive_sha256": "ee670fee30890f76b9049ed7c035a677e556c979507407b9376074f07e9f917d",
+        "native_stage_sha256": "431853c7fddb96e72f6217d20ab8adacac325abedcb71196f62725fd4a170705",
+        "dispatch_sha256": "c3e2e98fd2ff07aec46570fdd5165cd8f61d7c47cdb075f4b4a2fcbd4fe49946",
+        "transport_sha256": "534b445e710fe379e590d994438c7537f2b56cc8532821fed3da486dbea40250",
+        "archives": {},
+        "all_reviewed_live_gates": true,
+        "exact_69ba_review_sha256": "c1650aae0656160af2556249e1dba5e6050c712c5cba6ec234f776a931685d9e"
+      },
+      "dispatch_task_sha256": "b978d846dc4db47576a29fd4a834b9d764509667092f1a557dea802975537f10",
+      "geometry": {
+        "opened": {
+          "ordinary_raw_and_precise_boxes_cm_hex": {
+            "bbox_cm_hex": [
+              [
+                "0x1.5000000000000p+1",
+                "-0x1.3800000000000p+2",
+                "-0x1.773b645a1cac1p+1"
+              ],
+              [
+                "0x1.e000000000000p+1",
+                "-0x1.e000000000000p+1",
+                "0x1.c99999999999cp-1"
+              ]
+            ],
+            "precise_bbox_cm_hex": [
+              [
+                "0x1.5000000000000p+1",
+                "-0x1.3800000000000p+2",
+                "-0x1.773b645a1cac1p+1"
+              ],
+              [
+                "0x1.e000000000000p+1",
+                "-0x1.e000000000000p+1",
+                "0x1.c99999999999cp-1"
+              ]
+            ]
+          },
+          "exact_live_driver_caps": {
+            "driver_cm": {
+              "d1": "0x1.c99999999999ap-1",
+              "d3": "0x1.773b645a1cac1p+1"
+            },
+            "driver_expression": {
+              "d1": "8.93750 mm",
+              "d3": "29.31500 mm"
+            },
+            "cap_cm": {
+              "planar_face_origins": [
+                "-0x1.773b645a1cac1p+1",
+                "0x1.c99999999999ap-1"
+              ],
+              "rim_curve_centers": [
+                "-0x1.773b645a1cac1p+1",
+                "0x1.c99999999999ap-1"
+              ],
+              "seam_vertex_positions": [
+                "-0x1.773b645a1cac1p+1",
+                "0x1.c99999999999ap-1"
+              ],
+              "body_bounds": [
+                "-0x1.773b645a1cac1p+1",
+                "0x1.c99999999999cp-1"
+              ]
+            }
+          },
+          "raw_3d_cap_rim_seam": {
+            "cap_plane_origins_cm_hex": [
+              [
+                "0x1.9800000000000p+1",
+                "-0x1.1400000000000p+2",
+                "-0x1.773b645a1cac1p+1"
+              ],
+              [
+                "0x1.9800000000000p+1",
+                "-0x1.1400000000000p+2",
+                "0x1.c99999999999ap-1"
+              ]
+            ],
+            "rim_centers_cm_hex": [
+              [
+                "0x1.9800000000000p+1",
+                "-0x1.1400000000000p+2",
+                "-0x1.773b645a1cac1p+1"
+              ],
+              [
+                "0x1.9800000000000p+1",
+                "-0x1.1400000000000p+2",
+                "0x1.c99999999999ap-1"
+              ]
+            ],
+            "rim_radii_cm_hex": [
+              "0x1.2000000000000p-1",
+              "0x1.2000000000000p-1"
+            ],
+            "seam_point_carriers_cm_hex": [
+              [
+                "0x1.5000000000000p+1",
+                "-0x1.1400000000000p+2",
+                "-0x1.773b645a1cac1p+1"
+              ],
+              [
+                "0x1.5000000000000p+1",
+                "-0x1.1400000000000p+2",
+                "0x1.c99999999999ap-1"
+              ]
+            ]
+          },
+          "raw_very_high_body_metrics": {
+            "area_cm2": 15.507588561512193,
+            "volume_cm3": 3.802373285740988,
+            "mass_kg": 0.008992612820777436,
+            "density_kg_per_cm3": 0.002365,
+            "density_projected_kg_per_m3_hex": "0x1.27a0000000000p+11",
+            "center_cm": [
+              3.1875,
+              -4.3125,
+              -1.0188750000000004
+            ]
+          },
+          "body_raw_metrics": {
+            "volume_cm3": 3.802373285740824,
+            "area_cm2": 15.507588561512193,
+            "density_kg_per_cm3": 0.002365,
+            "mass_kg": 0.008992612820777436,
+            "center_cm": [
+              3.1875,
+              -4.3125,
+              -1.0188750000000004
+            ]
+          }
+        },
+        "rebuilt": {
+          "ordinary_raw_and_precise_boxes_cm_hex": {
+            "bbox_cm_hex": [
+              [
+                "0x1.5000000000000p+1",
+                "-0x1.3800000000000p+2",
+                "-0x1.773b645a1cac1p+1"
+              ],
+              [
+                "0x1.e000000000000p+1",
+                "-0x1.e000000000000p+1",
+                "0x1.c99999999999cp-1"
+              ]
+            ],
+            "precise_bbox_cm_hex": [
+              [
+                "0x1.5000000000000p+1",
+                "-0x1.3800000000000p+2",
+                "-0x1.773b645a1cac1p+1"
+              ],
+              [
+                "0x1.e000000000000p+1",
+                "-0x1.e000000000000p+1",
+                "0x1.c99999999999cp-1"
+              ]
+            ]
+          },
+          "exact_live_driver_caps": {
+            "driver_cm": {
+              "d1": "0x1.c99999999999ap-1",
+              "d3": "0x1.773b645a1cac1p+1"
+            },
+            "driver_expression": {
+              "d1": "8.93750 mm",
+              "d3": "29.31500 mm"
+            },
+            "cap_cm": {
+              "planar_face_origins": [
+                "-0x1.773b645a1cac1p+1",
+                "0x1.c99999999999ap-1"
+              ],
+              "rim_curve_centers": [
+                "-0x1.773b645a1cac1p+1",
+                "0x1.c99999999999ap-1"
+              ],
+              "seam_vertex_positions": [
+                "-0x1.773b645a1cac1p+1",
+                "0x1.c99999999999ap-1"
+              ],
+              "body_bounds": [
+                "-0x1.773b645a1cac1p+1",
+                "0x1.c99999999999cp-1"
+              ]
+            }
+          },
+          "raw_3d_cap_rim_seam": {
+            "cap_plane_origins_cm_hex": [
+              [
+                "0x1.9800000000000p+1",
+                "-0x1.1400000000000p+2",
+                "-0x1.773b645a1cac1p+1"
+              ],
+              [
+                "0x1.9800000000000p+1",
+                "-0x1.1400000000000p+2",
+                "0x1.c99999999999ap-1"
+              ]
+            ],
+            "rim_centers_cm_hex": [
+              [
+                "0x1.9800000000000p+1",
+                "-0x1.1400000000000p+2",
+                "-0x1.773b645a1cac1p+1"
+              ],
+              [
+                "0x1.9800000000000p+1",
+                "-0x1.1400000000000p+2",
+                "0x1.c99999999999ap-1"
+              ]
+            ],
+            "rim_radii_cm_hex": [
+              "0x1.2000000000000p-1",
+              "0x1.2000000000000p-1"
+            ],
+            "seam_point_carriers_cm_hex": [
+              [
+                "0x1.5000000000000p+1",
+                "-0x1.1400000000000p+2",
+                "-0x1.773b645a1cac1p+1"
+              ],
+              [
+                "0x1.5000000000000p+1",
+                "-0x1.1400000000000p+2",
+                "0x1.c99999999999ap-1"
+              ]
+            ]
+          },
+          "raw_very_high_body_metrics": {
+            "area_cm2": 15.507588561512193,
+            "volume_cm3": 3.802373285740988,
+            "mass_kg": 0.008992612820777436,
+            "density_kg_per_cm3": 0.002365,
+            "density_projected_kg_per_m3_hex": "0x1.27a0000000000p+11",
+            "center_cm": [
+              3.1875,
+              -4.3125,
+              -1.0188750000000004
+            ]
+          },
+          "body_raw_metrics": {
+            "volume_cm3": 3.802373285740824,
+            "area_cm2": 15.507588561512193,
+            "density_kg_per_cm3": 0.002365,
+            "mass_kg": 0.008992612820777436,
+            "center_cm": [
+              3.1875,
+              -4.3125,
+              -1.0188750000000004
+            ]
+          }
+        }
+      }
+    },
+    {
+      "phase": "ProbeD3Candidate",
+      "archives": {
+        "Edited.f3d": "2726501f690f7369d1096fd569cbb075862e1ac2068bb4b7ff1428c35483535f",
+        "Restored.f3d": "4a34b557e71f8e2bede87f34d44d3b51b9906630a45852e4319ce195d7ec6a1f"
+      },
+      "process": [
+        42952,
+        134406140723801882
+      ],
+      "receipt_pins": {
+        "phase": "ProbeD3Candidate",
+        "native_status": "passed",
+        "submitted_archive_sha256": "23f2faa5f5d4516f79101df9c45c6d0978d05f08d99d76f30a992c9a4200daba",
+        "native_stage_sha256": "c2a284e699ab9945dd8872c1c461fae2b9552d7378a50fbd99e46ea66aeefa04",
+        "dispatch_sha256": "c5ba47a97dd43538144f154bb7e9f4d8f79b9ece48c8728ae2e163d1032861c0",
+        "transport_sha256": "c20ea0605c1ad97aad55ecbec6d6ebec6122e92def6d1a9604aa80a21189c23f",
+        "archives": {
+          "Edited.f3d": "2726501f690f7369d1096fd569cbb075862e1ac2068bb4b7ff1428c35483535f",
+          "Restored.f3d": "4a34b557e71f8e2bede87f34d44d3b51b9906630a45852e4319ce195d7ec6a1f"
+        },
+        "all_reviewed_live_gates": true,
+        "exact_69ba_review_sha256": "e9399cc909f65f931ecc0a400eae39a2a7a877cc3510b216cbddffaa1dce4478"
+      },
+      "dispatch_task_sha256": "0c6c1f5e2706141a7654bfb23c6526c917cd6689d272c117daa926af6bd942ee",
+      "geometry": {
+        "opened": {
+          "ordinary_raw_and_precise_boxes_cm_hex": {
+            "bbox_cm_hex": [
+              [
+                "0x1.5000000000000p+1",
+                "-0x1.3800000000000p+2",
+                "-0x1.773b645a1cac1p+1"
+              ],
+              [
+                "0x1.e000000000000p+1",
+                "-0x1.e000000000000p+1",
+                "0x1.c99999999999cp-1"
+              ]
+            ],
+            "precise_bbox_cm_hex": [
+              [
+                "0x1.5000000000000p+1",
+                "-0x1.3800000000000p+2",
+                "-0x1.773b645a1cac1p+1"
+              ],
+              [
+                "0x1.e000000000000p+1",
+                "-0x1.e000000000000p+1",
+                "0x1.c99999999999cp-1"
+              ]
+            ]
+          },
+          "exact_live_driver_caps": {
+            "driver_cm": {
+              "d1": "0x1.c99999999999ap-1",
+              "d3": "0x1.773b645a1cac1p+1"
+            },
+            "driver_expression": {
+              "d1": "8.93750 mm",
+              "d3": "29.31500 mm"
+            },
+            "cap_cm": {
+              "planar_face_origins": [
+                "-0x1.773b645a1cac1p+1",
+                "0x1.c99999999999ap-1"
+              ],
+              "rim_curve_centers": [
+                "-0x1.773b645a1cac1p+1",
+                "0x1.c99999999999ap-1"
+              ],
+              "seam_vertex_positions": [
+                "-0x1.773b645a1cac1p+1",
+                "0x1.c99999999999ap-1"
+              ],
+              "body_bounds": [
+                "-0x1.773b645a1cac1p+1",
+                "0x1.c99999999999cp-1"
+              ]
+            }
+          },
+          "raw_3d_cap_rim_seam": {
+            "cap_plane_origins_cm_hex": [
+              [
+                "0x1.9800000000000p+1",
+                "-0x1.1400000000000p+2",
+                "-0x1.773b645a1cac1p+1"
+              ],
+              [
+                "0x1.9800000000000p+1",
+                "-0x1.1400000000000p+2",
+                "0x1.c99999999999ap-1"
+              ]
+            ],
+            "rim_centers_cm_hex": [
+              [
+                "0x1.9800000000000p+1",
+                "-0x1.1400000000000p+2",
+                "-0x1.773b645a1cac1p+1"
+              ],
+              [
+                "0x1.9800000000000p+1",
+                "-0x1.1400000000000p+2",
+                "0x1.c99999999999ap-1"
+              ]
+            ],
+            "rim_radii_cm_hex": [
+              "0x1.2000000000000p-1",
+              "0x1.2000000000000p-1"
+            ],
+            "seam_point_carriers_cm_hex": [
+              [
+                "0x1.5000000000000p+1",
+                "-0x1.1400000000000p+2",
+                "-0x1.773b645a1cac1p+1"
+              ],
+              [
+                "0x1.5000000000000p+1",
+                "-0x1.1400000000000p+2",
+                "0x1.c99999999999ap-1"
+              ]
+            ]
+          },
+          "raw_very_high_body_metrics": {
+            "area_cm2": 15.507588561512193,
+            "volume_cm3": 3.802373285740987,
+            "mass_kg": 0.008992612820777434,
+            "density_kg_per_cm3": 0.002365,
+            "density_projected_kg_per_m3_hex": "0x1.27a0000000000p+11",
+            "center_cm": [
+              3.1875000000000004,
+              -4.312500000000002,
+              -1.0188750000000006
+            ]
+          },
+          "body_raw_metrics": {
+            "volume_cm3": 3.802373285740825,
+            "area_cm2": 15.507588561512193,
+            "density_kg_per_cm3": 0.002365,
+            "mass_kg": 0.008992612820777434,
+            "center_cm": [
+              3.1875000000000004,
+              -4.312500000000002,
+              -1.0188750000000006
+            ]
+          }
+        },
+        "rebuilt": {
+          "ordinary_raw_and_precise_boxes_cm_hex": {
+            "bbox_cm_hex": [
+              [
+                "0x1.5000000000000p+1",
+                "-0x1.3800000000000p+2",
+                "-0x1.773b645a1cac1p+1"
+              ],
+              [
+                "0x1.e000000000000p+1",
+                "-0x1.e000000000000p+1",
+                "0x1.c99999999999cp-1"
+              ]
+            ],
+            "precise_bbox_cm_hex": [
+              [
+                "0x1.5000000000000p+1",
+                "-0x1.3800000000000p+2",
+                "-0x1.773b645a1cac1p+1"
+              ],
+              [
+                "0x1.e000000000000p+1",
+                "-0x1.e000000000000p+1",
+                "0x1.c99999999999cp-1"
+              ]
+            ]
+          },
+          "exact_live_driver_caps": {
+            "driver_cm": {
+              "d1": "0x1.c99999999999ap-1",
+              "d3": "0x1.773b645a1cac1p+1"
+            },
+            "driver_expression": {
+              "d1": "8.93750 mm",
+              "d3": "29.31500 mm"
+            },
+            "cap_cm": {
+              "planar_face_origins": [
+                "-0x1.773b645a1cac1p+1",
+                "0x1.c99999999999ap-1"
+              ],
+              "rim_curve_centers": [
+                "-0x1.773b645a1cac1p+1",
+                "0x1.c99999999999ap-1"
+              ],
+              "seam_vertex_positions": [
+                "-0x1.773b645a1cac1p+1",
+                "0x1.c99999999999ap-1"
+              ],
+              "body_bounds": [
+                "-0x1.773b645a1cac1p+1",
+                "0x1.c99999999999cp-1"
+              ]
+            }
+          },
+          "raw_3d_cap_rim_seam": {
+            "cap_plane_origins_cm_hex": [
+              [
+                "0x1.9800000000000p+1",
+                "-0x1.1400000000000p+2",
+                "-0x1.773b645a1cac1p+1"
+              ],
+              [
+                "0x1.9800000000000p+1",
+                "-0x1.1400000000000p+2",
+                "0x1.c99999999999ap-1"
+              ]
+            ],
+            "rim_centers_cm_hex": [
+              [
+                "0x1.9800000000000p+1",
+                "-0x1.1400000000000p+2",
+                "-0x1.773b645a1cac1p+1"
+              ],
+              [
+                "0x1.9800000000000p+1",
+                "-0x1.1400000000000p+2",
+                "0x1.c99999999999ap-1"
+              ]
+            ],
+            "rim_radii_cm_hex": [
+              "0x1.2000000000000p-1",
+              "0x1.2000000000000p-1"
+            ],
+            "seam_point_carriers_cm_hex": [
+              [
+                "0x1.5000000000000p+1",
+                "-0x1.1400000000000p+2",
+                "-0x1.773b645a1cac1p+1"
+              ],
+              [
+                "0x1.5000000000000p+1",
+                "-0x1.1400000000000p+2",
+                "0x1.c99999999999ap-1"
+              ]
+            ]
+          },
+          "raw_very_high_body_metrics": {
+            "area_cm2": 15.507588561512193,
+            "volume_cm3": 3.802373285740988,
+            "mass_kg": 0.008992612820777436,
+            "density_kg_per_cm3": 0.002365,
+            "density_projected_kg_per_m3_hex": "0x1.27a0000000000p+11",
+            "center_cm": [
+              3.1875,
+              -4.3125,
+              -1.0188750000000004
+            ]
+          },
+          "body_raw_metrics": {
+            "volume_cm3": 3.802373285740824,
+            "area_cm2": 15.507588561512193,
+            "density_kg_per_cm3": 0.002365,
+            "mass_kg": 0.008992612820777436,
+            "center_cm": [
+              3.1875,
+              -4.3125,
+              -1.0188750000000004
+            ]
+          }
+        },
+        "edited": {
+          "ordinary_raw_and_precise_boxes_cm_hex": {
+            "bbox_cm_hex": [
+              [
+                "0x1.5000000000000p+1",
+                "-0x1.3800000000000p+2",
+                "-0x1.356872b020c4ap+1"
+              ],
+              [
+                "0x1.e000000000000p+1",
+                "-0x1.e000000000000p+1",
+                "0x1.c999999999998p-1"
+              ]
+            ],
+            "precise_bbox_cm_hex": [
+              [
+                "0x1.5000000000000p+1",
+                "-0x1.3800000000000p+2",
+                "-0x1.356872b020c4ap+1"
+              ],
+              [
+                "0x1.e000000000000p+1",
+                "-0x1.e000000000000p+1",
+                "0x1.c999999999998p-1"
+              ]
+            ]
+          },
+          "exact_live_driver_caps": {
+            "driver_cm": {
+              "d1": "0x1.c99999999999ap-1",
+              "d3": "0x1.356872b020c4ap+1"
+            },
+            "driver_expression": {
+              "d1": "8.93750 mm",
+              "d3": "24.1725 mm"
+            },
+            "cap_cm": {
+              "planar_face_origins": [
+                "-0x1.356872b020c4ap+1",
+                "0x1.c99999999999ap-1"
+              ],
+              "rim_curve_centers": [
+                "-0x1.356872b020c4ap+1",
+                "0x1.c99999999999ap-1"
+              ],
+              "seam_vertex_positions": [
+                "-0x1.356872b020c4ap+1",
+                "0x1.c99999999999ap-1"
+              ],
+              "body_bounds": [
+                "-0x1.356872b020c4ap+1",
+                "0x1.c999999999998p-1"
+              ]
+            }
+          },
+          "raw_3d_cap_rim_seam": {
+            "cap_plane_origins_cm_hex": [
+              [
+                "0x1.9800000000000p+1",
+                "-0x1.1400000000000p+2",
+                "-0x1.356872b020c4ap+1"
+              ],
+              [
+                "0x1.9800000000000p+1",
+                "-0x1.1400000000000p+2",
+                "0x1.c99999999999ap-1"
+              ]
+            ],
+            "rim_centers_cm_hex": [
+              [
+                "0x1.9800000000000p+1",
+                "-0x1.1400000000000p+2",
+                "-0x1.356872b020c4ap+1"
+              ],
+              [
+                "0x1.9800000000000p+1",
+                "-0x1.1400000000000p+2",
+                "0x1.c99999999999ap-1"
+              ]
+            ],
+            "rim_radii_cm_hex": [
+              "0x1.2000000000000p-1",
+              "0x1.2000000000000p-1"
+            ],
+            "seam_point_carriers_cm_hex": [
+              [
+                "0x1.5000000000000p+1",
+                "-0x1.1400000000000p+2",
+                "-0x1.356872b020c4ap+1"
+              ],
+              [
+                "0x1.5000000000000p+1",
+                "-0x1.1400000000000p+2",
+                "0x1.c99999999999ap-1"
+              ]
+            ]
+          },
+          "raw_very_high_body_metrics": {
+            "area_cm2": 13.690079036640071,
+            "volume_cm3": 3.291198731870704,
+            "mass_kg": 0.007783685000874215,
+            "density_kg_per_cm3": 0.002365,
+            "density_projected_kg_per_m3_hex": "0x1.27a0000000000p+11",
+            "center_cm": [
+              3.1875,
+              -4.3125,
+              -0.76175
+            ]
+          },
+          "body_raw_metrics": {
+            "volume_cm3": 3.291198731870562,
+            "area_cm2": 13.690079036640071,
+            "density_kg_per_cm3": 0.002365,
+            "mass_kg": 0.007783685000874215,
+            "center_cm": [
+              3.1875,
+              -4.3125,
+              -0.76175
+            ]
+          }
+        },
+        "restored": {
+          "ordinary_raw_and_precise_boxes_cm_hex": {
+            "bbox_cm_hex": [
+              [
+                "0x1.5000000000000p+1",
+                "-0x1.3800000000000p+2",
+                "-0x1.773b645a1cac1p+1"
+              ],
+              [
+                "0x1.e000000000000p+1",
+                "-0x1.e000000000000p+1",
+                "0x1.c99999999999cp-1"
+              ]
+            ],
+            "precise_bbox_cm_hex": [
+              [
+                "0x1.5000000000000p+1",
+                "-0x1.3800000000000p+2",
+                "-0x1.773b645a1cac1p+1"
+              ],
+              [
+                "0x1.e000000000000p+1",
+                "-0x1.e000000000000p+1",
+                "0x1.c99999999999cp-1"
+              ]
+            ]
+          },
+          "exact_live_driver_caps": {
+            "driver_cm": {
+              "d1": "0x1.c99999999999ap-1",
+              "d3": "0x1.773b645a1cac1p+1"
+            },
+            "driver_expression": {
+              "d1": "8.93750 mm",
+              "d3": "29.31500 mm"
+            },
+            "cap_cm": {
+              "planar_face_origins": [
+                "-0x1.773b645a1cac1p+1",
+                "0x1.c99999999999ap-1"
+              ],
+              "rim_curve_centers": [
+                "-0x1.773b645a1cac1p+1",
+                "0x1.c99999999999ap-1"
+              ],
+              "seam_vertex_positions": [
+                "-0x1.773b645a1cac1p+1",
+                "0x1.c99999999999ap-1"
+              ],
+              "body_bounds": [
+                "-0x1.773b645a1cac1p+1",
+                "0x1.c99999999999cp-1"
+              ]
+            }
+          },
+          "raw_3d_cap_rim_seam": {
+            "cap_plane_origins_cm_hex": [
+              [
+                "0x1.9800000000000p+1",
+                "-0x1.1400000000000p+2",
+                "-0x1.773b645a1cac1p+1"
+              ],
+              [
+                "0x1.9800000000000p+1",
+                "-0x1.1400000000000p+2",
+                "0x1.c99999999999ap-1"
+              ]
+            ],
+            "rim_centers_cm_hex": [
+              [
+                "0x1.9800000000000p+1",
+                "-0x1.1400000000000p+2",
+                "-0x1.773b645a1cac1p+1"
+              ],
+              [
+                "0x1.9800000000000p+1",
+                "-0x1.1400000000000p+2",
+                "0x1.c99999999999ap-1"
+              ]
+            ],
+            "rim_radii_cm_hex": [
+              "0x1.2000000000000p-1",
+              "0x1.2000000000000p-1"
+            ],
+            "seam_point_carriers_cm_hex": [
+              [
+                "0x1.5000000000000p+1",
+                "-0x1.1400000000000p+2",
+                "-0x1.773b645a1cac1p+1"
+              ],
+              [
+                "0x1.5000000000000p+1",
+                "-0x1.1400000000000p+2",
+                "0x1.c99999999999ap-1"
+              ]
+            ]
+          },
+          "raw_very_high_body_metrics": {
+            "area_cm2": 15.507588561512193,
+            "volume_cm3": 3.802373285740988,
+            "mass_kg": 0.008992612820777436,
+            "density_kg_per_cm3": 0.002365,
+            "density_projected_kg_per_m3_hex": "0x1.27a0000000000p+11",
+            "center_cm": [
+              3.1875,
+              -4.3125,
+              -1.0188750000000004
+            ]
+          },
+          "body_raw_metrics": {
+            "volume_cm3": 3.802373285740824,
+            "area_cm2": 15.507588561512193,
+            "density_kg_per_cm3": 0.002365,
+            "mass_kg": 0.008992612820777436,
+            "center_cm": [
+              3.1875,
+              -4.3125,
+              -1.0188750000000004
+            ]
+          }
+        }
+      }
+    },
+    {
+      "phase": "ProbeD3ReopenEdited",
+      "archives": {},
+      "process": [
+        42112,
+        134406141072341430
+      ],
+      "receipt_pins": {
+        "phase": "ProbeD3ReopenEdited",
+        "native_status": "passed",
+        "submitted_archive_sha256": "2726501f690f7369d1096fd569cbb075862e1ac2068bb4b7ff1428c35483535f",
+        "native_stage_sha256": "ba1cecfdf1af4fb3e708cff305195b5ee8add8c942e4573371aff9cd33bfa53e",
+        "dispatch_sha256": "4c471254e94982f7ffb09e4388216e7ed27b2a1e8a11eeeb87ae5ea25b2fa8d0",
+        "transport_sha256": "c0f165102c9c5bbb5091e3e28785f06076874b8e0938706ac0b59be4a60b0159",
+        "archives": {},
+        "all_reviewed_live_gates": true,
+        "exact_69ba_review_sha256": "a164ac63728765f6d37081e5da526b04c07c4b33820a7ca55f9876de64241ec5"
+      },
+      "dispatch_task_sha256": "7a92d1fa4cea8a05da95f07e2713eeb38dc6b1f0f274d5a88a49434b04d7be11",
+      "geometry": {
+        "opened": {
+          "ordinary_raw_and_precise_boxes_cm_hex": {
+            "bbox_cm_hex": [
+              [
+                "0x1.5000000000000p+1",
+                "-0x1.3800000000000p+2",
+                "-0x1.356872b020c4ap+1"
+              ],
+              [
+                "0x1.e000000000000p+1",
+                "-0x1.e000000000000p+1",
+                "0x1.c999999999998p-1"
+              ]
+            ],
+            "precise_bbox_cm_hex": [
+              [
+                "0x1.5000000000000p+1",
+                "-0x1.3800000000000p+2",
+                "-0x1.356872b020c4ap+1"
+              ],
+              [
+                "0x1.e000000000000p+1",
+                "-0x1.e000000000000p+1",
+                "0x1.c999999999998p-1"
+              ]
+            ]
+          },
+          "exact_live_driver_caps": {
+            "driver_cm": {
+              "d1": "0x1.c99999999999ap-1",
+              "d3": "0x1.356872b020c4ap+1"
+            },
+            "driver_expression": {
+              "d1": "8.93750 mm",
+              "d3": "24.1725 mm"
+            },
+            "cap_cm": {
+              "planar_face_origins": [
+                "-0x1.356872b020c4ap+1",
+                "0x1.c99999999999ap-1"
+              ],
+              "rim_curve_centers": [
+                "-0x1.356872b020c4ap+1",
+                "0x1.c99999999999ap-1"
+              ],
+              "seam_vertex_positions": [
+                "-0x1.356872b020c4ap+1",
+                "0x1.c99999999999ap-1"
+              ],
+              "body_bounds": [
+                "-0x1.356872b020c4ap+1",
+                "0x1.c999999999998p-1"
+              ]
+            }
+          },
+          "raw_3d_cap_rim_seam": {
+            "cap_plane_origins_cm_hex": [
+              [
+                "0x1.9800000000000p+1",
+                "-0x1.1400000000000p+2",
+                "-0x1.356872b020c4ap+1"
+              ],
+              [
+                "0x1.9800000000000p+1",
+                "-0x1.1400000000000p+2",
+                "0x1.c99999999999ap-1"
+              ]
+            ],
+            "rim_centers_cm_hex": [
+              [
+                "0x1.9800000000000p+1",
+                "-0x1.1400000000000p+2",
+                "-0x1.356872b020c4ap+1"
+              ],
+              [
+                "0x1.9800000000000p+1",
+                "-0x1.1400000000000p+2",
+                "0x1.c99999999999ap-1"
+              ]
+            ],
+            "rim_radii_cm_hex": [
+              "0x1.2000000000000p-1",
+              "0x1.2000000000000p-1"
+            ],
+            "seam_point_carriers_cm_hex": [
+              [
+                "0x1.5000000000000p+1",
+                "-0x1.1400000000000p+2",
+                "-0x1.356872b020c4ap+1"
+              ],
+              [
+                "0x1.5000000000000p+1",
+                "-0x1.1400000000000p+2",
+                "0x1.c99999999999ap-1"
+              ]
+            ]
+          },
+          "raw_very_high_body_metrics": {
+            "area_cm2": 13.690079036640071,
+            "volume_cm3": 3.291198731870704,
+            "mass_kg": 0.007783685000874215,
+            "density_kg_per_cm3": 0.002365,
+            "density_projected_kg_per_m3_hex": "0x1.27a0000000000p+11",
+            "center_cm": [
+              3.1875,
+              -4.3125,
+              -0.76175
+            ]
+          },
+          "body_raw_metrics": {
+            "volume_cm3": 3.291198731870562,
+            "area_cm2": 13.690079036640071,
+            "density_kg_per_cm3": 0.002365,
+            "mass_kg": 0.007783685000874215,
+            "center_cm": [
+              3.1875,
+              -4.3125,
+              -0.76175
+            ]
+          }
+        },
+        "rebuilt": {
+          "ordinary_raw_and_precise_boxes_cm_hex": {
+            "bbox_cm_hex": [
+              [
+                "0x1.5000000000000p+1",
+                "-0x1.3800000000000p+2",
+                "-0x1.356872b020c4ap+1"
+              ],
+              [
+                "0x1.e000000000000p+1",
+                "-0x1.e000000000000p+1",
+                "0x1.c999999999998p-1"
+              ]
+            ],
+            "precise_bbox_cm_hex": [
+              [
+                "0x1.5000000000000p+1",
+                "-0x1.3800000000000p+2",
+                "-0x1.356872b020c4ap+1"
+              ],
+              [
+                "0x1.e000000000000p+1",
+                "-0x1.e000000000000p+1",
+                "0x1.c999999999998p-1"
+              ]
+            ]
+          },
+          "exact_live_driver_caps": {
+            "driver_cm": {
+              "d1": "0x1.c99999999999ap-1",
+              "d3": "0x1.356872b020c4ap+1"
+            },
+            "driver_expression": {
+              "d1": "8.93750 mm",
+              "d3": "24.1725 mm"
+            },
+            "cap_cm": {
+              "planar_face_origins": [
+                "-0x1.356872b020c4ap+1",
+                "0x1.c99999999999ap-1"
+              ],
+              "rim_curve_centers": [
+                "-0x1.356872b020c4ap+1",
+                "0x1.c99999999999ap-1"
+              ],
+              "seam_vertex_positions": [
+                "-0x1.356872b020c4ap+1",
+                "0x1.c99999999999ap-1"
+              ],
+              "body_bounds": [
+                "-0x1.356872b020c4ap+1",
+                "0x1.c999999999998p-1"
+              ]
+            }
+          },
+          "raw_3d_cap_rim_seam": {
+            "cap_plane_origins_cm_hex": [
+              [
+                "0x1.9800000000000p+1",
+                "-0x1.1400000000000p+2",
+                "-0x1.356872b020c4ap+1"
+              ],
+              [
+                "0x1.9800000000000p+1",
+                "-0x1.1400000000000p+2",
+                "0x1.c99999999999ap-1"
+              ]
+            ],
+            "rim_centers_cm_hex": [
+              [
+                "0x1.9800000000000p+1",
+                "-0x1.1400000000000p+2",
+                "-0x1.356872b020c4ap+1"
+              ],
+              [
+                "0x1.9800000000000p+1",
+                "-0x1.1400000000000p+2",
+                "0x1.c99999999999ap-1"
+              ]
+            ],
+            "rim_radii_cm_hex": [
+              "0x1.2000000000000p-1",
+              "0x1.2000000000000p-1"
+            ],
+            "seam_point_carriers_cm_hex": [
+              [
+                "0x1.5000000000000p+1",
+                "-0x1.1400000000000p+2",
+                "-0x1.356872b020c4ap+1"
+              ],
+              [
+                "0x1.5000000000000p+1",
+                "-0x1.1400000000000p+2",
+                "0x1.c99999999999ap-1"
+              ]
+            ]
+          },
+          "raw_very_high_body_metrics": {
+            "area_cm2": 13.690079036640071,
+            "volume_cm3": 3.291198731870704,
+            "mass_kg": 0.007783685000874215,
+            "density_kg_per_cm3": 0.002365,
+            "density_projected_kg_per_m3_hex": "0x1.27a0000000000p+11",
+            "center_cm": [
+              3.1875,
+              -4.3125,
+              -0.76175
+            ]
+          },
+          "body_raw_metrics": {
+            "volume_cm3": 3.291198731870562,
+            "area_cm2": 13.690079036640071,
+            "density_kg_per_cm3": 0.002365,
+            "mass_kg": 0.007783685000874215,
+            "center_cm": [
+              3.1875,
+              -4.3125,
+              -0.76175
+            ]
+          }
+        }
+      }
+    },
+    {
+      "phase": "ProbeD3ReopenRestored",
+      "archives": {},
+      "process": [
+        39236,
+        134406141421915948
+      ],
+      "receipt_pins": {
+        "phase": "ProbeD3ReopenRestored",
+        "native_status": "passed",
+        "submitted_archive_sha256": "4a34b557e71f8e2bede87f34d44d3b51b9906630a45852e4319ce195d7ec6a1f",
+        "native_stage_sha256": "2418c59d798a8678c7ce8b9b6c15d9c6f63ccbac6495885f4d0af935a96eb577",
+        "dispatch_sha256": "df91c8a42e43397a4c5dbd9e801b3e7f8eb2bcd35c814a67bc5751f001e8f1be",
+        "transport_sha256": "ed56d150edda5157fcc56316a918bb444ca3e4e81edf86f1a3c6bf910a96c914",
+        "archives": {},
+        "all_reviewed_live_gates": true,
+        "exact_69ba_review_sha256": "8cae75c854bac53169d1ceb302b6e6b65a396de831367fc702c0a7302a499b56"
+      },
+      "dispatch_task_sha256": "4ed2266232c9454ab450a0bc3b9b65ae2bf958c0603f3162b986e5543fe2bd33",
+      "geometry": {
+        "opened": {
+          "ordinary_raw_and_precise_boxes_cm_hex": {
+            "bbox_cm_hex": [
+              [
+                "0x1.5000000000000p+1",
+                "-0x1.3800000000000p+2",
+                "-0x1.773b645a1cac1p+1"
+              ],
+              [
+                "0x1.e000000000000p+1",
+                "-0x1.e000000000000p+1",
+                "0x1.c99999999999cp-1"
+              ]
+            ],
+            "precise_bbox_cm_hex": [
+              [
+                "0x1.5000000000000p+1",
+                "-0x1.3800000000000p+2",
+                "-0x1.773b645a1cac1p+1"
+              ],
+              [
+                "0x1.e000000000000p+1",
+                "-0x1.e000000000000p+1",
+                "0x1.c99999999999cp-1"
+              ]
+            ]
+          },
+          "exact_live_driver_caps": {
+            "driver_cm": {
+              "d1": "0x1.c99999999999ap-1",
+              "d3": "0x1.773b645a1cac1p+1"
+            },
+            "driver_expression": {
+              "d1": "8.93750 mm",
+              "d3": "29.31500 mm"
+            },
+            "cap_cm": {
+              "planar_face_origins": [
+                "-0x1.773b645a1cac1p+1",
+                "0x1.c99999999999ap-1"
+              ],
+              "rim_curve_centers": [
+                "-0x1.773b645a1cac1p+1",
+                "0x1.c99999999999ap-1"
+              ],
+              "seam_vertex_positions": [
+                "-0x1.773b645a1cac1p+1",
+                "0x1.c99999999999ap-1"
+              ],
+              "body_bounds": [
+                "-0x1.773b645a1cac1p+1",
+                "0x1.c99999999999cp-1"
+              ]
+            }
+          },
+          "raw_3d_cap_rim_seam": {
+            "cap_plane_origins_cm_hex": [
+              [
+                "0x1.9800000000000p+1",
+                "-0x1.1400000000000p+2",
+                "-0x1.773b645a1cac1p+1"
+              ],
+              [
+                "0x1.9800000000000p+1",
+                "-0x1.1400000000000p+2",
+                "0x1.c99999999999ap-1"
+              ]
+            ],
+            "rim_centers_cm_hex": [
+              [
+                "0x1.9800000000000p+1",
+                "-0x1.1400000000000p+2",
+                "-0x1.773b645a1cac1p+1"
+              ],
+              [
+                "0x1.9800000000000p+1",
+                "-0x1.1400000000000p+2",
+                "0x1.c99999999999ap-1"
+              ]
+            ],
+            "rim_radii_cm_hex": [
+              "0x1.2000000000000p-1",
+              "0x1.2000000000000p-1"
+            ],
+            "seam_point_carriers_cm_hex": [
+              [
+                "0x1.5000000000000p+1",
+                "-0x1.1400000000000p+2",
+                "-0x1.773b645a1cac1p+1"
+              ],
+              [
+                "0x1.5000000000000p+1",
+                "-0x1.1400000000000p+2",
+                "0x1.c99999999999ap-1"
+              ]
+            ]
+          },
+          "raw_very_high_body_metrics": {
+            "area_cm2": 15.507588561512193,
+            "volume_cm3": 3.802373285740988,
+            "mass_kg": 0.008992612820777436,
+            "density_kg_per_cm3": 0.002365,
+            "density_projected_kg_per_m3_hex": "0x1.27a0000000000p+11",
+            "center_cm": [
+              3.1875,
+              -4.3125,
+              -1.0188750000000004
+            ]
+          },
+          "body_raw_metrics": {
+            "volume_cm3": 3.802373285740824,
+            "area_cm2": 15.507588561512193,
+            "density_kg_per_cm3": 0.002365,
+            "mass_kg": 0.008992612820777436,
+            "center_cm": [
+              3.1875,
+              -4.3125,
+              -1.0188750000000004
+            ]
+          }
+        },
+        "rebuilt": {
+          "ordinary_raw_and_precise_boxes_cm_hex": {
+            "bbox_cm_hex": [
+              [
+                "0x1.5000000000000p+1",
+                "-0x1.3800000000000p+2",
+                "-0x1.773b645a1cac1p+1"
+              ],
+              [
+                "0x1.e000000000000p+1",
+                "-0x1.e000000000000p+1",
+                "0x1.c99999999999cp-1"
+              ]
+            ],
+            "precise_bbox_cm_hex": [
+              [
+                "0x1.5000000000000p+1",
+                "-0x1.3800000000000p+2",
+                "-0x1.773b645a1cac1p+1"
+              ],
+              [
+                "0x1.e000000000000p+1",
+                "-0x1.e000000000000p+1",
+                "0x1.c99999999999cp-1"
+              ]
+            ]
+          },
+          "exact_live_driver_caps": {
+            "driver_cm": {
+              "d1": "0x1.c99999999999ap-1",
+              "d3": "0x1.773b645a1cac1p+1"
+            },
+            "driver_expression": {
+              "d1": "8.93750 mm",
+              "d3": "29.31500 mm"
+            },
+            "cap_cm": {
+              "planar_face_origins": [
+                "-0x1.773b645a1cac1p+1",
+                "0x1.c99999999999ap-1"
+              ],
+              "rim_curve_centers": [
+                "-0x1.773b645a1cac1p+1",
+                "0x1.c99999999999ap-1"
+              ],
+              "seam_vertex_positions": [
+                "-0x1.773b645a1cac1p+1",
+                "0x1.c99999999999ap-1"
+              ],
+              "body_bounds": [
+                "-0x1.773b645a1cac1p+1",
+                "0x1.c99999999999cp-1"
+              ]
+            }
+          },
+          "raw_3d_cap_rim_seam": {
+            "cap_plane_origins_cm_hex": [
+              [
+                "0x1.9800000000000p+1",
+                "-0x1.1400000000000p+2",
+                "-0x1.773b645a1cac1p+1"
+              ],
+              [
+                "0x1.9800000000000p+1",
+                "-0x1.1400000000000p+2",
+                "0x1.c99999999999ap-1"
+              ]
+            ],
+            "rim_centers_cm_hex": [
+              [
+                "0x1.9800000000000p+1",
+                "-0x1.1400000000000p+2",
+                "-0x1.773b645a1cac1p+1"
+              ],
+              [
+                "0x1.9800000000000p+1",
+                "-0x1.1400000000000p+2",
+                "0x1.c99999999999ap-1"
+              ]
+            ],
+            "rim_radii_cm_hex": [
+              "0x1.2000000000000p-1",
+              "0x1.2000000000000p-1"
+            ],
+            "seam_point_carriers_cm_hex": [
+              [
+                "0x1.5000000000000p+1",
+                "-0x1.1400000000000p+2",
+                "-0x1.773b645a1cac1p+1"
+              ],
+              [
+                "0x1.5000000000000p+1",
+                "-0x1.1400000000000p+2",
+                "0x1.c99999999999ap-1"
+              ]
+            ]
+          },
+          "raw_very_high_body_metrics": {
+            "area_cm2": 15.507588561512193,
+            "volume_cm3": 3.802373285740988,
+            "mass_kg": 0.008992612820777436,
+            "density_kg_per_cm3": 0.002365,
+            "density_projected_kg_per_m3_hex": "0x1.27a0000000000p+11",
+            "center_cm": [
+              3.1875,
+              -4.3125,
+              -1.0188750000000004
+            ]
+          },
+          "body_raw_metrics": {
+            "volume_cm3": 3.802373285740824,
+            "area_cm2": 15.507588561512193,
+            "density_kg_per_cm3": 0.002365,
+            "mass_kg": 0.008992612820777436,
+            "center_cm": [
+              3.1875,
+              -4.3125,
+              -1.0188750000000004
+            ]
+          }
+        }
+      }
+    },
+    {
+      "phase": "ControlAfter",
+      "archives": {
+        "Control.f3d": "c3c77228db577b6b35abcd762021f0eeb94b36f44fc59d5a0b40a35417ad2632"
+      },
+      "process": [
+        38412,
+        134406141694345289
+      ],
+      "receipt_pins": {
+        "phase": "ControlAfter",
+        "native_status": "passed",
+        "submitted_archive_sha256": null,
+        "native_stage_sha256": "c569deabda9bff596e3541dc8f25d26eb979751b9190b8382a829b945f58213e",
+        "dispatch_sha256": "c2dfa261741096d9c950230849e73977a6845360988b9fcf267148d5d4c52711",
+        "transport_sha256": "8772b23358ef16b3e64b83c6b51b8878b13c875911b89dc49cf29412027022de",
+        "archives": {
+          "Control.f3d": "c3c77228db577b6b35abcd762021f0eeb94b36f44fc59d5a0b40a35417ad2632"
+        },
+        "all_reviewed_live_gates": true,
+        "strict_saved_control_exact": true,
+        "strict_control_wire_sha256": "192c24f24077fa9ef2530be185efeaeae51c566a91947fe365b405e5a5a04aae",
+        "control_native_title": [
+          ""
+        ],
+        "exact_69ba_review_sha256": "14547644af85e9ea31e45bb9e2e249f224c30cfd2044db519f68ee38ff4b15aa"
+      },
+      "dispatch_task_sha256": "cf917db79d3f737604ad43c37c5b43b4513709fb3cd2aad16a34252deab4f78e",
+      "geometry": {
+        "authored": {
+          "ordinary_raw_and_precise_boxes_cm_hex": {
+            "bbox_cm_hex": [
+              [
+                "0x1.5000000000000p+1",
+                "-0x1.3800000000000p+2",
+                "-0x1.773b645a1cac1p+1"
+              ],
+              [
+                "0x1.e000000000000p+1",
+                "-0x1.e000000000000p+1",
+                "0x1.c99999999999cp-1"
+              ]
+            ],
+            "precise_bbox_cm_hex": [
+              [
+                "0x1.5000000000000p+1",
+                "-0x1.3800000000000p+2",
+                "-0x1.773b645a1cac1p+1"
+              ],
+              [
+                "0x1.e000000000000p+1",
+                "-0x1.e000000000000p+1",
+                "0x1.c99999999999cp-1"
+              ]
+            ]
+          },
+          "exact_live_driver_caps": {
+            "driver_cm": {
+              "d1": "0x1.c99999999999ap-1",
+              "d3": "0x1.773b645a1cac1p+1"
+            },
+            "driver_expression": {
+              "d1": "8.93750 mm",
+              "d3": "29.31500 mm"
+            },
+            "cap_cm": {
+              "planar_face_origins": [
+                "-0x1.773b645a1cac1p+1",
+                "0x1.c99999999999ap-1"
+              ],
+              "rim_curve_centers": [
+                "-0x1.773b645a1cac1p+1",
+                "0x1.c99999999999ap-1"
+              ],
+              "seam_vertex_positions": [
+                "-0x1.773b645a1cac1p+1",
+                "0x1.c99999999999ap-1"
+              ],
+              "body_bounds": [
+                "-0x1.773b645a1cac1p+1",
+                "0x1.c99999999999cp-1"
+              ]
+            }
+          },
+          "raw_3d_cap_rim_seam": {
+            "cap_plane_origins_cm_hex": [
+              [
+                "0x1.9800000000000p+1",
+                "-0x1.1400000000000p+2",
+                "-0x1.773b645a1cac1p+1"
+              ],
+              [
+                "0x1.9800000000000p+1",
+                "-0x1.1400000000000p+2",
+                "0x1.c99999999999ap-1"
+              ]
+            ],
+            "rim_centers_cm_hex": [
+              [
+                "0x1.9800000000000p+1",
+                "-0x1.1400000000000p+2",
+                "-0x1.773b645a1cac1p+1"
+              ],
+              [
+                "0x1.9800000000000p+1",
+                "-0x1.1400000000000p+2",
+                "0x1.c99999999999ap-1"
+              ]
+            ],
+            "rim_radii_cm_hex": [
+              "0x1.2000000000000p-1",
+              "0x1.2000000000000p-1"
+            ],
+            "seam_point_carriers_cm_hex": [
+              [
+                "0x1.5000000000000p+1",
+                "-0x1.1400000000000p+2",
+                "-0x1.773b645a1cac1p+1"
+              ],
+              [
+                "0x1.5000000000000p+1",
+                "-0x1.1400000000000p+2",
+                "0x1.c99999999999ap-1"
+              ]
+            ]
+          },
+          "raw_very_high_body_metrics": {
+            "area_cm2": 15.507588561512193,
+            "volume_cm3": 3.802373285740988,
+            "mass_kg": 0.008992612820777436,
+            "density_kg_per_cm3": 0.002365,
+            "density_projected_kg_per_m3_hex": "0x1.27a0000000000p+11",
+            "center_cm": [
+              3.1875,
+              -4.3125,
+              -1.0188750000000004
+            ]
+          },
+          "body_raw_metrics": {
+            "volume_cm3": 3.802373285740824,
+            "area_cm2": 15.507588561512193,
+            "density_kg_per_cm3": 0.002365,
+            "mass_kg": 0.008992612820777436,
+            "center_cm": [
+              3.1875,
+              -4.3125,
+              -1.0188750000000004
+            ]
+          }
+        },
+        "opened": {
+          "ordinary_raw_and_precise_boxes_cm_hex": {
+            "bbox_cm_hex": [
+              [
+                "0x1.5000000000000p+1",
+                "-0x1.3800000000000p+2",
+                "-0x1.773b645a1cac1p+1"
+              ],
+              [
+                "0x1.e000000000000p+1",
+                "-0x1.e000000000000p+1",
+                "0x1.c99999999999cp-1"
+              ]
+            ],
+            "precise_bbox_cm_hex": [
+              [
+                "0x1.5000000000000p+1",
+                "-0x1.3800000000000p+2",
+                "-0x1.773b645a1cac1p+1"
+              ],
+              [
+                "0x1.e000000000000p+1",
+                "-0x1.e000000000000p+1",
+                "0x1.c99999999999cp-1"
+              ]
+            ]
+          },
+          "exact_live_driver_caps": {
+            "driver_cm": {
+              "d1": "0x1.c99999999999ap-1",
+              "d3": "0x1.773b645a1cac1p+1"
+            },
+            "driver_expression": {
+              "d1": "8.93750 mm",
+              "d3": "29.31500 mm"
+            },
+            "cap_cm": {
+              "planar_face_origins": [
+                "-0x1.773b645a1cac1p+1",
+                "0x1.c99999999999ap-1"
+              ],
+              "rim_curve_centers": [
+                "-0x1.773b645a1cac1p+1",
+                "0x1.c99999999999ap-1"
+              ],
+              "seam_vertex_positions": [
+                "-0x1.773b645a1cac1p+1",
+                "0x1.c99999999999ap-1"
+              ],
+              "body_bounds": [
+                "-0x1.773b645a1cac1p+1",
+                "0x1.c99999999999cp-1"
+              ]
+            }
+          },
+          "raw_3d_cap_rim_seam": {
+            "cap_plane_origins_cm_hex": [
+              [
+                "0x1.9800000000000p+1",
+                "-0x1.1400000000000p+2",
+                "-0x1.773b645a1cac1p+1"
+              ],
+              [
+                "0x1.9800000000000p+1",
+                "-0x1.1400000000000p+2",
+                "0x1.c99999999999ap-1"
+              ]
+            ],
+            "rim_centers_cm_hex": [
+              [
+                "0x1.9800000000000p+1",
+                "-0x1.1400000000000p+2",
+                "-0x1.773b645a1cac1p+1"
+              ],
+              [
+                "0x1.9800000000000p+1",
+                "-0x1.1400000000000p+2",
+                "0x1.c99999999999ap-1"
+              ]
+            ],
+            "rim_radii_cm_hex": [
+              "0x1.2000000000000p-1",
+              "0x1.2000000000000p-1"
+            ],
+            "seam_point_carriers_cm_hex": [
+              [
+                "0x1.5000000000000p+1",
+                "-0x1.1400000000000p+2",
+                "-0x1.773b645a1cac1p+1"
+              ],
+              [
+                "0x1.5000000000000p+1",
+                "-0x1.1400000000000p+2",
+                "0x1.c99999999999ap-1"
+              ]
+            ]
+          },
+          "raw_very_high_body_metrics": {
+            "area_cm2": 15.507588561512193,
+            "volume_cm3": 3.802373285740988,
+            "mass_kg": 0.008992612820777436,
+            "density_kg_per_cm3": 0.002365,
+            "density_projected_kg_per_m3_hex": "0x1.27a0000000000p+11",
+            "center_cm": [
+              3.1875,
+              -4.3125,
+              -1.0188750000000004
+            ]
+          },
+          "body_raw_metrics": {
+            "volume_cm3": 3.802373285740824,
+            "area_cm2": 15.507588561512193,
+            "density_kg_per_cm3": 0.002365,
+            "mass_kg": 0.008992612820777436,
+            "center_cm": [
+              3.1875,
+              -4.3125,
+              -1.0188750000000004
+            ]
+          }
+        },
+        "rebuilt": {
+          "ordinary_raw_and_precise_boxes_cm_hex": {
+            "bbox_cm_hex": [
+              [
+                "0x1.5000000000000p+1",
+                "-0x1.3800000000000p+2",
+                "-0x1.773b645a1cac1p+1"
+              ],
+              [
+                "0x1.e000000000000p+1",
+                "-0x1.e000000000000p+1",
+                "0x1.c99999999999cp-1"
+              ]
+            ],
+            "precise_bbox_cm_hex": [
+              [
+                "0x1.5000000000000p+1",
+                "-0x1.3800000000000p+2",
+                "-0x1.773b645a1cac1p+1"
+              ],
+              [
+                "0x1.e000000000000p+1",
+                "-0x1.e000000000000p+1",
+                "0x1.c99999999999cp-1"
+              ]
+            ]
+          },
+          "exact_live_driver_caps": {
+            "driver_cm": {
+              "d1": "0x1.c99999999999ap-1",
+              "d3": "0x1.773b645a1cac1p+1"
+            },
+            "driver_expression": {
+              "d1": "8.93750 mm",
+              "d3": "29.31500 mm"
+            },
+            "cap_cm": {
+              "planar_face_origins": [
+                "-0x1.773b645a1cac1p+1",
+                "0x1.c99999999999ap-1"
+              ],
+              "rim_curve_centers": [
+                "-0x1.773b645a1cac1p+1",
+                "0x1.c99999999999ap-1"
+              ],
+              "seam_vertex_positions": [
+                "-0x1.773b645a1cac1p+1",
+                "0x1.c99999999999ap-1"
+              ],
+              "body_bounds": [
+                "-0x1.773b645a1cac1p+1",
+                "0x1.c99999999999cp-1"
+              ]
+            }
+          },
+          "raw_3d_cap_rim_seam": {
+            "cap_plane_origins_cm_hex": [
+              [
+                "0x1.9800000000000p+1",
+                "-0x1.1400000000000p+2",
+                "-0x1.773b645a1cac1p+1"
+              ],
+              [
+                "0x1.9800000000000p+1",
+                "-0x1.1400000000000p+2",
+                "0x1.c99999999999ap-1"
+              ]
+            ],
+            "rim_centers_cm_hex": [
+              [
+                "0x1.9800000000000p+1",
+                "-0x1.1400000000000p+2",
+                "-0x1.773b645a1cac1p+1"
+              ],
+              [
+                "0x1.9800000000000p+1",
+                "-0x1.1400000000000p+2",
+                "0x1.c99999999999ap-1"
+              ]
+            ],
+            "rim_radii_cm_hex": [
+              "0x1.2000000000000p-1",
+              "0x1.2000000000000p-1"
+            ],
+            "seam_point_carriers_cm_hex": [
+              [
+                "0x1.5000000000000p+1",
+                "-0x1.1400000000000p+2",
+                "-0x1.773b645a1cac1p+1"
+              ],
+              [
+                "0x1.5000000000000p+1",
+                "-0x1.1400000000000p+2",
+                "0x1.c99999999999ap-1"
+              ]
+            ]
+          },
+          "raw_very_high_body_metrics": {
+            "area_cm2": 15.507588561512193,
+            "volume_cm3": 3.802373285740988,
+            "mass_kg": 0.008992612820777436,
+            "density_kg_per_cm3": 0.002365,
+            "density_projected_kg_per_m3_hex": "0x1.27a0000000000p+11",
+            "center_cm": [
+              3.1875,
+              -4.3125,
+              -1.0188750000000004
+            ]
+          },
+          "body_raw_metrics": {
+            "volume_cm3": 3.802373285740824,
+            "area_cm2": 15.507588561512193,
+            "density_kg_per_cm3": 0.002365,
+            "mass_kg": 0.008992612820777436,
+            "center_cm": [
+              3.1875,
+              -4.3125,
+              -1.0188750000000004
+            ]
+          }
+        }
+      },
+      "stock_choice": "ABS Plastic",
+      "saved_bound_active_label": {
+        "passed": true,
+        "returned": [
+          "PrismMaterial-022",
+          "Preparation target green"
+        ]
+      }
+    }
+  ],
+  "strict_saves": {
+    "ProbeD1Edited": {
+      "native_archive_sha256": "78c3c2b6876da9800d542efc304f3aded4e812eb2c61c2ce6c9b0c1402a726af",
+      "private_full_strict_audit_sha256": "03134d6db7c768c340964ceb20847e973a8ace547bf5ebf1461e58a26d1adcb3",
+      "exact_saved_driver_and_cap_bits": true,
+      "retains_authored_configuration_title": true
+    },
+    "ProbeD1Restored": {
+      "native_archive_sha256": "ee670fee30890f76b9049ed7c035a677e556c979507407b9376074f07e9f917d",
+      "private_full_strict_audit_sha256": "d93efdb61e67f98f974661e5768ff7d2a59dbc98d817487478017410903da497",
+      "exact_saved_driver_and_cap_bits": true,
+      "retains_authored_configuration_title": true
+    },
+    "ProbeD3Edited": {
+      "native_archive_sha256": "2726501f690f7369d1096fd569cbb075862e1ac2068bb4b7ff1428c35483535f",
+      "private_full_strict_audit_sha256": "95755db5882dd044b4a5e928e7a73cfb5688aeca23a84e34388bb2fbc4c52773",
+      "exact_saved_driver_and_cap_bits": true,
+      "retains_authored_configuration_title": true
+    },
+    "ProbeD3Restored": {
+      "native_archive_sha256": "4a34b557e71f8e2bede87f34d44d3b51b9906630a45852e4319ce195d7ec6a1f",
+      "private_full_strict_audit_sha256": "512a75dfbd84756bb2824431caa211f6579d2c65969a3905dbef97799a36b446",
+      "exact_saved_driver_and_cap_bits": true,
+      "retains_authored_configuration_title": true
+    }
+  },
+  "independent_control_active_finishes_agree": true,
+  "all_native_owned_stages_observed_and_released": true,
+  "holdout_raw_typed_compatibility_seal_sha256": "4e14a21569cbcd81366d078b53ee18ecaa431d73ea83d87f4437dbd47b9093c3",
+  "typed_compatibility_outcomes_disclosed_in_this_record": false,
+  "public_conversion_qualified": false
+}

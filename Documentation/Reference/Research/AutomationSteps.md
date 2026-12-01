@@ -38,6 +38,193 @@ PR #158 is based on main `5299eb2ffa5c287c93008bd221df6af2c2f9eb5b`. Its follow-
 
 This register belongs to the [neutral-first plan](AutomationPlan.md).
 
+## A16-ReaderWriterSwarm: reader and writer implementation
+
+Task `A16-ReaderWriterSwarm` is active from 2026-12-01.
+The owner is Codex session `01a2312a-51f2-7e61-8a76-99cd097a511f`, with OpenAI as runner.
+The user authorized implementation with three worker chats and three subagents per worker.
+All nine subagents use `gpt-6.2-sol` with medium reasoning.
+
+| Child                  | Scope                                                                                                               | Owner session                          | Dependencies                                          | Exit condition                                                                                                                                       |
+| ---------------------- | ------------------------------------------------------------------------------------------------------------------- | -------------------------------------- | ----------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
+| SwarmSolidworksClosure | Complete the selected saved-part semantic and generative-writer increments without duplicating existing deliveries. | `01a23132-f692-7e31-8f06-65199d49523b` | A04c, A12, current SOLIDWORKS evidence and scoped PRs | Complete source-owner rules, public SDK integration, held-out rule checks and independently measured editable output for each claimed increment.     |
+| SwarmFusionClosure     | Complete the selected Fusion semantic-reader and source-free writer increments.                                     | `01a23133-1074-7432-8cfd-fad42ae14a55` | A05c, A11, PRs #396, #397 and #406                    | Complete portable feature definitions, coherent generated state, SDK/CLI compatibility and independently measured output for each claimed increment. |
+| SwarmSharedClosure     | Repair shared graph correspondence, SDK/CLI publication and native verification boundaries.                         | `01a23133-3809-7da0-97f0-943cd6292b52` | A03, A06, A08, A13 and both vendor increments         | Real public-process verification, preserved destinations on refusal and exact candidate/control lifecycle evidence.                                  |
+
+The workers retain the original host and working root.
+Each repository-changing agent uses its own isolated worktree.
+The shared worker's native owner alone controls the swarm's CAD application measurements.
+On 2026-12-01, that owner confirmed no REA/Hopper sessions or leases and released only the binary-analysis resource.
+Original SOLIDWORKS reader agent `01a23134-a141-7d00-973c-1d0a0494edf5` owns that targeted loader investigation.
+All application oracles remain with the original native owner.
+Fusion binary analysis remains prohibited.
+Actual controller leases remain mandatory.
+
+Existing PRs retain their delivery boundaries and evidence.
+This claim does not transfer their ownership or qualify an entire feature family.
+The parent B02–B07 requirements remain unfinished.
+No supported production boundary changes through this claim.
+Each implementation records its delivery PR and exact verification revision when available.
+The [delivery record](../../Changes/Planning/ReaderWriterSwarmDelivery.md) retains the run and review limits.
+
+### Consolidated implementation checkpoint
+
+The user requested larger coherent commits and fewer PRs.
+The active deliveries are [shared PR #437](https://github.com/TryUniCAD/Kit/pull/437),
+[SOLIDWORKS PR #440](https://github.com/TryUniCAD/Kit/pull/440) and
+[Fusion PR #441](https://github.com/TryUniCAD/Kit/pull/441).
+Pushes are authorized.
+Queue enrollment, auto-merge and merges are not authorized.
+The user's later instruction limits further automated review requests to necessary use.
+No reviewer configuration or repository protection changes are authorized by that instruction.
+
+PRs #438 and #439 are closed as superseded.
+The coordinator compared every affected Git blob before closure.
+All 22 register files and five bundle files were identical in shared revision
+`0db73db48d731b26942a97ce2b1beb3c84841e8a`.
+Their original branches remain available.
+
+The [independent compatibility record](../../../re/automation/Acceptance/ReaderWriterSwarm20261201/Compatibility.json)
+binds the exact three source revisions and composed tree.
+All 137 selected SDK, CLI, registry and comparison checks passed on native Windows.
+The [compatibility refresh](../../../re/automation/Acceptance/ReaderWriterSwarm20261201/CompatibilityRefresh.json) records 152 passing checks on the newer exact composition, including the constrained-solid and profile-publication cases.
+The original 137-check record remains unchanged.
+Neither local composition is a merged production revision or native conversion acceptance.
+
+The SOLIDWORKS increments are `A04-P03BaseBossBodyCreation` and `A12b-SwDesignOnlyColdReadback`.
+They preserve first-body intent and permit exact measured design-only readback.
+PR #440 at `71b8b9dbdd30dac893cb2414bff924c3d874e58c` also resolves constrained sketch direction ownership and derives the constrained rectangular solid only when no partition is present.
+Present caches remain authoritative.
+The [native width and height report](https://github.com/TryUniCAD/Kit/blob/0be0305a60a69158c356b9ba5718206172cfec7d/re/solidworks/measurements/2026/P03WidthHeightLifecycle.json) covers exact candidate SHA-256 `29b581feaf693b2a5e38e2f8bac70d2f3ab2b7f3f4f56be104e64701e0c0a62a`.
+Ten normally exited process stages verified independent width and height edits, restoration, save and fresh reopen between healthy controls.
+Saved-state SDK verification used pinned revision `c0a401a607759fb0c2589647c2a22af65ebb7ce1`, not current main.
+The history-owner archive, complete source semantics and held-out/public writer qualification remain unfinished.
+
+The Fusion reader adds the measured principal XZ and YZ offset sources.
+The [pinned replay](../../../re/Fusion/OffsetFrames20261201/README.md) records 139 strict reads and 2,780 comparisons.
+All 109 XY neutral hashes remain unchanged.
+The 20 sealed non-XY held-out saves share the source campaign's generator lineage.
+The distance-edit prototype retains unchanged typed state from its own source.
+That prototype is not a source-free constructor.
+The [direct-owned model-only constructor](https://github.com/TryUniCAD/Kit/blob/5cde3c1df2a4cb9ec84dd1699aa7adc31a389c06/re/Fusion/SourceFreeSpanEdit/DirectOwned.md) generates the circular feature and its three saved topology roles from explicit model inputs.
+Its six offline cases retain exactly four reciprocal feature-owned literals and no user parameters.
+A separate verifier froze three requests before execution and compared actual SDK and CLI JSON without native input opens.
+The [symmetric and reverse follow-up](https://github.com/TryUniCAD/Kit/blob/5b42648dc28afb2a869ad81b8cb33e1af22c3525/Documentation/Changes/Research/Encoder/Promotion/FusionSourceFreeSpanModes.md) records nine independently frozen offline cases, including six held-outs.
+The evidence retains its exact numerical differences and unmeasured material/appearance contracts.
+These are research-only results; native lifecycle/material qualification and public native writing remain unfinished.
+
+Shared children `A06-ProfileMemberOwnership20261201` and `A13-BundleOverwrite`
+close proved comparison and publication defects.
+The [native run record](../../../re/Fusion/LocalOracle/EncoderRoundTrip/MaterialMatchedBaseline/RunRecord.json)
+covers one exact edited cuboid on Fusion `2706.1.17`.
+The coordinator verified all four raw-stage hashes and the normalized receipt hash.
+The measured candidate passed an independent height edit, restoration and fresh reopen between healthy controls.
+Strict CLI publication used revision `3c56f031986e5189fb43570f0ec8026f7e492974`.
+This same-format result does not qualify held-out models or a cross-format route.
+
+The next native intake contains 11 candidates and 17 independent driver probes.
+Its manifest SHA-256 is `7216c827fa4450ff10b5f266c4304bfb95709e414bd82d08f8f9ec6bd098d243`.
+It records expectations only.
+Native observations, exact SDK graph agreement and held-out qualification retain separate outcomes.
+Original numeric differences and failed or incomplete runs must remain visible.
+
+### Source preservation and native qualification checkpoint
+
+The [expanded verification record](../../../re/automation/Acceptance/ReaderWriterSwarm20261201/CompatibilityExpansion.json) retains all 188 selected cases and both sparse-checkout failures before the final isolated case passed.
+It also records the independently found signed-zero preparation defect and the later 17-case SDK/CLI repair verification.
+The original 137-case and 152-case records remain unchanged.
+The [intake verification record](../../../re/automation/Acceptance/ReaderWriterSwarm20261201/CompatibilityIntake.json) records 192 initial passes and 13 successful retries after a persistent sparse-fixture correction.
+All 205 selected cases were verified across those attempts on unchanged tree `499195b6cf7e64c0aa196eab1b91ded000cdf150`.
+This was not one green full run and does not qualify later publication or parser changes.
+The [publication admission checkpoint](../../../re/automation/Acceptance/ReaderWriterSwarm20261201/CompatibilityPublication.json) records 36 initial passes and two successful receipt-fixture retries.
+All 38 selected cases were verified across those attempts on unchanged tree `fe29c7fe9b4bd92eaa2c5829d51a2fd67efc83c9`.
+The native qualification set remained empty; these checks establish refusal behavior, not usable publication.
+These checks cover their exact source trees; later changes require applicable fresh checks.
+
+SOLIDWORKS PR #440 now includes raw origin-state inspection, populated configuration ghost inspection, empty keyed property-manager inspection and separately identified save provenance.
+The origin word's runtime meaning remains unclassified.
+Populated configuration and property writing remain guarded.
+Three independently authored collector lanes cover held-out annular inputs, history/visibility variants and origin-state contrasts on the measured build.
+Compiling or replaying a collector offline does not qualify its pending native observations.
+The prior width/height result remains bound to its exact archive and saved-state SDK revision.
+
+Fusion PR #441 exposes [model-derived span preparation](https://github.com/TryUniCAD/Kit/blob/5db8d7467b364aaefccfe3a3049aa07449b8f978/Documentation/Changes/Fusion/Adapter/FusionNeutralSpanPreparation.md) through the SDK and `kit prepare-fusion`.
+It generates one immutable candidate and digest, checks the complete supported input graph, refuses retained unsupported data and preserves occupied destinations.
+Preparation explicitly leaves both native acceptance flags false.
+The existing ordinary writer guard remains in place.
+
+The [source-free native lifecycle](https://github.com/TryUniCAD/Kit/blob/41a1285f65a99394e9c773ab386df12a39c53954/re/Fusion/LocalOracle/CircularSpanLifecycle/DirectOwnedNativeContrastLifecycle.json) records eight distinct native processes and four strict saved-state reads for one exact generated candidate.
+The coordinator independently matched its committed and raw evidence hashes.
+Both restored graphs retained changed local material identities and body references.
+The [explicit material proof](../../../re/automation/Acceptance/ReaderWriterSwarm20261201/FusionMaterialBijection.json) retains those raw differences and rejects contradictory source fields or references.
+That scoped proof does not qualify arbitrary identity remapping or public native publication.
+
+The newer public cyan/red inputs use exact endpoint colors and separately frozen model/control requests.
+Their driver, cap and ownership observations remain separate from unproved intrinsic material/appearance equivalence.
+Earlier fractional-color and byte/float32 experiments remain visible and unqualified.
+The existing cuboid single-edit receipt cannot qualify a two-sided span with two independently driven distances.
+
+Shared JSON-intake and Fusion source-extension audits found real discard/refusal defects.
+Their repairs retain complete input records at conversion admission, preserve lightweight inspection behavior and use independent SDK/CLI regressions.
+A green selected test run does not close an independently found source-preservation defect.
+No B02–B07 requirement, production format boundary or full reader/writer milestone closes through this checkpoint.
+
+### Independent measured progress checkpoint
+
+The [measured record](../../../re/automation/Acceptance/ReaderWriterSwarm20261201/CompatibilityMeasured.json) binds a newer 27-case SDK/CLI result and independent native-evidence checks.
+All selected cases passed on unchanged tree `d095937b294738be2b803d6cd978e68c5e621753`.
+The coordinator reproduced the 44-observation metric report byte for byte.
+Six API bounding-box differences remain retained.
+The six-lifetime material diagnostic proves the tested active/intrinsic relationship, not a full publication bracket.
+The annular control witnesses retain nine receipt/six archive pairs per discovery and held-out case, plus six receipts and two annotation archives.
+No Kit-generated annular writer was evaluated.
+
+Two concrete source-preservation findings remain active.
+Distinct file handles bypassed the first SDK alias guard.
+Annular source reads marked native circles as construction and omitted their profile/radial references.
+The exact revisions, report digests and narrower coordinator checks remain in the measured record.
+
+The clean authored neutral material contract contains physical name, SI density and effective body RGBA.
+Native intrinsic defaults and asset identities remain separately checked target-construction state.
+Native-source material data outside that neutral contract remains guarded.
+The blue/green model-generated candidates require fresh matching controls and the complete two-driver lifecycle.
+Earlier failed control attempts and inherited-mode experiments remain preserved.
+No B02–B07 requirement closes.
+
+The task now has independent D: Git object and linked-worktree metadata storage.
+The original repository and worktrees remain preserved.
+Static loader analysis remains with the original SOLIDWORKS reader.
+All CAD application and runtime-debugger actions remain with the designated native owner.
+
+### Linked-reader and alias-repair verification
+
+The [linked-reader checkpoint](../../Changes/Planning/ReaderWriterLinkedReaderVerification.md)
+and [exact evidence record](../../../re/automation/Acceptance/ReaderWriterSwarm20261201/CompatibilityLinkedReaders.json)
+retain the newer compositions and original failures.
+The regular-file alias repair passed 38 selected process cases and refused four
+independent path/stream/handle/hard-link aliases before input reads or writes.
+
+A later 140-case selection passed 138 cases and retained two outdated P03 Join
+assertions. A newer targeted composition passed all 12 annular, centre, P03/P04
+and saved-material SDK/CLI checks. The whole 140-case selection was not rerun
+on that later tree. Four pinned annular archives passed 16 full/design/JSON/CLI
+reads, retaining circle chains, centre constraints, radius owners and separate
+saved Merge intent. Selected feature regions and saved-body partition ownership
+remain active work.
+
+The coordinator verified eight blue native receipt sets, six archives and eight
+ordered native lifetimes. Offline replay passed 22 geometry observations, 16
+candidate-material observations and four saved-material comparisons. The two
+remaining saved groups are legacy appearance and body texture mapping. Restored
+graphs retain two linked material identity differences. No publication receipt
+was issued. Independent green and new mapping-rule held-out evidence remains
+separate and pending in this checkpoint.
+
+The first subprocess failures selected an older editable checkout after a
+directory change. The new [CLI source-identity gotcha](../../Gotchas/Ci/Testing/CliSubprocessCanSelectAnotherCheckout.md)
+records the measured cause and absolute-path correction. Those failures remain
+retained and do not establish an intended-source regression.
+
 ## Deterministic encoder work
 
 The user assigned the first two-format encoder milestone to Codex on 2026-11-25.

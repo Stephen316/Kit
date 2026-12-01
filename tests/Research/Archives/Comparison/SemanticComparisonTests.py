@@ -11,6 +11,7 @@ from pytest import mark as MarkValue
 from interchange.document.Models.DocumentModel import CadDocument
 from interchange.document.Validation.DocumentValidate import AssertValid
 from interchange.geometry.Models.GeometryCurves import LineGeometry
+from interchange.geometry.Models.Sketch import Sketch
 from interchange.geometry.Models.VectorPlane import PlaneVector
 from interchange.serialization.JsonCodec import DumpJson, LoadJson
 from tests.Research.Archives.Comparison.SemanticDocuments import (
@@ -186,6 +187,46 @@ def CheckShapeDiff(TmpPath: FilePath) -> None:
     assert ReadReport(
         RunComparison(WriteInputs(TmpPath, Original, Changed)), "different", 2
     )["comparison"]
+
+
+# equal global links cannot prove that a boss profile member belongs to its sketch
+@MarkValue.parametrize("TargetKind", ("parameter", "foreign_entity"))
+def CheckProfOwner(TmpPath: FilePath, TargetKind: str) -> None:
+    Document = MakeDocument()
+    Profile = Document.sketches[0]
+    Sketches: tuple[Sketch, ...] = ()
+    Target = Document.parameters[0].id
+    if TargetKind == "foreign_entity":
+        Target = "foreign-entity"
+        Entity = ChangeRecord(
+            Profile.entities[0],
+            id=Target,
+            geometry=LineGeometry(PlaneVector(55.0, 0.0), PlaneVector(65.0, 0.0)),
+        )
+        Sketches = (
+            ChangeRecord(
+                Profile,
+                id="foreign-sketch",
+                entities=(Entity,),
+                constraints=(),
+                parameter_ids=(),
+                closed_profile_entity_ids=(),
+            ),
+        )
+    Members = (Target, *Profile.closed_profile_entity_ids[0][1:])
+    Profile = ChangeRecord(Profile, closed_profile_entity_ids=(Members,))
+    Document = ChangeRecord(Document, sketches=(Profile, *Sketches))
+    Report = ReadReport(
+        RunComparison(WriteInputs(TmpPath, Document, Document)), "unresolved", 3
+    )
+    Sources = CastValue(dict[str, dict[str, object]], Report["sources"])
+    Expected = {
+        "path": "/sketches/0/closed_profile_entity_ids/0/0",
+        "reason": "profile_member_outside_sketch",
+        "evidence_sha256": DigestBytes(EncodeJson(Target).encode()).hexdigest(),
+    }
+    assert Sources["left"]["unresolved"] == [Expected]
+    assert Sources["right"]["unresolved"] == [Expected]
 
 
 # symmetric duplicate geometry must preserve ambiguity instead of selecting arbitrary entity identities

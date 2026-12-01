@@ -1,0 +1,360 @@
+{
+  "scope": "One independently generated source-free symmetric full-distance cylindrical Fusion document",
+  "case": "FullDiscovery",
+  "candidate_sha256": "61f22f879fb38d8b471053f5c2c984d36e0798d560f4ad7132c5bfb0694eff70",
+  "request_sha256": "59934a84d8447b21290d5852d1ce0340e907a64e40c5d0c0f9e29b6b8d219114",
+  "model_only_receipt_sha256": "346d4e7ea00330f1d4de176a5476c171f7672f0d1fa2c4bd47141c8a9a3d3d44",
+  "producer_sha256": "91c758a86d6324c6666aa301e3b8e46ca16046b2736eb89df42a84a693734dc5",
+  "strict_sdk_revision": "5cde3c1df2a4cb9ec84dd1699aa7adc31a389c06",
+  "native_plan_preflight_sha256": "7a5a570d897f4ff97042bdca3a372cc2bee3bfd05072b85686395bb72bd8a610",
+  "fresh_strict_sdk_read_receipt_sha256": "fb3dc7985374d76bc51d40a9bd39905d281f4fb7eafde3904134d3d4d507abd3",
+  "private_native_summary_sha256": "447ae75aa1f68ec1a4de188f139ee6248d3035e10b26a93f778be37851b0ab61",
+  "private_graph_source_metadata_audit_sha256": "05d5a287bdf735365bb8a700346ad7d85a12ca464f1803478c72fb5a254436d7",
+  "candidate_sdk_graph_sha256": "da7ce631f34b701d3bf5872bbd82c3fcc8c4762b3ce6f373132c0dccdcd9cdc9",
+  "fusion_build": "2706.1.17",
+  "fusion_executable_sha256": "2cbbbc14ab4dd4dd40c21ba85861317d2d6f532abbc1b71c37835e22e7090abc",
+  "ordered_native_stages": [
+    {
+      "phase": "ControlBefore",
+      "input_archive_sha256": null,
+      "process_pid": 42576,
+      "process_creation_filetime": 134406037446925094,
+      "raw_stage_sha256": "0a71918dba7e608ecc8bf06c42ef310fbd4c6de0726c93f92723a61340ab8615",
+      "stage_dispatch_sha256": "fee1dfcb36bd34f858764c95394d7364d84689fc7d6b967b27ebcad90ae30fd1",
+      "independently_authored_control_sha256": "0f0ffc8718877c7c4d81ba7f1aa755bf467b28248c3e70319b492de94c38c7d7"
+    },
+    {
+      "phase": "Probe1Candidate",
+      "input_archive_sha256": "61f22f879fb38d8b471053f5c2c984d36e0798d560f4ad7132c5bfb0694eff70",
+      "process_pid": 9204,
+      "process_creation_filetime": 134406037735764403,
+      "raw_stage_sha256": "db8ae85aa1e38efd9a6cde8842cc5c3b86393a654f4d23f211838659d2cf33c4",
+      "stage_dispatch_sha256": "9b9f9b10c585ef93b22143471d4fa96b885513e16db9ac7d20b2017f9147ea02"
+    },
+    {
+      "phase": "Probe1ReopenEdited",
+      "input_archive_sha256": "b0dcfc29fda27d96886a70431e630c42ff9b93a07325ca5a8cc5634818d546c3",
+      "process_pid": 37620,
+      "process_creation_filetime": 134406038005430201,
+      "raw_stage_sha256": "15f25e5d8d4af536718995e564cba71ac50a52176290f00e833fa246f36fa1f1",
+      "stage_dispatch_sha256": "c856e34a9a780dc022d7781c049b1af5afe97f72e7c6b7f23b8ba317d25f495e"
+    },
+    {
+      "phase": "Probe1ReopenRestored",
+      "input_archive_sha256": "f5e50f662613a74953ad21bb17843bc1742e0cccbbc34ff18cf2197db40a8676",
+      "process_pid": 41568,
+      "process_creation_filetime": 134406038272145515,
+      "raw_stage_sha256": "3d18e5d93ed1680871f98654a5e7cdaad1bc035017c45d45a70ab17345ad5656",
+      "stage_dispatch_sha256": "27e8f6eabfba31fa429ef6fbb80a01a4cb358157bb9c494620378398c8209c97"
+    },
+    {
+      "phase": "ControlAfter",
+      "input_archive_sha256": null,
+      "process_pid": 11188,
+      "process_creation_filetime": 134406038541891126,
+      "raw_stage_sha256": "e0f32dc29e1e811a292cdcee41a8ed66764a477e1f3209c3e8106581b8420334",
+      "stage_dispatch_sha256": "736220988d16bec082685459c49a7d9bf265805627e9ef4bc28e2e8cc7939a39",
+      "independently_authored_control_sha256": "8238996d363a946cc5d2068d57a834be6bfe57b04ac56903270a3fcad2cccdb1"
+    }
+  ],
+  "native_candidate_observations": {
+    "opened": {
+      "d1_expression": "26.5 mm",
+      "d1_value_cm": 2.6500000000000004,
+      "d1_value_cm_binary64": "0x1.5333333333334p+1",
+      "d2_expression": "0.0 deg",
+      "bounds_cm": [
+        [
+          0.8625,
+          -0.8375,
+          -1.325
+        ],
+        [
+          1.6125,
+          -0.08750000000000002,
+          1.325
+        ]
+      ],
+      "cap_bounds_cm_binary64": [
+        "-0x1.5333333333333p+0",
+        "0x1.5333333333333p+0"
+      ],
+      "volume_cm3": 1.1707341373142712,
+      "area_cm2": 7.1274883328318435,
+      "centroid_cm": [
+        1.237499999960787,
+        -0.4624999999999999,
+        -1.422470297789444e-14
+      ],
+      "mass_kg": 0.0011707341373142963,
+      "density_kg_per_cm3": 0.001,
+      "material": {
+        "id": "9b084820-cbf2-4eb5-a5e5-47234371a4a4",
+        "name": "Kit Generic Material"
+      },
+      "appearance": {
+        "id": "2e35a85c-2394-4c33-a292-bbbb70962341",
+        "name": "Kit Generic Material Appearance"
+      },
+      "rgba": [
+        204,
+        204,
+        204,
+        255
+      ]
+    },
+    "rebuilt": {
+      "d1_expression": "26.5 mm",
+      "d1_value_cm": 2.6500000000000004,
+      "d1_value_cm_binary64": "0x1.5333333333334p+1",
+      "d2_expression": "0.0 deg",
+      "bounds_cm": [
+        [
+          0.8625,
+          -0.8375,
+          -1.3250000000000002
+        ],
+        [
+          1.6125,
+          -0.08750000000000002,
+          1.3250000000000002
+        ]
+      ],
+      "cap_bounds_cm_binary64": [
+        "-0x1.5333333333334p+0",
+        "0x1.5333333333334p+0"
+      ],
+      "volume_cm3": 1.1707341373142715,
+      "area_cm2": 7.1274883328318435,
+      "centroid_cm": [
+        1.2374999999607867,
+        -0.4624999999999999,
+        -1.4414365684266363e-14
+      ],
+      "mass_kg": 0.0011707341373142965,
+      "density_kg_per_cm3": 0.001,
+      "material": {
+        "id": "9b084820-cbf2-4eb5-a5e5-47234371a4a4",
+        "name": "Kit Generic Material"
+      },
+      "appearance": {
+        "id": "2e35a85c-2394-4c33-a292-bbbb70962341",
+        "name": "Kit Generic Material Appearance"
+      },
+      "rgba": [
+        204,
+        204,
+        204,
+        255
+      ]
+    },
+    "edited": {
+      "d1_expression": "29.375 mm",
+      "d1_value_cm": 2.9375,
+      "d1_value_cm_binary64": "0x1.7800000000000p+1",
+      "d2_expression": "0.0 deg",
+      "bounds_cm": [
+        [
+          0.8625,
+          -0.8375,
+          -1.46875
+        ],
+        [
+          1.6125,
+          -0.08750000000000002,
+          1.46875
+        ]
+      ],
+      "cap_bounds_cm_binary64": [
+        "-0x1.7800000000000p+0",
+        "0x1.7800000000000p+0"
+      ],
+      "volume_cm3": 1.297747746551197,
+      "area_cm2": 7.8048942487621416,
+      "centroid_cm": [
+        1.237499999960787,
+        -0.46249999999999997,
+        -1.5741197553523584e-14
+      ],
+      "mass_kg": 0.0012977477465512246,
+      "density_kg_per_cm3": 0.001,
+      "material": {
+        "id": "9b084820-cbf2-4eb5-a5e5-47234371a4a4",
+        "name": "Kit Generic Material"
+      },
+      "appearance": {
+        "id": "2e35a85c-2394-4c33-a292-bbbb70962341",
+        "name": "Kit Generic Material Appearance"
+      },
+      "rgba": [
+        204,
+        204,
+        204,
+        255
+      ]
+    },
+    "restored": {
+      "d1_expression": "26.5 mm",
+      "d1_value_cm": 2.6500000000000004,
+      "d1_value_cm_binary64": "0x1.5333333333334p+1",
+      "d2_expression": "0.0 deg",
+      "bounds_cm": [
+        [
+          0.8625,
+          -0.8375,
+          -1.3250000000000002
+        ],
+        [
+          1.6125,
+          -0.08750000000000002,
+          1.3250000000000002
+        ]
+      ],
+      "cap_bounds_cm_binary64": [
+        "-0x1.5333333333334p+0",
+        "0x1.5333333333334p+0"
+      ],
+      "volume_cm3": 1.1707341373142715,
+      "area_cm2": 7.1274883328318435,
+      "centroid_cm": [
+        1.2374999999607867,
+        -0.4624999999999999,
+        -1.4414365684266363e-14
+      ],
+      "mass_kg": 0.0011707341373142965,
+      "density_kg_per_cm3": 0.001,
+      "material": {
+        "id": "9b084820-cbf2-4eb5-a5e5-47234371a4a4",
+        "name": "Kit Generic Material"
+      },
+      "appearance": {
+        "id": "2e35a85c-2394-4c33-a292-bbbb70962341",
+        "name": "Kit Generic Material Appearance"
+      },
+      "rgba": [
+        204,
+        204,
+        204,
+        255
+      ]
+    }
+  },
+  "strict_sdk_reads": {
+    "Probe1Edited": {
+      "native_save_sha256": "b0dcfc29fda27d96886a70431e630c42ff9b93a07325ca5a8cc5634818d546c3",
+      "sdk_graph_sha256": "94d09dbbd29571f9bc44ca5f10104f00561b7739b0e0664e5917bc72b38d0267",
+      "separate_archive_provenance": {
+        "original": {
+          "path": "",
+          "sha256": "61f22f879fb38d8b471053f5c2c984d36e0798d560f4ad7132c5bfb0694eff70"
+        },
+        "compared": {
+          "path": "",
+          "sha256": "b0dcfc29fda27d96886a70431e630c42ff9b93a07325ca5a8cc5634818d546c3"
+        }
+      },
+      "retained_source_metadata_differences": [],
+      "exact_baseline_graph": false,
+      "total_deltas": 15
+    },
+    "Probe1Restored": {
+      "native_save_sha256": "f5e50f662613a74953ad21bb17843bc1742e0cccbbc34ff18cf2197db40a8676",
+      "sdk_graph_sha256": "a5bb6c38e5929cbd83b92228a41acc6a7d29f146dc692b287641099947376b05",
+      "separate_archive_provenance": {
+        "original": {
+          "path": "",
+          "sha256": "61f22f879fb38d8b471053f5c2c984d36e0798d560f4ad7132c5bfb0694eff70"
+        },
+        "compared": {
+          "path": "",
+          "sha256": "f5e50f662613a74953ad21bb17843bc1742e0cccbbc34ff18cf2197db40a8676"
+        }
+      },
+      "retained_source_metadata_differences": [],
+      "exact_baseline_graph": false,
+      "total_deltas": 13,
+      "exact_restored_graph_differences": [
+        {
+          "path": "/bodies/$tuple/0/material_id",
+          "original_value": "fusion:0:1001:material:69b1fbba-f1bc-4f27-8a15-7f7458525021:a15f27b2-e9cf-4bf4-834f-ef017270e2a5",
+          "compared_value": "fusion:0:1001:material:69b1fbba-f1bc-4f27-8a15-7f7458525021:a15f27b2-e9cf-4bf4-834f-ef017270e2a5_Post2015"
+        },
+        {
+          "path": "/bodies/$tuple/0/topology/bounding_box/maximum/z",
+          "original_value": 13.25,
+          "compared_value": 13.250000000000002,
+          "ulp_delta": 1
+        },
+        {
+          "path": "/bodies/$tuple/0/topology/bounding_box/minimum/z",
+          "original_value": -13.25,
+          "compared_value": -13.250000000000002,
+          "ulp_delta": 1
+        },
+        {
+          "path": "/bodies/$tuple/0/topology/volume",
+          "original_value": 1170.7341373143213,
+          "compared_value": 1170.7341373143215,
+          "ulp_delta": 1
+        },
+        {
+          "path": "/brep/curves/$tuple/0/center/z",
+          "original_value": -13.25,
+          "compared_value": -13.250000000000002,
+          "ulp_delta": 1
+        },
+        {
+          "path": "/brep/curves/$tuple/1/center/z",
+          "original_value": 13.25,
+          "compared_value": 13.250000000000002,
+          "ulp_delta": 1
+        },
+        {
+          "path": "/brep/surfaces/$tuple/0/origin/z",
+          "original_value": -13.25,
+          "compared_value": -13.250000000000002,
+          "ulp_delta": 1
+        },
+        {
+          "path": "/brep/surfaces/$tuple/1/origin/z",
+          "original_value": -13.25,
+          "compared_value": -13.250000000000002,
+          "ulp_delta": 1
+        },
+        {
+          "path": "/brep/surfaces/$tuple/2/origin/z",
+          "original_value": 13.25,
+          "compared_value": 13.250000000000002,
+          "ulp_delta": 1
+        },
+        {
+          "path": "/brep/vertices/$tuple/0/point/z",
+          "original_value": -13.25,
+          "compared_value": -13.250000000000002,
+          "ulp_delta": 1
+        },
+        {
+          "path": "/brep/vertices/$tuple/1/point/z",
+          "original_value": 13.25,
+          "compared_value": 13.250000000000002,
+          "ulp_delta": 1
+        },
+        {
+          "path": "/materials/$tuple/0/id",
+          "original_value": "fusion:0:1001:material:69b1fbba-f1bc-4f27-8a15-7f7458525021:a15f27b2-e9cf-4bf4-834f-ef017270e2a5",
+          "compared_value": "fusion:0:1001:material:69b1fbba-f1bc-4f27-8a15-7f7458525021:a15f27b2-e9cf-4bf4-834f-ef017270e2a5_Post2015"
+        },
+        {
+          "path": "/parameters/$tuple/0/value/value",
+          "original_value": 26.5,
+          "compared_value": 26.500000000000004,
+          "ulp_delta": 1
+        }
+      ]
+    }
+  },
+  "idle_slot_after": true,
+  "native_bracket_completed": true,
+  "exact_restored_graph_equal": false,
+  "public_conversion_qualified": false
+}

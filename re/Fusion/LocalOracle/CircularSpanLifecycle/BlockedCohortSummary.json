@@ -1,0 +1,92 @@
+{
+  "scope": "exact measured Fusion circular spans and external sign-in blocker",
+  "fusion_build": "2706.1.17",
+  "fusion_executable_sha256": "2cbbbc14ab4dd4dd40c21ba85861317d2d6f532abbc1b71c37835e22e7090abc",
+  "input_sha256": "7216c827fa4450ff10b5f266c4304bfb95709e414bd82d08f8f9ec6bd098d243",
+  "sdk_revision": "a0ef4d2e03122a02a0d12b3762263f86d014c913",
+  "completed_native_lifetimes": 39,
+  "processed_cases": 6,
+  "native_passed_probes": 9,
+  "exact_sdk_graph_probes": 7,
+  "measured_summary_sha256": "36c27743ef41e2cc74c740c57b61eba1e33aeae523fe78fd02dffcf4b5ef9b86",
+  "startup_blocker_sha256": "384e177317dca4350f3dc3e6696111c0af79f1602aab2b5d314e5abfd6a466a4",
+  "owned_shutdown_sha256": "2478dbcb06803b0360385c43b6f483294fcc2f271238a1ab51c0c33253dd53a6",
+  "startup": {
+    "input_sha256": "76d8aab9daedad4b51e90abb4fd8a6d42af48c87e6a36a08d1a6233e4671337c",
+    "stage": "ControlBefore",
+    "case": "HeldOut_DiscTwoSided_against",
+    "fresh_owned_pid": 18368,
+    "windows_process_created_utc": "2026-12-01T11:32:08.096000+00:00",
+    "dispatch_identity_sha256": "fbe8de6ec724d90c76ee2b4ebf4f6d1161aaccd3c20726a325cb492116ee46ec",
+    "native_measurement_received": false,
+    "terminal_stage": "blocked_before_addin_startup",
+    "window_titles": [
+      "Unable to sign in",
+      "Signing in - Autodesk Fusion ",
+      "Loading additional modules - Autodesk Fusion"
+    ],
+    "observation_utc_ns": 1796125012937466500
+  },
+  "shutdown": {
+    "method": "ordered WM_CLOSE to exact owned process windows",
+    "posted_to_titles": [
+      "Unable to sign in",
+      "Signing in - Autodesk Fusion ",
+      "Loading additional modules - Autodesk Fusion"
+    ],
+    "forced_termination": false,
+    "request_response_existed_at_entry": false,
+    "fusion_process_running_after": false,
+    "fusion_service_busy_after": false,
+    "fusion_recovery_required": true,
+    "terminal_service_state": "completed",
+    "owned_app_closed": true,
+    "raw_worker_failure_sha256": "75a8a4a8c6a636518f69cd2897b0714e33d8b6d31d9d765cd5fe1d458c2a4e63"
+  },
+  "remaining": [
+    {
+      "case": "HeldOut_DiscTwoSided_against",
+      "candidate_sha256": "42e4b1c5eb6b6b656f841e5afc6c4590cb7f643ec540b6765060d3e096ef8118",
+      "probes": [
+        "d1",
+        "d3"
+      ],
+      "status": "blocked_before_control_measurement"
+    },
+    {
+      "case": "HeldOut_DiscFlip_along",
+      "candidate_sha256": "956b0807c566e6a90edbfc120e9d7453d94b90f3f931f01bbfa8cdd5131c75c8",
+      "probes": [
+        "d1"
+      ],
+      "status": "not_dispatched"
+    },
+    {
+      "case": "Half_DiscHalf_along",
+      "candidate_sha256": "2dbcb7ac5c59149bd582b6f47e539ace12d4da642222a9f0f33977fee25ad047",
+      "probes": [
+        "d1"
+      ],
+      "status": "not_dispatched"
+    },
+    {
+      "case": "Rounding_DiscTwoSided_along",
+      "candidate_sha256": "2097932b6c2eaf910360d45ed59a0fa0634f28969a3fba91a0f899fe558e9c42",
+      "probes": [
+        "d1",
+        "d3"
+      ],
+      "status": "not_dispatched"
+    },
+    {
+      "case": "Rounding_DiscTwoSided_against",
+      "candidate_sha256": "ce74c4079ec3750ef48f6a9054e3631341aaa4bad52c19cb9e97817f40e9ad56",
+      "probes": [
+        "d1",
+        "d3"
+      ],
+      "status": "not_dispatched"
+    }
+  ],
+  "full_source_and_public_conversion_qualification": false
+}

@@ -11,6 +11,7 @@ from convert.adapters.base.ReadOptions import ReadOptions
 from convert.adapters.base.WriteOptions import WriteOptions
 from convert.adapters.base.WriteResult import WriteResult
 from convert.adapters.registry import AdapterRegistry
+from convert.engine.CheckInputAlias import CheckInputAlias
 from convert.engine.EngineResult import ConversionResult
 from convert.Formats.SourceFormat import ResolveFormat
 
@@ -89,6 +90,7 @@ class ConversionEngine(PairProtocol):
         read_options: ReadOptions | None = None,
         write_options: WriteOptions | None = None,
     ) -> ConversionResult:
+        CheckInputAlias(source, destination)
         document, reader = self.registry.ReadAdapter(
             source,
             FormatId=source_format,

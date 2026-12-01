@@ -95,6 +95,10 @@ Inspect the resulting transfers and usability flags.
 Do not infer losslessness from a generated `Document.xml` file.
 
 Public writes now refuse required features that the active emission path cannot express as editable records.
+The public registry requires each declared closed-profile member to belong to the same sketch.
+It checks root and embedded documents before it stages FreeCAD output.
+Use the [JSON interchange adapter](Json.md) to inspect a document with an unresolved profile member.
+See the [profile ownership change](../../Changes/Freecad/FreeCadProfileOwnership.md).
 This check runs before destination and component files are created, including when carrier output is enabled.
 Standalone edit-plan qualification does not establish the same support for a nested component emission path.
 See [native semantic write qualification](../../Changes/Research/Readers/NativeSemanticWriteQualification.md) for the checks, compatibility restriction, and additional in-memory encoding cost.

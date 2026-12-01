@@ -1,0 +1,142 @@
+{
+  "SchemaVersion": 1,
+  "Run": "reader-writer-20261201-01",
+  "ObservedOn": "2026-12-01",
+  "Owner": "Codex original session 01a2312a-51f2-7e61-8a76-99cd097a511f",
+  "Purpose": "Expanded independent SDK, CLI, configuration and material-proof verification with original failures and later repair evidence retained",
+  "Composition": {
+    "PreviousRecord": "CompatibilityRefresh.json",
+    "PreviousResultTree": "2e6c987c21639a6dcfd03e1a592767028b5c2a80",
+    "LocalPreviousFreeze": "d4deb8decd507be102f417c09f1f2d2066ec4b02",
+    "OverlayPathPrefixes": ["src", "Cli", "re", "tests", "tools"],
+    "OverlayRanges": [
+      {
+        "From": "0be0305a60a69158c356b9ba5718206172cfec7d",
+        "To": "41a1285f65a99394e9c773ab386df12a39c53954"
+      },
+      {
+        "From": "71b8b9dbdd30dac893cb2414bff924c3d874e58c",
+        "To": "f5b5bc1656df639d9d4f6fd1553f0aa50c73a287"
+      },
+      {
+        "From": "5b42648dc28afb2a869ad81b8cb33e1af22c3525",
+        "To": "93d29589cfa50f9ee6a1ea0600f16030677f960f"
+      }
+    ],
+    "Method": "Reconstruct the previous record's tree if the local freeze is unavailable, then apply each full-index binary delta in order with git apply --3way --index; no conflicts",
+    "ResultTree": "b14810a4ddbdc6afa1d323132a6146f802c4f521",
+    "ResultTreeUnchangedAfterAttempts": true,
+    "RemoteMergeOrQueueAction": false
+  },
+  "Runtime": {
+    "Platform": "native Windows",
+    "Python": "3.14.6",
+    "PythonLauncherSha256": "0e88c01f0bef4c1216d0f3e990662128163e5e932c2fdac75777084cd4b769e3",
+    "Pytest": "9.1.1",
+    "PythonUtf8": true,
+    "PythonPath": ["src", "Cli"]
+  },
+  "Invocation": {
+    "Module": "pytest",
+    "Arguments": [
+      "tests/Convert/Solidworks/Core/FirstBossOperation/FirstBossOperationTests.py",
+      "tests/Convert/Solidworks/Core/ConstrainedBossBrep",
+      "tests/Convert/Solidworks/Configuration/Complete/GhostConfigTests.py",
+      "tests/Convert/Solidworks/Properties/BinaryTextTests.py",
+      "tests/Convert/Solidworks/PlainWriting/PlainReadTests.py",
+      "tests/Convert/Registry",
+      "tests/Research/Archives/Comparison/SemanticComparisonTests.py",
+      "tests/Research/Archives/Comparison/Materials/MaterialBijectionTests.py",
+      "tests/Convert/Integration/Fusion/Offsets",
+      "tests/Convert/Integration/Fusion/SemanticClosure",
+      "tests/Convert/Integration/Fusion/SpanAuthoring",
+      "-q",
+      "--tb=short",
+      "--junitxml=.CompatibilityReportThird.xml"
+    ]
+  },
+  "Attempts": [
+    {
+      "Report": ".CompatibilityReportThird.xml",
+      "Tests": 188,
+      "Passed": 187,
+      "Failures": 1,
+      "Errors": 0,
+      "Skipped": 0,
+      "ReportedSeconds": 248.84,
+      "JUnitSeconds": 248.739,
+      "JUnitSha256": "4d8acc6a60062397728f1cc4eb513232821a529ce4eb3d226f42760a988ab117",
+      "Failure": "TestBinaryText could not launch an unchanged tracked research helper outside the sparse selection"
+    },
+    {
+      "Report": ".CompatibilityReportThirdRetry.xml",
+      "Tests": 1,
+      "Passed": 0,
+      "Failures": 1,
+      "Errors": 0,
+      "Skipped": 0,
+      "JUnitSeconds": 5.373,
+      "JUnitSha256": "54d948bf6aca90b9bc9a51d211ef9f6f7dd794a42f81634fef6c78916d3ed327",
+      "Failure": "After materializing the helper, its unchanged tracked corpus fixtures were still outside the sparse selection"
+    },
+    {
+      "Report": ".CompatibilityReportThirdRetryFixtures.xml",
+      "Tests": 1,
+      "Passed": 1,
+      "Failures": 0,
+      "Errors": 0,
+      "Skipped": 0,
+      "ReportedSeconds": 5.75,
+      "JUnitSeconds": 5.712,
+      "JUnitSha256": "641de2c52be558479e651e451300f5370608d596ce1283626c0ddbe5b549f478",
+      "Change": "Materialized only the required tracked helper and corpus fixture directories; no source or index change"
+    }
+  ],
+  "AddedSparseSelections": [
+    "/re/tooling/sw2026/part_text/",
+    "/re/solidworks/v2026/corpus/ladder/",
+    "/re/solidworks/v2026/corpus/part-properties/"
+  ],
+  "Result": {
+    "SelectedCasesVerifiedAcrossAttempts": 188,
+    "SingleGreenFullRun": false,
+    "WholeSourceOrNativeQualification": false
+  },
+  "IndependentFinding": {
+    "SourceTree": "b14810a4ddbdc6afa1d323132a6146f802c4f521",
+    "Entry": "convert.adapters.Fusion.PrepareNeutral",
+    "Reproduction": "Construct MakeSpanModel from the public span integration fixture, replace d2.value.value with -0.0 without changing its 0.0 deg expression, prepare and strictly reread the generated archive",
+    "ObservedAdmission": "accepted",
+    "SourceTaperHex": "-0x0.0p+0",
+    "GeneratedTaperHex": "0x0.0p+0",
+    "Meaning": "The original numeric equality check hid a source-value contradiction; selected green tests did not establish full source preservation"
+  },
+  "RepairVerification": {
+    "FusionHead": "5db8d7467b364aaefccfe3a3049aa07449b8f978",
+    "PriorLocalFreeze": "f5997255ef0d442db4e775f9379d5a73f38fa34d",
+    "OverlayFrom": "93d29589cfa50f9ee6a1ea0600f16030677f960f",
+    "OverlayPathPrefixes": ["src", "Cli", "re", "tests", "tools"],
+    "ResultTree": "170a541e759996bd69422cdbf1ee167f9435431c",
+    "Suite": "tests/Convert/Integration/Fusion/SpanAuthoring",
+    "Report": ".PreparationSignedZeroRepair.xml",
+    "Tests": 17,
+    "Passed": 17,
+    "Failures": 0,
+    "Errors": 0,
+    "Skipped": 0,
+    "ReportedSeconds": 74.37,
+    "JUnitSeconds": 73.738,
+    "JUnitSha256": "92ab3d4974297fc27bcc1923eb42ab98604f5e8731290fb9f58365b35aa3611e",
+    "ResultTreeUnchangedAfterChecks": true
+  },
+  "Limits": [
+    "Only the named published source revisions and selected integration boundaries were checked",
+    "The first expanded run failed; its original report and both isolated retries remain retained",
+    "The local freeze commits identify task-owned verification trees and are not published or accepted production revisions",
+    "Reconstruct the source trees from the public source heads and ordered deltas when local freeze commits are unavailable",
+    "The repair suite verifies the preparation-only delta, not a second full 188-case run",
+    "No new native CAD measurement was performed by the coordinator",
+    "Arbitrary color precision, intrinsic material binding, populated configuration/property writing and public native publication remain unqualified",
+    "No completion milestone or supported production conversion boundary is changed by this record"
+  ]
+}

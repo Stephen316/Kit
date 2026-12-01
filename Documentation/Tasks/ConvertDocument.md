@@ -58,10 +58,26 @@ Keep `include_brep=True` and `include_tessellation=True` for lossless conversion
 Read filters can change the information available to the writer.
 Do not claim preservation of information that you excluded during reading.
 
+For Kit JSON input, a conversion filter can omit projected geometry.
+If the filter excludes a retained B-rep or tessellation record, conversion to another format fails before publication.
+Use `open_document` for a filtered inspection view, or select Kit JSON as the destination for a filtered export.
+A filtered view records the omitted payload roles in `kit.filtered_payload_roles`.
+Kit JSON preserves that marker when you write and reopen the view.
+Reopen the original source with those geometry filters enabled before writing to another format.
+[Retained records in filtered conversion](../Changes/Commands/Publication/JsonConversionPayloadIntake.md) ·
+[Filtered read custody](../Changes/Commands/Publication/JsonFilteredReadCustody.md)
+
 ## Replace an existing destination
 
 CAUTION: `overwrite=True` permits replacement of existing output files.
 Preserve any required copy before you enable this option.
+
+Use different input and output files for a conversion.
+The SDK and CLI refuse paths that identify the same file, including hard links and symbolic links.
+When using SDK streams, pass separate input and output objects.
+If the objects use files, choose different backing files.
+[Conversion source and destination aliases](../Changes/Commands/Publication/ConversionInputAliases.md) ·
+[Regular file handle aliases](../Changes/Commands/Publication/RegularFileHandleAliases.md)
 
 Use a new destination path when replacement is unnecessary.
 The registry stages path output before it checks the write result.
@@ -78,7 +94,8 @@ Keep incomplete output as diagnostic evidence and continue the implementation wo
 
 For a filesystem error, check destination permissions, free space, and existing companion paths.
 For unsupported source content, preserve the source and report its format and feature family.
-For unqualified sketch supports, retain the native reference evidence before implementing a supported mapping.
+For a typed SOLIDWORKS rectangle support, keep the retained source bytes with the document.
+The SDK verifies the saved reference and principal datum frame before checking later writer requirements.
 Neither `allow_carrier=True` nor disabled model validation qualifies an unresolved source association.
 Stop before distributing an output that has no required acceptance evidence.
 

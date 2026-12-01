@@ -1,0 +1,273 @@
+{
+  "SchemaVersion": 1,
+  "Run": "reader-writer-20261201-01",
+  "ObservedOn": "2026-12-01",
+  "Owner": "Codex original session 01a2312a-51f2-7e61-8a76-99cd097a511f",
+  "Purpose": "Revision-bound independent linked-reader, SDK/CLI alias and native evidence checks; original failed attempts retained",
+  "PreviousRecord": "CompatibilityMeasured.json",
+  "PriorSelectedChecks": {
+    "DirectFinishMetricAndAliases": {
+      "worktree": "D:/KitRuns/SwarmCompatibilityIndependent20261201",
+      "previousCommit": "8f4259817383a3b9d8b19936cf7e15c691a23197",
+      "tree": "88cbcdae98a39bbf8240a77caccab00f507514fa",
+      "shared": "a72b664c4468100fb1b8839939080a2f64ea2289",
+      "solidworks": "999695c0fddf30a231f8f33f28d331792eba25d1",
+      "fusion": "8a8da4efc05830a54ff2adfb8a709693c5995f27",
+      "passed": 35,
+      "tests": 35,
+      "reportedSeconds": 213.29,
+      "junitSeconds": 213.214,
+      "junitSHA256": "7b2228853009d20ef5aaf4d5706f92c6b5484944ef7fd0bff9b1000b1f4b86cb",
+      "treeUnchanged": true,
+      "suites": [
+        "tests/Convert/Integration/Fusion/SpanAuthoring",
+        "tests/Convert/Integration/Fusion/SpanMeasurement",
+        "tests/Convert/Api/InputAlias"
+      ]
+    },
+    "RegularFileAliasRepair": {
+      "previousCommit": "9078c71ab6c335d9bee12b4ea700b6c5a3ea83ed",
+      "sharedFrom": "a72b664c4468100fb1b8839939080a2f64ea2289",
+      "sharedTo": "6b41abebe267b1d15adb14303029a943b13ff788",
+      "tree": "7bfed5d83d00bb1b90170f8e8da6bcd1cc0ef934",
+      "tests": 38,
+      "passed": 38,
+      "reportedSeconds": 60.32,
+      "junitSeconds": 60.281,
+      "junitSHA256": "be69f251853577113e595ddc403dea233c9d83674d1b8ac8e6a02ac9cdc888b2",
+      "treeUnchanged": true,
+      "suites": ["tests/Convert/Api/InputAlias", "tests/Convert/Registry"],
+      "independentReproductionAuditSHA256": "1e1f7e78808b92153aab64c7d62c13d95de3a8ba7afee9f8009d1902632345d4",
+      "counterexamplesNowRefusedBeforeRead": 4,
+      "originalFailureRetained": true
+    }
+  },
+  "LinkedReaderComposition": {
+    "PreviousResultTree": "7bfed5d83d00bb1b90170f8e8da6bcd1cc0ef934",
+    "PreviousLocalFreeze": "e3537d0a28406114a3bef6516549f475cac3dcd6",
+    "OverlayRanges": [
+      {
+        "From": "999695c0fddf30a231f8f33f28d331792eba25d1",
+        "To": "f1f91baa335246b65610799dada1a93022ff4f82"
+      },
+      {
+        "From": "8a8da4efc05830a54ff2adfb8a709693c5995f27",
+        "To": "69ba8d57b25028a8e4325c6b5e0468890f40fc32"
+      },
+      {
+        "From": "6b41abebe267b1d15adb14303029a943b13ff788",
+        "To": "bbf6043131aaa77f277cee9dca6e30906ca06e10"
+      }
+    ],
+    "OverlayPathPrefixes": ["src", "Cli", "re", "tests", "tools"],
+    "ResultTree": "252e72637fe74794887c2dca76b80e5bc659d42c",
+    "ResultTreeUnchangedAfterChecks": true,
+    "Tests": 140,
+    "Passed": 138,
+    "Failures": 2,
+    "Errors": 0,
+    "Skipped": 0,
+    "ReportedSeconds": 322.15,
+    "JUnitSeconds": 322.098,
+    "JUnitSha256": "e4edf8b5e6d7efb30ce103497b7af5ed77e80aa7cd9b8d560d199d222b9934fe",
+    "Report": ".AnnularBoundsCompatibility.absolute.xml",
+    "Suites": [
+      "tests/Convert/Solidworks/SketchDimensionRecords",
+      "tests/Convert/Solidworks/Core/CircleOnly",
+      "tests/Convert/Integration/Fusion/SpanAuthoring",
+      "tests/Convert/Integration/Fusion/SpanMeasurement",
+      "tests/Convert/Api/InputAlias",
+      "tests/Convert/Registry"
+    ],
+    "FailuresRetained": "P03 full/design CheckSolidRead expected join after the separately evidenced first-body create change; repaired in the later targeted result"
+  },
+  "OriginalFailedAttempts": [
+    {
+      "Report": ".AnnularBoundsCompatibility.xml",
+      "Sha256": "b04d32fea52436ee38b522c144e8e1ddf2b55c4a53aff7a85d1ea2e68326577b",
+      "Tests": 102,
+      "Passed": 76,
+      "Failures": 3,
+      "Errors": 23,
+      "ReportedSeconds": 71.25,
+      "Explanation": "The configured D: temp parent did not exist for 23 cases. The D19 CLI child selected the older installed checkout under relative PYTHONPATH. Two first-body assertions also failed."
+    },
+    {
+      "Report": ".AnnularBoundsCompatibility.retry.xml",
+      "Sha256": "b9f1f330df6e4adca3de7431a5b0fee886ebdacbb48fc4908a17241d6733a92a",
+      "Tests": 33,
+      "Passed": 22,
+      "Failures": 11,
+      "Errors": 0,
+      "ReportedSeconds": 102.6,
+      "Explanation": "Temp directory repaired; SDK passed, while CLI children selected the older installed checkout. These CLI results do not verify the intended revision."
+    },
+    {
+      "Report": ".AnnularExactSourceRetry.xml",
+      "Sha256": "2bc27ac93a2dd351e6f40df9752b009df6472565ab61be6584cd47a30ef9a213",
+      "Tests": 1,
+      "Failures": 1,
+      "Explanation": "Exact f1f91baa SDK reads passed; its CLI child selected the older installed checkout under relative PYTHONPATH. No source regression established."
+    }
+  ],
+  "SourceIdentity": {
+    "AuditSha256": "966540da4cff51c7652e58057b26c4f6b26039d2a9fbe30fe9d018d1119feec5",
+    "AuditPath": "D:/KitRuns/SwarmCliSourceIdentity20261201/Audit.json",
+    "RelativePythonPath": "src;Cli",
+    "RelativeChildImported": "C:/Users/jdhar/Desktop/Kit-main",
+    "AbsoluteChildImported": "D:/KitRuns/SwarmCompatibilityIndependent20261201",
+    "Correction": "Use absolute src and Cli paths before each subprocess launch; retain its actual import identity",
+    "Gotcha": "Documentation/Gotchas/Ci/Testing/CliSubprocessCanSelectAnotherCheckout.md"
+  },
+  "TargetedFollowup": {
+    "PreviousResultTree": "252e72637fe74794887c2dca76b80e5bc659d42c",
+    "PreviousLocalFreeze": "413e00e227",
+    "OverlayRanges": [
+      {
+        "From": "f1f91baa335246b65610799dada1a93022ff4f82",
+        "To": "0e40fbef3e1e845f5fcda95065ddb6821c453699"
+      },
+      {
+        "From": "69ba8d57b25028a8e4325c6b5e0468890f40fc32",
+        "To": "716613a156483709c86970044faea0097d7c9654"
+      }
+    ],
+    "ResultTree": "eed4b33856c3fa3e05d5aaf6afff57046eae7e63",
+    "ResultTreeUnchangedAfterChecks": true,
+    "Tests": 12,
+    "Passed": 12,
+    "Failures": 0,
+    "Errors": 0,
+    "Skipped": 0,
+    "ReportedSeconds": 35.8,
+    "JUnitSeconds": 35.771,
+    "JUnitSha256": "beaa61a06bf14de185e01791f10d20ff1d9e0b03f6db2c737034835d9e004c07",
+    "Report": ".LinkedOwnershipRepair.xml",
+    "Suites": [
+      "tests/Convert/Solidworks/SketchDimensionRecords/AnnularSketchOwnershipTests.py",
+      "tests/Convert/Solidworks/SketchDimensionRecords/AnnularCentreReadTests.py",
+      "tests/Convert/Solidworks/Core/CircleOnly/CircleRefuseTests.py",
+      "tests/Convert/Integration/Fusion/SpanMeasurement/DirectSaveTests.py"
+    ],
+    "Limitation": "The full 140-case selection was not rerun on this later tree"
+  },
+  "AnnularReads": {
+    "EarlierTwelveReadCanonicalSha256": "c7e4d48241aad31292e6f9cd9c47ccae2424bec85ccc1faa7c4e65047f971f4e",
+    "LatestSixteenReadCanonicalSha256": "c3655a6960306248a62621269f0c9e57a65fb5e8ae7ea36c488f41346f84db88",
+    "LatestRawReportSha256": "9e92f15e6c74b19df71c6c68ab66b7259a44b83e5688f7c6b725ce7e1b8d7fc7",
+    "Script": "re/solidworks/records/VerifyConcentricSketchOwnership.py",
+    "Arguments": [
+      "--native-root",
+      "D:/KitRuns/SwarmNativeAcceptance20261201Annular",
+      "--expect",
+      "profile-and-radial",
+      "--expect-centre",
+      "--expect-boss"
+    ],
+    "Result": "Four pinned discovery/held-out baseline/restored archives passed full SDK, design SDK, JSON round-trip and fresh-process CLI checks; point identity, driving radius refs, loop order and first-body operation checked",
+    "MergeIntent": "Saved merge request remains separate from the configured first-body create effect",
+    "KitAnnularWriterEvaluated": false,
+    "Unresolved": [
+      "selected annular region/hole ownership",
+      "saved-body producer/partition ownership",
+      "generated annular native qualification"
+    ]
+  },
+  "BlueBoundsReplay": {
+    "report": ".BlueBoundsIndependentReplay.json",
+    "sha256": "860132384da117c6d29364c6a92fc66016b1f44737e1954c69d50ce25c3d62ef",
+    "comparisonSourceRevision": "69ba8d57b25028a8e4325c6b5e0468890f40fc32",
+    "actualLocalHEAD": "e3537d0a28406114a3bef6516549f475cac3dcd6",
+    "actualSourceTree": "252e72637fe74794887c2dca76b80e5bc659d42c",
+    "admittedCapturedControls": 2,
+    "adversarialRefusals": 12,
+    "nativeQualification": false
+  },
+  "BlueNativeVerification": {
+    "sourceTree": "252e72637fe74794887c2dca76b80e5bc659d42c",
+    "summarySHA256": "a9744aeebb6273a2fc4d34ae019b6ec62cdd0e46076cb5e131c111da1d014dd4",
+    "comparisonSHA256": "5b9cfb4cc630a3db014666310a0c3635a978cc4111c12d4ac0b37ef951ac5cef",
+    "rootAuditSHA256": "dadbc0d7cfd06c992358e380383795c927e453b35169664e1e4b47fa72aa1d51",
+    "rootAuditPath": "D:/KitRuns/SwarmIndependentBlueV2Audit20261201/RootAudit.json",
+    "receiptSets": 8,
+    "archives": 6,
+    "lifetimes": 8,
+    "geometryObservationsReplayed": 22,
+    "candidateMaterialObservationsReplayed": 16,
+    "strictAuditDigestsMatched": 4,
+    "savedMaterialRuleReplays": 4,
+    "pendingAllSaves": ["body_texture_mapping", "legacy_appearance"],
+    "controlMaterialRecomputed": false,
+    "publicConversionQualified": false
+  },
+  "Runtime": {
+    "Python": "3.14.6",
+    "Pytest": "9.1.1",
+    "PythonUtf8": true,
+    "PythonDontWriteBytecode": true,
+    "AbsoluteSdkPythonPath": [
+      "D:/KitRuns/SwarmCompatibilityIndependent20261201/src",
+      "D:/KitRuns/SwarmCompatibilityIndependent20261201/Cli"
+    ],
+    "TempParent": "D:/KitRuns/SwarmCompatibilityTemp20261201"
+  },
+  "PullRequests": {
+    "ObservedAt": "2026-12-01 15:55:44 UTC",
+    "Rows": [
+      {
+        "number": 437,
+        "title": "feat(research): consolidate reader and writer verification",
+        "url": "https://github.com/TryUniCAD/Kit/pull/437",
+        "author": "Stephen316",
+        "headBranch": "codex/swarm-shared-semantic-20261201",
+        "headSha": "bbf6043131aaa77f277cee9dca6e30906ca06e10",
+        "baseBranch": "main",
+        "baseSha": "1fd8c71979baabf6034a6e9de88362d468b73a15",
+        "state": "open",
+        "isDraft": false,
+        "observedOn": "2026-12-01",
+        "mergeable": true,
+        "mergeableState": "blocked"
+      },
+      {
+        "number": 440,
+        "title": "feat(solidworks): preserve boss ownership and measured readback",
+        "url": "https://github.com/TryUniCAD/Kit/pull/440",
+        "author": "Stephen316",
+        "headBranch": "codex/swarm-sw-semantic-closure",
+        "headSha": "0e40fbef3e1e845f5fcda95065ddb6821c453699",
+        "baseBranch": "main",
+        "baseSha": "304b8b6ec5914c0cfcc3aca4fcc0c88d905e6887",
+        "state": "open",
+        "isDraft": false,
+        "observedOn": "2026-12-01",
+        "mergeable": true,
+        "mergeableState": "blocked"
+      },
+      {
+        "number": 441,
+        "title": "feat(fusion): extend strict reads and verify measured circular spans",
+        "url": "https://github.com/TryUniCAD/Kit/pull/441",
+        "author": "Stephen316",
+        "headBranch": "codex/fusion-closure-20261201",
+        "headSha": "13a25915cddb72b117ae37354bd86ccfea9deebf",
+        "baseBranch": "feat/decoded-cad-read-write-20261127",
+        "baseSha": "a0ef4d2e03122a02a0d12b3762263f86d014c913",
+        "state": "open",
+        "isDraft": false,
+        "observedOn": "2026-12-01",
+        "mergeable": null,
+        "mergeableState": "unknown"
+      }
+    ],
+    "Interpretation": "Observed PR heads are not equivalent to the tested composed trees; later changes require applicable fresh verification"
+  },
+  "Limits": [
+    "No full source-semantic, portable writer or cross-format milestone closes",
+    "Local SDK/CLI checks, offline native replay, PR CI and merge-group acceptance are distinct",
+    "Blue retains two linked material identity differences and both saved compatibility groups; no publication receipt issued",
+    "Independent green native and mapping-rule held-out evidence remains pending at this checkpoint",
+    "Old failures and immutable records are preserved",
+    "No merge, queue enrollment or auto-merge was authorized or performed"
+  ]
+}

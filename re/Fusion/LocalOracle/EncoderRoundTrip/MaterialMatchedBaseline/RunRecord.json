@@ -1,0 +1,27 @@
+{
+  "scope": "exact independently measured edited baseline cuboid publication",
+  "oracle_worktree_base": "304b8b6ec5914c0cfcc3aca4fcc0c88d905e6887",
+  "candidate_sha256": "8865a3153326e52034c9110ccfe5c14ec857d2bde524a723c8144bd8907abc8a",
+  "source_sha256": "dc2e0269311de79c13c3617b6febe9cd47a707d92968903b1c4ed5dfff9625e7",
+  "encoder_run_fingerprint": "d234a305703e8e9abb6c8d9c27503a0208fe841d0bf91d5e7606b3557c30ace8",
+  "encoder_sdk_revision": "a529ff98cb7624982bb05a41c1ab7c07eaed6a38",
+  "fusion_build": "2706.1.17",
+  "measurement_script_sha256": "7a92f86025d0670697d1cfb97a3a192c00394fc4212e254c1e07909aa847ee92",
+  "batch_sha256": "5195e40e257b0731e36d95a986577c9d7109ee6d96fc087fd7a5c67cde5d1796",
+  "stage_pids": {
+    "ControlBefore": 11140,
+    "Candidate": 22976,
+    "Reopen": 17816,
+    "ControlAfter": 26612
+  },
+  "raw_stages_archive_sha256": "7d125f57774af5d2e627a72d67cfb4be32429f93419a2b57feffa6fce49f7e5a",
+  "normalized_receipt_sha256": "3048703acd158526eb9c2930dcf25ab2232aea5e6af2ffb23865bc468c8e5f15",
+  "strict_cli_revision": "3c56f031986e5189fb43570f0ec8026f7e492974",
+  "strict_cli_exit_code": 0,
+  "published_sha256": "8865a3153326e52034c9110ccfe5c14ec857d2bde524a723c8144bd8907abc8a",
+  "published_byte_count": 100168,
+  "vendor_loadable": true,
+  "application_usable": true,
+  "dropped": [],
+  "measurement_script_line_endings": "CRLF"
+}

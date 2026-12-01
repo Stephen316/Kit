@@ -1,0 +1,2509 @@
+{
+  "scope": "Two separately controlled public preparation endpoint palette candidate lifecycle measurements",
+  "packet_sha256": "b1585291f55e5c114b867ba24b0b094bfaacc0e538362622580ea92ab53d0cda",
+  "producer_revision": "5db8d7467b364aaefccfe3a3049aa07449b8f978",
+  "producer_entry_git_blob_sha256": "138a76fe9d9d3d3007b9ef6ebf822646180ff8694241502d59262e9e7a5eaf00",
+  "strict_sdk_revision": "5db8d7467b364aaefccfe3a3049aa07449b8f978",
+  "native_plan_sha256": "29afe1dc96811cff08fc22ba60758b8aacd792af04756461e9a22144f09907ac",
+  "independent_material_inventory_audit_sha256": "0c8012dd6356fb3fcd729f7e86fef74de1809b97410d5dd98c3088f099c110b9",
+  "fusion_build": "2706.1.17",
+  "native_runner_sha256": {
+    "Launch.py": "28f476a2788accd9be2854ef5d94bde45c9134f8244f97ceaa6f53e20a104f60",
+    "ModelStage.py": "ded53a6c2e7422c4216ca7557eae2f281160723cb19601296b888932eab21ad6",
+    "ReadSaves.py": "0b561f16ac9d052ed7468eaba549bbae09a3d57c6b1ce59d5f64d26705c8d0c0",
+    "TypedAudit.py": "972c6f441c744b9727beb6ccd6575b2794a6668e6ac893c8f20b01f47b9edf4c"
+  },
+  "cases": {
+    "PaletteCyanDiscovery": {
+      "candidate_sha256": "49e60d1e556b766be3ff3a28ebf54b93d2217421ae2587620d4df62b08f5d189",
+      "neutral_source_sha256": "fab778357cbde579cd668256196f24a395c4c5b7fbb8ae26fb663f5d0b7a05d7",
+      "original_saved_snapshot_cap_bits": {
+        "EllipseNode": [
+          "-0x1.ecccccccccccdp-1",
+          "0x1.184189374bc6bp+1"
+        ],
+        "PlaneNode": [
+          "-0x1.ecccccccccccdp-1",
+          "0x1.184189374bc6bp+1"
+        ],
+        "PointNode": [
+          "-0x1.ecccccccccccdp-1",
+          "0x1.184189374bc6bp+1"
+        ]
+      },
+      "original_material_identity": {
+        "physical_id": "64e42900-6eff-4ac0-a563-0a3342838dcd",
+        "physical_structural_schema": [
+          "StructuralBasicSchema"
+        ],
+        "physical_intrinsic_appearance_id": "fc074ded-9a65-420a-81db-8c9cc742c782",
+        "body_linked_appearance_id": "fc074ded-9a65-420a-81db-8c9cc742c782",
+        "shares_same_appearance_asset": true
+      },
+      "original_strict_graph_sha256": "143b0aca319e655bc8b319c6fbbaa70bb038033cfa1b560759d290e870b0b148",
+      "native_summary_sha256": "886c05b093f9603857f5c7756c26da6514cea5513634ed762560e786bc8a24e2",
+      "scope_summary_sha256": "8853787b4bd793dd30cdbc4c89f42f477eb62feaa21b1d4858c0db3686d31d0a",
+      "private_saved_archive_and_full_material_inventory_audit_sha256": "e41782f98865bc8725cdcabcf44ca42670311dfc58ef10bc9ea82276326da656",
+      "private_complete_neutral_graph_difference_sha256": "3a24ca8fd7edff5474900f6941e06987c538f303675c3095f7eb68bc120fafec",
+      "ordered_native_stages": [
+        {
+          "phase": "ControlBefore",
+          "input_sha256": null,
+          "raw_stage_sha256": "bbac6de9f2f98e54bf07a99cbe3aaa7fab2a75b9f0d25c1566d9c344354399bb",
+          "native_status": "passed",
+          "dispatch_sha256": "ecbfa533164949b7b62275a1656d4ffbd43ad1c0104c0c19ea7b96da76f79998",
+          "process_pid": 2032,
+          "process_creation_filetime": 134406045260167041,
+          "typed_control_gate_sha256": "f569fa52969511bb7d756faa0d9d62c8d349da030fc0857e103683ef9147b8d8",
+          "control_saved_sha256": "fcf8f53be03da881f99169cbdb3f5ad4bd317bac5845b7704fb0dae610a73717",
+          "control_checks": {
+            "drawable_active_projection_qualified": true,
+            "strict_material_name": true,
+            "typed_visible_color_exact": true,
+            "strict_visible_color_exact": true,
+            "typed_density_exact": true,
+            "typed_saved_finish_exact": true,
+            "physical_to_body_visual_alias_agrees": false,
+            "physical_aspect_and_complete_archive_qualified": false
+          },
+          "control_typed_material_identity": {
+            "physical_id": "2F5F8417-AAD1-4CE1-AA6B-A293B971B6FF",
+            "physical_structural_schema": [
+              "StructuralPlasticSchema"
+            ],
+            "physical_intrinsic_appearance_id": "6CA35F7D-12F6-4016-8C59-A2090CD278E7",
+            "body_linked_appearance_id": "2FB44D8B-4F1C-4D58-A871-958ACC1F108B_Post2015",
+            "shares_same_appearance_asset": false
+          },
+          "control_density_channels": {
+            "authored": {
+              "native_body_density_kg_cm3": 0.0016849999999999999,
+              "native_body_density_kg_cm3_bits": "0x1.b9b66f9335d24p-10",
+              "direct_body_density_times_one_million_kg_m3": 1684.9999999999998,
+              "direct_converted_density_bits": "0x1.a53ffffffffffp+10",
+              "native_explicit_structural_density_property": 1685.0,
+              "native_explicit_structural_density_bits": "0x1.a540000000000p+10",
+              "explicit_vs_converted_density_ulp": 1
+            },
+            "opened": {
+              "native_body_density_kg_cm3": 0.0016849999999999999,
+              "native_body_density_kg_cm3_bits": "0x1.b9b66f9335d24p-10",
+              "direct_body_density_times_one_million_kg_m3": 1684.9999999999998,
+              "direct_converted_density_bits": "0x1.a53ffffffffffp+10",
+              "native_explicit_structural_density_property": 1685.0,
+              "native_explicit_structural_density_bits": "0x1.a540000000000p+10",
+              "explicit_vs_converted_density_ulp": 1
+            },
+            "rebuilt": {
+              "native_body_density_kg_cm3": 0.0016849999999999999,
+              "native_body_density_kg_cm3_bits": "0x1.b9b66f9335d24p-10",
+              "direct_body_density_times_one_million_kg_m3": 1684.9999999999998,
+              "direct_converted_density_bits": "0x1.a53ffffffffffp+10",
+              "native_explicit_structural_density_property": 1685.0,
+              "native_explicit_structural_density_bits": "0x1.a540000000000p+10",
+              "explicit_vs_converted_density_ulp": 1
+            }
+          },
+          "native_body_appearance_source_by_state": {
+            "authored": {
+              "code": 1,
+              "documented_name": "BodyAppearanceSource"
+            },
+            "opened": {
+              "code": 1,
+              "documented_name": "BodyAppearanceSource"
+            },
+            "rebuilt": {
+              "code": 1,
+              "documented_name": "BodyAppearanceSource"
+            }
+          }
+        },
+        {
+          "phase": "Probe1Candidate",
+          "input_sha256": "49e60d1e556b766be3ff3a28ebf54b93d2217421ae2587620d4df62b08f5d189",
+          "raw_stage_sha256": "486f20baca4e8e10f2dd2f0f5c6fd47804d5d47f8dd4027e5ef467b2f0f6bb74",
+          "native_status": "passed",
+          "dispatch_sha256": "dfec35561e3e1b10fe4411992e8ff410ff36ee477f039a2d40ebe1d8f6bc9f87",
+          "process_pid": 42172,
+          "process_creation_filetime": 134406045571280020,
+          "native_body_appearance_source_by_state": {
+            "opened": {
+              "code": 0,
+              "documented_name": "MaterialAppearanceSource"
+            },
+            "rebuilt": {
+              "code": 0,
+              "documented_name": "MaterialAppearanceSource"
+            },
+            "edited": {
+              "code": 0,
+              "documented_name": "MaterialAppearanceSource"
+            },
+            "restored": {
+              "code": 0,
+              "documented_name": "MaterialAppearanceSource"
+            }
+          }
+        },
+        {
+          "phase": "Probe1ReopenEdited",
+          "input_sha256": "19d4e9c64c904d40430358ed09ecf76ebd1bd375cfef0fd5916629765b0275ed",
+          "raw_stage_sha256": "8907d801a4cb9016de6293905ccad164e77dff1fe18048fa26f554860a84b156",
+          "native_status": "passed",
+          "dispatch_sha256": "f0f9e02a8bce4151b10020bf354fd1ef6fcaaf677652f74350fb50049bdbf8c1",
+          "process_pid": 36196,
+          "process_creation_filetime": 134406045819486458,
+          "native_body_appearance_source_by_state": {
+            "opened": {
+              "code": 0,
+              "documented_name": "MaterialAppearanceSource"
+            },
+            "rebuilt": {
+              "code": 0,
+              "documented_name": "MaterialAppearanceSource"
+            }
+          }
+        },
+        {
+          "phase": "Probe1ReopenRestored",
+          "input_sha256": "f9ef5efbed58a8aebad3c0a719e26611ad2514431c4a7ac01f4a1c91da1d8f59",
+          "raw_stage_sha256": "1bf843a39948b880ce86199d59abc67dbad66fd181f5cab22a502517e96e4187",
+          "native_status": "passed",
+          "dispatch_sha256": "898e2f928e77cdf2038e73e0aec5d026dfdea33ddaf366f8f5218e2069977265",
+          "process_pid": 40480,
+          "process_creation_filetime": 134406046112319194,
+          "native_body_appearance_source_by_state": {
+            "opened": {
+              "code": 0,
+              "documented_name": "MaterialAppearanceSource"
+            },
+            "rebuilt": {
+              "code": 0,
+              "documented_name": "MaterialAppearanceSource"
+            }
+          }
+        },
+        {
+          "phase": "Probe2Candidate",
+          "input_sha256": "49e60d1e556b766be3ff3a28ebf54b93d2217421ae2587620d4df62b08f5d189",
+          "raw_stage_sha256": "4719c216307d3a53591ff9ef24da0f8ffc81fca4162ca61315a2dc8cede79d0d",
+          "native_status": "passed",
+          "dispatch_sha256": "a4f1a96670c1fa322e99291a3fbcc171017df08f0d1280b90bdc35207561ce5c",
+          "process_pid": 30592,
+          "process_creation_filetime": 134406046438948041,
+          "native_body_appearance_source_by_state": {
+            "opened": {
+              "code": 0,
+              "documented_name": "MaterialAppearanceSource"
+            },
+            "rebuilt": {
+              "code": 0,
+              "documented_name": "MaterialAppearanceSource"
+            },
+            "edited": {
+              "code": 0,
+              "documented_name": "MaterialAppearanceSource"
+            },
+            "restored": {
+              "code": 0,
+              "documented_name": "MaterialAppearanceSource"
+            }
+          }
+        },
+        {
+          "phase": "Probe2ReopenEdited",
+          "input_sha256": "2c240adcceea5b4b09fb8e0857cca413af00ca5f05c1251da324d06f2c61cf3c",
+          "raw_stage_sha256": "74f90f28b21d5fa5d05a6adf96b73d319666f595afde00d16860f351090fd6f9",
+          "native_status": "passed",
+          "dispatch_sha256": "fcd202432bc2ee735c01538694b7e6da87d9e0b01001007648389d6bfeae888e",
+          "process_pid": 38340,
+          "process_creation_filetime": 134406046811866127,
+          "native_body_appearance_source_by_state": {
+            "opened": {
+              "code": 0,
+              "documented_name": "MaterialAppearanceSource"
+            },
+            "rebuilt": {
+              "code": 0,
+              "documented_name": "MaterialAppearanceSource"
+            }
+          }
+        },
+        {
+          "phase": "Probe2ReopenRestored",
+          "input_sha256": "f7713fb405709ab46ae2f96766fba4a5c06fb379770a4a424c4309d74057b629",
+          "raw_stage_sha256": "f5b7a65ecf2d46ba11ef765a20c870f6e445192a0c202a6ba043ca80eb149fb4",
+          "native_status": "passed",
+          "dispatch_sha256": "912be38532516b6abbe33df1f43b75a551ca89754adc54a9020795bb30a6a14f",
+          "process_pid": 42800,
+          "process_creation_filetime": 134406047142533879,
+          "native_body_appearance_source_by_state": {
+            "opened": {
+              "code": 0,
+              "documented_name": "MaterialAppearanceSource"
+            },
+            "rebuilt": {
+              "code": 0,
+              "documented_name": "MaterialAppearanceSource"
+            }
+          }
+        },
+        {
+          "phase": "ControlAfter",
+          "input_sha256": null,
+          "raw_stage_sha256": "c65a43da6cf93b08d6a5752b0aaa7f9056fe7aedede28123bb3f43adaade72c0",
+          "native_status": "passed",
+          "dispatch_sha256": "59960a9db6fba383c18d166e3fc5082b5e928c8b97de011c7746d0c0981fdee3",
+          "process_pid": 21192,
+          "process_creation_filetime": 134406047449270446,
+          "typed_control_gate_sha256": "b57ce56c20278baa152a019a9ec5fb6ba0dcd68720869f8e4fc51ea50869bb69",
+          "control_saved_sha256": "389beee0e7753dde0fff056f6d2dff5b84d6ffa5e300de34b69ea95c954a0cba",
+          "control_checks": {
+            "drawable_active_projection_qualified": true,
+            "strict_material_name": true,
+            "typed_visible_color_exact": true,
+            "strict_visible_color_exact": true,
+            "typed_density_exact": true,
+            "typed_saved_finish_exact": true,
+            "physical_to_body_visual_alias_agrees": false,
+            "physical_aspect_and_complete_archive_qualified": false
+          },
+          "control_typed_material_identity": {
+            "physical_id": "5753B271-7D95-4724-9F17-F62DD5E50FFF",
+            "physical_structural_schema": [
+              "StructuralPlasticSchema"
+            ],
+            "physical_intrinsic_appearance_id": "5FA85A26-FE99-42BC-92EE-E68C7E734854",
+            "body_linked_appearance_id": "0A0F1CA6-E899-4F3F-8FDE-C6E48EB5C52F_Post2015",
+            "shares_same_appearance_asset": false
+          },
+          "control_density_channels": {
+            "authored": {
+              "native_body_density_kg_cm3": 0.0016849999999999999,
+              "native_body_density_kg_cm3_bits": "0x1.b9b66f9335d24p-10",
+              "direct_body_density_times_one_million_kg_m3": 1684.9999999999998,
+              "direct_converted_density_bits": "0x1.a53ffffffffffp+10",
+              "native_explicit_structural_density_property": 1685.0,
+              "native_explicit_structural_density_bits": "0x1.a540000000000p+10",
+              "explicit_vs_converted_density_ulp": 1
+            },
+            "opened": {
+              "native_body_density_kg_cm3": 0.0016849999999999999,
+              "native_body_density_kg_cm3_bits": "0x1.b9b66f9335d24p-10",
+              "direct_body_density_times_one_million_kg_m3": 1684.9999999999998,
+              "direct_converted_density_bits": "0x1.a53ffffffffffp+10",
+              "native_explicit_structural_density_property": 1685.0,
+              "native_explicit_structural_density_bits": "0x1.a540000000000p+10",
+              "explicit_vs_converted_density_ulp": 1
+            },
+            "rebuilt": {
+              "native_body_density_kg_cm3": 0.0016849999999999999,
+              "native_body_density_kg_cm3_bits": "0x1.b9b66f9335d24p-10",
+              "direct_body_density_times_one_million_kg_m3": 1684.9999999999998,
+              "direct_converted_density_bits": "0x1.a53ffffffffffp+10",
+              "native_explicit_structural_density_property": 1685.0,
+              "native_explicit_structural_density_bits": "0x1.a540000000000p+10",
+              "explicit_vs_converted_density_ulp": 1
+            }
+          },
+          "native_body_appearance_source_by_state": {
+            "authored": {
+              "code": 1,
+              "documented_name": "BodyAppearanceSource"
+            },
+            "opened": {
+              "code": 1,
+              "documented_name": "BodyAppearanceSource"
+            },
+            "rebuilt": {
+              "code": 1,
+              "documented_name": "BodyAppearanceSource"
+            }
+          }
+        }
+      ],
+      "native_probe_measurements": {
+        "Probe1Candidate": {
+          "opened": {
+            "expressions": {
+              "d1": "21.89500 mm",
+              "d3": "9.625 mm"
+            },
+            "driver_cm_bits": {
+              "d1": "0x1.184189374bc6bp+1",
+              "d3": "0x1.ecccccccccccdp-1"
+            },
+            "cap_cm_bits": [
+              "-0x1.ecccccccccccdp-1",
+              "0x1.184189374bc6bp+1"
+            ],
+            "native_density_channels": {
+              "native_body_density_kg_cm3": 0.0016849999999999999,
+              "native_body_density_kg_cm3_bits": "0x1.b9b66f9335d24p-10",
+              "direct_body_density_times_one_million_kg_m3": 1684.9999999999998,
+              "direct_converted_density_bits": "0x1.a53ffffffffffp+10",
+              "native_explicit_structural_density_property": 1685.0,
+              "native_explicit_structural_density_bits": "0x1.a540000000000p+10",
+              "explicit_vs_converted_density_ulp": 1
+            },
+            "volume_cm3": 1.949902129780536,
+            "mass_kg": 0.0032855850886802733,
+            "cap_bits_planes_rims_vertices_exact": true,
+            "exact_driver_expression_and_internal_bits": true,
+            "native_bound_ulp_delta": [
+              0,
+              0
+            ],
+            "scope_checks_passed": true,
+            "active_appearance_native_id": "46eb9e46-ba08-40a5-934c-715971930a18",
+            "intrinsic_appearance_native_id": "46eb9e46-ba08-40a5-934c-715971930a18",
+            "native_appearance_ids_shared": true
+          },
+          "rebuilt": {
+            "expressions": {
+              "d1": "21.89500 mm",
+              "d3": "9.625 mm"
+            },
+            "driver_cm_bits": {
+              "d1": "0x1.184189374bc6bp+1",
+              "d3": "0x1.ecccccccccccdp-1"
+            },
+            "cap_cm_bits": [
+              "-0x1.ecccccccccccdp-1",
+              "0x1.184189374bc6bp+1"
+            ],
+            "native_density_channels": {
+              "native_body_density_kg_cm3": 0.0016849999999999999,
+              "native_body_density_kg_cm3_bits": "0x1.b9b66f9335d24p-10",
+              "direct_body_density_times_one_million_kg_m3": 1684.9999999999998,
+              "direct_converted_density_bits": "0x1.a53ffffffffffp+10",
+              "native_explicit_structural_density_property": 1685.0,
+              "native_explicit_structural_density_bits": "0x1.a540000000000p+10",
+              "explicit_vs_converted_density_ulp": 1
+            },
+            "volume_cm3": 1.9499021297805366,
+            "mass_kg": 0.0032855850886802746,
+            "cap_bits_planes_rims_vertices_exact": true,
+            "exact_driver_expression_and_internal_bits": true,
+            "native_bound_ulp_delta": [
+              0,
+              0
+            ],
+            "scope_checks_passed": true,
+            "active_appearance_native_id": "46eb9e46-ba08-40a5-934c-715971930a18",
+            "intrinsic_appearance_native_id": "46eb9e46-ba08-40a5-934c-715971930a18",
+            "native_appearance_ids_shared": true
+          },
+          "edited": {
+            "expressions": {
+              "d1": "26.109 mm",
+              "d3": "9.625 mm"
+            },
+            "driver_cm_bits": {
+              "d1": "0x1.4e31f8a0902dfp+1",
+              "d3": "0x1.ecccccccccccdp-1"
+            },
+            "cap_cm_bits": [
+              "-0x1.ecccccccccccdp-1",
+              "0x1.4e31f8a0902dfp+1"
+            ],
+            "native_density_channels": {
+              "native_body_density_kg_cm3": 0.0016849999999999999,
+              "native_body_density_kg_cm3_bits": "0x1.b9b66f9335d24p-10",
+              "direct_body_density_times_one_million_kg_m3": 1684.9999999999998,
+              "direct_converted_density_bits": "0x1.a53ffffffffffp+10",
+              "native_explicit_structural_density_property": 1685.0,
+              "native_explicit_structural_density_bits": "0x1.a540000000000p+10",
+              "explicit_vs_converted_density_ulp": 1
+            },
+            "volume_cm3": 2.210590187359699,
+            "mass_kg": 0.0037248444657011722,
+            "cap_bits_planes_rims_vertices_exact": true,
+            "exact_driver_expression_and_internal_bits": true,
+            "native_bound_ulp_delta": [
+              0,
+              0
+            ],
+            "scope_checks_passed": true,
+            "active_appearance_native_id": "46eb9e46-ba08-40a5-934c-715971930a18",
+            "intrinsic_appearance_native_id": "46eb9e46-ba08-40a5-934c-715971930a18",
+            "native_appearance_ids_shared": true
+          },
+          "restored": {
+            "expressions": {
+              "d1": "21.89500 mm",
+              "d3": "9.625 mm"
+            },
+            "driver_cm_bits": {
+              "d1": "0x1.184189374bc6bp+1",
+              "d3": "0x1.ecccccccccccdp-1"
+            },
+            "cap_cm_bits": [
+              "-0x1.ecccccccccccdp-1",
+              "0x1.184189374bc6bp+1"
+            ],
+            "native_density_channels": {
+              "native_body_density_kg_cm3": 0.0016849999999999999,
+              "native_body_density_kg_cm3_bits": "0x1.b9b66f9335d24p-10",
+              "direct_body_density_times_one_million_kg_m3": 1684.9999999999998,
+              "direct_converted_density_bits": "0x1.a53ffffffffffp+10",
+              "native_explicit_structural_density_property": 1685.0,
+              "native_explicit_structural_density_bits": "0x1.a540000000000p+10",
+              "explicit_vs_converted_density_ulp": 1
+            },
+            "volume_cm3": 1.9499021297805366,
+            "mass_kg": 0.0032855850886802746,
+            "cap_bits_planes_rims_vertices_exact": true,
+            "exact_driver_expression_and_internal_bits": true,
+            "native_bound_ulp_delta": [
+              0,
+              0
+            ],
+            "scope_checks_passed": true,
+            "active_appearance_native_id": "46eb9e46-ba08-40a5-934c-715971930a18",
+            "intrinsic_appearance_native_id": "46eb9e46-ba08-40a5-934c-715971930a18",
+            "native_appearance_ids_shared": true
+          }
+        },
+        "Probe1ReopenEdited": {
+          "opened": {
+            "expressions": {
+              "d1": "26.109 mm",
+              "d3": "9.625 mm"
+            },
+            "driver_cm_bits": {
+              "d1": "0x1.4e31f8a0902dfp+1",
+              "d3": "0x1.ecccccccccccdp-1"
+            },
+            "cap_cm_bits": [
+              "-0x1.ecccccccccccdp-1",
+              "0x1.4e31f8a0902dfp+1"
+            ],
+            "native_density_channels": {
+              "native_body_density_kg_cm3": 0.0016849999999999999,
+              "native_body_density_kg_cm3_bits": "0x1.b9b66f9335d24p-10",
+              "direct_body_density_times_one_million_kg_m3": 1684.9999999999998,
+              "direct_converted_density_bits": "0x1.a53ffffffffffp+10",
+              "native_explicit_structural_density_property": 1685.0,
+              "native_explicit_structural_density_bits": "0x1.a540000000000p+10",
+              "explicit_vs_converted_density_ulp": 1
+            },
+            "volume_cm3": 2.210590187359699,
+            "mass_kg": 0.0037248444657011722,
+            "cap_bits_planes_rims_vertices_exact": true,
+            "exact_driver_expression_and_internal_bits": true,
+            "native_bound_ulp_delta": [
+              0,
+              0
+            ],
+            "scope_checks_passed": true,
+            "active_appearance_native_id": "46eb9e46-ba08-40a5-934c-715971930a18",
+            "intrinsic_appearance_native_id": "46eb9e46-ba08-40a5-934c-715971930a18",
+            "native_appearance_ids_shared": true
+          },
+          "rebuilt": {
+            "expressions": {
+              "d1": "26.109 mm",
+              "d3": "9.625 mm"
+            },
+            "driver_cm_bits": {
+              "d1": "0x1.4e31f8a0902dfp+1",
+              "d3": "0x1.ecccccccccccdp-1"
+            },
+            "cap_cm_bits": [
+              "-0x1.ecccccccccccdp-1",
+              "0x1.4e31f8a0902dfp+1"
+            ],
+            "native_density_channels": {
+              "native_body_density_kg_cm3": 0.0016849999999999999,
+              "native_body_density_kg_cm3_bits": "0x1.b9b66f9335d24p-10",
+              "direct_body_density_times_one_million_kg_m3": 1684.9999999999998,
+              "direct_converted_density_bits": "0x1.a53ffffffffffp+10",
+              "native_explicit_structural_density_property": 1685.0,
+              "native_explicit_structural_density_bits": "0x1.a540000000000p+10",
+              "explicit_vs_converted_density_ulp": 1
+            },
+            "volume_cm3": 2.210590187359699,
+            "mass_kg": 0.0037248444657011722,
+            "cap_bits_planes_rims_vertices_exact": true,
+            "exact_driver_expression_and_internal_bits": true,
+            "native_bound_ulp_delta": [
+              0,
+              0
+            ],
+            "scope_checks_passed": true,
+            "active_appearance_native_id": "46eb9e46-ba08-40a5-934c-715971930a18",
+            "intrinsic_appearance_native_id": "46eb9e46-ba08-40a5-934c-715971930a18",
+            "native_appearance_ids_shared": true
+          }
+        },
+        "Probe1ReopenRestored": {
+          "opened": {
+            "expressions": {
+              "d1": "21.89500 mm",
+              "d3": "9.625 mm"
+            },
+            "driver_cm_bits": {
+              "d1": "0x1.184189374bc6bp+1",
+              "d3": "0x1.ecccccccccccdp-1"
+            },
+            "cap_cm_bits": [
+              "-0x1.ecccccccccccdp-1",
+              "0x1.184189374bc6bp+1"
+            ],
+            "native_density_channels": {
+              "native_body_density_kg_cm3": 0.0016849999999999999,
+              "native_body_density_kg_cm3_bits": "0x1.b9b66f9335d24p-10",
+              "direct_body_density_times_one_million_kg_m3": 1684.9999999999998,
+              "direct_converted_density_bits": "0x1.a53ffffffffffp+10",
+              "native_explicit_structural_density_property": 1685.0,
+              "native_explicit_structural_density_bits": "0x1.a540000000000p+10",
+              "explicit_vs_converted_density_ulp": 1
+            },
+            "volume_cm3": 1.9499021297805366,
+            "mass_kg": 0.0032855850886802746,
+            "cap_bits_planes_rims_vertices_exact": true,
+            "exact_driver_expression_and_internal_bits": true,
+            "native_bound_ulp_delta": [
+              0,
+              0
+            ],
+            "scope_checks_passed": true,
+            "active_appearance_native_id": "46eb9e46-ba08-40a5-934c-715971930a18",
+            "intrinsic_appearance_native_id": "46eb9e46-ba08-40a5-934c-715971930a18",
+            "native_appearance_ids_shared": true
+          },
+          "rebuilt": {
+            "expressions": {
+              "d1": "21.89500 mm",
+              "d3": "9.625 mm"
+            },
+            "driver_cm_bits": {
+              "d1": "0x1.184189374bc6bp+1",
+              "d3": "0x1.ecccccccccccdp-1"
+            },
+            "cap_cm_bits": [
+              "-0x1.ecccccccccccdp-1",
+              "0x1.184189374bc6bp+1"
+            ],
+            "native_density_channels": {
+              "native_body_density_kg_cm3": 0.0016849999999999999,
+              "native_body_density_kg_cm3_bits": "0x1.b9b66f9335d24p-10",
+              "direct_body_density_times_one_million_kg_m3": 1684.9999999999998,
+              "direct_converted_density_bits": "0x1.a53ffffffffffp+10",
+              "native_explicit_structural_density_property": 1685.0,
+              "native_explicit_structural_density_bits": "0x1.a540000000000p+10",
+              "explicit_vs_converted_density_ulp": 1
+            },
+            "volume_cm3": 1.9499021297805366,
+            "mass_kg": 0.0032855850886802746,
+            "cap_bits_planes_rims_vertices_exact": true,
+            "exact_driver_expression_and_internal_bits": true,
+            "native_bound_ulp_delta": [
+              0,
+              0
+            ],
+            "scope_checks_passed": true,
+            "active_appearance_native_id": "46eb9e46-ba08-40a5-934c-715971930a18",
+            "intrinsic_appearance_native_id": "46eb9e46-ba08-40a5-934c-715971930a18",
+            "native_appearance_ids_shared": true
+          }
+        },
+        "Probe2Candidate": {
+          "opened": {
+            "expressions": {
+              "d1": "21.89500 mm",
+              "d3": "9.625 mm"
+            },
+            "driver_cm_bits": {
+              "d1": "0x1.184189374bc6bp+1",
+              "d3": "0x1.ecccccccccccdp-1"
+            },
+            "cap_cm_bits": [
+              "-0x1.ecccccccccccdp-1",
+              "0x1.184189374bc6bp+1"
+            ],
+            "native_density_channels": {
+              "native_body_density_kg_cm3": 0.0016849999999999999,
+              "native_body_density_kg_cm3_bits": "0x1.b9b66f9335d24p-10",
+              "direct_body_density_times_one_million_kg_m3": 1684.9999999999998,
+              "direct_converted_density_bits": "0x1.a53ffffffffffp+10",
+              "native_explicit_structural_density_property": 1685.0,
+              "native_explicit_structural_density_bits": "0x1.a540000000000p+10",
+              "explicit_vs_converted_density_ulp": 1
+            },
+            "volume_cm3": 1.949902129780536,
+            "mass_kg": 0.0032855850886802733,
+            "cap_bits_planes_rims_vertices_exact": true,
+            "exact_driver_expression_and_internal_bits": true,
+            "native_bound_ulp_delta": [
+              0,
+              0
+            ],
+            "scope_checks_passed": true,
+            "active_appearance_native_id": "46eb9e46-ba08-40a5-934c-715971930a18",
+            "intrinsic_appearance_native_id": "46eb9e46-ba08-40a5-934c-715971930a18",
+            "native_appearance_ids_shared": true
+          },
+          "rebuilt": {
+            "expressions": {
+              "d1": "21.89500 mm",
+              "d3": "9.625 mm"
+            },
+            "driver_cm_bits": {
+              "d1": "0x1.184189374bc6bp+1",
+              "d3": "0x1.ecccccccccccdp-1"
+            },
+            "cap_cm_bits": [
+              "-0x1.ecccccccccccdp-1",
+              "0x1.184189374bc6bp+1"
+            ],
+            "native_density_channels": {
+              "native_body_density_kg_cm3": 0.0016849999999999999,
+              "native_body_density_kg_cm3_bits": "0x1.b9b66f9335d24p-10",
+              "direct_body_density_times_one_million_kg_m3": 1684.9999999999998,
+              "direct_converted_density_bits": "0x1.a53ffffffffffp+10",
+              "native_explicit_structural_density_property": 1685.0,
+              "native_explicit_structural_density_bits": "0x1.a540000000000p+10",
+              "explicit_vs_converted_density_ulp": 1
+            },
+            "volume_cm3": 1.9499021297805366,
+            "mass_kg": 0.0032855850886802746,
+            "cap_bits_planes_rims_vertices_exact": true,
+            "exact_driver_expression_and_internal_bits": true,
+            "native_bound_ulp_delta": [
+              0,
+              0
+            ],
+            "scope_checks_passed": true,
+            "active_appearance_native_id": "46eb9e46-ba08-40a5-934c-715971930a18",
+            "intrinsic_appearance_native_id": "46eb9e46-ba08-40a5-934c-715971930a18",
+            "native_appearance_ids_shared": true
+          },
+          "edited": {
+            "expressions": {
+              "d1": "21.89500 mm",
+              "d3": "7.335 mm"
+            },
+            "driver_cm_bits": {
+              "d1": "0x1.184189374bc6bp+1",
+              "d3": "0x1.778d4fdf3b646p-1"
+            },
+            "cap_cm_bits": [
+              "-0x1.778d4fdf3b646p-1",
+              "0x1.184189374bc6bp+1"
+            ],
+            "native_density_channels": {
+              "native_body_density_kg_cm3": 0.0016849999999999999,
+              "native_body_density_kg_cm3_bits": "0x1.b9b66f9335d24p-10",
+              "direct_body_density_times_one_million_kg_m3": 1684.9999999999998,
+              "direct_converted_density_bits": "0x1.a53ffffffffffp+10",
+              "native_explicit_structural_density_property": 1685.0,
+              "native_explicit_structural_density_bits": "0x1.a540000000000p+10",
+              "explicit_vs_converted_density_ulp": 1
+            },
+            "volume_cm3": 1.8082372859608213,
+            "mass_kg": 0.0030468798268440487,
+            "cap_bits_planes_rims_vertices_exact": true,
+            "exact_driver_expression_and_internal_bits": true,
+            "native_bound_ulp_delta": [
+              0,
+              1
+            ],
+            "scope_checks_passed": true,
+            "active_appearance_native_id": "46eb9e46-ba08-40a5-934c-715971930a18",
+            "intrinsic_appearance_native_id": "46eb9e46-ba08-40a5-934c-715971930a18",
+            "native_appearance_ids_shared": true
+          },
+          "restored": {
+            "expressions": {
+              "d1": "21.89500 mm",
+              "d3": "9.625 mm"
+            },
+            "driver_cm_bits": {
+              "d1": "0x1.184189374bc6bp+1",
+              "d3": "0x1.ecccccccccccdp-1"
+            },
+            "cap_cm_bits": [
+              "-0x1.ecccccccccccdp-1",
+              "0x1.184189374bc6bp+1"
+            ],
+            "native_density_channels": {
+              "native_body_density_kg_cm3": 0.0016849999999999999,
+              "native_body_density_kg_cm3_bits": "0x1.b9b66f9335d24p-10",
+              "direct_body_density_times_one_million_kg_m3": 1684.9999999999998,
+              "direct_converted_density_bits": "0x1.a53ffffffffffp+10",
+              "native_explicit_structural_density_property": 1685.0,
+              "native_explicit_structural_density_bits": "0x1.a540000000000p+10",
+              "explicit_vs_converted_density_ulp": 1
+            },
+            "volume_cm3": 1.9499021297805366,
+            "mass_kg": 0.0032855850886802746,
+            "cap_bits_planes_rims_vertices_exact": true,
+            "exact_driver_expression_and_internal_bits": true,
+            "native_bound_ulp_delta": [
+              0,
+              0
+            ],
+            "scope_checks_passed": true,
+            "active_appearance_native_id": "46eb9e46-ba08-40a5-934c-715971930a18",
+            "intrinsic_appearance_native_id": "46eb9e46-ba08-40a5-934c-715971930a18",
+            "native_appearance_ids_shared": true
+          }
+        },
+        "Probe2ReopenEdited": {
+          "opened": {
+            "expressions": {
+              "d1": "21.89500 mm",
+              "d3": "7.335 mm"
+            },
+            "driver_cm_bits": {
+              "d1": "0x1.184189374bc6bp+1",
+              "d3": "0x1.778d4fdf3b646p-1"
+            },
+            "cap_cm_bits": [
+              "-0x1.778d4fdf3b646p-1",
+              "0x1.184189374bc6bp+1"
+            ],
+            "native_density_channels": {
+              "native_body_density_kg_cm3": 0.0016849999999999999,
+              "native_body_density_kg_cm3_bits": "0x1.b9b66f9335d24p-10",
+              "direct_body_density_times_one_million_kg_m3": 1684.9999999999998,
+              "direct_converted_density_bits": "0x1.a53ffffffffffp+10",
+              "native_explicit_structural_density_property": 1685.0,
+              "native_explicit_structural_density_bits": "0x1.a540000000000p+10",
+              "explicit_vs_converted_density_ulp": 1
+            },
+            "volume_cm3": 1.8082372859608213,
+            "mass_kg": 0.0030468798268440487,
+            "cap_bits_planes_rims_vertices_exact": true,
+            "exact_driver_expression_and_internal_bits": true,
+            "native_bound_ulp_delta": [
+              0,
+              1
+            ],
+            "scope_checks_passed": true,
+            "active_appearance_native_id": "46eb9e46-ba08-40a5-934c-715971930a18",
+            "intrinsic_appearance_native_id": "46eb9e46-ba08-40a5-934c-715971930a18",
+            "native_appearance_ids_shared": true
+          },
+          "rebuilt": {
+            "expressions": {
+              "d1": "21.89500 mm",
+              "d3": "7.335 mm"
+            },
+            "driver_cm_bits": {
+              "d1": "0x1.184189374bc6bp+1",
+              "d3": "0x1.778d4fdf3b646p-1"
+            },
+            "cap_cm_bits": [
+              "-0x1.778d4fdf3b646p-1",
+              "0x1.184189374bc6bp+1"
+            ],
+            "native_density_channels": {
+              "native_body_density_kg_cm3": 0.0016849999999999999,
+              "native_body_density_kg_cm3_bits": "0x1.b9b66f9335d24p-10",
+              "direct_body_density_times_one_million_kg_m3": 1684.9999999999998,
+              "direct_converted_density_bits": "0x1.a53ffffffffffp+10",
+              "native_explicit_structural_density_property": 1685.0,
+              "native_explicit_structural_density_bits": "0x1.a540000000000p+10",
+              "explicit_vs_converted_density_ulp": 1
+            },
+            "volume_cm3": 1.8082372859608213,
+            "mass_kg": 0.0030468798268440487,
+            "cap_bits_planes_rims_vertices_exact": true,
+            "exact_driver_expression_and_internal_bits": true,
+            "native_bound_ulp_delta": [
+              0,
+              1
+            ],
+            "scope_checks_passed": true,
+            "active_appearance_native_id": "46eb9e46-ba08-40a5-934c-715971930a18",
+            "intrinsic_appearance_native_id": "46eb9e46-ba08-40a5-934c-715971930a18",
+            "native_appearance_ids_shared": true
+          }
+        },
+        "Probe2ReopenRestored": {
+          "opened": {
+            "expressions": {
+              "d1": "21.89500 mm",
+              "d3": "9.625 mm"
+            },
+            "driver_cm_bits": {
+              "d1": "0x1.184189374bc6bp+1",
+              "d3": "0x1.ecccccccccccdp-1"
+            },
+            "cap_cm_bits": [
+              "-0x1.ecccccccccccdp-1",
+              "0x1.184189374bc6bp+1"
+            ],
+            "native_density_channels": {
+              "native_body_density_kg_cm3": 0.0016849999999999999,
+              "native_body_density_kg_cm3_bits": "0x1.b9b66f9335d24p-10",
+              "direct_body_density_times_one_million_kg_m3": 1684.9999999999998,
+              "direct_converted_density_bits": "0x1.a53ffffffffffp+10",
+              "native_explicit_structural_density_property": 1685.0,
+              "native_explicit_structural_density_bits": "0x1.a540000000000p+10",
+              "explicit_vs_converted_density_ulp": 1
+            },
+            "volume_cm3": 1.9499021297805366,
+            "mass_kg": 0.0032855850886802746,
+            "cap_bits_planes_rims_vertices_exact": true,
+            "exact_driver_expression_and_internal_bits": true,
+            "native_bound_ulp_delta": [
+              0,
+              0
+            ],
+            "scope_checks_passed": true,
+            "active_appearance_native_id": "46eb9e46-ba08-40a5-934c-715971930a18",
+            "intrinsic_appearance_native_id": "46eb9e46-ba08-40a5-934c-715971930a18",
+            "native_appearance_ids_shared": true
+          },
+          "rebuilt": {
+            "expressions": {
+              "d1": "21.89500 mm",
+              "d3": "9.625 mm"
+            },
+            "driver_cm_bits": {
+              "d1": "0x1.184189374bc6bp+1",
+              "d3": "0x1.ecccccccccccdp-1"
+            },
+            "cap_cm_bits": [
+              "-0x1.ecccccccccccdp-1",
+              "0x1.184189374bc6bp+1"
+            ],
+            "native_density_channels": {
+              "native_body_density_kg_cm3": 0.0016849999999999999,
+              "native_body_density_kg_cm3_bits": "0x1.b9b66f9335d24p-10",
+              "direct_body_density_times_one_million_kg_m3": 1684.9999999999998,
+              "direct_converted_density_bits": "0x1.a53ffffffffffp+10",
+              "native_explicit_structural_density_property": 1685.0,
+              "native_explicit_structural_density_bits": "0x1.a540000000000p+10",
+              "explicit_vs_converted_density_ulp": 1
+            },
+            "volume_cm3": 1.9499021297805366,
+            "mass_kg": 0.0032855850886802746,
+            "cap_bits_planes_rims_vertices_exact": true,
+            "exact_driver_expression_and_internal_bits": true,
+            "native_bound_ulp_delta": [
+              0,
+              0
+            ],
+            "scope_checks_passed": true,
+            "active_appearance_native_id": "46eb9e46-ba08-40a5-934c-715971930a18",
+            "intrinsic_appearance_native_id": "46eb9e46-ba08-40a5-934c-715971930a18",
+            "native_appearance_ids_shared": true
+          }
+        }
+      },
+      "native_saved_strict_and_typed_reads": {
+        "Probe1Edited": {
+          "native_save_sha256": "19d4e9c64c904d40430358ed09ecf76ebd1bd375cfef0fd5916629765b0275ed",
+          "strict_read": "passed",
+          "separate_archive_provenance": {
+            "original": {
+              "path": "",
+              "sha256": "49e60d1e556b766be3ff3a28ebf54b93d2217421ae2587620d4df62b08f5d189"
+            },
+            "compared": {
+              "path": "",
+              "sha256": "19d4e9c64c904d40430358ed09ecf76ebd1bd375cfef0fd5916629765b0275ed"
+            }
+          },
+          "strict_read_graph_sha256": "869c1550398c63637b7cd51c3ab421c51b0c3082cc511d08583ae2c9b6a2a09b",
+          "raw_typed_driver_probe": {
+            "d1": {
+              "expression": "26.109 mm",
+              "value": "0x1.4e31f8a0902dfp+1",
+              "owned_reverse_binding": true,
+              "exact": true
+            },
+            "d2": {
+              "expression": "0.0 deg",
+              "value": "0x0.0p+0",
+              "owned_reverse_binding": true,
+              "exact": true
+            },
+            "d3": {
+              "expression": "9.625 mm",
+              "value": "0x1.ecccccccccccdp-1",
+              "owned_reverse_binding": true,
+              "exact": true
+            },
+            "d4": {
+              "expression": "0.0 deg",
+              "value": "0x0.0p+0",
+              "owned_reverse_binding": true,
+              "exact": true
+            }
+          },
+          "all_typed_saved_and_history_cap_bits_exact": true,
+          "all_typed_drivers_exact_and_owned": true,
+          "visible_and_intrinsic_rgba": {
+            "body": [
+              0.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "physical": [
+              0.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "strict": [
+              0.0,
+              1.0,
+              1.0,
+              1.0
+            ]
+          },
+          "typed_exact_visible_finish": true,
+          "persisted_identity": {
+            "physical_id": "64e42900-6eff-4ac0-a563-0a3342838dcd",
+            "physical_structural_schema": [
+              "StructuralBasicSchema"
+            ],
+            "physical_intrinsic_appearance_id": "63AB66C9-9EEC-4107-970D-6FFCCCCC0547",
+            "body_linked_appearance_id": "fc074ded-9a65-420a-81db-8c9cc742c782_Post2015",
+            "shares_same_appearance_asset": false
+          },
+          "typed_explicit_structural_density_kg_m3": 1685.0,
+          "changed_typed_material_field_names": {
+            "physical": {
+              "properties_changed_names": [
+                "physmat_aspects"
+              ]
+            }
+          },
+          "source_metadata_difference_count": 0,
+          "exact_graph_delta_count": 10
+        },
+        "Probe1Restored": {
+          "native_save_sha256": "f9ef5efbed58a8aebad3c0a719e26611ad2514431c4a7ac01f4a1c91da1d8f59",
+          "strict_read": "passed",
+          "separate_archive_provenance": {
+            "original": {
+              "path": "",
+              "sha256": "49e60d1e556b766be3ff3a28ebf54b93d2217421ae2587620d4df62b08f5d189"
+            },
+            "compared": {
+              "path": "",
+              "sha256": "f9ef5efbed58a8aebad3c0a719e26611ad2514431c4a7ac01f4a1c91da1d8f59"
+            }
+          },
+          "strict_read_graph_sha256": "55dcee9f21493cc393df5cadfc012f696fb4731402fca3a70a1ef000fa788b95",
+          "raw_typed_driver_probe": {
+            "d1": {
+              "expression": "21.89500 mm",
+              "value": "0x1.184189374bc6bp+1",
+              "owned_reverse_binding": true,
+              "exact": true
+            },
+            "d2": {
+              "expression": "0.0 deg",
+              "value": "0x0.0p+0",
+              "owned_reverse_binding": true,
+              "exact": true
+            },
+            "d3": {
+              "expression": "9.625 mm",
+              "value": "0x1.ecccccccccccdp-1",
+              "owned_reverse_binding": true,
+              "exact": true
+            },
+            "d4": {
+              "expression": "0.0 deg",
+              "value": "0x0.0p+0",
+              "owned_reverse_binding": true,
+              "exact": true
+            }
+          },
+          "all_typed_saved_and_history_cap_bits_exact": true,
+          "all_typed_drivers_exact_and_owned": true,
+          "visible_and_intrinsic_rgba": {
+            "body": [
+              0.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "physical": [
+              0.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "strict": [
+              0.0,
+              1.0,
+              1.0,
+              1.0
+            ]
+          },
+          "typed_exact_visible_finish": true,
+          "persisted_identity": {
+            "physical_id": "64e42900-6eff-4ac0-a563-0a3342838dcd",
+            "physical_structural_schema": [
+              "StructuralBasicSchema"
+            ],
+            "physical_intrinsic_appearance_id": "D80A504E-D563-4FDE-985D-C3ED0605313E",
+            "body_linked_appearance_id": "fc074ded-9a65-420a-81db-8c9cc742c782_Post2015",
+            "shares_same_appearance_asset": false
+          },
+          "typed_explicit_structural_density_kg_m3": 1685.0,
+          "changed_typed_material_field_names": {
+            "physical": {
+              "properties_changed_names": [
+                "physmat_aspects"
+              ]
+            }
+          },
+          "source_metadata_difference_count": 0,
+          "exact_graph_delta_count": 2,
+          "restored_exact_graph_differences": [
+            {
+              "path": "/bodies/$tuple/0/material_id",
+              "original_value": "fusion:0:1001:material:64e42900-6eff-4ac0-a563-0a3342838dcd:fc074ded-9a65-420a-81db-8c9cc742c782",
+              "compared_value": "fusion:0:1001:material:64e42900-6eff-4ac0-a563-0a3342838dcd:fc074ded-9a65-420a-81db-8c9cc742c782_Post2015"
+            },
+            {
+              "path": "/materials/$tuple/0/id",
+              "original_value": "fusion:0:1001:material:64e42900-6eff-4ac0-a563-0a3342838dcd:fc074ded-9a65-420a-81db-8c9cc742c782",
+              "compared_value": "fusion:0:1001:material:64e42900-6eff-4ac0-a563-0a3342838dcd:fc074ded-9a65-420a-81db-8c9cc742c782_Post2015"
+            }
+          ]
+        },
+        "Probe2Edited": {
+          "native_save_sha256": "2c240adcceea5b4b09fb8e0857cca413af00ca5f05c1251da324d06f2c61cf3c",
+          "strict_read": "passed",
+          "separate_archive_provenance": {
+            "original": {
+              "path": "",
+              "sha256": "49e60d1e556b766be3ff3a28ebf54b93d2217421ae2587620d4df62b08f5d189"
+            },
+            "compared": {
+              "path": "",
+              "sha256": "2c240adcceea5b4b09fb8e0857cca413af00ca5f05c1251da324d06f2c61cf3c"
+            }
+          },
+          "strict_read_graph_sha256": "ad858601b623f4dc7dbb50545bb7c03f64e117e7b20c24a21ffc0a7a8b03d95e",
+          "raw_typed_driver_probe": {
+            "d1": {
+              "expression": "21.89500 mm",
+              "value": "0x1.184189374bc6bp+1",
+              "owned_reverse_binding": true,
+              "exact": true
+            },
+            "d2": {
+              "expression": "0.0 deg",
+              "value": "0x0.0p+0",
+              "owned_reverse_binding": true,
+              "exact": true
+            },
+            "d3": {
+              "expression": "7.335 mm",
+              "value": "0x1.778d4fdf3b646p-1",
+              "owned_reverse_binding": true,
+              "exact": true
+            },
+            "d4": {
+              "expression": "0.0 deg",
+              "value": "0x0.0p+0",
+              "owned_reverse_binding": true,
+              "exact": true
+            }
+          },
+          "all_typed_saved_and_history_cap_bits_exact": true,
+          "all_typed_drivers_exact_and_owned": true,
+          "visible_and_intrinsic_rgba": {
+            "body": [
+              0.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "physical": [
+              0.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "strict": [
+              0.0,
+              1.0,
+              1.0,
+              1.0
+            ]
+          },
+          "typed_exact_visible_finish": true,
+          "persisted_identity": {
+            "physical_id": "64e42900-6eff-4ac0-a563-0a3342838dcd",
+            "physical_structural_schema": [
+              "StructuralBasicSchema"
+            ],
+            "physical_intrinsic_appearance_id": "1FC79FEF-F350-49B0-A831-C2F57C736997",
+            "body_linked_appearance_id": "fc074ded-9a65-420a-81db-8c9cc742c782_Post2015",
+            "shares_same_appearance_asset": false
+          },
+          "typed_explicit_structural_density_kg_m3": 1685.0,
+          "changed_typed_material_field_names": {
+            "physical": {
+              "properties_changed_names": [
+                "physmat_aspects"
+              ]
+            }
+          },
+          "source_metadata_difference_count": 0,
+          "exact_graph_delta_count": 11
+        },
+        "Probe2Restored": {
+          "native_save_sha256": "f7713fb405709ab46ae2f96766fba4a5c06fb379770a4a424c4309d74057b629",
+          "strict_read": "passed",
+          "separate_archive_provenance": {
+            "original": {
+              "path": "",
+              "sha256": "49e60d1e556b766be3ff3a28ebf54b93d2217421ae2587620d4df62b08f5d189"
+            },
+            "compared": {
+              "path": "",
+              "sha256": "f7713fb405709ab46ae2f96766fba4a5c06fb379770a4a424c4309d74057b629"
+            }
+          },
+          "strict_read_graph_sha256": "1bf85ed161b636e1f3d420d246fe41c053c88905fc225ddd5d0260deda461b5d",
+          "raw_typed_driver_probe": {
+            "d1": {
+              "expression": "21.89500 mm",
+              "value": "0x1.184189374bc6bp+1",
+              "owned_reverse_binding": true,
+              "exact": true
+            },
+            "d2": {
+              "expression": "0.0 deg",
+              "value": "0x0.0p+0",
+              "owned_reverse_binding": true,
+              "exact": true
+            },
+            "d3": {
+              "expression": "9.625 mm",
+              "value": "0x1.ecccccccccccdp-1",
+              "owned_reverse_binding": true,
+              "exact": true
+            },
+            "d4": {
+              "expression": "0.0 deg",
+              "value": "0x0.0p+0",
+              "owned_reverse_binding": true,
+              "exact": true
+            }
+          },
+          "all_typed_saved_and_history_cap_bits_exact": true,
+          "all_typed_drivers_exact_and_owned": true,
+          "visible_and_intrinsic_rgba": {
+            "body": [
+              0.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "physical": [
+              0.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "strict": [
+              0.0,
+              1.0,
+              1.0,
+              1.0
+            ]
+          },
+          "typed_exact_visible_finish": true,
+          "persisted_identity": {
+            "physical_id": "64e42900-6eff-4ac0-a563-0a3342838dcd",
+            "physical_structural_schema": [
+              "StructuralBasicSchema"
+            ],
+            "physical_intrinsic_appearance_id": "7EAB40B7-8633-4B8F-B727-5E5AB40FE94C",
+            "body_linked_appearance_id": "fc074ded-9a65-420a-81db-8c9cc742c782_Post2015",
+            "shares_same_appearance_asset": false
+          },
+          "typed_explicit_structural_density_kg_m3": 1685.0,
+          "changed_typed_material_field_names": {
+            "physical": {
+              "properties_changed_names": [
+                "physmat_aspects"
+              ]
+            }
+          },
+          "source_metadata_difference_count": 0,
+          "exact_graph_delta_count": 2,
+          "restored_exact_graph_differences": [
+            {
+              "path": "/bodies/$tuple/0/material_id",
+              "original_value": "fusion:0:1001:material:64e42900-6eff-4ac0-a563-0a3342838dcd:fc074ded-9a65-420a-81db-8c9cc742c782",
+              "compared_value": "fusion:0:1001:material:64e42900-6eff-4ac0-a563-0a3342838dcd:fc074ded-9a65-420a-81db-8c9cc742c782_Post2015"
+            },
+            {
+              "path": "/materials/$tuple/0/id",
+              "original_value": "fusion:0:1001:material:64e42900-6eff-4ac0-a563-0a3342838dcd:fc074ded-9a65-420a-81db-8c9cc742c782",
+              "compared_value": "fusion:0:1001:material:64e42900-6eff-4ac0-a563-0a3342838dcd:fc074ded-9a65-420a-81db-8c9cc742c782_Post2015"
+            }
+          ]
+        }
+      },
+      "native_bracket_completed": true,
+      "full_material_aspect_equivalence_qualified": false,
+      "public_conversion_qualified": false
+    },
+    "PaletteRedHoldout": {
+      "candidate_sha256": "c78b18026eeeea60f24a10d03a22e6e692f232b5a6d5d01506cd42396e47d218",
+      "neutral_source_sha256": "6d0e65ee9a1abaff2220de90acfaa13958f56e58a65df2ca0f8de4d7267c992d",
+      "original_saved_snapshot_cap_bits": {
+        "EllipseNode": [
+          "-0x1.b676c8b439582p+1",
+          "0x1.4d77318fc5048p-1"
+        ],
+        "PlaneNode": [
+          "-0x1.b676c8b439582p+1",
+          "0x1.4d77318fc5048p-1"
+        ],
+        "PointNode": [
+          "-0x1.b676c8b439582p+1",
+          "0x1.4d77318fc5048p-1"
+        ]
+      },
+      "original_material_identity": {
+        "physical_id": "f29a273a-1f68-43c3-88b6-36e7f01f9fad",
+        "physical_structural_schema": [
+          "StructuralBasicSchema"
+        ],
+        "physical_intrinsic_appearance_id": "5e185da9-a6c7-49fe-81fa-7e85c6c2cc5c",
+        "body_linked_appearance_id": "5e185da9-a6c7-49fe-81fa-7e85c6c2cc5c",
+        "shares_same_appearance_asset": true
+      },
+      "original_strict_graph_sha256": "5d0ec5feaae1833623738dba3ee59e6f6ebe5f6e44c14c1526bf1c4933a30632",
+      "native_summary_sha256": "b69890e38dd25d6d2699c27fee14d57433b3f47d7fde39d0dfcd1cd33497603f",
+      "scope_summary_sha256": "66e9bbc5bb7aa0afe154b1b8472ae30fc950e6add7a9342ce75499e1f56ff0e6",
+      "private_saved_archive_and_full_material_inventory_audit_sha256": "6fe3bfc2cb56ac461768ab0e7bebc19da9bb5f735755de697c41e5dcc7080bcf",
+      "private_complete_neutral_graph_difference_sha256": "cd72e826856808e73cf482ae07bfdfb44f94bde4b36e9d9e7d750d25dcf8a866",
+      "ordered_native_stages": [
+        {
+          "phase": "ControlBefore",
+          "input_sha256": null,
+          "raw_stage_sha256": "bf70d357144c1962733c754e29d9d26672290b64e947b82934f49a5c38610a83",
+          "native_status": "passed",
+          "dispatch_sha256": "be61393e5b52511ec79a1594ad34b338a1b8e9a2d31816e4dfa8e885295d4c74",
+          "process_pid": 24824,
+          "process_creation_filetime": 134406048326427523,
+          "typed_control_gate_sha256": "5e4145773a1c3c2c78416c421a1f4b0371c08b5316e26d70b6edac7fd60f16f3",
+          "control_saved_sha256": "3305c226b09e88e9d8ff3fef92a22a9f2f94cf695759dff1902220002eab6d1c",
+          "control_checks": {
+            "drawable_active_projection_qualified": true,
+            "strict_material_name": true,
+            "typed_visible_color_exact": true,
+            "strict_visible_color_exact": true,
+            "typed_density_exact": true,
+            "typed_saved_finish_exact": true,
+            "physical_to_body_visual_alias_agrees": false,
+            "physical_aspect_and_complete_archive_qualified": false
+          },
+          "control_typed_material_identity": {
+            "physical_id": "AB605E7C-8E4C-4BE4-B104-53166EAF3C7D",
+            "physical_structural_schema": [
+              "StructuralPlasticSchema"
+            ],
+            "physical_intrinsic_appearance_id": "5FFAF83F-4BD3-4CB7-8B36-BC035818F95F",
+            "body_linked_appearance_id": "274B2EC9-0CB9-4C67-B28C-B232EDCD2A18_Post2015",
+            "shares_same_appearance_asset": false
+          },
+          "control_density_channels": {
+            "authored": {
+              "native_body_density_kg_cm3": 0.002225,
+              "native_body_density_kg_cm3_bits": "0x1.23a29c779a6b5p-9",
+              "direct_body_density_times_one_million_kg_m3": 2225.0,
+              "direct_converted_density_bits": "0x1.1620000000000p+11",
+              "native_explicit_structural_density_property": 2225.0,
+              "native_explicit_structural_density_bits": "0x1.1620000000000p+11",
+              "explicit_vs_converted_density_ulp": 0
+            },
+            "opened": {
+              "native_body_density_kg_cm3": 0.002225,
+              "native_body_density_kg_cm3_bits": "0x1.23a29c779a6b5p-9",
+              "direct_body_density_times_one_million_kg_m3": 2225.0,
+              "direct_converted_density_bits": "0x1.1620000000000p+11",
+              "native_explicit_structural_density_property": 2225.0,
+              "native_explicit_structural_density_bits": "0x1.1620000000000p+11",
+              "explicit_vs_converted_density_ulp": 0
+            },
+            "rebuilt": {
+              "native_body_density_kg_cm3": 0.002225,
+              "native_body_density_kg_cm3_bits": "0x1.23a29c779a6b5p-9",
+              "direct_body_density_times_one_million_kg_m3": 2225.0,
+              "direct_converted_density_bits": "0x1.1620000000000p+11",
+              "native_explicit_structural_density_property": 2225.0,
+              "native_explicit_structural_density_bits": "0x1.1620000000000p+11",
+              "explicit_vs_converted_density_ulp": 0
+            }
+          },
+          "native_body_appearance_source_by_state": {
+            "authored": {
+              "code": 1,
+              "documented_name": "BodyAppearanceSource"
+            },
+            "opened": {
+              "code": 1,
+              "documented_name": "BodyAppearanceSource"
+            },
+            "rebuilt": {
+              "code": 1,
+              "documented_name": "BodyAppearanceSource"
+            }
+          }
+        },
+        {
+          "phase": "Probe1Candidate",
+          "input_sha256": "c78b18026eeeea60f24a10d03a22e6e692f232b5a6d5d01506cd42396e47d218",
+          "raw_stage_sha256": "58a4c65a177e5c721bfbe04572d33f1a3c81c83189fd78ecc4374fa9cb3c475a",
+          "native_status": "passed",
+          "dispatch_sha256": "4593a04401c5d1bdf82f3c534b798fc8315ef7360209ffd39e95329377851185",
+          "process_pid": 35568,
+          "process_creation_filetime": 134406048654740370,
+          "native_body_appearance_source_by_state": {
+            "opened": {
+              "code": 0,
+              "documented_name": "MaterialAppearanceSource"
+            },
+            "rebuilt": {
+              "code": 0,
+              "documented_name": "MaterialAppearanceSource"
+            },
+            "edited": {
+              "code": 0,
+              "documented_name": "MaterialAppearanceSource"
+            },
+            "restored": {
+              "code": 0,
+              "documented_name": "MaterialAppearanceSource"
+            }
+          }
+        },
+        {
+          "phase": "Probe1ReopenEdited",
+          "input_sha256": "d58d25e984c744021107ffc4e020dc3e6d988b23c3960c4c582939a2ca45d11a",
+          "raw_stage_sha256": "5971c614c1def4bcabfb6d08ffa8d7e1cf289780776c11b6c147eaa3eed79ffe",
+          "native_status": "passed",
+          "dispatch_sha256": "b0764d466ce9219e6a3c7f8f1c1557a089fd12660ca545c05e21ed3fd7e13f68",
+          "process_pid": 38824,
+          "process_creation_filetime": 134406048983275351,
+          "native_body_appearance_source_by_state": {
+            "opened": {
+              "code": 0,
+              "documented_name": "MaterialAppearanceSource"
+            },
+            "rebuilt": {
+              "code": 0,
+              "documented_name": "MaterialAppearanceSource"
+            }
+          }
+        },
+        {
+          "phase": "Probe1ReopenRestored",
+          "input_sha256": "0e22f314b17d379c4033acf5b0420a670f11288a6a32a983723a351d257667a3",
+          "raw_stage_sha256": "715e9d8984dabcf6c66647210eaf509c58e86f6ccb4e0c9fb73d2c71c63c0aa7",
+          "native_status": "passed",
+          "dispatch_sha256": "edd480054c1b16047ffe2e2075306cceb734d6f447291605349bf622c02a2936",
+          "process_pid": 41900,
+          "process_creation_filetime": 134406049252273117,
+          "native_body_appearance_source_by_state": {
+            "opened": {
+              "code": 0,
+              "documented_name": "MaterialAppearanceSource"
+            },
+            "rebuilt": {
+              "code": 0,
+              "documented_name": "MaterialAppearanceSource"
+            }
+          }
+        },
+        {
+          "phase": "Probe2Candidate",
+          "input_sha256": "c78b18026eeeea60f24a10d03a22e6e692f232b5a6d5d01506cd42396e47d218",
+          "raw_stage_sha256": "76ec50c80984f8a953d3ab2d4b7a0efc0d5bb149d43f053753ffd7c9eb69a38e",
+          "native_status": "passed",
+          "dispatch_sha256": "436aad0a0b5fcced230fbc40a4fbb54b138be49196a2bdf4ab3c76ded145de05",
+          "process_pid": 17244,
+          "process_creation_filetime": 134406049542467052,
+          "native_body_appearance_source_by_state": {
+            "opened": {
+              "code": 0,
+              "documented_name": "MaterialAppearanceSource"
+            },
+            "rebuilt": {
+              "code": 0,
+              "documented_name": "MaterialAppearanceSource"
+            },
+            "edited": {
+              "code": 0,
+              "documented_name": "MaterialAppearanceSource"
+            },
+            "restored": {
+              "code": 0,
+              "documented_name": "MaterialAppearanceSource"
+            }
+          }
+        },
+        {
+          "phase": "Probe2ReopenEdited",
+          "input_sha256": "fc948606c7ef782a9c04ad8927561ee445a807a31769f97f6dcc19483c96dff0",
+          "raw_stage_sha256": "0dec132c2f5452d02c9c909093167642d30ed8e4e48b1939c069efb48640d6f6",
+          "native_status": "passed",
+          "dispatch_sha256": "b4a64432a95bbb3c70b208bd82d384cfd8bb6ea798e3c7a03c7ff12db661af84",
+          "process_pid": 10604,
+          "process_creation_filetime": 134406049832711159,
+          "native_body_appearance_source_by_state": {
+            "opened": {
+              "code": 0,
+              "documented_name": "MaterialAppearanceSource"
+            },
+            "rebuilt": {
+              "code": 0,
+              "documented_name": "MaterialAppearanceSource"
+            }
+          }
+        },
+        {
+          "phase": "Probe2ReopenRestored",
+          "input_sha256": "07d49c9ad2886106edefad7afaf762d1c3fcaad66dcc6bbbedf80b0f565b873a",
+          "raw_stage_sha256": "9a8891e597753393cd480ff5b4006a60213fb37b532157db5d09ea40b40a3028",
+          "native_status": "passed",
+          "dispatch_sha256": "aa2ff02015e963e733d448501fbb61349f7db5d813aa465de885f1e28e8340f8",
+          "process_pid": 41532,
+          "process_creation_filetime": 134406050099689897,
+          "native_body_appearance_source_by_state": {
+            "opened": {
+              "code": 0,
+              "documented_name": "MaterialAppearanceSource"
+            },
+            "rebuilt": {
+              "code": 0,
+              "documented_name": "MaterialAppearanceSource"
+            }
+          }
+        },
+        {
+          "phase": "ControlAfter",
+          "input_sha256": null,
+          "raw_stage_sha256": "229ca6865e472bd147aba92814406a2f9e511785a0b48332363bf837d10cb321",
+          "native_status": "passed",
+          "dispatch_sha256": "98a1986d8e8b035cef2f5c446617b089586ecbebf5110e36a835e6b542528e09",
+          "process_pid": 38968,
+          "process_creation_filetime": 134406050367750144,
+          "typed_control_gate_sha256": "ef4affef77eb0071d1fdb3e6f5f5404a5bdd0264a0e6aa6d6359e4446eba51f0",
+          "control_saved_sha256": "caa1cde9c13181a84a3ddb01694556aaa475e3a0fa575d335fc29b5d68f2d059",
+          "control_checks": {
+            "drawable_active_projection_qualified": true,
+            "strict_material_name": true,
+            "typed_visible_color_exact": true,
+            "strict_visible_color_exact": true,
+            "typed_density_exact": true,
+            "typed_saved_finish_exact": true,
+            "physical_to_body_visual_alias_agrees": false,
+            "physical_aspect_and_complete_archive_qualified": false
+          },
+          "control_typed_material_identity": {
+            "physical_id": "0872241B-1E7B-4B70-8877-18297835A41D",
+            "physical_structural_schema": [
+              "StructuralPlasticSchema"
+            ],
+            "physical_intrinsic_appearance_id": "FFE00D5F-0493-4D6B-AF7F-C6C2702E52CC",
+            "body_linked_appearance_id": "7430E516-DA9E-49D0-BC23-4645F948833C_Post2015",
+            "shares_same_appearance_asset": false
+          },
+          "control_density_channels": {
+            "authored": {
+              "native_body_density_kg_cm3": 0.002225,
+              "native_body_density_kg_cm3_bits": "0x1.23a29c779a6b5p-9",
+              "direct_body_density_times_one_million_kg_m3": 2225.0,
+              "direct_converted_density_bits": "0x1.1620000000000p+11",
+              "native_explicit_structural_density_property": 2225.0,
+              "native_explicit_structural_density_bits": "0x1.1620000000000p+11",
+              "explicit_vs_converted_density_ulp": 0
+            },
+            "opened": {
+              "native_body_density_kg_cm3": 0.002225,
+              "native_body_density_kg_cm3_bits": "0x1.23a29c779a6b5p-9",
+              "direct_body_density_times_one_million_kg_m3": 2225.0,
+              "direct_converted_density_bits": "0x1.1620000000000p+11",
+              "native_explicit_structural_density_property": 2225.0,
+              "native_explicit_structural_density_bits": "0x1.1620000000000p+11",
+              "explicit_vs_converted_density_ulp": 0
+            },
+            "rebuilt": {
+              "native_body_density_kg_cm3": 0.002225,
+              "native_body_density_kg_cm3_bits": "0x1.23a29c779a6b5p-9",
+              "direct_body_density_times_one_million_kg_m3": 2225.0,
+              "direct_converted_density_bits": "0x1.1620000000000p+11",
+              "native_explicit_structural_density_property": 2225.0,
+              "native_explicit_structural_density_bits": "0x1.1620000000000p+11",
+              "explicit_vs_converted_density_ulp": 0
+            }
+          },
+          "native_body_appearance_source_by_state": {
+            "authored": {
+              "code": 1,
+              "documented_name": "BodyAppearanceSource"
+            },
+            "opened": {
+              "code": 1,
+              "documented_name": "BodyAppearanceSource"
+            },
+            "rebuilt": {
+              "code": 1,
+              "documented_name": "BodyAppearanceSource"
+            }
+          }
+        }
+      ],
+      "native_probe_measurements": {
+        "Probe1Candidate": {
+          "opened": {
+            "expressions": {
+              "d1": "6.51300 mm",
+              "d3": "34.255 mm"
+            },
+            "driver_cm_bits": {
+              "d1": "0x1.4d77318fc5048p-1",
+              "d3": "0x1.b676c8b439582p+1"
+            },
+            "cap_cm_bits": [
+              "-0x1.b676c8b439582p+1",
+              "0x1.4d77318fc5048p-1"
+            ],
+            "native_density_channels": {
+              "native_body_density_kg_cm3": 0.002225,
+              "native_body_density_kg_cm3_bits": "0x1.23a29c779a6b5p-9",
+              "direct_body_density_times_one_million_kg_m3": 2225.0,
+              "direct_converted_density_bits": "0x1.1620000000000p+11",
+              "native_explicit_structural_density_property": 2225.0,
+              "native_explicit_structural_density_bits": "0x1.1620000000000p+11",
+              "explicit_vs_converted_density_ulp": 0
+            },
+            "volume_cm3": 0.6128658218530878,
+            "mass_kg": 0.0013636264536231203,
+            "cap_bits_planes_rims_vertices_exact": true,
+            "exact_driver_expression_and_internal_bits": true,
+            "native_bound_ulp_delta": [
+              0,
+              0
+            ],
+            "scope_checks_passed": true,
+            "active_appearance_native_id": "aca2c298-6883-4af3-b09a-ea154960f231",
+            "intrinsic_appearance_native_id": "aca2c298-6883-4af3-b09a-ea154960f231",
+            "native_appearance_ids_shared": true
+          },
+          "rebuilt": {
+            "expressions": {
+              "d1": "6.51300 mm",
+              "d3": "34.255 mm"
+            },
+            "driver_cm_bits": {
+              "d1": "0x1.4d77318fc5048p-1",
+              "d3": "0x1.b676c8b439582p+1"
+            },
+            "cap_cm_bits": [
+              "-0x1.b676c8b439582p+1",
+              "0x1.4d77318fc5048p-1"
+            ],
+            "native_density_channels": {
+              "native_body_density_kg_cm3": 0.002225,
+              "native_body_density_kg_cm3_bits": "0x1.23a29c779a6b5p-9",
+              "direct_body_density_times_one_million_kg_m3": 2225.0,
+              "direct_converted_density_bits": "0x1.1620000000000p+11",
+              "native_explicit_structural_density_property": 2225.0,
+              "native_explicit_structural_density_bits": "0x1.1620000000000p+11",
+              "explicit_vs_converted_density_ulp": 0
+            },
+            "volume_cm3": 0.6128658218530878,
+            "mass_kg": 0.0013636264536231203,
+            "cap_bits_planes_rims_vertices_exact": true,
+            "exact_driver_expression_and_internal_bits": true,
+            "native_bound_ulp_delta": [
+              0,
+              0
+            ],
+            "scope_checks_passed": true,
+            "active_appearance_native_id": "aca2c298-6883-4af3-b09a-ea154960f231",
+            "intrinsic_appearance_native_id": "aca2c298-6883-4af3-b09a-ea154960f231",
+            "native_appearance_ids_shared": true
+          },
+          "edited": {
+            "expressions": {
+              "d1": "9.907 mm",
+              "d3": "34.255 mm"
+            },
+            "driver_cm_bits": {
+              "d1": "0x1.fb3d07c84b5ddp-1",
+              "d3": "0x1.b676c8b439582p+1"
+            },
+            "cap_cm_bits": [
+              "-0x1.b676c8b439582p+1",
+              "0x1.fb3d07c84b5ddp-1"
+            ],
+            "native_density_channels": {
+              "native_body_density_kg_cm3": 0.002225,
+              "native_body_density_kg_cm3_bits": "0x1.23a29c779a6b5p-9",
+              "direct_body_density_times_one_million_kg_m3": 2225.0,
+              "direct_converted_density_bits": "0x1.1620000000000p+11",
+              "native_explicit_structural_density_property": 2225.0,
+              "native_explicit_structural_density_bits": "0x1.1620000000000p+11",
+              "explicit_vs_converted_density_ulp": 0
+            },
+            "volume_cm3": 0.6638878636351073,
+            "mass_kg": 0.0014771504965881137,
+            "cap_bits_planes_rims_vertices_exact": true,
+            "exact_driver_expression_and_internal_bits": true,
+            "native_bound_ulp_delta": [
+              0,
+              3
+            ],
+            "scope_checks_passed": true,
+            "active_appearance_native_id": "aca2c298-6883-4af3-b09a-ea154960f231",
+            "intrinsic_appearance_native_id": "aca2c298-6883-4af3-b09a-ea154960f231",
+            "native_appearance_ids_shared": true
+          },
+          "restored": {
+            "expressions": {
+              "d1": "6.51300 mm",
+              "d3": "34.255 mm"
+            },
+            "driver_cm_bits": {
+              "d1": "0x1.4d77318fc5048p-1",
+              "d3": "0x1.b676c8b439582p+1"
+            },
+            "cap_cm_bits": [
+              "-0x1.b676c8b439582p+1",
+              "0x1.4d77318fc5048p-1"
+            ],
+            "native_density_channels": {
+              "native_body_density_kg_cm3": 0.002225,
+              "native_body_density_kg_cm3_bits": "0x1.23a29c779a6b5p-9",
+              "direct_body_density_times_one_million_kg_m3": 2225.0,
+              "direct_converted_density_bits": "0x1.1620000000000p+11",
+              "native_explicit_structural_density_property": 2225.0,
+              "native_explicit_structural_density_bits": "0x1.1620000000000p+11",
+              "explicit_vs_converted_density_ulp": 0
+            },
+            "volume_cm3": 0.6128658218530878,
+            "mass_kg": 0.0013636264536231203,
+            "cap_bits_planes_rims_vertices_exact": true,
+            "exact_driver_expression_and_internal_bits": true,
+            "native_bound_ulp_delta": [
+              0,
+              0
+            ],
+            "scope_checks_passed": true,
+            "active_appearance_native_id": "aca2c298-6883-4af3-b09a-ea154960f231",
+            "intrinsic_appearance_native_id": "aca2c298-6883-4af3-b09a-ea154960f231",
+            "native_appearance_ids_shared": true
+          }
+        },
+        "Probe1ReopenEdited": {
+          "opened": {
+            "expressions": {
+              "d1": "9.907 mm",
+              "d3": "34.255 mm"
+            },
+            "driver_cm_bits": {
+              "d1": "0x1.fb3d07c84b5ddp-1",
+              "d3": "0x1.b676c8b439582p+1"
+            },
+            "cap_cm_bits": [
+              "-0x1.b676c8b439582p+1",
+              "0x1.fb3d07c84b5ddp-1"
+            ],
+            "native_density_channels": {
+              "native_body_density_kg_cm3": 0.002225,
+              "native_body_density_kg_cm3_bits": "0x1.23a29c779a6b5p-9",
+              "direct_body_density_times_one_million_kg_m3": 2225.0,
+              "direct_converted_density_bits": "0x1.1620000000000p+11",
+              "native_explicit_structural_density_property": 2225.0,
+              "native_explicit_structural_density_bits": "0x1.1620000000000p+11",
+              "explicit_vs_converted_density_ulp": 0
+            },
+            "volume_cm3": 0.6638878636351073,
+            "mass_kg": 0.0014771504965881137,
+            "cap_bits_planes_rims_vertices_exact": true,
+            "exact_driver_expression_and_internal_bits": true,
+            "native_bound_ulp_delta": [
+              0,
+              3
+            ],
+            "scope_checks_passed": true,
+            "active_appearance_native_id": "aca2c298-6883-4af3-b09a-ea154960f231",
+            "intrinsic_appearance_native_id": "aca2c298-6883-4af3-b09a-ea154960f231",
+            "native_appearance_ids_shared": true
+          },
+          "rebuilt": {
+            "expressions": {
+              "d1": "9.907 mm",
+              "d3": "34.255 mm"
+            },
+            "driver_cm_bits": {
+              "d1": "0x1.fb3d07c84b5ddp-1",
+              "d3": "0x1.b676c8b439582p+1"
+            },
+            "cap_cm_bits": [
+              "-0x1.b676c8b439582p+1",
+              "0x1.fb3d07c84b5ddp-1"
+            ],
+            "native_density_channels": {
+              "native_body_density_kg_cm3": 0.002225,
+              "native_body_density_kg_cm3_bits": "0x1.23a29c779a6b5p-9",
+              "direct_body_density_times_one_million_kg_m3": 2225.0,
+              "direct_converted_density_bits": "0x1.1620000000000p+11",
+              "native_explicit_structural_density_property": 2225.0,
+              "native_explicit_structural_density_bits": "0x1.1620000000000p+11",
+              "explicit_vs_converted_density_ulp": 0
+            },
+            "volume_cm3": 0.6638878636351073,
+            "mass_kg": 0.0014771504965881137,
+            "cap_bits_planes_rims_vertices_exact": true,
+            "exact_driver_expression_and_internal_bits": true,
+            "native_bound_ulp_delta": [
+              0,
+              3
+            ],
+            "scope_checks_passed": true,
+            "active_appearance_native_id": "aca2c298-6883-4af3-b09a-ea154960f231",
+            "intrinsic_appearance_native_id": "aca2c298-6883-4af3-b09a-ea154960f231",
+            "native_appearance_ids_shared": true
+          }
+        },
+        "Probe1ReopenRestored": {
+          "opened": {
+            "expressions": {
+              "d1": "6.51300 mm",
+              "d3": "34.255 mm"
+            },
+            "driver_cm_bits": {
+              "d1": "0x1.4d77318fc5048p-1",
+              "d3": "0x1.b676c8b439582p+1"
+            },
+            "cap_cm_bits": [
+              "-0x1.b676c8b439582p+1",
+              "0x1.4d77318fc5048p-1"
+            ],
+            "native_density_channels": {
+              "native_body_density_kg_cm3": 0.002225,
+              "native_body_density_kg_cm3_bits": "0x1.23a29c779a6b5p-9",
+              "direct_body_density_times_one_million_kg_m3": 2225.0,
+              "direct_converted_density_bits": "0x1.1620000000000p+11",
+              "native_explicit_structural_density_property": 2225.0,
+              "native_explicit_structural_density_bits": "0x1.1620000000000p+11",
+              "explicit_vs_converted_density_ulp": 0
+            },
+            "volume_cm3": 0.6128658218530878,
+            "mass_kg": 0.0013636264536231203,
+            "cap_bits_planes_rims_vertices_exact": true,
+            "exact_driver_expression_and_internal_bits": true,
+            "native_bound_ulp_delta": [
+              0,
+              0
+            ],
+            "scope_checks_passed": true,
+            "active_appearance_native_id": "aca2c298-6883-4af3-b09a-ea154960f231",
+            "intrinsic_appearance_native_id": "aca2c298-6883-4af3-b09a-ea154960f231",
+            "native_appearance_ids_shared": true
+          },
+          "rebuilt": {
+            "expressions": {
+              "d1": "6.51300 mm",
+              "d3": "34.255 mm"
+            },
+            "driver_cm_bits": {
+              "d1": "0x1.4d77318fc5048p-1",
+              "d3": "0x1.b676c8b439582p+1"
+            },
+            "cap_cm_bits": [
+              "-0x1.b676c8b439582p+1",
+              "0x1.4d77318fc5048p-1"
+            ],
+            "native_density_channels": {
+              "native_body_density_kg_cm3": 0.002225,
+              "native_body_density_kg_cm3_bits": "0x1.23a29c779a6b5p-9",
+              "direct_body_density_times_one_million_kg_m3": 2225.0,
+              "direct_converted_density_bits": "0x1.1620000000000p+11",
+              "native_explicit_structural_density_property": 2225.0,
+              "native_explicit_structural_density_bits": "0x1.1620000000000p+11",
+              "explicit_vs_converted_density_ulp": 0
+            },
+            "volume_cm3": 0.6128658218530878,
+            "mass_kg": 0.0013636264536231203,
+            "cap_bits_planes_rims_vertices_exact": true,
+            "exact_driver_expression_and_internal_bits": true,
+            "native_bound_ulp_delta": [
+              0,
+              0
+            ],
+            "scope_checks_passed": true,
+            "active_appearance_native_id": "aca2c298-6883-4af3-b09a-ea154960f231",
+            "intrinsic_appearance_native_id": "aca2c298-6883-4af3-b09a-ea154960f231",
+            "native_appearance_ids_shared": true
+          }
+        },
+        "Probe2Candidate": {
+          "opened": {
+            "expressions": {
+              "d1": "6.51300 mm",
+              "d3": "34.255 mm"
+            },
+            "driver_cm_bits": {
+              "d1": "0x1.4d77318fc5048p-1",
+              "d3": "0x1.b676c8b439582p+1"
+            },
+            "cap_cm_bits": [
+              "-0x1.b676c8b439582p+1",
+              "0x1.4d77318fc5048p-1"
+            ],
+            "native_density_channels": {
+              "native_body_density_kg_cm3": 0.002225,
+              "native_body_density_kg_cm3_bits": "0x1.23a29c779a6b5p-9",
+              "direct_body_density_times_one_million_kg_m3": 2225.0,
+              "direct_converted_density_bits": "0x1.1620000000000p+11",
+              "native_explicit_structural_density_property": 2225.0,
+              "native_explicit_structural_density_bits": "0x1.1620000000000p+11",
+              "explicit_vs_converted_density_ulp": 0
+            },
+            "volume_cm3": 0.6128658218530878,
+            "mass_kg": 0.0013636264536231203,
+            "cap_bits_planes_rims_vertices_exact": true,
+            "exact_driver_expression_and_internal_bits": true,
+            "native_bound_ulp_delta": [
+              0,
+              0
+            ],
+            "scope_checks_passed": true,
+            "active_appearance_native_id": "aca2c298-6883-4af3-b09a-ea154960f231",
+            "intrinsic_appearance_native_id": "aca2c298-6883-4af3-b09a-ea154960f231",
+            "native_appearance_ids_shared": true
+          },
+          "rebuilt": {
+            "expressions": {
+              "d1": "6.51300 mm",
+              "d3": "34.255 mm"
+            },
+            "driver_cm_bits": {
+              "d1": "0x1.4d77318fc5048p-1",
+              "d3": "0x1.b676c8b439582p+1"
+            },
+            "cap_cm_bits": [
+              "-0x1.b676c8b439582p+1",
+              "0x1.4d77318fc5048p-1"
+            ],
+            "native_density_channels": {
+              "native_body_density_kg_cm3": 0.002225,
+              "native_body_density_kg_cm3_bits": "0x1.23a29c779a6b5p-9",
+              "direct_body_density_times_one_million_kg_m3": 2225.0,
+              "direct_converted_density_bits": "0x1.1620000000000p+11",
+              "native_explicit_structural_density_property": 2225.0,
+              "native_explicit_structural_density_bits": "0x1.1620000000000p+11",
+              "explicit_vs_converted_density_ulp": 0
+            },
+            "volume_cm3": 0.6128658218530878,
+            "mass_kg": 0.0013636264536231203,
+            "cap_bits_planes_rims_vertices_exact": true,
+            "exact_driver_expression_and_internal_bits": true,
+            "native_bound_ulp_delta": [
+              0,
+              0
+            ],
+            "scope_checks_passed": true,
+            "active_appearance_native_id": "aca2c298-6883-4af3-b09a-ea154960f231",
+            "intrinsic_appearance_native_id": "aca2c298-6883-4af3-b09a-ea154960f231",
+            "native_appearance_ids_shared": true
+          },
+          "edited": {
+            "expressions": {
+              "d1": "6.51300 mm",
+              "d3": "28.1825 mm"
+            },
+            "driver_cm_bits": {
+              "d1": "0x1.4d77318fc5048p-1",
+              "d3": "0x1.68bc6a7ef9db3p+1"
+            },
+            "cap_cm_bits": [
+              "-0x1.68bc6a7ef9db3p+1",
+              "0x1.4d77318fc5048p-1"
+            ],
+            "native_density_channels": {
+              "native_body_density_kg_cm3": 0.002225,
+              "native_body_density_kg_cm3_bits": "0x1.23a29c779a6b5p-9",
+              "direct_body_density_times_one_million_kg_m3": 2225.0,
+              "direct_converted_density_bits": "0x1.1620000000000p+11",
+              "native_explicit_structural_density_property": 2225.0,
+              "native_explicit_structural_density_bits": "0x1.1620000000000p+11",
+              "explicit_vs_converted_density_ulp": 0
+            },
+            "volume_cm3": 0.5215778581756231,
+            "mass_kg": 0.0011605107344407613,
+            "cap_bits_planes_rims_vertices_exact": true,
+            "exact_driver_expression_and_internal_bits": true,
+            "native_bound_ulp_delta": [
+              0,
+              0
+            ],
+            "scope_checks_passed": true,
+            "active_appearance_native_id": "aca2c298-6883-4af3-b09a-ea154960f231",
+            "intrinsic_appearance_native_id": "aca2c298-6883-4af3-b09a-ea154960f231",
+            "native_appearance_ids_shared": true
+          },
+          "restored": {
+            "expressions": {
+              "d1": "6.51300 mm",
+              "d3": "34.255 mm"
+            },
+            "driver_cm_bits": {
+              "d1": "0x1.4d77318fc5048p-1",
+              "d3": "0x1.b676c8b439582p+1"
+            },
+            "cap_cm_bits": [
+              "-0x1.b676c8b439582p+1",
+              "0x1.4d77318fc5048p-1"
+            ],
+            "native_density_channels": {
+              "native_body_density_kg_cm3": 0.002225,
+              "native_body_density_kg_cm3_bits": "0x1.23a29c779a6b5p-9",
+              "direct_body_density_times_one_million_kg_m3": 2225.0,
+              "direct_converted_density_bits": "0x1.1620000000000p+11",
+              "native_explicit_structural_density_property": 2225.0,
+              "native_explicit_structural_density_bits": "0x1.1620000000000p+11",
+              "explicit_vs_converted_density_ulp": 0
+            },
+            "volume_cm3": 0.6128658218530878,
+            "mass_kg": 0.0013636264536231203,
+            "cap_bits_planes_rims_vertices_exact": true,
+            "exact_driver_expression_and_internal_bits": true,
+            "native_bound_ulp_delta": [
+              0,
+              0
+            ],
+            "scope_checks_passed": true,
+            "active_appearance_native_id": "aca2c298-6883-4af3-b09a-ea154960f231",
+            "intrinsic_appearance_native_id": "aca2c298-6883-4af3-b09a-ea154960f231",
+            "native_appearance_ids_shared": true
+          }
+        },
+        "Probe2ReopenEdited": {
+          "opened": {
+            "expressions": {
+              "d1": "6.51300 mm",
+              "d3": "28.1825 mm"
+            },
+            "driver_cm_bits": {
+              "d1": "0x1.4d77318fc5048p-1",
+              "d3": "0x1.68bc6a7ef9db3p+1"
+            },
+            "cap_cm_bits": [
+              "-0x1.68bc6a7ef9db3p+1",
+              "0x1.4d77318fc5048p-1"
+            ],
+            "native_density_channels": {
+              "native_body_density_kg_cm3": 0.002225,
+              "native_body_density_kg_cm3_bits": "0x1.23a29c779a6b5p-9",
+              "direct_body_density_times_one_million_kg_m3": 2225.0,
+              "direct_converted_density_bits": "0x1.1620000000000p+11",
+              "native_explicit_structural_density_property": 2225.0,
+              "native_explicit_structural_density_bits": "0x1.1620000000000p+11",
+              "explicit_vs_converted_density_ulp": 0
+            },
+            "volume_cm3": 0.5215778581756231,
+            "mass_kg": 0.0011605107344407613,
+            "cap_bits_planes_rims_vertices_exact": true,
+            "exact_driver_expression_and_internal_bits": true,
+            "native_bound_ulp_delta": [
+              0,
+              0
+            ],
+            "scope_checks_passed": true,
+            "active_appearance_native_id": "aca2c298-6883-4af3-b09a-ea154960f231",
+            "intrinsic_appearance_native_id": "aca2c298-6883-4af3-b09a-ea154960f231",
+            "native_appearance_ids_shared": true
+          },
+          "rebuilt": {
+            "expressions": {
+              "d1": "6.51300 mm",
+              "d3": "28.1825 mm"
+            },
+            "driver_cm_bits": {
+              "d1": "0x1.4d77318fc5048p-1",
+              "d3": "0x1.68bc6a7ef9db3p+1"
+            },
+            "cap_cm_bits": [
+              "-0x1.68bc6a7ef9db3p+1",
+              "0x1.4d77318fc5048p-1"
+            ],
+            "native_density_channels": {
+              "native_body_density_kg_cm3": 0.002225,
+              "native_body_density_kg_cm3_bits": "0x1.23a29c779a6b5p-9",
+              "direct_body_density_times_one_million_kg_m3": 2225.0,
+              "direct_converted_density_bits": "0x1.1620000000000p+11",
+              "native_explicit_structural_density_property": 2225.0,
+              "native_explicit_structural_density_bits": "0x1.1620000000000p+11",
+              "explicit_vs_converted_density_ulp": 0
+            },
+            "volume_cm3": 0.5215778581756231,
+            "mass_kg": 0.0011605107344407613,
+            "cap_bits_planes_rims_vertices_exact": true,
+            "exact_driver_expression_and_internal_bits": true,
+            "native_bound_ulp_delta": [
+              0,
+              0
+            ],
+            "scope_checks_passed": true,
+            "active_appearance_native_id": "aca2c298-6883-4af3-b09a-ea154960f231",
+            "intrinsic_appearance_native_id": "aca2c298-6883-4af3-b09a-ea154960f231",
+            "native_appearance_ids_shared": true
+          }
+        },
+        "Probe2ReopenRestored": {
+          "opened": {
+            "expressions": {
+              "d1": "6.51300 mm",
+              "d3": "34.255 mm"
+            },
+            "driver_cm_bits": {
+              "d1": "0x1.4d77318fc5048p-1",
+              "d3": "0x1.b676c8b439582p+1"
+            },
+            "cap_cm_bits": [
+              "-0x1.b676c8b439582p+1",
+              "0x1.4d77318fc5048p-1"
+            ],
+            "native_density_channels": {
+              "native_body_density_kg_cm3": 0.002225,
+              "native_body_density_kg_cm3_bits": "0x1.23a29c779a6b5p-9",
+              "direct_body_density_times_one_million_kg_m3": 2225.0,
+              "direct_converted_density_bits": "0x1.1620000000000p+11",
+              "native_explicit_structural_density_property": 2225.0,
+              "native_explicit_structural_density_bits": "0x1.1620000000000p+11",
+              "explicit_vs_converted_density_ulp": 0
+            },
+            "volume_cm3": 0.6128658218530878,
+            "mass_kg": 0.0013636264536231203,
+            "cap_bits_planes_rims_vertices_exact": true,
+            "exact_driver_expression_and_internal_bits": true,
+            "native_bound_ulp_delta": [
+              0,
+              0
+            ],
+            "scope_checks_passed": true,
+            "active_appearance_native_id": "aca2c298-6883-4af3-b09a-ea154960f231",
+            "intrinsic_appearance_native_id": "aca2c298-6883-4af3-b09a-ea154960f231",
+            "native_appearance_ids_shared": true
+          },
+          "rebuilt": {
+            "expressions": {
+              "d1": "6.51300 mm",
+              "d3": "34.255 mm"
+            },
+            "driver_cm_bits": {
+              "d1": "0x1.4d77318fc5048p-1",
+              "d3": "0x1.b676c8b439582p+1"
+            },
+            "cap_cm_bits": [
+              "-0x1.b676c8b439582p+1",
+              "0x1.4d77318fc5048p-1"
+            ],
+            "native_density_channels": {
+              "native_body_density_kg_cm3": 0.002225,
+              "native_body_density_kg_cm3_bits": "0x1.23a29c779a6b5p-9",
+              "direct_body_density_times_one_million_kg_m3": 2225.0,
+              "direct_converted_density_bits": "0x1.1620000000000p+11",
+              "native_explicit_structural_density_property": 2225.0,
+              "native_explicit_structural_density_bits": "0x1.1620000000000p+11",
+              "explicit_vs_converted_density_ulp": 0
+            },
+            "volume_cm3": 0.6128658218530878,
+            "mass_kg": 0.0013636264536231203,
+            "cap_bits_planes_rims_vertices_exact": true,
+            "exact_driver_expression_and_internal_bits": true,
+            "native_bound_ulp_delta": [
+              0,
+              0
+            ],
+            "scope_checks_passed": true,
+            "active_appearance_native_id": "aca2c298-6883-4af3-b09a-ea154960f231",
+            "intrinsic_appearance_native_id": "aca2c298-6883-4af3-b09a-ea154960f231",
+            "native_appearance_ids_shared": true
+          }
+        }
+      },
+      "native_saved_strict_and_typed_reads": {
+        "Probe1Edited": {
+          "native_save_sha256": "d58d25e984c744021107ffc4e020dc3e6d988b23c3960c4c582939a2ca45d11a",
+          "strict_read": "passed",
+          "separate_archive_provenance": {
+            "original": {
+              "path": "",
+              "sha256": "c78b18026eeeea60f24a10d03a22e6e692f232b5a6d5d01506cd42396e47d218"
+            },
+            "compared": {
+              "path": "",
+              "sha256": "d58d25e984c744021107ffc4e020dc3e6d988b23c3960c4c582939a2ca45d11a"
+            }
+          },
+          "strict_read_graph_sha256": "56a0ae43913a4cb1855108f4bcd7b851675c92c5d514663e067a04b360554953",
+          "raw_typed_driver_probe": {
+            "d1": {
+              "expression": "9.907 mm",
+              "value": "0x1.fb3d07c84b5ddp-1",
+              "owned_reverse_binding": true,
+              "exact": true
+            },
+            "d2": {
+              "expression": "0.0 deg",
+              "value": "0x0.0p+0",
+              "owned_reverse_binding": true,
+              "exact": true
+            },
+            "d3": {
+              "expression": "34.255 mm",
+              "value": "0x1.b676c8b439582p+1",
+              "owned_reverse_binding": true,
+              "exact": true
+            },
+            "d4": {
+              "expression": "0.0 deg",
+              "value": "0x0.0p+0",
+              "owned_reverse_binding": true,
+              "exact": true
+            }
+          },
+          "all_typed_saved_and_history_cap_bits_exact": true,
+          "all_typed_drivers_exact_and_owned": true,
+          "visible_and_intrinsic_rgba": {
+            "body": [
+              1.0,
+              0.0,
+              0.0,
+              1.0
+            ],
+            "physical": [
+              1.0,
+              0.0,
+              0.0,
+              1.0
+            ],
+            "strict": [
+              1.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          },
+          "typed_exact_visible_finish": true,
+          "persisted_identity": {
+            "physical_id": "f29a273a-1f68-43c3-88b6-36e7f01f9fad",
+            "physical_structural_schema": [
+              "StructuralBasicSchema"
+            ],
+            "physical_intrinsic_appearance_id": "B3B47EE6-EB10-4573-8FE2-E35A97E1C5D5",
+            "body_linked_appearance_id": "5e185da9-a6c7-49fe-81fa-7e85c6c2cc5c_Post2015",
+            "shares_same_appearance_asset": false
+          },
+          "typed_explicit_structural_density_kg_m3": 2225.0,
+          "changed_typed_material_field_names": {
+            "physical": {
+              "properties_changed_names": [
+                "physmat_aspects"
+              ]
+            }
+          },
+          "source_metadata_difference_count": 0,
+          "exact_graph_delta_count": 10
+        },
+        "Probe1Restored": {
+          "native_save_sha256": "0e22f314b17d379c4033acf5b0420a670f11288a6a32a983723a351d257667a3",
+          "strict_read": "passed",
+          "separate_archive_provenance": {
+            "original": {
+              "path": "",
+              "sha256": "c78b18026eeeea60f24a10d03a22e6e692f232b5a6d5d01506cd42396e47d218"
+            },
+            "compared": {
+              "path": "",
+              "sha256": "0e22f314b17d379c4033acf5b0420a670f11288a6a32a983723a351d257667a3"
+            }
+          },
+          "strict_read_graph_sha256": "61ac5083d1a2156cf334782f0dc26ba5e6660506567a8c20c21cd1ecf2f52957",
+          "raw_typed_driver_probe": {
+            "d1": {
+              "expression": "6.51300 mm",
+              "value": "0x1.4d77318fc5048p-1",
+              "owned_reverse_binding": true,
+              "exact": true
+            },
+            "d2": {
+              "expression": "0.0 deg",
+              "value": "0x0.0p+0",
+              "owned_reverse_binding": true,
+              "exact": true
+            },
+            "d3": {
+              "expression": "34.255 mm",
+              "value": "0x1.b676c8b439582p+1",
+              "owned_reverse_binding": true,
+              "exact": true
+            },
+            "d4": {
+              "expression": "0.0 deg",
+              "value": "0x0.0p+0",
+              "owned_reverse_binding": true,
+              "exact": true
+            }
+          },
+          "all_typed_saved_and_history_cap_bits_exact": true,
+          "all_typed_drivers_exact_and_owned": true,
+          "visible_and_intrinsic_rgba": {
+            "body": [
+              1.0,
+              0.0,
+              0.0,
+              1.0
+            ],
+            "physical": [
+              1.0,
+              0.0,
+              0.0,
+              1.0
+            ],
+            "strict": [
+              1.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          },
+          "typed_exact_visible_finish": true,
+          "persisted_identity": {
+            "physical_id": "f29a273a-1f68-43c3-88b6-36e7f01f9fad",
+            "physical_structural_schema": [
+              "StructuralBasicSchema"
+            ],
+            "physical_intrinsic_appearance_id": "F0177FD2-8A96-4889-A561-9E7A773D25E3",
+            "body_linked_appearance_id": "5e185da9-a6c7-49fe-81fa-7e85c6c2cc5c_Post2015",
+            "shares_same_appearance_asset": false
+          },
+          "typed_explicit_structural_density_kg_m3": 2225.0,
+          "changed_typed_material_field_names": {
+            "physical": {
+              "properties_changed_names": [
+                "physmat_aspects"
+              ]
+            }
+          },
+          "source_metadata_difference_count": 0,
+          "exact_graph_delta_count": 2,
+          "restored_exact_graph_differences": [
+            {
+              "path": "/bodies/$tuple/0/material_id",
+              "original_value": "fusion:0:1001:material:f29a273a-1f68-43c3-88b6-36e7f01f9fad:5e185da9-a6c7-49fe-81fa-7e85c6c2cc5c",
+              "compared_value": "fusion:0:1001:material:f29a273a-1f68-43c3-88b6-36e7f01f9fad:5e185da9-a6c7-49fe-81fa-7e85c6c2cc5c_Post2015"
+            },
+            {
+              "path": "/materials/$tuple/0/id",
+              "original_value": "fusion:0:1001:material:f29a273a-1f68-43c3-88b6-36e7f01f9fad:5e185da9-a6c7-49fe-81fa-7e85c6c2cc5c",
+              "compared_value": "fusion:0:1001:material:f29a273a-1f68-43c3-88b6-36e7f01f9fad:5e185da9-a6c7-49fe-81fa-7e85c6c2cc5c_Post2015"
+            }
+          ]
+        },
+        "Probe2Edited": {
+          "native_save_sha256": "fc948606c7ef782a9c04ad8927561ee445a807a31769f97f6dcc19483c96dff0",
+          "strict_read": "passed",
+          "separate_archive_provenance": {
+            "original": {
+              "path": "",
+              "sha256": "c78b18026eeeea60f24a10d03a22e6e692f232b5a6d5d01506cd42396e47d218"
+            },
+            "compared": {
+              "path": "",
+              "sha256": "fc948606c7ef782a9c04ad8927561ee445a807a31769f97f6dcc19483c96dff0"
+            }
+          },
+          "strict_read_graph_sha256": "0ec4d783311990667ab1a47756b63cc2ef203de361f867c17034e1b8b5f89790",
+          "raw_typed_driver_probe": {
+            "d1": {
+              "expression": "6.51300 mm",
+              "value": "0x1.4d77318fc5048p-1",
+              "owned_reverse_binding": true,
+              "exact": true
+            },
+            "d2": {
+              "expression": "0.0 deg",
+              "value": "0x0.0p+0",
+              "owned_reverse_binding": true,
+              "exact": true
+            },
+            "d3": {
+              "expression": "28.1825 mm",
+              "value": "0x1.68bc6a7ef9db3p+1",
+              "owned_reverse_binding": true,
+              "exact": true
+            },
+            "d4": {
+              "expression": "0.0 deg",
+              "value": "0x0.0p+0",
+              "owned_reverse_binding": true,
+              "exact": true
+            }
+          },
+          "all_typed_saved_and_history_cap_bits_exact": true,
+          "all_typed_drivers_exact_and_owned": true,
+          "visible_and_intrinsic_rgba": {
+            "body": [
+              1.0,
+              0.0,
+              0.0,
+              1.0
+            ],
+            "physical": [
+              1.0,
+              0.0,
+              0.0,
+              1.0
+            ],
+            "strict": [
+              1.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          },
+          "typed_exact_visible_finish": true,
+          "persisted_identity": {
+            "physical_id": "f29a273a-1f68-43c3-88b6-36e7f01f9fad",
+            "physical_structural_schema": [
+              "StructuralBasicSchema"
+            ],
+            "physical_intrinsic_appearance_id": "78736CF8-C009-4E43-9FC4-545D9D709BEB",
+            "body_linked_appearance_id": "5e185da9-a6c7-49fe-81fa-7e85c6c2cc5c_Post2015",
+            "shares_same_appearance_asset": false
+          },
+          "typed_explicit_structural_density_kg_m3": 2225.0,
+          "changed_typed_material_field_names": {
+            "physical": {
+              "properties_changed_names": [
+                "physmat_aspects"
+              ]
+            }
+          },
+          "source_metadata_difference_count": 0,
+          "exact_graph_delta_count": 11
+        },
+        "Probe2Restored": {
+          "native_save_sha256": "07d49c9ad2886106edefad7afaf762d1c3fcaad66dcc6bbbedf80b0f565b873a",
+          "strict_read": "passed",
+          "separate_archive_provenance": {
+            "original": {
+              "path": "",
+              "sha256": "c78b18026eeeea60f24a10d03a22e6e692f232b5a6d5d01506cd42396e47d218"
+            },
+            "compared": {
+              "path": "",
+              "sha256": "07d49c9ad2886106edefad7afaf762d1c3fcaad66dcc6bbbedf80b0f565b873a"
+            }
+          },
+          "strict_read_graph_sha256": "ed26ab96835f9b8ca8593888ad4633127b4face91996d0df143fac21dd77a049",
+          "raw_typed_driver_probe": {
+            "d1": {
+              "expression": "6.51300 mm",
+              "value": "0x1.4d77318fc5048p-1",
+              "owned_reverse_binding": true,
+              "exact": true
+            },
+            "d2": {
+              "expression": "0.0 deg",
+              "value": "0x0.0p+0",
+              "owned_reverse_binding": true,
+              "exact": true
+            },
+            "d3": {
+              "expression": "34.255 mm",
+              "value": "0x1.b676c8b439582p+1",
+              "owned_reverse_binding": true,
+              "exact": true
+            },
+            "d4": {
+              "expression": "0.0 deg",
+              "value": "0x0.0p+0",
+              "owned_reverse_binding": true,
+              "exact": true
+            }
+          },
+          "all_typed_saved_and_history_cap_bits_exact": true,
+          "all_typed_drivers_exact_and_owned": true,
+          "visible_and_intrinsic_rgba": {
+            "body": [
+              1.0,
+              0.0,
+              0.0,
+              1.0
+            ],
+            "physical": [
+              1.0,
+              0.0,
+              0.0,
+              1.0
+            ],
+            "strict": [
+              1.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          },
+          "typed_exact_visible_finish": true,
+          "persisted_identity": {
+            "physical_id": "f29a273a-1f68-43c3-88b6-36e7f01f9fad",
+            "physical_structural_schema": [
+              "StructuralBasicSchema"
+            ],
+            "physical_intrinsic_appearance_id": "7ED0558A-9E0B-4A86-9AD8-908BDC00AD23",
+            "body_linked_appearance_id": "5e185da9-a6c7-49fe-81fa-7e85c6c2cc5c_Post2015",
+            "shares_same_appearance_asset": false
+          },
+          "typed_explicit_structural_density_kg_m3": 2225.0,
+          "changed_typed_material_field_names": {
+            "physical": {
+              "properties_changed_names": [
+                "physmat_aspects"
+              ]
+            }
+          },
+          "source_metadata_difference_count": 0,
+          "exact_graph_delta_count": 2,
+          "restored_exact_graph_differences": [
+            {
+              "path": "/bodies/$tuple/0/material_id",
+              "original_value": "fusion:0:1001:material:f29a273a-1f68-43c3-88b6-36e7f01f9fad:5e185da9-a6c7-49fe-81fa-7e85c6c2cc5c",
+              "compared_value": "fusion:0:1001:material:f29a273a-1f68-43c3-88b6-36e7f01f9fad:5e185da9-a6c7-49fe-81fa-7e85c6c2cc5c_Post2015"
+            },
+            {
+              "path": "/materials/$tuple/0/id",
+              "original_value": "fusion:0:1001:material:f29a273a-1f68-43c3-88b6-36e7f01f9fad:5e185da9-a6c7-49fe-81fa-7e85c6c2cc5c",
+              "compared_value": "fusion:0:1001:material:f29a273a-1f68-43c3-88b6-36e7f01f9fad:5e185da9-a6c7-49fe-81fa-7e85c6c2cc5c_Post2015"
+            }
+          ]
+        }
+      },
+      "native_bracket_completed": true,
+      "full_material_aspect_equivalence_qualified": false,
+      "public_conversion_qualified": false
+    }
+  },
+  "native_appearance_source_enum_reference": "https://help.autodesk.com/cloudhelp/ENU/Fusion-360-API/files/core_AppearanceSourceTypes.htm"
+}

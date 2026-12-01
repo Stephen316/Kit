@@ -1,0 +1,206 @@
+{
+  "scope": "Independently authored copied stock intrinsic appearance control and failed inherited color-propagation probe",
+  "no_candidate_supplied": true,
+  "fusion_build": "2706.1.17",
+  "request_sha256": "03522cfb6bbfc0288ebf69f0da06eb2f968e3b86edbb987dfc2cb6f921de10cc",
+  "independent_stock_property_plan_sha256": "e08c1eaba8209bb8a3ef4328a7923739488ec685a012f73aa98519f4e98edf39",
+  "native_observer_sha256": "ffbbb5c4765c502784073af1ada946e88d4d3e3c0422f77fa48c82b30dd59440",
+  "native_control_stage_sha256": "1cefeeaa5b9c8c25b4cccb52c9a8fa5b7baf76f068f367d3a99a46ef1081a19e",
+  "native_control_dispatch_sha256": "f9686bdfa9e36b93f6afcba80ac57492dc1b6290ef6e1961aa8b3877b5b8d66b",
+  "native_terminal_summary_sha256": "730bda4db6ba192e0050f31e3850ad4f8dc98f244a74cb877e0816e4cc5f9b34",
+  "native_process_creation_filetime": 134406063661025198,
+  "native_pid": 42028,
+  "read_pinned_baseline_typed_sdk_sha256": "ca7b74e24a83debc94f83a96e59e1005b18f3cd90f7d009a6605dea550254132",
+  "sdk_revision": "5db8d7467b364aaefccfe3a3049aa07449b8f978",
+  "baseline_archive_sha256": "d639fca4cf823f27c318e9270f3dfc0f6e32aaf2b4057d303d6226ae82e5ee5a",
+  "baseline_strict_graph_sha256": "5c2b699e0c456866291b5facb51d329c36de48c8c0f0475e4c6994886c2114ce",
+  "baseline_body_visual_id": "16700A26-0F84-48BE-853D-8EFBCE0F38BA_Post2015",
+  "baseline_material_intrinsic_id": "85757CC7-6804-4EA8-8D10-538987B8810F",
+  "baseline_typed_body_and_intrinsic_rgba": {
+    "active": {
+      "RedValue": 0.963976232744,
+      "GreenValue": 0.963976232744,
+      "BlueValue": 0.954687171886,
+      "AlphaValue": 1.0
+    },
+    "intrinsic": {
+      "RedValue": 0.963976232744,
+      "GreenValue": 0.963976232744,
+      "BlueValue": 0.954687171886,
+      "AlphaValue": 1.0
+    }
+  },
+  "native_stock_color_observations": {
+    "authored": {
+      "baseline_frozen_stock_properties_match": true,
+      "non_color_property_differences": [],
+      "native_body_source": {
+        "value": 0,
+        "name": "MaterialAppearanceSource"
+      },
+      "intrinsic_and_body_id_equal": true,
+      "intrinsic_id": "PrismMaterial-022_physmat_aspects:Prism-374",
+      "body_appearance_id": "PrismMaterial-022_physmat_aspects:Prism-374",
+      "active_body_rgba": [
+        245,
+        245,
+        243,
+        255
+      ],
+      "expected_active_body_rgba": [
+        245,
+        245,
+        243,
+        255
+      ],
+      "intrinsic_effective_rgba": [
+        245,
+        245,
+        243,
+        255
+      ],
+      "intrinsic_property_rgba": [
+        246,
+        246,
+        243,
+        255
+      ],
+      "expected_intrinsic_property_rgba": [
+        246,
+        246,
+        243,
+        255
+      ]
+    },
+    "opened": {
+      "baseline_frozen_stock_properties_match": true,
+      "non_color_property_differences": [],
+      "native_body_source": {
+        "value": 0,
+        "name": "MaterialAppearanceSource"
+      },
+      "intrinsic_and_body_id_equal": true,
+      "intrinsic_id": "PrismMaterial-022_physmat_aspects:Prism-374",
+      "body_appearance_id": "PrismMaterial-022_physmat_aspects:Prism-374",
+      "active_body_rgba": [
+        245,
+        245,
+        243,
+        255
+      ],
+      "expected_active_body_rgba": [
+        245,
+        245,
+        243,
+        255
+      ],
+      "intrinsic_effective_rgba": [
+        245,
+        245,
+        243,
+        255
+      ],
+      "intrinsic_property_rgba": [
+        246,
+        246,
+        243,
+        255
+      ],
+      "expected_intrinsic_property_rgba": [
+        246,
+        246,
+        243,
+        255
+      ]
+    },
+    "rebuilt": {
+      "baseline_frozen_stock_properties_match": true,
+      "non_color_property_differences": [],
+      "native_body_source": {
+        "value": 0,
+        "name": "MaterialAppearanceSource"
+      },
+      "intrinsic_and_body_id_equal": true,
+      "intrinsic_id": "PrismMaterial-022_physmat_aspects:Prism-374",
+      "body_appearance_id": "PrismMaterial-022_physmat_aspects:Prism-374",
+      "active_body_rgba": [
+        245,
+        245,
+        243,
+        255
+      ],
+      "expected_active_body_rgba": [
+        245,
+        245,
+        243,
+        255
+      ],
+      "intrinsic_effective_rgba": [
+        245,
+        245,
+        243,
+        255
+      ],
+      "intrinsic_property_rgba": [
+        246,
+        246,
+        243,
+        255
+      ],
+      "expected_intrinsic_property_rgba": [
+        246,
+        246,
+        243,
+        255
+      ]
+    },
+    "intrinsic_edited": {
+      "baseline_frozen_stock_properties_match": true,
+      "non_color_property_differences": [],
+      "native_body_source": {
+        "value": 1,
+        "name": "BodyAppearanceSource"
+      },
+      "intrinsic_and_body_id_equal": true,
+      "intrinsic_id": "PrismMaterial-022_physmat_aspects:Prism-374",
+      "body_appearance_id": "PrismMaterial-022_physmat_aspects:Prism-374",
+      "active_body_rgba": [
+        255,
+        0,
+        255,
+        255
+      ],
+      "expected_active_body_rgba": [
+        255,
+        0,
+        255,
+        255
+      ],
+      "intrinsic_effective_rgba": [
+        245,
+        245,
+        243,
+        255
+      ],
+      "intrinsic_property_rgba": [
+        246,
+        246,
+        243,
+        255
+      ],
+      "expected_intrinsic_property_rgba": [
+        255,
+        0,
+        255,
+        255
+      ]
+    }
+  },
+  "retained_non_color_property_differences": [],
+  "archived_edited_or_restored_control": false,
+  "fresh_edit_or_restoration_opened": false,
+  "last_diagnostic": "RuntimeError: stock color probe requires actual native inheritance without body override",
+  "idle_after": true,
+  "full_material_equivalence_qualified": false,
+  "public_conversion_qualified": false
+}

@@ -1,0 +1,267 @@
+{
+  "scope": "recovered held-out source-bound Fusion circular span lifecycle",
+  "case": "HeldOut_DiscTwoSided_against",
+  "packet_sha256": "7216c827fa4450ff10b5f266c4304bfb95709e414bd82d08f8f9ec6bd098d243",
+  "candidate_sha256": "42e4b1c5eb6b6b656f841e5afc6c4590cb7f643ec540b6765060d3e096ef8118",
+  "fusion_build": "2706.1.17",
+  "fusion_executable_sha256": "2cbbbc14ab4dd4dd40c21ba85861317d2d6f532abbc1b71c37835e22e7090abc",
+  "sdk_revision": "a0ef4d2e03122a02a0d12b3762263f86d014c913",
+  "private_measured_summary_sha256": "e386213d30842dd015e51d2fac5268cce3bf0fe862b31bae903742be68077a21",
+  "private_handoff_sha256": "7ce641b6261330f2c0e0df3c2dd9dd16ed316ae2dabd32de89cf3560445e0d3a",
+  "private_runner_sha256": "7be799c086e66c0c5bf9a4038f0af063369f986d669e24e8cb7df7d9fef7a21a",
+  "process_custody": {
+    "distinct_service_dispatches": 8,
+    "distinct_created_processes": 8,
+    "control_bracket_chronology_verified": true,
+    "no_documents_before_or_after": true,
+    "released_idle_without_recovery_hold": true
+  },
+  "native_stages": [
+    {
+      "stage": "ControlBefore",
+      "pid": 33156,
+      "process_creation_filetime": 134406001626474726,
+      "raw_sha256": "c0254bbfbccea0b09b55efc455677a59430cbd2db82377d3a6886a0b708376d0",
+      "measurement_status": "passed",
+      "private_service_dispatch_sha256": "357f284076f4beab866caa3e8374e49fcd2914ff1df1371731dfc814e5623ab0",
+      "input_sha256": "76d8aab9daedad4b51e90abb4fd8a6d42af48c87e6a36a08d1a6233e4671337c"
+    },
+    {
+      "stage": "Probe1/Candidate",
+      "pid": 30416,
+      "process_creation_filetime": 134406001952742091,
+      "raw_sha256": "73fa14afd7a4b9a67c4941ff99eff69447d3a4fb593d766075f1688a20f7238e",
+      "measurement_status": "passed",
+      "private_service_dispatch_sha256": "fedd595185d366e10b50e4020ce0454f393ae0c1c1a685f05710dc7b150c2b3d",
+      "input_sha256": "42e4b1c5eb6b6b656f841e5afc6c4590cb7f643ec540b6765060d3e096ef8118"
+    },
+    {
+      "stage": "Probe1/ReopenEdited",
+      "pid": 24404,
+      "process_creation_filetime": 134406002238578770,
+      "raw_sha256": "88a22ed6a14c3bf20a2c8c25182dbe07f371f1425880557893059b01194671eb",
+      "measurement_status": "passed",
+      "private_service_dispatch_sha256": "0b50ceb14cf9dca2ad2df5af1ea078fb6e5b6ecef760fb5e79815b0b9d76d79a",
+      "input_sha256": "a3b4f1c6dc6f4804ddeed6839c1bc4868a5076cdbcc6dbcd0ce67fec1d92f219"
+    },
+    {
+      "stage": "Probe1/ReopenRestored",
+      "pid": 8696,
+      "process_creation_filetime": 134406002528804003,
+      "raw_sha256": "ea502decabd8f46c6bc85612cf5ed544a4e75d770b863cea4aac2529754a080a",
+      "measurement_status": "passed",
+      "private_service_dispatch_sha256": "dfa6ca4eac0ae7735e78b550dcc8fca64481c5a9eb3ea238db782f37696debca",
+      "input_sha256": "bf8e7968f6fef3ff357def78dc24a728b99f4838a3cd939b5ae19d7b495d4352"
+    },
+    {
+      "stage": "Probe2/Candidate",
+      "pid": 3132,
+      "process_creation_filetime": 134406002857665611,
+      "raw_sha256": "21191c21e61767ac36b0a78bafa0e0ba01c253c81b75b217d863494efc37ac17",
+      "measurement_status": "passed",
+      "private_service_dispatch_sha256": "0b40206f927afe9eb3626e961e835c5c718d533f8bcb9f7f24d5a657418feebc",
+      "input_sha256": "42e4b1c5eb6b6b656f841e5afc6c4590cb7f643ec540b6765060d3e096ef8118"
+    },
+    {
+      "stage": "Probe2/ReopenEdited",
+      "pid": 34560,
+      "process_creation_filetime": 134406003147326792,
+      "raw_sha256": "2ea4652d5f88964bdf7ef4c9a7fc317dcc4f2c7f7a9c782dcf11a24f8776d9dc",
+      "measurement_status": "passed",
+      "private_service_dispatch_sha256": "207820dcc7b93d1fa7b23e35814f8256dae76a06bef1e3e8071d6087c31e7fd5",
+      "input_sha256": "3032341e6ba4a946fa877452c78618a170db91cba145a8d8a140402e9d8d3e9b"
+    },
+    {
+      "stage": "Probe2/ReopenRestored",
+      "pid": 6676,
+      "process_creation_filetime": 134406003457589491,
+      "raw_sha256": "22c1419b5fca9924a1bf6ff012ddf4edeb1a35b202e68b912d43ebf9735dd913",
+      "measurement_status": "passed",
+      "private_service_dispatch_sha256": "16f4ea13dc21cc1a153c0b3b2bbae39965788075497228b5a8137ea41c41ebd0",
+      "input_sha256": "8b0d1c20909acd4b31d5a15e72167f86d6abc7f02c2b0ff1c693a7a44a09b90d"
+    },
+    {
+      "stage": "ControlAfter",
+      "pid": 31592,
+      "process_creation_filetime": 134406003827909397,
+      "raw_sha256": "aee96005036668496fe5446e2b185e51fcb954d4d99ec7a3911c4f5636b0b823",
+      "measurement_status": "passed",
+      "private_service_dispatch_sha256": "888d254359e224775603a3513e5ec3a1cf1f0b234fd5bdd6560a330d61eebaa1",
+      "input_sha256": "be8856d90b4c88ef152ec82b01523fa6328133a69bb74d3058c1b77cd5184a48"
+    }
+  ],
+  "probes": {
+    "d1": {
+      "measurements": {
+        "rebuilt": {
+          "driver_expression": "31 mm",
+          "driver_internal_cm": 3.1,
+          "volume_cm3": 6.715546996129594,
+          "center_cm": [
+            1.3000000000000003,
+            -0.6999999999999997,
+            0.9187500000000001
+          ]
+        },
+        "edited": {
+          "driver_expression": "38.125 mm",
+          "driver_internal_cm": 3.8125,
+          "volume_cm3": 7.812355531314081,
+          "center_cm": [
+            1.2999999999999998,
+            -0.6999999999999997,
+            1.2749999999999997
+          ]
+        },
+        "restored": {
+          "driver_expression": "31 mm",
+          "driver_internal_cm": 3.1,
+          "volume_cm3": 6.715546996129594,
+          "center_cm": [
+            1.3000000000000003,
+            -0.6999999999999997,
+            0.9187500000000001
+          ]
+        }
+      },
+      "pinned_strict_sdk_reads": {
+        "edited": {
+          "sha256": "a3b4f1c6dc6f4804ddeed6839c1bc4868a5076cdbcc6dbcd0ce67fec1d92f219",
+          "exact": false,
+          "difference_count": 6,
+          "detailed_receipt_sha256": "90e9872a8a6b89b294b03de4e6971a6c84986f3c254681c383805e0e56868183",
+          "sdk_receipt_sha256": "bd201c6b9ccc7021e5cc5459e9849435d84d51b5e7fc8b14135217c01e97b858"
+        },
+        "restored": {
+          "sha256": "bf8e7968f6fef3ff357def78dc24a728b99f4838a3cd939b5ae19d7b495d4352",
+          "exact": false,
+          "difference_count": 6,
+          "detailed_receipt_sha256": "2dbd0708b598410e33d69b2985727a47e6a3ddc50d8e8c44c853628e1805779d",
+          "sdk_receipt_sha256": "ee2f426af0f5e1f9c306c73b8625cd724da58ce6d9bedf69310580d26ff543e9"
+        }
+      }
+    },
+    "d3": {
+      "measurements": {
+        "rebuilt": {
+          "driver_expression": "12.625 mm",
+          "driver_internal_cm": 1.2625000000000002,
+          "volume_cm3": 6.715546996129594,
+          "center_cm": [
+            1.3000000000000003,
+            -0.6999999999999997,
+            0.9187500000000001
+          ]
+        },
+        "edited": {
+          "driver_expression": "15.375 mm",
+          "driver_internal_cm": 1.5375,
+          "volume_cm3": 7.138876606200799,
+          "center_cm": [
+            1.2999999999999994,
+            -0.7,
+            0.78125
+          ]
+        },
+        "restored": {
+          "driver_expression": "12.625 mm",
+          "driver_internal_cm": 1.2625000000000002,
+          "volume_cm3": 6.715546996129594,
+          "center_cm": [
+            1.3000000000000003,
+            -0.6999999999999997,
+            0.9187500000000001
+          ]
+        }
+      },
+      "pinned_strict_sdk_reads": {
+        "edited": {
+          "sha256": "3032341e6ba4a946fa877452c78618a170db91cba145a8d8a140402e9d8d3e9b",
+          "exact": true,
+          "difference_count": 0,
+          "detailed_receipt_sha256": null,
+          "sdk_receipt_sha256": "e4d8c7453a50ab0fbf075d7c835c5660b632047abaaa797568aee3da66523d1a"
+        },
+        "restored": {
+          "sha256": "8b0d1c20909acd4b31d5a15e72167f86d6abc7f02c2b0ff1c693a7a44a09b90d",
+          "exact": false,
+          "difference_count": 6,
+          "detailed_receipt_sha256": "c9909a23bc3de608e5473464f3a53f40436b62703405b93ba56631e7646952b7",
+          "sdk_receipt_sha256": "4fac111703e5acc3c2065ea8ac78096159440215cc821f2e61f5b020207bc8bb"
+        }
+      }
+    }
+  },
+  "common_exact_graph_differences": [
+    {
+      "pointer": "/bodies/$tuple/0/topology/bounding_box/minimum/z",
+      "expected": -12.625,
+      "actual": -12.625000000000002,
+      "expected_binary64": "-0x1.9400000000000p+3",
+      "actual_binary64": "-0x1.9400000000001p+3",
+      "absolute_difference": 1.7763568394002505e-15,
+      "within_tolerance": true
+    },
+    {
+      "pointer": "/brep/curves/$tuple/0/center/z",
+      "expected": -12.625,
+      "actual": -12.625000000000002,
+      "expected_binary64": "-0x1.9400000000000p+3",
+      "actual_binary64": "-0x1.9400000000001p+3",
+      "absolute_difference": 1.7763568394002505e-15,
+      "within_tolerance": true
+    },
+    {
+      "pointer": "/brep/surfaces/$tuple/0/origin/z",
+      "expected": -12.625,
+      "actual": -12.625000000000002,
+      "expected_binary64": "-0x1.9400000000000p+3",
+      "actual_binary64": "-0x1.9400000000001p+3",
+      "absolute_difference": 1.7763568394002505e-15,
+      "within_tolerance": true
+    },
+    {
+      "pointer": "/brep/surfaces/$tuple/1/origin/z",
+      "expected": -12.625,
+      "actual": -12.625000000000002,
+      "expected_binary64": "-0x1.9400000000000p+3",
+      "actual_binary64": "-0x1.9400000000001p+3",
+      "absolute_difference": 1.7763568394002505e-15,
+      "within_tolerance": true
+    },
+    {
+      "pointer": "/brep/vertices/$tuple/0/point/z",
+      "expected": -12.625,
+      "actual": -12.625000000000002,
+      "expected_binary64": "-0x1.9400000000000p+3",
+      "actual_binary64": "-0x1.9400000000001p+3",
+      "absolute_difference": 1.7763568394002505e-15,
+      "within_tolerance": true
+    },
+    {
+      "pointer": "/parameters/$tuple/2/value/value",
+      "expected": 12.625,
+      "actual": 12.625000000000002,
+      "expected_binary64": "0x1.9400000000000p+3",
+      "actual_binary64": "0x1.9400000000001p+3",
+      "absolute_difference": 1.7763568394002505e-15,
+      "within_tolerance": true
+    }
+  ],
+  "prior_interrupted_control": {
+    "native_measurement_received": false,
+    "terminal_stage": "blocked_before_addin_startup",
+    "owned_pid": 18368,
+    "prior_dispatch_sha256": "fbe8de6ec724d90c76ee2b4ebf4f6d1161aaccd3c20726a325cb492116ee46ec",
+    "fresh_dispatch_is_distinct": true,
+    "failure_sha256": "75a8a4a8c6a636518f69cd2897b0714e33d8b6d31d9d765cd5fe1d458c2a4e63",
+    "startup_blocker_sha256": "384e177317dca4350f3dc3e6696111c0af79f1602aab2b5d314e5abfd6a466a4",
+    "owned_shutdown_sha256": "2478dbcb06803b0360385c43b6f483294fcc2f271238a1ab51c0c33253dd53a6",
+    "normal_licensed_home_observed": true,
+    "recovery_sha256": "45fc85f2908b5e3761d88ea25db78c960a14c156b96420a600177e1e7cc56f2c",
+    "recovery_http_status": 200,
+    "original_marker_sha256": "9f234bcb91a92b3fc6987173ebc7d0e39cb0df73b3937172a39fc6bc4cf1886f",
+    "original_marker_archived": true
+  },
+  "full_source_and_public_conversion_qualification": false
+}

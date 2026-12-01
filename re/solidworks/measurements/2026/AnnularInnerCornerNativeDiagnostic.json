@@ -1,0 +1,269 @@
+{
+  "scope": "observation-only legacy first-phase owned 135-degree selector diagnosis",
+  "collector_revision": "939cd9370ce8de24a3355bec3588cdd9a59b7949",
+  "instrumented_collector_sha256": "550c179ba22041bef6b69ee4dbe7f281321f1ae74bbfd263a2268f1abcbfa163",
+  "sealed_request_sha256": "916f6b0a25d94de0f3407a2b701aaeb2b417126ab59f18b48e31cb6c12ca0340",
+  "raw_summary_sha256": "b936d664eba590c08f842f58bffca53befe54526621e3decf41546a9f1381576",
+  "previous_helper_attempt": {
+    "summary_sha256": "2d7fe3ef9911cf10cb5bb8f5ab889cbd24ec62c864776257997f05dd7fcaaad7",
+    "result": "Both stock calls refused because the no-argument mass recalculate dispatch had already evaluated to bool. No selector stage ran."
+  },
+  "stock_before": {
+    "native_pins": {
+      "role": "StockBefore",
+      "passed": true,
+      "oracle_identity": {
+        "pid": 15328,
+        "started": "windows:134406082833135073",
+        "build": "34.4.1.1011",
+        "revision": "34.4.1",
+        "sha256": "200ac2597814daaead89c1de698a45341850fa2fe0d8c094debb316009e7ea7f"
+      },
+      "stock_control": {
+        "source_sha256": "d1bbca099ccac1330024619390df3c6b76320a6a6c281a5009578b2fb63e7408",
+        "read_only": true,
+        "open_errors": 0,
+        "open_warnings": 0,
+        "states": {
+          "opened": {
+            "body_count": 1,
+            "volume_mm3": 881814.3482038013,
+            "center_of_mass_mm": [
+              0.034225857556210215,
+              -0.017878227577792647,
+              9.882160680038078
+            ]
+          },
+          "rebuilt": {
+            "body_count": 1,
+            "volume_mm3": 881814.3482038013,
+            "center_of_mass_mm": [
+              0.034225857556208765,
+              -0.017878227577793115,
+              9.882160680038078
+            ]
+          }
+        }
+      },
+      "exit": {
+        "observation": "windows_process_exit_handle",
+        "pid": 15328,
+        "started": "windows:134406082833135073",
+        "exit_filetime": 134406082942336826,
+        "exit_code": 0
+      }
+    },
+    "request_sha256": "c3452eea16c6b5e5bf0f1003a22866cb9bc4a5e63590e33886a17362d8f81454",
+    "process_sha256": "a98b342e2ad13faa80ad585d120cd0c16e873ffa7756fedf4d912bb9037f2243",
+    "passed": true
+  },
+  "native_case": {
+    "sha256": "75753e6848a72df597cb6326360c1c0dc8f70a4e4f38aaea546c7131d30db79d",
+    "observation": {
+      "options": {
+        "basis": "XZ",
+        "direction": 1,
+        "termination": "blind"
+      },
+      "parameters": {
+        "angle_deg": 135,
+        "height_mm": 9.5,
+        "inner_radius_mm": 1.75,
+        "outer_radius_mm": 7.25
+      },
+      "recipe": "P05"
+    }
+  },
+  "native_selector": {
+    "sha256": "8fcecd60fc0867cdc55d17e8144b52dc6e758348dbdcdc4686f53bbec8699c7e",
+    "observation": {
+      "phase": "inner_corner_before_constraints",
+      "expected_radius_m": 0.00175,
+      "expected_baseline_local_m": [
+        0.00175,
+        0,
+        0
+      ],
+      "sketch_points": [
+        {
+          "local_m": [
+            0,
+            0,
+            0
+          ],
+          "world_m": [
+            0,
+            0,
+            0
+          ],
+          "candidate_at_expected_baseline": false
+        },
+        {
+          "local_m": [
+            0.00725,
+            -0.0095,
+            0
+          ],
+          "world_m": [
+            0.00725,
+            0,
+            0.0095
+          ],
+          "candidate_at_expected_baseline": false
+        },
+        {
+          "local_m": [
+            0,
+            -0.0095,
+            0
+          ],
+          "world_m": [
+            0,
+            0,
+            0.0095
+          ],
+          "candidate_at_expected_baseline": false
+        },
+        {
+          "local_m": [
+            0.00725,
+            0,
+            0
+          ],
+          "world_m": [
+            0.00725,
+            0,
+            0
+          ],
+          "candidate_at_expected_baseline": false
+        }
+      ],
+      "outline": [
+        {
+          "start_world_m": [
+            0,
+            0,
+            0
+          ],
+          "end_world_m": [
+            0.00725,
+            0,
+            0
+          ],
+          "candidate_at_expected_radius": false
+        },
+        {
+          "start_world_m": [
+            0,
+            0,
+            0
+          ],
+          "end_world_m": [
+            0,
+            0,
+            0.0095
+          ],
+          "candidate_at_expected_radius": false
+        },
+        {
+          "start_world_m": [
+            0,
+            0,
+            0.0095
+          ],
+          "end_world_m": [
+            0.00725,
+            0,
+            0.0095
+          ],
+          "candidate_at_expected_radius": false
+        },
+        {
+          "start_world_m": [
+            0.00725,
+            0,
+            0
+          ],
+          "end_world_m": [
+            0.00725,
+            0,
+            0.0095
+          ],
+          "candidate_at_expected_radius": false
+        }
+      ]
+    }
+  },
+  "refusal": {
+    "reason": "The inner baseline corner lookup found no match before constraints.",
+    "native_stage_sha256": "5c78299e72c191f8ceaeeff68ded74f80957db695a4dd5398b3918200e822caf",
+    "native_owner": {
+      "sha256": "c4dac49b0a31c8b32f7956ebc7b8dd2e977614dd86fd52afaf8c328265f50aa5",
+      "observation": {
+        "phase": "first",
+        "pid": 40828,
+        "created": 134406082974282429,
+        "owned_process_exit_observed": true,
+        "forced_owned_cleanup": false,
+        "window_close_requested": false
+      }
+    },
+    "native_startup_sha256": "b799c6d93e46f9a327dd22ed12075d5951e943d5445f005afbbde85de9dac062",
+    "native_timings_sha256": "b502afb1dd7544e1acc2b3e96096f03e199405f4f56851dc2eda5004f1de64dc",
+    "native_internal_stock_volume_mm3": 881814.348203801,
+    "exit_app_requested": true,
+    "cleanup_errors": [],
+    "wrapper_exit": 1
+  },
+  "stock_after": {
+    "native_pins": {
+      "role": "StockAfter",
+      "passed": true,
+      "oracle_identity": {
+        "pid": 41180,
+        "started": "windows:134406083450195415",
+        "build": "34.4.1.1011",
+        "revision": "34.4.1",
+        "sha256": "200ac2597814daaead89c1de698a45341850fa2fe0d8c094debb316009e7ea7f"
+      },
+      "stock_control": {
+        "source_sha256": "d1bbca099ccac1330024619390df3c6b76320a6a6c281a5009578b2fb63e7408",
+        "read_only": true,
+        "open_errors": 0,
+        "open_warnings": 0,
+        "states": {
+          "opened": {
+            "body_count": 1,
+            "volume_mm3": 881814.3482038013,
+            "center_of_mass_mm": [
+              0.034225857556210215,
+              -0.017878227577792647,
+              9.882160680038078
+            ]
+          },
+          "rebuilt": {
+            "body_count": 1,
+            "volume_mm3": 881814.3482038013,
+            "center_of_mass_mm": [
+              0.03422585755621051,
+              -0.01787822757779362,
+              9.88216068003808
+            ]
+          }
+        }
+      },
+      "exit": {
+        "observation": "windows_process_exit_handle",
+        "pid": 41180,
+        "started": "windows:134406083450195415",
+        "exit_filetime": 134406083571695473,
+        "exit_code": 0
+      }
+    },
+    "request_sha256": "16bb4e5f83814a45bcf45a5f2353696236f20dde22b6562df9c318ffd06ebaa6",
+    "process_sha256": "62db89cbd95d2c1237d18154341789626767b057b35fa05d50b6c2cdf0ff663d",
+    "passed": true
+  },
+  "slots_idle_after": true,
+  "candidate_acceptance": false
+}

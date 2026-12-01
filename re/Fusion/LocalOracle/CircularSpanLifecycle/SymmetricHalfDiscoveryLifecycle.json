@@ -1,0 +1,1342 @@
+{
+  "scope": "Fusion 2706.1.17 model-only per-side symmetric HalfDiscovery native lifecycle",
+  "independent_source_request_sha256": "bd6711f63cfcedf42550b9d77bfb45a7154b0be54bbcb09a552c024c9b3bea75",
+  "independent_producer_sha256": "91c758a86d6324c6666aa301e3b8e46ca16046b2736eb89df42a84a693734dc5",
+  "independent_offline_preflight_sha256": "7a5a570d897f4ff97042bdca3a372cc2bee3bfd05072b85686395bb72bd8a610",
+  "exact_candidate_sdk_before_native_sha256": "eb212cce638a8dc6ac2a6f0b5f0150ab77f688b19e5f87d015a01c9dddc54206",
+  "fresh_strict_reopen_reader_sha256": "b23b43e4401d8d2872f0a678802c9d92cd1b7c68e0be418ee984cf46aa67d226",
+  "exact_full_comparison_runner_sha256": "81d83e4fcb06b77c867e8291907d6fb3e0063469c1da051d7cfcb6c4700089fa",
+  "private_exact_full_comparison_sha256": "d585a35c3372c7475911e791ceeb6f94ddbe246291ec1477fcccf5edf45d5bdb",
+  "native_process_runner_sha256": "00b206ad5959c40a2c62ea5237f4436c91efb7facb6400466cf9ad77c6fc45ce",
+  "native_observer_sha256": "be83d283bfa7da680b666abb1c93ba1fc641ceffb6fecbe5dbcf35bd0a74c10e",
+  "independent_controls_and_native_bracket_pass": true,
+  "exact_complete_restored_graph": false,
+  "kit_lossless_conversion_qualified": false,
+  "sdk_revision": "5cde3c1df2a4cb9ec84dd1699aa7adc31a389c06",
+  "intake_receipt_sha256": "346d4e7ea00330f1d4de176a5476c171f7672f0d1fa2c4bd47141c8a9a3d3d44",
+  "candidate_archive_sha256": "1228a3f3204e697453cfdfec4cd27222464f943c71653ca6abfdd5f0c1495541",
+  "candidate_sdk_graph_sha256": "73c62b90bdad0ac291cf41ec2d4ab6142b9489b9519b657b0c142693f9da9a0d",
+  "native_summary_sha256": "06784b698f415a37072b49606bca7bd1cb232e701c6669b48a066426ddaf4896",
+  "strict_projection_summary_sha256": "06cedbea9923a637c1248dbd42b3226e6d817b3a3bab278faeb9768f901192c4",
+  "stages": [
+    {
+      "stage": "ControlBefore",
+      "status": "passed",
+      "source_archive_sha256": null,
+      "native_stage_sha256": "49066505c2bdd1c7605698f6efc5ffd4accb5c730ae84bff9838aab82c9cafde",
+      "dispatch_sha256": "d48c51be19d3e91735b30d39adc638c4d69ea2dbac6bee943e70ba411b9fa414",
+      "transport_sha256": "7d96c37e713d30c6ecdce5c9cddf5c9c98514a7bc59eec2f918d1d3aabbd2bbf",
+      "pid": 20492,
+      "process_creation_filetime": 134406126528398534,
+      "build": "2706.1.17",
+      "archives": {
+        "Control.f3d": "4eb3a7924a6f87ee0ec436e865ac42dc4e7336e4357f9964a198695a77b9d50a"
+      },
+      "observations": {
+        "authored": {
+          "body": {
+            "name": "Authored Cylinder",
+            "solid": true,
+            "faces": 3,
+            "edges": 2,
+            "vertices": 2,
+            "area_cm2": 13.97517856995335,
+            "volume_cm3": 3.9891968058977523,
+            "center_cm": [
+              0.31249999999999983,
+              -2.15,
+              0.0
+            ],
+            "min_cm": [
+              -0.6000000000000001,
+              -3.0625,
+              -0.7625000000000001
+            ],
+            "max_cm": [
+              1.225,
+              -1.2374999999999998,
+              0.7625000000000001
+            ],
+            "mass_kg": 0.003989196805897582,
+            "density_kg_per_cm3": 0.001,
+            "material": {
+              "id": "PrismMaterial-022",
+              "name": "Kit Generic Material"
+            },
+            "appearance": {
+              "id": "Prism-1169",
+              "name": "Kit Generic Material Appearance"
+            },
+            "appearance_rgba": [
+              204,
+              204,
+              204,
+              255
+            ]
+          },
+          "d1_native_database_hex": "0x1.8666666666667p-1",
+          "d1_expression": "7.625 mm",
+          "d1_live_role": "AlongDistance",
+          "timeline": [
+            {
+              "name": "Circle sketch",
+              "health": 0,
+              "message": "",
+              "type": "adsk::fusion::Sketch",
+              "suppressed": false
+            },
+            {
+              "name": "Circular symmetric extrusion",
+              "health": 0,
+              "message": "",
+              "type": "adsk::fusion::ExtrudeFeature",
+              "suppressed": false
+            }
+          ]
+        },
+        "opened": {
+          "body": {
+            "name": "Authored Cylinder",
+            "solid": true,
+            "faces": 3,
+            "edges": 2,
+            "vertices": 2,
+            "area_cm2": 13.97517856995335,
+            "volume_cm3": 3.9891968058977523,
+            "center_cm": [
+              0.31249999999999983,
+              -2.15,
+              0.0
+            ],
+            "min_cm": [
+              -0.6000000000000001,
+              -3.0625,
+              -0.7625000000000001
+            ],
+            "max_cm": [
+              1.225,
+              -1.2374999999999998,
+              0.7625000000000001
+            ],
+            "mass_kg": 0.003989196805897582,
+            "density_kg_per_cm3": 0.001,
+            "material": {
+              "id": "PrismMaterial-022",
+              "name": "Kit Generic Material"
+            },
+            "appearance": {
+              "id": "Prism-1169",
+              "name": "Kit Generic Material Appearance"
+            },
+            "appearance_rgba": [
+              204,
+              204,
+              204,
+              255
+            ]
+          },
+          "d1_native_database_hex": "0x1.8666666666667p-1",
+          "d1_expression": "7.625 mm",
+          "d1_live_role": "AlongDistance",
+          "timeline": [
+            {
+              "name": "Circle sketch",
+              "health": 0,
+              "message": "",
+              "type": "adsk::fusion::Sketch",
+              "suppressed": false
+            },
+            {
+              "name": "Circular symmetric extrusion",
+              "health": 0,
+              "message": "",
+              "type": "adsk::fusion::ExtrudeFeature",
+              "suppressed": false
+            }
+          ]
+        },
+        "rebuilt": {
+          "body": {
+            "name": "Authored Cylinder",
+            "solid": true,
+            "faces": 3,
+            "edges": 2,
+            "vertices": 2,
+            "area_cm2": 13.97517856995335,
+            "volume_cm3": 3.9891968058977523,
+            "center_cm": [
+              0.31249999999999983,
+              -2.15,
+              0.0
+            ],
+            "min_cm": [
+              -0.6000000000000001,
+              -3.0625,
+              -0.7625000000000001
+            ],
+            "max_cm": [
+              1.225,
+              -1.2374999999999998,
+              0.7625000000000001
+            ],
+            "mass_kg": 0.003989196805897582,
+            "density_kg_per_cm3": 0.001,
+            "material": {
+              "id": "PrismMaterial-022",
+              "name": "Kit Generic Material"
+            },
+            "appearance": {
+              "id": "Prism-1169",
+              "name": "Kit Generic Material Appearance"
+            },
+            "appearance_rgba": [
+              204,
+              204,
+              204,
+              255
+            ]
+          },
+          "d1_native_database_hex": "0x1.8666666666667p-1",
+          "d1_expression": "7.625 mm",
+          "d1_live_role": "AlongDistance",
+          "timeline": [
+            {
+              "name": "Circle sketch",
+              "health": 0,
+              "message": "",
+              "type": "adsk::fusion::Sketch",
+              "suppressed": false
+            },
+            {
+              "name": "Circular symmetric extrusion",
+              "health": 0,
+              "message": "",
+              "type": "adsk::fusion::ExtrudeFeature",
+              "suppressed": false
+            }
+          ]
+        }
+      }
+    },
+    {
+      "stage": "Probe1Candidate",
+      "status": "passed",
+      "source_archive_sha256": "1228a3f3204e697453cfdfec4cd27222464f943c71653ca6abfdd5f0c1495541",
+      "native_stage_sha256": "205030b79e152eae4f1d0e643dd9d73d31f2de44848a671921afb4cca2b1f03b",
+      "dispatch_sha256": "1d4fd66f1d68b36a238b3c7224db4627702de171732a53c3f76ce7a5d3ebb0d2",
+      "transport_sha256": "8e64bb23abd4d08a4934f290778e26ef32e80daceec5572f510da08ec1d4e38a",
+      "pid": 8568,
+      "process_creation_filetime": 134406126796318636,
+      "build": "2706.1.17",
+      "archives": {
+        "Edited.f3d": "b0017b4ec40bd3a7f6de4f3eae0d8b8bb75f36916a7c3d67a886f5729934077c",
+        "Restored.f3d": "a9e18202e4c1a9d46de579f497d7fe2c2373fdc4443a31ccf07a78e5aa8507c5"
+      },
+      "observations": {
+        "opened": {
+          "body": {
+            "name": "Authored Cylinder",
+            "solid": true,
+            "faces": 3,
+            "edges": 2,
+            "vertices": 2,
+            "area_cm2": 13.975178569953346,
+            "volume_cm3": 3.9891968058977505,
+            "center_cm": [
+              0.31249999999999994,
+              -2.1500000000000004,
+              0.0
+            ],
+            "min_cm": [
+              -0.6,
+              -3.0625,
+              -0.7625
+            ],
+            "max_cm": [
+              1.225,
+              -1.2374999999999998,
+              0.7625
+            ],
+            "mass_kg": 0.00398919680589758,
+            "density_kg_per_cm3": 0.001,
+            "material": {
+              "id": "77740ea8-07d3-480e-992f-81410b591ebf",
+              "name": "Kit Generic Material"
+            },
+            "appearance": {
+              "id": "406838f6-8111-4273-a453-95b4c6d4ecdb",
+              "name": "Kit Generic Material Appearance"
+            },
+            "appearance_rgba": [
+              204,
+              204,
+              204,
+              255
+            ]
+          },
+          "d1_native_database_hex": "0x1.8666666666667p-1",
+          "d1_expression": "7.625 mm",
+          "d1_live_role": "AlongDistance",
+          "timeline": [
+            {
+              "name": "Circle sketch",
+              "health": 0,
+              "message": "",
+              "type": "adsk::fusion::Sketch",
+              "suppressed": false
+            },
+            {
+              "name": "Circular symmetric extrusion",
+              "health": 0,
+              "message": "",
+              "type": "adsk::fusion::ExtrudeFeature",
+              "suppressed": false
+            }
+          ]
+        },
+        "rebuilt": {
+          "body": {
+            "name": "Authored Cylinder",
+            "solid": true,
+            "faces": 3,
+            "edges": 2,
+            "vertices": 2,
+            "area_cm2": 13.97517856995335,
+            "volume_cm3": 3.9891968058977523,
+            "center_cm": [
+              0.31249999999999983,
+              -2.15,
+              0.0
+            ],
+            "min_cm": [
+              -0.6000000000000001,
+              -3.0625,
+              -0.7625000000000001
+            ],
+            "max_cm": [
+              1.225,
+              -1.2374999999999998,
+              0.7625000000000001
+            ],
+            "mass_kg": 0.003989196805897582,
+            "density_kg_per_cm3": 0.001,
+            "material": {
+              "id": "77740ea8-07d3-480e-992f-81410b591ebf",
+              "name": "Kit Generic Material"
+            },
+            "appearance": {
+              "id": "406838f6-8111-4273-a453-95b4c6d4ecdb",
+              "name": "Kit Generic Material Appearance"
+            },
+            "appearance_rgba": [
+              204,
+              204,
+              204,
+              255
+            ]
+          },
+          "d1_native_database_hex": "0x1.8666666666667p-1",
+          "d1_expression": "7.625 mm",
+          "d1_live_role": "AlongDistance",
+          "timeline": [
+            {
+              "name": "Circle sketch",
+              "health": 0,
+              "message": "",
+              "type": "adsk::fusion::Sketch",
+              "suppressed": false
+            },
+            {
+              "name": "Circular symmetric extrusion",
+              "health": 0,
+              "message": "",
+              "type": "adsk::fusion::ExtrudeFeature",
+              "suppressed": false
+            }
+          ]
+        },
+        "edited": {
+          "body": {
+            "name": "Authored Cylinder",
+            "solid": true,
+            "faces": 3,
+            "edges": 2,
+            "vertices": 2,
+            "area_cm2": 16.483543954303947,
+            "volume_cm3": 5.133638512507323,
+            "center_cm": [
+              0.3125,
+              -2.1500000000000004,
+              0.0
+            ],
+            "min_cm": [
+              -0.6000000000000001,
+              -3.0625,
+              -0.9812500000000001
+            ],
+            "max_cm": [
+              1.225,
+              -1.2374999999999998,
+              0.9812500000000001
+            ],
+            "mass_kg": 0.005133638512507543,
+            "density_kg_per_cm3": 0.001,
+            "material": {
+              "id": "77740ea8-07d3-480e-992f-81410b591ebf",
+              "name": "Kit Generic Material"
+            },
+            "appearance": {
+              "id": "406838f6-8111-4273-a453-95b4c6d4ecdb",
+              "name": "Kit Generic Material Appearance"
+            },
+            "appearance_rgba": [
+              204,
+              204,
+              204,
+              255
+            ]
+          },
+          "d1_native_database_hex": "0x1.f666666666667p-1",
+          "d1_expression": "9.8125 mm",
+          "d1_live_role": "AlongDistance",
+          "timeline": [
+            {
+              "name": "Circle sketch",
+              "health": 0,
+              "message": "",
+              "type": "adsk::fusion::Sketch",
+              "suppressed": false
+            },
+            {
+              "name": "Circular symmetric extrusion",
+              "health": 0,
+              "message": "",
+              "type": "adsk::fusion::ExtrudeFeature",
+              "suppressed": false
+            }
+          ]
+        },
+        "restored": {
+          "body": {
+            "name": "Authored Cylinder",
+            "solid": true,
+            "faces": 3,
+            "edges": 2,
+            "vertices": 2,
+            "area_cm2": 13.97517856995335,
+            "volume_cm3": 3.9891968058977523,
+            "center_cm": [
+              0.31249999999999983,
+              -2.15,
+              0.0
+            ],
+            "min_cm": [
+              -0.6000000000000001,
+              -3.0625,
+              -0.7625000000000001
+            ],
+            "max_cm": [
+              1.225,
+              -1.2374999999999998,
+              0.7625000000000001
+            ],
+            "mass_kg": 0.003989196805897582,
+            "density_kg_per_cm3": 0.001,
+            "material": {
+              "id": "77740ea8-07d3-480e-992f-81410b591ebf",
+              "name": "Kit Generic Material"
+            },
+            "appearance": {
+              "id": "406838f6-8111-4273-a453-95b4c6d4ecdb",
+              "name": "Kit Generic Material Appearance"
+            },
+            "appearance_rgba": [
+              204,
+              204,
+              204,
+              255
+            ]
+          },
+          "d1_native_database_hex": "0x1.8666666666667p-1",
+          "d1_expression": "7.625 mm",
+          "d1_live_role": "AlongDistance",
+          "timeline": [
+            {
+              "name": "Circle sketch",
+              "health": 0,
+              "message": "",
+              "type": "adsk::fusion::Sketch",
+              "suppressed": false
+            },
+            {
+              "name": "Circular symmetric extrusion",
+              "health": 0,
+              "message": "",
+              "type": "adsk::fusion::ExtrudeFeature",
+              "suppressed": false
+            }
+          ]
+        }
+      }
+    },
+    {
+      "stage": "Probe1ReopenEdited",
+      "status": "passed",
+      "source_archive_sha256": "b0017b4ec40bd3a7f6de4f3eae0d8b8bb75f36916a7c3d67a886f5729934077c",
+      "native_stage_sha256": "71bd04be7269699bc318268947e372aeec86d35f3b77eebb9ed25cd3998e8ccd",
+      "dispatch_sha256": "cf98f19e33f2b54ed7e36268ecc85028a2844d4cda1b2be384203127099c70bc",
+      "transport_sha256": "da13a32578bf0c66bc97a12ef9c1e590fa5d2e4272b65995b2540903eeff65e6",
+      "pid": 6520,
+      "process_creation_filetime": 134406127069045297,
+      "build": "2706.1.17",
+      "archives": {},
+      "observations": {
+        "opened": {
+          "body": {
+            "name": "Authored Cylinder",
+            "solid": true,
+            "faces": 3,
+            "edges": 2,
+            "vertices": 2,
+            "area_cm2": 16.483543954303947,
+            "volume_cm3": 5.133638512507323,
+            "center_cm": [
+              0.3125,
+              -2.1500000000000004,
+              0.0
+            ],
+            "min_cm": [
+              -0.6000000000000001,
+              -3.0625,
+              -0.9812500000000001
+            ],
+            "max_cm": [
+              1.225,
+              -1.2374999999999998,
+              0.9812500000000001
+            ],
+            "mass_kg": 0.005133638512507543,
+            "density_kg_per_cm3": 0.001,
+            "material": {
+              "id": "77740ea8-07d3-480e-992f-81410b591ebf",
+              "name": "Kit Generic Material"
+            },
+            "appearance": {
+              "id": "406838f6-8111-4273-a453-95b4c6d4ecdb",
+              "name": "Kit Generic Material Appearance"
+            },
+            "appearance_rgba": [
+              204,
+              204,
+              204,
+              255
+            ]
+          },
+          "d1_native_database_hex": "0x1.f666666666667p-1",
+          "d1_expression": "9.8125 mm",
+          "d1_live_role": "AlongDistance",
+          "timeline": [
+            {
+              "name": "Circle sketch",
+              "health": 0,
+              "message": "",
+              "type": "adsk::fusion::Sketch",
+              "suppressed": false
+            },
+            {
+              "name": "Circular symmetric extrusion",
+              "health": 0,
+              "message": "",
+              "type": "adsk::fusion::ExtrudeFeature",
+              "suppressed": false
+            }
+          ]
+        },
+        "rebuilt": {
+          "body": {
+            "name": "Authored Cylinder",
+            "solid": true,
+            "faces": 3,
+            "edges": 2,
+            "vertices": 2,
+            "area_cm2": 16.483543954303947,
+            "volume_cm3": 5.133638512507323,
+            "center_cm": [
+              0.3125,
+              -2.1500000000000004,
+              0.0
+            ],
+            "min_cm": [
+              -0.6000000000000001,
+              -3.0625,
+              -0.9812500000000001
+            ],
+            "max_cm": [
+              1.225,
+              -1.2374999999999998,
+              0.9812500000000001
+            ],
+            "mass_kg": 0.005133638512507543,
+            "density_kg_per_cm3": 0.001,
+            "material": {
+              "id": "77740ea8-07d3-480e-992f-81410b591ebf",
+              "name": "Kit Generic Material"
+            },
+            "appearance": {
+              "id": "406838f6-8111-4273-a453-95b4c6d4ecdb",
+              "name": "Kit Generic Material Appearance"
+            },
+            "appearance_rgba": [
+              204,
+              204,
+              204,
+              255
+            ]
+          },
+          "d1_native_database_hex": "0x1.f666666666667p-1",
+          "d1_expression": "9.8125 mm",
+          "d1_live_role": "AlongDistance",
+          "timeline": [
+            {
+              "name": "Circle sketch",
+              "health": 0,
+              "message": "",
+              "type": "adsk::fusion::Sketch",
+              "suppressed": false
+            },
+            {
+              "name": "Circular symmetric extrusion",
+              "health": 0,
+              "message": "",
+              "type": "adsk::fusion::ExtrudeFeature",
+              "suppressed": false
+            }
+          ]
+        }
+      }
+    },
+    {
+      "stage": "Probe1ReopenRestored",
+      "status": "passed",
+      "source_archive_sha256": "a9e18202e4c1a9d46de579f497d7fe2c2373fdc4443a31ccf07a78e5aa8507c5",
+      "native_stage_sha256": "c6d78912c6080c55d3e64c26fb6362a142d976c70fc34ddf9095ba45da0d16ae",
+      "dispatch_sha256": "e6157166a59e3e306fd8e0da31400eb29737082d654777caeb1b1981347a5221",
+      "transport_sha256": "0b90abaebed908ef71e0a070de437b3f9a6dc5d4e969984121c30104ef9a70b5",
+      "pid": 42852,
+      "process_creation_filetime": 134406127317319486,
+      "build": "2706.1.17",
+      "archives": {},
+      "observations": {
+        "opened": {
+          "body": {
+            "name": "Authored Cylinder",
+            "solid": true,
+            "faces": 3,
+            "edges": 2,
+            "vertices": 2,
+            "area_cm2": 13.97517856995335,
+            "volume_cm3": 3.9891968058977523,
+            "center_cm": [
+              0.31249999999999983,
+              -2.15,
+              0.0
+            ],
+            "min_cm": [
+              -0.6000000000000001,
+              -3.0625,
+              -0.7625000000000001
+            ],
+            "max_cm": [
+              1.225,
+              -1.2374999999999998,
+              0.7625000000000001
+            ],
+            "mass_kg": 0.003989196805897582,
+            "density_kg_per_cm3": 0.001,
+            "material": {
+              "id": "77740ea8-07d3-480e-992f-81410b591ebf",
+              "name": "Kit Generic Material"
+            },
+            "appearance": {
+              "id": "406838f6-8111-4273-a453-95b4c6d4ecdb",
+              "name": "Kit Generic Material Appearance"
+            },
+            "appearance_rgba": [
+              204,
+              204,
+              204,
+              255
+            ]
+          },
+          "d1_native_database_hex": "0x1.8666666666667p-1",
+          "d1_expression": "7.625 mm",
+          "d1_live_role": "AlongDistance",
+          "timeline": [
+            {
+              "name": "Circle sketch",
+              "health": 0,
+              "message": "",
+              "type": "adsk::fusion::Sketch",
+              "suppressed": false
+            },
+            {
+              "name": "Circular symmetric extrusion",
+              "health": 0,
+              "message": "",
+              "type": "adsk::fusion::ExtrudeFeature",
+              "suppressed": false
+            }
+          ]
+        },
+        "rebuilt": {
+          "body": {
+            "name": "Authored Cylinder",
+            "solid": true,
+            "faces": 3,
+            "edges": 2,
+            "vertices": 2,
+            "area_cm2": 13.97517856995335,
+            "volume_cm3": 3.9891968058977523,
+            "center_cm": [
+              0.31249999999999983,
+              -2.15,
+              0.0
+            ],
+            "min_cm": [
+              -0.6000000000000001,
+              -3.0625,
+              -0.7625000000000001
+            ],
+            "max_cm": [
+              1.225,
+              -1.2374999999999998,
+              0.7625000000000001
+            ],
+            "mass_kg": 0.003989196805897582,
+            "density_kg_per_cm3": 0.001,
+            "material": {
+              "id": "77740ea8-07d3-480e-992f-81410b591ebf",
+              "name": "Kit Generic Material"
+            },
+            "appearance": {
+              "id": "406838f6-8111-4273-a453-95b4c6d4ecdb",
+              "name": "Kit Generic Material Appearance"
+            },
+            "appearance_rgba": [
+              204,
+              204,
+              204,
+              255
+            ]
+          },
+          "d1_native_database_hex": "0x1.8666666666667p-1",
+          "d1_expression": "7.625 mm",
+          "d1_live_role": "AlongDistance",
+          "timeline": [
+            {
+              "name": "Circle sketch",
+              "health": 0,
+              "message": "",
+              "type": "adsk::fusion::Sketch",
+              "suppressed": false
+            },
+            {
+              "name": "Circular symmetric extrusion",
+              "health": 0,
+              "message": "",
+              "type": "adsk::fusion::ExtrudeFeature",
+              "suppressed": false
+            }
+          ]
+        }
+      }
+    },
+    {
+      "stage": "ControlAfter",
+      "status": "passed",
+      "source_archive_sha256": null,
+      "native_stage_sha256": "92e655eeaf723b73d54e6d24b5d67b1f33a920f984ac78fe0ebe210105406e26",
+      "dispatch_sha256": "221d8a45dae72661f5648d0f4e5e6b2839dc25397bd04b10629448c5e6a04947",
+      "transport_sha256": "8396e0b27b3456eff002df36627d57716da725d61daf2a5a351f0702f82d1e4b",
+      "pid": 31400,
+      "process_creation_filetime": 134406127586439562,
+      "build": "2706.1.17",
+      "archives": {
+        "Control.f3d": "5330f7e2e392043cdc93baa810e5f2c2dbc32b927e594360d8184f6321d2987b"
+      },
+      "observations": {
+        "authored": {
+          "body": {
+            "name": "Authored Cylinder",
+            "solid": true,
+            "faces": 3,
+            "edges": 2,
+            "vertices": 2,
+            "area_cm2": 13.97517856995335,
+            "volume_cm3": 3.9891968058977523,
+            "center_cm": [
+              0.31249999999999983,
+              -2.15,
+              0.0
+            ],
+            "min_cm": [
+              -0.6000000000000001,
+              -3.0625,
+              -0.7625000000000001
+            ],
+            "max_cm": [
+              1.225,
+              -1.2374999999999998,
+              0.7625000000000001
+            ],
+            "mass_kg": 0.003989196805897582,
+            "density_kg_per_cm3": 0.001,
+            "material": {
+              "id": "PrismMaterial-022",
+              "name": "Kit Generic Material"
+            },
+            "appearance": {
+              "id": "Prism-1169",
+              "name": "Kit Generic Material Appearance"
+            },
+            "appearance_rgba": [
+              204,
+              204,
+              204,
+              255
+            ]
+          },
+          "d1_native_database_hex": "0x1.8666666666667p-1",
+          "d1_expression": "7.625 mm",
+          "d1_live_role": "AlongDistance",
+          "timeline": [
+            {
+              "name": "Circle sketch",
+              "health": 0,
+              "message": "",
+              "type": "adsk::fusion::Sketch",
+              "suppressed": false
+            },
+            {
+              "name": "Circular symmetric extrusion",
+              "health": 0,
+              "message": "",
+              "type": "adsk::fusion::ExtrudeFeature",
+              "suppressed": false
+            }
+          ]
+        },
+        "opened": {
+          "body": {
+            "name": "Authored Cylinder",
+            "solid": true,
+            "faces": 3,
+            "edges": 2,
+            "vertices": 2,
+            "area_cm2": 13.97517856995335,
+            "volume_cm3": 3.9891968058977523,
+            "center_cm": [
+              0.31249999999999983,
+              -2.15,
+              0.0
+            ],
+            "min_cm": [
+              -0.6000000000000001,
+              -3.0625,
+              -0.7625000000000001
+            ],
+            "max_cm": [
+              1.225,
+              -1.2374999999999998,
+              0.7625000000000001
+            ],
+            "mass_kg": 0.003989196805897582,
+            "density_kg_per_cm3": 0.001,
+            "material": {
+              "id": "PrismMaterial-022",
+              "name": "Kit Generic Material"
+            },
+            "appearance": {
+              "id": "Prism-1169",
+              "name": "Kit Generic Material Appearance"
+            },
+            "appearance_rgba": [
+              204,
+              204,
+              204,
+              255
+            ]
+          },
+          "d1_native_database_hex": "0x1.8666666666667p-1",
+          "d1_expression": "7.625 mm",
+          "d1_live_role": "AlongDistance",
+          "timeline": [
+            {
+              "name": "Circle sketch",
+              "health": 0,
+              "message": "",
+              "type": "adsk::fusion::Sketch",
+              "suppressed": false
+            },
+            {
+              "name": "Circular symmetric extrusion",
+              "health": 0,
+              "message": "",
+              "type": "adsk::fusion::ExtrudeFeature",
+              "suppressed": false
+            }
+          ]
+        },
+        "rebuilt": {
+          "body": {
+            "name": "Authored Cylinder",
+            "solid": true,
+            "faces": 3,
+            "edges": 2,
+            "vertices": 2,
+            "area_cm2": 13.97517856995335,
+            "volume_cm3": 3.9891968058977523,
+            "center_cm": [
+              0.31249999999999983,
+              -2.15,
+              0.0
+            ],
+            "min_cm": [
+              -0.6000000000000001,
+              -3.0625,
+              -0.7625000000000001
+            ],
+            "max_cm": [
+              1.225,
+              -1.2374999999999998,
+              0.7625000000000001
+            ],
+            "mass_kg": 0.003989196805897582,
+            "density_kg_per_cm3": 0.001,
+            "material": {
+              "id": "PrismMaterial-022",
+              "name": "Kit Generic Material"
+            },
+            "appearance": {
+              "id": "Prism-1169",
+              "name": "Kit Generic Material Appearance"
+            },
+            "appearance_rgba": [
+              204,
+              204,
+              204,
+              255
+            ]
+          },
+          "d1_native_database_hex": "0x1.8666666666667p-1",
+          "d1_expression": "7.625 mm",
+          "d1_live_role": "AlongDistance",
+          "timeline": [
+            {
+              "name": "Circle sketch",
+              "health": 0,
+              "message": "",
+              "type": "adsk::fusion::Sketch",
+              "suppressed": false
+            },
+            {
+              "name": "Circular symmetric extrusion",
+              "health": 0,
+              "message": "",
+              "type": "adsk::fusion::ExtrudeFeature",
+              "suppressed": false
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "saved_graphs": {
+    "Probe1Edited": {
+      "native_saved_archive_sha256": "b0017b4ec40bd3a7f6de4f3eae0d8b8bb75f36916a7c3d67a886f5729934077c",
+      "sdk_graph_sha256": "dfba60dfd6f27578220d31bac647c7893e710c908dfb91ec43ebbe3fbe83d55c",
+      "archive_provenance_fields": {
+        "initial": {
+          "path": "",
+          "sha256": "1228a3f3204e697453cfdfec4cd27222464f943c71653ca6abfdd5f0c1495541"
+        },
+        "compared": {
+          "path": "",
+          "sha256": "b0017b4ec40bd3a7f6de4f3eae0d8b8bb75f36916a7c3d67a886f5729934077c"
+        }
+      },
+      "source_metadata_differences": [],
+      "complete_graph_differences_excluding_archive_only_fields": [
+        {
+          "path": "/bodies/$tuple/0/material_id",
+          "candidate": "fusion:0:1001:material:260fbc8c-a0f7-4ae7-980a-aba12f53e74a:5fe2f219-9b08-43ef-bb44-a77238977ce8",
+          "comparison": "fusion:0:1001:material:260fbc8c-a0f7-4ae7-980a-aba12f53e74a:5fe2f219-9b08-43ef-bb44-a77238977ce8_Post2015"
+        },
+        {
+          "path": "/bodies/$tuple/0/topology/bounding_box/maximum/z",
+          "candidate": 7.625,
+          "comparison": 9.8125,
+          "candidate_type": "float",
+          "comparison_type": "float",
+          "candidate_binary64": "0x1.e800000000000p+2",
+          "comparison_binary64": "0x1.3a00000000000p+3",
+          "ulp_differences": 1442559255642112
+        },
+        {
+          "path": "/bodies/$tuple/0/topology/bounding_box/minimum/z",
+          "candidate": -7.625,
+          "comparison": -9.8125,
+          "candidate_type": "float",
+          "comparison_type": "float",
+          "candidate_binary64": "-0x1.e800000000000p+2",
+          "comparison_binary64": "-0x1.3a00000000000p+3",
+          "ulp_differences": 1442559255642112
+        },
+        {
+          "path": "/bodies/$tuple/0/topology/surface_area",
+          "candidate": 1397.5178569953346,
+          "comparison": 1648.3543954303946,
+          "candidate_type": "float",
+          "comparison_type": "float",
+          "candidate_binary64": "0x1.5d612491aabdep+10",
+          "comparison_binary64": "0x1.9c16ae6a2bd96p+10",
+          "ulp_differences": 1103190762721720
+        },
+        {
+          "path": "/bodies/$tuple/0/topology/volume",
+          "candidate": 3989.19680589758,
+          "comparison": 5133.638512507541,
+          "candidate_type": "float",
+          "comparison_type": "float",
+          "candidate_binary64": "0x1.f2a64c3be1b88p+11",
+          "comparison_binary64": "0x1.40da3758e41fap+12",
+          "ulp_differences": 1375758317528690
+        },
+        {
+          "path": "/brep/curves/$tuple/0/center/z",
+          "candidate": -7.625,
+          "comparison": -9.8125,
+          "candidate_type": "float",
+          "comparison_type": "float",
+          "candidate_binary64": "-0x1.e800000000000p+2",
+          "comparison_binary64": "-0x1.3a00000000000p+3",
+          "ulp_differences": 1442559255642112
+        },
+        {
+          "path": "/brep/curves/$tuple/1/center/z",
+          "candidate": 7.625,
+          "comparison": 9.8125,
+          "candidate_type": "float",
+          "comparison_type": "float",
+          "candidate_binary64": "0x1.e800000000000p+2",
+          "comparison_binary64": "0x1.3a00000000000p+3",
+          "ulp_differences": 1442559255642112
+        },
+        {
+          "path": "/brep/surfaces/$tuple/0/origin/z",
+          "candidate": -7.625,
+          "comparison": -9.8125,
+          "candidate_type": "float",
+          "comparison_type": "float",
+          "candidate_binary64": "-0x1.e800000000000p+2",
+          "comparison_binary64": "-0x1.3a00000000000p+3",
+          "ulp_differences": 1442559255642112
+        },
+        {
+          "path": "/brep/surfaces/$tuple/1/origin/z",
+          "candidate": -7.625,
+          "comparison": -9.8125,
+          "candidate_type": "float",
+          "comparison_type": "float",
+          "candidate_binary64": "-0x1.e800000000000p+2",
+          "comparison_binary64": "-0x1.3a00000000000p+3",
+          "ulp_differences": 1442559255642112
+        },
+        {
+          "path": "/brep/surfaces/$tuple/2/origin/z",
+          "candidate": 7.625,
+          "comparison": 9.8125,
+          "candidate_type": "float",
+          "comparison_type": "float",
+          "candidate_binary64": "0x1.e800000000000p+2",
+          "comparison_binary64": "0x1.3a00000000000p+3",
+          "ulp_differences": 1442559255642112
+        },
+        {
+          "path": "/brep/vertices/$tuple/0/point/z",
+          "candidate": -7.625,
+          "comparison": -9.8125,
+          "candidate_type": "float",
+          "comparison_type": "float",
+          "candidate_binary64": "-0x1.e800000000000p+2",
+          "comparison_binary64": "-0x1.3a00000000000p+3",
+          "ulp_differences": 1442559255642112
+        },
+        {
+          "path": "/brep/vertices/$tuple/1/point/z",
+          "candidate": 7.625,
+          "comparison": 9.8125,
+          "candidate_type": "float",
+          "comparison_type": "float",
+          "candidate_binary64": "0x1.e800000000000p+2",
+          "comparison_binary64": "0x1.3a00000000000p+3",
+          "ulp_differences": 1442559255642112
+        },
+        {
+          "path": "/materials/$tuple/0/id",
+          "candidate": "fusion:0:1001:material:260fbc8c-a0f7-4ae7-980a-aba12f53e74a:5fe2f219-9b08-43ef-bb44-a77238977ce8",
+          "comparison": "fusion:0:1001:material:260fbc8c-a0f7-4ae7-980a-aba12f53e74a:5fe2f219-9b08-43ef-bb44-a77238977ce8_Post2015"
+        },
+        {
+          "path": "/parameters/$tuple/0/expression/source",
+          "candidate": "7.625 mm",
+          "comparison": "9.8125 mm"
+        },
+        {
+          "path": "/parameters/$tuple/0/value/value",
+          "candidate": 7.625,
+          "comparison": 9.8125,
+          "candidate_type": "float",
+          "comparison_type": "float",
+          "candidate_binary64": "0x1.e800000000000p+2",
+          "comparison_binary64": "0x1.3a00000000000p+3",
+          "ulp_differences": 1442559255642112
+        }
+      ],
+      "pinned_sdk_semantic_scope": {
+        "save_sha256": "b0017b4ec40bd3a7f6de4f3eae0d8b8bb75f36916a7c3d67a886f5729934077c",
+        "status": "read",
+        "exact_baseline_graph": false,
+        "baseline_graph_difference_count": 15,
+        "normalized_graph_sha256": "20bbdabfa3094bb15a704eaad10632a2c6abae5b79dc04bcad9cdb10368555d1",
+        "physical_metrics": [
+          {
+            "metric": "volume_mm3",
+            "ulp_delta": 0
+          },
+          {
+            "metric": "area_mm2",
+            "path": "",
+            "candidate_value": 1648.3543954303948,
+            "save_value": 1648.3543954303946,
+            "ulp_delta": 1
+          },
+          {
+            "metric": "minimum_x",
+            "ulp_delta": 0
+          },
+          {
+            "metric": "minimum_y",
+            "ulp_delta": 0
+          },
+          {
+            "metric": "minimum_z",
+            "ulp_delta": 0
+          },
+          {
+            "metric": "maximum_x",
+            "ulp_delta": 0
+          },
+          {
+            "metric": "maximum_y",
+            "ulp_delta": 0
+          },
+          {
+            "metric": "maximum_z",
+            "ulp_delta": 0
+          }
+        ],
+        "pinned_semantic_fields_match": true
+      }
+    },
+    "Probe1Restored": {
+      "native_saved_archive_sha256": "a9e18202e4c1a9d46de579f497d7fe2c2373fdc4443a31ccf07a78e5aa8507c5",
+      "sdk_graph_sha256": "424402f4227bf610881928c161f2dceaf2a8e0681655ba4fca64591e6e2204ea",
+      "archive_provenance_fields": {
+        "initial": {
+          "path": "",
+          "sha256": "1228a3f3204e697453cfdfec4cd27222464f943c71653ca6abfdd5f0c1495541"
+        },
+        "compared": {
+          "path": "",
+          "sha256": "a9e18202e4c1a9d46de579f497d7fe2c2373fdc4443a31ccf07a78e5aa8507c5"
+        }
+      },
+      "source_metadata_differences": [],
+      "complete_graph_differences_excluding_archive_only_fields": [
+        {
+          "path": "/bodies/$tuple/0/material_id",
+          "candidate": "fusion:0:1001:material:260fbc8c-a0f7-4ae7-980a-aba12f53e74a:5fe2f219-9b08-43ef-bb44-a77238977ce8",
+          "comparison": "fusion:0:1001:material:260fbc8c-a0f7-4ae7-980a-aba12f53e74a:5fe2f219-9b08-43ef-bb44-a77238977ce8_Post2015"
+        },
+        {
+          "path": "/bodies/$tuple/0/topology/bounding_box/maximum/z",
+          "candidate": 7.625,
+          "comparison": 7.625000000000001,
+          "candidate_type": "float",
+          "comparison_type": "float",
+          "candidate_binary64": "0x1.e800000000000p+2",
+          "comparison_binary64": "0x1.e800000000001p+2",
+          "ulp_differences": 1
+        },
+        {
+          "path": "/bodies/$tuple/0/topology/bounding_box/minimum/z",
+          "candidate": -7.625,
+          "comparison": -7.625000000000001,
+          "candidate_type": "float",
+          "comparison_type": "float",
+          "candidate_binary64": "-0x1.e800000000000p+2",
+          "comparison_binary64": "-0x1.e800000000001p+2",
+          "ulp_differences": 1
+        },
+        {
+          "path": "/bodies/$tuple/0/topology/surface_area",
+          "candidate": 1397.5178569953346,
+          "comparison": 1397.5178569953348,
+          "candidate_type": "float",
+          "comparison_type": "float",
+          "candidate_binary64": "0x1.5d612491aabdep+10",
+          "comparison_binary64": "0x1.5d612491aabdfp+10",
+          "ulp_differences": 1
+        },
+        {
+          "path": "/brep/curves/$tuple/0/center/z",
+          "candidate": -7.625,
+          "comparison": -7.625000000000001,
+          "candidate_type": "float",
+          "comparison_type": "float",
+          "candidate_binary64": "-0x1.e800000000000p+2",
+          "comparison_binary64": "-0x1.e800000000001p+2",
+          "ulp_differences": 1
+        },
+        {
+          "path": "/brep/curves/$tuple/1/center/z",
+          "candidate": 7.625,
+          "comparison": 7.625000000000001,
+          "candidate_type": "float",
+          "comparison_type": "float",
+          "candidate_binary64": "0x1.e800000000000p+2",
+          "comparison_binary64": "0x1.e800000000001p+2",
+          "ulp_differences": 1
+        },
+        {
+          "path": "/brep/surfaces/$tuple/0/origin/z",
+          "candidate": -7.625,
+          "comparison": -7.625000000000001,
+          "candidate_type": "float",
+          "comparison_type": "float",
+          "candidate_binary64": "-0x1.e800000000000p+2",
+          "comparison_binary64": "-0x1.e800000000001p+2",
+          "ulp_differences": 1
+        },
+        {
+          "path": "/brep/surfaces/$tuple/1/origin/z",
+          "candidate": -7.625,
+          "comparison": -7.625000000000001,
+          "candidate_type": "float",
+          "comparison_type": "float",
+          "candidate_binary64": "-0x1.e800000000000p+2",
+          "comparison_binary64": "-0x1.e800000000001p+2",
+          "ulp_differences": 1
+        },
+        {
+          "path": "/brep/surfaces/$tuple/2/origin/z",
+          "candidate": 7.625,
+          "comparison": 7.625000000000001,
+          "candidate_type": "float",
+          "comparison_type": "float",
+          "candidate_binary64": "0x1.e800000000000p+2",
+          "comparison_binary64": "0x1.e800000000001p+2",
+          "ulp_differences": 1
+        },
+        {
+          "path": "/brep/vertices/$tuple/0/point/z",
+          "candidate": -7.625,
+          "comparison": -7.625000000000001,
+          "candidate_type": "float",
+          "comparison_type": "float",
+          "candidate_binary64": "-0x1.e800000000000p+2",
+          "comparison_binary64": "-0x1.e800000000001p+2",
+          "ulp_differences": 1
+        },
+        {
+          "path": "/brep/vertices/$tuple/1/point/z",
+          "candidate": 7.625,
+          "comparison": 7.625000000000001,
+          "candidate_type": "float",
+          "comparison_type": "float",
+          "candidate_binary64": "0x1.e800000000000p+2",
+          "comparison_binary64": "0x1.e800000000001p+2",
+          "ulp_differences": 1
+        },
+        {
+          "path": "/materials/$tuple/0/id",
+          "candidate": "fusion:0:1001:material:260fbc8c-a0f7-4ae7-980a-aba12f53e74a:5fe2f219-9b08-43ef-bb44-a77238977ce8",
+          "comparison": "fusion:0:1001:material:260fbc8c-a0f7-4ae7-980a-aba12f53e74a:5fe2f219-9b08-43ef-bb44-a77238977ce8_Post2015"
+        },
+        {
+          "path": "/parameters/$tuple/0/value/value",
+          "candidate": 7.625,
+          "comparison": 7.625000000000001,
+          "candidate_type": "float",
+          "comparison_type": "float",
+          "candidate_binary64": "0x1.e800000000000p+2",
+          "comparison_binary64": "0x1.e800000000001p+2",
+          "ulp_differences": 1
+        }
+      ],
+      "pinned_sdk_semantic_scope": {
+        "save_sha256": "a9e18202e4c1a9d46de579f497d7fe2c2373fdc4443a31ccf07a78e5aa8507c5",
+        "status": "read",
+        "exact_baseline_graph": false,
+        "baseline_graph_difference_count": 13,
+        "normalized_graph_sha256": "f3a1966d8f3fc71340172135b4464538664c198882e511b171b7686687ac4c9e",
+        "physical_metrics": [
+          {
+            "metric": "volume_mm3",
+            "ulp_delta": 0
+          },
+          {
+            "metric": "area_mm2",
+            "path": "",
+            "candidate_value": 1397.5178569953346,
+            "save_value": 1397.5178569953348,
+            "ulp_delta": 1
+          },
+          {
+            "metric": "minimum_x",
+            "ulp_delta": 0
+          },
+          {
+            "metric": "minimum_y",
+            "ulp_delta": 0
+          },
+          {
+            "metric": "minimum_z",
+            "path": "",
+            "candidate_value": -7.625,
+            "save_value": -7.625000000000001,
+            "ulp_delta": 1
+          },
+          {
+            "metric": "maximum_x",
+            "ulp_delta": 0
+          },
+          {
+            "metric": "maximum_y",
+            "ulp_delta": 0
+          },
+          {
+            "metric": "maximum_z",
+            "path": "",
+            "candidate_value": 7.625,
+            "save_value": 7.625000000000001,
+            "ulp_delta": 1
+          }
+        ],
+        "pinned_semantic_fields_match": true
+      }
+    }
+  },
+  "public_conversion_qualified": false
+}

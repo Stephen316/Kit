@@ -115,6 +115,8 @@ It does not independently verify target-application opening, editing, or rebuild
 Use [result evaluation](InspectResult.md) for acceptance requirements.
 
 CAUTION: `--overwrite` permits replacement of existing output files, including companion files managed by an adapter.
+A bundle write refuses when an output file conflicts with a directory or an output directory conflicts with a file.
+Choose a destination in a different directory to avoid a companion name conflict.
 
 ```sh
 kit convert model.f3d model.json --overwrite

@@ -1,0 +1,159 @@
+{
+  "scope": "Fusion TargetBlueDiscovery full direct modern material control gate under the authenticated local transport",
+  "intake_sha256": "7e95c57e6dc4dee47ae76bd34b2f4839645352fea668fc333aba3546b84b2e3f",
+  "sealed_unopened_holdout_archive_sha256": "23f2faa5f5d4516f79101df9c45c6d0978d05f08d99d76f30a992c9a4200daba",
+  "exact_D_sdk_src_tree": "f1a4933296d0a2e5efddb99ef0050fa78bce12c5",
+  "runner_sha256": {
+    "Launch.py": "3527deb9b53f2898977c8f362398a2db93f28f33c970a51e56b31b382c4ceeff",
+    "ModelStage.py": "010d0f64297234ae25d808021c9812c676fa582b818c74bc5c79bd73909e6d04",
+    "RunModelOracle.py": "8fd61033090d0bbc0ac050fb658f13b5f47d83bfc7274163e5b319a2e3b689b4",
+    "TypedAudit.py": "480558022e7bb4b6daa697995a9d6c97ffe61f05fcfc817de93c96528fb7e2df"
+  },
+  "native_terminal_summary_sha256": "b1e9b19732d018300afe297e956381ac763d567cf2316761c542521efa0b2a57",
+  "offline_strict_original_receipt_sha256": "a37f27dfb73e34e58076a2821ef54f966f85bec999ad422803ff1425e8981bd4",
+  "offline_original_typed_observation": {
+    "strict_graph_sha256": "819e8e1a222f71bb5df7794311e5ac8adea618e90f63dcd6b28421605aeaeb9a",
+    "strict_scope_checks": {
+      "strict_material_name": true,
+      "strict_density_exact": true,
+      "strict_active_rgba": true,
+      "typed_active_color_property": true,
+      "typed_intrinsic_color_property": true,
+      "distinct_typed_visual_intrinsic_references": true,
+      "typed_exact_active_roughness": true,
+      "typed_exact_active_f0": true,
+      "typed_exact_active_translucency": true,
+      "typed_exact_surface_albedo": true
+    },
+    "structural_role_schemas": [
+      "StructuralBasicSchema",
+      "PrismOpaqueSchema"
+    ],
+    "native_graph_owners_and_caps": {
+      "cap_snapshot_cm_hex": {
+        "EllipseNode": [
+          "-0x1.799999999999ap-1",
+          "0x1.a428f5c28f5c4p+0"
+        ],
+        "PlaneNode": [
+          "-0x1.799999999999ap-1",
+          "0x1.a428f5c28f5c4p+0"
+        ],
+        "PointNode": [
+          "-0x1.799999999999ap-1",
+          "0x1.a428f5c28f5c4p+0"
+        ]
+      },
+      "cap_history_cm_hex": {
+        "EllipseNode": [
+          "-0x1.799999999999ap-1",
+          "0x1.a428f5c28f5c4p+0"
+        ],
+        "PlaneNode": [
+          "-0x1.799999999999ap-1",
+          "0x1.a428f5c28f5c4p+0"
+        ],
+        "PointNode": [
+          "-0x1.799999999999ap-1",
+          "0x1.a428f5c28f5c4p+0"
+        ]
+      },
+      "expected_caps": [
+        "-0x1.799999999999ap-1",
+        "0x1.a428f5c28f5c4p+0"
+      ],
+      "drivers": {
+        "d1": {
+          "control": "fusion:0:1121",
+          "parameter": "fusion:0:1123",
+          "expression": "16.41250 mm",
+          "native_value": "0x1.a428f5c28f5c4p+0",
+          "parameter_value": "0x1.a428f5c28f5c4p+0",
+          "reciprocal_owner": true,
+          "exact": true
+        },
+        "d2": {
+          "control": "fusion:0:1124",
+          "parameter": "fusion:0:1126",
+          "expression": "0.0 deg",
+          "native_value": "0x0.0p+0",
+          "parameter_value": "0x0.0p+0",
+          "reciprocal_owner": true,
+          "exact": true
+        },
+        "d3": {
+          "control": "fusion:0:1127",
+          "parameter": "fusion:0:1129",
+          "expression": "7.37500 mm",
+          "native_value": "0x1.799999999999ap-1",
+          "parameter_value": "0x1.799999999999ap-1",
+          "reciprocal_owner": true,
+          "exact": true
+        },
+        "d4": {
+          "control": "fusion:0:1130",
+          "parameter": "fusion:0:1132",
+          "expression": "0.0 deg",
+          "native_value": "0x0.0p+0",
+          "parameter_value": "0x0.0p+0",
+          "reciprocal_owner": true,
+          "exact": true
+        }
+      },
+      "cap_bits_exact": true,
+      "drivers_exact_and_owned": true
+    }
+  },
+  "live_metrics_exercised": false,
+  "candidate_archive_was_opened_in_Fusion": false,
+  "plan_sha256": "18c1e53b707ee1b0beb5e64495300c1aaece08aa2f8f54a21e270c4c2cdd95d1",
+  "sdk_revision": "1ec688c8007977f23b6b0f403dd30fa4267d1904",
+  "candidate_archive_sha256": "0454ebb1429c50a67c9ce67390a832e141025ecc6b97aa8b9588c74d3fae5106",
+  "stages": [
+    {
+      "stage": "ControlBefore",
+      "native_status": "failed",
+      "source_archive_sha256": null,
+      "raw_stage_sha256": "89b2edf912672d663615dde84564dbaab0e6982698f7682598a8397a2cae5076",
+      "dispatch_sha256": "1dc1f1556df2bbdb1c0481c889d3be3f36606e25254a539a95dc139a236ca038",
+      "transport_sha256": "d28159761c7a61690777ced73551cf69478d8d440fdc3d1d7a09dc5504a6a2ea",
+      "archives": {},
+      "pid": 27412,
+      "process_creation_filetime": 134406109374448123,
+      "native_failure_stage": "author_control",
+      "documents_before_after": [
+        0,
+        0
+      ],
+      "terminal_managed_status": "completed",
+      "fusion_build": "2706.1.17",
+      "diagnostic": "RuntimeError: no stock library material has the independently frozen white intrinsic finish"
+    },
+    {
+      "stage": "ControlAfter",
+      "native_status": "failed",
+      "source_archive_sha256": null,
+      "raw_stage_sha256": "dd4e17a0651f54cbcca1e05c0a8f8ccb2db2a4ecbfad205e4a9b7f8b1d856a59",
+      "dispatch_sha256": "845422add13400da4c35ddf58ba97f89f7aed987efbc476c6da6cb5a8de3846c",
+      "transport_sha256": "37dd9957774bb77c5da2f83a55b34a0adb24f068feebcb2276fa03acff57e956",
+      "archives": {},
+      "pid": 1008,
+      "process_creation_filetime": 134406109742040977,
+      "native_failure_stage": "author_control",
+      "documents_before_after": [
+        0,
+        0
+      ],
+      "terminal_managed_status": "completed",
+      "fusion_build": "2706.1.17",
+      "diagnostic": "RuntimeError: no stock library material has the independently frozen white intrinsic finish"
+    }
+  ],
+  "strict_saves": {},
+  "error": "RuntimeError: independently authored native before-control refused; original candidate remains unopened",
+  "slots_idle": true,
+  "holdout_unopened": true,
+  "all_native_stages_and_controls_observed": false,
+  "all_four_strict_saved_channels_observed": false,
+  "public_conversion_qualified": false
+}
