@@ -26,7 +26,7 @@ def CheckFolderPair(TmpPath: FilePath, IsEqual: bool, HasReceipts: bool) -> None
         _ = (Second / "Part.json").write_bytes((First / "Part.json").read_bytes())
     if HasReceipts:
         for Folder in (First, Second):
-            (Folder / "Part.json").rename(Folder / "document.json")
+            _ = (Folder / "Part.json").rename(Folder / "document.json")
             _ = (Folder / "receipt.json").write_text(
                 '{"receipt":true}', encoding="utf-8"
             )
