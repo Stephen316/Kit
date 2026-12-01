@@ -68,15 +68,15 @@ Observed 2026-11-30; contacts are PR authors, not inferred owners. Refresh live 
 | [#262](https://github.com/TryUniCAD/Kit/pull/262) | Read cold SOLIDWORKS inward open shells | odinglyn0 | codex/solidworks-cold-open-shell-read → codex/solidworks-open-shell-typed-read (stack parent #255) |
 | [#260](https://github.com/TryUniCAD/Kit/pull/260) | Read assigned SOLIDWORKS part materials | odinglyn0 | codex/solidworks-sdk-assigned-material → main |
 | [#296](https://github.com/TryUniCAD/Kit/pull/296) | docs: plan deterministic SOLIDWORKS reader and writer delivery | Stephen316 | docs/solidworks-reader-writer-plan → main |
-| [#307](https://github.com/TryUniCAD/Kit/pull/307) | feat(research): generate source-free Fusion cuboid candidates | Stephen316 | codex/fusion-saved-cuboid-generation → codex/fusion-saved-cuboid-writer (stack parent #303) |
-| [#313](https://github.com/TryUniCAD/Kit/pull/313) | fix(fusion): validate saved cuboid snapshot ownership | Stephen316 | codex/fusion-saved-cuboid-snapshot-ownership → codex/fusion-saved-cuboid-generation (stack parent #307) |
-| [#326](https://github.com/TryUniCAD/Kit/pull/326) | feat(research): preserve saved Fusion cuboid parameter bindings | Stephen316 | codex/fusion-saved-parameter-bindings → codex/fusion-generated-snapshot (stack parent #318) |
-| [#327](https://github.com/TryUniCAD/Kit/pull/327) | feat(research): preserve saved Fusion named cameras | Stephen316 | codex/fusion-saved-named-cameras → codex/fusion-saved-parameter-bindings (stack parent #326) |
-| [#331](https://github.com/TryUniCAD/Kit/pull/331) | feat(research): regenerate empty Fusion configuration envelope | Stephen316 | codex/fusion-saved-config-envelope → codex/fusion-saved-named-cameras (stack parent #327) |
+| [#307](https://github.com/TryUniCAD/Kit/pull/307) | feat(research): generate source-free Fusion cuboid candidates | Stephen316 | codex/fusion-saved-cuboid-generation → codex/fusion-saved-cuboid-roundtrip (stack parent #299) |
+| [#313](https://github.com/TryUniCAD/Kit/pull/313) | fix(fusion): validate saved cuboid snapshot ownership | Stephen316 | codex/fusion-saved-cuboid-snapshot-ownership → codex/fusion-saved-cuboid-roundtrip (stack parent #299) |
+| [#326](https://github.com/TryUniCAD/Kit/pull/326) | feat(research): preserve saved Fusion cuboid parameter bindings | Stephen316 | codex/fusion-saved-parameter-bindings → codex/fusion-saved-cuboid-roundtrip (stack parent #299) |
+| [#327](https://github.com/TryUniCAD/Kit/pull/327) | feat(research): preserve saved Fusion named cameras | Stephen316 | codex/fusion-saved-named-cameras → codex/fusion-saved-cuboid-roundtrip (stack parent #299) |
+| [#331](https://github.com/TryUniCAD/Kit/pull/331) | feat(research): regenerate empty Fusion configuration envelope | Stephen316 | codex/fusion-saved-config-envelope → codex/fusion-saved-cuboid-roundtrip (stack parent #299) |
 | [#337](https://github.com/TryUniCAD/Kit/pull/337) | feat(research): generate distinct Fusion material appearances | Stephen316 | codex/fusion-distinct-material-appearances → codex/fusion-saved-material-properties (stack parent #333) |
 | [#336](https://github.com/TryUniCAD/Kit/pull/336) | fix(fusion): retain material resource folders in public JSON | Stephen316 | codex/fusion-material-folder-json → codex/fusion-saved-config-envelope (stack parent #331) |
-| [#333](https://github.com/TryUniCAD/Kit/pull/333) | feat(research): generate authored Fusion material properties | Stephen316 | codex/fusion-saved-material-properties → codex/fusion-saved-config-envelope (stack parent #331) |
-| [#344](https://github.com/TryUniCAD/Kit/pull/344) | feat(research): author Fusion legacy property streams | Stephen316 | codex/fusion-legacy-appearance-descriptor → codex/fusion-design-texture-placement (stack parent #341) |
+| [#333](https://github.com/TryUniCAD/Kit/pull/333) | feat(research): generate authored Fusion material properties | Stephen316 | codex/fusion-saved-material-properties → codex/fusion-saved-cuboid-roundtrip (stack parent #299) |
+| [#344](https://github.com/TryUniCAD/Kit/pull/344) | feat(research): author Fusion legacy property streams | Stephen316 | codex/fusion-legacy-appearance-descriptor → codex/fusion-saved-cuboid-roundtrip (stack parent #299) |
 | [#341](https://github.com/TryUniCAD/Kit/pull/341) | feat(research): generate scoped Fusion Design texture placement | Stephen316 | codex/fusion-design-texture-placement → codex/fusion-distinct-material-appearances (stack parent #337) |
 | [#329](https://github.com/TryUniCAD/Kit/pull/329) | feat(research): observe source-bound Boss direction ownership | Stephen316 | codex/p03-direction-owner-evidence → codex/p03-independent-sdk-readback (stack parent #328) |
 | [#325](https://github.com/TryUniCAD/Kit/pull/325) | feat(research): generate source-bound P03 constrained Boss candidates | Stephen316 | codex/p03-constrained-boss-candidate → main |
@@ -91,7 +91,7 @@ Observed 2026-11-30; contacts are PR authors, not inferred owners. Refresh live 
 | [#348](https://github.com/TryUniCAD/Kit/pull/348) | fix(solidworks): recover attributed active partition geometry | Stephen316 | codex/sw-p03-attributed-active-brep → codex/sw-active-partition-vertex-read (stack parent #340) |
 | [#244](https://github.com/TryUniCAD/Kit/pull/244) | feat(solidworks): publish measured principal revolutions | odinglyn0 | codex/solidworks-measured-principal-revolve → main |
 | [#242](https://github.com/TryUniCAD/Kit/pull/242) | Write the measured SOLIDWORKS planar mate assembly | odinglyn0 | codex/solidworks-measured-planar-mates → codex/solidworks-nested-assembly-delivery (stack parent #236) |
-| [#410](https://github.com/TryUniCAD/Kit/pull/410) | feat(review): add native inline findings and advisory approvals | jdharcourt | feat/reviewer-inline-findings-20261128 → main |
+| [#410](https://github.com/TryUniCAD/Kit/pull/410) | feat(review): add free webhook dispatch and fast mention-only reviews | jdharcourt | feat/reviewer-inline-findings-20261128 → main |
 | [#401](https://github.com/TryUniCAD/Kit/pull/401) | test(review): temporary live JSON contract review fixture | jdharcourt | feat/reviewer-live-smoke-20261128 → main |
 | [#408](https://github.com/TryUniCAD/Kit/pull/408) | fix(review): verify planning coverage and clarify review reports | jdharcourt | fix/reviewer-live-acceptance-20261128 → main |
 | [#407](https://github.com/TryUniCAD/Kit/pull/407) | fix(review): restore hosted TLS and responsive mention reactions | jdharcourt | fix/reviewer-hosted-runtime-20261128 → main |
@@ -114,6 +114,7 @@ Observed 2026-11-30; contacts are PR authors, not inferred owners. Refresh live 
 | [#388](https://github.com/TryUniCAD/Kit/pull/388) | perf(ci): run redundant queue gates in parallel | usehoplite | codex/queue-gate-tail → main |
 | [#389](https://github.com/TryUniCAD/Kit/pull/389) | perf(ci): select trusted phases inside light check jobs | usehoplite | codex/pr-inline-phase → main |
 | [#375](https://github.com/TryUniCAD/Kit/pull/375) | docs(planning): consolidate format and route support evidence | jdharcourt | feat/project-next-steps-20261127 → main |
+| [#416](https://github.com/TryUniCAD/Kit/pull/416) | fix: give reviewers complete immutable source access and verified caching | jdharcourt | fix/reviewer-complete-context-root-20261129 → main |
 | [#420](https://github.com/TryUniCAD/Kit/pull/420) | chore(deps-dev): bump types-pywin32 from 312.0.0.20261104 to 312.0.0.20261122 | dependabot | dependabot/uv/types-pywin32-312.0.0.20261122 → main |
 | [#419](https://github.com/TryUniCAD/Kit/pull/419) | chore(deps-dev): bump zizmor from 1.32.0 to 1.33.1 | dependabot | dependabot/uv/zizmor-1.33.1 → main |
 | [#418](https://github.com/TryUniCAD/Kit/pull/418) | chore(deps): bump actions/create-github-app-token from 2.2.2 to 3.4.0 | dependabot | dependabot/github_actions/actions/create-github-app-token-3.4.0 → main |

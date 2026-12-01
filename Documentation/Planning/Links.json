@@ -335,10 +335,11 @@
       "Source": "Documentation/Changes/Review/Context/CompleteReviewInputs.md",
       "Branch": "fix/reviewer-complete-context-root-20261129",
       "Exit": "All necessary immutable sources available through restricted reader with revision bound coverage validation and verified blob cache; process and container checks pass; current head CI and configured approval; protected deployment verified separately",
-      "Blocker": "Four-PR merge cycle: #385 merged; #416 candidate cfd57b54e0108a0dca1bcb7005cd0ffef70354df reported seven remaining path findings; explicit storage-capability construction now passes host/container/real-client regression (35.37s), refreshed CI/review and native scan acceptance pending; #411/#412 await integration; native project sync lacks read:project",
+      "Blocker": "Four-PR merge cycle: #385 merged at 7154eb154fa58e591d74f5ec1d1eb8c7d62bdf61; #416 merged at 54e4a19ce6539ca69fcaeb2e7507bb3770f5c32e after native queue acceptance; #411 and #412 integration, current-head CI/review and queue acceptance pending; authenticated deployment and native project sync remain unverified (token lacks read:project)",
       "Evidence": "Documentation/Changes/Review/Context/CompleteReviewInputs.json",
       "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/416",
-      "VerificationRevision": "6f4ce46781a55b6de825d9486928b84994bc7531"
+      "VerificationRevision": "6f4ce46781a55b6de825d9486928b84994bc7531",
+      "MergeRevision": "54e4a19ce6539ca69fcaeb2e7507bb3770f5c32e"
     },
     {
       "Id": "CaptureRpcRecovery",
@@ -1446,6 +1447,25 @@
       "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/405",
       "Exit": "Current-head PR checks and configured approval pass; inherited CodeQL, stale planning, authentication-output and service-tier fixture failures repaired; fresh candidate acceptance remains required after requeue",
       "Blocker": "Remote verification pending; configured review stopped at its unchanged 25-cent spending limit; native project synchronization unavailable"
+    },
+    {
+      "Id": "ReviewRuntimeScannerIntegration",
+      "Name": "Integrate shared runtime isolation flags with complete source delivery",
+      "Status": "active",
+      "Owner": "jdharcourt",
+      "Agent": "T3 Code Codex session 35f4eae9-0c26-4494-81bc-446f70f8226e",
+      "Runner": "OpenAI",
+      "Parent": "AccountReviewer",
+      "Dependencies": [
+        "ReviewerCompleteInputs20261129"
+      ],
+      "Source": "Documentation/Changes/Review/Runtime/ReviewRuntimeScanFindings.md",
+      "Branch": "fix/review-runtime-scan-findings",
+      "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/411",
+      "Exit": "Production isolation flags preserve direct MCP source/coverage mounts and model validation; real container and source delivery process checks pass; current-head configured approval, all PR CI and native queue acceptance pass",
+      "VerificationRevision": "9a12a61abcd43844fdba92f48ae044bb7d589c9c",
+      "Verification": "Shared-flag container smoke plus trust-export processes: 3 passed in 1.15s; immutable bundle and real Codex direct MCP container regression: 1 passed in 23.92s; scoped Black, steering and Pyright passed",
+      "Blocker": "Current-head remote CI, configured review and native queue acceptance pending; native project sync lacks read:project"
     }
   ],
   "Dependencies": {

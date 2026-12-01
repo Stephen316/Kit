@@ -145,6 +145,8 @@ flowchart LR
   ReviewerDailyBudget100["ReviewerDailyBudget100: Raise the shared daily review allowance to one hundred dollars"]
   ScopedChangedCodeApproval["ScopedChangedCodeApproval: Approve completed five point scoped changed code reviews"]
   Pr405QueueSecurity["Pr405QueueSecurity: Repair native dispatch queue security and integration findings"]
+  ReviewRuntimeScannerIntegration["ReviewRuntimeScannerIntegration: Integrate shared runtime isolation flags with complete source delivery"]
+  ReviewerCompleteInputs20261129 --> ReviewRuntimeScannerIntegration
 ```
 
 Source gates and detailed child prerequisites remain binding.

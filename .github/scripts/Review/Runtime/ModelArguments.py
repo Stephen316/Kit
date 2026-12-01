@@ -2,6 +2,7 @@ import os as OsTools
 import re as RegexTools
 from pathlib import Path
 
+from Runtime.DockerFlags import DockerFlags, KImageName
 from Security.CheckModel import CheckModel
 
 
@@ -39,41 +40,19 @@ def ModelArguments(Runtime: dict[str, object]) -> list[str]:
     if not RegexTools.fullmatch(r"[a-f0-9]{64}", BundleHash):
         raise ValueError("Review requires an immutable source bundle")
     return [
-        "docker",
-        "run",
-        "--rm",
+        *DockerFlags(
+            Path("ReviewAuth").resolve(),
+            Path("ReviewOutput").resolve(),
+            Path(".github/scripts/Review/ReviewSchema.json").resolve(),
+            f"{OsTools.getuid()}:{OsTools.getgid()}",
+        ),
         "--name",
         f"kit-review-{int(OsTools.environ['GITHUB_RUN_ID'])}-{int(OsTools.environ['GITHUB_RUN_ATTEMPT'])}",
-        "--read-only",
-        "--user",
-        f"{OsTools.getuid()}:{OsTools.getgid()}",
-        "--cap-drop=ALL",
-        "--security-opt=no-new-privileges",
-        "--pids-limit=128",
-        "--memory=4g",
-        "--cpus=2",
-        "--tmpfs",
-        f"/run/kit-review:rw,noexec,nosuid,size=256m,mode=0700,uid={OsTools.getuid()},gid={OsTools.getgid()}",
-        "--interactive",
-        "--mount",
-        f"type=bind,src={Path('ReviewAuth').resolve()},dst=/auth",
-        "--mount",
-        f"type=bind,src={Path('ReviewOutput').resolve()},dst=/output",
         "--mount",
         f"type=bind,src={Path('ReviewInput/Bundle').resolve()},dst=/sources,readonly",
         "--mount",
         f"type=bind,src={Path('ReviewCoverage').resolve()},dst=/coverage",
-        "--mount",
-        f"type=bind,src={Path('.github/scripts/Review/ReviewSchema.json').resolve()},dst=/schema/ReviewSchema.json,readonly",
-        "--env",
-        "CODEX_HOME=/auth",
-        "--env",
-        "HOME=/run/kit-review",
-        "--env",
-        "TMPDIR=/run/kit-review",
-        "--workdir",
-        "/run/kit-review",
-        "kit-review-runtime",
+        KImageName,
         "codex",
         "exec",
         "--model",

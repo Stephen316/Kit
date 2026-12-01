@@ -1,7 +1,7 @@
 {
   "ObservedOn": "2026-11-30",
   "Repository": "TryUniCAD/Kit",
-  "Purpose": "Fresh native open PR inventory and refreshed state of previously open deliveries; retained closed history preserves scope links; approvals and acceptance require fresh revision-bound evidence",
+  "Purpose": "Preserved merged forge observation history; overlapping delivery states refreshed from native PR records on 2026-11-30; unavailable review decisions remain null and require exact-head verification before merging",
   "PullRequests": [
     {
       "number": 409,
@@ -12,8 +12,9 @@
       "baseBranch": "main",
       "state": "merged",
       "isDraft": false,
-      "reviewDecision": "changes-requested",
-      "checksState": "passing"
+      "reviewDecision": "approved",
+      "checksState": "passing",
+      "updatedAt": "2026-11-29T19:23:18Z"
     },
     {
       "number": 413,
@@ -24,8 +25,9 @@
       "baseBranch": "main",
       "state": "merged",
       "isDraft": false,
-      "reviewDecision": "changes-requested",
-      "checksState": "passing"
+      "reviewDecision": "approved",
+      "checksState": "passing",
+      "updatedAt": "2026-11-29T15:50:20Z"
     },
     {
       "number": 381,
@@ -36,8 +38,9 @@
       "baseBranch": "main",
       "state": "merged",
       "isDraft": false,
-      "reviewDecision": "changes-requested",
-      "checksState": "passing"
+      "reviewDecision": "approved",
+      "checksState": "passing",
+      "updatedAt": "2026-11-29T20:40:17Z"
     },
     {
       "number": 366,
@@ -49,7 +52,8 @@
       "state": "merged",
       "isDraft": false,
       "reviewDecision": "approved",
-      "checksState": "failing"
+      "checksState": "failing",
+      "updatedAt": "2026-11-29T16:45:17Z"
     },
     {
       "number": 374,
@@ -61,7 +65,8 @@
       "state": "merged",
       "isDraft": false,
       "reviewDecision": "approved",
-      "checksState": "failing"
+      "checksState": "failing",
+      "updatedAt": "2026-11-29T17:12:35Z"
     },
     {
       "number": 379,
@@ -73,7 +78,8 @@
       "state": "merged",
       "isDraft": false,
       "reviewDecision": "approved",
-      "checksState": "failing"
+      "checksState": "failing",
+      "updatedAt": "2026-11-29T17:12:34Z"
     },
     {
       "number": 382,
@@ -85,7 +91,8 @@
       "state": "merged",
       "isDraft": false,
       "reviewDecision": "approved",
-      "checksState": "passing"
+      "checksState": "passing",
+      "updatedAt": "2026-11-29T16:45:17Z"
     },
     {
       "number": 385,
@@ -94,11 +101,11 @@
       "author": "usehoplite",
       "headBranch": "hoplite/sybaris-29ba7c65",
       "baseBranch": "main",
-      "state": "open",
+      "state": "merged",
       "isDraft": false,
       "reviewDecision": "approved",
       "checksState": "passing",
-      "updatedAt": "2026-11-29T21:22:09Z"
+      "updatedAt": "2026-11-29T23:33:36Z"
     },
     {
       "number": 200,
@@ -123,7 +130,8 @@
       "state": "merged",
       "isDraft": false,
       "reviewDecision": "approved",
-      "checksState": "failing"
+      "checksState": "failing",
+      "updatedAt": "2026-11-29T17:12:36Z"
     },
     {
       "number": 367,
@@ -148,7 +156,8 @@
       "state": "merged",
       "isDraft": false,
       "reviewDecision": "approved",
-      "checksState": "failing"
+      "checksState": "failing",
+      "updatedAt": "2026-11-29T17:25:09Z"
     },
     {
       "number": 369,
@@ -160,7 +169,8 @@
       "state": "merged",
       "isDraft": false,
       "reviewDecision": "approved",
-      "checksState": "failing"
+      "checksState": "failing",
+      "updatedAt": "2026-11-29T17:07:52Z"
     },
     {
       "number": 370,
@@ -172,7 +182,8 @@
       "state": "merged",
       "isDraft": false,
       "reviewDecision": "approved",
-      "checksState": "failing"
+      "checksState": "failing",
+      "updatedAt": "2026-11-29T17:10:31Z"
     },
     {
       "number": 371,
@@ -184,7 +195,8 @@
       "state": "merged",
       "isDraft": false,
       "reviewDecision": "approved",
-      "checksState": "failing"
+      "checksState": "failing",
+      "updatedAt": "2026-11-29T17:10:31Z"
     },
     {
       "number": 372,
@@ -196,7 +208,8 @@
       "state": "merged",
       "isDraft": false,
       "reviewDecision": "approved",
-      "checksState": "failing"
+      "checksState": "failing",
+      "updatedAt": "2026-11-29T17:12:34Z"
     },
     {
       "number": 373,
@@ -208,7 +221,8 @@
       "state": "merged",
       "isDraft": false,
       "reviewDecision": "approved",
-      "checksState": "failing"
+      "checksState": "failing",
+      "updatedAt": "2026-11-29T17:12:34Z"
     },
     {
       "number": 378,
@@ -220,7 +234,8 @@
       "state": "merged",
       "isDraft": false,
       "reviewDecision": "approved",
-      "checksState": "failing"
+      "checksState": "failing",
+      "updatedAt": "2026-11-29T17:12:34Z"
     },
     {
       "number": 380,
@@ -232,7 +247,8 @@
       "state": "merged",
       "isDraft": false,
       "reviewDecision": "approved",
-      "checksState": "failing"
+      "checksState": "failing",
+      "updatedAt": "2026-11-29T17:12:34Z"
     },
     {
       "number": 365,
@@ -269,8 +285,9 @@
       "baseBranch": "main",
       "state": "merged",
       "isDraft": false,
-      "reviewDecision": "approved",
-      "checksState": "passing"
+      "reviewDecision": "review-required",
+      "checksState": "passing",
+      "updatedAt": "2026-11-29T16:17:39Z"
     },
     {
       "number": 397,
@@ -314,15 +331,15 @@
     {
       "number": 299,
       "title": "feat(fusion): read saved fixed-corner cuboids",
-      "url": "https://github.com/TryUniCAD/Kit/pull/299",
+      "url": "https://github.com/tryunicad/kit/pull/299",
       "author": "Stephen316",
       "headBranch": "codex/fusion-saved-cuboid-roundtrip",
       "baseBranch": "main",
-      "state": "open",
+      "state": "merged",
       "isDraft": false,
-      "reviewDecision": "changes-requested",
+      "reviewDecision": null,
       "checksState": "passing",
-      "updatedAt": "2026-11-30T10:51:50Z"
+      "ObservedOn": "2026-11-30"
     },
     {
       "number": 121,
@@ -619,8 +636,9 @@
       "baseBranch": "main",
       "state": "merged",
       "isDraft": false,
-      "reviewDecision": "changes-requested",
-      "checksState": "passing"
+      "reviewDecision": "approved",
+      "checksState": "passing",
+      "updatedAt": "2026-11-29T21:39:02Z"
     },
     {
       "number": 364,
@@ -632,7 +650,8 @@
       "state": "merged",
       "isDraft": false,
       "reviewDecision": "approved",
-      "checksState": "passing"
+      "checksState": "passing",
+      "updatedAt": "2026-11-29T16:44:39Z"
     },
     {
       "number": 240,
@@ -767,15 +786,15 @@
     {
       "number": 303,
       "title": "feat(research): record Fusion saved-cuboid writer evidence",
-      "url": "https://github.com/TryUniCAD/Kit/pull/303",
+      "url": "https://github.com/tryunicad/kit/pull/303",
       "author": "Stephen316",
       "headBranch": "codex/fusion-saved-cuboid-writer",
       "baseBranch": "codex/fusion-saved-cuboid-roundtrip",
-      "state": "open",
+      "state": "merged",
       "isDraft": false,
-      "reviewDecision": "approved",
-      "checksState": "passing",
-      "updatedAt": "2026-11-30T02:02:22Z"
+      "reviewDecision": null,
+      "checksState": "failing",
+      "ObservedOn": "2026-11-30"
     },
     {
       "number": 262,
@@ -819,67 +838,67 @@
     {
       "number": 307,
       "title": "feat(research): generate source-free Fusion cuboid candidates",
-      "url": "https://github.com/TryUniCAD/Kit/pull/307",
+      "url": "https://github.com/tryunicad/kit/pull/307",
       "author": "Stephen316",
       "headBranch": "codex/fusion-saved-cuboid-generation",
-      "baseBranch": "codex/fusion-saved-cuboid-writer",
-      "state": "open",
+      "baseBranch": "codex/fusion-saved-cuboid-roundtrip",
+      "state": "merged",
       "isDraft": false,
-      "reviewDecision": "changes-requested",
-      "checksState": "passing",
-      "updatedAt": "2026-11-30T02:01:31Z"
+      "reviewDecision": null,
+      "checksState": "failing",
+      "ObservedOn": "2026-11-30"
     },
     {
       "number": 313,
       "title": "fix(fusion): validate saved cuboid snapshot ownership",
-      "url": "https://github.com/TryUniCAD/Kit/pull/313",
+      "url": "https://github.com/tryunicad/kit/pull/313",
       "author": "Stephen316",
       "headBranch": "codex/fusion-saved-cuboid-snapshot-ownership",
-      "baseBranch": "codex/fusion-saved-cuboid-generation",
-      "state": "open",
+      "baseBranch": "codex/fusion-saved-cuboid-roundtrip",
+      "state": "merged",
       "isDraft": false,
-      "reviewDecision": "changes-requested",
-      "checksState": "passing",
-      "updatedAt": "2026-11-30T01:56:49Z"
+      "reviewDecision": null,
+      "checksState": "failing",
+      "ObservedOn": "2026-11-30"
     },
     {
       "number": 326,
       "title": "feat(research): preserve saved Fusion cuboid parameter bindings",
-      "url": "https://github.com/TryUniCAD/Kit/pull/326",
+      "url": "https://github.com/tryunicad/kit/pull/326",
       "author": "Stephen316",
       "headBranch": "codex/fusion-saved-parameter-bindings",
-      "baseBranch": "codex/fusion-generated-snapshot",
-      "state": "open",
+      "baseBranch": "codex/fusion-saved-cuboid-roundtrip",
+      "state": "merged",
       "isDraft": false,
-      "reviewDecision": "approved",
-      "checksState": "passing",
-      "updatedAt": "2026-11-30T10:57:35Z"
+      "reviewDecision": null,
+      "checksState": "failing",
+      "ObservedOn": "2026-11-30"
     },
     {
       "number": 327,
       "title": "feat(research): preserve saved Fusion named cameras",
-      "url": "https://github.com/TryUniCAD/Kit/pull/327",
+      "url": "https://github.com/tryunicad/kit/pull/327",
       "author": "Stephen316",
       "headBranch": "codex/fusion-saved-named-cameras",
-      "baseBranch": "codex/fusion-saved-parameter-bindings",
-      "state": "open",
+      "baseBranch": "codex/fusion-saved-cuboid-roundtrip",
+      "state": "merged",
       "isDraft": false,
-      "reviewDecision": "approved",
-      "checksState": "passing",
-      "updatedAt": "2026-11-30T10:59:49Z"
+      "reviewDecision": null,
+      "checksState": "failing",
+      "ObservedOn": "2026-11-30"
     },
     {
       "number": 331,
       "title": "feat(research): regenerate empty Fusion configuration envelope",
-      "url": "https://github.com/TryUniCAD/Kit/pull/331",
+      "url": "https://github.com/tryunicad/kit/pull/331",
       "author": "Stephen316",
       "headBranch": "codex/fusion-saved-config-envelope",
-      "baseBranch": "codex/fusion-saved-named-cameras",
-      "state": "open",
+      "baseBranch": "codex/fusion-saved-cuboid-roundtrip",
+      "state": "merged",
       "isDraft": false,
-      "reviewDecision": "changes-requested",
-      "checksState": "passing",
-      "updatedAt": "2026-11-30T10:59:26Z"
+      "reviewDecision": null,
+      "checksState": "failing",
+      "ObservedOn": "2026-11-30"
     },
     {
       "number": 337,
@@ -910,28 +929,28 @@
     {
       "number": 333,
       "title": "feat(research): generate authored Fusion material properties",
-      "url": "https://github.com/TryUniCAD/Kit/pull/333",
+      "url": "https://github.com/tryunicad/kit/pull/333",
       "author": "Stephen316",
       "headBranch": "codex/fusion-saved-material-properties",
-      "baseBranch": "codex/fusion-saved-config-envelope",
-      "state": "open",
+      "baseBranch": "codex/fusion-saved-cuboid-roundtrip",
+      "state": "merged",
       "isDraft": false,
-      "reviewDecision": "approved",
-      "checksState": "pending",
-      "updatedAt": "2026-11-30T11:01:26Z"
+      "reviewDecision": null,
+      "checksState": "passing",
+      "ObservedOn": "2026-11-30"
     },
     {
       "number": 344,
       "title": "feat(research): author Fusion legacy property streams",
-      "url": "https://github.com/TryUniCAD/Kit/pull/344",
+      "url": "https://github.com/tryunicad/kit/pull/344",
       "author": "Stephen316",
       "headBranch": "codex/fusion-legacy-appearance-descriptor",
-      "baseBranch": "codex/fusion-design-texture-placement",
-      "state": "open",
+      "baseBranch": "codex/fusion-saved-cuboid-roundtrip",
+      "state": "merged",
       "isDraft": false,
-      "reviewDecision": "changes-requested",
-      "checksState": "failing",
-      "updatedAt": "2026-11-30T04:42:06Z"
+      "reviewDecision": null,
+      "checksState": "passing",
+      "ObservedOn": "2026-11-30"
     },
     {
       "number": 341,
@@ -1083,11 +1102,11 @@
       "author": "Stephen316",
       "headBranch": "codex/sw-p03-attributed-active-brep",
       "baseBranch": "codex/sw-active-partition-vertex-read",
-      "state": "open",
+      "state": "merged",
       "isDraft": false,
       "reviewDecision": "approved",
       "checksState": "passing",
-      "updatedAt": "2026-11-27T17:31:20Z"
+      "updatedAt": "2026-11-29T23:19:05Z"
     },
     {
       "number": 244,
@@ -1117,16 +1136,16 @@
     },
     {
       "number": 410,
-      "title": "feat(review): add native inline findings and advisory approvals",
+      "title": "feat(review): add free webhook dispatch and fast mention-only reviews",
       "url": "https://github.com/TryUniCAD/Kit/pull/410",
       "author": "jdharcourt",
       "headBranch": "feat/reviewer-inline-findings-20261128",
       "baseBranch": "main",
       "state": "merged",
       "isDraft": false,
-      "reviewDecision": "review-required",
-      "checksState": "pending",
-      "VerificationRevision": "7c2f2778dc145e42d43b2ed3dcf96facdbfb1702"
+      "reviewDecision": "changes-requested",
+      "checksState": "failing",
+      "updatedAt": "2026-11-29T11:02:45Z"
     },
     {
       "number": 401,
@@ -1136,10 +1155,10 @@
       "headBranch": "feat/reviewer-live-smoke-20261128",
       "baseBranch": "main",
       "state": "closed",
-      "isDraft": false,
-      "reviewDecision": "changes-requested",
-      "checksState": "failing",
-      "updatedAt": "2026-11-28T22:14:38Z"
+      "isDraft": true,
+      "reviewDecision": "review-required",
+      "checksState": "passing",
+      "updatedAt": "2026-11-29T11:51:46Z"
     },
     {
       "number": 408,
@@ -1152,7 +1171,7 @@
       "isDraft": false,
       "reviewDecision": "review-required",
       "checksState": "failing",
-      "VerificationRevision": "f23994a8f3e47fed26970fe7ebff5298d3ab2f4f"
+      "updatedAt": "2026-11-28T19:59:05Z"
     },
     {
       "number": 407,
@@ -1164,8 +1183,8 @@
       "state": "merged",
       "isDraft": false,
       "reviewDecision": "review-required",
-      "checksState": "passing",
-      "updatedAt": "2026-11-28T18:02:03Z"
+      "checksState": "failing",
+      "updatedAt": "2026-11-28T18:47:22Z"
     },
     {
       "number": 402,
@@ -1295,7 +1314,8 @@
       "isDraft": false,
       "reviewDecision": "approved",
       "checksState": "passing",
-      "updatedAt": "2026-11-27T17:31:12Z"
+      "updatedAt": "2026-11-27T17:31:12Z",
+      "ObservedOn": "2026-11-29"
     },
     {
       "number": 394,
@@ -1308,7 +1328,8 @@
       "isDraft": false,
       "reviewDecision": "approved",
       "checksState": "passing",
-      "updatedAt": "2026-11-27T17:31:12Z"
+      "updatedAt": "2026-11-27T17:31:12Z",
+      "ObservedOn": "2026-11-29"
     },
     {
       "number": 158,
@@ -1321,7 +1342,8 @@
       "isDraft": false,
       "reviewDecision": "approved",
       "checksState": "failing",
-      "updatedAt": "2026-11-27T17:29:27Z"
+      "updatedAt": "2026-11-27T17:29:27Z",
+      "ObservedOn": "2026-11-29"
     },
     {
       "number": 391,
@@ -1334,7 +1356,8 @@
       "isDraft": false,
       "reviewDecision": "approved",
       "checksState": "passing",
-      "updatedAt": "2026-11-27T16:43:56Z"
+      "updatedAt": "2026-11-27T16:43:56Z",
+      "ObservedOn": "2026-11-29"
     },
     {
       "number": 387,
@@ -1347,7 +1370,8 @@
       "isDraft": false,
       "reviewDecision": "approved",
       "checksState": "passing",
-      "updatedAt": "2026-11-27T15:40:07Z"
+      "updatedAt": "2026-11-27T15:40:07Z",
+      "ObservedOn": "2026-11-29"
     },
     {
       "number": 390,
@@ -1360,7 +1384,8 @@
       "isDraft": false,
       "reviewDecision": "approved",
       "checksState": "passing",
-      "updatedAt": "2026-11-27T15:37:49Z"
+      "updatedAt": "2026-11-27T15:37:49Z",
+      "ObservedOn": "2026-11-29"
     },
     {
       "number": 386,
@@ -1373,7 +1398,8 @@
       "isDraft": false,
       "reviewDecision": "approved",
       "checksState": "passing",
-      "updatedAt": "2026-11-27T15:26:41Z"
+      "updatedAt": "2026-11-27T15:26:41Z",
+      "ObservedOn": "2026-11-29"
     },
     {
       "number": 388,
@@ -1386,7 +1412,8 @@
       "isDraft": false,
       "reviewDecision": "approved",
       "checksState": "passing",
-      "updatedAt": "2026-11-27T15:24:13Z"
+      "updatedAt": "2026-11-27T15:24:13Z",
+      "ObservedOn": "2026-11-29"
     },
     {
       "number": 389,
@@ -1399,7 +1426,8 @@
       "isDraft": false,
       "reviewDecision": "approved",
       "checksState": "passing",
-      "updatedAt": "2026-11-27T15:22:45Z"
+      "updatedAt": "2026-11-27T15:22:45Z",
+      "ObservedOn": "2026-11-29"
     },
     {
       "number": 375,
@@ -1412,7 +1440,21 @@
       "isDraft": false,
       "reviewDecision": "approved",
       "checksState": "passing",
-      "updatedAt": "2026-11-27T13:32:04Z"
+      "updatedAt": "2026-11-27T13:32:04Z",
+      "ObservedOn": "2026-11-29"
+    },
+    {
+      "number": 416,
+      "title": "fix: give reviewers complete immutable source access and verified caching",
+      "url": "https://github.com/TryUniCAD/Kit/pull/416",
+      "author": "jdharcourt",
+      "headBranch": "fix/reviewer-complete-context-root-20261129",
+      "baseBranch": "main",
+      "state": "merged",
+      "isDraft": false,
+      "reviewDecision": "approved",
+      "checksState": "passing",
+      "updatedAt": "2026-11-30T01:27:42Z"
     },
     {
       "number": 420,

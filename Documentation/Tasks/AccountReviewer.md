@@ -188,6 +188,11 @@ Unsupported model or reasoning settings fail the job without selecting another m
 The published review records the selected model and reasoning alongside its revision evidence.
 The pinned image exports its Node binary's public certificate authorities to a PEM file and supplies it through `CODEX_CA_CERTIFICATE` and `SSL_CERT_FILE`.
 This restores native-client TLS trust without disabling certificate verification or downloading another authority bundle.
+The image runs as the non-root `node` user, and the workflow overrides it with the runner's own UID and GID.
+The readonly container has a private `/run/kit-review` tmpfs as `HOME`, `TMPDIR` and its working directory, and has no writable shared temporary path.
+It can also write to the `/auth` mount, which persists the rotated login, and the `/output` mount, which receives the report, and the `/coverage` mount, which records immutable source reads.
+The `/sources` bundle and schema mounts remain read only.
+The complete suite builds this image and runs it with the production isolation flags.
 
 ## If the task fails
 
