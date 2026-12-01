@@ -20,6 +20,7 @@ def MakeContext(
             "reasoning_effort": Settings["ReasoningEffort"],
             "budget_cents": Settings.get("ReviewBudgetCents", 25),
             "target_cents": Settings.get("ReviewTargetCents", 20),
+            "execution_seconds": Settings.get("ExecutionSeconds", 300),
             **(
                 {"service_tier": Settings["ServiceTier"]}
                 if "ServiceTier" in Settings

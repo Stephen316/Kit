@@ -2,6 +2,10 @@
 
 ## Purpose
 
+`AccountReview.ExecutionSeconds` sets the model execution deadline separately
+from the reporting target and spending caps. See
+[review execution deadline](../Changes/Review/Runtime/ReviewExecutionDeadline.md).
+
 Run automated reviews on GitHub-hosted runners without an always-on server.
 The [free Cloudflare webhook](../Changes/Review/CloudflareAccountReviewer.md) acknowledges signed authorized mentions and dispatches the same protected runtime.
 GitHub Container Registry can store the public digest-pinned runtime image; standard GitHub runners execute it.
@@ -178,7 +182,7 @@ The requested default is `gpt-6.1-terra` with `medium` reasoning and Standard (`
 The registry's 300-second target starts at the live mention timestamp and measures desired response time; exceeding it does not block execution or approval.
 Queue and completion delays can exceed that target; free hosting cannot guarantee a successful review within five minutes.
 Preparation and model execution share one protected runner job to avoid an additional runner allocation.
-The model has a five-minute total execution safety limit and at most one continuation, independent of queue time. The combined job retains its fifty-minute platform limit.
+The model uses the trusted `AccountReview.ExecutionSeconds` total execution safety limit, currently ten minutes, with at most one continuation and independent of queue time. The 120-cent per-review hard spending limit remains separate. The combined job retains its fifty-minute platform limit.
 The [context and usage limits](../Changes/Review/Runtime/BoundedReviewContext.md) retain complete source access, put full policies in a stable cacheable prefix, monitor running token counters, and enforce a single shared daily spending ledger. Reaching a budget never substitutes for complete coverage or grants approval. The current authorized limits are hard caps of $1 per review and $40 per UTC day across all workers; the $0.20 target remains unchanged. When a requested review reaches either cap, the bot comments with the reached limit and workflow evidence; it does not approve incomplete work. Retries of one workflow attempt do not repeat the same budget comment. [Limit change](../Changes/Review/Runtime/AuthorizedReviewLimits.md).
 Unsupported model or reasoning settings fail the job without selecting another model.
 The published review records the selected model and reasoning alongside its revision evidence.

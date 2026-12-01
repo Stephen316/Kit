@@ -26,6 +26,7 @@
     "ReasoningEffort": "medium",
     "ServiceTier": "default",
     "TargetSeconds": 300,
+    "ExecutionSeconds": 600,
     "ReviewBudgetCents": 120,
     "ReviewTargetCents": 20,
     "DailyBudgetCents": 4000,
