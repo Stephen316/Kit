@@ -1,0 +1,22 @@
+{
+  "ScopeId": "AutomationRegisterFreshness",
+  "ObservedOn": "2026-11-29",
+  "Author": "usehoplite",
+  "RepairOwner": "jdharcourt",
+  "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/367",
+  "ObservedHead": "dabd3c5ed5a41db16b875d5f29dafe85e21fcae8",
+  "DefaultBranchRevision": "5a566e4e066d7cf606f6e8568b2515acc91f2ea2",
+  "FailedCandidate": "a42472a45ac737758aa4aac000a50796523714c3",
+  "FailedRun": 46284213007,
+  "FailedJob": 141413497087,
+  "FailedCase": "tests/Policy/GeneratedCoverage/CoverageTests.py::CheckPlanReview[valid]",
+  "BeforeGenerationCheck": "Exit1; stale Manifest.json, Tasks.jsonl, Claims.jsonl, BoardData.json and BoardData.js after combining the register correction with accepted main",
+  "HistoricalInventory": "Global PullRequests.json retains its historical observation; this bounded snapshot does not refresh unrelated evidence",
+  "NativeProjectSync": "unavailable",
+  "AfterGenerationCheck": "Exit0; generated views match all combined source inputs",
+  "ProcessVerification": {
+    "Revision": "392b2530afc937188f6fbb719e6ea0f2a36e0fad",
+    "Passed": 7,
+    "Seconds": 45.74
+  }
+}

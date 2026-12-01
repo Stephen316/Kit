@@ -1164,6 +1164,26 @@
       "Exit": "Supported authenticated runtime adapters launch real jobs from the board, atomically claim and recheck bounded scopes, publish job and agent identities, update native status and assignees, and retain receipts; unavailable adapters stay visibly unavailable and credentials never enter the static client"
     },
     {
+      "Id": "AutomationRegisterFreshness",
+      "Name": "Regenerate planning views after the PR288 register correction",
+      "Status": "active",
+      "Owner": "jdharcourt",
+      "Agent": "T3 Code Codex session d4a0abca-0c36-4016-86a6-6e5046edcfe1, gpt-6.1-sol high",
+      "Runner": "OpenAI",
+      "Dependencies": ["PlanningViews"],
+      "Source": "Documentation/Changes/Research/Automation/AutomationRegisterMergeReconciliation.md",
+      "Exit": "Fresh generated baseline, all seven real context reconstruction/refusal cases and current-head PR checks; native queue acceptance before merge",
+      "Branch": "codex/automation-register-pr288-status",
+      "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/367",
+      "ForgeObservation": "Documentation/Planning/RegisterRefreshObservation.json",
+      "Blocker": "All seven real context reconstruction/refusal cases pass after regeneration; current-head remote CI, native queue acceptance and native project synchronization remain pending",
+      "Verification": {
+        "Revision": "392b2530afc937188f6fbb719e6ea0f2a36e0fad",
+        "Process": "7 passed in45.74s Python3.14.7 with unchanged production proof and all refusal assertions",
+        "Source": "Documentation/Changes/Research/Automation/RegisterFreshnessVerification.json"
+      }
+    },
+    {
       "Id": "ReviewerMateriality",
       "Name": "Proportionate reviewer acceptance",
       "Status": "active",

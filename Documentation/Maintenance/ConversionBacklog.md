@@ -1,15 +1,15 @@
 # Conversion completion backlog
 
-`A08c-SolidWorksOpenRetry` is active in the [automation register](../Reference/Research/AutomationSteps.md#status-and-ownership).
+`A08c-SolidWorksOpenRetry` is checking in the [automation register](../Reference/Research/AutomationSteps.md#status-and-ownership).
 It adds bounded native startup recovery and stage measurements to the continuous capture dependency in PR #288.
 
 ## Purpose and authority
 
-`A08c-ContinuousSolidWorks` is active under the [automation register](../Reference/Research/AutomationSteps.md#status-and-ownership).
+`A08c-ContinuousSolidWorks` is checking under the [automation register](../Reference/Research/AutomationSteps.md#status-and-ownership).
 Codex owns persistent research capture and document reopening on `codex/solidworks-capture-batching`.
 Delivery is [PR #288](https://github.com/TryUniCAD/Kit/pull/288).
 The bounded P01/P03/P04 comparison, controller overlap and resume evidence are recorded in the change entry.
-Current-revision readiness and broader native qualification remain pending.
+The merged delivery has recorded capture evidence. Configured review, forced part-open recovery evidence and broader native qualification remain pending.
 The production conversion boundary and fresh-process acceptance requirements are unchanged.
 
 Use this register to find work on the path from the current SDK to the [completion roadmap](../../Roadmap.md).

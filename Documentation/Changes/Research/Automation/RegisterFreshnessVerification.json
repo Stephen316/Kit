@@ -1,0 +1,32 @@
+{
+  "ScopeId": "AutomationRegisterFreshness",
+  "TestedRevision": "392b2530afc937188f6fbb719e6ea0f2a36e0fad",
+  "AcceptedBase": "5a566e4e066d7cf606f6e8568b2515acc91f2ea2",
+  "FailedNativeCandidate": "a42472a45ac737758aa4aac000a50796523714c3",
+  "BeforeCheck": {
+    "Command": "uv run --locked python re/automation/Planning/Build.py --check",
+    "Exit": 1,
+    "Stale": [
+      "Manifest.json",
+      "Tasks.jsonl",
+      "Claims.jsonl",
+      "BoardData.json",
+      "BoardData.js"
+    ]
+  },
+  "AfterGenerationCheck": {
+    "Command": "uv run --locked python re/automation/Planning/Build.py --check",
+    "Exit": 0
+  },
+  "Process": {
+    "Command": "python -m pytest tests/Policy/GeneratedCoverage/CoverageTests.py -q",
+    "Runtime": "Python3.14.7",
+    "Passed": 7,
+    "Seconds": 45.74,
+    "Boundary": "Real Git objects, unchanged trusted generator and production context CLI; all six refusal controls retained"
+  },
+  "ProductionCodeAndRefusalAssertions": "unchanged from accepted base",
+  "CurrentHeadRemoteCI": "pending",
+  "NativeQueueAcceptance": "pending",
+  "NativeProjectSync": "unavailable"
+}
