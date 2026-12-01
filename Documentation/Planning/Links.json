@@ -354,7 +354,7 @@
       "Runner": "OpenAI",
       "Parent": "UxCli",
       "Dependencies": ["B10"],
-      "Source": "Documentation/Changes/Commands/AutomaticWorkflow.md",
+      "Source": "Documentation/Changes/Commands/Automation/AutomaticWorkflow.md",
       "Branch": "codex/automatic-kit-run",
       "Exit": "CLI process acceptance plus revision bound SSH evidence transport; native host bootstrap and application acceptance on Windows macOS and Linux clients require PR test machine evidence",
       "Blocker": "Live native acceptance deferred by the user to PR test machines; Windows SOLIDWORKS and Windows/macOS Fusion plus Linux remote dispatch remain unexecuted; native project synchronization pending"
@@ -1221,9 +1221,7 @@
       "Agent": "T3 Code Codex session 7c7c9f21-c0a8-4401-9e6b-f585d2f09669",
       "Runner": "OpenAI",
       "Parent": "A11b",
-      "Dependencies": [
-        "A05"
-      ],
+      "Dependencies": ["A05"],
       "Source": "Documentation/Changes/Research/Encoder/SavedState/FusionGeneratedCuboidSnapshot.md",
       "Branch": "codex/fusion-generated-snapshot",
       "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/318",
@@ -1240,9 +1238,7 @@
       "Agent": "T3 Code Codex session t3-200d02f6-b33e332937145a5b; bounded PR 344 integration repair",
       "Runner": "OpenAI",
       "Parent": "A05",
-      "Dependencies": [
-        "A05"
-      ],
+      "Dependencies": ["A05"],
       "Source": "re/Fusion/LegacyBodyAppearance/Task.md",
       "Area": "Fusion",
       "Branch": "codex/fusion-legacy-appearance-descriptor",
@@ -1450,9 +1446,7 @@
       "Agent": "T3 Code Codex session 35f4eae9-0c26-4494-81bc-446f70f8226e",
       "Runner": "OpenAI",
       "Parent": "AccountReviewer",
-      "Dependencies": [
-        "ReviewerCompleteInputs20261129"
-      ],
+      "Dependencies": ["ReviewerCompleteInputs20261129"],
       "Source": "Documentation/Changes/Review/Runtime/ReviewRuntimeScanFindings.md",
       "Branch": "fix/review-runtime-scan-findings",
       "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/411",
@@ -1527,10 +1521,7 @@
       "Agent": "Codex session 01a23132-f692-7e31-8f06-65199d49523b gpt-6.2-sol medium",
       "Runner": "OpenAI",
       "Parent": "ReaderWriterSwarmDelivery",
-      "Dependencies": [
-        "A04",
-        "A12"
-      ],
+      "Dependencies": ["A04", "A12"],
       "Source": "Documentation/Reference/Research/AutomationSteps.md",
       "Branch": "codex/swarm-sw-semantic-closure",
       "Exit": "Selected saved-part semantic and generative-writer increments preserve source ownership and pass SDK, held-out and measured editable-native acceptance",
@@ -1548,10 +1539,7 @@
       "Agent": "Codex session 01a23133-1074-7432-8cfd-fad42ae14a55 gpt-6.2-sol medium",
       "Runner": "OpenAI",
       "Parent": "ReaderWriterSwarmDelivery",
-      "Dependencies": [
-        "A05",
-        "A11"
-      ],
+      "Dependencies": ["A05", "A11"],
       "Source": "Documentation/Reference/Research/AutomationSteps.md",
       "Exit": "Selected portable-reader and source-free writer increments pass complete semantic preservation, SDK/CLI compatibility and measured editable-native acceptance",
       "Blocker": "Saved legacy appearance and texture mapping rules, independent green held-out evidence, general color precision, remaining portable feature semantics and cross-format acceptance remain unfinished; blue exact candidate passed its two-driver native bracket but no public receipt qualifies",
@@ -1570,12 +1558,7 @@
       "Agent": "Codex session 01a23133-3809-7da0-97f0-943cd6292b52 gpt-6.2-sol medium",
       "Runner": "OpenAI",
       "Parent": "ReaderWriterSwarmDelivery",
-      "Dependencies": [
-        "A03",
-        "A06",
-        "A08",
-        "A13"
-      ],
+      "Dependencies": ["A03", "A06", "A08", "A13"],
       "Source": "Documentation/Reference/Research/AutomationSteps.md",
       "Branch": "codex/swarm-shared-semantic-20261201",
       "Exit": "Shared correspondence and SDK/CLI publication pass real-process checks; each claimed native result binds exact candidates and healthy control/edit/restore/rebuild/save/reopen evidence",

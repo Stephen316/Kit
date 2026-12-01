@@ -64,7 +64,7 @@ kit compare "/path/to/SolidWorksDecodes" "/path/to/FusionDecodes"
 Run commands use the selected research checkout and its catalogue, or saved host presets.
 Compare arguments name two folders of decoded JSON documents with matching relative paths.
 Reports use fresh directories below `~/.kit`.
-See [workflow commands](Documentation/Changes/Commands/AutomaticWorkflow.md) for requirements, units, and acceptance limits.
+See [workflow commands](Documentation/Changes/Commands/Automation/AutomaticWorkflow.md) for requirements, units, and acceptance limits.
 
 ### List formats, convert, and inspect files
 

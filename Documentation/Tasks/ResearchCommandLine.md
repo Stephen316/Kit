@@ -45,8 +45,8 @@ From a trusted research checkout, run `kit run solidworks` or `kit run fusion`.
 Saved presets retain precedence; an unconfigured command uses the selected checkout catalogue.
 Results go to fresh directories below `~/.kit/Runs`.
 Native host configuration and feature qualification retain their existing requirements.
-Configure [native verification hosts](../Changes/Commands/AutomaticNativeHosts.md) for Windows, Linux, and macOS clients.
-See [automatic workflow commands](../Changes/Commands/AutomaticWorkflow.md) for checkout selection and limits.
+Configure [native verification hosts](../Changes/Commands/Automation/AutomaticNativeHosts.md) for Windows, Linux, and macOS clients.
+See [automatic workflow commands](../Changes/Commands/Automation/AutomaticWorkflow.md) for checkout selection and limits.
 
 ## Compare decoded JSON exports
 
