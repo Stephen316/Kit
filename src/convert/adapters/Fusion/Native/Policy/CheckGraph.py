@@ -49,13 +49,15 @@ def CheckGraph(
     Rectangle: RectSketchProof | None = None,
     YzDatum: bool = False,
     StyleOwner: NativeNode | None = None,
+    *,
+    AllowOffset: bool = False,
 ) -> None:
     Additional = ("VMBrepRef", "ASMRecipe") if StyleOwner is not None else ()
     CheckBase(
         Graph, Context, Rectangle=Rectangle, YzDatum=YzDatum, Additional=Additional
     )
     CheckFeature(Graph, Context.Extrude)
-    CheckExtrusion(Graph, Context, YzDatum)
+    CheckExtrusion(Graph, Context, YzDatum, AllowOffset=AllowOffset)
     Overrides = ObjectFields(Context.BodyNode.Fields["massProperties"])
     if any(Value != -1.0 for Value in Overrides.values()):
         raise ValueError("Native body mass-property overrides are not qualified")
