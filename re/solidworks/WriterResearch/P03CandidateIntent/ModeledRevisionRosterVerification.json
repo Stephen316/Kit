@@ -1,0 +1,60 @@
+{
+  "audit_sha256": "c1ed46dabbcd3705c4a8f17e6bf8a8aa233dbcbaca5a4bc90367e538b56f4465",
+  "independent_intent_sha256": "38f9c2a28e65a5aacc29a006f8bed241ec76af3c9fb23c5432ad0bc7e1c89eb6",
+  "refused": [
+    "unregistered_modifier",
+    "unmeasured_creation_actor",
+    "reversed_clock"
+  ],
+  "schema": "kit.research.solidworks.modeled-revision-roster-proof.v1",
+  "sources": {
+    "GeneratedInput": {
+      "actors": 1,
+      "archive_sha256": "1671444ceb5828ca80d1d7d7676ed004b88f5e02fb8c741b0a0fb4154c56749f",
+      "bytes": 2026,
+      "prefix_sha256": "a2a639816393bb1ff6c50dec0c728a34c5510633c1f69db57d0f6282cf205bd3"
+    },
+    "OriginalStock": {
+      "actors": 1,
+      "archive_sha256": "db1390476325f5817e6f80fb4067a3c6df5cc063315604c133ccbeaafdeac357",
+      "bytes": 2006,
+      "prefix_sha256": "76a901f65e2ebb03145d1c29a2130aae0d9a28cc280be7171d29a0ac9dbdb9ee"
+    },
+    "Probe1Edited": {
+      "actors": 2,
+      "archive_sha256": "5af54aff1d9d677432f86f8eb3651c5f1a90c0e6ddf19ff5de47e81e94979b62",
+      "bytes": 2072,
+      "prefix_sha256": "adc463195e135810a3ce63918eae6fded171cfa87117c0c327275ddecd07024f"
+    },
+    "Probe1Restored": {
+      "actors": 2,
+      "archive_sha256": "00ce782a8eeb27234084dd9ab59d901870155904afc36f80d05ba4760d9363e0",
+      "bytes": 2104,
+      "prefix_sha256": "6aa50e1466ab8041f747c45bf7905e9d43822e73794eaa29a57eb781752c9c6c"
+    },
+    "Probe2Edited": {
+      "actors": 2,
+      "archive_sha256": "fa5c3885cb820a804f62f104ce1a4bcb6dd4758f7caa6536686a650e2613e61c",
+      "bytes": 2072,
+      "prefix_sha256": "111647c18ef985a5d1e7199f98dce289526fa9b41b608aec724787ba9364f0e6"
+    },
+    "Probe2Restored": {
+      "actors": 2,
+      "archive_sha256": "374facb1c31ee7a06feb9ac2166e0e4d4c0039bc73e29b07c01460d1b6111383",
+      "bytes": 2104,
+      "prefix_sha256": "bc8201cedc089e0c2b241a359e22d35d2905e841043f777e5f0fc15eea408b78"
+    },
+    "Probe3Edited": {
+      "actors": 2,
+      "archive_sha256": "2de9584881e34cbbe9c55cbd00d100e9ea3eeded624d48292320b4743ef4505a",
+      "bytes": 2072,
+      "prefix_sha256": "40ba74d7530f628782369fe1b32a8c0ac2214c4d932809ed9ab35b2327cc6d86"
+    },
+    "Probe3Restored": {
+      "actors": 2,
+      "archive_sha256": "5a7bf9ba217f0c4b193bf7e3ea9c714aa717a8dd5bc97d4a14e94db850407f85",
+      "bytes": 2104,
+      "prefix_sha256": "005706fe0c6a8fb496a326bf15a0352dfb252765d2e8e139b9d0233f05999c80"
+    }
+  }
+}

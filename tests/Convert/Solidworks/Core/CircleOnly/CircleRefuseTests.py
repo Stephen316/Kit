@@ -64,7 +64,8 @@ def CheckSolidRead(CaseName: str, IncludeBrep: bool) -> None:
         Entry.code == "sldprt.circular_sketch_unresolved"
         for Entry in Document.diagnostics
     )
-    assert any(Entry.operation == "join" for Entry in Document.feature_timeline)
+    Expected = "create" if CaseName.startswith("P03") else "join"
+    assert any(Entry.operation == Expected for Entry in Document.feature_timeline)
     if CaseName.startswith("P04"):
         assert any(Entry.operation == "cut" for Entry in Document.feature_timeline)
     assert SourcePath.read_bytes() == SourceBytes

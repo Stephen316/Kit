@@ -44,6 +44,7 @@ class OpNode(ChooserOwner):
 # the outer operation owns its transfer atom body choosers and signed end specification
 class BossHead(OpNode):
     transfer_object: int
+    body_atom_id: int
     choosers: BossChoices
     partition_object: int
     partition_state: int
@@ -133,8 +134,11 @@ def ReadBossHead(
     _, _, Transfer = Cursor.TakePointer(("moAtom_c",), KObjectRefKind, CompactOnly=True)
     RequireArch(Cursor.ReadInts("<i"), (0,), "empty secondary transfer array")
     Cursor.ReadNull()
+    Count, AtomId, BodyMode, ArraySize, Scope = Cursor.ReadInts("<5i")
     RequireArch(
-        Cursor.ReadInts("<5i"), (1, 101, 3, 0, 1), "guarded boss atom arrays and mode"
+        (Count, AtomId, BodyMode, ArraySize, Scope),
+        (1, 101, 3, 0, 1),
+        "guarded boss atom arrays and mode",
     )
     Choices = ReadBossChoices(Cursor, BossValue)
     RequireArch(
@@ -151,6 +155,7 @@ def ReadBossHead(
     return {
         **BossValue,
         "transfer_object": Transfer,
+        "body_atom_id": AtomId,
         "choosers": Choices,
         "partition_object": Marker,
         "partition_state": State,

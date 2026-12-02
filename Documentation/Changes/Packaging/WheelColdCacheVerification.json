@@ -1,0 +1,20 @@
+{
+  "Candidate": "bb11c59e9bf5a699e61f0477bf284a33f6c9cbaf",
+  "RunWorktreeBase": "7d3856f464d4949183fa97e4ed4619def9b39715",
+  "CommittedRepair": "cb5f4493201fd294f620c077e6753b9fc24dc1dc",
+  "SourceHashes": {
+    "tests/Convert/Runtime/WheelInspect.py": "1b300510c1e5718f822431342163921981d4bffe14ec98d5446fd1ec70d8682c",
+    "tests/Convert/Runtime/WheelRuntimeTests.py": "7329c5a0af4868a526972bc5b12cbef7db69ad1e46ae39a13122cfc29e5b8cb2"
+  },
+  "Verification": {
+    "Uv": "0.12.5",
+    "Python": "3.14.6",
+    "Passed": 2,
+    "Seconds": 12.73,
+    "Scope": "Actual built-wheel runtime from a deliberately empty installation cache and deferred-import process with isolated Python execution and external hook blocking"
+  },
+  "Preparation": "Offline wheel build retained; normal declared dependency resolution during installation; exact defusedxml==0.7.1 metadata assertion retained",
+  "RetainedFailures": "Earlier local attempts passed installation but lacked indexed Fusion control fixtures after sparse refresh; exact controls restored without assertion changes",
+  "StaticChecks": "Black steering Mypy and Pyright pass both changed Python files",
+  "Boundary": "Fresh current-head hosted CI review and native merge-group acceptance required; no new native CAD acceptance claimed"
+}

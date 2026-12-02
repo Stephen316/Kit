@@ -29,7 +29,7 @@ from ProbeBossReadback import (
     inspect_selected_profile,
     rectangle_shape,
 )
-from RectanglePairBoss import find_boss
+from RectanglePairBoss import find_boss, solidworks_boss
 from RectanglePairEvidence import load_public
 from RectanglePairSketch import world
 from SourceRectangleProbe import candidate_edges, verify_axes, verify_drivers
@@ -51,8 +51,8 @@ PROGRAMS = (
 
 
 # Select only the observed first positive blind solid and preserve its native source history IDs.
-def source_geometry(snapshot, case):
-    _, document = load_public(snapshot, case["source"], "solidworks")
+def source_geometry(snapshot, case, tolerances):
+    raw, document = load_public(snapshot, case["source"], "solidworks")
     (sketch,) = document.sketches
     boss, loop = find_boss(document, sketch)
     (plane,) = [
@@ -60,6 +60,7 @@ def source_geometry(snapshot, case):
     ]
     (body,) = document.bodies
     depth = case["boss"]["source"]
+    saved = solidworks_boss(document, sketch, plane.transform, raw, tolerances)
     require(
         document.source.sha256 == case["source"]["sha256"]
         and case["source"]["measurement_phase"] == "separate_process_reopen"
@@ -69,7 +70,9 @@ def source_geometry(snapshot, case):
         == tuple(depth["selected_entities"])
         and body.final_feature_id == boss.id
         and [row.id for row in document.feature_timeline if row.operation] == [boss.id]
-        and boss.operation == depth["operation"] == "join"
+        and all(depth[key] == value for key, value in saved.items())
+        and boss.operation == depth["source_projected_operation"]
+        and depth["operation"] == "join"
         and depth["direction"] == (0.0, 0.0, 1.0)
         and depth["depth_parameter"]["name"] == DRIVERS[2],
         "Source P03 is outside the verified first-body positive XY scope",
@@ -156,7 +159,7 @@ def build_case(snapshot, case, observations, tolerances):
     variant = case["variant"]
     source_name = Path(case["source"]["path"]).name
     measured = observations[source_name]
-    sizes, edges, body_name, feature_id = source_geometry(snapshot, case)
+    sizes, edges, body_name, feature_id = source_geometry(snapshot, case, tolerances)
     payload = generate_boss(variant, sizes, body_name)
     result = candidate_evidence(case, payload, sizes, edges, measured, tolerances)
     return payload, {

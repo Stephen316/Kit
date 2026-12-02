@@ -8,7 +8,8 @@
 
 from dataclasses import dataclass as Dataclass
 
-from CmgrBossMass import EncodeBossMass, Point
+from CmgrBossMass import BossMass, BossMassFields, CalcBossMass, KDefaultAccuracy, Point
+from CmgrMass import EncodeMassRecord
 from ConfigAtomManager import ConfigAtomBinding, KAtomClass, RequireBossBody
 from PartArchive import PartArchiveWriter
 from convert.adapters.solidworks.Config.RootLayout import KConfigGen
@@ -25,11 +26,19 @@ class RectMassCache:
     DensityKgM3: float
 
 
+@Dataclass(frozen=True, slots=True)
+class SolidMassCache:
+    Binding: ConfigAtomBinding
+    BodyStamp: int
+    DensityKgM3: float
+    Mass: BossMass
+
+
 # The model stores occupied cache slots in order, including one invalidated first slot.
 def WriteMassList(
     Writer: PartArchiveWriter,
     Generation: int,
-    CacheValue: RectMassCache | None,
+    CacheValue: RectMassCache | SolidMassCache | None,
     HasStaleSlot: bool = False,
 ) -> None:
     RequireArch(
@@ -62,9 +71,16 @@ def WriteMassList(
         True,
         "allocated model atom and positive body stamp",
     )
-    MassRecord = EncodeBossMass(
-        Generation, 1, CacheValue.MinimumM, CacheValue.MaximumM, CacheValue.DensityKgM3
+    if isinstance(CacheValue, RectMassCache):
+        Value = CalcBossMass(CacheValue.MinimumM, CacheValue.MaximumM, CacheValue.DensityKgM3)
+    else:
+        Value = CacheValue.Mass
+    RequireArch(
+        Value.MassKg == CacheValue.DensityKgM3 * Value.VolumeM3,
+        True,
+        "derived mass and actual configuration density agree",
     )
+    MassRecord = EncodeMassRecord(BossMassFields(Value), KDefaultAccuracy)
     SlotCount = 1 + int(HasStaleSlot)
     Writer.i32(SlotCount)
     if HasStaleSlot:

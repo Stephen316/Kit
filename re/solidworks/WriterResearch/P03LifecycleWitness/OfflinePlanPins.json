@@ -1,0 +1,203 @@
+{
+  "holdout_intents_sha256": "1d21e31f382b31f3ff6fe81983507d7e76f277ac5d1adf37d934b2966182d436",
+  "packets": {
+    "P03WitnessFrontNegative": {
+      "candidate_sha256": "70eb4e373c9fdce6c9275801ed7ec3df33ec1797fb7bb8db1f69afaa43077db8",
+      "generation_sha256": "558bf7bf349201f1a53400831f681b4113e5fcf5623ab0724388cc419a1d0183",
+      "measurements": {
+        "baseline": {
+          "centroid_m": [
+            0.013875,
+            0.012125,
+            -0.00575
+          ],
+          "dimensions_m": [
+            0.02775,
+            0.02425,
+            0.0115
+          ],
+          "volume_m3": 7.73878125e-06
+        },
+        "depth": {
+          "centroid_m": [
+            0.013875,
+            0.012125,
+            -0.0069375
+          ],
+          "dimensions_m": [
+            0.02775,
+            0.02425,
+            0.013875
+          ],
+          "volume_m3": 9.3370078125e-06
+        },
+        "height": {
+          "centroid_m": [
+            0.013875,
+            0.0131875,
+            -0.00575
+          ],
+          "dimensions_m": [
+            0.02775,
+            0.026375,
+            0.0115
+          ],
+          "volume_m3": 8.416921875e-06
+        },
+        "width": {
+          "centroid_m": [
+            0.0151875,
+            0.012125,
+            -0.00575
+          ],
+          "dimensions_m": [
+            0.030375,
+            0.02425,
+            0.0115
+          ],
+          "volume_m3": 8.470828125e-06
+        }
+      },
+      "native_observations_verified": false,
+      "plan_sha256": "8bcdd458612bfb8cf5e8d0e863a9bfcd2cdd9c14133fead1024325dd6289db3d",
+      "scope": "generated-solidworks-rectangular-boss",
+      "source_revision": "6666c84e819b6de6d5affabff86057c75fbfa2bf",
+      "status": "verified_witness_plan"
+    },
+    "P03WitnessFrontPositive": {
+      "candidate_sha256": "4f8025138e5a3b3943912f8c9bdae226ae1dd583ac151f984972dd99919e3a7f",
+      "generation_sha256": "c39d603a981f2b3c4051035db9753f1559c0aef6dfe2a5b935a81fefc91bedd3",
+      "measurements": {
+        "baseline": {
+          "centroid_m": [
+            0.021625,
+            0.008875,
+            0.00475
+          ],
+          "dimensions_m": [
+            0.04325,
+            0.01775,
+            0.0095
+          ],
+          "volume_m3": 7.293031249999999e-06
+        },
+        "depth": {
+          "centroid_m": [
+            0.021625,
+            0.008875,
+            0.0055625
+          ],
+          "dimensions_m": [
+            0.04325,
+            0.01775,
+            0.011125
+          ],
+          "volume_m3": 8.540523437499998e-06
+        },
+        "height": {
+          "centroid_m": [
+            0.021625,
+            0.010125,
+            0.00475
+          ],
+          "dimensions_m": [
+            0.04325,
+            0.02025,
+            0.0095
+          ],
+          "volume_m3": 8.32021875e-06
+        },
+        "width": {
+          "centroid_m": [
+            0.0226875,
+            0.008875,
+            0.00475
+          ],
+          "dimensions_m": [
+            0.045375,
+            0.01775,
+            0.0095
+          ],
+          "volume_m3": 7.651359374999999e-06
+        }
+      },
+      "native_observations_verified": false,
+      "plan_sha256": "18bbfa737a58d43500b8abdbc2fe39f00b7fcfba517c1beb5f5b049a1d4e79ac",
+      "scope": "generated-solidworks-rectangular-boss",
+      "source_revision": "6666c84e819b6de6d5affabff86057c75fbfa2bf",
+      "status": "verified_witness_plan"
+    },
+    "SourceOrder": {
+      "candidate_sha256": "29b581feaf693b2a5e38e2f8bac70d2f3ab2b7f3f4f56be104e64701e0c0a62a",
+      "generation_sha256": "7a2633cb1921bab187c9ad8f5ee8351b4d51646e9ab1c15ba0625b9d5c0ae855",
+      "measurements": {
+        "baseline": {
+          "centroid_m": [
+            0.02,
+            0.01,
+            0.005
+          ],
+          "dimensions_m": [
+            0.04,
+            0.02,
+            0.01
+          ],
+          "volume_m3": 8.000000000000001e-06
+        },
+        "depth": {
+          "centroid_m": [
+            0.02,
+            0.01,
+            0.006
+          ],
+          "dimensions_m": [
+            0.04,
+            0.02,
+            0.012
+          ],
+          "volume_m3": 9.600000000000001e-06
+        },
+        "height": {
+          "centroid_m": [
+            0.02,
+            0.0115,
+            0.005
+          ],
+          "dimensions_m": [
+            0.04,
+            0.023,
+            0.01
+          ],
+          "volume_m3": 9.2e-06
+        },
+        "width": {
+          "centroid_m": [
+            0.0205,
+            0.01,
+            0.005
+          ],
+          "dimensions_m": [
+            0.041,
+            0.02,
+            0.01
+          ],
+          "volume_m3": 8.200000000000001e-06
+        }
+      },
+      "native_observations_verified": false,
+      "plan_sha256": "c7eddc310e582759e81592bc6740fb60b313f30b0072b525117a13870e2bb918",
+      "scope": "generated-solidworks-rectangular-boss",
+      "source_revision": "6666c84e819b6de6d5affabff86057c75fbfa2bf",
+      "status": "verified_witness_plan"
+    }
+  },
+  "refusals": {
+    "P03WitnessDisplayHalfway": {
+      "reason": "keyword display halfway rounding needs native evidence",
+      "status": "refused_without_output"
+    }
+  },
+  "request_sha256": "d460d8352b7e34526a5e95d451d5671454d8b30d8ef96e5adf90111d67812a49",
+  "stock_measurements_sha256": "7d39e0e206340b1c699969064cb343f9ec3b66bd530b98e1bb6498367f6aba85",
+  "verifier_sha256": "cf922bfb0b4ac1998b22d5f0a1cb043aaa5af91ee56fc7854e0af37d489582fe"
+}

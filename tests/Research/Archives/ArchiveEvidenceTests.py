@@ -32,7 +32,7 @@ KPrismEvidence = "re/automation/FusionConstrainedPrismEvidence.py"
         Pytest.param(
             "re/solidworks/archive/RectangularPlaneEvidence.py",
             ("--through-operation", "--include-coincidence"),
-            "33c94376c4e892b93cf7046f62a6ea0a25d32876f147fd49bf5b217e1edb82a4",
+            "439f6fd2d7d8c3743a3bf16cda984531101f3420742fb5aa4751658296d47817",
             id="solidworks-p01-p03-resolved-list",
         ),
         Pytest.param(
@@ -44,7 +44,7 @@ KPrismEvidence = "re/automation/FusionConstrainedPrismEvidence.py"
         Pytest.param(
             "re/solidworks/archive/ResolvedEntry.py",
             ("--through-operation",),
-            "9ecde927c05c451e4f703eaf101748d75165d0a80d5f6db5f12a3615a328f257",
+            "793c9d1d15810c684b94d641fcd23e56bba00a861420612202ba1073e823d7c8",
             id="solidworks-p04-resolved-list",
         ),
         Pytest.param(
@@ -86,7 +86,7 @@ KPrismEvidence = "re/automation/FusionConstrainedPrismEvidence.py"
         Pytest.param(
             "re/automation/RectanglePairEvidence.py",
             (),
-            "a25437ee822fdb4571fa784a85698b8edb92c1a3ee10371ba7bd53ae6dd48af0",
+            "0a84c3d10e83feed192c0d69f7f69477c5fa0843836376c142a72bd274fc646e",
             id="paired-p01-p03-public-history",
         ),
         Pytest.param(
@@ -98,7 +98,7 @@ KPrismEvidence = "re/automation/FusionConstrainedPrismEvidence.py"
         Pytest.param(
             "re/automation/FusionNeutralRectanglePlan.py",
             (),
-            "06ad424e2ce4d40da9211163a55a8f5dbe8751cd25594120e71fd1a433028d58",
+            "f1b192faf06e33c952868e771d5f3981c79402a239172a21860e7384bafaae45",
             id="fusion-neutral-rectangle-mapping",
         ),
         Pytest.param(

@@ -88,6 +88,11 @@ def AttachRectBoss(Model: NativeModel, Parsed: RectanglePart) -> NativeModel:
         direction_code=EndData["direction"],
         termination_code=EndData["conditions"][0],
         end_spec_offset=EndStart,
+        creates_base_body=(
+            Parsed.IsTerminalBaseBoss
+            and len(Model.operations) == 1
+            and any(ItemValue.rectangle is Parsed for ItemValue in Model.sketches)
+        ),
         archive_spans=(
             (ProfileRef, 2, "operation-profile-reference"),
             (

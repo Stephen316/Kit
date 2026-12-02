@@ -59,7 +59,7 @@ def CacheForHistory(
 
 # The two length fields are resolved after writing their complete populated bodies.
 def BuildOrdinaryConfig(
-    Generation: int, State: OrdinaryConfig
+    Generation: int, State: OrdinaryConfig, *, CacheFactory=CacheForHistory
 ) -> OrdinaryConfigArchive:
     HasBoss = State.Boss is not None
     RequireArch(
@@ -87,7 +87,7 @@ def BuildOrdinaryConfig(
         WriteMassList(
             Active,
             Generation,
-            CacheForHistory(State, History),
+            CacheFactory(State, History),
             State.Tail.HasStaleCache,
         )
         WriteConfigEnd(Active, Generation, State.Tail.Ids, State.Tail.Clock)

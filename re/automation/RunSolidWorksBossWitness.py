@@ -87,7 +87,7 @@ if sys.platform == "win32":
 
 
 # the installed helper bundle is pinned independently of the fixture generation commit
-def SourcePins(Revision):
+def SourcePins(Revision, ExtraSources=()):
     RequireProof(
         re.fullmatch(r"[0-9a-f]{40}", Revision), "expected a full collector commit"
     )
@@ -99,7 +99,7 @@ def SourcePins(Revision):
         Head == Revision.encode("ascii"), "collector checkout differs from its revision"
     )
     Sources = {}
-    for Relative in PinnedSources:
+    for Relative in (*PinnedSources, *ExtraSources):
         PathText = Relative.as_posix()
         Source = file_bytes(CheckoutRoot / Relative)
         Committed = subprocess.check_output(
@@ -247,7 +247,9 @@ def CloseOwned(Worker):
 
 
 # one direct process and one collector are retained before any native request is issued
-def LaunchPhase(Output, PhaseName, PlanHash, InputHash, Executable, Timeout):
+def LaunchPhase(
+    Output, PhaseName, PlanHash, InputHash, Executable, Timeout, *, Command=None
+):
     PhasePath = Output / PhaseName
     Deadline = time.monotonic() + Timeout
     with ExitStack() as Cleanup:
@@ -257,8 +259,10 @@ def LaunchPhase(Output, PhaseName, PlanHash, InputHash, Executable, Timeout):
             Cleanup.callback(Capture.close)
             Streams.append(Capture)
         Environment = PhaseEnv()
+        if Command is None:
+            Command = PhaseCommand(Executable, Output, PhaseName, PlanHash, InputHash)
         Collector = WindowsProcess(
-            PhaseCommand(Executable, Output, PhaseName, PlanHash, InputHash),
+            Command,
             Output,
             Environment,
             Streams[0].writer,

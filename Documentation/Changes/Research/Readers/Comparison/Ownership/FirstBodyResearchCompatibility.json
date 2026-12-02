@@ -1,0 +1,24 @@
+{
+  "InputHead": "e5b4490c607e68e3687e7fc55f4e8d538bd9f370",
+  "TestedMain": "674af69c779e92bd936d917728331047c3ae20f9",
+  "Runtime": "Python 3.14.6",
+  "Passed": 38,
+  "Seconds": 50.09,
+  "SourceSha256": {
+    "re/automation/P03CandidateRequest.py": "b8aaeed0439765c2d63d05b87b8601b1b3c88cf659afed413b46b7e01a5a7996",
+    "re/automation/P03ConstraintGraph.py": "e1945fb66450935be21e5f8f73b212966e326691defcc09e6f1188117d6986d8",
+    "re/automation/RectanglePairBoss.py": "62641703293562ef8a6bfdecd71fdd73fb7a1b400f4634f4fd9f28bd40af8a44",
+    "re/automation/SemanticGraph.py": "311a9e702778f0070879359c9f8378f9d9ddffcd5be33b0db6a88094659f3467",
+    "tests/Research/Archives/BossIntent/Candidate/VerifyCandidate.py": "ed6709dcf1e50df214aeeba6f11dafa79abcfa153229f88039e56e21cdcb9fea",
+    "tests/Research/Archives/BossIntent/VerifyBossPlan.py": "36b536dad13b5344bbc843c22186fc401f108641ef3401005ff92e9ce2b3348c",
+    "tests/Research/Archives/Comparison/DirectionAxis/AlterAxis.py": "4c168b069598209bc63530afcee932ff8ac4a96144ba0161dfc15624c0cbacce",
+    "tests/Research/Archives/Comparison/DirectionAxis/AxisIssues.py": "aa57846950ff582e6fb375e4f2cf1b1fb6a5b63fc0bfc57b996600f8ab86f2c5",
+    "tests/Research/Archives/Comparison/DirectionAxis/DirectionAxisTests.py": "f65ebb620d8c1d5524406e09e9dee74ccfebd6faad3d8cd0b3492cae0354c43b"
+  },
+  "ProcessCommand": "uv run --locked --extra dev python -m pytest -q tests/Convert/Solidworks/SavedPartMvp/SavedPartMvpTests.py tests/Convert/Solidworks/Core/SupportWriteTests.py tests/Research/Archives/Comparison/SemanticSessionTests.py tests/Convert/Api/InputAlias/InputAliasTests.py tests/Convert/Api/JsonIntake/JsonIntakeTests.py tests/Convert/Api/SupportOwner/SupportOwnerTests.py tests/Research/Archives/Comparison/DirectionAxis/DirectionAxisTests.py tests/Research/Archives/BossIntent/BossIntentTests.py tests/Research/Archives/BossIntent/Candidate/CandidateTests.py tests/Research/Archives/Comparison/NativeDirectionTests.py",
+  "ImportEnvironment": "absolute checkout src, Cli and root paths in PYTHONPATH",
+  "InitialEnvironmentFailures": "eight sparse-checkout or CLI-path failures; all eight pass after restoring pinned inputs",
+  "NativeAcceptance": "not established by these checks",
+  "RemoteChecks": "pending",
+  "QueueAcceptance": "pending"
+}

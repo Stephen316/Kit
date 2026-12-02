@@ -14,7 +14,7 @@ from interchange.document.Behavior.DocumentIo import ToJson
 from interchange.document.Models.DocumentModel import CadDocument
 
 
-# comparison covers every derived and retained field without making it an input to generation
+# matching the source projection prevents omitted geometry from hiding changes to retained state
 def CheckColdRead(Document: CadDocument, Payload: bytes) -> None:
     SourceName = Document.source.path
     Archive = SldprtArchive.from_bytes(Payload, SourceName)
@@ -31,10 +31,8 @@ def CheckColdRead(Document: CadDocument, Payload: bytes) -> None:
         Archive,
         Payload,
         SourceName,
-        ReadOptions(),
+        ReadOptions(include_brep=Document.brep is not None),
         ModelValue=WithTypedNative(Model, Archive),
     )
-    if Expected.brep is None or ToJson(Document, IndentSize=None) != ToJson(
-        Expected, IndentSize=None
-    ):
+    if ToJson(Document, IndentSize=None) != ToJson(Expected, IndentSize=None):
         raise ValueError("SOLIDWORKS cold readback differs from its regenerated part")

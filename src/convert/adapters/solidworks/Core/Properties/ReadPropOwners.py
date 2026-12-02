@@ -2,6 +2,8 @@ from collections.abc import Mapping, Sequence
 from typing import cast as CastValue
 
 from convert.adapters.solidworks.Archive.CmgrHeader.ReadMgrHeader import ReadMgrHeader
+from convert.adapters.solidworks.Archive.Config.ConfigGraph import ConfigGraph
+from convert.adapters.solidworks.Archive.Header.ReadFileTable import GetFileRef
 from convert.adapters.solidworks.Archive.Objects.ArchiveNode import ArchiveNode
 from convert.adapters.solidworks.Archive.Strings.CStringValue import CStringValue
 from convert.adapters.solidworks.Container.Container import SldprtArchive
@@ -44,3 +46,14 @@ def ReadPropOwners(
     if not Archive.get(LaneValue) or not Archive.get(LaneValue + "-ResolvedFeatures"):
         raise ValueError("part configuration properties lack their physical part lanes")
     return {OwnerId: OwnerName}
+
+
+# configuration properties and the active public configuration must refer to the same saved model header
+def CheckPropConfig(Document: CadDocument, GraphValue: ConfigGraph) -> None:
+    if (
+        GetFileRef(GraphValue.HeaderValue.FieldsValue.get("f38")).ConfigValue
+        != Document.configurations[0].name
+    ):
+        raise ValueError(
+            "part configuration properties differ from the saved ModelHeader name"
+        )

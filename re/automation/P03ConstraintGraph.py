@@ -214,7 +214,9 @@ def project_source(document):
     (config,) = [value for value in document.configurations if value.active]
     require(
         body.final_feature_id == boss.id
-        and boss.operation == "join"
+        and boss.operation in ("join", "create")
+        and type(boss.attributes.get("operation_code")) is int
+        and boss.attributes["operation_code"] == 0
         and tuple(value.id for value in document.feature_timeline if value.operation)
         == (boss.id,)
         and boss.definition.direction == plane.transform.z_axis
@@ -264,7 +266,8 @@ def project_source(document):
         "saved_relations": [rule.id for rule in saved],
         "shared_corner_aliases": aliases,
         "inferred_join_ids": [rule.id for rule in inferred],
-        "source_operation": str(boss.operation),
+        "source_operation": "join",
+        "source_projected_operation": str(boss.operation),
         "original_native_features_outside_projection": [
             value.id
             for value in document.feature_timeline

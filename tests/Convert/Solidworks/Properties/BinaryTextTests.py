@@ -24,6 +24,15 @@ KAdvancedHash = "9fd3dc57a5b385acbbd4b0f36fffec581481014616bb254a4f417f3537c1f03
 KEmptyHash = "becd5b67dff32e75102e20443e9e3a3f3def6896ebf05ae7dc188bcaae57ff58"
 
 
+# typed empty and malformed managers retain distinct inspection evidence
+def AssertOwners(Advanced: dict[str, object], Malformed: dict[str, object]) -> None:
+    AdvancedState = CastValue(dict[str, object], Advanced["status"])
+    BrokenState = CastValue(dict[str, object], Malformed["status"])
+    assert AdvancedState["status"] == BrokenState["status"] == "unsupported"
+    assert AdvancedState["native_manager"] == "empty_key_zero_file_and_cut_list"
+    assert "native_manager" not in BrokenState
+
+
 # binary owners are checked with every property scope absent and geometry stays readable
 def TestBinaryText() -> None:
     ReportValue = RunPartText(
@@ -54,6 +63,7 @@ def TestBinaryText() -> None:
         )
     Advanced = CastValue(dict[str, object], ReportValue["advanced"])
     Malformed = CastValue(dict[str, object], ReportValue["malformed"])
+    AssertOwners(Advanced, Malformed)
     LegacySupport = CastValue(str, Malformed["portability_refusal"])
     assert LegacySupport.startswith("unqualified SOLIDWORKS sketch support references")
     assert LegacySupport.endswith("sldprt:sketch:40")

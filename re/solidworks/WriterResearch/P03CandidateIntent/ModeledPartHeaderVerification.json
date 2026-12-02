@@ -1,0 +1,133 @@
+{
+  "audit_sha256": "c1ed46dabbcd3705c4a8f17e6bf8a8aa233dbcbaca5a4bc90367e538b56f4465",
+  "controls": {
+    "P01-solidworks-baseline-a": {
+      "bytes": 2265,
+      "distinguishes_radius_arithmetic": false,
+      "header_sha256": "33e489a050a6bfee29a85795a287187b865036bffdecbc1ac7ff1f126dfb67db",
+      "source_sha256": "75b9308cf13e4656b5a1c60b9dc9b1598f022fd67419bd57f8ffadca7feb0db9"
+    },
+    "P01-solidworks-baseline-b": {
+      "bytes": 2495,
+      "distinguishes_radius_arithmetic": false,
+      "header_sha256": "15ba4225a603a1cd41292e5588f94ae8337348963bb9a94765dbc1397e9d04ed",
+      "source_sha256": "bbcb3fda0d096ce6630272a0777089a578ffff3c2a1362415eaf689cbec295aa"
+    },
+    "P01-solidworks-edit-height_mm-23": {
+      "bytes": 2559,
+      "distinguishes_radius_arithmetic": true,
+      "header_sha256": "99715c95a457e5c4cf8627614a00a23495bbb296ba0210ef40e1795c08162a1f",
+      "source_sha256": "6090534797245cd10ca042a470e282ba2c9198ad8b81a1f1275ee1a1770a95dc"
+    },
+    "P01-solidworks-edit-width_mm-41": {
+      "bytes": 2527,
+      "distinguishes_radius_arithmetic": false,
+      "header_sha256": "17b995d609caf541916798eea3819f027085265a9e67e0e52abf4f21daf06bca",
+      "source_sha256": "7a8177fe7cf43c5cc2891ed916b0acf22a284e5833a79e0e2673cf99d06e21b5"
+    },
+    "P01-solidworks-plane-yz": {
+      "bytes": 2265,
+      "distinguishes_radius_arithmetic": false,
+      "header_sha256": "502a5ea3ddac24e66576b2d2ada4ec8deede81664e0bd2b0ae4a66dec5624f7c",
+      "source_sha256": "3eab672292f3e3ab960d079e0c5c10be56868d9b2540b44887bb48725731a6d4"
+    },
+    "P01-solidworks-units-inch": {
+      "bytes": 2591,
+      "distinguishes_radius_arithmetic": false,
+      "header_sha256": "426f7586f1b12ebf4eb625941a48c9a7b79be07dbf4164e87303ab8c13b184b7",
+      "source_sha256": "55e2dd2fbe487145fbd4c727a78aa7f86178a637eadb232ee76b886abda5b833"
+    },
+    "P03-solidworks-baseline-a": {
+      "bytes": 2359,
+      "distinguishes_radius_arithmetic": false,
+      "header_sha256": "ca9903271fec44cad545934a7b2250fa3ed5e34511346320ca185b134973812c",
+      "source_sha256": "db1390476325f5817e6f80fb4067a3c6df5cc063315604c133ccbeaafdeac357"
+    },
+    "P03-solidworks-baseline-b": {
+      "bytes": 2587,
+      "distinguishes_radius_arithmetic": false,
+      "header_sha256": "3aff771652638c005ea7cbe1e850aed2cbfe456fb3014fff92a24898355e433e",
+      "source_sha256": "21624e4c194c8c7efd93df680fde35819e605fd9d26a710384accea24b62f5a5"
+    },
+    "P03-solidworks-direction-negative": {
+      "bytes": 2357,
+      "distinguishes_radius_arithmetic": false,
+      "header_sha256": "c9f6b816aefd02e0d4ae56c50b4241af20dfae9963c6a17c9f2a7f9e0f4f4abc",
+      "source_sha256": "188872f26f80a71cf784db2622255c57540f02c7db60f85c3e08d6e005491112"
+    },
+    "P03-solidworks-edit-depth_mm-12": {
+      "bytes": 2715,
+      "distinguishes_radius_arithmetic": false,
+      "header_sha256": "f2ba700ed393f6c7696f90c26c84a93d89edeaad4963d6ebc5ae6a100d1bd1af",
+      "source_sha256": "fbb7e64901270cb4e7e9e6906590d94cba12d0d94c13fbe3c25426513ae1df43"
+    },
+    "P03-solidworks-edit-height_mm-23": {
+      "bytes": 2651,
+      "distinguishes_radius_arithmetic": true,
+      "header_sha256": "0bcabd1ee45075036deb0bfdb6ef03a2988c5fc7638cae2e4c47dc79dcca18d4",
+      "source_sha256": "b2b06e6d22b4cd1da5f354a63306b5990c4ffd97dc59353696d90e48ec9a6c3e"
+    },
+    "P03-solidworks-edit-width_mm-41": {
+      "bytes": 2619,
+      "distinguishes_radius_arithmetic": false,
+      "header_sha256": "7802e72d6c42a6f2acd7c1b57ff67dc0f9a3a2f9550a2a34193b4b9e3940bc59",
+      "source_sha256": "282cb1feca699fc8d51a638b474624ed9ef935ddbb56f257f33a1069fc492abd"
+    },
+    "P03-solidworks-plane-yz": {
+      "bytes": 2357,
+      "distinguishes_radius_arithmetic": true,
+      "header_sha256": "60549bb256bdefcfaa3badff1ba1a5dfbafdfaf4bda00cbc23c8ba1d5d3a9470",
+      "source_sha256": "ef0140048ad24a48cb35749083548625513064840a9b38829a3f94f1415af4c5"
+    },
+    "P03-solidworks-units-inch": {
+      "bytes": 2747,
+      "distinguishes_radius_arithmetic": false,
+      "header_sha256": "785cfac5418f02faf9013093075e0fa07549bb2fc2059f1514744e78ea14b02e",
+      "source_sha256": "91c38fef2d7140a42604d5800c04279c59eed18fb0e5f113a5a0832f21088c84"
+    },
+    "Probe1Edited": {
+      "bytes": 2695,
+      "distinguishes_radius_arithmetic": false,
+      "header_sha256": "a9b182f435798b2d0e41f6d4f010a35e2cbfa3a48c6efe12daf7f477f54f7212",
+      "source_sha256": "5af54aff1d9d677432f86f8eb3651c5f1a90c0e6ddf19ff5de47e81e94979b62"
+    },
+    "Probe1Restored": {
+      "bytes": 2727,
+      "distinguishes_radius_arithmetic": false,
+      "header_sha256": "e185608be1083955688a1447e66e57358320233393554306448213b33753e0f1",
+      "source_sha256": "00ce782a8eeb27234084dd9ab59d901870155904afc36f80d05ba4760d9363e0"
+    },
+    "Probe2Edited": {
+      "bytes": 2695,
+      "distinguishes_radius_arithmetic": true,
+      "header_sha256": "4221168a9f3317326147cadaeccac45b485e8b69e37e8f07104ecee9a7763221",
+      "source_sha256": "fa5c3885cb820a804f62f104ce1a4bcb6dd4758f7caa6536686a650e2613e61c"
+    },
+    "Probe2Restored": {
+      "bytes": 2727,
+      "distinguishes_radius_arithmetic": false,
+      "header_sha256": "fd3469b2d62295768add0f53a4aafcb634c3e4bc1e5fd92ffc66d288984b6a1e",
+      "source_sha256": "374facb1c31ee7a06feb9ac2166e0e4d4c0039bc73e29b07c01460d1b6111383"
+    },
+    "Probe3Edited": {
+      "bytes": 2695,
+      "distinguishes_radius_arithmetic": false,
+      "header_sha256": "d27400cf88a3a2a496611c0956cd4d06e205308f4f9d4c921869ee1f74f03ff3",
+      "source_sha256": "2de9584881e34cbbe9c55cbd00d100e9ea3eeded624d48292320b4743ef4505a"
+    },
+    "Probe3Restored": {
+      "bytes": 2727,
+      "distinguishes_radius_arithmetic": false,
+      "header_sha256": "3bb7ce122bda815ace2795173c011f8c658632e6d27c46247bbce8ac3a5728a7",
+      "source_sha256": "5a7bf9ba217f0c4b193bf7e3ea9c714aa717a8dd5bc97d4a14e94db850407f85"
+    }
+  },
+  "exact_native_header_count": 20,
+  "independent_header_sha256": "371d1f4ba71832abd45ad84e7ce61339558ea197e9785323ece9f8a97a90c948",
+  "malformed_refusals": [
+    "reversed_bounds",
+    "later_update"
+  ],
+  "native_acceptance": false,
+  "schema": "kit.research.solidworks.modeled-part-header-proof.v1"
+}

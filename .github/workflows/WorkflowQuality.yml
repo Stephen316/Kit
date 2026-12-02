@@ -255,7 +255,10 @@ jobs:
           QualificationImage: python@sha256:9aaa474097d094040649f2162a627c0049b408f52138d980916788d80f04802f
         run: |
           docker pull "$QualificationImage"
-          ImageId=$(docker image inspect --format '{{.Id}}' "$QualificationImage")
+          uv export --frozen --no-default-groups --no-emit-project --output-file "${RUNNER_TEMP}/CodecRuntime.txt"
+          uv pip install --python-version 3.14 --no-build --require-hashes --target "${RUNNER_TEMP}/CodecRuntime" --requirements "${RUNNER_TEMP}/CodecRuntime.txt"
+          docker build --network=none --build-arg "BaseImage=$QualificationImage" --file re/automation/CodecPromotion/Runtime.Dockerfile --tag kit-codec-runtime "${RUNNER_TEMP}/CodecRuntime"
+          ImageId=$(docker image inspect --format '{{.Id}}' kit-codec-runtime)
           uv run --frozen --no-default-groups --group codec-promotion --extra dev --python 3.14 python re/automation/CodecPromotion/ProcessGate.py "$ImageId"
 
   research-cli-windows-shard:

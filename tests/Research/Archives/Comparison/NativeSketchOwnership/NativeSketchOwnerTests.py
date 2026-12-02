@@ -22,7 +22,7 @@ from tests.Research.Archives.Comparison.SemanticComparisonTests import (
 )
 
 # the issue inventory seal preserves every existing path and reason including the native owner definition
-KIssueSha = "f16942ef8814b6fb53b45a98cd9414f53665d40f2de1ab864f37deae7a74fb5c"
+KIssueSha = "15f281f7ec01a7d5f72892523079fc7ac8cfcd69afbd2ed1ab2277883cc70a8a"
 
 
 # comparison must retain all preexisting issues while withholding the unsupported ownership observation
@@ -30,7 +30,13 @@ KIssueSha = "f16942ef8814b6fb53b45a98cd9414f53665d40f2de1ab864f37deae7a74fb5c"
 def CheckOwnerLink(TmpPath: FilePath, ModeName: str) -> None:
     Document = ReadSketchPart()
     Arguments = WriteInputs(TmpPath, Document, ChangeSketch(Document, ModeName))
-    Report = ReadReport(RunComparison(Arguments), "different", 2)
+    Report = ReadReport(RunComparison(Arguments), "unresolved", 3)
+    Comparison = CastValue(dict[str, object], Report["comparison"])
+    MatchesGraph = CastValue(list[dict[str, object]], Comparison["matches"])
+    assert len(MatchesGraph) == 57
+    assert all(not Entry["differences"] for Entry in MatchesGraph)
+    assert not Comparison["reference_differences"]
+    assert not Comparison["unmatched_left"] and not Comparison["unmatched_right"]
     Sources = CastValue(dict[str, dict[str, object]], Report["sources"])
     for Source in Sources.values():
         assert Source["source_sha256"] == KSourceSha

@@ -17,7 +17,7 @@ from HeaderLogs import KDefaultIds, KMaxTreeId
 from HeaderTail import BoundPoints, FrameValues, HeaderBounds, Point
 from OrdinaryProfile import OrdinaryProfile, ProfileAttachment, ProfileDisplay
 from RectDisplayPose import SketchDisplayPose
-from RectangleDims import RectangleLength, RectLengthSlots
+from RectangleDims import RectangleLength, RequireLengthSlots
 from RectangleLines import KPermMarkOrders, RectangleLine
 from RectangleRegion import CheckRectOutline, SketchRegionState
 from RectangleSupport import KProfileAxes
@@ -96,16 +96,16 @@ class BossWriterInput:
     DisplacementMm: Point
 
 
-# exact point slots are checked against the dimension writer's own lookup
+# authored operand slots remain the single owner for geometry and display references
 def BindLength(
     Corners: tuple[KPoint, ...], Bound: BoundSize, Identity: int, Pose: SizePose
 ) -> tuple[RectangleLength, SketchDisplayPose]:
-    Length = RectangleLength(Bound.Length.Name, Identity, Bound.Length.Millimetres)
-    Metres = Length.Millimetres / 1000.0
-    RequireArch(
-        RectLengthSlots(Corners, Metres), Bound.PointSlots, "owned size operands"
+    Length = RectangleLength(
+        Bound.Length.Name, Identity, Bound.Length.Millimetres, Bound.PointSlots
     )
-    XValue, YValue = Corners[Bound.PointSlots[1]]
+    Metres = Length.Millimetres / 1000.0
+    _, End = RequireLengthSlots(Corners, Length)
+    XValue, YValue = Corners[End]
     return Length, SketchDisplayPose(
         Pose.TextWorld,
         Pose.TextRatio,

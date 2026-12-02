@@ -10,6 +10,7 @@ def VerifyPlan(Evidence: dict[str, object], Prepared: bytes) -> None:
     assert Evidence["owner_span"] == ["Contents/Config-0-ResolvedFeatures", 5578, 6437]
     assert Evidence["prepared_sha256"] == HashBytes(Prepared).hexdigest()
     assert Evidence["source_operation"] == "join"
+    assert Evidence["source_projected_operation"] == "create"
     NativeOwners = Evidence["original_native_features_outside_projection"]
     assert (
         isinstance(NativeOwners, list) and len(CastValue(list[str], NativeOwners)) == 25

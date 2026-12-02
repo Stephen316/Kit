@@ -4,7 +4,7 @@ from struct import pack as PackFields
 
 from Display.Compose import DisplayDraft
 from DisplayTail import KExtraLeader, KLabelCount, KOrigin, KRadius, KSmartArrows
-from RectangleDims import RectangleLength, RectLengthSlots
+from RectangleDims import RectangleLength, RequireLengthSlots
 from convert.adapters.solidworks.Container.Archive import EncodeString
 from convert.adapters.solidworks.Container.ArchiveCheck import RequireArch
 
@@ -25,7 +25,7 @@ def DisplayRefPoint(
     Pose: SketchDisplayPose,
 ) -> tuple[float, float, float]:
     Metres = Length.Millimetres / 1000.0
-    _, End = RectLengthSlots(Corners, Metres)
+    _, End = RequireLengthSlots(Corners, Length)
     XValue, YValue = Corners[End]
     LocalDirection = (XValue, YValue, 0.0)
     RequireArch(

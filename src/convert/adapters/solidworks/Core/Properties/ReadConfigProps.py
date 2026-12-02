@@ -1,9 +1,14 @@
 from re import fullmatch as MatchName
 
+from convert.adapters.solidworks.Archive.Config.ReadPartConfig import ReadPartConfig
+from convert.adapters.solidworks.Archive.Header.HeaderFields import KHeaderVersion
 from convert.adapters.solidworks.Container.Container import SldprtArchive
 from convert.adapters.solidworks.Core.Properties.ReadCustomProps import ReadCustomProps
 from convert.adapters.solidworks.Core.Properties.ReadPropId import ReadPropId
-from convert.adapters.solidworks.Core.Properties.ReadPropOwners import ReadPropOwners
+from convert.adapters.solidworks.Core.Properties.ReadPropOwners import (
+    CheckPropConfig,
+    ReadPropOwners,
+)
 from interchange.document.Models.DocumentModel import CadDocument
 
 
@@ -35,3 +40,25 @@ def ReadConfigProps(
             )
         ResultValue[IdentValue] = ReadCustomProps(Archive.require(NameValue), True)
     return ResultValue
+
+
+# a present qualified empty sidecar has an owner even when the overall write scope refuses
+def ReadConfigEmpty(
+    Document: CadDocument, Archive: SldprtArchive
+) -> dict[str, int | str] | None:
+    try:
+        FieldsValue = ReadConfigProps(Document, Archive, KHeaderVersion)
+        if len(FieldsValue) != 1:
+            return None
+        OwnerId, Values = next(iter(FieldsValue.items()))
+        if Values:
+            return None
+        CheckPropConfig(Document, ReadPartConfig(Archive))
+    except (TypeError, ValueError, KeyError, SyntaxError):
+        return None
+    ConfigValue = Document.configurations[0]
+    return {
+        "configuration_id": ConfigValue.id,
+        "native_configuration_id": OwnerId,
+        "name": ConfigValue.name,
+    }

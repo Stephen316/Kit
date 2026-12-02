@@ -67,6 +67,12 @@ from OrdinaryPackage import (
     BuildOrdinaryPackage,
     PackageState,
 )
+from P03CandidateIntent.PartHistoryName import (
+    HISTORY_NAME_KEY,
+    VISIBLE_SKETCHES_KEY,
+    history_name,
+    visible_sketches,
+)
 from OrdinaryProfile import OrdinaryProfile
 from PackPartPreviews import KNativeResolution
 from PackageIndices import DisplayScale, PackageXmlState
@@ -1041,7 +1047,7 @@ def CheckPortableDocument(Document: CadDocument, Expected: BossExpectation) -> N
         Document.configurations,
     )
     RequireArch(
-        not Document.metadata
+        not (set(Document.metadata) - {HISTORY_NAME_KEY, VISIBLE_SKETCHES_KEY})
         and not Document.diagnostics
         and not Document.source.attributes
         and not Config.attributes
@@ -1175,11 +1181,25 @@ def VerifyPortableBoss(
     )
     CheckPortableDocument(Document, Expected)
     CheckPortableContext(Context, Expected)
+    HistoryName = history_name(Document)
+    MetadataContextValue = (
+        Context.Metadata
+        if HistoryName is None
+        else Replace(Context.Metadata, HistoryName=HistoryName)
+    )
+    VisibleSketches = visible_sketches(Document)
+    if VisibleSketches is not None:
+        MetadataContextValue = Replace(
+            MetadataContextValue,
+            Header=Replace(MetadataContextValue.Header, VisibleSketches=VisibleSketches),
+        )
     Bound = BindBossWriter(Logical, Context.Ids, Context.Profile, Context.Boss)
     Owners = BuildBossOwners(
         Bound, Context.Preferences, Context.ConfigTime, Context.SystemTime
     )
-    Metadata = BuildFreshMetadata(Bound, Owners.Config, Owners.System, Context.Metadata)
+    Metadata = BuildFreshMetadata(
+        Bound, Owners.Config, Owners.System, MetadataContextValue
+    )
     return VerifyBoundBoss(
         Bound, Owners, Metadata, Context.Package, Expected, Candidate, Portable=True
     )

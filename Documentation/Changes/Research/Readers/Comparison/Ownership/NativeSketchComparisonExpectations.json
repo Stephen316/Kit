@@ -1,0 +1,70 @@
+{
+  "Candidate": "2a560a9707523e55abda413e56c1f53bf6e3f762",
+  "RunWorktreeBase": "c3360ba1727830245a586941c79a7f0dad46c73d",
+  "CommittedRepair": "c09d5351d12099ff61a0081769a678a48f2e8664",
+  "SourceHashes": {
+    "tests/Research/Archives/Comparison/NativeSketchOwnership/NativeSketchOwnerTests.py": "3fe1d1adb16a85cdcc71360d8d031c5eed5a8773995edeef828c5ed9076ee1d3",
+    "re/automation/SemanticComparison.py": "52d47ab2a86563dcdd395b88f1f8f3ac012989c724d0662ce832fe893c2a22ed",
+    "re/automation/SemanticGraph.py": "311a9e702778f0070879359c9f8378f9d9ddffcd5be33b0db6a88094659f3467",
+    "re/automation/SemanticMatching.py": "af5fbff05be950c7570de6f8a3f727728b2a3cd642908d55c076d21ce47085cf"
+  },
+  "Verification": {
+    "Python": "3.14.6",
+    "Passed": 46,
+    "Seconds": 16.14,
+    "Command": "env PYTHONPATH=src:Cli:. .venv/bin/python -m pytest -q --tb=short tests/Research/Archives/Comparison/NativeSketchOwnership/NativeSketchOwnerTests.py tests/Research/Archives/Comparison/SemanticComparisonTests.py tests/Research/Archives/Comparison/DirectionAxis/DirectionAxisTests.py tests/Research/Archives/Comparison/NativeDirectionTests.py"
+  },
+  "SourceSha256": "db1390476325f5817e6f80fb4067a3c6df5cc063315604c133ccbeaafdeac357",
+  "IssueInventory": {
+    "PerSource": 191,
+    "NativeOnlyPerSource": 25,
+    "OrderedPathReasonSha256": "15f281f7ec01a7d5f72892523079fc7ac8cfcd69afbd2ed1ab2277883cc70a8a"
+  },
+  "ProcessReports": {
+    "identity": {
+      "Sha256": "0e6470a1b44cc00243c29d0ed5122b4794b7852f8203054b9f166c60d0c2f3a6",
+      "InputHashes": {
+        "left": "3f4e01c2685956badda285cd2f78638849fc226bb6ce1c2bb714485213fe9d21",
+        "right": "28e442d69534f17217ca4cdafb0d15f7cea904fc4e4d7ab88143e70d0ee4a99f",
+        "tolerances": "4a81d278e1d8659ca8a2797c3eb7f23b6f446e6ca28349acb0b2ebec31dc373a"
+      },
+      "Status": "unresolved",
+      "Exit": 3,
+      "Matches": 57,
+      "FieldDifferenceMatches": 0,
+      "ReferenceDifferences": 0,
+      "OwnerObservations": {
+        "left": 1,
+        "right": 0
+      }
+    },
+    "span": {
+      "Sha256": "f701daf73d40c5ed8a2dc4ba93081ee126f04b8c34785153919f38b9bbbc3b26",
+      "InputHashes": {
+        "left": "3f4e01c2685956badda285cd2f78638849fc226bb6ce1c2bb714485213fe9d21",
+        "right": "b680646ea52a553ce61736c8396a611efb631dc54fd8c6175159b5d1cb1d3cf0",
+        "tolerances": "4a81d278e1d8659ca8a2797c3eb7f23b6f446e6ca28349acb0b2ebec31dc373a"
+      },
+      "Status": "unresolved",
+      "Exit": 3,
+      "Matches": 57,
+      "FieldDifferenceMatches": 0,
+      "ReferenceDifferences": 0,
+      "OwnerObservations": {
+        "left": 1,
+        "right": 0
+      }
+    }
+  },
+  "HistoricalGraphCheck": {
+    "Revisions": [
+      "bad402f7d",
+      "25270455c",
+      "510ac4109",
+      "c3360ba1727830245a586941c79a7f0dad46c73d"
+    ],
+    "Scope": "Each historical graph implementation evaluated the same current-decoder identity-variant inputs; all retained the exact same 191 issue paths/reasons and zero field/reference differences. Historical decoder outputs were not reconstructed."
+  },
+  "StaticChecks": "Black steering Mypy and Pyright pass; Pyright uses the task Python interpreter after an initial missing-pytest environment error",
+  "Boundary": "Test expectations only; comparator and decoder unchanged; fresh hosted CI review and native merge-group acceptance required; no native CAD acceptance claimed"
+}

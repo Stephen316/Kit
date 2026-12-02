@@ -8,7 +8,16 @@ from convert.adapters.solidworks.Archive.Bodies.Layouts.Config.Part.PartLayouts 
 from convert.adapters.solidworks.Archive.Bodies.Layouts.Config.Part.PartSchemas import (
     KPartSchemas,
 )
+from convert.adapters.solidworks.Archive.Bodies.Layouts.ContainerFields import (
+    KContainerFields,
+)
+from convert.adapters.solidworks.Archive.Bodies.Layouts.FileRefFields import (
+    KFileRefFields,
+)
 from convert.adapters.solidworks.Archive.Bodies.NewBodyUsage import NewBodyUsage
+from convert.adapters.solidworks.Archive.Cmgr.Layouts.LinkedAtomFields import (
+    KLinkedAtomFields,
+)
 from convert.adapters.solidworks.Archive.Cmgr.ManagerFields import KManagerRecordRules
 
 # manager and part configuration records use distinct section and feature dispatch
@@ -30,12 +39,21 @@ KManagerVirtuals = MappingProxyType(
 def MakeCmgrContext(VersionValue: int, UsageValue: BodyUsage | None) -> BodyContext:
     return BodyContext(
         VersionValue,
-        KPartLayouts | KManagerRecordRules,
+        KPartLayouts
+        | KManagerRecordRules
+        | KFileRefFields
+        | {
+            "moLinkedAtomIdNode_c": KLinkedAtomFields,
+            "su_CDWordArray": KContainerFields["su_CDWordArray"],
+        },
         KManagerVirtuals,
         KPartSchemas
         | {
             "moConfigurationMgr_c": (1,),
             "moCustomPropertyList": (1,),
+            "moCStringHandle_c": (1,),
+            "moExtObject_c": (1,),
+            "moLinkedAtomIdNode_c": (1,),
             "moPartConfiguration_c": (1,),
         },
         NewBodyUsage(VersionValue, UsageValue),

@@ -2,13 +2,13 @@ from dataclasses import dataclass as Dataclass
 
 from CmgrBaseEnd import WriteCmgrBaseEnd
 from CmgrBaseHeader import CmgrBaseState, WriteCmgrHeader
-from CmgrBossMass import EncodeBossMass, Point
+from CmgrBossMass import BossMass, BossMassFields, EncodeBossMass, KDefaultAccuracy, Point, RequireBossMassScope
 from CmgrCollectionFront import WriteCmgrFront
 from CmgrCollections import WriteCollections
 from CmgrExternal import ExternalFile, WriteCmgrExt
 from CmgrInherited import WriteCmgrFeature
 from CmgrLinks import WriteCmgrLinks
-from CmgrMass import EncodeEmptyMass
+from CmgrMass import EncodeEmptyMass, EncodeMassRecord
 from CmgrOpening import CmgrOpenFields, WriteCmgrOpening
 from CmgrPartEnd import WriteCmgrAliases, WriteCmgrPartEnd
 from CmgrTail import WriteCmgrTail
@@ -30,6 +30,14 @@ class CmgrRectangularBoss:
 
 
 @Dataclass(frozen=True, slots=True)
+class CmgrSolidBoss:
+    AtomId: int
+    Feature: FeatureStamp
+    BodyStamp: int
+    Mass: BossMass
+
+
+@Dataclass(frozen=True, slots=True)
 class CmgrDocument:
     Opening: CmgrOpenFields
     Visual: CmgrVisualFields
@@ -37,7 +45,7 @@ class CmgrDocument:
     NextTreeId: int
     SessionStamp: int
     External: ExternalFile
-    Boss: CmgrRectangularBoss | None
+    Boss: CmgrRectangularBoss | CmgrSolidBoss | None
 
 
 # Both standalone shapes have one configuration and one external object.
@@ -72,9 +80,13 @@ def BuildCmgr(Generation: int, Document: CmgrDocument) -> ArchiveWriter:
         Links = ((Boss.AtomId, TreeId),)
         Stamps = (Boss.Feature,)
         MassStamp = Boss.BodyStamp
-        Mass = EncodeBossMass(
-            Generation, 1, Boss.MinimumM, Boss.MaximumM, Boss.DensityKgM3
-        )
+        if isinstance(Boss, CmgrRectangularBoss):
+            Mass = EncodeBossMass(
+                Generation, 1, Boss.MinimumM, Boss.MaximumM, Boss.DensityKgM3
+            )
+        else:
+            RequireBossMassScope(Generation, 1)
+            Mass = EncodeMassRecord(BossMassFields(Boss.Mass), KDefaultAccuracy)
 
     Writer = ArchiveWriter()
     Slots = WriteCmgrOpening(Writer, Generation, Document.Opening)

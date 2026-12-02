@@ -63,17 +63,17 @@ def inspect_candidate(directory, manifest_sha, archive_sha, revision):
     )
     source, observation = source_case(report)
     snapshot = GitSnapshot(contract.REPO)
-    sizes, edges, _, feature_id = source_geometry(snapshot, source)
-    contract.require(
-        sizes == contract.ORIGINAL_MM,
-        "P03 source does not measure the planned baseline",
-    )
     spec = snapshot.blob(REVISION, SPECIFICATION)
     contract.require(
         contract.pin(spec)["sha256"] == SPECIFICATION_SHA256,
         "P03 source specification bytes changed",
     )
     tolerances = snapshot.parse_document(spec, SPECIFICATION)["comparison_tolerances"]
+    sizes, edges, _, feature_id = source_geometry(snapshot, source, tolerances)
+    contract.require(
+        sizes == contract.ORIGINAL_MM,
+        "P03 source does not measure the planned baseline",
+    )
     evidence = candidate_evidence(
         source, archive, sizes, edges, observation, tolerances
     )

@@ -21,6 +21,57 @@ See [format selection](../../Tasks/SelectFormat.md) for a discovery example.
 Registration is not evidence of complete feature-family support.
 Inspect the exact source, target, and capability results for each conversion.
 
+## Try the measured part writer
+
+Use `kit decode Part.SLDPRT -o Part.json` to inspect the neutral design.
+The measured writer accepts one unconstrained, closed loop of 3 to 64
+straight segments with one driving blind Boss depth. An exact native
+measurement is required for the saved result, including its creation time
+and encoded Windows locator. The `Skew` and `Step` test cases provide two
+already measured examples.
+
+```powershell
+kit convert Neutral.json 'C:\KitSdkCandidates\sdk factory skew.SLDPRT' --native-measurement Measurement.json
+kit decode 'C:\KitSdkCandidates\sdk factory skew.SLDPRT' -o Readback.json
+```
+
+This command uses the `Skew` neutral request and its measurement envelope
+from the same compression runtime. The preparation command and receipt
+format also support qualifying a new part through a separate native
+measurement. Cross-format conversion of arbitrary source files requires
+additional ownership and target-writer coverage.
+
+[Measured writer procedure](../../Changes/Solidworks/Construction/SolidworksMeasuredPartPublication.md)
+[Measured example inputs](../../../tests/Convert/Solidworks/PlainWriting/MeasurePlainDoc.py)
+
+## Rewrite an unchanged vendor-saved line boss
+
+Use the native source codec when the input is an ordinary saved `.SLDPRT`
+with a single Front-plane straight-line loop and one driving blind Boss in
+one configuration. The source must have its physically owned solid and use
+the supported ordinary presentation and property metadata. The target must
+be a new `.SLDPRT` path in an existing directory.
+
+```python
+from pathlib import Path
+
+from convert import open_document
+from convert.adapters.solidworks import ReencodeSavedPart
+
+source = Path("VendorPart.SLDPRT")
+target = Path("Reencoded.SLDPRT")
+source_model = open_document(source, strict=True)
+digest = ReencodeSavedPart(source, target)
+target_model = open_document(target, strict=True)
+```
+
+This SDK call returns the output SHA-256. It preserves the authored model
+and rejects unsupported input without creating the target. Native lifecycle
+verification covers an independent discovery and held-out input in
+SOLIDWORKS 34.4.1.1011.
+
+[Supported saved-source profile and verification](../../Changes/Solidworks/Construction/SolidworksSavedLineBossReencode.md)
+
 ## Container and records
 
 The container layer handles physical streams and compression.
@@ -108,6 +159,10 @@ part exploded view managers. Their feature base selects branches and
 concrete virtual targets. The sketch map backlink retains the newly
 allocated manager's identity.
 [Configuration field action scope](../../Changes/Solidworks/Archive/SolidworksConfigFieldActions.md)
+
+The complete ordinary configuration reader also retains typed populated inline
+ghost rows. Full populated configuration writing has separate admission.
+[Populated ghost configuration reads](../../Changes/Solidworks/Archive/Configuration/SolidworksPopulatedGhostRead.md)
 
 The bounded configuration member reader also handles the ordinary view
 record with compact transforms and empty presentation lists. Context
@@ -217,6 +272,52 @@ flowchart LR
 The reader combines available feature, geometry, and assembly information.
 Source metadata and diagnostics qualify the decoded result.
 The cached body geometry and feature history provide different evidence.
+
+For the proved terminal rectangular boss profile, the neutral extrusion uses
+`Create` when the saved feature produces the first body. Kit retains the stored
+operation code in the native feature attributes.
+When the saved body folder matches the typed boss atom and active configuration,
+Kit reports the saved body name and visibility in both read modes.
+When that rectangular profile has saved constraints and no partition members,
+the full reader derives its solid from the profile, support and blind depth.
+[Constrained boss geometry](../../Changes/Solidworks/Inspection/Parts/SolidworksConstrainedBossGeometry.md)
+The verified normal-axis selection points to the sketch that owns the profile.
+[Boss direction owner](../../Changes/Solidworks/Inspection/Parts/SolidworksBossDirectionOwner.md)
+For the same profile family, the system Origin timeline record keeps its saved
+principal datum dependency independently of the authored sketch support.
+[Origin datum dependency](../../Changes/Solidworks/Inspection/Parts/SolidworksOriginSupportOwner.md)
+The SDK also records the saved unsigned Origin profile state and its stream
+span in source provenance.
+[Origin profile state provenance](../../Changes/Solidworks/Inspection/Parts/SolidworksOriginProfileState.md)
+
+For the measured saved concentric blind Boss profile, the full and design-only
+readers keep both closed circle loops and link each driving radius to its saved
+arc. The sketch loops preserve contour order. Selected region and terminal
+body ownership remain separate evidence requirements.
+[Annular sketch ownership](../../Changes/Solidworks/Inspection/Parts/SolidworksAnnularSketchOwnership.md)
+
+The reader also preserves the measured shared centre relation and its
+native point identity. A lone annular Boss with a proven configured solid
+output projects as creation, and its original Merge request stays attached
+to the source feature.
+[Centre relation](../../Changes/Solidworks/Inspection/Parts/SolidworksAnnularCentreRelations.md)
+[Annular first-body operation](../../Changes/Solidworks/Inspection/Parts/SolidworksAnnularBossOperation.md)
+
+When its active configuration and both saved body folders agree on that atom, the SDK also retains the original body name and visibility.
+[Annular body folder](../../Changes/Solidworks/Inspection/Parts/SolidworksAnnularBodyFolder.md)
+
+When a complete typed property manager contains a key-zero file owner and an
+empty cut-list owner, inspection records that proof in the property status.
+The literal property export guard still applies until the full owner chain qualifies.
+[Empty property owner inspection](../../Changes/Solidworks/Inspection/Properties/SolidworksEmptyPropertyInspection.md)
+The same bounded inspection can retain the saved modifier and whole-second UTC
+clocks independently of authored summary fields.
+[Summary save provenance](../../Changes/Solidworks/Inspection/Properties/SolidworksSummarySaveProvenance.md)
+
+For that keyed property profile, inspection separately retains a present empty
+configuration property owner when the sidecar, saved directory, active
+configuration and typed ModelHeader agree.
+[Empty configuration property owner](../../Changes/Solidworks/Inspection/Properties/SolidworksEmptyConfigurationPropertyOwner.md)
 
 The shared body reader uses the stored comparison field and archive
 conditions for ordinary branches. A fixed repeat uses its field
@@ -334,9 +435,11 @@ reproduce the measured encoded locator.
 [SP04.1 qualification](../../Changes/Solidworks/Construction/SolidworksEncoderOracleBuild.md)
 
 A strict cold readback of a measured ordinary part can use the same SDK writer
-with its matching final locator and receipt. Kit verifies the regenerated
-model and complete output digest before exposing bytes. Native saves with
-extra state remain outside this path.
+with its matching final locator and receipt. The writer accepts the full readback
+and the design-only readback obtained with `include_brep=False`. Kit compares
+the supplied document with the corresponding regenerated readback and verifies
+the complete output digest before exposing bytes. Native saves with extra
+state remain outside this path.
 
 The combined SDK adapter listing describes the reader for shared formats.
 Use `AdapterRegistry.writers()` after discovery for writer metadata.

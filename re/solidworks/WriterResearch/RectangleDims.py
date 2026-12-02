@@ -23,22 +23,37 @@ class RectangleLength:
     Name: str
     Identity: int
     Millimetres: float
+    PointSlots: tuple[int, int]
 
 
-# choose the incident edge by its physical distance, including exchanged local axes on YZ
-def RectLengthSlots(
-    Corners: tuple[tuple[float, float], ...], Metres: float
+# the source operands determine the emitted edge while the scalar checks its actual extent
+def RequireLengthSlots(
+    Corners: tuple[tuple[float, float], ...], Length: RectangleLength
 ) -> tuple[int, int]:
     RequireArch(len(Corners), 4, "four corners for local driving length")
     RequireArch(Corners[0], (0.0, 0.0), "measured anchored rectangle")
-    Ends = [
-        Slot
-        for Slot, (XValue, YValue) in enumerate(Corners[1:], 1)
-        if (XValue == 0) != (YValue == 0)
-        and IsClose(abs(XValue + YValue), Metres, rel_tol=0.0, abs_tol=1e-15)
-    ]
-    RequireArch(len(Ends), 1, "one local edge matching the driving length")
-    return 0, Ends[0]
+    Slots = Length.PointSlots
+    RequireArch(
+        type(Slots) is tuple
+        and len(Slots) == 2
+        and all(type(Slot) is int for Slot in Slots)
+        and Slots in ((0, 2), (0, 3)),
+        True,
+        "ordered local dimension operands require the anchor and incident edge",
+    )
+    XValue, YValue = Corners[Slots[1]]
+    RequireArch(
+        (XValue == 0) != (YValue == 0)
+        and IsClose(
+            abs(XValue + YValue),
+            Length.Millimetres / 1000.0,
+            rel_tol=0.0,
+            abs_tol=1e-15,
+        ),
+        True,
+        "owned local edge matches the driving length",
+    )
+    return Slots
 
 
 # the named scalar remains owned by its distance while both operands allocate new handles
@@ -99,8 +114,8 @@ def WriteRectDims(
     )
     WidthName, WidthValue = DepthFields(Width.Name, Width.Millimetres)
     HeightName, HeightValue = DepthFields(Height.Name, Height.Millimetres)
-    WidthSlots = RectLengthSlots(Corners, Width.Millimetres / 1000.0)
-    HeightSlots = RectLengthSlots(Corners, Height.Millimetres / 1000.0)
+    WidthSlots = RequireLengthSlots(Corners, Width)
+    HeightSlots = RequireLengthSlots(Corners, Height)
     RequireArch(WidthSlots != HeightSlots, True, "distinct width and height edges")
     Writer.raw(PackFields("<11i2H", *(0,) * 12, len(Lengths)))
     return (

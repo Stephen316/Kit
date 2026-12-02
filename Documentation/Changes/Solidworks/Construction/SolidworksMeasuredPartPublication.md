@@ -7,6 +7,9 @@ the complete strict readback against an in-memory projection of its newly
 generated archive, including the default scaffold, B-rep, and provenance.
 A changed source hash, extra metadata, or changed topology refuses publication.
 This path applies to exact cold readbacks with a matching offline receipt.
+It also accepts the exact strict SDK projection from `include_brep=False`.
+Preserve the complete returned document when passing it to the writer.
+[Design-only cold readback](SolidworksDesignOnlyColdReadback.md)
 
 The authored scope has one unconstrained closed loop of three to sixty-four
 straight segments and one driving boss depth. The archive retains every

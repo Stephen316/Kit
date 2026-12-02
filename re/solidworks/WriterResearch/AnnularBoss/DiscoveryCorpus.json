@@ -1,0 +1,37 @@
+{
+  "manifest_version": 1,
+  "source_revision": "9e622542ab662366a47eb45f7b4761c2e5682694",
+  "scope": "disclosed SOLIDWORKS two-circle blind Boss discovery",
+  "assets": [
+    {
+      "path": "re/solidworks/v2026/corpus/curves-discovery/D19Annulus.SLDPRT",
+      "git_blob": "05c0016070a32af5242e34f39f2717422115e49c",
+      "sha256": "2a9846fa9ddc882ef3b848dfc311a7859d102ab9fa7687769cdba88a7b510439",
+      "size_bytes": 71454,
+      "kind": "native",
+      "prefix_hex": "0897389c00000004444e990b14000600",
+      "format": "sldprt",
+      "split": "discovery"
+    },
+    {
+      "path": "re/solidworks/v2026/corpus/curves-discovery/ControlCircle.SLDPRT",
+      "git_blob": "104c382420bef84e00f7df5ff987ad8bfd9155c5",
+      "sha256": "ee3d82b60adef1a7688fd0e6086d797f8c956c41e070670a581ad8669c9c35b7",
+      "size_bytes": 61202,
+      "kind": "native",
+      "prefix_hex": "42617220000000043f14dde414000600",
+      "format": "sldprt",
+      "split": "control"
+    },
+    {
+      "path": "re/solidworks/v2026/corpus/curves-discovery/D20TwoCircles.SLDPRT",
+      "git_blob": "9bbc4516350c9246371c65875004cb332038edd7",
+      "sha256": "ad42689b2b3e6e586b7acaff4c7f1c83e1839864c0877295fdd80a424aa92144",
+      "size_bytes": 59425,
+      "kind": "native",
+      "prefix_hex": "0f77baaa00000004ea45a91e14000600",
+      "format": "sldprt",
+      "split": "discovery"
+    }
+  ]
+}

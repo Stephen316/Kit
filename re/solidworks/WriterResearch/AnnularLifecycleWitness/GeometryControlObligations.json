@@ -1,0 +1,140 @@
+{
+  "schema": "kit.research.solidworks.annular-history-controls.v1",
+  "status": "frozen_prospective_expectations_no_new_native_observations",
+  "existing_p05_request": "AcceptanceObligations.json",
+  "historical_revolve_controls": {
+    "revision": "466dcb172dfa3803463e07ccde963ba01671d200",
+    "native_build": "34.4.1.1011",
+    "receipt_sha256": "2961ec805b28ae02d8e84494079da804339d61aa6f925b286367fd24954634bd",
+    "measurements_sha256": "5125746e34d20af0896c334be63711e59f2d1b7f0beae8069a336bf6d269c9e1",
+    "role": "historical measurement and public process control only"
+  },
+  "concentric_discovery_control": {
+    "path": "re/solidworks/v2026/corpus/curves-discovery/D19Annulus.SLDPRT",
+    "sha256": "2a9846fa9ddc882ef3b848dfc311a7859d102ab9fa7687769cdba88a7b510439",
+    "role": "privacy-normalized exact bytes with typed public inspection; analytic prediction is prospective independently measured mass unavailable",
+    "analytically_expected": {
+      "volume_mm3": 16161.256107482986,
+      "surface_area_mm2": 5324.491062214161,
+      "center_mm": [
+        5.3709999999999996,
+        -7.193,
+        5.865
+      ]
+    }
+  },
+  "additional_observation_requests": [
+    {
+      "id": "matched_forward_135",
+      "history": "rectangular revolve",
+      "relationship": "change only angle from the frozen full-turn request",
+      "inputs": {
+        "inner_radius_mm": 3.25,
+        "outer_radius_mm": 8.75,
+        "height_mm": 16.5,
+        "angle_deg": 135,
+        "direction": 1
+      },
+      "collection": "existing catalogue P05 generic holdout supports this separate forward request; the frozen two-case collector keeps its exact original inputs",
+      "expected": {
+        "volume_mm3": 1282.9478999097319,
+        "surface_area_mm2": 803.5353454107791,
+        "center_mm": [
+          1.9267185978871404,
+          4.651510169895608,
+          8.25
+        ]
+      }
+    },
+    {
+      "id": "matched_reverse_135",
+      "history": "rectangular revolve",
+      "relationship": "change only direction from matched_forward_135",
+      "inputs": {
+        "inner_radius_mm": 3.25,
+        "outer_radius_mm": 8.75,
+        "height_mm": 16.5,
+        "angle_deg": 135,
+        "direction": -1
+      },
+      "collection": "requires designated native authoring hook; configured catalogue forbids reversed P05",
+      "expected": {
+        "volume_mm3": 1282.9478999097319,
+        "surface_area_mm2": 803.5353454107791,
+        "center_mm": [
+          1.9267185978871404,
+          -4.651510169895608,
+          8.25
+        ]
+      }
+    },
+    {
+      "id": "same_solid_circle_extrusion",
+      "history": "concentric-circle blind extrusion",
+      "relationship": "same nominal geometry as the frozen 360-degree revolution, different feature history",
+      "inputs": {
+        "inner_radius_mm": 3.25,
+        "outer_radius_mm": 8.75,
+        "height_mm": 16.5,
+        "center_xy_mm": [
+          0,
+          0
+        ]
+      },
+      "collection": "requires two-loop native sketch and blind extrusion hook; P02 catalogue is a single circle",
+      "expected": {
+        "volume_mm3": 3421.194399759285,
+        "surface_area_mm2": 1658.7609210954108,
+        "center_mm": [
+          0,
+          0,
+          8.25
+        ]
+      }
+    },
+    {
+      "id": "offset_circle_extrusion",
+      "history": "concentric-circle blind extrusion",
+      "relationship": "change only both circles' common center from same_solid_circle_extrusion",
+      "inputs": {
+        "inner_radius_mm": 3.25,
+        "outer_radius_mm": 8.75,
+        "height_mm": 16.5,
+        "center_xy_mm": [
+          4.125,
+          -2.75
+        ]
+      },
+      "collection": "requires same two-loop hook and actual editable shared center",
+      "expected": {
+        "volume_mm3": 3421.194399759285,
+        "surface_area_mm2": 1658.7609210954108,
+        "center_mm": [
+          4.125,
+          -2.75,
+          8.25
+        ]
+      }
+    }
+  ],
+  "required_revolve": [
+    "closed four-edge meridian and its four relations",
+    "actual fixed local construction axis selected by the revolution",
+    "support plane direction and handedness",
+    "change native angle through a dimension then rebuild restore save and reopen",
+    "retain actual native operation kind and returned angle"
+  ],
+  "required_extrusion": [
+    "two nonconstruction nested circular boundaries with shared center and independently driven radii",
+    "bind blind depth to the extrusion owner",
+    "recover the hole through profile loop orientation and exact geometry",
+    "edit outer radius inner radius and depth separately restore save and reopen",
+    "same shape does not authorize feature substitution"
+  ],
+  "unknown_native_rules": [
+    "full versus partial revolution end record and cache treatment for the two new sources",
+    "typed revolution axis reference to the fixed construction member in P05 2026",
+    "D19 duplicated curved sketch marker mode and construction flags versus live contour ownership",
+    "partition or ghost absence on a new generated or rebuilt candidate requires separate proof in each history"
+  ]
+}

@@ -1,0 +1,583 @@
+{
+  "comparison_code_sha256": {
+    "SemanticComparison.py": "52d47ab2a86563dcdd395b88f1f8f3ac012989c724d0662ce832fe893c2a22ed",
+    "SemanticGraph.py": "80a2f08a14279e44282715e7178a33815dd45c9b45f46aa1c0fdc87081475db6",
+    "SemanticMatching.py": "af5fbff05be950c7570de6f8a3f727728b2a3cd642908d55c076d21ce47085cf"
+  },
+  "direct_design_field_differences": [
+    {
+      "candidate": "sldprt:feature:10",
+      "classification": "unclassified_retained_record_difference",
+      "left": {
+        "quantity": "exact",
+        "value": "3504b917c1143fc59573830f110ecc636bd9bb8ae80c371fdc9678ed0a1a3d9d"
+      },
+      "pointer": "/definition/object_data/record_data/sha256",
+      "reason": "value",
+      "right": {
+        "quantity": "exact",
+        "value": "ad91a9637a93e330dd409884897cfd17afc26268e228446b38985da68378bcf0"
+      },
+      "source": "sldprt:feature:10",
+      "source_label": "Surface Bodies"
+    },
+    {
+      "candidate": "sldprt:feature:11",
+      "classification": "unclassified_retained_record_difference",
+      "left": {
+        "quantity": "exact",
+        "value": "5df4ecac8eae37558056fa53007f5e123dc4470e7afdc45551831e9ae24c71bf"
+      },
+      "pointer": "/definition/object_data/record_data/sha256",
+      "reason": "value",
+      "right": {
+        "quantity": "exact",
+        "value": "f61c7e735378ac58eb9e3b70bb6543778b57e87fafb97b0bbcdd63daee6e39ae"
+      },
+      "source": "sldprt:feature:11",
+      "source_label": "Material <not specified>"
+    },
+    {
+      "candidate": "sldprt:feature:16",
+      "classification": "unclassified_retained_record_difference",
+      "left": {
+        "quantity": "exact",
+        "value": "a9c7b5911f8dfd428f3f4c284576df3b28e1db4cdda8fbc9a1d834db908f62da"
+      },
+      "pointer": "/definition/object_data/record_data/sha256",
+      "reason": "value",
+      "right": {
+        "quantity": "exact",
+        "value": "38e2b669ab5c9b8fa622f863696577fa420093c9ccdfcd71b65cc46f66669dc9"
+      },
+      "source": "sldprt:feature:16",
+      "source_label": "Equations"
+    },
+    {
+      "candidate": "sldprt:feature:17",
+      "classification": "unclassified_retained_record_difference",
+      "left": {
+        "quantity": "exact",
+        "value": "4e866e966d409db58789cdb0b1d240847456e0d19bb2b400564880a70e31c553"
+      },
+      "pointer": "/definition/object_data/record_data/sha256",
+      "reason": "value",
+      "right": {
+        "quantity": "exact",
+        "value": "67067b3f4edf43a53e63a1430f880ba02a47372527975556bb800f7cc4d081a1"
+      },
+      "source": "sldprt:feature:17",
+      "source_label": "Notes"
+    },
+    {
+      "candidate": "sldprt:feature:18",
+      "classification": "unclassified_retained_record_difference",
+      "left": {
+        "quantity": "exact",
+        "value": "7dba85e3c4376eaef0246a23af2c5651f914c6c3c86be9a647b464b4e8d5b06f"
+      },
+      "pointer": "/definition/object_data/record_data/sha256",
+      "reason": "value",
+      "right": {
+        "quantity": "exact",
+        "value": "7c2342a6f889c56997c99240cd369b5810750a8f0f958654bc37620799514daf"
+      },
+      "source": "sldprt:feature:18",
+      "source_label": "Notes1___EndTag___"
+    },
+    {
+      "candidate": "sldprt:feature:2",
+      "classification": "unclassified_retained_record_difference",
+      "left": {
+        "quantity": "exact",
+        "value": "3af2937b131833c41e51960e66d33526a77d2f01104bcc354af2d06dbbf70825"
+      },
+      "pointer": "/definition/object_data/record_data/sha256",
+      "reason": "value",
+      "right": {
+        "quantity": "exact",
+        "value": "beb2254d23df0c951a2b4904f260f97362cca6a44c3e016117e02b2030bc7a25"
+      },
+      "source": "sldprt:feature:2",
+      "source_label": "Front Plane"
+    },
+    {
+      "candidate": "sldprt:feature:21",
+      "classification": "unclassified_retained_record_difference",
+      "left": {
+        "quantity": "exact",
+        "value": "33659763d1e4fbf8f7e096cc20de18d2097c79187eb1660e0b2e795c0bb6d58c"
+      },
+      "pointer": "/definition/object_data/record_data/sha256",
+      "reason": "value",
+      "right": {
+        "quantity": "exact",
+        "value": "1fa57888d72a35ce80269638aa3ef0b39d0c0b6638182ec9676fe2103c2b29c2"
+      },
+      "source": "sldprt:feature:21",
+      "source_label": "Markups"
+    },
+    {
+      "candidate": "sldprt:feature:22",
+      "classification": "unclassified_retained_record_difference",
+      "left": {
+        "quantity": "exact",
+        "value": "74af2ead90957958fda5ca1daa5b655b066d188aa81b14750dbd1c62e2bec58d"
+      },
+      "pointer": "/definition/object_data/record_data/sha256",
+      "reason": "value",
+      "right": {
+        "quantity": "exact",
+        "value": "a75c7c93f0f2f3cb95c944e8a5973f07ddc4dbbcf6c5c3123d7a9cb58b4dbf05"
+      },
+      "source": "sldprt:feature:22",
+      "source_label": "Sensors"
+    },
+    {
+      "candidate": "sldprt:feature:23",
+      "classification": "unclassified_retained_record_difference",
+      "left": {
+        "quantity": "exact",
+        "value": "3a12bbabbf51d0565c74eeee648a35669dfc87578c6c1abdfc83721cdaef13ec"
+      },
+      "pointer": "/definition/object_data/record_data/sha256",
+      "reason": "value",
+      "right": {
+        "quantity": "exact",
+        "value": "4820d42bfa3b7d1bb23ea2fad09aeb2ceb4778d4c66ae2a7505c94be2985045f"
+      },
+      "source": "sldprt:feature:23",
+      "source_label": "Favorites"
+    },
+    {
+      "candidate": "sldprt:feature:24",
+      "classification": "unclassified_retained_record_difference",
+      "left": {
+        "quantity": "exact",
+        "value": "b38c8bdac8977a3fe430825381bf10303e845080bc689d49bd5f86bf9a0d098b"
+      },
+      "pointer": "/definition/object_data/record_data/sha256",
+      "reason": "value",
+      "right": {
+        "quantity": "exact",
+        "value": "72140048ee321358de8d8d7b11553f6eb822de8560848ecf34e183c0bfe14d1c"
+      },
+      "source": "sldprt:feature:24",
+      "source_label": "History"
+    },
+    {
+      "candidate": "sldprt:feature:25",
+      "classification": "unclassified_retained_record_difference",
+      "left": {
+        "quantity": "exact",
+        "value": "48c41f5b187278cc5c46fbeb05154c52786a2f8e69707c6fbf8abcde58748b9d"
+      },
+      "pointer": "/definition/object_data/record_data/sha256",
+      "reason": "value",
+      "right": {
+        "quantity": "exact",
+        "value": "564b0fec4a29981cd40a2bcb1fd7d8696f688f0e5a0c76020d73daa0ebb2ff94"
+      },
+      "source": "sldprt:feature:25",
+      "source_label": "Selection Sets"
+    },
+    {
+      "candidate": "sldprt:feature:57",
+      "classification": "observed_source_bound_id_renumbering",
+      "left": {
+        "quantity": "exact",
+        "value": 26
+      },
+      "pointer": "/definition/object_data/native_object_id",
+      "reason": "value",
+      "right": {
+        "quantity": "exact",
+        "value": 57
+      },
+      "source": "sldprt:feature:26",
+      "source_label": "RectangleSketch"
+    },
+    {
+      "candidate": "sldprt:feature:57",
+      "classification": "observed_source_bound_id_renumbering",
+      "left": {
+        "quantity": "exact",
+        "value": "26"
+      },
+      "pointer": "/definition/object_data/properties/id",
+      "reason": "value",
+      "right": {
+        "quantity": "exact",
+        "value": "57"
+      },
+      "source": "sldprt:feature:26",
+      "source_label": "RectangleSketch"
+    },
+    {
+      "candidate": "sldprt:feature:57",
+      "classification": "unclassified_retained_record_difference",
+      "left": {
+        "quantity": "exact",
+        "value": "4a24f9b101f12a325686c4c756185a7bf71109f355001419d54bcd5a52a42f9e"
+      },
+      "pointer": "/definition/object_data/record_data/sha256",
+      "reason": "value",
+      "right": {
+        "quantity": "exact",
+        "value": "34d28e083c60b67c699c19b5a6101c3e9cfd6036c73d45e756ecba11d7216156"
+      },
+      "source": "sldprt:feature:26",
+      "source_label": "RectangleSketch"
+    },
+    {
+      "candidate": "sldprt:feature:57",
+      "classification": "unclassified_retained_record_difference",
+      "left": {
+        "quantity": "exact",
+        "value": 6437
+      },
+      "pointer": "/definition/object_data/record_data/size_bytes",
+      "reason": "value",
+      "right": {
+        "quantity": "exact",
+        "value": 6477
+      },
+      "source": "sldprt:feature:26",
+      "source_label": "RectangleSketch"
+    },
+    {
+      "candidate": "sldprt:feature:3",
+      "classification": "unclassified_retained_record_difference",
+      "left": {
+        "quantity": "exact",
+        "value": "75b69d9f7384a1b5749df87fbdc178d54025f29062066945fe3dc1d4e6724271"
+      },
+      "pointer": "/definition/object_data/record_data/sha256",
+      "reason": "value",
+      "right": {
+        "quantity": "exact",
+        "value": "2c1311602f190fa08856efa12dc3bd54baa61575686e02cb1c212a9ff77c3c25"
+      },
+      "source": "sldprt:feature:3",
+      "source_label": "Top Plane"
+    },
+    {
+      "candidate": "sldprt:feature:4",
+      "classification": "unclassified_retained_record_difference",
+      "left": {
+        "quantity": "exact",
+        "value": "70b648cc428c7f50bd0049536308df0cccd297ec5b867ce3bb1f9c8bb9dd4cdc"
+      },
+      "pointer": "/definition/object_data/record_data/sha256",
+      "reason": "value",
+      "right": {
+        "quantity": "exact",
+        "value": "661a652e30a5bd30898b1509caa56e058b12b29c7788a67d9d37c49aa31abbe0"
+      },
+      "source": "sldprt:feature:4",
+      "source_label": "Right Plane"
+    },
+    {
+      "candidate": "sldprt:feature:5",
+      "classification": "unclassified_retained_record_difference",
+      "left": {
+        "quantity": "exact",
+        "value": "5ec6aa04219b1a49c0158d78fbe85b3760c692c11d0605a5c4c86600fefaa0c7"
+      },
+      "pointer": "/definition/object_data/record_data/sha256",
+      "reason": "value",
+      "right": {
+        "quantity": "exact",
+        "value": "2cebec5fe98fa19f58a2767e2c6d56bea6c9e4b7ec6de728e07266a903319c51"
+      },
+      "source": "sldprt:feature:5",
+      "source_label": "Origin"
+    },
+    {
+      "candidate": "sldprt:feature:7",
+      "classification": "unclassified_retained_record_difference",
+      "left": {
+        "quantity": "exact",
+        "value": "130b34cc4b1605773524040a969cbdf589e4b945e1ac1da07e9ed04550cbf4c2"
+      },
+      "pointer": "/definition/object_data/record_data/sha256",
+      "reason": "value",
+      "right": {
+        "quantity": "exact",
+        "value": "91c5dc51791d08dbb067f551f9b57c8a81174671dbd2850701d648c80e686b58"
+      },
+      "source": "sldprt:feature:7",
+      "source_label": "Design Binder"
+    },
+    {
+      "candidate": "sldprt:feature:8",
+      "classification": "unclassified_retained_record_difference",
+      "left": {
+        "quantity": "exact",
+        "value": "b3bd8aec2eae59114481bc902daa69aff57ba87c0ac5079d064aa813af571ece"
+      },
+      "pointer": "/definition/object_data/record_data/sha256",
+      "reason": "value",
+      "right": {
+        "quantity": "exact",
+        "value": "bd591e3131594818dc17674ebacc0e2ac56245f0073a0a1f3d4454f6e57d748a"
+      },
+      "source": "sldprt:feature:8",
+      "source_label": "Comments"
+    },
+    {
+      "candidate": "sldprt:feature:9",
+      "classification": "unclassified_retained_record_difference",
+      "left": {
+        "quantity": "exact",
+        "value": "81166bfcc9fc0385f6a2df600c434871effa2b406a2ee4bd418ce9c1aa33174d"
+      },
+      "pointer": "/definition/object_data/record_data/sha256",
+      "reason": "value",
+      "right": {
+        "quantity": "exact",
+        "value": "42a92c12eb18ec6d4e658cecca97d6ff98f59095b9252d9e585d1301352d3bcf"
+      },
+      "source": "sldprt:feature:9",
+      "source_label": "Solid Bodies"
+    },
+    {
+      "candidate": "sldprt:selection:71:axis:57:N_Axis",
+      "classification": "observed_source_bound_id_renumbering",
+      "left": {
+        "quantity": "exact",
+        "value": 34
+      },
+      "pointer": "/query/native_owner_id",
+      "reason": "value",
+      "right": {
+        "quantity": "exact",
+        "value": 71
+      },
+      "source": "sldprt:selection:34:axis:26:N_Axis",
+      "source_label": "BlindBoss direction N_Axis"
+    },
+    {
+      "candidate": "sldprt:selection:71:axis:57:N_Axis",
+      "classification": "observed_source_bound_id_renumbering",
+      "left": {
+        "quantity": "exact",
+        "value": 26
+      },
+      "pointer": "/query/native_target_id",
+      "reason": "value",
+      "right": {
+        "quantity": "exact",
+        "value": 57
+      },
+      "source": "sldprt:selection:34:axis:26:N_Axis",
+      "source_label": "BlindBoss direction N_Axis"
+    }
+  ],
+  "document_pins": {
+    "CandidateDesign.json": "61c7fc90a8cab1c562bdc1837491e72c67ca68c9eca5ac72b9b605aa4f05e3ad",
+    "CandidateFull.json": "5ed22fe2ee0984402c19791a0dfa7442c60d9c75f1c0cfd1b62b7b82cb12368a",
+    "SourceDesign.json": "f67db5a1035b4ce3c917de0b38b89e77344c8d3a9307965341dd3e29c5a98a18",
+    "SourceFull.json": "9183ec4830a9d33f1fe9be8b97b6042db861644a8504128330415ab219cffcde",
+    "TargetIntent.json": "b2cd911972485b67c42db890154ed5e1dda0a1aa1f2d30f0cd1a7ecf44fe5f1b"
+  },
+  "full_read_capability_differences": [
+    {
+      "left": {
+        "quantity": "exact",
+        "value": "support_planes"
+      },
+      "pointer": "/capabilities/10",
+      "reason": "missing_right",
+      "right": null
+    },
+    {
+      "left": {
+        "quantity": "exact",
+        "value": "native_payloads"
+      },
+      "pointer": "/capabilities/4",
+      "reason": "value",
+      "right": {
+        "quantity": "exact",
+        "value": "parameters"
+      }
+    },
+    {
+      "left": {
+        "quantity": "exact",
+        "value": "parameters"
+      },
+      "pointer": "/capabilities/5",
+      "reason": "value",
+      "right": {
+        "quantity": "exact",
+        "value": "parametric_history"
+      }
+    },
+    {
+      "left": {
+        "quantity": "exact",
+        "value": "parametric_history"
+      },
+      "pointer": "/capabilities/6",
+      "reason": "value",
+      "right": {
+        "quantity": "exact",
+        "value": "provenance"
+      }
+    },
+    {
+      "left": {
+        "quantity": "exact",
+        "value": "provenance"
+      },
+      "pointer": "/capabilities/7",
+      "reason": "value",
+      "right": {
+        "quantity": "exact",
+        "value": "roundtrip_metadata"
+      }
+    },
+    {
+      "left": {
+        "quantity": "exact",
+        "value": "roundtrip_metadata"
+      },
+      "pointer": "/capabilities/8",
+      "reason": "value",
+      "right": {
+        "quantity": "exact",
+        "value": "selections"
+      }
+    },
+    {
+      "left": {
+        "quantity": "exact",
+        "value": "selections"
+      },
+      "pointer": "/capabilities/9",
+      "reason": "value",
+      "right": {
+        "quantity": "exact",
+        "value": "support_planes"
+      }
+    },
+    {
+      "left": {
+        "quantity": "exact",
+        "value": 11
+      },
+      "pointer": "/capabilities/count",
+      "reason": "value",
+      "right": {
+        "quantity": "exact",
+        "value": 10
+      }
+    }
+  ],
+  "interpretation": {
+    "native_acceptance": "The graph comparisons do not establish native or whole-source acceptance.",
+    "reference_roster": "The reduced target omits 24 timeline rows, four saved sketch points, two datum planes and the axis selection found in both strict source and candidate. The reduced target also uses a linked extent representation; the current native projections report the value inline. None of these 65 reported edges is evidence of a missing source-to-candidate reference.",
+    "retained_record_differences": "A changed hash or byte count is evidence of a physical difference only. Semantic classification remains unresolved for these records, including the unknown fields within them."
+  },
+  "manifest_sha256": "4988e81dd71c1907e94c64af930d5271b08954868715f754db2db8c0fd1d9be2",
+  "reports": {
+    "IntentComparison.json": {
+      "issue_counts": {
+        "domain_requires_independent_comparison": 2,
+        "native_only_record": 25,
+        "retained_bytes_are_not_portable_semantics": 25,
+        "unclassified_native_or_extension_fields": 57,
+        "unclassified_reference_semantics": 51,
+        "uninterpreted_native_value": 22,
+        "unverified_source_confidence": 6
+      },
+      "proposed_matches": 26,
+      "reference_differences_by_role": {
+        "/definition/AlongParameterId": 1,
+        "/input_feature_ids/0": 1,
+        "/path/0/entity_id": 1,
+        "entities": 4,
+        "feature_timeline": 24,
+        "owned_by": 31,
+        "selections": 1,
+        "support_planes": 2
+      },
+      "sha256": "bf9f34a672b89a9625556434fa8de476b65020e9c937192d645396316a3b0c15",
+      "status": "different",
+      "unmatched_source": 0,
+      "unmatched_target": 31
+    },
+    "SourceToCandidateDesign.json": {
+      "issue_counts": {
+        "domain_requires_independent_comparison": 4,
+        "native_only_record": 50,
+        "retained_bytes_are_not_portable_semantics": 50,
+        "unclassified_native_or_extension_fields": 114,
+        "unclassified_reference_semantics": 102,
+        "uninterpreted_native_value": 44,
+        "unverified_source_confidence": 12
+      },
+      "proposed_matches": 57,
+      "reference_differences_by_role": {},
+      "sha256": "a2d8dd58588a1079c91ee59582da9d4ef56ca65b33460b04bb49e167ddbc20fd",
+      "status": "different",
+      "unmatched_source": 0,
+      "unmatched_target": 0
+    },
+    "SourceToCandidateFull.json": {
+      "issue_counts": {
+        "domain_requires_independent_comparison": 7,
+        "native_only_record": 50,
+        "retained_bytes_are_not_portable_semantics": 50,
+        "unclassified_native_or_extension_fields": 114,
+        "unclassified_reference_semantics": 102,
+        "uninterpreted_native_value": 44,
+        "unverified_source_confidence": 12
+      },
+      "proposed_matches": 57,
+      "reference_differences_by_role": {},
+      "sha256": "cd491dc1a47b7c0fcb186a16a0286e8237cead02d61e0f4e29455b1d0a2a8cb2",
+      "status": "different",
+      "unmatched_source": 0,
+      "unmatched_target": 0
+    },
+    "SourceToTargetIntent.json": {
+      "issue_counts": {
+        "domain_requires_independent_comparison": 2,
+        "native_only_record": 25,
+        "retained_bytes_are_not_portable_semantics": 25,
+        "unclassified_native_or_extension_fields": 57,
+        "unclassified_reference_semantics": 51,
+        "uninterpreted_native_value": 22,
+        "unverified_source_confidence": 6
+      },
+      "proposed_matches": 26,
+      "reference_differences_by_role": {
+        "/definition/AlongParameterId": 1,
+        "/input_feature_ids/0": 1,
+        "/path/0/entity_id": 1,
+        "entities": 4,
+        "feature_timeline": 24,
+        "owned_by": 31,
+        "selections": 1,
+        "support_planes": 2
+      },
+      "sha256": "b652f370a509b663adcf1ba529aee0de04c137a0e8ea22540856c578736fec16",
+      "status": "different",
+      "unmatched_source": 31,
+      "unmatched_target": 0
+    }
+  },
+  "request_replay_revision": "6666c84e819b6de6d5affabff86057c75fbfa2bf",
+  "schema": "kit.research.solidworks.p03-graph-observations.v1",
+  "sdk_revision": "71b8b9dbdd30dac893cb2414bff924c3d874e58c",
+  "specimen_pins": {
+    "P03-solidworks-baseline-a.SLDPRT": "db1390476325f5817e6f80fb4067a3c6df5cc063315604c133ccbeaafdeac357",
+    "Request.json": "d460d8352b7e34526a5e95d451d5671454d8b30d8ef96e5adf90111d67812a49",
+    "Source.json": "c8154291b1d769558d8ad1a23bf17e6997270eadca934e263b1b6a8fa50d8e50",
+    "SourceOrder.SLDPRT": "29b581feaf693b2a5e38e2f8bac70d2f3ab2b7f3f4f56be104e64701e0c0a62a"
+  },
+  "zero_tolerance_sha256": "9f6d1200fcf0c9bdb3d086f1ee959e33c848aeadb4bffa4a94e51bd0f4d4e8c0"
+}

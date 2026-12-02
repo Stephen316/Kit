@@ -108,6 +108,10 @@ public sealed partial class SolidWorksCapture
 
     public static void RunConfigured(object application, string repo, string output, string configuration, string phase)
     {
+        if(phase=="annular-restore" || phase=="annular-reopen") {
+            RunAnnularConfigured(application as ISldWorks,repo,output,configuration,phase);
+            return;
+        }
         Check(phase=="first" || phase=="second", "Configured authoring requires first or second phase");
         var configured=Configuration(configuration);
         var owned=application as ISldWorks;

@@ -417,7 +417,7 @@ Parameter projection also uses fully exported study captures that measured the m
 
 On a SOLIDWORKS part with a decoded document and container, Input-dimension-evidence.json searches numeric encodings and displacements after a tagged dimension name in resolved feature streams. The runner trains on measured edits from other recipes and checks the input's named dimensions against actual stream bytes, neutral-reader spans and available vendor edit measurements. Missing or repeated names remain unresolved.
 
-The dimension scan covers numbered configuration streams and their resolved-feature streams. After training, it scans the input directly for framed named dimension records, even when neutral projection fails. Each candidate retains its name, stream, byte offset and raw system value. Comparing named owners and spans requires a neutral document.
+The dimension scan covers numbered configuration streams and their resolved-feature streams. After training, it scans the input directly for framed named dimension records, even when neutral projection fails. Each candidate retains its name, stream, byte offset and raw system value. Comparing named owners and spans requires a neutral document. The [degree symbol classifier](../Changes/Solidworks/Archive/DegreeSymbolClassification.md) preserves angular declarations before owner and measured-value comparison.
 
 The SOLIDWORKS dimension report includes saved equations from numbered configuration streams. For a sum or difference of two named dimensions divided by a positive integer, it replays the expression using the recovered native values. Across sibling edit-and-restore measurements it tests both signs and divisors 1 through 16. The strongest result requires independent changes to each operand, a unique surviving operation, and agreement with a held-out export's vendor measurements and equation text.
 
@@ -519,6 +519,8 @@ See [native verification queue repairs](../Changes/Research/Automation/NativeVer
 ## Export a qualified codec change
 
 Supply a reviewed format rule, a completed scope and at least two tracked files with independently measured semantic values. Pin the checkout to the request's full Git revision. Use a trusted local Docker image with Python 3.14 and any dependencies the selected adapter requires. Pass its immutable image ID (from `docker image inspect --format '{{.Id}}' IMAGE`).
+
+The hosted promotion gate [builds its image with frozen, hash-verified SDK runtime requirements](../Changes/Ci/Testing/CodecRuntimeDependencies.md) before qualification. Dependencies installed on the host are unavailable inside a bare image. Probes retain network isolation and separate read-only candidate and reference sources.
 
 ```sh
 kit run --root . fusion --catalogue Catalog.sqlite --directory Run \

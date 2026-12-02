@@ -45,7 +45,8 @@ uv build --no-sources --python 3.11 --out-dir "${RUNNER_TEMP}/distributions"
 
 uv venv --python 3.11 "${RUNNER_TEMP}/ReleaseEnv"
 PythonPath="${RUNNER_TEMP}/ReleaseEnv/bin/python"
-uv pip install --python "${PythonPath}" --no-deps "${RUNNER_TEMP}"/distributions/*.whl
+uv pip install --python "${PythonPath}" "${RUNNER_TEMP}"/distributions/*.whl
+uv pip check --python "${PythonPath}"
 "${PythonPath}" -I -c 'from importlib.metadata import distribution; from convert import convert; import interchange; assert distribution("unicad-kit").entry_points["convert"].load() is convert'
 PackageVersion="$("${PythonPath}" -I -c 'from importlib.metadata import version; print(version("unicad-kit"))')"
 if [[ "${PackageVersion}" != "${ReleaseVersion}" || ! -f "${RUNNER_TEMP}/distributions/unicad_kit-${ReleaseVersion}.tar.gz" ]]; then

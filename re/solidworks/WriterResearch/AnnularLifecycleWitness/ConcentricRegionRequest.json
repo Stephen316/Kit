@@ -1,0 +1,28 @@
+{
+  "baseline": {
+    "centroid_mm": [
+      0,
+      0,
+      8.25
+    ],
+    "cross_section_mm2": 207.34511513692635,
+    "surface_area_mm2": 1658.7609210954108,
+    "volume_mm3": 3421.194399759285
+  },
+  "case": "same_solid_circle_extrusion",
+  "depth_only": {
+    "centroid_mm": [
+      0,
+      0,
+      10.8125
+    ],
+    "cross_section_mm2": 207.34511513692635,
+    "surface_area_mm2": 2045.1768174869553,
+    "volume_mm3": 4483.838114836032
+  },
+  "depth_only_mm": 21.625,
+  "heldout_included": false,
+  "native_measured": false,
+  "package_revision": "7df5d5f357d373bf7dd1336870663f1455128aa8",
+  "schema": "kit.research.solidworks.concentric-region-request.v1"
+}

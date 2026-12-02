@@ -17,7 +17,10 @@ from ContentManager import CONTENT_MANAGER, ReadContentManager
 from PairedCaptureIntake import require
 from VerifyContentManager import CheckContentContext
 from convert.adapters.solidworks.Container.Container import SldprtArchive
+from convert.adapters.solidworks.Archive.ContentBody.ReadBody import ReadBody
+from convert.adapters.solidworks.Archive.ContentBody.ReadFolders import KBodyFolderStream
 from interchange.document.Models.DocumentModel import CadDocument
+from interchange.Records.RecordProvenance import Provenance
 
 
 def canonical_json(value):
@@ -49,15 +52,27 @@ def saved_body(raw, source, observed):
         if feature.id == body.final_feature_id
     ]
     require(
-        body.provenance is None
-        and body.attributes.get("native_object_id") is None
+        body.attributes.get("native_object_id") is None
         and content.Body is not None
         and content.Body.Visible
-        and content.Body.Name == producer.name,
-        "P03 saved compatibility label does not match the producing Boss and unbound SDK label",
+        and content.Body.Name == producer.name == body.name,
+        "P03 saved compatibility label does not match the producing Boss and SDK body",
+    )
+    (configuration,) = source.configurations
+    state = ReadBody(archive.require(KBodyFolderStream), configuration.name, content.Body.AtomId)
+    require(
+        configuration.active
+        and state is not None
+        and state.NameValue == content.Body.Name
+        and state.Visible is True
+        and body.attributes.get("native_body_atom_id") == content.Body.AtomId
+        and body.attributes.get("solidworks.body_visible") is True
+        and body.provenance == Provenance("solidworks.sldprt", str(content.Body.AtomId), spans=state.Spans),
+        "P03 SDK body name and visibility do not match complete body-folder evidence",
     )
     return {
-        "sdk_unbound_label": body.name,
+        "sdk_body_label": body.name,
+        "body_folder_spans": [[span.stream, span.offset, span.length, span.record_kind] for span in state.Spans],
         "saved_compatibility_label": content.Body.Name,
         "saved_compatibility_atom": content.Body.AtomId,
         "saved_compatibility_sha256": sha(payload),

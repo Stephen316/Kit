@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "cases": [
+    {
+      "application": "solidworks",
+      "feature": "family:revolve:boss-base-revolve",
+      "parameters": {"inner_radius_mm": 3.25, "outer_radius_mm": 8.75, "height_mm": 16.5, "angle_deg": 360},
+      "options": {"basis": "XZ", "direction": 1, "termination": "blind"}
+    },
+    {
+      "application": "solidworks",
+      "feature": "family:revolve:boss-base-revolve",
+      "parameters": {"inner_radius_mm": 1.75, "outer_radius_mm": 7.25, "height_mm": 9.5, "angle_deg": 135},
+      "options": {"basis": "XZ", "direction": 1, "termination": "blind"}
+    }
+  ]
+}

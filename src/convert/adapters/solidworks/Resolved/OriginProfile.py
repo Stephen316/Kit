@@ -37,6 +37,7 @@ class OriginProfile:
     Lists: tuple[OriginList, OriginList]
     DisplayEnd: int
     Support: PrincipalRef
+    StateOffset: int
     StateValue: int
     EndOffset: int
     NextIndex: int
@@ -68,7 +69,9 @@ def ReadOrigGeoMut(Cursor: ArchiveCursor) -> OriginGeometry:
 
 
 # the origin uses the saved datum reference and must reach its complete feature return
-def ReadOriginTail(Cursor: ArchiveCursor, Generation: int) -> tuple[PrincipalRef, int]:
+def ReadOriginTail(
+    Cursor: ArchiveCursor, Generation: int
+) -> tuple[PrincipalRef, int, int]:
     Cursor.ReadNull()
     Support = ReadPlaneRef(Cursor, Generation, KDefinitionKind)
     RequireArch(Support.AxisCode, 3, "guarded origin plane direction state")
@@ -79,11 +82,13 @@ def ReadOriginTail(Cursor: ArchiveCursor, Generation: int) -> tuple[PrincipalRef
     )
     RequireArch(Cursor.ReadInts("<2H"), (0, 4), "guarded origin outer flags")
     Cursor.ReadNull()
-    Marker, AuxValue, StateValue, Count = Cursor.ReadInts("<2iIH")
+    Marker, AuxValue = Cursor.ReadInts("<2i")
+    StateOffset = Cursor.Offset
+    StateValue, Count = Cursor.ReadInts("<IH")
     RequireArch((Marker, AuxValue, Count), (-7, 0, 0), "modern origin feature trailer")
     Cursor.ReadNull()
     RequireArch(Cursor.ReadInts("<2Hi"), (0, 0, 0), "empty origin final groups")
-    return Support, StateValue
+    return Support, StateOffset, StateValue
 
 
 # walking the actual origin allocations preserves the map at the first authored feature
@@ -103,7 +108,7 @@ def ReadOrigin(Cursor: ArchiveCursor, Generation: int) -> OriginProfile:
     Geometry = ReadOrigGeoMut(Cursor)
     Lists = ReadOrigViewMut(Cursor)
     DisplayEnd = Cursor.Offset
-    Support, StateValue = ReadOriginTail(Cursor, Generation)
+    Support, StateOffset, StateValue = ReadOriginTail(Cursor, Generation)
     return OriginProfile(
         NameValue,
         FeatureId,
@@ -115,6 +120,7 @@ def ReadOrigin(Cursor: ArchiveCursor, Generation: int) -> OriginProfile:
         Lists,
         DisplayEnd,
         Support,
+        StateOffset,
         StateValue,
         Cursor.Offset,
         Cursor.NextIndex,

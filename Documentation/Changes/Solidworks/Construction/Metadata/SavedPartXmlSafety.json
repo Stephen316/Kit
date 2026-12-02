@@ -1,0 +1,32 @@
+{
+  "BaselineRevision": "a45b2d54010b6e9d7daa1f178bef96cbaa631b90",
+  "SourceSha256": "7e0d6524945ac5ca56486586b56def71c379ed918ae29e5ea90d5bb0ddf73667",
+  "OutputSha256": "ea9c5c376f5288f19dd7c81e9f6903b02a0b4d0c2af31a57ff410bbf3cab5ea3",
+  "OutputBytes": 21513,
+  "ComparedMembers": 31,
+  "ArchiveBytesEqual": true,
+  "SourceUnchanged": true,
+  "RuntimeDependency": "defusedxml==0.7.1",
+  "CleanWheelInstallation": {
+    "Packages": ["unicad-kit==0.1.0", "defusedxml==0.7.1"],
+    "StrictFullAndDesignReadback": true,
+    "OutputSha256": "ea9c5c376f5288f19dd7c81e9f6903b02a0b4d0c2af31a57ff410bbf3cab5ea3"
+  },
+  "SourceSha256ByPath": {
+    "src/convert/adapters/solidworks/Core/Writing/SavedPart/Indices/ReadIndexXml.py": "678f81d95ae0c5a47bb9fba80e657ecbd750f55fa6300967afe4f374ba04aea5",
+    "src/convert/adapters/solidworks/Core/Writing/SavedPart/Metadata/InformationMember.py": "06610df51af3801479d74f7fe2688650e3798d9adf7f0be29b14a1fa2f9bc746",
+    "typings/defusedxml/ElementTree.pyi": "04c6630ade426ee0ee909fd39e6161964b3c09d1d04f7b764d8b58c139e54a9f",
+    "tests/Convert/Solidworks/SavedPartMvp/SavedPartXmlTests.py": "912bd479dd59d56097806b54e06ad964c770876dfe4aec51bf05230e14c7fdf6",
+    "pyproject.toml": "8508f5a0d936c04152d1323cf974f7662ff5d4baf054c19d3f608ef068008b0b",
+    "uv.lock": "1b3828828deab9a7cfe7022c876aefce581c809f50a287a5950c4fbf8a78a027"
+  },
+  "ProcessVerification": {
+    "Passed": 22,
+    "Seconds": 11.98,
+    "Modules": [
+      "tests/Convert/Solidworks/SavedPartMvp/SavedPartMvpTests.py",
+      "tests/Convert/Solidworks/SavedPartMvp/SavedPartXmlTests.py",
+      "tests/Convert/Solidworks/Core/SupportWriteTests.py"
+    ]
+  }
+}

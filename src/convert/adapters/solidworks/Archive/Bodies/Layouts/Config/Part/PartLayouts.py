@@ -126,6 +126,9 @@ from convert.adapters.solidworks.Archive.Bodies.Layouts.ObListFields import (
 from convert.adapters.solidworks.Archive.Bodies.Layouts.ReferenceFields import (
     KReferenceFields,
 )
+from convert.adapters.solidworks.Archive.Bodies.Layouts.Resolved.GeometryFields import (
+    KGeometryFields as KResolvedGeometryFields,
+)
 
 # ordinary part configuration registers only owners exercised by its linked native graphs
 KPartLayouts = MappingProxyType(
@@ -137,6 +140,7 @@ KPartLayouts = MappingProxyType(
         "gcXhatch_c": KPartMatFields["gcXhatch_c"],
         "mgBBox_c.restore": KExternalFields["mgBBox_c.restore"],
         "mgMatrix_c.restore": KGeometryFields["mgMatrix_c.restore"],
+        "mgPoint_c.restore": KResolvedGeometryFields["mgPoint_c.restore"],
         "mgVector_c.restore": KSharedGeometryFields["mgVector_c.restore"],
         "mgXform_c.restore": KGeometryFields["mgXform_c.restore"],
         "moAmbientLight_c": KLightFields["moAmbientLight_c"],
@@ -199,6 +203,9 @@ KPartLayouts = MappingProxyType(
         "moGeneralTableDefs_c": KAnnotTableRules["moGeneralTableDefs_c"],
         "moGhostBodyIdManager_c.FUN_4bf050e0": KGhostFields[
             "moGhostBodyIdManager_c.FUN_4bf050e0"
+        ],
+        "moGhostBodyObject_c.FUN_4bf05390": KGhostFields[
+            "moGhostBodyObject_c.FUN_4bf05390"
         ],
         "moGravityUnits_c": KUnitFields["moGravityUnits_c"],
         "moGtolDefs_c": KBaseAnnotationFields["moGtolDefs_c"],

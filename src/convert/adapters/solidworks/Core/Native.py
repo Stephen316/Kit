@@ -2,7 +2,10 @@ from __future__ import annotations as Annotations
 from convert.adapters.solidworks.Archive.Construction.System.PrincipalFrame import (
     PrincipalFrame,
 )
-from convert.adapters.solidworks.Core.Records.ReadPlanePose import ReadPlanePose
+from convert.adapters.solidworks.Core.Records.ReadPlanePose import (
+    ReadDatumPose,
+    ReadPlanePose,
+)
 from convert.adapters.solidworks.Core.Records.ReadPlaneOwner import ReadPlaneOwner
 from convert.adapters.solidworks.Core.Records.ReadLocalOwner import ReadLocalOwner
 from convert.adapters.solidworks.Container.Archive import (
@@ -88,6 +91,9 @@ from convert.adapters.solidworks.Resolved.Core import (
 
 if TYPE_CHECKING:
     from convert.adapters.solidworks.Core.Cut.CutSource import CutSource
+    from convert.adapters.solidworks.Core.TypedResolved.SavedBody.ReadSavedBlindBody import (
+        SavedBlindBody,
+    )
     from convert.adapters.solidworks.Resolved.RectanglePart import RectanglePart
 
 # this binding exists because shared behavior needs one stable value
@@ -285,6 +291,13 @@ def ApplySketchMut(StateData: DecodeState, Feature: NativeFeature) -> None:
         SketchEnd,
         StateData.PlaneOwners,
     )
+    BadRefs = (
+        BadPlaneRefs(
+            StateData.Resolved, SketchStart, SketchEnd, StateData.PlaneOwners[0]
+        )
+        if RefValue is None
+        else None
+    )
     Support, SupportSource, UnframedSupport = SupportPlaneRef(
         StateData.Resolved,
         SketchStart,
@@ -294,6 +307,7 @@ def ApplySketchMut(StateData: DecodeState, Feature: NativeFeature) -> None:
         StateData.LatestUnframed,
         StateData.PlaneById,
         StateData.UnframedPlaneIds,
+        BadRefs=BadRefs,
     )
     StateData.LatestSketch = DecodeSketch(
         StateData.Resolved,
@@ -1137,6 +1151,7 @@ class NativeOperation(NativeOpFrame):
     instance_count: int | None = None
     spacing_mm: float | None = None
     archive_spans: tuple[tuple[int, int, str], ...] = ()
+    creates_base_body: bool = False
 
 
 # this definition exists because focused behavior needs one stable owner
@@ -1195,6 +1210,7 @@ class NativeModel:
     bounding_box: NativeBoundingBox | None = None
     linear_display: LinearDisplay | None = None
     cut_source: CutSource | None = None
+    saved_blind_body: SavedBlindBody | None = None
 
 
 # this definition exists because focused behavior needs one stable owner
@@ -2602,12 +2618,16 @@ def SupportPlaneRef(
     UnframedFallback: int | None,
     Planes: dict[int, NativePlane],
     UnframedPlaneIds: frozenset[int],
+    *,
+    BadRefs: frozenset[int] | None = None,
 ) -> tuple[int, str, int | None]:
     if RefValue is not None and RefValue.plane_object_id in Planes:
         return (RefValue.plane_object_id, KRefSupportSource, None)
     Sources = ComponentPlane(DataValue, Start, EndValue)
     Framed = [Source for Source in Sources if Source in Planes]
     if Framed:
+        if BadRefs is not None and Framed[-1] in BadRefs:
+            return (Framed[-1], KStreamOrderSupportSource, None)
         return (Framed[-1], KRefSupportSource, None)
     Unframed = [Source for Source in Sources if Source in UnframedPlaneIds]
     if Unframed:
@@ -2615,6 +2635,29 @@ def SupportPlaneRef(
     if UnframedFallback is not None:
         return (FramedFallback, KUnresolvedSupportSource, UnframedFallback)
     return (FramedFallback, KStreamOrderSupportSource, None)
+
+
+# the compatibility scan cannot authenticate a pose whose authored owner failed
+def BadPlaneRefs(
+    DataValue: bytes,
+    Start: int,
+    EndValue: int,
+    OwnerValue: tuple[int, int, int] | None,
+) -> frozenset[int]:
+    if OwnerValue is None:
+        return frozenset()
+    Prefix = Struct.pack("<I", OwnerValue[0])
+    Result: set[int] = set()
+    for StartOffset in FindAll(DataValue, Prefix, Start, EndValue):
+        Offset = StartOffset + len(Prefix)
+        if Offset - 87 < Start or Offset >= EndValue:
+            continue
+        if ReadLocalOwner(DataValue, Offset - 85, EndValue) == (*OwnerValue, Offset):
+            continue
+        PoseValue = ReadDatumPose(DataValue, Offset, EndValue)
+        if PoseValue is not None:
+            Result.add(PoseValue[0])
+    return frozenset(Result)
 
 
 # this definition exists because focused behavior needs one stable owner

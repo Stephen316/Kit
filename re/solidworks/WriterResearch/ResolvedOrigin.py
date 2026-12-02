@@ -73,7 +73,7 @@ def ReadOriginRec(Cursor: ArchiveCursor, Generation: int) -> OriginState:
     Cursor.TakePointer((KSketchClass,), KDefinitionKind, CompactOnly=True)
     ReadOrigGeoMut(Cursor)
     ReadOrigViewMut(Cursor)
-    Support, ProfileState = ReadOriginTail(Cursor, Generation)
+    Support, _, ProfileState = ReadOriginTail(Cursor, Generation)
     return OriginState(
         Feature, Support.PartIndex, Support.FeatureId, Support.TimeValue, ProfileState
     )

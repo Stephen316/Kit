@@ -119,7 +119,9 @@ def solidworks_boss(document, sketch, frame, raw, tolerances):
         isinstance(definition, ExtrudeFeature)
         and definition.length is not None
         and definition.end_condition == "blind"
-        and boss.operation == "join"
+        and boss.operation in ("join", "create")
+        and type(boss.attributes.get("operation_code")) is int
+        and boss.attributes["operation_code"] == 0
         and not definition.symmetric
         and definition.second_length is None,
         "public SOLIDWORKS boss end or operation is unsupported",
@@ -128,6 +130,15 @@ def solidworks_boss(document, sketch, frame, raw, tolerances):
     stream = "Contents/Config-0-ResolvedFeatures"
     resolved = archive.require(stream)
     saved = ReadRectPart(archive.require("Contents/Config-0"), resolved, 19000)
+    require(
+        boss.operation == "join"
+        or (
+            saved.IsTerminalBaseBoss
+            and tuple(row.id for row in document.feature_timeline if row.operation)
+            == (boss.id,)
+        ),
+        "SOLIDWORKS create must be the archived terminal base Boss",
+    )
     operation = saved.Boss
     require(
         operation is not None
@@ -188,7 +199,8 @@ def solidworks_boss(document, sketch, frame, raw, tolerances):
     signed = definition.length.value * (-1 if definition.reversed else 1)
     return {
         "step_id": boss.id,
-        "operation": str(boss.operation),
+        "operation": "join",
+        "source_projected_operation": str(boss.operation),
         "selected_entities": loop,
         "native_profile_object": saved.Profile.ObjectIndex,
         "native_profile_ref_offset": reference.offset,
