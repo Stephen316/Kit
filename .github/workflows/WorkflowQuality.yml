@@ -33,6 +33,64 @@ jobs:
             const { SetPhase } = require(`${process.env.GITHUB_WORKSPACE}/.github/scripts/CiPhase.cjs`);
             await SetPhase({ github, context, core });
 
+  reviewer-preflight:
+    if: github.event_name == 'pull_request'
+    name: Reviewer process compatibility
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - *ReadPhase
+
+      - name: Set up uv
+        if: steps.phase.outputs.phase == 'legacy' || steps.phase.outputs.phase == 'pull_request'
+        uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+        with:
+          version: "0.12.5"
+          enable-cache: true
+          cache-dependency-glob: uv.lock
+      - name: Synchronize the locked test environment
+        if: steps.phase.outputs.phase == 'legacy' || steps.phase.outputs.phase == 'pull_request'
+        run: uv sync --frozen --extra dev --python 3.14
+      - name: Exercise reviewer collection and publication processes
+        if: steps.phase.outputs.phase == 'legacy' || steps.phase.outputs.phase == 'pull_request'
+        run: >-
+          uv run --no-sync --python 3.14 pytest
+          tests/Policy/ReviewBundle/BundleTests.py
+          tests/Policy/ReviewPublication/BudgetNoticeTests.py
+          tests/Policy/GeneratedCoverage/GeneratedBudgetTests.py
+          tests/Policy/Scheduling/SchedulerFlowTests.py
+          tests/Policy/InlinePhaseTests.py
+
+  bandit-preflight:
+    if: github.event_name == 'pull_request'
+    name: Bandit preflight
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - *ReadPhase
+
+      - name: Set up uv
+        if: steps.phase.outputs.phase == 'legacy' || steps.phase.outputs.phase == 'pull_request'
+        uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+        with:
+          version: "0.12.5"
+          enable-cache: true
+          cache-dependency-glob: uv.lock
+      - name: Synchronize the locked scanner environment
+        if: steps.phase.outputs.phase == 'legacy' || steps.phase.outputs.phase == 'pull_request'
+        run: uv sync --frozen --all-groups --all-extras --python 3.11
+      - name: Run the candidate Bandit rules before queue enrollment
+        if: steps.phase.outputs.phase == 'legacy' || steps.phase.outputs.phase == 'pull_request'
+        run: uv run bandit -q -r src Cli tools .github/scripts -x .venv,examples,modules,re,tests -s B101,B105,B314,B404,B405,B603,B607
+
   policy:
     if: >-
       always() && !cancelled() && (needs.pr-ci-reuse.outputs.phase == 'legacy' || needs.pr-ci-reuse.outputs.phase == 'merge_group')

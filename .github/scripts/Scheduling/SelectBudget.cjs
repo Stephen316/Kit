@@ -63,8 +63,8 @@ async function SelectBudget(Github, Context, Logger) {
     ),
   );
   Logger.setOutput("count", String(Count));
-  Logger.setOutput("max-tests", RuntimeEnabled ? "1000" : "1200");
-  Logger.setOutput("runtime-target", RuntimeEnabled ? "1200" : "0");
+  Logger.setOutput("max-tests", RuntimeEnabled ? "500" : "1200");
+  Logger.setOutput("runtime-target", RuntimeEnabled ? "600" : "0");
   Logger.info(
     `Native shards: ${Count}; GitHub hosted scheduling; trusted budget active: ${Enabled}`,
   );

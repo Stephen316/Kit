@@ -1,7 +1,7 @@
 {
   "SchemaVersion": 1,
   "ObservedOn": "2026-12-01",
-  "MainRevision": "304b8b6ec5914c0cfcc3aca4fcc0c88d905e6887",
+  "MainRevision": "daa55e83a15e08c33b0ba95c8ac3f4632ae6fb2c",
   "ScopeLinks": [
     {
       "ScopeId": "sw:family:sketchconics:circle",
@@ -1170,7 +1170,9 @@
       "Owner": "jdharcourt",
       "Agent": "T3 Code Codex session d4a0abca-0c36-4016-86a6-6e5046edcfe1, gpt-6.1-sol high",
       "Runner": "OpenAI",
-      "Dependencies": ["PlanningViews"],
+      "Dependencies": [
+        "PlanningViews"
+      ],
       "Source": "Documentation/Changes/Research/Automation/AutomationRegisterMergeReconciliation.md",
       "Exit": "Fresh generated baseline, all seven real context reconstruction/refusal cases and current-head PR checks; native queue acceptance before merge",
       "Branch": "codex/automation-register-pr288-status",
@@ -1681,6 +1683,58 @@
       "Evidence": "re/Fusion/OffsetAdmission20261127/README.md",
       "ParentTask": "A05",
       "ProjectSync": "Pending project read access; existing remote claims unchanged; delivery PR assignee jdharcourt verified"
+    },
+    {
+      "Id": "QueueEarlyRegression20261201",
+      "Name": "Catch recurring queue regressions on PRs and shorten Linux shard workloads",
+      "Status": "active",
+      "Owner": "jdharcourt",
+      "Agent": "T3 Code Codex current queue-failures-20261201 session",
+      "Runner": "OpenAI",
+      "Parent": "AccountReviewer",
+      "Dependencies": [],
+      "Source": "Documentation/Changes/Ci/Testing/EarlyQueueRegressions.md",
+      "Branch": "fix/queue-failures-20261201",
+      "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/448",
+      "VerificationRevision": "170b32b19e8aa753cb95f4d541cf41b5ebb89108",
+      "Verification": "500 reviewer, publication, scheduler and CI aggregation process checks passed locally in 98.41 seconds; planning freshness, scoped formatting and diff checks passed; remote CI and configured review pending",
+      "Exit": "Reviewer regression processes and Bandit execute on PRs; smaller runtime-planned queue shards preserve complete candidate coverage; current-head PR checks and configured approval pass",
+      "Blocker": "Native project sync unavailable: token lacks read:project; full ci-speedup audit timed out at its fixed 900-second collection limit with no findings report; queue acceptance remains deferred without merge authorization",
+      "QueueAttempts": [
+        {
+          "Revision": "56ce3a94216b415bf406fc1c4b1bfd80082bd827",
+          "Run": "https://github.com/TryUniCAD/Kit/actions/runs/46766154125",
+          "Status": "failed",
+          "Cause": "New preflight jobs omitted inline trusted phase selection; two InlinePhaseTests scenarios failed",
+          "Repair": "Add ReadPhase and phase admission to both preflights; run the inline workflow process contract on PRs",
+          "Acceptance": "unverified; repaired-head CI, approval and queue acceptance pending"
+        },
+        {
+          "HeadRevision": "092645ee33508827768fe645ee9486de8f0ea821",
+          "BaseRevision": "510ac410920f4ec0a9f7fbb2981808a8207a0385",
+          "Status": "removed",
+          "Cause": "merge_conflict with preceding PR 396 planning changes; no candidate created",
+          "RepairBase": "674af69c779e92bd936d917728331047c3ae20f9",
+          "Acceptance": "repaired-head CI, approval and queue acceptance pending"
+        },
+        {
+          "HeadRevision": "356fc2332c419552575ed249d09d5f97ee825ecd",
+          "BaseRevision": "674af69c779e92bd936d917728331047c3ae20f9",
+          "Status": "removed",
+          "Cause": "merge_conflict after PR 367 updated generated planning views on main",
+          "RepairBase": "daa55e83a15e08c33b0ba95c8ac3f4632ae6fb2c",
+          "Acceptance": "repaired-head CI, approval and queue acceptance pending"
+        },
+        {
+          "Revision": "a13ba8d53b4918ad61c7514aa295f1e3cc072cf5",
+          "HeadRevision": "eecdc0cec53f759ad0c6e6cf64853037f473d3d4",
+          "Run": "https://github.com/TryUniCAD/Kit/actions/runs/46775925697",
+          "Status": "failed",
+          "Cause": "GeneratedBudgetTests fixture calculated negative padding before accounting for existing lossless target sharing",
+          "Repair": "Account for identical target snapshots in pressure calculation; preserve byte cap and all coverage assertions; run case on PRs",
+          "Acceptance": "repaired-head CI, approval and queue acceptance pending"
+        }
+      ]
     }
   ],
   "Dependencies": {

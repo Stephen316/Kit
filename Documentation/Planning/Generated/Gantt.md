@@ -162,6 +162,7 @@ flowchart LR
   A08 --> SwarmSharedClosure
   A13 --> SwarmSharedClosure
   A05c-FusionOffsetReader20261127["A05c-FusionOffsetReader20261127: Bounded signed offset circular SDK and CLI reader"]
+  QueueEarlyRegression20261201["QueueEarlyRegression20261201: Catch recurring queue regressions on PRs and shorten Linux shard workloads"]
 ```
 
 Source gates and detailed child prerequisites remain binding.

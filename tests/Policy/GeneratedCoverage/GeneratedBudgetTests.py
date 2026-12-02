@@ -20,6 +20,11 @@ def CheckPlanBudget(TmpPath: Path) -> None:
             Source.get("after"), str
         ):
             Source["patch"] = None
+        if isinstance(Source.get("target"), str) and Source["target"] == Source.get(
+            "before"
+        ):
+            Source["target"] = None
+            Source["target_matches_before"] = True
     PullData = CastValue(dict[str, object], Request["PullData"])
     Padding = 870000 - len(JsonTools.dumps(Initial).encode())
     assert Padding > 0
@@ -28,6 +33,10 @@ def CheckPlanBudget(TmpPath: Path) -> None:
     Context = JsonTools.loads(Content)
     assert len(Content.encode()) <= 900000
     assert Context["input_complete"] is True
+    assert Context["body"] == PullData["body"]
+    assert any(
+        Source.get("target_matches_before") is True for Source in Context["files"]
+    )
     assert not any("omitted" in Source for Source in Context["files"])
     assert (
         len([Source for Source in Context["files"] if "verified_generated" in Source])

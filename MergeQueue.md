@@ -14,6 +14,9 @@ queue commits, where PR reviewers do not report. Native review requirements
 apply to PR readiness through the reviewer workflow below. Inspect the
 checked-in desired ruleset and live rules separately.
 
+PRs also run [early reviewer regression and Bandit checks](Documentation/Changes/Ci/Testing/EarlyQueueRegressions.md).
+Runtime-enabled Linux shards target 600 test-seconds and at most 500 cases; the full candidate suite remains required.
+
 ## Validation phases
 
 The [post-merge rationale audit](Documentation/Changes/Ci/PostMergeQueueAudit.md)
@@ -162,7 +165,7 @@ The plan [reuses verified results](Documentation/Changes/QueueTestReuse.md) of t
 Every other collected test runs in a shard.
 Each shard holds at most 1,200 tests, which is 300 tests for each CPU of its 4-CPU runner.
 Measured Linux durations can request additional shards with a 256-shard runtime budget.
-The trusted Enterprise marker enables a 1,200-test-second runtime target and a 1,000-test cap independently of live queue batching settings.
+The trusted Enterprise marker enables a 600-test-second runtime target and a 500-test cap independently of live queue batching settings.
 Earlier markers retain their live-settings guard; native platform expansion keeps its separate settings and audit checks.
 See [Enterprise runtime activation](Documentation/Changes/Ci/Scheduling/EnterpriseRuntimeActivation.md).
 The count cap takes precedence if it requires more shards.

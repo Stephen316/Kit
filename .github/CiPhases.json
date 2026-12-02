@@ -8,7 +8,12 @@
     "SteeringSync.yml": ["Verify repository skill"],
     "WorkflowPins.yml": ["Verify immutable workflow dependencies"],
     "RationaleComments.yml": ["Verify rationale comments on changed sources"],
-    "WorkflowQuality.yml": ["Zizmor", "actionlint"]
+    "WorkflowQuality.yml": [
+      "Zizmor",
+      "actionlint",
+      "Reviewer process compatibility",
+      "Bandit preflight"
+    ]
   },
   "MergeQueue": {
     "PythonQuality.yml": ["Pyright", "Mypy"],
