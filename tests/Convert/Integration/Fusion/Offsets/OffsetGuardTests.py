@@ -9,9 +9,15 @@ from convert.adapters.registry.RegistryErrors import AdapterNotFoundError
 from tests.Convert.Integration.Fusion.Offsets.MakeOffsetLabel import MakeOffsetLabel
 from tests.Convert.Integration.Fusion.MakeOffsetPlane import MakeOffsetPlane
 from tests.Convert.Integration.Fusion.Offsets.ChangeOffset import ChangeOffset
+from tests.Convert.Integration.Fusion.DualSide.Admission.ReadAdmitCases import (
+    ReadAdmitCases,
+)
+from tests.Convert.Integration.Fusion.DualSide.Admission.CheckAdmitDoc import (
+    CheckAdmitDoc,
+)
 
 
-# new start support must preserve refusals for unqualified frames and tapered source states
+# offset starts retain frame refusals while separately qualified drafts need complete measured admission
 @MarkTests.parametrize("CaseIndex", (0, 1, 2))
 def CheckStartScope(CaseIndex: int) -> None:
     FixtureRoot = (
@@ -22,6 +28,13 @@ def CheckStartScope(CaseIndex: int) -> None:
     ]
     Source = FixtureRoot / Sample["file"]
     assert HashBytes(Source.read_bytes()).hexdigest() == Sample["sha256"]
+    if Sample["reason"] == "taper":
+        Qualified = tuple(
+            Entry for Entry in ReadAdmitCases() if Entry.Digest == Sample["sha256"]
+        )
+        assert len(Qualified) == 1
+        CheckAdmitDoc(OpenDocument(Source), Qualified[0])
+        return
     with RaisesError(ValueError):
         _ = OpenDocument(Source)
 

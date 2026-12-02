@@ -8,7 +8,7 @@ from convert.adapters.Fusion.Native.Parameters.CheckBinding import CheckBinding
 
 # each extent role must retain its own reciprocal parameter before neutral projection
 def ReadExtentBind(
-    Graph: NativeGraph, Context: ExtrudeContext
+    Graph: NativeGraph, Context: ExtrudeContext, AllowBothTaper: bool = False
 ) -> tuple[NativeNode, ...]:
     ExtentBindings: tuple[NativeNode, ...] = (Context.Along, Context.Taper)
     if Context.Extrude.Fields["rAgainstDistance"] is not None:
@@ -26,7 +26,7 @@ def ReadExtentBind(
             Against.Fields["unit"] != "mm"
             or NumberValue(Against.Fields["value"]) <= 0
             or SecondTaper.Fields["unit"] != "deg"
-            or NumberValue(SecondTaper.Fields["value"]) != 0
+            or (not AllowBothTaper and NumberValue(SecondTaper.Fields["value"]) != 0)
         ):
             raise ValueError("Unsupported native second side distance or taper")
     if Context.Extrude.Fields["profileOffset"] is not None:

@@ -16,6 +16,7 @@ checked-in desired ruleset and live rules separately.
 
 PRs also run [early reviewer regression and Bandit checks](Documentation/Changes/Ci/Testing/EarlyQueueRegressions.md).
 Runtime-enabled Linux shards target 600 test-seconds and at most 500 cases; the full candidate suite remains required.
+PRs also run [conversion contract compatibility](Documentation/Changes/Ci/Testing/Refusals/ConversionContractPreflight.md): complete document and Python compatibility modules, real rim SDK/JSON reads, installed-CLI conversion refusals and cold SOLIDWORKS source guards. The owner explicitly authorized this permanent PR-phase check on 2026-12-02 even if its complete hosted duration exceeds the general 45-second split. The same cases remain in complete candidate acceptance; their PR outcomes do not replace candidate results.
 
 ## Validation phases
 

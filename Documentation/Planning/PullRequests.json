@@ -1,7 +1,7 @@
 {
   "ObservedOn": "2026-12-01",
   "Repository": "TryUniCAD/Kit",
-  "Purpose": "Reconciled recorded forge observations from both merge parents; PreviousObservation retains incoming revision-bound metadata where newer timestamped branch observations differed. Individual observations are checkpoints, not current readiness or acceptance evidence.",
+  "Purpose": "Reconciled recorded forge observations from both merge parents; PreviousObservation retains incoming revision-bound metadata where newer timestamped branch observations differed. Individual observations are checkpoints, not current readiness or acceptance evidence. PR 397 alone refreshed on 2026-12-02 before the documented main integration; other observations retain their original times.",
   "PullRequests": [
     {
       "number": 409,
@@ -406,7 +406,12 @@
           "isDraft": false,
           "observedOn": "2026-12-01"
         }
-      }
+      },
+      "headSha": "afab2650a069be42c90fe5611f21219a1412008f",
+      "baseSha": "075bb51f35f79de903add5ec72c8bb2eedb809a0",
+      "observedOn": "2026-12-02",
+      "observedAt": "2026-12-02T15:03:32.351687+00:00",
+      "mergeability": "conflicting"
     },
     {
       "number": 383,

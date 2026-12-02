@@ -757,6 +757,23 @@ Codex session `t3-200d02f6-b33e332937145a5b` owns only the bounded planning and 
 That follow-up uses no native CAD resource and exits after current-head CI, configured approval, native queue acceptance and verified merge.
 Native organization-project synchronization remains pending because the available credential lacks project scope.
 
+## A05c-FusionOffsetReader20261127
+
+Codex owns this checking production-reader extension on `feat/fusion-offset-sdk-reader-20261127`, based on fresh main `91a73de348894a5791a51b977cd6fe0fe677a617`.
+Dependencies are A05a/A05c, the signed-offset native campaign on PR #395, the existing typed native graph and circular journal/snapshot proof, and the shared CLI/test planner.
+The child claim is recorded on PR #94; delivery is [PR #396](https://github.com/TryUniCAD/Kit/pull/396).
+Scope is identity-XY single-circle, untapered NewBody, positive unequal two-sided distance extents and an independently owned signed OffsetStart.
+The [package](../../../re/Fusion/OffsetAdmission20261127/README.md) pins both native source groups, production candidates, reader outcomes and retained failures.
+The first candidate `23be702fd32d3092d98974c725bcc9d3b95fe0ee` admits 109 XY files, preserves 30 placement refusals and passes 1,447 native geometry/role/receipt comparisons.
+Final binding decomposition `7ce58d3962f89c5c184e1fd993126e4927f9d73d` repeats 109 strict reads, 30 refusals and 1,447 passing comparisons; all sixteen prior-corpus documents retain their baseline hashes.
+All graphs retain read-only status; no writer, target acceptance or broader frame/operation/taper support is added.
+The local integration run at `e1bd1b2a5dada493309f5b94e0f2a8b4561d4f30` passes all 64 SDK/CLI/archive/export cases; independent production and provenance audits are complete, including refusal-control provenance repair.
+Current-head hosted CI and configured approval remain required; the configured review service reports exhausted credits.
+Exit requires current-head CI/review and preserves broader source and target acceptance gaps.
+The [change entry](../../Changes/Fusion/Readers/FusionOffsetStartReader.md) records usage and limits.
+Planning PR #392 is merged; this existing child is linked in [repository planning](../../Planning/Links.json). Remote project synchronization remains pending because the available credential lacks project read access.
+The 2026-11-28 queue repair retains this same child, owner and delivery branch. Its entry was moved beside the A05 reader work to avoid the independent PR #395 insertion; no decoder or worker behavior changes. Requeue requires fresh current-head CI and configured approval. The prior 68 passing PR checks do not qualify the repaired head or queue candidate.
+
 ## A06 comparison implementation and qualification
 
 ### A06g-BulkDecodedComparison: standalone bulk command
@@ -1387,3 +1404,88 @@ Full graphics, previews, face selection and public publication remain open.
 No CAD resource is reserved. Native project status, runtime and assignee sync
 remain pending because the authenticated token lacks read:project.
 The explicit planning claim is retained in Links.json.
+
+## A16-DecodedReadWrite20261127
+
+Queue candidate `cd76f8ac01e3bd1a6ad8a8e435cc34cc7cda27d4` failed three jobs because reader progress exposed later unchanged strict refusal boundaries. The [native refusal compatibility repair](../../Changes/Ci/Testing/Refusals/NativeRefusalCompatibility.md) changes two test files only: exact destination-specific rim errors and the cold resolved-manager refusal, with source-file/archive-stream immutability retained. Accepted dependency updates are integrated at main `abf487face65f1e88e7bf1a82095c19b5f0c0315`. All39 selected process cases pass against the [recorded source-bound composition](../../Changes/Ci/Testing/Refusals/NativeRefusalCompatibility.json); fresh hosted CI/review and complete Windows/Linux candidate acceptance remain pending. No production or native-acceptance requirement changes; project synchronization remains unavailable.
+
+T3 Code Codex `/root` continues the authorized queue integration on `fix/pr397-conflicts-20261130`, delivery PR #397, merging accepted main `948436f2aa440e18642270d7c9935efb7c2af7a1` into head `908ce3b994f980491f8264bf15a351d4d6ca7e42`. Only generated views conflict; merged source records and the existing generator are retained. The [accepted-main verification](../../Changes/Fusion/Readers/FusionAcceptedMainIntegration.md) records 105 passing SDK/CLI process cases in 103.15 seconds with uv0.12.5 and Python3.14.6, including cold-read and format-specific measurement dispatch. Fresh current-head CI, configured review and complete native queue acceptance remain pending. The separate #340/#343/#345 reader stack remains blocked by required #121 implementation, which the user excluded; no reader ownership or native acceptance claim changes. Native project synchronization remains unavailable.
+
+The 2026-11-30 conflict repair by T3 Code Codex `/root` on `fix/pr397-conflicts-20261130` integrates main `e256f46be00f033df297b769d39ad7309c00d5d7` into delivery PR #397. It retains independent planning claims and combines style-owner admission with frame and offset validation. Existing native acceptance gaps and the project access blocker remain unchanged.
+
+Codex owns the user-requested full decoded SOLIDWORKS/Fusion SDK and CLI read/write programme on `feat/decoded-cad-read-write-20261127`, from fresh main `91a73de348894a5791a51b977cd6fe0fe677a617`.
+Status is active; delivery is [PR #397](https://github.com/TryUniCAD/Kit/pull/397). Full implementation and native acceptance remain unfinished.
+Review follow-up on head `8931f6853d76a618e1e7f90f057e1f34db72f587` repairs historical Windows audit selection for the two new CAD suites. Twelve selector process cases passed; [evidence and limits](../../Changes/Ci/Testing/HistoricalCadSuiteSelection.md) retain remote Windows and merge-group acceptance as pending. Owner is Codex root, T3 session `35f4eae9-0c26-4494-81bc-446f70f8226e`; no native resource is claimed. Complete reviewer source coverage remains independently blocked.
+Dependencies are the existing A04/A05/A11/A12/A13/A14 contracts, recorded native sources, proven grammar, shared research controller and licensed exclusive oracles.
+The claim and coordination are recorded on PRs #94, #121 and #299; existing PRs #244/#297/#299/#303/#396 retain their delivery scopes.
+Planning PR #392 is merged; the decided parent and eight children are linked in [repository planning](../../Planning/Links.json), with generated views and stage-specific evidence. Project synchronization retains its separately reported access and ownership limits.
+
+| Child                              | Decided scope                                                                                            | Owner                   | Status | Exit                                                                                                                                                              |
+| ---------------------------------- | -------------------------------------------------------------------------------------------------------- | ----------------------- | ------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| A11-GeneratedOffsetSpan20261127    | Source-free XY circular two-sided signed-offset generation and SDK/CLI admission                         | Codex root              | active | Complete generated field rules, native held-out edits/restoration/rebuild/save/fresh reopen, strict public reads/writes and shared-suite acceptance               |
+| A11-CircularStatePromotion20261127 | Complete typed-state preservation and candidate qualification for existing circular extent readers       | Codex Fusion worker     | active | Exact generated candidates pass native lifecycle and source preservation; neutral-distance generation remains distinct                                            |
+| A12-ReverseBlindBoss20261127       | Generative reverse blind line-loop boss direction and coupled reader/body proof                          | Codex SOLIDWORKS worker | active | Native source-admitted direction/body grammar and held-out editable generated candidates pass public SDK/CLI and native acceptance                                |
+| A11-DualDraftGeometry20261127      | Generic two-sided circular draft BRep and complete mass comparison against committed native observations | Codex Fusion worker     | active | Independent side geometry, complete mass tensor and archive counterexamples pass; strict projection retains separate identity, snapshot, material and scene gates |
+
+`A11-DualDraftRead20261127` is a decided active child owned by Codex root, with live-history/tag and saved-snapshot validators delegated to the two existing workers.
+Its scope is strict SDK/CLI reading of independently drafted XY circular two-sided NewBody sources from the committed native corpus.
+Dependencies are the complete analytic geometry/mass proof, existing graph/parameter/material/scene policy and separately owned offset work in PR #396.
+Exit requires full parameter, identity, live-history, snapshot and auxiliary validation, source-backed SDK/CLI measurements and serialized refusal counterexamples.
+Public writing, native acceptance and non-XY placement remain separate unfinished requirements; no oracle session is requested.
+Its composed public proof reads 54 drafted XY states plus two controls, retains twelve XZ refusals and rejects 42 serialized corruptions.
+All 371 combined integration cases pass, and sixteen pre-existing control documents retain their exact hashes against the previous pinned SDK.
+The [source-bound receipt](../../../re/Fusion/DecodedPromotion20261127/DualAdmissionPublic/Verification.json) retains static checks, independent review and failed fixture attempts.
+The completed [pinned CLI replay](../../../re/DecodedReadWrite20261127/README.md#independent-draft-reader-replay) at `2d40034ae` records 56 strict reads and twelve refusals, exit `3`, with all 114 artifacts retained.
+Accepted receipts keep their native acceptance finding and unqualified status; no conversion acceptance is inferred.
+
+The [change entry](../../Changes/Research/Encoder/Promotion/Decoded/DecodedFeatureWriterPromotion.md) links both complete family inventories and revision-bound prototype evidence.
+`A11-DualDraftFrame20261127` is a decided active offline child, owned by Codex root with the existing two workers.
+It investigates the twelve stored XZ circular draft sources, deriving frame rules from `frame` and reserving `holdout_a` for verification.
+Dependencies are the completed bounded XY reader, source API transforms and complete live/snapshot correspondence.
+Exit requires actual frame/axis ownership, world-space geometry and mass, strict SDK/CLI reads, preserved XY controls and encoded frame counterexamples.
+No shared decoder change is authorized until the frame rule and ownership are recorded; native writing and acceptance remain separate.
+The recorded source-selected rule now passes six discovery and six reserved XZ states without refitting.
+The composed public reader admits all 68 source files, including the twelve earlier placement refusals, with world geometry and mixed-space snapshots preserved.
+The original 56 XY document hashes remain identical against pinned SDK `2d40034ae` after canonical identity compatibility was restored.
+The [frame source receipt](../../../re/Fusion/DecodedPromotion20261127/DualFramePublic/Verification.json) retains encoded counterexamples, historical source versions and exact verification.
+All 442 composed integration cases pass. The separate [clean pinned CLI replay](../../../re/DecodedReadWrite20261127/README.md#principal-frame-draft-reader-replay) at `6087ed24c` reads all 68 committed sources strictly, with zero refusals/partial/error outcomes, exit `0`, and 138 exact artifacts retained.
+All receipts retain their independent acceptance finding and unqualified status; writing and conversion remain unfinished.
+Thirteen source-free Fusion span candidates pass typed equality and 117 role/cache comparisons; sixteen separate reconstruction candidates pass 128 graph checks and 48 state cycles.
+SOLIDWORKS reverse candidates and genuine saved controls retain their explicit typed-grammar, geometry and native-acceptance gaps.
+The subsequent offline phase adds bounded reversed cold-part reading and carries neutral reversal through the existing generative preparation pipeline.
+Fifty-nine combined SOLIDWORKS archive/process integration cases pass, including forward compatibility and atomic refusal of missing or mismatched measurements.
+Six neutral candidates regenerate the committed hashes after cold SDK reading and JSON restoration.
+The [reader entry](../../Changes/Solidworks/Inspection/Parts/SolidworksReverseColdBoss.md) and [preparation entry](../../Changes/Solidworks/Construction/SolidworksReverseBossPreparation.md) state the exact boundary.
+The Fusion child adds a generic independent-side BRep builder and compares actual committed journals with recorded API observations.
+Its 80 archive integration cases include 748 complete mass-cache comparisons and eleven serialized mass counterexamples.
+At that geometry-only checkpoint, persistent tags/progenitors, full snapshots and material/scene/graphics admission remained unfinished; the later bounded XY and principal-XZ reader phases above implement their recorded strict source boundary.
+Production acceptance flags and exact native measurement gates remain unchanged.
+The native API status request timed out before any job submission; native candidate validation is waiting for transport recovery while offline implementation continues.
+Exit for the full task requires every evidenced decoded family to have complete semantic reading and donor-free generative writing through the shared SDK/CLI, with independent target acceptance and current-head CI/review.
+
+Pinned background CLI replay at source `4a29c48fc` and SDK `7ce58d396` accepts sixteen Fusion reconstructions, retains thirteen generated-span refusals and thirteen explicit fallback outcomes, and accepts three SOLIDWORKS forward candidates while refusing three reversed candidates. [Documents, receipts and outcomes](../../../re/DecodedReadWrite20261127/README.md#committed-file-cli-replay) remain retained.
+Those replay outcomes describe the earlier checkpoint; the bounded reversed reader phase retains them and requires a separately pinned current-source replay.
+The subsequent [clean pinned replay](../../../re/DecodedReadWrite20261127/README.md#bounded-reversed-reader-replay) at `08df1da93` reads all six SOLIDWORKS candidates with models and native calls disabled.
+Each new receipt retains forty unresolved items; full conversion and native qualification remain unfinished.
+The original failed supervisor setup and its separately submitted successful host-execution job remain distinct evidence.
+
+### A12-ColdCliParity20261127
+
+Codex root owns this decided active A16 child on PR #397. Scope is ordinary CLI parity with the existing exact measured SOLIDWORKS cold-read regeneration route; dependencies are `IsColdRead`, complete `CheckColdRead` equality and unchanged native measurement publication. Existing broader writer owners retain their scopes. The inventory audit reproduces two SDK successes and two CLI refusals at `NativeFeature` for the same measured Skew/Step inputs. Exit requires archive/process SDK/CLI parity, exact output hashes, altered-source and stale/missing receipt refusals, preservation of destinations and current-head checks. No new native acceptance is inferred.
+The final archive/process run passes all 79 cases; the [exact parity proof](../../../re/solidworks/DecodedPromotion20261127/ColdCliParity/README.md) retains both SDK/CLI outputs, existing native reports, failures and source-bound verification.
+
+### A11-RimFilletRead20261127
+
+Codex root owns this decided active A16 offline child on PR #397, with the existing Fusion evidence worker. Scope is complete neutral recovery for the 22 measured constant-radius top circular-rim fillet sources retained by merged PR #301. Dependencies are its typed/native evidence, owned radius and selected physical rim, complete live/snapshot geometry, mass, materials, scene and source-history preservation. PR #301 delivered snapshot transport and retained neutral projection as unfinished; no active overlapping owner was found on that merged delivery. Initial work records missing semantic joins before any shared reader change. Exit requires frozen rules on discovery inputs, sealed independent verification and serialized counterexamples, public SDK/CLI source reads and complete control preservation. Writer generation and new native lifecycle acceptance remain separate requirements. Models and CAD API calls remain disabled; no oracle lease is acquired.
+
+The rim child now implements the bounded strict SDK/CLI reader: all 22 source archives preserve their selected physical rim, four live roles and six files' unused user height, with complete graph, live history, snapshot and mass proof. The neutral `RadiusFillet` definition binds IDs rather than copied values and rejects malformed selection/body/predecessor/profile histories. Its 22 offline radius edit/restoration predictions match recorded native observations; source output remains read-only. The composed integration run passes all 775 relevant cases, including prior Fusion, SOLIDWORKS and CLI controls. [Reader contract](../../Changes/Fusion/Readers/FusionCircularRimReader.md), [bound model](../../Changes/Interchange/Fillets/BoundRadiusFillet.md), [public evidence](../../../re/Fusion/DecodedPromotion20261127/RimPublic/README.md). The original eleven mass refusals, snapshot representation failures, six unused-height refusals and initial fixture mistakes remain retained. A new central-tensor hypothesis uses unchanged tolerances and a separately frozen six-source comparison; the subsequent rim pass is explicitly post-exposure. The [clean committed-file replay](../../../re/DecodedReadWrite20261127/README.md#circular-rim-reader-and-compatibility-replay) at `bcabfa069ab3dd0547e031341ec547aefe255b68` admits all 22 rim and 68 preceding draft/control sources strictly, with zero rejected/partial/error outcomes and exit `0`; all 182 exact artifacts retain unqualified/native acceptance findings. Current-head checks remain separate; full A16 writing/native acceptance is unfinished.
+
+## A16-ConversionContracts20261202
+
+The exact complete five-module preflight passes all72 cases without skips in10.95 pytest seconds at `c2f35b869d5d1d1fbc7244a94b3aeedfdc580105`, using matching CLI/research Git roots and the installed launcher. All73 existing phase/aggregation process checks pass in4.55 seconds; direct aggregation rejects every unsuccessful outcome for the new required PR report. The [receipt](../../Changes/Ci/Testing/Refusals/ConversionContractPreflight.json) records source hashes and separate shallow-fixture proof. The hosted job at `afab2650a069be42c90fe5611f21219a1412008f` subsequently passes all 72 cases in 18.77 pytest seconds and 61 total job seconds including setup. All 72 PR checks and configured approval pass on that revision; complete candidate acceptance remains pending.
+
+Codex root through T3 Code `/root`, gpt-6.1-sol high, owns the user's requested permanent PR conversion-contract preflight on delivery PR #397 and branch `feat/decoded-cad-read-write-20261127`, integrated through local `fix/pr397-conflicts-20261130`. This bounded CI scope reuses the existing serialization, SDK JSON and installed-CLI compatibility modules and shared workflow pins and phase selection. It has no new native-resource claim and retains the format owners and their acceptance gaps.
+
+Candidate `c7fada9134d375d3f6ad057d51edf784bf12f8b5` exposed two exact-registry fixtures that omitted the deliberately registered `RadiusFillet` model. Prior candidates exposed obsolete strict-refusal diagnostics after reader progress. The [conversion contract preflight](../../Changes/Ci/Testing/Refusals/ConversionContractPreflight.md) records the current repair and exact verification. Exit requires corrected exact type/key contracts, full selected modules in PR CI, current-head CI/review and complete candidate acceptance. The user explicitly authorizes this targeted PR coverage even if observed job duration exceeds the existing45-second allocation threshold. Native project synchronization remains unavailable; native CAD acceptance is not established by this scope.
+
+PR #296 documentation-only main `075bb51f35f79de903add5ec72c8bb2eedb809a0` is integrated into the preceding approved `afab2650a069be42c90fe5611f21219a1412008f` head. The existing generator resolves three generated planning conflicts from combined sources; executable sources, test coverage and CI gates are unchanged. Fresh merged-head CI and configured review remain required before queue enrollment. Native project synchronization is still unavailable.

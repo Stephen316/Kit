@@ -12,6 +12,7 @@ gh workflow run MergeQueue.yml --ref WORKFLOW_BRANCH -f audit_sha=FULL_SOURCE_SH
 ```
 
 The workflow branch selects the audit harness; `audit_sha` selects the code under verification.
+The Windows selector permits [historically absent CAD suites](HistoricalCadSuiteSelection.md) only for manual audits; an existing suite without collected cases still fails.
 The public-checksum scanner probe uses the harness commit's fixture and policy.
 The actual full-history secret scan retains the selected source revision and its own policy.
 Keep those two revisions distinct in reports.

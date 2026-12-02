@@ -1,0 +1,11 @@
+# Preserve current native conversion refusal boundaries
+
+PR #397's merge candidate `cd76f8ac01e3bd1a6ad8a8e435cc34cc7cda27d4` failed refusal-message assertions in [Windows research CLI shard 4](https://github.com/TryUniCAD/Kit/actions/runs/46859198607/job/143383923943), [Linux shard 12](https://github.com/TryUniCAD/Kit/actions/runs/46859198751/job/143384347396) and [Linux shard 7](https://github.com/TryUniCAD/Kit/actions/runs/46859198751/job/143384347112). All failed operations still refused their input; the fixtures named obsolete earlier boundaries.
+
+The native rim sources now reach writer eligibility. Fusion rejects their incomplete portable feature history; SOLIDWORKS rejects typed material density and color. The generated rim controls still fail strict native class admission. The eight existing CLI cases now require the exact destination-specific JSON `ValueError`, exit 1, no created output and an unchanged source digest. No production guard changes.
+
+Accepted #440 decodes populated ghost configuration records, so the eight P03 reverse-source controls reach the existing cold resolved-manager check. That check rejects `cmgr_f658=1` when source mode is disabled. The fixture now requires that exact anchored `BodyUnsupported` message and preserves both the input file bytes and a copied archive-stream snapshot. It does not admit these sources or enable a native writer.
+
+All 16 selected rim process cases pass in 15.26 seconds at committed composition `9503532814f2dc94cb653197d26a9be4acf905bd`, using a separate research checkout at that exact revision. This includes six header-refusal controls with existing destinations and two positive complete-model reconstruction cases. The complete reverse-part integration directory passes all 23 cases in 8.81 seconds with the final copied-snapshot assertion. The [receipt](NativeRefusalCompatibility.json) records commands, revisions, source hashes and the worktree difference for the reverse run.
+
+The runtime is CPython 3.14.6 on macOS. Fresh hosted Windows/Linux execution, current-head CI and review, and complete native merge-group acceptance remain required. No new native CAD acceptance is claimed. See the [refusal precedence gotcha](../../../../Gotchas/Ci/Testing/Refusals/NativeRefusalPrecedence.md).

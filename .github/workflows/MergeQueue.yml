@@ -424,6 +424,8 @@ jobs:
         ^tests/Research/Inference/Authoring/Recipes/
         ^tests/Research/Inference/BuilderDevelopment/
         ^tests/Convert/Solidworks/PlainWriting/PlainCliTests\.py::TestMeasuredCli$
+        ^tests/Convert/Solidworks/PlainWriting/Cold
+        ^tests/Convert/Integration/Fusion/RimFillet/Public/
     defaults:
       run:
         shell: bash
@@ -474,6 +476,8 @@ jobs:
               '^tests/Policy/Shards/PlatformPlanTests\.py::') AuditSuite=tests/Policy/Shards/PlatformPlanTests.py ;;
               '^tests/Research/Inference/Authoring/Recipes/') AuditSuite=tests/Research/Inference/Authoring/Recipes ;;
               '^tests/Research/Inference/BuilderDevelopment/') AuditSuite=tests/Research/Inference/BuilderDevelopment ;;
+              '^tests/Convert/Solidworks/PlainWriting/Cold') AuditSuite=tests/Convert/Solidworks/PlainWriting/ColdCliTests.py ;;
+              '^tests/Convert/Integration/Fusion/RimFillet/Public/') AuditSuite=tests/Convert/Integration/Fusion/RimFillet/Public ;;
               *) exit 1 ;;
             esac
             test "$AuditEvent" = workflow_dispatch

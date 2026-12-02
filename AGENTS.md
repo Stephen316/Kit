@@ -131,7 +131,9 @@ read its complete standards index and every applicable rule before coding.
   Keep automated review out of the allowlist and its workflows. Run Pyright,
   Mypy and Python steering in both phases. Assign other validations to one phase using its complete observed job duration. Jobs below
   45 seconds, including light change-range checks, run on PRs. Jobs at or above
-  45 seconds run on merge-group candidates. Security scans and test planning
+  45 seconds run on merge-group candidates. The owner-authorized conversion contract
+  preflight is a permanent PR-phase exception; retain its complete candidate coverage
+  and the allocation recorded in `MergeQueue.md`. Security scans and test planning
   run on the candidate. Preserve the former job set during trusted-base rollout
   until the phase-version marker reaches the base revision. A test module reuses
   a passing result only from an accepted ancestor candidate when every file and

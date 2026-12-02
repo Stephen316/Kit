@@ -1,0 +1,68 @@
+{
+  "Revision": "c2f35b869d5d1d1fbc7244a94b3aeedfdc580105",
+  "ResearchRevision": "c2f35b869d5d1d1fbc7244a94b3aeedfdc580105",
+  "Python": "3.14.6",
+  "ReturnCode": 0,
+  "Seconds": 11.354,
+  "CaseCounts": {
+    "passed": 72,
+    "failed": 0,
+    "skipped": 0
+  },
+  "Modules": [
+    "tests/Interchange/Document/DocumentTests.py",
+    "tests/Interchange/Compatibility/PythonCompatibilityTests.py",
+    "tests/Convert/Integration/Fusion/RimFillet/Public/RimReadTests.py",
+    "tests/CliResearch/RimFillets/ConversionTests.py",
+    "tests/Convert/Integration/Solidworks/Reverse/SourceGuardTests.py"
+  ],
+  "SourceHashes": {
+    ".github/workflows/WorkflowQuality.yml": "b703909b79c69816aee5086a57e36d87003ec541f8dbfa855c518960cc046011",
+    ".github/CiPhases.json": "bfcc54e00ff1996d04ded58b2a6ea9a7732c88a08ba2dcade4935c42ab6b7fd4",
+    "tests/Interchange/Document/DocumentTests.py": "f49f2f64e11d039d63414955170a996d266a1326abcb185931a62a1f626d2d95",
+    "tests/Interchange/Compatibility/PythonCompatibilityTests.py": "a3d6965c383b891ef1ee681bb82a00bf862634bb110b51a4868fb3dd3e3b77f2",
+    "tests/Convert/Integration/Fusion/RimFillet/Public/RimReadTests.py": "07cd18c46d9ba90665574651b2224c28ff355b395d4330667c8d3c620093b306",
+    "tests/CliResearch/RimFillets/ConversionTests.py": "2fb46bfe09350e30ca4d0314fe9e02d9b882514e6d544c3da1414b0808ce0571",
+    "tests/Convert/Integration/Solidworks/Reverse/SourceGuardTests.py": "aff614c9180e610bc0c0e26de0bbfcc1c9ef6bbcf3d2e158a69595f09736fa51",
+    "AGENTS.md": "4202f6291d2eafc27a1fbdce03091575aa302788f406b4572898d8d7eee966ed",
+    ".agents/skills/standard-pr-practice/SKILL.md": "866d51652dd0cebea9fe5b40c593d886788dc560f614921f247f646fca007ec6",
+    "MergeQueue.md": "25a1496cef06846449a32955c61fb50a51cfc1a859d2ba3d2eb6ae29bc9629d8"
+  },
+  "ReportSha256": "13cea324fffeb2e3c2c4bbadbb2c94c36587e31a933d0db05258eb73bc04be54",
+  "Scope": "Exact five-module PR preflight execution; local existing locked environment; hosted checkout/setup duration not measured",
+  "RejectedCandidate": "c7fada9134d375d3f6ad057d51edf784bf12f8b5",
+  "PytestSeconds": 10.95,
+  "PolicyVerification": {
+    "Passed": 73,
+    "Seconds": 4.55,
+    "Scope": "Existing inline-phase and real CI aggregation process cases; direct aggregate invocation accepts success and rejects failure neutral skipped cancelled timed_out for the new required report",
+    "Static": "Black steering Mypy and Pyright pass both schema fixtures; Zizmor has no findings; path policy skill identity and planning freshness pass; hosted actionlint remains required"
+  },
+  "SparseFixtureVerification": {
+    "Revision": "fc5297c2a32e3d8cf63da3e5f05e7d9106dc48af",
+    "Depth": 1,
+    "SparsePaths": ["src", "re/Fusion/RimFilletPack"],
+    "HydratesHistory": false,
+    "Cases": 8,
+    "SourceSha256": [
+      "30c1dfb7fee922b72a8eddef9d4470be6ba824329436d2132d11e3b959422daa",
+      "760540537811f32b585173844dea909d99d291bdd6ef7c8bc815da5bbbfde562",
+      "bd1f469def222d301b5f1ef345646b9634648ac45d92d85855f8c04ca863f252",
+      "ff74f183bdd20d91a5caeb76bb0bf46e146175d37f7526e1a814c9dac81b0180"
+    ],
+    "LocalProvisionAndRunSeconds": 25.284
+  },
+  "Boundary": "Exact complete preflight case set passed locally with installed CLI and matching source/research revision; hosted setup duration not measured; no production serializer or native acceptance gate changed; fresh current-head CI review and native merge-group acceptance required",
+  "HostedVerification": {
+    "Revision": "afab2650a069be42c90fe5611f21219a1412008f",
+    "Job": "https://github.com/TryUniCAD/Kit/actions/runs/46890553837/job/143493167043",
+    "Conclusion": "success",
+    "StartedAt": "2026-12-02T13:21:14Z",
+    "CompletedAt": "2026-12-02T13:22:15Z",
+    "TotalJobSeconds": 61,
+    "PytestSeconds": 18.77,
+    "Passed": 72,
+    "Failed": 0,
+    "Skipped": 0
+  }
+}

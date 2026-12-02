@@ -1,7 +1,7 @@
 {
   "SchemaVersion": 1,
-  "ObservedOn": "2026-12-01",
-  "MainRevision": "daa55e83a15e08c33b0ba95c8ac3f4632ae6fb2c",
+  "ObservedOn": "2026-12-02",
+  "MainRevision": "075bb51f35f79de903add5ec72c8bb2eedb809a0",
   "ScopeLinks": [
     {
       "ScopeId": "sw:family:sketchconics:circle",
@@ -355,6 +355,149 @@
         "semantics": {
           "Status": "active",
           "Evidence": "Documentation/Reference/Research/AutomationSteps.md",
+          "Revision": ""
+        }
+      }
+    },
+    {
+      "ScopeId": "sw:family:extrude:boss-base-extrude",
+      "TaskId": "A12-ReverseBlindBoss20261127",
+      "Boundary": "Bounded reversed cold line loop blind boss reader and generative preparation; broader grammar and measured reverse output publication remain unfinished",
+      "Stages": {
+        "decode": {
+          "Status": "active",
+          "Evidence": "Documentation/Reference/Research/AutomationSteps.md#a16-decodedreadwrite20261127",
+          "Revision": ""
+        },
+        "write": {
+          "Status": "active",
+          "Evidence": "Documentation/Reference/Research/AutomationSteps.md#a16-decodedreadwrite20261127",
+          "Revision": ""
+        }
+      }
+    },
+    {
+      "ScopeId": "sw:family:extrude:boss-base-extrude",
+      "TaskId": "A12-ColdCliParity20261127",
+      "Boundary": "Exact existing measured cold part SDK/CLI route parity; no new feature family or native acceptance",
+      "Stages": {
+        "decode": {
+          "Status": "active",
+          "Evidence": "Documentation/Reference/Research/AutomationSteps.md#a16-decodedreadwrite20261127",
+          "Revision": ""
+        },
+        "write": {
+          "Status": "active",
+          "Evidence": "Documentation/Reference/Research/AutomationSteps.md#a16-decodedreadwrite20261127",
+          "Revision": ""
+        }
+      }
+    },
+    {
+      "ScopeId": "fusion:api:adsk.fusion.ExtrudeFeature",
+      "TaskId": "A11-GeneratedOffsetSpan20261127",
+      "Boundary": "Only source free XY circular unequal two sided signed offset prototypes; native generated edit and reopen qualification remains unfinished",
+      "Stages": {
+        "write": {
+          "Status": "active",
+          "Evidence": "Documentation/Reference/Research/AutomationSteps.md#a16-decodedreadwrite20261127",
+          "Revision": ""
+        }
+      }
+    },
+    {
+      "ScopeId": "fusion:api:adsk.fusion.ExtrudeFeature",
+      "TaskId": "A11-CircularStatePromotion20261127",
+      "Boundary": "Only recorded circular typed state preservation and reconstruction candidates; neutral generation remains separate",
+      "Stages": {
+        "decode": {
+          "Status": "active",
+          "Evidence": "Documentation/Reference/Research/AutomationSteps.md#a16-decodedreadwrite20261127",
+          "Revision": ""
+        },
+        "write": {
+          "Status": "active",
+          "Evidence": "Documentation/Reference/Research/AutomationSteps.md#a16-decodedreadwrite20261127",
+          "Revision": ""
+        }
+      }
+    },
+    {
+      "ScopeId": "fusion:api:adsk.fusion.ExtrudeFeature",
+      "TaskId": "A11-DualDraftGeometry20261127",
+      "Boundary": "Only independently drafted circular side analytic geometry and full measured mass proof; this link is not whole extrusion support",
+      "Stages": {
+        "semantics": {
+          "Status": "active",
+          "Evidence": "Documentation/Reference/Research/AutomationSteps.md#a16-decodedreadwrite20261127",
+          "Revision": ""
+        }
+      }
+    },
+    {
+      "ScopeId": "fusion:api:adsk.fusion.ExtrudeFeature",
+      "TaskId": "A11-DualDraftRead20261127",
+      "Boundary": "Only recorded independent XY circular NewBody two sided drafts with full source gates; inspection only",
+      "Stages": {
+        "decode": {
+          "Status": "active",
+          "Evidence": "Documentation/Reference/Research/AutomationSteps.md#a16-decodedreadwrite20261127",
+          "Revision": ""
+        },
+        "semantics": {
+          "Status": "active",
+          "Evidence": "Documentation/Reference/Research/AutomationSteps.md#a16-decodedreadwrite20261127",
+          "Revision": ""
+        }
+      }
+    },
+    {
+      "ScopeId": "fusion:api:adsk.fusion.ExtrudeFeature",
+      "TaskId": "A11-DualDraftFrame20261127",
+      "Boundary": "Only source selected principal XZ extension of the bounded circular draft reader; arbitrary frames and offsets remain separate",
+      "Stages": {
+        "decode": {
+          "Status": "active",
+          "Evidence": "Documentation/Reference/Research/AutomationSteps.md#a16-decodedreadwrite20261127",
+          "Revision": ""
+        },
+        "semantics": {
+          "Status": "active",
+          "Evidence": "Documentation/Reference/Research/AutomationSteps.md#a16-decodedreadwrite20261127",
+          "Revision": ""
+        }
+      }
+    },
+    {
+      "ScopeId": "fusion:api:adsk.fusion.FilletFeature",
+      "TaskId": "A11-RimFilletRead20261127",
+      "Boundary": "Only one constant top circular rim on canonical XY blind extrusion across 22 measured sources; source remains read only",
+      "Stages": {
+        "decode": {
+          "Status": "active",
+          "Evidence": "Documentation/Reference/Research/AutomationSteps.md#a16-decodedreadwrite20261127",
+          "Revision": ""
+        },
+        "semantics": {
+          "Status": "active",
+          "Evidence": "Documentation/Reference/Research/AutomationSteps.md#a16-decodedreadwrite20261127",
+          "Revision": ""
+        }
+      }
+    },
+    {
+      "ScopeId": "fusion:api:adsk.fusion.ConstantRadiusFilletEdgeSet",
+      "TaskId": "A11-RimFilletRead20261127",
+      "Boundary": "Only recorded constant radius unit tangency and rolling ball chain mode with actual selected predecessor rim; other modes unverified",
+      "Stages": {
+        "decode": {
+          "Status": "active",
+          "Evidence": "Documentation/Reference/Research/AutomationSteps.md#a16-decodedreadwrite20261127",
+          "Revision": ""
+        },
+        "semantics": {
+          "Status": "active",
+          "Evidence": "Documentation/Reference/Research/AutomationSteps.md#a16-decodedreadwrite20261127",
           "Revision": ""
         }
       }
@@ -1690,6 +1833,222 @@
       }
     },
     {
+      "Id": "A16-DecodedReadWrite20261127",
+      "Name": "Decoded SOLIDWORKS and Fusion SDK/CLI read write programme",
+      "Status": "active",
+      "Owner": "Codex root",
+      "Dependencies": ["A04", "A05", "A11", "A12", "A13", "A14"],
+      "Source": "Documentation/Reference/Research/AutomationSteps.md#a16-decodedreadwrite20261127",
+      "Exit": "Every evidenced decoded family has complete semantic reads and donor free generative writes through SDK and CLI with independent target acceptance; full writing and native acceptance remain unfinished",
+      "Area": "SDK",
+      "Branch": "feat/decoded-cad-read-write-20261127",
+      "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/397",
+      "ParentTask": "A16",
+      "Agent": "Codex root with the existing scoped evidence workers",
+      "ExternalResource": "Native CAD API unavailable; no new oracle lease; models off",
+      "Evidence": "re/DecodedReadWrite20261127/README.md",
+      "AcceptedRevision": "",
+      "PlanningNotes": "Documentation/Planning/DecodedPromotion.md#a16-decodedreadwrite20261127",
+      "RemainingParentRequirements": "Full decoded family writing and independent native generated output qualification remain unfinished; inspect the exact child exit rather than applying this parent gap as a new child blocker",
+      "PrerequisitePRs": [396],
+      "IntegrationEvidence": "Documentation/Changes/Fusion/Readers/FusionReaderCompatibility.md",
+      "HistoricalAuditRepair": "Historical Windows audit selection repaired after review of 8931f6853d76a618e1e7f90f057e1f34db72f587; twelve actual selector process cases passed. Documentation/Changes/Ci/Testing/HistoricalCadSuiteSelection.md. Current-head CI and complete review pending; native acceptance unclaimed. Codex root T3 session 35f4eae9-0c26-4494-81bc-446f70f8226e. Native project sync blocked by read:project access.",
+      "ConflictRepair": "T3 Code Codex /root fix/pr397-conflicts-20261130 integrates main 674af69c779e92bd936d917728331047c3ae20f9 after PR396 acceptance; retains dual draft and frame admission, canonical offset refusal diagnostics and planning sources; 139 real SDK, CLI and reader-process cases passed in 35.10 seconds; Black and generated planning freshness pass; current-head remote CI and review pending; native project synchronization remains unavailable because credential lacks read:project",
+      "RegisterIntegration": "T3 Code Codex /root fix/pr397-conflicts-20261130 integrates accepted register PR367 at daa55e83a15e08c33b0ba95c8ac3f4632ae6fb2c after green head7e9f65352f8ecba35de2b57fcee29c19bedd4329; retains both planning source histories and all unfinished CAD requirements; no production or process assertion changes; native project synchronization unavailable",
+      "QueueMainIntegration": {
+        "Agent": "T3 Code Codex /root, gpt-6.1-sol high",
+        "Branch": "fix/pr397-conflicts-20261130",
+        "InputHead": "908ce3b994f980491f8264bf15a351d4d6ca7e42",
+        "AcceptedMain": "948436f2aa440e18642270d7c9935efb7c2af7a1",
+        "Status": "in progress",
+        "Evidence": "Documentation/Changes/Fusion/Readers/FusionAcceptedMainIntegration.md",
+        "Verification": "105 real SDK CLI cold-read receipt/refusal offset/rim and deferred-import process cases pass in103.15 seconds with Python3.14.6 and uv0.12.5; no assertions changed",
+        "Blocker": "Fresh current-head CI and configured review and complete native queue acceptance; native project synchronization unavailable; native CAD acceptance unchanged",
+        "ExcludedReaderStack": {
+          "PullRequests": [340, 343, 345],
+          "ExcludedParent": 121,
+          "Status": "blocked",
+          "Reason": "Missing inherited typed body-owner modules and five-argument ReadXmtArrayMut support; no parent ancestry authorized for merge",
+          "ScopeIds": [
+            "B04-SW2026-PARTITION-VERTEX-BOUNDARIES",
+            "B04-SW2026-P03-TRIMMED-CARRIER-BOUNDARY",
+            "B04-SW2026-P03-ACTIVE-OWNER-BOUNDARY"
+          ],
+          "Ownership": "Existing reader owners retained; no scope claimed or replaced"
+        },
+        "CandidateRefusalRepair": {
+          "Candidate": "cd76f8ac01e3bd1a6ad8a8e435cc34cc7cda27d4",
+          "AcceptedBase": "abf487face65f1e88e7bf1a82095c19b5f0c0315",
+          "RunWorktreeBase": "9503532814f2dc94cb653197d26a9be4acf905bd",
+          "Evidence": "Documentation/Changes/Ci/Testing/Refusals/NativeRefusalCompatibility.md",
+          "Receipt": "Documentation/Changes/Ci/Testing/Refusals/NativeRefusalCompatibility.json",
+          "Verification": "39 focused process cases:16 real revision-bound research CLI refusal/header/reconstruction cases pass15.26s;23 reverse SDK/CLI cases pass8.81s; exact errors and input/output preservation retained; no production changes",
+          "Status": "in progress",
+          "Blocker": "Fresh current-head CI and configured review plus Windows/Linux candidate execution and complete native merge-group acceptance; native project synchronization unavailable; native CAD qualification unchanged"
+        }
+      }
+    },
+    {
+      "Id": "A11-GeneratedOffsetSpan20261127",
+      "Name": "Source free circular offset span generation",
+      "Status": "active",
+      "Owner": "Codex root",
+      "Dependencies": [],
+      "Source": "Documentation/Reference/Research/AutomationSteps.md#a16-decodedreadwrite20261127",
+      "Exit": "Complete generated field rules and native held out edit restore rebuild save and fresh reopen acceptance; current typed candidates and offline checks do not qualify native writing",
+      "Area": "SDK",
+      "Branch": "feat/decoded-cad-read-write-20261127",
+      "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/397",
+      "ParentTask": "A16-DecodedReadWrite20261127",
+      "Agent": "Codex root with the existing scoped evidence workers",
+      "ExternalResource": "Native CAD API unavailable; no new oracle lease; models off",
+      "Evidence": "re/DecodedReadWrite20261127/README.md",
+      "AcceptedRevision": "",
+      "PlanningNotes": "Documentation/Planning/DecodedPromotion.md#a11-generatedoffsetspan20261127",
+      "RemainingParentRequirements": "Full decoded family writing and independent native generated output qualification remain unfinished; inspect the exact child exit rather than applying this parent gap as a new child blocker",
+      "SourceDependencies": "Complete generative circular field rules, existing controller and circular codec, independent generated native edits and lifecycle evidence"
+    },
+    {
+      "Id": "A11-CircularStatePromotion20261127",
+      "Name": "Circular typed state preservation and candidate qualification",
+      "Status": "active",
+      "Owner": "Codex Fusion worker",
+      "Dependencies": [],
+      "Source": "Documentation/Reference/Research/AutomationSteps.md#a16-decodedreadwrite20261127",
+      "Exit": "Exact generated candidates pass native lifecycle and full source preservation; neutral distance generation remains distinct and unfinished",
+      "Area": "SDK",
+      "Branch": "feat/decoded-cad-read-write-20261127",
+      "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/397",
+      "ParentTask": "A16-DecodedReadWrite20261127",
+      "Agent": "Codex root with the existing scoped evidence workers",
+      "ExternalResource": "Native CAD API unavailable; no new oracle lease; models off",
+      "Evidence": "re/DecodedReadWrite20261127/README.md",
+      "AcceptedRevision": "",
+      "PlanningNotes": "Documentation/Planning/DecodedPromotion.md#a11-circularstatepromotion20261127",
+      "RemainingParentRequirements": "Full decoded family writing and independent native generated output qualification remain unfinished; inspect the exact child exit rather than applying this parent gap as a new child blocker",
+      "SourceDependencies": "Recorded circular native sources, complete typed state preservation and exact candidate measurement receipts"
+    },
+    {
+      "Id": "A12-ReverseBlindBoss20261127",
+      "Name": "Reversed cold blind boss reading and guarded preparation",
+      "Status": "active",
+      "Owner": "Codex SOLIDWORKS worker",
+      "Dependencies": [],
+      "Source": "Documentation/Reference/Research/AutomationSteps.md#a16-decodedreadwrite20261127",
+      "Exit": "Independent saved source grammar and editable generated native acceptance pass SDK and CLI; ghost body grammar cap provenance and native generated reverse acceptance remain unfinished",
+      "Area": "SDK",
+      "Branch": "feat/decoded-cad-read-write-20261127",
+      "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/397",
+      "ParentTask": "A16-DecodedReadWrite20261127",
+      "Agent": "Codex root with the existing scoped evidence workers",
+      "ExternalResource": "Native CAD API unavailable; no new oracle lease; models off",
+      "Evidence": "re/DecodedReadWrite20261127/README.md",
+      "AcceptedRevision": "",
+      "PlanningNotes": "Documentation/Planning/DecodedPromotion.md#a12-reverseblindboss20261127",
+      "RemainingParentRequirements": "Full decoded family writing and independent native generated output qualification remain unfinished; inspect the exact child exit rather than applying this parent gap as a new child blocker",
+      "SourceDependencies": "Existing generative boss constructor, actual direction start extent body ownership grammar, independently saved controls and native output acceptance"
+    },
+    {
+      "Id": "A11-DualDraftGeometry20261127",
+      "Name": "Independent circular draft geometry and complete mass proof",
+      "Status": "active",
+      "Owner": "Codex Fusion worker",
+      "Dependencies": [],
+      "Source": "Documentation/Reference/Research/AutomationSteps.md#a16-decodedreadwrite20261127",
+      "Exit": "Analytic independent side geometry complete mass tensors and archive counterexamples pass while complete source identity snapshot material and scene gates remain mandatory",
+      "Area": "SDK",
+      "Branch": "feat/decoded-cad-read-write-20261127",
+      "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/397",
+      "ParentTask": "A16-DecodedReadWrite20261127",
+      "Agent": "Codex root with the existing scoped evidence workers",
+      "ExternalResource": "Native CAD API unavailable; no new oracle lease; models off",
+      "Evidence": "re/DecodedReadWrite20261127/README.md",
+      "AcceptedRevision": "",
+      "PlanningNotes": "Documentation/Planning/DecodedPromotion.md#a11-dualdraftgeometry20261127",
+      "RemainingParentRequirements": "Full decoded family writing and independent native generated output qualification remain unfinished; inspect the exact child exit rather than applying this parent gap as a new child blocker",
+      "SourceDependencies": "Committed circular two sided journals and actual API observations with complete mass tensor evidence"
+    },
+    {
+      "Id": "A11-DualDraftRead20261127",
+      "Name": "Bounded independent XY circular draft SDK/CLI reads",
+      "Status": "active",
+      "Owner": "Codex root",
+      "Dependencies": ["A11-DualDraftGeometry20261127"],
+      "Source": "Documentation/Reference/Research/AutomationSteps.md#a16-decodedreadwrite20261127",
+      "Exit": "Full bounded parameter identity live history snapshots auxiliary checks and source backed SDK/CLI proof; writing and native acceptance remain unfinished",
+      "Area": "SDK",
+      "Branch": "feat/decoded-cad-read-write-20261127",
+      "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/397",
+      "ParentTask": "A16-DecodedReadWrite20261127",
+      "Agent": "Codex root with the existing scoped evidence workers",
+      "ExternalResource": "Native CAD API unavailable; no new oracle lease; models off",
+      "Evidence": "re/DecodedReadWrite20261127/README.md",
+      "AcceptedRevision": "",
+      "PlanningNotes": "Documentation/Planning/DecodedPromotion.md#a11-dualdraftread20261127",
+      "RemainingParentRequirements": "Full decoded family writing and independent native generated output qualification remain unfinished; inspect the exact child exit rather than applying this parent gap as a new child blocker",
+      "SourceDependencies": "Complete bounded analytic geometry and mass proof, graph parameter identity snapshot material and scene contracts, separately owned offset work in PR396"
+    },
+    {
+      "Id": "A11-DualDraftFrame20261127",
+      "Name": "Source selected principal XZ circular draft reading",
+      "Status": "active",
+      "Owner": "Codex root",
+      "Dependencies": ["A11-DualDraftRead20261127"],
+      "Source": "Documentation/Reference/Research/AutomationSteps.md#a16-decodedreadwrite20261127",
+      "Exit": "Actual frame ownership world geometry mass strict SDK/CLI reads preserved XY controls and encoded counterexamples; arbitrary frames writing and target acceptance remain unfinished",
+      "Area": "SDK",
+      "Branch": "feat/decoded-cad-read-write-20261127",
+      "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/397",
+      "ParentTask": "A16-DecodedReadWrite20261127",
+      "Agent": "Codex root with the existing scoped evidence workers",
+      "ExternalResource": "Native CAD API unavailable; no new oracle lease; models off",
+      "Evidence": "re/DecodedReadWrite20261127/README.md",
+      "AcceptedRevision": "",
+      "PlanningNotes": "Documentation/Planning/DecodedPromotion.md#a11-dualdraftframe20261127",
+      "RemainingParentRequirements": "Full decoded family writing and independent native generated output qualification remain unfinished; inspect the exact child exit rather than applying this parent gap as a new child blocker",
+      "SourceDependencies": "Bounded XY reader, actual source API transforms and complete world live and snapshot correspondence"
+    },
+    {
+      "Id": "A12-ColdCliParity20261127",
+      "Name": "Exact measured SOLIDWORKS cold read SDK/CLI parity",
+      "Status": "active",
+      "Owner": "Codex root",
+      "Dependencies": [],
+      "Source": "Documentation/Reference/Research/AutomationSteps.md#a16-decodedreadwrite20261127",
+      "Exit": "Archive process parity exact measured hashes stale and missing receipt refusals unchanged destinations and current head checks; no new native acceptance",
+      "Area": "SDK",
+      "Branch": "feat/decoded-cad-read-write-20261127",
+      "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/397",
+      "ParentTask": "A16-DecodedReadWrite20261127",
+      "Agent": "Codex root with the existing scoped evidence workers",
+      "ExternalResource": "Native CAD API unavailable; no new oracle lease; models off",
+      "Evidence": "re/DecodedReadWrite20261127/README.md",
+      "AcceptedRevision": "",
+      "PlanningNotes": "Documentation/Planning/DecodedPromotion.md#a12-coldcliparity20261127",
+      "RemainingParentRequirements": "Full decoded family writing and independent native generated output qualification remain unfinished; inspect the exact child exit rather than applying this parent gap as a new child blocker",
+      "SourceDependencies": "IsColdRead, complete CheckColdRead regenerated equality and unchanged exact native measurement publication"
+    },
+    {
+      "Id": "A11-RimFilletRead20261127",
+      "Name": "Bounded constant top circular rim fillet reading",
+      "Status": "active",
+      "Owner": "Codex root",
+      "Dependencies": [],
+      "Source": "Documentation/Reference/Research/AutomationSteps.md#a16-decodedreadwrite20261127",
+      "Exit": "Full 22 source graph parameter physical selection live snapshot mass material and scene proof plus SDK/CLI and malformed neutral refusal checks; writer generation and new native lifecycle acceptance remain unfinished",
+      "Area": "SDK",
+      "Branch": "feat/decoded-cad-read-write-20261127",
+      "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/397",
+      "ParentTask": "A16-DecodedReadWrite20261127",
+      "Agent": "Codex root with the existing scoped evidence workers",
+      "ExternalResource": "Native CAD API unavailable; no new oracle lease; models off",
+      "Evidence": "re/DecodedReadWrite20261127/README.md",
+      "AcceptedRevision": "",
+      "PlanningNotes": "Documentation/Planning/DecodedPromotion.md#a11-rimfilletread20261127",
+      "RemainingParentRequirements": "Full decoded family writing and independent native generated output qualification remain unfinished; inspect the exact child exit rather than applying this parent gap as a new child blocker",
+      "SourceDependencies": "Merged PR301 typed and measured 22 source corpus, actual radius and selected physical rim, complete graph live snapshot mass material scene and history preservation"
+    },
+    {
       "Id": "A05c-FusionOffsetReader20261127",
       "Name": "Bounded signed offset circular SDK and CLI reader",
       "Status": "checking",
@@ -1758,6 +2117,27 @@
           "Acceptance": "repaired-head CI, approval and queue acceptance pending"
         }
       ]
+    },
+    {
+      "Id": "A16-ConversionContracts20261202",
+      "Name": "Run serialization and conversion compatibility before queue enrollment",
+      "Status": "active",
+      "Owner": "Codex root",
+      "Agent": "T3 Code Codex /root, gpt-6.1-sol high",
+      "Runner": "OpenAI",
+      "Area": "CI",
+      "ParentTask": "A16-DecodedReadWrite20261127",
+      "Dependencies": [],
+      "Source": "Documentation/Reference/Research/AutomationSteps.md#a16-conversioncontracts20261202",
+      "Branch": "feat/decoded-cad-read-write-20261127",
+      "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/397",
+      "Exit": "Repair exact registry contracts and require the complete selected serialization SDK JSON and CLI refusal modules in PR CI while preserving complete native queue acceptance",
+      "Blocker": "Fresh CI and configured review after integrating main 075bb51f35f79de903add5ec72c8bb2eedb809a0; native merge-group acceptance pending; native project synchronization unavailable; native CAD acceptance unchanged",
+      "Evidence": "Documentation/Changes/Ci/Testing/Refusals/ConversionContractPreflight.md",
+      "Authorization": "Explicit user request on2026-12-02 permits permanent targeted PR test coverage including any necessary exception to the45-second phase allocation threshold",
+      "Verification": "Exact complete five-module PR preflight72 cases pass with no skips in10.95 pytest seconds atc2f35b869d5d1d1fbc7244a94b3aeedfdc580105; matching CLI/research Git roots and installed kit;73 phase/aggregation processes pass4.55s; strict registry keys and full candidate gates retained; hosted job 143493167043 passes all 72 cases in 18.77 pytest seconds with 61 seconds total job duration on afab2650a069be42c90fe5611f21219a1412008f",
+      "Receipt": "Documentation/Changes/Ci/Testing/Refusals/ConversionContractPreflight.json",
+      "IntegrationBase": "075bb51f35f79de903add5ec72c8bb2eedb809a0"
     }
   ],
   "Dependencies": {
