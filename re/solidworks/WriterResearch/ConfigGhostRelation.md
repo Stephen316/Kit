@@ -23,3 +23,20 @@ The six P01 and eight P03 files at capture revision `466dcb172dfa3803463e07ccde9
 The replay SHA-256 is `0ba2e2768dbbe1c6bba1e669fdde413b75edba4e4819b4a7f0e17e77ba8fba23`. Compact sorted-key JSON records the four witnessed offsets, next map slot, ghost ID, relation object slot and span hash under each receipt SHA-256.
 
 The generated interval ends before the leading model array and saved detail. Constructing the separate ghost partition stream, the detail/environment owners and the remaining configuration records is still pending.
+
+## Typed SDK configuration read
+
+The version-19000 ordinary part registry consumes the four signed inline fields, the counted signed source IDs, the optional geometry tag and the counted native points. It reuses the established three-double `mgPoint_c.restore` layout. A nonzero presence word with a null tag is distinct from an absent tag. A concrete unsupported child class still fails normal archive admission. [Aggregate method and native-saved read evidence](https://github.com/TryUniCAD/Kit/blob/9e622542ab662366a47eb45f7b4761c2e5682694/re/solidworks/records/SdkGhostBodyConfig2026.md)
+
+The current SDK finished the full physical Config-0 read for both pinned P03 specimens. The typed ghost row has manager flags 2, one object (ID 10001, reference type 20), one unset source ID, absent geometry and zero points.
+
+| Archive SHA-256 | Config-0 SHA-256 | Inline row span | Config map counter |
+| --- | --- | --- | --- |
+| `db1390476325f5817e6f80fb4067a3c6df5cc063315604c133ccbeaafdeac357` | `49ee95a6c78af9c059f4040a3095257a8e3bf2d43d07141f4a2483c6b7c78460` | `[3184,3216)` | 111 |
+| `29b581feaf693b2a5e38e2f8bac70d2f3ab2b7f3f4f56be104e64701e0c0a62a` | `59e756785a1b8253f616db40c8fdf88b9e35a722d25cbf6dc3d46bf73d88e7bd` | `[3085,3117)` | 109 |
+
+The independent manager reader located both rows and the typed inline writer reproduced all 32 bytes per row at SHA-256 `652e17d92a22ae9f1fd471b19a48f19e210ae427ef7e08e7e1d7be5c694df176`. Two independently authored controls exercised a 28-byte empty row and a 90-byte row with three identifiers, two points and an explicit null tag under presence word 2. Both matched independently encoded signed words and coordinates. A truncated point, an implausible count and an unsupported concrete geometry class refused. The scoped evidence digest is `787a2673ccca12fafa4767466934aba26d68fdd2c9f191b1b562c18bc81505be`.
+
+The complete typed SDK read also reached the end of Config-0 in all six P01 and eight P03 controls. The original `VerifyConfigGhostRelation.py` replay retained `0ba2e2768dbbe1c6bba1e669fdde413b75edba4e4819b4a7f0e17e77ba8fba23`. The current corpus read manifest digest is `d890b5108a843d8503cec00679799807731706ed4fcff93e307f766abfd264ce`.
+
+Full populated-configuration emission remains behind its independent guard. Native nonnull inline geometry remains unqualified. The next capture must bind an observed nonnull ghost object tag and class to its authored source reference, with a matching empty control and the following relation boundary retained. Separate ghost-partition bytes do not establish this inline branch.

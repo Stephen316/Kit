@@ -19,3 +19,19 @@ Each folder allocates a class and an object, then instantiates its name through 
 The source SHA map sorts the 14 source file SHA-256s and maps each to its saved folder-span SHA-256. Compact JSON SHA-256 is `21a06cba04c78d1311519d08df37d3dc310cf090075a6916abc371fd93fd583e`. The hosted verifier reconstructs the six objects and compares the exact bytes and final class map. [Hosted gate entry](VerifyResolvedFolders.py)
 
 After the annotation cabinet, [the resolved body, markup, equation and material folders](ResolvedFolderTail.md) continue through the principal-plane definition.
+
+## P03 Comments folder contrast
+
+The [frozen direct source and candidate comparison](P03CandidateIntent/P03GraphObservations.json) reports different retained-record hashes for Comments tree ID 8. The [typed trace](P03CandidateIntent/P03DefaultCommentsTrace.json) uses the generation-19000 ordinary configuration and resolved readers to locate the true Comments record at clear-stream bytes `[6,203)` in both archives. The SDK's retained `[30,227)` span starts after the Comments class tag and extends through the next Favorites class tag at `[203,227)`. Both class tag ends were checked with the archive tag decoder.
+
+| Inherited field | Clear-stream span | Source value | Candidate value | Changed bytes |
+| --- | --- | --- | --- | --- |
+| Update stamp | `[92,96)` | 107 | 209 | 92 |
+| FILETIME high word | `[177,181)` | 31290486 | 31264670 | 177, 178 |
+| FILETIME low word | `[181,185)` | 4002673250 | 3089767680 | 181, 182, 183, 184 |
+
+Three independently authored folder controls each changed one unsigned little-endian word. The typed writer and reader round-tripped each control and located the same four-byte range relative to the record start. The actual source and candidate retained bytes equal their pinned SDK projections. Each of the seven observed byte differences in both spans belongs to one of these three typed provenance fields. This classifies the exact P03 Comments comparison. The other retained record differences, broader application effects and their semantic qualification remain open.
+
+The existing full writer verification passed for all six P01 and eight P03 controls at capture revision `466dcb172dfa3803463e07ccde963ba01671d200`. At these same three offsets the typed Comments reader agreed in all 14 controls, across 11 distinct update stamps and 14 distinct FILETIMEs. Compact JSON of the sorted control rows has SHA-256 `5c63bb61a5ea3ba5a76b741382550f3143e6436f1037a83d6d5cf263ccc86591`. Each row contains the pinned archive digest, atom count, update stamp, FILETIME high word and FILETIME low word in that order. Those observations support the bounded wire positions. They do not establish which values a target application may safely regenerate.
+
+Use the [trace command](P03CandidateIntent/TraceDefaultComments.py) with the pinned raw source and source-order candidate, the frozen handoff directory and the manifest pin. The checked manifest at SDK revision `81427f5122ac5442a3e603ddd449d4c750cbaacd` has SHA-256 `b0de16262ee7a7ccd8490fa6f7c69ebc910405caa871f962ed8b2262a3bb52a4`. Two fresh processes gave identical structured output. An incorrect manifest digest and a substituted source refused. This trace writes only independently authored control streams and changes no candidate, comparator classification or native acceptance result.

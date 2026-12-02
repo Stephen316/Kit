@@ -11,9 +11,7 @@ from tests.Convert.Api.Fusion.AdapterCases import AdapterCase
 def TestSafeSupport(TmpPath: FilePath) -> None:
     Original = AdapterCase("rectangle")
     NativePath = TmpPath / "Rectangle.f3d"
-    _ = WriteDocument(
-        Original, NativePath, destination_format="f3d", allow_carrier=False
-    )
+    _ = WriteDocument(Original, NativePath, destination_format="f3d")
     Document = OpenDocument(NativePath)
     assert Document.sketches
     assert all(

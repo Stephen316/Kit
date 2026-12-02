@@ -94,5 +94,9 @@ KEnvAttrs = {"environ", "getenv", "putenv", "unsetenv"}
 # native library suffixes identify wheel payloads that would break runtime portability
 KNativeSuffixes = (".dll", ".dylib", ".pyd", ".so")
 
-# standard library and project packages form the complete allowed runtime import boundary
-KAllowedRoots = frozenset(SystemLib.stdlib_module_names) | {"convert", "interchange"}
+# standard library and declared portable dependencies form the complete allowed runtime import boundary
+KAllowedRoots = frozenset(SystemLib.stdlib_module_names) | {
+    "convert",
+    "defusedxml",
+    "interchange",
+}

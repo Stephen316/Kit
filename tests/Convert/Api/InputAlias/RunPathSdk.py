@@ -8,6 +8,7 @@ from pytest import raises as RaisesError
 from convert import convert as ConvertFile
 from convert import open_document as OpenDocument
 from convert import write_document as WriteDocument
+from convert.adapters.base.UsabilityError import UsabilityError
 from tests.Convert.Api.InputAlias.AliasTargets import AliasTargets
 from tests.Convert.Api.InputAlias.FileHandleCases import CheckHandles
 
@@ -41,7 +42,12 @@ def CheckDistinct(Directory: FilePath, Original: bytes) -> None:
     Target = Directory / "distinct.f3d"
     _ = Target.write_bytes(b"occupied destination")
     Expected = OpenDocument(Source, source_format="fusion.f3d")
-    Result = ConvertFile(Source, Target, overwrite=True, allow_carrier=False)
+    with RaisesError(UsabilityError):
+        _ = ConvertFile(Source, Target, overwrite=True, allow_carrier=False)
+    assert Target.read_bytes() == b"occupied destination"
+    Result = ConvertFile(Source, Target, overwrite=True, allow_carrier=True)
+    assert not Result.output.vendor_loadable and not Result.output.application_usable
+    assert not Result.output.carrier_capabilities
     assert not Result.output.DroppedCaps and Target.read_bytes() != Original
     Restored = OpenDocument(Target, source_format="fusion.f3d")
     assert ReplaceValue(Restored, source=Expected.source) == Expected
@@ -51,6 +57,8 @@ def CheckDistinct(Directory: FilePath, Original: bytes) -> None:
         Expected, Target, destination_format="fusion.f3d", overwrite=True
     )
     assert not Direct.DroppedCaps and Target.read_bytes() == NativeBytes
+    assert not Direct.vendor_loadable and not Direct.application_usable
+    assert not Direct.carrier_capabilities
     assert Source.read_bytes() == Original
 
 

@@ -1,0 +1,27 @@
+{
+  "schema": "kit.research.solidworks.annular-lifecycle-plan-pins.v1",
+  "status": "prepared_offline_native_source_authoring_pending",
+  "frozen_requests_commit": "877ef169341e23179c93a51b33d7c726dbfb2897",
+  "authoring_cases_sha256": "fffeb331c425973bd4a5f675418c7fd78e3bc27c997286ddc9b6b0df80a20400",
+  "acceptance_obligations_sha256": "d394c1e9ec1faa8d27eb671c9a5f7de47496955d3fe5b0a3e62cb23ea4e6dc24",
+  "collector_revision": "71b8b9dbdd30dac893cb2414bff924c3d874e58c",
+  "collector_entry": "re/automation/InferenceGrid/RunFeatureCatalogue.py",
+  "capture_mode": "holdout",
+  "authoring_plan_bytes": 36898,
+  "authoring_plan_sha256": "d60e0670f411da4009743d65b4583dd2124446766b08978374858ac8227bac72",
+  "normalized_inputs_sha256": "0eef12f92d95ab6b0d73266d2f8f78cf3c0cd0dab16830b03bb0c5327849a609",
+  "samples": [
+    {"request_index": 0, "id": "solidworks:0f217b533742f470", "recipe": "P05", "angle_deg": 360},
+    {"request_index": 1, "id": "solidworks:a2ee4b54e2cf3bf5", "recipe": "P05", "angle_deg": 135}
+  ],
+  "verification": {
+    "python": "3.14.6",
+    "byte_identical_preparation_runs": 2,
+    "analytic_geometry_expectations_checked": 10,
+    "discovery_mode_exit": 1,
+    "discovery_mode_published_plan": false,
+    "historical_p05_captures_present_in_preparer_checkout": false,
+    "native_dispatches": 0,
+    "native_archives_generated": 0
+  }
+}

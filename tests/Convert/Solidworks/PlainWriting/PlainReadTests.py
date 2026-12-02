@@ -38,7 +38,9 @@ def WriteCold(
 
 
 # each representative neutral model must pass through the real reader before either writer opens its sink
-def ReadbackCase(RoleName: str) -> tuple[CadDocument, dict[str, object], bytes]:
+def ReadbackCase(
+    RoleName: str, *, IncludeBrep: bool
+) -> tuple[CadDocument, dict[str, object], bytes]:
     Document, Envelope, Digest = MeasurePlainDoc(RoleName)
     Source = BytesIO()
     _ = SendMeasured(Document, Source, Envelope, False)
@@ -46,7 +48,7 @@ def ReadbackCase(RoleName: str) -> tuple[CadDocument, dict[str, object], bytes]:
     assert CalcSha(RawValue).hexdigest() == Digest
     NameValue = CastValue(str, Document.metadata["name"])
     return (
-        OpenDocument(RawValue, strict=True),
+        OpenDocument(RawValue, include_brep=IncludeBrep, strict=True),
         {
             "final_destination": rf"C:\KitSdkCandidates\{NameValue}.SLDPRT",
             KPartMeasureOpt: Envelope,
@@ -56,10 +58,13 @@ def ReadbackCase(RoleName: str) -> tuple[CadDocument, dict[str, object], bytes]:
     )
 
 
-# cold strict geometry provenance and driving ownership must survive the exact generated archive
+# both strict projections must survive neutral json and exact measured publication
 @TestMark.parametrize("RoleName", ("Skew", "Step"))
-def TestColdRound(RoleName: str) -> None:
-    Document, Options, RawValue = ReadbackCase(RoleName)
+@TestMark.parametrize("IncludeBrep", (True, False), ids=("full", "design-only"))
+def TestColdRound(RoleName: str, IncludeBrep: bool) -> None:
+    Source, Options, RawValue = ReadbackCase(RoleName, IncludeBrep=IncludeBrep)
+    Document = CadDocument.from_json(Source.to_json())
+    assert Document == Source
     (Driver,) = Document.parameters
     assert (
         Driver.name == "D1" and Driver.owner_id == Document.bodies[0].final_feature_id
@@ -68,7 +73,8 @@ def TestColdRound(RoleName: str) -> None:
     (AxisPath,) = AxisSelection.path
     assert AxisPath.subelement == "N_Axis"
     assert AxisPath.entity_id == Document.sketches[0].name
-    assert Document.brep is not None and Document.sketches[0].closed_profile_entity_ids
+    assert (Document.brep is not None) == IncludeBrep
+    assert Document.sketches[0].closed_profile_entity_ids
     for IsDirect in (False, True):
         Target = BytesIO()
         Outcome = WriteCold(Document, Target, Options, IsDirect)
@@ -78,12 +84,17 @@ def TestColdRound(RoleName: str) -> None:
         )
         assert Capability.SELECTIONS in Outcome.native_capabilities
         assert Target.getvalue() == RawValue
-        assert OpenDocument(Target.getvalue(), strict=True) == Document
+        assert (
+            OpenDocument(Target.getvalue(), include_brep=IncludeBrep, strict=True)
+            == Document
+        )
 
 
 # the provenance preflight must refuse changed reader fields before touching either caller sink
-def TestColdScope() -> None:
-    Document, Options, _ = ReadbackCase("Skew")
+@TestMark.parametrize("IncludeBrep", (True, False), ids=("full", "design-only"))
+def TestColdScope(IncludeBrep: bool) -> None:
+    Source, Options, _ = ReadbackCase("Skew", IncludeBrep=IncludeBrep)
+    Document = CadDocument.from_json(Source.to_json())
     (BodyValue,) = Document.bodies
     ChangedBody = ReplaceValue(
         BodyValue, topology=ReplaceValue(BodyValue.topology, face_count=17)
@@ -95,8 +106,9 @@ def TestColdScope() -> None:
     ):
         for IsDirect in (False, True):
             Target = BytesIO(b"previous")
+            _ = Target.seek(3)
             with RaisesError(ValueError, match="differs from its regenerated part"):
                 _ = WriteCold(Changed, Target, Options, IsDirect)
-            assert Target.getvalue() == b"previous" and Target.tell() == 0
+            assert Target.getvalue() == b"previous" and Target.tell() == 3
     with RaisesError(ValueError, match="native-only feature definitions"):
         _ = WriteDocument(Document, BytesIO(), destination_format="interchange.json")

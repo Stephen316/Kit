@@ -215,7 +215,7 @@ def _matches_target(target, witness):
         and dimensions == witness["dimensions_mm"]
         and sketch.name == names["sketch"]
         and boss.name == names["boss"]
-        and names["body"] == witness["body_label_evidence"]["sdk_unbound_label"]
+        and names["body"] == witness["body_label_evidence"]["sdk_body_label"]
         and body.name == witness["body_label_evidence"]["saved_compatibility_label"]
         and body.final_feature_id == boss.id
         and str(boss.operation) == witness["target_operation"] == "create"

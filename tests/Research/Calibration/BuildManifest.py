@@ -6,7 +6,7 @@ from convert import write_document as WriteDocument
 from tests.Convert.Api.Fusion.AdapterCases import AdapterCase
 
 
-# calibration checks share immutable inputs so trial differences can be attributed to execution limits
+# calibration checks use unqualified immutable inputs so trials measure offline decoding rather than native acceptance
 def BuildManifest(
     RootPath: FilePath,
     JobCount: int = 8,
@@ -15,12 +15,14 @@ def BuildManifest(
     LeaseSeconds: int = 3,
 ) -> FilePath:
     InputPath = RootPath / "Input.f3d"
-    _ = WriteDocument(
+    Result = WriteDocument(
         AdapterCase("rectangle"),
         InputPath,
         destination_format="f3d",
-        allow_carrier=False,
+        allow_carrier=True,
     )
+    assert not Result.vendor_loadable and not Result.application_usable
+    assert not Result.dropped and not Result.carrier_capabilities
     Content = InputPath.read_bytes()
     Manifest = {
         "calibration_version": 1,

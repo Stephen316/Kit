@@ -85,10 +85,12 @@ def make_cuboid(
 def _write(document: CadDocument) -> bytes:
     output = io.BytesIO()
     result = convert.write_document(
-        document, output, destination_format="f3d", allow_carrier=False
+        document, output, destination_format="f3d", allow_carrier=True
     )
     if result.dropped or result.carrier_capabilities:
         raise ValueError("Fusion writer did not preserve the complete native graph")
+    if result.vendor_loadable or result.application_usable:
+        raise ValueError("Unmeasured Fusion research output must not claim native acceptance")
     return output.getvalue()
 
 

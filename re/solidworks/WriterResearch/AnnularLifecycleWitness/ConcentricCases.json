@@ -1,0 +1,127 @@
+{
+  "cases": [
+    {
+      "baseline": {
+        "centroid_mm": [
+          0,
+          0,
+          8.25
+        ],
+        "cross_section_mm2": 207.34511513692635,
+        "surface_area_mm2": 1658.7609210954108,
+        "volume_mm3": 3421.194399759285
+      },
+      "edit_expectations": {
+        "depth_mm": {
+          "centroid_mm": [
+            0,
+            0,
+            10.8125
+          ],
+          "cross_section_mm2": 207.34511513692635,
+          "surface_area_mm2": 2045.1768174869553,
+          "volume_mm3": 4483.838114836032
+        },
+        "inner_radius_mm": {
+          "centroid_mm": [
+            0,
+            0,
+            8.25
+          ],
+          "cross_section_mm2": 165.8662746324986,
+          "surface_area_mm2": 1744.2711461353078,
+          "volume_mm3": 2736.793531436227
+        },
+        "outer_radius_mm": {
+          "centroid_mm": [
+            0,
+            0,
+            8.25
+          ],
+          "cross_section_mm2": 304.9799243242716,
+          "surface_area_mm2": 2022.4984455188537,
+          "volume_mm3": 5032.168751350482
+        }
+      },
+      "edits": {
+        "depth_mm": 21.625,
+        "inner_radius_mm": 4.875,
+        "outer_radius_mm": 10.375
+      },
+      "id": "same_solid_circle_extrusion",
+      "inputs": {
+        "center_xy_mm": [
+          0,
+          0
+        ],
+        "depth_mm": 16.5,
+        "inner_radius_mm": 3.25,
+        "outer_radius_mm": 8.75
+      },
+      "insertion_order": "outer-first",
+      "split": "discovery"
+    },
+    {
+      "baseline": {
+        "centroid_mm": [
+          4.125,
+          -2.75,
+          8.25
+        ],
+        "cross_section_mm2": 207.34511513692635,
+        "surface_area_mm2": 1658.7609210954108,
+        "volume_mm3": 3421.194399759285
+      },
+      "edit_expectations": {
+        "depth_mm": {
+          "centroid_mm": [
+            4.125,
+            -2.75,
+            9.9375
+          ],
+          "cross_section_mm2": 207.34511513692635,
+          "surface_area_mm2": 1913.229926036184,
+          "volume_mm3": 4120.984163346411
+        },
+        "inner_radius_mm": {
+          "centroid_mm": [
+            4.125,
+            -2.75,
+            8.25
+          ],
+          "cross_section_mm2": 158.01229299852412,
+          "surface_area_mm2": 1754.4813222594748,
+          "volume_mm3": 2607.202834475648
+        },
+        "outer_radius_mm": {
+          "centroid_mm": [
+            4.125,
+            -2.75,
+            8.25
+          ],
+          "cross_section_mm2": 355.6381058634071,
+          "surface_area_mm2": 2201.569226773472,
+          "volume_mm3": 5868.028746746217
+        }
+      },
+      "edits": {
+        "depth_mm": 19.875,
+        "inner_radius_mm": 5.125,
+        "outer_radius_mm": 11.125
+      },
+      "id": "offset_circle_extrusion",
+      "inputs": {
+        "center_xy_mm": [
+          4.125,
+          -2.75
+        ],
+        "depth_mm": 16.5,
+        "inner_radius_mm": 3.25,
+        "outer_radius_mm": 8.75
+      },
+      "insertion_order": "inner-first",
+      "split": "holdout"
+    }
+  ],
+  "schema": "kit.research.solidworks.concentric-sources.v1"
+}

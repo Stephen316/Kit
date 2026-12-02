@@ -1,0 +1,57 @@
+{
+  "capture_revision": "466dcb172dfa3803463e07ccde963ba01671d200",
+  "control_count": 8,
+  "fresh_core_sha256": "6285c34ac21086dea9f652ccb9162303484d336768c64eb79a1e314c4ffad2bc",
+  "native_acceptance": false,
+  "rejected_contrasts": 3,
+  "rows": [
+    {
+      "configuration_index": "1e8ddd0454d76af9a7e69fc4b51885a4634073754b69b69cd175ccbf8c38db1d",
+      "projected_evidence": "b08a3b3c719239b069fd908595343976535b6e22f21e1a513bfc0f1c02d47697",
+      "regenerated_core": "86e09bdcbfba882e90cfa2d43adbff2b38b5ee2e94ef8c131b106f1473ba6696",
+      "source": "188872f26f80a71cf784db2622255c57540f02c7db60f85c3e08d6e005491112"
+    },
+    {
+      "configuration_index": "4af05608e64996fbb034cc282da06b3c687dea50c9dfd81f011d33f5b984a2d8",
+      "projected_evidence": "cb7770c6624b68f1a9c97c9b925a1d90acd0d614b9955667b4dae8f5ad3b7ac1",
+      "regenerated_core": "174d1f621df20d2e3bc47f11b02880c851ca8f2aca2214b0247e84fe1aa82c5a",
+      "source": "21624e4c194c8c7efd93df680fde35819e605fd9d26a710384accea24b62f5a5"
+    },
+    {
+      "configuration_index": "e4c23c2c4f085ff9ec6e49a57612a8dfce0009e0a9ca90ef4583c42829dc44cb",
+      "projected_evidence": "f2615d26c05340a46879b87199b219a3e8d8d69c0d7d601129848d96f1c55ca7",
+      "regenerated_core": "f91846392d9661eaa6eefa21bc9693f823dba2b5f513b1656d54bc6a870d51ca",
+      "source": "282cb1feca699fc8d51a638b474624ed9ef935ddbb56f257f33a1069fc492abd"
+    },
+    {
+      "configuration_index": "b22149f9060e027fc24c073c155979baa50a1d613a0fdfba15b539748482458b",
+      "projected_evidence": "7c48d913f51eb52abe7645969610b063ab7c5fe7783f1a9cc336d78cb1b9c132",
+      "regenerated_core": "976cbc13afafc6a40c528a50081f80a35b83d8d2c00e58ea1fe56ca311b1f548",
+      "source": "91c38fef2d7140a42604d5800c04279c59eed18fb0e5f113a5a0832f21088c84"
+    },
+    {
+      "configuration_index": "fc91d8fa53c15325d8fbdc60b26e684013462242b77ceaf99ad255431a361c0e",
+      "projected_evidence": "d5778a6244b188ad5c0e6b490aa9b7398d1cb9714a0005f142e31110ae01d0d0",
+      "regenerated_core": "f91846392d9661eaa6eefa21bc9693f823dba2b5f513b1656d54bc6a870d51ca",
+      "source": "b2b06e6d22b4cd1da5f354a63306b5990c4ffd97dc59353696d90e48ec9a6c3e"
+    },
+    {
+      "configuration_index": "175e89e35e5971b4898293cecabfe95679417a6b7660a5f22e237cd5b2c05a03",
+      "projected_evidence": "bf335dfebc64a1e009b6f0d167518d09644d95a4201f9976c37d2733bcb1e1ff",
+      "regenerated_core": "44b84db5c3f4debe4b95037b242d8fd267d5acce375a408c5e6787cddb39d26c",
+      "source": "db1390476325f5817e6f80fb4067a3c6df5cc063315604c133ccbeaafdeac357"
+    },
+    {
+      "configuration_index": "f56005a2a101699f83cb09300725db990db4c1e85d6cb6a41c6274b2ad247abd",
+      "projected_evidence": "b6192f109c5077e01c27a4df2fa43de214211ccb19394f0a8d421a7a0f866dfb",
+      "regenerated_core": "9bec1b38558ca93021e310bbd43bc62c2f875984774c80eb5247f19876c81e2a",
+      "source": "ef0140048ad24a48cb35749083548625513064840a9b38829a3f94f1415af4c5"
+    },
+    {
+      "configuration_index": "8d94431ea6983fbe1c689afe595bd07359c0ad120fe1e8d7c5c33635bc6ab660",
+      "projected_evidence": "082ccf717f9b46283646ecc62ce744a205acfb79e9d8035f8414d3cd4fa6c470",
+      "regenerated_core": "8d3dd366b103bc3a40208e874f7c9a84bf60397625b4dff5da146700e8735e1d",
+      "source": "fbb7e64901270cb4e7e9e6906590d94cba12d0d94c13fbe3c25426513ae1df43"
+    }
+  ]
+}

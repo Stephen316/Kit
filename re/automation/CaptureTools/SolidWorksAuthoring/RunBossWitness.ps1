@@ -11,6 +11,7 @@ param(
     [Parameter(Mandatory)]
     [string]$ExecutablePath,
     [switch]$CompileOnly,
+    [switch]$Presentation,
     [ValidateSet('edit', 'reopen')]
     [string]$PhaseName,
     [string]$WitnessDirectory,
@@ -47,6 +48,9 @@ if (@($exe, $interop, $constants).Where({ $_.VersionInfo.FileVersion -cne $build
 $web = Join-Path ([Runtime.InteropServices.RuntimeEnvironment]::GetRuntimeDirectory()) 'System.Web.Extensions.dll'
 $collectors = @('P04Readback.cs', 'P02Readback.cs', 'ReadbackProgress.cs', 'BossWitnessReadback.cs') | ForEach-Object {
     Join-Path $PSScriptRoot $_
+}
+if ($Presentation) {
+    $collectors += Join-Path $PSScriptRoot '../../../solidworks/WriterResearch/P03LifecycleWitness/BossPresentationWitness.cs'
 }
 Add-Type -Path $constants.FullName
 Add-Type -Path $interop.FullName
@@ -119,5 +123,10 @@ if ($launch.phase -cne $PhaseName -or $launch.plan_sha256 -cne $PlanSha256 -or
     $launch.input_sha256 -cne $InputSha256) {
     throw 'The native launch does not match this exact phase.'
 }
-[P04Readback]::RunBossPhase($planPath, $documentPath, (Join-Path $root 'Control.SLDPRT'), $exe.FullName,
-    $launchPath, (Join-Path $phaseDirectory 'Raw.json'))
+if ($Presentation) {
+    [P04Readback]::RunBossPresentationPhase($planPath, $documentPath, (Join-Path $root 'Control.SLDPRT'), $exe.FullName,
+        $launchPath, (Join-Path $phaseDirectory 'Raw.json'))
+} else {
+    [P04Readback]::RunBossPhase($planPath, $documentPath, (Join-Path $root 'Control.SLDPRT'), $exe.FullName,
+        $launchPath, (Join-Path $phaseDirectory 'Raw.json'))
+}

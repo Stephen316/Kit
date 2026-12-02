@@ -11,3 +11,4 @@ class NativeLink:
     ResolvedValue: ResolvedGraph
     ConfigName: str
     StreamName: str
+    SavedSource: bool

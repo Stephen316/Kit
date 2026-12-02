@@ -154,13 +154,13 @@ def only(records):
     return values[0] if len(values) == 1 else None
 
 
-def source_record_span(record, native_id, record_kind):
+def source_record_span(record, native_id, record_kind, expected_attributes=None):
     proof = record.provenance
     if (
         proof is None
         or (proof.adapter, proof.native_id, proof.confidence)
         != (SW_PART_FORMAT, str(native_id), 1.0)
-        or proof.attributes
+        or dict(proof.attributes) != (expected_attributes or {})
     ):
         return None
     span = only(item for item in proof.spans if item.record_kind == record_kind)
@@ -243,7 +243,16 @@ def own_sketch_axis(selections):
         or owner_id == target_id
     ):
         return None
-    span = source_record_span(selection, f"{owner_id}:axis:N_Axis", "direction-axis")
+    attributes = dict(selection.provenance.attributes) if selection.provenance else {}
+    if attributes and (
+        set(attributes) != {"native_target_name"}
+        or not isinstance(attributes["native_target_name"], str)
+        or not attributes["native_target_name"]
+    ):
+        return None
+    span = source_record_span(
+        selection, f"{owner_id}:axis:N_Axis", "direction-axis", attributes
+    )
     if span is None or len(selection.provenance.spans) != 1:
         return None
     return index, selection, span, owner_id, target_id
@@ -253,7 +262,10 @@ def positive_blind_boss(boss):
     feature = boss.definition
     return (
         not boss.suppressed
-        and (tag(boss.kind), tag(boss.operation)) == ("extrusion", "join")
+        and tag(boss.kind) == "extrusion"
+        and tag(boss.operation) in {"join", "create"}
+        and type(boss.attributes.get("operation_code")) is int
+        and boss.attributes["operation_code"] == 0
         and isinstance(feature, ExtrudeFeature)
         and tag(feature.end_condition) == "blind"
         and not feature.reversed
@@ -312,11 +324,17 @@ def direction_owner_observation(document):
     ):
         return None
     (element,) = selection.path
-    if not isinstance(element, SelectPathElem) or (
-        element.entity_kind,
-        element.entity_id,
-        element.subelement,
-    ) != ("native", sketch.name, "N_Axis"):
+    if not isinstance(element, SelectPathElem):
+        return None
+    path = (element.entity_kind, element.entity_id, element.subelement)
+    if not (
+        path == ("native", sketch.name, "N_Axis")
+        and not selection.provenance.attributes
+    ) and not (
+        path == ("sketch", sketch.id, "N_Axis")
+        and tag(boss.operation) == "create"
+        and dict(selection.provenance.attributes) == {"native_target_name": sketch.name}
+    ):
         return None
     owner = unique_native_record(
         (step for step in document.feature_timeline if step is not boss),

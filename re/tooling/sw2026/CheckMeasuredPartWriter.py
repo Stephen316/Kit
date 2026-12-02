@@ -92,12 +92,16 @@ def run_refusals(doc, target, request, audit, writer, write_document, WriteOptio
     initial = audit.target_opens
     buffer = BytesIO(b"preserve stream")
     buffer.seek(3)
-    for model, evidence, message in cases.values():
+    for label, (model, evidence, message) in cases.items():
         options = {"final_destination": request["expected_locator"]}
         if evidence is not None:
             options[OPTION] = evidence
+        # The Windows staged path owns its locator. A different locator fails before per-case lifecycle checks.
+        path_message = ("no unique exact native measurement"
+                        if os.name == "nt" and label in {"failed_control", "missing_reopen", "unclean_generated"}
+                        else message)
         reject(lambda: write_document(model, target, overwrite=True, validate=False, allow_carrier=True,
-                                      values=options), ValueError, message)
+                                      values=options), ValueError, path_message)
         reject(lambda: writer.write(model, buffer, WriteOptions(values=options, validate=False)),
                ValueError, message)
     wrong_locator = {OPTION: value, "final_destination": "C:\\UnmeasuredOutput\\" + target.name}

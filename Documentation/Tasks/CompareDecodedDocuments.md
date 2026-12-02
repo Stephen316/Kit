@@ -135,6 +135,8 @@ Unsupported domains remain explicit issues.
 For eligible SOLIDWORKS sources, inspect `sources.left.observations` or `sources.right.observations` in the detailed report.
 The `reader_reported_native_sketch_owner` observation identifies a feature and its unique typed sketch with matching native provenance.
 It lists each sketch constraint and its ordered references.
+A provenance-only identity or span change can remove this observation while leaving the typed graph unchanged.
+Unresolved source records still require `unresolved` status; see the [ownership comparison expectations](../Changes/Research/Readers/Comparison/Ownership/NativeSketchComparisonExpectations.md).
 The source inventory and native acceptance require separate evidence.
 See the [native sketch ownership change entry](../Changes/Research/Encoder/NativeSketchOwnership.md).
 

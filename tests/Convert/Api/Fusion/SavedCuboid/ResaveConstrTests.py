@@ -21,8 +21,10 @@ def TestCuboidEmit(TmpPath: FilePath) -> None:
         "from convert.Formats.Fusion.DocumentCodec.Model.DocumentSpec import DocumentSpec\n"
         "spec = DocumentSpec('Standalone owner', 'height', 15.2, ProfileKind='cuboid',"
         " ConstrainRectangle=True, WidthMm=19.1, DepthMm=22.2)\n"
-        "write_document(MakeFusionDoc(spec), Path(argv[1]), destination_format='f3d',"
-        " allow_carrier=False)\n"
+        "result = write_document(MakeFusionDoc(spec), Path(argv[1]), destination_format='f3d',"
+        " allow_carrier=True)\n"
+        "assert not result.vendor_loadable and not result.application_usable\n"
+        "assert not result.dropped and not result.carrier_capabilities\n"
     )
     Result = RunProcess(
         (KPythonPath, "-B", "-c", Program, str(Target)),

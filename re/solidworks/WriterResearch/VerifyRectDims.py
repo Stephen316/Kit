@@ -1,10 +1,10 @@
 from hashlib import sha256
+from math import isclose
 
 from RectangleDims import (
     KDistanceClass,
     KDrivingNames,
     RectangleLength,
-    RectLengthSlots,
     WriteRectDims,
 )
 from VerifyConfigRoot import require
@@ -31,6 +31,18 @@ def measured_lengths(measurement, name):
     return rows
 
 
+# the independent distinct length controls identify their expected incident edge
+def measured_slots(corners, metres):
+    require(len(corners) == 4 and corners[0] == (0.0, 0.0), "anchored control")
+    (end,) = [
+        slot
+        for slot, (x, y) in enumerate(corners[1:], 1)
+        if (x == 0) != (y == 0)
+        and isclose(abs(x + y), metres, rel_tol=0.0, abs_tol=1e-15)
+    ]
+    return 0, end
+
+
 # the owned value group must reproduce both independent operands and its exact return map
 def verify_dims(cursor, profile, corners, measurement, generation, writer):
     start = cursor.Offset
@@ -52,13 +64,15 @@ def verify_dims(cursor, profile, corners, measurement, generation, writer):
             "owned unrounded sketch length",
         )
         require(state.ActivePair and state.TypeCode == 1, "active two-point distance")
-        slots = RectLengthSlots(corners, row["system_value"])
+        slots = measured_slots(corners, row["system_value"])
         require(
             (sketch.Handles[first], sketch.Handles[second])
             == tuple((slot, -1, 0) for slot in slots),
             "measurement-selected local point pair",
         )
-        lengths.append(RectangleLength(label, identity, row["system_value"] * 1000.0))
+        lengths.append(
+            RectangleLength(label, identity, row["system_value"] * 1000.0, slots)
+        )
     allocated = tuple(
         index for _, _, _, name, index in sketch.PointerEvents if name == KDistanceClass
     )

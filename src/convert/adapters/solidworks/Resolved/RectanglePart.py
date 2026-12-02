@@ -41,6 +41,7 @@ class RectanglePart:
     Origin: OriginProfile
     Boss: BossOperation | None
     IsSketchOnly: bool = False
+    IsTerminalBaseBoss: bool = False
 
 
 # the datum identity and frame must both agree with the archived sketch attachment
@@ -127,4 +128,5 @@ def ReadRectPart(ConfigData: bytes, Resolved: bytes, Generation: int) -> Rectang
         IsSketchOnly=MapWalk["atom_count"] == 0
         and EndKind == "resolved_list_end"
         and not MapWalk["regions"],
+        IsTerminalBaseBoss=BossValue is not None,
     )

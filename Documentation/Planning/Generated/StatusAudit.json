@@ -60,7 +60,6 @@
   "OpenDeliveryPRs": [
     200,
     367,
-    365,
     412,
     397,
     383,
@@ -108,11 +107,10 @@
     419,
     418,
     417,
-    441,
     440,
-    437,
-    435,
+    441,
     434,
+    435,
     432
   ],
   "ExplicitActiveScopeLinks": [
@@ -305,6 +303,23 @@
           "Status": "active",
           "Evidence": "https://github.com/TryUniCAD/Kit/pull/258",
           "Revision": ""
+        }
+      }
+    },
+    {
+      "ScopeId": "fusion:api:adsk.fusion.ExtrudeFeature",
+      "TaskId": "A11-FusionMeasuredPublication",
+      "Boundary": "Exact offline cuboid publication awaits material-matched native acceptance",
+      "Stages": {
+        "write": {
+          "Status": "blocked",
+          "Evidence": "https://github.com/TryUniCAD/Kit/pull/406",
+          "Revision": "25bec20ef896111b70ea13861bef469963978cbc"
+        },
+        "native": {
+          "Status": "blocked",
+          "Evidence": "https://github.com/TryUniCAD/Kit/pull/406#pullrequestreview-6100232596",
+          "Revision": "9d623e913ec3dc2d7d1d2d19cf403836d8b44d8c"
         }
       }
     },

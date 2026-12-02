@@ -209,7 +209,7 @@ public sealed partial class P04Readback
     }
 
     Dictionary<string, object> MeasureWitness(IModelDoc2 model, string stage, string[] history,
-        string[] drivers, Dictionary<string, object> shape)
+        string[] drivers, Dictionary<string, object> shape, Action<IModelDoc2, IFeature, string> observe)
     {
         var profile = NamedFeature(model, history[0], "ProfileFeature");
         var boss = NamedFeature(model, history[1], "Extrusion");
@@ -230,6 +230,7 @@ public sealed partial class P04Readback
             "axis", WitnessAxes[slot], "name", name, "owner", owners[slot].Name,
             "driving", true, "value_m", WitnessDriver(owners[slot], name).SystemValue)).ToArray();
         var body = (Dictionary<string, object>)FinalBody(model);
+        if (observe != null) observe(model, profile, stage);
         return Row("stage", stage, "history", new[] { profile.Name, boss.Name }, "boss_profile", parents[0].Name,
             "blind", true, "fully_constrained", true, "rebuilt", stage != "before_rebuild",
             "body_count", body["solid_body_count"], "corners_m", WitnessCorners(sketch, shape),
@@ -309,29 +310,31 @@ public sealed partial class P04Readback
     }
 
     List<object> EditWitness(IModelDoc2 model, string[] history, string[] drivers,
-        Dictionary<string, object> shapes, out Dictionary<string, object> save)
+        Dictionary<string, object> shapes, Action<IModelDoc2, IFeature, string> observe,
+        out Dictionary<string, object> save)
     {
         var baseline = WitnessObject(shapes["baseline"]);
         Require(model.ForceRebuild3(false), "Candidate baseline rebuild failed");
-        var measurements = new List<object> { MeasureWitness(model, "baseline", history, drivers, baseline) };
+        var measurements = new List<object> { MeasureWitness(model, "baseline", history, drivers, baseline, observe) };
         for (int slot = 0; slot < WitnessAxes.Length; slot++)
         {
             var axis = WitnessAxes[slot];
             var shape = WitnessObject(shapes[axis]);
             SetWitnessDriver(model, history, drivers, slot, WitnessSize(shape, slot));
-            measurements.Add(MeasureWitness(model, axis + "_edited", history, drivers, shape));
+            measurements.Add(MeasureWitness(model, axis + "_edited", history, drivers, shape, observe));
             SetWitnessDriver(model, history, drivers, slot, WitnessSize(baseline, slot));
-            measurements.Add(MeasureWitness(model, axis + "_restored", history, drivers, baseline));
+            measurements.Add(MeasureWitness(model, axis + "_restored", history, drivers, baseline, observe));
         }
         int errors = 0, warnings = 0;
         bool returned = model.Save3((int)swSaveAsOptions_e.swSaveAsOptions_Silent, ref errors, ref warnings);
         save = Row("returned", returned, "errors", errors, "warnings", warnings);
         Require(returned && errors == 0 && warnings == 0, "Native restored save did not complete cleanly: " + errors + " / " + warnings);
+        if (observe != null) observe(model, NamedFeature(model, history[0], "ProfileFeature"), "saved");
         return measurements;
     }
 
     Dictionary<string, object> ObserveWitness(string path, string control, bool readOnly,
-        Dictionary<string, object> plan)
+        Dictionary<string, object> plan, Action<IModelDoc2, IFeature, string> observe)
     {
         var history = Items(plan["history"]).Cast<string>().ToArray();
         var drivers = Items(plan["drivers"]).Cast<string>().ToArray();
@@ -346,13 +349,14 @@ public sealed partial class P04Readback
         {
             model = OpenWitness(path, readOnly, out opened);
             CheckWitnessOpen(model, readOnly, opened);
+            if (observe != null) observe(model, NamedFeature(model, history[0], "ProfileFeature"), "opened");
             if (readOnly)
             {
-                measurements = new List<object> { MeasureWitness(model, "before_rebuild", history, drivers, baseline) };
+                measurements = new List<object> { MeasureWitness(model, "before_rebuild", history, drivers, baseline, observe) };
                 Require(model.ForceRebuild3(false), "Restored document did not rebuild");
-                measurements.Add(MeasureWitness(model, "after_rebuild", history, drivers, baseline));
+                measurements.Add(MeasureWitness(model, "after_rebuild", history, drivers, baseline, observe));
             }
-            else measurements = EditWitness(model, history, drivers, shapes, out save);
+            else measurements = EditWitness(model, history, drivers, shapes, observe, out save);
         }
         finally { CloseWitness(model); }
         return Row("open", opened, "read_only", readOnly, "save", save, "measurements", measurements,
@@ -361,6 +365,12 @@ public sealed partial class P04Readback
 
     public static void RunBossPhase(string planPath, string documentPath, string controlPath,
         string executable, string launchPath, string rawPath)
+    {
+        RunBossPhase(planPath, documentPath, controlPath, executable, launchPath, rawPath, null);
+    }
+
+    static void RunBossPhase(string planPath, string documentPath, string controlPath,
+        string executable, string launchPath, string rawPath, Action<IModelDoc2, IFeature, string> observe)
     {
         var launch = WitnessObject(Json.DeserializeObject(File.ReadAllText(launchPath)));
         var plan = WitnessObject(Json.DeserializeObject(File.ReadAllText(planPath)));
@@ -389,7 +399,7 @@ public sealed partial class P04Readback
                 attached = true;
                 application.UserControlBackground = true;
                 Require(application.UserControlBackground, "The exact owned Boss witness did not retain background lifetime control");
-                var reading = new P04Readback(application).ObserveWitness(documentPath, controlPath, phase == "reopen", plan);
+                var reading = new P04Readback(application).ObserveWitness(documentPath, controlPath, phase == "reopen", plan, observe);
                 VerifyWitnessPeer(process, owner, executable);
                 Require(application.GetDocumentCount() == 0, "The owned process still has documents");
                 application.ExitApp();

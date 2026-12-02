@@ -1,0 +1,115 @@
+{
+  "format": "kit.solidworks.owner-lifecycle-request.v1",
+  "request": "PartPropertyOwnership",
+  "status": "frozen_observation_specification",
+  "package_revision": "1d2064e2f86c4467c6452b008db24101ed118bf3",
+  "native_build": {
+    "application": "2026 SP05.2",
+    "executable": "34.5.2.0604",
+    "archive_version": 19000
+  },
+  "directory_boundary": {
+    "pull_request": 178,
+    "merged_commit": "171ad6a3e1c26a86ecae015a23067431d141cf2c",
+    "member": "Contents/CMgrHdr2"
+  },
+  "controls": {
+    "advanced_empty_stock": {
+      "path": "re/solidworks/v2026/corpus/ladder/L1_boss.SLDPRT",
+      "sha256": "55e5a9840cc78a1d4b3ac4b8de3f37540695494e4d7a0edfb3cd3a2a876e2ac6",
+      "directory_sha256": "caa3cb00d615faa644ca20786ae98ff6a4896237648e90c6ed431694f86bb352",
+      "manager_bytes": 138,
+      "manager_sha256": "9fd3dc57a5b385acbbd4b0f36fffec581481014616bb254a4f417f3537c1f036"
+    },
+    "compatible_native_positive": {
+      "path": "re/solidworks/v2026/corpus/part-properties/CircularProperties.SLDPRT",
+      "sha256": "1c1bc718661b88a119bc3ac041f97d56cf5b4a06e290e1ac1afc79d423e42d23",
+      "manager_bytes": 33,
+      "manager_sha256": "becd5b67dff32e75102e20443e9e3a3f3def6896ebf05ae7dc188bcaae57ff58",
+      "authored_fields": {
+        "summary": 3,
+        "document": 3,
+        "configuration": 2
+      }
+    },
+    "populated_native_negative": {
+      "prior_packet_member": "Inspection/RectanglePropertiesAuthor/RectangleProperties.SLDPRT",
+      "sha256": "4377bf5680f30d1c9de52227928911e55604a75d30ceb987240df00d6b1b1805",
+      "manager_bytes": 697,
+      "manager_sha256": "d3c0e5375aa456e6c3908c147a2b1aa399fabea13cd504f22183734b1987f5ed",
+      "authored_document_keys": [
+        "KitMaterialNote",
+        "KitDrawingRef"
+      ],
+      "authored_configuration_keys": [
+        "KitMaterialNote"
+      ],
+      "typed_terminal_map": 23
+    }
+  },
+  "historical_automation": {
+    "revision": "8302c824a15830b837c72db75f79cabe5693d200",
+    "audit": "re/tooling/sw2026/serial/AuditPartPropertySources.py",
+    "audit_sha256": "fb9c52275a2f529c1ee8b3d4b3490579c2d407cdef42b89bb668a307045c69e9",
+    "receipt": "re/solidworks/measurements/2026/PartPropertySources01.json",
+    "receipt_sha256": "587ab07636c9331da3881f99dd8932133d75c5b4b7aaf71312863ca52b75981f",
+    "packet_sha256": "57755e3c2933c8bbca63a8de669533e8964b00166ba82748e760fcad16e15207",
+    "native_result_sha256": "1dae1948432256172450ef6c71a18a65bafedd7b94cb3ec045cb0d609eb23aff",
+    "historical_host_sha256": "28e470d75f26abf4f48eb67fee3f71befb40cc8acc40a930bd4c4beb9752b289",
+    "oracle_sha256": "3f6844591c7456a476bdc141817a21c3c10f770e12347a698eef5ea8ad60d1fe"
+  },
+  "authored_input": {
+    "summary": {
+      "Title": "Owner Witness Ladder 01"
+    },
+    "document": {
+      "KitOwnerWitness": "Document witness 37"
+    },
+    "active_configuration": {
+      "KitOwnerWitness": "Configuration witness 59"
+    },
+    "document_and_configuration_type": 30,
+    "linked": false
+  },
+  "phases": [
+    {
+      "id": "StockBefore",
+      "source": "advanced_empty_stock",
+      "action": "Read, save an unedited copy, close and fresh-reopen. Record the active configuration identity before any edit."
+    },
+    {
+      "id": "SummaryOnly",
+      "source": "advanced_empty_stock",
+      "action": "Write the specified indexed SummaryInfo title only. Record both unedited custom bags; save, close and fresh-reopen."
+    },
+    {
+      "id": "ThreeScopedText",
+      "source": "advanced_empty_stock",
+      "action": "Set the indexed SummaryInfo title and add the two same-name unlinked text values through CustomPropertyManager for the empty document name and actual active configuration name. Read back both resolved and raw values independently. Save, close and fresh-reopen."
+    },
+    {
+      "id": "ThreeScopedRestore",
+      "source": "ThreeScopedText output",
+      "action": "Restore the observed stock title and Delete2 only the two authored scope entries. Verify GetNames/Get6/GetType2 and unchanged original model before saving and reopening in a new process."
+    },
+    {
+      "id": "PopulatedOwner",
+      "source": "populated_native_negative",
+      "action": "Reuse the pinned native author/reopen evidence for its original populated state. If the exact source archive is available, remove only its named three independently observed property entries through native Delete2, verify both scope bags, then save and fresh-reopen. Report if typed empty advanced structure survives; use no binary patch as a substitute."
+    },
+    {
+      "id": "StockAfter",
+      "source": "advanced_empty_stock",
+      "action": "Reopen and measure immutable stock after capture; require its initial digest to remain identical."
+    }
+  ],
+  "receipts": {
+    "native": "For each changed and control file record input and output digest, active configuration ID/name/ownership, complete authored title, distinct initially read and restored GetNames/Get6/GetType2 values by scope, native process identities, save/open return codes and warnings, editable features, geometry and measured solid. Reopen without saving and verify output digest.",
+    "offline": [
+      "Archive version, exact manager member presence, typed graph root and full map, key zero, file/configuration/cut-list counts, owner/reference placement and EOF",
+      "CMgrHdr2 and Config-0/ModelHeader coherent active configuration ownership",
+      "Each XML member digest, typed entries and dictionary, literal and evaluated values, reserved entries, scope and ownership conflicts"
+    ]
+  },
+  "decision": "The missing positive requires all three independently authored scopes to persist with a fully consumed advanced manager whose actual owners have zero property rows. A transition to the 33-byte minimal manager, missing XML, or populated binary owners is evidence for another lane. The original advanced rectangle remains an independently measured populated negative."
+}

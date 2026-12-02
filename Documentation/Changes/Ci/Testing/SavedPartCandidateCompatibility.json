@@ -1,0 +1,98 @@
+{
+  "Candidate": "683897d6c23ddede7cd0c18571d29a561c768332",
+  "AcceptedBase": "6c93bbe4a344302e6ced99d5e89137f6ac09572d",
+  "ReportAssertionRevision": "680be67200a8541cc7731639f49d2da1c2c73ced",
+  "SourceHashes": {
+    "re/Fusion/Reconstruction/DimensionAuthoring/SourceBossConformance.py": "3f330e39cdb047a9c21a4739f9776b9bfc0e32e3da4c53951c81d66d04741fdb",
+    "re/Fusion/Reconstruction/DimensionAuthoring/SourceBossProbe.py": "6114035ee0880acac31ca48a80b916d548ef1f99f1874751b75ae2c3fbfbadf0",
+    "re/Fusion/Reconstruction/DimensionAuthoring/SourceBossReplay.py": "67c4677cf56f68954f81ad39b6dde3f8270bed71a050871e7d35b4992b1c71cc",
+    "re/Fusion/Reconstruction/DimensionAuthoring/SourceBossRequest.py": "890ed76c61dbd499c6fa1bf7d9f0ab38223250effe32f99298296da962a7a534",
+    "re/Fusion/Reconstruction/DimensionAuthoring/SourceBossWitness.py": "429f28f87db993b24e9873e5a49865b9e14d6982e1c1001865fe26180cdad40d",
+    "src/convert/adapters/solidworks/Archive/Properties/ReadPropManager.py": "8c24b318dfa7bb741645e45057629b3fd82405db4fa21f68fa84da914acdab71",
+    "src/convert/adapters/solidworks/Core/Native.py": "ef945ea5da034fe6a1e21368d7072ff4c11b206d44b173ab5f293890afda2253",
+    "src/convert/adapters/solidworks/__init__.py": "e6bb307668874104b61785a4f81851c9e4e3a4ff39122acf494571089fe865dd",
+    "tests/Convert/Runtime/DeferredImportProgram.py": "f826c27a43ebb8965f2abfc07b62ef50d2d0f43cccd7f3d92ae604d1e408395f",
+    "tests/Convert/Runtime/DeferredImportTests.py": "40c05a60c22a5e425418d317137a74e4d3d607028b3a59860d2e32cc648f221e",
+    "tests/Convert/Runtime/RuntimeRules.py": "de461684532f88dbb62964069b27864a794ad1313da985c5d85bb7caee331c00",
+    "tests/Convert/Runtime/WheelInspect.py": "b7ee8c87554320e2c0884707352ba9eaec092bf3023e149b21afa4d801114ce6",
+    "tests/Convert/Runtime/WheelMetadata.py": "41455fe28d814f818eb63162f458ebd8ca6f3f08aa8052a3e6acde7c0342ae52",
+    "tests/Convert/Solidworks/SavedPartMvp/BoundSavedPath.py": "237e8ce17406ebcc6714766703139932a80e72e64cf680c97face1177f5a3a26",
+    "tests/Convert/Solidworks/SavedPartMvp/CheckSavedPartMvp.py": "188e18ab5b84ec2dd2002760293965456f909c6fddc3683e4829ea3e39a1bcf4",
+    "tests/Convert/Solidworks/SavedPartMvp/SavedPartMvpTests.py": "2b6fc64477d91fa0a6fb2cf54a56866385a2fb0b7bec726b1d410ba968cdac31",
+    "tests/Convert/Solidworks/SavedPartMvp/SavedPartPathTests.py": "0c2270f8331e2a054eba7b3c55e1ebecbc8c34d152d4eed0ce8e6707721f6b51",
+    "tests/Research/Archives/ArchiveEvidenceTests.py": "8b813e84474166629787ea0f1004b5bc95e6c91780e5c97d729a3a36f885f56f"
+  },
+  "ProcessRuns": [
+    {
+      "Scope": "SDK runtime isolation saved-part readback refusal and support-write processes",
+      "Revision": "16cdba64d08e0894fe6c437dcff841c8e4c0674d",
+      "Passed": 35,
+      "Seconds": 35.51
+    },
+    {
+      "Scope": "Unchanged public research CLI part reader and reader replay",
+      "Revision": "16cdba64d08e0894fe6c437dcff841c8e4c0674d",
+      "Passed": 2,
+      "Seconds": 35.65
+    },
+    {
+      "Scope": "Complete boss replay deterministic archive refusal and offline native-plan controls",
+      "Revision": "16cdba64d08e0894fe6c437dcff841c8e4c0674d",
+      "Passed": 1,
+      "Seconds": 44.92
+    },
+    {
+      "Scope": "Broader archive evidence suite first attempt",
+      "Revision": "16cdba64d08e0894fe6c437dcff841c8e4c0674d",
+      "Passed": 139,
+      "Failed": 4,
+      "Seconds": 83.39,
+      "Failures": "Three additive report assertions and missing sparse native control; no assertions relaxed"
+    },
+    {
+      "Scope": "Four committed archive report assertions after exact additive-delta review",
+      "Revision": "680be67200a8541cc7731639f49d2da1c2c73ced",
+      "Passed": 4,
+      "Seconds": 7.68
+    }
+  ],
+  "AdditiveReportChanges": [
+    {
+      "Report": "RectangularPlaneEvidence",
+      "Added": "boss.body_atom_id",
+      "Value": 101,
+      "Count": 8,
+      "HistoricalSha256": "33c94376c4e892b93cf7046f62a6ea0a25d32876f147fd49bf5b217e1edb82a4",
+      "CurrentSha256": "439f6fd2d7d8c3743a3bf16cda984531101f3420742fb5aa4751658296d47817"
+    },
+    {
+      "Report": "ResolvedEntry",
+      "Added": "list_prefix.boss.body_atom_id",
+      "Value": 101,
+      "Count": 11,
+      "HistoricalSha256": "9ecde927c05c451e4f703eaf101748d75165d0a80d5f6db5f12a3615a328f257",
+      "CurrentSha256": "793c9d1d15810c684b94d641fcd23e56bba00a861420612202ba1073e823d7c8"
+    },
+    {
+      "Report": "FusionNeutralRectanglePlan",
+      "Added": "boss.source.source_projected_operation",
+      "Value": "create",
+      "Count": 4,
+      "HistoricalSha256": "06ad424e2ce4d40da9211163a55a8f5dbe8751cd25594120e71fd1a433028d58",
+      "CurrentSha256": "f1b192faf06e33c952868e771d5f3981c79402a239172a21860e7384bafaae45"
+    },
+    {
+      "Report": "RectanglePairEvidence",
+      "Added": "source_projected_operation",
+      "Value": "create",
+      "Count": 8,
+      "HistoricalSha256": "a25437ee822fdb4571fa784a85698b8edb92c1a3ee10371ba7bd53ae6dd48af0",
+      "CurrentSha256": "0a84c3d10e83feed192c0d69f7f69477c5fa0843836376c142a72bd274fc646e"
+    }
+  ],
+  "ReportProof": "Removing only the listed newly exposed fields reproduces each historical report digest exactly; no measurement receipt or native source identity changed",
+  "StaticChecks": "Black steering Mypy and Pyright pass all13 changed production/test Python files; full production dlint passes; research files parse",
+  "Boundary": "Fresh hosted CI including first-party CodeQL and complete native merge-group acceptance required; existing CAD qualification remains unchanged; no new native acceptance claimed",
+  "SourceTreeRevision": "680be67200a8541cc7731639f49d2da1c2c73ced",
+  "UniqueCasesVerified": 180
+}

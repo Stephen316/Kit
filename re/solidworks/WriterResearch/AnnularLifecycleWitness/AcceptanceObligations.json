@@ -1,0 +1,69 @@
+{
+  "schema": "kit.research.solidworks.annular-lifecycle-request.v1",
+  "scope": "new independent native source authoring from the P05 recipe",
+  "classification": "prospective_holdout_expected_not_measured",
+  "capture_mode": "holdout",
+  "collector_revision": "71b8b9dbdd30dac893cb2414bff924c3d874e58c",
+  "application": {"name": "SOLIDWORKS", "revision": "34.4.1", "build": "34.4.1.1011", "image_sha256": "200ac2597814daaead89c1de698a45341850fa2fe0d8c094debb316009e7ea7f"},
+  "catalogue": {"path": "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json", "sha256": "4df47bdadbf583e8507d2746b4ffdc9e248d43116b1a74cb9c2fd74aae1448b1"},
+  "pair_specifications": {"path": "re/automation/PairSpecs.json", "sha256": "3c93e024f9fbdda50e610bda3b363bf30e8e7cdc914ef0728087befe129951bf"},
+  "feature_specifications": {"path": "re/automation/FeatureRecipeSpecs.json", "sha256": "5d88faa6c435ee11153e815f8e4365bdb89c1db2aaeec8e74e7f88252cb19525"},
+  "excluded_inputs": ["historical P05 archives and receipts", "P03 discovery and source-order archives", "P03WitnessFrontPositive and P03WitnessFrontNegative", "#340/#343/#345 partition evidence"],
+  "stock_bracket": {
+    "path": "re/solidworks/examples/.SLDPRT/example.SLDPRT",
+    "sha256": "d1bbca099ccac1330024619390df3c6b76320a6a6c281a5009578b2fb63e7408",
+    "reference_measurements_path": "re/automation/PairedCaptures/P01/solidworks-75b9308cf13e/measurements.json",
+    "reference_measurements_sha256": "cea7ce1d29020a4102a134dd89695ddbdf58a7cd65373c3f579934c0400e67b5",
+    "body_count": 1,
+    "volume_mm3": 881814.3482038013,
+    "center_mm": [0.03422585755620973, -0.01787822757779186, 9.88216068003808],
+    "required_outcomes": ["open read-only without errors or warnings", "rebuild and measure before authoring and after reopens", "compare same hash, body count, volume, and center", "invalidate the case if either bracket fails"]
+  },
+  "geometry": {
+    "support": "Top Plane, XZ basis with local u=+X and v=+Z",
+    "axis": "fixed sketch construction centerline on world +Z through origin",
+    "sweep": "one direction from +X toward +Y; solid new body",
+    "profile": "four shared-corner lines with two horizontal and two vertical directions and independently driven inner radius, outer radius and height",
+    "history": ["AnnulusProfile", "Revolution"],
+    "drivers": ["inner_radius_mm", "outer_radius_mm", "height_mm", "angle_deg"],
+    "body_count": 1,
+    "relative_tolerance": 1e-9,
+    "absolute_volume_tolerance_mm3": 1e-6,
+    "absolute_center_tolerance_mm": 1e-6
+  },
+  "expectations": [
+    {
+      "request_index": 0,
+      "case": "full annulus",
+      "baseline": {"volume_mm3": 3421.194399759285, "center_mm": [0, 0, 8.25]},
+      "edits": {
+        "inner_radius_mm": {"value": 6, "volume_mm3": 2102.609058185394, "center_mm": [0, 0, 8.25]},
+        "outer_radius_mm": {"value": 9.625, "volume_mm3": 4254.624569587008, "center_mm": [0, 0, 8.25]},
+        "height_mm": {"value": 18.15, "volume_mm3": 3763.313839735214, "center_mm": [0, 0, 9.075]},
+        "angle_deg": {"value": 180, "volume_mm3": 1710.597199879642, "center_mm": [0, 4.087187358013, 8.25]}
+      }
+    },
+    {
+      "request_index": 1,
+      "case": "partial annular sector",
+      "baseline": {"volume_mm3": 554.000229506475, "center_mm": [1.518589095, 3.66619838882, 4.75]},
+      "edits": {
+        "inner_radius_mm": {"value": 4.5, "volume_mm3": 361.639038705616, "center_mm": [1.795311613897, 4.334265646957, 4.75]},
+        "outer_radius_mm": {"value": 7.975, "volume_mm3": 677.538083714983, "center_mm": [1.658564723471, 4.004129449477, 4.75]},
+        "height_mm": {"value": 10.45, "volume_mm3": 609.400252457123, "center_mm": [1.518589095, 3.66619838882, 5.225]},
+        "angle_deg": {"value": 67.5, "volume_mm3": 277.000114753238, "center_mm": [3.968264540783, 2.651509595764, 4.75]}
+      }
+    }
+  ],
+  "required_lifecycle": [
+    "author each requested case from a new native document and save immutable baseline A",
+    "reopen baseline A in a different owned SOLIDWORKS process and verify initial solid, rebuild, history, support, constraints, owned driver values, volume and center",
+    "edit one driver at a time; rebuild, measure and save the edited state; restore and measure the baseline before editing the next driver",
+    "reopen every saved edited state with zero load diagnostics; verify rebuilt geometry, driver and history against the corresponding edit expectation",
+    "record baseline B, the inch display variant, save and reopen errors, and both owned process exits",
+    "keep a genuinely post-final-restore save and distinct fresh reopen pending as an additional acceptance obligation; baseline B is saved before the edit loop"
+  ],
+  "native_generation_observed": false,
+  "vendor_acceptance_established": false,
+  "kit_writer_candidate_available": false
+}

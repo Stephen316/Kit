@@ -10,8 +10,10 @@ def AxisIssues(Source: dict[str, object]) -> tuple[tuple[str, str], ...]:
     assert {
         Value for Value in Classifications if Value[0].startswith("/selections/0/")
     } == {
-        ("/selections/0/path/0/entity_kind", "uninterpreted_native_value"),
         ("/selections/0/query", "unclassified_reference_semantics"),
-        ("/selections/0/path/0/entity_id", "unresolved_reference"),
+        (
+            "/selections/0/provenance/attributes",
+            "unclassified_native_or_extension_fields",
+        ),
     }
     return Classifications

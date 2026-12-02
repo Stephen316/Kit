@@ -93,7 +93,7 @@ def prepare_output(output, source_path, logical_path):
     payload, witness = prepare_request(source_json, logical_json)
     snapshot, report_pin, reopened, tolerances, cases = read_pinned_cases()
     (case,) = [entry for entry in cases if entry["variant"] == witness["variant"]]
-    sizes, edges, source_name, feature_id = source_geometry(snapshot, case)
+    sizes, edges, source_name, feature_id = source_geometry(snapshot, case, tolerances)
     require(
         case["source"]["sha256"] == witness["source_archive_sha256"]
         and dict(zip(DRIVERS, sizes, strict=True)) == witness["dimensions_mm"]

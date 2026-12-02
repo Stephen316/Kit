@@ -145,7 +145,12 @@ def verify_display_list(cursor, profile, corners, measurement, generation, write
     ]
     measured = measured_lengths(measurement, profile.NameValue)
     lengths = tuple(
-        RectangleLength(row["name"], native["native_id"], row["system_value"] * 1000.0)
+        RectangleLength(
+            row["name"],
+            native["native_id"],
+            row["system_value"] * 1000.0,
+            tuple(slot for slot, _ in native["point_native_ids"]),
+        )
         for row, native in zip(
             measured, profile.Geometry["length_dimensions"], strict=True
         )

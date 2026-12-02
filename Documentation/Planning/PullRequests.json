@@ -1,7 +1,7 @@
 {
   "ObservedOn": "2026-12-01",
   "Repository": "TryUniCAD/Kit",
-  "Purpose": "Three active swarm package PRs refreshed at 2026-12-01 15:55:44 UTC; other rows retain previous recorded observations; this is a checkpoint, not live status or acceptance evidence Rows retain individually recorded observation times; newer accepted main observations are preserved.",
+  "Purpose": "Reconciled recorded forge observations from both merge parents; PreviousObservation retains incoming revision-bound metadata where newer timestamped branch observations differed. Individual observations are checkpoints, not current readiness or acceptance evidence.",
   "PullRequests": [
     {
       "number": 409,
@@ -164,14 +164,31 @@
       "number": 367,
       "title": "docs(research): reconcile the automation register with merged PR 288",
       "url": "https://github.com/TryUniCAD/Kit/pull/367",
-      "author": "usehoplite[bot]",
+      "author": "usehoplite",
       "headBranch": "codex/automation-register-pr288-status",
-      "headSha": "d5eca450817266e24bfe8a39762e54cb08d56f11",
       "baseBranch": "main",
-      "baseSha": "54e4a19ce6539ca69fcaeb2e7507bb3770f5c32e",
       "state": "open",
       "isDraft": false,
-      "observedOn": "2026-12-01"
+      "reviewDecision": "changes-requested",
+      "checksState": "passing",
+      "updatedAt": "2026-12-01T18:41:18Z",
+      "PreviousObservation": {
+        "SourceRevision": "510ac410920f4ec0a9f7fbb2981808a8207a0385",
+        "SnapshotPurpose": "Three active swarm package PRs refreshed at 2026-12-01 15:55:44 UTC; other rows retain previous recorded observations; this is a checkpoint, not live status or acceptance evidence Rows retain individually recorded observation times; newer accepted main observations are preserved.",
+        "Record": {
+          "number": 367,
+          "title": "docs(research): reconcile the automation register with merged PR 288",
+          "url": "https://github.com/TryUniCAD/Kit/pull/367",
+          "author": "usehoplite[bot]",
+          "headBranch": "codex/automation-register-pr288-status",
+          "headSha": "d5eca450817266e24bfe8a39762e54cb08d56f11",
+          "baseBranch": "main",
+          "baseSha": "54e4a19ce6539ca69fcaeb2e7507bb3770f5c32e",
+          "state": "open",
+          "isDraft": false,
+          "observedOn": "2026-12-01"
+        }
+      }
     },
     {
       "number": 368,
@@ -305,14 +322,32 @@
       "number": 365,
       "title": "chore(deps-dev): bump ruff from 0.17.5 to 0.17.6",
       "url": "https://github.com/TryUniCAD/Kit/pull/365",
-      "author": "dependabot[bot]",
+      "author": "dependabot",
       "headBranch": "dependabot/uv/ruff-0.17.6",
-      "headSha": "e7048434b6306a433812bc232b80e9f01bc9f83d",
       "baseBranch": "main",
-      "baseSha": "8e6feaca7855b83d9b916168739249e0e69d2ff4",
-      "state": "open",
+      "state": "merged",
       "isDraft": false,
-      "observedOn": "2026-12-01"
+      "checksState": "passing",
+      "PreviousObservation": {
+        "SourceRevision": "510ac410920f4ec0a9f7fbb2981808a8207a0385",
+        "SnapshotPurpose": "Three active swarm package PRs refreshed at 2026-12-01 15:55:44 UTC; other rows retain previous recorded observations; this is a checkpoint, not live status or acceptance evidence Rows retain individually recorded observation times; newer accepted main observations are preserved.",
+        "Record": {
+          "number": 365,
+          "title": "chore(deps-dev): bump ruff from 0.17.5 to 0.17.6",
+          "url": "https://github.com/TryUniCAD/Kit/pull/365",
+          "author": "dependabot[bot]",
+          "headBranch": "dependabot/uv/ruff-0.17.6",
+          "headSha": "e7048434b6306a433812bc232b80e9f01bc9f83d",
+          "baseBranch": "main",
+          "baseSha": "8e6feaca7855b83d9b916168739249e0e69d2ff4",
+          "state": "open",
+          "isDraft": false,
+          "observedOn": "2026-12-01"
+        }
+      },
+      "headSha": "e7048434b6306a433812bc232b80e9f01bc9f83d",
+      "observedAt": "2026-12-01T22:29:25.505923+00:00",
+      "MergeRevision": "0d3d2fc0be9c8ffa919501c967c7118f868a592a"
     },
     {
       "number": 412,
@@ -349,12 +384,29 @@
       "url": "https://github.com/TryUniCAD/Kit/pull/397",
       "author": "jdharcourt",
       "headBranch": "feat/decoded-cad-read-write-20261127",
-      "headSha": "a0ef4d2e03122a02a0d12b3762263f86d014c913",
       "baseBranch": "main",
-      "baseSha": "a994c0c94c1b9fbf62125649b2f3fecf924b0820",
       "state": "open",
       "isDraft": false,
-      "observedOn": "2026-12-01"
+      "reviewDecision": "approved",
+      "checksState": "passing",
+      "updatedAt": "2026-12-01T21:33:35Z",
+      "PreviousObservation": {
+        "SourceRevision": "510ac410920f4ec0a9f7fbb2981808a8207a0385",
+        "SnapshotPurpose": "Three active swarm package PRs refreshed at 2026-12-01 15:55:44 UTC; other rows retain previous recorded observations; this is a checkpoint, not live status or acceptance evidence Rows retain individually recorded observation times; newer accepted main observations are preserved.",
+        "Record": {
+          "number": 397,
+          "title": "feat(cad): qualify Fusion draft and rim reads with measured CLI parity",
+          "url": "https://github.com/TryUniCAD/Kit/pull/397",
+          "author": "jdharcourt",
+          "headBranch": "feat/decoded-cad-read-write-20261127",
+          "headSha": "a0ef4d2e03122a02a0d12b3762263f86d014c913",
+          "baseBranch": "main",
+          "baseSha": "a994c0c94c1b9fbf62125649b2f3fecf924b0820",
+          "state": "open",
+          "isDraft": false,
+          "observedOn": "2026-12-01"
+        }
+      }
     },
     {
       "number": 383,
@@ -404,12 +456,29 @@
       "url": "https://github.com/TryUniCAD/Kit/pull/121",
       "author": "odinglyn0",
       "headBranch": "codex/solidworks-2026-native",
-      "headSha": "9e622542ab662366a47eb45f7b4761c2e5682694",
       "baseBranch": "main",
-      "baseSha": "2a11680d389beebd999619fb763b2c7df121b3b6",
       "state": "open",
       "isDraft": false,
-      "observedOn": "2026-12-01"
+      "reviewDecision": "approved",
+      "checksState": "passing",
+      "updatedAt": "2026-12-01T21:37:11Z",
+      "PreviousObservation": {
+        "SourceRevision": "510ac410920f4ec0a9f7fbb2981808a8207a0385",
+        "SnapshotPurpose": "Three active swarm package PRs refreshed at 2026-12-01 15:55:44 UTC; other rows retain previous recorded observations; this is a checkpoint, not live status or acceptance evidence Rows retain individually recorded observation times; newer accepted main observations are preserved.",
+        "Record": {
+          "number": 121,
+          "title": "feat(solidworks): build generative archives and native construction research",
+          "url": "https://github.com/TryUniCAD/Kit/pull/121",
+          "author": "odinglyn0",
+          "headBranch": "codex/solidworks-2026-native",
+          "headSha": "9e622542ab662366a47eb45f7b4761c2e5682694",
+          "baseBranch": "main",
+          "baseSha": "2a11680d389beebd999619fb763b2c7df121b3b6",
+          "state": "open",
+          "isDraft": false,
+          "observedOn": "2026-12-01"
+        }
+      }
     },
     {
       "number": 225,
@@ -469,12 +538,29 @@
       "url": "https://github.com/TryUniCAD/Kit/pull/406",
       "author": "Stephen316",
       "headBranch": "codex/fusion-writer-native-measurement",
-      "headSha": "3c56f031986e5189fb43570f0ec8026f7e492974",
       "baseBranch": "main",
-      "baseSha": "ccd3e28ac6c300805a2da2f723d6cc6207d5de19",
       "state": "open",
       "isDraft": false,
-      "observedOn": "2026-12-01"
+      "reviewDecision": "approved",
+      "checksState": "passing",
+      "updatedAt": "2026-12-01T21:34:18Z",
+      "PreviousObservation": {
+        "SourceRevision": "510ac410920f4ec0a9f7fbb2981808a8207a0385",
+        "SnapshotPurpose": "Three active swarm package PRs refreshed at 2026-12-01 15:55:44 UTC; other rows retain previous recorded observations; this is a checkpoint, not live status or acceptance evidence Rows retain individually recorded observation times; newer accepted main observations are preserved.",
+        "Record": {
+          "number": 406,
+          "title": "fix(fusion): bind writer acceptance to exact native measurements",
+          "url": "https://github.com/TryUniCAD/Kit/pull/406",
+          "author": "Stephen316",
+          "headBranch": "codex/fusion-writer-native-measurement",
+          "headSha": "3c56f031986e5189fb43570f0ec8026f7e492974",
+          "baseBranch": "main",
+          "baseSha": "ccd3e28ac6c300805a2da2f723d6cc6207d5de19",
+          "state": "open",
+          "isDraft": false,
+          "observedOn": "2026-12-01"
+        }
+      }
     },
     {
       "number": 232,
@@ -748,12 +834,29 @@
       "url": "https://github.com/TryUniCAD/Kit/pull/169",
       "author": "Stephen316",
       "headBranch": "codex/read-scoreboard",
-      "headSha": "0c738898af66a49ba43c36ddff7f19e44500f695",
       "baseBranch": "main",
-      "baseSha": "bd16f35d5a8e5c9440c62f8c4809265ec60dd130",
       "state": "open",
-      "isDraft": true,
-      "observedOn": "2026-12-01"
+      "isDraft": false,
+      "reviewDecision": "approved",
+      "checksState": "passing",
+      "updatedAt": "2026-12-01T19:03:06Z",
+      "PreviousObservation": {
+        "SourceRevision": "510ac410920f4ec0a9f7fbb2981808a8207a0385",
+        "SnapshotPurpose": "Three active swarm package PRs refreshed at 2026-12-01 15:55:44 UTC; other rows retain previous recorded observations; this is a checkpoint, not live status or acceptance evidence Rows retain individually recorded observation times; newer accepted main observations are preserved.",
+        "Record": {
+          "number": 169,
+          "title": "Score how completely both readers decode the pinned corpus",
+          "url": "https://github.com/TryUniCAD/Kit/pull/169",
+          "author": "Stephen316",
+          "headBranch": "codex/read-scoreboard",
+          "headSha": "0c738898af66a49ba43c36ddff7f19e44500f695",
+          "baseBranch": "main",
+          "baseSha": "bd16f35d5a8e5c9440c62f8c4809265ec60dd130",
+          "state": "open",
+          "isDraft": true,
+          "observedOn": "2026-12-01"
+        }
+      }
     },
     {
       "number": 405,
@@ -800,12 +903,29 @@
       "url": "https://github.com/TryUniCAD/Kit/pull/396",
       "author": "jdharcourt",
       "headBranch": "feat/fusion-offset-sdk-reader-20261127",
-      "headSha": "db8f98f207352c69ea7bca2680ef835790b10c23",
       "baseBranch": "main",
-      "baseSha": "a994c0c94c1b9fbf62125649b2f3fecf924b0820",
       "state": "open",
       "isDraft": false,
-      "observedOn": "2026-12-01"
+      "reviewDecision": "approved",
+      "checksState": "passing",
+      "updatedAt": "2026-12-01T21:32:19Z",
+      "PreviousObservation": {
+        "SourceRevision": "510ac410920f4ec0a9f7fbb2981808a8207a0385",
+        "SnapshotPurpose": "Three active swarm package PRs refreshed at 2026-12-01 15:55:44 UTC; other rows retain previous recorded observations; this is a checkpoint, not live status or acceptance evidence Rows retain individually recorded observation times; newer accepted main observations are preserved.",
+        "Record": {
+          "number": 396,
+          "title": "feat(fusion): read owned offset-start circular extrusions through sdk and cli",
+          "url": "https://github.com/TryUniCAD/Kit/pull/396",
+          "author": "jdharcourt",
+          "headBranch": "feat/fusion-offset-sdk-reader-20261127",
+          "headSha": "db8f98f207352c69ea7bca2680ef835790b10c23",
+          "baseBranch": "main",
+          "baseSha": "a994c0c94c1b9fbf62125649b2f3fecf924b0820",
+          "state": "open",
+          "isDraft": false,
+          "observedOn": "2026-12-01"
+        }
+      }
     },
     {
       "number": 120,
@@ -894,12 +1014,29 @@
       "url": "https://github.com/TryUniCAD/Kit/pull/296",
       "author": "Stephen316",
       "headBranch": "docs/solidworks-reader-writer-plan",
-      "headSha": "82682592bfe42de08d7248ac6ce345fbb4c0f408",
       "baseBranch": "main",
-      "baseSha": "e256f46be00f033df297b769d39ad7309c00d5d7",
       "state": "open",
       "isDraft": false,
-      "observedOn": "2026-12-01"
+      "reviewDecision": "review-required",
+      "checksState": "passing",
+      "updatedAt": "2026-11-30T16:27:44Z",
+      "PreviousObservation": {
+        "SourceRevision": "510ac410920f4ec0a9f7fbb2981808a8207a0385",
+        "SnapshotPurpose": "Three active swarm package PRs refreshed at 2026-12-01 15:55:44 UTC; other rows retain previous recorded observations; this is a checkpoint, not live status or acceptance evidence Rows retain individually recorded observation times; newer accepted main observations are preserved.",
+        "Record": {
+          "number": 296,
+          "title": "docs: plan deterministic SOLIDWORKS reader and writer delivery",
+          "url": "https://github.com/TryUniCAD/Kit/pull/296",
+          "author": "Stephen316",
+          "headBranch": "docs/solidworks-reader-writer-plan",
+          "headSha": "82682592bfe42de08d7248ac6ce345fbb4c0f408",
+          "baseBranch": "main",
+          "baseSha": "e256f46be00f033df297b769d39ad7309c00d5d7",
+          "state": "open",
+          "isDraft": false,
+          "observedOn": "2026-12-01"
+        }
+      }
     },
     {
       "number": 307,
@@ -1149,12 +1286,29 @@
       "url": "https://github.com/TryUniCAD/Kit/pull/340",
       "author": "Stephen316",
       "headBranch": "codex/sw-active-partition-vertex-read",
-      "headSha": "e363096b3180a3e9ff9da94e2fd5a6b4031e0629",
       "baseBranch": "codex/solidworks-2026-native",
-      "baseSha": "6cf4d8a9ec216fdb82a873f5fffd3f2aa48d586b",
       "state": "open",
       "isDraft": false,
-      "observedOn": "2026-12-01"
+      "reviewDecision": "review-required",
+      "checksState": "passing",
+      "updatedAt": "2026-12-01T21:31:30Z",
+      "PreviousObservation": {
+        "SourceRevision": "510ac410920f4ec0a9f7fbb2981808a8207a0385",
+        "SnapshotPurpose": "Three active swarm package PRs refreshed at 2026-12-01 15:55:44 UTC; other rows retain previous recorded observations; this is a checkpoint, not live status or acceptance evidence Rows retain individually recorded observation times; newer accepted main observations are preserved.",
+        "Record": {
+          "number": 340,
+          "title": "fix(solidworks): recover active partition vertex boundaries",
+          "url": "https://github.com/TryUniCAD/Kit/pull/340",
+          "author": "Stephen316",
+          "headBranch": "codex/sw-active-partition-vertex-read",
+          "headSha": "e363096b3180a3e9ff9da94e2fd5a6b4031e0629",
+          "baseBranch": "codex/solidworks-2026-native",
+          "baseSha": "6cf4d8a9ec216fdb82a873f5fffd3f2aa48d586b",
+          "state": "open",
+          "isDraft": false,
+          "observedOn": "2026-12-01"
+        }
+      }
     },
     {
       "number": 345,
@@ -1162,12 +1316,29 @@
       "url": "https://github.com/TryUniCAD/Kit/pull/345",
       "author": "Stephen316",
       "headBranch": "codex/sw-p03-active-owner-boundary",
-      "headSha": "c1a14e3f2cc9c751adb44fb21e28d4dc468ca0e0",
       "baseBranch": "codex/sw-p03-trimmed-carrier-boundary",
-      "baseSha": "d57ebb378c7f7e0e55617ca68a0b79a0622458b6",
       "state": "open",
       "isDraft": false,
-      "observedOn": "2026-12-01"
+      "reviewDecision": "approved",
+      "checksState": "passing",
+      "updatedAt": "2026-12-01T18:52:47Z",
+      "PreviousObservation": {
+        "SourceRevision": "510ac410920f4ec0a9f7fbb2981808a8207a0385",
+        "SnapshotPurpose": "Three active swarm package PRs refreshed at 2026-12-01 15:55:44 UTC; other rows retain previous recorded observations; this is a checkpoint, not live status or acceptance evidence Rows retain individually recorded observation times; newer accepted main observations are preserved.",
+        "Record": {
+          "number": 345,
+          "title": "docs(research): trace the complete saved SOLIDWORKS active owner graph",
+          "url": "https://github.com/TryUniCAD/Kit/pull/345",
+          "author": "Stephen316",
+          "headBranch": "codex/sw-p03-active-owner-boundary",
+          "headSha": "c1a14e3f2cc9c751adb44fb21e28d4dc468ca0e0",
+          "baseBranch": "codex/sw-p03-trimmed-carrier-boundary",
+          "baseSha": "d57ebb378c7f7e0e55617ca68a0b79a0622458b6",
+          "state": "open",
+          "isDraft": false,
+          "observedOn": "2026-12-01"
+        }
+      }
     },
     {
       "number": 343,
@@ -1175,12 +1346,29 @@
       "url": "https://github.com/TryUniCAD/Kit/pull/343",
       "author": "Stephen316",
       "headBranch": "codex/sw-p03-trimmed-carrier-boundary",
-      "headSha": "d57ebb378c7f7e0e55617ca68a0b79a0622458b6",
       "baseBranch": "codex/sw-active-partition-vertex-read",
-      "baseSha": "e97ece6bf26ca1163fcc24b40333b5ddcb316c4b",
       "state": "open",
       "isDraft": false,
-      "observedOn": "2026-12-01"
+      "reviewDecision": "review-required",
+      "checksState": "passing",
+      "updatedAt": "2026-12-01T21:30:46Z",
+      "PreviousObservation": {
+        "SourceRevision": "510ac410920f4ec0a9f7fbb2981808a8207a0385",
+        "SnapshotPurpose": "Three active swarm package PRs refreshed at 2026-12-01 15:55:44 UTC; other rows retain previous recorded observations; this is a checkpoint, not live status or acceptance evidence Rows retain individually recorded observation times; newer accepted main observations are preserved.",
+        "Record": {
+          "number": 343,
+          "title": "docs(research): trace saved SOLIDWORKS trimmed curve records",
+          "url": "https://github.com/TryUniCAD/Kit/pull/343",
+          "author": "Stephen316",
+          "headBranch": "codex/sw-p03-trimmed-carrier-boundary",
+          "headSha": "d57ebb378c7f7e0e55617ca68a0b79a0622458b6",
+          "baseBranch": "codex/sw-active-partition-vertex-read",
+          "baseSha": "e97ece6bf26ca1163fcc24b40333b5ddcb316c4b",
+          "state": "open",
+          "isDraft": false,
+          "observedOn": "2026-12-01"
+        }
+      }
     },
     {
       "number": 348,
@@ -1592,40 +1780,91 @@
       "number": 420,
       "title": "chore(deps-dev): bump types-pywin32 from 312.0.0.20261104 to 312.0.0.20261122",
       "url": "https://github.com/TryUniCAD/Kit/pull/420",
-      "author": "dependabot[bot]",
+      "author": "dependabot",
       "headBranch": "dependabot/uv/types-pywin32-312.0.0.20261122",
-      "headSha": "84d667ffa8e0999efe04d4578a7b7ae1e0cffb70",
       "baseBranch": "main",
-      "baseSha": "54e4a19ce6539ca69fcaeb2e7507bb3770f5c32e",
       "state": "open",
       "isDraft": false,
-      "observedOn": "2026-12-01"
+      "reviewDecision": "approved",
+      "checksState": "failing",
+      "updatedAt": "2026-11-30T19:57:55Z",
+      "PreviousObservation": {
+        "SourceRevision": "510ac410920f4ec0a9f7fbb2981808a8207a0385",
+        "SnapshotPurpose": "Three active swarm package PRs refreshed at 2026-12-01 15:55:44 UTC; other rows retain previous recorded observations; this is a checkpoint, not live status or acceptance evidence Rows retain individually recorded observation times; newer accepted main observations are preserved.",
+        "Record": {
+          "number": 420,
+          "title": "chore(deps-dev): bump types-pywin32 from 312.0.0.20261104 to 312.0.0.20261122",
+          "url": "https://github.com/TryUniCAD/Kit/pull/420",
+          "author": "dependabot[bot]",
+          "headBranch": "dependabot/uv/types-pywin32-312.0.0.20261122",
+          "headSha": "84d667ffa8e0999efe04d4578a7b7ae1e0cffb70",
+          "baseBranch": "main",
+          "baseSha": "54e4a19ce6539ca69fcaeb2e7507bb3770f5c32e",
+          "state": "open",
+          "isDraft": false,
+          "observedOn": "2026-12-01"
+        }
+      }
     },
     {
       "number": 419,
       "title": "chore(deps-dev): bump zizmor from 1.32.0 to 1.33.1",
       "url": "https://github.com/TryUniCAD/Kit/pull/419",
-      "author": "dependabot[bot]",
+      "author": "dependabot",
       "headBranch": "dependabot/uv/zizmor-1.33.1",
-      "headSha": "a66d70efd95eface9949e9cb5b8bed5d763a99c1",
       "baseBranch": "main",
-      "baseSha": "54e4a19ce6539ca69fcaeb2e7507bb3770f5c32e",
       "state": "open",
       "isDraft": false,
-      "observedOn": "2026-12-01"
+      "reviewDecision": "approved",
+      "checksState": "failing",
+      "updatedAt": "2026-11-30T19:57:51Z",
+      "PreviousObservation": {
+        "SourceRevision": "510ac410920f4ec0a9f7fbb2981808a8207a0385",
+        "SnapshotPurpose": "Three active swarm package PRs refreshed at 2026-12-01 15:55:44 UTC; other rows retain previous recorded observations; this is a checkpoint, not live status or acceptance evidence Rows retain individually recorded observation times; newer accepted main observations are preserved.",
+        "Record": {
+          "number": 419,
+          "title": "chore(deps-dev): bump zizmor from 1.32.0 to 1.33.1",
+          "url": "https://github.com/TryUniCAD/Kit/pull/419",
+          "author": "dependabot[bot]",
+          "headBranch": "dependabot/uv/zizmor-1.33.1",
+          "headSha": "a66d70efd95eface9949e9cb5b8bed5d763a99c1",
+          "baseBranch": "main",
+          "baseSha": "54e4a19ce6539ca69fcaeb2e7507bb3770f5c32e",
+          "state": "open",
+          "isDraft": false,
+          "observedOn": "2026-12-01"
+        }
+      }
     },
     {
       "number": 418,
       "title": "chore(deps): bump actions/create-github-app-token from 2.2.2 to 3.4.0",
       "url": "https://github.com/TryUniCAD/Kit/pull/418",
-      "author": "dependabot[bot]",
+      "author": "dependabot",
       "headBranch": "dependabot/github_actions/actions/create-github-app-token-3.4.0",
-      "headSha": "8421a4872b673ddbcb7326a56fd0fdd0b60b039b",
       "baseBranch": "main",
-      "baseSha": "e256f46be00f033df297b769d39ad7309c00d5d7",
       "state": "open",
       "isDraft": false,
-      "observedOn": "2026-12-01"
+      "reviewDecision": "approved",
+      "checksState": "passing",
+      "updatedAt": "2026-11-30T20:10:04Z",
+      "PreviousObservation": {
+        "SourceRevision": "510ac410920f4ec0a9f7fbb2981808a8207a0385",
+        "SnapshotPurpose": "Three active swarm package PRs refreshed at 2026-12-01 15:55:44 UTC; other rows retain previous recorded observations; this is a checkpoint, not live status or acceptance evidence Rows retain individually recorded observation times; newer accepted main observations are preserved.",
+        "Record": {
+          "number": 418,
+          "title": "chore(deps): bump actions/create-github-app-token from 2.2.2 to 3.4.0",
+          "url": "https://github.com/TryUniCAD/Kit/pull/418",
+          "author": "dependabot[bot]",
+          "headBranch": "dependabot/github_actions/actions/create-github-app-token-3.4.0",
+          "headSha": "8421a4872b673ddbcb7326a56fd0fdd0b60b039b",
+          "baseBranch": "main",
+          "baseSha": "e256f46be00f033df297b769d39ad7309c00d5d7",
+          "state": "open",
+          "isDraft": false,
+          "observedOn": "2026-12-01"
+        }
+      }
     },
     {
       "number": 417,
@@ -1641,17 +1880,35 @@
       "observedOn": "2026-12-01"
     },
     {
-      "number": 441,
-      "title": "feat(fusion): extend strict reads and verify measured circular spans",
-      "url": "https://github.com/TryUniCAD/Kit/pull/441",
+      "number": 437,
+      "title": "feat(research): consolidate reader and writer verification",
+      "url": "https://github.com/TryUniCAD/Kit/pull/437",
       "author": "Stephen316",
-      "headBranch": "codex/fusion-closure-20261201",
-      "headSha": "13a25915cddb72b117ae37354bd86ccfea9deebf",
-      "baseBranch": "feat/decoded-cad-read-write-20261127",
-      "baseSha": "a0ef4d2e03122a02a0d12b3762263f86d014c913",
-      "state": "open",
+      "headBranch": "codex/swarm-shared-semantic-20261201",
+      "baseBranch": "main",
+      "state": "merged",
       "isDraft": false,
-      "observedOn": "2026-12-01"
+      "checksState": "passing",
+      "PreviousObservation": {
+        "SourceRevision": "510ac410920f4ec0a9f7fbb2981808a8207a0385",
+        "SnapshotPurpose": "Three active swarm package PRs refreshed at 2026-12-01 15:55:44 UTC; other rows retain previous recorded observations; this is a checkpoint, not live status or acceptance evidence Rows retain individually recorded observation times; newer accepted main observations are preserved.",
+        "Record": {
+          "number": 437,
+          "title": "feat(research): consolidate reader and writer verification",
+          "url": "https://github.com/TryUniCAD/Kit/pull/437",
+          "author": "Stephen316",
+          "headBranch": "codex/swarm-shared-semantic-20261201",
+          "headSha": "bbf6043131aaa77f277cee9dca6e30906ca06e10",
+          "baseBranch": "main",
+          "baseSha": "1fd8c71979baabf6034a6e9de88362d468b73a15",
+          "state": "open",
+          "isDraft": false,
+          "observedOn": "2026-12-01"
+        }
+      },
+      "headSha": "b76afb3d8aa88cfe08f638256b7fa5e6faf18724",
+      "observedAt": "2026-12-01T22:29:25.506402+00:00",
+      "MergeRevision": "510ac410920f4ec0a9f7fbb2981808a8207a0385"
     },
     {
       "number": 440,
@@ -1659,12 +1916,119 @@
       "url": "https://github.com/TryUniCAD/Kit/pull/440",
       "author": "Stephen316",
       "headBranch": "codex/swarm-sw-semantic-closure",
-      "headSha": "0e40fbef3e1e845f5fcda95065ddb6821c453699",
       "baseBranch": "main",
-      "baseSha": "304b8b6ec5914c0cfcc3aca4fcc0c88d905e6887",
       "state": "open",
       "isDraft": false,
-      "observedOn": "2026-12-01"
+      "reviewDecision": "approved",
+      "checksState": "passing",
+      "updatedAt": "2026-12-01T21:47:38Z",
+      "PreviousObservation": {
+        "SourceRevision": "510ac410920f4ec0a9f7fbb2981808a8207a0385",
+        "SnapshotPurpose": "Three active swarm package PRs refreshed at 2026-12-01 15:55:44 UTC; other rows retain previous recorded observations; this is a checkpoint, not live status or acceptance evidence Rows retain individually recorded observation times; newer accepted main observations are preserved.",
+        "Record": {
+          "number": 440,
+          "title": "feat(solidworks): preserve boss ownership and measured readback",
+          "url": "https://github.com/TryUniCAD/Kit/pull/440",
+          "author": "Stephen316",
+          "headBranch": "codex/swarm-sw-semantic-closure",
+          "headSha": "0e40fbef3e1e845f5fcda95065ddb6821c453699",
+          "baseBranch": "main",
+          "baseSha": "304b8b6ec5914c0cfcc3aca4fcc0c88d905e6887",
+          "state": "open",
+          "isDraft": false,
+          "observedOn": "2026-12-01"
+        }
+      }
+    },
+    {
+      "number": 441,
+      "title": "feat(fusion): extend strict reads and publish qualified separate-finish spans",
+      "url": "https://github.com/TryUniCAD/Kit/pull/441",
+      "author": "Stephen316",
+      "headBranch": "codex/fusion-closure-20261201",
+      "baseBranch": "feat/decoded-cad-read-write-20261127",
+      "state": "open",
+      "isDraft": false,
+      "reviewDecision": "approved",
+      "checksState": "passing",
+      "updatedAt": "2026-12-01T21:43:42Z",
+      "PreviousObservation": {
+        "SourceRevision": "510ac410920f4ec0a9f7fbb2981808a8207a0385",
+        "SnapshotPurpose": "Three active swarm package PRs refreshed at 2026-12-01 15:55:44 UTC; other rows retain previous recorded observations; this is a checkpoint, not live status or acceptance evidence Rows retain individually recorded observation times; newer accepted main observations are preserved.",
+        "Record": {
+          "number": 441,
+          "title": "feat(fusion): extend strict reads and verify measured circular spans",
+          "url": "https://github.com/TryUniCAD/Kit/pull/441",
+          "author": "Stephen316",
+          "headBranch": "codex/fusion-closure-20261201",
+          "headSha": "13a25915cddb72b117ae37354bd86ccfea9deebf",
+          "baseBranch": "feat/decoded-cad-read-write-20261127",
+          "baseSha": "a0ef4d2e03122a02a0d12b3762263f86d014c913",
+          "state": "open",
+          "isDraft": false,
+          "observedOn": "2026-12-01"
+        }
+      }
+    },
+    {
+      "number": 434,
+      "title": "chore(deps-dev): bump checkov from 3.4.6 to 3.4.8",
+      "url": "https://github.com/TryUniCAD/Kit/pull/434",
+      "author": "dependabot",
+      "headBranch": "dependabot/uv/checkov-3.4.8",
+      "baseBranch": "main",
+      "state": "open",
+      "isDraft": false,
+      "reviewDecision": "approved",
+      "checksState": "passing",
+      "updatedAt": "2026-12-01T09:25:46Z",
+      "PreviousObservation": {
+        "SourceRevision": "510ac410920f4ec0a9f7fbb2981808a8207a0385",
+        "SnapshotPurpose": "Three active swarm package PRs refreshed at 2026-12-01 15:55:44 UTC; other rows retain previous recorded observations; this is a checkpoint, not live status or acceptance evidence Rows retain individually recorded observation times; newer accepted main observations are preserved.",
+        "Record": {
+          "number": 434,
+          "title": "chore(deps-dev): bump checkov from 3.4.6 to 3.4.8",
+          "url": "https://github.com/TryUniCAD/Kit/pull/434",
+          "author": "dependabot[bot]",
+          "headBranch": "dependabot/uv/checkov-3.4.8",
+          "headSha": "59537fc27dce07f5e07783f53fd2fc88608be27d",
+          "baseBranch": "main",
+          "baseSha": "f776bbc8b7be819ae13dc35ce94d38f5bd96bb15",
+          "state": "open",
+          "isDraft": false,
+          "observedOn": "2026-12-01"
+        }
+      }
+    },
+    {
+      "number": 435,
+      "title": "chore(deps-dev): bump cyclonedx-bom from 4.6.1 to 9.0.0",
+      "url": "https://github.com/TryUniCAD/Kit/pull/435",
+      "author": "dependabot",
+      "headBranch": "dependabot/uv/cyclonedx-bom-9.0.0",
+      "baseBranch": "main",
+      "state": "open",
+      "isDraft": false,
+      "reviewDecision": "approved",
+      "checksState": "passing",
+      "updatedAt": "2026-12-01T09:25:32Z",
+      "PreviousObservation": {
+        "SourceRevision": "510ac410920f4ec0a9f7fbb2981808a8207a0385",
+        "SnapshotPurpose": "Three active swarm package PRs refreshed at 2026-12-01 15:55:44 UTC; other rows retain previous recorded observations; this is a checkpoint, not live status or acceptance evidence Rows retain individually recorded observation times; newer accepted main observations are preserved.",
+        "Record": {
+          "number": 435,
+          "title": "chore(deps-dev): bump cyclonedx-bom from 4.6.1 to 9.0.0",
+          "url": "https://github.com/TryUniCAD/Kit/pull/435",
+          "author": "dependabot[bot]",
+          "headBranch": "dependabot/uv/cyclonedx-bom-9.0.0",
+          "headSha": "ff3daebedb425601bcee1af0dc77dbc708c323f3",
+          "baseBranch": "main",
+          "baseSha": "f776bbc8b7be819ae13dc35ce94d38f5bd96bb15",
+          "state": "open",
+          "isDraft": false,
+          "observedOn": "2026-12-01"
+        }
+      }
     },
     {
       "number": 439,
@@ -1689,45 +2053,6 @@
       "baseBranch": "main",
       "baseSha": "304b8b6ec5914c0cfcc3aca4fcc0c88d905e6887",
       "state": "closed",
-      "isDraft": false,
-      "observedOn": "2026-12-01"
-    },
-    {
-      "number": 437,
-      "title": "feat(research): consolidate reader and writer verification",
-      "url": "https://github.com/TryUniCAD/Kit/pull/437",
-      "author": "Stephen316",
-      "headBranch": "codex/swarm-shared-semantic-20261201",
-      "headSha": "bbf6043131aaa77f277cee9dca6e30906ca06e10",
-      "baseBranch": "main",
-      "baseSha": "1fd8c71979baabf6034a6e9de88362d468b73a15",
-      "state": "open",
-      "isDraft": false,
-      "observedOn": "2026-12-01"
-    },
-    {
-      "number": 435,
-      "title": "chore(deps-dev): bump cyclonedx-bom from 4.6.1 to 9.0.0",
-      "url": "https://github.com/TryUniCAD/Kit/pull/435",
-      "author": "dependabot[bot]",
-      "headBranch": "dependabot/uv/cyclonedx-bom-9.0.0",
-      "headSha": "ff3daebedb425601bcee1af0dc77dbc708c323f3",
-      "baseBranch": "main",
-      "baseSha": "f776bbc8b7be819ae13dc35ce94d38f5bd96bb15",
-      "state": "open",
-      "isDraft": false,
-      "observedOn": "2026-12-01"
-    },
-    {
-      "number": 434,
-      "title": "chore(deps-dev): bump checkov from 3.4.6 to 3.4.8",
-      "url": "https://github.com/TryUniCAD/Kit/pull/434",
-      "author": "dependabot[bot]",
-      "headBranch": "dependabot/uv/checkov-3.4.8",
-      "headSha": "59537fc27dce07f5e07783f53fd2fc88608be27d",
-      "baseBranch": "main",
-      "baseSha": "f776bbc8b7be819ae13dc35ce94d38f5bd96bb15",
-      "state": "open",
       "isDraft": false,
       "observedOn": "2026-12-01"
     },

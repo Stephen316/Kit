@@ -1,0 +1,120 @@
+{
+  "format": "kit.solidworks.owner-lifecycle-request.v1",
+  "request": "OriginProfileState",
+  "status": "frozen_observation_specification",
+  "package_revision": "1d2064e2f86c4467c6452b008db24101ed118bf3",
+  "native_build": {
+    "application": "34.4.1",
+    "executable": "34.4.1.1011"
+  },
+  "stock": {
+    "revision": "466dcb172dfa3803463e07ccde963ba01671d200",
+    "path": "re/automation/PairedCaptures/P03/solidworks-db1390476325/P03-solidworks-baseline-a.SLDPRT",
+    "sha256": "db1390476325f5817e6f80fb4067a3c6df5cc063315604c133ccbeaafdeac357"
+  },
+  "stock_receipt": {
+    "path": "re/automation/PairedCaptures/P03/solidworks-db1390476325/receipt.json",
+    "sha256": "f2308ae749f3d739746301873a49e997e2cf494f9d459e954403b66b17e22a94",
+    "measurements_sha256": "7d39e0e206340b1c699969064cb343f9ec3b66bd530b98e1bb6498367f6aba85"
+  },
+  "stock_baseline": {
+    "configuration": "Default",
+    "authored_sketch": "RectangleSketch",
+    "operation": "BlindBoss",
+    "width_mm": 40,
+    "height_mm": 20,
+    "depth_mm": 10,
+    "solid_count": 1,
+    "volume_mm3": 8000,
+    "centroid_mm": [
+      20,
+      10,
+      5
+    ],
+    "fully_defined": true
+  },
+  "stock_offline_observation": {
+    "member": "Contents/Config-0-ResolvedFeatures",
+    "origin_owner_half_open": [
+      4619,
+      5554
+    ],
+    "profile_state_span": [
+      5538,
+      4
+    ],
+    "origin_tree_id": 5,
+    "front_tree_id": 2,
+    "support_time": 1792426604,
+    "profile_state_by_save": {
+      "baseline-a": 102,
+      "baseline-b": 103,
+      "edit-width_mm-41": 104,
+      "edit-height_mm-23": 106,
+      "edit-depth_mm-12": 108,
+      "units-inch": 110,
+      "plane-yz": 102,
+      "direction-negative": 102
+    }
+  },
+  "capture_lifecycle_source": {
+    "path": "re/automation/CaptureTools/SolidWorksAuthoring/SolidWorksCapture.cs",
+    "sha256": "510ece702b657e5757130b76af882c39ae2dd20705e0fe9cd70238fb120492aa",
+    "launcher_sha256": "deb98a031abc83cf6d5fb71d4c4f3f96259bb497a9240b868b180d0753d2a74b",
+    "specialized_actions_require_collector_hook": true
+  },
+  "offline_comparator": {
+    "path": "re/solidworks/WriterResearch/VerifyResolvedPlanes.py",
+    "sha256": "ca43c01c664cc6ff33e2d95aae67f5c4e9b2cfd5f02e2b014ded313c4c1f7dec"
+  },
+  "phases": [
+    {
+      "id": "StockBefore",
+      "action": "Open, measure and close the immutable stock."
+    },
+    {
+      "id": "SaveOnlyA",
+      "action": "Fresh open of the pinned stock. Measure, SaveAs copy without an explicit rebuild or any edit, then close and hash."
+    },
+    {
+      "id": "SaveOnlyB",
+      "action": "Independently repeat SaveOnlyA from the same pinned stock in a different process."
+    },
+    {
+      "id": "RebuildOnly",
+      "action": "Fresh open of the pinned stock. Perform one ForceRebuild3 and verify unchanged design before SaveAs copy."
+    },
+    {
+      "id": "OriginVisibility",
+      "action": "Read and invert only the document extension swDisplayOrigins toggle with swDetailingNoOptionSpecified. Verify successful native toggle and get readback, keep sketch visibility and model contents fixed, save, restore the original value and save separately. Use the same explicit rebuild count as SaveOnlyA. Verify persistence in fresh opens. Report unsupported or nonpersistent if observed."
+    },
+    {
+      "id": "SketchVisibility",
+      "action": "Select the unique RectangleSketch ProfileFeature by traversed feature identity. Use BlankSketch or UnblankSketch to invert only that feature's observed visibility. Verify selected identity and native visibility before save and after fresh reopen. Restore it and save separately. Keep the document Origin toggle fixed. Use the same explicit rebuild count as SaveOnlyA."
+    },
+    {
+      "id": "SketchWidth",
+      "action": "Find width_mm on RectangleSketch by fully qualified native dimension identity. Set 41 mm in Default and force one rebuild, then verify 8200 mm3 and centroid 20.5,10,5 mm before SaveAs copy. Restore 40 mm, force one rebuild and save separately. Keep both visibility observations fixed."
+    },
+    {
+      "id": "StockAfter",
+      "action": "Reopen, measure and close the immutable stock under the same build."
+    }
+  ],
+  "receipts": {
+    "for_each_output": "Record project-independent output alias, actual file SHA-256 after close, native state and edit status, configuration, save errors/warnings, process ID and creation time. Fresh-open changed and restored outputs without another save; rehash to verify read-only inspection.",
+    "native_fields": [
+      "Origin and RectangleSketch feature name, type, persistent identity and visibility when available",
+      "swDisplayOrigins getter before/after, setter result, dirty/rebuild status",
+      "selected sketch and full width dimension name, value and driven state",
+      "origin and support geometry, sketch relations and dimensions, operation and solid measurements"
+    ],
+    "offline_fields": [
+      "Version and active configuration directory",
+      "Typed Origin start/end, StateValue span/value, support tree ID/time and Origin display byte range",
+      "Separately typed authored sketch opening flags, sketch trailer if its boundary completes, and fully qualified dimension",
+      "Canonical stream digests and changed spans for unrelated/global state"
+    ]
+  },
+  "decision": "Interpret a display ownership link only if the intended native state changes and survives fresh reopen, the typed word response is restored and distinct from both independent SaveOnly runs, from RebuildOnly and from the sketch controls. Report overlapping or failed controls as unresolved."
+}

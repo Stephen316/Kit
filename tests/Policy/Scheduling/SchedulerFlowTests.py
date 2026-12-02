@@ -87,7 +87,7 @@ def CheckScheduler(CaseName: str) -> None:
                 "budget-legacy",
                 "budget-previous-minimum",
             }
-            else "1200"
+            else "600"
         )
         assert Evidence["Outputs"]["max-tests"] == (
             "1200"
@@ -96,7 +96,7 @@ def CheckScheduler(CaseName: str) -> None:
                 "budget-legacy",
                 "budget-previous-minimum",
             }
-            else "1000"
+            else "500"
         )
         return
     assert Evidence["Pauses"] == int(CaseName in {"admit-busy", "admit-stale"})

@@ -1,0 +1,462 @@
+{
+  "code_revision": "81669d72aaf919e3950f9ab47a0a5bda9162117f",
+  "controls": {
+    "discovery_concentric_extrusion": {
+      "cli_convert_exit": 1,
+      "cli_decode_equal": true,
+      "cli_refusal": "NativeFeature records are not conversion-ready; use kit decode or kit research for inspection",
+      "sdk_full_and_design_refusal": "SOLIDWORKS part text properties are unavailable for writing (part properties require an empty compatible native manager)",
+      "source_path": "re/solidworks/v2026/corpus/curves-discovery/D19Annulus.SLDPRT",
+      "source_revision": "81669d72aaf919e3950f9ab47a0a5bda9162117f",
+      "source_sha256": "2a9846fa9ddc882ef3b848dfc311a7859d102ab9fa7687769cdba88a7b510439",
+      "streams": {
+        "Contents/Config-0": {
+          "bytes": 25664,
+          "sha256": "ce1dbd4f26771e9b2923260df7337cf33fd8a77d83794fde22bde1cc07abba5e"
+        },
+        "Contents/Config-0-GhostPartition": null,
+        "Contents/Config-0-ModelHeader": {
+          "bytes": 2347,
+          "sha256": "da674e9d5e5fe826b7babe5a9bd07f8045c07d15c200d8efe65e43f53f2962bc"
+        },
+        "Contents/Config-0-Partition": {
+          "bytes": 2649,
+          "sha256": "66a45a6935a205161532db1507cfd57782a7a9593a1aa5ce8be513ff59d95f26"
+        },
+        "Contents/Config-0-ResolvedFeatures": {
+          "bytes": 14000,
+          "sha256": "f060ce51f18646089b001ec2842be6e90868bc439602a678f9881f8274809690"
+        }
+      },
+      "strict_design": {
+        "global_brep": null,
+        "raw_payload_count": 0
+      },
+      "strict_full": {
+        "bodies": [
+          1,
+          1
+        ],
+        "body_summary_volume_mm3": null,
+        "constraints": [
+          "distance",
+          "distance"
+        ],
+        "diagnostics": [
+          "solidworks.part_text_properties_unavailable"
+        ],
+        "drivers": [
+          {
+            "name": "D1",
+            "owner": "sldprt:feature:26",
+            "unit": "mm",
+            "value": 23.72
+          },
+          {
+            "name": "D2",
+            "owner": "sldprt:feature:26",
+            "unit": "mm",
+            "value": 11.14
+          },
+          {
+            "name": "D1",
+            "owner": "sldprt:feature:34",
+            "unit": "mm",
+            "value": 11.73
+          }
+        ],
+        "entities": [
+          {
+            "construction": true,
+            "fixed": false,
+            "kind": "point"
+          },
+          {
+            "center_mm": [
+              5.371,
+              -7.193
+            ],
+            "construction": true,
+            "fixed": false,
+            "kind": "circle",
+            "radius_mm": 23.719
+          },
+          {
+            "center_mm": [
+              5.371,
+              -7.193
+            ],
+            "construction": true,
+            "fixed": false,
+            "kind": "circle",
+            "radius_mm": 11.136999999999999
+          }
+        ],
+        "global_brep": {
+          "bodies": 1,
+          "edges": 4,
+          "faces": 4,
+          "vertices": 4
+        },
+        "operation": {
+          "angle_deg": null,
+          "axis": null,
+          "depth_mm": 11.73,
+          "id": "sldprt:feature:34",
+          "kind": "ExtrusionFeature",
+          "name": "CurveBoss"
+        },
+        "raw_payload_count": 2,
+        "sketch_id": "sldprt:sketch:26",
+        "sketch_name": "CurveSketch",
+        "timeline_count": 26
+      },
+      "typed_operation": {
+        "angle_degrees": null,
+        "axis_source_id": null,
+        "axis_source_kind": null,
+        "kind": "join"
+      }
+    },
+    "historical_full_revolution": {
+      "cli_convert_exit": 1,
+      "cli_decode_equal": true,
+      "cli_refusal": "NativeFeature records are not conversion-ready; use kit decode or kit research for inspection",
+      "historical_native_reopen": {
+        "center_mm": [
+          2.58340467874476e-16,
+          -1.0870133087492731e-32,
+          6
+        ],
+        "volume_mm3": 1206.3715789784806
+      },
+      "sdk_full_and_design_refusal": "SOLIDWORKS part text properties are unavailable for writing (part properties require an empty compatible native manager)",
+      "source_path": "re/automation/PairedCaptures/P05/solidworks-c3d4361662e0/P05-solidworks-baseline-a.SLDPRT",
+      "source_revision": "466dcb172dfa3803463e07ccde963ba01671d200",
+      "source_sha256": "c3d4361662e0465270539916f4a727fda26436a45aa034f2bfbaef2f02b7c9fb",
+      "streams": {
+        "Contents/Config-0": {
+          "bytes": 25764,
+          "sha256": "0a9d4232cc225e3e75273f4982a806be75819ae6c647d26bcedb4dfd4ff72d46"
+        },
+        "Contents/Config-0-GhostPartition": {
+          "bytes": 673,
+          "sha256": "2259ef2ce14fbc1d16b939eb872d8762a517f8a3b86856315871f6d5b6eb37af"
+        },
+        "Contents/Config-0-ModelHeader": {
+          "bytes": 2359,
+          "sha256": "2d66c17e80cedb5ad7d570a760c8c7dd409d11644615fc2b9eb850abfa040111"
+        },
+        "Contents/Config-0-Partition": {
+          "bytes": 2679,
+          "sha256": "476337f373c6385b0aaa5e8adcc96b5ba9a3892a6e8f32db09173089eecfe69d"
+        },
+        "Contents/Config-0-ResolvedFeatures": {
+          "bytes": 17296,
+          "sha256": "f9103dce039363aa9c49d8489bfd3ecad66fbf540c9625f234e5d6346ac4727f"
+        }
+      },
+      "strict_design": {
+        "global_brep": null,
+        "raw_payload_count": 0
+      },
+      "strict_full": {
+        "bodies": [
+          1,
+          1
+        ],
+        "body_summary_volume_mm3": null,
+        "constraints": [
+          "coincident",
+          "coincident",
+          "coincident",
+          "coincident",
+          "distance",
+          "distance",
+          "distance_y",
+          "horizontal",
+          "horizontal",
+          "vertical",
+          "vertical"
+        ],
+        "diagnostics": [
+          "solidworks.part_text_properties_unavailable"
+        ],
+        "drivers": [
+          {
+            "name": "inner_radius_mm",
+            "owner": "sldprt:feature:26",
+            "unit": "mm",
+            "value": 2.0
+          },
+          {
+            "name": "outer_radius_mm",
+            "owner": "sldprt:feature:26",
+            "unit": "mm",
+            "value": 6.0
+          },
+          {
+            "name": "height_mm",
+            "owner": "sldprt:feature:26",
+            "unit": "mm",
+            "value": 12.0
+          },
+          {
+            "name": "angle_deg",
+            "owner": "sldprt:feature:34",
+            "unit": "deg",
+            "value": 360.0
+          }
+        ],
+        "entities": [
+          {
+            "construction": false,
+            "fixed": false,
+            "kind": "line"
+          },
+          {
+            "construction": false,
+            "fixed": false,
+            "kind": "line"
+          },
+          {
+            "construction": false,
+            "fixed": false,
+            "kind": "line"
+          },
+          {
+            "construction": false,
+            "fixed": false,
+            "kind": "line"
+          },
+          {
+            "construction": true,
+            "fixed": false,
+            "kind": "point"
+          },
+          {
+            "construction": true,
+            "fixed": false,
+            "kind": "point"
+          },
+          {
+            "construction": true,
+            "fixed": false,
+            "kind": "point"
+          },
+          {
+            "construction": true,
+            "fixed": false,
+            "kind": "point"
+          },
+          {
+            "construction": true,
+            "fixed": false,
+            "kind": "native"
+          },
+          {
+            "construction": true,
+            "fixed": false,
+            "kind": "native"
+          }
+        ],
+        "global_brep": {
+          "bodies": 1,
+          "edges": 4,
+          "faces": 4,
+          "vertices": 4
+        },
+        "operation": {
+          "angle_deg": null,
+          "axis": null,
+          "depth_mm": null,
+          "id": "sldprt:feature:34",
+          "kind": "NativeFeatureDefinition",
+          "name": "Revolution"
+        },
+        "raw_payload_count": 3,
+        "sketch_id": "sldprt:sketch:26",
+        "sketch_name": "AnnulusProfile",
+        "timeline_count": 26
+      },
+      "typed_operation": {
+        "angle_degrees": 360.0,
+        "axis_source_id": null,
+        "axis_source_kind": null,
+        "kind": "revolve_join"
+      }
+    },
+    "historical_quarter_revolution": {
+      "cli_convert_exit": 1,
+      "cli_decode_equal": true,
+      "cli_refusal": "NativeFeature records are not conversion-ready; use kit decode or kit research for inspection",
+      "historical_native_reopen": {
+        "center_mm": [
+          2.75868568025952,
+          2.75868568025952,
+          6
+        ],
+        "volume_mm3": 301.59289474462014
+      },
+      "sdk_full_and_design_refusal": "SOLIDWORKS part text properties are unavailable for writing (part properties require an empty compatible native manager)",
+      "source_path": "re/automation/PairedCaptures/P05/solidworks-c3d4361662e0/P05-solidworks-edit-angle_deg-90.SLDPRT",
+      "source_revision": "466dcb172dfa3803463e07ccde963ba01671d200",
+      "source_sha256": "ced76f20a0a6319d6eb0e3d2be3019a567204b922d0f648c100fd7bb4662b61c",
+      "streams": {
+        "Contents/Config-0": {
+          "bytes": 25810,
+          "sha256": "4f6594a17ca7a1f7d425477e8951037a77aa3f8475824b70ad1bf797d48db69d"
+        },
+        "Contents/Config-0-GhostPartition": {
+          "bytes": 672,
+          "sha256": "592d2ccd1cc82ed65d6148c85305dd4f08fabdc81fb373338997ab3d41948e7d"
+        },
+        "Contents/Config-0-ModelHeader": {
+          "bytes": 2747,
+          "sha256": "0ad809ee9b0d0f1cbe742f0ac39bd3880e2825fc1734c21f1c8ba87dbd0863cf"
+        },
+        "Contents/Config-0-Partition": {
+          "bytes": 3900,
+          "sha256": "db83b3e0cedd71417e1dd0bd7a3b2bbcbd8f59031954d3603b926070c05190f1"
+        },
+        "Contents/Config-0-ResolvedFeatures": {
+          "bytes": 17744,
+          "sha256": "74540d1a671f853f9e1e4e5875809c98e7726941d411126d0a49a397efd4b32b"
+        }
+      },
+      "strict_design": {
+        "global_brep": null,
+        "raw_payload_count": 0
+      },
+      "strict_full": {
+        "bodies": [
+          1,
+          1
+        ],
+        "body_summary_volume_mm3": null,
+        "constraints": [
+          "coincident",
+          "coincident",
+          "coincident",
+          "coincident",
+          "distance",
+          "distance",
+          "distance_y",
+          "horizontal",
+          "horizontal",
+          "vertical",
+          "vertical"
+        ],
+        "diagnostics": [
+          "solidworks.part_text_properties_unavailable"
+        ],
+        "drivers": [
+          {
+            "name": "outer_radius_mm",
+            "owner": "sldprt:feature:26",
+            "unit": "mm",
+            "value": 6.0
+          },
+          {
+            "name": "inner_radius_mm",
+            "owner": "sldprt:feature:26",
+            "unit": "mm",
+            "value": 2.0
+          },
+          {
+            "name": "height_mm",
+            "owner": "sldprt:feature:26",
+            "unit": "mm",
+            "value": 12.0
+          },
+          {
+            "name": "angle_deg",
+            "owner": "sldprt:feature:34",
+            "unit": "deg",
+            "value": 90.0
+          }
+        ],
+        "entities": [
+          {
+            "construction": false,
+            "fixed": false,
+            "kind": "line"
+          },
+          {
+            "construction": false,
+            "fixed": false,
+            "kind": "line"
+          },
+          {
+            "construction": false,
+            "fixed": false,
+            "kind": "line"
+          },
+          {
+            "construction": false,
+            "fixed": false,
+            "kind": "line"
+          },
+          {
+            "construction": true,
+            "fixed": false,
+            "kind": "point"
+          },
+          {
+            "construction": true,
+            "fixed": false,
+            "kind": "point"
+          },
+          {
+            "construction": true,
+            "fixed": false,
+            "kind": "point"
+          },
+          {
+            "construction": true,
+            "fixed": false,
+            "kind": "point"
+          },
+          {
+            "construction": true,
+            "fixed": false,
+            "kind": "native"
+          },
+          {
+            "construction": true,
+            "fixed": false,
+            "kind": "native"
+          }
+        ],
+        "global_brep": {
+          "bodies": 1,
+          "edges": 12,
+          "faces": 6,
+          "vertices": 8
+        },
+        "operation": {
+          "angle_deg": null,
+          "axis": null,
+          "depth_mm": null,
+          "id": "sldprt:feature:34",
+          "kind": "NativeFeatureDefinition",
+          "name": "Revolution"
+        },
+        "raw_payload_count": 3,
+        "sketch_id": "sldprt:sketch:26",
+        "sketch_name": "AnnulusProfile",
+        "timeline_count": 26
+      },
+      "typed_operation": {
+        "angle_degrees": 90.0,
+        "axis_source_id": null,
+        "axis_source_kind": null,
+        "kind": "revolve_join"
+      }
+    }
+  },
+  "kit_writer_candidate_observed": false,
+  "native_processes_started": 0,
+  "prospective_analytic_checks": 14,
+  "schema": "kit.research.solidworks.annular-public-admission.v1"
+}

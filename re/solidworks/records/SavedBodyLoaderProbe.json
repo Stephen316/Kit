@@ -1,0 +1,514 @@
+{
+  "data_windows": [
+    {
+      "bytes": 24,
+      "end_exclusive": "0x4d359518",
+      "module": "sldmodu.dll",
+      "name": "moPMarkRecord_c object locator",
+      "sha256": "6ded44504cdfa0bece06648bec41e3d0bde6b7ef5df8eccdf3732b3cb4b4fba9",
+      "start": "0x4d359500"
+    },
+    {
+      "bytes": 8,
+      "end_exclusive": "0x4d17b928",
+      "module": "sldmodu.dll",
+      "name": "moPMarkRecord_c locator reference",
+      "sha256": "f876aa5471d5ad23fdbf6c544d842d71b11acc951f161002ed859614284ccfe6",
+      "start": "0x4d17b920"
+    },
+    {
+      "bytes": 22,
+      "end_exclusive": "0x4db3d36e",
+      "module": "sldmodu.dll",
+      "name": "moPMarkRecord_c type name",
+      "sha256": "6ac0a02f8b4ccbd5dd0d4505c264e1df3c850f5cf1fbbd034f33a908e92823f5",
+      "start": "0x4db3d358"
+    },
+    {
+      "bytes": 24,
+      "end_exclusive": "0x4d32fa68",
+      "module": "sldmodu.dll",
+      "name": "moSimpleSurfIdRep_c object locator",
+      "sha256": "5ee09a6285415174130363c192237d86f64eacf30cca054692b245fc0bcfbf52",
+      "start": "0x4d32fa50"
+    },
+    {
+      "bytes": 8,
+      "end_exclusive": "0x4cf665b0",
+      "module": "sldmodu.dll",
+      "name": "moSimpleSurfIdRep_c locator reference",
+      "sha256": "752f3551997762a41929a9e901efa112512727f89eb0a8d28e81d3178e9a507e",
+      "start": "0x4cf665a8"
+    },
+    {
+      "bytes": 26,
+      "end_exclusive": "0x4db31e4a",
+      "module": "sldmodu.dll",
+      "name": "moSimpleSurfIdRep_c type name",
+      "sha256": "8d559ea4900677dbecc5287550de6bae2c2ee4cfd794d866de1f3db06dd2b52f",
+      "start": "0x4db31e30"
+    },
+    {
+      "bytes": 24,
+      "end_exclusive": "0x4d373340",
+      "module": "sldmodu.dll",
+      "name": "moSketchBlockMgr_c object locator",
+      "sha256": "0f02a0f922e36436421d5269ddb25d66bdd0fbb79ad44ff96f0eda833b05c3a9",
+      "start": "0x4d373328"
+    },
+    {
+      "bytes": 8,
+      "end_exclusive": "0x4d25e258",
+      "module": "sldmodu.dll",
+      "name": "moSketchBlockMgr_c locator reference",
+      "sha256": "39797ee9b4fe492f513e943ce7a47909640ba11f2494c149142f8e02e5a16cc9",
+      "start": "0x4d25e250"
+    },
+    {
+      "bytes": 25,
+      "end_exclusive": "0x4db450f9",
+      "module": "sldmodu.dll",
+      "name": "moSketchBlockMgr_c type name",
+      "sha256": "5150b3622e1ecff7395f1339ed50b573944a99d022018e48db1a4771cd25a546",
+      "start": "0x4db450e0"
+    }
+  ],
+  "delivery_pr": 440,
+  "functions": [
+    {
+      "bytes": 4744,
+      "end_exclusive": "0x4c23cf08",
+      "module": "sldmodu.dll",
+      "name": "LoadExternalBodies",
+      "sha256": "b5b0683d480685cb35bbff1dcadd7d64cb6415178aaf08612180cceb463b7d57",
+      "start": "0x4c23bc80",
+      "unwind_fragments": [
+        {
+          "bytes": 4744,
+          "end_exclusive": "0x4c23cf08",
+          "module": "sldmodu.dll",
+          "sha256": "b5b0683d480685cb35bbff1dcadd7d64cb6415178aaf08612180cceb463b7d57",
+          "start": "0x4c23bc80",
+          "unwind_rva": "0x247f9cc"
+        }
+      ]
+    },
+    {
+      "bytes": 1925,
+      "end_exclusive": "0x4c1cd3b5",
+      "module": "sldmodu.dll",
+      "name": "ReplaceBody",
+      "sha256": "396df99fba3be8bded63ebec0f026086ca22494329b2688953a2e8ccd8bdf8f4",
+      "start": "0x4c1ccc30",
+      "unwind_fragments": [
+        {
+          "bytes": 1925,
+          "end_exclusive": "0x4c1cd3b5",
+          "module": "sldmodu.dll",
+          "sha256": "396df99fba3be8bded63ebec0f026086ca22494329b2688953a2e8ccd8bdf8f4",
+          "start": "0x4c1ccc30",
+          "unwind_rva": "0x2474f5c"
+        }
+      ]
+    },
+    {
+      "bytes": 731,
+      "end_exclusive": "0x4bcfa76b",
+      "module": "sldmodu.dll",
+      "name": "SetAtomBody",
+      "sha256": "66ab3b028c0eb043dbd8bfc18b212d53bca2f301499660a1b4ec389d442a83d4",
+      "start": "0x4bcfa490",
+      "unwind_fragments": [
+        {
+          "bytes": 731,
+          "end_exclusive": "0x4bcfa76b",
+          "module": "sldmodu.dll",
+          "sha256": "66ab3b028c0eb043dbd8bfc18b212d53bca2f301499660a1b4ec389d442a83d4",
+          "start": "0x4bcfa490",
+          "unwind_rva": "0x23c426c"
+        }
+      ]
+    },
+    {
+      "bytes": 5311,
+      "end_exclusive": "0x4c33638f",
+      "module": "sldmodu.dll",
+      "name": "ResolvePMarkAndBodies",
+      "sha256": "9c274989fa4439ccdfbaa0872d2b82ace634248935e7b6448dd51fdd40eeaeae",
+      "start": "0x4c334ed0",
+      "unwind_fragments": [
+        {
+          "bytes": 5311,
+          "end_exclusive": "0x4c33638f",
+          "module": "sldmodu.dll",
+          "sha256": "9c274989fa4439ccdfbaa0872d2b82ace634248935e7b6448dd51fdd40eeaeae",
+          "start": "0x4c334ed0",
+          "unwind_rva": "0x24a8958"
+        }
+      ]
+    },
+    {
+      "bytes": 29,
+      "end_exclusive": "0x4b70692d",
+      "module": "sldmodu.dll",
+      "name": "GetFeaturePMark",
+      "sha256": "5abd400d40af04f1cd05ccbc51162e21e3b58755985b55dcb92926a7e87922bc",
+      "start": "0x4b706910",
+      "unwind_fragments": []
+    },
+    {
+      "bytes": 121,
+      "end_exclusive": "0x4bb19ba9",
+      "module": "sldmodu.dll",
+      "name": "SerializePMarkRecord",
+      "sha256": "9304eccd0096bcf2bbee7113d151d0a52528d3e0772267740c3c548f874876c8",
+      "start": "0x4bb19b30",
+      "unwind_fragments": [
+        {
+          "bytes": 121,
+          "end_exclusive": "0x4bb19ba9",
+          "module": "sldmodu.dll",
+          "sha256": "9304eccd0096bcf2bbee7113d151d0a52528d3e0772267740c3c548f874876c8",
+          "start": "0x4bb19b30",
+          "unwind_rva": "0x2242ad8"
+        }
+      ]
+    },
+    {
+      "bytes": 444,
+      "end_exclusive": "0x4c908f4c",
+      "module": "sldmodu.dll",
+      "name": "SerializeSketchBlockManager",
+      "sha256": "0ad3cec4602928cc8b577621b3e44fb722152ccd7963b863fbd364bced42672a",
+      "start": "0x4c908d90",
+      "unwind_fragments": [
+        {
+          "bytes": 444,
+          "end_exclusive": "0x4c908f4c",
+          "module": "sldmodu.dll",
+          "sha256": "0ad3cec4602928cc8b577621b3e44fb722152ccd7963b863fbd364bced42672a",
+          "start": "0x4c908d90",
+          "unwind_rva": "0x2577bf4"
+        }
+      ]
+    },
+    {
+      "bytes": 577,
+      "end_exclusive": "0x4c1785e1",
+      "module": "sldmodu.dll",
+      "name": "SerializeLightweightConcept",
+      "sha256": "40504f600032467835b1cadb08d78f50d2d57c2b5f4c6ec6f6bb021319f12835",
+      "start": "0x4c1783a0",
+      "unwind_fragments": [
+        {
+          "bytes": 577,
+          "end_exclusive": "0x4c1785e1",
+          "module": "sldmodu.dll",
+          "sha256": "40504f600032467835b1cadb08d78f50d2d57c2b5f4c6ec6f6bb021319f12835",
+          "start": "0x4c1783a0",
+          "unwind_rva": "0x24699e0"
+        }
+      ]
+    },
+    {
+      "bytes": 1098,
+      "end_exclusive": "0x4c178e2a",
+      "module": "sldmodu.dll",
+      "name": "SerializeLightweightNode",
+      "sha256": "d448660cf48e5460a519bbd7b677bbbe44d6d1fac855d1a851f08559f7751343",
+      "start": "0x4c1789e0",
+      "unwind_fragments": [
+        {
+          "bytes": 1098,
+          "end_exclusive": "0x4c178e2a",
+          "module": "sldmodu.dll",
+          "sha256": "d448660cf48e5460a519bbd7b677bbbe44d6d1fac855d1a851f08559f7751343",
+          "start": "0x4c1789e0",
+          "unwind_rva": "0x24695ec"
+        }
+      ]
+    },
+    {
+      "bytes": 78,
+      "end_exclusive": "0x4bba997e",
+      "module": "sldmodu.dll",
+      "name": "SerializeSimpleSurfIdRep",
+      "sha256": "d7cd0e94cd292ea0ea4a1a669c27cc3ec555bb37c0633482b1ebb3b67c581cef",
+      "start": "0x4bba9930",
+      "unwind_fragments": [
+        {
+          "bytes": 78,
+          "end_exclusive": "0x4bba997e",
+          "module": "sldmodu.dll",
+          "sha256": "d7cd0e94cd292ea0ea4a1a669c27cc3ec555bb37c0633482b1ebb3b67c581cef",
+          "start": "0x4bba9930",
+          "unwind_rva": "0x2242ad8"
+        }
+      ]
+    },
+    {
+      "bytes": 131,
+      "end_exclusive": "0x438aecc3",
+      "module": "sldgcu.dll",
+      "name": "GetKernelBodyAtomId",
+      "sha256": "1342b3d2dda800fca8e7b968a77845a5b13f8ee86bc28350dd0d66febec71c5f",
+      "start": "0x438aec40",
+      "unwind_fragments": [
+        {
+          "bytes": 131,
+          "end_exclusive": "0x438aecc3",
+          "module": "sldgcu.dll",
+          "sha256": "1342b3d2dda800fca8e7b968a77845a5b13f8ee86bc28350dd0d66febec71c5f",
+          "start": "0x438aec40",
+          "unwind_rva": "0x846580"
+        }
+      ]
+    },
+    {
+      "bytes": 5,
+      "end_exclusive": "0x438b05c5",
+      "module": "sldgcu.dll",
+      "name": "GetKernelLastModifierId",
+      "sha256": "bfcec127005fb5847847b9a065cc738b013e24bf40db386b06f472db5eabc4ce",
+      "start": "0x438b05c0",
+      "unwind_fragments": []
+    },
+    {
+      "bytes": 544,
+      "end_exclusive": "0x439b8b10",
+      "module": "sldgcu.dll",
+      "name": "LoadPartitionFromStorage",
+      "sha256": "87cfc555ebad5bb93f0d86ca54e2fc82a4aad2210f89d23e1146592b472fe597",
+      "start": "0x439b88f0",
+      "unwind_fragments": [
+        {
+          "bytes": 544,
+          "end_exclusive": "0x439b8b10",
+          "module": "sldgcu.dll",
+          "sha256": "87cfc555ebad5bb93f0d86ca54e2fc82a4aad2210f89d23e1146592b472fe597",
+          "start": "0x439b88f0",
+          "unwind_rva": "0x88bed0"
+        }
+      ]
+    }
+  ],
+  "imports": [
+    {
+      "iat": "0x4cd35788",
+      "module": "sldgcu.dll",
+      "name": "?getAtomId@gcBody_w@@QEAAHXZ",
+      "source_module": "sldmodu.dll"
+    },
+    {
+      "iat": "0x4cd356d8",
+      "module": "sldgcu.dll",
+      "name": "?setAtomId@gcBody_w@@QEAAXH@Z",
+      "source_module": "sldmodu.dll"
+    },
+    {
+      "iat": "0x4cd36ec8",
+      "module": "sldgcu.dll",
+      "name": "?setLastModifyingFeatureID@gcBody_w@@QEAAXH@Z",
+      "source_module": "sldmodu.dll"
+    },
+    {
+      "iat": "0x4cd34748",
+      "module": "sldgcu.dll",
+      "name": "?getPMarks@gcPartition_w@@QEAAHQEAPEAPEAVgcPMark_w@@@Z",
+      "source_module": "sldmodu.dll"
+    },
+    {
+      "iat": "0x4cd356f8",
+      "module": "sldgcu.dll",
+      "name": "?getId@gcPMark_w@@QEAAHXZ",
+      "source_module": "sldmodu.dll"
+    }
+  ],
+  "instruction_windows": [
+    {
+      "bytes": 5,
+      "end_exclusive": "0x4c23c786",
+      "module": "sldmodu.dll",
+      "name": "Collect actual feature output atoms",
+      "sha256": "c3db670e0e96921cb1b218cbdc1ce1a84eaa5c6c5a038a8b2ba7e8820c104862",
+      "start": "0x4c23c781",
+      "target": "0x4b706030"
+    },
+    {
+      "bytes": 6,
+      "end_exclusive": "0x4c23c8c3",
+      "module": "sldmodu.dll",
+      "name": "Read body atom before indexed replacement",
+      "sha256": "a82292d909aa5976be5ec66179f370a7c3be9b6c10c569b3e03253bc13403e0e",
+      "start": "0x4c23c8bd",
+      "target": "0x4cd35788"
+    },
+    {
+      "bytes": 5,
+      "end_exclusive": "0x4c23c962",
+      "module": "sldmodu.dll",
+      "name": "Replace selected body with available atom-feature index",
+      "sha256": "3d828772d35da5ce65b76f0066ccb696e0d344658bc9e882b96e643ae9779f36",
+      "start": "0x4c23c95d",
+      "target": "0x4c1ccc30"
+    },
+    {
+      "bytes": 6,
+      "end_exclusive": "0x4c1cccda",
+      "module": "sldmodu.dll",
+      "name": "Read initial replacement body atom ID",
+      "sha256": "2bd0e0867b4fdc580b7c3904240a1c2d08ce3e1d24d9809b2cc620c159ead3ff",
+      "start": "0x4c1cccd4",
+      "target": "0x4cd35788"
+    },
+    {
+      "bytes": 5,
+      "end_exclusive": "0x4c1cd064",
+      "module": "sldmodu.dll",
+      "name": "Select feature first output atom",
+      "sha256": "5199dfc6e9d525cdf1ad818d54ed7c63085a88ed64c2a1d6bfe56dfa2776b536",
+      "start": "0x4c1cd05f",
+      "target": "0x4b705070"
+    },
+    {
+      "bytes": 6,
+      "end_exclusive": "0x4c1cd08e",
+      "module": "sldmodu.dll",
+      "name": "Read body atom ID on indexed output path",
+      "sha256": "4052961bad8f3bf4baa5fa360a3ccacd860a0c7fa2c7bf4d8f46f069675df0e7",
+      "start": "0x4c1cd088",
+      "target": "0x4cd35788"
+    },
+    {
+      "bytes": 5,
+      "end_exclusive": "0x4c1cd0a4",
+      "module": "sldmodu.dll",
+      "name": "Resolve actual atom through atom manager",
+      "sha256": "5d2dc9c184c0839093b12ecc4ccde688842d3235ba898a4128d2081af8d8c0a0",
+      "start": "0x4c1cd09f",
+      "target": "0x4bcf1fd0"
+    },
+    {
+      "bytes": 5,
+      "end_exclusive": "0x4c1cd0cc",
+      "module": "sldmodu.dll",
+      "name": "Collect actual output objects for membership test",
+      "sha256": "ebba693b503808764bfbd62308aa443af851f2b0f9f1596147498ed9bb89b2bc",
+      "start": "0x4c1cd0c7",
+      "target": "0x4b706030"
+    },
+    {
+      "bytes": 5,
+      "end_exclusive": "0x4c1cd224",
+      "module": "sldmodu.dll",
+      "name": "Attach selected body and producer to atom",
+      "sha256": "b6366168b7da764c486b850f9fabeb3b74e3e3954693aeef11016791af4189d9",
+      "start": "0x4c1cd21f",
+      "target": "0x4bcfa490"
+    },
+    {
+      "bytes": 6,
+      "end_exclusive": "0x4bcfa4cf",
+      "module": "sldmodu.dll",
+      "name": "Write body atom ID",
+      "sha256": "5e814aee648a18d64e4ae83f775f37e930969985fcf6bef52640ed017eec08d3",
+      "start": "0x4bcfa4c9",
+      "target": "0x4cd356d8"
+    },
+    {
+      "bytes": 6,
+      "end_exclusive": "0x4bcfa4e6",
+      "module": "sldmodu.dll",
+      "name": "Write body last modifier ID",
+      "sha256": "15ce131f76a827aed47b4e2b36bd0359a0d2522db3d4a8a350c6c43e5b4d194d",
+      "start": "0x4bcfa4e0",
+      "target": "0x4cd36ec8"
+    },
+    {
+      "bytes": 6,
+      "end_exclusive": "0x4c335700",
+      "module": "sldmodu.dll",
+      "name": "Enumerate selected partition marks",
+      "sha256": "a1b13ce51e60f764a53a8a006db9c745ca178404176f14a986c9e63e8c9d326b",
+      "start": "0x4c3356fa",
+      "target": "0x4cd34748"
+    },
+    {
+      "bytes": 6,
+      "end_exclusive": "0x4c33574f",
+      "module": "sldmodu.dll",
+      "name": "Read actual partition mark ID",
+      "sha256": "2c8b8331d06d57df72c3a2ba37d3dbc72c4f119a5869e8c17352b9628986d179",
+      "start": "0x4c335749",
+      "target": "0x4cd356f8"
+    },
+    {
+      "bytes": 6,
+      "end_exclusive": "0x4bb19b7b",
+      "module": "sldmodu.dll",
+      "name": "Get live mark ID for save",
+      "sha256": "9f30b041b828e424b0581446eb10559d07a9dcab64db54b2e0ca0b5fe6c0d884",
+      "start": "0x4bb19b75",
+      "target": "0x4cd356f8"
+    },
+    {
+      "bytes": 5,
+      "end_exclusive": "0x4c908dbc",
+      "module": "sldmodu.dll",
+      "name": "Serialize inherited feature",
+      "sha256": "6ed47aba1d8510765969de0beeea8460e8a3673753cc011d141c29c764be8146",
+      "start": "0x4c908db7",
+      "target": "0x4bb10d90"
+    },
+    {
+      "bytes": 5,
+      "end_exclusive": "0x4c1783c8",
+      "module": "sldmodu.dll",
+      "name": "Serialize inherited node before concept children",
+      "sha256": "5f4bf2fb1d806bc973423c4cecf566f0aaa76a9578fcf0e5e63ef36aa7733b5e",
+      "start": "0x4c1783c3",
+      "target": "0x4c1789e0"
+    }
+  ],
+  "modules": [
+    {
+      "name": "sldmodu.dll",
+      "sha256": "2201734ebe0106efde5a93e306067b4b5e2fdb0ba70bf38ce9a59242b283cb99"
+    },
+    {
+      "name": "sldgcu.dll",
+      "sha256": "797f81cba7080ea6edd37eca36abeaa9a2c0539f9319b980b92abc5a875edf24"
+    }
+  ],
+  "owner": "sw_semantic_reader",
+  "release": "34.4.1.1011",
+  "schema": "saved-body-loader-source-anchors/v1",
+  "scope_limit": "Static original-image anchors. Live branch selection, warm lineage, and save-time transmission remain open.",
+  "task": "SWARM-SW-P03-SAVED-BODY-LOADER",
+  "vtable_cells": [
+    {
+      "cell": "0x4d17b950",
+      "module": "sldmodu.dll",
+      "name": "moPMarkRecord_c",
+      "slot": "0x28",
+      "target": "0x4bb19b30",
+      "vtable": "0x4d17b928"
+    },
+    {
+      "cell": "0x4cf665d8",
+      "module": "sldmodu.dll",
+      "name": "moSimpleSurfIdRep_c",
+      "slot": "0x28",
+      "target": "0x4bba9930",
+      "vtable": "0x4cf665b0"
+    },
+    {
+      "cell": "0x4d25e280",
+      "module": "sldmodu.dll",
+      "name": "moSketchBlockMgr_c",
+      "slot": "0x28",
+      "target": "0x4c908d90",
+      "vtable": "0x4d25e258"
+    }
+  ]
+}

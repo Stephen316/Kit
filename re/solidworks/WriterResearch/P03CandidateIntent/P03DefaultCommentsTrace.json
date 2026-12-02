@@ -1,0 +1,133 @@
+{
+  "baseline_control_sha256": "fbae8ab5490ca7692850ca534e7b8b49eee419e1a161e4f0c8fc33f5854c5ca7",
+  "candidate": {
+    "archive_sha256": "29b581feaf693b2a5e38e2f8bac70d2f3ab2b7f3f4f56be104e64701e0c0a62a",
+    "next_class_prefix": [
+      203,
+      227
+    ],
+    "physical_sha256": "fce6245c7d3d8496b103f0519722d1fe66afb286f70279c51337c9ccc68ca91b",
+    "physical_span": [
+      6,
+      203
+    ],
+    "retained_sha256": "bd591e3131594818dc17674ebacc0e2ac56245f0073a0a1f3d4454f6e57d748a",
+    "retained_span": [
+      30,
+      227
+    ],
+    "sdk_design_sha256": "f7e2b0a729fdb97b9469b64c94e75212a5b9785c1d0f79996555a2c5dcabedf0",
+    "tree_id": 8,
+    "values": {
+      "filetime_high": 31264670,
+      "filetime_low": 3089767680,
+      "last_build": 2026225,
+      "last_generation": 19000,
+      "regen_time": 0.0,
+      "update_stamp": 209
+    }
+  },
+  "design_manifest_sha256": "b0de16262ee7a7ccd8490fa6f7c69ebc910405caa871f962ed8b2262a3bb52a4",
+  "design_sdk_revision": "81427f5122ac5442a3e603ddd449d4c750cbaacd",
+  "fields": {
+    "filetime_high": {
+      "changed_stream_offsets": [
+        177,
+        178
+      ],
+      "control_stream_sha256": "fc0853ec64a8c5f0da370463000ca0f750af641761f7c02a54a6a411021c9a7b",
+      "control_values": [
+        287454020,
+        2712847316
+      ],
+      "encoding": "u32le",
+      "relative_offset": 171,
+      "source_candidate_values": [
+        31290486,
+        31264670
+      ],
+      "stream_span": [
+        177,
+        181
+      ],
+      "width": 4
+    },
+    "filetime_low": {
+      "changed_stream_offsets": [
+        181,
+        182,
+        183,
+        184
+      ],
+      "control_stream_sha256": "d951b60bc8b288c1ae252fe0f93b695bdce89559d0bee2d82e79f7acdc03c29a",
+      "control_values": [
+        1432778632,
+        2712847316
+      ],
+      "encoding": "u32le",
+      "relative_offset": 175,
+      "source_candidate_values": [
+        4002673250,
+        3089767680
+      ],
+      "stream_span": [
+        181,
+        185
+      ],
+      "width": 4
+    },
+    "update_stamp": {
+      "changed_stream_offsets": [
+        92
+      ],
+      "control_stream_sha256": "ae98ba7f40cabcc717a5c87284e2daf854c28467c47c443d95f7fd7d10fbd179",
+      "control_values": [
+        371669065,
+        2712847316
+      ],
+      "encoding": "u32le",
+      "relative_offset": 86,
+      "source_candidate_values": [
+        107,
+        209
+      ],
+      "stream_span": [
+        92,
+        96
+      ],
+      "width": 4
+    }
+  },
+  "schema": "kit.research.solidworks.p03-default-comments.v1",
+  "semantic_qualification": "unverified",
+  "source": {
+    "archive_sha256": "db1390476325f5817e6f80fb4067a3c6df5cc063315604c133ccbeaafdeac357",
+    "next_class_prefix": [
+      203,
+      227
+    ],
+    "physical_sha256": "22c78a55c33ac4a58de49eb0e6b3b0aa4a51cdfb8d1e3f3b103f5a67a96a9041",
+    "physical_span": [
+      6,
+      203
+    ],
+    "retained_sha256": "b3bd8aec2eae59114481bc902daa69aff57ba87c0ac5079d064aa813af571ece",
+    "retained_span": [
+      30,
+      227
+    ],
+    "sdk_design_sha256": "e0fd09497ebdfe3a11f23b90efe82ea96afbda32416e60ff28e6d1d39884d775",
+    "tree_id": 8,
+    "values": {
+      "filetime_high": 31290486,
+      "filetime_low": 4002673250,
+      "last_build": 2026225,
+      "last_generation": 19000,
+      "regen_time": 0.0,
+      "update_stamp": 107
+    }
+  },
+  "stream": "Contents/Config-0-ResolvedFeatures",
+  "unclassified_physical_changed_offsets": [],
+  "unclassified_retained_changed_offsets": []
+}

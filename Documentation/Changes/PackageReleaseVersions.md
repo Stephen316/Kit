@@ -15,6 +15,8 @@ The GitHub release notes contain the commit subject and body as Markdown. Git om
 
 The build sets the package version in its temporary checkout. The GitHub source archives contain the original files from the release commit. The PyPI wheel and source distribution contain the four-part version.
 
+The release smoke [installs declared wheel requirements and checks their consistency](Packaging/ReleaseWheelDependencies.md) before loading the public entry point from its empty environment.
+
 ## Change the base version
 
 1. Run `uv version --no-sync --bump patch`. Use `minor` or `major` for the other bumps.

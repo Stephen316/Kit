@@ -1,6 +1,6 @@
 from collections.abc import Sequence
 from dataclasses import dataclass as DataClass
-from math import dist, isclose, isfinite
+from math import dist, isclose, isfinite, sqrt
 from struct import pack as PackFields
 
 from HeaderLogs import HeaderLogState, WriteHeaderLogs
@@ -50,7 +50,7 @@ def BoundPoints(Points: Sequence[Point]) -> HeaderBounds:
 
 
 # The radius is the half diagonal of the axis aligned box.
-def FrameValues(Bounds: HeaderBounds) -> tuple[float, ...]:
+def FrameValues(Bounds: HeaderBounds, *, Sequential: bool = False) -> tuple[float, ...]:
     Low, High = Bounds.Minimum, Bounds.Maximum
     RequireArch(
         all(
@@ -61,7 +61,11 @@ def FrameValues(Bounds: HeaderBounds) -> tuple[float, ...]:
         "ModelHeader ordered finite bounds",
     )
     Center = tuple((Start + End) * 0.5 for Start, End in zip(Low, High, strict=True))
-    Radius = dist(Center, High)
+    if Sequential:
+        X, Y, Z = (End - Mid for End, Mid in zip(High, Center, strict=True))
+        Radius = sqrt((X * X + Y * Y) + Z * Z)
+    else:
+        Radius = dist(Center, High)
     RequireArch(all(map(isfinite, (*Center, Radius))), True, "ModelHeader finite frame")
     return (*Center, *High, *Low, Radius)
 
@@ -143,9 +147,15 @@ def ReadHeaderTail(Cursor: ArchiveCursor, Generation: int) -> HeaderTail:
 
 
 # Write the standalone members in owner order without introducing a trailer class.
-def WriteHeaderTail(Writer: ArchiveWriter, Generation: int, State: HeaderTail) -> None:
+def WriteHeaderTail(
+    Writer: ArchiveWriter,
+    Generation: int,
+    State: HeaderTail,
+    *,
+    Sequential: bool = False,
+) -> None:
     RequireHdrTail(Generation, State)
-    Frame = FrameValues(State.Bounds)
+    Frame = FrameValues(State.Bounds, Sequential=Sequential)
     RequireArch(KObjectListClass in Writer.classes, True, "ModelHeader list class")
     Writer.raw(PackFields("<7I", State.BodyStamp, 0, 0, State.CreationTime, 0, 0, 0))
     Writer.raw(EncodeNull())

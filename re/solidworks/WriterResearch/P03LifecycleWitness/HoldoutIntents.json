@@ -1,0 +1,23 @@
+[
+  {
+    "title": "P03WitnessFrontPositive",
+    "first_key": 410,
+    "dimensions_mm": [43.25, 17.75, 9.5],
+    "edit_sizes_mm": [45.375, 20.25, 11.125],
+    "ids": [59, 75, 95, 96, 97]
+  },
+  {
+    "title": "P03WitnessFrontNegative",
+    "first_key": 430,
+    "dimensions_mm": [27.75, 24.25, -11.5],
+    "edit_sizes_mm": [30.375, 26.375, 13.875],
+    "ids": [62, 76, 101, 102, 103]
+  },
+  {
+    "title": "P03WitnessDisplayHalfway",
+    "first_key": 450,
+    "dimensions_mm": [43.125, 17.75, 9.5],
+    "ids": [63, 77, 104, 105, 106],
+    "refusal": "keyword display halfway rounding needs native evidence"
+  }
+]

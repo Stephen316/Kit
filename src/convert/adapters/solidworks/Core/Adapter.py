@@ -150,6 +150,7 @@ from convert.adapters.solidworks.Core.EquationTarget import (
     ResolveTarget,
 )
 from convert.adapters.solidworks.Core.Inch.BindInch import KUnresolvedInchDimension
+from convert.adapters.solidworks.Core.AnnularProjection import ProjectAnnular
 from convert.adapters.solidworks.Core.BossProjection import BindBossAxis
 from convert.adapters.solidworks.Core.CircularProjection import ProjectRoundDoc
 from convert.adapters.solidworks.Core.CircleOnly.Projection import ProjectSoloDoc
@@ -174,7 +175,15 @@ from convert.adapters.solidworks.Core.TypedResolved.Geometry.LocalBody.ReadLocal
 from convert.adapters.solidworks.Core.Records.XmlFeature import XmlFeature
 from convert.adapters.solidworks.Core.Records.NativeRule import NativeRule
 from convert.adapters.solidworks.Core.TypedResolved.Geometry.ColdPrism import ColdPrism
+from convert.adapters.solidworks.Core.TypedResolved.Geometry.ColdRectangle import (
+    ColdRectangle,
+    KCacheStation,
+)
 from convert.adapters.solidworks.Core.TypedResolved.Lines.LineSketch import LineSketch
+from convert.adapters.solidworks.Core.TypedResolved.OriginOwner import (
+    BindOrigin,
+    OriginOwner,
+)
 from convert.adapters.solidworks.Core.TypedResolved.TypedProvenance import (
     TypedProvenance,
 )
@@ -196,7 +205,11 @@ from convert.adapters.solidworks.Core.Native import (
 )
 from convert.adapters.solidworks.Core.Cut.CutDocument import ProjectCutDoc
 from convert.adapters.solidworks.Core.Cut.CutEqProjection import ReadCutArchive
-from convert.adapters.solidworks.Core.Partition.ActivePartition import ReadActivePart
+from convert.adapters.solidworks.Core.Partition.ActivePartition import (
+    ActivePartition,
+    ReadActivePart,
+)
+from convert.adapters.solidworks.Core.Partition.BindBodyFolder import BindBodyFolder
 from convert.adapters.solidworks.Core.Partition.PartTopology import (
     ActivePartMass,
     PartTopology,
@@ -380,39 +393,17 @@ def ReadNativePart(
     )
     SelectValues = Selections(Model)
     TimeValues = Timeline(Model, SelectValues)
-    Payloads, PayloadDiags, ColdBrep = PartBrepData(Archive, Model, Settings)
-    Candidate = (
-        FindLocalOwner(Model)
-        if Settings.include_brep
-        and not Settings.extract_raw_brep
-        and Model.active_configuration_id == 0
-        and len(ConfigValues) == 1
-        and not PayloadDiags
-        else None
+    Payloads, PayloadDiags, ColdBrep = PartBrepData(
+        Archive, Model, Settings, SketchValues
     )
-    ActivePart = (
-        ReadActivePart(
-            Payloads,
-            Model.active_configuration_id,
-            TypedBodyId(Model),
-            (Record.name for Record in Archive.records),
-        )
-        if Candidate is None
-        else None
+    BrepValue, LocalOwner, LocalDiag, ActivePart = SelectPartBrep(
+        Archive,
+        Model,
+        Settings,
+        Payloads,
+        ColdBrep,
+        AllowLocal=len(ConfigValues) == 1 and not PayloadDiags,
     )
-    if ActivePart is not None or ColdBrep is not None:
-        BrepValue, LocalOwner, LocalDiag = (
-            ActivePart.ModelValue if ActivePart is not None else ColdBrep,
-            None,
-            None,
-        )
-    else:
-        BrepValue, LocalOwner, LocalDiag = TypedBrep(
-            Payloads,
-            LocalOwner=Candidate,
-            GroupData=Archive.get(KLocalBodyStream) if Candidate is not None else None,
-            Strict=Settings.strict,
-        )
     SolidOpIds = frozenset(
         (
             FeatureId(Operation.object_id)
@@ -427,6 +418,18 @@ def ReadNativePart(
     )
     BodyFeature = LocalOwner or SolidBody(Model.features)
     MassBody = ActivePart.ModelValue if ActivePart is not None else ColdBrep
+    SavedBody = Model.saved_blind_body
+    SavedProof = (
+        SavedBody
+        if SavedBody is not None
+        and MassBody is not None
+        and len(MassBody.bodies) == 1
+        and MassBody.bodies[0].design_body_id == KPartBodyId
+        and FinalFeature == FeatureId(SavedBody.FeatureId)
+        and ActivePart is not None
+        and ActivePart.PayloadId is not None
+        else None
+    )
     Fallback = TopologySummary(
         solid_count=1 if SolidOpIds else 0, bounding_box=BoundingBoxA(Model)
     )
@@ -441,11 +444,24 @@ def ReadNativePart(
             name=BodyFeature.name if BodyFeature is not None else "Body 1",
             final_feature_id=FinalFeature,
             topology=Summary,
-            provenance=FeatureA(BodyFeature) if BodyFeature is not None else None,
+            provenance=(
+                Provenance(
+                    KFormatId,
+                    f"partition:body:{SavedProof.KernelId}",
+                    spans=SavedProof.Spans,
+                )
+                if SavedProof is not None
+                else FeatureA(BodyFeature) if BodyFeature is not None else None
+            ),
             attributes=FrozenMapping(
                 {
                     "native_object_id": (
                         BodyFeature.object_id if BodyFeature is not None else None
+                    ),
+                    **(
+                        {"native_body_atom_id": SavedProof.AtomId}
+                        if SavedProof is not None
+                        else {}
                     ),
                     "parasolid_payload_ids": tuple(
                         (Payload.id for Payload in Payloads)
@@ -494,7 +510,11 @@ def ReadNativePart(
         sketches=SketchValues,
         selections=SelectValues,
         feature_timeline=TimeValues,
-        bodies=() if IsEmptyPart(Archive, Model) else Bodies,
+        bodies=(
+            ()
+            if IsEmptyPart(Archive, Model)
+            else (BindBodyFolder(Bodies[0], Model, Archive),)
+        ),
         brep=BrepValue,
         brep_payloads=Payloads,
         diagnostics=Diagnostics,
@@ -533,15 +553,68 @@ def ReadNativePart(
     return RetainSource(WithPartProps(DocValue, Archive), DataValue)
 
 
-# cached payloads keep priority over geometry derived from a qualified cold archive
-def PartBrepData(
-    Archive: SldprtArchive, Model: NativeModel, Settings: ReadOptions
-) -> tuple[tuple[BrepPayload, ...], tuple[DiagValue, ...], BrepModel | None]:
-    ColdBrep = (
-        ColdPrism(Model, KPartBodyId)
-        if Settings.include_brep and not Settings.extract_raw_brep
+# physical and derived solids share one selection before the part body receives provenance
+def SelectPartBrep(
+    Archive: SldprtArchive,
+    Model: NativeModel,
+    Settings: ReadOptions,
+    Payloads: tuple[BrepPayload, ...],
+    ColdBrep: BrepModel | None,
+    *,
+    AllowLocal: bool,
+) -> tuple[
+    BrepModel | None, NativeFeature | None, DiagValue | None, ActivePartition | None
+]:
+    Candidate = (
+        FindLocalOwner(Model)
+        if Settings.include_brep
+        and not Settings.extract_raw_brep
+        and Model.active_configuration_id == 0
+        and AllowLocal
         else None
     )
+    ActivePart = (
+        ReadActivePart(
+            Payloads,
+            Model.active_configuration_id,
+            TypedBodyId(Model) if ColdBrep is None else None,
+            (Record.name for Record in Archive.records),
+        )
+        if Candidate is None
+        else None
+    )
+    if ActivePart is not None or ColdBrep is not None:
+        BrepValue, LocalOwner, LocalDiag = (
+            ActivePart.ModelValue if ActivePart is not None else ColdBrep,
+            None,
+            None,
+        )
+    else:
+        BrepValue, LocalOwner, LocalDiag = TypedBrep(
+            Payloads,
+            LocalOwner=Candidate,
+            GroupData=Archive.get(KLocalBodyStream) if Candidate is not None else None,
+            Strict=Settings.strict,
+        )
+    return BrepValue, LocalOwner, LocalDiag, ActivePart
+
+
+# cached payloads keep priority over geometry derived from a qualified cold archive
+def PartBrepData(
+    Archive: SldprtArchive,
+    Model: NativeModel,
+    Settings: ReadOptions,
+    SketchValues: tuple[SketchData, ...],
+) -> tuple[tuple[BrepPayload, ...], tuple[DiagValue, ...], BrepModel | None]:
+    ColdBrep = None
+    if (
+        Settings.include_brep
+        and not Settings.extract_raw_brep
+        and not any(KCacheStation.fullmatch(Record.name) for Record in Archive.records)
+    ):
+        ColdBrep = ColdPrism(Model, KPartBodyId)
+        if ColdBrep is None:
+            ColdBrep = ColdRectangle(Archive, Model, SketchValues, KPartBodyId)
     Payloads, Diagnostics = BrepPayloads(
         Archive, Settings, AllowAbsent=ColdBrep is not None
     )
@@ -557,7 +630,7 @@ def PartSketchData(
 
 # an active partition receives the body identity only when native records prove solid ownership
 def TypedBodyId(Model: NativeModel) -> str | None:
-    if Model.cut_source is not None:
+    if Model.saved_blind_body is not None or Model.cut_source is not None:
         return KPartBodyId
     if len(Model.operations) == 1:
         Operation = Model.operations[0]
@@ -578,6 +651,7 @@ def ProjectPartDoc(
     DocValue = ProjectScopeDoc(DocValue, Model, Archive, Payloads, Settings)
     DocValue = ProjectPadDoc(DocValue, Archive, Model.active_configuration_id)
     DocValue = ProjectSoloDoc(DocValue, Model, Archive)
+    DocValue = ProjectAnnular(DocValue, Model, Archive)
     return ProjectRoundDoc(DocValue, Model, Archive, Settings.include_brep)
 
 
@@ -3432,13 +3506,21 @@ def DirectionAxis(Model: NativeModel) -> tuple[Selection, ...]:
         SubElem = OperationAxisSubElem(Operation, Sketch)
         if Sketch is None or SubElem is None:
             continue
+        HasOwnedAxis = (
+            Operation.creates_base_body
+            and Operation.profile_id == AxisId
+            and Operation.axis_source_id is None
+            and Operation.axis_source_kind is None
+        )
         Result.append(
             Selection(
                 id=f"sldprt:selection:{Operation.object_id}:axis:{Sketch.object_id}:{SubElem}",
                 name=f"{Operation.name} direction {SubElem}",
                 path=(
                     SelectionPathElem(
-                        entity_kind="native", entity_id=Sketch.name, subelement=SubElem
+                        entity_kind="sketch" if HasOwnedAxis else "native",
+                        entity_id=SketchId(AxisId) if HasOwnedAxis else Sketch.name,
+                        subelement=SubElem,
                     ),
                 ),
                 query=FrozenMapping(
@@ -3451,6 +3533,9 @@ def DirectionAxis(Model: NativeModel) -> tuple[Selection, ...]:
                 provenance=Provenance(
                     adapter=KFormatId,
                     native_id=f"{Operation.object_id}:axis:{SubElem}",
+                    attributes=FrozenMapping(
+                        {"native_target_name": Sketch.name} if HasOwnedAxis else {}
+                    ),
                     spans=(
                         ProvenanceSpan(
                             Operation.native_stream,
@@ -3576,6 +3661,7 @@ def Timeline(
     }
     SelectionIds = {Selection.id for Selection in Selections}
     PrincipalPlaneIds = {Plane.object_id for Plane in Model.planes if Plane.principal}
+    OriginLink = OriginOwner(Model)
     PreviousOperation: int | None = None
     Result: list[FeatureStep] = []
     for Order, Feature in enumerate(Model.features):
@@ -3583,6 +3669,9 @@ def Timeline(
         Sketch = SketchById.get(Feature.object_id)
         Inputs = TimelineInputs(
             Feature, Operation, Sketch, PlaneById, PrincipalPlaneIds, PreviousOperation
+        )
+        Inputs, Proof = BindOrigin(
+            OriginLink, Feature, OrderById, Inputs, OpProvenance(Feature, Operation)
         )
         Dependencies = tuple(
             (
@@ -3614,7 +3703,7 @@ def Timeline(
                 Operation.kind == "join"
                 and PreviousOperation is None
                 and ProfileValue is not None
-                and ProfileValue.TypedLines is not None
+                and (Operation.creates_base_body or ProfileValue.TypedLines is not None)
                 and Operation.dependencies == (ProfileValue.object_id,)
             ):
                 OperationValue = BoolOperation.CREATE
@@ -3637,7 +3726,7 @@ def Timeline(
                 operation=OperationValue,
                 definition=BuildFeature(Feature, Operation, SketchById, PlaneById),
                 selection_ids=Selected,
-                provenance=OpProvenance(Feature, Operation),
+                provenance=Proof,
                 attributes=FrozenMapping(Attributes),
             )
         )

@@ -34,6 +34,13 @@ def ReadPlanePose(
     LocalValue = ReadLocalOwner(DataValue, Offset - 85, EndValue)
     if LocalValue != (*OwnerValue, Offset):
         return None
+    return ReadDatumPose(DataValue, Offset, EndValue)
+
+
+# a principal pose can identify a rejected candidate without authenticating its owner
+def ReadDatumPose(
+    DataValue: bytes, Offset: int, EndValue: int
+) -> tuple[int, int, KSavedBasis, int | None] | None:
     Cursor = FieldCursor(DataValue, Offset - 4)
     try:
         Generation, PlaneObjectId = Cursor.ReadInts("<Ii")

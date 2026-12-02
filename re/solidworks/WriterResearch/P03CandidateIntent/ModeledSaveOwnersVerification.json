@@ -1,0 +1,90 @@
+{
+  "audit_sha256": "c1ed46dabbcd3705c4a8f17e6bf8a8aa233dbcbaca5a4bc90367e538b56f4465",
+  "authored": {
+    "dos_utc_clock": 1568763291,
+    "members": {
+      "Contents/CMgrHdr2": "2ef868a3e44364eba8671b30360ffbd7b13d007955ceb28b4fa8d9dcf8efb01c",
+      "Contents/Config-0-ModelHeader": "e4574af69d851c8f77d2fdf677440d3eb43f40d8274a7b78cf645dfa69d1b199",
+      "Header2": "e4574af69d851c8f77d2fdf677440d3eb43f40d8274a7b78cf645dfa69d1b199",
+      "docProps/core.xml": "ab2c0c5b2d14c9bcf269546e8f631407756526312ea80bbaabd787c5243e1e1a"
+    },
+    "part_archive_generated": false,
+    "schema": "kit.research.solidworks.modeled-save-owners.v1"
+  },
+  "controls": {
+    "GeneratedInput": {
+      "member_sha256": {
+        "Contents/CMgrHdr2": "6b24f8ea83e8eca2f179671ceed3c649a067853b9e2519dfa951b3f53c8d1db0",
+        "Contents/Config-0-ModelHeader": "57a93183b5a0b176cd754a3cb8cc75074e8c00d2770a56a07fb3b53726182ac5",
+        "Header2": "57a93183b5a0b176cd754a3cb8cc75074e8c00d2770a56a07fb3b53726182ac5",
+        "docProps/core.xml": "38d6a4bbbd4a4d276d6c2ea2e44e80902a9430817c61387fb9d794f28fb74b48"
+      },
+      "source_sha256": "1671444ceb5828ca80d1d7d7676ed004b88f5e02fb8c741b0a0fb4154c56749f"
+    },
+    "OriginalStock": {
+      "member_sha256": {
+        "Contents/CMgrHdr2": "175e89e35e5971b4898293cecabfe95679417a6b7660a5f22e237cd5b2c05a03",
+        "Contents/Config-0-ModelHeader": "ca9903271fec44cad545934a7b2250fa3ed5e34511346320ca185b134973812c",
+        "Header2": "ca9903271fec44cad545934a7b2250fa3ed5e34511346320ca185b134973812c",
+        "docProps/core.xml": "44b84db5c3f4debe4b95037b242d8fd267d5acce375a408c5e6787cddb39d26c"
+      },
+      "source_sha256": "db1390476325f5817e6f80fb4067a3c6df5cc063315604c133ccbeaafdeac357"
+    },
+    "Probe1Edited": {
+      "member_sha256": {
+        "Contents/CMgrHdr2": "9ad86afa056490b8a247300f9e8f5621a92802d7e9e8f2535e2e59e9aa2c0ffd",
+        "Contents/Config-0-ModelHeader": "a9b182f435798b2d0e41f6d4f010a35e2cbfa3a48c6efe12daf7f477f54f7212",
+        "Header2": "a9b182f435798b2d0e41f6d4f010a35e2cbfa3a48c6efe12daf7f477f54f7212",
+        "docProps/core.xml": "ae1a06338650150b221b50e4669eb0ae44f38939ee6b2e0f41160e6c70033590"
+      },
+      "source_sha256": "5af54aff1d9d677432f86f8eb3651c5f1a90c0e6ddf19ff5de47e81e94979b62"
+    },
+    "Probe1Restored": {
+      "member_sha256": {
+        "Contents/CMgrHdr2": "b45a6a734ac1d8db58ece1f752add0c30e1d58434accc6d3b946b4ef820892b2",
+        "Contents/Config-0-ModelHeader": "e185608be1083955688a1447e66e57358320233393554306448213b33753e0f1",
+        "Header2": "e185608be1083955688a1447e66e57358320233393554306448213b33753e0f1",
+        "docProps/core.xml": "eb2a443891ad56ffcdc4c8bb89ebed0343ecd6784915fd02375cf0f0131908a3"
+      },
+      "source_sha256": "00ce782a8eeb27234084dd9ab59d901870155904afc36f80d05ba4760d9363e0"
+    },
+    "Probe2Edited": {
+      "member_sha256": {
+        "Contents/CMgrHdr2": "533138dee7d2fbe1e804abacd85c41afa91ff854bf86fa12c8c3ff62fec5aeff",
+        "Contents/Config-0-ModelHeader": "4221168a9f3317326147cadaeccac45b485e8b69e37e8f07104ecee9a7763221",
+        "Header2": "4221168a9f3317326147cadaeccac45b485e8b69e37e8f07104ecee9a7763221",
+        "docProps/core.xml": "e889f1dc0b7e93c9d841de9c1bc2952aa8293c1c4918b0db68f610811dc70789"
+      },
+      "source_sha256": "fa5c3885cb820a804f62f104ce1a4bcb6dd4758f7caa6536686a650e2613e61c"
+    },
+    "Probe2Restored": {
+      "member_sha256": {
+        "Contents/CMgrHdr2": "51079c6f977dbfa72588e067d0fc6cd47651907c649ab6adef00d0c4036f626a",
+        "Contents/Config-0-ModelHeader": "fd3469b2d62295768add0f53a4aafcb634c3e4bc1e5fd92ffc66d288984b6a1e",
+        "Header2": "fd3469b2d62295768add0f53a4aafcb634c3e4bc1e5fd92ffc66d288984b6a1e",
+        "docProps/core.xml": "fd7348ac04ac16fa4b2ee918c1145af83f6ee309bfbb0d5cb562bb325a24c26d"
+      },
+      "source_sha256": "374facb1c31ee7a06feb9ac2166e0e4d4c0039bc73e29b07c01460d1b6111383"
+    },
+    "Probe3Edited": {
+      "member_sha256": {
+        "Contents/CMgrHdr2": "e40bc0b965110c902443abb3b13a49e870245c6a34419d2dd71b1baf5da5a5d2",
+        "Contents/Config-0-ModelHeader": "d27400cf88a3a2a496611c0956cd4d06e205308f4f9d4c921869ee1f74f03ff3",
+        "Header2": "d27400cf88a3a2a496611c0956cd4d06e205308f4f9d4c921869ee1f74f03ff3",
+        "docProps/core.xml": "f3e8eebbac0f723c98d313183b09ebf34525bc26f8b747b0fa796a44a4cda2e5"
+      },
+      "source_sha256": "2de9584881e34cbbe9c55cbd00d100e9ea3eeded624d48292320b4743ef4505a"
+    },
+    "Probe3Restored": {
+      "member_sha256": {
+        "Contents/CMgrHdr2": "a1f507c46ec689be675d7ec12e8861aed36858cd3fc13847565c4fad6a8989c6",
+        "Contents/Config-0-ModelHeader": "3bb7ce122bda815ace2795173c011f8c658632e6d27c46247bbce8ac3a5728a7",
+        "Header2": "3bb7ce122bda815ace2795173c011f8c658632e6d27c46247bbce8ac3a5728a7",
+        "docProps/core.xml": "fda4274274e33bfb7fe7943a13c68e9a6723f574077dc527fec127cbd471df6d"
+      },
+      "source_sha256": "5a7bf9ba217f0c4b193bf7e3ea9c714aa717a8dd5bc97d4a14e94db850407f85"
+    }
+  },
+  "foreign_modifier_refused": true,
+  "schema": "kit.research.solidworks.modeled-save-owners-proof.v1"
+}

@@ -1,0 +1,18 @@
+{
+  "schema": "kit.research.solidworks.signed-annular-sweep.v1",
+  "source_revision": "01d7a652a849adee76c962c5221d6cf00307e910",
+  "cases": [
+    "matched_forward_135",
+    "matched_reverse_135"
+  ],
+  "topology_at_baseline": {
+    "solid_count": 1,
+    "faces": 6,
+    "edges": 12,
+    "vertices": 8
+  },
+  "operation": "one-sided blind solid boss around the actual sketch construction axis; Dir1Angle has positive magnitude and ReverseDir is the only changed native argument",
+  "absolute_tolerance": 0.000001,
+  "relative_tolerance": 1e-9,
+  "observed": false
+}

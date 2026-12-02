@@ -1,0 +1,638 @@
+{
+  "candidate": {
+    "area_mm2": 2800.0,
+    "center_mm": [
+      20.0,
+      10.0,
+      5.0
+    ],
+    "counts": {
+      "bodies": 1,
+      "coedges": 24,
+      "curves": 12,
+      "edges": 12,
+      "face_uses": 6,
+      "faces": 6,
+      "loops": 6,
+      "pcurves": 0,
+      "regions": 1,
+      "shell_uses": 1,
+      "shells": 1,
+      "surfaces": 6,
+      "vertices": 8,
+      "wires": 0
+    },
+    "oriented_boundary": [
+      [
+        [
+          -1.0,
+          0,
+          0
+        ],
+        0,
+        [
+          [
+            true,
+            [
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                10.0
+              ],
+              [
+                0,
+                20.0,
+                10.0
+              ],
+              [
+                0,
+                20.0,
+                0
+              ]
+            ]
+          ]
+        ]
+      ],
+      [
+        [
+          0,
+          -1.0,
+          0
+        ],
+        0,
+        [
+          [
+            true,
+            [
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                40.0,
+                0,
+                0
+              ],
+              [
+                40.0,
+                0,
+                10.0
+              ],
+              [
+                0,
+                0,
+                10.0
+              ]
+            ]
+          ]
+        ]
+      ],
+      [
+        [
+          0,
+          0,
+          -1.0
+        ],
+        0,
+        [
+          [
+            true,
+            [
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                20.0,
+                0
+              ],
+              [
+                40.0,
+                20.0,
+                0
+              ],
+              [
+                40.0,
+                0,
+                0
+              ]
+            ]
+          ]
+        ]
+      ],
+      [
+        [
+          0,
+          0,
+          1.0
+        ],
+        10.0,
+        [
+          [
+            true,
+            [
+              [
+                0,
+                0,
+                10.0
+              ],
+              [
+                40.0,
+                0,
+                10.0
+              ],
+              [
+                40.0,
+                20.0,
+                10.0
+              ],
+              [
+                0,
+                20.0,
+                10.0
+              ]
+            ]
+          ]
+        ]
+      ],
+      [
+        [
+          0,
+          1.0,
+          0
+        ],
+        20.0,
+        [
+          [
+            true,
+            [
+              [
+                0,
+                20.0,
+                0
+              ],
+              [
+                0,
+                20.0,
+                10.0
+              ],
+              [
+                40.0,
+                20.0,
+                10.0
+              ],
+              [
+                40.0,
+                20.0,
+                0
+              ]
+            ]
+          ]
+        ]
+      ],
+      [
+        [
+          1.0,
+          0,
+          0
+        ],
+        40.0,
+        [
+          [
+            true,
+            [
+              [
+                40.0,
+                0,
+                0
+              ],
+              [
+                40.0,
+                20.0,
+                0
+              ],
+              [
+                40.0,
+                20.0,
+                10.0
+              ],
+              [
+                40.0,
+                0,
+                10.0
+              ]
+            ]
+          ]
+        ]
+      ]
+    ],
+    "stored_face_sense": [
+      [
+        [
+          -1.0,
+          0,
+          0
+        ],
+        0,
+        true,
+        false,
+        false
+      ],
+      [
+        [
+          0,
+          -1.0,
+          0
+        ],
+        0,
+        true,
+        false,
+        false
+      ],
+      [
+        [
+          0,
+          0,
+          -1.0
+        ],
+        0,
+        true,
+        false,
+        false
+      ],
+      [
+        [
+          0,
+          0,
+          1.0
+        ],
+        10.0,
+        true,
+        false,
+        false
+      ],
+      [
+        [
+          0,
+          1.0,
+          0
+        ],
+        20.0,
+        true,
+        false,
+        false
+      ],
+      [
+        [
+          1.0,
+          0,
+          0
+        ],
+        40.0,
+        true,
+        false,
+        false
+      ]
+    ],
+    "volume_mm3": 8000.0
+  },
+  "geometry_implementation_sha256": {
+    "geometry_matcher": "14832c3a7c23f2a389caeb5658d331055d6488b021a99e37def32c5a0159b955",
+    "neutral_brep": "404b1eaf729793167075ff0847ab046f5ab4e8015d81d291c8928204bb5e573c",
+    "shell_measures": "661c1172b9c42701cca6e67c5e38b3cab490b7950251d1ead908a8808e07ece3"
+  },
+  "graph_manifest_sha256": "b0de16262ee7a7ccd8490fa6f7c69ebc910405caa871f962ed8b2262a3bb52a4",
+  "matches": {
+    "complete_planar_inventory": true,
+    "edges": true,
+    "faces": true,
+    "native_area_mm2": true,
+    "native_center_mm": true,
+    "native_vertex_and_edge_inventory": true,
+    "native_volume_mm3": true,
+    "solid_metrics_and_oriented_boundary": true,
+    "vertices_mm": true
+  },
+  "native_candidate_record_sha256": "b248b49dbab7dd2b00188950ce14257b1a7d329635fb0c386d2885f8b1e233e8",
+  "native_geometry_manifest_sha256": "ba58a14d66d2599099d21f6336ea7f321d7acbc368abb26721d98c1d51729f45",
+  "native_lifecycle_measured_by_this_check": false,
+  "schema": "kit.research.solidworks.p03-source-geometry.v1",
+  "sdk_revision": "81427f5122ac5442a3e603ddd449d4c750cbaacd",
+  "sdk_sha256": {
+    "CandidateFull.json": "3dd7c617fc4d820f57968c18fa466f6a4e1a742486089a1e459d92f4232b58e6",
+    "SourceFull.json": "679e967fa0b74e441a14fb746b54f97583353044adc07f8f38c8b3d45d7c21bc"
+  },
+  "source": {
+    "area_mm2": 2800.0,
+    "center_mm": [
+      20.0,
+      10.0,
+      5.0
+    ],
+    "counts": {
+      "bodies": 1,
+      "coedges": 24,
+      "curves": 12,
+      "edges": 12,
+      "face_uses": 6,
+      "faces": 6,
+      "loops": 6,
+      "pcurves": 0,
+      "regions": 1,
+      "shell_uses": 1,
+      "shells": 1,
+      "surfaces": 6,
+      "vertices": 8,
+      "wires": 0
+    },
+    "oriented_boundary": [
+      [
+        [
+          -1.0,
+          0,
+          0
+        ],
+        0,
+        [
+          [
+            true,
+            [
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                10.0
+              ],
+              [
+                0,
+                20.0,
+                10.0
+              ],
+              [
+                0,
+                20.0,
+                0
+              ]
+            ]
+          ]
+        ]
+      ],
+      [
+        [
+          0,
+          -1.0,
+          0
+        ],
+        0,
+        [
+          [
+            true,
+            [
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                40.0,
+                0,
+                0
+              ],
+              [
+                40.0,
+                0,
+                10.0
+              ],
+              [
+                0,
+                0,
+                10.0
+              ]
+            ]
+          ]
+        ]
+      ],
+      [
+        [
+          0,
+          0,
+          -1.0
+        ],
+        0,
+        [
+          [
+            true,
+            [
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                20.0,
+                0
+              ],
+              [
+                40.0,
+                20.0,
+                0
+              ],
+              [
+                40.0,
+                0,
+                0
+              ]
+            ]
+          ]
+        ]
+      ],
+      [
+        [
+          0,
+          0,
+          1.0
+        ],
+        10.0,
+        [
+          [
+            true,
+            [
+              [
+                0,
+                0,
+                10.0
+              ],
+              [
+                40.0,
+                0,
+                10.0
+              ],
+              [
+                40.0,
+                20.0,
+                10.0
+              ],
+              [
+                0,
+                20.0,
+                10.0
+              ]
+            ]
+          ]
+        ]
+      ],
+      [
+        [
+          0,
+          1.0,
+          0
+        ],
+        20.0,
+        [
+          [
+            true,
+            [
+              [
+                0,
+                20.0,
+                0
+              ],
+              [
+                0,
+                20.0,
+                10.0
+              ],
+              [
+                40.0,
+                20.0,
+                10.0
+              ],
+              [
+                40.0,
+                20.0,
+                0
+              ]
+            ]
+          ]
+        ]
+      ],
+      [
+        [
+          1.0,
+          0,
+          0
+        ],
+        40.0,
+        [
+          [
+            true,
+            [
+              [
+                40.0,
+                0,
+                0
+              ],
+              [
+                40.0,
+                20.0,
+                0
+              ],
+              [
+                40.0,
+                20.0,
+                10.0
+              ],
+              [
+                40.0,
+                0,
+                10.0
+              ]
+            ]
+          ]
+        ]
+      ]
+    ],
+    "stored_face_sense": [
+      [
+        [
+          -1.0,
+          0,
+          0
+        ],
+        0,
+        false,
+        false,
+        false
+      ],
+      [
+        [
+          0,
+          -1.0,
+          0
+        ],
+        0,
+        false,
+        false,
+        false
+      ],
+      [
+        [
+          0,
+          0,
+          -1.0
+        ],
+        0,
+        true,
+        false,
+        false
+      ],
+      [
+        [
+          0,
+          0,
+          1.0
+        ],
+        10.0,
+        false,
+        false,
+        false
+      ],
+      [
+        [
+          0,
+          1.0,
+          0
+        ],
+        20.0,
+        false,
+        false,
+        false
+      ],
+      [
+        [
+          1.0,
+          0,
+          0
+        ],
+        40.0,
+        false,
+        false,
+        false
+      ]
+    ],
+    "volume_mm3": 8000.0
+  }
+}

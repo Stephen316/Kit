@@ -159,7 +159,7 @@ def compare_case(snapshot, variant, asset, observed, tolerances, layouts):
     raw = snapshot.blob(REVISION, asset["path"])
     require(sha256(raw) == asset["sha256"], "P03 source revision differs")
     case = map_case("P03", variant, asset, observed, snapshot, tolerances)
-    sizes, edges, body_name, _ = source_geometry(snapshot, case)
+    sizes, edges, body_name, _ = source_geometry(snapshot, case, tolerances)
     archive = SldprtArchive.from_bytes(raw, asset["path"])
     generation = ContainerMo(archive.streams)
     material = source_material(archive, generation, layouts)
