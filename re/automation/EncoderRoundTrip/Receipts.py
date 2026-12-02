@@ -216,6 +216,12 @@ def _healthy(record):
                 for value in (body["volume_mm3"], *body["center_mm"])
             ):
                 raise ValueError("measured body volume and center must use JSON numbers")
+        if record["application"] == "fusion" and any(
+            body.get("solid") is not True
+            for key in ("opened", "rebuilt")
+            for body in record[key]["bodies"]
+        ):
+            return False
         return bool(CheckMeasurement(record))
     except (AttributeError, KeyError, OverflowError, TypeError) as error:
         raise ValueError("measured native receipt has malformed observation records") from error

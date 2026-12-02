@@ -14,7 +14,11 @@ def measurement(raw):
         "features": raw["timeline"],
         "bodies": [{
             "name": item["name"],
+            "solid": item["solid"],
             "volume_mm3": item["volume_cm3"] * 1000,
+            "material": item["material"],
+            "density_kg_per_cm3": item["density_kg_per_cm3"],
+            "mass_kg": item["mass_kg"],
             "center_mm": [coordinate * 10 for coordinate in item["center_cm"]],
             "faces": item["topology"][0],
             "edges": item["topology"][1],

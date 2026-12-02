@@ -1,7 +1,10 @@
+from json import loads as LoadJson
 from pathlib import Path as FilePath
 
 from pytest import mark as TestMark
 
+from convert import open_document as OpenDocument
+from convert import write_document as WriteDocument
 from convert.Formats.Fusion.DocumentCodec.EmitDocument import EmitDocument
 from convert.Formats.Fusion.DocumentCodec.Model.DocumentSpec import DocumentSpec
 from tests.Convert.Api.ApiTestPaths import KSamplePath
@@ -86,6 +89,7 @@ def CheckBadFiles(TmpPath: FilePath) -> None:
             )
         )
     )
+    Original = TypedSource.read_bytes()
     Unknown = CliProcess(
         TmpPath, "convert", str(TypedSource), str(TmpPath / "out.unsupported")
     )
@@ -117,8 +121,26 @@ def CheckBadFiles(TmpPath: FilePath) -> None:
         "fusion.f3d",
         "--overwrite",
     )
-    assert Fusion.returncode == 0, Fusion.stderr
-    assert Target.read_bytes() == TypedSource.read_bytes()
+    assert Fusion.returncode == 1 and Fusion.stdout == ""
+    assert LoadJson(Fusion.stderr)["details"]["format_id"] == "fusion.f3d"
+    assert LoadJson(Fusion.stderr)["details"]["requirements"] == [
+        "fusion_native_measurement"
+    ]
+    assert Target.read_bytes() == b"existing output"
+    Generated = WriteDocument(
+        OpenDocument(TypedSource),
+        Target,
+        destination_format="fusion.f3d",
+        overwrite=True,
+        allow_carrier=True,
+    )
+    assert not (
+        Generated.vendor_loadable
+        or Generated.application_usable
+        or Generated.dropped
+        or Generated.carrier_capabilities
+    )
+    assert Target.read_bytes() == TypedSource.read_bytes() == Original
 
 
 # input bounds must reject oversized files and unsafe argument text before processing

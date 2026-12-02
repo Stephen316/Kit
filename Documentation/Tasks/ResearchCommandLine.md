@@ -14,6 +14,8 @@ For bounded SOLIDWORKS and Fusion reconstruction, use the [encoder round-trip wo
 It persists neutral JSON, generates reconstruction and depth-edited candidates, and records their runtime, hashes, and stage timings.
 Attach native observations with the workflow's separate receipt command.
 The manifest remains immutable and keeps native qualification pending.
+Fusion candidate preparation uses the public SDK’s unqualified generation mode and refuses dropped content, carriers or claimed native acceptance.
+See [unqualified candidate generation](../Changes/Research/Encoder/Generation/FusionUnqualifiedCandidates.md); strict SDK and CLI publication still require exact native measurement evidence.
 Receipt attachment writes a separate bound receipt; the format's measured SDK publication gate remains a separate step.
 
 ## Before you start

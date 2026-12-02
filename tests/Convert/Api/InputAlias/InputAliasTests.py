@@ -38,9 +38,10 @@ def CheckCliAlias(TmpPath: FilePath) -> None:
     _ = Source.write_bytes(Content)
     _ = Target.write_bytes(b"occupied native destination")
     Options = ("--from", "fusion.f3d", "--to", "fusion.f3d", "--overwrite", "--json")
-    Positive = CliProcess(TmpPath, "convert", str(Source), str(Target), *Options)
-    assert Positive.returncode == 0, Positive.stderr
-    assert Target.read_bytes() == Content
+    Unmeasured = CliProcess(TmpPath, "convert", str(Source), str(Target), *Options)
+    assert Unmeasured.returncode == 1 and Unmeasured.stdout == ""
+    assert "application usability" in LoadJson(Unmeasured.stderr)["message"]
+    assert Target.read_bytes() == b"occupied native destination"
     for Alias in AliasTargets(Source):
         Refusal = CliProcess(TmpPath, "convert", str(Source), str(Alias), *Options)
         assert Refusal.returncode == 1 and Refusal.stdout == ""
@@ -49,3 +50,4 @@ def CheckCliAlias(TmpPath: FilePath) -> None:
             == "Source and destination must be different files"
         )
         assert Alias.samefile(Source) and Source.read_bytes() == Content
+        assert Target.read_bytes() == b"occupied native destination"

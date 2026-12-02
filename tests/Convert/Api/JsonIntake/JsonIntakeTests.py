@@ -23,7 +23,7 @@ def CheckSdkIntake() -> None:
     assert Result.returncode == 0, Result.stderr
 
 
-# ordinary cli conversion must still publish its clean control and refuse the full retained record
+# ordinary cli conversion must preserve destinations for unmeasured and retained record refusals
 def CheckCliIntake(TmpPath: FilePath) -> None:
     Source = TmpPath / "source.json"
     Target = TmpPath / "target.f3d"
@@ -39,9 +39,11 @@ def CheckCliIntake(TmpPath: FilePath) -> None:
         "--json",
     )
     _ = Source.write_text(BuildIntake().to_json(), encoding="utf-8")
+    _ = Target.write_bytes(b"occupied destination")
     Result = CliProcess(TmpPath, *Arguments)
-    assert Result.returncode == 0, Result.stderr
-    assert LoadJson(Result.stdout)["dropped"] == []
+    assert Result.returncode == 1 and Result.stdout == ""
+    assert "application usability" in LoadJson(Result.stderr)["message"]
+    assert Target.read_bytes() == b"occupied destination"
     Prior = Target.read_bytes()
     Original = BuildIntake(PayloadRole.KBrep).to_json()
     _ = Source.write_text(Original, encoding="utf-8")

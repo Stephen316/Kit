@@ -42,7 +42,12 @@ node re/Fusion/LocalOracle/RunLocked.mjs PATH/baseline-edited/ControlBefore/Cont
 ```
 
 Each stage writes a JSON receipt with its process ID, Fusion build, batch
-and candidate digests, observations, and any stage failure. The harness checks
+and candidate digests, observations, and any stage failure. It measures body
+material, density and mass, and retains those values in the normalized receipt.
+An independently authored control inherits the native body's default material.
+Compare that assignment to the candidate before using the receipt for product
+qualification. A clean stage can still yield an ineligible receipt.
+The harness checks
 one solid, the two healthy timeline nodes, the constrained rectangle and
 its dimension bindings, the origin, the cuboid's exact topology, analytic
 volume and area, bounds, and center of mass. Fusion measures lengths in

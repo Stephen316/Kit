@@ -73,6 +73,18 @@ def CheckRealTarget(Directory: FilePath, Source: FilePath, Original: bytes) -> N
     Target = Directory / "real-target.f3d"
     _ = Target.write_bytes(b"occupied destination")
     with Source.open("rb") as Reader, Target.open("r+b") as Writer:
+        with RaisesError(ValueError, match="empty seekable binary stream"):
+            _ = ConvertFile(
+                Reader,
+                Writer,
+                source_format="fusion.f3d",
+                destination_format="fusion.f3d",
+                overwrite=True,
+            )
+        assert Writer.tell() == 0
+    assert Target.read_bytes() == b"occupied destination"
+    assert Source.read_bytes() == Original
+    with Source.open("rb") as Reader, Target.open("w+b") as Writer:
         Result = ConvertFile(
             Reader,
             Writer,
@@ -81,15 +93,28 @@ def CheckRealTarget(Directory: FilePath, Source: FilePath, Original: bytes) -> N
             overwrite=True,
         )
         assert not Result.output.DroppedCaps
+        assert not Result.output.carrier_capabilities
+        assert (
+            not Result.output.vendor_loadable and not Result.output.application_usable
+        )
     Expected = OpenDocument(Target, source_format="fusion.f3d")
     assert Target.read_bytes() != Original and Expected.feature_timeline
     _ = Target.write_bytes(b"another occupied destination")
     Document = OpenDocument(Source, source_format="fusion.f3d")
     with Target.open("r+b") as Writer:
+        with RaisesError(ValueError, match="empty seekable binary stream"):
+            _ = WriteDocument(
+                Document, Writer, destination_format="fusion.f3d", overwrite=True
+            )
+        assert Writer.tell() == 0
+    assert Target.read_bytes() == b"another occupied destination"
+    with Target.open("w+b") as Writer:
         Direct = WriteDocument(
             Document, Writer, destination_format="fusion.f3d", overwrite=True
         )
         assert not Direct.DroppedCaps
+        assert not Direct.carrier_capabilities
+        assert not Direct.vendor_loadable and not Direct.application_usable
     assert OpenDocument(Target, source_format="fusion.f3d") == Expected
     assert Source.read_bytes() == Original
 

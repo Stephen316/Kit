@@ -5,7 +5,7 @@ from convert.api.ApiWrite import WriteDocument
 from convert.Formats.Fusion.DocumentCodec.Model.DocumentSpec import DocumentSpec
 
 
-# independently authored native sources prevent process coverage from depending on captured vendor fixture values
+# independently authored unqualified inputs preserve process coverage without inventing native acceptance
 def FreshCuboid(SourcePath: FilePath, Dimensions: tuple[float, float, float]) -> bytes:
     WidthMm, DepthMm, HeightMm = Dimensions
     SourceDoc = MakeFusionDoc(
@@ -25,7 +25,8 @@ def FreshCuboid(SourcePath: FilePath, Dimensions: tuple[float, float, float]) ->
         )
     )
     SourceResult = WriteDocument(
-        SourceDoc, SourcePath, DestFormat="fusion.f3d", AllowCarrier=False
+        SourceDoc, SourcePath, DestFormat="fusion.f3d", AllowCarrier=True
     )
     assert not SourceResult.dropped and not SourceResult.carrier_capabilities
+    assert not SourceResult.vendor_loadable and not SourceResult.application_usable
     return SourcePath.read_bytes()
