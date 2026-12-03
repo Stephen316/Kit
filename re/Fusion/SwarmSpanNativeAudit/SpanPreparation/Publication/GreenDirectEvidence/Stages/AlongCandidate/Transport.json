@@ -1,0 +1,26 @@
+{
+  "status": "completed",
+  "artifacts": [
+    {
+      "name": "Edited.f3d",
+      "size": 54906,
+      "sha256": "78c3c2b6876da9800d542efc304f3aded4e812eb2c61c2ce6c9b0c1402a726af"
+    },
+    {
+      "name": "NativeStage.json",
+      "size": 218404,
+      "sha256": "716e4b7691e5a7a16ca27fc1e1d87c270034cd13b4ec32f8e451ad5a90df7720"
+    },
+    {
+      "name": "Restored.f3d",
+      "size": 55115,
+      "sha256": "ee670fee30890f76b9049ed7c035a677e556c979507407b9376074f07e9f917d"
+    }
+  ],
+  "job": "280a66f8b2eb0fce4b7c268b04141de2",
+  "stage_sha256": "716e4b7691e5a7a16ca27fc1e1d87c270034cd13b4ec32f8e451ad5a90df7720",
+  "pid": 29948,
+  "process_creation_filetime": 134406139707111000,
+  "native_status": "passed",
+  "terminal_observed_utc_ns": 1796140398511724300
+}

@@ -25,6 +25,7 @@ def ReadParameters(
     Rectangle: RectSketchProof | None = None,
     Reverse: bool = False,
     PlainReverse: bool = False,
+    AllowBothTaper: bool = False,
 ) -> tuple[Parameter, ...]:
     Table = ResolveField(Graph, Context.Component, "rParameterTable", "ParameterTable")
     Nodes = LinkedNodes(Graph, Table, "children")
@@ -36,7 +37,7 @@ def ReadParameters(
         raise ValueError("Native parameter names must be nonempty and unique")
     Along = CheckBinding(Graph, Context.Along, Context)
     Taper = CheckBinding(Graph, Context.Taper, Context)
-    ExtentBindings = ReadExtentBind(Graph, Context)
+    ExtentBindings = ReadExtentBind(Graph, Context, AllowBothTaper=AllowBothTaper)
     SketchBindings = Rectangle.Bindings if Rectangle else ()
     SameNodes(
         (*SketchBindings, *ExtentBindings),

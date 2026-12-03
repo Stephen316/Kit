@@ -1,0 +1,48 @@
+{
+  "application_build": "2706.1.17",
+  "candidate_sha256": "c78b18026eeeea60f24a10d03a22e6e692f232b5a6d5d01506cd42396e47d218",
+  "case": "PaletteRedHoldout",
+  "dispatch": {
+    "ControlAfter": {
+      "invocation_sha256": "dafd77d9c5a13f47f05b530d118f244bf6457d30a071b53bbe5b88d1b634fe44",
+      "task_sha256": "5b3051dc2a69f84d0ffb43aa74ca4d479732c527412b82009a6db7c551670c3e"
+    },
+    "ControlBefore": {
+      "invocation_sha256": "be85166002e58db48e65a2d75694198719442d0c840c771bb407393e14aa0aa5",
+      "task_sha256": "7378b5db1c3406eae294a2c4e12cc797702f0fa0bbb1a783e8204dd070aaabfb"
+    },
+    "Probe1Candidate": {
+      "invocation_sha256": "670707cc78324a0b65b465befaf11ea49ec57fab04437294616ffb14cb9716b8",
+      "task_sha256": "1eb8bb621481392b3ab5ee093ad90b420e2761997c2201641489b41c09f70f50"
+    },
+    "Probe1ReopenEdited": {
+      "invocation_sha256": "82f26f8927223767dd0460cee03e8d8e3ca40098e4fd18a694ae72b7bb59d091",
+      "task_sha256": "0584803db09919115a9d12f4f2ab4e12cc050a9d0caa163947948fe04c2ce8fb"
+    },
+    "Probe1ReopenRestored": {
+      "invocation_sha256": "29ee193da0257c048b73912f579c8c5d0bb547bf8a4a555a14b086cc65673996",
+      "task_sha256": "7386a22e07c3733f11ba83f47d91a874d9653747370254dd8ec360363fa1f359"
+    },
+    "Probe2Candidate": {
+      "invocation_sha256": "ba51f7c520cd987036811a8e928db409c52c184ca5b0ae09c2537bc6b445a61b",
+      "task_sha256": "62d7231e457b175bf9177849438e02fc6ddd6e21c303d837a672705d22cddc62"
+    },
+    "Probe2ReopenEdited": {
+      "invocation_sha256": "018d9afdb917f745cefedcc8738061f185aadae065eb0bdd099f3eb3ddf6cde9",
+      "task_sha256": "c78905ae448206c317920351f6c74370a568a2be6d1f23ae1c521786a2c93860"
+    },
+    "Probe2ReopenRestored": {
+      "invocation_sha256": "c4e92f16a4c38201edfa74512185de1b568d874a5014e5902842ee3c5ed26152",
+      "task_sha256": "86fa16612c9cb098ee4006fe2f7d750c8732aa488d01825ca8359b37432d2c86"
+    }
+  },
+  "executable_sha256": "2cbbbc14ab4dd4dd40c21ba85861317d2d6f532abbc1b71c37835e22e7090abc",
+  "model_sha256": "ee2c2d6d638f6d9093a6fcc3852c0faa7ab67ffa263d0c9d3129965f783097e8",
+  "probes": {
+    "d1": "9.907 mm",
+    "d3": "28.1825 mm"
+  },
+  "producer_revision": "5db8d7467b364aaefccfe3a3049aa07449b8f978",
+  "schema": "fusion-span-native-intake-v1",
+  "sdk_revision": "525d11bde671df07ada9c95fba5f9a582b9cbc75"
+}

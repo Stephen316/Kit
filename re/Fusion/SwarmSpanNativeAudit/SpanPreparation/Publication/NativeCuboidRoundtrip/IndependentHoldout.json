@@ -1,0 +1,104 @@
+{
+  "work": "independently authored source-bound typed re-emission cuboid native smoke, retained source previews",
+  "request_sha256": "d9c1a1c53abf4876e5552b2430e8f52c1f06f9153e229eee620526f8779eb61c",
+  "offline_audit_sha256": "ba8c42f57e1f44078c0c98a82c906c6d886bf03e8eb930c7afb80ffc07640625",
+  "codec_sdk": "79f6e711360ed4f26658d469f31b978f0db324ff",
+  "independent_offline_sdk": "08085dc54f6c367d0dab54e997e454610bcb70b1",
+  "source_sha256": "850b1a76c30c673ba10e33ef1e78618c5e9f106646d5aa9fbf3411ddd6683ac4",
+  "candidate_sha256": "49c9cb0fd3457330120b3114c414ebf2e50cbb3ae88a94e975a5052ef744bb87",
+  "source_native_custody_sha256": "eb8e5249769f449687aa7a189eeb06890e7c90885fb010357d0a9f85d38e7586",
+  "launcher_sha256": "82346031ca85cc3cf7e027428bd7a9d4bef9f233117e99706cd61efe6aa36843",
+  "observer_sha256": "052190fc2f041f23dde2ff1aa8915a415acb5538808aef0dd2b27123166bc12f",
+  "transport_sha256": "8fd61033090d0bbc0ac050fb658f13b5f47d83bfc7274163e5b319a2e3b689b4",
+  "underlying_control_observer_sha256": "6bfd1b45b20f03fdd0ff93df3a9c4c3abfcb24ab04d437b6deeec3e0dc511b98",
+  "native_build": "2706.1.17",
+  "stages": [
+    {
+      "stage": "ControlBefore",
+      "observed": "passed",
+      "input_sha256": "850b1a76c30c673ba10e33ef1e78618c5e9f106646d5aa9fbf3411ddd6683ac4",
+      "archives": {},
+      "process_identity": [
+        13688,
+        134406204382064196
+      ],
+      "receipts": {
+        "NativeStage.json": "dc8dc53bf84d80ed202acf34b557e0baca2914ea83c9c1526dc6b026534827dc",
+        "Dispatch.json": "235b2279ae19cb5f8b4f4c495935fce09919b6e8dd27638cca35c1699654686d",
+        "Task.json": "dc2f879f2792bc9416f5beffa092bd063862248dbfa0e62af1ef101b34d78dc4",
+        "Transport.json": "9670356ba993865e45e103a653c0829af3b88d588b4e102826b79d2d86afcc5f"
+      }
+    },
+    {
+      "stage": "HoldoutCandidate",
+      "observed": "passed",
+      "input_sha256": "49c9cb0fd3457330120b3114c414ebf2e50cbb3ae88a94e975a5052ef744bb87",
+      "archives": {
+        "Edited.f3d": "23468274de0d4627e92c95ca1284075fa39da5ac1f2234e7e22c4d7c4d579e10",
+        "Restored.f3d": "2029a504eec14f83d9d1930d9fcf46ee1716f7d69271fc1c7242c83a18c395d6"
+      },
+      "process_identity": [
+        7784,
+        134406204689254418
+      ],
+      "receipts": {
+        "NativeStage.json": "311848b5774a923817889b324849a8c0b77875eb70c1b415bcce0f0bcaf0ae8c",
+        "Dispatch.json": "4c570b6bb7a4b9e5b1e478da142adf939b8e7533c7cd391bc6f84c60ff31c3d7",
+        "Task.json": "94b1db165baca16facb1670ccc1eebb60c720c8e95321fd66e8fbdf9da73c490",
+        "Transport.json": "70b7acb5565d592663baf81504788a1e92a43768c00da3d98d02829b844f96f3"
+      }
+    },
+    {
+      "stage": "ReopenEdited",
+      "observed": "passed",
+      "input_sha256": "23468274de0d4627e92c95ca1284075fa39da5ac1f2234e7e22c4d7c4d579e10",
+      "archives": {},
+      "process_identity": [
+        23116,
+        134406204977388065
+      ],
+      "receipts": {
+        "NativeStage.json": "b639191df3f97ae0bd7d82cdd8826a3f8bf959d4312a41a45b21cbb045ecb0be",
+        "Dispatch.json": "96f708e0a05a30d81e3cbafa9dc8e7b326e3829c987978848949e9f9edb04870",
+        "Task.json": "d62cf6ce21946f89e9dd68b89258fd62ff1aabc4cc63675de5fbe943e5656029",
+        "Transport.json": "ea4fda763574394f5bf2e93b33dd9be7bddb346b657544e996e9c0ee207c2e75"
+      }
+    },
+    {
+      "stage": "ReopenRestored",
+      "observed": "passed",
+      "input_sha256": "2029a504eec14f83d9d1930d9fcf46ee1716f7d69271fc1c7242c83a18c395d6",
+      "archives": {},
+      "process_identity": [
+        16656,
+        134406205245250227
+      ],
+      "receipts": {
+        "NativeStage.json": "31c2eeec201597759319512072ac1da59ba962047d61e424a845a2817e46ee88",
+        "Dispatch.json": "05032dd85cdf9cc0b042b868f465b02341e99dd1e06cdc2ad865f5121735d5cf",
+        "Task.json": "21375e3ee371548ff2279cf9e5f00e92fc8637582ed336784cd91028e26b08a2",
+        "Transport.json": "43c9af563a9de0fe2f79c7086d9222c3441498b7b9234381d7ab017deb6bac95"
+      }
+    },
+    {
+      "stage": "ControlAfter",
+      "observed": "passed",
+      "input_sha256": "850b1a76c30c673ba10e33ef1e78618c5e9f106646d5aa9fbf3411ddd6683ac4",
+      "archives": {},
+      "process_identity": [
+        11728,
+        134406205498671518
+      ],
+      "receipts": {
+        "NativeStage.json": "49c835c0620aa224a5130e35477a4c65ec7abce091567a6e67e05a63969a4ae9",
+        "Dispatch.json": "2d6c53c4405fbcd0a3ad56171b1d2b0e67c19f50356e53f456ea6ee64913a889",
+        "Task.json": "a9209a6d51d8ab73af5dc8760a4cb402ba01d1fc608184d5363bae38575390e4",
+        "Transport.json": "a230e88165f0471015f9c7be0825030320772d3b5f0cf28e90666abc232df9de"
+      }
+    }
+  ],
+  "error": null,
+  "slots_idle": true,
+  "controlled_smoke_pass": true,
+  "public_conversion_qualified": false
+}

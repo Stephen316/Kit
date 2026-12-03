@@ -9,11 +9,32 @@ from convert.adapters.registry.RegistryErrors import AdapterNotFoundError
 from tests.Convert.Integration.Fusion.Offsets.MakeOffsetLabel import MakeOffsetLabel
 from tests.Convert.Integration.Fusion.MakeOffsetPlane import MakeOffsetPlane
 from tests.Convert.Integration.Fusion.Offsets.ChangeOffset import ChangeOffset
+from tests.Convert.Integration.Fusion.DualSide.Admission.ReadAdmitCases import (
+    ReadAdmitCases,
+)
+from tests.Convert.Integration.Fusion.DualSide.Admission.CheckAdmitDoc import (
+    CheckAdmitDoc,
+)
+from tests.Convert.Integration.Fusion.SemanticClosure.CheckFrameGraph import (
+    CheckFrameGraph,
+)
+from tests.Convert.Integration.Fusion.SemanticClosure.ReadFrameSample import (
+    ReadFrameSample,
+)
 
 
-# new start support must preserve refusals for unqualified frames and tapered source states
-@MarkTests.parametrize("CaseIndex", (0, 1, 2))
-def CheckStartScope(CaseIndex: int) -> None:
+# original refused samples now require independently measured admission for each qualified family
+@MarkTests.parametrize(
+    ("CaseIndex", "Expanded", "CaseName", "PlaneName"),
+    (
+        (0, False, "frame", "XZ"),
+        (1, True, "wide_frame_yz", "YZ"),
+        (2, False, "", ""),
+    ),
+)
+def CheckStartScope(
+    CaseIndex: int, Expanded: bool, CaseName: str, PlaneName: str
+) -> None:
     FixtureRoot = (
         FilePath(__file__).resolve().parents[5] / "re/Fusion/OffsetAdmission20261127"
     )
@@ -22,8 +43,16 @@ def CheckStartScope(CaseIndex: int) -> None:
     ]
     Source = FixtureRoot / Sample["file"]
     assert HashBytes(Source.read_bytes()).hexdigest() == Sample["sha256"]
-    with RaisesError(ValueError):
-        _ = OpenDocument(Source)
+    if Sample["reason"] == "taper":
+        Qualified = tuple(
+            Entry for Entry in ReadAdmitCases() if Entry.Digest == Sample["sha256"]
+        )
+        assert len(Qualified) == 1
+        CheckAdmitDoc(OpenDocument(Source), Qualified[0])
+        return
+    Observed = ReadFrameSample(Expanded, CaseName, "baseline")
+    assert Observed.Digest == Sample["sha256"]
+    CheckFrameGraph(OpenDocument(Source, strict=True), Observed, PlaneName)
 
 
 # malformed archives must fail before typed offset controls can reach consumers

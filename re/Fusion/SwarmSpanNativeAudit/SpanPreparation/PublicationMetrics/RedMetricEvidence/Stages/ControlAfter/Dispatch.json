@@ -1,0 +1,8 @@
+{
+  "job": "b381d4c2ce5baeb7a0dc8673e428bec4",
+  "task_sha256": "5b3051dc2a69f84d0ffb43aa74ca4d479732c527412b82009a6db7c551670c3e",
+  "source_sha256": null,
+  "fusion_executable_sha256": "2cbbbc14ab4dd4dd40c21ba85861317d2d6f532abbc1b71c37835e22e7090abc",
+  "invocation_sha256": "dafd77d9c5a13f47f05b530d118f244bf6457d30a071b53bbe5b88d1b634fe44",
+  "submitted_utc_ns": 1796131436394912600
+}

@@ -1,0 +1,191 @@
+{
+  "cases": {
+    "Blue": {
+      "archives": {
+        "after": {
+          "relative_path": "FusionRoleControlBlueV2Native/ControlAfter/Control.f3d",
+          "sha256": "1a305e648d3934abb6cb414074715f7ef018d7994d9b286ac1cb30332884244e"
+        },
+        "before": {
+          "relative_path": "FusionRoleControlBlueV2Native/ControlBefore/Control.f3d",
+          "sha256": "ef1d89c767155523c7ca28e1769f602b2acd3c46e73e2d48d37ecf768c5acc85"
+        },
+        "d1_edited": {
+          "relative_path": "FusionRoleControlBlueV2Native/ProbeD1Candidate/Edited.f3d",
+          "sha256": "8f5480dab7b95f9e90049e5c4673f35faecf2ecd8a1c6eb7c43648471f25064b"
+        },
+        "d1_restored": {
+          "relative_path": "FusionRoleControlBlueV2Native/ProbeD1Candidate/Restored.f3d",
+          "sha256": "b86c1a553c689282dc18c7ef74d0ece6d7e44a4879ace323fa518d4139a2063a"
+        },
+        "d3_edited": {
+          "relative_path": "FusionRoleControlBlueV2Native/ProbeD3Candidate/Edited.f3d",
+          "sha256": "8f6b6b984692895cd295f6249fd41725d04d4d4db72c541bdce92f10ffccb47d"
+        },
+        "d3_restored": {
+          "relative_path": "FusionRoleControlBlueV2Native/ProbeD3Candidate/Restored.f3d",
+          "sha256": "ba93ac68c595de8aefcc7704398f2dfbab821257e96bd1295834517dfe037724"
+        }
+      },
+      "genuine_generated_alias_pair_passes": 3,
+      "same_color_stock_archive_refusals": {
+        "after": {
+          "asset_counts": [
+            5,
+            13
+          ],
+          "nonmatching_legacy_fields": [
+            "swatch"
+          ],
+          "refusal": "Fusion span has an unsupported body material override or owner",
+          "rgba": [
+            0.0,
+            0.0,
+            1.0,
+            1.0
+          ],
+          "swatch": [
+            "",
+            "Swatch-Sphere2"
+          ]
+        },
+        "before": {
+          "asset_counts": [
+            5,
+            13
+          ],
+          "nonmatching_legacy_fields": [
+            "swatch"
+          ],
+          "refusal": "Fusion span has an unsupported body material override or owner",
+          "rgba": [
+            0.0,
+            0.0,
+            1.0,
+            1.0
+          ],
+          "swatch": [
+            "",
+            "Swatch-Sphere2"
+          ]
+        }
+      },
+      "summary_sha256": "a9744aeebb6273a2fc4d34ae019b6ec62cdd0e46076cb5e131c111da1d014dd4",
+      "typed_graph_texture_refusals": {
+        "d1_edited": {
+          "active_layer": "Fusion direct texture mapping has an unsupported active layer",
+          "one_cache_one_ulp": {
+            "from": "-0x1.6666666666666p+0",
+            "refusal": "Fusion direct texture mapping has inconsistent layer state",
+            "to": "-0x1.6666666666665p+0"
+          },
+          "typed_roles_exchanged": "Fusion direct texture mapping has an unsupported owner graph"
+        },
+        "d3_restored": {
+          "active_layer": "Fusion direct texture mapping has an unsupported active layer",
+          "one_cache_one_ulp": {
+            "from": "-0x1.6666666666666p+0",
+            "refusal": "Fusion direct texture mapping has inconsistent layer state",
+            "to": "-0x1.6666666666665p+0"
+          },
+          "typed_roles_exchanged": "Fusion direct texture mapping has an unsupported owner graph"
+        }
+      }
+    },
+    "Green": {
+      "archives": {
+        "after": {
+          "relative_path": "FusionRoleControlGreenV2Native/ControlAfter/Control.f3d",
+          "sha256": "c3c77228db577b6b35abcd762021f0eeb94b36f44fc59d5a0b40a35417ad2632"
+        },
+        "before": {
+          "relative_path": "FusionRoleControlGreenV2Native/ControlBefore/Control.f3d",
+          "sha256": "8c1a5ab7fd896d519f6a6296128666b80e7a317f887822a1dede79814fc8df10"
+        },
+        "d1_edited": {
+          "relative_path": "FusionRoleControlGreenV2Native/ProbeD1Candidate/Edited.f3d",
+          "sha256": "78c3c2b6876da9800d542efc304f3aded4e812eb2c61c2ce6c9b0c1402a726af"
+        },
+        "d1_restored": {
+          "relative_path": "FusionRoleControlGreenV2Native/ProbeD1Candidate/Restored.f3d",
+          "sha256": "ee670fee30890f76b9049ed7c035a677e556c979507407b9376074f07e9f917d"
+        },
+        "d3_edited": {
+          "relative_path": "FusionRoleControlGreenV2Native/ProbeD3Candidate/Edited.f3d",
+          "sha256": "2726501f690f7369d1096fd569cbb075862e1ac2068bb4b7ff1428c35483535f"
+        },
+        "d3_restored": {
+          "relative_path": "FusionRoleControlGreenV2Native/ProbeD3Candidate/Restored.f3d",
+          "sha256": "4a34b557e71f8e2bede87f34d44d3b51b9906630a45852e4319ce195d7ec6a1f"
+        }
+      },
+      "genuine_generated_alias_pair_passes": 3,
+      "same_color_stock_archive_refusals": {
+        "after": {
+          "asset_counts": [
+            5,
+            13
+          ],
+          "nonmatching_legacy_fields": [
+            "swatch"
+          ],
+          "refusal": "Fusion span has an unsupported body material override or owner",
+          "rgba": [
+            0.0,
+            1.0,
+            0.0,
+            1.0
+          ],
+          "swatch": [
+            "",
+            "Swatch-Sphere2"
+          ]
+        },
+        "before": {
+          "asset_counts": [
+            5,
+            13
+          ],
+          "nonmatching_legacy_fields": [
+            "swatch"
+          ],
+          "refusal": "Fusion span has an unsupported body material override or owner",
+          "rgba": [
+            0.0,
+            1.0,
+            0.0,
+            1.0
+          ],
+          "swatch": [
+            "",
+            "Swatch-Sphere2"
+          ]
+        }
+      },
+      "summary_sha256": "9e4c7fbb3c2a09b8627893a1e0a626016c5819ac918bfdaf02dc55b67da36350",
+      "typed_graph_texture_refusals": {
+        "d1_edited": {
+          "active_layer": "Fusion direct texture mapping has an unsupported active layer",
+          "one_cache_one_ulp": {
+            "from": "0x1.e000000000000p+1",
+            "refusal": "Fusion direct texture mapping has inconsistent layer state",
+            "to": "0x1.e000000000001p+1"
+          },
+          "typed_roles_exchanged": "Fusion direct texture mapping has an unsupported owner graph"
+        },
+        "d3_restored": {
+          "active_layer": "Fusion direct texture mapping has an unsupported active layer",
+          "one_cache_one_ulp": {
+            "from": "0x1.e000000000000p+1",
+            "refusal": "Fusion direct texture mapping has inconsistent layer state",
+            "to": "0x1.e000000000001p+1"
+          },
+          "typed_roles_exchanged": "Fusion direct texture mapping has an unsupported owner graph"
+        }
+      }
+    }
+  },
+  "cross_cohort_alias_pair_passes": 1,
+  "qualified_publication": false,
+  "sdk": "71ef7ffd6421fbf92bde3f3e3064982df695c125"
+}

@@ -1,0 +1,28 @@
+{
+  "schema": 2,
+  "state": "unmeasured",
+  "producer_and_sdk": "93d29589cfa50f9ee6a1ea0600f16030677f960f",
+  "python": "3.14.6",
+  "intake_sha256": "f43b93297ed3512665cc72e1fbd5d40022cf4687568018629cfd775e69c9405a",
+  "prior_fractional_intake_sha256": "e625dd3b8d3081761fbe0820dfb5c2203901d626251df75c2ef9b36aff6499f9",
+  "required_fusion_build": "2706.1.17",
+  "model_index_sha256": "2d105d88f120cf6216e2bf8796d6e8bc00e9474f3ec5e06285d4cae6dab2eecb",
+  "plan_sha256": "d81ba76e3df8d8354351190bdafbbf6ec6b6269093badb01822350fecce4a223",
+  "expected_geometry_sha256": "991e43a2ed2bf63502fbe303f48c9ed9d353481e315375e89c8916d688cb3cce",
+  "cases": [
+    {
+      "file": "ByteIndigoDiscovery.f3d",
+      "bytes": 97131,
+      "sha256": "3e450d5e78b480c0520fbeaad7a5b7eaafe3fc34cb83d6ece155f1b20f5ace0c",
+      "model_sha256": "b8a3c8f9e5669f9cd58bf1178afa6afc3b166b2d0bb08599d79c18f0f343eb5e",
+      "held_out": false
+    },
+    {
+      "file": "ByteRedwoodHoldout.f3d",
+      "bytes": 97125,
+      "sha256": "f1ac01fc24b667a117a2c28ba0d39087c86bd526d44081320f562825d1d00cec",
+      "model_sha256": "6c61fc599bc5dd91d729ff91cceea390f49b3178f6183b339162b5c070f3ffcd",
+      "held_out": true
+    }
+  ]
+}

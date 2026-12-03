@@ -1,0 +1,136 @@
+{
+  "application_usable": false,
+  "cases": [
+    {
+      "candidate_sha256": "f41a7a79dd648f54e65dcf1f72bef32822b78d84b9912f68bb1fe6b329b5241c",
+      "case": "DisplacedFractional",
+      "coordinates_offline_only": true,
+      "exact": {
+        "drivers": {
+          "against": {
+            "divide_cm_counterfactual": "0x1.9ee147ae147aep+1",
+            "driver_cm": "0x1.9ee147ae147afp+1",
+            "expression": "32.4125 mm",
+            "projected_mm": "0x1.034cccccccccdp+5"
+          },
+          "along": {
+            "divide_cm_counterfactual": "0x1.698c7e28240b7p+0",
+            "driver_cm": "0x1.698c7e28240b8p+0",
+            "expression": "14.123 mm",
+            "projected_mm": "0x1.c3ef9db22d0e6p+3"
+          }
+        },
+        "live_cap_cm": {
+          "EllipseNode": [
+            "-0x1.9ee147ae147afp+1",
+            "0x1.698c7e28240b8p+0"
+          ],
+          "PlaneNode": [
+            "-0x1.9ee147ae147afp+1",
+            "0x1.698c7e28240b8p+0"
+          ],
+          "PointNode": [
+            "-0x1.9ee147ae147afp+1",
+            "0x1.698c7e28240b8p+0"
+          ]
+        },
+        "projected_stations_mm": [
+          "-0x1.034cccccccccdp+5",
+          "0x1.c3ef9db22d0e6p+3"
+        ],
+        "saved_cap_cm": {
+          "EllipseNode": [
+            "-0x1.9ee147ae147afp+1",
+            "0x1.698c7e28240b8p+0"
+          ],
+          "PlaneNode": [
+            "-0x1.9ee147ae147afp+1",
+            "0x1.698c7e28240b8p+0"
+          ],
+          "PointNode": [
+            "-0x1.9ee147ae147afp+1",
+            "0x1.698c7e28240b8p+0"
+          ]
+        }
+      },
+      "native_archive_input_reads": 0,
+      "persisted_native_export_refused_without_mutation": true,
+      "request_sha256": "0f27e6ba169384044d0e864d5426736049d8471feff135fa3de14a78d0f38e30",
+      "sdk_cli_json_exact": true
+    },
+    {
+      "candidate_sha256": "e0e45644bd0c72fcbe665523e934c26fad20cc021a9a2616a662e2c80bc81828",
+      "case": "SmallRadiusFractional",
+      "coordinates_offline_only": true,
+      "exact": {
+        "drivers": {
+          "against": {
+            "divide_cm_counterfactual": "0x1.d1eb851eb851ep-1",
+            "driver_cm": "0x1.d1eb851eb851fp-1",
+            "expression": "9.1 mm",
+            "projected_mm": "0x1.2333333333333p+3"
+          },
+          "along": {
+            "divide_cm_counterfactual": "0x1.60a3d70a3d70ap+0",
+            "driver_cm": "0x1.60a3d70a3d70bp+0",
+            "expression": "13.775 mm",
+            "projected_mm": "0x1.b8ccccccccccep+3"
+          }
+        },
+        "live_cap_cm": {
+          "EllipseNode": [
+            "-0x1.d1eb851eb851fp-1",
+            "0x1.60a3d70a3d70bp+0"
+          ],
+          "PlaneNode": [
+            "-0x1.d1eb851eb851fp-1",
+            "0x1.60a3d70a3d70bp+0"
+          ],
+          "PointNode": [
+            "-0x1.d1eb851eb851fp-1",
+            "0x1.60a3d70a3d70bp+0"
+          ]
+        },
+        "projected_stations_mm": [
+          "-0x1.2333333333333p+3",
+          "0x1.b8ccccccccccep+3"
+        ],
+        "saved_cap_cm": {
+          "EllipseNode": [
+            "-0x1.d1eb851eb851fp-1",
+            "0x1.60a3d70a3d70bp+0"
+          ],
+          "PlaneNode": [
+            "-0x1.d1eb851eb851fp-1",
+            "0x1.60a3d70a3d70bp+0"
+          ],
+          "PointNode": [
+            "-0x1.d1eb851eb851fp-1",
+            "0x1.60a3d70a3d70bp+0"
+          ]
+        }
+      },
+      "native_archive_input_reads": 0,
+      "persisted_native_export_refused_without_mutation": true,
+      "request_sha256": "61427f684105bd1102a8d8a62eb8dd11e08fc75fdccdeea4822c88ba074e9c31",
+      "sdk_cli_json_exact": true
+    }
+  ],
+  "conversion_collision": {
+    "candidate_created": false,
+    "case": "EqualAfterConversion",
+    "diagnostic": "Source-free plain-mm V2 generation refused: The research envelope requires unequal TwoSides distances",
+    "distinct_input_mm_bits": [
+      "0x1.4000000000003p+4",
+      "0x1.4000000000004p+4"
+    ],
+    "request_sha256": "3a7bb7c44528b6bdeb3829afe1b62dbb844f610aa98718ff503fa96719b3a709",
+    "same_converted_cm_binary64": "0x1.0000000000003p+1"
+  },
+  "plan_sha256": "c6fa2a9a414c6ea11dbe7a7bff48a2fd91e010d026ad63c394934ebf709dff48",
+  "producer_sha256": "c97ad2b357d5996fb45c4f8ff8205db6687a8a8c320a576a51f330bda8101698",
+  "python": "3.14.6",
+  "sdk_revision": "5b42648dc28afb2a869ad81b8cb33e1af22c3525",
+  "vendor_loadable": false,
+  "verification_sha256": "6ae798b424087f26b3bbea75bbc1e0f3c990c7ede73044dd553b419af55e2eee"
+}

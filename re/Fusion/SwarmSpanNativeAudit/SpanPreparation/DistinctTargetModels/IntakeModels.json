@@ -1,0 +1,150 @@
+{
+  "application_usable": false,
+  "cases": [
+    {
+      "admitted_neutral_model": true,
+      "case": "TargetBlueDiscovery",
+      "density_kg_per_m3": 1415.0,
+      "file": "TargetBlueDiscovery.json",
+      "held_out": false,
+      "material_name": "Preparation target blue",
+      "native_candidate_generated": false,
+      "portable_rgba": [
+        0.0,
+        0.0,
+        1.0,
+        1.0
+      ],
+      "portable_rgba_binary64": [
+        "0x0.0p+0",
+        "0x0.0p+0",
+        "0x1.0000000000000p+0",
+        "0x1.0000000000000p+0"
+      ],
+      "prospective_target": {
+        "active_rgba_bytes": [
+          0,
+          0,
+          255,
+          255
+        ],
+        "body_and_face_appearance_source": 1,
+        "exact_live_effective_and_opaque_property_rgba_bytes": [
+          0,
+          0,
+          255,
+          255
+        ],
+        "independently_authored_control_requires_same_active_finish": true,
+        "intrinsic_distinct_from_body_visual": true,
+        "intrinsic_rgba_bytes": [
+          255,
+          255,
+          255,
+          255
+        ],
+        "mode": "distinct_body_appearance",
+        "source_inheritance_intent": null,
+        "target_derived_finish_defaults": {
+          "opaque_f0": 0.02,
+          "opaque_translucency": false,
+          "surface_albedo_rgba": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "surface_roughness": 0.2
+        }
+      },
+      "rgba_bytes": [
+        0,
+        0,
+        255,
+        255
+      ],
+      "source_sha256": "2b985771eeed0ed209ad2ff423dbe59170e82c7db50442a6cd927d6c3bea9336"
+    },
+    {
+      "admitted_neutral_model": true,
+      "case": "TargetGreenHoldout",
+      "density_kg_per_m3": 2365.0,
+      "file": "TargetGreenHoldout.json",
+      "held_out": true,
+      "material_name": "Preparation target green",
+      "native_candidate_generated": false,
+      "portable_rgba": [
+        0.0,
+        1.0,
+        0.0,
+        1.0
+      ],
+      "portable_rgba_binary64": [
+        "0x0.0p+0",
+        "0x1.0000000000000p+0",
+        "0x0.0p+0",
+        "0x1.0000000000000p+0"
+      ],
+      "prospective_target": {
+        "active_rgba_bytes": [
+          0,
+          255,
+          0,
+          255
+        ],
+        "body_and_face_appearance_source": 1,
+        "exact_live_effective_and_opaque_property_rgba_bytes": [
+          0,
+          255,
+          0,
+          255
+        ],
+        "independently_authored_control_requires_same_active_finish": true,
+        "intrinsic_distinct_from_body_visual": true,
+        "intrinsic_rgba_bytes": [
+          255,
+          255,
+          255,
+          255
+        ],
+        "mode": "distinct_body_appearance",
+        "source_inheritance_intent": null,
+        "target_derived_finish_defaults": {
+          "opaque_f0": 0.02,
+          "opaque_translucency": false,
+          "surface_albedo_rgba": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "surface_roughness": 0.2
+        }
+      },
+      "rgba_bytes": [
+        0,
+        255,
+        0,
+        255
+      ],
+      "source_sha256": "b459547cffd0f22a977bd857cb2e5c104f3fce41da654f63133dd254c4a8ae8e"
+    }
+  ],
+  "expectations_sha256": "a0b6dbc5c1594d6c708763aee1e79853faa3522eb412ec678b6cc0adc08dd56e",
+  "known_prior_model_sha256": {
+    "AmberDiscovery": "97eb3697c44ad9c38309c31e86a206a0f19c1284d0ec20c0d971b5adb3824466",
+    "ByteIndigoDiscovery": "b8a3c8f9e5669f9cd58bf1178afa6afc3b166b2d0bb08599d79c18f0f343eb5e",
+    "ByteRedwoodHoldout": "6c61fc599bc5dd91d729ff91cceea390f49b3178f6183b339162b5c070f3ffcd",
+    "PaletteCyanDiscovery": "fab778357cbde579cd668256196f24a395c4c5b7fbb8ae26fb663f5d0b7a05d7",
+    "PaletteRedHoldout": "6d0e65ee9a1abaff2220de90acfaa13958f56e58a65df2ca0f8de4d7267c992d",
+    "SavedCopperDiscovery": "a7420079a855c2fe35ad538f48c0a6f8f7e3e3df482b48ff1ad4952cccf07479",
+    "SavedGraphiteHoldout": "09cfa7c65d4fc8c67af3f56f42872d0ecedcb737488f5e704e846ec507ef51e6",
+    "TealHoldout": "ccee367992b5b77da08b9186bc93f3e3796254d3b8bed3b8ca7fbefc3d03d977"
+  },
+  "model_validation_sdk_revision": "73478d86b9e16d2384b2fbbab5fc0fffddc694bd",
+  "native_application_build": "2706.1.17",
+  "plan_sha256": "077cf5ef651508ee48d0dfa844d6b79bea37a1e43096c5ee2cbd98ebb895f818",
+  "producer_revision": null,
+  "validation_checkout_revision": "0282ef0997f230aea2224a51e0d332af2b90310f",
+  "vendor_loadable": false
+}

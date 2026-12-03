@@ -1,0 +1,9 @@
+# Generate Fusion span caps from evaluated millimeter literals
+
+The second circular span research constructor accepts two positive plain millimeter literals. It retains their exact expression text and computes the native centimeter driver values with binary64 multiplication by 0.1. The builder derives both physical cap stations from those same evaluated values before writing the live journal and saved solid. Prior constructors and native intake packets retain their exact bytes.
+
+The [native arithmetic audit](../../../../../../re/Fusion/SwarmSpanNativeAudit/ExpressionUnits/README.md) compares 997 observed literal values, including 264 holdout observations. Multiplication matched all observations. Division differed in 560 rows. The recovered candidate's numeric value was already corrected when opened, but its old cap changed only after rebuild.
+
+Use the [versioned generator and its receipt](../../../../../../re/Fusion/SourceFreeSpanEdit/LiteralV2.md) to create and inspect a candidate. Four producer cases passed exact typed and strict neutral checks. Four one-ULP saved-cap mutations, one divided-driver mutation and eleven unsupported requests refused. The strict CLI read agreed on the exact cap values and conversion refused without touching the destination. The new candidate digests require fresh control-bracketed native open, rebuild, independent driver edit, restore, save and reopen checks before public writing is eligible.
+
+Two independently frozen holdout requests passed exact driver, live and saved cap, and projected bounds checks. Each side discriminated multiplication from division. Strict SDK and CLI JSON agreed, and persisted export refusal preserved the destination. Distinct millimeter doubles that become equal in centimeters refused without creating a candidate.

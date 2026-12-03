@@ -20,6 +20,16 @@ def RunCommand(Options: CliOptions) -> None:
         PrintFormats(Formats)
         return
     CheckPaths(Options.Source, Options.Destination)
+    if Options.Command == "prepare-fusion":
+        from convert.Commands.PrepareFusion import PrepareFusion
+
+        PrepareFusion(Options.Source, Options.Destination, Options.FinishMode)
+        return
+    if Options.Command == "publish-fusion":
+        from convert.Commands.Fusion.PublishFusion import PublishFusion
+
+        PublishFusion(Options)
+        return
     if Options.Command == "decode":
         Decoded = DecodeFile(Options)
         Content = (

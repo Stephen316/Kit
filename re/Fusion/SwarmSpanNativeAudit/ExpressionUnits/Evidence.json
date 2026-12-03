@@ -1,0 +1,432 @@
+{
+  "discriminating_multiply_vs_divide": 560,
+  "discriminator_examples": {
+    "plain_negative": {
+      "actual_cm_binary64": "-0x1.3333333333334p-1",
+      "asset_group": "offset_initial",
+      "case": "negative_offset",
+      "expression": "-6 mm",
+      "held_out": false,
+      "literal": "-6",
+      "name": "d1",
+      "predicted_cm_binary64": {
+        "binary64_divide": "-0x1.3333333333333p-1",
+        "binary64_multiply": "-0x1.3333333333334p-1",
+        "decimal_to_binary64": "-0x1.3333333333333p-1"
+      },
+      "role": "ProfileOffset",
+      "source": "OffsetStart20261127/Capture.json",
+      "stage": "edit_offset",
+      "stage_status": "captured",
+      "syntax": "plain_negative",
+      "unit": "mm",
+      "value": -0.6000000000000001
+    },
+    "plain_unsigned": {
+      "actual_cm_binary64": "0x1.b333333333334p+0",
+      "asset_group": "offset_initial",
+      "case": "control_before",
+      "expression": "17 mm",
+      "held_out": false,
+      "literal": "17",
+      "name": "d2",
+      "predicted_cm_binary64": {
+        "binary64_divide": "0x1.b333333333333p+0",
+        "binary64_multiply": "0x1.b333333333334p+0",
+        "decimal_to_binary64": "0x1.b333333333333p+0"
+      },
+      "role": "AlongDistance",
+      "source": "OffsetStart20261127/Capture.json",
+      "stage": "baseline",
+      "stage_status": "captured",
+      "syntax": "plain_unsigned",
+      "unit": "mm",
+      "value": 1.7000000000000002
+    }
+  },
+  "formula_counts": {
+    "NativeHeldOutAgainstRecovery": {
+      "binary64_divide": 23,
+      "binary64_multiply": 36,
+      "decimal_to_binary64": 23,
+      "held_out": 36,
+      "tested": 36
+    },
+    "NativeHeldOutFlip": {
+      "binary64_divide": 12,
+      "binary64_multiply": 12,
+      "decimal_to_binary64": 12,
+      "held_out": 12,
+      "tested": 12
+    },
+    "NativeRaw": {
+      "binary64_divide": 136,
+      "binary64_multiply": 149,
+      "decimal_to_binary64": 136,
+      "failed_stage_rows": 1,
+      "held_out": 48,
+      "tested": 149
+    },
+    "all": {
+      "binary64_divide": 437,
+      "binary64_multiply": 997,
+      "decimal_to_binary64": 438,
+      "failed_stage_rows": 1,
+      "held_out": 264,
+      "tested": 997
+    },
+    "circular_half": {
+      "binary64_divide": 3,
+      "binary64_multiply": 3,
+      "decimal_to_binary64": 3,
+      "held_out": 0,
+      "tested": 3
+    },
+    "circular_heldout": {
+      "binary64_divide": 6,
+      "binary64_multiply": 6,
+      "decimal_to_binary64": 6,
+      "held_out": 6,
+      "tested": 6
+    },
+    "circular_original": {
+      "binary64_divide": 6,
+      "binary64_multiply": 6,
+      "decimal_to_binary64": 6,
+      "held_out": 0,
+      "tested": 6
+    },
+    "circular_rounding": {
+      "binary64_divide": 4,
+      "binary64_multiply": 4,
+      "decimal_to_binary64": 4,
+      "held_out": 0,
+      "tested": 4
+    },
+    "independent_draft": {
+      "binary64_divide": 51,
+      "binary64_multiply": 202,
+      "decimal_to_binary64": 51,
+      "held_out": 36,
+      "tested": 202
+    },
+    "offset_expansion": {
+      "binary64_divide": 124,
+      "binary64_multiply": 342,
+      "decimal_to_binary64": 125,
+      "held_out": 84,
+      "tested": 342
+    },
+    "offset_initial": {
+      "binary64_divide": 72,
+      "binary64_multiply": 237,
+      "decimal_to_binary64": 72,
+      "held_out": 42,
+      "tested": 237
+    }
+  },
+  "git_revision": "f687ee452c79f863b7e4771d640e406b3acdc69e",
+  "held_out_discriminators": 52,
+  "held_out_recovery": {
+    "candidate_sha256": "42e4b1c5eb6b6b656f841e5afc6c4590cb7f643ec540b6765060d3e096ef8118",
+    "native_driver_and_cap": [
+      {
+        "api_cm_binary64": "0x1.4333333333334p+0",
+        "api_value_cm": 1.2625000000000002,
+        "cap_cm_binary64": "-0x1.4333333333333p+0",
+        "cap_equals_negative_live_driver": false,
+        "cap_min_cm": -1.2625,
+        "expression": "12.625 mm",
+        "file": "NativeHeldOutAgainstRecovery/HeldOut_DiscTwoSided_against/Probe1/Candidate/NativeStage.json",
+        "probe": "Probe1",
+        "raw_sha256": "73fa14afd7a4b9a67c4941ff99eff69447d3a4fb593d766075f1688a20f7238e",
+        "stage": "opened"
+      },
+      {
+        "api_cm_binary64": "0x1.4333333333334p+0",
+        "api_value_cm": 1.2625000000000002,
+        "cap_cm_binary64": "-0x1.4333333333334p+0",
+        "cap_equals_negative_live_driver": true,
+        "cap_min_cm": -1.2625000000000002,
+        "expression": "12.625 mm",
+        "file": "NativeHeldOutAgainstRecovery/HeldOut_DiscTwoSided_against/Probe1/Candidate/NativeStage.json",
+        "probe": "Probe1",
+        "raw_sha256": "73fa14afd7a4b9a67c4941ff99eff69447d3a4fb593d766075f1688a20f7238e",
+        "stage": "rebuilt"
+      },
+      {
+        "api_cm_binary64": "0x1.4333333333334p+0",
+        "api_value_cm": 1.2625000000000002,
+        "cap_cm_binary64": "-0x1.4333333333334p+0",
+        "cap_equals_negative_live_driver": true,
+        "cap_min_cm": -1.2625000000000002,
+        "expression": "12.625 mm",
+        "file": "NativeHeldOutAgainstRecovery/HeldOut_DiscTwoSided_against/Probe1/Candidate/NativeStage.json",
+        "probe": "Probe1",
+        "raw_sha256": "73fa14afd7a4b9a67c4941ff99eff69447d3a4fb593d766075f1688a20f7238e",
+        "stage": "edited"
+      },
+      {
+        "api_cm_binary64": "0x1.4333333333334p+0",
+        "api_value_cm": 1.2625000000000002,
+        "cap_cm_binary64": "-0x1.4333333333334p+0",
+        "cap_equals_negative_live_driver": true,
+        "cap_min_cm": -1.2625000000000002,
+        "expression": "12.625 mm",
+        "file": "NativeHeldOutAgainstRecovery/HeldOut_DiscTwoSided_against/Probe1/Candidate/NativeStage.json",
+        "probe": "Probe1",
+        "raw_sha256": "73fa14afd7a4b9a67c4941ff99eff69447d3a4fb593d766075f1688a20f7238e",
+        "stage": "restored"
+      },
+      {
+        "api_cm_binary64": "0x1.4333333333334p+0",
+        "api_value_cm": 1.2625000000000002,
+        "cap_cm_binary64": "-0x1.4333333333333p+0",
+        "cap_equals_negative_live_driver": false,
+        "cap_min_cm": -1.2625,
+        "expression": "12.625 mm",
+        "file": "NativeHeldOutAgainstRecovery/HeldOut_DiscTwoSided_against/Probe2/Candidate/NativeStage.json",
+        "probe": "Probe2",
+        "raw_sha256": "21191c21e61767ac36b0a78bafa0e0ba01c253c81b75b217d863494efc37ac17",
+        "stage": "opened"
+      },
+      {
+        "api_cm_binary64": "0x1.4333333333334p+0",
+        "api_value_cm": 1.2625000000000002,
+        "cap_cm_binary64": "-0x1.4333333333334p+0",
+        "cap_equals_negative_live_driver": true,
+        "cap_min_cm": -1.2625000000000002,
+        "expression": "12.625 mm",
+        "file": "NativeHeldOutAgainstRecovery/HeldOut_DiscTwoSided_against/Probe2/Candidate/NativeStage.json",
+        "probe": "Probe2",
+        "raw_sha256": "21191c21e61767ac36b0a78bafa0e0ba01c253c81b75b217d863494efc37ac17",
+        "stage": "rebuilt"
+      },
+      {
+        "api_cm_binary64": "0x1.899999999999ap+0",
+        "api_value_cm": 1.5375,
+        "cap_cm_binary64": "-0x1.899999999999ap+0",
+        "cap_equals_negative_live_driver": true,
+        "cap_min_cm": -1.5375,
+        "expression": "15.375 mm",
+        "file": "NativeHeldOutAgainstRecovery/HeldOut_DiscTwoSided_against/Probe2/Candidate/NativeStage.json",
+        "probe": "Probe2",
+        "raw_sha256": "21191c21e61767ac36b0a78bafa0e0ba01c253c81b75b217d863494efc37ac17",
+        "stage": "edited"
+      },
+      {
+        "api_cm_binary64": "0x1.4333333333334p+0",
+        "api_value_cm": 1.2625000000000002,
+        "cap_cm_binary64": "-0x1.4333333333334p+0",
+        "cap_equals_negative_live_driver": true,
+        "cap_min_cm": -1.2625000000000002,
+        "expression": "12.625 mm",
+        "file": "NativeHeldOutAgainstRecovery/HeldOut_DiscTwoSided_against/Probe2/Candidate/NativeStage.json",
+        "probe": "Probe2",
+        "raw_sha256": "21191c21e61767ac36b0a78bafa0e0ba01c253c81b75b217d863494efc37ac17",
+        "stage": "restored"
+      }
+    ],
+    "original_candidate_sha256": "9d2482da7de05d026ecb05193eaf9d522e0c85d8ab181a47d6e15ba0561c3af2",
+    "original_summary_sha256": "307a330c0fa45133e5f7c63b2cc0493e3bf79b9107856de989e2a027aed49f3b",
+    "recovery_summary_sha256": "4ea0551ef7e5f9cfb26073d681497fd07d4add11b6fe2059f91e85c3d99b7c2c",
+    "unchanged_exact_graph_differences": [
+      {
+        "absolute_difference": 1.7763568394002505e-15,
+        "actual": -12.625000000000002,
+        "actual_binary64": "-0x1.9400000000001p+3",
+        "expected": -12.625,
+        "expected_binary64": "-0x1.9400000000000p+3",
+        "pointer": "/bodies/$tuple/0/topology/bounding_box/minimum/z",
+        "within_tolerance": true
+      },
+      {
+        "absolute_difference": 1.7763568394002505e-15,
+        "actual": -12.625000000000002,
+        "actual_binary64": "-0x1.9400000000001p+3",
+        "expected": -12.625,
+        "expected_binary64": "-0x1.9400000000000p+3",
+        "pointer": "/brep/curves/$tuple/0/center/z",
+        "within_tolerance": true
+      },
+      {
+        "absolute_difference": 1.7763568394002505e-15,
+        "actual": -12.625000000000002,
+        "actual_binary64": "-0x1.9400000000001p+3",
+        "expected": -12.625,
+        "expected_binary64": "-0x1.9400000000000p+3",
+        "pointer": "/brep/surfaces/$tuple/0/origin/z",
+        "within_tolerance": true
+      },
+      {
+        "absolute_difference": 1.7763568394002505e-15,
+        "actual": -12.625000000000002,
+        "actual_binary64": "-0x1.9400000000001p+3",
+        "expected": -12.625,
+        "expected_binary64": "-0x1.9400000000000p+3",
+        "pointer": "/brep/surfaces/$tuple/1/origin/z",
+        "within_tolerance": true
+      },
+      {
+        "absolute_difference": 1.7763568394002505e-15,
+        "actual": -12.625000000000002,
+        "actual_binary64": "-0x1.9400000000001p+3",
+        "expected": -12.625,
+        "expected_binary64": "-0x1.9400000000000p+3",
+        "pointer": "/brep/vertices/$tuple/0/point/z",
+        "within_tolerance": true
+      },
+      {
+        "absolute_difference": 1.7763568394002505e-15,
+        "actual": 12.625000000000002,
+        "actual_binary64": "0x1.9400000000001p+3",
+        "expected": 12.625,
+        "expected_binary64": "0x1.9400000000000p+3",
+        "pointer": "/parameters/$tuple/2/value/value",
+        "within_tolerance": true
+      }
+    ]
+  },
+  "input_inventory_sha256": "44ca59c4c94b4275ee6dff4d2ec36c5ce58687d86233d5d9aa08b07044f1f50c",
+  "lexical_discriminators": {
+    "parenthesized_negative": {
+      "tested": 19
+    },
+    "plain_negative": {
+      "multiply_vs_divide_discriminators": 20,
+      "tested": 40
+    },
+    "plain_unsigned": {
+      "multiply_vs_divide_discriminators": 540,
+      "tested": 938
+    }
+  },
+  "literal_row_digest": "822cb5003789663dce6c6dd3a46651f1a4c155e2b1acfc704e13da035558f68f",
+  "multiply_counterexamples": [],
+  "native_qualification": false,
+  "native_stage_count": 55,
+  "new_production_rule": false,
+  "observation_count": 1915,
+  "same_expression_value_conflicts": {},
+  "source_pins": {
+    "LocalOracle/CircularSpanLifecycle/HeldOutAgainstRecovery.json": "4ea0551ef7e5f9cfb26073d681497fd07d4add11b6fe2059f91e85c3d99b7c2c",
+    "LocalOracle/CircularSpanLifecycle/RoundedAgainstDistance.json": "307a330c0fa45133e5f7c63b2cc0493e3bf79b9107856de989e2a027aed49f3b",
+    "OffsetStart20261127/Capture.json": "cad7c753ebf5b48f46ea2a938fb95de355b0e18ab8560ae4f1d9650b0b29b661",
+    "OffsetStart20261127/Expansion/Capture.json": "f3a11266538d5e4d5b0bfb36fa0c11a1b14bbd9fe896e1e198aff60fa82af6c7",
+    "Reconstruction/CircularSpans/Manifest.json": "b96644df5b71462453736e2c5b1ba7487ca11b0394f5aeabaaebd6f1cac77f9f",
+    "TwoSidedDraft20261127/Capture.json": "2e0e4c68d8bf1aaeedbc0ba7af681698024c3bc5643eb96ec62a7959b95fb2ef",
+    "UnequalAxis20261127/Capture.json": "2bf2a069a8da1105dbd2acad150d7f08472fd608715d3ed9cf0eaccbb7323184"
+  },
+  "syntax_counts": {
+    "NativeHeldOutAgainstRecovery": {
+      "other_display_unit": 36,
+      "plain_unsigned": 36
+    },
+    "NativeHeldOutFlip": {
+      "other_display_unit": 12,
+      "parenthesized_negative": 8,
+      "plain_unsigned": 4
+    },
+    "NativeRaw": {
+      "other_display_unit": 149,
+      "parenthesized_negative": 9,
+      "plain_unsigned": 140
+    },
+    "circular_half": {
+      "other_display_unit": 3,
+      "plain_unsigned": 3
+    },
+    "circular_heldout": {
+      "other_display_unit": 6,
+      "parenthesized_negative": 1,
+      "plain_unsigned": 5
+    },
+    "circular_original": {
+      "other_display_unit": 6,
+      "parenthesized_negative": 1,
+      "plain_unsigned": 5
+    },
+    "circular_rounding": {
+      "other_display_unit": 4,
+      "plain_unsigned": 4
+    },
+    "independent_draft": {
+      "other_display_unit": 202,
+      "plain_unsigned": 202
+    },
+    "offset_expansion": {
+      "other_display_unit": 228,
+      "plain_negative": 26,
+      "plain_unsigned": 316
+    },
+    "offset_initial": {
+      "other_display_unit": 158,
+      "plain_negative": 14,
+      "plain_unsigned": 223
+    },
+    "unequal_axis": {
+      "other_display_unit": 114
+    }
+  },
+  "syntax_examples": {
+    "other_display_unit": {
+      "asset_group": "offset_initial",
+      "case": "control_before",
+      "expression": "0 deg",
+      "held_out": false,
+      "name": "d3",
+      "role": "TaperAngle",
+      "source": "OffsetStart20261127/Capture.json",
+      "stage": "baseline",
+      "stage_status": "captured",
+      "unit": "deg",
+      "value": 0.0
+    },
+    "parenthesized_negative": {
+      "asset_group": "circular_original",
+      "case": "DiscFlip",
+      "expression": "-( 20 mm )",
+      "held_out": false,
+      "name": "d1",
+      "role": "AlongDistance",
+      "source": "Reconstruction/CircularSpans/Manifest.json",
+      "stage": "source",
+      "stage_status": "captured",
+      "unit": "mm",
+      "value": -2.0
+    },
+    "plain_negative": {
+      "asset_group": "offset_initial",
+      "case": "negative_offset",
+      "expression": "-9 mm",
+      "held_out": false,
+      "name": "d1",
+      "role": "ProfileOffset",
+      "source": "OffsetStart20261127/Capture.json",
+      "stage": "baseline",
+      "stage_status": "captured",
+      "unit": "mm",
+      "value": -0.9
+    },
+    "plain_unsigned": {
+      "asset_group": "offset_initial",
+      "case": "control_before",
+      "expression": "0 mm",
+      "held_out": false,
+      "name": "d1",
+      "role": "ProfileOffset",
+      "source": "OffsetStart20261127/Capture.json",
+      "stage": "baseline",
+      "stage_status": "captured",
+      "unit": "mm",
+      "value": 0.0
+    }
+  },
+  "syntax_totals": {
+    "other_display_unit": 918,
+    "parenthesized_negative": 19,
+    "plain_negative": 40,
+    "plain_unsigned": 938
+  },
+  "unique_literal_spellings": 77
+}

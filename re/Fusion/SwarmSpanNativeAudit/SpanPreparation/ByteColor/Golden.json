@@ -1,0 +1,250 @@
+{
+  "ByteIndigoDiscovery": {
+    "baseline": {
+      "analytic_bounds_mm": [
+        [
+          -23.8125,
+          6.125,
+          -8.3375
+        ],
+        [
+          -13.4375,
+          16.5,
+          19.725
+        ]
+      ],
+      "analytic_center_mm": [
+        -18.625,
+        11.3125,
+        5.69375
+      ],
+      "area_mm2": 1083.751290718054,
+      "exact_native_caps_cm": [
+        "-0x1.aae147ae147afp-1",
+        "0x1.f8f5c28f5c290p+0"
+      ],
+      "exact_projected_caps_mm": [
+        "-0x1.0accccccccccdp+3",
+        "0x1.3b9999999999ap+4"
+      ],
+      "exact_projected_drivers_mm": {
+        "d1": "0x1.3b9999999999ap+4",
+        "d3": "0x1.0accccccccccdp+3"
+      },
+      "expected_expression": {
+        "d1": "19.7250 mm",
+        "d2": "0.0 deg",
+        "d3": "8.3375 mm",
+        "d4": "0.0 deg"
+      },
+      "mass_kg": 0.0034044295505731466,
+      "volume_mm3": 2372.424773918569
+    },
+    "d1_edited": {
+      "analytic_bounds_mm": [
+        [
+          -23.8125,
+          6.125,
+          -8.3375
+        ],
+        [
+          -13.4375,
+          16.5,
+          24.203
+        ]
+      ],
+      "analytic_center_mm": [
+        -18.625,
+        11.3125,
+        7.93275
+      ],
+      "area_mm2": 1229.7073292093455,
+      "exact_native_caps_cm": [
+        "-0x1.aae147ae147afp-1",
+        "0x1.35cc63f141206p+1"
+      ],
+      "exact_projected_caps_mm": [
+        "-0x1.0accccccccccdp+3",
+        "0x1.833f7ced91688p+4"
+      ],
+      "exact_projected_drivers_mm": {
+        "d1": "0x1.833f7ced91688p+4",
+        "d3": "0x1.0accccccccccdp+3"
+      },
+      "expected_expression": {
+        "d1": "24.203 mm",
+        "d2": "0.0 deg",
+        "d3": "8.3375 mm",
+        "d4": "0.0 deg"
+      },
+      "mass_kg": 0.003947682486963936,
+      "volume_mm3": 2750.9982487553566
+    },
+    "d3_edited": {
+      "analytic_bounds_mm": [
+        [
+          -23.8125,
+          6.125,
+          -11.625
+        ],
+        [
+          -13.4375,
+          16.5,
+          19.725
+        ]
+      ],
+      "analytic_center_mm": [
+        -18.625,
+        11.3125,
+        4.05
+      ],
+      "area_mm2": 1190.904143898072,
+      "exact_native_caps_cm": [
+        "-0x1.299999999999ap+0",
+        "0x1.f8f5c28f5c290p+0"
+      ],
+      "exact_projected_caps_mm": [
+        "-0x1.7400000000000p+3",
+        "0x1.3b9999999999ap+4"
+      ],
+      "exact_projected_drivers_mm": {
+        "d1": "0x1.3b9999999999ap+4",
+        "d3": "0x1.7400000000000p+3"
+      },
+      "expected_expression": {
+        "d1": "19.7250 mm",
+        "d2": "0.0 deg",
+        "d3": "11.625 mm",
+        "d4": "0.0 deg"
+      },
+      "mass_kg": 0.003803255818635836,
+      "volume_mm3": 2650.352486854241
+    },
+    "independent_geometry_and_material_peer_required": true,
+    "restore_requires_exact_baseline": true
+  },
+  "ByteRedwoodHoldout": {
+    "baseline": {
+      "analytic_bounds_mm": [
+        [
+          23.625,
+          -41.53125,
+          -33.215
+        ],
+        [
+          29.0625,
+          -36.09375,
+          6.719
+        ]
+      ],
+      "analytic_center_mm": [
+        26.34375,
+        -38.8125,
+        -13.248
+      ],
+      "area_mm2": 728.6117654262487,
+      "exact_native_caps_cm": [
+        "-0x1.a926e978d4fe0p+1",
+        "0x1.580346dc5d639p-1"
+      ],
+      "exact_projected_caps_mm": [
+        "-0x1.09b851eb851ecp+5",
+        "0x1.ae04189374bc7p+2"
+      ],
+      "exact_projected_drivers_mm": {
+        "d1": "0x1.ae04189374bc7p+2",
+        "d3": "0x1.09b851eb851ecp+5"
+      },
+      "expected_expression": {
+        "d1": "6.71900 mm",
+        "d2": "0.0 deg",
+        "d3": "33.215 mm",
+        "d4": "0.0 deg"
+      },
+      "mass_kg": 0.0020308383209056446,
+      "volume_mm3": 927.3234342034906
+    },
+    "d1_edited": {
+      "analytic_bounds_mm": [
+        [
+          23.625,
+          -41.53125,
+          -33.215
+        ],
+        [
+          29.0625,
+          -36.09375,
+          9.315
+        ]
+      ],
+      "analytic_center_mm": [
+        26.34375,
+        -38.8125,
+        -11.95
+      ],
+      "area_mm2": 772.9577019261587,
+      "exact_native_caps_cm": [
+        "-0x1.a926e978d4fe0p+1",
+        "0x1.dced916872b02p-1"
+      ],
+      "exact_projected_caps_mm": [
+        "-0x1.09b851eb851ecp+5",
+        "0x1.2a147ae147ae1p+3"
+      ],
+      "exact_projected_drivers_mm": {
+        "d1": "0x1.2a147ae147ae1p+3",
+        "d3": "0x1.09b851eb851ecp+5"
+      },
+      "expected_expression": {
+        "d1": "9.315 mm",
+        "d2": "0.0 deg",
+        "d3": "33.215 mm",
+        "d4": "0.0 deg"
+      },
+      "mass_kg": 0.0021628575596763927,
+      "volume_mm3": 987.6061916330559
+    },
+    "d3_edited": {
+      "analytic_bounds_mm": [
+        [
+          23.625,
+          -41.53125,
+          -27.53125
+        ],
+        [
+          29.0625,
+          -36.09375,
+          6.719
+        ]
+      ],
+      "analytic_center_mm": [
+        26.34375,
+        -38.8125,
+        -10.406125
+      ],
+      "area_mm2": 631.5196172824258,
+      "exact_native_caps_cm": [
+        "-0x1.6066666666667p+1",
+        "0x1.580346dc5d639p-1"
+      ],
+      "exact_projected_caps_mm": [
+        "-0x1.b880000000001p+4",
+        "0x1.ae04189374bc7p+2"
+      ],
+      "exact_projected_drivers_mm": {
+        "d1": "0x1.ae04189374bc7p+2",
+        "d3": "0x1.b880000000001p+4"
+      },
+      "expected_expression": {
+        "d1": "6.71900 mm",
+        "d2": "0.0 deg",
+        "d3": "27.53125 mm",
+        "d4": "0.0 deg"
+      },
+      "mass_kg": 0.0017417919617518543,
+      "volume_mm3": 795.3387953204814
+    },
+    "independent_geometry_and_material_peer_required": true,
+    "restore_requires_exact_baseline": true
+  }
+}

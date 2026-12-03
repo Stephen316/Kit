@@ -1,0 +1,151 @@
+{
+  "work": "two exact source-bound typed re-emission cuboid native smokes, retained source previews",
+  "request_sha256": "5b7cca8b608b403fbef3ddb8f7279df88d22e8156dceab3bf7d2876432de645a",
+  "offline_audit_sha256": "aaa5413abb92f697156034b6320b871d6746711842e0972c4d5762a52f605dab",
+  "codec_sdk": "b99d317bd2aa90f5137e3dd62714d6631319be3f",
+  "launcher_sha256": "5ff5c35943f40c546fbc93ff1d0abd10a688d661b3de9dab8ea49ca716501782",
+  "observer_sha256": "cff1958084719ced2d01a45b4d25358931aa1904a2c5655517e5f8507fcbc901",
+  "transport_sha256": "8fd61033090d0bbc0ac050fb658f13b5f47d83bfc7274163e5b319a2e3b689b4",
+  "underlying_control_observer_sha256": "6bfd1b45b20f03fdd0ff93df3a9c4c3abfcb24ab04d437b6deeec3e0dc511b98",
+  "native_build": "2706.1.17",
+  "stages": [
+    {
+      "stage": "ControlBefore",
+      "observed": "passed",
+      "input_sha256": "320496c0c575840fb70b2f0bf6b00a1f57d38b8c3d5444374f6cc756facc7e6e",
+      "archives": {},
+      "process_identity": [
+        40676,
+        134406179023416528
+      ],
+      "receipts": {
+        "NativeStage.json": "b8e34f4c90c30ad295bcfb0ebe3daf91c5f3275e7cc56a2f17a2f10741ead277",
+        "Dispatch.json": "382f8606e64aae1496e13cc95369587b7b2b610406db95b69bbb43573847c48c",
+        "Task.json": "0ad1c9e97d2d0ab8db26b92f81f8b8020021a6d547001b8e97236bf25e699996",
+        "Transport.json": "4d6a482019a9f8cf02ec779b0ccfc83017c7a4fe25813f3666344411177dfe87"
+      }
+    },
+    {
+      "stage": "EditedReencodedCandidate",
+      "observed": "passed",
+      "input_sha256": "1c464127944d06370c3cdf7cf29d87549351b4ac72bd5a83b154963f5d7e4b6e",
+      "archives": {
+        "Edited.f3d": "faba985b124b7443c8db56cce31bec7ef61066a5b0f608df68f146fb7c9577ed",
+        "Restored.f3d": "dcb62a05b2a1444486b4789f73b3c30ec4f6f29a4176b63a1511cc39e5d8416d"
+      },
+      "process_identity": [
+        9820,
+        134406179292503985
+      ],
+      "receipts": {
+        "NativeStage.json": "2e9f309b4da290c5dc83e4464f628b00d97fb651279a5f99b20b34723501e0ee",
+        "Dispatch.json": "c57a216714bfea607bfe6ce49d12d103d1ca613424873eab692680a13def5e55",
+        "Task.json": "85c10dfae9881b6f87134fe5f521cb640b3df308e84bf58e310fccf238ab867d",
+        "Transport.json": "f0c2d9be4993c6c3ec1f8a9d1a215d44429e86c7a7b9916133c642b42e756b3d"
+      }
+    },
+    {
+      "stage": "EditedReencodedReopenEdited",
+      "observed": "passed",
+      "input_sha256": "faba985b124b7443c8db56cce31bec7ef61066a5b0f608df68f146fb7c9577ed",
+      "archives": {},
+      "process_identity": [
+        24028,
+        134406179581172639
+      ],
+      "receipts": {
+        "NativeStage.json": "7d7f30da7a733299cf9e8e6f716559faeb2baf7a6eb4872b9f30491f1b6c7f41",
+        "Dispatch.json": "247d22e7e76f1e482884e6576d6b9ce6e13acc17e67e0c79b32ccbb36bd5ecc2",
+        "Task.json": "d31f874c57328c8cb509a85f7227ef915e3b2aa60a073f62c2c0739f525d7684",
+        "Transport.json": "402c9191c9afbce86ead4d65aff7e201a8afcecf6054c3ae9860f74f0e58cf2b"
+      }
+    },
+    {
+      "stage": "EditedReencodedReopenRestored",
+      "observed": "passed",
+      "input_sha256": "dcb62a05b2a1444486b4789f73b3c30ec4f6f29a4176b63a1511cc39e5d8416d",
+      "archives": {},
+      "process_identity": [
+        38856,
+        134406179889209191
+      ],
+      "receipts": {
+        "NativeStage.json": "750becdd05200783ff6a349d80b247d68c821accd20217e966e5fe81b896fbe2",
+        "Dispatch.json": "d995a33b73e37c92ff8811d58e6d4d6512fb3b889138daccd989bad65206d489",
+        "Task.json": "f624746fd36be57180bafd62c579a109e802e1412234b2af4a3a063c1753ed7a",
+        "Transport.json": "2278fbb8d039acc3c397952619c4076bba3558a020a088506a1cb5169f582af8"
+      }
+    },
+    {
+      "stage": "RestoredReencodedCandidate",
+      "observed": "passed",
+      "input_sha256": "65b6a038466c188c772475270c7aa51057545eb31c194251aa11ad59e2d1dff2",
+      "archives": {
+        "Edited.f3d": "9c6bb3490b7007436107722083eb27441491186f2ed81528f43dfabe12968b17",
+        "Restored.f3d": "cac2de84b3805ab678629e21787f81da712ea5bbeb47c4e197c19ab593a701f7"
+      },
+      "process_identity": [
+        19556,
+        134406180178525648
+      ],
+      "receipts": {
+        "NativeStage.json": "23c99a348a30ac2e763b4de93a2c9d22df320ddd57693d6ddc31e78066acd955",
+        "Dispatch.json": "b3f8265bbcdc41c32530721c6600c0ea5ee0c59afb0db352cd8e7583ea66a731",
+        "Task.json": "09d52b5d092c4d1ed7bf067c35d77c03e4f27d8dc0febf515a22204dd935b837",
+        "Transport.json": "396f510b16aa9642b1851bdb111a25321d1056204610ab051436830cfe1a7172"
+      }
+    },
+    {
+      "stage": "RestoredReencodedReopenEdited",
+      "observed": "passed",
+      "input_sha256": "9c6bb3490b7007436107722083eb27441491186f2ed81528f43dfabe12968b17",
+      "archives": {},
+      "process_identity": [
+        14964,
+        134406180471043763
+      ],
+      "receipts": {
+        "NativeStage.json": "95844acb685c0303682f5c74fd7a2e51df391961ee52b592d39f02d20b044800",
+        "Dispatch.json": "86ebfb1705931bd3283d0ef9dcc43ba775718ef925fddceef838bd89ed788888",
+        "Task.json": "94885d37bd67f14a38b083364b451c72e4787ce3a9d03e52a5b098473ce4fd61",
+        "Transport.json": "acc16c74c08812cdc1b059295e31f739376ef735a66dd385c8c498802969ffa2"
+      }
+    },
+    {
+      "stage": "RestoredReencodedReopenRestored",
+      "observed": "passed",
+      "input_sha256": "cac2de84b3805ab678629e21787f81da712ea5bbeb47c4e197c19ab593a701f7",
+      "archives": {},
+      "process_identity": [
+        29088,
+        134406180739821101
+      ],
+      "receipts": {
+        "NativeStage.json": "9da2428f1b1a13f0ba0324e884ec1d87cbd96ff23b39d9d6c6bd0d8ba65dd280",
+        "Dispatch.json": "41a808c5ab865edb1de02e132bb64498b5dac5665c62d766517ac564bb17f8d7",
+        "Task.json": "12ae0748c2366cbb96768ec318d3f329d68d60414cb2ab03aa40c05fec111828",
+        "Transport.json": "8583a927e3d8f55d7d3ee0027703bedc41ff5d6bad68006c4da3b95d9121de23"
+      }
+    },
+    {
+      "stage": "ControlAfter",
+      "observed": "passed",
+      "input_sha256": "2379abd9d2960d7c49d824240165b5062a69920e6e94185ed650ddee0a12e516",
+      "archives": {},
+      "process_identity": [
+        38248,
+        134406180987663857
+      ],
+      "receipts": {
+        "NativeStage.json": "735a49762b35cb30c9200522b28a14885fbc12452dc51ab18621e7a39a0bc53f",
+        "Dispatch.json": "7ed22baf297a1f7dde00d73d6873c3594634227d14bcdaf4490f4d8218b9d11e",
+        "Task.json": "885f2ebc2a46d0da0f8c0d384fee44af2309b5b1273a15fb782fca1299dd4432",
+        "Transport.json": "341d6c904ac2b84dbdc90e5a2250f06f8f0232a79708f1c7dcf0c043e2095ae1"
+      }
+    }
+  ],
+  "error": null,
+  "slots_idle": true,
+  "controlled_smoke_pass": true,
+  "public_conversion_qualified": false
+}

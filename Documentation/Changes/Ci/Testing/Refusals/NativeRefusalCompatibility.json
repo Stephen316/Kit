@@ -1,0 +1,30 @@
+{
+  "RejectedCandidate": "cd76f8ac01e3bd1a6ad8a8e435cc34cc7cda27d4",
+  "RejectedBase": "abf487face65f1e88e7bf1a82095c19b5f0c0315",
+  "RunWorktreeBase": "9503532814f2dc94cb653197d26a9be4acf905bd",
+  "SourceHashes": {
+    "tests/CliResearch/RimFillets/ConversionTests.py": "2fb46bfe09350e30ca4d0314fe9e02d9b882514e6d544c3da1414b0808ce0571",
+    "tests/Convert/Integration/Solidworks/Reverse/SourceGuardTests.py": "aff614c9180e610bc0c0e26de0bbfcc1c9ef6bbcf3d2e158a69595f09736fa51"
+  },
+  "Verification": [
+    {
+      "Revision": "9503532814f2dc94cb653197d26a9be4acf905bd",
+      "Cases": 16,
+      "Seconds": 15.26,
+      "Scope": "All8 rim conversion refusal cases,6 snapshot-header destination-preservation controls and2 positive source reconstruction cases",
+      "Command": "python -m pytest -q --tb=short tests/CliResearch/RimFillets/ConversionTests.py tests/CliResearch/RimFillets/HeaderGuardTests.py tests/CliResearch/RimFillets/ReadWriteTests.py::CheckRimCycle[discovery-01] tests/CliResearch/RimFillets/ReadWriteTests.py::CheckRimCycle[holdout-06]",
+      "Fixture": "Separate sparse ResearchCheckout and parent both pinned to this revision; absolute KIT_RESEARCH_CHECKOUT and matching GITHUB_SHA; actual installed kit launcher"
+    },
+    {
+      "WorktreeBase": "9503532814f2dc94cb653197d26a9be4acf905bd",
+      "ChangedSource": "SourceGuardTests.py adds a copied stream snapshot rather than retaining the mutable source mapping",
+      "Cases": 23,
+      "Seconds": 8.81,
+      "Scope": "Entire reverse-part integration directory including8 pinned source refusals and SDK/CLI controls",
+      "Command": "PYTHONPATH=src:Cli:. .venv/bin/python -m pytest -q --tb=short tests/Convert/Integration/Solidworks/Reverse"
+    }
+  ],
+  "Python": "3.14.6",
+  "ProductionChanges": "None; cold-source, feature-history and typed-material eligibility checks unchanged",
+  "Boundary": "Local macOS process verification only; fresh Windows/Linux candidate execution and all queue acceptance gates required; native CAD acceptance unchanged"
+}

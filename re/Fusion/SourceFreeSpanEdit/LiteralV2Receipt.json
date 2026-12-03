@@ -1,0 +1,175 @@
+{
+  "application_usable": false,
+  "constructor_resources": {
+    "src/convert/Formats/Fusion/ContainerCodec/Assembly/ActClasses.json": "0c9f907572cc011f81d12fbab7af7b7d1e1a0e6231580606ea4ce53733aeb738",
+    "src/convert/Formats/Fusion/ContainerCodec/Browser/BrowserClasses.json": "d4bc057abbfd691c19c21a2a9f86d2ccf0f4c955d72c62f59089b41aec00d10b",
+    "src/convert/Formats/Fusion/DocumentCodec/Materials/Vocabulary/MaterialSchemas.json": "20a665a9ea4250d2a6d9b416dc8bc280a7d858bfc105377599be71305a8a80ff",
+    "src/convert/Formats/Fusion/DocumentCodec/PartFeatures/Vocabulary/FeatureClasses.json": "e89c4ca6175c890c4bf0d51a7750eab688a85fc2d344bd632a2c09ffd1f679ea",
+    "src/convert/Formats/Fusion/DocumentCodec/PartFeatures/Vocabulary/FeatureDefaults.json": "5ac26af8531e342f15a7435b9391747cead0b9d0db9731ba34652f38bfc26124",
+    "src/convert/Formats/Fusion/DocumentCodec/PartFeatures/Vocabulary/PasteDefaults.json": "b04767e7f56fb7778277cef2024382e3b15d1786fd1a1df1b23e72b006fc7e94",
+    "src/convert/Formats/Fusion/DocumentCodec/Vocabulary/DesignClasses.json": "67e5e8667e736985ee2b25b556b7ea67f691980b61ad6f3d6112823fd8830dd1",
+    "src/convert/Formats/Fusion/DocumentCodec/Vocabulary/RectangleClasses.json": "160f9e827429ed67bc06cdd10e7678614f11748249a2266eabf9876a1c5119f5",
+    "src/convert/Formats/Fusion/EntityCodec/Vocabulary/NativeClasses.xz": "294826c3f59ef31422e7bd94fbecb49db32b39cee6fbbe95eb3ede53898cf490"
+  },
+  "generator": {
+    "DirectOwned.py": "7e767df4ffc6d32b10e0365db4b40074f78d843cda1a85579bd04b239e766c8c",
+    "Generate.py": "89a8a2c6c88c4d9dc054f254d839db406cb6471b09d1e800191619245ecf18a2",
+    "LiteralV2.py": "c97ad2b357d5996fb45c4f8ff8205db6687a8a8c320a576a51f330bda8101698",
+    "LiteralV2Ladder.py": "c6273dae254aa3fa91b26441e98f79d21cc6626bbeebb1cafd02efbbc899dbbf",
+    "RunLadder.py": "4c64266e15f247eb8fac9bffa651f66fe5ed7d31bde8d1c75544cafe5c7fd6ef",
+    "Snapshot.py": "5cc9e79fe791e5791ff7cadd8162768fcb64fa567d1c50883e473c7540d13515",
+    "Verify.py": "154d5d072911275ae911eaefc791cb35b50b3bfc3774a3a41903264b49a54505"
+  },
+  "invalid_inputs": {
+    "alternate_units": "Expected a positive plain-mm decimal literal",
+    "conversion_equal": "The research envelope requires unequal TwoSides distances",
+    "exponent": "Expected a positive plain-mm decimal literal",
+    "leading_sign": "Expected a positive plain-mm decimal literal",
+    "leading_zero": "Expected a positive plain-mm decimal literal",
+    "missing_integer": "Expected a positive plain-mm decimal literal",
+    "negative": "Expected a positive plain-mm decimal literal",
+    "non_ascii_digits": "Expected a positive plain-mm decimal literal",
+    "parenthesized_negative": "Expected a positive plain-mm decimal literal",
+    "space": "Expected a positive plain-mm decimal literal",
+    "zero": "Plain-mm literal cannot represent a positive finite extent"
+  },
+  "legacy_value_refusal": {
+    "reason": "A literal, reciprocal wire value or neutral projection changed",
+    "sha256": "1f1bf7c0a349410d36ce08aa07b62ede3bdb8060d41b4369a89dcba804a91bf3"
+  },
+  "native_application_ran": false,
+  "python": "3.14.6",
+  "python_executable_sha256": "0e88c01f0bef4c1216d0f3e990662128163e5e932c2fdac75777084cd4b769e3",
+  "rows": [
+    {
+      "artifacts": {
+        "Candidate.f3d": "02a9830dc8c100db6074e3e7c65fc9958177967a6996e5b6e264cdeadd9eb52a",
+        "NeutralDocument.json": "3da12f0a2c9156d2181a94e96d3aacb27db7e4fa824426429fe64273b6f04d2a",
+        "OneUlpSavedCap.f3d": "94756f807e3b408477dfb3adf0e4e41ec6265b234eef121105fee6f8c3119ee7",
+        "Request.json": "83fd7a66a14c1e5d16df6fd39359e4c30509f170eeea94cdd0d3a4724d9e340e"
+      },
+      "bytes": 97007,
+      "candidate_sha256": "02a9830dc8c100db6074e3e7c65fc9958177967a6996e5b6e264cdeadd9eb52a",
+      "case": "V2IndependentControl",
+      "expressions": [
+        "20 mm",
+        "5 mm"
+      ],
+      "mode": "two_sided",
+      "neutral_stations_mm_hex": [
+        "-0x1.4000000000000p+2",
+        "0x1.4000000000000p+4"
+      ],
+      "one_ulp_cap_refusal": "Saved solid changed an exact native cap station",
+      "snapshot_roots": {
+        "profile": 2,
+        "sketch": 3,
+        "solid": 1
+      },
+      "status": "passed",
+      "strict_read_only": true,
+      "wire_stations_cm_hex": [
+        "-0x1.0000000000000p-1",
+        "0x1.0000000000000p+1"
+      ]
+    },
+    {
+      "artifacts": {
+        "Candidate.f3d": "3768cb8f6d1006f60cd3be893cb67cf3ee30552ddf8dad5eb936cba06edd148e",
+        "NeutralDocument.json": "8ee90050e02241fd41c932a196c0d0ea15a2865dd9712454734e819e24ff59af",
+        "OneUlpSavedCap.f3d": "9ab8396a27c1628c55082c7e8eedcde4c6c8b8b5c987342e4461118e02e81a33",
+        "Request.json": "849e409cdca996d967bb3d747a58686630cf9c1f2744b0f4056de7ca0e7a531c"
+      },
+      "bytes": 96993,
+      "candidate_sha256": "3768cb8f6d1006f60cd3be893cb67cf3ee30552ddf8dad5eb936cba06edd148e",
+      "case": "V2Discriminating",
+      "expressions": [
+        "20 mm",
+        "12.625 mm"
+      ],
+      "mode": "two_sided",
+      "neutral_stations_mm_hex": [
+        "-0x1.9400000000001p+3",
+        "0x1.4000000000000p+4"
+      ],
+      "one_ulp_cap_refusal": "Saved solid changed an exact native cap station",
+      "snapshot_roots": {
+        "profile": 2,
+        "sketch": 3,
+        "solid": 1
+      },
+      "status": "passed",
+      "strict_read_only": true,
+      "wire_stations_cm_hex": [
+        "-0x1.4333333333334p+0",
+        "0x1.0000000000000p+1"
+      ]
+    },
+    {
+      "artifacts": {
+        "Candidate.f3d": "95c6a2f01122caa29e6023041f14c7c2c70f033b14578e4e3ca941fd65b39a6a",
+        "NeutralDocument.json": "4faac7df65cea498a68b12cc1c3af762f21e57988eda8ef3437deaa0d478505e",
+        "OneUlpSavedCap.f3d": "278c5232cacb6882b9217c9155ae9ccb3e119162bc5a42eb3727acbc00285762",
+        "Request.json": "48bb7b497a84980423b6f098d617ae3129b70dcd6e004fc6965b401a4833d2f5"
+      },
+      "bytes": 96983,
+      "candidate_sha256": "95c6a2f01122caa29e6023041f14c7c2c70f033b14578e4e3ca941fd65b39a6a",
+      "case": "V2DecimalText",
+      "expressions": [
+        "19.5070 mm",
+        "1.750 mm"
+      ],
+      "mode": "two_sided",
+      "neutral_stations_mm_hex": [
+        "-0x1.c000000000001p+0",
+        "0x1.381cac0831270p+4"
+      ],
+      "one_ulp_cap_refusal": "Saved solid changed an exact native cap station",
+      "snapshot_roots": {
+        "profile": 2,
+        "sketch": 3,
+        "solid": 1
+      },
+      "status": "passed",
+      "strict_read_only": true,
+      "wire_stations_cm_hex": [
+        "-0x1.6666666666667p-3",
+        "0x1.f36113404ea4cp+0"
+      ]
+    },
+    {
+      "artifacts": {
+        "Candidate.f3d": "706add2894eaf54af0a34535fc75cceed45382d60ed821221f0531c29eb74f65",
+        "NeutralDocument.json": "ce960c87384d2d77d8436396aec0eb6072af0b5ac15cdf423ae16bd8ee33018f",
+        "OneUlpSavedCap.f3d": "dd1ac9fb065f455093b66449cca62c4f5a7522e08c887e23b86f18d60f947d27",
+        "Request.json": "c476546640037dcce5440a7cc789b1f1c308ae430f7d9167e84e47d5456f329e"
+      },
+      "bytes": 96999,
+      "candidate_sha256": "706add2894eaf54af0a34535fc75cceed45382d60ed821221f0531c29eb74f65",
+      "case": "V2SeparatedScale",
+      "expressions": [
+        "0.125 mm",
+        "59.075 mm"
+      ],
+      "mode": "two_sided",
+      "neutral_stations_mm_hex": [
+        "-0x1.d89999999999ap+5",
+        "0x1.0000000000000p-3"
+      ],
+      "one_ulp_cap_refusal": "Saved solid changed an exact native cap station",
+      "snapshot_roots": {
+        "profile": 2,
+        "sketch": 3,
+        "solid": 1
+      },
+      "status": "passed",
+      "strict_read_only": true,
+      "wire_stations_cm_hex": [
+        "-0x1.7a147ae147ae2p+2",
+        "0x1.999999999999ap-7"
+      ]
+    }
+  ],
+  "sdk_revision": "32dfd3c41e81c3697dd9fb9519cc64e829ba088a",
+  "vendor_loadable": false
+}

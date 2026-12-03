@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "sdk_revision": "73478d86b9e16d2384b2fbbab5fc0fffddc694bd",
+  "status": "model_only_unmeasured",
+  "target_mode": "distinct_body_appearance",
+  "target_derived_intrinsic_rgba_bytes": [255, 255, 255, 255],
+  "native_build": "2706.1.17",
+  "default_finish": {"surface_roughness": 0.2, "opaque_f0": 0.02, "opaque_translucency": false, "surface_albedo_rgba": [1.0, 1.0, 1.0, 1.0]},
+  "cases": [
+    {
+      "case": "TargetBlueDiscovery",
+      "held_out": false,
+      "title": "Distinct finish blue discovery",
+      "sketch_name": "Displaced blue circle",
+      "feature_name": "Blue unequal span",
+      "body_name": "Blue target cylinder",
+      "center_mm": [-17.125, 23.625],
+      "radius_mm": 3.125,
+      "along_expression": "16.41250 mm",
+      "against_expression": "7.37500 mm",
+      "material": {"name": "Preparation target blue", "density_kg_per_m3": 1415.0, "rgba_bytes": [0, 0, 255, 255]},
+      "probes": {"d1": "19.731 mm", "d3": "8.6125 mm"}
+    },
+    {
+      "case": "TargetGreenHoldout",
+      "held_out": true,
+      "title": "Distinct finish green holdout",
+      "sketch_name": "Displaced green circle",
+      "feature_name": "Green unequal span",
+      "body_name": "Green target cylinder",
+      "center_mm": [31.875, -43.125],
+      "radius_mm": 5.625,
+      "along_expression": "8.93750 mm",
+      "against_expression": "29.31500 mm",
+      "material": {"name": "Preparation target green", "density_kg_per_m3": 2365.0, "rgba_bytes": [0, 255, 0, 255]},
+      "probes": {"d1": "11.183 mm", "d3": "24.1725 mm"}
+    }
+  ]
+}

@@ -1,4 +1,5 @@
 from hashlib import sha256 as HashBytes
+from json import loads as LoadJson
 from pathlib import Path as FilePath
 from subprocess import run as RunProcess
 from sys import executable as KPythonPath, platform as KPlatform
@@ -11,16 +12,22 @@ from tests.CliResearch.ResearchRoot import ResearchRoot
 # unresolved fillet semantics must refuse public conversion before creating a misleading native destination
 @TestMark.parametrize("CaseName", ("discovery-01", "holdout-06"))
 @TestMark.parametrize(
-    "SourceKind,Message",
+    "SourceKind,TargetSuffix,Message",
     (
         (
             "Native",
-            "Native Fusion projection requires a sketch followed by one extrusion",
+            "f3d",
+            "IncompleteFeature records are not conversion-ready; use kit decode or kit research for inspection",
         ),
-        ("Generated", "Unsupported native Fusion feature class"),
+        (
+            "Native",
+            "SLDPRT",
+            "solidworks.sldprt does not support typed material density and color",
+        ),
+        ("Generated", "f3d", "Unsupported native Fusion feature class"),
+        ("Generated", "SLDPRT", "Unsupported native Fusion feature class"),
     ),
 )
-@TestMark.parametrize("TargetSuffix", ("f3d", "SLDPRT"))
 def CheckRimGuard(
     TmpPath: FilePath, CaseName: str, SourceKind: str, Message: str, TargetSuffix: str
 ) -> None:
@@ -39,6 +46,6 @@ def CheckRimGuard(
         check=False,
     )
     assert Result.returncode == 1, Result.stdout + Result.stderr
-    assert Message in Result.stdout + Result.stderr
+    assert LoadJson(Result.stderr) == {"error": "ValueError", "message": Message}
     assert not OutputPath.exists()
     assert HashBytes(SourcePath.read_bytes()).hexdigest() == SourceHash

@@ -1,0 +1,21 @@
+{
+  "status": "completed",
+  "artifacts": [
+    {
+      "name": "Control.f3d",
+      "size": 149808,
+      "sha256": "ef1d89c767155523c7ca28e1769f602b2acd3c46e73e2d48d37ecf768c5acc85"
+    },
+    {
+      "name": "NativeStage.json",
+      "size": 199420,
+      "sha256": "23b7c67348c1d891ad5c5e7cc11bdeae38dddbdab9386fb3ef984c4425111d01"
+    }
+  ],
+  "job": "c99b752eb607642dd44f2f1b0192e832",
+  "stage_sha256": "23b7c67348c1d891ad5c5e7cc11bdeae38dddbdab9386fb3ef984c4425111d01",
+  "pid": 40208,
+  "process_creation_filetime": 134406134214635948,
+  "native_status": "passed",
+  "terminal_observed_utc_ns": 1796139861092510200
+}

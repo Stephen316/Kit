@@ -1,0 +1,3453 @@
+{
+  "confidence": {
+    "body_feature_face_keys_in_witnessed_saved_lifecycle": "confirmed",
+    "body_handles_and_terminal_state_ids_as_persistent_keys": "refuted",
+    "kernel_entity_identity_across_topology_changes_or_fresh_processes": "partial",
+    "typed_sheet_source_and_geometry": "confirmed"
+  },
+  "encoded_controls": [
+    {
+      "archive_sha256": "d4c9dce8be79f4d4bb83acdc70c629481dce9e84ce0d99c9bb8251e9b0022312",
+      "case": "wrong_sheet_source_curve",
+      "diagnostic": "Sheet edge and coedge must name the same selected source curve"
+    },
+    {
+      "archive_sha256": "e3e0292b1932b2a2c98487f16fb13b2e9a9de0e818334a94a6c86349ca80a859",
+      "case": "detached_sheet_carrier_bound",
+      "diagnostic": "Sheet bounded carrier interval differs from its owned EDGE trim"
+    },
+    {
+      "archive_sha256": "4ebbad7c1524b730a434fa1f4eaa3e0de9273d5f7124d9312a656b1972bebf95",
+      "case": "exchanged_face_names",
+      "diagnostic": "Persistent face key disagrees with the source curve or sweep side"
+    },
+    {
+      "archive_sha256": "7d58978d76c8ab77162e06e2d9ad4ceda2b72b4ad8e756e176982d23719fa635",
+      "case": "wrong_body_uuid",
+      "diagnostic": "Body UUID is not reciprocal in the design, revolve, and progenitor"
+    }
+  ],
+  "proof_source_sha256": "8d04b13acae31f9d7e6fada7eb55e81c25f127f1c687d65b7804a2ac41631cc1",
+  "remaining": [
+    "No recorded native API measurement uses Design.findEntityByToken to resolve each face across native edits and fresh processes.",
+    "Broader kernel identity, changed profile topology and explicit placed or curved sheets are outside this source proof.",
+    "Existing point provider-prefix refusals, public admission and native writer guards remain unchanged."
+  ],
+  "rows": [
+    {
+      "archive": "axial.f3d",
+      "archive_sha256": "20aa075944645035d556dae305a5f0b015c8df1addd63a71839ada5904acd734",
+      "case": "axial",
+      "history_occurrence": {
+        "body_handle": 0,
+        "history_current_state": 4,
+        "history_previous_state": 2
+      },
+      "holdout": false,
+      "identity": {
+        "asset_uuid": "96761fcc-1bb3-43d6-95fe-2d46cfb03e68",
+        "body_recipe_key": 7,
+        "body_uuid": "0c3994cc-601f-4843-8076-687a1b7b42a1",
+        "faces": {
+          "1": [
+            "start",
+            null
+          ],
+          "2": [
+            "end",
+            null
+          ],
+          "3": [
+            "side",
+            115
+          ],
+          "4": [
+            "side",
+            106
+          ],
+          "5": [
+            "side",
+            109
+          ],
+          "6": [
+            "side",
+            112
+          ]
+        },
+        "operation": 303,
+        "side_tags": {
+          "3": 115,
+          "4": 106,
+          "5": 109,
+          "6": 112
+        }
+      },
+      "sheet_attribution": {
+        "profile": {
+          "ordered_source_curve_tags": [
+            115,
+            106,
+            109,
+            112
+          ],
+          "passive_id": 4,
+          "role": "profile",
+          "root": 2
+        },
+        "sketch": {
+          "ordered_source_curve_tags": [
+            115,
+            106,
+            109,
+            112
+          ],
+          "passive_id": 3,
+          "role": "sketch",
+          "root": 3
+        }
+      },
+      "stage": "baseline"
+    },
+    {
+      "archive": "axial_edit_first.f3d",
+      "archive_sha256": "aaf712d6870cb4d2c556dac0ebb23444e97b8b32fde766c34d26634fa206590a",
+      "case": "axial",
+      "history_occurrence": {
+        "body_handle": 1,
+        "history_current_state": 6,
+        "history_previous_state": 2
+      },
+      "holdout": false,
+      "identity": {
+        "asset_uuid": "96761fcc-1bb3-43d6-95fe-2d46cfb03e68",
+        "body_recipe_key": 7,
+        "body_uuid": "0c3994cc-601f-4843-8076-687a1b7b42a1",
+        "faces": {
+          "1": [
+            "start",
+            null
+          ],
+          "2": [
+            "end",
+            null
+          ],
+          "3": [
+            "side",
+            115
+          ],
+          "4": [
+            "side",
+            106
+          ],
+          "5": [
+            "side",
+            109
+          ],
+          "6": [
+            "side",
+            112
+          ]
+        },
+        "operation": 303,
+        "side_tags": {
+          "3": 115,
+          "4": 106,
+          "5": 109,
+          "6": 112
+        }
+      },
+      "sheet_attribution": {
+        "profile": {
+          "ordered_source_curve_tags": [
+            115,
+            106,
+            109,
+            112
+          ],
+          "passive_id": 8,
+          "role": "profile",
+          "root": 2
+        },
+        "sketch": {
+          "ordered_source_curve_tags": [
+            115,
+            106,
+            109,
+            112
+          ],
+          "passive_id": 7,
+          "role": "sketch",
+          "root": 3
+        }
+      },
+      "stage": "edit_first"
+    },
+    {
+      "archive": "axial_edit_second.f3d",
+      "archive_sha256": "0a678338c7d60eca568fa1ebf4bbbf7f6314c1d814362e3eceffb75715ded277",
+      "case": "axial",
+      "history_occurrence": {
+        "body_handle": 2,
+        "history_current_state": 10,
+        "history_previous_state": 2
+      },
+      "holdout": false,
+      "identity": {
+        "asset_uuid": "96761fcc-1bb3-43d6-95fe-2d46cfb03e68",
+        "body_recipe_key": 7,
+        "body_uuid": "0c3994cc-601f-4843-8076-687a1b7b42a1",
+        "faces": {
+          "1": [
+            "start",
+            null
+          ],
+          "2": [
+            "end",
+            null
+          ],
+          "3": [
+            "side",
+            115
+          ],
+          "4": [
+            "side",
+            106
+          ],
+          "5": [
+            "side",
+            109
+          ],
+          "6": [
+            "side",
+            112
+          ]
+        },
+        "operation": 303,
+        "side_tags": {
+          "3": 115,
+          "4": 106,
+          "5": 109,
+          "6": 112
+        }
+      },
+      "sheet_attribution": {
+        "profile": {
+          "ordered_source_curve_tags": [
+            115,
+            106,
+            109,
+            112
+          ],
+          "passive_id": 16,
+          "role": "profile",
+          "root": 2
+        },
+        "sketch": {
+          "ordered_source_curve_tags": [
+            115,
+            106,
+            109,
+            112
+          ],
+          "passive_id": 15,
+          "role": "sketch",
+          "root": 3
+        }
+      },
+      "stage": "edit_second"
+    },
+    {
+      "archive": "axial_restored.f3d",
+      "archive_sha256": "f0ab2b241a188fd01b6356c3aff7fc471b8d982ef370b522a773f688c3ff89d7",
+      "case": "axial",
+      "history_occurrence": {
+        "body_handle": 3,
+        "history_current_state": 12,
+        "history_previous_state": 2
+      },
+      "holdout": false,
+      "identity": {
+        "asset_uuid": "96761fcc-1bb3-43d6-95fe-2d46cfb03e68",
+        "body_recipe_key": 7,
+        "body_uuid": "0c3994cc-601f-4843-8076-687a1b7b42a1",
+        "faces": {
+          "1": [
+            "start",
+            null
+          ],
+          "2": [
+            "end",
+            null
+          ],
+          "3": [
+            "side",
+            115
+          ],
+          "4": [
+            "side",
+            106
+          ],
+          "5": [
+            "side",
+            109
+          ],
+          "6": [
+            "side",
+            112
+          ]
+        },
+        "operation": 303,
+        "side_tags": {
+          "3": 115,
+          "4": 106,
+          "5": 109,
+          "6": 112
+        }
+      },
+      "sheet_attribution": {
+        "profile": {
+          "ordered_source_curve_tags": [
+            115,
+            106,
+            109,
+            112
+          ],
+          "passive_id": 20,
+          "role": "profile",
+          "root": 2
+        },
+        "sketch": {
+          "ordered_source_curve_tags": [
+            115,
+            106,
+            109,
+            112
+          ],
+          "passive_id": 19,
+          "role": "sketch",
+          "root": 3
+        }
+      },
+      "stage": "restore_second"
+    },
+    {
+      "archive": "baseline.f3d",
+      "archive_sha256": "0bb3d6b63b3c4bb7df0a80364a65cada7d15e260aada77aee469d1f6b02f7cc9",
+      "case": "baseline",
+      "history_occurrence": {
+        "body_handle": 0,
+        "history_current_state": 4,
+        "history_previous_state": 2
+      },
+      "holdout": false,
+      "identity": {
+        "asset_uuid": "3e327784-5b2f-42f3-a5b4-3897db45312a",
+        "body_recipe_key": 7,
+        "body_uuid": "6a66361f-2f72-401c-9564-6bf446c5fa56",
+        "faces": {
+          "1": [
+            "start",
+            null
+          ],
+          "2": [
+            "end",
+            null
+          ],
+          "3": [
+            "side",
+            115
+          ],
+          "4": [
+            "side",
+            106
+          ],
+          "5": [
+            "side",
+            109
+          ],
+          "6": [
+            "side",
+            112
+          ]
+        },
+        "operation": 303,
+        "side_tags": {
+          "3": 115,
+          "4": 106,
+          "5": 109,
+          "6": 112
+        }
+      },
+      "sheet_attribution": {
+        "profile": {
+          "ordered_source_curve_tags": [
+            115,
+            106,
+            109,
+            112
+          ],
+          "passive_id": 4,
+          "role": "profile",
+          "root": 2
+        },
+        "sketch": {
+          "ordered_source_curve_tags": [
+            115,
+            106,
+            109,
+            112
+          ],
+          "passive_id": 3,
+          "role": "sketch",
+          "root": 3
+        }
+      },
+      "stage": "baseline"
+    },
+    {
+      "archive": "baseline_edit_first.f3d",
+      "archive_sha256": "d4cdcee48f0f9b6edebcf50f0254f7281235669509f5f37a19b4ce2e90885452",
+      "case": "baseline",
+      "history_occurrence": {
+        "body_handle": 1,
+        "history_current_state": 6,
+        "history_previous_state": 2
+      },
+      "holdout": false,
+      "identity": {
+        "asset_uuid": "3e327784-5b2f-42f3-a5b4-3897db45312a",
+        "body_recipe_key": 7,
+        "body_uuid": "6a66361f-2f72-401c-9564-6bf446c5fa56",
+        "faces": {
+          "1": [
+            "start",
+            null
+          ],
+          "2": [
+            "end",
+            null
+          ],
+          "3": [
+            "side",
+            115
+          ],
+          "4": [
+            "side",
+            106
+          ],
+          "5": [
+            "side",
+            109
+          ],
+          "6": [
+            "side",
+            112
+          ]
+        },
+        "operation": 303,
+        "side_tags": {
+          "3": 115,
+          "4": 106,
+          "5": 109,
+          "6": 112
+        }
+      },
+      "sheet_attribution": {
+        "profile": {
+          "ordered_source_curve_tags": [
+            115,
+            106,
+            109,
+            112
+          ],
+          "passive_id": 8,
+          "role": "profile",
+          "root": 2
+        },
+        "sketch": {
+          "ordered_source_curve_tags": [
+            115,
+            106,
+            109,
+            112
+          ],
+          "passive_id": 7,
+          "role": "sketch",
+          "root": 3
+        }
+      },
+      "stage": "edit_first"
+    },
+    {
+      "archive": "baseline_edit_second.f3d",
+      "archive_sha256": "b25ff187c555ba02adbb8a0000e48c311789b98331bba2d522c65dbe1ef8e8de",
+      "case": "baseline",
+      "history_occurrence": {
+        "body_handle": 2,
+        "history_current_state": 10,
+        "history_previous_state": 2
+      },
+      "holdout": false,
+      "identity": {
+        "asset_uuid": "3e327784-5b2f-42f3-a5b4-3897db45312a",
+        "body_recipe_key": 7,
+        "body_uuid": "6a66361f-2f72-401c-9564-6bf446c5fa56",
+        "faces": {
+          "1": [
+            "start",
+            null
+          ],
+          "2": [
+            "end",
+            null
+          ],
+          "3": [
+            "side",
+            115
+          ],
+          "4": [
+            "side",
+            106
+          ],
+          "5": [
+            "side",
+            109
+          ],
+          "6": [
+            "side",
+            112
+          ]
+        },
+        "operation": 303,
+        "side_tags": {
+          "3": 115,
+          "4": 106,
+          "5": 109,
+          "6": 112
+        }
+      },
+      "sheet_attribution": {
+        "profile": {
+          "ordered_source_curve_tags": [
+            115,
+            106,
+            109,
+            112
+          ],
+          "passive_id": 16,
+          "role": "profile",
+          "root": 2
+        },
+        "sketch": {
+          "ordered_source_curve_tags": [
+            115,
+            106,
+            109,
+            112
+          ],
+          "passive_id": 15,
+          "role": "sketch",
+          "root": 3
+        }
+      },
+      "stage": "edit_second"
+    },
+    {
+      "archive": "baseline_restored.f3d",
+      "archive_sha256": "d9f0979e3665bf0011da2729ec5b955eb35ad82a51fc4cacf6e712d7640f2cb9",
+      "case": "baseline",
+      "history_occurrence": {
+        "body_handle": 3,
+        "history_current_state": 12,
+        "history_previous_state": 2
+      },
+      "holdout": false,
+      "identity": {
+        "asset_uuid": "3e327784-5b2f-42f3-a5b4-3897db45312a",
+        "body_recipe_key": 7,
+        "body_uuid": "6a66361f-2f72-401c-9564-6bf446c5fa56",
+        "faces": {
+          "1": [
+            "start",
+            null
+          ],
+          "2": [
+            "end",
+            null
+          ],
+          "3": [
+            "side",
+            115
+          ],
+          "4": [
+            "side",
+            106
+          ],
+          "5": [
+            "side",
+            109
+          ],
+          "6": [
+            "side",
+            112
+          ]
+        },
+        "operation": 303,
+        "side_tags": {
+          "3": 115,
+          "4": 106,
+          "5": 109,
+          "6": 112
+        }
+      },
+      "sheet_attribution": {
+        "profile": {
+          "ordered_source_curve_tags": [
+            115,
+            106,
+            109,
+            112
+          ],
+          "passive_id": 20,
+          "role": "profile",
+          "root": 2
+        },
+        "sketch": {
+          "ordered_source_curve_tags": [
+            115,
+            106,
+            109,
+            112
+          ],
+          "passive_id": 19,
+          "role": "sketch",
+          "root": 3
+        }
+      },
+      "stage": "restore_second"
+    },
+    {
+      "archive": "control_after.f3d",
+      "archive_sha256": "3a24376bd402bb5a914040deb9edd7a1cd4fc8f4cff1e0410c1772d0794f4681",
+      "case": "control_after",
+      "history_occurrence": {
+        "body_handle": 0,
+        "history_current_state": 4,
+        "history_previous_state": 2
+      },
+      "holdout": false,
+      "identity": {
+        "asset_uuid": "dfaf4451-be65-4c55-8d76-1210f84bbb73",
+        "body_recipe_key": 7,
+        "body_uuid": "8d4df5a8-1f86-4b91-814b-b1433d350f80",
+        "faces": {
+          "1": [
+            "start",
+            null
+          ],
+          "2": [
+            "end",
+            null
+          ],
+          "3": [
+            "side",
+            115
+          ],
+          "4": [
+            "side",
+            106
+          ],
+          "5": [
+            "side",
+            109
+          ],
+          "6": [
+            "side",
+            112
+          ]
+        },
+        "operation": 303,
+        "side_tags": {
+          "3": 115,
+          "4": 106,
+          "5": 109,
+          "6": 112
+        }
+      },
+      "sheet_attribution": {
+        "profile": {
+          "ordered_source_curve_tags": [
+            115,
+            106,
+            109,
+            112
+          ],
+          "passive_id": 4,
+          "role": "profile",
+          "root": 2
+        },
+        "sketch": {
+          "ordered_source_curve_tags": [
+            115,
+            106,
+            109,
+            112
+          ],
+          "passive_id": 3,
+          "role": "sketch",
+          "root": 3
+        }
+      },
+      "stage": "baseline"
+    },
+    {
+      "archive": "control_before.f3d",
+      "archive_sha256": "7da18cadf793c184bbab114689f4a70d078c4d13451a3854b2272f888a74955e",
+      "case": "control_before",
+      "history_occurrence": {
+        "body_handle": 0,
+        "history_current_state": 4,
+        "history_previous_state": 2
+      },
+      "holdout": false,
+      "identity": {
+        "asset_uuid": "9a325cb8-e869-4278-84a9-fa03c5019777",
+        "body_recipe_key": 7,
+        "body_uuid": "3e31e67d-1775-4d8b-b4b1-a7005d99db51",
+        "faces": {
+          "1": [
+            "start",
+            null
+          ],
+          "2": [
+            "end",
+            null
+          ],
+          "3": [
+            "side",
+            115
+          ],
+          "4": [
+            "side",
+            106
+          ],
+          "5": [
+            "side",
+            109
+          ],
+          "6": [
+            "side",
+            112
+          ]
+        },
+        "operation": 303,
+        "side_tags": {
+          "3": 115,
+          "4": 106,
+          "5": 109,
+          "6": 112
+        }
+      },
+      "sheet_attribution": {
+        "profile": {
+          "ordered_source_curve_tags": [
+            115,
+            106,
+            109,
+            112
+          ],
+          "passive_id": 4,
+          "role": "profile",
+          "root": 2
+        },
+        "sketch": {
+          "ordered_source_curve_tags": [
+            115,
+            106,
+            109,
+            112
+          ],
+          "passive_id": 3,
+          "role": "sketch",
+          "root": 3
+        }
+      },
+      "stage": "baseline"
+    },
+    {
+      "archive": "direction.f3d",
+      "archive_sha256": "c5f8bbd0a8d479cdcf33a0e244f49d203a05e20e797bd9337ba86e974d8bca61",
+      "case": "direction",
+      "history_occurrence": {
+        "body_handle": 0,
+        "history_current_state": 4,
+        "history_previous_state": 2
+      },
+      "holdout": false,
+      "identity": {
+        "asset_uuid": "4c0b3cab-f267-41cb-852d-81425c90194a",
+        "body_recipe_key": 7,
+        "body_uuid": "eaa44f6e-7083-4d68-99d8-b4b119810d99",
+        "faces": {
+          "1": [
+            "start",
+            null
+          ],
+          "2": [
+            "end",
+            null
+          ],
+          "3": [
+            "side",
+            115
+          ],
+          "4": [
+            "side",
+            106
+          ],
+          "5": [
+            "side",
+            109
+          ],
+          "6": [
+            "side",
+            112
+          ]
+        },
+        "operation": 303,
+        "side_tags": {
+          "3": 115,
+          "4": 106,
+          "5": 109,
+          "6": 112
+        }
+      },
+      "sheet_attribution": {
+        "profile": {
+          "ordered_source_curve_tags": [
+            115,
+            106,
+            109,
+            112
+          ],
+          "passive_id": 4,
+          "role": "profile",
+          "root": 2
+        },
+        "sketch": {
+          "ordered_source_curve_tags": [
+            115,
+            106,
+            109,
+            112
+          ],
+          "passive_id": 3,
+          "role": "sketch",
+          "root": 3
+        }
+      },
+      "stage": "baseline"
+    },
+    {
+      "archive": "direction_edit_first.f3d",
+      "archive_sha256": "d165ec813c42b7987b5cc84c04d4afd0d3c15169cb12bc98de1c1c3a6a7644e8",
+      "case": "direction",
+      "history_occurrence": {
+        "body_handle": 1,
+        "history_current_state": 6,
+        "history_previous_state": 2
+      },
+      "holdout": false,
+      "identity": {
+        "asset_uuid": "4c0b3cab-f267-41cb-852d-81425c90194a",
+        "body_recipe_key": 7,
+        "body_uuid": "eaa44f6e-7083-4d68-99d8-b4b119810d99",
+        "faces": {
+          "1": [
+            "start",
+            null
+          ],
+          "2": [
+            "end",
+            null
+          ],
+          "3": [
+            "side",
+            115
+          ],
+          "4": [
+            "side",
+            106
+          ],
+          "5": [
+            "side",
+            109
+          ],
+          "6": [
+            "side",
+            112
+          ]
+        },
+        "operation": 303,
+        "side_tags": {
+          "3": 115,
+          "4": 106,
+          "5": 109,
+          "6": 112
+        }
+      },
+      "sheet_attribution": {
+        "profile": {
+          "ordered_source_curve_tags": [
+            115,
+            106,
+            109,
+            112
+          ],
+          "passive_id": 8,
+          "role": "profile",
+          "root": 2
+        },
+        "sketch": {
+          "ordered_source_curve_tags": [
+            115,
+            106,
+            109,
+            112
+          ],
+          "passive_id": 7,
+          "role": "sketch",
+          "root": 3
+        }
+      },
+      "stage": "edit_first"
+    },
+    {
+      "archive": "direction_edit_second.f3d",
+      "archive_sha256": "4fb05aca2e52943446a41c9e30f3137dd245d6e4da2c9f422de049bfdf1fe6d2",
+      "case": "direction",
+      "history_occurrence": {
+        "body_handle": 2,
+        "history_current_state": 10,
+        "history_previous_state": 2
+      },
+      "holdout": false,
+      "identity": {
+        "asset_uuid": "4c0b3cab-f267-41cb-852d-81425c90194a",
+        "body_recipe_key": 7,
+        "body_uuid": "eaa44f6e-7083-4d68-99d8-b4b119810d99",
+        "faces": {
+          "1": [
+            "start",
+            null
+          ],
+          "2": [
+            "end",
+            null
+          ],
+          "3": [
+            "side",
+            115
+          ],
+          "4": [
+            "side",
+            106
+          ],
+          "5": [
+            "side",
+            109
+          ],
+          "6": [
+            "side",
+            112
+          ]
+        },
+        "operation": 303,
+        "side_tags": {
+          "3": 115,
+          "4": 106,
+          "5": 109,
+          "6": 112
+        }
+      },
+      "sheet_attribution": {
+        "profile": {
+          "ordered_source_curve_tags": [
+            115,
+            106,
+            109,
+            112
+          ],
+          "passive_id": 16,
+          "role": "profile",
+          "root": 2
+        },
+        "sketch": {
+          "ordered_source_curve_tags": [
+            115,
+            106,
+            109,
+            112
+          ],
+          "passive_id": 15,
+          "role": "sketch",
+          "root": 3
+        }
+      },
+      "stage": "edit_second"
+    },
+    {
+      "archive": "direction_restored.f3d",
+      "archive_sha256": "17400e7cc156c37ab0321a92de5ed80fd8d5de110aa1dde09ff94a4dd36d954c",
+      "case": "direction",
+      "history_occurrence": {
+        "body_handle": 3,
+        "history_current_state": 12,
+        "history_previous_state": 2
+      },
+      "holdout": false,
+      "identity": {
+        "asset_uuid": "4c0b3cab-f267-41cb-852d-81425c90194a",
+        "body_recipe_key": 7,
+        "body_uuid": "eaa44f6e-7083-4d68-99d8-b4b119810d99",
+        "faces": {
+          "1": [
+            "start",
+            null
+          ],
+          "2": [
+            "end",
+            null
+          ],
+          "3": [
+            "side",
+            115
+          ],
+          "4": [
+            "side",
+            106
+          ],
+          "5": [
+            "side",
+            109
+          ],
+          "6": [
+            "side",
+            112
+          ]
+        },
+        "operation": 303,
+        "side_tags": {
+          "3": 115,
+          "4": 106,
+          "5": 109,
+          "6": 112
+        }
+      },
+      "sheet_attribution": {
+        "profile": {
+          "ordered_source_curve_tags": [
+            115,
+            106,
+            109,
+            112
+          ],
+          "passive_id": 20,
+          "role": "profile",
+          "root": 2
+        },
+        "sketch": {
+          "ordered_source_curve_tags": [
+            115,
+            106,
+            109,
+            112
+          ],
+          "passive_id": 19,
+          "role": "sketch",
+          "root": 3
+        }
+      },
+      "stage": "restore_second"
+    },
+    {
+      "archive": "first.f3d",
+      "archive_sha256": "7248fcae238b0fc27a3d997f84b8d285a88170906b0e98f40cf1932f57ce276d",
+      "case": "first",
+      "history_occurrence": {
+        "body_handle": 0,
+        "history_current_state": 4,
+        "history_previous_state": 2
+      },
+      "holdout": false,
+      "identity": {
+        "asset_uuid": "9849d18c-7abd-4774-b5c9-1ff65f666b73",
+        "body_recipe_key": 7,
+        "body_uuid": "c441fdfc-3ff9-4512-8eba-371d833f4f3c",
+        "faces": {
+          "1": [
+            "start",
+            null
+          ],
+          "2": [
+            "end",
+            null
+          ],
+          "3": [
+            "side",
+            115
+          ],
+          "4": [
+            "side",
+            106
+          ],
+          "5": [
+            "side",
+            109
+          ],
+          "6": [
+            "side",
+            112
+          ]
+        },
+        "operation": 303,
+        "side_tags": {
+          "3": 115,
+          "4": 106,
+          "5": 109,
+          "6": 112
+        }
+      },
+      "sheet_attribution": {
+        "profile": {
+          "ordered_source_curve_tags": [
+            115,
+            106,
+            109,
+            112
+          ],
+          "passive_id": 4,
+          "role": "profile",
+          "root": 2
+        },
+        "sketch": {
+          "ordered_source_curve_tags": [
+            115,
+            106,
+            109,
+            112
+          ],
+          "passive_id": 3,
+          "role": "sketch",
+          "root": 3
+        }
+      },
+      "stage": "baseline"
+    },
+    {
+      "archive": "first_edit_first.f3d",
+      "archive_sha256": "90f015b11a5c5a62caa245834a5037ff0c5b0d78dc564815a2b3c808df0c60a6",
+      "case": "first",
+      "history_occurrence": {
+        "body_handle": 1,
+        "history_current_state": 6,
+        "history_previous_state": 2
+      },
+      "holdout": false,
+      "identity": {
+        "asset_uuid": "9849d18c-7abd-4774-b5c9-1ff65f666b73",
+        "body_recipe_key": 7,
+        "body_uuid": "c441fdfc-3ff9-4512-8eba-371d833f4f3c",
+        "faces": {
+          "1": [
+            "start",
+            null
+          ],
+          "2": [
+            "end",
+            null
+          ],
+          "3": [
+            "side",
+            115
+          ],
+          "4": [
+            "side",
+            106
+          ],
+          "5": [
+            "side",
+            109
+          ],
+          "6": [
+            "side",
+            112
+          ]
+        },
+        "operation": 303,
+        "side_tags": {
+          "3": 115,
+          "4": 106,
+          "5": 109,
+          "6": 112
+        }
+      },
+      "sheet_attribution": {
+        "profile": {
+          "ordered_source_curve_tags": [
+            115,
+            106,
+            109,
+            112
+          ],
+          "passive_id": 8,
+          "role": "profile",
+          "root": 2
+        },
+        "sketch": {
+          "ordered_source_curve_tags": [
+            115,
+            106,
+            109,
+            112
+          ],
+          "passive_id": 7,
+          "role": "sketch",
+          "root": 3
+        }
+      },
+      "stage": "edit_first"
+    },
+    {
+      "archive": "first_edit_second.f3d",
+      "archive_sha256": "1c2ea1fcecd28f42f1e249b7f50acc9f468d3ce5ff0be382b787edc691d37fb1",
+      "case": "first",
+      "history_occurrence": {
+        "body_handle": 2,
+        "history_current_state": 10,
+        "history_previous_state": 2
+      },
+      "holdout": false,
+      "identity": {
+        "asset_uuid": "9849d18c-7abd-4774-b5c9-1ff65f666b73",
+        "body_recipe_key": 7,
+        "body_uuid": "c441fdfc-3ff9-4512-8eba-371d833f4f3c",
+        "faces": {
+          "1": [
+            "start",
+            null
+          ],
+          "2": [
+            "end",
+            null
+          ],
+          "3": [
+            "side",
+            115
+          ],
+          "4": [
+            "side",
+            106
+          ],
+          "5": [
+            "side",
+            109
+          ],
+          "6": [
+            "side",
+            112
+          ]
+        },
+        "operation": 303,
+        "side_tags": {
+          "3": 115,
+          "4": 106,
+          "5": 109,
+          "6": 112
+        }
+      },
+      "sheet_attribution": {
+        "profile": {
+          "ordered_source_curve_tags": [
+            115,
+            106,
+            109,
+            112
+          ],
+          "passive_id": 16,
+          "role": "profile",
+          "root": 2
+        },
+        "sketch": {
+          "ordered_source_curve_tags": [
+            115,
+            106,
+            109,
+            112
+          ],
+          "passive_id": 15,
+          "role": "sketch",
+          "root": 3
+        }
+      },
+      "stage": "edit_second"
+    },
+    {
+      "archive": "first_restored.f3d",
+      "archive_sha256": "9520049c464b5550acb2ff19e9359e35d4b63fa73b764065f636d06968dbe176",
+      "case": "first",
+      "history_occurrence": {
+        "body_handle": 3,
+        "history_current_state": 12,
+        "history_previous_state": 2
+      },
+      "holdout": false,
+      "identity": {
+        "asset_uuid": "9849d18c-7abd-4774-b5c9-1ff65f666b73",
+        "body_recipe_key": 7,
+        "body_uuid": "c441fdfc-3ff9-4512-8eba-371d833f4f3c",
+        "faces": {
+          "1": [
+            "start",
+            null
+          ],
+          "2": [
+            "end",
+            null
+          ],
+          "3": [
+            "side",
+            115
+          ],
+          "4": [
+            "side",
+            106
+          ],
+          "5": [
+            "side",
+            109
+          ],
+          "6": [
+            "side",
+            112
+          ]
+        },
+        "operation": 303,
+        "side_tags": {
+          "3": 115,
+          "4": 106,
+          "5": 109,
+          "6": 112
+        }
+      },
+      "sheet_attribution": {
+        "profile": {
+          "ordered_source_curve_tags": [
+            115,
+            106,
+            109,
+            112
+          ],
+          "passive_id": 20,
+          "role": "profile",
+          "root": 2
+        },
+        "sketch": {
+          "ordered_source_curve_tags": [
+            115,
+            106,
+            109,
+            112
+          ],
+          "passive_id": 19,
+          "role": "sketch",
+          "root": 3
+        }
+      },
+      "stage": "restore_second"
+    },
+    {
+      "archive": "holdout_a.f3d",
+      "archive_sha256": "803ef2deaf9aa92f74c9a91463826cd8c5475afcd4290ddfe8ba83a5702bbaf8",
+      "case": "holdout_a",
+      "history_occurrence": {
+        "body_handle": 0,
+        "history_current_state": 4,
+        "history_previous_state": 2
+      },
+      "holdout": true,
+      "identity": {
+        "asset_uuid": "5e19a051-5418-4e37-9d38-6c396d22859a",
+        "body_recipe_key": 7,
+        "body_uuid": "16f5f7c8-fd63-415c-ac31-0f5b3dc26ad0",
+        "faces": {
+          "1": [
+            "start",
+            null
+          ],
+          "2": [
+            "end",
+            null
+          ],
+          "3": [
+            "side",
+            115
+          ],
+          "4": [
+            "side",
+            106
+          ],
+          "5": [
+            "side",
+            109
+          ],
+          "6": [
+            "side",
+            112
+          ]
+        },
+        "operation": 303,
+        "side_tags": {
+          "3": 115,
+          "4": 106,
+          "5": 109,
+          "6": 112
+        }
+      },
+      "sheet_attribution": {
+        "profile": {
+          "ordered_source_curve_tags": [
+            115,
+            106,
+            109,
+            112
+          ],
+          "passive_id": 4,
+          "role": "profile",
+          "root": 2
+        },
+        "sketch": {
+          "ordered_source_curve_tags": [
+            115,
+            106,
+            109,
+            112
+          ],
+          "passive_id": 3,
+          "role": "sketch",
+          "root": 3
+        }
+      },
+      "stage": "baseline"
+    },
+    {
+      "archive": "holdout_a_edit_first.f3d",
+      "archive_sha256": "7bcc626bc9617bde46d7203ce9ef2af06bdac417ffddf4579e7f606546c7e859",
+      "case": "holdout_a",
+      "history_occurrence": {
+        "body_handle": 1,
+        "history_current_state": 6,
+        "history_previous_state": 2
+      },
+      "holdout": true,
+      "identity": {
+        "asset_uuid": "5e19a051-5418-4e37-9d38-6c396d22859a",
+        "body_recipe_key": 7,
+        "body_uuid": "16f5f7c8-fd63-415c-ac31-0f5b3dc26ad0",
+        "faces": {
+          "1": [
+            "start",
+            null
+          ],
+          "2": [
+            "end",
+            null
+          ],
+          "3": [
+            "side",
+            115
+          ],
+          "4": [
+            "side",
+            106
+          ],
+          "5": [
+            "side",
+            109
+          ],
+          "6": [
+            "side",
+            112
+          ]
+        },
+        "operation": 303,
+        "side_tags": {
+          "3": 115,
+          "4": 106,
+          "5": 109,
+          "6": 112
+        }
+      },
+      "sheet_attribution": {
+        "profile": {
+          "ordered_source_curve_tags": [
+            115,
+            106,
+            109,
+            112
+          ],
+          "passive_id": 8,
+          "role": "profile",
+          "root": 2
+        },
+        "sketch": {
+          "ordered_source_curve_tags": [
+            115,
+            106,
+            109,
+            112
+          ],
+          "passive_id": 7,
+          "role": "sketch",
+          "root": 3
+        }
+      },
+      "stage": "edit_first"
+    },
+    {
+      "archive": "holdout_a_edit_second.f3d",
+      "archive_sha256": "aba48707e88e6c18227dbce2ba1091dfb92aabff576b95c634a391cc9188eef8",
+      "case": "holdout_a",
+      "history_occurrence": {
+        "body_handle": 2,
+        "history_current_state": 10,
+        "history_previous_state": 2
+      },
+      "holdout": true,
+      "identity": {
+        "asset_uuid": "5e19a051-5418-4e37-9d38-6c396d22859a",
+        "body_recipe_key": 7,
+        "body_uuid": "16f5f7c8-fd63-415c-ac31-0f5b3dc26ad0",
+        "faces": {
+          "1": [
+            "start",
+            null
+          ],
+          "2": [
+            "end",
+            null
+          ],
+          "3": [
+            "side",
+            115
+          ],
+          "4": [
+            "side",
+            106
+          ],
+          "5": [
+            "side",
+            109
+          ],
+          "6": [
+            "side",
+            112
+          ]
+        },
+        "operation": 303,
+        "side_tags": {
+          "3": 115,
+          "4": 106,
+          "5": 109,
+          "6": 112
+        }
+      },
+      "sheet_attribution": {
+        "profile": {
+          "ordered_source_curve_tags": [
+            115,
+            106,
+            109,
+            112
+          ],
+          "passive_id": 16,
+          "role": "profile",
+          "root": 2
+        },
+        "sketch": {
+          "ordered_source_curve_tags": [
+            115,
+            106,
+            109,
+            112
+          ],
+          "passive_id": 15,
+          "role": "sketch",
+          "root": 3
+        }
+      },
+      "stage": "edit_second"
+    },
+    {
+      "archive": "holdout_a_restored.f3d",
+      "archive_sha256": "ca0d7827dadaa82d02f93f1a06ecdac62b7e6c2bf3e80db609409a15fcb98ad4",
+      "case": "holdout_a",
+      "history_occurrence": {
+        "body_handle": 3,
+        "history_current_state": 12,
+        "history_previous_state": 2
+      },
+      "holdout": true,
+      "identity": {
+        "asset_uuid": "5e19a051-5418-4e37-9d38-6c396d22859a",
+        "body_recipe_key": 7,
+        "body_uuid": "16f5f7c8-fd63-415c-ac31-0f5b3dc26ad0",
+        "faces": {
+          "1": [
+            "start",
+            null
+          ],
+          "2": [
+            "end",
+            null
+          ],
+          "3": [
+            "side",
+            115
+          ],
+          "4": [
+            "side",
+            106
+          ],
+          "5": [
+            "side",
+            109
+          ],
+          "6": [
+            "side",
+            112
+          ]
+        },
+        "operation": 303,
+        "side_tags": {
+          "3": 115,
+          "4": 106,
+          "5": 109,
+          "6": 112
+        }
+      },
+      "sheet_attribution": {
+        "profile": {
+          "ordered_source_curve_tags": [
+            115,
+            106,
+            109,
+            112
+          ],
+          "passive_id": 20,
+          "role": "profile",
+          "root": 2
+        },
+        "sketch": {
+          "ordered_source_curve_tags": [
+            115,
+            106,
+            109,
+            112
+          ],
+          "passive_id": 19,
+          "role": "sketch",
+          "root": 3
+        }
+      },
+      "stage": "restore_second"
+    },
+    {
+      "archive": "holdout_b.f3d",
+      "archive_sha256": "ed74c9ac258f9430bfe26eb14d68ae8e1ce80dc006f0b6e5742b0ff56e9ef04d",
+      "case": "holdout_b",
+      "history_occurrence": {
+        "body_handle": 0,
+        "history_current_state": 4,
+        "history_previous_state": 2
+      },
+      "holdout": true,
+      "identity": {
+        "asset_uuid": "9bc66839-a1bd-42b6-a677-511b79b7ce6b",
+        "body_recipe_key": 7,
+        "body_uuid": "869533e6-4917-4c1a-83f3-97d2ffe7cfb1",
+        "faces": {
+          "1": [
+            "start",
+            null
+          ],
+          "2": [
+            "end",
+            null
+          ],
+          "3": [
+            "side",
+            115
+          ],
+          "4": [
+            "side",
+            106
+          ],
+          "5": [
+            "side",
+            109
+          ],
+          "6": [
+            "side",
+            112
+          ]
+        },
+        "operation": 303,
+        "side_tags": {
+          "3": 115,
+          "4": 106,
+          "5": 109,
+          "6": 112
+        }
+      },
+      "sheet_attribution": {
+        "profile": {
+          "ordered_source_curve_tags": [
+            115,
+            106,
+            109,
+            112
+          ],
+          "passive_id": 4,
+          "role": "profile",
+          "root": 2
+        },
+        "sketch": {
+          "ordered_source_curve_tags": [
+            115,
+            106,
+            109,
+            112
+          ],
+          "passive_id": 3,
+          "role": "sketch",
+          "root": 3
+        }
+      },
+      "stage": "baseline"
+    },
+    {
+      "archive": "holdout_b_edit_first.f3d",
+      "archive_sha256": "73944ea3b74a3604e31b3ecd874ebe2d233a3600a9caac2e74c123ceb08ee0c7",
+      "case": "holdout_b",
+      "history_occurrence": {
+        "body_handle": 1,
+        "history_current_state": 6,
+        "history_previous_state": 2
+      },
+      "holdout": true,
+      "identity": {
+        "asset_uuid": "9bc66839-a1bd-42b6-a677-511b79b7ce6b",
+        "body_recipe_key": 7,
+        "body_uuid": "869533e6-4917-4c1a-83f3-97d2ffe7cfb1",
+        "faces": {
+          "1": [
+            "start",
+            null
+          ],
+          "2": [
+            "end",
+            null
+          ],
+          "3": [
+            "side",
+            115
+          ],
+          "4": [
+            "side",
+            106
+          ],
+          "5": [
+            "side",
+            109
+          ],
+          "6": [
+            "side",
+            112
+          ]
+        },
+        "operation": 303,
+        "side_tags": {
+          "3": 115,
+          "4": 106,
+          "5": 109,
+          "6": 112
+        }
+      },
+      "sheet_attribution": {
+        "profile": {
+          "ordered_source_curve_tags": [
+            115,
+            106,
+            109,
+            112
+          ],
+          "passive_id": 8,
+          "role": "profile",
+          "root": 2
+        },
+        "sketch": {
+          "ordered_source_curve_tags": [
+            115,
+            106,
+            109,
+            112
+          ],
+          "passive_id": 7,
+          "role": "sketch",
+          "root": 3
+        }
+      },
+      "stage": "edit_first"
+    },
+    {
+      "archive": "holdout_b_edit_second.f3d",
+      "archive_sha256": "159f3a4d560263f90591674797ac703d326e47c4b98f503416124153bd115058",
+      "case": "holdout_b",
+      "history_occurrence": {
+        "body_handle": 2,
+        "history_current_state": 10,
+        "history_previous_state": 2
+      },
+      "holdout": true,
+      "identity": {
+        "asset_uuid": "9bc66839-a1bd-42b6-a677-511b79b7ce6b",
+        "body_recipe_key": 7,
+        "body_uuid": "869533e6-4917-4c1a-83f3-97d2ffe7cfb1",
+        "faces": {
+          "1": [
+            "start",
+            null
+          ],
+          "2": [
+            "end",
+            null
+          ],
+          "3": [
+            "side",
+            115
+          ],
+          "4": [
+            "side",
+            106
+          ],
+          "5": [
+            "side",
+            109
+          ],
+          "6": [
+            "side",
+            112
+          ]
+        },
+        "operation": 303,
+        "side_tags": {
+          "3": 115,
+          "4": 106,
+          "5": 109,
+          "6": 112
+        }
+      },
+      "sheet_attribution": {
+        "profile": {
+          "ordered_source_curve_tags": [
+            115,
+            106,
+            109,
+            112
+          ],
+          "passive_id": 16,
+          "role": "profile",
+          "root": 2
+        },
+        "sketch": {
+          "ordered_source_curve_tags": [
+            115,
+            106,
+            109,
+            112
+          ],
+          "passive_id": 15,
+          "role": "sketch",
+          "root": 3
+        }
+      },
+      "stage": "edit_second"
+    },
+    {
+      "archive": "holdout_b_restored.f3d",
+      "archive_sha256": "57d0592466bd8ae8aaf9161a193586389fce000a06c83770f3ac4ae520e2d1c5",
+      "case": "holdout_b",
+      "history_occurrence": {
+        "body_handle": 3,
+        "history_current_state": 12,
+        "history_previous_state": 2
+      },
+      "holdout": true,
+      "identity": {
+        "asset_uuid": "9bc66839-a1bd-42b6-a677-511b79b7ce6b",
+        "body_recipe_key": 7,
+        "body_uuid": "869533e6-4917-4c1a-83f3-97d2ffe7cfb1",
+        "faces": {
+          "1": [
+            "start",
+            null
+          ],
+          "2": [
+            "end",
+            null
+          ],
+          "3": [
+            "side",
+            115
+          ],
+          "4": [
+            "side",
+            106
+          ],
+          "5": [
+            "side",
+            109
+          ],
+          "6": [
+            "side",
+            112
+          ]
+        },
+        "operation": 303,
+        "side_tags": {
+          "3": 115,
+          "4": 106,
+          "5": 109,
+          "6": 112
+        }
+      },
+      "sheet_attribution": {
+        "profile": {
+          "ordered_source_curve_tags": [
+            115,
+            106,
+            109,
+            112
+          ],
+          "passive_id": 20,
+          "role": "profile",
+          "root": 2
+        },
+        "sketch": {
+          "ordered_source_curve_tags": [
+            115,
+            106,
+            109,
+            112
+          ],
+          "passive_id": 19,
+          "role": "sketch",
+          "root": 3
+        }
+      },
+      "stage": "restore_second"
+    },
+    {
+      "archive": "origin.f3d",
+      "archive_sha256": "95e7362388f82b8aae6c645325863f60c9755f0fac2b6dbf5d787d8b726895b2",
+      "case": "origin",
+      "history_occurrence": {
+        "body_handle": 0,
+        "history_current_state": 4,
+        "history_previous_state": 2
+      },
+      "holdout": false,
+      "identity": {
+        "asset_uuid": "6ca21446-ca1c-40da-b0ed-2f051f80e48d",
+        "body_recipe_key": 7,
+        "body_uuid": "1b495c5c-1b29-4b4a-b5cf-958f5dddcb89",
+        "faces": {
+          "1": [
+            "start",
+            null
+          ],
+          "2": [
+            "end",
+            null
+          ],
+          "3": [
+            "side",
+            115
+          ],
+          "4": [
+            "side",
+            106
+          ],
+          "5": [
+            "side",
+            109
+          ],
+          "6": [
+            "side",
+            112
+          ]
+        },
+        "operation": 303,
+        "side_tags": {
+          "3": 115,
+          "4": 106,
+          "5": 109,
+          "6": 112
+        }
+      },
+      "sheet_attribution": {
+        "profile": {
+          "ordered_source_curve_tags": [
+            115,
+            106,
+            109,
+            112
+          ],
+          "passive_id": 4,
+          "role": "profile",
+          "root": 2
+        },
+        "sketch": {
+          "ordered_source_curve_tags": [
+            115,
+            106,
+            109,
+            112
+          ],
+          "passive_id": 3,
+          "role": "sketch",
+          "root": 3
+        }
+      },
+      "stage": "baseline"
+    },
+    {
+      "archive": "origin_edit_first.f3d",
+      "archive_sha256": "5ed15a6ab4623292f370dec98f29fe2ad138bf6d73fbcbfe79eb33fc899e0e7e",
+      "case": "origin",
+      "history_occurrence": {
+        "body_handle": 1,
+        "history_current_state": 6,
+        "history_previous_state": 2
+      },
+      "holdout": false,
+      "identity": {
+        "asset_uuid": "6ca21446-ca1c-40da-b0ed-2f051f80e48d",
+        "body_recipe_key": 7,
+        "body_uuid": "1b495c5c-1b29-4b4a-b5cf-958f5dddcb89",
+        "faces": {
+          "1": [
+            "start",
+            null
+          ],
+          "2": [
+            "end",
+            null
+          ],
+          "3": [
+            "side",
+            115
+          ],
+          "4": [
+            "side",
+            106
+          ],
+          "5": [
+            "side",
+            109
+          ],
+          "6": [
+            "side",
+            112
+          ]
+        },
+        "operation": 303,
+        "side_tags": {
+          "3": 115,
+          "4": 106,
+          "5": 109,
+          "6": 112
+        }
+      },
+      "sheet_attribution": {
+        "profile": {
+          "ordered_source_curve_tags": [
+            115,
+            106,
+            109,
+            112
+          ],
+          "passive_id": 8,
+          "role": "profile",
+          "root": 2
+        },
+        "sketch": {
+          "ordered_source_curve_tags": [
+            115,
+            106,
+            109,
+            112
+          ],
+          "passive_id": 7,
+          "role": "sketch",
+          "root": 3
+        }
+      },
+      "stage": "edit_first"
+    },
+    {
+      "archive": "origin_edit_second.f3d",
+      "archive_sha256": "2204f0b75bdf0f1586e8da70c0a7eba2b26c97a74a683289abee46e100e148e4",
+      "case": "origin",
+      "history_occurrence": {
+        "body_handle": 2,
+        "history_current_state": 10,
+        "history_previous_state": 2
+      },
+      "holdout": false,
+      "identity": {
+        "asset_uuid": "6ca21446-ca1c-40da-b0ed-2f051f80e48d",
+        "body_recipe_key": 7,
+        "body_uuid": "1b495c5c-1b29-4b4a-b5cf-958f5dddcb89",
+        "faces": {
+          "1": [
+            "start",
+            null
+          ],
+          "2": [
+            "end",
+            null
+          ],
+          "3": [
+            "side",
+            115
+          ],
+          "4": [
+            "side",
+            106
+          ],
+          "5": [
+            "side",
+            109
+          ],
+          "6": [
+            "side",
+            112
+          ]
+        },
+        "operation": 303,
+        "side_tags": {
+          "3": 115,
+          "4": 106,
+          "5": 109,
+          "6": 112
+        }
+      },
+      "sheet_attribution": {
+        "profile": {
+          "ordered_source_curve_tags": [
+            115,
+            106,
+            109,
+            112
+          ],
+          "passive_id": 16,
+          "role": "profile",
+          "root": 2
+        },
+        "sketch": {
+          "ordered_source_curve_tags": [
+            115,
+            106,
+            109,
+            112
+          ],
+          "passive_id": 15,
+          "role": "sketch",
+          "root": 3
+        }
+      },
+      "stage": "edit_second"
+    },
+    {
+      "archive": "origin_restored.f3d",
+      "archive_sha256": "b93d89c037608723816f551402d292378a533b16b7f6037ba4e277b937efcc18",
+      "case": "origin",
+      "history_occurrence": {
+        "body_handle": 3,
+        "history_current_state": 12,
+        "history_previous_state": 2
+      },
+      "holdout": false,
+      "identity": {
+        "asset_uuid": "6ca21446-ca1c-40da-b0ed-2f051f80e48d",
+        "body_recipe_key": 7,
+        "body_uuid": "1b495c5c-1b29-4b4a-b5cf-958f5dddcb89",
+        "faces": {
+          "1": [
+            "start",
+            null
+          ],
+          "2": [
+            "end",
+            null
+          ],
+          "3": [
+            "side",
+            115
+          ],
+          "4": [
+            "side",
+            106
+          ],
+          "5": [
+            "side",
+            109
+          ],
+          "6": [
+            "side",
+            112
+          ]
+        },
+        "operation": 303,
+        "side_tags": {
+          "3": 115,
+          "4": 106,
+          "5": 109,
+          "6": 112
+        }
+      },
+      "sheet_attribution": {
+        "profile": {
+          "ordered_source_curve_tags": [
+            115,
+            106,
+            109,
+            112
+          ],
+          "passive_id": 20,
+          "role": "profile",
+          "root": 2
+        },
+        "sketch": {
+          "ordered_source_curve_tags": [
+            115,
+            106,
+            109,
+            112
+          ],
+          "passive_id": 19,
+          "role": "sketch",
+          "root": 3
+        }
+      },
+      "stage": "restore_second"
+    },
+    {
+      "archive": "radial.f3d",
+      "archive_sha256": "d2bf22d22df73e2c1940eb0991e9810edb3ff62cc6df2b1e8586258818377e5a",
+      "case": "radial",
+      "history_occurrence": {
+        "body_handle": 0,
+        "history_current_state": 4,
+        "history_previous_state": 2
+      },
+      "holdout": false,
+      "identity": {
+        "asset_uuid": "01c37697-f205-4bc5-b553-759ebb106ac8",
+        "body_recipe_key": 7,
+        "body_uuid": "3b4e6473-40ef-4891-88c9-c2bb9d3d61f6",
+        "faces": {
+          "1": [
+            "start",
+            null
+          ],
+          "2": [
+            "end",
+            null
+          ],
+          "3": [
+            "side",
+            115
+          ],
+          "4": [
+            "side",
+            106
+          ],
+          "5": [
+            "side",
+            109
+          ],
+          "6": [
+            "side",
+            112
+          ]
+        },
+        "operation": 303,
+        "side_tags": {
+          "3": 115,
+          "4": 106,
+          "5": 109,
+          "6": 112
+        }
+      },
+      "sheet_attribution": {
+        "profile": {
+          "ordered_source_curve_tags": [
+            115,
+            106,
+            109,
+            112
+          ],
+          "passive_id": 4,
+          "role": "profile",
+          "root": 2
+        },
+        "sketch": {
+          "ordered_source_curve_tags": [
+            115,
+            106,
+            109,
+            112
+          ],
+          "passive_id": 3,
+          "role": "sketch",
+          "root": 3
+        }
+      },
+      "stage": "baseline"
+    },
+    {
+      "archive": "radial_edit_first.f3d",
+      "archive_sha256": "905395ff4d373fca7e7006017ee80c546c04738351d5629dee191e72cd393309",
+      "case": "radial",
+      "history_occurrence": {
+        "body_handle": 1,
+        "history_current_state": 6,
+        "history_previous_state": 2
+      },
+      "holdout": false,
+      "identity": {
+        "asset_uuid": "01c37697-f205-4bc5-b553-759ebb106ac8",
+        "body_recipe_key": 7,
+        "body_uuid": "3b4e6473-40ef-4891-88c9-c2bb9d3d61f6",
+        "faces": {
+          "1": [
+            "start",
+            null
+          ],
+          "2": [
+            "end",
+            null
+          ],
+          "3": [
+            "side",
+            115
+          ],
+          "4": [
+            "side",
+            106
+          ],
+          "5": [
+            "side",
+            109
+          ],
+          "6": [
+            "side",
+            112
+          ]
+        },
+        "operation": 303,
+        "side_tags": {
+          "3": 115,
+          "4": 106,
+          "5": 109,
+          "6": 112
+        }
+      },
+      "sheet_attribution": {
+        "profile": {
+          "ordered_source_curve_tags": [
+            115,
+            106,
+            109,
+            112
+          ],
+          "passive_id": 8,
+          "role": "profile",
+          "root": 2
+        },
+        "sketch": {
+          "ordered_source_curve_tags": [
+            115,
+            106,
+            109,
+            112
+          ],
+          "passive_id": 7,
+          "role": "sketch",
+          "root": 3
+        }
+      },
+      "stage": "edit_first"
+    },
+    {
+      "archive": "radial_edit_second.f3d",
+      "archive_sha256": "9883afbfc0f264cedfd4d8bd5dcd4c7f4c346fb2024285e7957ecac1a7d2528d",
+      "case": "radial",
+      "history_occurrence": {
+        "body_handle": 2,
+        "history_current_state": 10,
+        "history_previous_state": 2
+      },
+      "holdout": false,
+      "identity": {
+        "asset_uuid": "01c37697-f205-4bc5-b553-759ebb106ac8",
+        "body_recipe_key": 7,
+        "body_uuid": "3b4e6473-40ef-4891-88c9-c2bb9d3d61f6",
+        "faces": {
+          "1": [
+            "start",
+            null
+          ],
+          "2": [
+            "end",
+            null
+          ],
+          "3": [
+            "side",
+            115
+          ],
+          "4": [
+            "side",
+            106
+          ],
+          "5": [
+            "side",
+            109
+          ],
+          "6": [
+            "side",
+            112
+          ]
+        },
+        "operation": 303,
+        "side_tags": {
+          "3": 115,
+          "4": 106,
+          "5": 109,
+          "6": 112
+        }
+      },
+      "sheet_attribution": {
+        "profile": {
+          "ordered_source_curve_tags": [
+            115,
+            106,
+            109,
+            112
+          ],
+          "passive_id": 16,
+          "role": "profile",
+          "root": 2
+        },
+        "sketch": {
+          "ordered_source_curve_tags": [
+            115,
+            106,
+            109,
+            112
+          ],
+          "passive_id": 15,
+          "role": "sketch",
+          "root": 3
+        }
+      },
+      "stage": "edit_second"
+    },
+    {
+      "archive": "radial_restored.f3d",
+      "archive_sha256": "c22ce2a5e92f179694ebf700c50a6e26c25db1bf0a8ca8dd957664cbe914c8ee",
+      "case": "radial",
+      "history_occurrence": {
+        "body_handle": 3,
+        "history_current_state": 12,
+        "history_previous_state": 2
+      },
+      "holdout": false,
+      "identity": {
+        "asset_uuid": "01c37697-f205-4bc5-b553-759ebb106ac8",
+        "body_recipe_key": 7,
+        "body_uuid": "3b4e6473-40ef-4891-88c9-c2bb9d3d61f6",
+        "faces": {
+          "1": [
+            "start",
+            null
+          ],
+          "2": [
+            "end",
+            null
+          ],
+          "3": [
+            "side",
+            115
+          ],
+          "4": [
+            "side",
+            106
+          ],
+          "5": [
+            "side",
+            109
+          ],
+          "6": [
+            "side",
+            112
+          ]
+        },
+        "operation": 303,
+        "side_tags": {
+          "3": 115,
+          "4": 106,
+          "5": 109,
+          "6": 112
+        }
+      },
+      "sheet_attribution": {
+        "profile": {
+          "ordered_source_curve_tags": [
+            115,
+            106,
+            109,
+            112
+          ],
+          "passive_id": 20,
+          "role": "profile",
+          "root": 2
+        },
+        "sketch": {
+          "ordered_source_curve_tags": [
+            115,
+            106,
+            109,
+            112
+          ],
+          "passive_id": 19,
+          "role": "sketch",
+          "root": 3
+        }
+      },
+      "stage": "restore_second"
+    },
+    {
+      "archive": "reversed.f3d",
+      "archive_sha256": "345797af2e84db3da72c23fe5132669ae596b7758cf2e44e18e7e147f494b032",
+      "case": "reversed",
+      "history_occurrence": {
+        "body_handle": 0,
+        "history_current_state": 4,
+        "history_previous_state": 2
+      },
+      "holdout": false,
+      "identity": {
+        "asset_uuid": "f114729c-75ce-4ebf-9a53-71bea0b44ad5",
+        "body_recipe_key": 7,
+        "body_uuid": "5c119ab9-5a1f-46ed-adfc-47806be0078a",
+        "faces": {
+          "1": [
+            "start",
+            null
+          ],
+          "2": [
+            "end",
+            null
+          ],
+          "3": [
+            "side",
+            115
+          ],
+          "4": [
+            "side",
+            106
+          ],
+          "5": [
+            "side",
+            109
+          ],
+          "6": [
+            "side",
+            112
+          ]
+        },
+        "operation": 303,
+        "side_tags": {
+          "3": 115,
+          "4": 106,
+          "5": 109,
+          "6": 112
+        }
+      },
+      "sheet_attribution": {
+        "profile": {
+          "ordered_source_curve_tags": [
+            115,
+            106,
+            109,
+            112
+          ],
+          "passive_id": 4,
+          "role": "profile",
+          "root": 2
+        },
+        "sketch": {
+          "ordered_source_curve_tags": [
+            115,
+            106,
+            109,
+            112
+          ],
+          "passive_id": 3,
+          "role": "sketch",
+          "root": 3
+        }
+      },
+      "stage": "baseline"
+    },
+    {
+      "archive": "reversed_edit_first.f3d",
+      "archive_sha256": "ba4b0d5ec43ab813ab897649f747db9aa9a10a5cbe285f27d375a91fe39fe0d4",
+      "case": "reversed",
+      "history_occurrence": {
+        "body_handle": 1,
+        "history_current_state": 6,
+        "history_previous_state": 2
+      },
+      "holdout": false,
+      "identity": {
+        "asset_uuid": "f114729c-75ce-4ebf-9a53-71bea0b44ad5",
+        "body_recipe_key": 7,
+        "body_uuid": "5c119ab9-5a1f-46ed-adfc-47806be0078a",
+        "faces": {
+          "1": [
+            "start",
+            null
+          ],
+          "2": [
+            "end",
+            null
+          ],
+          "3": [
+            "side",
+            115
+          ],
+          "4": [
+            "side",
+            106
+          ],
+          "5": [
+            "side",
+            109
+          ],
+          "6": [
+            "side",
+            112
+          ]
+        },
+        "operation": 303,
+        "side_tags": {
+          "3": 115,
+          "4": 106,
+          "5": 109,
+          "6": 112
+        }
+      },
+      "sheet_attribution": {
+        "profile": {
+          "ordered_source_curve_tags": [
+            115,
+            106,
+            109,
+            112
+          ],
+          "passive_id": 8,
+          "role": "profile",
+          "root": 2
+        },
+        "sketch": {
+          "ordered_source_curve_tags": [
+            115,
+            106,
+            109,
+            112
+          ],
+          "passive_id": 7,
+          "role": "sketch",
+          "root": 3
+        }
+      },
+      "stage": "edit_first"
+    },
+    {
+      "archive": "reversed_edit_second.f3d",
+      "archive_sha256": "e3de1907bd79893ebcecea008b5cb19c6b84600c510c12e339b10a78b535b244",
+      "case": "reversed",
+      "history_occurrence": {
+        "body_handle": 2,
+        "history_current_state": 10,
+        "history_previous_state": 2
+      },
+      "holdout": false,
+      "identity": {
+        "asset_uuid": "f114729c-75ce-4ebf-9a53-71bea0b44ad5",
+        "body_recipe_key": 7,
+        "body_uuid": "5c119ab9-5a1f-46ed-adfc-47806be0078a",
+        "faces": {
+          "1": [
+            "start",
+            null
+          ],
+          "2": [
+            "end",
+            null
+          ],
+          "3": [
+            "side",
+            115
+          ],
+          "4": [
+            "side",
+            106
+          ],
+          "5": [
+            "side",
+            109
+          ],
+          "6": [
+            "side",
+            112
+          ]
+        },
+        "operation": 303,
+        "side_tags": {
+          "3": 115,
+          "4": 106,
+          "5": 109,
+          "6": 112
+        }
+      },
+      "sheet_attribution": {
+        "profile": {
+          "ordered_source_curve_tags": [
+            115,
+            106,
+            109,
+            112
+          ],
+          "passive_id": 16,
+          "role": "profile",
+          "root": 2
+        },
+        "sketch": {
+          "ordered_source_curve_tags": [
+            115,
+            106,
+            109,
+            112
+          ],
+          "passive_id": 15,
+          "role": "sketch",
+          "root": 3
+        }
+      },
+      "stage": "edit_second"
+    },
+    {
+      "archive": "reversed_restored.f3d",
+      "archive_sha256": "8f64e56d930084b5f6e7aebd03e10eb27a643fef31e455713f9e534a9ef671f3",
+      "case": "reversed",
+      "history_occurrence": {
+        "body_handle": 3,
+        "history_current_state": 12,
+        "history_previous_state": 2
+      },
+      "holdout": false,
+      "identity": {
+        "asset_uuid": "f114729c-75ce-4ebf-9a53-71bea0b44ad5",
+        "body_recipe_key": 7,
+        "body_uuid": "5c119ab9-5a1f-46ed-adfc-47806be0078a",
+        "faces": {
+          "1": [
+            "start",
+            null
+          ],
+          "2": [
+            "end",
+            null
+          ],
+          "3": [
+            "side",
+            115
+          ],
+          "4": [
+            "side",
+            106
+          ],
+          "5": [
+            "side",
+            109
+          ],
+          "6": [
+            "side",
+            112
+          ]
+        },
+        "operation": 303,
+        "side_tags": {
+          "3": 115,
+          "4": 106,
+          "5": 109,
+          "6": 112
+        }
+      },
+      "sheet_attribution": {
+        "profile": {
+          "ordered_source_curve_tags": [
+            115,
+            106,
+            109,
+            112
+          ],
+          "passive_id": 20,
+          "role": "profile",
+          "root": 2
+        },
+        "sketch": {
+          "ordered_source_curve_tags": [
+            115,
+            106,
+            109,
+            112
+          ],
+          "passive_id": 19,
+          "role": "sketch",
+          "root": 3
+        }
+      },
+      "stage": "restore_second"
+    },
+    {
+      "archive": "second.f3d",
+      "archive_sha256": "ddbe761ab49380ae79de479cdeed1ba0acab9637637bc63da8edb530ec6ab2e5",
+      "case": "second",
+      "history_occurrence": {
+        "body_handle": 0,
+        "history_current_state": 4,
+        "history_previous_state": 2
+      },
+      "holdout": false,
+      "identity": {
+        "asset_uuid": "908da83c-9cda-45b8-af85-2aa580a40826",
+        "body_recipe_key": 7,
+        "body_uuid": "d914f211-168d-4d71-a62f-d7a76959d9c1",
+        "faces": {
+          "1": [
+            "start",
+            null
+          ],
+          "2": [
+            "end",
+            null
+          ],
+          "3": [
+            "side",
+            115
+          ],
+          "4": [
+            "side",
+            106
+          ],
+          "5": [
+            "side",
+            109
+          ],
+          "6": [
+            "side",
+            112
+          ]
+        },
+        "operation": 303,
+        "side_tags": {
+          "3": 115,
+          "4": 106,
+          "5": 109,
+          "6": 112
+        }
+      },
+      "sheet_attribution": {
+        "profile": {
+          "ordered_source_curve_tags": [
+            115,
+            106,
+            109,
+            112
+          ],
+          "passive_id": 4,
+          "role": "profile",
+          "root": 2
+        },
+        "sketch": {
+          "ordered_source_curve_tags": [
+            115,
+            106,
+            109,
+            112
+          ],
+          "passive_id": 3,
+          "role": "sketch",
+          "root": 3
+        }
+      },
+      "stage": "baseline"
+    },
+    {
+      "archive": "second_edit_first.f3d",
+      "archive_sha256": "6af922f88e13aa3657c867bd323c14c36826db6e097e577a804d67990a1bdced",
+      "case": "second",
+      "history_occurrence": {
+        "body_handle": 1,
+        "history_current_state": 6,
+        "history_previous_state": 2
+      },
+      "holdout": false,
+      "identity": {
+        "asset_uuid": "908da83c-9cda-45b8-af85-2aa580a40826",
+        "body_recipe_key": 7,
+        "body_uuid": "d914f211-168d-4d71-a62f-d7a76959d9c1",
+        "faces": {
+          "1": [
+            "start",
+            null
+          ],
+          "2": [
+            "end",
+            null
+          ],
+          "3": [
+            "side",
+            115
+          ],
+          "4": [
+            "side",
+            106
+          ],
+          "5": [
+            "side",
+            109
+          ],
+          "6": [
+            "side",
+            112
+          ]
+        },
+        "operation": 303,
+        "side_tags": {
+          "3": 115,
+          "4": 106,
+          "5": 109,
+          "6": 112
+        }
+      },
+      "sheet_attribution": {
+        "profile": {
+          "ordered_source_curve_tags": [
+            115,
+            106,
+            109,
+            112
+          ],
+          "passive_id": 8,
+          "role": "profile",
+          "root": 2
+        },
+        "sketch": {
+          "ordered_source_curve_tags": [
+            115,
+            106,
+            109,
+            112
+          ],
+          "passive_id": 7,
+          "role": "sketch",
+          "root": 3
+        }
+      },
+      "stage": "edit_first"
+    },
+    {
+      "archive": "second_edit_second.f3d",
+      "archive_sha256": "b137c82f65801d7fedd657b4b1262a24d396f1fa909b92b3d781080259009a6a",
+      "case": "second",
+      "history_occurrence": {
+        "body_handle": 2,
+        "history_current_state": 10,
+        "history_previous_state": 2
+      },
+      "holdout": false,
+      "identity": {
+        "asset_uuid": "908da83c-9cda-45b8-af85-2aa580a40826",
+        "body_recipe_key": 7,
+        "body_uuid": "d914f211-168d-4d71-a62f-d7a76959d9c1",
+        "faces": {
+          "1": [
+            "start",
+            null
+          ],
+          "2": [
+            "end",
+            null
+          ],
+          "3": [
+            "side",
+            115
+          ],
+          "4": [
+            "side",
+            106
+          ],
+          "5": [
+            "side",
+            109
+          ],
+          "6": [
+            "side",
+            112
+          ]
+        },
+        "operation": 303,
+        "side_tags": {
+          "3": 115,
+          "4": 106,
+          "5": 109,
+          "6": 112
+        }
+      },
+      "sheet_attribution": {
+        "profile": {
+          "ordered_source_curve_tags": [
+            115,
+            106,
+            109,
+            112
+          ],
+          "passive_id": 16,
+          "role": "profile",
+          "root": 2
+        },
+        "sketch": {
+          "ordered_source_curve_tags": [
+            115,
+            106,
+            109,
+            112
+          ],
+          "passive_id": 15,
+          "role": "sketch",
+          "root": 3
+        }
+      },
+      "stage": "edit_second"
+    },
+    {
+      "archive": "second_restored.f3d",
+      "archive_sha256": "9ac3295e8587bbdd15edce94f9805c34073e6d185cd92ab6c2cdae52cdfba1a0",
+      "case": "second",
+      "history_occurrence": {
+        "body_handle": 3,
+        "history_current_state": 12,
+        "history_previous_state": 2
+      },
+      "holdout": false,
+      "identity": {
+        "asset_uuid": "908da83c-9cda-45b8-af85-2aa580a40826",
+        "body_recipe_key": 7,
+        "body_uuid": "d914f211-168d-4d71-a62f-d7a76959d9c1",
+        "faces": {
+          "1": [
+            "start",
+            null
+          ],
+          "2": [
+            "end",
+            null
+          ],
+          "3": [
+            "side",
+            115
+          ],
+          "4": [
+            "side",
+            106
+          ],
+          "5": [
+            "side",
+            109
+          ],
+          "6": [
+            "side",
+            112
+          ]
+        },
+        "operation": 303,
+        "side_tags": {
+          "3": 115,
+          "4": 106,
+          "5": 109,
+          "6": 112
+        }
+      },
+      "sheet_attribution": {
+        "profile": {
+          "ordered_source_curve_tags": [
+            115,
+            106,
+            109,
+            112
+          ],
+          "passive_id": 20,
+          "role": "profile",
+          "root": 2
+        },
+        "sketch": {
+          "ordered_source_curve_tags": [
+            115,
+            106,
+            109,
+            112
+          ],
+          "passive_id": 19,
+          "role": "sketch",
+          "root": 3
+        }
+      },
+      "stage": "restore_second"
+    },
+    {
+      "archive": "swapped.f3d",
+      "archive_sha256": "c5653fa661f56cba4b74b56457cccfdf5e0f4fb397a9319573f60f3a833e04ea",
+      "case": "swapped",
+      "history_occurrence": {
+        "body_handle": 0,
+        "history_current_state": 4,
+        "history_previous_state": 2
+      },
+      "holdout": false,
+      "identity": {
+        "asset_uuid": "23102720-a3d8-457e-9edc-4288d2f42d26",
+        "body_recipe_key": 7,
+        "body_uuid": "ec7a1d5a-4bb4-45b6-b9de-509c945fc822",
+        "faces": {
+          "1": [
+            "start",
+            null
+          ],
+          "2": [
+            "end",
+            null
+          ],
+          "3": [
+            "side",
+            115
+          ],
+          "4": [
+            "side",
+            106
+          ],
+          "5": [
+            "side",
+            109
+          ],
+          "6": [
+            "side",
+            112
+          ]
+        },
+        "operation": 303,
+        "side_tags": {
+          "3": 115,
+          "4": 106,
+          "5": 109,
+          "6": 112
+        }
+      },
+      "sheet_attribution": {
+        "profile": {
+          "ordered_source_curve_tags": [
+            115,
+            106,
+            109,
+            112
+          ],
+          "passive_id": 4,
+          "role": "profile",
+          "root": 2
+        },
+        "sketch": {
+          "ordered_source_curve_tags": [
+            115,
+            106,
+            109,
+            112
+          ],
+          "passive_id": 3,
+          "role": "sketch",
+          "root": 3
+        }
+      },
+      "stage": "baseline"
+    },
+    {
+      "archive": "swapped_edit_first.f3d",
+      "archive_sha256": "cbf7a0e2f36fa7621f9fbc1d0a1f50e309b4bf02b06707459adc7acddb305f2c",
+      "case": "swapped",
+      "history_occurrence": {
+        "body_handle": 1,
+        "history_current_state": 6,
+        "history_previous_state": 2
+      },
+      "holdout": false,
+      "identity": {
+        "asset_uuid": "23102720-a3d8-457e-9edc-4288d2f42d26",
+        "body_recipe_key": 7,
+        "body_uuid": "ec7a1d5a-4bb4-45b6-b9de-509c945fc822",
+        "faces": {
+          "1": [
+            "start",
+            null
+          ],
+          "2": [
+            "end",
+            null
+          ],
+          "3": [
+            "side",
+            115
+          ],
+          "4": [
+            "side",
+            106
+          ],
+          "5": [
+            "side",
+            109
+          ],
+          "6": [
+            "side",
+            112
+          ]
+        },
+        "operation": 303,
+        "side_tags": {
+          "3": 115,
+          "4": 106,
+          "5": 109,
+          "6": 112
+        }
+      },
+      "sheet_attribution": {
+        "profile": {
+          "ordered_source_curve_tags": [
+            115,
+            106,
+            109,
+            112
+          ],
+          "passive_id": 8,
+          "role": "profile",
+          "root": 2
+        },
+        "sketch": {
+          "ordered_source_curve_tags": [
+            115,
+            106,
+            109,
+            112
+          ],
+          "passive_id": 7,
+          "role": "sketch",
+          "root": 3
+        }
+      },
+      "stage": "edit_first"
+    },
+    {
+      "archive": "swapped_edit_second.f3d",
+      "archive_sha256": "c02670a1a5481692792700b668f5e674091116a78f7677d17d30f1091fd829ff",
+      "case": "swapped",
+      "history_occurrence": {
+        "body_handle": 2,
+        "history_current_state": 10,
+        "history_previous_state": 2
+      },
+      "holdout": false,
+      "identity": {
+        "asset_uuid": "23102720-a3d8-457e-9edc-4288d2f42d26",
+        "body_recipe_key": 7,
+        "body_uuid": "ec7a1d5a-4bb4-45b6-b9de-509c945fc822",
+        "faces": {
+          "1": [
+            "start",
+            null
+          ],
+          "2": [
+            "end",
+            null
+          ],
+          "3": [
+            "side",
+            115
+          ],
+          "4": [
+            "side",
+            106
+          ],
+          "5": [
+            "side",
+            109
+          ],
+          "6": [
+            "side",
+            112
+          ]
+        },
+        "operation": 303,
+        "side_tags": {
+          "3": 115,
+          "4": 106,
+          "5": 109,
+          "6": 112
+        }
+      },
+      "sheet_attribution": {
+        "profile": {
+          "ordered_source_curve_tags": [
+            115,
+            106,
+            109,
+            112
+          ],
+          "passive_id": 16,
+          "role": "profile",
+          "root": 2
+        },
+        "sketch": {
+          "ordered_source_curve_tags": [
+            115,
+            106,
+            109,
+            112
+          ],
+          "passive_id": 15,
+          "role": "sketch",
+          "root": 3
+        }
+      },
+      "stage": "edit_second"
+    },
+    {
+      "archive": "swapped_restored.f3d",
+      "archive_sha256": "688ef3ec4a099faac3177c016dda09f61c1c4600d1c7778457bcc26dbbe078e7",
+      "case": "swapped",
+      "history_occurrence": {
+        "body_handle": 3,
+        "history_current_state": 12,
+        "history_previous_state": 2
+      },
+      "holdout": false,
+      "identity": {
+        "asset_uuid": "23102720-a3d8-457e-9edc-4288d2f42d26",
+        "body_recipe_key": 7,
+        "body_uuid": "ec7a1d5a-4bb4-45b6-b9de-509c945fc822",
+        "faces": {
+          "1": [
+            "start",
+            null
+          ],
+          "2": [
+            "end",
+            null
+          ],
+          "3": [
+            "side",
+            115
+          ],
+          "4": [
+            "side",
+            106
+          ],
+          "5": [
+            "side",
+            109
+          ],
+          "6": [
+            "side",
+            112
+          ]
+        },
+        "operation": 303,
+        "side_tags": {
+          "3": 115,
+          "4": 106,
+          "5": 109,
+          "6": 112
+        }
+      },
+      "sheet_attribution": {
+        "profile": {
+          "ordered_source_curve_tags": [
+            115,
+            106,
+            109,
+            112
+          ],
+          "passive_id": 20,
+          "role": "profile",
+          "root": 2
+        },
+        "sketch": {
+          "ordered_source_curve_tags": [
+            115,
+            106,
+            109,
+            112
+          ],
+          "passive_id": 19,
+          "role": "sketch",
+          "root": 3
+        }
+      },
+      "stage": "restore_second"
+    }
+  ],
+  "totals": {
+    "archives": 46,
+    "changed_handle_and_state_occurrences": 33,
+    "correlated_faces": 276,
+    "encoded_refusals": 4,
+    "holdout_archives": 8,
+    "persistent_lifecycle_groups": 11,
+    "saved_sheets": 92,
+    "sheet_attributions": 736,
+    "sheet_uses": 368
+  }
+}

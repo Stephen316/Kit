@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "material_control": {
+    "physical_name": "Kit Generic Material",
+    "density_kg_per_cm3": 0.001,
+    "rgba": [0.8, 0.8, 0.8, 1.0]
+  },
+  "cases": [
+    {"case": "FullDiscovery", "held_out": false, "edit_mm": 29.375, "request": {"title": "Full discovery span", "mode": "symmetric_full", "x_mm": 12.375, "y_mm": -4.625, "radius_mm": 3.75, "distance_mm": 26.5}},
+    {"case": "FullFractional", "held_out": true, "edit_mm": 26.219, "request": {"title": "Full fractional span", "mode": "symmetric_full", "x_mm": -17.33, "y_mm": 53.19, "radius_mm": 0.683, "distance_mm": 31.335}},
+    {"case": "FullShallow", "held_out": true, "edit_mm": 0.319, "request": {"title": "Full shallow span", "mode": "symmetric_full", "x_mm": 0.0, "y_mm": -102.125, "radius_mm": 13.7, "distance_mm": 0.073}},
+    {"case": "HalfDiscovery", "held_out": false, "edit_mm": 9.8125, "request": {"title": "Half discovery span", "mode": "symmetric_half", "x_mm": 3.125, "y_mm": -21.5, "radius_mm": 9.125, "distance_mm": 7.625}},
+    {"case": "HalfFractional", "held_out": true, "edit_mm": 35.141, "request": {"title": "Half fractional span", "mode": "symmetric_half", "x_mm": -48.017, "y_mm": -11.793, "radius_mm": 0.462, "distance_mm": 37.953}},
+    {"case": "HalfShallow", "held_out": true, "edit_mm": 0.7521, "request": {"title": "Half shallow span", "mode": "symmetric_half", "x_mm": 87.4375, "y_mm": 28.34375, "radius_mm": 5.03125, "distance_mm": 0.3963}},
+    {"case": "ReverseDiscovery", "held_out": false, "edit_mm": 19.1875, "request": {"title": "Reverse discovery span", "mode": "reverse", "x_mm": -4.625, "y_mm": -18.25, "radius_mm": 7.875, "distance_mm": 15.375}},
+    {"case": "ReverseFractional", "held_out": true, "edit_mm": 2.741, "request": {"title": "Reverse fractional span", "mode": "reverse", "x_mm": 62.057, "y_mm": -37.191, "radius_mm": 19.817, "distance_mm": 4.329}},
+    {"case": "ReverseLong", "held_out": true, "edit_mm": 75.975, "request": {"title": "Reverse long span", "mode": "reverse", "x_mm": -25.9375, "y_mm": 45.875, "radius_mm": 0.573, "distance_mm": 83.913}}
+  ]
+}

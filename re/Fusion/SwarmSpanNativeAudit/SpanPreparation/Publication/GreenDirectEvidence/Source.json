@@ -1,0 +1,919 @@
+{
+  "$type": "CadDocument",
+  "assembly": null,
+  "bodies": {
+    "$tuple": [
+      {
+        "$type": "Body",
+        "attributes": {},
+        "final_feature_id": "extrusion",
+        "id": "cylinder",
+        "material_id": "appearance",
+        "name": "Green target cylinder",
+        "provenance": null,
+        "topology": {
+          "$type": "TopologySummary",
+          "bounding_box": {
+            "$type": "BoundingBox",
+            "maximum": {
+              "$type": "Vector3",
+              "x": 37.5,
+              "y": -37.5,
+              "z": 8.9375
+            },
+            "minimum": {
+              "$type": "Vector3",
+              "x": 26.25,
+              "y": -48.75,
+              "z": -29.315
+            }
+          },
+          "edge_count": 2,
+          "face_count": 3,
+          "shell_count": 1,
+          "solid_count": 1,
+          "surface_area": 1550.758856151219,
+          "valid": true,
+          "vertex_count": 2,
+          "volume": 3802.3732857409877
+        }
+      }
+    ]
+  },
+  "brep": {
+    "$type": "BrepModel",
+    "bodies": {
+      "$tuple": [
+        {
+          "$type": "BrepBody",
+          "attributes": {},
+          "design_body_id": "cylinder",
+          "id": "cylinder-sweep-body",
+          "provenance": null,
+          "region_ids": {
+            "$tuple": [
+              "cylinder-sweep-region"
+            ]
+          },
+          "transform": {
+            "$type": "Transform",
+            "origin": {
+              "$type": "Vector3",
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "x_axis": {
+              "$type": "Vector3",
+              "x": 1.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "y_axis": {
+              "$type": "Vector3",
+              "x": 0.0,
+              "y": 1.0,
+              "z": 0.0
+            },
+            "z_axis": {
+              "$type": "Vector3",
+              "x": 0.0,
+              "y": 0.0,
+              "z": 1.0
+            }
+          },
+          "vertex_ids": {
+            "$tuple": []
+          },
+          "wire_ids": {
+            "$tuple": []
+          }
+        }
+      ]
+    },
+    "coedges": {
+      "$tuple": [
+        {
+          "$type": "BrepCoedge",
+          "attributes": {},
+          "edge_id": "cylinder-sweep-orbit-1-edge",
+          "id": "cylinder-sweep-side-0-loop-0-use",
+          "pcurve_id": "",
+          "provenance": null,
+          "reversed": true
+        },
+        {
+          "$type": "BrepCoedge",
+          "attributes": {},
+          "edge_id": "cylinder-sweep-orbit-1-edge",
+          "id": "cylinder-sweep-side-1-loop-0-use",
+          "pcurve_id": "",
+          "provenance": null,
+          "reversed": false
+        },
+        {
+          "$type": "BrepCoedge",
+          "attributes": {},
+          "edge_id": "cylinder-sweep-orbit-2-edge",
+          "id": "cylinder-sweep-side-1-loop-1-use",
+          "pcurve_id": "",
+          "provenance": null,
+          "reversed": true
+        },
+        {
+          "$type": "BrepCoedge",
+          "attributes": {},
+          "edge_id": "cylinder-sweep-orbit-2-edge",
+          "id": "cylinder-sweep-side-2-loop-0-use",
+          "pcurve_id": "",
+          "provenance": null,
+          "reversed": false
+        }
+      ]
+    },
+    "curves": {
+      "$tuple": [
+        {
+          "$type": "CircleCurve",
+          "attributes": {},
+          "axis": {
+            "$type": "Vector3",
+            "x": 0.0,
+            "y": 0.0,
+            "z": 1.0
+          },
+          "center": {
+            "$type": "Vector3",
+            "x": 31.875,
+            "y": -43.125,
+            "z": -29.315
+          },
+          "id": "cylinder-sweep-orbit-1-curve",
+          "provenance": null,
+          "radius": 5.625,
+          "reference_direction": {
+            "$type": "Vector3",
+            "x": 1.0,
+            "y": 0.0,
+            "z": 0.0
+          }
+        },
+        {
+          "$type": "CircleCurve",
+          "attributes": {},
+          "axis": {
+            "$type": "Vector3",
+            "x": 0.0,
+            "y": 0.0,
+            "z": 1.0
+          },
+          "center": {
+            "$type": "Vector3",
+            "x": 31.875,
+            "y": -43.125,
+            "z": 8.9375
+          },
+          "id": "cylinder-sweep-orbit-2-curve",
+          "provenance": null,
+          "radius": 5.625,
+          "reference_direction": {
+            "$type": "Vector3",
+            "x": 1.0,
+            "y": 0.0,
+            "z": 0.0
+          }
+        }
+      ]
+    },
+    "edges": {
+      "$tuple": [
+        {
+          "$type": "BrepEdge",
+          "attributes": {},
+          "curve_id": "cylinder-sweep-orbit-1-curve",
+          "degenerate": false,
+          "end_parameter": 6.283185307179586,
+          "end_vertex_id": "cylinder-sweep-orbit-1-vertex",
+          "id": "cylinder-sweep-orbit-1-edge",
+          "provenance": null,
+          "start_parameter": 0.0,
+          "start_vertex_id": "cylinder-sweep-orbit-1-vertex",
+          "tolerance": 0.0
+        },
+        {
+          "$type": "BrepEdge",
+          "attributes": {},
+          "curve_id": "cylinder-sweep-orbit-2-curve",
+          "degenerate": false,
+          "end_parameter": 6.283185307179586,
+          "end_vertex_id": "cylinder-sweep-orbit-2-vertex",
+          "id": "cylinder-sweep-orbit-2-edge",
+          "provenance": null,
+          "start_parameter": 0.0,
+          "start_vertex_id": "cylinder-sweep-orbit-2-vertex",
+          "tolerance": 0.0
+        }
+      ]
+    },
+    "face_uses": {
+      "$tuple": [
+        {
+          "$type": "BrepFaceUse",
+          "attributes": {},
+          "face_id": "cylinder-sweep-side-0-face",
+          "id": "cylinder-sweep-side-0-face-use",
+          "provenance": null,
+          "reversed": false
+        },
+        {
+          "$type": "BrepFaceUse",
+          "attributes": {},
+          "face_id": "cylinder-sweep-side-1-face",
+          "id": "cylinder-sweep-side-1-face-use",
+          "provenance": null,
+          "reversed": false
+        },
+        {
+          "$type": "BrepFaceUse",
+          "attributes": {},
+          "face_id": "cylinder-sweep-side-2-face",
+          "id": "cylinder-sweep-side-2-face-use",
+          "provenance": null,
+          "reversed": false
+        }
+      ]
+    },
+    "faces": {
+      "$tuple": [
+        {
+          "$type": "BrepFace",
+          "attributes": {},
+          "id": "cylinder-sweep-side-0-face",
+          "loop_ids": {
+            "$tuple": [
+              "cylinder-sweep-side-0-loop-0"
+            ]
+          },
+          "provenance": null,
+          "same_sense": true,
+          "surface_id": "cylinder-sweep-side-0-surface",
+          "tolerance": 0.0
+        },
+        {
+          "$type": "BrepFace",
+          "attributes": {},
+          "id": "cylinder-sweep-side-1-face",
+          "loop_ids": {
+            "$tuple": [
+              "cylinder-sweep-side-1-loop-0",
+              "cylinder-sweep-side-1-loop-1"
+            ]
+          },
+          "provenance": null,
+          "same_sense": true,
+          "surface_id": "cylinder-sweep-side-1-surface",
+          "tolerance": 0.0
+        },
+        {
+          "$type": "BrepFace",
+          "attributes": {},
+          "id": "cylinder-sweep-side-2-face",
+          "loop_ids": {
+            "$tuple": [
+              "cylinder-sweep-side-2-loop-0"
+            ]
+          },
+          "provenance": null,
+          "same_sense": true,
+          "surface_id": "cylinder-sweep-side-2-surface",
+          "tolerance": 0.0
+        }
+      ]
+    },
+    "loops": {
+      "$tuple": [
+        {
+          "$type": "BrepLoop",
+          "attributes": {},
+          "coedge_ids": {
+            "$tuple": [
+              "cylinder-sweep-side-0-loop-0-use"
+            ]
+          },
+          "id": "cylinder-sweep-side-0-loop-0",
+          "outer": true,
+          "provenance": null
+        },
+        {
+          "$type": "BrepLoop",
+          "attributes": {},
+          "coedge_ids": {
+            "$tuple": [
+              "cylinder-sweep-side-1-loop-0-use"
+            ]
+          },
+          "id": "cylinder-sweep-side-1-loop-0",
+          "outer": true,
+          "provenance": null
+        },
+        {
+          "$type": "BrepLoop",
+          "attributes": {},
+          "coedge_ids": {
+            "$tuple": [
+              "cylinder-sweep-side-1-loop-1-use"
+            ]
+          },
+          "id": "cylinder-sweep-side-1-loop-1",
+          "outer": false,
+          "provenance": null
+        },
+        {
+          "$type": "BrepLoop",
+          "attributes": {},
+          "coedge_ids": {
+            "$tuple": [
+              "cylinder-sweep-side-2-loop-0-use"
+            ]
+          },
+          "id": "cylinder-sweep-side-2-loop-0",
+          "outer": true,
+          "provenance": null
+        }
+      ]
+    },
+    "pcurves": {
+      "$tuple": []
+    },
+    "regions": {
+      "$tuple": [
+        {
+          "$type": "BrepRegion",
+          "attributes": {},
+          "id": "cylinder-sweep-region",
+          "provenance": null,
+          "shell_use_ids": {
+            "$tuple": [
+              "cylinder-sweep-shell-use"
+            ]
+          },
+          "solid": true
+        }
+      ]
+    },
+    "schema_version": "1.0",
+    "shell_uses": {
+      "$tuple": [
+        {
+          "$type": "BrepShellUse",
+          "attributes": {},
+          "id": "cylinder-sweep-shell-use",
+          "provenance": null,
+          "reversed": false,
+          "shell_id": "cylinder-sweep-shell"
+        }
+      ]
+    },
+    "shells": {
+      "$tuple": [
+        {
+          "$type": "BrepShell",
+          "attributes": {},
+          "closed": true,
+          "face_use_ids": {
+            "$tuple": [
+              "cylinder-sweep-side-0-face-use",
+              "cylinder-sweep-side-1-face-use",
+              "cylinder-sweep-side-2-face-use"
+            ]
+          },
+          "id": "cylinder-sweep-shell",
+          "provenance": null
+        }
+      ]
+    },
+    "surfaces": {
+      "$tuple": [
+        {
+          "$type": "PlaneSurface",
+          "attributes": {},
+          "id": "cylinder-sweep-side-0-surface",
+          "normal": {
+            "$type": "Vector3",
+            "x": -0.0,
+            "y": -0.0,
+            "z": -1.0
+          },
+          "origin": {
+            "$type": "Vector3",
+            "x": 31.875,
+            "y": -43.125,
+            "z": -29.315
+          },
+          "provenance": null,
+          "reference_direction": {
+            "$type": "Vector3",
+            "x": 1.0,
+            "y": 0.0,
+            "z": 0.0
+          }
+        },
+        {
+          "$type": "CylinderSurface",
+          "attributes": {},
+          "axis": {
+            "$type": "Vector3",
+            "x": 0.0,
+            "y": 0.0,
+            "z": 1.0
+          },
+          "id": "cylinder-sweep-side-1-surface",
+          "origin": {
+            "$type": "Vector3",
+            "x": 31.875,
+            "y": -43.125,
+            "z": -29.315
+          },
+          "provenance": null,
+          "radius": 5.625,
+          "reference_direction": {
+            "$type": "Vector3",
+            "x": 1.0,
+            "y": 0.0,
+            "z": 0.0
+          }
+        },
+        {
+          "$type": "PlaneSurface",
+          "attributes": {},
+          "id": "cylinder-sweep-side-2-surface",
+          "normal": {
+            "$type": "Vector3",
+            "x": 0.0,
+            "y": 0.0,
+            "z": 1.0
+          },
+          "origin": {
+            "$type": "Vector3",
+            "x": 31.875,
+            "y": -43.125,
+            "z": 8.9375
+          },
+          "provenance": null,
+          "reference_direction": {
+            "$type": "Vector3",
+            "x": 1.0,
+            "y": 0.0,
+            "z": 0.0
+          }
+        }
+      ]
+    },
+    "vertices": {
+      "$tuple": [
+        {
+          "$type": "BrepVertex",
+          "attributes": {},
+          "id": "cylinder-sweep-orbit-1-vertex",
+          "point": {
+            "$type": "Vector3",
+            "x": 37.5,
+            "y": -43.125,
+            "z": -29.315
+          },
+          "provenance": null,
+          "tolerance": 0.0
+        },
+        {
+          "$type": "BrepVertex",
+          "attributes": {},
+          "id": "cylinder-sweep-orbit-2-vertex",
+          "point": {
+            "$type": "Vector3",
+            "x": 37.5,
+            "y": -43.125,
+            "z": 8.9375
+          },
+          "provenance": null,
+          "tolerance": 0.0
+        }
+      ]
+    },
+    "wires": {
+      "$tuple": []
+    }
+  },
+  "brep_payloads": {
+    "$tuple": []
+  },
+  "capabilities": {
+    "$frozenset": []
+  },
+  "configurations": {
+    "$tuple": [
+      {
+        "$type": "Configuration",
+        "active": true,
+        "attributes": {},
+        "id": "default",
+        "name": "Distinct finish green holdout",
+        "overrides": {
+          "$tuple": []
+        },
+        "parent_id": null,
+        "suppressed_feature_ids": {
+          "$tuple": []
+        }
+      }
+    ]
+  },
+  "diagnostics": {
+    "$tuple": []
+  },
+  "feature_timeline": {
+    "$tuple": [
+      {
+        "$type": "FeatureStep",
+        "attributes": {},
+        "configuration_states": {
+          "$tuple": []
+        },
+        "definition": null,
+        "id": "reference",
+        "input_feature_ids": {
+          "$tuple": []
+        },
+        "kind": {
+          "$enum": "FeatureKind",
+          "value": "reference"
+        },
+        "name": "Displaced green circle",
+        "operation": null,
+        "order": 0,
+        "output_body_ids": {
+          "$tuple": []
+        },
+        "parameter_ids": {
+          "$tuple": []
+        },
+        "provenance": null,
+        "selection_ids": {
+          "$tuple": []
+        },
+        "sketch_id": "profile",
+        "suppressed": false
+      },
+      {
+        "$type": "FeatureStep",
+        "attributes": {},
+        "configuration_states": {
+          "$tuple": []
+        },
+        "definition": {
+          "$type": "DistanceExtrude",
+          "against_parameter_id": "against",
+          "along_parameter_id": "along",
+          "direction": {
+            "$type": "Vector3",
+            "x": 0,
+            "y": 0,
+            "z": 1
+          },
+          "second_taper_id": "second",
+          "side_mode": "two_sided",
+          "start_offset_id": null,
+          "taper_parameter_id": "taper"
+        },
+        "id": "extrusion",
+        "input_feature_ids": {
+          "$tuple": [
+            "reference"
+          ]
+        },
+        "kind": {
+          "$enum": "FeatureKind",
+          "value": "extrusion"
+        },
+        "name": "Green unequal span",
+        "operation": {
+          "$enum": "BooleanOperation",
+          "value": "create"
+        },
+        "order": 1,
+        "output_body_ids": {
+          "$tuple": [
+            "cylinder"
+          ]
+        },
+        "parameter_ids": {
+          "$tuple": [
+            "along",
+            "taper",
+            "against",
+            "second"
+          ]
+        },
+        "provenance": null,
+        "selection_ids": {
+          "$tuple": []
+        },
+        "sketch_id": "profile",
+        "suppressed": false
+      }
+    ]
+  },
+  "materials": {
+    "$tuple": [
+      {
+        "$type": "MaterialRecord",
+        "color_value": {
+          "$tuple": [
+            0.0,
+            1.0,
+            0.0,
+            1.0
+          ]
+        },
+        "density": 2365.0,
+        "id": "appearance",
+        "name": "Preparation target green"
+      }
+    ]
+  },
+  "meshes": {
+    "$tuple": []
+  },
+  "metadata": {},
+  "parameters": {
+    "$tuple": [
+      {
+        "$type": "Parameter",
+        "attributes": {},
+        "expression": {
+          "$type": "Expression",
+          "language": "kit",
+          "parameter_ids": {
+            "$tuple": []
+          },
+          "source": "8.93750 mm"
+        },
+        "id": "along",
+        "name": "d1",
+        "owner_id": "extrusion",
+        "provenance": null,
+        "role": {
+          "$enum": "ParameterRole",
+          "value": "driving"
+        },
+        "value": {
+          "$type": "ParameterValue",
+          "kind": {
+            "$enum": "ValueKind",
+            "value": "length"
+          },
+          "unit": "mm",
+          "value": 8.9375
+        }
+      },
+      {
+        "$type": "Parameter",
+        "attributes": {},
+        "expression": {
+          "$type": "Expression",
+          "language": "kit",
+          "parameter_ids": {
+            "$tuple": []
+          },
+          "source": "0.0 deg"
+        },
+        "id": "taper",
+        "name": "d2",
+        "owner_id": "extrusion",
+        "provenance": null,
+        "role": {
+          "$enum": "ParameterRole",
+          "value": "driving"
+        },
+        "value": {
+          "$type": "ParameterValue",
+          "kind": {
+            "$enum": "ValueKind",
+            "value": "angle"
+          },
+          "unit": "rad",
+          "value": 0.0
+        }
+      },
+      {
+        "$type": "Parameter",
+        "attributes": {},
+        "expression": {
+          "$type": "Expression",
+          "language": "kit",
+          "parameter_ids": {
+            "$tuple": []
+          },
+          "source": "29.31500 mm"
+        },
+        "id": "against",
+        "name": "d3",
+        "owner_id": "extrusion",
+        "provenance": null,
+        "role": {
+          "$enum": "ParameterRole",
+          "value": "driving"
+        },
+        "value": {
+          "$type": "ParameterValue",
+          "kind": {
+            "$enum": "ValueKind",
+            "value": "length"
+          },
+          "unit": "mm",
+          "value": 29.315
+        }
+      },
+      {
+        "$type": "Parameter",
+        "attributes": {},
+        "expression": {
+          "$type": "Expression",
+          "language": "kit",
+          "parameter_ids": {
+            "$tuple": []
+          },
+          "source": "0.0 deg"
+        },
+        "id": "second",
+        "name": "d4",
+        "owner_id": "extrusion",
+        "provenance": null,
+        "role": {
+          "$enum": "ParameterRole",
+          "value": "driving"
+        },
+        "value": {
+          "$type": "ParameterValue",
+          "kind": {
+            "$enum": "ValueKind",
+            "value": "angle"
+          },
+          "unit": "rad",
+          "value": 0.0
+        }
+      }
+    ]
+  },
+  "schema_version": "1.0",
+  "selections": {
+    "$tuple": []
+  },
+  "sketches": {
+    "$tuple": [
+      {
+        "$type": "Sketch",
+        "attributes": {},
+        "closed_profile_entity_ids": {
+          "$tuple": [
+            {
+              "$tuple": [
+                "circle"
+              ]
+            }
+          ]
+        },
+        "constraints": {
+          "$tuple": []
+        },
+        "entities": {
+          "$tuple": [
+            {
+              "$type": "SketchEntity",
+              "attributes": {},
+              "construction": false,
+              "fixed": true,
+              "geometry": {
+                "$type": "PointGeometry",
+                "point": {
+                  "$type": "Vector2",
+                  "x": 0,
+                  "y": 0
+                }
+              },
+              "id": "origin",
+              "kind": {
+                "$enum": "GeometryKind",
+                "value": "point"
+              },
+              "provenance": null
+            },
+            {
+              "$type": "SketchEntity",
+              "attributes": {},
+              "construction": false,
+              "fixed": false,
+              "geometry": {
+                "$type": "PointGeometry",
+                "point": {
+                  "$type": "Vector2",
+                  "x": 31.875,
+                  "y": -43.125
+                }
+              },
+              "id": "center",
+              "kind": {
+                "$enum": "GeometryKind",
+                "value": "point"
+              },
+              "provenance": null
+            },
+            {
+              "$type": "SketchEntity",
+              "attributes": {
+                "center_point_id": "center"
+              },
+              "construction": false,
+              "fixed": false,
+              "geometry": {
+                "$type": "CircleGeometry",
+                "center": {
+                  "$type": "Vector2",
+                  "x": 31.875,
+                  "y": -43.125
+                },
+                "radius": 5.625
+              },
+              "id": "circle",
+              "kind": {
+                "$enum": "GeometryKind",
+                "value": "circle"
+              },
+              "provenance": null
+            }
+          ]
+        },
+        "id": "profile",
+        "name": "Displaced green circle",
+        "parameter_ids": {
+          "$tuple": []
+        },
+        "provenance": null,
+        "support_plane_id": "plane",
+        "suppressed": false
+      }
+    ]
+  },
+  "source": {
+    "$type": "CadSource",
+    "application_version": "",
+    "attributes": {},
+    "container_version": "",
+    "format_id": "interchange.json",
+    "path": "",
+    "sha256": ""
+  },
+  "support_planes": {
+    "$tuple": [
+      {
+        "$type": "SupportPlane",
+        "attributes": {},
+        "id": "plane",
+        "name": "XY",
+        "offset_parameter_id": null,
+        "provenance": null,
+        "support_selection_id": null,
+        "transform": {
+          "$type": "Transform",
+          "origin": {
+            "$type": "Vector3",
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "x_axis": {
+            "$type": "Vector3",
+            "x": 1.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "y_axis": {
+            "$type": "Vector3",
+            "x": 0.0,
+            "y": 1.0,
+            "z": 0.0
+          },
+          "z_axis": {
+            "$type": "Vector3",
+            "x": 0.0,
+            "y": 0.0,
+            "z": 1.0
+          }
+        }
+      }
+    ]
+  },
+  "units": {
+    "$enum": "UnitSystem",
+    "value": "mm"
+  }
+}

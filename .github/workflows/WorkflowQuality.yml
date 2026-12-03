@@ -65,6 +65,70 @@ jobs:
           tests/Policy/Scheduling/SchedulerFlowTests.py
           tests/Policy/InlinePhaseTests.py
 
+  conversion-preflight:
+    if: github.event_name == 'pull_request'
+    name: Conversion contract compatibility
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      KIT_RESEARCH_CHECKOUT: ${{ github.workspace }}/ResearchCheckout
+    steps:
+      - name: Checkout candidate CLI source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - *ReadPhase
+
+      - name: Checkout candidate research tools separately
+        if: steps.phase.outputs.phase == 'legacy' || steps.phase.outputs.phase == 'pull_request'
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.sha }}
+          path: ResearchCheckout
+          fetch-depth: 1
+          sparse-checkout: |
+            src
+            re/Fusion/RimFilletPack
+          persist-credentials: false
+
+      - name: Set up uv
+        if: steps.phase.outputs.phase == 'legacy' || steps.phase.outputs.phase == 'pull_request'
+        uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+        with:
+          version: "0.12.5"
+          enable-cache: true
+          cache-dependency-glob: uv.lock
+
+      - name: Install CLI and compatibility dependencies
+        if: steps.phase.outputs.phase == 'legacy' || steps.phase.outputs.phase == 'pull_request'
+        run: uv sync --frozen --no-default-groups --extra dev --group codec-promotion --python 3.14
+
+      - name: Exercise serialization and conversion refusal contracts
+        id: tests
+        if: steps.phase.outputs.phase == 'legacy' || steps.phase.outputs.phase == 'pull_request'
+        run: |
+          mkdir -p "${RUNNER_TEMP}/ConversionContracts"
+          uv run --no-sync --python 3.14 python -m pytest -v -p no:cacheprovider \
+            --durations=20 \
+            --report-log="${RUNNER_TEMP}/ConversionContracts/Report.jsonl" \
+            tests/Interchange/Document/DocumentTests.py \
+            tests/Interchange/Compatibility/PythonCompatibilityTests.py \
+            tests/Convert/Api/Fusion/SourceAttributes/SourceAttrTests.py \
+            tests/Convert/Api/Fusion/SourceAttributes/SourceWireTests.py \
+            tests/Convert/Integration/Fusion/RimFillet/Public/RimReadTests.py \
+            tests/CliResearch/RimFillets/ConversionTests.py \
+            tests/Convert/Integration/Solidworks/Reverse/SourceGuardTests.py
+
+      - name: Preserve conversion contract outcomes
+        if: always() && (steps.phase.outputs.phase == 'legacy' || steps.phase.outputs.phase == 'pull_request') && steps.tests.outcome != 'skipped'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: ConversionContracts-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/ConversionContracts
+          if-no-files-found: error
+          retention-days: 14
+
   bandit-preflight:
     if: github.event_name == 'pull_request'
     name: Bandit preflight

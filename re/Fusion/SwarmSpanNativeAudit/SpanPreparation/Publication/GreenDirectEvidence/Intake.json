@@ -1,0 +1,52 @@
+{
+  "application_build": "2706.1.17",
+  "approved_request_sha256": "3399bc6e6fbc25a3ca43ff79b03954d516537b8c942c39bc95c494dd46e5cd5a",
+  "candidate_sha256": "23f2faa5f5d4516f79101df9c45c6d0978d05f08d99d76f30a992c9a4200daba",
+  "case": "TargetGreenHoldoutControlRoleRetryV2",
+  "dispatch": {
+    "ControlAfter": {
+      "invocation_sha256": "e3f6d2ade990420c4ad30196ec368be7ebb807011435f3cdb468e12b45240fbc",
+      "task_sha256": "cf917db79d3f737604ad43c37c5b43b4513709fb3cd2aad16a34252deab4f78e"
+    },
+    "ControlBefore": {
+      "invocation_sha256": "c8f7cf959745da3686006713813b125745b7597379e2458c35fff48377d97d37",
+      "task_sha256": "c0aed21f64c358cf90e6fa045e383f4ac9b0f4385f6fa19704a65df9b95537ea"
+    },
+    "Probe1Candidate": {
+      "invocation_sha256": "1c383ebb53ffb0bbe0672087d29fa6471aa202033f6e93dadafd1de5f9caff1f",
+      "task_sha256": "671f9f978c8f09e2b16abbe1c3c9b2a6d119d32b6f779047ae4574266e3011e8"
+    },
+    "Probe1ReopenEdited": {
+      "invocation_sha256": "993895947e1e8a5aa8d9dc6e8f30ef4d45c3f81e3b781746a49516ba65668a16",
+      "task_sha256": "710a76d581b27877fe3aeed7c69f93948c72d3539b1c003d7515a922ae10d2e8"
+    },
+    "Probe1ReopenRestored": {
+      "invocation_sha256": "589f9a52bf978414e0f6450d85e6ae1150b4822d3f2cc544833eddd8fc6c438c",
+      "task_sha256": "b978d846dc4db47576a29fd4a834b9d764509667092f1a557dea802975537f10"
+    },
+    "Probe2Candidate": {
+      "invocation_sha256": "9be1ab3b99be9e371a8be9ba2e21d6650f02bad97894a7fcd65c51f45c5dbb35",
+      "task_sha256": "0c6c1f5e2706141a7654bfb23c6526c917cd6689d272c117daa926af6bd942ee"
+    },
+    "Probe2ReopenEdited": {
+      "invocation_sha256": "54407801c37bd81181014908922b4f82a5a728c798c86b12fbfa67b4c7cf60b3",
+      "task_sha256": "7a92d1fa4cea8a05da95f07e2713eeb38dc6b1f0f274d5a88a49434b04d7be11"
+    },
+    "Probe2ReopenRestored": {
+      "invocation_sha256": "f5bc5c74560b14eb473ba67aac36a0c3f9a9d81e606cd8ae55e2a95ace0100ad",
+      "task_sha256": "4ed2266232c9454ab450a0bc3b9b65ae2bf958c0603f3162b986e5543fe2bd33"
+    }
+  },
+  "executable_sha256": "2cbbbc14ab4dd4dd40c21ba85861317d2d6f532abbc1b71c37835e22e7090abc",
+  "execution_plan_sha256": "c0d552ada9ec6fb64bd22c3a47e7e9ee85d61f297847b880c3491d668a1e14a2",
+  "model_sha256": "f0dbb844a08d4d8c0d60d4d8c9ff2c2e6ac63b93daf38f2d90d013d5f158714e",
+  "native_owner": "fusion-native-oracle",
+  "native_summary_sha256": "9e4c7fbb3c2a09b8627893a1e0a626016c5819ac918bfdaf02dc55b67da36350",
+  "probes": {
+    "d1": "11.183 mm",
+    "d3": "24.1725 mm"
+  },
+  "producer_revision": "1ec688c8007977f23b6b0f403dd30fa4267d1904",
+  "schema": "fusion-span-native-intake-v2",
+  "sdk_revision": "69ba8d57b25028a8e4325c6b5e0468890f40fc32"
+}

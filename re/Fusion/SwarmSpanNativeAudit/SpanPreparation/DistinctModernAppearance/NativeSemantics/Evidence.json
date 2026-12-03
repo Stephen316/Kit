@@ -1,0 +1,4080 @@
+{
+  "archive_analyses": {
+    "DistinctCandidate.f3d": {
+      "all_asset_ids": [
+        "1ace5a6f-7120-4e44-98be-5fd0c78918a5",
+        "43bed796-88aa-500c-846d-7feb35c5bb56",
+        "49be9a50-cda9-4f8b-81a8-02b66c884965",
+        "828b9203-c62d-4192-9656-c2b85488afa6"
+      ],
+      "all_schemas": [
+        "CommonSchema",
+        "PhysMatSchema",
+        "PrismCommonSchema",
+        "PrismOpaqueSchema",
+        "StructuralBasicSchema",
+        "StructuralCommonSchema"
+      ],
+      "archive": "fd1086fc0387d3f49fea70104a0c6deba4c0fe3aec9f8a5b4c8556e59c3341c5",
+      "body": "fusion:0:1140",
+      "body_physical": {
+        "ProteinAssetManager": {
+          "$type": "LocalRef",
+          "object_id": 1001
+        },
+        "assetReference": "828b9203-c62d-4192-9656-c2b85488afa6",
+        "libraryID": "d0bbe84a-f44a-4c47-8d0c-3ed1e09ec710",
+        "name": "",
+        "proteinMaterialID": "dbd2e10c-5260-47d4-8c58-e47cab5a294d"
+      },
+      "body_visual": {
+        "CustomizedColor": {
+          "$type": "ValueStruct",
+          "fields": {
+            "$tuple": [
+              {
+                "$type": "NamedValue",
+                "field_name": "red",
+                "value": 0.0
+              },
+              {
+                "$type": "NamedValue",
+                "field_name": "green",
+                "value": 1.0
+              },
+              {
+                "$type": "NamedValue",
+                "field_name": "blue",
+                "value": 1.0
+              },
+              {
+                "$type": "NamedValue",
+                "field_name": "alpha",
+                "value": 1.0
+              }
+            ]
+          }
+        },
+        "ProteinAssetManager": {
+          "$type": "LocalRef",
+          "object_id": 1001
+        },
+        "UseCustomizedColor": false,
+        "assetReference": "43bed796-88aa-500c-846d-7feb35c5bb56",
+        "libraryID": "d0bbe84a-f44a-4c47-8d0c-3ed1e09ec710",
+        "name": "",
+        "proteinMaterialID": "94d0f045-273f-5e14-a53b-6cc85fd42731",
+        "proteinMaterialRotation": 0.0,
+        "proteinMaterialScale": 1.0
+      },
+      "default_component_physical": {
+        "ProteinAssetManager": null,
+        "assetReference": "",
+        "libraryID": "",
+        "name": "",
+        "proteinMaterialID": ""
+      },
+      "face_appearance_map": {
+        "$type": "ValueMap",
+        "entries": {
+          "$tuple": []
+        }
+      },
+      "manager": "fusion:0:1001",
+      "manager_fields": {
+        "PhysicalMaterialAssetReferences": {
+          "$type": "ValueSeries",
+          "items": {
+            "$tuple": [
+              "828b9203-c62d-4192-9656-c2b85488afa6"
+            ]
+          }
+        },
+        "PhysicalMaterialRefCountVector": {
+          "$type": "ValueSeries",
+          "items": {
+            "$tuple": [
+              1
+            ]
+          }
+        },
+        "VisualMaterialAssetReferences": {
+          "$type": "ValueSeries",
+          "items": {
+            "$tuple": [
+              "43bed796-88aa-500c-846d-7feb35c5bb56"
+            ]
+          }
+        },
+        "VisualMaterialRefCountVector": {
+          "$type": "ValueSeries",
+          "items": {
+            "$tuple": [
+              1
+            ]
+          }
+        },
+        "partName": "ProteinAsset.68dda05a-82c6-44aa-8137-fd70700e330c.protein"
+      },
+      "relative_artifact_path": "SwarmFusionDirectModernBodyFinish20261201/DistinctCandidate.f3d",
+      "resources": false,
+      "roles": {
+        "active": {
+          "connections": {},
+          "definition": "94d0f045-273f-5e14-a53b-6cc85fd42731",
+          "definitions_digest": "e216c580ba9ea97fd1a1b50a21604b7bb1e2c1ba30b56b9112dd41f1c08ce77e",
+          "instance": "43bed796-88aa-500c-846d-7feb35c5bb56",
+          "library": "d0bbe84a-f44a-4c47-8d0c-3ed1e09ec710",
+          "name": "Preparation endpoint cyan Appearance",
+          "properties_digest": "494d34951537c09a272e703f446e1cddd1eaf1909385e4751218db655570462b",
+          "role": "materialappearance",
+          "schema": "PrismOpaqueSchema",
+          "version": "94d0f045-273f-5e14-a53b-6cc85fd42731",
+          "witness_values": {
+            "opaque_albedo": {
+              "$type": "ColorValue",
+              "alpha_value": 1.0,
+              "blue_value": 1.0,
+              "green_value": 1.0,
+              "red_value": 0.0
+            },
+            "opaque_f0": 0.02,
+            "surface_roughness": 0.2
+          }
+        },
+        "intrinsic": {
+          "connections": {},
+          "definition": "8921faca-428c-4f9e-8a0c-991f865e18fb",
+          "definitions_digest": "68883b42ef62b1e874a084953a390c7c147c0f54754528ec8ab7ae1e3628ea25",
+          "instance": "1ace5a6f-7120-4e44-98be-5fd0c78918a5",
+          "library": "d0bbe84a-f44a-4c47-8d0c-3ed1e09ec710",
+          "name": "Preparation endpoint cyan Intrinsic",
+          "properties_digest": "532693a6ff093e6dcdd53012e0d116b7fd0d2f9a9b85d7ee3859b0345232b5ed",
+          "role": "materialappearance",
+          "schema": "PrismOpaqueSchema",
+          "version": "8921faca-428c-4f9e-8a0c-991f865e18fb",
+          "witness_values": {
+            "opaque_albedo": {
+              "$type": "ColorValue",
+              "alpha_value": 1.0,
+              "blue_value": 1.0,
+              "green_value": 0.0,
+              "red_value": 1.0
+            },
+            "opaque_f0": 0.02,
+            "surface_roughness": 0.2
+          }
+        },
+        "physical": {
+          "connections": {
+            "physmat_aspects": {
+              "enabled": true,
+              "targets": [
+                "49be9a50-cda9-4f8b-81a8-02b66c884965",
+                "1ace5a6f-7120-4e44-98be-5fd0c78918a5"
+              ]
+            }
+          },
+          "definition": "dbd2e10c-5260-47d4-8c58-e47cab5a294d",
+          "definitions_digest": "99079acc51795dd5d1ae5ff1d9a2734b023f62e2d42958aa584546050f83996d",
+          "instance": "828b9203-c62d-4192-9656-c2b85488afa6",
+          "library": "d0bbe84a-f44a-4c47-8d0c-3ed1e09ec710",
+          "name": "Preparation endpoint cyan",
+          "properties_digest": "0ebfb58596f0737773a46c151036f3109b6dc203c8c581e1a4acbefa00805d5e",
+          "role": "physicalmaterial",
+          "schema": "PhysMatSchema",
+          "version": "dbd2e10c-5260-47d4-8c58-e47cab5a294d",
+          "witness_values": {
+            "physmat_Label": "Preparation endpoint cyan"
+          }
+        },
+        "structural": {
+          "connections": {},
+          "definition": "2b602712-e9c6-4c8b-9efa-013fe1930a35",
+          "definitions_digest": "72a8c9eb26c01064581b15520434f4fef8d5f8bd955a00129fa0f73f12904738",
+          "instance": "49be9a50-cda9-4f8b-81a8-02b66c884965",
+          "library": "d0bbe84a-f44a-4c47-8d0c-3ed1e09ec710",
+          "name": "Preparation endpoint cyan Structural",
+          "properties_digest": "23b771e8ac0a439b5d8f0e1b1f7879d00c8ea15a228a5797ce84a7025d0912f4",
+          "role": "Structural",
+          "schema": "StructuralBasicSchema",
+          "version": "2b602712-e9c6-4c8b-9efa-013fe1930a35",
+          "witness_values": {
+            "structural_Density": {
+              "$type": "UnitValue",
+              "magnitude": 1685.0,
+              "unit_code": 69633
+            }
+          }
+        }
+      },
+      "strict_material": {
+        "$type": "MaterialRecord",
+        "color_value": {
+          "$tuple": [
+            0.0,
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "density": 1685.0,
+        "id": "fusion:0:1001:material:828b9203-c62d-4192-9656-c2b85488afa6:43bed796-88aa-500c-846d-7feb35c5bb56",
+        "name": "Preparation endpoint cyan"
+      },
+      "texture_mappings": {},
+      "texture_root": null
+    },
+    "Edited.f3d": {
+      "all_asset_ids": [
+        "58C2E422-24DE-4F16-8CA2-045B0A9A5388",
+        "828b9203-c62d-4192-9656-c2b85488afa6",
+        "8DC174A6-EA07-44B2-9210-FB3D161CF542",
+        "C6482949-2C51-420E-9F60-D4EA0B77B3D5",
+        "C6482949-2C51-420E-9F60-D4EA0B77B3D5_Post2015"
+      ],
+      "all_schemas": [
+        "CommonSchema",
+        "GenericSchema",
+        "PhysMatSchema",
+        "PrismCommonSchema",
+        "PrismOpaqueSchema",
+        "RenderMaterialSchema",
+        "StructuralBasicSchema",
+        "StructuralCommonSchema"
+      ],
+      "archive": "79c6319bf904477165904558a035d82058c4329102eba4378b37b58a6885fd66",
+      "body": "fusion:0:1140",
+      "body_physical": {
+        "ProteinAssetManager": {
+          "$type": "LocalRef",
+          "object_id": 1001
+        },
+        "assetReference": "828b9203-c62d-4192-9656-c2b85488afa6",
+        "libraryID": "d0bbe84a-f44a-4c47-8d0c-3ed1e09ec710",
+        "name": "",
+        "proteinMaterialID": "dbd2e10c-5260-47d4-8c58-e47cab5a294d"
+      },
+      "body_visual": {
+        "CustomizedColor": {
+          "$type": "ValueStruct",
+          "fields": {
+            "$tuple": [
+              {
+                "$type": "NamedValue",
+                "field_name": "red",
+                "value": 0.0
+              },
+              {
+                "$type": "NamedValue",
+                "field_name": "green",
+                "value": 0.0
+              },
+              {
+                "$type": "NamedValue",
+                "field_name": "blue",
+                "value": 0.0
+              },
+              {
+                "$type": "NamedValue",
+                "field_name": "alpha",
+                "value": 1.0
+              }
+            ]
+          }
+        },
+        "ProteinAssetManager": {
+          "$type": "LocalRef",
+          "object_id": 1001
+        },
+        "UseCustomizedColor": false,
+        "assetReference": "C6482949-2C51-420E-9F60-D4EA0B77B3D5",
+        "libraryID": "d0bbe84a-f44a-4c47-8d0c-3ed1e09ec710",
+        "name": "",
+        "proteinMaterialID": "94d0f045-273f-5e14-a53b-6cc85fd42731",
+        "proteinMaterialRotation": 0.0,
+        "proteinMaterialScale": 1.0
+      },
+      "default_component_physical": {
+        "ProteinAssetManager": null,
+        "assetReference": "",
+        "libraryID": "",
+        "name": "",
+        "proteinMaterialID": ""
+      },
+      "face_appearance_map": {
+        "$type": "ValueMap",
+        "entries": {
+          "$tuple": []
+        }
+      },
+      "manager": "fusion:0:1001",
+      "manager_fields": {
+        "PhysicalMaterialAssetReferences": {
+          "$type": "ValueSeries",
+          "items": {
+            "$tuple": [
+              "828b9203-c62d-4192-9656-c2b85488afa6"
+            ]
+          }
+        },
+        "PhysicalMaterialRefCountVector": {
+          "$type": "ValueSeries",
+          "items": {
+            "$tuple": [
+              1
+            ]
+          }
+        },
+        "VisualMaterialAssetReferences": {
+          "$type": "ValueSeries",
+          "items": {
+            "$tuple": [
+              "C6482949-2C51-420E-9F60-D4EA0B77B3D5"
+            ]
+          }
+        },
+        "VisualMaterialRefCountVector": {
+          "$type": "ValueSeries",
+          "items": {
+            "$tuple": [
+              1
+            ]
+          }
+        },
+        "partName": "ProteinAsset.5c2c4ae3-abf6-4550-afda-7634345660d5.protein"
+      },
+      "relative_artifact_path": "SwarmNativeModelOnlyLifecycle20261201/DirectModernBodyFinishNativeDiagnostic/SplitOpenEditRestore/Edited.f3d",
+      "resources": false,
+      "roles": {
+        "active": {
+          "connections": {},
+          "definition": "94d0f045-273f-5e14-a53b-6cc85fd42731",
+          "definitions_digest": "ad805250099b64b2762424f5a96c8b45b28eaca80d03b7d95e914737bff6fb34",
+          "instance": "C6482949-2C51-420E-9F60-D4EA0B77B3D5_Post2015",
+          "library": "d0bbe84a-f44a-4c47-8d0c-3ed1e09ec710",
+          "name": "Preparation endpoint cyan Appearance",
+          "properties_digest": "30f7cf9f9de493ef83741ea3dd0c4bb83898a3b49f305b0a7b9ed147015e64f3",
+          "role": "materialappearance",
+          "schema": "PrismOpaqueSchema",
+          "version": "BEFBF473-3C36-491F-9A60-61FC7096560A",
+          "witness_values": {
+            "opaque_albedo": {
+              "$type": "ColorValue",
+              "alpha_value": 1.0,
+              "blue_value": 0.0,
+              "green_value": 1.0,
+              "red_value": 1.0
+            },
+            "opaque_f0": 0.02,
+            "surface_roughness": 0.2
+          }
+        },
+        "intrinsic": {
+          "connections": {},
+          "definition": "8921faca-428c-4f9e-8a0c-991f865e18fb",
+          "definitions_digest": "68883b42ef62b1e874a084953a390c7c147c0f54754528ec8ab7ae1e3628ea25",
+          "instance": "58C2E422-24DE-4F16-8CA2-045B0A9A5388",
+          "library": "d0bbe84a-f44a-4c47-8d0c-3ed1e09ec710",
+          "name": "Preparation endpoint cyan Intrinsic",
+          "properties_digest": "532693a6ff093e6dcdd53012e0d116b7fd0d2f9a9b85d7ee3859b0345232b5ed",
+          "role": "materialappearance",
+          "schema": "PrismOpaqueSchema",
+          "version": "8921faca-428c-4f9e-8a0c-991f865e18fb",
+          "witness_values": {
+            "opaque_albedo": {
+              "$type": "ColorValue",
+              "alpha_value": 1.0,
+              "blue_value": 1.0,
+              "green_value": 0.0,
+              "red_value": 1.0
+            },
+            "opaque_f0": 0.02,
+            "surface_roughness": 0.2
+          }
+        },
+        "legacy_active": {
+          "connections": {},
+          "definition": "Generic",
+          "definitions_digest": "906418ef7d4bcc3623b9c764e9db2438f693f964df29d7155f03726938ee6715",
+          "instance": "C6482949-2C51-420E-9F60-D4EA0B77B3D5",
+          "library": "314DE259-5443-4621-BFBD-1730C6CC9AE9",
+          "name": "Generic",
+          "properties_digest": "a4cb601c587954f6530ab0337e41d4f81880ea6fa056c23a9fc377d8f9223f9a",
+          "role": "materialappearance",
+          "schema": "GenericSchema",
+          "version": "Generic",
+          "witness_values": {
+            "generic_diffuse": {
+              "$type": "ColorValue",
+              "alpha_value": 1.0,
+              "blue_value": 0.0,
+              "green_value": 1.0,
+              "red_value": 1.0
+            },
+            "generic_reflectivity_at_0deg": 0.02
+          }
+        },
+        "physical": {
+          "connections": {
+            "physmat_aspects": {
+              "enabled": true,
+              "targets": [
+                "8DC174A6-EA07-44B2-9210-FB3D161CF542",
+                "58C2E422-24DE-4F16-8CA2-045B0A9A5388"
+              ]
+            }
+          },
+          "definition": "dbd2e10c-5260-47d4-8c58-e47cab5a294d",
+          "definitions_digest": "99079acc51795dd5d1ae5ff1d9a2734b023f62e2d42958aa584546050f83996d",
+          "instance": "828b9203-c62d-4192-9656-c2b85488afa6",
+          "library": "d0bbe84a-f44a-4c47-8d0c-3ed1e09ec710",
+          "name": "Preparation endpoint cyan",
+          "properties_digest": "157d8ecb9741708241165c2579bbb8c182cb47f426d10547816010fec0ab20dc",
+          "role": "physicalmaterial",
+          "schema": "PhysMatSchema",
+          "version": "dbd2e10c-5260-47d4-8c58-e47cab5a294d",
+          "witness_values": {
+            "physmat_Label": "Preparation endpoint cyan"
+          }
+        },
+        "structural": {
+          "connections": {},
+          "definition": "2b602712-e9c6-4c8b-9efa-013fe1930a35",
+          "definitions_digest": "72a8c9eb26c01064581b15520434f4fef8d5f8bd955a00129fa0f73f12904738",
+          "instance": "8DC174A6-EA07-44B2-9210-FB3D161CF542",
+          "library": "d0bbe84a-f44a-4c47-8d0c-3ed1e09ec710",
+          "name": "Preparation endpoint cyan Structural",
+          "properties_digest": "23b771e8ac0a439b5d8f0e1b1f7879d00c8ea15a228a5797ce84a7025d0912f4",
+          "role": "Structural",
+          "schema": "StructuralBasicSchema",
+          "version": "2b602712-e9c6-4c8b-9efa-013fe1930a35",
+          "witness_values": {
+            "structural_Density": {
+              "$type": "UnitValue",
+              "magnitude": 1685.0,
+              "unit_code": 69633
+            }
+          }
+        }
+      },
+      "strict_material": {
+        "$type": "MaterialRecord",
+        "color_value": {
+          "$tuple": [
+            1.0,
+            1.0,
+            0.0,
+            1.0
+          ]
+        },
+        "density": 1685.0,
+        "id": "fusion:0:1001:material:828b9203-c62d-4192-9656-c2b85488afa6:C6482949-2C51-420E-9F60-D4EA0B77B3D5_Post2015",
+        "name": "Preparation endpoint cyan"
+      },
+      "texture_mappings": {
+        "fusion:0:1147": {
+          "class": "ASMTextureMapping",
+          "fields": {
+            "axis": {
+              "$type": "ValueStruct",
+              "fields": {
+                "$tuple": [
+                  {
+                    "$type": "NamedValue",
+                    "field_name": "x",
+                    "value": 0.0
+                  },
+                  {
+                    "$type": "NamedValue",
+                    "field_name": "y",
+                    "value": 0.0
+                  },
+                  {
+                    "$type": "NamedValue",
+                    "field_name": "z",
+                    "value": 0.0
+                  }
+                ]
+              }
+            },
+            "bakedTransformInGeometry": {
+              "$type": "MatrixValue",
+              "entries": null
+            },
+            "textureMappingBoundingBox": {
+              "$type": "ValueObject",
+              "groups": {
+                "$tuple": [
+                  {
+                    "$type": "EntityGroup",
+                    "class_guid": "5A484388-9F39-4745-80CE-FACDA0029438",
+                    "fields": {
+                      "$tuple": [
+                        {
+                          "$type": "NamedValue",
+                          "field_name": "max",
+                          "value": {
+                            "$type": "ValueStruct",
+                            "fields": {
+                              "$tuple": [
+                                {
+                                  "$type": "NamedValue",
+                                  "field_name": "x",
+                                  "value": -1.99375
+                                },
+                                {
+                                  "$type": "NamedValue",
+                                  "field_name": "y",
+                                  "value": 1.725
+                                },
+                                {
+                                  "$type": "NamedValue",
+                                  "field_name": "z",
+                                  "value": 2.1895000000000002
+                                }
+                              ]
+                            }
+                          }
+                        },
+                        {
+                          "$type": "NamedValue",
+                          "field_name": "min",
+                          "value": {
+                            "$type": "ValueStruct",
+                            "fields": {
+                              "$tuple": [
+                                {
+                                  "$type": "NamedValue",
+                                  "field_name": "x",
+                                  "value": -2.88125
+                                },
+                                {
+                                  "$type": "NamedValue",
+                                  "field_name": "y",
+                                  "value": 0.8375
+                                },
+                                {
+                                  "$type": "NamedValue",
+                                  "field_name": "z",
+                                  "value": -0.9625
+                                }
+                              ]
+                            }
+                          }
+                        }
+                      ]
+                    },
+                    "opaque": null
+                  }
+                ]
+              }
+            },
+            "textureMappingTransform": {
+              "$type": "MatrixValue",
+              "entries": null
+            }
+          }
+        },
+        "fusion:0:1148": {
+          "class": "ProceduralWoodTextureMapping",
+          "fields": {
+            "axis": {
+              "$type": "ValueStruct",
+              "fields": {
+                "$tuple": [
+                  {
+                    "$type": "NamedValue",
+                    "field_name": "x",
+                    "value": 0.0
+                  },
+                  {
+                    "$type": "NamedValue",
+                    "field_name": "y",
+                    "value": 0.0
+                  },
+                  {
+                    "$type": "NamedValue",
+                    "field_name": "z",
+                    "value": 0.0
+                  }
+                ]
+              }
+            },
+            "bakedTransformInGeometry": {
+              "$type": "MatrixValue",
+              "entries": null
+            },
+            "bordFaceAxis": {
+              "$type": "ValueStruct",
+              "fields": {
+                "$tuple": [
+                  {
+                    "$type": "NamedValue",
+                    "field_name": "x",
+                    "value": 0.0
+                  },
+                  {
+                    "$type": "NamedValue",
+                    "field_name": "y",
+                    "value": 0.0
+                  },
+                  {
+                    "$type": "NamedValue",
+                    "field_name": "z",
+                    "value": 0.0
+                  }
+                ]
+              }
+            },
+            "origin": {
+              "$type": "ValueStruct",
+              "fields": {
+                "$tuple": [
+                  {
+                    "$type": "NamedValue",
+                    "field_name": "x",
+                    "value": -2.4375
+                  },
+                  {
+                    "$type": "NamedValue",
+                    "field_name": "y",
+                    "value": 1.28125
+                  },
+                  {
+                    "$type": "NamedValue",
+                    "field_name": "z",
+                    "value": 0.6135000000000002
+                  }
+                ]
+              }
+            },
+            "originInitilized": true,
+            "textureMappingBoundingBox": {
+              "$type": "ValueObject",
+              "groups": {
+                "$tuple": [
+                  {
+                    "$type": "EntityGroup",
+                    "class_guid": "5A484388-9F39-4745-80CE-FACDA0029438",
+                    "fields": {
+                      "$tuple": [
+                        {
+                          "$type": "NamedValue",
+                          "field_name": "max",
+                          "value": {
+                            "$type": "ValueStruct",
+                            "fields": {
+                              "$tuple": [
+                                {
+                                  "$type": "NamedValue",
+                                  "field_name": "x",
+                                  "value": -1.99375
+                                },
+                                {
+                                  "$type": "NamedValue",
+                                  "field_name": "y",
+                                  "value": 1.725
+                                },
+                                {
+                                  "$type": "NamedValue",
+                                  "field_name": "z",
+                                  "value": 2.1895000000000002
+                                }
+                              ]
+                            }
+                          }
+                        },
+                        {
+                          "$type": "NamedValue",
+                          "field_name": "min",
+                          "value": {
+                            "$type": "ValueStruct",
+                            "fields": {
+                              "$tuple": [
+                                {
+                                  "$type": "NamedValue",
+                                  "field_name": "x",
+                                  "value": -2.88125
+                                },
+                                {
+                                  "$type": "NamedValue",
+                                  "field_name": "y",
+                                  "value": 0.8375
+                                },
+                                {
+                                  "$type": "NamedValue",
+                                  "field_name": "z",
+                                  "value": -0.9625
+                                }
+                              ]
+                            }
+                          }
+                        }
+                      ]
+                    },
+                    "opaque": null
+                  }
+                ]
+              }
+            },
+            "textureMappingTransform": {
+              "$type": "MatrixValue",
+              "entries": null
+            }
+          }
+        },
+        "fusion:0:1149": {
+          "class": "LayeredTextureMapping",
+          "fields": {
+            "activeLayer": 0,
+            "axis": {
+              "$type": "ValueStruct",
+              "fields": {
+                "$tuple": [
+                  {
+                    "$type": "NamedValue",
+                    "field_name": "x",
+                    "value": 0.0
+                  },
+                  {
+                    "$type": "NamedValue",
+                    "field_name": "y",
+                    "value": 0.0
+                  },
+                  {
+                    "$type": "NamedValue",
+                    "field_name": "z",
+                    "value": 0.0
+                  }
+                ]
+              }
+            },
+            "bakedTransformInGeometry": {
+              "$type": "MatrixValue",
+              "entries": null
+            },
+            "layers": {
+              "$type": "ValueMap",
+              "entries": {
+                "$tuple": [
+                  {
+                    "$type": "ValuePair",
+                    "first": 2,
+                    "second": {
+                      "$type": "LocalRef",
+                      "object_id": 1147
+                    }
+                  },
+                  {
+                    "$type": "ValuePair",
+                    "first": 3,
+                    "second": {
+                      "$type": "LocalRef",
+                      "object_id": 1148
+                    }
+                  }
+                ]
+              }
+            },
+            "textureMappingBoundingBox": {
+              "$type": "ValueObject",
+              "groups": {
+                "$tuple": [
+                  {
+                    "$type": "EntityGroup",
+                    "class_guid": "5A484388-9F39-4745-80CE-FACDA0029438",
+                    "fields": {
+                      "$tuple": [
+                        {
+                          "$type": "NamedValue",
+                          "field_name": "max",
+                          "value": {
+                            "$type": "ValueStruct",
+                            "fields": {
+                              "$tuple": [
+                                {
+                                  "$type": "NamedValue",
+                                  "field_name": "x",
+                                  "value": -1.99375
+                                },
+                                {
+                                  "$type": "NamedValue",
+                                  "field_name": "y",
+                                  "value": 1.725
+                                },
+                                {
+                                  "$type": "NamedValue",
+                                  "field_name": "z",
+                                  "value": 2.1895000000000002
+                                }
+                              ]
+                            }
+                          }
+                        },
+                        {
+                          "$type": "NamedValue",
+                          "field_name": "min",
+                          "value": {
+                            "$type": "ValueStruct",
+                            "fields": {
+                              "$tuple": [
+                                {
+                                  "$type": "NamedValue",
+                                  "field_name": "x",
+                                  "value": -2.88125
+                                },
+                                {
+                                  "$type": "NamedValue",
+                                  "field_name": "y",
+                                  "value": 0.8375
+                                },
+                                {
+                                  "$type": "NamedValue",
+                                  "field_name": "z",
+                                  "value": -0.9625
+                                }
+                              ]
+                            }
+                          }
+                        }
+                      ]
+                    },
+                    "opaque": null
+                  }
+                ]
+              }
+            },
+            "textureMappingTransform": {
+              "$type": "MatrixValue",
+              "entries": null
+            }
+          }
+        }
+      },
+      "texture_root": {
+        "$type": "LocalRef",
+        "object_id": 1149
+      }
+    },
+    "Restored.f3d": {
+      "all_asset_ids": [
+        "19624472-C1DD-4C44-B14C-CF64F5908100",
+        "4C79FA83-9793-464E-9B6A-FCF6B67D9775",
+        "4C79FA83-9793-464E-9B6A-FCF6B67D9775_Post2015",
+        "77E519AC-1CE7-4C81-953E-16EE2FF4CAE7",
+        "828b9203-c62d-4192-9656-c2b85488afa6"
+      ],
+      "all_schemas": [
+        "CommonSchema",
+        "GenericSchema",
+        "PhysMatSchema",
+        "PrismCommonSchema",
+        "PrismOpaqueSchema",
+        "RenderMaterialSchema",
+        "StructuralBasicSchema",
+        "StructuralCommonSchema"
+      ],
+      "archive": "15c578dfa33e49d3b491d26c03436268d65befa5c96c671cd7d66aa0c2f6b01e",
+      "body": "fusion:0:1140",
+      "body_physical": {
+        "ProteinAssetManager": {
+          "$type": "LocalRef",
+          "object_id": 1001
+        },
+        "assetReference": "828b9203-c62d-4192-9656-c2b85488afa6",
+        "libraryID": "d0bbe84a-f44a-4c47-8d0c-3ed1e09ec710",
+        "name": "",
+        "proteinMaterialID": "dbd2e10c-5260-47d4-8c58-e47cab5a294d"
+      },
+      "body_visual": {
+        "CustomizedColor": {
+          "$type": "ValueStruct",
+          "fields": {
+            "$tuple": [
+              {
+                "$type": "NamedValue",
+                "field_name": "red",
+                "value": 0.0
+              },
+              {
+                "$type": "NamedValue",
+                "field_name": "green",
+                "value": 0.0
+              },
+              {
+                "$type": "NamedValue",
+                "field_name": "blue",
+                "value": 0.0
+              },
+              {
+                "$type": "NamedValue",
+                "field_name": "alpha",
+                "value": 1.0
+              }
+            ]
+          }
+        },
+        "ProteinAssetManager": {
+          "$type": "LocalRef",
+          "object_id": 1001
+        },
+        "UseCustomizedColor": false,
+        "assetReference": "4C79FA83-9793-464E-9B6A-FCF6B67D9775",
+        "libraryID": "d0bbe84a-f44a-4c47-8d0c-3ed1e09ec710",
+        "name": "",
+        "proteinMaterialID": "94d0f045-273f-5e14-a53b-6cc85fd42731",
+        "proteinMaterialRotation": 0.0,
+        "proteinMaterialScale": 1.0
+      },
+      "default_component_physical": {
+        "ProteinAssetManager": null,
+        "assetReference": "",
+        "libraryID": "",
+        "name": "",
+        "proteinMaterialID": ""
+      },
+      "face_appearance_map": {
+        "$type": "ValueMap",
+        "entries": {
+          "$tuple": []
+        }
+      },
+      "manager": "fusion:0:1001",
+      "manager_fields": {
+        "PhysicalMaterialAssetReferences": {
+          "$type": "ValueSeries",
+          "items": {
+            "$tuple": [
+              "828b9203-c62d-4192-9656-c2b85488afa6"
+            ]
+          }
+        },
+        "PhysicalMaterialRefCountVector": {
+          "$type": "ValueSeries",
+          "items": {
+            "$tuple": [
+              1
+            ]
+          }
+        },
+        "VisualMaterialAssetReferences": {
+          "$type": "ValueSeries",
+          "items": {
+            "$tuple": [
+              "4C79FA83-9793-464E-9B6A-FCF6B67D9775"
+            ]
+          }
+        },
+        "VisualMaterialRefCountVector": {
+          "$type": "ValueSeries",
+          "items": {
+            "$tuple": [
+              1
+            ]
+          }
+        },
+        "partName": "ProteinAsset.2434bb5a-ec2b-422d-8985-51d65666c905.protein"
+      },
+      "relative_artifact_path": "SwarmNativeModelOnlyLifecycle20261201/DirectModernBodyFinishNativeDiagnostic/SplitOpenEditRestore/Restored.f3d",
+      "resources": false,
+      "roles": {
+        "active": {
+          "connections": {},
+          "definition": "94d0f045-273f-5e14-a53b-6cc85fd42731",
+          "definitions_digest": "d82a924f99d01122e6461852534f4edc8c240b3426b6cf5e9f1a717e2942e2d7",
+          "instance": "4C79FA83-9793-464E-9B6A-FCF6B67D9775_Post2015",
+          "library": "d0bbe84a-f44a-4c47-8d0c-3ed1e09ec710",
+          "name": "Preparation endpoint cyan Appearance",
+          "properties_digest": "494d34951537c09a272e703f446e1cddd1eaf1909385e4751218db655570462b",
+          "role": "materialappearance",
+          "schema": "PrismOpaqueSchema",
+          "version": "49A31914-E8ED-4A82-836C-F8CFF98838F2",
+          "witness_values": {
+            "opaque_albedo": {
+              "$type": "ColorValue",
+              "alpha_value": 1.0,
+              "blue_value": 1.0,
+              "green_value": 1.0,
+              "red_value": 0.0
+            },
+            "opaque_f0": 0.02,
+            "surface_roughness": 0.2
+          }
+        },
+        "intrinsic": {
+          "connections": {},
+          "definition": "8921faca-428c-4f9e-8a0c-991f865e18fb",
+          "definitions_digest": "68883b42ef62b1e874a084953a390c7c147c0f54754528ec8ab7ae1e3628ea25",
+          "instance": "19624472-C1DD-4C44-B14C-CF64F5908100",
+          "library": "d0bbe84a-f44a-4c47-8d0c-3ed1e09ec710",
+          "name": "Preparation endpoint cyan Intrinsic",
+          "properties_digest": "532693a6ff093e6dcdd53012e0d116b7fd0d2f9a9b85d7ee3859b0345232b5ed",
+          "role": "materialappearance",
+          "schema": "PrismOpaqueSchema",
+          "version": "8921faca-428c-4f9e-8a0c-991f865e18fb",
+          "witness_values": {
+            "opaque_albedo": {
+              "$type": "ColorValue",
+              "alpha_value": 1.0,
+              "blue_value": 1.0,
+              "green_value": 0.0,
+              "red_value": 1.0
+            },
+            "opaque_f0": 0.02,
+            "surface_roughness": 0.2
+          }
+        },
+        "legacy_active": {
+          "connections": {},
+          "definition": "Generic",
+          "definitions_digest": "906418ef7d4bcc3623b9c764e9db2438f693f964df29d7155f03726938ee6715",
+          "instance": "4C79FA83-9793-464E-9B6A-FCF6B67D9775",
+          "library": "314DE259-5443-4621-BFBD-1730C6CC9AE9",
+          "name": "Generic",
+          "properties_digest": "97eb0acc96e96529126f30ec032679d9364e2d230fbd5a794859964b3f731691",
+          "role": "materialappearance",
+          "schema": "GenericSchema",
+          "version": "Generic",
+          "witness_values": {
+            "generic_diffuse": {
+              "$type": "ColorValue",
+              "alpha_value": 1.0,
+              "blue_value": 1.0,
+              "green_value": 1.0,
+              "red_value": 0.0
+            },
+            "generic_reflectivity_at_0deg": 0.02
+          }
+        },
+        "physical": {
+          "connections": {
+            "physmat_aspects": {
+              "enabled": true,
+              "targets": [
+                "77E519AC-1CE7-4C81-953E-16EE2FF4CAE7",
+                "19624472-C1DD-4C44-B14C-CF64F5908100"
+              ]
+            }
+          },
+          "definition": "dbd2e10c-5260-47d4-8c58-e47cab5a294d",
+          "definitions_digest": "99079acc51795dd5d1ae5ff1d9a2734b023f62e2d42958aa584546050f83996d",
+          "instance": "828b9203-c62d-4192-9656-c2b85488afa6",
+          "library": "d0bbe84a-f44a-4c47-8d0c-3ed1e09ec710",
+          "name": "Preparation endpoint cyan",
+          "properties_digest": "6723848e723c05165a6a9fef23721880f6f427dc23052473588a9a53dbf7e79e",
+          "role": "physicalmaterial",
+          "schema": "PhysMatSchema",
+          "version": "dbd2e10c-5260-47d4-8c58-e47cab5a294d",
+          "witness_values": {
+            "physmat_Label": "Preparation endpoint cyan"
+          }
+        },
+        "structural": {
+          "connections": {},
+          "definition": "2b602712-e9c6-4c8b-9efa-013fe1930a35",
+          "definitions_digest": "72a8c9eb26c01064581b15520434f4fef8d5f8bd955a00129fa0f73f12904738",
+          "instance": "77E519AC-1CE7-4C81-953E-16EE2FF4CAE7",
+          "library": "d0bbe84a-f44a-4c47-8d0c-3ed1e09ec710",
+          "name": "Preparation endpoint cyan Structural",
+          "properties_digest": "23b771e8ac0a439b5d8f0e1b1f7879d00c8ea15a228a5797ce84a7025d0912f4",
+          "role": "Structural",
+          "schema": "StructuralBasicSchema",
+          "version": "2b602712-e9c6-4c8b-9efa-013fe1930a35",
+          "witness_values": {
+            "structural_Density": {
+              "$type": "UnitValue",
+              "magnitude": 1685.0,
+              "unit_code": 69633
+            }
+          }
+        }
+      },
+      "strict_material": {
+        "$type": "MaterialRecord",
+        "color_value": {
+          "$tuple": [
+            0.0,
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "density": 1685.0,
+        "id": "fusion:0:1001:material:828b9203-c62d-4192-9656-c2b85488afa6:4C79FA83-9793-464E-9B6A-FCF6B67D9775_Post2015",
+        "name": "Preparation endpoint cyan"
+      },
+      "texture_mappings": {
+        "fusion:0:1147": {
+          "class": "ASMTextureMapping",
+          "fields": {
+            "axis": {
+              "$type": "ValueStruct",
+              "fields": {
+                "$tuple": [
+                  {
+                    "$type": "NamedValue",
+                    "field_name": "x",
+                    "value": 0.0
+                  },
+                  {
+                    "$type": "NamedValue",
+                    "field_name": "y",
+                    "value": 0.0
+                  },
+                  {
+                    "$type": "NamedValue",
+                    "field_name": "z",
+                    "value": 0.0
+                  }
+                ]
+              }
+            },
+            "bakedTransformInGeometry": {
+              "$type": "MatrixValue",
+              "entries": null
+            },
+            "textureMappingBoundingBox": {
+              "$type": "ValueObject",
+              "groups": {
+                "$tuple": [
+                  {
+                    "$type": "EntityGroup",
+                    "class_guid": "5A484388-9F39-4745-80CE-FACDA0029438",
+                    "fields": {
+                      "$tuple": [
+                        {
+                          "$type": "NamedValue",
+                          "field_name": "max",
+                          "value": {
+                            "$type": "ValueStruct",
+                            "fields": {
+                              "$tuple": [
+                                {
+                                  "$type": "NamedValue",
+                                  "field_name": "x",
+                                  "value": -1.99375
+                                },
+                                {
+                                  "$type": "NamedValue",
+                                  "field_name": "y",
+                                  "value": 1.725
+                                },
+                                {
+                                  "$type": "NamedValue",
+                                  "field_name": "z",
+                                  "value": 2.1895000000000002
+                                }
+                              ]
+                            }
+                          }
+                        },
+                        {
+                          "$type": "NamedValue",
+                          "field_name": "min",
+                          "value": {
+                            "$type": "ValueStruct",
+                            "fields": {
+                              "$tuple": [
+                                {
+                                  "$type": "NamedValue",
+                                  "field_name": "x",
+                                  "value": -2.88125
+                                },
+                                {
+                                  "$type": "NamedValue",
+                                  "field_name": "y",
+                                  "value": 0.8374999999999999
+                                },
+                                {
+                                  "$type": "NamedValue",
+                                  "field_name": "z",
+                                  "value": -0.9625
+                                }
+                              ]
+                            }
+                          }
+                        }
+                      ]
+                    },
+                    "opaque": null
+                  }
+                ]
+              }
+            },
+            "textureMappingTransform": {
+              "$type": "MatrixValue",
+              "entries": null
+            }
+          }
+        },
+        "fusion:0:1148": {
+          "class": "ProceduralWoodTextureMapping",
+          "fields": {
+            "axis": {
+              "$type": "ValueStruct",
+              "fields": {
+                "$tuple": [
+                  {
+                    "$type": "NamedValue",
+                    "field_name": "x",
+                    "value": 0.0
+                  },
+                  {
+                    "$type": "NamedValue",
+                    "field_name": "y",
+                    "value": 0.0
+                  },
+                  {
+                    "$type": "NamedValue",
+                    "field_name": "z",
+                    "value": 0.0
+                  }
+                ]
+              }
+            },
+            "bakedTransformInGeometry": {
+              "$type": "MatrixValue",
+              "entries": null
+            },
+            "bordFaceAxis": {
+              "$type": "ValueStruct",
+              "fields": {
+                "$tuple": [
+                  {
+                    "$type": "NamedValue",
+                    "field_name": "x",
+                    "value": 0.0
+                  },
+                  {
+                    "$type": "NamedValue",
+                    "field_name": "y",
+                    "value": 0.0
+                  },
+                  {
+                    "$type": "NamedValue",
+                    "field_name": "z",
+                    "value": 0.0
+                  }
+                ]
+              }
+            },
+            "origin": {
+              "$type": "ValueStruct",
+              "fields": {
+                "$tuple": [
+                  {
+                    "$type": "NamedValue",
+                    "field_name": "x",
+                    "value": -2.4375
+                  },
+                  {
+                    "$type": "NamedValue",
+                    "field_name": "y",
+                    "value": 1.28125
+                  },
+                  {
+                    "$type": "NamedValue",
+                    "field_name": "z",
+                    "value": 0.6135000000000002
+                  }
+                ]
+              }
+            },
+            "originInitilized": true,
+            "textureMappingBoundingBox": {
+              "$type": "ValueObject",
+              "groups": {
+                "$tuple": [
+                  {
+                    "$type": "EntityGroup",
+                    "class_guid": "5A484388-9F39-4745-80CE-FACDA0029438",
+                    "fields": {
+                      "$tuple": [
+                        {
+                          "$type": "NamedValue",
+                          "field_name": "max",
+                          "value": {
+                            "$type": "ValueStruct",
+                            "fields": {
+                              "$tuple": [
+                                {
+                                  "$type": "NamedValue",
+                                  "field_name": "x",
+                                  "value": -1.99375
+                                },
+                                {
+                                  "$type": "NamedValue",
+                                  "field_name": "y",
+                                  "value": 1.725
+                                },
+                                {
+                                  "$type": "NamedValue",
+                                  "field_name": "z",
+                                  "value": 2.1895000000000002
+                                }
+                              ]
+                            }
+                          }
+                        },
+                        {
+                          "$type": "NamedValue",
+                          "field_name": "min",
+                          "value": {
+                            "$type": "ValueStruct",
+                            "fields": {
+                              "$tuple": [
+                                {
+                                  "$type": "NamedValue",
+                                  "field_name": "x",
+                                  "value": -2.88125
+                                },
+                                {
+                                  "$type": "NamedValue",
+                                  "field_name": "y",
+                                  "value": 0.8374999999999999
+                                },
+                                {
+                                  "$type": "NamedValue",
+                                  "field_name": "z",
+                                  "value": -0.9625
+                                }
+                              ]
+                            }
+                          }
+                        }
+                      ]
+                    },
+                    "opaque": null
+                  }
+                ]
+              }
+            },
+            "textureMappingTransform": {
+              "$type": "MatrixValue",
+              "entries": null
+            }
+          }
+        },
+        "fusion:0:1149": {
+          "class": "LayeredTextureMapping",
+          "fields": {
+            "activeLayer": 0,
+            "axis": {
+              "$type": "ValueStruct",
+              "fields": {
+                "$tuple": [
+                  {
+                    "$type": "NamedValue",
+                    "field_name": "x",
+                    "value": 0.0
+                  },
+                  {
+                    "$type": "NamedValue",
+                    "field_name": "y",
+                    "value": 0.0
+                  },
+                  {
+                    "$type": "NamedValue",
+                    "field_name": "z",
+                    "value": 0.0
+                  }
+                ]
+              }
+            },
+            "bakedTransformInGeometry": {
+              "$type": "MatrixValue",
+              "entries": null
+            },
+            "layers": {
+              "$type": "ValueMap",
+              "entries": {
+                "$tuple": [
+                  {
+                    "$type": "ValuePair",
+                    "first": 2,
+                    "second": {
+                      "$type": "LocalRef",
+                      "object_id": 1147
+                    }
+                  },
+                  {
+                    "$type": "ValuePair",
+                    "first": 3,
+                    "second": {
+                      "$type": "LocalRef",
+                      "object_id": 1148
+                    }
+                  }
+                ]
+              }
+            },
+            "textureMappingBoundingBox": {
+              "$type": "ValueObject",
+              "groups": {
+                "$tuple": [
+                  {
+                    "$type": "EntityGroup",
+                    "class_guid": "5A484388-9F39-4745-80CE-FACDA0029438",
+                    "fields": {
+                      "$tuple": [
+                        {
+                          "$type": "NamedValue",
+                          "field_name": "max",
+                          "value": {
+                            "$type": "ValueStruct",
+                            "fields": {
+                              "$tuple": [
+                                {
+                                  "$type": "NamedValue",
+                                  "field_name": "x",
+                                  "value": -1.99375
+                                },
+                                {
+                                  "$type": "NamedValue",
+                                  "field_name": "y",
+                                  "value": 1.725
+                                },
+                                {
+                                  "$type": "NamedValue",
+                                  "field_name": "z",
+                                  "value": 2.1895000000000002
+                                }
+                              ]
+                            }
+                          }
+                        },
+                        {
+                          "$type": "NamedValue",
+                          "field_name": "min",
+                          "value": {
+                            "$type": "ValueStruct",
+                            "fields": {
+                              "$tuple": [
+                                {
+                                  "$type": "NamedValue",
+                                  "field_name": "x",
+                                  "value": -2.88125
+                                },
+                                {
+                                  "$type": "NamedValue",
+                                  "field_name": "y",
+                                  "value": 0.8374999999999999
+                                },
+                                {
+                                  "$type": "NamedValue",
+                                  "field_name": "z",
+                                  "value": -0.9625
+                                }
+                              ]
+                            }
+                          }
+                        }
+                      ]
+                    },
+                    "opaque": null
+                  }
+                ]
+              }
+            },
+            "textureMappingTransform": {
+              "$type": "MatrixValue",
+              "entries": null
+            }
+          }
+        }
+      },
+      "texture_root": {
+        "$type": "LocalRef",
+        "object_id": 1149
+      }
+    },
+    "SharedControl.f3d": {
+      "all_asset_ids": [
+        "1ffe76ab-e9ac-4a3e-9c2c-b48d61aee861",
+        "451e4623-c64a-4d4e-9bfe-9db98db52933",
+        "7d1c2866-e290-4014-891c-f08ca3ed23c6"
+      ],
+      "all_schemas": [
+        "CommonSchema",
+        "PhysMatSchema",
+        "PrismCommonSchema",
+        "PrismOpaqueSchema",
+        "StructuralBasicSchema",
+        "StructuralCommonSchema"
+      ],
+      "archive": "62f8298130587b5ce98a55037f5d9319b823d0fcef0b7c6a1d9edf2b47d7ca72",
+      "body": "fusion:0:1140",
+      "body_physical": {
+        "ProteinAssetManager": {
+          "$type": "LocalRef",
+          "object_id": 1001
+        },
+        "assetReference": "1ffe76ab-e9ac-4a3e-9c2c-b48d61aee861",
+        "libraryID": "65be9f8c-4a7f-4194-bcd6-28edc01e46ea",
+        "name": "",
+        "proteinMaterialID": "094654d7-3f0b-4402-861f-0267756f8e27"
+      },
+      "body_visual": {
+        "CustomizedColor": {
+          "$type": "ValueStruct",
+          "fields": {
+            "$tuple": [
+              {
+                "$type": "NamedValue",
+                "field_name": "red",
+                "value": 0.0
+              },
+              {
+                "$type": "NamedValue",
+                "field_name": "green",
+                "value": 1.0
+              },
+              {
+                "$type": "NamedValue",
+                "field_name": "blue",
+                "value": 1.0
+              },
+              {
+                "$type": "NamedValue",
+                "field_name": "alpha",
+                "value": 1.0
+              }
+            ]
+          }
+        },
+        "ProteinAssetManager": {
+          "$type": "LocalRef",
+          "object_id": 1001
+        },
+        "UseCustomizedColor": false,
+        "assetReference": "7d1c2866-e290-4014-891c-f08ca3ed23c6",
+        "libraryID": "65be9f8c-4a7f-4194-bcd6-28edc01e46ea",
+        "name": "",
+        "proteinMaterialID": "bb1acbec-dbc1-41fd-85cf-98ab59ba9fbe",
+        "proteinMaterialRotation": 0.0,
+        "proteinMaterialScale": 1.0
+      },
+      "default_component_physical": {
+        "ProteinAssetManager": null,
+        "assetReference": "",
+        "libraryID": "",
+        "name": "",
+        "proteinMaterialID": ""
+      },
+      "face_appearance_map": {
+        "$type": "ValueMap",
+        "entries": {
+          "$tuple": []
+        }
+      },
+      "manager": "fusion:0:1001",
+      "manager_fields": {
+        "PhysicalMaterialAssetReferences": {
+          "$type": "ValueSeries",
+          "items": {
+            "$tuple": [
+              "1ffe76ab-e9ac-4a3e-9c2c-b48d61aee861"
+            ]
+          }
+        },
+        "PhysicalMaterialRefCountVector": {
+          "$type": "ValueSeries",
+          "items": {
+            "$tuple": [
+              1
+            ]
+          }
+        },
+        "VisualMaterialAssetReferences": {
+          "$type": "ValueSeries",
+          "items": {
+            "$tuple": [
+              "7d1c2866-e290-4014-891c-f08ca3ed23c6"
+            ]
+          }
+        },
+        "VisualMaterialRefCountVector": {
+          "$type": "ValueSeries",
+          "items": {
+            "$tuple": [
+              1
+            ]
+          }
+        },
+        "partName": "ProteinAsset.5317906f-9736-4a29-b42f-489dedbe5d52.protein"
+      },
+      "relative_artifact_path": "SwarmFusionDirectModernBodyFinish20261201/SharedControl.f3d",
+      "resources": false,
+      "roles": {
+        "active": {
+          "connections": {},
+          "definition": "bb1acbec-dbc1-41fd-85cf-98ab59ba9fbe",
+          "definitions_digest": "d3d5bcd5c8c9c1b567e830b9a81200083e54c762f45be97036d6b513b3cbc0ee",
+          "instance": "7d1c2866-e290-4014-891c-f08ca3ed23c6",
+          "library": "65be9f8c-4a7f-4194-bcd6-28edc01e46ea",
+          "name": "Preparation endpoint cyan Appearance",
+          "properties_digest": "ff4980a50a563fffcdc7ee99ba837875a4f259791e6f7297764496e476c1aec8",
+          "role": "materialappearance",
+          "schema": "PrismOpaqueSchema",
+          "version": "bb1acbec-dbc1-41fd-85cf-98ab59ba9fbe",
+          "witness_values": {
+            "opaque_albedo": {
+              "$type": "ColorValue",
+              "alpha_value": 1.0,
+              "blue_value": 1.0,
+              "green_value": 1.0,
+              "red_value": 0.0
+            },
+            "opaque_f0": 0.02,
+            "surface_roughness": 0.2
+          }
+        },
+        "intrinsic": {
+          "connections": {},
+          "definition": "bb1acbec-dbc1-41fd-85cf-98ab59ba9fbe",
+          "definitions_digest": "d3d5bcd5c8c9c1b567e830b9a81200083e54c762f45be97036d6b513b3cbc0ee",
+          "instance": "7d1c2866-e290-4014-891c-f08ca3ed23c6",
+          "library": "65be9f8c-4a7f-4194-bcd6-28edc01e46ea",
+          "name": "Preparation endpoint cyan Appearance",
+          "properties_digest": "ff4980a50a563fffcdc7ee99ba837875a4f259791e6f7297764496e476c1aec8",
+          "role": "materialappearance",
+          "schema": "PrismOpaqueSchema",
+          "version": "bb1acbec-dbc1-41fd-85cf-98ab59ba9fbe",
+          "witness_values": {
+            "opaque_albedo": {
+              "$type": "ColorValue",
+              "alpha_value": 1.0,
+              "blue_value": 1.0,
+              "green_value": 1.0,
+              "red_value": 0.0
+            },
+            "opaque_f0": 0.02,
+            "surface_roughness": 0.2
+          }
+        },
+        "physical": {
+          "connections": {
+            "physmat_aspects": {
+              "enabled": true,
+              "targets": [
+                "451e4623-c64a-4d4e-9bfe-9db98db52933",
+                "7d1c2866-e290-4014-891c-f08ca3ed23c6"
+              ]
+            }
+          },
+          "definition": "094654d7-3f0b-4402-861f-0267756f8e27",
+          "definitions_digest": "26e34b9c41cfeffed45365ee091dc9a008152a4a417deeb4c7c63a09598162a6",
+          "instance": "1ffe76ab-e9ac-4a3e-9c2c-b48d61aee861",
+          "library": "65be9f8c-4a7f-4194-bcd6-28edc01e46ea",
+          "name": "Preparation endpoint cyan",
+          "properties_digest": "fb8bb02177f34ddfc9698f03065350aefad825c58ab1baf1b8f7bdc1c6f376fe",
+          "role": "physicalmaterial",
+          "schema": "PhysMatSchema",
+          "version": "094654d7-3f0b-4402-861f-0267756f8e27",
+          "witness_values": {
+            "physmat_Label": "Preparation endpoint cyan"
+          }
+        },
+        "structural": {
+          "connections": {},
+          "definition": "42915a45-272e-470f-8392-83372d0d4a60",
+          "definitions_digest": "5e873c8735a2cb1638dcb7076288c944def48bd8abee4540288c1225b8216627",
+          "instance": "451e4623-c64a-4d4e-9bfe-9db98db52933",
+          "library": "65be9f8c-4a7f-4194-bcd6-28edc01e46ea",
+          "name": "Preparation endpoint cyan Structural",
+          "properties_digest": "01272eca986e90798cf2be4e1fac37a86f87adcf69ffaf48b1cf05a47629fc26",
+          "role": "Structural",
+          "schema": "StructuralBasicSchema",
+          "version": "42915a45-272e-470f-8392-83372d0d4a60",
+          "witness_values": {
+            "structural_Density": {
+              "$type": "UnitValue",
+              "magnitude": 1685.0,
+              "unit_code": 69633
+            }
+          }
+        }
+      },
+      "strict_material": {
+        "$type": "MaterialRecord",
+        "color_value": {
+          "$tuple": [
+            0.0,
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "density": 1685.0,
+        "id": "fusion:0:1001:material:1ffe76ab-e9ac-4a3e-9c2c-b48d61aee861:7d1c2866-e290-4014-891c-f08ca3ed23c6",
+        "name": "Preparation endpoint cyan"
+      },
+      "texture_mappings": {},
+      "texture_root": null
+    },
+    "contrast": {
+      "all_asset_ids": [
+        "058CA6FB-4376-407F-AE9F-95CE6B151D31",
+        "058CA6FB-4376-407F-AE9F-95CE6B151D31_Post2015",
+        "12BF9FBD-E3D4-4A96-AFBB-419CBA593A7C",
+        "278FBDB4-63CE-4FF6-B951-F3AA02C96ED9",
+        "7BCE3016-58A0-434F-A28B-BDB7DDDD04E1",
+        "A1A9FAD5-776A-4E2D-8B7C-3274F440FD75",
+        "A1A9FAD5-776A-4E2D-8B7C-3274F440FD75_Post2015",
+        "B507A0AC-DCDC-4960-8E2E-CC42EA416EEE",
+        "B7BA8AB1-57E4-4B55-8448-40B64EBC3BE8",
+        "BF90E565-57DC-42BE-A965-AB2A5ED19421",
+        "BF90E565-57DC-42BE-A965-AB2A5ED19421_Post2015",
+        "F16FFE80-DB43-4B88-BF51-4CCE6D921AAC",
+        "FE23D74F-002A-41A4-B8BC-89D8C93BE380"
+      ],
+      "all_schemas": [
+        "CommonSchema",
+        "GenericSchema",
+        "PhysMatSchema",
+        "PrismCommonSchema",
+        "PrismMetalSchema",
+        "PrismOpaqueSchema",
+        "RenderMaterialSchema",
+        "StructuralAdvancedSchema",
+        "StructuralCommonSchema",
+        "StructuralMetalSchema",
+        "StructuralPlasticSchema",
+        "ThermalCommonSchema",
+        "ThermalSolidSchema"
+      ],
+      "archive": "62d118ae7cc3878b1f5df48b38f1ac8cf533041b59ef1bddd850d180b5403663",
+      "body": "fusion:0:266",
+      "body_physical": {
+        "ProteinAssetManager": {
+          "$type": "LocalRef",
+          "object_id": 1
+        },
+        "assetReference": "B7BA8AB1-57E4-4B55-8448-40B64EBC3BE8",
+        "libraryID": "C1EEA57C-3F56-45FC-B8CB-A9EC46A9994C",
+        "name": "",
+        "proteinMaterialID": "PrismMaterial-022"
+      },
+      "body_visual": {
+        "CustomizedColor": {
+          "$type": "ValueStruct",
+          "fields": {
+            "$tuple": [
+              {
+                "$type": "NamedValue",
+                "field_name": "red",
+                "value": 0.0
+              },
+              {
+                "$type": "NamedValue",
+                "field_name": "green",
+                "value": 0.0
+              },
+              {
+                "$type": "NamedValue",
+                "field_name": "blue",
+                "value": 0.0
+              },
+              {
+                "$type": "NamedValue",
+                "field_name": "alpha",
+                "value": 1.0
+              }
+            ]
+          }
+        },
+        "ProteinAssetManager": {
+          "$type": "LocalRef",
+          "object_id": 1
+        },
+        "UseCustomizedColor": false,
+        "assetReference": "058CA6FB-4376-407F-AE9F-95CE6B151D31",
+        "libraryID": "BA5EE55E-9982-449B-9D66-9F036540E140",
+        "name": "",
+        "proteinMaterialID": "Prism-1169",
+        "proteinMaterialRotation": 0.0,
+        "proteinMaterialScale": 1.0
+      },
+      "default_component_physical": {
+        "ProteinAssetManager": {
+          "$type": "LocalRef",
+          "object_id": 1
+        },
+        "assetReference": "7BCE3016-58A0-434F-A28B-BDB7DDDD04E1",
+        "libraryID": "C1EEA57C-3F56-45FC-B8CB-A9EC46A9994C",
+        "name": "",
+        "proteinMaterialID": "PrismMaterial-018"
+      },
+      "face_appearance_map": {
+        "$type": "ValueMap",
+        "entries": {
+          "$tuple": []
+        }
+      },
+      "manager": "fusion:0:1",
+      "manager_fields": {
+        "PhysicalMaterialAssetReferences": {
+          "$type": "ValueSeries",
+          "items": {
+            "$tuple": [
+              "7BCE3016-58A0-434F-A28B-BDB7DDDD04E1",
+              "B7BA8AB1-57E4-4B55-8448-40B64EBC3BE8"
+            ]
+          }
+        },
+        "PhysicalMaterialRefCountVector": {
+          "$type": "ValueSeries",
+          "items": {
+            "$tuple": [
+              1,
+              1
+            ]
+          }
+        },
+        "VisualMaterialAssetReferences": {
+          "$type": "ValueSeries",
+          "items": {
+            "$tuple": [
+              "A1A9FAD5-776A-4E2D-8B7C-3274F440FD75",
+              "BF90E565-57DC-42BE-A965-AB2A5ED19421",
+              "058CA6FB-4376-407F-AE9F-95CE6B151D31"
+            ]
+          }
+        },
+        "VisualMaterialRefCountVector": {
+          "$type": "ValueSeries",
+          "items": {
+            "$tuple": [
+              0,
+              0,
+              1
+            ]
+          }
+        },
+        "partName": "ProteinAsset.1c5a7c3e-310b-45fc-9c5b-b01812d69bbe.protein"
+      },
+      "relative_artifact_path": "SwarmNativeModelOnlyLifecycle20261201/EndpointOpaqueCyanControl/ControlOnly/Control.f3d",
+      "resources": false,
+      "roles": {
+        "active": {
+          "connections": {},
+          "definition": "Prism-1169",
+          "definitions_digest": "16a1ac6f83432979ae2c33a90d99328652cc76c2ddd40c81a952d1015ba9d5e3",
+          "instance": "058CA6FB-4376-407F-AE9F-95CE6B151D31_Post2015",
+          "library": "BA5EE55E-9982-449B-9D66-9F036540E140",
+          "name": "Endpoint cyan feasibility Appearance",
+          "properties_digest": "eb0ebe6a9848624e30077a39e5fb80f59872ba498abb1d5f64c66b7feee4cacf",
+          "role": "materialappearance",
+          "schema": "PrismOpaqueSchema",
+          "version": "3DD05C1B-66E4-48A6-9301-B9342CE1D840",
+          "witness_values": {
+            "opaque_albedo": {
+              "$type": "ColorValue",
+              "alpha_value": 1.0,
+              "blue_value": 1.0,
+              "green_value": 1.0,
+              "red_value": 0.0
+            },
+            "opaque_f0": 0.02,
+            "surface_roughness": 0.2
+          }
+        },
+        "intrinsic": {
+          "connections": {},
+          "definition": "PrismMaterial-022_physmat_aspects:Prism-374",
+          "definitions_digest": "9cf2211486eee5ee5c2c56319253e0265e21949ed70b421c5be9a360768e0d2b",
+          "instance": "B507A0AC-DCDC-4960-8E2E-CC42EA416EEE",
+          "library": "C1EEA57C-3F56-45FC-B8CB-A9EC46A9994C",
+          "name": "Prism-374",
+          "properties_digest": "c933f41114ef35e42288cd1f02d214453c8c39f3641a361d9d5e7d601321b63c",
+          "role": "materialappearance",
+          "schema": "PrismOpaqueSchema",
+          "version": "Prism-374",
+          "witness_values": {
+            "opaque_albedo": {
+              "$type": "ColorValue",
+              "alpha_value": 1.0,
+              "blue_value": 0.954687171886,
+              "green_value": 0.963976232744,
+              "red_value": 0.963976232744
+            },
+            "opaque_f0": 0.0529,
+            "surface_roughness": 0.264575131106
+          }
+        },
+        "legacy_active": {
+          "connections": {},
+          "definition": "Generic",
+          "definitions_digest": "906418ef7d4bcc3623b9c764e9db2438f693f964df29d7155f03726938ee6715",
+          "instance": "058CA6FB-4376-407F-AE9F-95CE6B151D31",
+          "library": "314DE259-5443-4621-BFBD-1730C6CC9AE9",
+          "name": "Generic",
+          "properties_digest": "2870161cf23293bc76732f10b7123659666413aa98adfb40d388cc6fa5e7fe12",
+          "role": "materialappearance",
+          "schema": "GenericSchema",
+          "version": "Generic",
+          "witness_values": {
+            "generic_diffuse": {
+              "$type": "ColorValue",
+              "alpha_value": 1.0,
+              "blue_value": 1.0,
+              "green_value": 1.0,
+              "red_value": 0.0
+            },
+            "generic_reflectivity_at_0deg": 0.02
+          }
+        },
+        "physical": {
+          "connections": {
+            "physmat_aspects": {
+              "enabled": true,
+              "targets": [
+                "278FBDB4-63CE-4FF6-B951-F3AA02C96ED9",
+                "B507A0AC-DCDC-4960-8E2E-CC42EA416EEE"
+              ]
+            }
+          },
+          "definition": "PrismMaterial-022",
+          "definitions_digest": "a3128ed95f751040910d4951d34a316e621dcd67369567537c69bd0e39bf4da1",
+          "instance": "B7BA8AB1-57E4-4B55-8448-40B64EBC3BE8",
+          "library": "C1EEA57C-3F56-45FC-B8CB-A9EC46A9994C",
+          "name": "Endpoint cyan feasibility",
+          "properties_digest": "9d0ed8c6a2d4253c8e116be8496ca6a8d1f5efd8476dd3e32d92db88772b6070",
+          "role": "physicalmaterial",
+          "schema": "PhysMatSchema",
+          "version": "15A9F4BD-1967-4557-8B58-DC1B4A646F3A",
+          "witness_values": {
+            "physmat_Label": ""
+          }
+        },
+        "structural": {
+          "connections": {},
+          "definition": "PrismMaterial-022_physmat_aspects_1:StructuralPlastic-004",
+          "definitions_digest": "11ea70df24e83967c6a80dc1255b050659b3fbdb94de18ebc030440549943290",
+          "instance": "278FBDB4-63CE-4FF6-B951-F3AA02C96ED9",
+          "library": "C1EEA57C-3F56-45FC-B8CB-A9EC46A9994C",
+          "name": "StructuralPlastic-004",
+          "properties_digest": "940097767634dcfeb76ecb5f78f64b3f4b8a6e0bd632227b4782de8a2a2042ab",
+          "role": "Structural",
+          "schema": "StructuralPlasticSchema",
+          "version": "StructuralPlastic-004",
+          "witness_values": {
+            "structural_Density": {
+              "$type": "UnitValue",
+              "magnitude": 1600.0,
+              "unit_code": 69633
+            }
+          }
+        }
+      },
+      "strict_material": {
+        "$type": "MaterialRecord",
+        "color_value": {
+          "$tuple": [
+            0.0,
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "density": 1600.0,
+        "id": "fusion:0:1:material:B7BA8AB1-57E4-4B55-8448-40B64EBC3BE8:058CA6FB-4376-407F-AE9F-95CE6B151D31_Post2015",
+        "name": "Endpoint cyan feasibility"
+      },
+      "texture_mappings": {
+        "fusion:0:267": {
+          "class": "LayeredTextureMapping",
+          "fields": {
+            "activeLayer": 0,
+            "axis": {
+              "$type": "ValueStruct",
+              "fields": {
+                "$tuple": [
+                  {
+                    "$type": "NamedValue",
+                    "field_name": "x",
+                    "value": 0.0
+                  },
+                  {
+                    "$type": "NamedValue",
+                    "field_name": "y",
+                    "value": 0.0
+                  },
+                  {
+                    "$type": "NamedValue",
+                    "field_name": "z",
+                    "value": 0.0
+                  }
+                ]
+              }
+            },
+            "bakedTransformInGeometry": {
+              "$type": "MatrixValue",
+              "entries": null
+            },
+            "layers": {
+              "$type": "ValueMap",
+              "entries": {
+                "$tuple": [
+                  {
+                    "$type": "ValuePair",
+                    "first": 2,
+                    "second": {
+                      "$type": "LocalRef",
+                      "object_id": 268
+                    }
+                  },
+                  {
+                    "$type": "ValuePair",
+                    "first": 3,
+                    "second": {
+                      "$type": "LocalRef",
+                      "object_id": 269
+                    }
+                  }
+                ]
+              }
+            },
+            "textureMappingBoundingBox": {
+              "$type": "ValueObject",
+              "groups": {
+                "$tuple": [
+                  {
+                    "$type": "EntityGroup",
+                    "class_guid": "5A484388-9F39-4745-80CE-FACDA0029438",
+                    "fields": {
+                      "$tuple": [
+                        {
+                          "$type": "NamedValue",
+                          "field_name": "max",
+                          "value": {
+                            "$type": "ValueStruct",
+                            "fields": {
+                              "$tuple": [
+                                {
+                                  "$type": "NamedValue",
+                                  "field_name": "x",
+                                  "value": -1.7976931348623157e+308
+                                },
+                                {
+                                  "$type": "NamedValue",
+                                  "field_name": "y",
+                                  "value": -1.7976931348623157e+308
+                                },
+                                {
+                                  "$type": "NamedValue",
+                                  "field_name": "z",
+                                  "value": -1.7976931348623157e+308
+                                }
+                              ]
+                            }
+                          }
+                        },
+                        {
+                          "$type": "NamedValue",
+                          "field_name": "min",
+                          "value": {
+                            "$type": "ValueStruct",
+                            "fields": {
+                              "$tuple": [
+                                {
+                                  "$type": "NamedValue",
+                                  "field_name": "x",
+                                  "value": 1.7976931348623157e+308
+                                },
+                                {
+                                  "$type": "NamedValue",
+                                  "field_name": "y",
+                                  "value": 1.7976931348623157e+308
+                                },
+                                {
+                                  "$type": "NamedValue",
+                                  "field_name": "z",
+                                  "value": 1.7976931348623157e+308
+                                }
+                              ]
+                            }
+                          }
+                        }
+                      ]
+                    },
+                    "opaque": null
+                  }
+                ]
+              }
+            },
+            "textureMappingTransform": {
+              "$type": "MatrixValue",
+              "entries": null
+            }
+          }
+        },
+        "fusion:0:268": {
+          "class": "ASMTextureMapping",
+          "fields": {
+            "axis": {
+              "$type": "ValueStruct",
+              "fields": {
+                "$tuple": [
+                  {
+                    "$type": "NamedValue",
+                    "field_name": "x",
+                    "value": 0.0
+                  },
+                  {
+                    "$type": "NamedValue",
+                    "field_name": "y",
+                    "value": 0.0
+                  },
+                  {
+                    "$type": "NamedValue",
+                    "field_name": "z",
+                    "value": 0.0
+                  }
+                ]
+              }
+            },
+            "bakedTransformInGeometry": {
+              "$type": "MatrixValue",
+              "entries": null
+            },
+            "textureMappingBoundingBox": {
+              "$type": "ValueObject",
+              "groups": {
+                "$tuple": [
+                  {
+                    "$type": "EntityGroup",
+                    "class_guid": "5A484388-9F39-4745-80CE-FACDA0029438",
+                    "fields": {
+                      "$tuple": [
+                        {
+                          "$type": "NamedValue",
+                          "field_name": "max",
+                          "value": {
+                            "$type": "ValueStruct",
+                            "fields": {
+                              "$tuple": [
+                                {
+                                  "$type": "NamedValue",
+                                  "field_name": "x",
+                                  "value": -1.7976931348623157e+308
+                                },
+                                {
+                                  "$type": "NamedValue",
+                                  "field_name": "y",
+                                  "value": -1.7976931348623157e+308
+                                },
+                                {
+                                  "$type": "NamedValue",
+                                  "field_name": "z",
+                                  "value": -1.7976931348623157e+308
+                                }
+                              ]
+                            }
+                          }
+                        },
+                        {
+                          "$type": "NamedValue",
+                          "field_name": "min",
+                          "value": {
+                            "$type": "ValueStruct",
+                            "fields": {
+                              "$tuple": [
+                                {
+                                  "$type": "NamedValue",
+                                  "field_name": "x",
+                                  "value": 1.7976931348623157e+308
+                                },
+                                {
+                                  "$type": "NamedValue",
+                                  "field_name": "y",
+                                  "value": 1.7976931348623157e+308
+                                },
+                                {
+                                  "$type": "NamedValue",
+                                  "field_name": "z",
+                                  "value": 1.7976931348623157e+308
+                                }
+                              ]
+                            }
+                          }
+                        }
+                      ]
+                    },
+                    "opaque": null
+                  }
+                ]
+              }
+            },
+            "textureMappingTransform": {
+              "$type": "MatrixValue",
+              "entries": null
+            }
+          }
+        },
+        "fusion:0:269": {
+          "class": "ProceduralWoodTextureMapping",
+          "fields": {
+            "axis": {
+              "$type": "ValueStruct",
+              "fields": {
+                "$tuple": [
+                  {
+                    "$type": "NamedValue",
+                    "field_name": "x",
+                    "value": 0.0
+                  },
+                  {
+                    "$type": "NamedValue",
+                    "field_name": "y",
+                    "value": 0.0
+                  },
+                  {
+                    "$type": "NamedValue",
+                    "field_name": "z",
+                    "value": 0.0
+                  }
+                ]
+              }
+            },
+            "bakedTransformInGeometry": {
+              "$type": "MatrixValue",
+              "entries": null
+            },
+            "bordFaceAxis": {
+              "$type": "ValueStruct",
+              "fields": {
+                "$tuple": [
+                  {
+                    "$type": "NamedValue",
+                    "field_name": "x",
+                    "value": 0.0
+                  },
+                  {
+                    "$type": "NamedValue",
+                    "field_name": "y",
+                    "value": 0.0
+                  },
+                  {
+                    "$type": "NamedValue",
+                    "field_name": "z",
+                    "value": 0.0
+                  }
+                ]
+              }
+            },
+            "origin": {
+              "$type": "ValueStruct",
+              "fields": {
+                "$tuple": [
+                  {
+                    "$type": "NamedValue",
+                    "field_name": "x",
+                    "value": 0.0
+                  },
+                  {
+                    "$type": "NamedValue",
+                    "field_name": "y",
+                    "value": 0.0
+                  },
+                  {
+                    "$type": "NamedValue",
+                    "field_name": "z",
+                    "value": 0.0
+                  }
+                ]
+              }
+            },
+            "originInitilized": true,
+            "textureMappingBoundingBox": {
+              "$type": "ValueObject",
+              "groups": {
+                "$tuple": [
+                  {
+                    "$type": "EntityGroup",
+                    "class_guid": "5A484388-9F39-4745-80CE-FACDA0029438",
+                    "fields": {
+                      "$tuple": [
+                        {
+                          "$type": "NamedValue",
+                          "field_name": "max",
+                          "value": {
+                            "$type": "ValueStruct",
+                            "fields": {
+                              "$tuple": [
+                                {
+                                  "$type": "NamedValue",
+                                  "field_name": "x",
+                                  "value": -1.7976931348623157e+308
+                                },
+                                {
+                                  "$type": "NamedValue",
+                                  "field_name": "y",
+                                  "value": -1.7976931348623157e+308
+                                },
+                                {
+                                  "$type": "NamedValue",
+                                  "field_name": "z",
+                                  "value": -1.7976931348623157e+308
+                                }
+                              ]
+                            }
+                          }
+                        },
+                        {
+                          "$type": "NamedValue",
+                          "field_name": "min",
+                          "value": {
+                            "$type": "ValueStruct",
+                            "fields": {
+                              "$tuple": [
+                                {
+                                  "$type": "NamedValue",
+                                  "field_name": "x",
+                                  "value": 1.7976931348623157e+308
+                                },
+                                {
+                                  "$type": "NamedValue",
+                                  "field_name": "y",
+                                  "value": 1.7976931348623157e+308
+                                },
+                                {
+                                  "$type": "NamedValue",
+                                  "field_name": "z",
+                                  "value": 1.7976931348623157e+308
+                                }
+                              ]
+                            }
+                          }
+                        }
+                      ]
+                    },
+                    "opaque": null
+                  }
+                ]
+              }
+            },
+            "textureMappingTransform": {
+              "$type": "MatrixValue",
+              "entries": null
+            }
+          }
+        }
+      },
+      "texture_root": {
+        "$type": "LocalRef",
+        "object_id": 267
+      }
+    }
+  },
+  "diagnostic_summary_sha256": "f5279cefea13246c00148047fcb52b70104b566c41d6ea030bbe67451e5ddea8",
+  "exact_asset_deltas": {
+    "Edited.f3d": {
+      "active": {
+        "Definitions": {
+          "VersionGUID": [
+            {
+              "$type": "PropertyValue",
+              "connections": null,
+              "field_name": "VersionGUID",
+              "value": "94d0f045-273f-5e14-a53b-6cc85fd42731"
+            },
+            {
+              "$type": "PropertyValue",
+              "connections": null,
+              "field_name": "VersionGUID",
+              "value": "BEFBF473-3C36-491F-9A60-61FC7096560A"
+            }
+          ]
+        },
+        "Properties": {
+          "opaque_albedo": [
+            {
+              "$type": "PropertyValue",
+              "connections": null,
+              "field_name": "opaque_albedo",
+              "value": {
+                "$type": "ColorValue",
+                "alpha_value": 1.0,
+                "blue_value": 1.0,
+                "green_value": 1.0,
+                "red_value": 0.0
+              }
+            },
+            {
+              "$type": "PropertyValue",
+              "connections": null,
+              "field_name": "opaque_albedo",
+              "value": {
+                "$type": "ColorValue",
+                "alpha_value": 1.0,
+                "blue_value": 0.0,
+                "green_value": 1.0,
+                "red_value": 1.0
+              }
+            }
+          ]
+        }
+      },
+      "intrinsic": {
+        "Definitions": {},
+        "Properties": {}
+      },
+      "physical": {
+        "Definitions": {},
+        "Properties": {
+          "physmat_aspects": [
+            {
+              "$type": "PropertyValue",
+              "connections": {
+                "$type": "AssetLinks",
+                "enabled": true,
+                "targets": {
+                  "$tuple": [
+                    "49be9a50-cda9-4f8b-81a8-02b66c884965",
+                    "1ace5a6f-7120-4e44-98be-5fd0c78918a5"
+                  ]
+                }
+              },
+              "field_name": "physmat_aspects",
+              "value": null
+            },
+            {
+              "$type": "PropertyValue",
+              "connections": {
+                "$type": "AssetLinks",
+                "enabled": true,
+                "targets": {
+                  "$tuple": [
+                    "8DC174A6-EA07-44B2-9210-FB3D161CF542",
+                    "58C2E422-24DE-4F16-8CA2-045B0A9A5388"
+                  ]
+                }
+              },
+              "field_name": "physmat_aspects",
+              "value": null
+            }
+          ]
+        }
+      },
+      "structural": {
+        "Definitions": {},
+        "Properties": {}
+      }
+    },
+    "Restored.f3d": {
+      "active": {
+        "Definitions": {
+          "VersionGUID": [
+            {
+              "$type": "PropertyValue",
+              "connections": null,
+              "field_name": "VersionGUID",
+              "value": "94d0f045-273f-5e14-a53b-6cc85fd42731"
+            },
+            {
+              "$type": "PropertyValue",
+              "connections": null,
+              "field_name": "VersionGUID",
+              "value": "49A31914-E8ED-4A82-836C-F8CFF98838F2"
+            }
+          ]
+        },
+        "Properties": {}
+      },
+      "intrinsic": {
+        "Definitions": {},
+        "Properties": {}
+      },
+      "physical": {
+        "Definitions": {},
+        "Properties": {
+          "physmat_aspects": [
+            {
+              "$type": "PropertyValue",
+              "connections": {
+                "$type": "AssetLinks",
+                "enabled": true,
+                "targets": {
+                  "$tuple": [
+                    "49be9a50-cda9-4f8b-81a8-02b66c884965",
+                    "1ace5a6f-7120-4e44-98be-5fd0c78918a5"
+                  ]
+                }
+              },
+              "field_name": "physmat_aspects",
+              "value": null
+            },
+            {
+              "$type": "PropertyValue",
+              "connections": {
+                "$type": "AssetLinks",
+                "enabled": true,
+                "targets": {
+                  "$tuple": [
+                    "77E519AC-1CE7-4C81-953E-16EE2FF4CAE7",
+                    "19624472-C1DD-4C44-B14C-CF64F5908100"
+                  ]
+                }
+              },
+              "field_name": "physmat_aspects",
+              "value": null
+            }
+          ]
+        }
+      },
+      "structural": {
+        "Definitions": {},
+        "Properties": {}
+      }
+    },
+    "legacy_edited_to_restored": {
+      "Definitions": {},
+      "Properties": {
+        "generic_diffuse": [
+          {
+            "$type": "PropertyValue",
+            "connections": null,
+            "field_name": "generic_diffuse",
+            "value": {
+              "$type": "ColorValue",
+              "alpha_value": 1.0,
+              "blue_value": 0.0,
+              "green_value": 1.0,
+              "red_value": 1.0
+            }
+          },
+          {
+            "$type": "PropertyValue",
+            "connections": null,
+            "field_name": "generic_diffuse",
+            "value": {
+              "$type": "ColorValue",
+              "alpha_value": 1.0,
+              "blue_value": 1.0,
+              "green_value": 1.0,
+              "red_value": 0.0
+            }
+          }
+        ]
+      }
+    }
+  },
+  "full_wire_audit_sha256": "c09d1b8712888a63017aef17654b212b5b517545e6e20f4dea0b8662422fb9fd",
+  "historical_sdk": "5db8d7467b364aaefccfe3a3049aa07449b8f978",
+  "live_stages": {
+    "ContrastAfter": {
+      "dispatch_sha256": "4ac2db584820a34e125a7aadec73be588b2f2be73ad43373d8801b06fdf04c00",
+      "input": "62d118ae7cc3878b1f5df48b38f1ac8cf533041b59ef1bddd850d180b5403663",
+      "native_stage_sha256": "f862f4fb71b577f0b79d3e1c20e24be303dbc420ce8fd846d7b67600013f96ce",
+      "observations": {
+        "opened": {
+          "active": {
+            "colorTexture_connected": false,
+            "hasTexture": false,
+            "id": "Prism-1169",
+            "isUsed": true,
+            "isValid": true,
+            "name": "Endpoint cyan feasibility Appearance",
+            "normalTexture_connected": false,
+            "rgba": [
+              0,
+              255,
+              255,
+              255
+            ],
+            "roughness": 0.2,
+            "roughnessTexture_connected": false
+          },
+          "appearance_inventory": [
+            {
+              "id": "Prism-1169",
+              "name": "Endpoint cyan feasibility Appearance",
+              "used": true
+            },
+            {
+              "id": "PrismMaterial-018_physmat_aspects:Prism-256",
+              "name": "Steel - Satin",
+              "used": false
+            },
+            {
+              "id": "PrismMaterial-022_physmat_aspects:Prism-374",
+              "name": "ABS (White)",
+              "used": false
+            }
+          ],
+          "body_appearance_source": {
+            "name": "BodyAppearanceSource",
+            "value": 1
+          },
+          "boundingBox_cm": [
+            [
+              "0x1.1333333333334p-1",
+              "-0x1.299999999999ap+0",
+              "-0x1.8000000000000p-1"
+            ],
+            [
+              "0x1.6333333333333p+0",
+              "-0x1.4000000000002p-2",
+              "0x1.8000000000000p+0"
+            ]
+          ],
+          "cap_evidence": {
+            "body_bounds": [
+              "-0x1.8000000000000p-1",
+              "0x1.8000000000000p+0"
+            ],
+            "planar_face_origins": [
+              "-0x1.8000000000000p-1",
+              "0x1.8000000000000p+0"
+            ],
+            "rim_curve_centers": [
+              "-0x1.8000000000000p-1",
+              "0x1.8000000000000p+0"
+            ],
+            "seam_vertex_positions": [
+              "-0x1.8000000000000p-1",
+              "0x1.8000000000000p+0"
+            ]
+          },
+          "density_property": "0x1.9000000000000p+10",
+          "intrinsic": {
+            "effective_rgba": [
+              245,
+              245,
+              243,
+              255
+            ],
+            "hasTexture": false,
+            "id": "PrismMaterial-022_physmat_aspects:Prism-374",
+            "isUsed": false,
+            "name": "ABS (White)",
+            "roughness": 0.264575131106,
+            "valid": true
+          },
+          "material_inventory": [
+            {
+              "id": "PrismMaterial-018",
+              "intrinsic_appearance_id": "PrismMaterial-018_physmat_aspects:Prism-256",
+              "name": "Steel"
+            },
+            {
+              "id": "PrismMaterial-022",
+              "intrinsic_appearance_id": "PrismMaterial-022_physmat_aspects:Prism-374",
+              "name": "Endpoint cyan feasibility"
+            }
+          ],
+          "observed_scope": {
+            "active_albedo": true,
+            "active_rgba": true,
+            "body_source": true,
+            "face_ownership_observed": true,
+            "intrinsic_color_differs": true,
+            "literal_driver_and_caps": true
+          },
+          "physical": {
+            "id": "PrismMaterial-022",
+            "name": "Endpoint cyan feasibility"
+          },
+          "physical_label": "",
+          "preciseBoundingBox_cm": null
+        },
+        "rebuilt": {
+          "active": {
+            "colorTexture_connected": false,
+            "hasTexture": false,
+            "id": "Prism-1169",
+            "isUsed": true,
+            "isValid": true,
+            "name": "Endpoint cyan feasibility Appearance",
+            "normalTexture_connected": false,
+            "rgba": [
+              0,
+              255,
+              255,
+              255
+            ],
+            "roughness": 0.2,
+            "roughnessTexture_connected": false
+          },
+          "appearance_inventory": [
+            {
+              "id": "Prism-1169",
+              "name": "Endpoint cyan feasibility Appearance",
+              "used": true
+            },
+            {
+              "id": "PrismMaterial-018_physmat_aspects:Prism-256",
+              "name": "Steel - Satin",
+              "used": false
+            },
+            {
+              "id": "PrismMaterial-022_physmat_aspects:Prism-374",
+              "name": "ABS (White)",
+              "used": false
+            }
+          ],
+          "body_appearance_source": {
+            "name": "BodyAppearanceSource",
+            "value": 1
+          },
+          "boundingBox_cm": [
+            [
+              "0x1.1333333333334p-1",
+              "-0x1.299999999999ap+0",
+              "-0x1.8000000000000p-1"
+            ],
+            [
+              "0x1.6333333333333p+0",
+              "-0x1.4000000000002p-2",
+              "0x1.8000000000000p+0"
+            ]
+          ],
+          "cap_evidence": {
+            "body_bounds": [
+              "-0x1.8000000000000p-1",
+              "0x1.8000000000000p+0"
+            ],
+            "planar_face_origins": [
+              "-0x1.8000000000000p-1",
+              "0x1.8000000000000p+0"
+            ],
+            "rim_curve_centers": [
+              "-0x1.8000000000000p-1",
+              "0x1.8000000000000p+0"
+            ],
+            "seam_vertex_positions": [
+              "-0x1.8000000000000p-1",
+              "0x1.8000000000000p+0"
+            ]
+          },
+          "density_property": "0x1.9000000000000p+10",
+          "intrinsic": {
+            "effective_rgba": [
+              245,
+              245,
+              243,
+              255
+            ],
+            "hasTexture": false,
+            "id": "PrismMaterial-022_physmat_aspects:Prism-374",
+            "isUsed": false,
+            "name": "ABS (White)",
+            "roughness": 0.264575131106,
+            "valid": true
+          },
+          "material_inventory": [
+            {
+              "id": "PrismMaterial-018",
+              "intrinsic_appearance_id": "PrismMaterial-018_physmat_aspects:Prism-256",
+              "name": "Steel"
+            },
+            {
+              "id": "PrismMaterial-022",
+              "intrinsic_appearance_id": "PrismMaterial-022_physmat_aspects:Prism-374",
+              "name": "Endpoint cyan feasibility"
+            }
+          ],
+          "observed_scope": {
+            "active_albedo": true,
+            "active_rgba": true,
+            "body_source": true,
+            "face_ownership_observed": true,
+            "intrinsic_color_differs": true,
+            "literal_driver_and_caps": true
+          },
+          "physical": {
+            "id": "PrismMaterial-022",
+            "name": "Endpoint cyan feasibility"
+          },
+          "physical_label": "",
+          "preciseBoundingBox_cm": null
+        }
+      },
+      "process_id": 40092,
+      "transport_sha256": "a77d5a64d6a2822dd75618ca974e07e00c73531ea918a2dda69e0da013ad342b"
+    },
+    "ContrastBefore": {
+      "dispatch_sha256": "c1390cd9d2aca21be8b89cc47256e86fee6183c4d9cc80167f104b4f5588bfd1",
+      "input": "62d118ae7cc3878b1f5df48b38f1ac8cf533041b59ef1bddd850d180b5403663",
+      "native_stage_sha256": "697811f61d00705c3a89eed8171638be191607e2d7cd82da635289b3d05dade1",
+      "observations": {
+        "opened": {
+          "active": {
+            "colorTexture_connected": false,
+            "hasTexture": false,
+            "id": "Prism-1169",
+            "isUsed": true,
+            "isValid": true,
+            "name": "Endpoint cyan feasibility Appearance",
+            "normalTexture_connected": false,
+            "rgba": [
+              0,
+              255,
+              255,
+              255
+            ],
+            "roughness": 0.2,
+            "roughnessTexture_connected": false
+          },
+          "appearance_inventory": [
+            {
+              "id": "Prism-1169",
+              "name": "Endpoint cyan feasibility Appearance",
+              "used": true
+            },
+            {
+              "id": "PrismMaterial-018_physmat_aspects:Prism-256",
+              "name": "Steel - Satin",
+              "used": false
+            },
+            {
+              "id": "PrismMaterial-022_physmat_aspects:Prism-374",
+              "name": "ABS (White)",
+              "used": false
+            }
+          ],
+          "body_appearance_source": {
+            "name": "BodyAppearanceSource",
+            "value": 1
+          },
+          "boundingBox_cm": [
+            [
+              "0x1.1333333333334p-1",
+              "-0x1.299999999999ap+0",
+              "-0x1.8000000000000p-1"
+            ],
+            [
+              "0x1.6333333333333p+0",
+              "-0x1.4000000000002p-2",
+              "0x1.8000000000000p+0"
+            ]
+          ],
+          "cap_evidence": {
+            "body_bounds": [
+              "-0x1.8000000000000p-1",
+              "0x1.8000000000000p+0"
+            ],
+            "planar_face_origins": [
+              "-0x1.8000000000000p-1",
+              "0x1.8000000000000p+0"
+            ],
+            "rim_curve_centers": [
+              "-0x1.8000000000000p-1",
+              "0x1.8000000000000p+0"
+            ],
+            "seam_vertex_positions": [
+              "-0x1.8000000000000p-1",
+              "0x1.8000000000000p+0"
+            ]
+          },
+          "density_property": "0x1.9000000000000p+10",
+          "intrinsic": {
+            "effective_rgba": [
+              245,
+              245,
+              243,
+              255
+            ],
+            "hasTexture": false,
+            "id": "PrismMaterial-022_physmat_aspects:Prism-374",
+            "isUsed": false,
+            "name": "ABS (White)",
+            "roughness": 0.264575131106,
+            "valid": true
+          },
+          "material_inventory": [
+            {
+              "id": "PrismMaterial-018",
+              "intrinsic_appearance_id": "PrismMaterial-018_physmat_aspects:Prism-256",
+              "name": "Steel"
+            },
+            {
+              "id": "PrismMaterial-022",
+              "intrinsic_appearance_id": "PrismMaterial-022_physmat_aspects:Prism-374",
+              "name": "Endpoint cyan feasibility"
+            }
+          ],
+          "observed_scope": {
+            "active_albedo": true,
+            "active_rgba": true,
+            "body_source": true,
+            "face_ownership_observed": true,
+            "intrinsic_color_differs": true,
+            "literal_driver_and_caps": true
+          },
+          "physical": {
+            "id": "PrismMaterial-022",
+            "name": "Endpoint cyan feasibility"
+          },
+          "physical_label": "",
+          "preciseBoundingBox_cm": null
+        },
+        "rebuilt": {
+          "active": {
+            "colorTexture_connected": false,
+            "hasTexture": false,
+            "id": "Prism-1169",
+            "isUsed": true,
+            "isValid": true,
+            "name": "Endpoint cyan feasibility Appearance",
+            "normalTexture_connected": false,
+            "rgba": [
+              0,
+              255,
+              255,
+              255
+            ],
+            "roughness": 0.2,
+            "roughnessTexture_connected": false
+          },
+          "appearance_inventory": [
+            {
+              "id": "Prism-1169",
+              "name": "Endpoint cyan feasibility Appearance",
+              "used": true
+            },
+            {
+              "id": "PrismMaterial-018_physmat_aspects:Prism-256",
+              "name": "Steel - Satin",
+              "used": false
+            },
+            {
+              "id": "PrismMaterial-022_physmat_aspects:Prism-374",
+              "name": "ABS (White)",
+              "used": false
+            }
+          ],
+          "body_appearance_source": {
+            "name": "BodyAppearanceSource",
+            "value": 1
+          },
+          "boundingBox_cm": [
+            [
+              "0x1.1333333333334p-1",
+              "-0x1.299999999999ap+0",
+              "-0x1.8000000000000p-1"
+            ],
+            [
+              "0x1.6333333333333p+0",
+              "-0x1.4000000000002p-2",
+              "0x1.8000000000000p+0"
+            ]
+          ],
+          "cap_evidence": {
+            "body_bounds": [
+              "-0x1.8000000000000p-1",
+              "0x1.8000000000000p+0"
+            ],
+            "planar_face_origins": [
+              "-0x1.8000000000000p-1",
+              "0x1.8000000000000p+0"
+            ],
+            "rim_curve_centers": [
+              "-0x1.8000000000000p-1",
+              "0x1.8000000000000p+0"
+            ],
+            "seam_vertex_positions": [
+              "-0x1.8000000000000p-1",
+              "0x1.8000000000000p+0"
+            ]
+          },
+          "density_property": "0x1.9000000000000p+10",
+          "intrinsic": {
+            "effective_rgba": [
+              245,
+              245,
+              243,
+              255
+            ],
+            "hasTexture": false,
+            "id": "PrismMaterial-022_physmat_aspects:Prism-374",
+            "isUsed": false,
+            "name": "ABS (White)",
+            "roughness": 0.264575131106,
+            "valid": true
+          },
+          "material_inventory": [
+            {
+              "id": "PrismMaterial-018",
+              "intrinsic_appearance_id": "PrismMaterial-018_physmat_aspects:Prism-256",
+              "name": "Steel"
+            },
+            {
+              "id": "PrismMaterial-022",
+              "intrinsic_appearance_id": "PrismMaterial-022_physmat_aspects:Prism-374",
+              "name": "Endpoint cyan feasibility"
+            }
+          ],
+          "observed_scope": {
+            "active_albedo": true,
+            "active_rgba": true,
+            "body_source": true,
+            "face_ownership_observed": true,
+            "intrinsic_color_differs": true,
+            "literal_driver_and_caps": true
+          },
+          "physical": {
+            "id": "PrismMaterial-022",
+            "name": "Endpoint cyan feasibility"
+          },
+          "physical_label": "",
+          "preciseBoundingBox_cm": null
+        }
+      },
+      "process_id": 32792,
+      "transport_sha256": "8bc1e201a5cf3eaaf110309470a9baf055a0ad0a96364acda2f6de7de73ad03f"
+    },
+    "SharedOpen": {
+      "dispatch_sha256": "ba40fba75f68a4a1257b6af82893ece34b3c4539d24e16d7cdd565be3deeabf0",
+      "input": "62f8298130587b5ce98a55037f5d9319b823d0fcef0b7c6a1d9edf2b47d7ca72",
+      "native_stage_sha256": "bc7238d9d3ee7872cb30cb09799a23b01202a311dd0784b8d96b3c13baa31443",
+      "observations": {
+        "opened": {
+          "active": {
+            "colorTexture_connected": false,
+            "hasTexture": false,
+            "id": "bb1acbec-dbc1-41fd-85cf-98ab59ba9fbe",
+            "isUsed": true,
+            "isValid": true,
+            "name": "Preparation endpoint cyan Appearance",
+            "normalTexture_connected": false,
+            "rgba": [
+              0,
+              255,
+              255,
+              255
+            ],
+            "roughness": 0.2,
+            "roughnessTexture_connected": false
+          },
+          "appearance_inventory": [
+            {
+              "id": "bb1acbec-dbc1-41fd-85cf-98ab59ba9fbe",
+              "name": "Preparation endpoint cyan Appearance",
+              "used": true
+            }
+          ],
+          "body_appearance_source": {
+            "name": "MaterialAppearanceSource",
+            "value": 0
+          },
+          "boundingBox_cm": [
+            [
+              "-0x1.70ccccccccccdp+1",
+              "0x1.acccccccccccdp-1",
+              "-0x1.ecccccccccccdp-1"
+            ],
+            [
+              "-0x1.fe66666666666p+0",
+              "0x1.b99999999999ap+0",
+              "0x1.184189374bc6bp+1"
+            ]
+          ],
+          "cap_evidence": {
+            "body_bounds": [
+              "-0x1.ecccccccccccdp-1",
+              "0x1.184189374bc6bp+1"
+            ],
+            "planar_face_origins": [
+              "-0x1.ecccccccccccdp-1",
+              "0x1.184189374bc6bp+1"
+            ],
+            "rim_curve_centers": [
+              "-0x1.ecccccccccccdp-1",
+              "0x1.184189374bc6bp+1"
+            ],
+            "seam_vertex_positions": [
+              "-0x1.ecccccccccccdp-1",
+              "0x1.184189374bc6bp+1"
+            ]
+          },
+          "density_property": "0x1.a540000000000p+10",
+          "intrinsic": {
+            "effective_rgba": [
+              0,
+              255,
+              255,
+              255
+            ],
+            "hasTexture": false,
+            "id": "bb1acbec-dbc1-41fd-85cf-98ab59ba9fbe",
+            "isUsed": true,
+            "name": "Preparation endpoint cyan Appearance",
+            "roughness": 0.2,
+            "valid": true
+          },
+          "material_inventory": [
+            {
+              "id": "094654d7-3f0b-4402-861f-0267756f8e27",
+              "intrinsic_appearance_id": "bb1acbec-dbc1-41fd-85cf-98ab59ba9fbe",
+              "name": "Preparation endpoint cyan"
+            }
+          ],
+          "observed_scope": {
+            "active_albedo": true,
+            "active_rgba": true,
+            "body_source": true,
+            "face_ownership_observed": true,
+            "frozen_native_material_density": true,
+            "intrinsic_albedo": true,
+            "intrinsic_different_or_equal_as_declared": true,
+            "intrinsic_finish_scalars": true,
+            "intrinsic_name": true,
+            "intrinsic_rgba": true,
+            "literal_driver_and_caps": true
+          },
+          "physical": {
+            "id": "094654d7-3f0b-4402-861f-0267756f8e27",
+            "name": "Preparation endpoint cyan"
+          },
+          "physical_label": "Preparation endpoint cyan",
+          "preciseBoundingBox_cm": null
+        },
+        "rebuilt": {
+          "active": {
+            "colorTexture_connected": false,
+            "hasTexture": false,
+            "id": "bb1acbec-dbc1-41fd-85cf-98ab59ba9fbe",
+            "isUsed": true,
+            "isValid": true,
+            "name": "Preparation endpoint cyan Appearance",
+            "normalTexture_connected": false,
+            "rgba": [
+              0,
+              255,
+              255,
+              255
+            ],
+            "roughness": 0.2,
+            "roughnessTexture_connected": false
+          },
+          "appearance_inventory": [
+            {
+              "id": "bb1acbec-dbc1-41fd-85cf-98ab59ba9fbe",
+              "name": "Preparation endpoint cyan Appearance",
+              "used": true
+            }
+          ],
+          "body_appearance_source": {
+            "name": "MaterialAppearanceSource",
+            "value": 0
+          },
+          "boundingBox_cm": [
+            [
+              "-0x1.70ccccccccccdp+1",
+              "0x1.accccccccccccp-1",
+              "-0x1.ecccccccccccdp-1"
+            ],
+            [
+              "-0x1.fe66666666666p+0",
+              "0x1.b99999999999ap+0",
+              "0x1.184189374bc6bp+1"
+            ]
+          ],
+          "cap_evidence": {
+            "body_bounds": [
+              "-0x1.ecccccccccccdp-1",
+              "0x1.184189374bc6bp+1"
+            ],
+            "planar_face_origins": [
+              "-0x1.ecccccccccccdp-1",
+              "0x1.184189374bc6bp+1"
+            ],
+            "rim_curve_centers": [
+              "-0x1.ecccccccccccdp-1",
+              "0x1.184189374bc6bp+1"
+            ],
+            "seam_vertex_positions": [
+              "-0x1.ecccccccccccdp-1",
+              "0x1.184189374bc6bp+1"
+            ]
+          },
+          "density_property": "0x1.a540000000000p+10",
+          "intrinsic": {
+            "effective_rgba": [
+              0,
+              255,
+              255,
+              255
+            ],
+            "hasTexture": false,
+            "id": "bb1acbec-dbc1-41fd-85cf-98ab59ba9fbe",
+            "isUsed": true,
+            "name": "Preparation endpoint cyan Appearance",
+            "roughness": 0.2,
+            "valid": true
+          },
+          "material_inventory": [
+            {
+              "id": "094654d7-3f0b-4402-861f-0267756f8e27",
+              "intrinsic_appearance_id": "bb1acbec-dbc1-41fd-85cf-98ab59ba9fbe",
+              "name": "Preparation endpoint cyan"
+            }
+          ],
+          "observed_scope": {
+            "active_albedo": true,
+            "active_rgba": true,
+            "body_source": true,
+            "face_ownership_observed": true,
+            "frozen_native_material_density": true,
+            "intrinsic_albedo": true,
+            "intrinsic_different_or_equal_as_declared": true,
+            "intrinsic_finish_scalars": true,
+            "intrinsic_name": true,
+            "intrinsic_rgba": true,
+            "literal_driver_and_caps": true
+          },
+          "physical": {
+            "id": "094654d7-3f0b-4402-861f-0267756f8e27",
+            "name": "Preparation endpoint cyan"
+          },
+          "physical_label": "Preparation endpoint cyan",
+          "preciseBoundingBox_cm": null
+        }
+      },
+      "process_id": 24028,
+      "transport_sha256": "321887af88dc68451fd270846d34967dd757eb4ccc43154f839db02a2295fba7"
+    },
+    "SplitOpenEditRestore": {
+      "dispatch_sha256": "6d13c19632f635ba64b3f432f30e9cbf8d69cdd8bf01baa5e6b4abae4c6c4159",
+      "input": "fd1086fc0387d3f49fea70104a0c6deba4c0fe3aec9f8a5b4c8556e59c3341c5",
+      "native_stage_sha256": "d06a5c855341bf3817f6fe4be4083f4581d09b26a6b731945e8530bffaa485dc",
+      "observations": {
+        "active_color_edited": {
+          "active": {
+            "colorTexture_connected": false,
+            "hasTexture": false,
+            "id": "94d0f045-273f-5e14-a53b-6cc85fd42731",
+            "isUsed": true,
+            "isValid": true,
+            "name": "Preparation endpoint cyan Appearance",
+            "normalTexture_connected": false,
+            "rgba": [
+              255,
+              255,
+              0,
+              255
+            ],
+            "roughness": 0.2,
+            "roughnessTexture_connected": false
+          },
+          "appearance_inventory": [
+            {
+              "id": "94d0f045-273f-5e14-a53b-6cc85fd42731",
+              "name": "Preparation endpoint cyan Appearance",
+              "used": true
+            }
+          ],
+          "body_appearance_source": {
+            "name": "BodyAppearanceSource",
+            "value": 1
+          },
+          "boundingBox_cm": [
+            [
+              "-0x1.70ccccccccccdp+1",
+              "0x1.accccccccccccp-1",
+              "-0x1.ecccccccccccdp-1"
+            ],
+            [
+              "-0x1.fe66666666666p+0",
+              "0x1.b99999999999ap+0",
+              "0x1.184189374bc6bp+1"
+            ]
+          ],
+          "cap_evidence": {
+            "body_bounds": [
+              "-0x1.ecccccccccccdp-1",
+              "0x1.184189374bc6bp+1"
+            ],
+            "planar_face_origins": [
+              "-0x1.ecccccccccccdp-1",
+              "0x1.184189374bc6bp+1"
+            ],
+            "rim_curve_centers": [
+              "-0x1.ecccccccccccdp-1",
+              "0x1.184189374bc6bp+1"
+            ],
+            "seam_vertex_positions": [
+              "-0x1.ecccccccccccdp-1",
+              "0x1.184189374bc6bp+1"
+            ]
+          },
+          "density_property": "0x1.a540000000000p+10",
+          "intrinsic": {
+            "effective_rgba": [
+              255,
+              0,
+              255,
+              255
+            ],
+            "hasTexture": false,
+            "id": "8921faca-428c-4f9e-8a0c-991f865e18fb",
+            "isUsed": false,
+            "name": "Preparation endpoint cyan Intrinsic",
+            "roughness": 0.2,
+            "valid": true
+          },
+          "material_inventory": [
+            {
+              "id": "dbd2e10c-5260-47d4-8c58-e47cab5a294d",
+              "intrinsic_appearance_id": "8921faca-428c-4f9e-8a0c-991f865e18fb",
+              "name": "Preparation endpoint cyan"
+            }
+          ],
+          "observed_scope": {
+            "active_albedo": true,
+            "active_rgba": true,
+            "body_source": true,
+            "face_ownership_observed": true,
+            "frozen_native_material_density": true,
+            "intrinsic_albedo": true,
+            "intrinsic_different_or_equal_as_declared": true,
+            "intrinsic_finish_scalars": true,
+            "intrinsic_name": true,
+            "intrinsic_rgba": true,
+            "literal_driver_and_caps": true
+          },
+          "physical": {
+            "id": "dbd2e10c-5260-47d4-8c58-e47cab5a294d",
+            "name": "Preparation endpoint cyan"
+          },
+          "physical_label": "Preparation endpoint cyan",
+          "preciseBoundingBox_cm": null
+        },
+        "active_color_restored": {
+          "active": {
+            "colorTexture_connected": false,
+            "hasTexture": false,
+            "id": "94d0f045-273f-5e14-a53b-6cc85fd42731",
+            "isUsed": true,
+            "isValid": true,
+            "name": "Preparation endpoint cyan Appearance",
+            "normalTexture_connected": false,
+            "rgba": [
+              0,
+              255,
+              255,
+              255
+            ],
+            "roughness": 0.2,
+            "roughnessTexture_connected": false
+          },
+          "appearance_inventory": [
+            {
+              "id": "94d0f045-273f-5e14-a53b-6cc85fd42731",
+              "name": "Preparation endpoint cyan Appearance",
+              "used": true
+            }
+          ],
+          "body_appearance_source": {
+            "name": "BodyAppearanceSource",
+            "value": 1
+          },
+          "boundingBox_cm": [
+            [
+              "-0x1.70ccccccccccdp+1",
+              "0x1.accccccccccccp-1",
+              "-0x1.ecccccccccccdp-1"
+            ],
+            [
+              "-0x1.fe66666666666p+0",
+              "0x1.b99999999999ap+0",
+              "0x1.184189374bc6bp+1"
+            ]
+          ],
+          "cap_evidence": {
+            "body_bounds": [
+              "-0x1.ecccccccccccdp-1",
+              "0x1.184189374bc6bp+1"
+            ],
+            "planar_face_origins": [
+              "-0x1.ecccccccccccdp-1",
+              "0x1.184189374bc6bp+1"
+            ],
+            "rim_curve_centers": [
+              "-0x1.ecccccccccccdp-1",
+              "0x1.184189374bc6bp+1"
+            ],
+            "seam_vertex_positions": [
+              "-0x1.ecccccccccccdp-1",
+              "0x1.184189374bc6bp+1"
+            ]
+          },
+          "density_property": "0x1.a540000000000p+10",
+          "intrinsic": {
+            "effective_rgba": [
+              255,
+              0,
+              255,
+              255
+            ],
+            "hasTexture": false,
+            "id": "8921faca-428c-4f9e-8a0c-991f865e18fb",
+            "isUsed": false,
+            "name": "Preparation endpoint cyan Intrinsic",
+            "roughness": 0.2,
+            "valid": true
+          },
+          "material_inventory": [
+            {
+              "id": "dbd2e10c-5260-47d4-8c58-e47cab5a294d",
+              "intrinsic_appearance_id": "8921faca-428c-4f9e-8a0c-991f865e18fb",
+              "name": "Preparation endpoint cyan"
+            }
+          ],
+          "observed_scope": {
+            "active_albedo": true,
+            "active_rgba": true,
+            "body_source": true,
+            "face_ownership_observed": true,
+            "frozen_native_material_density": true,
+            "intrinsic_albedo": true,
+            "intrinsic_different_or_equal_as_declared": true,
+            "intrinsic_finish_scalars": true,
+            "intrinsic_name": true,
+            "intrinsic_rgba": true,
+            "literal_driver_and_caps": true
+          },
+          "physical": {
+            "id": "dbd2e10c-5260-47d4-8c58-e47cab5a294d",
+            "name": "Preparation endpoint cyan"
+          },
+          "physical_label": "Preparation endpoint cyan",
+          "preciseBoundingBox_cm": null
+        },
+        "opened": {
+          "active": {
+            "colorTexture_connected": false,
+            "hasTexture": false,
+            "id": "94d0f045-273f-5e14-a53b-6cc85fd42731",
+            "isUsed": true,
+            "isValid": true,
+            "name": "Preparation endpoint cyan Appearance",
+            "normalTexture_connected": false,
+            "rgba": [
+              0,
+              255,
+              255,
+              255
+            ],
+            "roughness": 0.2,
+            "roughnessTexture_connected": false
+          },
+          "appearance_inventory": [
+            {
+              "id": "94d0f045-273f-5e14-a53b-6cc85fd42731",
+              "name": "Preparation endpoint cyan Appearance",
+              "used": true
+            }
+          ],
+          "body_appearance_source": {
+            "name": "BodyAppearanceSource",
+            "value": 1
+          },
+          "boundingBox_cm": [
+            [
+              "-0x1.70ccccccccccdp+1",
+              "0x1.acccccccccccdp-1",
+              "-0x1.ecccccccccccdp-1"
+            ],
+            [
+              "-0x1.fe66666666666p+0",
+              "0x1.b99999999999ap+0",
+              "0x1.184189374bc6bp+1"
+            ]
+          ],
+          "cap_evidence": {
+            "body_bounds": [
+              "-0x1.ecccccccccccdp-1",
+              "0x1.184189374bc6bp+1"
+            ],
+            "planar_face_origins": [
+              "-0x1.ecccccccccccdp-1",
+              "0x1.184189374bc6bp+1"
+            ],
+            "rim_curve_centers": [
+              "-0x1.ecccccccccccdp-1",
+              "0x1.184189374bc6bp+1"
+            ],
+            "seam_vertex_positions": [
+              "-0x1.ecccccccccccdp-1",
+              "0x1.184189374bc6bp+1"
+            ]
+          },
+          "density_property": "0x1.a540000000000p+10",
+          "intrinsic": {
+            "effective_rgba": [
+              255,
+              0,
+              255,
+              255
+            ],
+            "hasTexture": false,
+            "id": "8921faca-428c-4f9e-8a0c-991f865e18fb",
+            "isUsed": false,
+            "name": "Preparation endpoint cyan Intrinsic",
+            "roughness": 0.2,
+            "valid": true
+          },
+          "material_inventory": [
+            {
+              "id": "dbd2e10c-5260-47d4-8c58-e47cab5a294d",
+              "intrinsic_appearance_id": "8921faca-428c-4f9e-8a0c-991f865e18fb",
+              "name": "Preparation endpoint cyan"
+            }
+          ],
+          "observed_scope": {
+            "active_albedo": true,
+            "active_rgba": true,
+            "body_source": true,
+            "face_ownership_observed": true,
+            "frozen_native_material_density": true,
+            "intrinsic_albedo": true,
+            "intrinsic_different_or_equal_as_declared": true,
+            "intrinsic_finish_scalars": true,
+            "intrinsic_name": true,
+            "intrinsic_rgba": true,
+            "literal_driver_and_caps": true
+          },
+          "physical": {
+            "id": "dbd2e10c-5260-47d4-8c58-e47cab5a294d",
+            "name": "Preparation endpoint cyan"
+          },
+          "physical_label": "Preparation endpoint cyan",
+          "preciseBoundingBox_cm": null
+        },
+        "rebuilt": {
+          "active": {
+            "colorTexture_connected": false,
+            "hasTexture": false,
+            "id": "94d0f045-273f-5e14-a53b-6cc85fd42731",
+            "isUsed": true,
+            "isValid": true,
+            "name": "Preparation endpoint cyan Appearance",
+            "normalTexture_connected": false,
+            "rgba": [
+              0,
+              255,
+              255,
+              255
+            ],
+            "roughness": 0.2,
+            "roughnessTexture_connected": false
+          },
+          "appearance_inventory": [
+            {
+              "id": "94d0f045-273f-5e14-a53b-6cc85fd42731",
+              "name": "Preparation endpoint cyan Appearance",
+              "used": true
+            }
+          ],
+          "body_appearance_source": {
+            "name": "BodyAppearanceSource",
+            "value": 1
+          },
+          "boundingBox_cm": [
+            [
+              "-0x1.70ccccccccccdp+1",
+              "0x1.accccccccccccp-1",
+              "-0x1.ecccccccccccdp-1"
+            ],
+            [
+              "-0x1.fe66666666666p+0",
+              "0x1.b99999999999ap+0",
+              "0x1.184189374bc6bp+1"
+            ]
+          ],
+          "cap_evidence": {
+            "body_bounds": [
+              "-0x1.ecccccccccccdp-1",
+              "0x1.184189374bc6bp+1"
+            ],
+            "planar_face_origins": [
+              "-0x1.ecccccccccccdp-1",
+              "0x1.184189374bc6bp+1"
+            ],
+            "rim_curve_centers": [
+              "-0x1.ecccccccccccdp-1",
+              "0x1.184189374bc6bp+1"
+            ],
+            "seam_vertex_positions": [
+              "-0x1.ecccccccccccdp-1",
+              "0x1.184189374bc6bp+1"
+            ]
+          },
+          "density_property": "0x1.a540000000000p+10",
+          "intrinsic": {
+            "effective_rgba": [
+              255,
+              0,
+              255,
+              255
+            ],
+            "hasTexture": false,
+            "id": "8921faca-428c-4f9e-8a0c-991f865e18fb",
+            "isUsed": false,
+            "name": "Preparation endpoint cyan Intrinsic",
+            "roughness": 0.2,
+            "valid": true
+          },
+          "material_inventory": [
+            {
+              "id": "dbd2e10c-5260-47d4-8c58-e47cab5a294d",
+              "intrinsic_appearance_id": "8921faca-428c-4f9e-8a0c-991f865e18fb",
+              "name": "Preparation endpoint cyan"
+            }
+          ],
+          "observed_scope": {
+            "active_albedo": true,
+            "active_rgba": true,
+            "body_source": true,
+            "face_ownership_observed": true,
+            "frozen_native_material_density": true,
+            "intrinsic_albedo": true,
+            "intrinsic_different_or_equal_as_declared": true,
+            "intrinsic_finish_scalars": true,
+            "intrinsic_name": true,
+            "intrinsic_rgba": true,
+            "literal_driver_and_caps": true
+          },
+          "physical": {
+            "id": "dbd2e10c-5260-47d4-8c58-e47cab5a294d",
+            "name": "Preparation endpoint cyan"
+          },
+          "physical_label": "Preparation endpoint cyan",
+          "preciseBoundingBox_cm": null
+        }
+      },
+      "process_id": 42848,
+      "transport_sha256": "e82a5b33ccaed76fe6aa4775b6594f9b6a710a0cff00d866dcf8d60d32cd226d"
+    },
+    "SplitReopenEdit": {
+      "dispatch_sha256": "684e938182a350ccb9611a0bc2c02d379fdf0313c8fd3f48a9670a6ac4ada3d2",
+      "input": "79c6319bf904477165904558a035d82058c4329102eba4378b37b58a6885fd66",
+      "native_stage_sha256": "c39dd786efba919cdb268f2833c46044c2638455e55ababec515eefc00e4db4e",
+      "observations": {
+        "opened": {
+          "active": {
+            "colorTexture_connected": false,
+            "hasTexture": false,
+            "id": "94d0f045-273f-5e14-a53b-6cc85fd42731",
+            "isUsed": true,
+            "isValid": true,
+            "name": "Preparation endpoint cyan Appearance",
+            "normalTexture_connected": false,
+            "rgba": [
+              255,
+              255,
+              0,
+              255
+            ],
+            "roughness": 0.2,
+            "roughnessTexture_connected": false
+          },
+          "appearance_inventory": [
+            {
+              "id": "94d0f045-273f-5e14-a53b-6cc85fd42731",
+              "name": "Preparation endpoint cyan Appearance",
+              "used": true
+            }
+          ],
+          "body_appearance_source": {
+            "name": "BodyAppearanceSource",
+            "value": 1
+          },
+          "boundingBox_cm": [
+            [
+              "-0x1.70ccccccccccdp+1",
+              "0x1.accccccccccccp-1",
+              "-0x1.ecccccccccccdp-1"
+            ],
+            [
+              "-0x1.fe66666666666p+0",
+              "0x1.b99999999999ap+0",
+              "0x1.184189374bc6bp+1"
+            ]
+          ],
+          "cap_evidence": {
+            "body_bounds": [
+              "-0x1.ecccccccccccdp-1",
+              "0x1.184189374bc6bp+1"
+            ],
+            "planar_face_origins": [
+              "-0x1.ecccccccccccdp-1",
+              "0x1.184189374bc6bp+1"
+            ],
+            "rim_curve_centers": [
+              "-0x1.ecccccccccccdp-1",
+              "0x1.184189374bc6bp+1"
+            ],
+            "seam_vertex_positions": [
+              "-0x1.ecccccccccccdp-1",
+              "0x1.184189374bc6bp+1"
+            ]
+          },
+          "density_property": "0x1.a540000000000p+10",
+          "intrinsic": {
+            "effective_rgba": [
+              255,
+              0,
+              255,
+              255
+            ],
+            "hasTexture": false,
+            "id": "8921faca-428c-4f9e-8a0c-991f865e18fb",
+            "isUsed": false,
+            "name": "Preparation endpoint cyan Intrinsic",
+            "roughness": 0.2,
+            "valid": true
+          },
+          "material_inventory": [
+            {
+              "id": "dbd2e10c-5260-47d4-8c58-e47cab5a294d",
+              "intrinsic_appearance_id": "8921faca-428c-4f9e-8a0c-991f865e18fb",
+              "name": "Preparation endpoint cyan"
+            }
+          ],
+          "observed_scope": {
+            "active_albedo": true,
+            "active_rgba": true,
+            "body_source": true,
+            "face_ownership_observed": true,
+            "frozen_native_material_density": true,
+            "intrinsic_albedo": true,
+            "intrinsic_different_or_equal_as_declared": true,
+            "intrinsic_finish_scalars": true,
+            "intrinsic_name": true,
+            "intrinsic_rgba": true,
+            "literal_driver_and_caps": true
+          },
+          "physical": {
+            "id": "dbd2e10c-5260-47d4-8c58-e47cab5a294d",
+            "name": "Preparation endpoint cyan"
+          },
+          "physical_label": "Preparation endpoint cyan",
+          "preciseBoundingBox_cm": null
+        },
+        "rebuilt": {
+          "active": {
+            "colorTexture_connected": false,
+            "hasTexture": false,
+            "id": "94d0f045-273f-5e14-a53b-6cc85fd42731",
+            "isUsed": true,
+            "isValid": true,
+            "name": "Preparation endpoint cyan Appearance",
+            "normalTexture_connected": false,
+            "rgba": [
+              255,
+              255,
+              0,
+              255
+            ],
+            "roughness": 0.2,
+            "roughnessTexture_connected": false
+          },
+          "appearance_inventory": [
+            {
+              "id": "94d0f045-273f-5e14-a53b-6cc85fd42731",
+              "name": "Preparation endpoint cyan Appearance",
+              "used": true
+            }
+          ],
+          "body_appearance_source": {
+            "name": "BodyAppearanceSource",
+            "value": 1
+          },
+          "boundingBox_cm": [
+            [
+              "-0x1.70ccccccccccdp+1",
+              "0x1.accccccccccccp-1",
+              "-0x1.ecccccccccccdp-1"
+            ],
+            [
+              "-0x1.fe66666666666p+0",
+              "0x1.b99999999999ap+0",
+              "0x1.184189374bc6bp+1"
+            ]
+          ],
+          "cap_evidence": {
+            "body_bounds": [
+              "-0x1.ecccccccccccdp-1",
+              "0x1.184189374bc6bp+1"
+            ],
+            "planar_face_origins": [
+              "-0x1.ecccccccccccdp-1",
+              "0x1.184189374bc6bp+1"
+            ],
+            "rim_curve_centers": [
+              "-0x1.ecccccccccccdp-1",
+              "0x1.184189374bc6bp+1"
+            ],
+            "seam_vertex_positions": [
+              "-0x1.ecccccccccccdp-1",
+              "0x1.184189374bc6bp+1"
+            ]
+          },
+          "density_property": "0x1.a540000000000p+10",
+          "intrinsic": {
+            "effective_rgba": [
+              255,
+              0,
+              255,
+              255
+            ],
+            "hasTexture": false,
+            "id": "8921faca-428c-4f9e-8a0c-991f865e18fb",
+            "isUsed": false,
+            "name": "Preparation endpoint cyan Intrinsic",
+            "roughness": 0.2,
+            "valid": true
+          },
+          "material_inventory": [
+            {
+              "id": "dbd2e10c-5260-47d4-8c58-e47cab5a294d",
+              "intrinsic_appearance_id": "8921faca-428c-4f9e-8a0c-991f865e18fb",
+              "name": "Preparation endpoint cyan"
+            }
+          ],
+          "observed_scope": {
+            "active_albedo": true,
+            "active_rgba": true,
+            "body_source": true,
+            "face_ownership_observed": true,
+            "frozen_native_material_density": true,
+            "intrinsic_albedo": true,
+            "intrinsic_different_or_equal_as_declared": true,
+            "intrinsic_finish_scalars": true,
+            "intrinsic_name": true,
+            "intrinsic_rgba": true,
+            "literal_driver_and_caps": true
+          },
+          "physical": {
+            "id": "dbd2e10c-5260-47d4-8c58-e47cab5a294d",
+            "name": "Preparation endpoint cyan"
+          },
+          "physical_label": "Preparation endpoint cyan",
+          "preciseBoundingBox_cm": null
+        }
+      },
+      "process_id": 25672,
+      "transport_sha256": "8f1cfe5bcbdebb3d2654b27908a7d68b06d52357dae1f71f1140ea2f7fda020e"
+    },
+    "SplitReopenRestore": {
+      "dispatch_sha256": "3398f99edd815cafeb9e422a139b72c522ca909edda25d60097229371eb24b5c",
+      "input": "15c578dfa33e49d3b491d26c03436268d65befa5c96c671cd7d66aa0c2f6b01e",
+      "native_stage_sha256": "6b13f47cc737892ca25ce813cdd41f9187dbb9deaaffd4c7390246100eb91d73",
+      "observations": {
+        "opened": {
+          "active": {
+            "colorTexture_connected": false,
+            "hasTexture": false,
+            "id": "94d0f045-273f-5e14-a53b-6cc85fd42731",
+            "isUsed": true,
+            "isValid": true,
+            "name": "Preparation endpoint cyan Appearance",
+            "normalTexture_connected": false,
+            "rgba": [
+              0,
+              255,
+              255,
+              255
+            ],
+            "roughness": 0.2,
+            "roughnessTexture_connected": false
+          },
+          "appearance_inventory": [
+            {
+              "id": "94d0f045-273f-5e14-a53b-6cc85fd42731",
+              "name": "Preparation endpoint cyan Appearance",
+              "used": true
+            }
+          ],
+          "body_appearance_source": {
+            "name": "BodyAppearanceSource",
+            "value": 1
+          },
+          "boundingBox_cm": [
+            [
+              "-0x1.70ccccccccccdp+1",
+              "0x1.accccccccccccp-1",
+              "-0x1.ecccccccccccdp-1"
+            ],
+            [
+              "-0x1.fe66666666666p+0",
+              "0x1.b99999999999ap+0",
+              "0x1.184189374bc6bp+1"
+            ]
+          ],
+          "cap_evidence": {
+            "body_bounds": [
+              "-0x1.ecccccccccccdp-1",
+              "0x1.184189374bc6bp+1"
+            ],
+            "planar_face_origins": [
+              "-0x1.ecccccccccccdp-1",
+              "0x1.184189374bc6bp+1"
+            ],
+            "rim_curve_centers": [
+              "-0x1.ecccccccccccdp-1",
+              "0x1.184189374bc6bp+1"
+            ],
+            "seam_vertex_positions": [
+              "-0x1.ecccccccccccdp-1",
+              "0x1.184189374bc6bp+1"
+            ]
+          },
+          "density_property": "0x1.a540000000000p+10",
+          "intrinsic": {
+            "effective_rgba": [
+              255,
+              0,
+              255,
+              255
+            ],
+            "hasTexture": false,
+            "id": "8921faca-428c-4f9e-8a0c-991f865e18fb",
+            "isUsed": false,
+            "name": "Preparation endpoint cyan Intrinsic",
+            "roughness": 0.2,
+            "valid": true
+          },
+          "material_inventory": [
+            {
+              "id": "dbd2e10c-5260-47d4-8c58-e47cab5a294d",
+              "intrinsic_appearance_id": "8921faca-428c-4f9e-8a0c-991f865e18fb",
+              "name": "Preparation endpoint cyan"
+            }
+          ],
+          "observed_scope": {
+            "active_albedo": true,
+            "active_rgba": true,
+            "body_source": true,
+            "face_ownership_observed": true,
+            "frozen_native_material_density": true,
+            "intrinsic_albedo": true,
+            "intrinsic_different_or_equal_as_declared": true,
+            "intrinsic_finish_scalars": true,
+            "intrinsic_name": true,
+            "intrinsic_rgba": true,
+            "literal_driver_and_caps": true
+          },
+          "physical": {
+            "id": "dbd2e10c-5260-47d4-8c58-e47cab5a294d",
+            "name": "Preparation endpoint cyan"
+          },
+          "physical_label": "Preparation endpoint cyan",
+          "preciseBoundingBox_cm": null
+        },
+        "rebuilt": {
+          "active": {
+            "colorTexture_connected": false,
+            "hasTexture": false,
+            "id": "94d0f045-273f-5e14-a53b-6cc85fd42731",
+            "isUsed": true,
+            "isValid": true,
+            "name": "Preparation endpoint cyan Appearance",
+            "normalTexture_connected": false,
+            "rgba": [
+              0,
+              255,
+              255,
+              255
+            ],
+            "roughness": 0.2,
+            "roughnessTexture_connected": false
+          },
+          "appearance_inventory": [
+            {
+              "id": "94d0f045-273f-5e14-a53b-6cc85fd42731",
+              "name": "Preparation endpoint cyan Appearance",
+              "used": true
+            }
+          ],
+          "body_appearance_source": {
+            "name": "BodyAppearanceSource",
+            "value": 1
+          },
+          "boundingBox_cm": [
+            [
+              "-0x1.70ccccccccccdp+1",
+              "0x1.accccccccccccp-1",
+              "-0x1.ecccccccccccdp-1"
+            ],
+            [
+              "-0x1.fe66666666666p+0",
+              "0x1.b99999999999ap+0",
+              "0x1.184189374bc6bp+1"
+            ]
+          ],
+          "cap_evidence": {
+            "body_bounds": [
+              "-0x1.ecccccccccccdp-1",
+              "0x1.184189374bc6bp+1"
+            ],
+            "planar_face_origins": [
+              "-0x1.ecccccccccccdp-1",
+              "0x1.184189374bc6bp+1"
+            ],
+            "rim_curve_centers": [
+              "-0x1.ecccccccccccdp-1",
+              "0x1.184189374bc6bp+1"
+            ],
+            "seam_vertex_positions": [
+              "-0x1.ecccccccccccdp-1",
+              "0x1.184189374bc6bp+1"
+            ]
+          },
+          "density_property": "0x1.a540000000000p+10",
+          "intrinsic": {
+            "effective_rgba": [
+              255,
+              0,
+              255,
+              255
+            ],
+            "hasTexture": false,
+            "id": "8921faca-428c-4f9e-8a0c-991f865e18fb",
+            "isUsed": false,
+            "name": "Preparation endpoint cyan Intrinsic",
+            "roughness": 0.2,
+            "valid": true
+          },
+          "material_inventory": [
+            {
+              "id": "dbd2e10c-5260-47d4-8c58-e47cab5a294d",
+              "intrinsic_appearance_id": "8921faca-428c-4f9e-8a0c-991f865e18fb",
+              "name": "Preparation endpoint cyan"
+            }
+          ],
+          "observed_scope": {
+            "active_albedo": true,
+            "active_rgba": true,
+            "body_source": true,
+            "face_ownership_observed": true,
+            "frozen_native_material_density": true,
+            "intrinsic_albedo": true,
+            "intrinsic_different_or_equal_as_declared": true,
+            "intrinsic_finish_scalars": true,
+            "intrinsic_name": true,
+            "intrinsic_rgba": true,
+            "literal_driver_and_caps": true
+          },
+          "physical": {
+            "id": "dbd2e10c-5260-47d4-8c58-e47cab5a294d",
+            "name": "Preparation endpoint cyan"
+          },
+          "physical_label": "Preparation endpoint cyan",
+          "preciseBoundingBox_cm": null
+        }
+      },
+      "process_id": 39372,
+      "transport_sha256": "00e14ae44813201c7a25a4de7aacfc7248a7b4694b321cd60428c2cfab60d643"
+    }
+  },
+  "matching_independent_control": false,
+  "precise_bounding_box_observed": false,
+  "public_conversion_qualified": false,
+  "verification_sdk": "73478d86b9e16d2384b2fbbab5fc0fffddc694bd"
+}

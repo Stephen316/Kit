@@ -1,0 +1,5615 @@
+{
+  "confidence": {
+    "active_and_saved_body_identity": "confirmed",
+    "bounding_box_index_runtime_meaning": "partial",
+    "native_output_acceptance": "not established",
+    "public_strict_projection": "not established",
+    "selected_source_operand_identity": "confirmed",
+    "typed_prefix_byte_assignment": "confirmed"
+  },
+  "counterexamples": [
+    {
+      "archive_sha256": "c1dcae57e3292c0fb89badfa2fa7318c87c67e643a5f5330cd3a934865472591",
+      "case": "wrong_selection_recipe",
+      "outcome": "refused",
+      "reason": "Point cache provenance selects another operand"
+    },
+    {
+      "archive_sha256": "60156cfe8507a297c073e2576f0549cb17dd33e5e672638d6a81caf15ed6af3d",
+      "case": "different_axis_scope",
+      "outcome": "refused",
+      "reason": "Selected reference has another asset or component scope"
+    },
+    {
+      "archive_sha256": "67208aac3392216a7d615705f51721418d30a0a608c3f9389da3d620408ce009",
+      "case": "extra_prefix_field",
+      "outcome": "refused",
+      "reason": "DRPoint lies outside the observed prefix layout"
+    },
+    {
+      "archive_sha256": "2183f4320ccc01534551c094026bc1d861229ed11d2f907aabffe16df49c0d2d",
+      "case": "wrong_history_handle",
+      "outcome": "refused",
+      "reason": "Fusion ASM stored body handles disagree with native mapping"
+    },
+    {
+      "archive_sha256": "94f219ea91695e05e333d5ed6295fe3bdc0f790dcb047abcd83c24e72adb793e",
+      "case": "stale_history_state",
+      "outcome": "refused",
+      "reason": "Revolve history state is stale or differently owned"
+    },
+    {
+      "archive_sha256": "b5eb1b70375f6fa090b4d1dc767dd9d5c8d72f0ded4c29fd4244f14a3e82a761",
+      "case": "unrelated_saved_solid",
+      "outcome": "refused",
+      "reason": "Saved solid does not match the active journal BODY"
+    },
+    {
+      "archive_sha256": "4ce114adbad8c9eca6c0f839c7c9284f3b3ab1d02508607e9886955fa0a88b06",
+      "case": "swapped_passive_roles",
+      "outcome": "refused",
+      "reason": "Passive BODY coverage or scan identities disagree"
+    }
+  ],
+  "proof_sources_sha256": {
+    "Counterexamples.py": "629fd868d79139f30737de0126a63b65d1f835bdb2858cab1f7cba337e135509",
+    "ReadProof.py": "bc569e4b614744d0d0c28c0e3f8f9e5c10df82bc20970317bd9922cdef61976e",
+    "RunProof.py": "0300af8ad755c05698f1249d602544151401fb8fb5b2bddc832baadf0ed38bda"
+  },
+  "replay": {
+    "fallback": {
+      "assets": 46,
+      "decoded": 46,
+      "partial": 46,
+      "reader_error": 0,
+      "rejected": 0,
+      "strict": 0
+    },
+    "manifest_sha256": "9c5bd06f9793d2fb579e7150bf7056c39f4a556e2b4039e671ded53eac8e3570",
+    "sdk_revision": "ef66bb187805c5a8affdb9f5f7676e645061270b",
+    "sdk_sources_sha256": "4c5de6e7ab6a061882b69cd9ea4df4c7fce12d695e680007abee3412b218ca18",
+    "source_revision": "233985bac73d454f6df22e44dd3cad06bb92f7da",
+    "strict": {
+      "assets": 46,
+      "decoded": 0,
+      "partial": 0,
+      "reader_error": 0,
+      "rejected": 46,
+      "strict": 0
+    },
+    "strict_reason": "Native Fusion projection requires a sketch followed by one extrusion"
+  },
+  "rows": [
+    {
+      "archive_sha256": "20aa075944645035d556dae305a5f0b015c8df1addd63a71839ada5904acd734",
+      "campaign_holdout": false,
+      "case": "axial",
+      "checks": {
+        "archive_member_binding": true,
+        "archived_prefix_crosscheck": true,
+        "area": true,
+        "axis_direction": true,
+        "axis_origin": true,
+        "centroid": true,
+        "first_angle": true,
+        "operation": true,
+        "second_angle": true,
+        "solid": true,
+        "volume": true
+      },
+      "file": "axial.f3d",
+      "proof": {
+        "angles": [
+          [
+            "AlongAngle",
+            341,
+            1.064650843716541
+          ],
+          [
+            "AgainstAngle",
+            344,
+            0.4014257279586958
+          ]
+        ],
+        "axis": {
+          "direction": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "feature": 239,
+          "ordered_points": [
+            {
+              "boundingbox_index": 0,
+              "coordinates_cm": [
+                1.1,
+                -0.7,
+                0.0
+              ],
+              "point": 228,
+              "prefix_hex": "0000000000000000000000000000000000000000000000",
+              "provider": 247,
+              "recipe": 246,
+              "reference": 243,
+              "tag": 101
+            },
+            {
+              "boundingbox_index": 0,
+              "coordinates_cm": [
+                1.1,
+                3.3,
+                0.0
+              ],
+              "point": 233,
+              "prefix_hex": "0000000000000000000000000000000000000000000000",
+              "provider": 254,
+              "recipe": 253,
+              "reference": 250,
+              "tag": 102
+            }
+          ],
+          "origin_cm": [
+            1.1,
+            -0.7,
+            0.0
+          ],
+          "support_sketch": 202,
+          "work_axis": 238
+        },
+        "body": {
+          "active_ordinal": 1,
+          "area_cm2": 11.427137898617916,
+          "centroid_cm": [
+            0.07680474960960117,
+            -0.6499999999999995,
+            0.3523143784962473
+          ],
+          "design_body": 369,
+          "edges": 12,
+          "faces": 6,
+          "handle": 0,
+          "history_part": "Breps.BlobParts/BREP.101cad07-0330-4316-9f56-5ccbc9749607.smbh",
+          "history_serializer": 8,
+          "history_sha256": "7908f6ebe97b471fa7f23eea10b4fa25dba09fe145ba00e627ab7aa37f479edc",
+          "initial_ordinal": 1,
+          "passive_roots": [
+            {
+              "ordinal": 1,
+              "passive_id": 5,
+              "role": "solid"
+            },
+            {
+              "ordinal": 2,
+              "passive_id": 4,
+              "role": "profile"
+            },
+            {
+              "ordinal": 3,
+              "passive_id": 3,
+              "role": "sketch"
+            }
+          ],
+          "shells": 1,
+          "snapshot_part": "Breps.BlobParts/BREP.65217500-c5fa-425c-b097-6dd7b2047d81.smb",
+          "snapshot_sha256": "70063b421b74b43009bf51d0337ff20acd720a91dd6871800b9d8b6444f17619",
+          "state": 4,
+          "vertices": 8,
+          "volume_cm3": 2.2423641163772734
+        }
+      },
+      "stage": "baseline",
+      "uninspected_holdout_stage": false
+    },
+    {
+      "archive_sha256": "aaf712d6870cb4d2c556dac0ebb23444e97b8b32fde766c34d26634fa206590a",
+      "campaign_holdout": false,
+      "case": "axial",
+      "checks": {
+        "archive_member_binding": true,
+        "archived_prefix_crosscheck": true,
+        "area": true,
+        "axis_direction": true,
+        "axis_origin": true,
+        "centroid": true,
+        "first_angle": true,
+        "operation": true,
+        "second_angle": true,
+        "solid": true,
+        "volume": true
+      },
+      "file": "axial_edit_first.f3d",
+      "proof": {
+        "angles": [
+          [
+            "AlongAngle",
+            341,
+            1.1868238913561442
+          ],
+          [
+            "AgainstAngle",
+            344,
+            0.4014257279586958
+          ]
+        ],
+        "axis": {
+          "direction": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "feature": 239,
+          "ordered_points": [
+            {
+              "boundingbox_index": 0,
+              "coordinates_cm": [
+                1.1,
+                -0.7,
+                0.0
+              ],
+              "point": 228,
+              "prefix_hex": "0000000000000000000000000000000000000000000000",
+              "provider": 247,
+              "recipe": 246,
+              "reference": 243,
+              "tag": 101
+            },
+            {
+              "boundingbox_index": 0,
+              "coordinates_cm": [
+                1.1,
+                3.3,
+                0.0
+              ],
+              "point": 233,
+              "prefix_hex": "0000000000000000000000000000000000000000000000",
+              "provider": 254,
+              "recipe": 253,
+              "reference": 250,
+              "tag": 102
+            }
+          ],
+          "origin_cm": [
+            1.1,
+            -0.7,
+            0.0
+          ],
+          "support_sketch": 202,
+          "work_axis": 238
+        },
+        "body": {
+          "active_ordinal": 1,
+          "area_cm2": 12.157732723502741,
+          "centroid_cm": [
+            0.11627694820695693,
+            -0.6499999999999997,
+            0.40747142967172884
+          ],
+          "design_body": 369,
+          "edges": 12,
+          "faces": 6,
+          "handle": 1,
+          "history_part": "Breps.BlobParts/BREP.bcf9988e-8031-44e2-a2c9-d9035b9e01c9.smbh",
+          "history_serializer": 8,
+          "history_sha256": "dbc2d2a5c89565e7cc632f8be791d6ad6c88188dd7757ef81c4d1e70d59a4d7c",
+          "initial_ordinal": 1,
+          "passive_roots": [
+            {
+              "ordinal": 1,
+              "passive_id": 9,
+              "role": "solid"
+            },
+            {
+              "ordinal": 2,
+              "passive_id": 8,
+              "role": "profile"
+            },
+            {
+              "ordinal": 3,
+              "passive_id": 7,
+              "role": "sketch"
+            }
+          ],
+          "shells": 1,
+          "snapshot_part": "Breps.BlobParts/BREP.4be7d484-3487-4b35-a369-353f5065952e.smb",
+          "snapshot_sha256": "aeaf10a69e6c98d164b028bfb1d989cadcbed08159f7de17932aec64d84c7072",
+          "state": 6,
+          "vertices": 8,
+          "volume_cm3": 2.4292277927420463
+        }
+      },
+      "stage": "edit_first",
+      "uninspected_holdout_stage": false
+    },
+    {
+      "archive_sha256": "0a678338c7d60eca568fa1ebf4bbbf7f6314c1d814362e3eceffb75715ded277",
+      "campaign_holdout": false,
+      "case": "axial",
+      "checks": {
+        "archive_member_binding": true,
+        "archived_prefix_crosscheck": true,
+        "area": true,
+        "axis_direction": true,
+        "axis_origin": true,
+        "centroid": true,
+        "first_angle": true,
+        "operation": true,
+        "second_angle": true,
+        "solid": true,
+        "volume": true
+      },
+      "file": "axial_edit_second.f3d",
+      "proof": {
+        "angles": [
+          [
+            "AlongAngle",
+            341,
+            1.064650843716541
+          ],
+          [
+            "AgainstAngle",
+            344,
+            0.5235987755982988
+          ]
+        ],
+        "axis": {
+          "direction": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "feature": 239,
+          "ordered_points": [
+            {
+              "boundingbox_index": 0,
+              "coordinates_cm": [
+                1.1,
+                -0.7,
+                0.0
+              ],
+              "point": 228,
+              "prefix_hex": "0000000000000000000000000000000000000000000000",
+              "provider": 247,
+              "recipe": 246,
+              "reference": 243,
+              "tag": 101
+            },
+            {
+              "boundingbox_index": 0,
+              "coordinates_cm": [
+                1.1,
+                3.3,
+                0.0
+              ],
+              "point": 233,
+              "prefix_hex": "0000000000000000000000000000000000000000000000",
+              "provider": 254,
+              "recipe": 253,
+              "reference": 250,
+              "tag": 102
+            }
+          ],
+          "origin_cm": [
+            1.1,
+            -0.7,
+            0.0
+          ],
+          "support_sketch": 202,
+          "work_axis": 238
+        },
+        "body": {
+          "active_ordinal": 1,
+          "area_cm2": 12.157732723502738,
+          "centroid_cm": [
+            0.07395119507150785,
+            -0.6499999999999998,
+            0.2845485170099365
+          ],
+          "design_body": 369,
+          "edges": 12,
+          "faces": 6,
+          "handle": 2,
+          "history_part": "Breps.BlobParts/BREP.f5e1741d-a00e-45d2-8f4b-302afe7211df.smbh",
+          "history_serializer": 8,
+          "history_sha256": "a66a090283bef7c3ef7094438d323d2f889ea89029ed9963f1079b3d68abb067",
+          "initial_ordinal": 1,
+          "passive_roots": [
+            {
+              "ordinal": 1,
+              "passive_id": 17,
+              "role": "solid"
+            },
+            {
+              "ordinal": 2,
+              "passive_id": 16,
+              "role": "profile"
+            },
+            {
+              "ordinal": 3,
+              "passive_id": 15,
+              "role": "sketch"
+            }
+          ],
+          "shells": 1,
+          "snapshot_part": "Breps.BlobParts/BREP.b7eecaa5-7adb-464b-9bfd-a3d985d047e0.smb",
+          "snapshot_sha256": "431cd5cf62b4ae45b3b3016ea4e34c8a9a5453aa04c6c29a86b6fec51a1256d8",
+          "state": 10,
+          "vertices": 8,
+          "volume_cm3": 2.429227792742046
+        }
+      },
+      "stage": "edit_second",
+      "uninspected_holdout_stage": false
+    },
+    {
+      "archive_sha256": "f0ab2b241a188fd01b6356c3aff7fc471b8d982ef370b522a773f688c3ff89d7",
+      "campaign_holdout": false,
+      "case": "axial",
+      "checks": {
+        "archive_member_binding": true,
+        "archived_prefix_crosscheck": true,
+        "area": true,
+        "axis_direction": true,
+        "axis_origin": true,
+        "centroid": true,
+        "first_angle": true,
+        "operation": true,
+        "second_angle": true,
+        "solid": true,
+        "volume": true
+      },
+      "file": "axial_restored.f3d",
+      "proof": {
+        "angles": [
+          [
+            "AlongAngle",
+            341,
+            1.064650843716541
+          ],
+          [
+            "AgainstAngle",
+            344,
+            0.4014257279586958
+          ]
+        ],
+        "axis": {
+          "direction": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "feature": 239,
+          "ordered_points": [
+            {
+              "boundingbox_index": 0,
+              "coordinates_cm": [
+                1.1,
+                -0.7,
+                0.0
+              ],
+              "point": 228,
+              "prefix_hex": "0000000000000000000000000000000000000000000000",
+              "provider": 247,
+              "recipe": 246,
+              "reference": 243,
+              "tag": 101
+            },
+            {
+              "boundingbox_index": 0,
+              "coordinates_cm": [
+                1.1,
+                3.3,
+                0.0
+              ],
+              "point": 233,
+              "prefix_hex": "0000000000000000000000000000000000000000000000",
+              "provider": 254,
+              "recipe": 253,
+              "reference": 250,
+              "tag": 102
+            }
+          ],
+          "origin_cm": [
+            1.1,
+            -0.7,
+            0.0
+          ],
+          "support_sketch": 202,
+          "work_axis": 238
+        },
+        "body": {
+          "active_ordinal": 1,
+          "area_cm2": 11.427137898617916,
+          "centroid_cm": [
+            0.07680474960960117,
+            -0.6499999999999995,
+            0.3523143784962473
+          ],
+          "design_body": 369,
+          "edges": 12,
+          "faces": 6,
+          "handle": 3,
+          "history_part": "Breps.BlobParts/BREP.63c62d11-894f-4396-83ce-32dbff85bf8b.smbh",
+          "history_serializer": 8,
+          "history_sha256": "a3be5e34d93155e805f05ab7175d368e4bead341c2a700e5635be8587b4ae011",
+          "initial_ordinal": 1,
+          "passive_roots": [
+            {
+              "ordinal": 1,
+              "passive_id": 21,
+              "role": "solid"
+            },
+            {
+              "ordinal": 2,
+              "passive_id": 20,
+              "role": "profile"
+            },
+            {
+              "ordinal": 3,
+              "passive_id": 19,
+              "role": "sketch"
+            }
+          ],
+          "shells": 1,
+          "snapshot_part": "Breps.BlobParts/BREP.603f9576-5dee-4d53-bd5f-7140166806cc.smb",
+          "snapshot_sha256": "70063b421b74b43009bf51d0337ff20acd720a91dd6871800b9d8b6444f17619",
+          "state": 12,
+          "vertices": 8,
+          "volume_cm3": 2.2423641163772734
+        }
+      },
+      "stage": "restore_second",
+      "uninspected_holdout_stage": false
+    },
+    {
+      "archive_sha256": "0bb3d6b63b3c4bb7df0a80364a65cada7d15e260aada77aee469d1f6b02f7cc9",
+      "campaign_holdout": false,
+      "case": "baseline",
+      "checks": {
+        "archive_member_binding": true,
+        "archived_prefix_crosscheck": true,
+        "area": true,
+        "axis_direction": true,
+        "axis_origin": true,
+        "centroid": true,
+        "first_angle": true,
+        "operation": true,
+        "second_angle": true,
+        "solid": true,
+        "volume": true
+      },
+      "file": "baseline.f3d",
+      "proof": {
+        "angles": [
+          [
+            "AlongAngle",
+            341,
+            1.064650843716541
+          ],
+          [
+            "AgainstAngle",
+            344,
+            0.4014257279586958
+          ]
+        ],
+        "axis": {
+          "direction": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "feature": 239,
+          "ordered_points": [
+            {
+              "boundingbox_index": 0,
+              "coordinates_cm": [
+                1.1,
+                -0.7,
+                0.0
+              ],
+              "point": 228,
+              "prefix_hex": "0000000000000000000000000000000000000000000000",
+              "provider": 247,
+              "recipe": 246,
+              "reference": 243,
+              "tag": 101
+            },
+            {
+              "boundingbox_index": 0,
+              "coordinates_cm": [
+                1.1,
+                3.3,
+                0.0
+              ],
+              "point": 233,
+              "prefix_hex": "0000000000000000000000000000000000000000000000",
+              "provider": 254,
+              "recipe": 253,
+              "reference": 250,
+              "tag": 102
+            }
+          ],
+          "origin_cm": [
+            1.1,
+            -0.7,
+            0.0
+          ],
+          "support_sketch": 202,
+          "work_axis": 238
+        },
+        "body": {
+          "active_ordinal": 1,
+          "area_cm2": 11.427137898617916,
+          "centroid_cm": [
+            0.07680474960960117,
+            0.8499999999999998,
+            0.3523143784962471
+          ],
+          "design_body": 369,
+          "edges": 12,
+          "faces": 6,
+          "handle": 0,
+          "history_part": "Breps.BlobParts/BREP.47a2a74d-31ad-404b-8408-cc5c016bce2c.smbh",
+          "history_serializer": 8,
+          "history_sha256": "7568ff49d62d791534c87dede9e88401e56422d2651088713fdda63efb37dc5a",
+          "initial_ordinal": 1,
+          "passive_roots": [
+            {
+              "ordinal": 1,
+              "passive_id": 5,
+              "role": "solid"
+            },
+            {
+              "ordinal": 2,
+              "passive_id": 4,
+              "role": "profile"
+            },
+            {
+              "ordinal": 3,
+              "passive_id": 3,
+              "role": "sketch"
+            }
+          ],
+          "shells": 1,
+          "snapshot_part": "Breps.BlobParts/BREP.8769b54f-7de5-4a66-94fe-a7dd880c040c.smb",
+          "snapshot_sha256": "b9da13ddaac7c817d6915648488366513d28b86cf151079ba6e580ef174e9fdd",
+          "state": 4,
+          "vertices": 8,
+          "volume_cm3": 2.2423641163772734
+        }
+      },
+      "stage": "baseline",
+      "uninspected_holdout_stage": false
+    },
+    {
+      "archive_sha256": "d4cdcee48f0f9b6edebcf50f0254f7281235669509f5f37a19b4ce2e90885452",
+      "campaign_holdout": false,
+      "case": "baseline",
+      "checks": {
+        "archive_member_binding": true,
+        "archived_prefix_crosscheck": true,
+        "area": true,
+        "axis_direction": true,
+        "axis_origin": true,
+        "centroid": true,
+        "first_angle": true,
+        "operation": true,
+        "second_angle": true,
+        "solid": true,
+        "volume": true
+      },
+      "file": "baseline_edit_first.f3d",
+      "proof": {
+        "angles": [
+          [
+            "AlongAngle",
+            341,
+            1.1868238913561442
+          ],
+          [
+            "AgainstAngle",
+            344,
+            0.4014257279586958
+          ]
+        ],
+        "axis": {
+          "direction": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "feature": 239,
+          "ordered_points": [
+            {
+              "boundingbox_index": 0,
+              "coordinates_cm": [
+                1.1,
+                -0.7,
+                0.0
+              ],
+              "point": 228,
+              "prefix_hex": "0000000000000000000000000000000000000000000000",
+              "provider": 247,
+              "recipe": 246,
+              "reference": 243,
+              "tag": 101
+            },
+            {
+              "boundingbox_index": 0,
+              "coordinates_cm": [
+                1.1,
+                3.3,
+                0.0
+              ],
+              "point": 233,
+              "prefix_hex": "0000000000000000000000000000000000000000000000",
+              "provider": 254,
+              "recipe": 253,
+              "reference": 250,
+              "tag": 102
+            }
+          ],
+          "origin_cm": [
+            1.1,
+            -0.7,
+            0.0
+          ],
+          "support_sketch": 202,
+          "work_axis": 238
+        },
+        "body": {
+          "active_ordinal": 1,
+          "area_cm2": 12.157732723502741,
+          "centroid_cm": [
+            0.11627694820695703,
+            0.8499999999999998,
+            0.40747142967172884
+          ],
+          "design_body": 369,
+          "edges": 12,
+          "faces": 6,
+          "handle": 1,
+          "history_part": "Breps.BlobParts/BREP.e4f11ee5-7304-4d26-9038-5a88c3cade2c.smbh",
+          "history_serializer": 8,
+          "history_sha256": "ed5fe1122e2c4aa9de14e90756a5b36d0840b9b5093f0fa7691aecfd0f73fda6",
+          "initial_ordinal": 1,
+          "passive_roots": [
+            {
+              "ordinal": 1,
+              "passive_id": 9,
+              "role": "solid"
+            },
+            {
+              "ordinal": 2,
+              "passive_id": 8,
+              "role": "profile"
+            },
+            {
+              "ordinal": 3,
+              "passive_id": 7,
+              "role": "sketch"
+            }
+          ],
+          "shells": 1,
+          "snapshot_part": "Breps.BlobParts/BREP.f7f2691a-7e60-44ae-bb4c-1be981938661.smb",
+          "snapshot_sha256": "40610f73865751f8d70bc1cfac4122b9ce8f2dc392b22289a5daec4d96ce0495",
+          "state": 6,
+          "vertices": 8,
+          "volume_cm3": 2.4292277927420463
+        }
+      },
+      "stage": "edit_first",
+      "uninspected_holdout_stage": false
+    },
+    {
+      "archive_sha256": "b25ff187c555ba02adbb8a0000e48c311789b98331bba2d522c65dbe1ef8e8de",
+      "campaign_holdout": false,
+      "case": "baseline",
+      "checks": {
+        "archive_member_binding": true,
+        "archived_prefix_crosscheck": true,
+        "area": true,
+        "axis_direction": true,
+        "axis_origin": true,
+        "centroid": true,
+        "first_angle": true,
+        "operation": true,
+        "second_angle": true,
+        "solid": true,
+        "volume": true
+      },
+      "file": "baseline_edit_second.f3d",
+      "proof": {
+        "angles": [
+          [
+            "AlongAngle",
+            341,
+            1.064650843716541
+          ],
+          [
+            "AgainstAngle",
+            344,
+            0.5235987755982988
+          ]
+        ],
+        "axis": {
+          "direction": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "feature": 239,
+          "ordered_points": [
+            {
+              "boundingbox_index": 0,
+              "coordinates_cm": [
+                1.1,
+                -0.7,
+                0.0
+              ],
+              "point": 228,
+              "prefix_hex": "0000000000000000000000000000000000000000000000",
+              "provider": 247,
+              "recipe": 246,
+              "reference": 243,
+              "tag": 101
+            },
+            {
+              "boundingbox_index": 0,
+              "coordinates_cm": [
+                1.1,
+                3.3,
+                0.0
+              ],
+              "point": 233,
+              "prefix_hex": "0000000000000000000000000000000000000000000000",
+              "provider": 254,
+              "recipe": 253,
+              "reference": 250,
+              "tag": 102
+            }
+          ],
+          "origin_cm": [
+            1.1,
+            -0.7,
+            0.0
+          ],
+          "support_sketch": 202,
+          "work_axis": 238
+        },
+        "body": {
+          "active_ordinal": 1,
+          "area_cm2": 12.157732723502738,
+          "centroid_cm": [
+            0.07395119507150787,
+            0.85,
+            0.2845485170099366
+          ],
+          "design_body": 369,
+          "edges": 12,
+          "faces": 6,
+          "handle": 2,
+          "history_part": "Breps.BlobParts/BREP.488b27f8-1aef-4901-ae7b-b5ddb4dc6fd7.smbh",
+          "history_serializer": 8,
+          "history_sha256": "4016a7869bbabb815316a791d1e275744e70264a2aa38cd231f1c828b00208ef",
+          "initial_ordinal": 1,
+          "passive_roots": [
+            {
+              "ordinal": 1,
+              "passive_id": 17,
+              "role": "solid"
+            },
+            {
+              "ordinal": 2,
+              "passive_id": 16,
+              "role": "profile"
+            },
+            {
+              "ordinal": 3,
+              "passive_id": 15,
+              "role": "sketch"
+            }
+          ],
+          "shells": 1,
+          "snapshot_part": "Breps.BlobParts/BREP.f4b3791b-3798-45ab-80e8-c811df88bfff.smb",
+          "snapshot_sha256": "ccc272713e34aa6e22817a78b81009db6b4f5807d807314ee46b9d2f5fa0a6d5",
+          "state": 10,
+          "vertices": 8,
+          "volume_cm3": 2.4292277927420454
+        }
+      },
+      "stage": "edit_second",
+      "uninspected_holdout_stage": false
+    },
+    {
+      "archive_sha256": "d9f0979e3665bf0011da2729ec5b955eb35ad82a51fc4cacf6e712d7640f2cb9",
+      "campaign_holdout": false,
+      "case": "baseline",
+      "checks": {
+        "archive_member_binding": true,
+        "archived_prefix_crosscheck": true,
+        "area": true,
+        "axis_direction": true,
+        "axis_origin": true,
+        "centroid": true,
+        "first_angle": true,
+        "operation": true,
+        "second_angle": true,
+        "solid": true,
+        "volume": true
+      },
+      "file": "baseline_restored.f3d",
+      "proof": {
+        "angles": [
+          [
+            "AlongAngle",
+            341,
+            1.064650843716541
+          ],
+          [
+            "AgainstAngle",
+            344,
+            0.4014257279586958
+          ]
+        ],
+        "axis": {
+          "direction": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "feature": 239,
+          "ordered_points": [
+            {
+              "boundingbox_index": 0,
+              "coordinates_cm": [
+                1.1,
+                -0.7,
+                0.0
+              ],
+              "point": 228,
+              "prefix_hex": "0000000000000000000000000000000000000000000000",
+              "provider": 247,
+              "recipe": 246,
+              "reference": 243,
+              "tag": 101
+            },
+            {
+              "boundingbox_index": 0,
+              "coordinates_cm": [
+                1.1,
+                3.3,
+                0.0
+              ],
+              "point": 233,
+              "prefix_hex": "0000000000000000000000000000000000000000000000",
+              "provider": 254,
+              "recipe": 253,
+              "reference": 250,
+              "tag": 102
+            }
+          ],
+          "origin_cm": [
+            1.1,
+            -0.7,
+            0.0
+          ],
+          "support_sketch": 202,
+          "work_axis": 238
+        },
+        "body": {
+          "active_ordinal": 1,
+          "area_cm2": 11.427137898617916,
+          "centroid_cm": [
+            0.07680474960960117,
+            0.8499999999999998,
+            0.3523143784962471
+          ],
+          "design_body": 369,
+          "edges": 12,
+          "faces": 6,
+          "handle": 3,
+          "history_part": "Breps.BlobParts/BREP.30f0a34d-89a5-4c1f-ad29-de85a7cea36c.smbh",
+          "history_serializer": 8,
+          "history_sha256": "10ccd32132042c32684c86e6329d37a03d3af75b43bb1b3d11a800a0e3aace2b",
+          "initial_ordinal": 1,
+          "passive_roots": [
+            {
+              "ordinal": 1,
+              "passive_id": 21,
+              "role": "solid"
+            },
+            {
+              "ordinal": 2,
+              "passive_id": 20,
+              "role": "profile"
+            },
+            {
+              "ordinal": 3,
+              "passive_id": 19,
+              "role": "sketch"
+            }
+          ],
+          "shells": 1,
+          "snapshot_part": "Breps.BlobParts/BREP.7f8c707a-cb3b-48ca-9c1b-cd7384352fac.smb",
+          "snapshot_sha256": "b9da13ddaac7c817d6915648488366513d28b86cf151079ba6e580ef174e9fdd",
+          "state": 12,
+          "vertices": 8,
+          "volume_cm3": 2.2423641163772734
+        }
+      },
+      "stage": "restore_second",
+      "uninspected_holdout_stage": false
+    },
+    {
+      "archive_sha256": "3a24376bd402bb5a914040deb9edd7a1cd4fc8f4cff1e0410c1772d0794f4681",
+      "campaign_holdout": false,
+      "case": "control_after",
+      "checks": {
+        "archive_member_binding": true,
+        "archived_prefix_crosscheck": true,
+        "area": true,
+        "axis_direction": true,
+        "axis_origin": true,
+        "centroid": true,
+        "first_angle": true,
+        "operation": true,
+        "second_angle": true,
+        "solid": true,
+        "volume": true
+      },
+      "file": "control_after.f3d",
+      "proof": {
+        "angles": [
+          [
+            "AlongAngle",
+            341,
+            1.064650843716541
+          ],
+          [
+            "AgainstAngle",
+            344,
+            0.4014257279586958
+          ]
+        ],
+        "axis": {
+          "direction": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "feature": 239,
+          "ordered_points": [
+            {
+              "boundingbox_index": 0,
+              "coordinates_cm": [
+                1.1,
+                -0.7,
+                0.0
+              ],
+              "point": 228,
+              "prefix_hex": "0000000000000000000000000000000000000000000000",
+              "provider": 247,
+              "recipe": 246,
+              "reference": 243,
+              "tag": 101
+            },
+            {
+              "boundingbox_index": 0,
+              "coordinates_cm": [
+                1.1,
+                3.3,
+                0.0
+              ],
+              "point": 233,
+              "prefix_hex": "0000000000000000000000000000000000000000000000",
+              "provider": 254,
+              "recipe": 253,
+              "reference": 250,
+              "tag": 102
+            }
+          ],
+          "origin_cm": [
+            1.1,
+            -0.7,
+            0.0
+          ],
+          "support_sketch": 202,
+          "work_axis": 238
+        },
+        "body": {
+          "active_ordinal": 1,
+          "area_cm2": 11.427137898617916,
+          "centroid_cm": [
+            0.07680474960960117,
+            0.8499999999999998,
+            0.3523143784962471
+          ],
+          "design_body": 369,
+          "edges": 12,
+          "faces": 6,
+          "handle": 0,
+          "history_part": "Breps.BlobParts/BREP.ebe8914c-8e42-4a5d-ad71-e82691390817.smbh",
+          "history_serializer": 8,
+          "history_sha256": "5a9336d5b4d7821b24f6a3a8d64e66686b2de3d014f7da04b1ba71ff979202d6",
+          "initial_ordinal": 1,
+          "passive_roots": [
+            {
+              "ordinal": 1,
+              "passive_id": 5,
+              "role": "solid"
+            },
+            {
+              "ordinal": 2,
+              "passive_id": 4,
+              "role": "profile"
+            },
+            {
+              "ordinal": 3,
+              "passive_id": 3,
+              "role": "sketch"
+            }
+          ],
+          "shells": 1,
+          "snapshot_part": "Breps.BlobParts/BREP.c756ecef-b681-494c-a4f6-2cb62114e29f.smb",
+          "snapshot_sha256": "77d21b09c173a71a2d0313d0a112425f9a95793b6930982c5e1d08f78550bfd7",
+          "state": 4,
+          "vertices": 8,
+          "volume_cm3": 2.2423641163772734
+        }
+      },
+      "stage": "baseline",
+      "uninspected_holdout_stage": false
+    },
+    {
+      "archive_sha256": "7da18cadf793c184bbab114689f4a70d078c4d13451a3854b2272f888a74955e",
+      "campaign_holdout": false,
+      "case": "control_before",
+      "checks": {
+        "archive_member_binding": true,
+        "archived_prefix_crosscheck": true,
+        "area": true,
+        "axis_direction": true,
+        "axis_origin": true,
+        "centroid": true,
+        "first_angle": true,
+        "operation": true,
+        "second_angle": true,
+        "solid": true,
+        "volume": true
+      },
+      "file": "control_before.f3d",
+      "proof": {
+        "angles": [
+          [
+            "AlongAngle",
+            341,
+            1.064650843716541
+          ],
+          [
+            "AgainstAngle",
+            344,
+            0.4014257279586958
+          ]
+        ],
+        "axis": {
+          "direction": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "feature": 239,
+          "ordered_points": [
+            {
+              "boundingbox_index": 0,
+              "coordinates_cm": [
+                1.1,
+                -0.7,
+                0.0
+              ],
+              "point": 228,
+              "prefix_hex": "0000000000000000000000000000000000000000000000",
+              "provider": 247,
+              "recipe": 246,
+              "reference": 243,
+              "tag": 101
+            },
+            {
+              "boundingbox_index": 0,
+              "coordinates_cm": [
+                1.1,
+                3.3,
+                0.0
+              ],
+              "point": 233,
+              "prefix_hex": "0000000000000000000000000000000000000000000000",
+              "provider": 254,
+              "recipe": 253,
+              "reference": 250,
+              "tag": 102
+            }
+          ],
+          "origin_cm": [
+            1.1,
+            -0.7,
+            0.0
+          ],
+          "support_sketch": 202,
+          "work_axis": 238
+        },
+        "body": {
+          "active_ordinal": 1,
+          "area_cm2": 11.427137898617916,
+          "centroid_cm": [
+            0.07680474960960117,
+            0.8499999999999998,
+            0.3523143784962471
+          ],
+          "design_body": 369,
+          "edges": 12,
+          "faces": 6,
+          "handle": 0,
+          "history_part": "Breps.BlobParts/BREP.5cd2dea4-6060-4167-8cc4-f3640217a5e5.smbh",
+          "history_serializer": 8,
+          "history_sha256": "fb6923673e0f4d469faf111e62c2a6fa84b43893a99bc0b9a5ce6ea623988aae",
+          "initial_ordinal": 1,
+          "passive_roots": [
+            {
+              "ordinal": 1,
+              "passive_id": 5,
+              "role": "solid"
+            },
+            {
+              "ordinal": 2,
+              "passive_id": 4,
+              "role": "profile"
+            },
+            {
+              "ordinal": 3,
+              "passive_id": 3,
+              "role": "sketch"
+            }
+          ],
+          "shells": 1,
+          "snapshot_part": "Breps.BlobParts/BREP.68ff20f5-7c04-45dc-99a7-33bccf7e66d2.smb",
+          "snapshot_sha256": "eb96ce23afea1e1a72f1f8dc5a5ffd03f6149ab7ccb8a052034435c3423aca68",
+          "state": 4,
+          "vertices": 8,
+          "volume_cm3": 2.2423641163772734
+        }
+      },
+      "stage": "baseline",
+      "uninspected_holdout_stage": false
+    },
+    {
+      "archive_sha256": "c5f8bbd0a8d479cdcf33a0e244f49d203a05e20e797bd9337ba86e974d8bca61",
+      "campaign_holdout": false,
+      "case": "direction",
+      "checks": {
+        "archive_member_binding": true,
+        "archived_prefix_crosscheck": true,
+        "area": true,
+        "axis_direction": true,
+        "axis_origin": true,
+        "centroid": true,
+        "first_angle": true,
+        "operation": true,
+        "second_angle": true,
+        "solid": true,
+        "volume": true
+      },
+      "file": "direction.f3d",
+      "proof": {
+        "angles": [
+          [
+            "AlongAngle",
+            341,
+            1.064650843716541
+          ],
+          [
+            "AgainstAngle",
+            344,
+            0.4014257279586958
+          ]
+        ],
+        "axis": {
+          "direction": [
+            0.6,
+            0.8,
+            0.0
+          ],
+          "feature": 239,
+          "ordered_points": [
+            {
+              "boundingbox_index": 0,
+              "coordinates_cm": [
+                1.1,
+                -0.7,
+                0.0
+              ],
+              "point": 228,
+              "prefix_hex": "0000000000000000000000000000000000000000000000",
+              "provider": 247,
+              "recipe": 246,
+              "reference": 243,
+              "tag": 101
+            },
+            {
+              "boundingbox_index": 0,
+              "coordinates_cm": [
+                3.5,
+                2.5,
+                0.0
+              ],
+              "point": 233,
+              "prefix_hex": "0000000000000000000000000000000000000000000000",
+              "provider": 254,
+              "recipe": 253,
+              "reference": 250,
+              "tag": 102
+            }
+          ],
+          "origin_cm": [
+            1.1,
+            -0.7,
+            0.0
+          ],
+          "support_sketch": 202,
+          "work_axis": 238
+        },
+        "body": {
+          "active_ordinal": 1,
+          "area_cm2": 11.427137898617927,
+          "centroid_cm": [
+            1.2114437996876808,
+            1.15391715023424,
+            0.35231437849624775
+          ],
+          "design_body": 369,
+          "edges": 12,
+          "faces": 6,
+          "handle": 0,
+          "history_part": "Breps.BlobParts/BREP.1814f41d-aaba-4a20-8f50-9278b1949bf2.smbh",
+          "history_serializer": 8,
+          "history_sha256": "104d67bde21b6a7a2737a9af7a525dbb84e803f1ed275416977afaf837e3eaa6",
+          "initial_ordinal": 1,
+          "passive_roots": [
+            {
+              "ordinal": 1,
+              "passive_id": 5,
+              "role": "solid"
+            },
+            {
+              "ordinal": 2,
+              "passive_id": 4,
+              "role": "profile"
+            },
+            {
+              "ordinal": 3,
+              "passive_id": 3,
+              "role": "sketch"
+            }
+          ],
+          "shells": 1,
+          "snapshot_part": "Breps.BlobParts/BREP.c1b93d20-f28c-4352-b0e2-cee871d309a8.smb",
+          "snapshot_sha256": "bd7a4b1ad27441ad8bafea6ae342977d339188cd3257ef0c2e0e1f01a2d07ee7",
+          "state": 4,
+          "vertices": 8,
+          "volume_cm3": 2.242364116377276
+        }
+      },
+      "stage": "baseline",
+      "uninspected_holdout_stage": false
+    },
+    {
+      "archive_sha256": "d165ec813c42b7987b5cc84c04d4afd0d3c15169cb12bc98de1c1c3a6a7644e8",
+      "campaign_holdout": false,
+      "case": "direction",
+      "checks": {
+        "archive_member_binding": true,
+        "archived_prefix_crosscheck": true,
+        "area": true,
+        "axis_direction": true,
+        "axis_origin": true,
+        "centroid": true,
+        "first_angle": true,
+        "operation": true,
+        "second_angle": true,
+        "solid": true,
+        "volume": true
+      },
+      "file": "direction_edit_first.f3d",
+      "proof": {
+        "angles": [
+          [
+            "AlongAngle",
+            341,
+            1.1868238913561442
+          ],
+          [
+            "AgainstAngle",
+            344,
+            0.4014257279586958
+          ]
+        ],
+        "axis": {
+          "direction": [
+            0.6,
+            0.8,
+            0.0
+          ],
+          "feature": 239,
+          "ordered_points": [
+            {
+              "boundingbox_index": 0,
+              "coordinates_cm": [
+                1.1,
+                -0.7,
+                0.0
+              ],
+              "point": 228,
+              "prefix_hex": "0000000000000000000000000000000000000000000000",
+              "provider": 247,
+              "recipe": 246,
+              "reference": 243,
+              "tag": 101
+            },
+            {
+              "boundingbox_index": 0,
+              "coordinates_cm": [
+                3.5,
+                2.5,
+                0.0
+              ],
+              "point": 233,
+              "prefix_hex": "0000000000000000000000000000000000000000000000",
+              "provider": 254,
+              "recipe": 253,
+              "reference": 250,
+              "tag": 102
+            }
+          ],
+          "origin_cm": [
+            1.1,
+            -0.7,
+            0.0
+          ],
+          "support_sketch": 202,
+          "work_axis": 238
+        },
+        "body": {
+          "active_ordinal": 1,
+          "area_cm2": 12.157732723502749,
+          "centroid_cm": [
+            1.2430215585655655,
+            1.1302338310758275,
+            0.40747142967172945
+          ],
+          "design_body": 369,
+          "edges": 12,
+          "faces": 6,
+          "handle": 1,
+          "history_part": "Breps.BlobParts/BREP.e9c32db0-c3af-4aa5-8053-f8be401ae1d3.smbh",
+          "history_serializer": 8,
+          "history_sha256": "b2c1caea0b7905dbfbd90599c6a4a397e390811b0efb8faa4de00cbf182c902f",
+          "initial_ordinal": 1,
+          "passive_roots": [
+            {
+              "ordinal": 1,
+              "passive_id": 9,
+              "role": "solid"
+            },
+            {
+              "ordinal": 2,
+              "passive_id": 8,
+              "role": "profile"
+            },
+            {
+              "ordinal": 3,
+              "passive_id": 7,
+              "role": "sketch"
+            }
+          ],
+          "shells": 1,
+          "snapshot_part": "Breps.BlobParts/BREP.9080575e-414a-4280-b6b5-7f5b92bf32a5.smb",
+          "snapshot_sha256": "5266c02bc1dfb8b92f7e35ef1b6302543e03f4194dfb463f24d389539146e2d9",
+          "state": 6,
+          "vertices": 8,
+          "volume_cm3": 2.429227792742044
+        }
+      },
+      "stage": "edit_first",
+      "uninspected_holdout_stage": false
+    },
+    {
+      "archive_sha256": "4fb05aca2e52943446a41c9e30f3137dd245d6e4da2c9f422de049bfdf1fe6d2",
+      "campaign_holdout": false,
+      "case": "direction",
+      "checks": {
+        "archive_member_binding": true,
+        "archived_prefix_crosscheck": true,
+        "area": true,
+        "axis_direction": true,
+        "axis_origin": true,
+        "centroid": true,
+        "first_angle": true,
+        "operation": true,
+        "second_angle": true,
+        "solid": true,
+        "volume": true
+      },
+      "file": "direction_edit_second.f3d",
+      "proof": {
+        "angles": [
+          [
+            "AlongAngle",
+            341,
+            1.064650843716541
+          ],
+          [
+            "AgainstAngle",
+            344,
+            0.5235987755982988
+          ]
+        ],
+        "axis": {
+          "direction": [
+            0.6,
+            0.8,
+            0.0
+          ],
+          "feature": 239,
+          "ordered_points": [
+            {
+              "boundingbox_index": 0,
+              "coordinates_cm": [
+                1.1,
+                -0.7,
+                0.0
+              ],
+              "point": 228,
+              "prefix_hex": "0000000000000000000000000000000000000000000000",
+              "provider": 247,
+              "recipe": 246,
+              "reference": 243,
+              "tag": 101
+            },
+            {
+              "boundingbox_index": 0,
+              "coordinates_cm": [
+                3.5,
+                2.5,
+                0.0
+              ],
+              "point": 233,
+              "prefix_hex": "0000000000000000000000000000000000000000000000",
+              "provider": 254,
+              "recipe": 253,
+              "reference": 250,
+              "tag": 102
+            }
+          ],
+          "origin_cm": [
+            1.1,
+            -0.7,
+            0.0
+          ],
+          "support_sketch": 202,
+          "work_axis": 238
+        },
+        "body": {
+          "active_ordinal": 1,
+          "area_cm2": 12.157732723502752,
+          "centroid_cm": [
+            1.2091609560572072,
+            1.155629282957097,
+            0.28454851700993566
+          ],
+          "design_body": 369,
+          "edges": 12,
+          "faces": 6,
+          "handle": 2,
+          "history_part": "Breps.BlobParts/BREP.2ca813cb-6445-4977-88fa-5ca433e1b033.smbh",
+          "history_serializer": 8,
+          "history_sha256": "a266e43d86d4ad8dba516d913b230b7efec2b44772d466a1cf3ccbea8c240ab2",
+          "initial_ordinal": 1,
+          "passive_roots": [
+            {
+              "ordinal": 1,
+              "passive_id": 17,
+              "role": "solid"
+            },
+            {
+              "ordinal": 2,
+              "passive_id": 16,
+              "role": "profile"
+            },
+            {
+              "ordinal": 3,
+              "passive_id": 15,
+              "role": "sketch"
+            }
+          ],
+          "shells": 1,
+          "snapshot_part": "Breps.BlobParts/BREP.acf49693-1476-4c74-9983-5938ea6ae007.smb",
+          "snapshot_sha256": "4fafdcd57e9b9fb9b761b85134da799429faebac2b65bfb86ae80ff751ec1636",
+          "state": 10,
+          "vertices": 8,
+          "volume_cm3": 2.42922779274205
+        }
+      },
+      "stage": "edit_second",
+      "uninspected_holdout_stage": false
+    },
+    {
+      "archive_sha256": "17400e7cc156c37ab0321a92de5ed80fd8d5de110aa1dde09ff94a4dd36d954c",
+      "campaign_holdout": false,
+      "case": "direction",
+      "checks": {
+        "archive_member_binding": true,
+        "archived_prefix_crosscheck": true,
+        "area": true,
+        "axis_direction": true,
+        "axis_origin": true,
+        "centroid": true,
+        "first_angle": true,
+        "operation": true,
+        "second_angle": true,
+        "solid": true,
+        "volume": true
+      },
+      "file": "direction_restored.f3d",
+      "proof": {
+        "angles": [
+          [
+            "AlongAngle",
+            341,
+            1.064650843716541
+          ],
+          [
+            "AgainstAngle",
+            344,
+            0.4014257279586958
+          ]
+        ],
+        "axis": {
+          "direction": [
+            0.6,
+            0.8,
+            0.0
+          ],
+          "feature": 239,
+          "ordered_points": [
+            {
+              "boundingbox_index": 0,
+              "coordinates_cm": [
+                1.1,
+                -0.7,
+                0.0
+              ],
+              "point": 228,
+              "prefix_hex": "0000000000000000000000000000000000000000000000",
+              "provider": 247,
+              "recipe": 246,
+              "reference": 243,
+              "tag": 101
+            },
+            {
+              "boundingbox_index": 0,
+              "coordinates_cm": [
+                3.5,
+                2.5,
+                0.0
+              ],
+              "point": 233,
+              "prefix_hex": "0000000000000000000000000000000000000000000000",
+              "provider": 254,
+              "recipe": 253,
+              "reference": 250,
+              "tag": 102
+            }
+          ],
+          "origin_cm": [
+            1.1,
+            -0.7,
+            0.0
+          ],
+          "support_sketch": 202,
+          "work_axis": 238
+        },
+        "body": {
+          "active_ordinal": 1,
+          "area_cm2": 11.427137898617927,
+          "centroid_cm": [
+            1.2114437996876808,
+            1.15391715023424,
+            0.35231437849624775
+          ],
+          "design_body": 369,
+          "edges": 12,
+          "faces": 6,
+          "handle": 3,
+          "history_part": "Breps.BlobParts/BREP.4f6b2efe-5c83-4cc2-8a3a-c464649c489c.smbh",
+          "history_serializer": 8,
+          "history_sha256": "16ea7a3caea9a6dd406261aff7be1d060aa36d2e4de8869a0b51d72fdb510b8a",
+          "initial_ordinal": 1,
+          "passive_roots": [
+            {
+              "ordinal": 1,
+              "passive_id": 21,
+              "role": "solid"
+            },
+            {
+              "ordinal": 2,
+              "passive_id": 20,
+              "role": "profile"
+            },
+            {
+              "ordinal": 3,
+              "passive_id": 19,
+              "role": "sketch"
+            }
+          ],
+          "shells": 1,
+          "snapshot_part": "Breps.BlobParts/BREP.704a5ef4-b16c-4658-b69f-ad602e63f432.smb",
+          "snapshot_sha256": "bd7a4b1ad27441ad8bafea6ae342977d339188cd3257ef0c2e0e1f01a2d07ee7",
+          "state": 12,
+          "vertices": 8,
+          "volume_cm3": 2.242364116377276
+        }
+      },
+      "stage": "restore_second",
+      "uninspected_holdout_stage": false
+    },
+    {
+      "archive_sha256": "7248fcae238b0fc27a3d997f84b8d285a88170906b0e98f40cf1932f57ce276d",
+      "campaign_holdout": false,
+      "case": "first",
+      "checks": {
+        "archive_member_binding": true,
+        "archived_prefix_crosscheck": true,
+        "area": true,
+        "axis_direction": true,
+        "axis_origin": true,
+        "centroid": true,
+        "first_angle": true,
+        "operation": true,
+        "second_angle": true,
+        "solid": true,
+        "volume": true
+      },
+      "file": "first.f3d",
+      "proof": {
+        "angles": [
+          [
+            "AlongAngle",
+            341,
+            1.3788101090755203
+          ],
+          [
+            "AgainstAngle",
+            344,
+            0.4014257279586958
+          ]
+        ],
+        "axis": {
+          "direction": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "feature": 239,
+          "ordered_points": [
+            {
+              "boundingbox_index": 0,
+              "coordinates_cm": [
+                1.1,
+                -0.7,
+                0.0
+              ],
+              "point": 228,
+              "prefix_hex": "0000000000000000000000000000000000000000000000",
+              "provider": 247,
+              "recipe": 246,
+              "reference": 243,
+              "tag": 101
+            },
+            {
+              "boundingbox_index": 0,
+              "coordinates_cm": [
+                1.1,
+                3.3,
+                0.0
+              ],
+              "point": 233,
+              "prefix_hex": "0000000000000000000000000000000000000000000000",
+              "provider": 254,
+              "recipe": 253,
+              "reference": 250,
+              "tag": 102
+            }
+          ],
+          "origin_cm": [
+            1.1,
+            -0.7,
+            0.0
+          ],
+          "support_sketch": 202,
+          "work_axis": 238
+        },
+        "body": {
+          "active_ordinal": 1,
+          "area_cm2": 13.305810305464613,
+          "centroid_cm": [
+            0.18610944146754727,
+            0.8499999999999993,
+            0.48592422947808106
+          ],
+          "design_body": 369,
+          "edges": 12,
+          "faces": 6,
+          "handle": 0,
+          "history_part": "Breps.BlobParts/BREP.00a6f649-75d8-4112-b494-f7d278591bed.smbh",
+          "history_serializer": 8,
+          "history_sha256": "75306dc73bd618410600623cecb36cc4381ad9e85b29a3fa2d63e4c9ac3bf7b4",
+          "initial_ordinal": 1,
+          "passive_roots": [
+            {
+              "ordinal": 1,
+              "passive_id": 5,
+              "role": "solid"
+            },
+            {
+              "ordinal": 2,
+              "passive_id": 4,
+              "role": "profile"
+            },
+            {
+              "ordinal": 3,
+              "passive_id": 3,
+              "role": "sketch"
+            }
+          ],
+          "shells": 1,
+          "snapshot_part": "Breps.BlobParts/BREP.b6705ebf-42c8-42cd-8c0b-70498e208da9.smb",
+          "snapshot_sha256": "032a8ec0ff971fd58aae8d97417c062450dd25d2580619c34ff2c4f55510ace9",
+          "state": 4,
+          "vertices": 8,
+          "volume_cm3": 2.7228707127438323
+        }
+      },
+      "stage": "baseline",
+      "uninspected_holdout_stage": false
+    },
+    {
+      "archive_sha256": "90f015b11a5c5a62caa245834a5037ff0c5b0d78dc564815a2b3c808df0c60a6",
+      "campaign_holdout": false,
+      "case": "first",
+      "checks": {
+        "archive_member_binding": true,
+        "archived_prefix_crosscheck": true,
+        "area": true,
+        "axis_direction": true,
+        "axis_origin": true,
+        "centroid": true,
+        "first_angle": true,
+        "operation": true,
+        "second_angle": true,
+        "solid": true,
+        "volume": true
+      },
+      "file": "first_edit_first.f3d",
+      "proof": {
+        "angles": [
+          [
+            "AlongAngle",
+            341,
+            1.5009831567151235
+          ],
+          [
+            "AgainstAngle",
+            344,
+            0.4014257279586958
+          ]
+        ],
+        "axis": {
+          "direction": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "feature": 239,
+          "ordered_points": [
+            {
+              "boundingbox_index": 0,
+              "coordinates_cm": [
+                1.1,
+                -0.7,
+                0.0
+              ],
+              "point": 228,
+              "prefix_hex": "0000000000000000000000000000000000000000000000",
+              "provider": 247,
+              "recipe": 246,
+              "reference": 243,
+              "tag": 101
+            },
+            {
+              "boundingbox_index": 0,
+              "coordinates_cm": [
+                1.1,
+                3.3,
+                0.0
+              ],
+              "point": 233,
+              "prefix_hex": "0000000000000000000000000000000000000000000000",
+              "provider": 254,
+              "recipe": 253,
+              "reference": 250,
+              "tag": 102
+            }
+          ],
+          "origin_cm": [
+            1.1,
+            -0.7,
+            0.0
+          ],
+          "support_sketch": 202,
+          "work_axis": 238
+        },
+        "body": {
+          "active_ordinal": 1,
+          "area_cm2": 14.03640513034944,
+          "centroid_cm": [
+            0.23486842509188785,
+            0.8499999999999994,
+            0.5301533109484308
+          ],
+          "design_body": 369,
+          "edges": 12,
+          "faces": 6,
+          "handle": 1,
+          "history_part": "Breps.BlobParts/BREP.1cec24bc-ec3c-45e6-9557-346f4d343375.smbh",
+          "history_serializer": 8,
+          "history_sha256": "0eed8fe013866157a73fb4d77b2901ec276eea4a3b503a63412f5aff470eed43",
+          "initial_ordinal": 1,
+          "passive_roots": [
+            {
+              "ordinal": 1,
+              "passive_id": 9,
+              "role": "solid"
+            },
+            {
+              "ordinal": 2,
+              "passive_id": 8,
+              "role": "profile"
+            },
+            {
+              "ordinal": 3,
+              "passive_id": 7,
+              "role": "sketch"
+            }
+          ],
+          "shells": 1,
+          "snapshot_part": "Breps.BlobParts/BREP.a3f26e25-4122-40d2-83ec-7395a6afe8e7.smb",
+          "snapshot_sha256": "8a170317e9ad9117e65094403612582771955ecdc03df01b0eb7847c4dae7a05",
+          "state": 6,
+          "vertices": 8,
+          "volume_cm3": 2.9097343891086056
+        }
+      },
+      "stage": "edit_first",
+      "uninspected_holdout_stage": false
+    },
+    {
+      "archive_sha256": "1c2ea1fcecd28f42f1e249b7f50acc9f468d3ce5ff0be382b787edc691d37fb1",
+      "campaign_holdout": false,
+      "case": "first",
+      "checks": {
+        "archive_member_binding": true,
+        "archived_prefix_crosscheck": true,
+        "area": true,
+        "axis_direction": true,
+        "axis_origin": true,
+        "centroid": true,
+        "first_angle": true,
+        "operation": true,
+        "second_angle": true,
+        "solid": true,
+        "volume": true
+      },
+      "file": "first_edit_second.f3d",
+      "proof": {
+        "angles": [
+          [
+            "AlongAngle",
+            341,
+            1.3788101090755203
+          ],
+          [
+            "AgainstAngle",
+            344,
+            0.5235987755982988
+          ]
+        ],
+        "axis": {
+          "direction": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "feature": 239,
+          "ordered_points": [
+            {
+              "boundingbox_index": 0,
+              "coordinates_cm": [
+                1.1,
+                -0.7,
+                0.0
+              ],
+              "point": 228,
+              "prefix_hex": "0000000000000000000000000000000000000000000000",
+              "provider": 247,
+              "recipe": 246,
+              "reference": 243,
+              "tag": 101
+            },
+            {
+              "boundingbox_index": 0,
+              "coordinates_cm": [
+                1.1,
+                3.3,
+                0.0
+              ],
+              "point": 233,
+              "prefix_hex": "0000000000000000000000000000000000000000000000",
+              "provider": 254,
+              "recipe": 253,
+              "reference": 250,
+              "tag": 102
+            }
+          ],
+          "origin_cm": [
+            1.1,
+            -0.7,
+            0.0
+          ],
+          "support_sketch": 202,
+          "work_axis": 238
+        },
+        "body": {
+          "active_ordinal": 1,
+          "area_cm2": 14.036405130349435,
+          "centroid_cm": [
+            0.17670754875220673,
+            0.8499999999999998,
+            0.4207686115686584
+          ],
+          "design_body": 369,
+          "edges": 12,
+          "faces": 6,
+          "handle": 2,
+          "history_part": "Breps.BlobParts/BREP.c682e4ce-837f-40eb-8ca3-dcb82fd827d0.smbh",
+          "history_serializer": 8,
+          "history_sha256": "2577afcc308fa7c3092fe415840e321bc4f4b9d7e0988459e3a41929c4f89e3c",
+          "initial_ordinal": 1,
+          "passive_roots": [
+            {
+              "ordinal": 1,
+              "passive_id": 17,
+              "role": "solid"
+            },
+            {
+              "ordinal": 2,
+              "passive_id": 16,
+              "role": "profile"
+            },
+            {
+              "ordinal": 3,
+              "passive_id": 15,
+              "role": "sketch"
+            }
+          ],
+          "shells": 1,
+          "snapshot_part": "Breps.BlobParts/BREP.ae759e20-cd51-4673-bb57-5cf8b3ad57cd.smb",
+          "snapshot_sha256": "7af42f06291c1dfbc5aad0fe4c33011703ab7057e380510a38e41997c38d219b",
+          "state": 10,
+          "vertices": 8,
+          "volume_cm3": 2.9097343891086043
+        }
+      },
+      "stage": "edit_second",
+      "uninspected_holdout_stage": false
+    },
+    {
+      "archive_sha256": "9520049c464b5550acb2ff19e9359e35d4b63fa73b764065f636d06968dbe176",
+      "campaign_holdout": false,
+      "case": "first",
+      "checks": {
+        "archive_member_binding": true,
+        "archived_prefix_crosscheck": true,
+        "area": true,
+        "axis_direction": true,
+        "axis_origin": true,
+        "centroid": true,
+        "first_angle": true,
+        "operation": true,
+        "second_angle": true,
+        "solid": true,
+        "volume": true
+      },
+      "file": "first_restored.f3d",
+      "proof": {
+        "angles": [
+          [
+            "AlongAngle",
+            341,
+            1.3788101090755203
+          ],
+          [
+            "AgainstAngle",
+            344,
+            0.4014257279586958
+          ]
+        ],
+        "axis": {
+          "direction": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "feature": 239,
+          "ordered_points": [
+            {
+              "boundingbox_index": 0,
+              "coordinates_cm": [
+                1.1,
+                -0.7,
+                0.0
+              ],
+              "point": 228,
+              "prefix_hex": "0000000000000000000000000000000000000000000000",
+              "provider": 247,
+              "recipe": 246,
+              "reference": 243,
+              "tag": 101
+            },
+            {
+              "boundingbox_index": 0,
+              "coordinates_cm": [
+                1.1,
+                3.3,
+                0.0
+              ],
+              "point": 233,
+              "prefix_hex": "0000000000000000000000000000000000000000000000",
+              "provider": 254,
+              "recipe": 253,
+              "reference": 250,
+              "tag": 102
+            }
+          ],
+          "origin_cm": [
+            1.1,
+            -0.7,
+            0.0
+          ],
+          "support_sketch": 202,
+          "work_axis": 238
+        },
+        "body": {
+          "active_ordinal": 1,
+          "area_cm2": 13.305810305464613,
+          "centroid_cm": [
+            0.18610944146754727,
+            0.8499999999999993,
+            0.48592422947808106
+          ],
+          "design_body": 369,
+          "edges": 12,
+          "faces": 6,
+          "handle": 3,
+          "history_part": "Breps.BlobParts/BREP.e026292b-77fe-4b32-b4bc-75d8e54586ff.smbh",
+          "history_serializer": 8,
+          "history_sha256": "20195878c8e5f527fca0b944de09abbe62eed0ea9a8e635769d2e0da3f6d19f0",
+          "initial_ordinal": 1,
+          "passive_roots": [
+            {
+              "ordinal": 1,
+              "passive_id": 21,
+              "role": "solid"
+            },
+            {
+              "ordinal": 2,
+              "passive_id": 20,
+              "role": "profile"
+            },
+            {
+              "ordinal": 3,
+              "passive_id": 19,
+              "role": "sketch"
+            }
+          ],
+          "shells": 1,
+          "snapshot_part": "Breps.BlobParts/BREP.1d368186-6a54-413f-9877-fef920fb175e.smb",
+          "snapshot_sha256": "032a8ec0ff971fd58aae8d97417c062450dd25d2580619c34ff2c4f55510ace9",
+          "state": 12,
+          "vertices": 8,
+          "volume_cm3": 2.7228707127438323
+        }
+      },
+      "stage": "restore_second",
+      "uninspected_holdout_stage": false
+    },
+    {
+      "archive_sha256": "803ef2deaf9aa92f74c9a91463826cd8c5475afcd4290ddfe8ba83a5702bbaf8",
+      "campaign_holdout": true,
+      "case": "holdout_a",
+      "checks": {
+        "archive_member_binding": true,
+        "archived_prefix_crosscheck": true,
+        "area": true,
+        "axis_direction": true,
+        "axis_origin": true,
+        "centroid": true,
+        "first_angle": true,
+        "operation": true,
+        "second_angle": true,
+        "solid": true,
+        "volume": true
+      },
+      "file": "holdout_a.f3d",
+      "proof": {
+        "angles": [
+          [
+            "AlongAngle",
+            341,
+            0.8203047484373349
+          ],
+          [
+            "AgainstAngle",
+            344,
+            0.5410520681182421
+          ]
+        ],
+        "axis": {
+          "direction": [
+            -0.8,
+            0.6,
+            0.0
+          ],
+          "feature": 239,
+          "ordered_points": [
+            {
+              "boundingbox_index": 0,
+              "coordinates_cm": [
+                2.1,
+                -1.3,
+                0.0
+              ],
+              "point": 228,
+              "prefix_hex": "0000000000000000000000000000000000000000000000",
+              "provider": 247,
+              "recipe": 246,
+              "reference": 243,
+              "tag": 101
+            },
+            {
+              "boundingbox_index": 0,
+              "coordinates_cm": [
+                -1.1,
+                1.0999999999999999,
+                0.0
+              ],
+              "point": 233,
+              "prefix_hex": "0000000000000000000000000000000000000000000000",
+              "provider": 254,
+              "recipe": 253,
+              "reference": 250,
+              "tag": 102
+            }
+          ],
+          "origin_cm": [
+            2.1,
+            -1.3,
+            0.0
+          ],
+          "support_sketch": 202,
+          "work_axis": 238
+        },
+        "body": {
+          "active_ordinal": 1,
+          "area_cm2": 12.92463039682905,
+          "centroid_cm": [
+            0.8480008567496957,
+            -2.052665524333742,
+            0.19019839561670793
+          ],
+          "design_body": 369,
+          "edges": 12,
+          "faces": 6,
+          "handle": 0,
+          "history_part": "Breps.BlobParts/BREP.2fc6dde8-91f9-4458-8a01-93911ebb276e.smbh",
+          "history_serializer": 8,
+          "history_sha256": "7eab74f047ca3391cb085723a8e4de12515062ff14bbe711fc7b32f46173a53d",
+          "initial_ordinal": 1,
+          "passive_roots": [
+            {
+              "ordinal": 1,
+              "passive_id": 5,
+              "role": "solid"
+            },
+            {
+              "ordinal": 2,
+              "passive_id": 4,
+              "role": "profile"
+            },
+            {
+              "ordinal": 3,
+              "passive_id": 3,
+              "role": "sketch"
+            }
+          ],
+          "shells": 1,
+          "snapshot_part": "Breps.BlobParts/BREP.4e1cb2c5-0fa1-4e66-ace1-610a92b44736.smb",
+          "snapshot_sha256": "ebda0cfa5edb0ec8c1109130dfb4752165563ccb566b6a2c2bde5400bf7578eb",
+          "state": 4,
+          "vertices": 8,
+          "volume_cm3": 2.6253766207274323
+        }
+      },
+      "stage": "baseline",
+      "uninspected_holdout_stage": false
+    },
+    {
+      "archive_sha256": "7bcc626bc9617bde46d7203ce9ef2af06bdac417ffddf4579e7f606546c7e859",
+      "campaign_holdout": true,
+      "case": "holdout_a",
+      "checks": {
+        "archive_member_binding": true,
+        "archived_prefix_crosscheck": true,
+        "area": true,
+        "axis_direction": true,
+        "axis_origin": true,
+        "centroid": true,
+        "first_angle": true,
+        "operation": true,
+        "second_angle": true,
+        "solid": true,
+        "volume": true
+      },
+      "file": "holdout_a_edit_first.f3d",
+      "proof": {
+        "angles": [
+          [
+            "AlongAngle",
+            341,
+            0.9424777960769379
+          ],
+          [
+            "AgainstAngle",
+            344,
+            0.5410520681182421
+          ]
+        ],
+        "axis": {
+          "direction": [
+            -0.8,
+            0.6,
+            0.0
+          ],
+          "feature": 239,
+          "ordered_points": [
+            {
+              "boundingbox_index": 0,
+              "coordinates_cm": [
+                2.1,
+                -1.3,
+                0.0
+              ],
+              "point": 228,
+              "prefix_hex": "0000000000000000000000000000000000000000000000",
+              "provider": 247,
+              "recipe": 246,
+              "reference": 243,
+              "tag": 101
+            },
+            {
+              "boundingbox_index": 0,
+              "coordinates_cm": [
+                -1.1,
+                1.0999999999999999,
+                0.0
+              ],
+              "point": 233,
+              "prefix_hex": "0000000000000000000000000000000000000000000000",
+              "provider": 254,
+              "recipe": 253,
+              "reference": 250,
+              "tag": 102
+            }
+          ],
+          "origin_cm": [
+            2.1,
+            -1.3,
+            0.0
+          ],
+          "support_sketch": 202,
+          "work_axis": 238
+        },
+        "body": {
+          "active_ordinal": 1,
+          "area_cm2": 13.845815176031653,
+          "centroid_cm": [
+            0.8684420384224668,
+            -2.0254106154367135,
+            0.2684071456834767
+          ],
+          "design_body": 369,
+          "edges": 12,
+          "faces": 6,
+          "handle": 1,
+          "history_part": "Breps.BlobParts/BREP.2c739330-32ac-458e-8a12-73c15f39b5bb.smbh",
+          "history_serializer": 8,
+          "history_sha256": "019152c9cf9bcf90c574a17a721664527c71517aa40a593bcadd5b7a4624c135",
+          "initial_ordinal": 1,
+          "passive_roots": [
+            {
+              "ordinal": 1,
+              "passive_id": 9,
+              "role": "solid"
+            },
+            {
+              "ordinal": 2,
+              "passive_id": 8,
+              "role": "profile"
+            },
+            {
+              "ordinal": 3,
+              "passive_id": 7,
+              "role": "sketch"
+            }
+          ],
+          "shells": 1,
+          "snapshot_part": "Breps.BlobParts/BREP.8f492696-fef4-4fb3-8876-e3fc59c89d98.smb",
+          "snapshot_sha256": "f83876f2557d5b9f18430d3a4445c2db81d91dc2a97104100b893dde02c3016f",
+          "state": 6,
+          "vertices": 8,
+          "volume_cm3": 2.8609873431004074
+        }
+      },
+      "stage": "edit_first",
+      "uninspected_holdout_stage": true
+    },
+    {
+      "archive_sha256": "aba48707e88e6c18227dbce2ba1091dfb92aabff576b95c634a391cc9188eef8",
+      "campaign_holdout": true,
+      "case": "holdout_a",
+      "checks": {
+        "archive_member_binding": true,
+        "archived_prefix_crosscheck": true,
+        "area": true,
+        "axis_direction": true,
+        "axis_origin": true,
+        "centroid": true,
+        "first_angle": true,
+        "operation": true,
+        "second_angle": true,
+        "solid": true,
+        "volume": true
+      },
+      "file": "holdout_a_edit_second.f3d",
+      "proof": {
+        "angles": [
+          [
+            "AlongAngle",
+            341,
+            0.8203047484373349
+          ],
+          [
+            "AgainstAngle",
+            344,
+            0.6632251157578453
+          ]
+        ],
+        "axis": {
+          "direction": [
+            -0.8,
+            0.6,
+            0.0
+          ],
+          "feature": 239,
+          "ordered_points": [
+            {
+              "boundingbox_index": 0,
+              "coordinates_cm": [
+                2.1,
+                -1.3,
+                0.0
+              ],
+              "point": 228,
+              "prefix_hex": "0000000000000000000000000000000000000000000000",
+              "provider": 247,
+              "recipe": 246,
+              "reference": 243,
+              "tag": 101
+            },
+            {
+              "boundingbox_index": 0,
+              "coordinates_cm": [
+                -1.1,
+                1.0999999999999999,
+                0.0
+              ],
+              "point": 233,
+              "prefix_hex": "0000000000000000000000000000000000000000000000",
+              "provider": 254,
+              "recipe": 253,
+              "reference": 250,
+              "tag": 102
+            }
+          ],
+          "origin_cm": [
+            2.1,
+            -1.3,
+            0.0
+          ],
+          "support_sketch": 202,
+          "work_axis": 238
+        },
+        "body": {
+          "active_ordinal": 1,
+          "area_cm2": 13.84581517603168,
+          "centroid_cm": [
+            0.8547158298693531,
+            -2.0437122268408645,
+            0.10562873111354584
+          ],
+          "design_body": 369,
+          "edges": 12,
+          "faces": 6,
+          "handle": 2,
+          "history_part": "Breps.BlobParts/BREP.628a7061-15ea-40aa-954e-fc775519beb2.smbh",
+          "history_serializer": 8,
+          "history_sha256": "dce9ae5083458dc1d3c7944949d561d05161a6841f52d47f5d2966d9e104ca3f",
+          "initial_ordinal": 1,
+          "passive_roots": [
+            {
+              "ordinal": 1,
+              "passive_id": 17,
+              "role": "solid"
+            },
+            {
+              "ordinal": 2,
+              "passive_id": 16,
+              "role": "profile"
+            },
+            {
+              "ordinal": 3,
+              "passive_id": 15,
+              "role": "sketch"
+            }
+          ],
+          "shells": 1,
+          "snapshot_part": "Breps.BlobParts/BREP.7d58f17f-c158-4174-bfa7-ae27cc9d4375.smb",
+          "snapshot_sha256": "8e1fefe86001fe6963068e9ec1cc17790cff35c94184692eff71a2915187d01e",
+          "state": 10,
+          "vertices": 8,
+          "volume_cm3": 2.8609873431004114
+        }
+      },
+      "stage": "edit_second",
+      "uninspected_holdout_stage": true
+    },
+    {
+      "archive_sha256": "ca0d7827dadaa82d02f93f1a06ecdac62b7e6c2bf3e80db609409a15fcb98ad4",
+      "campaign_holdout": true,
+      "case": "holdout_a",
+      "checks": {
+        "archive_member_binding": true,
+        "archived_prefix_crosscheck": true,
+        "area": true,
+        "axis_direction": true,
+        "axis_origin": true,
+        "centroid": true,
+        "first_angle": true,
+        "operation": true,
+        "second_angle": true,
+        "solid": true,
+        "volume": true
+      },
+      "file": "holdout_a_restored.f3d",
+      "proof": {
+        "angles": [
+          [
+            "AlongAngle",
+            341,
+            0.8203047484373349
+          ],
+          [
+            "AgainstAngle",
+            344,
+            0.5410520681182421
+          ]
+        ],
+        "axis": {
+          "direction": [
+            -0.8,
+            0.6,
+            0.0
+          ],
+          "feature": 239,
+          "ordered_points": [
+            {
+              "boundingbox_index": 0,
+              "coordinates_cm": [
+                2.1,
+                -1.3,
+                0.0
+              ],
+              "point": 228,
+              "prefix_hex": "0000000000000000000000000000000000000000000000",
+              "provider": 247,
+              "recipe": 246,
+              "reference": 243,
+              "tag": 101
+            },
+            {
+              "boundingbox_index": 0,
+              "coordinates_cm": [
+                -1.1,
+                1.0999999999999999,
+                0.0
+              ],
+              "point": 233,
+              "prefix_hex": "0000000000000000000000000000000000000000000000",
+              "provider": 254,
+              "recipe": 253,
+              "reference": 250,
+              "tag": 102
+            }
+          ],
+          "origin_cm": [
+            2.1,
+            -1.3,
+            0.0
+          ],
+          "support_sketch": 202,
+          "work_axis": 238
+        },
+        "body": {
+          "active_ordinal": 1,
+          "area_cm2": 12.92463039682905,
+          "centroid_cm": [
+            0.8480008567496957,
+            -2.052665524333742,
+            0.19019839561670793
+          ],
+          "design_body": 369,
+          "edges": 12,
+          "faces": 6,
+          "handle": 3,
+          "history_part": "Breps.BlobParts/BREP.80d2414e-f808-4d23-8e5c-c5ab42f1029b.smbh",
+          "history_serializer": 8,
+          "history_sha256": "dd5b702e8395450092073a62787482f4be90bc5df6ccbb412c02a0a19a2c21b5",
+          "initial_ordinal": 1,
+          "passive_roots": [
+            {
+              "ordinal": 1,
+              "passive_id": 21,
+              "role": "solid"
+            },
+            {
+              "ordinal": 2,
+              "passive_id": 20,
+              "role": "profile"
+            },
+            {
+              "ordinal": 3,
+              "passive_id": 19,
+              "role": "sketch"
+            }
+          ],
+          "shells": 1,
+          "snapshot_part": "Breps.BlobParts/BREP.c02eac79-e4a4-48c6-8f65-155e0a3ee3b4.smb",
+          "snapshot_sha256": "ebda0cfa5edb0ec8c1109130dfb4752165563ccb566b6a2c2bde5400bf7578eb",
+          "state": 12,
+          "vertices": 8,
+          "volume_cm3": 2.6253766207274323
+        }
+      },
+      "stage": "restore_second",
+      "uninspected_holdout_stage": true
+    },
+    {
+      "archive_sha256": "ed74c9ac258f9430bfe26eb14d68ae8e1ce80dc006f0b6e5742b0ff56e9ef04d",
+      "campaign_holdout": true,
+      "case": "holdout_b",
+      "checks": {
+        "archive_member_binding": true,
+        "archived_prefix_crosscheck": true,
+        "area": true,
+        "axis_direction": true,
+        "axis_origin": true,
+        "centroid": true,
+        "first_angle": true,
+        "operation": true,
+        "second_angle": true,
+        "solid": true,
+        "volume": true
+      },
+      "file": "holdout_b.f3d",
+      "proof": {
+        "angles": [
+          [
+            "AlongAngle",
+            341,
+            1.7976891295541595
+          ],
+          [
+            "AgainstAngle",
+            344,
+            0.33161255787892263
+          ]
+        ],
+        "axis": {
+          "direction": [
+            0.8,
+            -0.5999999999999999,
+            0.0
+          ],
+          "feature": 239,
+          "ordered_points": [
+            {
+              "boundingbox_index": 0,
+              "coordinates_cm": [
+                -0.3,
+                -2.7,
+                0.0
+              ],
+              "point": 228,
+              "prefix_hex": "0000000000000000000000000000000000000000000000",
+              "provider": 247,
+              "recipe": 246,
+              "reference": 243,
+              "tag": 101
+            },
+            {
+              "boundingbox_index": 0,
+              "coordinates_cm": [
+                2.9000000000000004,
+                -5.1,
+                0.0
+              ],
+              "point": 233,
+              "prefix_hex": "0000000000000000000000000000000000000000000000",
+              "provider": 254,
+              "recipe": 253,
+              "reference": 250,
+              "tag": 102
+            }
+          ],
+          "origin_cm": [
+            -0.3,
+            -2.7,
+            0.0
+          ],
+          "support_sketch": 202,
+          "work_axis": 238
+        },
+        "body": {
+          "active_ordinal": 1,
+          "area_cm2": 14.285987213384644,
+          "centroid_cm": [
+            1.8188598585712001,
+            -3.4581868552383463,
+            0.5985583829426568
+          ],
+          "design_body": 369,
+          "edges": 12,
+          "faces": 6,
+          "handle": 0,
+          "history_part": "Breps.BlobParts/BREP.51b7704b-3d84-4233-be73-baf85f4c1e4c.smbh",
+          "history_serializer": 8,
+          "history_sha256": "ef8c599376bfa6e08a392bb89b8eec63d2f7c559d369bc135e12a08b00db1ccc",
+          "initial_ordinal": 1,
+          "passive_roots": [
+            {
+              "ordinal": 1,
+              "passive_id": 5,
+              "role": "solid"
+            },
+            {
+              "ordinal": 2,
+              "passive_id": 4,
+              "role": "profile"
+            },
+            {
+              "ordinal": 3,
+              "passive_id": 3,
+              "role": "sketch"
+            }
+          ],
+          "shells": 1,
+          "snapshot_part": "Breps.BlobParts/BREP.8ff75b1b-57e5-4dc3-920e-fb99d09e87ea.smb",
+          "snapshot_sha256": "df0273e02a9692f6ae4ee0ba153d68be2f6e2e315af40c46678771d7907c477b",
+          "state": 4,
+          "vertices": 8,
+          "volume_cm3": 2.9735698065003526
+        }
+      },
+      "stage": "baseline",
+      "uninspected_holdout_stage": false
+    },
+    {
+      "archive_sha256": "73944ea3b74a3604e31b3ecd874ebe2d233a3600a9caac2e74c123ceb08ee0c7",
+      "campaign_holdout": true,
+      "case": "holdout_b",
+      "checks": {
+        "archive_member_binding": true,
+        "archived_prefix_crosscheck": true,
+        "area": true,
+        "axis_direction": true,
+        "axis_origin": true,
+        "centroid": true,
+        "first_angle": true,
+        "operation": true,
+        "second_angle": true,
+        "solid": true,
+        "volume": true
+      },
+      "file": "holdout_b_edit_first.f3d",
+      "proof": {
+        "angles": [
+          [
+            "AlongAngle",
+            341,
+            1.9198621771937625
+          ],
+          [
+            "AgainstAngle",
+            344,
+            0.33161255787892263
+          ]
+        ],
+        "axis": {
+          "direction": [
+            0.8,
+            -0.5999999999999999,
+            0.0
+          ],
+          "feature": 239,
+          "ordered_points": [
+            {
+              "boundingbox_index": 0,
+              "coordinates_cm": [
+                -0.3,
+                -2.7,
+                0.0
+              ],
+              "point": 228,
+              "prefix_hex": "0000000000000000000000000000000000000000000000",
+              "provider": 247,
+              "recipe": 246,
+              "reference": 243,
+              "tag": 101
+            },
+            {
+              "boundingbox_index": 0,
+              "coordinates_cm": [
+                2.9000000000000004,
+                -5.1,
+                0.0
+              ],
+              "point": 233,
+              "prefix_hex": "0000000000000000000000000000000000000000000000",
+              "provider": 254,
+              "recipe": 253,
+              "reference": 250,
+              "tag": 102
+            }
+          ],
+          "origin_cm": [
+            -0.3,
+            -2.7,
+            0.0
+          ],
+          "support_sketch": 202,
+          "work_axis": 238
+        },
+        "body": {
+          "active_ordinal": 1,
+          "area_cm2": 14.953052053496886,
+          "centroid_cm": [
+            1.7871535935750686,
+            -3.500461875233189,
+            0.6226970186304956
+          ],
+          "design_body": 369,
+          "edges": 12,
+          "faces": 6,
+          "handle": 1,
+          "history_part": "Breps.BlobParts/BREP.eef0d309-405d-44c2-9bc1-928e824cc3e3.smbh",
+          "history_serializer": 8,
+          "history_sha256": "94865450a56c579e5721c3356d937f326805444d8e82bf33403c4430377202f8",
+          "initial_ordinal": 1,
+          "passive_roots": [
+            {
+              "ordinal": 1,
+              "passive_id": 9,
+              "role": "solid"
+            },
+            {
+              "ordinal": 2,
+              "passive_id": 8,
+              "role": "profile"
+            },
+            {
+              "ordinal": 3,
+              "passive_id": 7,
+              "role": "sketch"
+            }
+          ],
+          "shells": 1,
+          "snapshot_part": "Breps.BlobParts/BREP.479daa78-78fd-4048-a8ad-e1fd978a8634.smb",
+          "snapshot_sha256": "b927fbe970847c1dfc2b7687466a20e31f0ef405ff83ac84347e50e10984e15c",
+          "state": 6,
+          "vertices": 8,
+          "volume_cm3": 3.1441844675290644
+        }
+      },
+      "stage": "edit_first",
+      "uninspected_holdout_stage": true
+    },
+    {
+      "archive_sha256": "159f3a4d560263f90591674797ac703d326e47c4b98f503416124153bd115058",
+      "campaign_holdout": true,
+      "case": "holdout_b",
+      "checks": {
+        "archive_member_binding": true,
+        "archived_prefix_crosscheck": true,
+        "area": true,
+        "axis_direction": true,
+        "axis_origin": true,
+        "centroid": true,
+        "first_angle": true,
+        "operation": true,
+        "second_angle": true,
+        "solid": true,
+        "volume": true
+      },
+      "file": "holdout_b_edit_second.f3d",
+      "proof": {
+        "angles": [
+          [
+            "AlongAngle",
+            341,
+            1.7976891295541595
+          ],
+          [
+            "AgainstAngle",
+            344,
+            0.4537856055185257
+          ]
+        ],
+        "axis": {
+          "direction": [
+            0.8,
+            -0.5999999999999999,
+            0.0
+          ],
+          "feature": 239,
+          "ordered_points": [
+            {
+              "boundingbox_index": 0,
+              "coordinates_cm": [
+                -0.3,
+                -2.7,
+                0.0
+              ],
+              "point": 228,
+              "prefix_hex": "0000000000000000000000000000000000000000000000",
+              "provider": 247,
+              "recipe": 246,
+              "reference": 243,
+              "tag": 101
+            },
+            {
+              "boundingbox_index": 0,
+              "coordinates_cm": [
+                2.9000000000000004,
+                -5.1,
+                0.0
+              ],
+              "point": 233,
+              "prefix_hex": "0000000000000000000000000000000000000000000000",
+              "provider": 254,
+              "recipe": 253,
+              "reference": 250,
+              "tag": 102
+            }
+          ],
+          "origin_cm": [
+            -0.3,
+            -2.7,
+            0.0
+          ],
+          "support_sketch": 202,
+          "work_axis": 238
+        },
+        "body": {
+          "active_ordinal": 1,
+          "area_cm2": 14.953052053496835,
+          "centroid_cm": [
+            1.8299494924447666,
+            -3.4434006767403504,
+            0.5434809171838335
+          ],
+          "design_body": 369,
+          "edges": 12,
+          "faces": 6,
+          "handle": 2,
+          "history_part": "Breps.BlobParts/BREP.e7a6a8c9-03b9-40ce-b1bb-7c52d0fd9968.smbh",
+          "history_serializer": 8,
+          "history_sha256": "bb5720a621e19ac5d8d3307d2c590922fcb4e51fd94af3d25912f56a637d14f6",
+          "initial_ordinal": 1,
+          "passive_roots": [
+            {
+              "ordinal": 1,
+              "passive_id": 17,
+              "role": "solid"
+            },
+            {
+              "ordinal": 2,
+              "passive_id": 16,
+              "role": "profile"
+            },
+            {
+              "ordinal": 3,
+              "passive_id": 15,
+              "role": "sketch"
+            }
+          ],
+          "shells": 1,
+          "snapshot_part": "Breps.BlobParts/BREP.60d81798-4075-4db3-9f86-7389e1314e1f.smb",
+          "snapshot_sha256": "40068b8107dd241dac405d7a71bfcb2a0fc60eb2764f72a86ece26f35fed8169",
+          "state": 10,
+          "vertices": 8,
+          "volume_cm3": 3.1441844675289525
+        }
+      },
+      "stage": "edit_second",
+      "uninspected_holdout_stage": true
+    },
+    {
+      "archive_sha256": "57d0592466bd8ae8aaf9161a193586389fce000a06c83770f3ac4ae520e2d1c5",
+      "campaign_holdout": true,
+      "case": "holdout_b",
+      "checks": {
+        "archive_member_binding": true,
+        "archived_prefix_crosscheck": true,
+        "area": true,
+        "axis_direction": true,
+        "axis_origin": true,
+        "centroid": true,
+        "first_angle": true,
+        "operation": true,
+        "second_angle": true,
+        "solid": true,
+        "volume": true
+      },
+      "file": "holdout_b_restored.f3d",
+      "proof": {
+        "angles": [
+          [
+            "AlongAngle",
+            341,
+            1.7976891295541595
+          ],
+          [
+            "AgainstAngle",
+            344,
+            0.33161255787892263
+          ]
+        ],
+        "axis": {
+          "direction": [
+            0.8,
+            -0.5999999999999999,
+            0.0
+          ],
+          "feature": 239,
+          "ordered_points": [
+            {
+              "boundingbox_index": 0,
+              "coordinates_cm": [
+                -0.3,
+                -2.7,
+                0.0
+              ],
+              "point": 228,
+              "prefix_hex": "0000000000000000000000000000000000000000000000",
+              "provider": 247,
+              "recipe": 246,
+              "reference": 243,
+              "tag": 101
+            },
+            {
+              "boundingbox_index": 0,
+              "coordinates_cm": [
+                2.9000000000000004,
+                -5.1,
+                0.0
+              ],
+              "point": 233,
+              "prefix_hex": "0000000000000000000000000000000000000000000000",
+              "provider": 254,
+              "recipe": 253,
+              "reference": 250,
+              "tag": 102
+            }
+          ],
+          "origin_cm": [
+            -0.3,
+            -2.7,
+            0.0
+          ],
+          "support_sketch": 202,
+          "work_axis": 238
+        },
+        "body": {
+          "active_ordinal": 1,
+          "area_cm2": 14.285987213384644,
+          "centroid_cm": [
+            1.8188598585712001,
+            -3.4581868552383463,
+            0.5985583829426568
+          ],
+          "design_body": 369,
+          "edges": 12,
+          "faces": 6,
+          "handle": 3,
+          "history_part": "Breps.BlobParts/BREP.26653f2d-670d-4362-881b-48cbc863d56f.smbh",
+          "history_serializer": 8,
+          "history_sha256": "0c8678f8761195ae664ad1cba29d3da65b762602a5589c9c160fb90143fbcea4",
+          "initial_ordinal": 1,
+          "passive_roots": [
+            {
+              "ordinal": 1,
+              "passive_id": 21,
+              "role": "solid"
+            },
+            {
+              "ordinal": 2,
+              "passive_id": 20,
+              "role": "profile"
+            },
+            {
+              "ordinal": 3,
+              "passive_id": 19,
+              "role": "sketch"
+            }
+          ],
+          "shells": 1,
+          "snapshot_part": "Breps.BlobParts/BREP.49119f5b-0af1-4af7-bbdd-93f47a5f0c1f.smb",
+          "snapshot_sha256": "e1c741d27a9921c6ae851bfeb613668b1ab34d4f10bc4807c97e86d05d6512a4",
+          "state": 12,
+          "vertices": 8,
+          "volume_cm3": 2.9735698065003526
+        }
+      },
+      "stage": "restore_second",
+      "uninspected_holdout_stage": true
+    },
+    {
+      "archive_sha256": "95e7362388f82b8aae6c645325863f60c9755f0fac2b6dbf5d787d8b726895b2",
+      "campaign_holdout": false,
+      "case": "origin",
+      "checks": {
+        "archive_member_binding": true,
+        "archived_prefix_crosscheck": true,
+        "area": true,
+        "axis_direction": true,
+        "axis_origin": true,
+        "centroid": true,
+        "first_angle": true,
+        "operation": true,
+        "second_angle": true,
+        "solid": true,
+        "volume": true
+      },
+      "file": "origin.f3d",
+      "proof": {
+        "angles": [
+          [
+            "AlongAngle",
+            341,
+            1.064650843716541
+          ],
+          [
+            "AgainstAngle",
+            344,
+            0.4014257279586958
+          ]
+        ],
+        "axis": {
+          "direction": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "feature": 239,
+          "ordered_points": [
+            {
+              "boundingbox_index": 0,
+              "coordinates_cm": [
+                -1.7,
+                2.3,
+                0.0
+              ],
+              "point": 228,
+              "prefix_hex": "0000000000000000000000000000000000000000000000",
+              "provider": 247,
+              "recipe": 246,
+              "reference": 243,
+              "tag": 101
+            },
+            {
+              "boundingbox_index": 0,
+              "coordinates_cm": [
+                -1.7,
+                6.3,
+                0.0
+              ],
+              "point": 233,
+              "prefix_hex": "0000000000000000000000000000000000000000000000",
+              "provider": 254,
+              "recipe": 253,
+              "reference": 250,
+              "tag": 102
+            }
+          ],
+          "origin_cm": [
+            -1.7,
+            2.3,
+            0.0
+          ],
+          "support_sketch": 202,
+          "work_axis": 238
+        },
+        "body": {
+          "active_ordinal": 1,
+          "area_cm2": 11.427137898617904,
+          "centroid_cm": [
+            -2.7231952503904027,
+            3.850000000000004,
+            0.35231437849625097
+          ],
+          "design_body": 369,
+          "edges": 12,
+          "faces": 6,
+          "handle": 0,
+          "history_part": "Breps.BlobParts/BREP.c7d5b063-08e4-45b4-a620-e4ba294ceb29.smbh",
+          "history_serializer": 8,
+          "history_sha256": "975bc765db97f540ef0b4578b5a4d8cede588dbddf24a2dd261736436dbd6535",
+          "initial_ordinal": 1,
+          "passive_roots": [
+            {
+              "ordinal": 1,
+              "passive_id": 5,
+              "role": "solid"
+            },
+            {
+              "ordinal": 2,
+              "passive_id": 4,
+              "role": "profile"
+            },
+            {
+              "ordinal": 3,
+              "passive_id": 3,
+              "role": "sketch"
+            }
+          ],
+          "shells": 1,
+          "snapshot_part": "Breps.BlobParts/BREP.02efec2f-77a0-4322-a0ff-46bc2c077d5d.smb",
+          "snapshot_sha256": "fdb1fb4ad701bcf528ef3e2a0f96e4f4651c7e632cf575a85dd0863272f8ec81",
+          "state": 4,
+          "vertices": 8,
+          "volume_cm3": 2.2423641163772725
+        }
+      },
+      "stage": "baseline",
+      "uninspected_holdout_stage": false
+    },
+    {
+      "archive_sha256": "5ed15a6ab4623292f370dec98f29fe2ad138bf6d73fbcbfe79eb33fc899e0e7e",
+      "campaign_holdout": false,
+      "case": "origin",
+      "checks": {
+        "archive_member_binding": true,
+        "archived_prefix_crosscheck": true,
+        "area": true,
+        "axis_direction": true,
+        "axis_origin": true,
+        "centroid": true,
+        "first_angle": true,
+        "operation": true,
+        "second_angle": true,
+        "solid": true,
+        "volume": true
+      },
+      "file": "origin_edit_first.f3d",
+      "proof": {
+        "angles": [
+          [
+            "AlongAngle",
+            341,
+            1.1868238913561442
+          ],
+          [
+            "AgainstAngle",
+            344,
+            0.4014257279586958
+          ]
+        ],
+        "axis": {
+          "direction": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "feature": 239,
+          "ordered_points": [
+            {
+              "boundingbox_index": 0,
+              "coordinates_cm": [
+                -1.7,
+                2.3,
+                0.0
+              ],
+              "point": 228,
+              "prefix_hex": "0000000000000000000000000000000000000000000000",
+              "provider": 247,
+              "recipe": 246,
+              "reference": 243,
+              "tag": 101
+            },
+            {
+              "boundingbox_index": 0,
+              "coordinates_cm": [
+                -1.7,
+                6.3,
+                0.0
+              ],
+              "point": 233,
+              "prefix_hex": "0000000000000000000000000000000000000000000000",
+              "provider": 254,
+              "recipe": 253,
+              "reference": 250,
+              "tag": 102
+            }
+          ],
+          "origin_cm": [
+            -1.7,
+            2.3,
+            0.0
+          ],
+          "support_sketch": 202,
+          "work_axis": 238
+        },
+        "body": {
+          "active_ordinal": 1,
+          "area_cm2": 12.157732723502734,
+          "centroid_cm": [
+            -2.6837230517930477,
+            3.8500000000000063,
+            0.40747142967173283
+          ],
+          "design_body": 369,
+          "edges": 12,
+          "faces": 6,
+          "handle": 1,
+          "history_part": "Breps.BlobParts/BREP.96ddc503-e9b9-48f8-8fb0-1ca53732d17c.smbh",
+          "history_serializer": 8,
+          "history_sha256": "e8b2e42b5539b4aa7056069472e125d76b7a1a6b8c8515a1712c45c99961367c",
+          "initial_ordinal": 1,
+          "passive_roots": [
+            {
+              "ordinal": 1,
+              "passive_id": 9,
+              "role": "solid"
+            },
+            {
+              "ordinal": 2,
+              "passive_id": 8,
+              "role": "profile"
+            },
+            {
+              "ordinal": 3,
+              "passive_id": 7,
+              "role": "sketch"
+            }
+          ],
+          "shells": 1,
+          "snapshot_part": "Breps.BlobParts/BREP.e0d0b8cc-88a5-4feb-af44-4b58a460834a.smb",
+          "snapshot_sha256": "2df68ebb040e3abea966d6da3f0838814e68be8b04feea2d1787c07656f089cd",
+          "state": 6,
+          "vertices": 8,
+          "volume_cm3": 2.4292277927420454
+        }
+      },
+      "stage": "edit_first",
+      "uninspected_holdout_stage": false
+    },
+    {
+      "archive_sha256": "2204f0b75bdf0f1586e8da70c0a7eba2b26c97a74a683289abee46e100e148e4",
+      "campaign_holdout": false,
+      "case": "origin",
+      "checks": {
+        "archive_member_binding": true,
+        "archived_prefix_crosscheck": true,
+        "area": true,
+        "axis_direction": true,
+        "axis_origin": true,
+        "centroid": true,
+        "first_angle": true,
+        "operation": true,
+        "second_angle": true,
+        "solid": true,
+        "volume": true
+      },
+      "file": "origin_edit_second.f3d",
+      "proof": {
+        "angles": [
+          [
+            "AlongAngle",
+            341,
+            1.064650843716541
+          ],
+          [
+            "AgainstAngle",
+            344,
+            0.5235987755982988
+          ]
+        ],
+        "axis": {
+          "direction": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "feature": 239,
+          "ordered_points": [
+            {
+              "boundingbox_index": 0,
+              "coordinates_cm": [
+                -1.7,
+                2.3,
+                0.0
+              ],
+              "point": 228,
+              "prefix_hex": "0000000000000000000000000000000000000000000000",
+              "provider": 247,
+              "recipe": 246,
+              "reference": 243,
+              "tag": 101
+            },
+            {
+              "boundingbox_index": 0,
+              "coordinates_cm": [
+                -1.7,
+                6.3,
+                0.0
+              ],
+              "point": 233,
+              "prefix_hex": "0000000000000000000000000000000000000000000000",
+              "provider": 254,
+              "recipe": 253,
+              "reference": 250,
+              "tag": 102
+            }
+          ],
+          "origin_cm": [
+            -1.7,
+            2.3,
+            0.0
+          ],
+          "support_sketch": 202,
+          "work_axis": 238
+        },
+        "body": {
+          "active_ordinal": 1,
+          "area_cm2": 12.157732723502738,
+          "centroid_cm": [
+            -2.726048804928493,
+            3.8500000000000005,
+            0.28454851700993733
+          ],
+          "design_body": 369,
+          "edges": 12,
+          "faces": 6,
+          "handle": 2,
+          "history_part": "Breps.BlobParts/BREP.cdfc1340-b747-4342-8d56-039efa71cbbf.smbh",
+          "history_serializer": 8,
+          "history_sha256": "7b6480e852696e0e7716c771adc678d79c4301793293d136a1cb589533219185",
+          "initial_ordinal": 1,
+          "passive_roots": [
+            {
+              "ordinal": 1,
+              "passive_id": 17,
+              "role": "solid"
+            },
+            {
+              "ordinal": 2,
+              "passive_id": 16,
+              "role": "profile"
+            },
+            {
+              "ordinal": 3,
+              "passive_id": 15,
+              "role": "sketch"
+            }
+          ],
+          "shells": 1,
+          "snapshot_part": "Breps.BlobParts/BREP.010cb6a8-9ef1-41ba-9ad7-70d5d12b590c.smb",
+          "snapshot_sha256": "a54dcdaad4ad4191ca4ef88ff157163275c86806a9881d8e65216d13d4a0f392",
+          "state": 10,
+          "vertices": 8,
+          "volume_cm3": 2.429227792742047
+        }
+      },
+      "stage": "edit_second",
+      "uninspected_holdout_stage": false
+    },
+    {
+      "archive_sha256": "b93d89c037608723816f551402d292378a533b16b7f6037ba4e277b937efcc18",
+      "campaign_holdout": false,
+      "case": "origin",
+      "checks": {
+        "archive_member_binding": true,
+        "archived_prefix_crosscheck": true,
+        "area": true,
+        "axis_direction": true,
+        "axis_origin": true,
+        "centroid": true,
+        "first_angle": true,
+        "operation": true,
+        "second_angle": true,
+        "solid": true,
+        "volume": true
+      },
+      "file": "origin_restored.f3d",
+      "proof": {
+        "angles": [
+          [
+            "AlongAngle",
+            341,
+            1.064650843716541
+          ],
+          [
+            "AgainstAngle",
+            344,
+            0.4014257279586958
+          ]
+        ],
+        "axis": {
+          "direction": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "feature": 239,
+          "ordered_points": [
+            {
+              "boundingbox_index": 0,
+              "coordinates_cm": [
+                -1.7,
+                2.3,
+                0.0
+              ],
+              "point": 228,
+              "prefix_hex": "0000000000000000000000000000000000000000000000",
+              "provider": 247,
+              "recipe": 246,
+              "reference": 243,
+              "tag": 101
+            },
+            {
+              "boundingbox_index": 0,
+              "coordinates_cm": [
+                -1.7,
+                6.3,
+                0.0
+              ],
+              "point": 233,
+              "prefix_hex": "0000000000000000000000000000000000000000000000",
+              "provider": 254,
+              "recipe": 253,
+              "reference": 250,
+              "tag": 102
+            }
+          ],
+          "origin_cm": [
+            -1.7,
+            2.3,
+            0.0
+          ],
+          "support_sketch": 202,
+          "work_axis": 238
+        },
+        "body": {
+          "active_ordinal": 1,
+          "area_cm2": 11.427137898617904,
+          "centroid_cm": [
+            -2.7231952503904027,
+            3.850000000000004,
+            0.35231437849625097
+          ],
+          "design_body": 369,
+          "edges": 12,
+          "faces": 6,
+          "handle": 3,
+          "history_part": "Breps.BlobParts/BREP.4fba7fc1-9326-42a9-8281-559bbb31ee01.smbh",
+          "history_serializer": 8,
+          "history_sha256": "c1d141cd4eef9036c42d99accee3469c0780f953e91097e5f6c45caa9ad22fed",
+          "initial_ordinal": 1,
+          "passive_roots": [
+            {
+              "ordinal": 1,
+              "passive_id": 21,
+              "role": "solid"
+            },
+            {
+              "ordinal": 2,
+              "passive_id": 20,
+              "role": "profile"
+            },
+            {
+              "ordinal": 3,
+              "passive_id": 19,
+              "role": "sketch"
+            }
+          ],
+          "shells": 1,
+          "snapshot_part": "Breps.BlobParts/BREP.1612c522-6ac6-4cbe-8f6a-ac2eeeb5ca1d.smb",
+          "snapshot_sha256": "fdb1fb4ad701bcf528ef3e2a0f96e4f4651c7e632cf575a85dd0863272f8ec81",
+          "state": 12,
+          "vertices": 8,
+          "volume_cm3": 2.2423641163772725
+        }
+      },
+      "stage": "restore_second",
+      "uninspected_holdout_stage": false
+    },
+    {
+      "archive_sha256": "d2bf22d22df73e2c1940eb0991e9810edb3ff62cc6df2b1e8586258818377e5a",
+      "campaign_holdout": false,
+      "case": "radial",
+      "checks": {
+        "archive_member_binding": true,
+        "archived_prefix_crosscheck": true,
+        "area": true,
+        "axis_direction": true,
+        "axis_origin": true,
+        "centroid": true,
+        "first_angle": true,
+        "operation": true,
+        "second_angle": true,
+        "solid": true,
+        "volume": true
+      },
+      "file": "radial.f3d",
+      "proof": {
+        "angles": [
+          [
+            "AlongAngle",
+            341,
+            1.064650843716541
+          ],
+          [
+            "AgainstAngle",
+            344,
+            0.4014257279586958
+          ]
+        ],
+        "axis": {
+          "direction": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "feature": 239,
+          "ordered_points": [
+            {
+              "boundingbox_index": 0,
+              "coordinates_cm": [
+                1.1,
+                -0.7,
+                0.0
+              ],
+              "point": 228,
+              "prefix_hex": "0000000000000000000000000000000000000000000000",
+              "provider": 247,
+              "recipe": 246,
+              "reference": 243,
+              "tag": 101
+            },
+            {
+              "boundingbox_index": 0,
+              "coordinates_cm": [
+                1.1,
+                3.3,
+                0.0
+              ],
+              "point": 233,
+              "prefix_hex": "0000000000000000000000000000000000000000000000",
+              "provider": 254,
+              "recipe": 253,
+              "reference": 250,
+              "tag": 102
+            }
+          ],
+          "origin_cm": [
+            1.1,
+            -0.7,
+            0.0
+          ],
+          "support_sketch": 202,
+          "work_axis": 238
+        },
+        "body": {
+          "active_ordinal": 1,
+          "area_cm2": 15.23893698497353,
+          "centroid_cm": [
+            -0.3454518662809313,
+            0.8500000000000001,
+            0.4977089912416051
+          ],
+          "design_body": 369,
+          "edges": 12,
+          "faces": 6,
+          "handle": 0,
+          "history_part": "Breps.BlobParts/BREP.acc8f74e-94a1-43bf-8c2a-fedbe9e9000a.smbh",
+          "history_serializer": 8,
+          "history_sha256": "70362bc6cb364033b8711931c54265feeb48070e8f8250b4130984acb0613e44",
+          "initial_ordinal": 1,
+          "passive_roots": [
+            {
+              "ordinal": 1,
+              "passive_id": 5,
+              "role": "solid"
+            },
+            {
+              "ordinal": 2,
+              "passive_id": 4,
+              "role": "profile"
+            },
+            {
+              "ordinal": 3,
+              "passive_id": 3,
+              "role": "sketch"
+            }
+          ],
+          "shells": 1,
+          "snapshot_part": "Breps.BlobParts/BREP.11c05287-d4f7-450d-8272-f9912a73eb30.smb",
+          "snapshot_sha256": "08640b69c24fc7eb9bb4624da3ac8663bead5e44c953e3f14d489d682d09076d",
+          "state": 4,
+          "vertices": 8,
+          "volume_cm3": 3.2173050365413034
+        }
+      },
+      "stage": "baseline",
+      "uninspected_holdout_stage": false
+    },
+    {
+      "archive_sha256": "905395ff4d373fca7e7006017ee80c546c04738351d5629dee191e72cd393309",
+      "campaign_holdout": false,
+      "case": "radial",
+      "checks": {
+        "archive_member_binding": true,
+        "archived_prefix_crosscheck": true,
+        "area": true,
+        "axis_direction": true,
+        "axis_origin": true,
+        "centroid": true,
+        "first_angle": true,
+        "operation": true,
+        "second_angle": true,
+        "solid": true,
+        "volume": true
+      },
+      "file": "radial_edit_first.f3d",
+      "proof": {
+        "angles": [
+          [
+            "AlongAngle",
+            341,
+            1.1868238913561442
+          ],
+          [
+            "AgainstAngle",
+            344,
+            0.4014257279586958
+          ]
+        ],
+        "axis": {
+          "direction": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "feature": 239,
+          "ordered_points": [
+            {
+              "boundingbox_index": 0,
+              "coordinates_cm": [
+                1.1,
+                -0.7,
+                0.0
+              ],
+              "point": 228,
+              "prefix_hex": "0000000000000000000000000000000000000000000000",
+              "provider": 247,
+              "recipe": 246,
+              "reference": 243,
+              "tag": 101
+            },
+            {
+              "boundingbox_index": 0,
+              "coordinates_cm": [
+                1.1,
+                3.3,
+                0.0
+              ],
+              "point": 233,
+              "prefix_hex": "0000000000000000000000000000000000000000000000",
+              "provider": 254,
+              "recipe": 253,
+              "reference": 250,
+              "tag": 102
+            }
+          ],
+          "origin_cm": [
+            1.1,
+            -0.7,
+            0.0
+          ],
+          "support_sketch": 202,
+          "work_axis": 238
+        },
+        "body": {
+          "active_ordinal": 1,
+          "area_cm2": 16.28718173372133,
+          "centroid_cm": [
+            -0.2896901110274835,
+            0.8499999999999995,
+            0.5756284914833553
+          ],
+          "design_body": 369,
+          "edges": 12,
+          "faces": 6,
+          "handle": 1,
+          "history_part": "Breps.BlobParts/BREP.aa20928d-7556-44b1-b655-d8645da9f708.smbh",
+          "history_serializer": 8,
+          "history_sha256": "287ff7d737788d0296f4bf524974e3ea0fe639bd2cad00e6f6cf52387c0f1a04",
+          "initial_ordinal": 1,
+          "passive_roots": [
+            {
+              "ordinal": 1,
+              "passive_id": 9,
+              "role": "solid"
+            },
+            {
+              "ordinal": 2,
+              "passive_id": 8,
+              "role": "profile"
+            },
+            {
+              "ordinal": 3,
+              "passive_id": 7,
+              "role": "sketch"
+            }
+          ],
+          "shells": 1,
+          "snapshot_part": "Breps.BlobParts/BREP.dd3da83d-3150-4f8a-a1a6-ab81d263accb.smb",
+          "snapshot_sha256": "6411e8083efa201e0944925569cf0c60901e161901de30ad0270520f733e09d1",
+          "state": 6,
+          "vertices": 8,
+          "volume_cm3": 3.485413789586414
+        }
+      },
+      "stage": "edit_first",
+      "uninspected_holdout_stage": false
+    },
+    {
+      "archive_sha256": "9883afbfc0f264cedfd4d8bd5dcd4c7f4c346fb2024285e7957ecac1a7d2528d",
+      "campaign_holdout": false,
+      "case": "radial",
+      "checks": {
+        "archive_member_binding": true,
+        "archived_prefix_crosscheck": true,
+        "area": true,
+        "axis_direction": true,
+        "axis_origin": true,
+        "centroid": true,
+        "first_angle": true,
+        "operation": true,
+        "second_angle": true,
+        "solid": true,
+        "volume": true
+      },
+      "file": "radial_edit_second.f3d",
+      "proof": {
+        "angles": [
+          [
+            "AlongAngle",
+            341,
+            1.064650843716541
+          ],
+          [
+            "AgainstAngle",
+            344,
+            0.5235987755982988
+          ]
+        ],
+        "axis": {
+          "direction": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "feature": 239,
+          "ordered_points": [
+            {
+              "boundingbox_index": 0,
+              "coordinates_cm": [
+                1.1,
+                -0.7,
+                0.0
+              ],
+              "point": 228,
+              "prefix_hex": "0000000000000000000000000000000000000000000000",
+              "provider": 247,
+              "recipe": 246,
+              "reference": 243,
+              "tag": 101
+            },
+            {
+              "boundingbox_index": 0,
+              "coordinates_cm": [
+                1.1,
+                3.3,
+                0.0
+              ],
+              "point": 233,
+              "prefix_hex": "0000000000000000000000000000000000000000000000",
+              "provider": 254,
+              "recipe": 253,
+              "reference": 250,
+              "tag": 102
+            }
+          ],
+          "origin_cm": [
+            1.1,
+            -0.7,
+            0.0
+          ],
+          "support_sketch": 202,
+          "work_axis": 238
+        },
+        "body": {
+          "active_ordinal": 1,
+          "area_cm2": 16.287181733721326,
+          "centroid_cm": [
+            -0.3494830379767035,
+            0.8500000000000001,
+            0.4019772226293588
+          ],
+          "design_body": 369,
+          "edges": 12,
+          "faces": 6,
+          "handle": 2,
+          "history_part": "Breps.BlobParts/BREP.1f6e5139-8670-4a3d-98bf-c32029756527.smbh",
+          "history_serializer": 8,
+          "history_sha256": "14b77b1789731af0cf7939249a46a9e96b7bbc6f0065836a3a0cca5202760dce",
+          "initial_ordinal": 1,
+          "passive_roots": [
+            {
+              "ordinal": 1,
+              "passive_id": 17,
+              "role": "solid"
+            },
+            {
+              "ordinal": 2,
+              "passive_id": 16,
+              "role": "profile"
+            },
+            {
+              "ordinal": 3,
+              "passive_id": 15,
+              "role": "sketch"
+            }
+          ],
+          "shells": 1,
+          "snapshot_part": "Breps.BlobParts/BREP.004b4644-8208-4103-9961-c376accd824b.smb",
+          "snapshot_sha256": "9f9c88e3100033fe297e8955cd9e7f34d0cbc6689552053032aa22ea22ea55c6",
+          "state": 10,
+          "vertices": 8,
+          "volume_cm3": 3.485413789586418
+        }
+      },
+      "stage": "edit_second",
+      "uninspected_holdout_stage": false
+    },
+    {
+      "archive_sha256": "c22ce2a5e92f179694ebf700c50a6e26c25db1bf0a8ca8dd957664cbe914c8ee",
+      "campaign_holdout": false,
+      "case": "radial",
+      "checks": {
+        "archive_member_binding": true,
+        "archived_prefix_crosscheck": true,
+        "area": true,
+        "axis_direction": true,
+        "axis_origin": true,
+        "centroid": true,
+        "first_angle": true,
+        "operation": true,
+        "second_angle": true,
+        "solid": true,
+        "volume": true
+      },
+      "file": "radial_restored.f3d",
+      "proof": {
+        "angles": [
+          [
+            "AlongAngle",
+            341,
+            1.064650843716541
+          ],
+          [
+            "AgainstAngle",
+            344,
+            0.4014257279586958
+          ]
+        ],
+        "axis": {
+          "direction": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "feature": 239,
+          "ordered_points": [
+            {
+              "boundingbox_index": 0,
+              "coordinates_cm": [
+                1.1,
+                -0.7,
+                0.0
+              ],
+              "point": 228,
+              "prefix_hex": "0000000000000000000000000000000000000000000000",
+              "provider": 247,
+              "recipe": 246,
+              "reference": 243,
+              "tag": 101
+            },
+            {
+              "boundingbox_index": 0,
+              "coordinates_cm": [
+                1.1,
+                3.3,
+                0.0
+              ],
+              "point": 233,
+              "prefix_hex": "0000000000000000000000000000000000000000000000",
+              "provider": 254,
+              "recipe": 253,
+              "reference": 250,
+              "tag": 102
+            }
+          ],
+          "origin_cm": [
+            1.1,
+            -0.7,
+            0.0
+          ],
+          "support_sketch": 202,
+          "work_axis": 238
+        },
+        "body": {
+          "active_ordinal": 1,
+          "area_cm2": 15.23893698497353,
+          "centroid_cm": [
+            -0.3454518662809313,
+            0.8500000000000001,
+            0.4977089912416051
+          ],
+          "design_body": 369,
+          "edges": 12,
+          "faces": 6,
+          "handle": 3,
+          "history_part": "Breps.BlobParts/BREP.86a0d3c5-bd82-464e-9abe-562edf0a85b2.smbh",
+          "history_serializer": 8,
+          "history_sha256": "32c71e5fed2c1cfd59e117c6acd604344818d5369390ec87d1f434da68af3e24",
+          "initial_ordinal": 1,
+          "passive_roots": [
+            {
+              "ordinal": 1,
+              "passive_id": 21,
+              "role": "solid"
+            },
+            {
+              "ordinal": 2,
+              "passive_id": 20,
+              "role": "profile"
+            },
+            {
+              "ordinal": 3,
+              "passive_id": 19,
+              "role": "sketch"
+            }
+          ],
+          "shells": 1,
+          "snapshot_part": "Breps.BlobParts/BREP.dd46d77e-97a0-4c45-86ae-d90bbaebb6c0.smb",
+          "snapshot_sha256": "fb77da40f6c74abc01e94b54ef8c3e1d255c46efff8b86bdb923a23d8065c319",
+          "state": 12,
+          "vertices": 8,
+          "volume_cm3": 3.2173050365413034
+        }
+      },
+      "stage": "restore_second",
+      "uninspected_holdout_stage": false
+    },
+    {
+      "archive_sha256": "345797af2e84db3da72c23fe5132669ae596b7758cf2e44e18e7e147f494b032",
+      "campaign_holdout": false,
+      "case": "reversed",
+      "checks": {
+        "archive_member_binding": true,
+        "archived_prefix_crosscheck": true,
+        "area": true,
+        "axis_direction": true,
+        "axis_origin": true,
+        "centroid": true,
+        "first_angle": true,
+        "operation": true,
+        "second_angle": true,
+        "solid": true,
+        "volume": true
+      },
+      "file": "reversed.f3d",
+      "proof": {
+        "angles": [
+          [
+            "AlongAngle",
+            341,
+            1.064650843716541
+          ],
+          [
+            "AgainstAngle",
+            344,
+            0.4014257279586958
+          ]
+        ],
+        "axis": {
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "feature": 239,
+          "ordered_points": [
+            {
+              "boundingbox_index": 0,
+              "coordinates_cm": [
+                1.1,
+                -0.7,
+                0.0
+              ],
+              "point": 228,
+              "prefix_hex": "0000000000000000000000000000000000000000000000",
+              "provider": 247,
+              "recipe": 246,
+              "reference": 243,
+              "tag": 101
+            },
+            {
+              "boundingbox_index": 0,
+              "coordinates_cm": [
+                1.1,
+                -4.7,
+                0.0
+              ],
+              "point": 233,
+              "prefix_hex": "0000000000000000000000000000000000000000000000",
+              "provider": 254,
+              "recipe": 253,
+              "reference": 250,
+              "tag": 102
+            }
+          ],
+          "origin_cm": [
+            1.1,
+            -0.7,
+            0.0
+          ],
+          "support_sketch": 202,
+          "work_axis": 238
+        },
+        "body": {
+          "active_ordinal": 1,
+          "area_cm2": 11.427137898617913,
+          "centroid_cm": [
+            2.1231952503903995,
+            -2.2499999999999996,
+            0.35231437849624997
+          ],
+          "design_body": 369,
+          "edges": 12,
+          "faces": 6,
+          "handle": 0,
+          "history_part": "Breps.BlobParts/BREP.e272fa18-6822-48ec-b425-9098ca1a26e4.smbh",
+          "history_serializer": 8,
+          "history_sha256": "82d5d0f1bc369ea37a32669237976ce22674e7dcbb040e114619302a9a671f3d",
+          "initial_ordinal": 1,
+          "passive_roots": [
+            {
+              "ordinal": 1,
+              "passive_id": 5,
+              "role": "solid"
+            },
+            {
+              "ordinal": 2,
+              "passive_id": 4,
+              "role": "profile"
+            },
+            {
+              "ordinal": 3,
+              "passive_id": 3,
+              "role": "sketch"
+            }
+          ],
+          "shells": 1,
+          "snapshot_part": "Breps.BlobParts/BREP.2a296784-ab40-4d3f-b0b7-a3141d3d623a.smb",
+          "snapshot_sha256": "67aa568c244549df64bb6eef50f1cd053350a60c50b21d46b45d2e14364556f2",
+          "state": 4,
+          "vertices": 8,
+          "volume_cm3": 2.242364116377278
+        }
+      },
+      "stage": "baseline",
+      "uninspected_holdout_stage": false
+    },
+    {
+      "archive_sha256": "ba4b0d5ec43ab813ab897649f747db9aa9a10a5cbe285f27d375a91fe39fe0d4",
+      "campaign_holdout": false,
+      "case": "reversed",
+      "checks": {
+        "archive_member_binding": true,
+        "archived_prefix_crosscheck": true,
+        "area": true,
+        "axis_direction": true,
+        "axis_origin": true,
+        "centroid": true,
+        "first_angle": true,
+        "operation": true,
+        "second_angle": true,
+        "solid": true,
+        "volume": true
+      },
+      "file": "reversed_edit_first.f3d",
+      "proof": {
+        "angles": [
+          [
+            "AlongAngle",
+            341,
+            1.1868238913561442
+          ],
+          [
+            "AgainstAngle",
+            344,
+            0.4014257279586958
+          ]
+        ],
+        "axis": {
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "feature": 239,
+          "ordered_points": [
+            {
+              "boundingbox_index": 0,
+              "coordinates_cm": [
+                1.1,
+                -0.7,
+                0.0
+              ],
+              "point": 228,
+              "prefix_hex": "0000000000000000000000000000000000000000000000",
+              "provider": 247,
+              "recipe": 246,
+              "reference": 243,
+              "tag": 101
+            },
+            {
+              "boundingbox_index": 0,
+              "coordinates_cm": [
+                1.1,
+                -4.7,
+                0.0
+              ],
+              "point": 233,
+              "prefix_hex": "0000000000000000000000000000000000000000000000",
+              "provider": 254,
+              "recipe": 253,
+              "reference": 250,
+              "tag": 102
+            }
+          ],
+          "origin_cm": [
+            1.1,
+            -0.7,
+            0.0
+          ],
+          "support_sketch": 202,
+          "work_axis": 238
+        },
+        "body": {
+          "active_ordinal": 1,
+          "area_cm2": 12.157732723502745,
+          "centroid_cm": [
+            2.083723051793044,
+            -2.249999999999999,
+            0.40747142967173205
+          ],
+          "design_body": 369,
+          "edges": 12,
+          "faces": 6,
+          "handle": 1,
+          "history_part": "Breps.BlobParts/BREP.5f51d980-bbb7-4e32-9384-638bed156107.smbh",
+          "history_serializer": 8,
+          "history_sha256": "a8c169fcb2b31fbaf38f50b3712345d9b5249798ec9ba739ef946887eee51076",
+          "initial_ordinal": 1,
+          "passive_roots": [
+            {
+              "ordinal": 1,
+              "passive_id": 9,
+              "role": "solid"
+            },
+            {
+              "ordinal": 2,
+              "passive_id": 8,
+              "role": "profile"
+            },
+            {
+              "ordinal": 3,
+              "passive_id": 7,
+              "role": "sketch"
+            }
+          ],
+          "shells": 1,
+          "snapshot_part": "Breps.BlobParts/BREP.8c91d223-7881-43c4-96c2-60d0457d571f.smb",
+          "snapshot_sha256": "2759111914b9eb9adf6d6146c7d29f7dc8d5a102c755cf359dc4908763c9bb7a",
+          "state": 6,
+          "vertices": 8,
+          "volume_cm3": 2.429227792742052
+        }
+      },
+      "stage": "edit_first",
+      "uninspected_holdout_stage": false
+    },
+    {
+      "archive_sha256": "e3de1907bd79893ebcecea008b5cb19c6b84600c510c12e339b10a78b535b244",
+      "campaign_holdout": false,
+      "case": "reversed",
+      "checks": {
+        "archive_member_binding": true,
+        "archived_prefix_crosscheck": true,
+        "area": true,
+        "axis_direction": true,
+        "axis_origin": true,
+        "centroid": true,
+        "first_angle": true,
+        "operation": true,
+        "second_angle": true,
+        "solid": true,
+        "volume": true
+      },
+      "file": "reversed_edit_second.f3d",
+      "proof": {
+        "angles": [
+          [
+            "AlongAngle",
+            341,
+            1.064650843716541
+          ],
+          [
+            "AgainstAngle",
+            344,
+            0.5235987755982988
+          ]
+        ],
+        "axis": {
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "feature": 239,
+          "ordered_points": [
+            {
+              "boundingbox_index": 0,
+              "coordinates_cm": [
+                1.1,
+                -0.7,
+                0.0
+              ],
+              "point": 228,
+              "prefix_hex": "0000000000000000000000000000000000000000000000",
+              "provider": 247,
+              "recipe": 246,
+              "reference": 243,
+              "tag": 101
+            },
+            {
+              "boundingbox_index": 0,
+              "coordinates_cm": [
+                1.1,
+                -4.7,
+                0.0
+              ],
+              "point": 233,
+              "prefix_hex": "0000000000000000000000000000000000000000000000",
+              "provider": 254,
+              "recipe": 253,
+              "reference": 250,
+              "tag": 102
+            }
+          ],
+          "origin_cm": [
+            1.1,
+            -0.7,
+            0.0
+          ],
+          "support_sketch": 202,
+          "work_axis": 238
+        },
+        "body": {
+          "active_ordinal": 1,
+          "area_cm2": 12.157732723502741,
+          "centroid_cm": [
+            2.1260488049284927,
+            -2.249999999999999,
+            0.28454851700993894
+          ],
+          "design_body": 369,
+          "edges": 12,
+          "faces": 6,
+          "handle": 2,
+          "history_part": "Breps.BlobParts/BREP.8682149d-5e62-4d53-a558-b7fdeb100470.smbh",
+          "history_serializer": 8,
+          "history_sha256": "4431890e688fadc16f78ca02aca0a2b5bd026721c424c6a4e1ab66f05a777219",
+          "initial_ordinal": 1,
+          "passive_roots": [
+            {
+              "ordinal": 1,
+              "passive_id": 17,
+              "role": "solid"
+            },
+            {
+              "ordinal": 2,
+              "passive_id": 16,
+              "role": "profile"
+            },
+            {
+              "ordinal": 3,
+              "passive_id": 15,
+              "role": "sketch"
+            }
+          ],
+          "shells": 1,
+          "snapshot_part": "Breps.BlobParts/BREP.cf019e40-09e6-4274-883d-8f5599412d7f.smb",
+          "snapshot_sha256": "bfa5896bce3b0c53911aa10181d6ceaa2b252d44b03b4181c1a1c1be14af6f54",
+          "state": 10,
+          "vertices": 8,
+          "volume_cm3": 2.429227792742051
+        }
+      },
+      "stage": "edit_second",
+      "uninspected_holdout_stage": false
+    },
+    {
+      "archive_sha256": "8f64e56d930084b5f6e7aebd03e10eb27a643fef31e455713f9e534a9ef671f3",
+      "campaign_holdout": false,
+      "case": "reversed",
+      "checks": {
+        "archive_member_binding": true,
+        "archived_prefix_crosscheck": true,
+        "area": true,
+        "axis_direction": true,
+        "axis_origin": true,
+        "centroid": true,
+        "first_angle": true,
+        "operation": true,
+        "second_angle": true,
+        "solid": true,
+        "volume": true
+      },
+      "file": "reversed_restored.f3d",
+      "proof": {
+        "angles": [
+          [
+            "AlongAngle",
+            341,
+            1.064650843716541
+          ],
+          [
+            "AgainstAngle",
+            344,
+            0.4014257279586958
+          ]
+        ],
+        "axis": {
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "feature": 239,
+          "ordered_points": [
+            {
+              "boundingbox_index": 0,
+              "coordinates_cm": [
+                1.1,
+                -0.7,
+                0.0
+              ],
+              "point": 228,
+              "prefix_hex": "0000000000000000000000000000000000000000000000",
+              "provider": 247,
+              "recipe": 246,
+              "reference": 243,
+              "tag": 101
+            },
+            {
+              "boundingbox_index": 0,
+              "coordinates_cm": [
+                1.1,
+                -4.7,
+                0.0
+              ],
+              "point": 233,
+              "prefix_hex": "0000000000000000000000000000000000000000000000",
+              "provider": 254,
+              "recipe": 253,
+              "reference": 250,
+              "tag": 102
+            }
+          ],
+          "origin_cm": [
+            1.1,
+            -0.7,
+            0.0
+          ],
+          "support_sketch": 202,
+          "work_axis": 238
+        },
+        "body": {
+          "active_ordinal": 1,
+          "area_cm2": 11.427137898617913,
+          "centroid_cm": [
+            2.1231952503903995,
+            -2.2499999999999996,
+            0.35231437849624997
+          ],
+          "design_body": 369,
+          "edges": 12,
+          "faces": 6,
+          "handle": 3,
+          "history_part": "Breps.BlobParts/BREP.ea342c93-d0dc-4f40-b5d6-8923fbb6daf6.smbh",
+          "history_serializer": 8,
+          "history_sha256": "8684afff1ad11c239296d60d2752a146ec0685a01c20c9ad3bbccbe2824fe74c",
+          "initial_ordinal": 1,
+          "passive_roots": [
+            {
+              "ordinal": 1,
+              "passive_id": 21,
+              "role": "solid"
+            },
+            {
+              "ordinal": 2,
+              "passive_id": 20,
+              "role": "profile"
+            },
+            {
+              "ordinal": 3,
+              "passive_id": 19,
+              "role": "sketch"
+            }
+          ],
+          "shells": 1,
+          "snapshot_part": "Breps.BlobParts/BREP.d77a591b-d156-43ff-a5e5-7d9557361558.smb",
+          "snapshot_sha256": "61e46860c8e6a57f37edf3c5a4a02a20b38c813b37555ca638bbd4a551cfc9a7",
+          "state": 12,
+          "vertices": 8,
+          "volume_cm3": 2.242364116377278
+        }
+      },
+      "stage": "restore_second",
+      "uninspected_holdout_stage": false
+    },
+    {
+      "archive_sha256": "ddbe761ab49380ae79de479cdeed1ba0acab9637637bc63da8edb530ec6ab2e5",
+      "campaign_holdout": false,
+      "case": "second",
+      "checks": {
+        "archive_member_binding": true,
+        "archived_prefix_crosscheck": true,
+        "area": true,
+        "axis_direction": true,
+        "axis_origin": true,
+        "centroid": true,
+        "first_angle": true,
+        "operation": true,
+        "second_angle": true,
+        "solid": true,
+        "volume": true
+      },
+      "file": "second.f3d",
+      "proof": {
+        "angles": [
+          [
+            "AlongAngle",
+            341,
+            1.064650843716541
+          ],
+          [
+            "AgainstAngle",
+            344,
+            0.6457718232379019
+          ]
+        ],
+        "axis": {
+          "direction": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "feature": 239,
+          "ordered_points": [
+            {
+              "boundingbox_index": 209312197,
+              "coordinates_cm": [
+                1.1,
+                -0.7,
+                0.0
+              ],
+              "point": 228,
+              "prefix_hex": "0000c5d9790c0000000000000000000000000000000000",
+              "provider": 247,
+              "recipe": 246,
+              "reference": 243,
+              "tag": 101
+            },
+            {
+              "boundingbox_index": 6488181,
+              "coordinates_cm": [
+                1.1,
+                3.3,
+                0.0
+              ],
+              "point": 233,
+              "prefix_hex": "0000750063000000000000000000000000000000000000",
+              "provider": 254,
+              "recipe": 253,
+              "reference": 250,
+              "tag": 102
+            }
+          ],
+          "origin_cm": [
+            1.1,
+            -0.7,
+            0.0
+          ],
+          "support_sketch": 202,
+          "work_axis": 238
+        },
+        "body": {
+          "active_ordinal": 1,
+          "area_cm2": 12.888327548387569,
+          "centroid_cm": [
+            0.07667161142134224,
+            0.85,
+            0.21751516373560373
+          ],
+          "design_body": 369,
+          "edges": 12,
+          "faces": 6,
+          "handle": 0,
+          "history_part": "Breps.BlobParts/BREP.09604f1b-452c-46fe-810c-c1c2fac567a8.smbh",
+          "history_serializer": 8,
+          "history_sha256": "0d314953fcbd3b8291190e861a02c68d9fc01fa237ba798d39c3940e30184bec",
+          "initial_ordinal": 1,
+          "passive_roots": [
+            {
+              "ordinal": 1,
+              "passive_id": 5,
+              "role": "solid"
+            },
+            {
+              "ordinal": 2,
+              "passive_id": 4,
+              "role": "profile"
+            },
+            {
+              "ordinal": 3,
+              "passive_id": 3,
+              "role": "sketch"
+            }
+          ],
+          "shells": 1,
+          "snapshot_part": "Breps.BlobParts/BREP.99107439-d2e2-4d09-a7e9-704b8457676c.smb",
+          "snapshot_sha256": "631bce8dcf6d49b3cd63335e3879f3ecaf3c5ae0abc2c7eda25a212ac9fe1424",
+          "state": 4,
+          "vertices": 8,
+          "volume_cm3": 2.616091469106821
+        }
+      },
+      "stage": "baseline",
+      "uninspected_holdout_stage": false
+    },
+    {
+      "archive_sha256": "6af922f88e13aa3657c867bd323c14c36826db6e097e577a804d67990a1bdced",
+      "campaign_holdout": false,
+      "case": "second",
+      "checks": {
+        "archive_member_binding": true,
+        "archived_prefix_crosscheck": true,
+        "area": true,
+        "axis_direction": true,
+        "axis_origin": true,
+        "centroid": true,
+        "first_angle": true,
+        "operation": true,
+        "second_angle": true,
+        "solid": true,
+        "volume": true
+      },
+      "file": "second_edit_first.f3d",
+      "proof": {
+        "angles": [
+          [
+            "AlongAngle",
+            341,
+            1.1868238913561442
+          ],
+          [
+            "AgainstAngle",
+            344,
+            0.6457718232379019
+          ]
+        ],
+        "axis": {
+          "direction": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "feature": 239,
+          "ordered_points": [
+            {
+              "boundingbox_index": 209312197,
+              "coordinates_cm": [
+                1.1,
+                -0.7,
+                0.0
+              ],
+              "point": 228,
+              "prefix_hex": "0000c5d9790c0000000000000000000000000000000000",
+              "provider": 247,
+              "recipe": 246,
+              "reference": 243,
+              "tag": 101
+            },
+            {
+              "boundingbox_index": 6488181,
+              "coordinates_cm": [
+                1.1,
+                3.3,
+                0.0
+              ],
+              "point": 233,
+              "prefix_hex": "0000750063000000000000000000000000000000000000",
+              "provider": 254,
+              "recipe": 253,
+              "reference": 250,
+              "tag": 102
+            }
+          ],
+          "origin_cm": [
+            1.1,
+            -0.7,
+            0.0
+          ],
+          "support_sketch": 202,
+          "work_axis": 238
+        },
+        "body": {
+          "active_ordinal": 1,
+          "area_cm2": 13.6189223732724,
+          "centroid_cm": [
+            0.11088972608493454,
+            0.8499999999999996,
+            0.2743045557383977
+          ],
+          "design_body": 369,
+          "edges": 12,
+          "faces": 6,
+          "handle": 1,
+          "history_part": "Breps.BlobParts/BREP.a2da6fca-3fd8-4aec-9a63-ead41c28b6c8.smbh",
+          "history_serializer": 8,
+          "history_sha256": "ab8c1ab76b8e4101cfc958e1cb8eb9ac74ec3f015f75466e7fbcc55cea50343a",
+          "initial_ordinal": 1,
+          "passive_roots": [
+            {
+              "ordinal": 1,
+              "passive_id": 9,
+              "role": "solid"
+            },
+            {
+              "ordinal": 2,
+              "passive_id": 8,
+              "role": "profile"
+            },
+            {
+              "ordinal": 3,
+              "passive_id": 7,
+              "role": "sketch"
+            }
+          ],
+          "shells": 1,
+          "snapshot_part": "Breps.BlobParts/BREP.78706331-da94-4e29-9086-25bea60bf299.smb",
+          "snapshot_sha256": "65a767bf05db8f706e067f4414d6356af73b5139767507933141f57efbe43db9",
+          "state": 6,
+          "vertices": 8,
+          "volume_cm3": 2.802955145471594
+        }
+      },
+      "stage": "edit_first",
+      "uninspected_holdout_stage": false
+    },
+    {
+      "archive_sha256": "b137c82f65801d7fedd657b4b1262a24d396f1fa909b92b3d781080259009a6a",
+      "campaign_holdout": false,
+      "case": "second",
+      "checks": {
+        "archive_member_binding": true,
+        "archived_prefix_crosscheck": true,
+        "area": true,
+        "axis_direction": true,
+        "axis_origin": true,
+        "centroid": true,
+        "first_angle": true,
+        "operation": true,
+        "second_angle": true,
+        "solid": true,
+        "volume": true
+      },
+      "file": "second_edit_second.f3d",
+      "proof": {
+        "angles": [
+          [
+            "AlongAngle",
+            341,
+            1.064650843716541
+          ],
+          [
+            "AgainstAngle",
+            344,
+            0.767944870877505
+          ]
+        ],
+        "axis": {
+          "direction": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "feature": 239,
+          "ordered_points": [
+            {
+              "boundingbox_index": 209312197,
+              "coordinates_cm": [
+                1.1,
+                -0.7,
+                0.0
+              ],
+              "point": 228,
+              "prefix_hex": "0000c5d9790c0000000000000000000000000000000000",
+              "provider": 247,
+              "recipe": 246,
+              "reference": 243,
+              "tag": 101
+            },
+            {
+              "boundingbox_index": 6488181,
+              "coordinates_cm": [
+                1.1,
+                3.3,
+                0.0
+              ],
+              "point": 233,
+              "prefix_hex": "0000750063000000000000000000000000000000000000",
+              "provider": 254,
+              "recipe": 253,
+              "reference": 250,
+              "tag": 102
+            }
+          ],
+          "origin_cm": [
+            1.1,
+            -0.7,
+            0.0
+          ],
+          "support_sketch": 202,
+          "work_axis": 238
+        },
+        "body": {
+          "active_ordinal": 1,
+          "area_cm2": 13.618922373272394,
+          "centroid_cm": [
+            0.08483308797582859,
+            0.8500000000000001,
+            0.15171771153851416
+          ],
+          "design_body": 369,
+          "edges": 12,
+          "faces": 6,
+          "handle": 2,
+          "history_part": "Breps.BlobParts/BREP.d2a8a06b-2295-4b7a-b738-2cf30e4a9253.smbh",
+          "history_serializer": 8,
+          "history_sha256": "c74ed531413585c2b2e650d827816db09f6d497e21c7ba03006eb8e6be9ce91b",
+          "initial_ordinal": 1,
+          "passive_roots": [
+            {
+              "ordinal": 1,
+              "passive_id": 17,
+              "role": "solid"
+            },
+            {
+              "ordinal": 2,
+              "passive_id": 16,
+              "role": "profile"
+            },
+            {
+              "ordinal": 3,
+              "passive_id": 15,
+              "role": "sketch"
+            }
+          ],
+          "shells": 1,
+          "snapshot_part": "Breps.BlobParts/BREP.e0c6cce0-0806-4d6c-83b9-48a72482240d.smb",
+          "snapshot_sha256": "31225e620b13cd93e793fbc224fd04ca635554aec0d79eba710d8ad532ef46f2",
+          "state": 10,
+          "vertices": 8,
+          "volume_cm3": 2.8029551454715937
+        }
+      },
+      "stage": "edit_second",
+      "uninspected_holdout_stage": false
+    },
+    {
+      "archive_sha256": "9ac3295e8587bbdd15edce94f9805c34073e6d185cd92ab6c2cdae52cdfba1a0",
+      "campaign_holdout": false,
+      "case": "second",
+      "checks": {
+        "archive_member_binding": true,
+        "archived_prefix_crosscheck": true,
+        "area": true,
+        "axis_direction": true,
+        "axis_origin": true,
+        "centroid": true,
+        "first_angle": true,
+        "operation": true,
+        "second_angle": true,
+        "solid": true,
+        "volume": true
+      },
+      "file": "second_restored.f3d",
+      "proof": {
+        "angles": [
+          [
+            "AlongAngle",
+            341,
+            1.064650843716541
+          ],
+          [
+            "AgainstAngle",
+            344,
+            0.6457718232379019
+          ]
+        ],
+        "axis": {
+          "direction": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "feature": 239,
+          "ordered_points": [
+            {
+              "boundingbox_index": 209312197,
+              "coordinates_cm": [
+                1.1,
+                -0.7,
+                0.0
+              ],
+              "point": 228,
+              "prefix_hex": "0000c5d9790c0000000000000000000000000000000000",
+              "provider": 247,
+              "recipe": 246,
+              "reference": 243,
+              "tag": 101
+            },
+            {
+              "boundingbox_index": 6488181,
+              "coordinates_cm": [
+                1.1,
+                3.3,
+                0.0
+              ],
+              "point": 233,
+              "prefix_hex": "0000750063000000000000000000000000000000000000",
+              "provider": 254,
+              "recipe": 253,
+              "reference": 250,
+              "tag": 102
+            }
+          ],
+          "origin_cm": [
+            1.1,
+            -0.7,
+            0.0
+          ],
+          "support_sketch": 202,
+          "work_axis": 238
+        },
+        "body": {
+          "active_ordinal": 1,
+          "area_cm2": 12.888327548387569,
+          "centroid_cm": [
+            0.07667161142134224,
+            0.85,
+            0.21751516373560373
+          ],
+          "design_body": 369,
+          "edges": 12,
+          "faces": 6,
+          "handle": 3,
+          "history_part": "Breps.BlobParts/BREP.3c198409-b221-46b5-b32d-3eb414204945.smbh",
+          "history_serializer": 8,
+          "history_sha256": "57fca3cc34bebcf1a5ece2f898789707e58533fc7d3e8c2bd2c8024ede321bf4",
+          "initial_ordinal": 1,
+          "passive_roots": [
+            {
+              "ordinal": 1,
+              "passive_id": 21,
+              "role": "solid"
+            },
+            {
+              "ordinal": 2,
+              "passive_id": 20,
+              "role": "profile"
+            },
+            {
+              "ordinal": 3,
+              "passive_id": 19,
+              "role": "sketch"
+            }
+          ],
+          "shells": 1,
+          "snapshot_part": "Breps.BlobParts/BREP.7da2742b-ae9d-4acc-8216-1d510c496fd8.smb",
+          "snapshot_sha256": "152df0c6309ced1e6c1b8bd94c5bcc206b1e00e92711dba9eaf9186091f46667",
+          "state": 12,
+          "vertices": 8,
+          "volume_cm3": 2.616091469106821
+        }
+      },
+      "stage": "restore_second",
+      "uninspected_holdout_stage": false
+    },
+    {
+      "archive_sha256": "c5653fa661f56cba4b74b56457cccfdf5e0f4fb397a9319573f60f3a833e04ea",
+      "campaign_holdout": false,
+      "case": "swapped",
+      "checks": {
+        "archive_member_binding": true,
+        "archived_prefix_crosscheck": true,
+        "area": true,
+        "axis_direction": true,
+        "axis_origin": true,
+        "centroid": true,
+        "first_angle": true,
+        "operation": true,
+        "second_angle": true,
+        "solid": true,
+        "volume": true
+      },
+      "file": "swapped.f3d",
+      "proof": {
+        "angles": [
+          [
+            "AlongAngle",
+            341,
+            0.4014257279586958
+          ],
+          [
+            "AgainstAngle",
+            344,
+            1.064650843716541
+          ]
+        ],
+        "axis": {
+          "direction": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "feature": 239,
+          "ordered_points": [
+            {
+              "boundingbox_index": 0,
+              "coordinates_cm": [
+                1.1,
+                -0.7,
+                0.0
+              ],
+              "point": 228,
+              "prefix_hex": "0000000000000000000000000000000000000000000000",
+              "provider": 247,
+              "recipe": 246,
+              "reference": 243,
+              "tag": 101
+            },
+            {
+              "boundingbox_index": -1634582208,
+              "coordinates_cm": [
+                1.1,
+                3.3,
+                0.0
+              ],
+              "point": 233,
+              "prefix_hex": "00004041929e0000000000000000000000000000000000",
+              "provider": 254,
+              "recipe": 253,
+              "reference": 250,
+              "tag": 102
+            }
+          ],
+          "origin_cm": [
+            1.1,
+            -0.7,
+            0.0
+          ],
+          "support_sketch": 202,
+          "work_axis": 238
+        },
+        "body": {
+          "active_ordinal": 1,
+          "area_cm2": 11.427137898617934,
+          "centroid_cm": [
+            0.07680474960960118,
+            0.8500000000000005,
+            -0.35231437849624786
+          ],
+          "design_body": 369,
+          "edges": 12,
+          "faces": 6,
+          "handle": 0,
+          "history_part": "Breps.BlobParts/BREP.3080e44c-8093-477f-9616-704a07f35601.smbh",
+          "history_serializer": 8,
+          "history_sha256": "6458282a0027a7ef3d10b2562f3a6d6d704403b94387c2e1b6285c9703f91eef",
+          "initial_ordinal": 1,
+          "passive_roots": [
+            {
+              "ordinal": 1,
+              "passive_id": 5,
+              "role": "solid"
+            },
+            {
+              "ordinal": 2,
+              "passive_id": 4,
+              "role": "profile"
+            },
+            {
+              "ordinal": 3,
+              "passive_id": 3,
+              "role": "sketch"
+            }
+          ],
+          "shells": 1,
+          "snapshot_part": "Breps.BlobParts/BREP.ff6af667-906c-427f-91ad-8192f0e98ba0.smb",
+          "snapshot_sha256": "d282fa03f6486bd14d02001b69cce8c8d661475a7dd8d7fef418e06d910453ef",
+          "state": 4,
+          "vertices": 8,
+          "volume_cm3": 2.2423641163772774
+        }
+      },
+      "stage": "baseline",
+      "uninspected_holdout_stage": false
+    },
+    {
+      "archive_sha256": "cbf7a0e2f36fa7621f9fbc1d0a1f50e309b4bf02b06707459adc7acddb305f2c",
+      "campaign_holdout": false,
+      "case": "swapped",
+      "checks": {
+        "archive_member_binding": true,
+        "archived_prefix_crosscheck": true,
+        "area": true,
+        "axis_direction": true,
+        "axis_origin": true,
+        "centroid": true,
+        "first_angle": true,
+        "operation": true,
+        "second_angle": true,
+        "solid": true,
+        "volume": true
+      },
+      "file": "swapped_edit_first.f3d",
+      "proof": {
+        "angles": [
+          [
+            "AlongAngle",
+            341,
+            0.5235987755982988
+          ],
+          [
+            "AgainstAngle",
+            344,
+            1.064650843716541
+          ]
+        ],
+        "axis": {
+          "direction": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "feature": 239,
+          "ordered_points": [
+            {
+              "boundingbox_index": 0,
+              "coordinates_cm": [
+                1.1,
+                -0.7,
+                0.0
+              ],
+              "point": 228,
+              "prefix_hex": "0000000000000000000000000000000000000000000000",
+              "provider": 247,
+              "recipe": 246,
+              "reference": 243,
+              "tag": 101
+            },
+            {
+              "boundingbox_index": -1634582208,
+              "coordinates_cm": [
+                1.1,
+                3.3,
+                0.0
+              ],
+              "point": 233,
+              "prefix_hex": "00004041929e0000000000000000000000000000000000",
+              "provider": 254,
+              "recipe": 253,
+              "reference": 250,
+              "tag": 102
+            }
+          ],
+          "origin_cm": [
+            1.1,
+            -0.7,
+            0.0
+          ],
+          "support_sketch": 202,
+          "work_axis": 238
+        },
+        "body": {
+          "active_ordinal": 1,
+          "area_cm2": 12.157732723502747,
+          "centroid_cm": [
+            0.0739511950715078,
+            0.8500000000000005,
+            -0.28454851700993716
+          ],
+          "design_body": 369,
+          "edges": 12,
+          "faces": 6,
+          "handle": 1,
+          "history_part": "Breps.BlobParts/BREP.55de0426-0b19-48cd-bc11-58e2b84de19e.smbh",
+          "history_serializer": 8,
+          "history_sha256": "e31eddb3985d1a8e576291aab756205638c280d873aca60eafbe4bc7ee0b86dc",
+          "initial_ordinal": 1,
+          "passive_roots": [
+            {
+              "ordinal": 1,
+              "passive_id": 9,
+              "role": "solid"
+            },
+            {
+              "ordinal": 2,
+              "passive_id": 8,
+              "role": "profile"
+            },
+            {
+              "ordinal": 3,
+              "passive_id": 7,
+              "role": "sketch"
+            }
+          ],
+          "shells": 1,
+          "snapshot_part": "Breps.BlobParts/BREP.9ad43c5c-5724-4acf-90e4-c93c56aff664.smb",
+          "snapshot_sha256": "c7683986de07188760238b2e4a8b2be38ea2182cbcb72298357cf013b0524985",
+          "state": 6,
+          "vertices": 8,
+          "volume_cm3": 2.4292277927420494
+        }
+      },
+      "stage": "edit_first",
+      "uninspected_holdout_stage": false
+    },
+    {
+      "archive_sha256": "c02670a1a5481692792700b668f5e674091116a78f7677d17d30f1091fd829ff",
+      "campaign_holdout": false,
+      "case": "swapped",
+      "checks": {
+        "archive_member_binding": true,
+        "archived_prefix_crosscheck": true,
+        "area": true,
+        "axis_direction": true,
+        "axis_origin": true,
+        "centroid": true,
+        "first_angle": true,
+        "operation": true,
+        "second_angle": true,
+        "solid": true,
+        "volume": true
+      },
+      "file": "swapped_edit_second.f3d",
+      "proof": {
+        "angles": [
+          [
+            "AlongAngle",
+            341,
+            0.4014257279586958
+          ],
+          [
+            "AgainstAngle",
+            344,
+            1.1868238913561442
+          ]
+        ],
+        "axis": {
+          "direction": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "feature": 239,
+          "ordered_points": [
+            {
+              "boundingbox_index": 0,
+              "coordinates_cm": [
+                1.1,
+                -0.7,
+                0.0
+              ],
+              "point": 228,
+              "prefix_hex": "0000000000000000000000000000000000000000000000",
+              "provider": 247,
+              "recipe": 246,
+              "reference": 243,
+              "tag": 101
+            },
+            {
+              "boundingbox_index": -1634582208,
+              "coordinates_cm": [
+                1.1,
+                3.3,
+                0.0
+              ],
+              "point": 233,
+              "prefix_hex": "00004041929e0000000000000000000000000000000000",
+              "provider": 254,
+              "recipe": 253,
+              "reference": 250,
+              "tag": 102
+            }
+          ],
+          "origin_cm": [
+            1.1,
+            -0.7,
+            0.0
+          ],
+          "support_sketch": 202,
+          "work_axis": 238
+        },
+        "body": {
+          "active_ordinal": 1,
+          "area_cm2": 12.157732723502766,
+          "centroid_cm": [
+            0.11627694820695722,
+            0.8500000000000011,
+            -0.40747142967172933
+          ],
+          "design_body": 369,
+          "edges": 12,
+          "faces": 6,
+          "handle": 2,
+          "history_part": "Breps.BlobParts/BREP.82251fec-8226-4bc2-a76f-ac1425e0f341.smbh",
+          "history_serializer": 8,
+          "history_sha256": "db94bbec9ab8712d01afd0df0cf4efeb5dfaa9a647e27802207f98de7d502bab",
+          "initial_ordinal": 1,
+          "passive_roots": [
+            {
+              "ordinal": 1,
+              "passive_id": 17,
+              "role": "solid"
+            },
+            {
+              "ordinal": 2,
+              "passive_id": 16,
+              "role": "profile"
+            },
+            {
+              "ordinal": 3,
+              "passive_id": 15,
+              "role": "sketch"
+            }
+          ],
+          "shells": 1,
+          "snapshot_part": "Breps.BlobParts/BREP.52ed84c1-7df8-46ac-946d-48563386d9bd.smb",
+          "snapshot_sha256": "cc595f2ea8b0542e9e868a40da43b9499386420edf8d1adc5b832c40639a3f73",
+          "state": 10,
+          "vertices": 8,
+          "volume_cm3": 2.42922779274205
+        }
+      },
+      "stage": "edit_second",
+      "uninspected_holdout_stage": false
+    },
+    {
+      "archive_sha256": "688ef3ec4a099faac3177c016dda09f61c1c4600d1c7778457bcc26dbbe078e7",
+      "campaign_holdout": false,
+      "case": "swapped",
+      "checks": {
+        "archive_member_binding": true,
+        "archived_prefix_crosscheck": true,
+        "area": true,
+        "axis_direction": true,
+        "axis_origin": true,
+        "centroid": true,
+        "first_angle": true,
+        "operation": true,
+        "second_angle": true,
+        "solid": true,
+        "volume": true
+      },
+      "file": "swapped_restored.f3d",
+      "proof": {
+        "angles": [
+          [
+            "AlongAngle",
+            341,
+            0.4014257279586958
+          ],
+          [
+            "AgainstAngle",
+            344,
+            1.064650843716541
+          ]
+        ],
+        "axis": {
+          "direction": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "feature": 239,
+          "ordered_points": [
+            {
+              "boundingbox_index": 0,
+              "coordinates_cm": [
+                1.1,
+                -0.7,
+                0.0
+              ],
+              "point": 228,
+              "prefix_hex": "0000000000000000000000000000000000000000000000",
+              "provider": 247,
+              "recipe": 246,
+              "reference": 243,
+              "tag": 101
+            },
+            {
+              "boundingbox_index": -1634582208,
+              "coordinates_cm": [
+                1.1,
+                3.3,
+                0.0
+              ],
+              "point": 233,
+              "prefix_hex": "00004041929e0000000000000000000000000000000000",
+              "provider": 254,
+              "recipe": 253,
+              "reference": 250,
+              "tag": 102
+            }
+          ],
+          "origin_cm": [
+            1.1,
+            -0.7,
+            0.0
+          ],
+          "support_sketch": 202,
+          "work_axis": 238
+        },
+        "body": {
+          "active_ordinal": 1,
+          "area_cm2": 11.427137898617934,
+          "centroid_cm": [
+            0.07680474960960118,
+            0.8500000000000005,
+            -0.35231437849624786
+          ],
+          "design_body": 369,
+          "edges": 12,
+          "faces": 6,
+          "handle": 3,
+          "history_part": "Breps.BlobParts/BREP.c4424d07-a859-4346-b42c-b0220a754365.smbh",
+          "history_serializer": 8,
+          "history_sha256": "871561b24ea5175a006b7a4df161a7de4a8625ed08c119b1535b7cffa7f17978",
+          "initial_ordinal": 1,
+          "passive_roots": [
+            {
+              "ordinal": 1,
+              "passive_id": 21,
+              "role": "solid"
+            },
+            {
+              "ordinal": 2,
+              "passive_id": 20,
+              "role": "profile"
+            },
+            {
+              "ordinal": 3,
+              "passive_id": 19,
+              "role": "sketch"
+            }
+          ],
+          "shells": 1,
+          "snapshot_part": "Breps.BlobParts/BREP.97be301f-01de-4e60-800a-0ec50e1d74d9.smb",
+          "snapshot_sha256": "c0ae460d39301d0cfc11af9dc29c46aba57b051abeb61bb962e77de8d07367b2",
+          "state": 12,
+          "vertices": 8,
+          "volume_cm3": 2.2423641163772774
+        }
+      },
+      "stage": "restore_second",
+      "uninspected_holdout_stage": false
+    }
+  ],
+  "summary": {
+    "archived_field_comparisons": 506,
+    "archives_with_nonzero_prefix": 8,
+    "campaign_holdout_archives": 8,
+    "counterexample_outcomes": {
+      "refused": 7
+    },
+    "nonzero_prefix_providers": 12,
+    "source_archives": 46,
+    "uninspected_holdout_stages": 6
+  }
+}

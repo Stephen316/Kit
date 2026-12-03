@@ -1,0 +1,30 @@
+{
+  "candidate_generated": false,
+  "cases": {
+    "FullDiscovery": {
+      "baseline": {
+        "exact_native_caps_cm": [
+          "-0x1.5333333333334p+0",
+          "0x1.5333333333334p+0"
+        ]
+      },
+      "held_out_geometry": false,
+      "source_sha256": "cbb34c5d1206ad5b4e67a614d1c2892744cd9b2e9df02bd53d7daada80fb3dfe"
+    },
+    "FullFractional": {
+      "baseline": {
+        "exact_native_caps_cm": [
+          "-0x1.9116872b020c5p+0",
+          "0x1.9116872b020c5p+0"
+        ]
+      },
+      "held_out_geometry": true,
+      "source_sha256": "68c21defd1b1f3541a5274e87b1f59d0f30b8f4e281dfdca25a93fa713d40fad"
+    }
+  },
+  "native_publication_qualified": false,
+  "research_input_sha256": {
+    "Plan.json": "5a0dc9e08a66b7d2087d07391917dcc14ecc2386cda1dabffca810b3dc5ada64",
+    "SymmetricEvidence.json": "346d4e7ea00330f1d4de176a5476c171f7672f0d1fa2c4bd47141c8a9a3d3d44"
+  }
+}

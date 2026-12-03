@@ -1,26 +1,26 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 3083" role="img" aria-labelledby="title description">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 3443" role="img" aria-labelledby="title description">
 <title id="title">Kit dependency Gantt</title>
 <desc id="description">Ordinal dependency tiers, not elapsed time or promised delivery dates. Every bar is one task, not a duration. Status and ownership are dated register observations.</desc>
-<rect width="1200" height="3083" fill="#faf9f6"/>
+<rect width="1200" height="3443" fill="#faf9f6"/>
 <g font-family="sans-serif" font-size="12" fill="#242321">
 <text x="16" y="24" font-size="17">Dependency Gantt — no calendar estimates assigned</text>
 <text x="16" y="45">Register observations; source gates and evidence still apply · red blocked · ochre active/checking · green recorded complete</text>
 <text x="610.0" y="70">Tier 0</text>
-<path d="M610.0 80V3083" stroke="#dedbd5"/>
+<path d="M610.0 80V3443" stroke="#dedbd5"/>
 <text x="680.0" y="70">Tier 1</text>
-<path d="M680.0 80V3083" stroke="#dedbd5"/>
+<path d="M680.0 80V3443" stroke="#dedbd5"/>
 <text x="750.0" y="70">Tier 2</text>
-<path d="M750.0 80V3083" stroke="#dedbd5"/>
+<path d="M750.0 80V3443" stroke="#dedbd5"/>
 <text x="820.0" y="70">Tier 3</text>
-<path d="M820.0 80V3083" stroke="#dedbd5"/>
+<path d="M820.0 80V3443" stroke="#dedbd5"/>
 <text x="890.0" y="70">Tier 4</text>
-<path d="M890.0 80V3083" stroke="#dedbd5"/>
+<path d="M890.0 80V3443" stroke="#dedbd5"/>
 <text x="960.0" y="70">Tier 5</text>
-<path d="M960.0 80V3083" stroke="#dedbd5"/>
+<path d="M960.0 80V3443" stroke="#dedbd5"/>
 <text x="1030.0" y="70">Tier 6</text>
-<path d="M1030.0 80V3083" stroke="#dedbd5"/>
+<path d="M1030.0 80V3443" stroke="#dedbd5"/>
 <text x="1100.0" y="70">Tier 7</text>
-<path d="M1100.0 80V3083" stroke="#dedbd5"/>
+<path d="M1100.0 80V3443" stroke="#dedbd5"/>
 <text x="16" y="100">B01 · Supported version, feature and route matrix</text>
 <text x="16" y="114" fill="#66615b" font-size="10">active · Codex B01 matrix worker; scoped delivery below</text>
 <rect x="610.0" y="89" width="62.0" height="22" rx="2" fill="#9b773f"><title>B01: Every intended family has explicit file types, vendor versions, feature scope and directional routes, with evidence or named gaps.</title></rect>
@@ -264,10 +264,40 @@
 <text x="16" y="2980">SwarmSharedClosure · Implement shared conversion and independent native ver…</text>
 <text x="16" y="2994" fill="#66615b" font-size="10">active · Codex shared worker</text>
 <rect x="1100.0" y="2969" width="62.0" height="22" rx="2" fill="#9b773f"><title>SwarmSharedClosure: Shared correspondence and SDK/CLI publication pass real-process checks; each claimed native result binds exact candidates and healthy control/edit/restore/rebuild/save/reopen evidence</title></rect>
-<text x="16" y="3016">A05c-FusionOffsetReader20261127 · Bounded signed offset circular SDK and CL…</text>
-<text x="16" y="3030" fill="#66615b" font-size="10">checking · jdharcourt / Codex root</text>
-<rect x="610.0" y="3005" width="62.0" height="22" rx="2" fill="#9b773f"><title>A05c-FusionOffsetReader20261127: Current-head CI and configured approval for the recorded bounded read-only source reader; broader frames, writing and editable target conversion remain unfinished</title></rect>
-<text x="16" y="3052">QueueEarlyRegression20261201 · Catch recurring queue regressions on PRs and…</text>
-<text x="16" y="3066" fill="#66615b" font-size="10">active · jdharcourt</text>
-<rect x="610.0" y="3041" width="62.0" height="22" rx="2" fill="#9b773f"><title>QueueEarlyRegression20261201: Reviewer regression processes and Bandit execute on PRs; smaller runtime-planned queue shards preserve complete candidate coverage; current-head PR checks and configured approval pass</title></rect>
+<text x="16" y="3016">A16-DecodedReadWrite20261127 · Decoded SOLIDWORKS and Fusion SDK/CLI read w…</text>
+<text x="16" y="3030" fill="#66615b" font-size="10">active · Codex root</text>
+<rect x="1100.0" y="3005" width="62.0" height="22" rx="2" fill="#9b773f"><title>A16-DecodedReadWrite20261127: Every evidenced decoded family has complete semantic reads and donor free generative writes through SDK and CLI with independent target acceptance; full writing and native acceptance remain unfinished</title></rect>
+<text x="16" y="3052">A11-GeneratedOffsetSpan20261127 · Source free circular offset span generation</text>
+<text x="16" y="3066" fill="#66615b" font-size="10">active · Codex root</text>
+<rect x="610.0" y="3041" width="62.0" height="22" rx="2" fill="#9b773f"><title>A11-GeneratedOffsetSpan20261127: Complete generated field rules and native held out edit restore rebuild save and fresh reopen acceptance; current typed candidates and offline checks do not qualify native writing</title></rect>
+<text x="16" y="3088">A11-CircularStatePromotion20261127 · Circular typed state preservation and …</text>
+<text x="16" y="3102" fill="#66615b" font-size="10">active · Codex Fusion worker</text>
+<rect x="610.0" y="3077" width="62.0" height="22" rx="2" fill="#9b773f"><title>A11-CircularStatePromotion20261127: Exact generated candidates pass native lifecycle and full source preservation; neutral distance generation remains distinct and unfinished</title></rect>
+<text x="16" y="3124">A12-ReverseBlindBoss20261127 · Reversed cold blind boss reading and guarded…</text>
+<text x="16" y="3138" fill="#66615b" font-size="10">active · Codex SOLIDWORKS worker</text>
+<rect x="610.0" y="3113" width="62.0" height="22" rx="2" fill="#9b773f"><title>A12-ReverseBlindBoss20261127: Independent saved source grammar and editable generated native acceptance pass SDK and CLI; ghost body grammar cap provenance and native generated reverse acceptance remain unfinished</title></rect>
+<text x="16" y="3160">A11-DualDraftGeometry20261127 · Independent circular draft geometry and com…</text>
+<text x="16" y="3174" fill="#66615b" font-size="10">active · Codex Fusion worker</text>
+<rect x="610.0" y="3149" width="62.0" height="22" rx="2" fill="#9b773f"><title>A11-DualDraftGeometry20261127: Analytic independent side geometry complete mass tensors and archive counterexamples pass while complete source identity snapshot material and scene gates remain mandatory</title></rect>
+<text x="16" y="3196">A11-DualDraftRead20261127 · Bounded independent XY circular draft SDK/CLI r…</text>
+<text x="16" y="3210" fill="#66615b" font-size="10">active · Codex root</text>
+<rect x="680.0" y="3185" width="62.0" height="22" rx="2" fill="#9b773f"><title>A11-DualDraftRead20261127: Full bounded parameter identity live history snapshots auxiliary checks and source backed SDK/CLI proof; writing and native acceptance remain unfinished</title></rect>
+<text x="16" y="3232">A11-DualDraftFrame20261127 · Source selected principal XZ circular draft re…</text>
+<text x="16" y="3246" fill="#66615b" font-size="10">active · Codex root</text>
+<rect x="750.0" y="3221" width="62.0" height="22" rx="2" fill="#9b773f"><title>A11-DualDraftFrame20261127: Actual frame ownership world geometry mass strict SDK/CLI reads preserved XY controls and encoded counterexamples; arbitrary frames writing and target acceptance remain unfinished</title></rect>
+<text x="16" y="3268">A12-ColdCliParity20261127 · Exact measured SOLIDWORKS cold read SDK/CLI parity</text>
+<text x="16" y="3282" fill="#66615b" font-size="10">active · Codex root</text>
+<rect x="610.0" y="3257" width="62.0" height="22" rx="2" fill="#9b773f"><title>A12-ColdCliParity20261127: Archive process parity exact measured hashes stale and missing receipt refusals unchanged destinations and current head checks; no new native acceptance</title></rect>
+<text x="16" y="3304">A11-RimFilletRead20261127 · Bounded constant top circular rim fillet reading</text>
+<text x="16" y="3318" fill="#66615b" font-size="10">active · Codex root</text>
+<rect x="610.0" y="3293" width="62.0" height="22" rx="2" fill="#9b773f"><title>A11-RimFilletRead20261127: Full 22 source graph parameter physical selection live snapshot mass material and scene proof plus SDK/CLI and malformed neutral refusal checks; writer generation and new native lifecycle acceptance remain unfinished</title></rect>
+<text x="16" y="3340">A05c-FusionOffsetReader20261127 · Bounded signed offset circular SDK and CL…</text>
+<text x="16" y="3354" fill="#66615b" font-size="10">checking · jdharcourt / Codex root</text>
+<rect x="610.0" y="3329" width="62.0" height="22" rx="2" fill="#9b773f"><title>A05c-FusionOffsetReader20261127: Current-head CI and configured approval for the recorded bounded read-only source reader; broader frames, writing and editable target conversion remain unfinished</title></rect>
+<text x="16" y="3376">QueueEarlyRegression20261201 · Catch recurring queue regressions on PRs and…</text>
+<text x="16" y="3390" fill="#66615b" font-size="10">active · jdharcourt</text>
+<rect x="610.0" y="3365" width="62.0" height="22" rx="2" fill="#9b773f"><title>QueueEarlyRegression20261201: Reviewer regression processes and Bandit execute on PRs; smaller runtime-planned queue shards preserve complete candidate coverage; current-head PR checks and configured approval pass</title></rect>
+<text x="16" y="3412">A16-ConversionContracts20261202 · Run serialization and conversion compatib…</text>
+<text x="16" y="3426" fill="#66615b" font-size="10">active · Codex root</text>
+<rect x="610.0" y="3401" width="62.0" height="22" rx="2" fill="#9b773f"><title>A16-ConversionContracts20261202: Repair exact registry contracts and require the complete selected serialization SDK JSON and CLI refusal modules in PR CI while preserving complete native queue acceptance</title></rect>
 </g></svg>

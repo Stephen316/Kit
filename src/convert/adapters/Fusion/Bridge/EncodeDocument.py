@@ -11,11 +11,17 @@ from convert.Formats.Fusion.DocumentCodec.Model.DocumentModel import DocumentMod
 from convert.Formats.Fusion.DocumentCodec.Model.DocumentSpec import DocumentSpec
 from convert.Formats.Fusion.DocumentCodec.ReadDocument import ReadDocument
 from interchange.document.Models.DocumentModel import CadDocument
+from interchange.Records.RecordSource import CadSource
 
 
 # the document operation needs a consistent construction rule so public document claims remain grounded in native records
 def EncodeDocument(Document: CadDocument) -> bytes:
     Document.AssertValid()
+    Source = CadSource("fusion.f3d", Document.source.path, Document.source.sha256)
+    if Document.source != Source:
+        raise ValueError(
+            "Fusion encoding cannot preserve source attributes or version extensions"
+        )
     if set(Document.metadata) == {"fusion.authoring"}:
         SpecValue = CheckContract(Document.metadata["fusion.authoring"], "spec")
         if (
@@ -43,7 +49,7 @@ def EncodeDocument(Document: CadDocument) -> bytes:
     Payload = EmitParsed(ModelValue)
     Decoded = ReadDocument(Payload)
     Projector = ProjectVendor if Version == 2 else ProjectNative
-    Projection = Projector(Decoded, Document.source)
+    Projection = Projector(Decoded, Source)
     if set(Projection.metadata) != {"fusion.native_state"}:
         raise ValueError("Fusion native-state projection is read-only")
     Projected = ReplaceData(Projection, metadata=Document.metadata)

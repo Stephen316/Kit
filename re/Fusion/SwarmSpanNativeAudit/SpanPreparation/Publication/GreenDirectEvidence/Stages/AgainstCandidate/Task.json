@@ -1,0 +1,483 @@
+{
+  "case": "TargetGreenHoldoutControlRoleRetryV2",
+  "stage": "ProbeD3Candidate",
+  "build": "2706.1.17",
+  "spec": {
+    "against_expression": "29.31500 mm",
+    "along_expression": "8.93750 mm",
+    "body_name": "Green target cylinder",
+    "case": "TargetGreenHoldout",
+    "center_mm": [
+      31.875,
+      -43.125
+    ],
+    "default_finish": {
+      "opaque_f0": 0.02,
+      "opaque_translucency": false,
+      "surface_albedo_rgba": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "surface_roughness": 0.2
+    },
+    "feature_name": "Green unequal span",
+    "held_out": true,
+    "inherited_mode_authored_source_semantic": false,
+    "material": {
+      "density_kg_per_m3": 2365.0,
+      "name": "Preparation target green",
+      "rgba_bytes": [
+        0,
+        255,
+        0,
+        255
+      ]
+    },
+    "probes": {
+      "d1": "11.183 mm",
+      "d3": "24.1725 mm"
+    },
+    "radius_mm": 5.625,
+    "required_body_appearance_source": 1,
+    "required_face_appearance_sources": [
+      1,
+      1,
+      1
+    ],
+    "sketch_name": "Displaced green circle",
+    "target_intrinsic_rgba_bytes": [
+      255,
+      255,
+      255,
+      255
+    ],
+    "title": "Distinct finish green holdout",
+    "frozen_finish": {
+      "surface_albedo_colorspace": "colorspace_not_specified",
+      "surface_albedo_urn": "",
+      "surface_anisotropy": 0.0,
+      "surface_anisotropy_urn": "",
+      "surface_cutout_urn": "",
+      "surface_ndf_type": "surface_ndf_ggx",
+      "surface_normal_urn": "",
+      "surface_rotation": 0.0,
+      "surface_rotation_urn": "",
+      "surface_roughness": 0.2,
+      "surface_roughness_urn": "",
+      "opaque_albedo_colorspace": "colorspace_not_specified",
+      "opaque_albedo_urn": "",
+      "opaque_emission": false,
+      "opaque_f0": 0.02,
+      "opaque_f0_urn": "",
+      "opaque_luminance": 0.0,
+      "opaque_luminance_modifier_colorspace": "colorspace_not_specified",
+      "opaque_luminance_modifier_urn": "",
+      "opaque_mfp_modifier_colorspace": "colorspace_not_specified",
+      "opaque_mfp_modifier_urn": "",
+      "opaque_translucency": false
+    },
+    "native_independent_stock": "ABS Plastic",
+    "independent_control_projection": true,
+    "x_mm": 31.875,
+    "y_mm": -43.125,
+    "mode": "literal_two_sided"
+  },
+  "expected": {
+    "parameters": [
+      {
+        "name": "d1",
+        "role": "AlongDistance",
+        "unit": "mm",
+        "value": 0.89375,
+        "expression": "8.93750 mm"
+      },
+      {
+        "name": "d2",
+        "role": "TaperAngle",
+        "unit": "deg",
+        "value": 0.0,
+        "expression": "0.0 deg"
+      },
+      {
+        "name": "d3",
+        "role": "AgainstDistance",
+        "unit": "mm",
+        "value": 2.9315,
+        "expression": "29.31500 mm"
+      },
+      {
+        "name": "d4",
+        "role": "Side2TaperAngle",
+        "unit": "deg",
+        "value": 0.0,
+        "expression": "0.0 deg"
+      }
+    ],
+    "bodies": [
+      {
+        "name": "Green target cylinder",
+        "solid": true,
+        "faces": 3,
+        "edges": 2,
+        "vertices": 2,
+        "surface_types": [
+          0,
+          0,
+          1
+        ],
+        "area_cm2": 15.507588561512192,
+        "volume_cm3": 3.8023732857409875,
+        "center_cm": [
+          3.1875,
+          -4.3125,
+          -1.018875
+        ],
+        "min_cm": [
+          2.625,
+          -4.875,
+          -2.9315
+        ],
+        "max_cm": [
+          3.75,
+          -3.75,
+          0.89375
+        ],
+        "mass_kg": 0.008992612820777436,
+        "material": {
+          "name": "Preparation target green"
+        },
+        "density_kg_per_cm3": 0.002365,
+        "appearance": {
+          "name": "Preparation target green Appearance"
+        },
+        "appearance_rgba": [
+          0,
+          255,
+          0,
+          255
+        ]
+      }
+    ],
+    "timeline": [
+      {
+        "name": "Displaced green circle",
+        "health": 0,
+        "message": ""
+      },
+      {
+        "name": "Green unequal span",
+        "health": 0,
+        "message": ""
+      }
+    ],
+    "parametric": true,
+    "profiles": [
+      1
+    ],
+    "user_parameter_count": 0,
+    "literal_bits": {
+      "driver_cm": {
+        "d1": "0x1.c99999999999ap-1",
+        "d3": "0x1.773b645a1cac1p+1"
+      },
+      "cap_cm": [
+        "-0x1.773b645a1cac1p+1",
+        "0x1.c99999999999ap-1"
+      ]
+    },
+    "expected_feature_owner": "Green unequal span",
+    "sealed_geometry_channels": {
+      "analytic_bounds_mm": [
+        [
+          26.25,
+          -48.75,
+          -29.315
+        ],
+        [
+          37.5,
+          -37.5,
+          8.9375
+        ]
+      ],
+      "analytic_center_mm": [
+        31.875,
+        -43.125,
+        -10.18875
+      ],
+      "area_mm2": 1550.758856151219,
+      "bounding_box_native_cm_hex": [
+        [
+          "0x1.5000000000000p+1",
+          "-0x1.3800000000000p+2",
+          "-0x1.773b645a1cac1p+1"
+        ],
+        [
+          "0x1.e000000000000p+1",
+          "-0x1.e000000000000p+1",
+          "0x1.c99999999999ap-1"
+        ]
+      ],
+      "cap_plane_origins_cm_hex": [
+        [
+          "0x1.9800000000000p+1",
+          "-0x1.1400000000000p+2",
+          "-0x1.773b645a1cac1p+1"
+        ],
+        [
+          "0x1.9800000000000p+1",
+          "-0x1.1400000000000p+2",
+          "0x1.c99999999999ap-1"
+        ]
+      ],
+      "exact_native_caps_cm": [
+        "-0x1.773b645a1cac1p+1",
+        "0x1.c99999999999ap-1"
+      ],
+      "exact_projected_caps_mm": [
+        "-0x1.d50a3d70a3d71p+4",
+        "0x1.1e00000000000p+3"
+      ],
+      "exact_projected_drivers_mm": {
+        "d1": "0x1.1e00000000000p+3",
+        "d3": "0x1.d50a3d70a3d71p+4"
+      },
+      "expected_expression": {
+        "d1": "8.93750 mm",
+        "d2": "0.0 deg",
+        "d3": "29.31500 mm",
+        "d4": "0.0 deg"
+      },
+      "mass_kg": 0.008992612820777436,
+      "planar_profile_and_sketch_datum_cm_hex": "0x0.0p+0",
+      "rim_centers_cm_hex": [
+        [
+          "0x1.9800000000000p+1",
+          "-0x1.1400000000000p+2",
+          "-0x1.773b645a1cac1p+1"
+        ],
+        [
+          "0x1.9800000000000p+1",
+          "-0x1.1400000000000p+2",
+          "0x1.c99999999999ap-1"
+        ]
+      ],
+      "rim_radius_cm_hex": "0x1.2000000000000p-1",
+      "seam_point_carriers_cm_hex": [
+        [
+          "0x1.5000000000000p+1",
+          "-0x1.1400000000000p+2",
+          "-0x1.773b645a1cac1p+1"
+        ],
+        [
+          "0x1.5000000000000p+1",
+          "-0x1.1400000000000p+2",
+          "0x1.c99999999999ap-1"
+        ]
+      ],
+      "volume_mm3": 3802.3732857409877
+    }
+  },
+  "sha256": "23f2faa5f5d4516f79101df9c45c6d0978d05f08d99d76f30a992c9a4200daba",
+  "native_independent_control": false,
+  "probe": {
+    "driver": "d3",
+    "edit_expression": "24.1725 mm",
+    "edited_expected": {
+      "parameters": [
+        {
+          "name": "d1",
+          "role": "AlongDistance",
+          "unit": "mm",
+          "value": 0.89375,
+          "expression": "8.93750 mm"
+        },
+        {
+          "name": "d2",
+          "role": "TaperAngle",
+          "unit": "deg",
+          "value": 0.0,
+          "expression": "0.0 deg"
+        },
+        {
+          "name": "d3",
+          "role": "AgainstDistance",
+          "unit": "mm",
+          "value": 2.41725,
+          "expression": "24.1725 mm"
+        },
+        {
+          "name": "d4",
+          "role": "Side2TaperAngle",
+          "unit": "deg",
+          "value": 0.0,
+          "expression": "0.0 deg"
+        }
+      ],
+      "bodies": [
+        {
+          "name": "Green target cylinder",
+          "solid": true,
+          "faces": 3,
+          "edges": 2,
+          "vertices": 2,
+          "surface_types": [
+            0,
+            0,
+            1
+          ],
+          "area_cm2": 13.690079036640073,
+          "volume_cm3": 3.291198731870704,
+          "center_cm": [
+            3.1875,
+            -4.3125,
+            -0.7617499999999999
+          ],
+          "min_cm": [
+            2.625,
+            -4.875,
+            -2.41725
+          ],
+          "max_cm": [
+            3.75,
+            -3.75,
+            0.89375
+          ],
+          "mass_kg": 0.007783685000874215,
+          "material": {
+            "name": "Preparation target green"
+          },
+          "density_kg_per_cm3": 0.002365,
+          "appearance": {
+            "name": "Preparation target green Appearance"
+          },
+          "appearance_rgba": [
+            0,
+            255,
+            0,
+            255
+          ]
+        }
+      ],
+      "timeline": [
+        {
+          "name": "Displaced green circle",
+          "health": 0,
+          "message": ""
+        },
+        {
+          "name": "Green unequal span",
+          "health": 0,
+          "message": ""
+        }
+      ],
+      "parametric": true,
+      "profiles": [
+        1
+      ],
+      "user_parameter_count": 0,
+      "literal_bits": {
+        "driver_cm": {
+          "d1": "0x1.c99999999999ap-1",
+          "d3": "0x1.356872b020c4ap+1"
+        },
+        "cap_cm": [
+          "-0x1.356872b020c4ap+1",
+          "0x1.c99999999999ap-1"
+        ]
+      },
+      "expected_feature_owner": "Green unequal span",
+      "sealed_geometry_channels": {
+        "analytic_bounds_mm": [
+          [
+            26.25,
+            -48.75,
+            -24.1725
+          ],
+          [
+            37.5,
+            -37.5,
+            8.9375
+          ]
+        ],
+        "analytic_center_mm": [
+          31.875,
+          -43.125,
+          -7.6175
+        ],
+        "area_mm2": 1369.0079036640072,
+        "bounding_box_native_cm_hex": [
+          [
+            "0x1.5000000000000p+1",
+            "-0x1.3800000000000p+2",
+            "-0x1.356872b020c4ap+1"
+          ],
+          [
+            "0x1.e000000000000p+1",
+            "-0x1.e000000000000p+1",
+            "0x1.c99999999999ap-1"
+          ]
+        ],
+        "cap_plane_origins_cm_hex": [
+          [
+            "0x1.9800000000000p+1",
+            "-0x1.1400000000000p+2",
+            "-0x1.356872b020c4ap+1"
+          ],
+          [
+            "0x1.9800000000000p+1",
+            "-0x1.1400000000000p+2",
+            "0x1.c99999999999ap-1"
+          ]
+        ],
+        "exact_native_caps_cm": [
+          "-0x1.356872b020c4ap+1",
+          "0x1.c99999999999ap-1"
+        ],
+        "exact_projected_caps_mm": [
+          "-0x1.82c28f5c28f5cp+4",
+          "0x1.1e00000000000p+3"
+        ],
+        "exact_projected_drivers_mm": {
+          "d1": "0x1.1e00000000000p+3",
+          "d3": "0x1.82c28f5c28f5cp+4"
+        },
+        "expected_expression": {
+          "d1": "8.93750 mm",
+          "d2": "0.0 deg",
+          "d3": "24.1725 mm",
+          "d4": "0.0 deg"
+        },
+        "mass_kg": 0.007783685000874215,
+        "planar_profile_and_sketch_datum_cm_hex": "0x0.0p+0",
+        "rim_centers_cm_hex": [
+          [
+            "0x1.9800000000000p+1",
+            "-0x1.1400000000000p+2",
+            "-0x1.356872b020c4ap+1"
+          ],
+          [
+            "0x1.9800000000000p+1",
+            "-0x1.1400000000000p+2",
+            "0x1.c99999999999ap-1"
+          ]
+        ],
+        "rim_radius_cm_hex": "0x1.2000000000000p-1",
+        "seam_point_carriers_cm_hex": [
+          [
+            "0x1.5000000000000p+1",
+            "-0x1.1400000000000p+2",
+            "-0x1.356872b020c4ap+1"
+          ],
+          [
+            "0x1.5000000000000p+1",
+            "-0x1.1400000000000p+2",
+            "0x1.c99999999999ap-1"
+          ]
+        ],
+        "volume_mm3": 3291.1987318707043
+      }
+    }
+  }
+}

@@ -1,0 +1,1806 @@
+{
+  "confidence": {
+    "cone_cosine_sign_for_cylindrical_face_orientation": "confirmed for zero sine and nonreversed charts in this family",
+    "directed_solid_face_loop_equivalence": "confirmed in witnessed archive family",
+    "whole_line_and_circular_trim_reparameterization": "confirmed in witnessed archive family"
+  },
+  "encoded_controls": [
+    {
+      "archive_sha256": "e1c8c03a8420b75da8019e9acda9fa4e1df7952857eabeaf77916ef5054670f5",
+      "case": "flipped_plane_face_sense",
+      "reason": "Native plane face outward normal disagrees"
+    },
+    {
+      "archive_sha256": "051fe9204fd216f39dff3cfa30490663b54afdfababd9c3c0e6d3fe98355216b",
+      "case": "flipped_cylinder_chart_sense",
+      "reason": "Native cylindrical face inward or outward sense disagrees"
+    },
+    {
+      "archive_sha256": "4a4caac730398c61e9d00db844795258805db2e20689331d16da5ae2dd9f8dc8",
+      "case": "coherently_reversed_face_loops",
+      "reason": "Native directed coedge loop disagrees with the outward analytic cycle"
+    },
+    {
+      "archive_sha256": "c4301b0f061e3a0bdfc54f5e90b6b958c216451391351dc54f419b4039d247cc",
+      "case": "displaced_trim_vertex",
+      "reason": "Native BODY vertex is displaced"
+    },
+    {
+      "archive_sha256": "471b05a909aad65a79d1b1465d463360d5b1138e240f04e7fa39539885c74d6c",
+      "case": "moved_line_trim_parameter",
+      "reason": "Native straight trim endpoint parameter disagrees with the analytic trim"
+    },
+    {
+      "archive_sha256": "28879015d07427eb177287c4d19e391d331e5f3cace2a57081de08ec6584ecf2",
+      "case": "loop_endpoints_equal_but_extra_arc_turn",
+      "reason": "Native orbit has a different directed span or extra revolution"
+    }
+  ],
+  "proof_source_sha256": "21888153cf9173e9ed80c4698aa4295537255673a87572c2cecbb28a0924cc3f",
+  "remaining": [
+    "The witnessed solid uses unbounded plane and zero-sine cylinder carriers, with no stored pcurves or finite surface UV limits. Native handling of explicit pcurve encodings, trimmed parametric carrier bounds, or a reversed surface chart is not established.",
+    "The true pre-revolve state contains only the ASM header. The three solid views describe the resulting body and do not imply three historical revisions.",
+    "The two saved sheets, persistent subelement topology across different saves, and general nonrectangular revolves need separate proof.",
+    "This is source evidence. Strict production projection, editable target reconstruction and native output acceptance remain open."
+  ],
+  "rows": [
+    {
+      "archive": "axial.f3d",
+      "archive_sha256": "20aa075944645035d556dae305a5f0b015c8df1addd63a71839ada5904acd734",
+      "archived_volume_and_area_match": true,
+      "holdout": false,
+      "rollback_predecessor": {
+        "body_records": 0,
+        "geometry_records": 0,
+        "state_id": 2
+      },
+      "solid_views": {
+        "journal_active_view": {
+          "circular_trims": 4,
+          "complete_ordinal_correlation_sha256": "7bb49703390b65394b48a5639b033ab2fd5795461a72b75e2c58cab454e8532a",
+          "cylindrical_face_loops": 2,
+          "directed_coedge_uses": 24,
+          "line_trims": 8,
+          "plane_face_loops": 4
+        },
+        "journal_head_table": {
+          "circular_trims": 4,
+          "complete_ordinal_correlation_sha256": "7bb49703390b65394b48a5639b033ab2fd5795461a72b75e2c58cab454e8532a",
+          "cylindrical_face_loops": 2,
+          "directed_coedge_uses": 24,
+          "line_trims": 8,
+          "plane_face_loops": 4
+        },
+        "saved_solid": {
+          "circular_trims": 4,
+          "complete_ordinal_correlation_sha256": "2fa475d997788602e78cdf6077fdbcefb54cd27c7cce72b79c084b5c5fe70ffc",
+          "cylindrical_face_loops": 2,
+          "directed_coedge_uses": 24,
+          "line_trims": 8,
+          "plane_face_loops": 4
+        }
+      },
+      "stage": "baseline"
+    },
+    {
+      "archive": "axial_edit_first.f3d",
+      "archive_sha256": "aaf712d6870cb4d2c556dac0ebb23444e97b8b32fde766c34d26634fa206590a",
+      "archived_volume_and_area_match": true,
+      "holdout": false,
+      "rollback_predecessor": {
+        "body_records": 0,
+        "geometry_records": 0,
+        "state_id": 2
+      },
+      "solid_views": {
+        "journal_active_view": {
+          "circular_trims": 4,
+          "complete_ordinal_correlation_sha256": "7bb49703390b65394b48a5639b033ab2fd5795461a72b75e2c58cab454e8532a",
+          "cylindrical_face_loops": 2,
+          "directed_coedge_uses": 24,
+          "line_trims": 8,
+          "plane_face_loops": 4
+        },
+        "journal_head_table": {
+          "circular_trims": 4,
+          "complete_ordinal_correlation_sha256": "7bb49703390b65394b48a5639b033ab2fd5795461a72b75e2c58cab454e8532a",
+          "cylindrical_face_loops": 2,
+          "directed_coedge_uses": 24,
+          "line_trims": 8,
+          "plane_face_loops": 4
+        },
+        "saved_solid": {
+          "circular_trims": 4,
+          "complete_ordinal_correlation_sha256": "2fa475d997788602e78cdf6077fdbcefb54cd27c7cce72b79c084b5c5fe70ffc",
+          "cylindrical_face_loops": 2,
+          "directed_coedge_uses": 24,
+          "line_trims": 8,
+          "plane_face_loops": 4
+        }
+      },
+      "stage": "edit_first"
+    },
+    {
+      "archive": "axial_edit_second.f3d",
+      "archive_sha256": "0a678338c7d60eca568fa1ebf4bbbf7f6314c1d814362e3eceffb75715ded277",
+      "archived_volume_and_area_match": true,
+      "holdout": false,
+      "rollback_predecessor": {
+        "body_records": 0,
+        "geometry_records": 0,
+        "state_id": 2
+      },
+      "solid_views": {
+        "journal_active_view": {
+          "circular_trims": 4,
+          "complete_ordinal_correlation_sha256": "7bb49703390b65394b48a5639b033ab2fd5795461a72b75e2c58cab454e8532a",
+          "cylindrical_face_loops": 2,
+          "directed_coedge_uses": 24,
+          "line_trims": 8,
+          "plane_face_loops": 4
+        },
+        "journal_head_table": {
+          "circular_trims": 4,
+          "complete_ordinal_correlation_sha256": "7bb49703390b65394b48a5639b033ab2fd5795461a72b75e2c58cab454e8532a",
+          "cylindrical_face_loops": 2,
+          "directed_coedge_uses": 24,
+          "line_trims": 8,
+          "plane_face_loops": 4
+        },
+        "saved_solid": {
+          "circular_trims": 4,
+          "complete_ordinal_correlation_sha256": "2fa475d997788602e78cdf6077fdbcefb54cd27c7cce72b79c084b5c5fe70ffc",
+          "cylindrical_face_loops": 2,
+          "directed_coedge_uses": 24,
+          "line_trims": 8,
+          "plane_face_loops": 4
+        }
+      },
+      "stage": "edit_second"
+    },
+    {
+      "archive": "axial_restored.f3d",
+      "archive_sha256": "f0ab2b241a188fd01b6356c3aff7fc471b8d982ef370b522a773f688c3ff89d7",
+      "archived_volume_and_area_match": true,
+      "holdout": false,
+      "rollback_predecessor": {
+        "body_records": 0,
+        "geometry_records": 0,
+        "state_id": 2
+      },
+      "solid_views": {
+        "journal_active_view": {
+          "circular_trims": 4,
+          "complete_ordinal_correlation_sha256": "7bb49703390b65394b48a5639b033ab2fd5795461a72b75e2c58cab454e8532a",
+          "cylindrical_face_loops": 2,
+          "directed_coedge_uses": 24,
+          "line_trims": 8,
+          "plane_face_loops": 4
+        },
+        "journal_head_table": {
+          "circular_trims": 4,
+          "complete_ordinal_correlation_sha256": "7bb49703390b65394b48a5639b033ab2fd5795461a72b75e2c58cab454e8532a",
+          "cylindrical_face_loops": 2,
+          "directed_coedge_uses": 24,
+          "line_trims": 8,
+          "plane_face_loops": 4
+        },
+        "saved_solid": {
+          "circular_trims": 4,
+          "complete_ordinal_correlation_sha256": "2fa475d997788602e78cdf6077fdbcefb54cd27c7cce72b79c084b5c5fe70ffc",
+          "cylindrical_face_loops": 2,
+          "directed_coedge_uses": 24,
+          "line_trims": 8,
+          "plane_face_loops": 4
+        }
+      },
+      "stage": "restore_second"
+    },
+    {
+      "archive": "baseline.f3d",
+      "archive_sha256": "0bb3d6b63b3c4bb7df0a80364a65cada7d15e260aada77aee469d1f6b02f7cc9",
+      "archived_volume_and_area_match": true,
+      "holdout": false,
+      "rollback_predecessor": {
+        "body_records": 0,
+        "geometry_records": 0,
+        "state_id": 2
+      },
+      "solid_views": {
+        "journal_active_view": {
+          "circular_trims": 4,
+          "complete_ordinal_correlation_sha256": "7bb49703390b65394b48a5639b033ab2fd5795461a72b75e2c58cab454e8532a",
+          "cylindrical_face_loops": 2,
+          "directed_coedge_uses": 24,
+          "line_trims": 8,
+          "plane_face_loops": 4
+        },
+        "journal_head_table": {
+          "circular_trims": 4,
+          "complete_ordinal_correlation_sha256": "7bb49703390b65394b48a5639b033ab2fd5795461a72b75e2c58cab454e8532a",
+          "cylindrical_face_loops": 2,
+          "directed_coedge_uses": 24,
+          "line_trims": 8,
+          "plane_face_loops": 4
+        },
+        "saved_solid": {
+          "circular_trims": 4,
+          "complete_ordinal_correlation_sha256": "2fa475d997788602e78cdf6077fdbcefb54cd27c7cce72b79c084b5c5fe70ffc",
+          "cylindrical_face_loops": 2,
+          "directed_coedge_uses": 24,
+          "line_trims": 8,
+          "plane_face_loops": 4
+        }
+      },
+      "stage": "baseline"
+    },
+    {
+      "archive": "baseline_edit_first.f3d",
+      "archive_sha256": "d4cdcee48f0f9b6edebcf50f0254f7281235669509f5f37a19b4ce2e90885452",
+      "archived_volume_and_area_match": true,
+      "holdout": false,
+      "rollback_predecessor": {
+        "body_records": 0,
+        "geometry_records": 0,
+        "state_id": 2
+      },
+      "solid_views": {
+        "journal_active_view": {
+          "circular_trims": 4,
+          "complete_ordinal_correlation_sha256": "7bb49703390b65394b48a5639b033ab2fd5795461a72b75e2c58cab454e8532a",
+          "cylindrical_face_loops": 2,
+          "directed_coedge_uses": 24,
+          "line_trims": 8,
+          "plane_face_loops": 4
+        },
+        "journal_head_table": {
+          "circular_trims": 4,
+          "complete_ordinal_correlation_sha256": "7bb49703390b65394b48a5639b033ab2fd5795461a72b75e2c58cab454e8532a",
+          "cylindrical_face_loops": 2,
+          "directed_coedge_uses": 24,
+          "line_trims": 8,
+          "plane_face_loops": 4
+        },
+        "saved_solid": {
+          "circular_trims": 4,
+          "complete_ordinal_correlation_sha256": "2fa475d997788602e78cdf6077fdbcefb54cd27c7cce72b79c084b5c5fe70ffc",
+          "cylindrical_face_loops": 2,
+          "directed_coedge_uses": 24,
+          "line_trims": 8,
+          "plane_face_loops": 4
+        }
+      },
+      "stage": "edit_first"
+    },
+    {
+      "archive": "baseline_edit_second.f3d",
+      "archive_sha256": "b25ff187c555ba02adbb8a0000e48c311789b98331bba2d522c65dbe1ef8e8de",
+      "archived_volume_and_area_match": true,
+      "holdout": false,
+      "rollback_predecessor": {
+        "body_records": 0,
+        "geometry_records": 0,
+        "state_id": 2
+      },
+      "solid_views": {
+        "journal_active_view": {
+          "circular_trims": 4,
+          "complete_ordinal_correlation_sha256": "7bb49703390b65394b48a5639b033ab2fd5795461a72b75e2c58cab454e8532a",
+          "cylindrical_face_loops": 2,
+          "directed_coedge_uses": 24,
+          "line_trims": 8,
+          "plane_face_loops": 4
+        },
+        "journal_head_table": {
+          "circular_trims": 4,
+          "complete_ordinal_correlation_sha256": "7bb49703390b65394b48a5639b033ab2fd5795461a72b75e2c58cab454e8532a",
+          "cylindrical_face_loops": 2,
+          "directed_coedge_uses": 24,
+          "line_trims": 8,
+          "plane_face_loops": 4
+        },
+        "saved_solid": {
+          "circular_trims": 4,
+          "complete_ordinal_correlation_sha256": "2fa475d997788602e78cdf6077fdbcefb54cd27c7cce72b79c084b5c5fe70ffc",
+          "cylindrical_face_loops": 2,
+          "directed_coedge_uses": 24,
+          "line_trims": 8,
+          "plane_face_loops": 4
+        }
+      },
+      "stage": "edit_second"
+    },
+    {
+      "archive": "baseline_restored.f3d",
+      "archive_sha256": "d9f0979e3665bf0011da2729ec5b955eb35ad82a51fc4cacf6e712d7640f2cb9",
+      "archived_volume_and_area_match": true,
+      "holdout": false,
+      "rollback_predecessor": {
+        "body_records": 0,
+        "geometry_records": 0,
+        "state_id": 2
+      },
+      "solid_views": {
+        "journal_active_view": {
+          "circular_trims": 4,
+          "complete_ordinal_correlation_sha256": "7bb49703390b65394b48a5639b033ab2fd5795461a72b75e2c58cab454e8532a",
+          "cylindrical_face_loops": 2,
+          "directed_coedge_uses": 24,
+          "line_trims": 8,
+          "plane_face_loops": 4
+        },
+        "journal_head_table": {
+          "circular_trims": 4,
+          "complete_ordinal_correlation_sha256": "7bb49703390b65394b48a5639b033ab2fd5795461a72b75e2c58cab454e8532a",
+          "cylindrical_face_loops": 2,
+          "directed_coedge_uses": 24,
+          "line_trims": 8,
+          "plane_face_loops": 4
+        },
+        "saved_solid": {
+          "circular_trims": 4,
+          "complete_ordinal_correlation_sha256": "2fa475d997788602e78cdf6077fdbcefb54cd27c7cce72b79c084b5c5fe70ffc",
+          "cylindrical_face_loops": 2,
+          "directed_coedge_uses": 24,
+          "line_trims": 8,
+          "plane_face_loops": 4
+        }
+      },
+      "stage": "restore_second"
+    },
+    {
+      "archive": "control_after.f3d",
+      "archive_sha256": "3a24376bd402bb5a914040deb9edd7a1cd4fc8f4cff1e0410c1772d0794f4681",
+      "archived_volume_and_area_match": true,
+      "holdout": false,
+      "rollback_predecessor": {
+        "body_records": 0,
+        "geometry_records": 0,
+        "state_id": 2
+      },
+      "solid_views": {
+        "journal_active_view": {
+          "circular_trims": 4,
+          "complete_ordinal_correlation_sha256": "7bb49703390b65394b48a5639b033ab2fd5795461a72b75e2c58cab454e8532a",
+          "cylindrical_face_loops": 2,
+          "directed_coedge_uses": 24,
+          "line_trims": 8,
+          "plane_face_loops": 4
+        },
+        "journal_head_table": {
+          "circular_trims": 4,
+          "complete_ordinal_correlation_sha256": "7bb49703390b65394b48a5639b033ab2fd5795461a72b75e2c58cab454e8532a",
+          "cylindrical_face_loops": 2,
+          "directed_coedge_uses": 24,
+          "line_trims": 8,
+          "plane_face_loops": 4
+        },
+        "saved_solid": {
+          "circular_trims": 4,
+          "complete_ordinal_correlation_sha256": "2fa475d997788602e78cdf6077fdbcefb54cd27c7cce72b79c084b5c5fe70ffc",
+          "cylindrical_face_loops": 2,
+          "directed_coedge_uses": 24,
+          "line_trims": 8,
+          "plane_face_loops": 4
+        }
+      },
+      "stage": "baseline"
+    },
+    {
+      "archive": "control_before.f3d",
+      "archive_sha256": "7da18cadf793c184bbab114689f4a70d078c4d13451a3854b2272f888a74955e",
+      "archived_volume_and_area_match": true,
+      "holdout": false,
+      "rollback_predecessor": {
+        "body_records": 0,
+        "geometry_records": 0,
+        "state_id": 2
+      },
+      "solid_views": {
+        "journal_active_view": {
+          "circular_trims": 4,
+          "complete_ordinal_correlation_sha256": "7bb49703390b65394b48a5639b033ab2fd5795461a72b75e2c58cab454e8532a",
+          "cylindrical_face_loops": 2,
+          "directed_coedge_uses": 24,
+          "line_trims": 8,
+          "plane_face_loops": 4
+        },
+        "journal_head_table": {
+          "circular_trims": 4,
+          "complete_ordinal_correlation_sha256": "7bb49703390b65394b48a5639b033ab2fd5795461a72b75e2c58cab454e8532a",
+          "cylindrical_face_loops": 2,
+          "directed_coedge_uses": 24,
+          "line_trims": 8,
+          "plane_face_loops": 4
+        },
+        "saved_solid": {
+          "circular_trims": 4,
+          "complete_ordinal_correlation_sha256": "2fa475d997788602e78cdf6077fdbcefb54cd27c7cce72b79c084b5c5fe70ffc",
+          "cylindrical_face_loops": 2,
+          "directed_coedge_uses": 24,
+          "line_trims": 8,
+          "plane_face_loops": 4
+        }
+      },
+      "stage": "baseline"
+    },
+    {
+      "archive": "direction.f3d",
+      "archive_sha256": "c5f8bbd0a8d479cdcf33a0e244f49d203a05e20e797bd9337ba86e974d8bca61",
+      "archived_volume_and_area_match": true,
+      "holdout": false,
+      "rollback_predecessor": {
+        "body_records": 0,
+        "geometry_records": 0,
+        "state_id": 2
+      },
+      "solid_views": {
+        "journal_active_view": {
+          "circular_trims": 4,
+          "complete_ordinal_correlation_sha256": "7bb49703390b65394b48a5639b033ab2fd5795461a72b75e2c58cab454e8532a",
+          "cylindrical_face_loops": 2,
+          "directed_coedge_uses": 24,
+          "line_trims": 8,
+          "plane_face_loops": 4
+        },
+        "journal_head_table": {
+          "circular_trims": 4,
+          "complete_ordinal_correlation_sha256": "7bb49703390b65394b48a5639b033ab2fd5795461a72b75e2c58cab454e8532a",
+          "cylindrical_face_loops": 2,
+          "directed_coedge_uses": 24,
+          "line_trims": 8,
+          "plane_face_loops": 4
+        },
+        "saved_solid": {
+          "circular_trims": 4,
+          "complete_ordinal_correlation_sha256": "2fa475d997788602e78cdf6077fdbcefb54cd27c7cce72b79c084b5c5fe70ffc",
+          "cylindrical_face_loops": 2,
+          "directed_coedge_uses": 24,
+          "line_trims": 8,
+          "plane_face_loops": 4
+        }
+      },
+      "stage": "baseline"
+    },
+    {
+      "archive": "direction_edit_first.f3d",
+      "archive_sha256": "d165ec813c42b7987b5cc84c04d4afd0d3c15169cb12bc98de1c1c3a6a7644e8",
+      "archived_volume_and_area_match": true,
+      "holdout": false,
+      "rollback_predecessor": {
+        "body_records": 0,
+        "geometry_records": 0,
+        "state_id": 2
+      },
+      "solid_views": {
+        "journal_active_view": {
+          "circular_trims": 4,
+          "complete_ordinal_correlation_sha256": "7bb49703390b65394b48a5639b033ab2fd5795461a72b75e2c58cab454e8532a",
+          "cylindrical_face_loops": 2,
+          "directed_coedge_uses": 24,
+          "line_trims": 8,
+          "plane_face_loops": 4
+        },
+        "journal_head_table": {
+          "circular_trims": 4,
+          "complete_ordinal_correlation_sha256": "7bb49703390b65394b48a5639b033ab2fd5795461a72b75e2c58cab454e8532a",
+          "cylindrical_face_loops": 2,
+          "directed_coedge_uses": 24,
+          "line_trims": 8,
+          "plane_face_loops": 4
+        },
+        "saved_solid": {
+          "circular_trims": 4,
+          "complete_ordinal_correlation_sha256": "2fa475d997788602e78cdf6077fdbcefb54cd27c7cce72b79c084b5c5fe70ffc",
+          "cylindrical_face_loops": 2,
+          "directed_coedge_uses": 24,
+          "line_trims": 8,
+          "plane_face_loops": 4
+        }
+      },
+      "stage": "edit_first"
+    },
+    {
+      "archive": "direction_edit_second.f3d",
+      "archive_sha256": "4fb05aca2e52943446a41c9e30f3137dd245d6e4da2c9f422de049bfdf1fe6d2",
+      "archived_volume_and_area_match": true,
+      "holdout": false,
+      "rollback_predecessor": {
+        "body_records": 0,
+        "geometry_records": 0,
+        "state_id": 2
+      },
+      "solid_views": {
+        "journal_active_view": {
+          "circular_trims": 4,
+          "complete_ordinal_correlation_sha256": "7bb49703390b65394b48a5639b033ab2fd5795461a72b75e2c58cab454e8532a",
+          "cylindrical_face_loops": 2,
+          "directed_coedge_uses": 24,
+          "line_trims": 8,
+          "plane_face_loops": 4
+        },
+        "journal_head_table": {
+          "circular_trims": 4,
+          "complete_ordinal_correlation_sha256": "7bb49703390b65394b48a5639b033ab2fd5795461a72b75e2c58cab454e8532a",
+          "cylindrical_face_loops": 2,
+          "directed_coedge_uses": 24,
+          "line_trims": 8,
+          "plane_face_loops": 4
+        },
+        "saved_solid": {
+          "circular_trims": 4,
+          "complete_ordinal_correlation_sha256": "2fa475d997788602e78cdf6077fdbcefb54cd27c7cce72b79c084b5c5fe70ffc",
+          "cylindrical_face_loops": 2,
+          "directed_coedge_uses": 24,
+          "line_trims": 8,
+          "plane_face_loops": 4
+        }
+      },
+      "stage": "edit_second"
+    },
+    {
+      "archive": "direction_restored.f3d",
+      "archive_sha256": "17400e7cc156c37ab0321a92de5ed80fd8d5de110aa1dde09ff94a4dd36d954c",
+      "archived_volume_and_area_match": true,
+      "holdout": false,
+      "rollback_predecessor": {
+        "body_records": 0,
+        "geometry_records": 0,
+        "state_id": 2
+      },
+      "solid_views": {
+        "journal_active_view": {
+          "circular_trims": 4,
+          "complete_ordinal_correlation_sha256": "7bb49703390b65394b48a5639b033ab2fd5795461a72b75e2c58cab454e8532a",
+          "cylindrical_face_loops": 2,
+          "directed_coedge_uses": 24,
+          "line_trims": 8,
+          "plane_face_loops": 4
+        },
+        "journal_head_table": {
+          "circular_trims": 4,
+          "complete_ordinal_correlation_sha256": "7bb49703390b65394b48a5639b033ab2fd5795461a72b75e2c58cab454e8532a",
+          "cylindrical_face_loops": 2,
+          "directed_coedge_uses": 24,
+          "line_trims": 8,
+          "plane_face_loops": 4
+        },
+        "saved_solid": {
+          "circular_trims": 4,
+          "complete_ordinal_correlation_sha256": "2fa475d997788602e78cdf6077fdbcefb54cd27c7cce72b79c084b5c5fe70ffc",
+          "cylindrical_face_loops": 2,
+          "directed_coedge_uses": 24,
+          "line_trims": 8,
+          "plane_face_loops": 4
+        }
+      },
+      "stage": "restore_second"
+    },
+    {
+      "archive": "first.f3d",
+      "archive_sha256": "7248fcae238b0fc27a3d997f84b8d285a88170906b0e98f40cf1932f57ce276d",
+      "archived_volume_and_area_match": true,
+      "holdout": false,
+      "rollback_predecessor": {
+        "body_records": 0,
+        "geometry_records": 0,
+        "state_id": 2
+      },
+      "solid_views": {
+        "journal_active_view": {
+          "circular_trims": 4,
+          "complete_ordinal_correlation_sha256": "7bb49703390b65394b48a5639b033ab2fd5795461a72b75e2c58cab454e8532a",
+          "cylindrical_face_loops": 2,
+          "directed_coedge_uses": 24,
+          "line_trims": 8,
+          "plane_face_loops": 4
+        },
+        "journal_head_table": {
+          "circular_trims": 4,
+          "complete_ordinal_correlation_sha256": "7bb49703390b65394b48a5639b033ab2fd5795461a72b75e2c58cab454e8532a",
+          "cylindrical_face_loops": 2,
+          "directed_coedge_uses": 24,
+          "line_trims": 8,
+          "plane_face_loops": 4
+        },
+        "saved_solid": {
+          "circular_trims": 4,
+          "complete_ordinal_correlation_sha256": "2fa475d997788602e78cdf6077fdbcefb54cd27c7cce72b79c084b5c5fe70ffc",
+          "cylindrical_face_loops": 2,
+          "directed_coedge_uses": 24,
+          "line_trims": 8,
+          "plane_face_loops": 4
+        }
+      },
+      "stage": "baseline"
+    },
+    {
+      "archive": "first_edit_first.f3d",
+      "archive_sha256": "90f015b11a5c5a62caa245834a5037ff0c5b0d78dc564815a2b3c808df0c60a6",
+      "archived_volume_and_area_match": true,
+      "holdout": false,
+      "rollback_predecessor": {
+        "body_records": 0,
+        "geometry_records": 0,
+        "state_id": 2
+      },
+      "solid_views": {
+        "journal_active_view": {
+          "circular_trims": 4,
+          "complete_ordinal_correlation_sha256": "7bb49703390b65394b48a5639b033ab2fd5795461a72b75e2c58cab454e8532a",
+          "cylindrical_face_loops": 2,
+          "directed_coedge_uses": 24,
+          "line_trims": 8,
+          "plane_face_loops": 4
+        },
+        "journal_head_table": {
+          "circular_trims": 4,
+          "complete_ordinal_correlation_sha256": "7bb49703390b65394b48a5639b033ab2fd5795461a72b75e2c58cab454e8532a",
+          "cylindrical_face_loops": 2,
+          "directed_coedge_uses": 24,
+          "line_trims": 8,
+          "plane_face_loops": 4
+        },
+        "saved_solid": {
+          "circular_trims": 4,
+          "complete_ordinal_correlation_sha256": "2fa475d997788602e78cdf6077fdbcefb54cd27c7cce72b79c084b5c5fe70ffc",
+          "cylindrical_face_loops": 2,
+          "directed_coedge_uses": 24,
+          "line_trims": 8,
+          "plane_face_loops": 4
+        }
+      },
+      "stage": "edit_first"
+    },
+    {
+      "archive": "first_edit_second.f3d",
+      "archive_sha256": "1c2ea1fcecd28f42f1e249b7f50acc9f468d3ce5ff0be382b787edc691d37fb1",
+      "archived_volume_and_area_match": true,
+      "holdout": false,
+      "rollback_predecessor": {
+        "body_records": 0,
+        "geometry_records": 0,
+        "state_id": 2
+      },
+      "solid_views": {
+        "journal_active_view": {
+          "circular_trims": 4,
+          "complete_ordinal_correlation_sha256": "7bb49703390b65394b48a5639b033ab2fd5795461a72b75e2c58cab454e8532a",
+          "cylindrical_face_loops": 2,
+          "directed_coedge_uses": 24,
+          "line_trims": 8,
+          "plane_face_loops": 4
+        },
+        "journal_head_table": {
+          "circular_trims": 4,
+          "complete_ordinal_correlation_sha256": "7bb49703390b65394b48a5639b033ab2fd5795461a72b75e2c58cab454e8532a",
+          "cylindrical_face_loops": 2,
+          "directed_coedge_uses": 24,
+          "line_trims": 8,
+          "plane_face_loops": 4
+        },
+        "saved_solid": {
+          "circular_trims": 4,
+          "complete_ordinal_correlation_sha256": "2fa475d997788602e78cdf6077fdbcefb54cd27c7cce72b79c084b5c5fe70ffc",
+          "cylindrical_face_loops": 2,
+          "directed_coedge_uses": 24,
+          "line_trims": 8,
+          "plane_face_loops": 4
+        }
+      },
+      "stage": "edit_second"
+    },
+    {
+      "archive": "first_restored.f3d",
+      "archive_sha256": "9520049c464b5550acb2ff19e9359e35d4b63fa73b764065f636d06968dbe176",
+      "archived_volume_and_area_match": true,
+      "holdout": false,
+      "rollback_predecessor": {
+        "body_records": 0,
+        "geometry_records": 0,
+        "state_id": 2
+      },
+      "solid_views": {
+        "journal_active_view": {
+          "circular_trims": 4,
+          "complete_ordinal_correlation_sha256": "7bb49703390b65394b48a5639b033ab2fd5795461a72b75e2c58cab454e8532a",
+          "cylindrical_face_loops": 2,
+          "directed_coedge_uses": 24,
+          "line_trims": 8,
+          "plane_face_loops": 4
+        },
+        "journal_head_table": {
+          "circular_trims": 4,
+          "complete_ordinal_correlation_sha256": "7bb49703390b65394b48a5639b033ab2fd5795461a72b75e2c58cab454e8532a",
+          "cylindrical_face_loops": 2,
+          "directed_coedge_uses": 24,
+          "line_trims": 8,
+          "plane_face_loops": 4
+        },
+        "saved_solid": {
+          "circular_trims": 4,
+          "complete_ordinal_correlation_sha256": "2fa475d997788602e78cdf6077fdbcefb54cd27c7cce72b79c084b5c5fe70ffc",
+          "cylindrical_face_loops": 2,
+          "directed_coedge_uses": 24,
+          "line_trims": 8,
+          "plane_face_loops": 4
+        }
+      },
+      "stage": "restore_second"
+    },
+    {
+      "archive": "holdout_a.f3d",
+      "archive_sha256": "803ef2deaf9aa92f74c9a91463826cd8c5475afcd4290ddfe8ba83a5702bbaf8",
+      "archived_volume_and_area_match": true,
+      "holdout": true,
+      "rollback_predecessor": {
+        "body_records": 0,
+        "geometry_records": 0,
+        "state_id": 2
+      },
+      "solid_views": {
+        "journal_active_view": {
+          "circular_trims": 4,
+          "complete_ordinal_correlation_sha256": "7bb49703390b65394b48a5639b033ab2fd5795461a72b75e2c58cab454e8532a",
+          "cylindrical_face_loops": 2,
+          "directed_coedge_uses": 24,
+          "line_trims": 8,
+          "plane_face_loops": 4
+        },
+        "journal_head_table": {
+          "circular_trims": 4,
+          "complete_ordinal_correlation_sha256": "7bb49703390b65394b48a5639b033ab2fd5795461a72b75e2c58cab454e8532a",
+          "cylindrical_face_loops": 2,
+          "directed_coedge_uses": 24,
+          "line_trims": 8,
+          "plane_face_loops": 4
+        },
+        "saved_solid": {
+          "circular_trims": 4,
+          "complete_ordinal_correlation_sha256": "2fa475d997788602e78cdf6077fdbcefb54cd27c7cce72b79c084b5c5fe70ffc",
+          "cylindrical_face_loops": 2,
+          "directed_coedge_uses": 24,
+          "line_trims": 8,
+          "plane_face_loops": 4
+        }
+      },
+      "stage": "baseline"
+    },
+    {
+      "archive": "holdout_a_edit_first.f3d",
+      "archive_sha256": "7bcc626bc9617bde46d7203ce9ef2af06bdac417ffddf4579e7f606546c7e859",
+      "archived_volume_and_area_match": true,
+      "holdout": true,
+      "rollback_predecessor": {
+        "body_records": 0,
+        "geometry_records": 0,
+        "state_id": 2
+      },
+      "solid_views": {
+        "journal_active_view": {
+          "circular_trims": 4,
+          "complete_ordinal_correlation_sha256": "7bb49703390b65394b48a5639b033ab2fd5795461a72b75e2c58cab454e8532a",
+          "cylindrical_face_loops": 2,
+          "directed_coedge_uses": 24,
+          "line_trims": 8,
+          "plane_face_loops": 4
+        },
+        "journal_head_table": {
+          "circular_trims": 4,
+          "complete_ordinal_correlation_sha256": "7bb49703390b65394b48a5639b033ab2fd5795461a72b75e2c58cab454e8532a",
+          "cylindrical_face_loops": 2,
+          "directed_coedge_uses": 24,
+          "line_trims": 8,
+          "plane_face_loops": 4
+        },
+        "saved_solid": {
+          "circular_trims": 4,
+          "complete_ordinal_correlation_sha256": "2fa475d997788602e78cdf6077fdbcefb54cd27c7cce72b79c084b5c5fe70ffc",
+          "cylindrical_face_loops": 2,
+          "directed_coedge_uses": 24,
+          "line_trims": 8,
+          "plane_face_loops": 4
+        }
+      },
+      "stage": "edit_first"
+    },
+    {
+      "archive": "holdout_a_edit_second.f3d",
+      "archive_sha256": "aba48707e88e6c18227dbce2ba1091dfb92aabff576b95c634a391cc9188eef8",
+      "archived_volume_and_area_match": true,
+      "holdout": true,
+      "rollback_predecessor": {
+        "body_records": 0,
+        "geometry_records": 0,
+        "state_id": 2
+      },
+      "solid_views": {
+        "journal_active_view": {
+          "circular_trims": 4,
+          "complete_ordinal_correlation_sha256": "7bb49703390b65394b48a5639b033ab2fd5795461a72b75e2c58cab454e8532a",
+          "cylindrical_face_loops": 2,
+          "directed_coedge_uses": 24,
+          "line_trims": 8,
+          "plane_face_loops": 4
+        },
+        "journal_head_table": {
+          "circular_trims": 4,
+          "complete_ordinal_correlation_sha256": "7bb49703390b65394b48a5639b033ab2fd5795461a72b75e2c58cab454e8532a",
+          "cylindrical_face_loops": 2,
+          "directed_coedge_uses": 24,
+          "line_trims": 8,
+          "plane_face_loops": 4
+        },
+        "saved_solid": {
+          "circular_trims": 4,
+          "complete_ordinal_correlation_sha256": "2fa475d997788602e78cdf6077fdbcefb54cd27c7cce72b79c084b5c5fe70ffc",
+          "cylindrical_face_loops": 2,
+          "directed_coedge_uses": 24,
+          "line_trims": 8,
+          "plane_face_loops": 4
+        }
+      },
+      "stage": "edit_second"
+    },
+    {
+      "archive": "holdout_a_restored.f3d",
+      "archive_sha256": "ca0d7827dadaa82d02f93f1a06ecdac62b7e6c2bf3e80db609409a15fcb98ad4",
+      "archived_volume_and_area_match": true,
+      "holdout": true,
+      "rollback_predecessor": {
+        "body_records": 0,
+        "geometry_records": 0,
+        "state_id": 2
+      },
+      "solid_views": {
+        "journal_active_view": {
+          "circular_trims": 4,
+          "complete_ordinal_correlation_sha256": "7bb49703390b65394b48a5639b033ab2fd5795461a72b75e2c58cab454e8532a",
+          "cylindrical_face_loops": 2,
+          "directed_coedge_uses": 24,
+          "line_trims": 8,
+          "plane_face_loops": 4
+        },
+        "journal_head_table": {
+          "circular_trims": 4,
+          "complete_ordinal_correlation_sha256": "7bb49703390b65394b48a5639b033ab2fd5795461a72b75e2c58cab454e8532a",
+          "cylindrical_face_loops": 2,
+          "directed_coedge_uses": 24,
+          "line_trims": 8,
+          "plane_face_loops": 4
+        },
+        "saved_solid": {
+          "circular_trims": 4,
+          "complete_ordinal_correlation_sha256": "2fa475d997788602e78cdf6077fdbcefb54cd27c7cce72b79c084b5c5fe70ffc",
+          "cylindrical_face_loops": 2,
+          "directed_coedge_uses": 24,
+          "line_trims": 8,
+          "plane_face_loops": 4
+        }
+      },
+      "stage": "restore_second"
+    },
+    {
+      "archive": "holdout_b.f3d",
+      "archive_sha256": "ed74c9ac258f9430bfe26eb14d68ae8e1ce80dc006f0b6e5742b0ff56e9ef04d",
+      "archived_volume_and_area_match": true,
+      "holdout": true,
+      "rollback_predecessor": {
+        "body_records": 0,
+        "geometry_records": 0,
+        "state_id": 2
+      },
+      "solid_views": {
+        "journal_active_view": {
+          "circular_trims": 4,
+          "complete_ordinal_correlation_sha256": "7bb49703390b65394b48a5639b033ab2fd5795461a72b75e2c58cab454e8532a",
+          "cylindrical_face_loops": 2,
+          "directed_coedge_uses": 24,
+          "line_trims": 8,
+          "plane_face_loops": 4
+        },
+        "journal_head_table": {
+          "circular_trims": 4,
+          "complete_ordinal_correlation_sha256": "7bb49703390b65394b48a5639b033ab2fd5795461a72b75e2c58cab454e8532a",
+          "cylindrical_face_loops": 2,
+          "directed_coedge_uses": 24,
+          "line_trims": 8,
+          "plane_face_loops": 4
+        },
+        "saved_solid": {
+          "circular_trims": 4,
+          "complete_ordinal_correlation_sha256": "2fa475d997788602e78cdf6077fdbcefb54cd27c7cce72b79c084b5c5fe70ffc",
+          "cylindrical_face_loops": 2,
+          "directed_coedge_uses": 24,
+          "line_trims": 8,
+          "plane_face_loops": 4
+        }
+      },
+      "stage": "baseline"
+    },
+    {
+      "archive": "holdout_b_edit_first.f3d",
+      "archive_sha256": "73944ea3b74a3604e31b3ecd874ebe2d233a3600a9caac2e74c123ceb08ee0c7",
+      "archived_volume_and_area_match": true,
+      "holdout": true,
+      "rollback_predecessor": {
+        "body_records": 0,
+        "geometry_records": 0,
+        "state_id": 2
+      },
+      "solid_views": {
+        "journal_active_view": {
+          "circular_trims": 4,
+          "complete_ordinal_correlation_sha256": "7bb49703390b65394b48a5639b033ab2fd5795461a72b75e2c58cab454e8532a",
+          "cylindrical_face_loops": 2,
+          "directed_coedge_uses": 24,
+          "line_trims": 8,
+          "plane_face_loops": 4
+        },
+        "journal_head_table": {
+          "circular_trims": 4,
+          "complete_ordinal_correlation_sha256": "7bb49703390b65394b48a5639b033ab2fd5795461a72b75e2c58cab454e8532a",
+          "cylindrical_face_loops": 2,
+          "directed_coedge_uses": 24,
+          "line_trims": 8,
+          "plane_face_loops": 4
+        },
+        "saved_solid": {
+          "circular_trims": 4,
+          "complete_ordinal_correlation_sha256": "2fa475d997788602e78cdf6077fdbcefb54cd27c7cce72b79c084b5c5fe70ffc",
+          "cylindrical_face_loops": 2,
+          "directed_coedge_uses": 24,
+          "line_trims": 8,
+          "plane_face_loops": 4
+        }
+      },
+      "stage": "edit_first"
+    },
+    {
+      "archive": "holdout_b_edit_second.f3d",
+      "archive_sha256": "159f3a4d560263f90591674797ac703d326e47c4b98f503416124153bd115058",
+      "archived_volume_and_area_match": true,
+      "holdout": true,
+      "rollback_predecessor": {
+        "body_records": 0,
+        "geometry_records": 0,
+        "state_id": 2
+      },
+      "solid_views": {
+        "journal_active_view": {
+          "circular_trims": 4,
+          "complete_ordinal_correlation_sha256": "7bb49703390b65394b48a5639b033ab2fd5795461a72b75e2c58cab454e8532a",
+          "cylindrical_face_loops": 2,
+          "directed_coedge_uses": 24,
+          "line_trims": 8,
+          "plane_face_loops": 4
+        },
+        "journal_head_table": {
+          "circular_trims": 4,
+          "complete_ordinal_correlation_sha256": "7bb49703390b65394b48a5639b033ab2fd5795461a72b75e2c58cab454e8532a",
+          "cylindrical_face_loops": 2,
+          "directed_coedge_uses": 24,
+          "line_trims": 8,
+          "plane_face_loops": 4
+        },
+        "saved_solid": {
+          "circular_trims": 4,
+          "complete_ordinal_correlation_sha256": "2fa475d997788602e78cdf6077fdbcefb54cd27c7cce72b79c084b5c5fe70ffc",
+          "cylindrical_face_loops": 2,
+          "directed_coedge_uses": 24,
+          "line_trims": 8,
+          "plane_face_loops": 4
+        }
+      },
+      "stage": "edit_second"
+    },
+    {
+      "archive": "holdout_b_restored.f3d",
+      "archive_sha256": "57d0592466bd8ae8aaf9161a193586389fce000a06c83770f3ac4ae520e2d1c5",
+      "archived_volume_and_area_match": true,
+      "holdout": true,
+      "rollback_predecessor": {
+        "body_records": 0,
+        "geometry_records": 0,
+        "state_id": 2
+      },
+      "solid_views": {
+        "journal_active_view": {
+          "circular_trims": 4,
+          "complete_ordinal_correlation_sha256": "7bb49703390b65394b48a5639b033ab2fd5795461a72b75e2c58cab454e8532a",
+          "cylindrical_face_loops": 2,
+          "directed_coedge_uses": 24,
+          "line_trims": 8,
+          "plane_face_loops": 4
+        },
+        "journal_head_table": {
+          "circular_trims": 4,
+          "complete_ordinal_correlation_sha256": "7bb49703390b65394b48a5639b033ab2fd5795461a72b75e2c58cab454e8532a",
+          "cylindrical_face_loops": 2,
+          "directed_coedge_uses": 24,
+          "line_trims": 8,
+          "plane_face_loops": 4
+        },
+        "saved_solid": {
+          "circular_trims": 4,
+          "complete_ordinal_correlation_sha256": "2fa475d997788602e78cdf6077fdbcefb54cd27c7cce72b79c084b5c5fe70ffc",
+          "cylindrical_face_loops": 2,
+          "directed_coedge_uses": 24,
+          "line_trims": 8,
+          "plane_face_loops": 4
+        }
+      },
+      "stage": "restore_second"
+    },
+    {
+      "archive": "origin.f3d",
+      "archive_sha256": "95e7362388f82b8aae6c645325863f60c9755f0fac2b6dbf5d787d8b726895b2",
+      "archived_volume_and_area_match": true,
+      "holdout": false,
+      "rollback_predecessor": {
+        "body_records": 0,
+        "geometry_records": 0,
+        "state_id": 2
+      },
+      "solid_views": {
+        "journal_active_view": {
+          "circular_trims": 4,
+          "complete_ordinal_correlation_sha256": "7bb49703390b65394b48a5639b033ab2fd5795461a72b75e2c58cab454e8532a",
+          "cylindrical_face_loops": 2,
+          "directed_coedge_uses": 24,
+          "line_trims": 8,
+          "plane_face_loops": 4
+        },
+        "journal_head_table": {
+          "circular_trims": 4,
+          "complete_ordinal_correlation_sha256": "7bb49703390b65394b48a5639b033ab2fd5795461a72b75e2c58cab454e8532a",
+          "cylindrical_face_loops": 2,
+          "directed_coedge_uses": 24,
+          "line_trims": 8,
+          "plane_face_loops": 4
+        },
+        "saved_solid": {
+          "circular_trims": 4,
+          "complete_ordinal_correlation_sha256": "2fa475d997788602e78cdf6077fdbcefb54cd27c7cce72b79c084b5c5fe70ffc",
+          "cylindrical_face_loops": 2,
+          "directed_coedge_uses": 24,
+          "line_trims": 8,
+          "plane_face_loops": 4
+        }
+      },
+      "stage": "baseline"
+    },
+    {
+      "archive": "origin_edit_first.f3d",
+      "archive_sha256": "5ed15a6ab4623292f370dec98f29fe2ad138bf6d73fbcbfe79eb33fc899e0e7e",
+      "archived_volume_and_area_match": true,
+      "holdout": false,
+      "rollback_predecessor": {
+        "body_records": 0,
+        "geometry_records": 0,
+        "state_id": 2
+      },
+      "solid_views": {
+        "journal_active_view": {
+          "circular_trims": 4,
+          "complete_ordinal_correlation_sha256": "7bb49703390b65394b48a5639b033ab2fd5795461a72b75e2c58cab454e8532a",
+          "cylindrical_face_loops": 2,
+          "directed_coedge_uses": 24,
+          "line_trims": 8,
+          "plane_face_loops": 4
+        },
+        "journal_head_table": {
+          "circular_trims": 4,
+          "complete_ordinal_correlation_sha256": "7bb49703390b65394b48a5639b033ab2fd5795461a72b75e2c58cab454e8532a",
+          "cylindrical_face_loops": 2,
+          "directed_coedge_uses": 24,
+          "line_trims": 8,
+          "plane_face_loops": 4
+        },
+        "saved_solid": {
+          "circular_trims": 4,
+          "complete_ordinal_correlation_sha256": "2fa475d997788602e78cdf6077fdbcefb54cd27c7cce72b79c084b5c5fe70ffc",
+          "cylindrical_face_loops": 2,
+          "directed_coedge_uses": 24,
+          "line_trims": 8,
+          "plane_face_loops": 4
+        }
+      },
+      "stage": "edit_first"
+    },
+    {
+      "archive": "origin_edit_second.f3d",
+      "archive_sha256": "2204f0b75bdf0f1586e8da70c0a7eba2b26c97a74a683289abee46e100e148e4",
+      "archived_volume_and_area_match": true,
+      "holdout": false,
+      "rollback_predecessor": {
+        "body_records": 0,
+        "geometry_records": 0,
+        "state_id": 2
+      },
+      "solid_views": {
+        "journal_active_view": {
+          "circular_trims": 4,
+          "complete_ordinal_correlation_sha256": "7bb49703390b65394b48a5639b033ab2fd5795461a72b75e2c58cab454e8532a",
+          "cylindrical_face_loops": 2,
+          "directed_coedge_uses": 24,
+          "line_trims": 8,
+          "plane_face_loops": 4
+        },
+        "journal_head_table": {
+          "circular_trims": 4,
+          "complete_ordinal_correlation_sha256": "7bb49703390b65394b48a5639b033ab2fd5795461a72b75e2c58cab454e8532a",
+          "cylindrical_face_loops": 2,
+          "directed_coedge_uses": 24,
+          "line_trims": 8,
+          "plane_face_loops": 4
+        },
+        "saved_solid": {
+          "circular_trims": 4,
+          "complete_ordinal_correlation_sha256": "2fa475d997788602e78cdf6077fdbcefb54cd27c7cce72b79c084b5c5fe70ffc",
+          "cylindrical_face_loops": 2,
+          "directed_coedge_uses": 24,
+          "line_trims": 8,
+          "plane_face_loops": 4
+        }
+      },
+      "stage": "edit_second"
+    },
+    {
+      "archive": "origin_restored.f3d",
+      "archive_sha256": "b93d89c037608723816f551402d292378a533b16b7f6037ba4e277b937efcc18",
+      "archived_volume_and_area_match": true,
+      "holdout": false,
+      "rollback_predecessor": {
+        "body_records": 0,
+        "geometry_records": 0,
+        "state_id": 2
+      },
+      "solid_views": {
+        "journal_active_view": {
+          "circular_trims": 4,
+          "complete_ordinal_correlation_sha256": "7bb49703390b65394b48a5639b033ab2fd5795461a72b75e2c58cab454e8532a",
+          "cylindrical_face_loops": 2,
+          "directed_coedge_uses": 24,
+          "line_trims": 8,
+          "plane_face_loops": 4
+        },
+        "journal_head_table": {
+          "circular_trims": 4,
+          "complete_ordinal_correlation_sha256": "7bb49703390b65394b48a5639b033ab2fd5795461a72b75e2c58cab454e8532a",
+          "cylindrical_face_loops": 2,
+          "directed_coedge_uses": 24,
+          "line_trims": 8,
+          "plane_face_loops": 4
+        },
+        "saved_solid": {
+          "circular_trims": 4,
+          "complete_ordinal_correlation_sha256": "2fa475d997788602e78cdf6077fdbcefb54cd27c7cce72b79c084b5c5fe70ffc",
+          "cylindrical_face_loops": 2,
+          "directed_coedge_uses": 24,
+          "line_trims": 8,
+          "plane_face_loops": 4
+        }
+      },
+      "stage": "restore_second"
+    },
+    {
+      "archive": "radial.f3d",
+      "archive_sha256": "d2bf22d22df73e2c1940eb0991e9810edb3ff62cc6df2b1e8586258818377e5a",
+      "archived_volume_and_area_match": true,
+      "holdout": false,
+      "rollback_predecessor": {
+        "body_records": 0,
+        "geometry_records": 0,
+        "state_id": 2
+      },
+      "solid_views": {
+        "journal_active_view": {
+          "circular_trims": 4,
+          "complete_ordinal_correlation_sha256": "7bb49703390b65394b48a5639b033ab2fd5795461a72b75e2c58cab454e8532a",
+          "cylindrical_face_loops": 2,
+          "directed_coedge_uses": 24,
+          "line_trims": 8,
+          "plane_face_loops": 4
+        },
+        "journal_head_table": {
+          "circular_trims": 4,
+          "complete_ordinal_correlation_sha256": "7bb49703390b65394b48a5639b033ab2fd5795461a72b75e2c58cab454e8532a",
+          "cylindrical_face_loops": 2,
+          "directed_coedge_uses": 24,
+          "line_trims": 8,
+          "plane_face_loops": 4
+        },
+        "saved_solid": {
+          "circular_trims": 4,
+          "complete_ordinal_correlation_sha256": "2fa475d997788602e78cdf6077fdbcefb54cd27c7cce72b79c084b5c5fe70ffc",
+          "cylindrical_face_loops": 2,
+          "directed_coedge_uses": 24,
+          "line_trims": 8,
+          "plane_face_loops": 4
+        }
+      },
+      "stage": "baseline"
+    },
+    {
+      "archive": "radial_edit_first.f3d",
+      "archive_sha256": "905395ff4d373fca7e7006017ee80c546c04738351d5629dee191e72cd393309",
+      "archived_volume_and_area_match": true,
+      "holdout": false,
+      "rollback_predecessor": {
+        "body_records": 0,
+        "geometry_records": 0,
+        "state_id": 2
+      },
+      "solid_views": {
+        "journal_active_view": {
+          "circular_trims": 4,
+          "complete_ordinal_correlation_sha256": "7bb49703390b65394b48a5639b033ab2fd5795461a72b75e2c58cab454e8532a",
+          "cylindrical_face_loops": 2,
+          "directed_coedge_uses": 24,
+          "line_trims": 8,
+          "plane_face_loops": 4
+        },
+        "journal_head_table": {
+          "circular_trims": 4,
+          "complete_ordinal_correlation_sha256": "7bb49703390b65394b48a5639b033ab2fd5795461a72b75e2c58cab454e8532a",
+          "cylindrical_face_loops": 2,
+          "directed_coedge_uses": 24,
+          "line_trims": 8,
+          "plane_face_loops": 4
+        },
+        "saved_solid": {
+          "circular_trims": 4,
+          "complete_ordinal_correlation_sha256": "2fa475d997788602e78cdf6077fdbcefb54cd27c7cce72b79c084b5c5fe70ffc",
+          "cylindrical_face_loops": 2,
+          "directed_coedge_uses": 24,
+          "line_trims": 8,
+          "plane_face_loops": 4
+        }
+      },
+      "stage": "edit_first"
+    },
+    {
+      "archive": "radial_edit_second.f3d",
+      "archive_sha256": "9883afbfc0f264cedfd4d8bd5dcd4c7f4c346fb2024285e7957ecac1a7d2528d",
+      "archived_volume_and_area_match": true,
+      "holdout": false,
+      "rollback_predecessor": {
+        "body_records": 0,
+        "geometry_records": 0,
+        "state_id": 2
+      },
+      "solid_views": {
+        "journal_active_view": {
+          "circular_trims": 4,
+          "complete_ordinal_correlation_sha256": "7bb49703390b65394b48a5639b033ab2fd5795461a72b75e2c58cab454e8532a",
+          "cylindrical_face_loops": 2,
+          "directed_coedge_uses": 24,
+          "line_trims": 8,
+          "plane_face_loops": 4
+        },
+        "journal_head_table": {
+          "circular_trims": 4,
+          "complete_ordinal_correlation_sha256": "7bb49703390b65394b48a5639b033ab2fd5795461a72b75e2c58cab454e8532a",
+          "cylindrical_face_loops": 2,
+          "directed_coedge_uses": 24,
+          "line_trims": 8,
+          "plane_face_loops": 4
+        },
+        "saved_solid": {
+          "circular_trims": 4,
+          "complete_ordinal_correlation_sha256": "2fa475d997788602e78cdf6077fdbcefb54cd27c7cce72b79c084b5c5fe70ffc",
+          "cylindrical_face_loops": 2,
+          "directed_coedge_uses": 24,
+          "line_trims": 8,
+          "plane_face_loops": 4
+        }
+      },
+      "stage": "edit_second"
+    },
+    {
+      "archive": "radial_restored.f3d",
+      "archive_sha256": "c22ce2a5e92f179694ebf700c50a6e26c25db1bf0a8ca8dd957664cbe914c8ee",
+      "archived_volume_and_area_match": true,
+      "holdout": false,
+      "rollback_predecessor": {
+        "body_records": 0,
+        "geometry_records": 0,
+        "state_id": 2
+      },
+      "solid_views": {
+        "journal_active_view": {
+          "circular_trims": 4,
+          "complete_ordinal_correlation_sha256": "7bb49703390b65394b48a5639b033ab2fd5795461a72b75e2c58cab454e8532a",
+          "cylindrical_face_loops": 2,
+          "directed_coedge_uses": 24,
+          "line_trims": 8,
+          "plane_face_loops": 4
+        },
+        "journal_head_table": {
+          "circular_trims": 4,
+          "complete_ordinal_correlation_sha256": "7bb49703390b65394b48a5639b033ab2fd5795461a72b75e2c58cab454e8532a",
+          "cylindrical_face_loops": 2,
+          "directed_coedge_uses": 24,
+          "line_trims": 8,
+          "plane_face_loops": 4
+        },
+        "saved_solid": {
+          "circular_trims": 4,
+          "complete_ordinal_correlation_sha256": "2fa475d997788602e78cdf6077fdbcefb54cd27c7cce72b79c084b5c5fe70ffc",
+          "cylindrical_face_loops": 2,
+          "directed_coedge_uses": 24,
+          "line_trims": 8,
+          "plane_face_loops": 4
+        }
+      },
+      "stage": "restore_second"
+    },
+    {
+      "archive": "reversed.f3d",
+      "archive_sha256": "345797af2e84db3da72c23fe5132669ae596b7758cf2e44e18e7e147f494b032",
+      "archived_volume_and_area_match": true,
+      "holdout": false,
+      "rollback_predecessor": {
+        "body_records": 0,
+        "geometry_records": 0,
+        "state_id": 2
+      },
+      "solid_views": {
+        "journal_active_view": {
+          "circular_trims": 4,
+          "complete_ordinal_correlation_sha256": "7bb49703390b65394b48a5639b033ab2fd5795461a72b75e2c58cab454e8532a",
+          "cylindrical_face_loops": 2,
+          "directed_coedge_uses": 24,
+          "line_trims": 8,
+          "plane_face_loops": 4
+        },
+        "journal_head_table": {
+          "circular_trims": 4,
+          "complete_ordinal_correlation_sha256": "7bb49703390b65394b48a5639b033ab2fd5795461a72b75e2c58cab454e8532a",
+          "cylindrical_face_loops": 2,
+          "directed_coedge_uses": 24,
+          "line_trims": 8,
+          "plane_face_loops": 4
+        },
+        "saved_solid": {
+          "circular_trims": 4,
+          "complete_ordinal_correlation_sha256": "2fa475d997788602e78cdf6077fdbcefb54cd27c7cce72b79c084b5c5fe70ffc",
+          "cylindrical_face_loops": 2,
+          "directed_coedge_uses": 24,
+          "line_trims": 8,
+          "plane_face_loops": 4
+        }
+      },
+      "stage": "baseline"
+    },
+    {
+      "archive": "reversed_edit_first.f3d",
+      "archive_sha256": "ba4b0d5ec43ab813ab897649f747db9aa9a10a5cbe285f27d375a91fe39fe0d4",
+      "archived_volume_and_area_match": true,
+      "holdout": false,
+      "rollback_predecessor": {
+        "body_records": 0,
+        "geometry_records": 0,
+        "state_id": 2
+      },
+      "solid_views": {
+        "journal_active_view": {
+          "circular_trims": 4,
+          "complete_ordinal_correlation_sha256": "7bb49703390b65394b48a5639b033ab2fd5795461a72b75e2c58cab454e8532a",
+          "cylindrical_face_loops": 2,
+          "directed_coedge_uses": 24,
+          "line_trims": 8,
+          "plane_face_loops": 4
+        },
+        "journal_head_table": {
+          "circular_trims": 4,
+          "complete_ordinal_correlation_sha256": "7bb49703390b65394b48a5639b033ab2fd5795461a72b75e2c58cab454e8532a",
+          "cylindrical_face_loops": 2,
+          "directed_coedge_uses": 24,
+          "line_trims": 8,
+          "plane_face_loops": 4
+        },
+        "saved_solid": {
+          "circular_trims": 4,
+          "complete_ordinal_correlation_sha256": "2fa475d997788602e78cdf6077fdbcefb54cd27c7cce72b79c084b5c5fe70ffc",
+          "cylindrical_face_loops": 2,
+          "directed_coedge_uses": 24,
+          "line_trims": 8,
+          "plane_face_loops": 4
+        }
+      },
+      "stage": "edit_first"
+    },
+    {
+      "archive": "reversed_edit_second.f3d",
+      "archive_sha256": "e3de1907bd79893ebcecea008b5cb19c6b84600c510c12e339b10a78b535b244",
+      "archived_volume_and_area_match": true,
+      "holdout": false,
+      "rollback_predecessor": {
+        "body_records": 0,
+        "geometry_records": 0,
+        "state_id": 2
+      },
+      "solid_views": {
+        "journal_active_view": {
+          "circular_trims": 4,
+          "complete_ordinal_correlation_sha256": "7bb49703390b65394b48a5639b033ab2fd5795461a72b75e2c58cab454e8532a",
+          "cylindrical_face_loops": 2,
+          "directed_coedge_uses": 24,
+          "line_trims": 8,
+          "plane_face_loops": 4
+        },
+        "journal_head_table": {
+          "circular_trims": 4,
+          "complete_ordinal_correlation_sha256": "7bb49703390b65394b48a5639b033ab2fd5795461a72b75e2c58cab454e8532a",
+          "cylindrical_face_loops": 2,
+          "directed_coedge_uses": 24,
+          "line_trims": 8,
+          "plane_face_loops": 4
+        },
+        "saved_solid": {
+          "circular_trims": 4,
+          "complete_ordinal_correlation_sha256": "2fa475d997788602e78cdf6077fdbcefb54cd27c7cce72b79c084b5c5fe70ffc",
+          "cylindrical_face_loops": 2,
+          "directed_coedge_uses": 24,
+          "line_trims": 8,
+          "plane_face_loops": 4
+        }
+      },
+      "stage": "edit_second"
+    },
+    {
+      "archive": "reversed_restored.f3d",
+      "archive_sha256": "8f64e56d930084b5f6e7aebd03e10eb27a643fef31e455713f9e534a9ef671f3",
+      "archived_volume_and_area_match": true,
+      "holdout": false,
+      "rollback_predecessor": {
+        "body_records": 0,
+        "geometry_records": 0,
+        "state_id": 2
+      },
+      "solid_views": {
+        "journal_active_view": {
+          "circular_trims": 4,
+          "complete_ordinal_correlation_sha256": "7bb49703390b65394b48a5639b033ab2fd5795461a72b75e2c58cab454e8532a",
+          "cylindrical_face_loops": 2,
+          "directed_coedge_uses": 24,
+          "line_trims": 8,
+          "plane_face_loops": 4
+        },
+        "journal_head_table": {
+          "circular_trims": 4,
+          "complete_ordinal_correlation_sha256": "7bb49703390b65394b48a5639b033ab2fd5795461a72b75e2c58cab454e8532a",
+          "cylindrical_face_loops": 2,
+          "directed_coedge_uses": 24,
+          "line_trims": 8,
+          "plane_face_loops": 4
+        },
+        "saved_solid": {
+          "circular_trims": 4,
+          "complete_ordinal_correlation_sha256": "2fa475d997788602e78cdf6077fdbcefb54cd27c7cce72b79c084b5c5fe70ffc",
+          "cylindrical_face_loops": 2,
+          "directed_coedge_uses": 24,
+          "line_trims": 8,
+          "plane_face_loops": 4
+        }
+      },
+      "stage": "restore_second"
+    },
+    {
+      "archive": "second.f3d",
+      "archive_sha256": "ddbe761ab49380ae79de479cdeed1ba0acab9637637bc63da8edb530ec6ab2e5",
+      "archived_volume_and_area_match": true,
+      "holdout": false,
+      "rollback_predecessor": {
+        "body_records": 0,
+        "geometry_records": 0,
+        "state_id": 2
+      },
+      "solid_views": {
+        "journal_active_view": {
+          "circular_trims": 4,
+          "complete_ordinal_correlation_sha256": "7bb49703390b65394b48a5639b033ab2fd5795461a72b75e2c58cab454e8532a",
+          "cylindrical_face_loops": 2,
+          "directed_coedge_uses": 24,
+          "line_trims": 8,
+          "plane_face_loops": 4
+        },
+        "journal_head_table": {
+          "circular_trims": 4,
+          "complete_ordinal_correlation_sha256": "7bb49703390b65394b48a5639b033ab2fd5795461a72b75e2c58cab454e8532a",
+          "cylindrical_face_loops": 2,
+          "directed_coedge_uses": 24,
+          "line_trims": 8,
+          "plane_face_loops": 4
+        },
+        "saved_solid": {
+          "circular_trims": 4,
+          "complete_ordinal_correlation_sha256": "2fa475d997788602e78cdf6077fdbcefb54cd27c7cce72b79c084b5c5fe70ffc",
+          "cylindrical_face_loops": 2,
+          "directed_coedge_uses": 24,
+          "line_trims": 8,
+          "plane_face_loops": 4
+        }
+      },
+      "stage": "baseline"
+    },
+    {
+      "archive": "second_edit_first.f3d",
+      "archive_sha256": "6af922f88e13aa3657c867bd323c14c36826db6e097e577a804d67990a1bdced",
+      "archived_volume_and_area_match": true,
+      "holdout": false,
+      "rollback_predecessor": {
+        "body_records": 0,
+        "geometry_records": 0,
+        "state_id": 2
+      },
+      "solid_views": {
+        "journal_active_view": {
+          "circular_trims": 4,
+          "complete_ordinal_correlation_sha256": "7bb49703390b65394b48a5639b033ab2fd5795461a72b75e2c58cab454e8532a",
+          "cylindrical_face_loops": 2,
+          "directed_coedge_uses": 24,
+          "line_trims": 8,
+          "plane_face_loops": 4
+        },
+        "journal_head_table": {
+          "circular_trims": 4,
+          "complete_ordinal_correlation_sha256": "7bb49703390b65394b48a5639b033ab2fd5795461a72b75e2c58cab454e8532a",
+          "cylindrical_face_loops": 2,
+          "directed_coedge_uses": 24,
+          "line_trims": 8,
+          "plane_face_loops": 4
+        },
+        "saved_solid": {
+          "circular_trims": 4,
+          "complete_ordinal_correlation_sha256": "2fa475d997788602e78cdf6077fdbcefb54cd27c7cce72b79c084b5c5fe70ffc",
+          "cylindrical_face_loops": 2,
+          "directed_coedge_uses": 24,
+          "line_trims": 8,
+          "plane_face_loops": 4
+        }
+      },
+      "stage": "edit_first"
+    },
+    {
+      "archive": "second_edit_second.f3d",
+      "archive_sha256": "b137c82f65801d7fedd657b4b1262a24d396f1fa909b92b3d781080259009a6a",
+      "archived_volume_and_area_match": true,
+      "holdout": false,
+      "rollback_predecessor": {
+        "body_records": 0,
+        "geometry_records": 0,
+        "state_id": 2
+      },
+      "solid_views": {
+        "journal_active_view": {
+          "circular_trims": 4,
+          "complete_ordinal_correlation_sha256": "7bb49703390b65394b48a5639b033ab2fd5795461a72b75e2c58cab454e8532a",
+          "cylindrical_face_loops": 2,
+          "directed_coedge_uses": 24,
+          "line_trims": 8,
+          "plane_face_loops": 4
+        },
+        "journal_head_table": {
+          "circular_trims": 4,
+          "complete_ordinal_correlation_sha256": "7bb49703390b65394b48a5639b033ab2fd5795461a72b75e2c58cab454e8532a",
+          "cylindrical_face_loops": 2,
+          "directed_coedge_uses": 24,
+          "line_trims": 8,
+          "plane_face_loops": 4
+        },
+        "saved_solid": {
+          "circular_trims": 4,
+          "complete_ordinal_correlation_sha256": "2fa475d997788602e78cdf6077fdbcefb54cd27c7cce72b79c084b5c5fe70ffc",
+          "cylindrical_face_loops": 2,
+          "directed_coedge_uses": 24,
+          "line_trims": 8,
+          "plane_face_loops": 4
+        }
+      },
+      "stage": "edit_second"
+    },
+    {
+      "archive": "second_restored.f3d",
+      "archive_sha256": "9ac3295e8587bbdd15edce94f9805c34073e6d185cd92ab6c2cdae52cdfba1a0",
+      "archived_volume_and_area_match": true,
+      "holdout": false,
+      "rollback_predecessor": {
+        "body_records": 0,
+        "geometry_records": 0,
+        "state_id": 2
+      },
+      "solid_views": {
+        "journal_active_view": {
+          "circular_trims": 4,
+          "complete_ordinal_correlation_sha256": "7bb49703390b65394b48a5639b033ab2fd5795461a72b75e2c58cab454e8532a",
+          "cylindrical_face_loops": 2,
+          "directed_coedge_uses": 24,
+          "line_trims": 8,
+          "plane_face_loops": 4
+        },
+        "journal_head_table": {
+          "circular_trims": 4,
+          "complete_ordinal_correlation_sha256": "7bb49703390b65394b48a5639b033ab2fd5795461a72b75e2c58cab454e8532a",
+          "cylindrical_face_loops": 2,
+          "directed_coedge_uses": 24,
+          "line_trims": 8,
+          "plane_face_loops": 4
+        },
+        "saved_solid": {
+          "circular_trims": 4,
+          "complete_ordinal_correlation_sha256": "2fa475d997788602e78cdf6077fdbcefb54cd27c7cce72b79c084b5c5fe70ffc",
+          "cylindrical_face_loops": 2,
+          "directed_coedge_uses": 24,
+          "line_trims": 8,
+          "plane_face_loops": 4
+        }
+      },
+      "stage": "restore_second"
+    },
+    {
+      "archive": "swapped.f3d",
+      "archive_sha256": "c5653fa661f56cba4b74b56457cccfdf5e0f4fb397a9319573f60f3a833e04ea",
+      "archived_volume_and_area_match": true,
+      "holdout": false,
+      "rollback_predecessor": {
+        "body_records": 0,
+        "geometry_records": 0,
+        "state_id": 2
+      },
+      "solid_views": {
+        "journal_active_view": {
+          "circular_trims": 4,
+          "complete_ordinal_correlation_sha256": "7bb49703390b65394b48a5639b033ab2fd5795461a72b75e2c58cab454e8532a",
+          "cylindrical_face_loops": 2,
+          "directed_coedge_uses": 24,
+          "line_trims": 8,
+          "plane_face_loops": 4
+        },
+        "journal_head_table": {
+          "circular_trims": 4,
+          "complete_ordinal_correlation_sha256": "7bb49703390b65394b48a5639b033ab2fd5795461a72b75e2c58cab454e8532a",
+          "cylindrical_face_loops": 2,
+          "directed_coedge_uses": 24,
+          "line_trims": 8,
+          "plane_face_loops": 4
+        },
+        "saved_solid": {
+          "circular_trims": 4,
+          "complete_ordinal_correlation_sha256": "2fa475d997788602e78cdf6077fdbcefb54cd27c7cce72b79c084b5c5fe70ffc",
+          "cylindrical_face_loops": 2,
+          "directed_coedge_uses": 24,
+          "line_trims": 8,
+          "plane_face_loops": 4
+        }
+      },
+      "stage": "baseline"
+    },
+    {
+      "archive": "swapped_edit_first.f3d",
+      "archive_sha256": "cbf7a0e2f36fa7621f9fbc1d0a1f50e309b4bf02b06707459adc7acddb305f2c",
+      "archived_volume_and_area_match": true,
+      "holdout": false,
+      "rollback_predecessor": {
+        "body_records": 0,
+        "geometry_records": 0,
+        "state_id": 2
+      },
+      "solid_views": {
+        "journal_active_view": {
+          "circular_trims": 4,
+          "complete_ordinal_correlation_sha256": "7bb49703390b65394b48a5639b033ab2fd5795461a72b75e2c58cab454e8532a",
+          "cylindrical_face_loops": 2,
+          "directed_coedge_uses": 24,
+          "line_trims": 8,
+          "plane_face_loops": 4
+        },
+        "journal_head_table": {
+          "circular_trims": 4,
+          "complete_ordinal_correlation_sha256": "7bb49703390b65394b48a5639b033ab2fd5795461a72b75e2c58cab454e8532a",
+          "cylindrical_face_loops": 2,
+          "directed_coedge_uses": 24,
+          "line_trims": 8,
+          "plane_face_loops": 4
+        },
+        "saved_solid": {
+          "circular_trims": 4,
+          "complete_ordinal_correlation_sha256": "2fa475d997788602e78cdf6077fdbcefb54cd27c7cce72b79c084b5c5fe70ffc",
+          "cylindrical_face_loops": 2,
+          "directed_coedge_uses": 24,
+          "line_trims": 8,
+          "plane_face_loops": 4
+        }
+      },
+      "stage": "edit_first"
+    },
+    {
+      "archive": "swapped_edit_second.f3d",
+      "archive_sha256": "c02670a1a5481692792700b668f5e674091116a78f7677d17d30f1091fd829ff",
+      "archived_volume_and_area_match": true,
+      "holdout": false,
+      "rollback_predecessor": {
+        "body_records": 0,
+        "geometry_records": 0,
+        "state_id": 2
+      },
+      "solid_views": {
+        "journal_active_view": {
+          "circular_trims": 4,
+          "complete_ordinal_correlation_sha256": "7bb49703390b65394b48a5639b033ab2fd5795461a72b75e2c58cab454e8532a",
+          "cylindrical_face_loops": 2,
+          "directed_coedge_uses": 24,
+          "line_trims": 8,
+          "plane_face_loops": 4
+        },
+        "journal_head_table": {
+          "circular_trims": 4,
+          "complete_ordinal_correlation_sha256": "7bb49703390b65394b48a5639b033ab2fd5795461a72b75e2c58cab454e8532a",
+          "cylindrical_face_loops": 2,
+          "directed_coedge_uses": 24,
+          "line_trims": 8,
+          "plane_face_loops": 4
+        },
+        "saved_solid": {
+          "circular_trims": 4,
+          "complete_ordinal_correlation_sha256": "2fa475d997788602e78cdf6077fdbcefb54cd27c7cce72b79c084b5c5fe70ffc",
+          "cylindrical_face_loops": 2,
+          "directed_coedge_uses": 24,
+          "line_trims": 8,
+          "plane_face_loops": 4
+        }
+      },
+      "stage": "edit_second"
+    },
+    {
+      "archive": "swapped_restored.f3d",
+      "archive_sha256": "688ef3ec4a099faac3177c016dda09f61c1c4600d1c7778457bcc26dbbe078e7",
+      "archived_volume_and_area_match": true,
+      "holdout": false,
+      "rollback_predecessor": {
+        "body_records": 0,
+        "geometry_records": 0,
+        "state_id": 2
+      },
+      "solid_views": {
+        "journal_active_view": {
+          "circular_trims": 4,
+          "complete_ordinal_correlation_sha256": "7bb49703390b65394b48a5639b033ab2fd5795461a72b75e2c58cab454e8532a",
+          "cylindrical_face_loops": 2,
+          "directed_coedge_uses": 24,
+          "line_trims": 8,
+          "plane_face_loops": 4
+        },
+        "journal_head_table": {
+          "circular_trims": 4,
+          "complete_ordinal_correlation_sha256": "7bb49703390b65394b48a5639b033ab2fd5795461a72b75e2c58cab454e8532a",
+          "cylindrical_face_loops": 2,
+          "directed_coedge_uses": 24,
+          "line_trims": 8,
+          "plane_face_loops": 4
+        },
+        "saved_solid": {
+          "circular_trims": 4,
+          "complete_ordinal_correlation_sha256": "2fa475d997788602e78cdf6077fdbcefb54cd27c7cce72b79c084b5c5fe70ffc",
+          "cylindrical_face_loops": 2,
+          "directed_coedge_uses": 24,
+          "line_trims": 8,
+          "plane_face_loops": 4
+        }
+      },
+      "stage": "restore_second"
+    }
+  ],
+  "totals": {
+    "archives": 46,
+    "directed_coedge_uses": 3312,
+    "edge_trims": 1656,
+    "encoded_refusals": 6,
+    "holdout_archives": 8,
+    "oriented_face_loops": 828,
+    "pre_revolve_ancestors_without_body": 46,
+    "solid_views": 138
+  }
+}

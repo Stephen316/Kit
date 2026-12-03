@@ -70,3 +70,7 @@ Independent read-only production and provenance audits found no production defec
 The final integration run at `e1bd1b2a5dada493309f5b94e0f2a8b4561d4f30` passes all 64 cases in 33.93 seconds: the 52 new SDK/CLI/archive cases plus twelve existing read-only export guards.
 Python is 3.14.6 and pytest is the locked 9.1.1; the exact command and compressed JUnit report are retained in `Evidence/Integration.json` and `Evidence/FinalIntegration.xml.gz`.
 Production source still matches the replayed `7ce58d396` reader revision.
+
+## Integration with the independent draft reader
+
+PR #397 separately qualifies the zero-offset draft control with digest `266af08c723ec7dbc67e97c3cddae7fff701c9342faf73da12edacce85ef89ea`. The original refusal record remains historical. Combined coverage now matches that exact digest to its independently measured draft case and verifies all four drivers, source-backed body geometry, material and JSON preservation. Unsupported nonzero-offset taper and offset frames still fail the original archive guards. This does not expand offset-start admission or native writer qualification.

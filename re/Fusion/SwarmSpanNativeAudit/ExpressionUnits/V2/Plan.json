@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "producer_sha256": "c97ad2b357d5996fb45c4f8ff8205db6687a8a8c320a576a51f330bda8101698",
+  "sdk_revision": "5b42648dc28afb2a869ad81b8cb33e1af22c3525",
+  "cases": [
+    {
+      "case": "DisplacedFractional",
+      "request": {"title": "Displaced fractional literals", "x_mm": -31.875, "y_mm": 4.1875, "radius_mm": 2.5625, "along_expression": "14.123 mm", "against_expression": "32.4125 mm"},
+      "along_cm_binary64": "0x1.698c7e28240b8p+0",
+      "against_cm_binary64": "0x1.9ee147ae147afp+1",
+      "along_projected_mm_binary64": "0x1.c3ef9db22d0e6p+3",
+      "against_projected_mm_binary64": "0x1.034cccccccccdp+5"
+    },
+    {
+      "case": "SmallRadiusFractional",
+      "request": {"title": "Small radius fractional literals", "x_mm": 8.3125, "y_mm": -42.125, "radius_mm": 0.9375, "along_expression": "13.775 mm", "against_expression": "9.1 mm"},
+      "along_cm_binary64": "0x1.60a3d70a3d70bp+0",
+      "against_cm_binary64": "0x1.d1eb851eb851fp-1",
+      "along_projected_mm_binary64": "0x1.b8ccccccccccep+3",
+      "against_projected_mm_binary64": "0x1.2333333333333p+3"
+    }
+  ],
+  "collision": {
+    "case": "EqualAfterConversion",
+    "request": {"title": "Equal after conversion", "x_mm": 1.0, "y_mm": 2.0, "radius_mm": 1.0, "along_expression": "20.00000000000001 mm", "against_expression": "20.000000000000014 mm"},
+    "along_input_mm_binary64": "0x1.4000000000003p+4",
+    "against_input_mm_binary64": "0x1.4000000000004p+4",
+    "same_converted_cm_binary64": "0x1.0000000000003p+1",
+    "diagnostic_fragment": "unequal"
+  }
+}

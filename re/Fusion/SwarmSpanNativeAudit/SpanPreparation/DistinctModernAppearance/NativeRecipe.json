@@ -1,0 +1,211 @@
+{
+  "analytical_nonappearance_invariants": {
+    "cap_cm_bits": [
+      "-0x1.ecccccccccccdp-1",
+      "0x1.184189374bc6bp+1"
+    ],
+    "labels": [
+      "Displaced cyan circle",
+      "Cyan unequal span",
+      "Cyan endpoint cylinder"
+    ],
+    "nominal_analytic_bounds_cm": [
+      [
+        -2.88125,
+        0.8375,
+        -0.9625
+      ],
+      [
+        -1.99375,
+        1.725,
+        2.1895000000000002
+      ]
+    ],
+    "owned_cm_bits": {
+      "d1": "0x1.184189374bc6bp+1",
+      "d3": "0x1.ecccccccccccdp-1"
+    },
+    "owned_literals": {
+      "d1": "21.89500 mm",
+      "d2": "0.0 deg",
+      "d3": "9.625 mm",
+      "d4": "0.0 deg"
+    },
+    "physical_label": "Preparation endpoint cyan",
+    "si_density_kg_m3": 1685.0,
+    "topology": {
+      "bodies": 1,
+      "edges": 2,
+      "faces": 3,
+      "solid": true,
+      "vertices": 2
+    },
+    "xy_profile_cm": [
+      -2.4375,
+      1.28125,
+      0.44375
+    ]
+  },
+  "candidate_names_and_sha256": {
+    "DistinctCandidate.f3d": "fd1086fc0387d3f49fea70104a0c6deba4c0fe3aec9f8a5b4c8556e59c3341c5",
+    "SharedControl.f3d": "62f8298130587b5ce98a55037f5d9319b823d0fcef0b7c6a1d9edf2b47d7ca72"
+  },
+  "discriminator": "Edit the already selected active body appearance property in place without reassigning body.appearance, recopying assets, or editing the physical material. Record failure as evidence if the active opaque_albedo property cannot be independently mutated. Keep all raw states and the failure reason.",
+  "fusion_build": "2706.1.17",
+  "gates": {
+    "accept_native_authored_comparator_as_matching": false,
+    "allow_native_diagnostic": true,
+    "kit_shared_control_is_native_authored": false,
+    "measured_publication": false,
+    "qualifies_holdouts": false
+  },
+  "lifetimes": [
+    {
+      "effective_rgba_u8": [
+        0,
+        255,
+        255,
+        255
+      ],
+      "expected_intrinsic_rgba_u8": [
+        0,
+        255,
+        255,
+        255
+      ],
+      "expected_source": 0,
+      "input": "SharedControl.f3d",
+      "name": "SharedOpen",
+      "observed_phases": [
+        "opened",
+        "rebuilt"
+      ]
+    },
+    {
+      "active_rgba_u8_by_phase": {
+        "active_color_edited": [
+          255,
+          255,
+          0,
+          255
+        ],
+        "active_color_restored": [
+          0,
+          255,
+          255,
+          255
+        ],
+        "opened": [
+          0,
+          255,
+          255,
+          255
+        ],
+        "rebuilt": [
+          0,
+          255,
+          255,
+          255
+        ]
+      },
+      "expected_intrinsic_rgba_u8_every_phase": [
+        255,
+        0,
+        255,
+        255
+      ],
+      "expected_source_hypothesis": 1,
+      "export": [
+        "Edited.f3d",
+        "Restored.f3d"
+      ],
+      "input": "DistinctCandidate.f3d",
+      "name": "SplitOpenEditRestore",
+      "observed_phases": [
+        "opened",
+        "rebuilt",
+        "active_color_edited",
+        "active_color_restored"
+      ]
+    },
+    {
+      "bind_prior_export": true,
+      "effective_rgba_u8": [
+        255,
+        255,
+        0,
+        255
+      ],
+      "expected_intrinsic_rgba_u8": [
+        255,
+        0,
+        255,
+        255
+      ],
+      "expected_source_hypothesis": 1,
+      "input": "Edited.f3d",
+      "name": "SplitReopenEdit",
+      "observed_phases": [
+        "opened",
+        "rebuilt"
+      ]
+    },
+    {
+      "bind_prior_export": true,
+      "effective_rgba_u8": [
+        0,
+        255,
+        255,
+        255
+      ],
+      "expected_intrinsic_rgba_u8": [
+        255,
+        0,
+        255,
+        255
+      ],
+      "expected_source_hypothesis": 1,
+      "input": "Restored.f3d",
+      "name": "SplitReopenRestore",
+      "observed_phases": [
+        "opened",
+        "rebuilt"
+      ]
+    }
+  ],
+  "original_frozen_packet_sha256": "aa5eda79c9fd3f946b0a6286ce2896257b6698be96ab23c7554191d386a80d4f",
+  "packet_sha256": "d64b2f978dc58f9444fa111a9bb36565c3c516df480580c9815d0fac5f061ab7",
+  "purpose": "Does a distinct direct modern visual reference produce an explicit body override, and does it preserve independent color through edit/restore and native saves?",
+  "required_native_records": [
+    "body.AppearanceSourceType",
+    "face.AppearanceSourceType for all three faces",
+    "body.appearance ID/name/effective RGBA/opaque_albedo/surface_roughness and complete properties",
+    "material.appearance ID/name/effective RGBA/opaque_albedo/surface_roughness and complete properties",
+    "document material and appearance inventories with ID/used/intrinsic links",
+    "physical name and structural density",
+    "healthy timeline and owned literal driver values",
+    "literal solid and body metrics",
+    "fresh process custody and raw archive hashes"
+  ],
+  "required_save_wire": [
+    "ProteinAssetManager physical and visual vectors, counts, and package owner",
+    "body physicalMaterial and visualMaterial full groups (instance, definition, library, custom-color flag and cache)",
+    "physmat_aspects structural/intrinsic targets",
+    "active modern target if visual compatibility alias added",
+    "role/schema/properties and links of every relevant Protein asset",
+    "face material journal attributes and any new procedural texture mappings"
+  ],
+  "retained_source_authored_comparator": {
+    "archive_sha256": "62d118ae7cc3878b1f5df48b38f1ac8cf533041b59ef1bddd850d180b5403663",
+    "effective_rgba_u8": [
+      0,
+      255,
+      255,
+      255
+    ],
+    "intrinsic": "stock off-white",
+    "match": false,
+    "purpose": "verify the observer detects material-independent source 1 and active/intrinsic difference"
+  },
+  "schema": "fusion-direct-modern-body-finish-native-recipe-v1"
+}

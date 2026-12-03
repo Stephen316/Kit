@@ -1,0 +1,257 @@
+{
+  "application_usable": false,
+  "constructor_resources": {
+    "src/convert/Formats/Fusion/ContainerCodec/Assembly/ActClasses.json": "0c9f907572cc011f81d12fbab7af7b7d1e1a0e6231580606ea4ce53733aeb738",
+    "src/convert/Formats/Fusion/ContainerCodec/Browser/BrowserClasses.json": "d4bc057abbfd691c19c21a2a9f86d2ccf0f4c955d72c62f59089b41aec00d10b",
+    "src/convert/Formats/Fusion/DocumentCodec/Materials/Vocabulary/MaterialSchemas.json": "20a665a9ea4250d2a6d9b416dc8bc280a7d858bfc105377599be71305a8a80ff",
+    "src/convert/Formats/Fusion/DocumentCodec/PartFeatures/Vocabulary/FeatureClasses.json": "e89c4ca6175c890c4bf0d51a7750eab688a85fc2d344bd632a2c09ffd1f679ea",
+    "src/convert/Formats/Fusion/DocumentCodec/PartFeatures/Vocabulary/FeatureDefaults.json": "5ac26af8531e342f15a7435b9391747cead0b9d0db9731ba34652f38bfc26124",
+    "src/convert/Formats/Fusion/DocumentCodec/PartFeatures/Vocabulary/PasteDefaults.json": "b04767e7f56fb7778277cef2024382e3b15d1786fd1a1df1b23e72b006fc7e94",
+    "src/convert/Formats/Fusion/DocumentCodec/Vocabulary/DesignClasses.json": "67e5e8667e736985ee2b25b556b7ea67f691980b61ad6f3d6112823fd8830dd1",
+    "src/convert/Formats/Fusion/DocumentCodec/Vocabulary/RectangleClasses.json": "160f9e827429ed67bc06cdd10e7678614f11748249a2266eabf9876a1c5119f5",
+    "src/convert/Formats/Fusion/EntityCodec/Vocabulary/NativeClasses.xz": "294826c3f59ef31422e7bd94fbecb49db32b39cee6fbbe95eb3ede53898cf490"
+  },
+  "generator": {
+    "DirectOwned.py": "7e767df4ffc6d32b10e0365db4b40074f78d843cda1a85579bd04b239e766c8c",
+    "DirectOwnedLadder.py": "772ca1469b22e72869126b07f59d0c3bd4213951cc959ad2856b59c6f45b0a11",
+    "Generate.py": "89a8a2c6c88c4d9dc054f254d839db406cb6471b09d1e800191619245ecf18a2",
+    "RunLadder.py": "4c64266e15f247eb8fac9bffa651f66fe5ed7d31bde8d1c75544cafe5c7fd6ef",
+    "Snapshot.py": "5cc9e79fe791e5791ff7cadd8162768fcb64fa567d1c50883e473c7540d13515",
+    "Symmetric.py": "91c758a86d6324c6666aa301e3b8e46ca16046b2736eb89df42a84a693734dc5",
+    "SymmetricLadder.py": "6d5ee699de44f7478c0d0bf57a7859ed357146b29a0a32d3ebb50929168f244f",
+    "Verify.py": "154d5d072911275ae911eaefc791cb35b50b3bfc3774a3a41903264b49a54505"
+  },
+  "input_refusals": {
+    "negative_distance": "Radius and symmetric extent require positive representable dimensions",
+    "nonfinite_center": "Circle center, radius and distance require finite millimeter values",
+    "unsupported_mode": "Expected a supported symmetric measurement mode",
+    "zero_radius": "Radius and symmetric extent require positive representable dimensions"
+  },
+  "native_application_ran": false,
+  "python": "3.14.6",
+  "python_executable_sha256": "0e88c01f0bef4c1216d0f3e990662128163e5e932c2fdac75777084cd4b769e3",
+  "rows": [
+    {
+      "area_mm2": 1884.9555921538758,
+      "artifacts": {
+        "AliasedBinding.f3d": "13fd4998b6a4740dd9e209ba4915157c1f657d354148f18b90432abe0b011cb8",
+        "Candidate.f3d": "4348695b1abf47b44acb36f35887f13424e626bd0d3dbd5813df7620402438f9",
+        "InvertedMeasurement.f3d": "598bfc2260d14ab9da48f3856fd0f7f2036b77010a3871fd3bcf294c618ad6a1",
+        "NeutralDocument.json": "2e4ebe6eff4bb51853f6de9d5cdc5638ae80881ffc43a072dcf11324ff6b5a62",
+        "Request.json": "be76d3f3a443e8e4923479efe73369c5c1617a5dcafc11157ed4262edf5f7ead"
+      },
+      "bytes": 95947,
+      "candidate_sha256": "4348695b1abf47b44acb36f35887f13424e626bd0d3dbd5813df7620402438f9",
+      "case": "FullControl",
+      "distance_parameter": "fusion:0:1123",
+      "independent_source_geometry": {
+        "build": "2706.1.17",
+        "path": "re/Fusion/Reconstruction/CircularSpans/Controls/Original/DiscSymmetric.f3d",
+        "sha256": "6a8b62f1be608491ab806ce244d05cf42ecfff368050f070f26be13177fabccd"
+      },
+      "input": [
+        20,
+        15,
+        10,
+        20,
+        "symmetric_full"
+      ],
+      "mode": "symmetric_full",
+      "refusals": {
+        "AliasedBinding.f3d": "Native parameter binding is not reciprocal",
+        "InvertedMeasurement.f3d": "Native Fusion saved geometry or parameter values disagree"
+      },
+      "root_ordinals": {
+        "profile": 2,
+        "sketch": 3,
+        "solid": 1
+      },
+      "shared_taper_parameter": "fusion:0:1126",
+      "station_mm": [
+        -10.0,
+        10.0
+      ],
+      "status": "passed",
+      "strict_read_only": true,
+      "true_height_mm": 20,
+      "user_parameter_count": 0,
+      "volume_mm3": 6283.185307179587
+    },
+    {
+      "area_mm2": 1671.32729170977,
+      "artifacts": {
+        "AliasedBinding.f3d": "6a248fa7aefa8b8cf803c9b5c5798c4a579dac93a4651697f010521e9f96dfc3",
+        "Candidate.f3d": "70ff1480019145de347ea669726d3fbae55d5718347cf366934fc8d7371c8205",
+        "InvertedMeasurement.f3d": "fd2f5d76c80c24d72b43634784f9f613c51655239cea9dc392dc7d0849902c09",
+        "NeutralDocument.json": "9b80145fc58d9ebcee1ff667e2dd6230f5ef709f78df6e35510b63a267e092bb",
+        "Request.json": "f0ff744f77eeaf397645f3298cf5c5e28ecff6cbce3bf5495a4eef1399958aa9"
+      },
+      "bytes": 95989,
+      "candidate_sha256": "70ff1480019145de347ea669726d3fbae55d5718347cf366934fc8d7371c8205",
+      "case": "FullHoldoutControl",
+      "distance_parameter": "fusion:0:1123",
+      "independent_source_geometry": {
+        "build": "2706.1.17",
+        "path": "re/Fusion/Reconstruction/CircularSpans/Controls/HeldOut/DiscSymmetric.f3d",
+        "sha256": "a1284ae38787691a17f1380ba8ccd9179408413ec1803bb828edaad0190e0273"
+      },
+      "input": [
+        13,
+        -7,
+        7,
+        31,
+        "symmetric_full"
+      ],
+      "mode": "symmetric_full",
+      "refusals": {
+        "AliasedBinding.f3d": "Native parameter binding is not reciprocal",
+        "InvertedMeasurement.f3d": "Native Fusion saved geometry or parameter values disagree"
+      },
+      "root_ordinals": {
+        "profile": 2,
+        "sketch": 3,
+        "solid": 1
+      },
+      "shared_taper_parameter": "fusion:0:1126",
+      "station_mm": [
+        -15.5,
+        15.5
+      ],
+      "status": "passed",
+      "strict_read_only": true,
+      "true_height_mm": 31,
+      "user_parameter_count": 0,
+      "volume_mm3": 4772.079240802896
+    },
+    {
+      "area_mm2": 3141.592653589793,
+      "artifacts": {
+        "AliasedBinding.f3d": "41efe2821617aee5f9b1cbee0fea38062f1a3e3aa64c9ca6c69cb11c61fb5306",
+        "Candidate.f3d": "d1b25c1206634963b7cc15d57afbf1633d43a991fc73cf89036e3a2c61ff90c9",
+        "InvertedMeasurement.f3d": "051d464afdd9af19c0155eaf40037566b7df961b98ab4f10b7b341646a711d41",
+        "NeutralDocument.json": "f24252539e9c5e8df55437037790f47ea354c6d15a70e6a485c2c20839a42def",
+        "Request.json": "dd3849931e07adad705007025e008cca9df51791e3e785514ede9f8a6f474a97"
+      },
+      "bytes": 95965,
+      "candidate_sha256": "d1b25c1206634963b7cc15d57afbf1633d43a991fc73cf89036e3a2c61ff90c9",
+      "case": "PerSideControl",
+      "distance_parameter": "fusion:0:1123",
+      "independent_source_geometry": {
+        "build": "2706.1.17",
+        "path": "re/Fusion/Reconstruction/CircularSpans/Controls/Half/DiscHalf.f3d",
+        "sha256": "706ee7d995e5bee9bfb82ec8427466faf8b2d6510e5b718129081d67ea31ca43"
+      },
+      "input": [
+        20,
+        15,
+        10,
+        20,
+        "symmetric_half"
+      ],
+      "mode": "symmetric_half",
+      "refusals": {
+        "AliasedBinding.f3d": "Native parameter binding is not reciprocal",
+        "InvertedMeasurement.f3d": "Native Fusion saved geometry or parameter values disagree"
+      },
+      "root_ordinals": {
+        "profile": 2,
+        "sketch": 3,
+        "solid": 1
+      },
+      "shared_taper_parameter": "fusion:0:1126",
+      "station_mm": [
+        -20.0,
+        20.0
+      ],
+      "status": "passed",
+      "strict_read_only": true,
+      "true_height_mm": 40,
+      "user_parameter_count": 0,
+      "volume_mm3": 12566.370614359173
+    },
+    {
+      "area_mm2": 671.908128786517,
+      "artifacts": {
+        "AliasedBinding.f3d": "dab0a4775f6773598ed308c319e3dd62da0cd07afbd9c3d2adf35c0935340aec",
+        "Candidate.f3d": "15e541486ba7570fbc0dc474771986c4a7881a7cab4d0ad97a7d1beb858455d1",
+        "InvertedMeasurement.f3d": "dfd84780e2da72534923681a6d423d96455346ec51e3ef9122e01c8e757de04d",
+        "NeutralDocument.json": "769820bef9c7a2416f79d4453abc66afda2041fd2ff58ba7c397baed246aa817",
+        "Request.json": "0c5aad3a92718ea2feee1199f09d5774412367da60cf5f39caa518114d80953a"
+      },
+      "bytes": 95971,
+      "candidate_sha256": "15e541486ba7570fbc0dc474771986c4a7881a7cab4d0ad97a7d1beb858455d1",
+      "case": "FullFractional",
+      "distance_parameter": "fusion:0:1123",
+      "input": [
+        -19.875,
+        13.625,
+        7.375,
+        7.125,
+        "symmetric_full"
+      ],
+      "mode": "symmetric_full",
+      "refusals": {
+        "AliasedBinding.f3d": "Native parameter binding is not reciprocal",
+        "InvertedMeasurement.f3d": "Native Fusion saved geometry or parameter values disagree"
+      },
+      "root_ordinals": {
+        "profile": 2,
+        "sketch": 3,
+        "solid": 1
+      },
+      "shared_taper_parameter": "fusion:0:1126",
+      "station_mm": [
+        -3.5625,
+        3.5625
+      ],
+      "status": "passed",
+      "strict_read_only": true,
+      "true_height_mm": 7.125,
+      "user_parameter_count": 0,
+      "volume_mm3": 1217.4714639596211
+    },
+    {
+      "area_mm2": 1113.2037218454582,
+      "artifacts": {
+        "AliasedBinding.f3d": "1ef5a18196e846f950c5cad37507810db855a99ec205acdf41d13ef333729dd3",
+        "Candidate.f3d": "1b814c2ec9d6a9feb3f201d96c68861a8225b058af85d4acf6f0082d7b562992",
+        "InvertedMeasurement.f3d": "6926c9ade128ac8b12a776249a10e63068a43b07f50d143a0942799a9d0a87ab",
+        "NeutralDocument.json": "ce0233231ff9791d02debe41a5381e355d0c98c9ccc8ee24f51f520b5fe2893c",
+        "Request.json": "1f5dc0f62c4fb2a27f3f33b371f9954f5eac5afcbeffb594f0a0d0c979c75128"
+      },
+      "bytes": 95991,
+      "candidate_sha256": "1b814c2ec9d6a9feb3f201d96c68861a8225b058af85d4acf6f0082d7b562992",
+      "case": "PerSideFractional",
+      "distance_parameter": "fusion:0:1123",
+      "input": [
+        23.125,
+        -17.375,
+        2.875,
+        29.375,
+        "symmetric_half"
+      ],
+      "mode": "symmetric_half",
+      "refusals": {
+        "AliasedBinding.f3d": "Native parameter binding is not reciprocal",
+        "InvertedMeasurement.f3d": "Native Fusion saved geometry or parameter values disagree"
+      },
+      "root_ordinals": {
+        "profile": 2,
+        "sketch": 3,
+        "solid": 1
+      },
+      "shared_taper_parameter": "fusion:0:1126",
+      "station_mm": [
+        -29.375,
+        29.375
+      ],
+      "status": "passed",
+      "strict_read_only": true,
+      "true_height_mm": 58.75,
+      "user_parameter_count": 0,
+      "volume_mm3": 1525.5745731680279
+    }
+  ],
+  "sdk_revision": "ad03a5c3becaaf1730b88c7b0ca90b462da26d3d",
+  "vendor_loadable": false
+}

@@ -67,6 +67,8 @@ The zero-offset refusal described by PR #395 applies to its frozen reader `91a73
 
 The repaired tree combines cleanly with that exact candidate, which subsequently became main as `2df599a77d33a9c994855766f4471d88539bf394`. The branch integrates it only after its verified merge. The complete predecessor campaign sections survive unchanged; SDK/CLI source, conversion integration cases and the sealed reader evidence remain byte-identical to reader head `27cf985620fe79b3d1b6642e77029935b57ce1b6`.
 
+The [principal-frame extension](FusionPrincipalOffsetReader.md) records the separately qualified XZ and YZ source slice and its unchanged inspection-only boundary.
+
 Queue candidate `5d13419f2a4cc394ef91118010f543382a32f53e` retained the
 partial outcome for the legacy negative-offset control but changed its exact
 strict-refusal diagnostic. The unsupported-family branch now reuses the

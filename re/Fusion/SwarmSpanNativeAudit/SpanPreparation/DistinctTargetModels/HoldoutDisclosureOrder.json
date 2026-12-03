@@ -1,0 +1,34 @@
+{
+  "schema": "fusion-direct-modern-mapping-disclosure-order-v1",
+  "times_utc": {
+    "green_d1_dispatch_created": "2026-12-01T15:52:50.3173380Z",
+    "green_d1_edited_payload_created": "2026-12-01T15:53:18.4817238Z",
+    "green_d1_edited_transport_written": "2026-12-01T15:53:18.5117315Z",
+    "native_owner_green_d1_edited_strict_audit_written": "2026-12-01T15:53:24.2080026Z",
+    "native_owner_green_d1_restored_strict_audit_written": "2026-12-01T15:54:00.5737363Z",
+    "blue_mapping_assessment_created": "2026-12-01T15:54:28.7718585Z",
+    "blue_mapping_assessment_frozen": "2026-12-01T15:54:28.7926818Z",
+    "green_d3_dispatch_created": "2026-12-01T15:54:31.9287206Z",
+    "green_d3_edited_payload_created": "2026-12-01T15:55:00.0820409Z",
+    "mapping_reviewer_first_recorded_green_payload_read_request": "2026-12-01T15:56:10.827Z",
+    "mapping_reviewer_first_green_payload_report_logged": "2026-12-01T15:56:21.218Z",
+    "green_terminal_native_summary_written": "2026-12-01T15:56:40.5128911Z",
+    "package_green_comparison_report_written": "2026-12-01T15:58:14.1846597Z",
+    "package_green_live_role_audit_written": "2026-12-01T16:00:34.0737510Z"
+  },
+  "evidence_digests": {
+    "blue_hypothesis_source_revision": "13a25915cddb72b117ae37354bd86ccfea9deebf",
+    "blue_mapping_assessment": "0e7179094b850d0e20d59afb2fd8d8d7a11939099376a5cc93e57a56bb8df03d",
+    "green_d1_dispatch": "a9e2ca04340ad46eaeb3377dcb8e8d9f83191f1444fa13f5c73f12e4f320d338",
+    "green_d1_edited_native_owner_strict_audit": "03134d6db7c768c340964ceb20847e973a8ace547bf5ebf1461e58a26d1adcb3",
+    "green_d1_restored_native_owner_strict_audit": "d93efdb61e67f98f974661e5768ff7d2a59dbc98d817487478017410903da497",
+    "green_d3_dispatch": "c5ba47a97dd43538144f154bb7e9f4d8f79b9ece48c8728ae2e163d1032861c0",
+    "green_terminal_native_summary": "9e4c7fbb3c2a09b8627893a1e0a626016c5819ac918bfdaf02dc55b67da36350",
+    "package_green_mapping_comparison": "dc6ae40bfca7d70e043c74bbd7b0e01f8d39b862fab2b976f19c31c1961622de",
+    "package_green_live_role_audit": "9169914a966a70eeffed48a6bedae42d3dcc7b575b6865ffdb05858da4120f16"
+  },
+  "read_timing_source": "First saved-byte read was bracketed by the mapping reviewer tool request and report log for call_ecae2cad3f6a42c5839d11919bbe2a0b. The precise operating-system read time was not recorded. Other times are UTC file metadata from the evidence host.",
+  "ordering_scope": "The mapping reviewer froze the predicates before reading Green saved payloads. The sole native owner had already produced and strictly read D1 before the freeze. This evidence establishes reviewer ordering only, with no claim of global artifact unavailability.",
+  "texture_origin_model_proved": false,
+  "public_conversion_qualified": false
+}

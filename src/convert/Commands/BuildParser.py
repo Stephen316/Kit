@@ -1,3 +1,4 @@
+from convert.Commands.FusionCommandArgs import AddFusionMut
 from argparse import ArgumentParser
 from pathlib import Path as FilePath
 
@@ -55,6 +56,17 @@ def BuildParser(VersionText: str | None = None) -> ArgumentParser:
         help="Cross check two decoded folders with kit compare LEFT RIGHT",
         allow_abbrev=False,
     )
+    Candidate = Commands.add_parser(
+        "prepare-fusion",
+        help="Prepare an unqualified Fusion circular span candidate for measurement",
+        allow_abbrev=False,
+    )
+    Published = Commands.add_parser(
+        "publish-fusion",
+        help="Publish an exact qualified Fusion circular span candidate",
+        allow_abbrev=False,
+    )
+    AddFusionMut(Candidate, Published)
     Research = Commands.add_parser(
         "research",
         help="Run PR94 deterministic research tools from a trusted checkout",

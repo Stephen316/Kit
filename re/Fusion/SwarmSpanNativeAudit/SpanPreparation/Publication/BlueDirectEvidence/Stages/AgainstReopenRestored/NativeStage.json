@@ -1,0 +1,3273 @@
+{
+  "stage": "ProbeD3ReopenRestored",
+  "case": "TargetBlueDiscoveryControlRoleRetryV2",
+  "application_build": "2706.1.17",
+  "pid": 5460,
+  "input_sha256": "ba93ac68c595de8aefcc7704398f2dfbab821257e96bd1295834517dfe037724",
+  "documents_before": 0,
+  "observations": {
+    "opened": {
+      "bodies": [
+        {
+          "name": "Blue target cylinder",
+          "solid": true,
+          "volume_cm3": 0.7297913598365626,
+          "area_cm2": 5.284257018108457,
+          "center_cm": [
+            -1.7125000000653547,
+            2.3625,
+            0.45187500000000014
+          ],
+          "min_cm": [
+            -2.025,
+            2.05,
+            -0.7375
+          ],
+          "max_cm": [
+            -1.4,
+            2.675,
+            1.64125
+          ],
+          "faces": 3,
+          "edges": 2,
+          "vertices": 2,
+          "surface_types": [
+            0,
+            0,
+            1
+          ],
+          "material": {
+            "id": "7816ffdc-a7ed-4b5a-8d75-434ab6221f73",
+            "name": "Preparation target blue"
+          },
+          "appearance": {
+            "id": "5eb30179-99af-517a-ac58-81a3cfa20cb8",
+            "name": "Preparation target blue Appearance"
+          },
+          "mass_kg": 0.001032654774168736,
+          "density_kg_per_cm3": 0.001415,
+          "appearance_rgba": [
+            0,
+            0,
+            255,
+            255
+          ]
+        }
+      ],
+      "parameters": [
+        {
+          "name": "d1",
+          "expression": "16.41250 mm",
+          "value": 1.6412500000000003,
+          "unit": "mm",
+          "role": "AlongDistance"
+        },
+        {
+          "name": "d2",
+          "expression": "0.0 deg",
+          "value": 0.0,
+          "unit": "deg",
+          "role": "TaperAngle"
+        },
+        {
+          "name": "d3",
+          "expression": "7.37500 mm",
+          "value": 0.7375,
+          "unit": "mm",
+          "role": "AgainstDistance"
+        },
+        {
+          "name": "d4",
+          "expression": "0.0 deg",
+          "value": 0.0,
+          "unit": "deg",
+          "role": "Side2TaperAngle"
+        }
+      ],
+      "timeline": [
+        {
+          "name": "Displaced blue circle",
+          "health": 0,
+          "message": "",
+          "type": "adsk::fusion::Sketch",
+          "suppressed": false
+        },
+        {
+          "name": "Blue unequal span",
+          "health": 0,
+          "message": "",
+          "type": "adsk::fusion::ExtrudeFeature",
+          "suppressed": false
+        }
+      ],
+      "sketches": [
+        {
+          "name": "Displaced blue circle",
+          "profiles": 1,
+          "curves": 1,
+          "dimensions": 0,
+          "constraints": 0,
+          "fully_constrained": false
+        }
+      ],
+      "profiles": [
+        1
+      ],
+      "parametric": true,
+      "user_parameter_count": 0,
+      "literal_measurement": {
+        "actual": {
+          "driver_cm": {
+            "d1": "0x1.a428f5c28f5c4p+0",
+            "d3": "0x1.799999999999ap-1"
+          },
+          "driver_expression": {
+            "d1": "16.41250 mm",
+            "d3": "7.37500 mm"
+          },
+          "cap_cm": {
+            "planar_face_origins": [
+              "-0x1.799999999999ap-1",
+              "0x1.a428f5c28f5c4p+0"
+            ],
+            "rim_curve_centers": [
+              "-0x1.799999999999ap-1",
+              "0x1.a428f5c28f5c4p+0"
+            ],
+            "seam_vertex_positions": [
+              "-0x1.799999999999ap-1",
+              "0x1.a428f5c28f5c4p+0"
+            ],
+            "body_bounds": [
+              "-0x1.799999999999ap-1",
+              "0x1.a428f5c28f5c3p+0"
+            ]
+          }
+        },
+        "expected": {
+          "driver_cm": {
+            "d1": "0x1.a428f5c28f5c4p+0",
+            "d3": "0x1.799999999999ap-1"
+          },
+          "cap_cm": [
+            "-0x1.799999999999ap-1",
+            "0x1.a428f5c28f5c4p+0"
+          ]
+        },
+        "expected_expressions": {
+          "d1": "16.41250 mm",
+          "d3": "7.37500 mm"
+        },
+        "checks": {
+          "driver_cm_exact": true,
+          "driver_expression_exact": true,
+          "planar_face_origins_exact": true,
+          "rim_curve_centers_exact": true,
+          "seam_vertex_positions_exact": true,
+          "body_bounds_exact": false
+        },
+        "exact": false
+      },
+      "native_scene": {
+        "document_display_name": "Untitled",
+        "root_component_name": "Untitled",
+        "parameter_created_by": {
+          "d1": {
+            "name": "Blue unequal span",
+            "object_type": "adsk::fusion::ExtrudeFeature"
+          },
+          "d2": {
+            "name": "Blue unequal span",
+            "object_type": "adsk::fusion::ExtrudeFeature"
+          },
+          "d3": {
+            "name": "Blue unequal span",
+            "object_type": "adsk::fusion::ExtrudeFeature"
+          },
+          "d4": {
+            "name": "Blue unequal span",
+            "object_type": "adsk::fusion::ExtrudeFeature"
+          }
+        },
+        "feature_parameter_bindings": {
+          "d1": "d1",
+          "d2": "d2",
+          "d3": "d3",
+          "d4": "d4"
+        },
+        "feature_name": "Blue unequal span",
+        "feature_body_names": [
+          "Blue target cylinder"
+        ],
+        "body_appearance_source": {
+          "value": 1,
+          "name": "BodyAppearanceSource"
+        },
+        "face_appearances": [
+          {
+            "surface_type": 0,
+            "appearance": {
+              "id": "5eb30179-99af-517a-ac58-81a3cfa20cb8",
+              "name": "Preparation target blue Appearance"
+            },
+            "source": {
+              "value": 1,
+              "name": "BodyAppearanceSource"
+            },
+            "finish": {
+              "id": "5eb30179-99af-517a-ac58-81a3cfa20cb8",
+              "name": "Preparation target blue Appearance",
+              "valid": true,
+              "roughness": 0.2,
+              "hasTexture": false,
+              "isUsed": true,
+              "effective_rgba": [
+                0,
+                0,
+                255,
+                255
+              ],
+              "properties": {
+                "interior_model": {
+                  "name": "Material Type",
+                  "object_type": "adsk::core::IntegerProperty",
+                  "read_only": false,
+                  "value": 0
+                },
+                "opaque_albedo": {
+                  "name": "Color",
+                  "object_type": "adsk::core::ColorProperty",
+                  "read_only": false,
+                  "value": [
+                    0,
+                    0,
+                    255,
+                    255
+                  ]
+                },
+                "opaque_albedo_colorspace": {
+                  "name": "Color space",
+                  "object_type": "adsk::core::ChoiceProperty",
+                  "read_only": false,
+                  "value": "colorspace_not_specified"
+                },
+                "opaque_albedo_urn": {
+                  "name": "URN",
+                  "object_type": "adsk::core::StringProperty",
+                  "read_only": false,
+                  "value": ""
+                },
+                "opaque_emission": {
+                  "name": "Emission",
+                  "object_type": "adsk::core::BooleanProperty",
+                  "read_only": false,
+                  "value": false
+                },
+                "opaque_f0": {
+                  "name": "Reflectance",
+                  "object_type": "adsk::core::FloatProperty",
+                  "read_only": false,
+                  "value": 0.02
+                },
+                "opaque_f0_urn": {
+                  "name": "URN",
+                  "object_type": "adsk::core::StringProperty",
+                  "read_only": false,
+                  "value": ""
+                },
+                "opaque_luminance": {
+                  "name": "Emissive Luminance",
+                  "object_type": "adsk::core::FloatProperty",
+                  "read_only": false,
+                  "value": 0.0
+                },
+                "opaque_luminance_modifier": {
+                  "name": "Luminance Scale",
+                  "object_type": "adsk::core::ColorProperty",
+                  "read_only": false,
+                  "value": [
+                    255,
+                    255,
+                    255,
+                    255
+                  ]
+                },
+                "opaque_luminance_modifier_colorspace": {
+                  "name": "Color space",
+                  "object_type": "adsk::core::ChoiceProperty",
+                  "read_only": false,
+                  "value": "colorspace_not_specified"
+                },
+                "opaque_luminance_modifier_urn": {
+                  "name": "URN",
+                  "object_type": "adsk::core::StringProperty",
+                  "read_only": false,
+                  "value": ""
+                },
+                "opaque_mfp": {
+                  "name": "Depth",
+                  "object_type": "adsk::core::FloatProperty",
+                  "read_only": false,
+                  "value": 0.5
+                },
+                "opaque_mfp_modifier": {
+                  "name": "Weight",
+                  "object_type": "adsk::core::ColorProperty",
+                  "read_only": false,
+                  "value": [
+                    255,
+                    255,
+                    255,
+                    255
+                  ]
+                },
+                "opaque_mfp_modifier_colorspace": {
+                  "name": "Color space",
+                  "object_type": "adsk::core::ChoiceProperty",
+                  "read_only": false,
+                  "value": "colorspace_not_specified"
+                },
+                "opaque_mfp_modifier_urn": {
+                  "name": "URN",
+                  "object_type": "adsk::core::StringProperty",
+                  "read_only": false,
+                  "value": ""
+                },
+                "opaque_translucency": {
+                  "name": "Translucency",
+                  "object_type": "adsk::core::BooleanProperty",
+                  "read_only": false,
+                  "value": false
+                },
+                "surface_albedo": {
+                  "name": "Color",
+                  "object_type": "adsk::core::ColorProperty",
+                  "read_only": false,
+                  "value": [
+                    255,
+                    255,
+                    255,
+                    255
+                  ]
+                },
+                "surface_albedo_colorspace": {
+                  "name": "Color space",
+                  "object_type": "adsk::core::ChoiceProperty",
+                  "read_only": false,
+                  "value": "colorspace_not_specified"
+                },
+                "surface_albedo_urn": {
+                  "name": "URN",
+                  "object_type": "adsk::core::StringProperty",
+                  "read_only": false,
+                  "value": ""
+                },
+                "surface_anisotropy": {
+                  "name": "Anisotropy",
+                  "object_type": "adsk::core::FloatProperty",
+                  "read_only": false,
+                  "value": 0.0
+                },
+                "surface_anisotropy_urn": {
+                  "name": "URN",
+                  "object_type": "adsk::core::StringProperty",
+                  "read_only": false,
+                  "value": ""
+                },
+                "surface_cutout": {
+                  "name": "Image",
+                  "object_type": "adsk::core::AppearanceTextureProperty",
+                  "read_only": false,
+                  "value": null
+                },
+                "surface_cutout_urn": {
+                  "name": "URN",
+                  "object_type": "adsk::core::StringProperty",
+                  "read_only": false,
+                  "value": ""
+                },
+                "surface_ndf_type": {
+                  "name": "NDF",
+                  "object_type": "adsk::core::ChoiceProperty",
+                  "read_only": false,
+                  "value": "surface_ndf_ggx"
+                },
+                "surface_normal": {
+                  "name": "Image",
+                  "object_type": "adsk::core::AppearanceTextureProperty",
+                  "read_only": false,
+                  "value": null
+                },
+                "surface_normal_urn": {
+                  "name": "URN",
+                  "object_type": "adsk::core::StringProperty",
+                  "read_only": false,
+                  "value": ""
+                },
+                "surface_rotation": {
+                  "name": "Rotation",
+                  "object_type": "adsk::core::FloatProperty",
+                  "read_only": false,
+                  "value": 0.0
+                },
+                "surface_rotation_urn": {
+                  "name": "URN",
+                  "object_type": "adsk::core::StringProperty",
+                  "read_only": false,
+                  "value": ""
+                },
+                "surface_roughness": {
+                  "name": "Roughness",
+                  "object_type": "adsk::core::FloatProperty",
+                  "read_only": false,
+                  "value": 0.2
+                },
+                "surface_roughness_urn": {
+                  "name": "URN",
+                  "object_type": "adsk::core::StringProperty",
+                  "read_only": false,
+                  "value": ""
+                }
+              }
+            }
+          },
+          {
+            "surface_type": 1,
+            "appearance": {
+              "id": "5eb30179-99af-517a-ac58-81a3cfa20cb8",
+              "name": "Preparation target blue Appearance"
+            },
+            "source": {
+              "value": 1,
+              "name": "BodyAppearanceSource"
+            },
+            "finish": {
+              "id": "5eb30179-99af-517a-ac58-81a3cfa20cb8",
+              "name": "Preparation target blue Appearance",
+              "valid": true,
+              "roughness": 0.2,
+              "hasTexture": false,
+              "isUsed": true,
+              "effective_rgba": [
+                0,
+                0,
+                255,
+                255
+              ],
+              "properties": {
+                "interior_model": {
+                  "name": "Material Type",
+                  "object_type": "adsk::core::IntegerProperty",
+                  "read_only": false,
+                  "value": 0
+                },
+                "opaque_albedo": {
+                  "name": "Color",
+                  "object_type": "adsk::core::ColorProperty",
+                  "read_only": false,
+                  "value": [
+                    0,
+                    0,
+                    255,
+                    255
+                  ]
+                },
+                "opaque_albedo_colorspace": {
+                  "name": "Color space",
+                  "object_type": "adsk::core::ChoiceProperty",
+                  "read_only": false,
+                  "value": "colorspace_not_specified"
+                },
+                "opaque_albedo_urn": {
+                  "name": "URN",
+                  "object_type": "adsk::core::StringProperty",
+                  "read_only": false,
+                  "value": ""
+                },
+                "opaque_emission": {
+                  "name": "Emission",
+                  "object_type": "adsk::core::BooleanProperty",
+                  "read_only": false,
+                  "value": false
+                },
+                "opaque_f0": {
+                  "name": "Reflectance",
+                  "object_type": "adsk::core::FloatProperty",
+                  "read_only": false,
+                  "value": 0.02
+                },
+                "opaque_f0_urn": {
+                  "name": "URN",
+                  "object_type": "adsk::core::StringProperty",
+                  "read_only": false,
+                  "value": ""
+                },
+                "opaque_luminance": {
+                  "name": "Emissive Luminance",
+                  "object_type": "adsk::core::FloatProperty",
+                  "read_only": false,
+                  "value": 0.0
+                },
+                "opaque_luminance_modifier": {
+                  "name": "Luminance Scale",
+                  "object_type": "adsk::core::ColorProperty",
+                  "read_only": false,
+                  "value": [
+                    255,
+                    255,
+                    255,
+                    255
+                  ]
+                },
+                "opaque_luminance_modifier_colorspace": {
+                  "name": "Color space",
+                  "object_type": "adsk::core::ChoiceProperty",
+                  "read_only": false,
+                  "value": "colorspace_not_specified"
+                },
+                "opaque_luminance_modifier_urn": {
+                  "name": "URN",
+                  "object_type": "adsk::core::StringProperty",
+                  "read_only": false,
+                  "value": ""
+                },
+                "opaque_mfp": {
+                  "name": "Depth",
+                  "object_type": "adsk::core::FloatProperty",
+                  "read_only": false,
+                  "value": 0.5
+                },
+                "opaque_mfp_modifier": {
+                  "name": "Weight",
+                  "object_type": "adsk::core::ColorProperty",
+                  "read_only": false,
+                  "value": [
+                    255,
+                    255,
+                    255,
+                    255
+                  ]
+                },
+                "opaque_mfp_modifier_colorspace": {
+                  "name": "Color space",
+                  "object_type": "adsk::core::ChoiceProperty",
+                  "read_only": false,
+                  "value": "colorspace_not_specified"
+                },
+                "opaque_mfp_modifier_urn": {
+                  "name": "URN",
+                  "object_type": "adsk::core::StringProperty",
+                  "read_only": false,
+                  "value": ""
+                },
+                "opaque_translucency": {
+                  "name": "Translucency",
+                  "object_type": "adsk::core::BooleanProperty",
+                  "read_only": false,
+                  "value": false
+                },
+                "surface_albedo": {
+                  "name": "Color",
+                  "object_type": "adsk::core::ColorProperty",
+                  "read_only": false,
+                  "value": [
+                    255,
+                    255,
+                    255,
+                    255
+                  ]
+                },
+                "surface_albedo_colorspace": {
+                  "name": "Color space",
+                  "object_type": "adsk::core::ChoiceProperty",
+                  "read_only": false,
+                  "value": "colorspace_not_specified"
+                },
+                "surface_albedo_urn": {
+                  "name": "URN",
+                  "object_type": "adsk::core::StringProperty",
+                  "read_only": false,
+                  "value": ""
+                },
+                "surface_anisotropy": {
+                  "name": "Anisotropy",
+                  "object_type": "adsk::core::FloatProperty",
+                  "read_only": false,
+                  "value": 0.0
+                },
+                "surface_anisotropy_urn": {
+                  "name": "URN",
+                  "object_type": "adsk::core::StringProperty",
+                  "read_only": false,
+                  "value": ""
+                },
+                "surface_cutout": {
+                  "name": "Image",
+                  "object_type": "adsk::core::AppearanceTextureProperty",
+                  "read_only": false,
+                  "value": null
+                },
+                "surface_cutout_urn": {
+                  "name": "URN",
+                  "object_type": "adsk::core::StringProperty",
+                  "read_only": false,
+                  "value": ""
+                },
+                "surface_ndf_type": {
+                  "name": "NDF",
+                  "object_type": "adsk::core::ChoiceProperty",
+                  "read_only": false,
+                  "value": "surface_ndf_ggx"
+                },
+                "surface_normal": {
+                  "name": "Image",
+                  "object_type": "adsk::core::AppearanceTextureProperty",
+                  "read_only": false,
+                  "value": null
+                },
+                "surface_normal_urn": {
+                  "name": "URN",
+                  "object_type": "adsk::core::StringProperty",
+                  "read_only": false,
+                  "value": ""
+                },
+                "surface_rotation": {
+                  "name": "Rotation",
+                  "object_type": "adsk::core::FloatProperty",
+                  "read_only": false,
+                  "value": 0.0
+                },
+                "surface_rotation_urn": {
+                  "name": "URN",
+                  "object_type": "adsk::core::StringProperty",
+                  "read_only": false,
+                  "value": ""
+                },
+                "surface_roughness": {
+                  "name": "Roughness",
+                  "object_type": "adsk::core::FloatProperty",
+                  "read_only": false,
+                  "value": 0.2
+                },
+                "surface_roughness_urn": {
+                  "name": "URN",
+                  "object_type": "adsk::core::StringProperty",
+                  "read_only": false,
+                  "value": ""
+                }
+              }
+            }
+          },
+          {
+            "surface_type": 0,
+            "appearance": {
+              "id": "5eb30179-99af-517a-ac58-81a3cfa20cb8",
+              "name": "Preparation target blue Appearance"
+            },
+            "source": {
+              "value": 1,
+              "name": "BodyAppearanceSource"
+            },
+            "finish": {
+              "id": "5eb30179-99af-517a-ac58-81a3cfa20cb8",
+              "name": "Preparation target blue Appearance",
+              "valid": true,
+              "roughness": 0.2,
+              "hasTexture": false,
+              "isUsed": true,
+              "effective_rgba": [
+                0,
+                0,
+                255,
+                255
+              ],
+              "properties": {
+                "interior_model": {
+                  "name": "Material Type",
+                  "object_type": "adsk::core::IntegerProperty",
+                  "read_only": false,
+                  "value": 0
+                },
+                "opaque_albedo": {
+                  "name": "Color",
+                  "object_type": "adsk::core::ColorProperty",
+                  "read_only": false,
+                  "value": [
+                    0,
+                    0,
+                    255,
+                    255
+                  ]
+                },
+                "opaque_albedo_colorspace": {
+                  "name": "Color space",
+                  "object_type": "adsk::core::ChoiceProperty",
+                  "read_only": false,
+                  "value": "colorspace_not_specified"
+                },
+                "opaque_albedo_urn": {
+                  "name": "URN",
+                  "object_type": "adsk::core::StringProperty",
+                  "read_only": false,
+                  "value": ""
+                },
+                "opaque_emission": {
+                  "name": "Emission",
+                  "object_type": "adsk::core::BooleanProperty",
+                  "read_only": false,
+                  "value": false
+                },
+                "opaque_f0": {
+                  "name": "Reflectance",
+                  "object_type": "adsk::core::FloatProperty",
+                  "read_only": false,
+                  "value": 0.02
+                },
+                "opaque_f0_urn": {
+                  "name": "URN",
+                  "object_type": "adsk::core::StringProperty",
+                  "read_only": false,
+                  "value": ""
+                },
+                "opaque_luminance": {
+                  "name": "Emissive Luminance",
+                  "object_type": "adsk::core::FloatProperty",
+                  "read_only": false,
+                  "value": 0.0
+                },
+                "opaque_luminance_modifier": {
+                  "name": "Luminance Scale",
+                  "object_type": "adsk::core::ColorProperty",
+                  "read_only": false,
+                  "value": [
+                    255,
+                    255,
+                    255,
+                    255
+                  ]
+                },
+                "opaque_luminance_modifier_colorspace": {
+                  "name": "Color space",
+                  "object_type": "adsk::core::ChoiceProperty",
+                  "read_only": false,
+                  "value": "colorspace_not_specified"
+                },
+                "opaque_luminance_modifier_urn": {
+                  "name": "URN",
+                  "object_type": "adsk::core::StringProperty",
+                  "read_only": false,
+                  "value": ""
+                },
+                "opaque_mfp": {
+                  "name": "Depth",
+                  "object_type": "adsk::core::FloatProperty",
+                  "read_only": false,
+                  "value": 0.5
+                },
+                "opaque_mfp_modifier": {
+                  "name": "Weight",
+                  "object_type": "adsk::core::ColorProperty",
+                  "read_only": false,
+                  "value": [
+                    255,
+                    255,
+                    255,
+                    255
+                  ]
+                },
+                "opaque_mfp_modifier_colorspace": {
+                  "name": "Color space",
+                  "object_type": "adsk::core::ChoiceProperty",
+                  "read_only": false,
+                  "value": "colorspace_not_specified"
+                },
+                "opaque_mfp_modifier_urn": {
+                  "name": "URN",
+                  "object_type": "adsk::core::StringProperty",
+                  "read_only": false,
+                  "value": ""
+                },
+                "opaque_translucency": {
+                  "name": "Translucency",
+                  "object_type": "adsk::core::BooleanProperty",
+                  "read_only": false,
+                  "value": false
+                },
+                "surface_albedo": {
+                  "name": "Color",
+                  "object_type": "adsk::core::ColorProperty",
+                  "read_only": false,
+                  "value": [
+                    255,
+                    255,
+                    255,
+                    255
+                  ]
+                },
+                "surface_albedo_colorspace": {
+                  "name": "Color space",
+                  "object_type": "adsk::core::ChoiceProperty",
+                  "read_only": false,
+                  "value": "colorspace_not_specified"
+                },
+                "surface_albedo_urn": {
+                  "name": "URN",
+                  "object_type": "adsk::core::StringProperty",
+                  "read_only": false,
+                  "value": ""
+                },
+                "surface_anisotropy": {
+                  "name": "Anisotropy",
+                  "object_type": "adsk::core::FloatProperty",
+                  "read_only": false,
+                  "value": 0.0
+                },
+                "surface_anisotropy_urn": {
+                  "name": "URN",
+                  "object_type": "adsk::core::StringProperty",
+                  "read_only": false,
+                  "value": ""
+                },
+                "surface_cutout": {
+                  "name": "Image",
+                  "object_type": "adsk::core::AppearanceTextureProperty",
+                  "read_only": false,
+                  "value": null
+                },
+                "surface_cutout_urn": {
+                  "name": "URN",
+                  "object_type": "adsk::core::StringProperty",
+                  "read_only": false,
+                  "value": ""
+                },
+                "surface_ndf_type": {
+                  "name": "NDF",
+                  "object_type": "adsk::core::ChoiceProperty",
+                  "read_only": false,
+                  "value": "surface_ndf_ggx"
+                },
+                "surface_normal": {
+                  "name": "Image",
+                  "object_type": "adsk::core::AppearanceTextureProperty",
+                  "read_only": false,
+                  "value": null
+                },
+                "surface_normal_urn": {
+                  "name": "URN",
+                  "object_type": "adsk::core::StringProperty",
+                  "read_only": false,
+                  "value": ""
+                },
+                "surface_rotation": {
+                  "name": "Rotation",
+                  "object_type": "adsk::core::FloatProperty",
+                  "read_only": false,
+                  "value": 0.0
+                },
+                "surface_rotation_urn": {
+                  "name": "URN",
+                  "object_type": "adsk::core::StringProperty",
+                  "read_only": false,
+                  "value": ""
+                },
+                "surface_roughness": {
+                  "name": "Roughness",
+                  "object_type": "adsk::core::FloatProperty",
+                  "read_only": false,
+                  "value": 0.2
+                },
+                "surface_roughness_urn": {
+                  "name": "URN",
+                  "object_type": "adsk::core::StringProperty",
+                  "read_only": false,
+                  "value": ""
+                }
+              }
+            }
+          }
+        ],
+        "physical_material": {
+          "id": "7816ffdc-a7ed-4b5a-8d75-434ab6221f73",
+          "name": "Preparation target blue",
+          "valid": true,
+          "properties": {
+            "physmat_Comments": {
+              "name": "Comments",
+              "object_type": "adsk::core::StringProperty",
+              "read_only": false,
+              "value": ""
+            },
+            "physmat_Cost": {
+              "name": "Cost",
+              "object_type": "adsk::core::StringProperty",
+              "read_only": false,
+              "value": ""
+            },
+            "physmat_Keynote": {
+              "name": "Keynote",
+              "object_type": "adsk::core::StringProperty",
+              "read_only": false,
+              "value": ""
+            },
+            "physmat_Keywords": {
+              "name": "Keywords",
+              "object_type": "adsk::core::StringProperty",
+              "read_only": false,
+              "value": ""
+            },
+            "physmat_Label": {
+              "name": "Label",
+              "object_type": "adsk::core::StringProperty",
+              "read_only": false,
+              "value": "Preparation target blue"
+            },
+            "physmat_Manufacturer": {
+              "name": "Manufacturer",
+              "object_type": "adsk::core::StringProperty",
+              "read_only": false,
+              "value": ""
+            },
+            "physmat_Mark": {
+              "name": "Mark",
+              "object_type": "adsk::core::StringProperty",
+              "read_only": false,
+              "value": ""
+            },
+            "physmat_Model": {
+              "name": "Model",
+              "object_type": "adsk::core::StringProperty",
+              "read_only": false,
+              "value": ""
+            },
+            "physmat_Type": {
+              "name": "Type",
+              "object_type": "adsk::core::ChoiceProperty",
+              "read_only": false,
+              "value": "physmat_generic"
+            },
+            "physmat_URL": {
+              "name": "URL",
+              "object_type": "adsk::core::StringProperty",
+              "read_only": false,
+              "value": ""
+            },
+            "physmat_class": {
+              "name": "Class",
+              "object_type": "adsk::core::StringProperty",
+              "read_only": false,
+              "value": ""
+            },
+            "physmat_classification": {
+              "name": "physmat_classification",
+              "object_type": "adsk::core::StringProperty",
+              "read_only": false,
+              "value": ""
+            },
+            "common_Shared_Asset": {
+              "name": "Sharing",
+              "object_type": "adsk::core::ChoiceProperty",
+              "read_only": false,
+              "value": "common_shared"
+            },
+            "structural_Damping_coefficient": {
+              "name": "Damping Coefficient",
+              "object_type": "adsk::core::FloatProperty",
+              "read_only": false,
+              "value": 0.0
+            },
+            "structural_Density": {
+              "name": "Density",
+              "object_type": "adsk::core::FloatProperty",
+              "read_only": false,
+              "value": 1415.0
+            },
+            "structural_ExternalMaterialID": {
+              "name": "External Material ID",
+              "object_type": "adsk::core::StringProperty",
+              "read_only": false,
+              "value": ""
+            },
+            "structural_Specific_heat": {
+              "name": "Specific Heat",
+              "object_type": "adsk::core::FloatProperty",
+              "read_only": false,
+              "value": 1.0
+            },
+            "structural_Thermal_conductivity": {
+              "name": "Thermal Conductivity",
+              "object_type": "adsk::core::FloatProperty",
+              "read_only": false,
+              "value": 1.0
+            },
+            "structural_subclass": {
+              "name": "Subclass",
+              "object_type": "adsk::core::StringProperty",
+              "read_only": false,
+              "value": ""
+            }
+          },
+          "intrinsic_appearance": {
+            "id": "2c48264d-04a8-41a7-8a4c-b4681e12da7a",
+            "name": "Preparation target blue Intrinsic",
+            "valid": true,
+            "roughness": 0.2,
+            "hasTexture": false,
+            "isUsed": false,
+            "effective_rgba": [
+              255,
+              255,
+              255,
+              255
+            ],
+            "properties": {
+              "interior_model": {
+                "name": "Material Type",
+                "object_type": "adsk::core::IntegerProperty",
+                "read_only": false,
+                "value": 0
+              },
+              "opaque_albedo": {
+                "name": "Color",
+                "object_type": "adsk::core::ColorProperty",
+                "read_only": false,
+                "value": [
+                  255,
+                  255,
+                  255,
+                  255
+                ]
+              },
+              "opaque_albedo_colorspace": {
+                "name": "Color space",
+                "object_type": "adsk::core::ChoiceProperty",
+                "read_only": false,
+                "value": "colorspace_not_specified"
+              },
+              "opaque_albedo_urn": {
+                "name": "URN",
+                "object_type": "adsk::core::StringProperty",
+                "read_only": false,
+                "value": ""
+              },
+              "opaque_emission": {
+                "name": "Emission",
+                "object_type": "adsk::core::BooleanProperty",
+                "read_only": false,
+                "value": false
+              },
+              "opaque_f0": {
+                "name": "Reflectance",
+                "object_type": "adsk::core::FloatProperty",
+                "read_only": false,
+                "value": 0.02
+              },
+              "opaque_f0_urn": {
+                "name": "URN",
+                "object_type": "adsk::core::StringProperty",
+                "read_only": false,
+                "value": ""
+              },
+              "opaque_luminance": {
+                "name": "Emissive Luminance",
+                "object_type": "adsk::core::FloatProperty",
+                "read_only": false,
+                "value": 0.0
+              },
+              "opaque_luminance_modifier": {
+                "name": "Luminance Scale",
+                "object_type": "adsk::core::ColorProperty",
+                "read_only": false,
+                "value": [
+                  255,
+                  255,
+                  255,
+                  255
+                ]
+              },
+              "opaque_luminance_modifier_colorspace": {
+                "name": "Color space",
+                "object_type": "adsk::core::ChoiceProperty",
+                "read_only": false,
+                "value": "colorspace_not_specified"
+              },
+              "opaque_luminance_modifier_urn": {
+                "name": "URN",
+                "object_type": "adsk::core::StringProperty",
+                "read_only": false,
+                "value": ""
+              },
+              "opaque_mfp": {
+                "name": "Depth",
+                "object_type": "adsk::core::FloatProperty",
+                "read_only": false,
+                "value": 0.5
+              },
+              "opaque_mfp_modifier": {
+                "name": "Weight",
+                "object_type": "adsk::core::ColorProperty",
+                "read_only": false,
+                "value": [
+                  255,
+                  255,
+                  255,
+                  255
+                ]
+              },
+              "opaque_mfp_modifier_colorspace": {
+                "name": "Color space",
+                "object_type": "adsk::core::ChoiceProperty",
+                "read_only": false,
+                "value": "colorspace_not_specified"
+              },
+              "opaque_mfp_modifier_urn": {
+                "name": "URN",
+                "object_type": "adsk::core::StringProperty",
+                "read_only": false,
+                "value": ""
+              },
+              "opaque_translucency": {
+                "name": "Translucency",
+                "object_type": "adsk::core::BooleanProperty",
+                "read_only": false,
+                "value": false
+              },
+              "surface_albedo": {
+                "name": "Color",
+                "object_type": "adsk::core::ColorProperty",
+                "read_only": false,
+                "value": [
+                  255,
+                  255,
+                  255,
+                  255
+                ]
+              },
+              "surface_albedo_colorspace": {
+                "name": "Color space",
+                "object_type": "adsk::core::ChoiceProperty",
+                "read_only": false,
+                "value": "colorspace_not_specified"
+              },
+              "surface_albedo_urn": {
+                "name": "URN",
+                "object_type": "adsk::core::StringProperty",
+                "read_only": false,
+                "value": ""
+              },
+              "surface_anisotropy": {
+                "name": "Anisotropy",
+                "object_type": "adsk::core::FloatProperty",
+                "read_only": false,
+                "value": 0.0
+              },
+              "surface_anisotropy_urn": {
+                "name": "URN",
+                "object_type": "adsk::core::StringProperty",
+                "read_only": false,
+                "value": ""
+              },
+              "surface_cutout": {
+                "name": "Image",
+                "object_type": "adsk::core::AppearanceTextureProperty",
+                "read_only": false,
+                "value": null
+              },
+              "surface_cutout_urn": {
+                "name": "URN",
+                "object_type": "adsk::core::StringProperty",
+                "read_only": false,
+                "value": ""
+              },
+              "surface_ndf_type": {
+                "name": "NDF",
+                "object_type": "adsk::core::ChoiceProperty",
+                "read_only": false,
+                "value": "surface_ndf_ggx"
+              },
+              "surface_normal": {
+                "name": "Image",
+                "object_type": "adsk::core::AppearanceTextureProperty",
+                "read_only": false,
+                "value": null
+              },
+              "surface_normal_urn": {
+                "name": "URN",
+                "object_type": "adsk::core::StringProperty",
+                "read_only": false,
+                "value": ""
+              },
+              "surface_rotation": {
+                "name": "Rotation",
+                "object_type": "adsk::core::FloatProperty",
+                "read_only": false,
+                "value": 0.0
+              },
+              "surface_rotation_urn": {
+                "name": "URN",
+                "object_type": "adsk::core::StringProperty",
+                "read_only": false,
+                "value": ""
+              },
+              "surface_roughness": {
+                "name": "Roughness",
+                "object_type": "adsk::core::FloatProperty",
+                "read_only": false,
+                "value": 0.2
+              },
+              "surface_roughness_urn": {
+                "name": "URN",
+                "object_type": "adsk::core::StringProperty",
+                "read_only": false,
+                "value": ""
+              }
+            }
+          }
+        },
+        "appearance_inheritance": {
+          "body_linked_appearance_id": "5eb30179-99af-517a-ac58-81a3cfa20cb8",
+          "physical_intrinsic_appearance_id": "2c48264d-04a8-41a7-8a4c-b4681e12da7a",
+          "same_native_appearance_id": false
+        },
+        "document_appearance_inventory": [
+          {
+            "id": "5eb30179-99af-517a-ac58-81a3cfa20cb8",
+            "name": "Preparation target blue Appearance",
+            "used": true
+          }
+        ],
+        "document_material_inventory": [
+          {
+            "id": "7816ffdc-a7ed-4b5a-8d75-434ab6221f73",
+            "name": "Preparation target blue",
+            "intrinsic_appearance_id": "2c48264d-04a8-41a7-8a4c-b4681e12da7a"
+          }
+        ],
+        "appearance": {
+          "id": "5eb30179-99af-517a-ac58-81a3cfa20cb8",
+          "name": "Preparation target blue Appearance",
+          "effective_rgba": [
+            0,
+            0,
+            255,
+            255
+          ],
+          "properties": {
+            "interior_model": {
+              "name": "Material Type",
+              "object_type": "adsk::core::IntegerProperty",
+              "value": 0
+            },
+            "opaque_albedo": {
+              "name": "Color",
+              "object_type": "adsk::core::ColorProperty",
+              "value": [
+                0,
+                0,
+                255,
+                255
+              ]
+            },
+            "opaque_albedo_colorspace": {
+              "name": "Color space",
+              "object_type": "adsk::core::ChoiceProperty",
+              "value": "colorspace_not_specified"
+            },
+            "opaque_albedo_urn": {
+              "name": "URN",
+              "object_type": "adsk::core::StringProperty",
+              "value": ""
+            },
+            "opaque_emission": {
+              "name": "Emission",
+              "object_type": "adsk::core::BooleanProperty",
+              "value": false
+            },
+            "opaque_f0": {
+              "name": "Reflectance",
+              "object_type": "adsk::core::FloatProperty",
+              "value": 0.02
+            },
+            "opaque_f0_urn": {
+              "name": "URN",
+              "object_type": "adsk::core::StringProperty",
+              "value": ""
+            },
+            "opaque_luminance": {
+              "name": "Emissive Luminance",
+              "object_type": "adsk::core::FloatProperty",
+              "value": 0.0
+            },
+            "opaque_luminance_modifier": {
+              "name": "Luminance Scale",
+              "object_type": "adsk::core::ColorProperty",
+              "value": [
+                255,
+                255,
+                255,
+                255
+              ]
+            },
+            "opaque_luminance_modifier_colorspace": {
+              "name": "Color space",
+              "object_type": "adsk::core::ChoiceProperty",
+              "value": "colorspace_not_specified"
+            },
+            "opaque_luminance_modifier_urn": {
+              "name": "URN",
+              "object_type": "adsk::core::StringProperty",
+              "value": ""
+            },
+            "opaque_mfp": {
+              "name": "Depth",
+              "object_type": "adsk::core::FloatProperty",
+              "value": 0.5
+            },
+            "opaque_mfp_modifier": {
+              "name": "Weight",
+              "object_type": "adsk::core::ColorProperty",
+              "value": [
+                255,
+                255,
+                255,
+                255
+              ]
+            },
+            "opaque_mfp_modifier_colorspace": {
+              "name": "Color space",
+              "object_type": "adsk::core::ChoiceProperty",
+              "value": "colorspace_not_specified"
+            },
+            "opaque_mfp_modifier_urn": {
+              "name": "URN",
+              "object_type": "adsk::core::StringProperty",
+              "value": ""
+            },
+            "opaque_translucency": {
+              "name": "Translucency",
+              "object_type": "adsk::core::BooleanProperty",
+              "value": false
+            },
+            "surface_albedo": {
+              "name": "Color",
+              "object_type": "adsk::core::ColorProperty",
+              "value": [
+                255,
+                255,
+                255,
+                255
+              ]
+            },
+            "surface_albedo_colorspace": {
+              "name": "Color space",
+              "object_type": "adsk::core::ChoiceProperty",
+              "value": "colorspace_not_specified"
+            },
+            "surface_albedo_urn": {
+              "name": "URN",
+              "object_type": "adsk::core::StringProperty",
+              "value": ""
+            },
+            "surface_anisotropy": {
+              "name": "Anisotropy",
+              "object_type": "adsk::core::FloatProperty",
+              "value": 0.0
+            },
+            "surface_anisotropy_urn": {
+              "name": "URN",
+              "object_type": "adsk::core::StringProperty",
+              "value": ""
+            },
+            "surface_cutout": {
+              "name": "Image",
+              "object_type": "adsk::core::AppearanceTextureProperty",
+              "value": null
+            },
+            "surface_cutout_urn": {
+              "name": "URN",
+              "object_type": "adsk::core::StringProperty",
+              "value": ""
+            },
+            "surface_ndf_type": {
+              "name": "NDF",
+              "object_type": "adsk::core::ChoiceProperty",
+              "value": "surface_ndf_ggx"
+            },
+            "surface_normal": {
+              "name": "Image",
+              "object_type": "adsk::core::AppearanceTextureProperty",
+              "value": null
+            },
+            "surface_normal_urn": {
+              "name": "URN",
+              "object_type": "adsk::core::StringProperty",
+              "value": ""
+            },
+            "surface_rotation": {
+              "name": "Rotation",
+              "object_type": "adsk::core::FloatProperty",
+              "value": 0.0
+            },
+            "surface_rotation_urn": {
+              "name": "URN",
+              "object_type": "adsk::core::StringProperty",
+              "value": ""
+            },
+            "surface_roughness": {
+              "name": "Roughness",
+              "object_type": "adsk::core::FloatProperty",
+              "value": 0.2
+            },
+            "surface_roughness_urn": {
+              "name": "URN",
+              "object_type": "adsk::core::StringProperty",
+              "value": ""
+            }
+          },
+          "traits": {
+            "roughness": 0.2,
+            "hasTexture": false,
+            "isUsed": true,
+            "isValid": true,
+            "colorTexture_connected": false,
+            "normalTexture_connected": false,
+            "roughnessTexture_connected": false
+          }
+        }
+      },
+      "frozen_finish_inventory_comparison": {
+        "surface_albedo_colorspace": {
+          "actual": "colorspace_not_specified",
+          "expected": "colorspace_not_specified"
+        },
+        "surface_albedo_urn": {
+          "actual": "",
+          "expected": ""
+        },
+        "surface_anisotropy": {
+          "actual": 0.0,
+          "expected": 0.0
+        },
+        "surface_anisotropy_urn": {
+          "actual": "",
+          "expected": ""
+        },
+        "surface_cutout_urn": {
+          "actual": "",
+          "expected": ""
+        },
+        "surface_ndf_type": {
+          "actual": "surface_ndf_ggx",
+          "expected": "surface_ndf_ggx"
+        },
+        "surface_normal_urn": {
+          "actual": "",
+          "expected": ""
+        },
+        "surface_rotation": {
+          "actual": 0.0,
+          "expected": 0.0
+        },
+        "surface_rotation_urn": {
+          "actual": "",
+          "expected": ""
+        },
+        "surface_roughness": {
+          "actual": 0.2,
+          "expected": 0.2
+        },
+        "surface_roughness_urn": {
+          "actual": "",
+          "expected": ""
+        },
+        "opaque_albedo_colorspace": {
+          "actual": "colorspace_not_specified",
+          "expected": "colorspace_not_specified"
+        },
+        "opaque_albedo_urn": {
+          "actual": "",
+          "expected": ""
+        },
+        "opaque_emission": {
+          "actual": false,
+          "expected": false
+        },
+        "opaque_f0": {
+          "actual": 0.02,
+          "expected": 0.02
+        },
+        "opaque_f0_urn": {
+          "actual": "",
+          "expected": ""
+        },
+        "opaque_luminance": {
+          "actual": 0.0,
+          "expected": 0.0
+        },
+        "opaque_luminance_modifier_colorspace": {
+          "actual": "colorspace_not_specified",
+          "expected": "colorspace_not_specified"
+        },
+        "opaque_luminance_modifier_urn": {
+          "actual": "",
+          "expected": ""
+        },
+        "opaque_mfp_modifier_colorspace": {
+          "actual": "colorspace_not_specified",
+          "expected": "colorspace_not_specified"
+        },
+        "opaque_mfp_modifier_urn": {
+          "actual": "",
+          "expected": ""
+        },
+        "opaque_translucency": {
+          "actual": false,
+          "expected": false
+        }
+      },
+      "public_scope_checks": {
+        "parameter_owner_and_backlinks": true,
+        "feature_result_and_body_name": true,
+        "effective_appearance_name_and_rgba": true,
+        "physical_name_bound": true,
+        "sealed_scalar_appearance_properties": true,
+        "opaque_color_property": true,
+        "no_public_appearance_textures": true
+      },
+      "independent_geometry_channels": {
+        "bbox_cm_hex": [
+          [
+            "-0x1.0333333333333p+1",
+            "0x1.0666666666666p+1",
+            "-0x1.799999999999ap-1"
+          ],
+          [
+            "-0x1.6666666666666p+0",
+            "0x1.5666666666666p+1",
+            "0x1.a428f5c28f5c3p+0"
+          ]
+        ],
+        "precise_bbox_cm_hex": [
+          [
+            "-0x1.0333333333333p+1",
+            "0x1.0666666666666p+1",
+            "-0x1.799999999999ap-1"
+          ],
+          [
+            "-0x1.6666666666666p+0",
+            "0x1.5666666666666p+1",
+            "0x1.a428f5c28f5c3p+0"
+          ]
+        ],
+        "cap_plane_origins_cm_hex": [
+          [
+            "-0x1.b666666666666p+0",
+            "0x1.2e66666666666p+1",
+            "-0x1.799999999999ap-1"
+          ],
+          [
+            "-0x1.b666666666666p+0",
+            "0x1.2e66666666666p+1",
+            "0x1.a428f5c28f5c4p+0"
+          ]
+        ],
+        "rim_centers_cm_hex": [
+          [
+            "-0x1.b666666666666p+0",
+            "0x1.2e66666666666p+1",
+            "-0x1.799999999999ap-1"
+          ],
+          [
+            "-0x1.b666666666666p+0",
+            "0x1.2e66666666666p+1",
+            "0x1.a428f5c28f5c4p+0"
+          ]
+        ],
+        "rim_radii_cm_hex": [
+          "0x1.4000000000000p-2",
+          "0x1.4000000000000p-2"
+        ],
+        "seam_point_carriers_cm_hex": [
+          [
+            "-0x1.0333333333333p+1",
+            "0x1.2e66666666666p+1",
+            "-0x1.799999999999ap-1"
+          ],
+          [
+            "-0x1.0333333333333p+1",
+            "0x1.2e66666666666p+1",
+            "0x1.a428f5c28f5c4p+0"
+          ]
+        ],
+        "very_high_physical_properties": {
+          "area_cm2": 5.284257018108457,
+          "volume_cm3": 0.7297913598365626,
+          "mass_kg": 0.001032654774168736,
+          "density_kg_per_cm3": 0.001415,
+          "density_projected_kg_per_m3_hex": "0x1.61c0000000000p+10",
+          "center_cm": [
+            -1.7125000000653547,
+            2.3625,
+            0.45187500000000014
+          ]
+        }
+      },
+      "auxiliary_binary64_comparison": {
+        "bounding_box_native_cm_hex": false,
+        "precise_bounding_box_native_cm_hex": false,
+        "cap_plane_origins_cm_hex": true,
+        "rim_centers_cm_hex": true,
+        "seam_point_carriers_cm_hex": true,
+        "rim_radius_cm_hex": true
+      },
+      "full_direct_modern_checks": {
+        "body_appearance_source": true,
+        "face_appearance_source": true,
+        "face_appearance_same_effective_role": true,
+        "active_surface_albedo": true,
+        "distinct_intrinsic_visual_reference": true,
+        "structural_density_exact": true,
+        "all_original_literal_non_bounds_checks": true,
+        "all_exact_3d_carriers_including_radius": true,
+        "ordinary_bounds_within_predeclared_axis_envelope": true,
+        "precise_bounds_within_predeclared_axis_envelope": true,
+        "ordinary_observations_bitwise_reciprocal": true,
+        "driver_expressions_and_exact_4_parameter_bits": true,
+        "candidate_intrinsic_effective_white": true,
+        "candidate_intrinsic_white_color_property": true
+      }
+    },
+    "rebuilt": {
+      "bodies": [
+        {
+          "name": "Blue target cylinder",
+          "solid": true,
+          "volume_cm3": 0.7297913598365626,
+          "area_cm2": 5.284257018108457,
+          "center_cm": [
+            -1.7125000000653547,
+            2.3625,
+            0.45187500000000014
+          ],
+          "min_cm": [
+            -2.025,
+            2.05,
+            -0.7375
+          ],
+          "max_cm": [
+            -1.4,
+            2.675,
+            1.64125
+          ],
+          "faces": 3,
+          "edges": 2,
+          "vertices": 2,
+          "surface_types": [
+            0,
+            0,
+            1
+          ],
+          "material": {
+            "id": "7816ffdc-a7ed-4b5a-8d75-434ab6221f73",
+            "name": "Preparation target blue"
+          },
+          "appearance": {
+            "id": "5eb30179-99af-517a-ac58-81a3cfa20cb8",
+            "name": "Preparation target blue Appearance"
+          },
+          "mass_kg": 0.001032654774168736,
+          "density_kg_per_cm3": 0.001415,
+          "appearance_rgba": [
+            0,
+            0,
+            255,
+            255
+          ]
+        }
+      ],
+      "parameters": [
+        {
+          "name": "d1",
+          "expression": "16.41250 mm",
+          "value": 1.6412500000000003,
+          "unit": "mm",
+          "role": "AlongDistance"
+        },
+        {
+          "name": "d2",
+          "expression": "0.0 deg",
+          "value": 0.0,
+          "unit": "deg",
+          "role": "TaperAngle"
+        },
+        {
+          "name": "d3",
+          "expression": "7.37500 mm",
+          "value": 0.7375,
+          "unit": "mm",
+          "role": "AgainstDistance"
+        },
+        {
+          "name": "d4",
+          "expression": "0.0 deg",
+          "value": 0.0,
+          "unit": "deg",
+          "role": "Side2TaperAngle"
+        }
+      ],
+      "timeline": [
+        {
+          "name": "Displaced blue circle",
+          "health": 0,
+          "message": "",
+          "type": "adsk::fusion::Sketch",
+          "suppressed": false
+        },
+        {
+          "name": "Blue unequal span",
+          "health": 0,
+          "message": "",
+          "type": "adsk::fusion::ExtrudeFeature",
+          "suppressed": false
+        }
+      ],
+      "sketches": [
+        {
+          "name": "Displaced blue circle",
+          "profiles": 1,
+          "curves": 1,
+          "dimensions": 0,
+          "constraints": 0,
+          "fully_constrained": false
+        }
+      ],
+      "profiles": [
+        1
+      ],
+      "parametric": true,
+      "user_parameter_count": 0,
+      "literal_measurement": {
+        "actual": {
+          "driver_cm": {
+            "d1": "0x1.a428f5c28f5c4p+0",
+            "d3": "0x1.799999999999ap-1"
+          },
+          "driver_expression": {
+            "d1": "16.41250 mm",
+            "d3": "7.37500 mm"
+          },
+          "cap_cm": {
+            "planar_face_origins": [
+              "-0x1.799999999999ap-1",
+              "0x1.a428f5c28f5c4p+0"
+            ],
+            "rim_curve_centers": [
+              "-0x1.799999999999ap-1",
+              "0x1.a428f5c28f5c4p+0"
+            ],
+            "seam_vertex_positions": [
+              "-0x1.799999999999ap-1",
+              "0x1.a428f5c28f5c4p+0"
+            ],
+            "body_bounds": [
+              "-0x1.799999999999ap-1",
+              "0x1.a428f5c28f5c3p+0"
+            ]
+          }
+        },
+        "expected": {
+          "driver_cm": {
+            "d1": "0x1.a428f5c28f5c4p+0",
+            "d3": "0x1.799999999999ap-1"
+          },
+          "cap_cm": [
+            "-0x1.799999999999ap-1",
+            "0x1.a428f5c28f5c4p+0"
+          ]
+        },
+        "expected_expressions": {
+          "d1": "16.41250 mm",
+          "d3": "7.37500 mm"
+        },
+        "checks": {
+          "driver_cm_exact": true,
+          "driver_expression_exact": true,
+          "planar_face_origins_exact": true,
+          "rim_curve_centers_exact": true,
+          "seam_vertex_positions_exact": true,
+          "body_bounds_exact": false
+        },
+        "exact": false
+      },
+      "native_scene": {
+        "document_display_name": "Untitled",
+        "root_component_name": "Untitled",
+        "parameter_created_by": {
+          "d1": {
+            "name": "Blue unequal span",
+            "object_type": "adsk::fusion::ExtrudeFeature"
+          },
+          "d2": {
+            "name": "Blue unequal span",
+            "object_type": "adsk::fusion::ExtrudeFeature"
+          },
+          "d3": {
+            "name": "Blue unequal span",
+            "object_type": "adsk::fusion::ExtrudeFeature"
+          },
+          "d4": {
+            "name": "Blue unequal span",
+            "object_type": "adsk::fusion::ExtrudeFeature"
+          }
+        },
+        "feature_parameter_bindings": {
+          "d1": "d1",
+          "d2": "d2",
+          "d3": "d3",
+          "d4": "d4"
+        },
+        "feature_name": "Blue unequal span",
+        "feature_body_names": [
+          "Blue target cylinder"
+        ],
+        "body_appearance_source": {
+          "value": 1,
+          "name": "BodyAppearanceSource"
+        },
+        "face_appearances": [
+          {
+            "surface_type": 0,
+            "appearance": {
+              "id": "5eb30179-99af-517a-ac58-81a3cfa20cb8",
+              "name": "Preparation target blue Appearance"
+            },
+            "source": {
+              "value": 1,
+              "name": "BodyAppearanceSource"
+            },
+            "finish": {
+              "id": "5eb30179-99af-517a-ac58-81a3cfa20cb8",
+              "name": "Preparation target blue Appearance",
+              "valid": true,
+              "roughness": 0.2,
+              "hasTexture": false,
+              "isUsed": true,
+              "effective_rgba": [
+                0,
+                0,
+                255,
+                255
+              ],
+              "properties": {
+                "interior_model": {
+                  "name": "Material Type",
+                  "object_type": "adsk::core::IntegerProperty",
+                  "read_only": false,
+                  "value": 0
+                },
+                "opaque_albedo": {
+                  "name": "Color",
+                  "object_type": "adsk::core::ColorProperty",
+                  "read_only": false,
+                  "value": [
+                    0,
+                    0,
+                    255,
+                    255
+                  ]
+                },
+                "opaque_albedo_colorspace": {
+                  "name": "Color space",
+                  "object_type": "adsk::core::ChoiceProperty",
+                  "read_only": false,
+                  "value": "colorspace_not_specified"
+                },
+                "opaque_albedo_urn": {
+                  "name": "URN",
+                  "object_type": "adsk::core::StringProperty",
+                  "read_only": false,
+                  "value": ""
+                },
+                "opaque_emission": {
+                  "name": "Emission",
+                  "object_type": "adsk::core::BooleanProperty",
+                  "read_only": false,
+                  "value": false
+                },
+                "opaque_f0": {
+                  "name": "Reflectance",
+                  "object_type": "adsk::core::FloatProperty",
+                  "read_only": false,
+                  "value": 0.02
+                },
+                "opaque_f0_urn": {
+                  "name": "URN",
+                  "object_type": "adsk::core::StringProperty",
+                  "read_only": false,
+                  "value": ""
+                },
+                "opaque_luminance": {
+                  "name": "Emissive Luminance",
+                  "object_type": "adsk::core::FloatProperty",
+                  "read_only": false,
+                  "value": 0.0
+                },
+                "opaque_luminance_modifier": {
+                  "name": "Luminance Scale",
+                  "object_type": "adsk::core::ColorProperty",
+                  "read_only": false,
+                  "value": [
+                    255,
+                    255,
+                    255,
+                    255
+                  ]
+                },
+                "opaque_luminance_modifier_colorspace": {
+                  "name": "Color space",
+                  "object_type": "adsk::core::ChoiceProperty",
+                  "read_only": false,
+                  "value": "colorspace_not_specified"
+                },
+                "opaque_luminance_modifier_urn": {
+                  "name": "URN",
+                  "object_type": "adsk::core::StringProperty",
+                  "read_only": false,
+                  "value": ""
+                },
+                "opaque_mfp": {
+                  "name": "Depth",
+                  "object_type": "adsk::core::FloatProperty",
+                  "read_only": false,
+                  "value": 0.5
+                },
+                "opaque_mfp_modifier": {
+                  "name": "Weight",
+                  "object_type": "adsk::core::ColorProperty",
+                  "read_only": false,
+                  "value": [
+                    255,
+                    255,
+                    255,
+                    255
+                  ]
+                },
+                "opaque_mfp_modifier_colorspace": {
+                  "name": "Color space",
+                  "object_type": "adsk::core::ChoiceProperty",
+                  "read_only": false,
+                  "value": "colorspace_not_specified"
+                },
+                "opaque_mfp_modifier_urn": {
+                  "name": "URN",
+                  "object_type": "adsk::core::StringProperty",
+                  "read_only": false,
+                  "value": ""
+                },
+                "opaque_translucency": {
+                  "name": "Translucency",
+                  "object_type": "adsk::core::BooleanProperty",
+                  "read_only": false,
+                  "value": false
+                },
+                "surface_albedo": {
+                  "name": "Color",
+                  "object_type": "adsk::core::ColorProperty",
+                  "read_only": false,
+                  "value": [
+                    255,
+                    255,
+                    255,
+                    255
+                  ]
+                },
+                "surface_albedo_colorspace": {
+                  "name": "Color space",
+                  "object_type": "adsk::core::ChoiceProperty",
+                  "read_only": false,
+                  "value": "colorspace_not_specified"
+                },
+                "surface_albedo_urn": {
+                  "name": "URN",
+                  "object_type": "adsk::core::StringProperty",
+                  "read_only": false,
+                  "value": ""
+                },
+                "surface_anisotropy": {
+                  "name": "Anisotropy",
+                  "object_type": "adsk::core::FloatProperty",
+                  "read_only": false,
+                  "value": 0.0
+                },
+                "surface_anisotropy_urn": {
+                  "name": "URN",
+                  "object_type": "adsk::core::StringProperty",
+                  "read_only": false,
+                  "value": ""
+                },
+                "surface_cutout": {
+                  "name": "Image",
+                  "object_type": "adsk::core::AppearanceTextureProperty",
+                  "read_only": false,
+                  "value": null
+                },
+                "surface_cutout_urn": {
+                  "name": "URN",
+                  "object_type": "adsk::core::StringProperty",
+                  "read_only": false,
+                  "value": ""
+                },
+                "surface_ndf_type": {
+                  "name": "NDF",
+                  "object_type": "adsk::core::ChoiceProperty",
+                  "read_only": false,
+                  "value": "surface_ndf_ggx"
+                },
+                "surface_normal": {
+                  "name": "Image",
+                  "object_type": "adsk::core::AppearanceTextureProperty",
+                  "read_only": false,
+                  "value": null
+                },
+                "surface_normal_urn": {
+                  "name": "URN",
+                  "object_type": "adsk::core::StringProperty",
+                  "read_only": false,
+                  "value": ""
+                },
+                "surface_rotation": {
+                  "name": "Rotation",
+                  "object_type": "adsk::core::FloatProperty",
+                  "read_only": false,
+                  "value": 0.0
+                },
+                "surface_rotation_urn": {
+                  "name": "URN",
+                  "object_type": "adsk::core::StringProperty",
+                  "read_only": false,
+                  "value": ""
+                },
+                "surface_roughness": {
+                  "name": "Roughness",
+                  "object_type": "adsk::core::FloatProperty",
+                  "read_only": false,
+                  "value": 0.2
+                },
+                "surface_roughness_urn": {
+                  "name": "URN",
+                  "object_type": "adsk::core::StringProperty",
+                  "read_only": false,
+                  "value": ""
+                }
+              }
+            }
+          },
+          {
+            "surface_type": 1,
+            "appearance": {
+              "id": "5eb30179-99af-517a-ac58-81a3cfa20cb8",
+              "name": "Preparation target blue Appearance"
+            },
+            "source": {
+              "value": 1,
+              "name": "BodyAppearanceSource"
+            },
+            "finish": {
+              "id": "5eb30179-99af-517a-ac58-81a3cfa20cb8",
+              "name": "Preparation target blue Appearance",
+              "valid": true,
+              "roughness": 0.2,
+              "hasTexture": false,
+              "isUsed": true,
+              "effective_rgba": [
+                0,
+                0,
+                255,
+                255
+              ],
+              "properties": {
+                "interior_model": {
+                  "name": "Material Type",
+                  "object_type": "adsk::core::IntegerProperty",
+                  "read_only": false,
+                  "value": 0
+                },
+                "opaque_albedo": {
+                  "name": "Color",
+                  "object_type": "adsk::core::ColorProperty",
+                  "read_only": false,
+                  "value": [
+                    0,
+                    0,
+                    255,
+                    255
+                  ]
+                },
+                "opaque_albedo_colorspace": {
+                  "name": "Color space",
+                  "object_type": "adsk::core::ChoiceProperty",
+                  "read_only": false,
+                  "value": "colorspace_not_specified"
+                },
+                "opaque_albedo_urn": {
+                  "name": "URN",
+                  "object_type": "adsk::core::StringProperty",
+                  "read_only": false,
+                  "value": ""
+                },
+                "opaque_emission": {
+                  "name": "Emission",
+                  "object_type": "adsk::core::BooleanProperty",
+                  "read_only": false,
+                  "value": false
+                },
+                "opaque_f0": {
+                  "name": "Reflectance",
+                  "object_type": "adsk::core::FloatProperty",
+                  "read_only": false,
+                  "value": 0.02
+                },
+                "opaque_f0_urn": {
+                  "name": "URN",
+                  "object_type": "adsk::core::StringProperty",
+                  "read_only": false,
+                  "value": ""
+                },
+                "opaque_luminance": {
+                  "name": "Emissive Luminance",
+                  "object_type": "adsk::core::FloatProperty",
+                  "read_only": false,
+                  "value": 0.0
+                },
+                "opaque_luminance_modifier": {
+                  "name": "Luminance Scale",
+                  "object_type": "adsk::core::ColorProperty",
+                  "read_only": false,
+                  "value": [
+                    255,
+                    255,
+                    255,
+                    255
+                  ]
+                },
+                "opaque_luminance_modifier_colorspace": {
+                  "name": "Color space",
+                  "object_type": "adsk::core::ChoiceProperty",
+                  "read_only": false,
+                  "value": "colorspace_not_specified"
+                },
+                "opaque_luminance_modifier_urn": {
+                  "name": "URN",
+                  "object_type": "adsk::core::StringProperty",
+                  "read_only": false,
+                  "value": ""
+                },
+                "opaque_mfp": {
+                  "name": "Depth",
+                  "object_type": "adsk::core::FloatProperty",
+                  "read_only": false,
+                  "value": 0.5
+                },
+                "opaque_mfp_modifier": {
+                  "name": "Weight",
+                  "object_type": "adsk::core::ColorProperty",
+                  "read_only": false,
+                  "value": [
+                    255,
+                    255,
+                    255,
+                    255
+                  ]
+                },
+                "opaque_mfp_modifier_colorspace": {
+                  "name": "Color space",
+                  "object_type": "adsk::core::ChoiceProperty",
+                  "read_only": false,
+                  "value": "colorspace_not_specified"
+                },
+                "opaque_mfp_modifier_urn": {
+                  "name": "URN",
+                  "object_type": "adsk::core::StringProperty",
+                  "read_only": false,
+                  "value": ""
+                },
+                "opaque_translucency": {
+                  "name": "Translucency",
+                  "object_type": "adsk::core::BooleanProperty",
+                  "read_only": false,
+                  "value": false
+                },
+                "surface_albedo": {
+                  "name": "Color",
+                  "object_type": "adsk::core::ColorProperty",
+                  "read_only": false,
+                  "value": [
+                    255,
+                    255,
+                    255,
+                    255
+                  ]
+                },
+                "surface_albedo_colorspace": {
+                  "name": "Color space",
+                  "object_type": "adsk::core::ChoiceProperty",
+                  "read_only": false,
+                  "value": "colorspace_not_specified"
+                },
+                "surface_albedo_urn": {
+                  "name": "URN",
+                  "object_type": "adsk::core::StringProperty",
+                  "read_only": false,
+                  "value": ""
+                },
+                "surface_anisotropy": {
+                  "name": "Anisotropy",
+                  "object_type": "adsk::core::FloatProperty",
+                  "read_only": false,
+                  "value": 0.0
+                },
+                "surface_anisotropy_urn": {
+                  "name": "URN",
+                  "object_type": "adsk::core::StringProperty",
+                  "read_only": false,
+                  "value": ""
+                },
+                "surface_cutout": {
+                  "name": "Image",
+                  "object_type": "adsk::core::AppearanceTextureProperty",
+                  "read_only": false,
+                  "value": null
+                },
+                "surface_cutout_urn": {
+                  "name": "URN",
+                  "object_type": "adsk::core::StringProperty",
+                  "read_only": false,
+                  "value": ""
+                },
+                "surface_ndf_type": {
+                  "name": "NDF",
+                  "object_type": "adsk::core::ChoiceProperty",
+                  "read_only": false,
+                  "value": "surface_ndf_ggx"
+                },
+                "surface_normal": {
+                  "name": "Image",
+                  "object_type": "adsk::core::AppearanceTextureProperty",
+                  "read_only": false,
+                  "value": null
+                },
+                "surface_normal_urn": {
+                  "name": "URN",
+                  "object_type": "adsk::core::StringProperty",
+                  "read_only": false,
+                  "value": ""
+                },
+                "surface_rotation": {
+                  "name": "Rotation",
+                  "object_type": "adsk::core::FloatProperty",
+                  "read_only": false,
+                  "value": 0.0
+                },
+                "surface_rotation_urn": {
+                  "name": "URN",
+                  "object_type": "adsk::core::StringProperty",
+                  "read_only": false,
+                  "value": ""
+                },
+                "surface_roughness": {
+                  "name": "Roughness",
+                  "object_type": "adsk::core::FloatProperty",
+                  "read_only": false,
+                  "value": 0.2
+                },
+                "surface_roughness_urn": {
+                  "name": "URN",
+                  "object_type": "adsk::core::StringProperty",
+                  "read_only": false,
+                  "value": ""
+                }
+              }
+            }
+          },
+          {
+            "surface_type": 0,
+            "appearance": {
+              "id": "5eb30179-99af-517a-ac58-81a3cfa20cb8",
+              "name": "Preparation target blue Appearance"
+            },
+            "source": {
+              "value": 1,
+              "name": "BodyAppearanceSource"
+            },
+            "finish": {
+              "id": "5eb30179-99af-517a-ac58-81a3cfa20cb8",
+              "name": "Preparation target blue Appearance",
+              "valid": true,
+              "roughness": 0.2,
+              "hasTexture": false,
+              "isUsed": true,
+              "effective_rgba": [
+                0,
+                0,
+                255,
+                255
+              ],
+              "properties": {
+                "interior_model": {
+                  "name": "Material Type",
+                  "object_type": "adsk::core::IntegerProperty",
+                  "read_only": false,
+                  "value": 0
+                },
+                "opaque_albedo": {
+                  "name": "Color",
+                  "object_type": "adsk::core::ColorProperty",
+                  "read_only": false,
+                  "value": [
+                    0,
+                    0,
+                    255,
+                    255
+                  ]
+                },
+                "opaque_albedo_colorspace": {
+                  "name": "Color space",
+                  "object_type": "adsk::core::ChoiceProperty",
+                  "read_only": false,
+                  "value": "colorspace_not_specified"
+                },
+                "opaque_albedo_urn": {
+                  "name": "URN",
+                  "object_type": "adsk::core::StringProperty",
+                  "read_only": false,
+                  "value": ""
+                },
+                "opaque_emission": {
+                  "name": "Emission",
+                  "object_type": "adsk::core::BooleanProperty",
+                  "read_only": false,
+                  "value": false
+                },
+                "opaque_f0": {
+                  "name": "Reflectance",
+                  "object_type": "adsk::core::FloatProperty",
+                  "read_only": false,
+                  "value": 0.02
+                },
+                "opaque_f0_urn": {
+                  "name": "URN",
+                  "object_type": "adsk::core::StringProperty",
+                  "read_only": false,
+                  "value": ""
+                },
+                "opaque_luminance": {
+                  "name": "Emissive Luminance",
+                  "object_type": "adsk::core::FloatProperty",
+                  "read_only": false,
+                  "value": 0.0
+                },
+                "opaque_luminance_modifier": {
+                  "name": "Luminance Scale",
+                  "object_type": "adsk::core::ColorProperty",
+                  "read_only": false,
+                  "value": [
+                    255,
+                    255,
+                    255,
+                    255
+                  ]
+                },
+                "opaque_luminance_modifier_colorspace": {
+                  "name": "Color space",
+                  "object_type": "adsk::core::ChoiceProperty",
+                  "read_only": false,
+                  "value": "colorspace_not_specified"
+                },
+                "opaque_luminance_modifier_urn": {
+                  "name": "URN",
+                  "object_type": "adsk::core::StringProperty",
+                  "read_only": false,
+                  "value": ""
+                },
+                "opaque_mfp": {
+                  "name": "Depth",
+                  "object_type": "adsk::core::FloatProperty",
+                  "read_only": false,
+                  "value": 0.5
+                },
+                "opaque_mfp_modifier": {
+                  "name": "Weight",
+                  "object_type": "adsk::core::ColorProperty",
+                  "read_only": false,
+                  "value": [
+                    255,
+                    255,
+                    255,
+                    255
+                  ]
+                },
+                "opaque_mfp_modifier_colorspace": {
+                  "name": "Color space",
+                  "object_type": "adsk::core::ChoiceProperty",
+                  "read_only": false,
+                  "value": "colorspace_not_specified"
+                },
+                "opaque_mfp_modifier_urn": {
+                  "name": "URN",
+                  "object_type": "adsk::core::StringProperty",
+                  "read_only": false,
+                  "value": ""
+                },
+                "opaque_translucency": {
+                  "name": "Translucency",
+                  "object_type": "adsk::core::BooleanProperty",
+                  "read_only": false,
+                  "value": false
+                },
+                "surface_albedo": {
+                  "name": "Color",
+                  "object_type": "adsk::core::ColorProperty",
+                  "read_only": false,
+                  "value": [
+                    255,
+                    255,
+                    255,
+                    255
+                  ]
+                },
+                "surface_albedo_colorspace": {
+                  "name": "Color space",
+                  "object_type": "adsk::core::ChoiceProperty",
+                  "read_only": false,
+                  "value": "colorspace_not_specified"
+                },
+                "surface_albedo_urn": {
+                  "name": "URN",
+                  "object_type": "adsk::core::StringProperty",
+                  "read_only": false,
+                  "value": ""
+                },
+                "surface_anisotropy": {
+                  "name": "Anisotropy",
+                  "object_type": "adsk::core::FloatProperty",
+                  "read_only": false,
+                  "value": 0.0
+                },
+                "surface_anisotropy_urn": {
+                  "name": "URN",
+                  "object_type": "adsk::core::StringProperty",
+                  "read_only": false,
+                  "value": ""
+                },
+                "surface_cutout": {
+                  "name": "Image",
+                  "object_type": "adsk::core::AppearanceTextureProperty",
+                  "read_only": false,
+                  "value": null
+                },
+                "surface_cutout_urn": {
+                  "name": "URN",
+                  "object_type": "adsk::core::StringProperty",
+                  "read_only": false,
+                  "value": ""
+                },
+                "surface_ndf_type": {
+                  "name": "NDF",
+                  "object_type": "adsk::core::ChoiceProperty",
+                  "read_only": false,
+                  "value": "surface_ndf_ggx"
+                },
+                "surface_normal": {
+                  "name": "Image",
+                  "object_type": "adsk::core::AppearanceTextureProperty",
+                  "read_only": false,
+                  "value": null
+                },
+                "surface_normal_urn": {
+                  "name": "URN",
+                  "object_type": "adsk::core::StringProperty",
+                  "read_only": false,
+                  "value": ""
+                },
+                "surface_rotation": {
+                  "name": "Rotation",
+                  "object_type": "adsk::core::FloatProperty",
+                  "read_only": false,
+                  "value": 0.0
+                },
+                "surface_rotation_urn": {
+                  "name": "URN",
+                  "object_type": "adsk::core::StringProperty",
+                  "read_only": false,
+                  "value": ""
+                },
+                "surface_roughness": {
+                  "name": "Roughness",
+                  "object_type": "adsk::core::FloatProperty",
+                  "read_only": false,
+                  "value": 0.2
+                },
+                "surface_roughness_urn": {
+                  "name": "URN",
+                  "object_type": "adsk::core::StringProperty",
+                  "read_only": false,
+                  "value": ""
+                }
+              }
+            }
+          }
+        ],
+        "physical_material": {
+          "id": "7816ffdc-a7ed-4b5a-8d75-434ab6221f73",
+          "name": "Preparation target blue",
+          "valid": true,
+          "properties": {
+            "physmat_Comments": {
+              "name": "Comments",
+              "object_type": "adsk::core::StringProperty",
+              "read_only": false,
+              "value": ""
+            },
+            "physmat_Cost": {
+              "name": "Cost",
+              "object_type": "adsk::core::StringProperty",
+              "read_only": false,
+              "value": ""
+            },
+            "physmat_Keynote": {
+              "name": "Keynote",
+              "object_type": "adsk::core::StringProperty",
+              "read_only": false,
+              "value": ""
+            },
+            "physmat_Keywords": {
+              "name": "Keywords",
+              "object_type": "adsk::core::StringProperty",
+              "read_only": false,
+              "value": ""
+            },
+            "physmat_Label": {
+              "name": "Label",
+              "object_type": "adsk::core::StringProperty",
+              "read_only": false,
+              "value": "Preparation target blue"
+            },
+            "physmat_Manufacturer": {
+              "name": "Manufacturer",
+              "object_type": "adsk::core::StringProperty",
+              "read_only": false,
+              "value": ""
+            },
+            "physmat_Mark": {
+              "name": "Mark",
+              "object_type": "adsk::core::StringProperty",
+              "read_only": false,
+              "value": ""
+            },
+            "physmat_Model": {
+              "name": "Model",
+              "object_type": "adsk::core::StringProperty",
+              "read_only": false,
+              "value": ""
+            },
+            "physmat_Type": {
+              "name": "Type",
+              "object_type": "adsk::core::ChoiceProperty",
+              "read_only": false,
+              "value": "physmat_generic"
+            },
+            "physmat_URL": {
+              "name": "URL",
+              "object_type": "adsk::core::StringProperty",
+              "read_only": false,
+              "value": ""
+            },
+            "physmat_class": {
+              "name": "Class",
+              "object_type": "adsk::core::StringProperty",
+              "read_only": false,
+              "value": ""
+            },
+            "physmat_classification": {
+              "name": "physmat_classification",
+              "object_type": "adsk::core::StringProperty",
+              "read_only": false,
+              "value": ""
+            },
+            "common_Shared_Asset": {
+              "name": "Sharing",
+              "object_type": "adsk::core::ChoiceProperty",
+              "read_only": false,
+              "value": "common_shared"
+            },
+            "structural_Damping_coefficient": {
+              "name": "Damping Coefficient",
+              "object_type": "adsk::core::FloatProperty",
+              "read_only": false,
+              "value": 0.0
+            },
+            "structural_Density": {
+              "name": "Density",
+              "object_type": "adsk::core::FloatProperty",
+              "read_only": false,
+              "value": 1415.0
+            },
+            "structural_ExternalMaterialID": {
+              "name": "External Material ID",
+              "object_type": "adsk::core::StringProperty",
+              "read_only": false,
+              "value": ""
+            },
+            "structural_Specific_heat": {
+              "name": "Specific Heat",
+              "object_type": "adsk::core::FloatProperty",
+              "read_only": false,
+              "value": 1.0
+            },
+            "structural_Thermal_conductivity": {
+              "name": "Thermal Conductivity",
+              "object_type": "adsk::core::FloatProperty",
+              "read_only": false,
+              "value": 1.0
+            },
+            "structural_subclass": {
+              "name": "Subclass",
+              "object_type": "adsk::core::StringProperty",
+              "read_only": false,
+              "value": ""
+            }
+          },
+          "intrinsic_appearance": {
+            "id": "2c48264d-04a8-41a7-8a4c-b4681e12da7a",
+            "name": "Preparation target blue Intrinsic",
+            "valid": true,
+            "roughness": 0.2,
+            "hasTexture": false,
+            "isUsed": false,
+            "effective_rgba": [
+              255,
+              255,
+              255,
+              255
+            ],
+            "properties": {
+              "interior_model": {
+                "name": "Material Type",
+                "object_type": "adsk::core::IntegerProperty",
+                "read_only": false,
+                "value": 0
+              },
+              "opaque_albedo": {
+                "name": "Color",
+                "object_type": "adsk::core::ColorProperty",
+                "read_only": false,
+                "value": [
+                  255,
+                  255,
+                  255,
+                  255
+                ]
+              },
+              "opaque_albedo_colorspace": {
+                "name": "Color space",
+                "object_type": "adsk::core::ChoiceProperty",
+                "read_only": false,
+                "value": "colorspace_not_specified"
+              },
+              "opaque_albedo_urn": {
+                "name": "URN",
+                "object_type": "adsk::core::StringProperty",
+                "read_only": false,
+                "value": ""
+              },
+              "opaque_emission": {
+                "name": "Emission",
+                "object_type": "adsk::core::BooleanProperty",
+                "read_only": false,
+                "value": false
+              },
+              "opaque_f0": {
+                "name": "Reflectance",
+                "object_type": "adsk::core::FloatProperty",
+                "read_only": false,
+                "value": 0.02
+              },
+              "opaque_f0_urn": {
+                "name": "URN",
+                "object_type": "adsk::core::StringProperty",
+                "read_only": false,
+                "value": ""
+              },
+              "opaque_luminance": {
+                "name": "Emissive Luminance",
+                "object_type": "adsk::core::FloatProperty",
+                "read_only": false,
+                "value": 0.0
+              },
+              "opaque_luminance_modifier": {
+                "name": "Luminance Scale",
+                "object_type": "adsk::core::ColorProperty",
+                "read_only": false,
+                "value": [
+                  255,
+                  255,
+                  255,
+                  255
+                ]
+              },
+              "opaque_luminance_modifier_colorspace": {
+                "name": "Color space",
+                "object_type": "adsk::core::ChoiceProperty",
+                "read_only": false,
+                "value": "colorspace_not_specified"
+              },
+              "opaque_luminance_modifier_urn": {
+                "name": "URN",
+                "object_type": "adsk::core::StringProperty",
+                "read_only": false,
+                "value": ""
+              },
+              "opaque_mfp": {
+                "name": "Depth",
+                "object_type": "adsk::core::FloatProperty",
+                "read_only": false,
+                "value": 0.5
+              },
+              "opaque_mfp_modifier": {
+                "name": "Weight",
+                "object_type": "adsk::core::ColorProperty",
+                "read_only": false,
+                "value": [
+                  255,
+                  255,
+                  255,
+                  255
+                ]
+              },
+              "opaque_mfp_modifier_colorspace": {
+                "name": "Color space",
+                "object_type": "adsk::core::ChoiceProperty",
+                "read_only": false,
+                "value": "colorspace_not_specified"
+              },
+              "opaque_mfp_modifier_urn": {
+                "name": "URN",
+                "object_type": "adsk::core::StringProperty",
+                "read_only": false,
+                "value": ""
+              },
+              "opaque_translucency": {
+                "name": "Translucency",
+                "object_type": "adsk::core::BooleanProperty",
+                "read_only": false,
+                "value": false
+              },
+              "surface_albedo": {
+                "name": "Color",
+                "object_type": "adsk::core::ColorProperty",
+                "read_only": false,
+                "value": [
+                  255,
+                  255,
+                  255,
+                  255
+                ]
+              },
+              "surface_albedo_colorspace": {
+                "name": "Color space",
+                "object_type": "adsk::core::ChoiceProperty",
+                "read_only": false,
+                "value": "colorspace_not_specified"
+              },
+              "surface_albedo_urn": {
+                "name": "URN",
+                "object_type": "adsk::core::StringProperty",
+                "read_only": false,
+                "value": ""
+              },
+              "surface_anisotropy": {
+                "name": "Anisotropy",
+                "object_type": "adsk::core::FloatProperty",
+                "read_only": false,
+                "value": 0.0
+              },
+              "surface_anisotropy_urn": {
+                "name": "URN",
+                "object_type": "adsk::core::StringProperty",
+                "read_only": false,
+                "value": ""
+              },
+              "surface_cutout": {
+                "name": "Image",
+                "object_type": "adsk::core::AppearanceTextureProperty",
+                "read_only": false,
+                "value": null
+              },
+              "surface_cutout_urn": {
+                "name": "URN",
+                "object_type": "adsk::core::StringProperty",
+                "read_only": false,
+                "value": ""
+              },
+              "surface_ndf_type": {
+                "name": "NDF",
+                "object_type": "adsk::core::ChoiceProperty",
+                "read_only": false,
+                "value": "surface_ndf_ggx"
+              },
+              "surface_normal": {
+                "name": "Image",
+                "object_type": "adsk::core::AppearanceTextureProperty",
+                "read_only": false,
+                "value": null
+              },
+              "surface_normal_urn": {
+                "name": "URN",
+                "object_type": "adsk::core::StringProperty",
+                "read_only": false,
+                "value": ""
+              },
+              "surface_rotation": {
+                "name": "Rotation",
+                "object_type": "adsk::core::FloatProperty",
+                "read_only": false,
+                "value": 0.0
+              },
+              "surface_rotation_urn": {
+                "name": "URN",
+                "object_type": "adsk::core::StringProperty",
+                "read_only": false,
+                "value": ""
+              },
+              "surface_roughness": {
+                "name": "Roughness",
+                "object_type": "adsk::core::FloatProperty",
+                "read_only": false,
+                "value": 0.2
+              },
+              "surface_roughness_urn": {
+                "name": "URN",
+                "object_type": "adsk::core::StringProperty",
+                "read_only": false,
+                "value": ""
+              }
+            }
+          }
+        },
+        "appearance_inheritance": {
+          "body_linked_appearance_id": "5eb30179-99af-517a-ac58-81a3cfa20cb8",
+          "physical_intrinsic_appearance_id": "2c48264d-04a8-41a7-8a4c-b4681e12da7a",
+          "same_native_appearance_id": false
+        },
+        "document_appearance_inventory": [
+          {
+            "id": "5eb30179-99af-517a-ac58-81a3cfa20cb8",
+            "name": "Preparation target blue Appearance",
+            "used": true
+          }
+        ],
+        "document_material_inventory": [
+          {
+            "id": "7816ffdc-a7ed-4b5a-8d75-434ab6221f73",
+            "name": "Preparation target blue",
+            "intrinsic_appearance_id": "2c48264d-04a8-41a7-8a4c-b4681e12da7a"
+          }
+        ],
+        "appearance": {
+          "id": "5eb30179-99af-517a-ac58-81a3cfa20cb8",
+          "name": "Preparation target blue Appearance",
+          "effective_rgba": [
+            0,
+            0,
+            255,
+            255
+          ],
+          "properties": {
+            "interior_model": {
+              "name": "Material Type",
+              "object_type": "adsk::core::IntegerProperty",
+              "value": 0
+            },
+            "opaque_albedo": {
+              "name": "Color",
+              "object_type": "adsk::core::ColorProperty",
+              "value": [
+                0,
+                0,
+                255,
+                255
+              ]
+            },
+            "opaque_albedo_colorspace": {
+              "name": "Color space",
+              "object_type": "adsk::core::ChoiceProperty",
+              "value": "colorspace_not_specified"
+            },
+            "opaque_albedo_urn": {
+              "name": "URN",
+              "object_type": "adsk::core::StringProperty",
+              "value": ""
+            },
+            "opaque_emission": {
+              "name": "Emission",
+              "object_type": "adsk::core::BooleanProperty",
+              "value": false
+            },
+            "opaque_f0": {
+              "name": "Reflectance",
+              "object_type": "adsk::core::FloatProperty",
+              "value": 0.02
+            },
+            "opaque_f0_urn": {
+              "name": "URN",
+              "object_type": "adsk::core::StringProperty",
+              "value": ""
+            },
+            "opaque_luminance": {
+              "name": "Emissive Luminance",
+              "object_type": "adsk::core::FloatProperty",
+              "value": 0.0
+            },
+            "opaque_luminance_modifier": {
+              "name": "Luminance Scale",
+              "object_type": "adsk::core::ColorProperty",
+              "value": [
+                255,
+                255,
+                255,
+                255
+              ]
+            },
+            "opaque_luminance_modifier_colorspace": {
+              "name": "Color space",
+              "object_type": "adsk::core::ChoiceProperty",
+              "value": "colorspace_not_specified"
+            },
+            "opaque_luminance_modifier_urn": {
+              "name": "URN",
+              "object_type": "adsk::core::StringProperty",
+              "value": ""
+            },
+            "opaque_mfp": {
+              "name": "Depth",
+              "object_type": "adsk::core::FloatProperty",
+              "value": 0.5
+            },
+            "opaque_mfp_modifier": {
+              "name": "Weight",
+              "object_type": "adsk::core::ColorProperty",
+              "value": [
+                255,
+                255,
+                255,
+                255
+              ]
+            },
+            "opaque_mfp_modifier_colorspace": {
+              "name": "Color space",
+              "object_type": "adsk::core::ChoiceProperty",
+              "value": "colorspace_not_specified"
+            },
+            "opaque_mfp_modifier_urn": {
+              "name": "URN",
+              "object_type": "adsk::core::StringProperty",
+              "value": ""
+            },
+            "opaque_translucency": {
+              "name": "Translucency",
+              "object_type": "adsk::core::BooleanProperty",
+              "value": false
+            },
+            "surface_albedo": {
+              "name": "Color",
+              "object_type": "adsk::core::ColorProperty",
+              "value": [
+                255,
+                255,
+                255,
+                255
+              ]
+            },
+            "surface_albedo_colorspace": {
+              "name": "Color space",
+              "object_type": "adsk::core::ChoiceProperty",
+              "value": "colorspace_not_specified"
+            },
+            "surface_albedo_urn": {
+              "name": "URN",
+              "object_type": "adsk::core::StringProperty",
+              "value": ""
+            },
+            "surface_anisotropy": {
+              "name": "Anisotropy",
+              "object_type": "adsk::core::FloatProperty",
+              "value": 0.0
+            },
+            "surface_anisotropy_urn": {
+              "name": "URN",
+              "object_type": "adsk::core::StringProperty",
+              "value": ""
+            },
+            "surface_cutout": {
+              "name": "Image",
+              "object_type": "adsk::core::AppearanceTextureProperty",
+              "value": null
+            },
+            "surface_cutout_urn": {
+              "name": "URN",
+              "object_type": "adsk::core::StringProperty",
+              "value": ""
+            },
+            "surface_ndf_type": {
+              "name": "NDF",
+              "object_type": "adsk::core::ChoiceProperty",
+              "value": "surface_ndf_ggx"
+            },
+            "surface_normal": {
+              "name": "Image",
+              "object_type": "adsk::core::AppearanceTextureProperty",
+              "value": null
+            },
+            "surface_normal_urn": {
+              "name": "URN",
+              "object_type": "adsk::core::StringProperty",
+              "value": ""
+            },
+            "surface_rotation": {
+              "name": "Rotation",
+              "object_type": "adsk::core::FloatProperty",
+              "value": 0.0
+            },
+            "surface_rotation_urn": {
+              "name": "URN",
+              "object_type": "adsk::core::StringProperty",
+              "value": ""
+            },
+            "surface_roughness": {
+              "name": "Roughness",
+              "object_type": "adsk::core::FloatProperty",
+              "value": 0.2
+            },
+            "surface_roughness_urn": {
+              "name": "URN",
+              "object_type": "adsk::core::StringProperty",
+              "value": ""
+            }
+          },
+          "traits": {
+            "roughness": 0.2,
+            "hasTexture": false,
+            "isUsed": true,
+            "isValid": true,
+            "colorTexture_connected": false,
+            "normalTexture_connected": false,
+            "roughnessTexture_connected": false
+          }
+        }
+      },
+      "frozen_finish_inventory_comparison": {
+        "surface_albedo_colorspace": {
+          "actual": "colorspace_not_specified",
+          "expected": "colorspace_not_specified"
+        },
+        "surface_albedo_urn": {
+          "actual": "",
+          "expected": ""
+        },
+        "surface_anisotropy": {
+          "actual": 0.0,
+          "expected": 0.0
+        },
+        "surface_anisotropy_urn": {
+          "actual": "",
+          "expected": ""
+        },
+        "surface_cutout_urn": {
+          "actual": "",
+          "expected": ""
+        },
+        "surface_ndf_type": {
+          "actual": "surface_ndf_ggx",
+          "expected": "surface_ndf_ggx"
+        },
+        "surface_normal_urn": {
+          "actual": "",
+          "expected": ""
+        },
+        "surface_rotation": {
+          "actual": 0.0,
+          "expected": 0.0
+        },
+        "surface_rotation_urn": {
+          "actual": "",
+          "expected": ""
+        },
+        "surface_roughness": {
+          "actual": 0.2,
+          "expected": 0.2
+        },
+        "surface_roughness_urn": {
+          "actual": "",
+          "expected": ""
+        },
+        "opaque_albedo_colorspace": {
+          "actual": "colorspace_not_specified",
+          "expected": "colorspace_not_specified"
+        },
+        "opaque_albedo_urn": {
+          "actual": "",
+          "expected": ""
+        },
+        "opaque_emission": {
+          "actual": false,
+          "expected": false
+        },
+        "opaque_f0": {
+          "actual": 0.02,
+          "expected": 0.02
+        },
+        "opaque_f0_urn": {
+          "actual": "",
+          "expected": ""
+        },
+        "opaque_luminance": {
+          "actual": 0.0,
+          "expected": 0.0
+        },
+        "opaque_luminance_modifier_colorspace": {
+          "actual": "colorspace_not_specified",
+          "expected": "colorspace_not_specified"
+        },
+        "opaque_luminance_modifier_urn": {
+          "actual": "",
+          "expected": ""
+        },
+        "opaque_mfp_modifier_colorspace": {
+          "actual": "colorspace_not_specified",
+          "expected": "colorspace_not_specified"
+        },
+        "opaque_mfp_modifier_urn": {
+          "actual": "",
+          "expected": ""
+        },
+        "opaque_translucency": {
+          "actual": false,
+          "expected": false
+        }
+      },
+      "public_scope_checks": {
+        "parameter_owner_and_backlinks": true,
+        "feature_result_and_body_name": true,
+        "effective_appearance_name_and_rgba": true,
+        "physical_name_bound": true,
+        "sealed_scalar_appearance_properties": true,
+        "opaque_color_property": true,
+        "no_public_appearance_textures": true
+      },
+      "independent_geometry_channels": {
+        "bbox_cm_hex": [
+          [
+            "-0x1.0333333333333p+1",
+            "0x1.0666666666666p+1",
+            "-0x1.799999999999ap-1"
+          ],
+          [
+            "-0x1.6666666666666p+0",
+            "0x1.5666666666666p+1",
+            "0x1.a428f5c28f5c3p+0"
+          ]
+        ],
+        "precise_bbox_cm_hex": [
+          [
+            "-0x1.0333333333333p+1",
+            "0x1.0666666666666p+1",
+            "-0x1.799999999999ap-1"
+          ],
+          [
+            "-0x1.6666666666666p+0",
+            "0x1.5666666666666p+1",
+            "0x1.a428f5c28f5c3p+0"
+          ]
+        ],
+        "cap_plane_origins_cm_hex": [
+          [
+            "-0x1.b666666666666p+0",
+            "0x1.2e66666666666p+1",
+            "-0x1.799999999999ap-1"
+          ],
+          [
+            "-0x1.b666666666666p+0",
+            "0x1.2e66666666666p+1",
+            "0x1.a428f5c28f5c4p+0"
+          ]
+        ],
+        "rim_centers_cm_hex": [
+          [
+            "-0x1.b666666666666p+0",
+            "0x1.2e66666666666p+1",
+            "-0x1.799999999999ap-1"
+          ],
+          [
+            "-0x1.b666666666666p+0",
+            "0x1.2e66666666666p+1",
+            "0x1.a428f5c28f5c4p+0"
+          ]
+        ],
+        "rim_radii_cm_hex": [
+          "0x1.4000000000000p-2",
+          "0x1.4000000000000p-2"
+        ],
+        "seam_point_carriers_cm_hex": [
+          [
+            "-0x1.0333333333333p+1",
+            "0x1.2e66666666666p+1",
+            "-0x1.799999999999ap-1"
+          ],
+          [
+            "-0x1.0333333333333p+1",
+            "0x1.2e66666666666p+1",
+            "0x1.a428f5c28f5c4p+0"
+          ]
+        ],
+        "very_high_physical_properties": {
+          "area_cm2": 5.284257018108457,
+          "volume_cm3": 0.7297913598365626,
+          "mass_kg": 0.001032654774168736,
+          "density_kg_per_cm3": 0.001415,
+          "density_projected_kg_per_m3_hex": "0x1.61c0000000000p+10",
+          "center_cm": [
+            -1.7125000000653547,
+            2.3625,
+            0.45187500000000014
+          ]
+        }
+      },
+      "auxiliary_binary64_comparison": {
+        "bounding_box_native_cm_hex": false,
+        "precise_bounding_box_native_cm_hex": false,
+        "cap_plane_origins_cm_hex": true,
+        "rim_centers_cm_hex": true,
+        "seam_point_carriers_cm_hex": true,
+        "rim_radius_cm_hex": true
+      },
+      "full_direct_modern_checks": {
+        "body_appearance_source": true,
+        "face_appearance_source": true,
+        "face_appearance_same_effective_role": true,
+        "active_surface_albedo": true,
+        "distinct_intrinsic_visual_reference": true,
+        "structural_density_exact": true,
+        "all_original_literal_non_bounds_checks": true,
+        "all_exact_3d_carriers_including_radius": true,
+        "ordinary_bounds_within_predeclared_axis_envelope": true,
+        "precise_bounds_within_predeclared_axis_envelope": true,
+        "ordinary_observations_bitwise_reciprocal": true,
+        "driver_expressions_and_exact_4_parameter_bits": true,
+        "candidate_intrinsic_effective_white": true,
+        "candidate_intrinsic_white_color_property": true
+      }
+    }
+  },
+  "archives": {},
+  "status": "passed",
+  "documents_after": 0
+}

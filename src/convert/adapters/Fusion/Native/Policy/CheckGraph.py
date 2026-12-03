@@ -21,6 +21,7 @@ from convert.adapters.Fusion.Native.Graph.SketchContexts import KSketchContexts
 from convert.adapters.Fusion.Native.Rectangle.RectGeometry import RectGeometry
 from convert.adapters.Fusion.Native.Rectangle.RectSketchProof import RectSketchProof
 from convert.Formats.Fusion.BrepCodec.Prism.Models.PrismHistory import PrismHistory
+from interchange.geometry.Models.Transform import Transform
 
 
 # invalid base input must fail here so public document claims remain grounded in native records
@@ -31,11 +32,12 @@ def CheckBase(
     Rectangle: RectSketchProof | None = None,
     YzDatum: bool = False,
     Additional: tuple[str, ...] = (),
+    FrameValue: Transform | None = None,
 ) -> None:
     CheckClasses(Graph, Dimension, Rectangle, Additional)
     CheckAssembly(Graph, Context)
     CheckContainers(Graph, Context)
-    CheckPlacement(Graph, Context, Dimension, Rectangle, YzDatum)
+    CheckPlacement(Graph, Context, Dimension, Rectangle, YzDatum, FrameValue=FrameValue)
     CheckFeature(Graph, Context.SketchFeature)
     Overrides = ObjectFields(Context.Component.Fields["massProperties"])
     if any(Value != -1.0 for Value in Overrides.values()):
@@ -49,15 +51,23 @@ def CheckGraph(
     Rectangle: RectSketchProof | None = None,
     YzDatum: bool = False,
     StyleOwner: NativeNode | None = None,
+    FrameValue: Transform | None = None,
     *,
     AllowOffset: bool = False,
 ) -> None:
     Additional = ("VMBrepRef", "ASMRecipe") if StyleOwner is not None else ()
     CheckBase(
-        Graph, Context, Rectangle=Rectangle, YzDatum=YzDatum, Additional=Additional
+        Graph,
+        Context,
+        Rectangle=Rectangle,
+        YzDatum=YzDatum,
+        Additional=Additional,
+        FrameValue=FrameValue,
     )
     CheckFeature(Graph, Context.Extrude)
-    CheckExtrusion(Graph, Context, YzDatum, AllowOffset=AllowOffset)
+    CheckExtrusion(
+        Graph, Context, YzDatum, FrameValue=FrameValue, AllowOffset=AllowOffset
+    )
     Overrides = ObjectFields(Context.BodyNode.Fields["massProperties"])
     if any(Value != -1.0 for Value in Overrides.values()):
         raise ValueError("Native body mass-property overrides are not qualified")

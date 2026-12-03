@@ -1,0 +1,52 @@
+{
+  "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/441",
+  "AcceptedMain": "01fc9a04d4c6397dd1deb2cfa719199447904f37",
+  "PreviousHead": "ca891c4dc80548bd373ece1d23eb2d614cff51a4",
+  "Python": "3.14.6",
+  "Uv": "0.12.5",
+  "SourceHashes": {
+    "src/convert/adapters/Fusion/Native/Circular/DualFrames/CheckFrameRef.py": "bb7cb7a76ec3b99e0cd2cbd6696f23bff647167f06421785e87557ae1f581652",
+    "src/convert/adapters/Fusion/Native/Circular/Spans/ProjectSpan.py": "6b6d81ba9e6a3853fff3002c0bcf649ba2e8168626782598a3f5c9eefd35a8c4",
+    "tests/Convert/Integration/Fusion/Offsets/OffsetGuardTests.py": "673bea259092aa5baec59edfa4411e0980800016776a01e14b395f31d4c387d5",
+    "tests/Convert/Integration/Solidworks/Reverse/SourceGuardTests.py": "aff614c9180e610bc0c0e26de0bbfcc1c9ef6bbcf3d2e158a69595f09736fa51",
+    ".github/workflows/WorkflowQuality.yml": "a83eb2537096985385346b9f09642fa6fc9a618aa5bec3049bb044c369418c1e",
+    "tests/Convert/Api/Fusion/SourceAttributes/SourceAttrTests.py": "7ba5f16ef5b225118090961bb32804d31a19e9747e6e69c3e224fa9cf419ca22",
+    "tests/Convert/Api/Fusion/SourceAttributes/SourceWireTests.py": "fcb9ab8aefdfae9bfd3ba1045a08c9321a0fd14430cc118f8197d82c6ed90002",
+    "tests/Convert/Api/Fusion/SourceAttributes/CheckAttrStart.py": "eeb0b05647d3b3c92b3c038b4b5753f3c15acdcde735fb62e31c285dfba76db8",
+    "tests/Convert/Api/Fusion/SourceAttributes/RunAttrPath.py": "85569d4b56f3def4b6f7b81e8d377267148d27f177b614ef00020aa479d21132"
+  },
+  "SdkRegression": {
+    "Passed": 233,
+    "Seconds": 22.93,
+    "ReportSha256": "2b7a2ac7d0ff09e578c07e96fe28105fa16482f6de362959225022004d2c8d78",
+    "Scope": "Existing offset, dual frame/draft and strict rim SDK cases; shared Python with this checkout PYTHONPATH, not installed CLI proof"
+  },
+  "InitialComposedProcesses": {
+    "Passed": 78,
+    "Failed": 3,
+    "Seconds": 80.19,
+    "ReportSha256": "9fbf3114f26686895112725becf2273aebe8ee042b031d30a2f363c6323483a0",
+    "Failure": "Three source-attribute cases incorrectly expected strict public publication without native measurements; real gate remained enforced",
+    "Scope": "Full SemanticClosure, SpanAuthoring, SpanMeasurement, Solidworks Reverse, SourceAttributes and SavedCuboid Reencoding directories with the task installed CLI"
+  },
+  "PhaseProcesses": {
+    "Passed": 73,
+    "Seconds": 4.27,
+    "ReportSha256": "749f44ed240b2f5d8d97f3d23c6173b6f26abcad8f19e403ea6c319479f1d26a"
+  },
+  "Documentation": {
+    "Relocated": 7,
+    "LocalLinksChecked": 15,
+    "BrokenLinks": 0,
+    "PromotionDirectFiles": 32
+  },
+  "Boundary": "Local offline compatibility and process verification only; fresh current-head hosted checks, configured approval and native merge-group acceptance required; no new native CAD acceptance claimed",
+  "SourceAttributeRepair": {
+    "Passed": 7,
+    "Failed": 0,
+    "Skipped": 0,
+    "Seconds": 18.2,
+    "ReportSha256": "193b596a17f17e4be08936e29e47bd728c3d7ef89183810aa618e21b823b133f",
+    "Scope": "Complete source-attribute directory after the final split; exact unqualified archive generation, strict SDK/convert/KitCli measurement refusal preserving occupied output and source bytes, JSON attribute custody and exact source-extension refusal; no native evidence fabricated"
+  }
+}

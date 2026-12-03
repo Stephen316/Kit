@@ -1,0 +1,2869 @@
+{
+  "counts": {
+    "archived_crosschecks": 506,
+    "archives": 46,
+    "holdout_archives": 8
+  },
+  "gaps": [
+    "The construction axis is a reference feature with ordered linked point selections; a portable typed TwoPoints construction feature and editable target regeneration remain open.",
+    "The analytic topology is bijected to native vertex positions, endpoint edges, face incidences, and carrier families. Native coedge orientation, trim and surface parameterization, and tag-to-selection lifetime semantics still need independent correspondence.",
+    "Full inertia matches saved body cache components. Independent native API inertia and per-stage material observations were absent.",
+    "Effective physical material and appearance use the existing typed package helper. Scene state and full material ownership lifecycle remain outside this research subgraph."
+  ],
+  "projection_source_sha256": "1ac2cca5af28229440cf65ec0b1acd5647d551130252788b7b85195b679d7adc",
+  "proof_scope": "research subgraph only",
+  "rows": [
+    {
+      "checks": {
+        "angle_interval_radians": true,
+        "area": true,
+        "axis_direction": true,
+        "axis_origin": true,
+        "bounds": true,
+        "centroid": true,
+        "neutral_json_roundtrip": true,
+        "ordered_angle_literals": true,
+        "source_operation": true,
+        "timeline": true,
+        "volume": true
+      },
+      "holdout": false,
+      "material": {
+        "id": "fusion:0:1:material:39B23A39-B20B-4B8E-896D-1561FD91881A:D006A8D1-68E7-4618-AAA2-4688FDF74398_Post2015",
+        "name": "PrismMaterial-018"
+      },
+      "neutral_graph_sha256": "6151e9997cd5fed778e3304506969682c17ce3599dc3b2c0b9a62af4de2c49b2",
+      "source": "axial.f3d",
+      "source_sha256": "20aa075944645035d556dae305a5f0b015c8df1addd63a71839ada5904acd734",
+      "stage": "baseline",
+      "sweep_interval_radians": [
+        -0.4014257279586958,
+        1.064650843716541
+      ],
+      "vertex_edge_face_correspondence": {
+        "edges": {
+          "24": "fusion:0:369-sweep-start-edge-0",
+          "33": "fusion:0:369-sweep-orbit-edge-1",
+          "35": "fusion:0:369-sweep-start-edge-1",
+          "37": "fusion:0:369-sweep-start-edge-3",
+          "50": "fusion:0:369-sweep-orbit-edge-2",
+          "52": "fusion:0:369-sweep-end-edge-1",
+          "56": "fusion:0:369-sweep-start-edge-2",
+          "62": "fusion:0:369-sweep-orbit-edge-0",
+          "70": "fusion:0:369-sweep-orbit-edge-3",
+          "72": "fusion:0:369-sweep-end-edge-2",
+          "77": "fusion:0:369-sweep-end-edge-0",
+          "85": "fusion:0:369-sweep-end-edge-3"
+        },
+        "faces": {
+          "6": "fusion:0:369-sweep-face-0",
+          "8": "fusion:0:369-sweep-face-3",
+          "12": "fusion:0:369-sweep-face-4",
+          "17": "fusion:0:369-sweep-face-5",
+          "26": "fusion:0:369-sweep-face-2",
+          "44": "fusion:0:369-sweep-face-1"
+        },
+        "vertices": {
+          "40": "fusion:0:369-sweep-start-vertex-0",
+          "41": "fusion:0:369-sweep-start-vertex-1",
+          "54": "fusion:0:369-sweep-end-vertex-1",
+          "57": "fusion:0:369-sweep-start-vertex-2",
+          "60": "fusion:0:369-sweep-start-vertex-3",
+          "73": "fusion:0:369-sweep-end-vertex-2",
+          "82": "fusion:0:369-sweep-end-vertex-0",
+          "86": "fusion:0:369-sweep-end-vertex-3"
+        }
+      }
+    },
+    {
+      "checks": {
+        "angle_interval_radians": true,
+        "area": true,
+        "axis_direction": true,
+        "axis_origin": true,
+        "bounds": true,
+        "centroid": true,
+        "neutral_json_roundtrip": true,
+        "ordered_angle_literals": true,
+        "source_operation": true,
+        "timeline": true,
+        "volume": true
+      },
+      "holdout": false,
+      "material": {
+        "id": "fusion:0:1:material:39B23A39-B20B-4B8E-896D-1561FD91881A:D006A8D1-68E7-4618-AAA2-4688FDF74398_Post2015",
+        "name": "PrismMaterial-018"
+      },
+      "neutral_graph_sha256": "c616e9b590bcdb15d82feddc16769b8388fd9c539f3a977d500ec44889287a80",
+      "source": "axial_edit_first.f3d",
+      "source_sha256": "aaf712d6870cb4d2c556dac0ebb23444e97b8b32fde766c34d26634fa206590a",
+      "stage": "edit_first",
+      "sweep_interval_radians": [
+        -0.4014257279586958,
+        1.1868238913561442
+      ],
+      "vertex_edge_face_correspondence": {
+        "edges": {
+          "24": "fusion:0:369-sweep-start-edge-0",
+          "33": "fusion:0:369-sweep-orbit-edge-1",
+          "35": "fusion:0:369-sweep-start-edge-1",
+          "37": "fusion:0:369-sweep-start-edge-3",
+          "50": "fusion:0:369-sweep-orbit-edge-2",
+          "52": "fusion:0:369-sweep-end-edge-1",
+          "56": "fusion:0:369-sweep-start-edge-2",
+          "62": "fusion:0:369-sweep-orbit-edge-0",
+          "70": "fusion:0:369-sweep-orbit-edge-3",
+          "72": "fusion:0:369-sweep-end-edge-2",
+          "77": "fusion:0:369-sweep-end-edge-0",
+          "85": "fusion:0:369-sweep-end-edge-3"
+        },
+        "faces": {
+          "6": "fusion:0:369-sweep-face-0",
+          "8": "fusion:0:369-sweep-face-3",
+          "12": "fusion:0:369-sweep-face-4",
+          "17": "fusion:0:369-sweep-face-5",
+          "26": "fusion:0:369-sweep-face-2",
+          "44": "fusion:0:369-sweep-face-1"
+        },
+        "vertices": {
+          "40": "fusion:0:369-sweep-start-vertex-0",
+          "41": "fusion:0:369-sweep-start-vertex-1",
+          "54": "fusion:0:369-sweep-end-vertex-1",
+          "57": "fusion:0:369-sweep-start-vertex-2",
+          "60": "fusion:0:369-sweep-start-vertex-3",
+          "73": "fusion:0:369-sweep-end-vertex-2",
+          "82": "fusion:0:369-sweep-end-vertex-0",
+          "86": "fusion:0:369-sweep-end-vertex-3"
+        }
+      }
+    },
+    {
+      "checks": {
+        "angle_interval_radians": true,
+        "area": true,
+        "axis_direction": true,
+        "axis_origin": true,
+        "bounds": true,
+        "centroid": true,
+        "neutral_json_roundtrip": true,
+        "ordered_angle_literals": true,
+        "source_operation": true,
+        "timeline": true,
+        "volume": true
+      },
+      "holdout": false,
+      "material": {
+        "id": "fusion:0:1:material:39B23A39-B20B-4B8E-896D-1561FD91881A:D006A8D1-68E7-4618-AAA2-4688FDF74398_Post2015",
+        "name": "PrismMaterial-018"
+      },
+      "neutral_graph_sha256": "d190a927deded7313b9eaf52e19c92481f647bab8b220b9159085094dab9e45c",
+      "source": "axial_edit_second.f3d",
+      "source_sha256": "0a678338c7d60eca568fa1ebf4bbbf7f6314c1d814362e3eceffb75715ded277",
+      "stage": "edit_second",
+      "sweep_interval_radians": [
+        -0.5235987755982988,
+        1.064650843716541
+      ],
+      "vertex_edge_face_correspondence": {
+        "edges": {
+          "24": "fusion:0:369-sweep-start-edge-0",
+          "33": "fusion:0:369-sweep-orbit-edge-1",
+          "35": "fusion:0:369-sweep-start-edge-1",
+          "37": "fusion:0:369-sweep-start-edge-3",
+          "50": "fusion:0:369-sweep-orbit-edge-2",
+          "52": "fusion:0:369-sweep-end-edge-1",
+          "56": "fusion:0:369-sweep-start-edge-2",
+          "62": "fusion:0:369-sweep-orbit-edge-0",
+          "70": "fusion:0:369-sweep-orbit-edge-3",
+          "72": "fusion:0:369-sweep-end-edge-2",
+          "77": "fusion:0:369-sweep-end-edge-0",
+          "85": "fusion:0:369-sweep-end-edge-3"
+        },
+        "faces": {
+          "6": "fusion:0:369-sweep-face-0",
+          "8": "fusion:0:369-sweep-face-3",
+          "12": "fusion:0:369-sweep-face-4",
+          "17": "fusion:0:369-sweep-face-5",
+          "26": "fusion:0:369-sweep-face-2",
+          "44": "fusion:0:369-sweep-face-1"
+        },
+        "vertices": {
+          "40": "fusion:0:369-sweep-start-vertex-0",
+          "41": "fusion:0:369-sweep-start-vertex-1",
+          "54": "fusion:0:369-sweep-end-vertex-1",
+          "57": "fusion:0:369-sweep-start-vertex-2",
+          "60": "fusion:0:369-sweep-start-vertex-3",
+          "73": "fusion:0:369-sweep-end-vertex-2",
+          "82": "fusion:0:369-sweep-end-vertex-0",
+          "86": "fusion:0:369-sweep-end-vertex-3"
+        }
+      }
+    },
+    {
+      "checks": {
+        "angle_interval_radians": true,
+        "area": true,
+        "axis_direction": true,
+        "axis_origin": true,
+        "bounds": true,
+        "centroid": true,
+        "neutral_json_roundtrip": true,
+        "ordered_angle_literals": true,
+        "source_operation": true,
+        "timeline": true,
+        "volume": true
+      },
+      "holdout": false,
+      "material": {
+        "id": "fusion:0:1:material:39B23A39-B20B-4B8E-896D-1561FD91881A:D006A8D1-68E7-4618-AAA2-4688FDF74398_Post2015",
+        "name": "PrismMaterial-018"
+      },
+      "neutral_graph_sha256": "a510428fa0968f96f1e1101499ccf2bed21967116ede267b213bf8cf9dfd1e66",
+      "source": "axial_restored.f3d",
+      "source_sha256": "f0ab2b241a188fd01b6356c3aff7fc471b8d982ef370b522a773f688c3ff89d7",
+      "stage": "restore_second",
+      "sweep_interval_radians": [
+        -0.4014257279586958,
+        1.064650843716541
+      ],
+      "vertex_edge_face_correspondence": {
+        "edges": {
+          "24": "fusion:0:369-sweep-start-edge-0",
+          "33": "fusion:0:369-sweep-orbit-edge-1",
+          "35": "fusion:0:369-sweep-start-edge-1",
+          "37": "fusion:0:369-sweep-start-edge-3",
+          "50": "fusion:0:369-sweep-orbit-edge-2",
+          "52": "fusion:0:369-sweep-end-edge-1",
+          "56": "fusion:0:369-sweep-start-edge-2",
+          "62": "fusion:0:369-sweep-orbit-edge-0",
+          "70": "fusion:0:369-sweep-orbit-edge-3",
+          "72": "fusion:0:369-sweep-end-edge-2",
+          "77": "fusion:0:369-sweep-end-edge-0",
+          "85": "fusion:0:369-sweep-end-edge-3"
+        },
+        "faces": {
+          "6": "fusion:0:369-sweep-face-0",
+          "8": "fusion:0:369-sweep-face-3",
+          "12": "fusion:0:369-sweep-face-4",
+          "17": "fusion:0:369-sweep-face-5",
+          "26": "fusion:0:369-sweep-face-2",
+          "44": "fusion:0:369-sweep-face-1"
+        },
+        "vertices": {
+          "40": "fusion:0:369-sweep-start-vertex-0",
+          "41": "fusion:0:369-sweep-start-vertex-1",
+          "54": "fusion:0:369-sweep-end-vertex-1",
+          "57": "fusion:0:369-sweep-start-vertex-2",
+          "60": "fusion:0:369-sweep-start-vertex-3",
+          "73": "fusion:0:369-sweep-end-vertex-2",
+          "82": "fusion:0:369-sweep-end-vertex-0",
+          "86": "fusion:0:369-sweep-end-vertex-3"
+        }
+      }
+    },
+    {
+      "checks": {
+        "angle_interval_radians": true,
+        "area": true,
+        "axis_direction": true,
+        "axis_origin": true,
+        "bounds": true,
+        "centroid": true,
+        "neutral_json_roundtrip": true,
+        "ordered_angle_literals": true,
+        "source_operation": true,
+        "timeline": true,
+        "volume": true
+      },
+      "holdout": false,
+      "material": {
+        "id": "fusion:0:1:material:39B23A39-B20B-4B8E-896D-1561FD91881A:D006A8D1-68E7-4618-AAA2-4688FDF74398_Post2015",
+        "name": "PrismMaterial-018"
+      },
+      "neutral_graph_sha256": "8da419649f96206a4c453d244db164335c4d25af40fdb8dde575e69d9628f4d7",
+      "source": "baseline.f3d",
+      "source_sha256": "0bb3d6b63b3c4bb7df0a80364a65cada7d15e260aada77aee469d1f6b02f7cc9",
+      "stage": "baseline",
+      "sweep_interval_radians": [
+        -0.4014257279586958,
+        1.064650843716541
+      ],
+      "vertex_edge_face_correspondence": {
+        "edges": {
+          "24": "fusion:0:369-sweep-start-edge-0",
+          "33": "fusion:0:369-sweep-orbit-edge-1",
+          "35": "fusion:0:369-sweep-start-edge-1",
+          "37": "fusion:0:369-sweep-start-edge-3",
+          "50": "fusion:0:369-sweep-orbit-edge-2",
+          "52": "fusion:0:369-sweep-end-edge-1",
+          "56": "fusion:0:369-sweep-start-edge-2",
+          "62": "fusion:0:369-sweep-orbit-edge-0",
+          "70": "fusion:0:369-sweep-orbit-edge-3",
+          "72": "fusion:0:369-sweep-end-edge-2",
+          "77": "fusion:0:369-sweep-end-edge-0",
+          "85": "fusion:0:369-sweep-end-edge-3"
+        },
+        "faces": {
+          "6": "fusion:0:369-sweep-face-0",
+          "8": "fusion:0:369-sweep-face-3",
+          "12": "fusion:0:369-sweep-face-4",
+          "17": "fusion:0:369-sweep-face-5",
+          "26": "fusion:0:369-sweep-face-2",
+          "44": "fusion:0:369-sweep-face-1"
+        },
+        "vertices": {
+          "40": "fusion:0:369-sweep-start-vertex-0",
+          "41": "fusion:0:369-sweep-start-vertex-1",
+          "54": "fusion:0:369-sweep-end-vertex-1",
+          "57": "fusion:0:369-sweep-start-vertex-2",
+          "60": "fusion:0:369-sweep-start-vertex-3",
+          "73": "fusion:0:369-sweep-end-vertex-2",
+          "82": "fusion:0:369-sweep-end-vertex-0",
+          "86": "fusion:0:369-sweep-end-vertex-3"
+        }
+      }
+    },
+    {
+      "checks": {
+        "angle_interval_radians": true,
+        "area": true,
+        "axis_direction": true,
+        "axis_origin": true,
+        "bounds": true,
+        "centroid": true,
+        "neutral_json_roundtrip": true,
+        "ordered_angle_literals": true,
+        "source_operation": true,
+        "timeline": true,
+        "volume": true
+      },
+      "holdout": false,
+      "material": {
+        "id": "fusion:0:1:material:39B23A39-B20B-4B8E-896D-1561FD91881A:D006A8D1-68E7-4618-AAA2-4688FDF74398_Post2015",
+        "name": "PrismMaterial-018"
+      },
+      "neutral_graph_sha256": "d7707c0f04b6d85f9ee0d8abecc2e82f0c522219e3b13ade949b5e97100b149a",
+      "source": "baseline_edit_first.f3d",
+      "source_sha256": "d4cdcee48f0f9b6edebcf50f0254f7281235669509f5f37a19b4ce2e90885452",
+      "stage": "edit_first",
+      "sweep_interval_radians": [
+        -0.4014257279586958,
+        1.1868238913561442
+      ],
+      "vertex_edge_face_correspondence": {
+        "edges": {
+          "24": "fusion:0:369-sweep-start-edge-0",
+          "33": "fusion:0:369-sweep-orbit-edge-1",
+          "35": "fusion:0:369-sweep-start-edge-1",
+          "37": "fusion:0:369-sweep-start-edge-3",
+          "50": "fusion:0:369-sweep-orbit-edge-2",
+          "52": "fusion:0:369-sweep-end-edge-1",
+          "56": "fusion:0:369-sweep-start-edge-2",
+          "62": "fusion:0:369-sweep-orbit-edge-0",
+          "70": "fusion:0:369-sweep-orbit-edge-3",
+          "72": "fusion:0:369-sweep-end-edge-2",
+          "77": "fusion:0:369-sweep-end-edge-0",
+          "85": "fusion:0:369-sweep-end-edge-3"
+        },
+        "faces": {
+          "6": "fusion:0:369-sweep-face-0",
+          "8": "fusion:0:369-sweep-face-3",
+          "12": "fusion:0:369-sweep-face-4",
+          "17": "fusion:0:369-sweep-face-5",
+          "26": "fusion:0:369-sweep-face-2",
+          "44": "fusion:0:369-sweep-face-1"
+        },
+        "vertices": {
+          "40": "fusion:0:369-sweep-start-vertex-0",
+          "41": "fusion:0:369-sweep-start-vertex-1",
+          "54": "fusion:0:369-sweep-end-vertex-1",
+          "57": "fusion:0:369-sweep-start-vertex-2",
+          "60": "fusion:0:369-sweep-start-vertex-3",
+          "73": "fusion:0:369-sweep-end-vertex-2",
+          "82": "fusion:0:369-sweep-end-vertex-0",
+          "86": "fusion:0:369-sweep-end-vertex-3"
+        }
+      }
+    },
+    {
+      "checks": {
+        "angle_interval_radians": true,
+        "area": true,
+        "axis_direction": true,
+        "axis_origin": true,
+        "bounds": true,
+        "centroid": true,
+        "neutral_json_roundtrip": true,
+        "ordered_angle_literals": true,
+        "source_operation": true,
+        "timeline": true,
+        "volume": true
+      },
+      "holdout": false,
+      "material": {
+        "id": "fusion:0:1:material:39B23A39-B20B-4B8E-896D-1561FD91881A:D006A8D1-68E7-4618-AAA2-4688FDF74398_Post2015",
+        "name": "PrismMaterial-018"
+      },
+      "neutral_graph_sha256": "a168530d1863dbc2feff0f1a0a17e6f3fbcfe327b3ff5c29d6f4064cd73a987f",
+      "source": "baseline_edit_second.f3d",
+      "source_sha256": "b25ff187c555ba02adbb8a0000e48c311789b98331bba2d522c65dbe1ef8e8de",
+      "stage": "edit_second",
+      "sweep_interval_radians": [
+        -0.5235987755982988,
+        1.064650843716541
+      ],
+      "vertex_edge_face_correspondence": {
+        "edges": {
+          "24": "fusion:0:369-sweep-start-edge-0",
+          "33": "fusion:0:369-sweep-orbit-edge-1",
+          "35": "fusion:0:369-sweep-start-edge-1",
+          "37": "fusion:0:369-sweep-start-edge-3",
+          "50": "fusion:0:369-sweep-orbit-edge-2",
+          "52": "fusion:0:369-sweep-end-edge-1",
+          "56": "fusion:0:369-sweep-start-edge-2",
+          "62": "fusion:0:369-sweep-orbit-edge-0",
+          "70": "fusion:0:369-sweep-orbit-edge-3",
+          "72": "fusion:0:369-sweep-end-edge-2",
+          "77": "fusion:0:369-sweep-end-edge-0",
+          "85": "fusion:0:369-sweep-end-edge-3"
+        },
+        "faces": {
+          "6": "fusion:0:369-sweep-face-0",
+          "8": "fusion:0:369-sweep-face-3",
+          "12": "fusion:0:369-sweep-face-4",
+          "17": "fusion:0:369-sweep-face-5",
+          "26": "fusion:0:369-sweep-face-2",
+          "44": "fusion:0:369-sweep-face-1"
+        },
+        "vertices": {
+          "40": "fusion:0:369-sweep-start-vertex-0",
+          "41": "fusion:0:369-sweep-start-vertex-1",
+          "54": "fusion:0:369-sweep-end-vertex-1",
+          "57": "fusion:0:369-sweep-start-vertex-2",
+          "60": "fusion:0:369-sweep-start-vertex-3",
+          "73": "fusion:0:369-sweep-end-vertex-2",
+          "82": "fusion:0:369-sweep-end-vertex-0",
+          "86": "fusion:0:369-sweep-end-vertex-3"
+        }
+      }
+    },
+    {
+      "checks": {
+        "angle_interval_radians": true,
+        "area": true,
+        "axis_direction": true,
+        "axis_origin": true,
+        "bounds": true,
+        "centroid": true,
+        "neutral_json_roundtrip": true,
+        "ordered_angle_literals": true,
+        "source_operation": true,
+        "timeline": true,
+        "volume": true
+      },
+      "holdout": false,
+      "material": {
+        "id": "fusion:0:1:material:39B23A39-B20B-4B8E-896D-1561FD91881A:D006A8D1-68E7-4618-AAA2-4688FDF74398_Post2015",
+        "name": "PrismMaterial-018"
+      },
+      "neutral_graph_sha256": "ef5c411a4a82adae7b05e6e797565843783ad30d4f91edb93a1be051a2e67b71",
+      "source": "baseline_restored.f3d",
+      "source_sha256": "d9f0979e3665bf0011da2729ec5b955eb35ad82a51fc4cacf6e712d7640f2cb9",
+      "stage": "restore_second",
+      "sweep_interval_radians": [
+        -0.4014257279586958,
+        1.064650843716541
+      ],
+      "vertex_edge_face_correspondence": {
+        "edges": {
+          "24": "fusion:0:369-sweep-start-edge-0",
+          "33": "fusion:0:369-sweep-orbit-edge-1",
+          "35": "fusion:0:369-sweep-start-edge-1",
+          "37": "fusion:0:369-sweep-start-edge-3",
+          "50": "fusion:0:369-sweep-orbit-edge-2",
+          "52": "fusion:0:369-sweep-end-edge-1",
+          "56": "fusion:0:369-sweep-start-edge-2",
+          "62": "fusion:0:369-sweep-orbit-edge-0",
+          "70": "fusion:0:369-sweep-orbit-edge-3",
+          "72": "fusion:0:369-sweep-end-edge-2",
+          "77": "fusion:0:369-sweep-end-edge-0",
+          "85": "fusion:0:369-sweep-end-edge-3"
+        },
+        "faces": {
+          "6": "fusion:0:369-sweep-face-0",
+          "8": "fusion:0:369-sweep-face-3",
+          "12": "fusion:0:369-sweep-face-4",
+          "17": "fusion:0:369-sweep-face-5",
+          "26": "fusion:0:369-sweep-face-2",
+          "44": "fusion:0:369-sweep-face-1"
+        },
+        "vertices": {
+          "40": "fusion:0:369-sweep-start-vertex-0",
+          "41": "fusion:0:369-sweep-start-vertex-1",
+          "54": "fusion:0:369-sweep-end-vertex-1",
+          "57": "fusion:0:369-sweep-start-vertex-2",
+          "60": "fusion:0:369-sweep-start-vertex-3",
+          "73": "fusion:0:369-sweep-end-vertex-2",
+          "82": "fusion:0:369-sweep-end-vertex-0",
+          "86": "fusion:0:369-sweep-end-vertex-3"
+        }
+      }
+    },
+    {
+      "checks": {
+        "angle_interval_radians": true,
+        "area": true,
+        "axis_direction": true,
+        "axis_origin": true,
+        "bounds": true,
+        "centroid": true,
+        "neutral_json_roundtrip": true,
+        "ordered_angle_literals": true,
+        "source_operation": true,
+        "timeline": true,
+        "volume": true
+      },
+      "holdout": false,
+      "material": {
+        "id": "fusion:0:1:material:39B23A39-B20B-4B8E-896D-1561FD91881A:D006A8D1-68E7-4618-AAA2-4688FDF74398_Post2015",
+        "name": "PrismMaterial-018"
+      },
+      "neutral_graph_sha256": "9a95046d6c83c3d134f25908770ad686f0539ab2b2096c0c861a251ab4f12a4b",
+      "source": "control_after.f3d",
+      "source_sha256": "3a24376bd402bb5a914040deb9edd7a1cd4fc8f4cff1e0410c1772d0794f4681",
+      "stage": "baseline",
+      "sweep_interval_radians": [
+        -0.4014257279586958,
+        1.064650843716541
+      ],
+      "vertex_edge_face_correspondence": {
+        "edges": {
+          "24": "fusion:0:369-sweep-start-edge-0",
+          "33": "fusion:0:369-sweep-orbit-edge-1",
+          "35": "fusion:0:369-sweep-start-edge-1",
+          "37": "fusion:0:369-sweep-start-edge-3",
+          "50": "fusion:0:369-sweep-orbit-edge-2",
+          "52": "fusion:0:369-sweep-end-edge-1",
+          "56": "fusion:0:369-sweep-start-edge-2",
+          "62": "fusion:0:369-sweep-orbit-edge-0",
+          "70": "fusion:0:369-sweep-orbit-edge-3",
+          "72": "fusion:0:369-sweep-end-edge-2",
+          "77": "fusion:0:369-sweep-end-edge-0",
+          "85": "fusion:0:369-sweep-end-edge-3"
+        },
+        "faces": {
+          "6": "fusion:0:369-sweep-face-0",
+          "8": "fusion:0:369-sweep-face-3",
+          "12": "fusion:0:369-sweep-face-4",
+          "17": "fusion:0:369-sweep-face-5",
+          "26": "fusion:0:369-sweep-face-2",
+          "44": "fusion:0:369-sweep-face-1"
+        },
+        "vertices": {
+          "40": "fusion:0:369-sweep-start-vertex-0",
+          "41": "fusion:0:369-sweep-start-vertex-1",
+          "54": "fusion:0:369-sweep-end-vertex-1",
+          "57": "fusion:0:369-sweep-start-vertex-2",
+          "60": "fusion:0:369-sweep-start-vertex-3",
+          "73": "fusion:0:369-sweep-end-vertex-2",
+          "82": "fusion:0:369-sweep-end-vertex-0",
+          "86": "fusion:0:369-sweep-end-vertex-3"
+        }
+      }
+    },
+    {
+      "checks": {
+        "angle_interval_radians": true,
+        "area": true,
+        "axis_direction": true,
+        "axis_origin": true,
+        "bounds": true,
+        "centroid": true,
+        "neutral_json_roundtrip": true,
+        "ordered_angle_literals": true,
+        "source_operation": true,
+        "timeline": true,
+        "volume": true
+      },
+      "holdout": false,
+      "material": {
+        "id": "fusion:0:1:material:39B23A39-B20B-4B8E-896D-1561FD91881A:D006A8D1-68E7-4618-AAA2-4688FDF74398_Post2015",
+        "name": "PrismMaterial-018"
+      },
+      "neutral_graph_sha256": "b223485b9e773a5e0d1c1fc27a264813746163972363744a091f8cc3777a1962",
+      "source": "control_before.f3d",
+      "source_sha256": "7da18cadf793c184bbab114689f4a70d078c4d13451a3854b2272f888a74955e",
+      "stage": "baseline",
+      "sweep_interval_radians": [
+        -0.4014257279586958,
+        1.064650843716541
+      ],
+      "vertex_edge_face_correspondence": {
+        "edges": {
+          "24": "fusion:0:369-sweep-start-edge-0",
+          "33": "fusion:0:369-sweep-orbit-edge-1",
+          "35": "fusion:0:369-sweep-start-edge-1",
+          "37": "fusion:0:369-sweep-start-edge-3",
+          "50": "fusion:0:369-sweep-orbit-edge-2",
+          "52": "fusion:0:369-sweep-end-edge-1",
+          "56": "fusion:0:369-sweep-start-edge-2",
+          "62": "fusion:0:369-sweep-orbit-edge-0",
+          "70": "fusion:0:369-sweep-orbit-edge-3",
+          "72": "fusion:0:369-sweep-end-edge-2",
+          "77": "fusion:0:369-sweep-end-edge-0",
+          "85": "fusion:0:369-sweep-end-edge-3"
+        },
+        "faces": {
+          "6": "fusion:0:369-sweep-face-0",
+          "8": "fusion:0:369-sweep-face-3",
+          "12": "fusion:0:369-sweep-face-4",
+          "17": "fusion:0:369-sweep-face-5",
+          "26": "fusion:0:369-sweep-face-2",
+          "44": "fusion:0:369-sweep-face-1"
+        },
+        "vertices": {
+          "40": "fusion:0:369-sweep-start-vertex-0",
+          "41": "fusion:0:369-sweep-start-vertex-1",
+          "54": "fusion:0:369-sweep-end-vertex-1",
+          "57": "fusion:0:369-sweep-start-vertex-2",
+          "60": "fusion:0:369-sweep-start-vertex-3",
+          "73": "fusion:0:369-sweep-end-vertex-2",
+          "82": "fusion:0:369-sweep-end-vertex-0",
+          "86": "fusion:0:369-sweep-end-vertex-3"
+        }
+      }
+    },
+    {
+      "checks": {
+        "angle_interval_radians": true,
+        "area": true,
+        "axis_direction": true,
+        "axis_origin": true,
+        "bounds": true,
+        "centroid": true,
+        "neutral_json_roundtrip": true,
+        "ordered_angle_literals": true,
+        "source_operation": true,
+        "timeline": true,
+        "volume": true
+      },
+      "holdout": false,
+      "material": {
+        "id": "fusion:0:1:material:39B23A39-B20B-4B8E-896D-1561FD91881A:D006A8D1-68E7-4618-AAA2-4688FDF74398_Post2015",
+        "name": "PrismMaterial-018"
+      },
+      "neutral_graph_sha256": "75f1375d4dc6c78789abf6b5af85ee5d1ce7f9f871692c212619ac4664fa3183",
+      "source": "direction.f3d",
+      "source_sha256": "c5f8bbd0a8d479cdcf33a0e244f49d203a05e20e797bd9337ba86e974d8bca61",
+      "stage": "baseline",
+      "sweep_interval_radians": [
+        -0.4014257279586958,
+        1.064650843716541
+      ],
+      "vertex_edge_face_correspondence": {
+        "edges": {
+          "24": "fusion:0:369-sweep-start-edge-0",
+          "33": "fusion:0:369-sweep-orbit-edge-1",
+          "35": "fusion:0:369-sweep-start-edge-1",
+          "37": "fusion:0:369-sweep-start-edge-3",
+          "50": "fusion:0:369-sweep-orbit-edge-2",
+          "52": "fusion:0:369-sweep-end-edge-1",
+          "56": "fusion:0:369-sweep-start-edge-2",
+          "62": "fusion:0:369-sweep-orbit-edge-0",
+          "70": "fusion:0:369-sweep-orbit-edge-3",
+          "72": "fusion:0:369-sweep-end-edge-2",
+          "77": "fusion:0:369-sweep-end-edge-0",
+          "85": "fusion:0:369-sweep-end-edge-3"
+        },
+        "faces": {
+          "6": "fusion:0:369-sweep-face-0",
+          "8": "fusion:0:369-sweep-face-3",
+          "12": "fusion:0:369-sweep-face-4",
+          "17": "fusion:0:369-sweep-face-5",
+          "26": "fusion:0:369-sweep-face-2",
+          "44": "fusion:0:369-sweep-face-1"
+        },
+        "vertices": {
+          "40": "fusion:0:369-sweep-start-vertex-0",
+          "41": "fusion:0:369-sweep-start-vertex-1",
+          "54": "fusion:0:369-sweep-end-vertex-1",
+          "57": "fusion:0:369-sweep-start-vertex-2",
+          "60": "fusion:0:369-sweep-start-vertex-3",
+          "73": "fusion:0:369-sweep-end-vertex-2",
+          "82": "fusion:0:369-sweep-end-vertex-0",
+          "86": "fusion:0:369-sweep-end-vertex-3"
+        }
+      }
+    },
+    {
+      "checks": {
+        "angle_interval_radians": true,
+        "area": true,
+        "axis_direction": true,
+        "axis_origin": true,
+        "bounds": true,
+        "centroid": true,
+        "neutral_json_roundtrip": true,
+        "ordered_angle_literals": true,
+        "source_operation": true,
+        "timeline": true,
+        "volume": true
+      },
+      "holdout": false,
+      "material": {
+        "id": "fusion:0:1:material:39B23A39-B20B-4B8E-896D-1561FD91881A:D006A8D1-68E7-4618-AAA2-4688FDF74398_Post2015",
+        "name": "PrismMaterial-018"
+      },
+      "neutral_graph_sha256": "690c34628017752eee2030a44b99f157c82ed038ff6b26bc45faa71b21909607",
+      "source": "direction_edit_first.f3d",
+      "source_sha256": "d165ec813c42b7987b5cc84c04d4afd0d3c15169cb12bc98de1c1c3a6a7644e8",
+      "stage": "edit_first",
+      "sweep_interval_radians": [
+        -0.4014257279586958,
+        1.1868238913561442
+      ],
+      "vertex_edge_face_correspondence": {
+        "edges": {
+          "24": "fusion:0:369-sweep-start-edge-0",
+          "33": "fusion:0:369-sweep-orbit-edge-1",
+          "35": "fusion:0:369-sweep-start-edge-1",
+          "37": "fusion:0:369-sweep-start-edge-3",
+          "50": "fusion:0:369-sweep-orbit-edge-2",
+          "52": "fusion:0:369-sweep-end-edge-1",
+          "56": "fusion:0:369-sweep-start-edge-2",
+          "62": "fusion:0:369-sweep-orbit-edge-0",
+          "70": "fusion:0:369-sweep-orbit-edge-3",
+          "72": "fusion:0:369-sweep-end-edge-2",
+          "77": "fusion:0:369-sweep-end-edge-0",
+          "85": "fusion:0:369-sweep-end-edge-3"
+        },
+        "faces": {
+          "6": "fusion:0:369-sweep-face-0",
+          "8": "fusion:0:369-sweep-face-3",
+          "12": "fusion:0:369-sweep-face-4",
+          "17": "fusion:0:369-sweep-face-5",
+          "26": "fusion:0:369-sweep-face-2",
+          "44": "fusion:0:369-sweep-face-1"
+        },
+        "vertices": {
+          "40": "fusion:0:369-sweep-start-vertex-0",
+          "41": "fusion:0:369-sweep-start-vertex-1",
+          "54": "fusion:0:369-sweep-end-vertex-1",
+          "57": "fusion:0:369-sweep-start-vertex-2",
+          "60": "fusion:0:369-sweep-start-vertex-3",
+          "73": "fusion:0:369-sweep-end-vertex-2",
+          "82": "fusion:0:369-sweep-end-vertex-0",
+          "86": "fusion:0:369-sweep-end-vertex-3"
+        }
+      }
+    },
+    {
+      "checks": {
+        "angle_interval_radians": true,
+        "area": true,
+        "axis_direction": true,
+        "axis_origin": true,
+        "bounds": true,
+        "centroid": true,
+        "neutral_json_roundtrip": true,
+        "ordered_angle_literals": true,
+        "source_operation": true,
+        "timeline": true,
+        "volume": true
+      },
+      "holdout": false,
+      "material": {
+        "id": "fusion:0:1:material:39B23A39-B20B-4B8E-896D-1561FD91881A:D006A8D1-68E7-4618-AAA2-4688FDF74398_Post2015",
+        "name": "PrismMaterial-018"
+      },
+      "neutral_graph_sha256": "8b1f39c301c06c827a3d34ae9398554a5722daadcc7e6da6be74bc74cb152e8c",
+      "source": "direction_edit_second.f3d",
+      "source_sha256": "4fb05aca2e52943446a41c9e30f3137dd245d6e4da2c9f422de049bfdf1fe6d2",
+      "stage": "edit_second",
+      "sweep_interval_radians": [
+        -0.5235987755982988,
+        1.064650843716541
+      ],
+      "vertex_edge_face_correspondence": {
+        "edges": {
+          "24": "fusion:0:369-sweep-start-edge-0",
+          "33": "fusion:0:369-sweep-orbit-edge-1",
+          "35": "fusion:0:369-sweep-start-edge-1",
+          "37": "fusion:0:369-sweep-start-edge-3",
+          "50": "fusion:0:369-sweep-orbit-edge-2",
+          "52": "fusion:0:369-sweep-end-edge-1",
+          "56": "fusion:0:369-sweep-start-edge-2",
+          "62": "fusion:0:369-sweep-orbit-edge-0",
+          "70": "fusion:0:369-sweep-orbit-edge-3",
+          "72": "fusion:0:369-sweep-end-edge-2",
+          "77": "fusion:0:369-sweep-end-edge-0",
+          "85": "fusion:0:369-sweep-end-edge-3"
+        },
+        "faces": {
+          "6": "fusion:0:369-sweep-face-0",
+          "8": "fusion:0:369-sweep-face-3",
+          "12": "fusion:0:369-sweep-face-4",
+          "17": "fusion:0:369-sweep-face-5",
+          "26": "fusion:0:369-sweep-face-2",
+          "44": "fusion:0:369-sweep-face-1"
+        },
+        "vertices": {
+          "40": "fusion:0:369-sweep-start-vertex-0",
+          "41": "fusion:0:369-sweep-start-vertex-1",
+          "54": "fusion:0:369-sweep-end-vertex-1",
+          "57": "fusion:0:369-sweep-start-vertex-2",
+          "60": "fusion:0:369-sweep-start-vertex-3",
+          "73": "fusion:0:369-sweep-end-vertex-2",
+          "82": "fusion:0:369-sweep-end-vertex-0",
+          "86": "fusion:0:369-sweep-end-vertex-3"
+        }
+      }
+    },
+    {
+      "checks": {
+        "angle_interval_radians": true,
+        "area": true,
+        "axis_direction": true,
+        "axis_origin": true,
+        "bounds": true,
+        "centroid": true,
+        "neutral_json_roundtrip": true,
+        "ordered_angle_literals": true,
+        "source_operation": true,
+        "timeline": true,
+        "volume": true
+      },
+      "holdout": false,
+      "material": {
+        "id": "fusion:0:1:material:39B23A39-B20B-4B8E-896D-1561FD91881A:D006A8D1-68E7-4618-AAA2-4688FDF74398_Post2015",
+        "name": "PrismMaterial-018"
+      },
+      "neutral_graph_sha256": "24b2adf733d239669722c6e47ec17d40495aad2df8f1919af8ce39099abb533a",
+      "source": "direction_restored.f3d",
+      "source_sha256": "17400e7cc156c37ab0321a92de5ed80fd8d5de110aa1dde09ff94a4dd36d954c",
+      "stage": "restore_second",
+      "sweep_interval_radians": [
+        -0.4014257279586958,
+        1.064650843716541
+      ],
+      "vertex_edge_face_correspondence": {
+        "edges": {
+          "24": "fusion:0:369-sweep-start-edge-0",
+          "33": "fusion:0:369-sweep-orbit-edge-1",
+          "35": "fusion:0:369-sweep-start-edge-1",
+          "37": "fusion:0:369-sweep-start-edge-3",
+          "50": "fusion:0:369-sweep-orbit-edge-2",
+          "52": "fusion:0:369-sweep-end-edge-1",
+          "56": "fusion:0:369-sweep-start-edge-2",
+          "62": "fusion:0:369-sweep-orbit-edge-0",
+          "70": "fusion:0:369-sweep-orbit-edge-3",
+          "72": "fusion:0:369-sweep-end-edge-2",
+          "77": "fusion:0:369-sweep-end-edge-0",
+          "85": "fusion:0:369-sweep-end-edge-3"
+        },
+        "faces": {
+          "6": "fusion:0:369-sweep-face-0",
+          "8": "fusion:0:369-sweep-face-3",
+          "12": "fusion:0:369-sweep-face-4",
+          "17": "fusion:0:369-sweep-face-5",
+          "26": "fusion:0:369-sweep-face-2",
+          "44": "fusion:0:369-sweep-face-1"
+        },
+        "vertices": {
+          "40": "fusion:0:369-sweep-start-vertex-0",
+          "41": "fusion:0:369-sweep-start-vertex-1",
+          "54": "fusion:0:369-sweep-end-vertex-1",
+          "57": "fusion:0:369-sweep-start-vertex-2",
+          "60": "fusion:0:369-sweep-start-vertex-3",
+          "73": "fusion:0:369-sweep-end-vertex-2",
+          "82": "fusion:0:369-sweep-end-vertex-0",
+          "86": "fusion:0:369-sweep-end-vertex-3"
+        }
+      }
+    },
+    {
+      "checks": {
+        "angle_interval_radians": true,
+        "area": true,
+        "axis_direction": true,
+        "axis_origin": true,
+        "bounds": true,
+        "centroid": true,
+        "neutral_json_roundtrip": true,
+        "ordered_angle_literals": true,
+        "source_operation": true,
+        "timeline": true,
+        "volume": true
+      },
+      "holdout": false,
+      "material": {
+        "id": "fusion:0:1:material:39B23A39-B20B-4B8E-896D-1561FD91881A:D006A8D1-68E7-4618-AAA2-4688FDF74398_Post2015",
+        "name": "PrismMaterial-018"
+      },
+      "neutral_graph_sha256": "fa9dd9c5e902febed01864ca3444a746ba2efad890282266c73c0b743bd0096b",
+      "source": "first.f3d",
+      "source_sha256": "7248fcae238b0fc27a3d997f84b8d285a88170906b0e98f40cf1932f57ce276d",
+      "stage": "baseline",
+      "sweep_interval_radians": [
+        -0.4014257279586958,
+        1.3788101090755203
+      ],
+      "vertex_edge_face_correspondence": {
+        "edges": {
+          "24": "fusion:0:369-sweep-start-edge-0",
+          "33": "fusion:0:369-sweep-orbit-edge-1",
+          "35": "fusion:0:369-sweep-start-edge-1",
+          "37": "fusion:0:369-sweep-start-edge-3",
+          "50": "fusion:0:369-sweep-orbit-edge-2",
+          "52": "fusion:0:369-sweep-end-edge-1",
+          "56": "fusion:0:369-sweep-start-edge-2",
+          "62": "fusion:0:369-sweep-orbit-edge-0",
+          "70": "fusion:0:369-sweep-orbit-edge-3",
+          "72": "fusion:0:369-sweep-end-edge-2",
+          "77": "fusion:0:369-sweep-end-edge-0",
+          "85": "fusion:0:369-sweep-end-edge-3"
+        },
+        "faces": {
+          "6": "fusion:0:369-sweep-face-0",
+          "8": "fusion:0:369-sweep-face-3",
+          "12": "fusion:0:369-sweep-face-4",
+          "17": "fusion:0:369-sweep-face-5",
+          "26": "fusion:0:369-sweep-face-2",
+          "44": "fusion:0:369-sweep-face-1"
+        },
+        "vertices": {
+          "40": "fusion:0:369-sweep-start-vertex-0",
+          "41": "fusion:0:369-sweep-start-vertex-1",
+          "54": "fusion:0:369-sweep-end-vertex-1",
+          "57": "fusion:0:369-sweep-start-vertex-2",
+          "60": "fusion:0:369-sweep-start-vertex-3",
+          "73": "fusion:0:369-sweep-end-vertex-2",
+          "82": "fusion:0:369-sweep-end-vertex-0",
+          "86": "fusion:0:369-sweep-end-vertex-3"
+        }
+      }
+    },
+    {
+      "checks": {
+        "angle_interval_radians": true,
+        "area": true,
+        "axis_direction": true,
+        "axis_origin": true,
+        "bounds": true,
+        "centroid": true,
+        "neutral_json_roundtrip": true,
+        "ordered_angle_literals": true,
+        "source_operation": true,
+        "timeline": true,
+        "volume": true
+      },
+      "holdout": false,
+      "material": {
+        "id": "fusion:0:1:material:39B23A39-B20B-4B8E-896D-1561FD91881A:D006A8D1-68E7-4618-AAA2-4688FDF74398_Post2015",
+        "name": "PrismMaterial-018"
+      },
+      "neutral_graph_sha256": "708ec0d407af42c4075087a931318f411d8a14bf572c23d0f73e8b6cdd1207d4",
+      "source": "first_edit_first.f3d",
+      "source_sha256": "90f015b11a5c5a62caa245834a5037ff0c5b0d78dc564815a2b3c808df0c60a6",
+      "stage": "edit_first",
+      "sweep_interval_radians": [
+        -0.4014257279586958,
+        1.5009831567151235
+      ],
+      "vertex_edge_face_correspondence": {
+        "edges": {
+          "24": "fusion:0:369-sweep-start-edge-0",
+          "33": "fusion:0:369-sweep-orbit-edge-1",
+          "35": "fusion:0:369-sweep-start-edge-1",
+          "37": "fusion:0:369-sweep-start-edge-3",
+          "50": "fusion:0:369-sweep-orbit-edge-2",
+          "52": "fusion:0:369-sweep-end-edge-1",
+          "56": "fusion:0:369-sweep-start-edge-2",
+          "62": "fusion:0:369-sweep-orbit-edge-0",
+          "70": "fusion:0:369-sweep-orbit-edge-3",
+          "72": "fusion:0:369-sweep-end-edge-2",
+          "77": "fusion:0:369-sweep-end-edge-0",
+          "85": "fusion:0:369-sweep-end-edge-3"
+        },
+        "faces": {
+          "6": "fusion:0:369-sweep-face-0",
+          "8": "fusion:0:369-sweep-face-3",
+          "12": "fusion:0:369-sweep-face-4",
+          "17": "fusion:0:369-sweep-face-5",
+          "26": "fusion:0:369-sweep-face-2",
+          "44": "fusion:0:369-sweep-face-1"
+        },
+        "vertices": {
+          "40": "fusion:0:369-sweep-start-vertex-0",
+          "41": "fusion:0:369-sweep-start-vertex-1",
+          "54": "fusion:0:369-sweep-end-vertex-1",
+          "57": "fusion:0:369-sweep-start-vertex-2",
+          "60": "fusion:0:369-sweep-start-vertex-3",
+          "73": "fusion:0:369-sweep-end-vertex-2",
+          "82": "fusion:0:369-sweep-end-vertex-0",
+          "86": "fusion:0:369-sweep-end-vertex-3"
+        }
+      }
+    },
+    {
+      "checks": {
+        "angle_interval_radians": true,
+        "area": true,
+        "axis_direction": true,
+        "axis_origin": true,
+        "bounds": true,
+        "centroid": true,
+        "neutral_json_roundtrip": true,
+        "ordered_angle_literals": true,
+        "source_operation": true,
+        "timeline": true,
+        "volume": true
+      },
+      "holdout": false,
+      "material": {
+        "id": "fusion:0:1:material:39B23A39-B20B-4B8E-896D-1561FD91881A:D006A8D1-68E7-4618-AAA2-4688FDF74398_Post2015",
+        "name": "PrismMaterial-018"
+      },
+      "neutral_graph_sha256": "94a882fbf1c226b2477a057e59714e5a3936689fec76b0fc15b52bbb3624d286",
+      "source": "first_edit_second.f3d",
+      "source_sha256": "1c2ea1fcecd28f42f1e249b7f50acc9f468d3ce5ff0be382b787edc691d37fb1",
+      "stage": "edit_second",
+      "sweep_interval_radians": [
+        -0.5235987755982988,
+        1.3788101090755203
+      ],
+      "vertex_edge_face_correspondence": {
+        "edges": {
+          "24": "fusion:0:369-sweep-start-edge-0",
+          "33": "fusion:0:369-sweep-orbit-edge-1",
+          "35": "fusion:0:369-sweep-start-edge-1",
+          "37": "fusion:0:369-sweep-start-edge-3",
+          "50": "fusion:0:369-sweep-orbit-edge-2",
+          "52": "fusion:0:369-sweep-end-edge-1",
+          "56": "fusion:0:369-sweep-start-edge-2",
+          "62": "fusion:0:369-sweep-orbit-edge-0",
+          "70": "fusion:0:369-sweep-orbit-edge-3",
+          "72": "fusion:0:369-sweep-end-edge-2",
+          "77": "fusion:0:369-sweep-end-edge-0",
+          "85": "fusion:0:369-sweep-end-edge-3"
+        },
+        "faces": {
+          "6": "fusion:0:369-sweep-face-0",
+          "8": "fusion:0:369-sweep-face-3",
+          "12": "fusion:0:369-sweep-face-4",
+          "17": "fusion:0:369-sweep-face-5",
+          "26": "fusion:0:369-sweep-face-2",
+          "44": "fusion:0:369-sweep-face-1"
+        },
+        "vertices": {
+          "40": "fusion:0:369-sweep-start-vertex-0",
+          "41": "fusion:0:369-sweep-start-vertex-1",
+          "54": "fusion:0:369-sweep-end-vertex-1",
+          "57": "fusion:0:369-sweep-start-vertex-2",
+          "60": "fusion:0:369-sweep-start-vertex-3",
+          "73": "fusion:0:369-sweep-end-vertex-2",
+          "82": "fusion:0:369-sweep-end-vertex-0",
+          "86": "fusion:0:369-sweep-end-vertex-3"
+        }
+      }
+    },
+    {
+      "checks": {
+        "angle_interval_radians": true,
+        "area": true,
+        "axis_direction": true,
+        "axis_origin": true,
+        "bounds": true,
+        "centroid": true,
+        "neutral_json_roundtrip": true,
+        "ordered_angle_literals": true,
+        "source_operation": true,
+        "timeline": true,
+        "volume": true
+      },
+      "holdout": false,
+      "material": {
+        "id": "fusion:0:1:material:39B23A39-B20B-4B8E-896D-1561FD91881A:D006A8D1-68E7-4618-AAA2-4688FDF74398_Post2015",
+        "name": "PrismMaterial-018"
+      },
+      "neutral_graph_sha256": "1b6bba69fcfdf9f2bd859f5a5bc3b1a4de2236f4be1657d0933b948e9f88b7dc",
+      "source": "first_restored.f3d",
+      "source_sha256": "9520049c464b5550acb2ff19e9359e35d4b63fa73b764065f636d06968dbe176",
+      "stage": "restore_second",
+      "sweep_interval_radians": [
+        -0.4014257279586958,
+        1.3788101090755203
+      ],
+      "vertex_edge_face_correspondence": {
+        "edges": {
+          "24": "fusion:0:369-sweep-start-edge-0",
+          "33": "fusion:0:369-sweep-orbit-edge-1",
+          "35": "fusion:0:369-sweep-start-edge-1",
+          "37": "fusion:0:369-sweep-start-edge-3",
+          "50": "fusion:0:369-sweep-orbit-edge-2",
+          "52": "fusion:0:369-sweep-end-edge-1",
+          "56": "fusion:0:369-sweep-start-edge-2",
+          "62": "fusion:0:369-sweep-orbit-edge-0",
+          "70": "fusion:0:369-sweep-orbit-edge-3",
+          "72": "fusion:0:369-sweep-end-edge-2",
+          "77": "fusion:0:369-sweep-end-edge-0",
+          "85": "fusion:0:369-sweep-end-edge-3"
+        },
+        "faces": {
+          "6": "fusion:0:369-sweep-face-0",
+          "8": "fusion:0:369-sweep-face-3",
+          "12": "fusion:0:369-sweep-face-4",
+          "17": "fusion:0:369-sweep-face-5",
+          "26": "fusion:0:369-sweep-face-2",
+          "44": "fusion:0:369-sweep-face-1"
+        },
+        "vertices": {
+          "40": "fusion:0:369-sweep-start-vertex-0",
+          "41": "fusion:0:369-sweep-start-vertex-1",
+          "54": "fusion:0:369-sweep-end-vertex-1",
+          "57": "fusion:0:369-sweep-start-vertex-2",
+          "60": "fusion:0:369-sweep-start-vertex-3",
+          "73": "fusion:0:369-sweep-end-vertex-2",
+          "82": "fusion:0:369-sweep-end-vertex-0",
+          "86": "fusion:0:369-sweep-end-vertex-3"
+        }
+      }
+    },
+    {
+      "checks": {
+        "angle_interval_radians": true,
+        "area": true,
+        "axis_direction": true,
+        "axis_origin": true,
+        "bounds": true,
+        "centroid": true,
+        "neutral_json_roundtrip": true,
+        "ordered_angle_literals": true,
+        "source_operation": true,
+        "timeline": true,
+        "volume": true
+      },
+      "holdout": true,
+      "material": {
+        "id": "fusion:0:1:material:39B23A39-B20B-4B8E-896D-1561FD91881A:D006A8D1-68E7-4618-AAA2-4688FDF74398_Post2015",
+        "name": "PrismMaterial-018"
+      },
+      "neutral_graph_sha256": "6edc8eb28ee1739beff4ae42d26b7c5e9848d08dbc32f43a3f0fff248525ea5a",
+      "source": "holdout_a.f3d",
+      "source_sha256": "803ef2deaf9aa92f74c9a91463826cd8c5475afcd4290ddfe8ba83a5702bbaf8",
+      "stage": "baseline",
+      "sweep_interval_radians": [
+        -0.5410520681182421,
+        0.8203047484373349
+      ],
+      "vertex_edge_face_correspondence": {
+        "edges": {
+          "24": "fusion:0:369-sweep-start-edge-0",
+          "33": "fusion:0:369-sweep-orbit-edge-1",
+          "35": "fusion:0:369-sweep-start-edge-1",
+          "37": "fusion:0:369-sweep-start-edge-3",
+          "50": "fusion:0:369-sweep-orbit-edge-2",
+          "52": "fusion:0:369-sweep-end-edge-1",
+          "56": "fusion:0:369-sweep-start-edge-2",
+          "62": "fusion:0:369-sweep-orbit-edge-0",
+          "70": "fusion:0:369-sweep-orbit-edge-3",
+          "72": "fusion:0:369-sweep-end-edge-2",
+          "77": "fusion:0:369-sweep-end-edge-0",
+          "85": "fusion:0:369-sweep-end-edge-3"
+        },
+        "faces": {
+          "6": "fusion:0:369-sweep-face-0",
+          "8": "fusion:0:369-sweep-face-3",
+          "12": "fusion:0:369-sweep-face-4",
+          "17": "fusion:0:369-sweep-face-5",
+          "26": "fusion:0:369-sweep-face-2",
+          "44": "fusion:0:369-sweep-face-1"
+        },
+        "vertices": {
+          "40": "fusion:0:369-sweep-start-vertex-0",
+          "41": "fusion:0:369-sweep-start-vertex-1",
+          "54": "fusion:0:369-sweep-end-vertex-1",
+          "57": "fusion:0:369-sweep-start-vertex-2",
+          "60": "fusion:0:369-sweep-start-vertex-3",
+          "73": "fusion:0:369-sweep-end-vertex-2",
+          "82": "fusion:0:369-sweep-end-vertex-0",
+          "86": "fusion:0:369-sweep-end-vertex-3"
+        }
+      }
+    },
+    {
+      "checks": {
+        "angle_interval_radians": true,
+        "area": true,
+        "axis_direction": true,
+        "axis_origin": true,
+        "bounds": true,
+        "centroid": true,
+        "neutral_json_roundtrip": true,
+        "ordered_angle_literals": true,
+        "source_operation": true,
+        "timeline": true,
+        "volume": true
+      },
+      "holdout": true,
+      "material": {
+        "id": "fusion:0:1:material:39B23A39-B20B-4B8E-896D-1561FD91881A:D006A8D1-68E7-4618-AAA2-4688FDF74398_Post2015",
+        "name": "PrismMaterial-018"
+      },
+      "neutral_graph_sha256": "b867ee91dfff51a83e7874d0a43be174b5198baa0266c111fe651098e4f93915",
+      "source": "holdout_a_edit_first.f3d",
+      "source_sha256": "7bcc626bc9617bde46d7203ce9ef2af06bdac417ffddf4579e7f606546c7e859",
+      "stage": "edit_first",
+      "sweep_interval_radians": [
+        -0.5410520681182421,
+        0.9424777960769379
+      ],
+      "vertex_edge_face_correspondence": {
+        "edges": {
+          "24": "fusion:0:369-sweep-start-edge-0",
+          "33": "fusion:0:369-sweep-orbit-edge-1",
+          "35": "fusion:0:369-sweep-start-edge-1",
+          "37": "fusion:0:369-sweep-start-edge-3",
+          "50": "fusion:0:369-sweep-orbit-edge-2",
+          "52": "fusion:0:369-sweep-end-edge-1",
+          "56": "fusion:0:369-sweep-start-edge-2",
+          "62": "fusion:0:369-sweep-orbit-edge-0",
+          "70": "fusion:0:369-sweep-orbit-edge-3",
+          "72": "fusion:0:369-sweep-end-edge-2",
+          "77": "fusion:0:369-sweep-end-edge-0",
+          "85": "fusion:0:369-sweep-end-edge-3"
+        },
+        "faces": {
+          "6": "fusion:0:369-sweep-face-0",
+          "8": "fusion:0:369-sweep-face-3",
+          "12": "fusion:0:369-sweep-face-4",
+          "17": "fusion:0:369-sweep-face-5",
+          "26": "fusion:0:369-sweep-face-2",
+          "44": "fusion:0:369-sweep-face-1"
+        },
+        "vertices": {
+          "40": "fusion:0:369-sweep-start-vertex-0",
+          "41": "fusion:0:369-sweep-start-vertex-1",
+          "54": "fusion:0:369-sweep-end-vertex-1",
+          "57": "fusion:0:369-sweep-start-vertex-2",
+          "60": "fusion:0:369-sweep-start-vertex-3",
+          "73": "fusion:0:369-sweep-end-vertex-2",
+          "82": "fusion:0:369-sweep-end-vertex-0",
+          "86": "fusion:0:369-sweep-end-vertex-3"
+        }
+      }
+    },
+    {
+      "checks": {
+        "angle_interval_radians": true,
+        "area": true,
+        "axis_direction": true,
+        "axis_origin": true,
+        "bounds": true,
+        "centroid": true,
+        "neutral_json_roundtrip": true,
+        "ordered_angle_literals": true,
+        "source_operation": true,
+        "timeline": true,
+        "volume": true
+      },
+      "holdout": true,
+      "material": {
+        "id": "fusion:0:1:material:39B23A39-B20B-4B8E-896D-1561FD91881A:D006A8D1-68E7-4618-AAA2-4688FDF74398_Post2015",
+        "name": "PrismMaterial-018"
+      },
+      "neutral_graph_sha256": "661fcc70b9c3235f135cd7d8616f3fb14078b3c83887303371a4eefd2895d00a",
+      "source": "holdout_a_edit_second.f3d",
+      "source_sha256": "aba48707e88e6c18227dbce2ba1091dfb92aabff576b95c634a391cc9188eef8",
+      "stage": "edit_second",
+      "sweep_interval_radians": [
+        -0.6632251157578453,
+        0.8203047484373349
+      ],
+      "vertex_edge_face_correspondence": {
+        "edges": {
+          "24": "fusion:0:369-sweep-start-edge-0",
+          "33": "fusion:0:369-sweep-orbit-edge-1",
+          "35": "fusion:0:369-sweep-start-edge-1",
+          "37": "fusion:0:369-sweep-start-edge-3",
+          "50": "fusion:0:369-sweep-orbit-edge-2",
+          "52": "fusion:0:369-sweep-end-edge-1",
+          "56": "fusion:0:369-sweep-start-edge-2",
+          "62": "fusion:0:369-sweep-orbit-edge-0",
+          "70": "fusion:0:369-sweep-orbit-edge-3",
+          "72": "fusion:0:369-sweep-end-edge-2",
+          "77": "fusion:0:369-sweep-end-edge-0",
+          "85": "fusion:0:369-sweep-end-edge-3"
+        },
+        "faces": {
+          "6": "fusion:0:369-sweep-face-0",
+          "8": "fusion:0:369-sweep-face-3",
+          "12": "fusion:0:369-sweep-face-4",
+          "17": "fusion:0:369-sweep-face-5",
+          "26": "fusion:0:369-sweep-face-2",
+          "44": "fusion:0:369-sweep-face-1"
+        },
+        "vertices": {
+          "40": "fusion:0:369-sweep-start-vertex-0",
+          "41": "fusion:0:369-sweep-start-vertex-1",
+          "54": "fusion:0:369-sweep-end-vertex-1",
+          "57": "fusion:0:369-sweep-start-vertex-2",
+          "60": "fusion:0:369-sweep-start-vertex-3",
+          "73": "fusion:0:369-sweep-end-vertex-2",
+          "82": "fusion:0:369-sweep-end-vertex-0",
+          "86": "fusion:0:369-sweep-end-vertex-3"
+        }
+      }
+    },
+    {
+      "checks": {
+        "angle_interval_radians": true,
+        "area": true,
+        "axis_direction": true,
+        "axis_origin": true,
+        "bounds": true,
+        "centroid": true,
+        "neutral_json_roundtrip": true,
+        "ordered_angle_literals": true,
+        "source_operation": true,
+        "timeline": true,
+        "volume": true
+      },
+      "holdout": true,
+      "material": {
+        "id": "fusion:0:1:material:39B23A39-B20B-4B8E-896D-1561FD91881A:D006A8D1-68E7-4618-AAA2-4688FDF74398_Post2015",
+        "name": "PrismMaterial-018"
+      },
+      "neutral_graph_sha256": "7e478f091aa119863a38e411878f263e90d3b5dec6bbb22672432eab7bcecd8f",
+      "source": "holdout_a_restored.f3d",
+      "source_sha256": "ca0d7827dadaa82d02f93f1a06ecdac62b7e6c2bf3e80db609409a15fcb98ad4",
+      "stage": "restore_second",
+      "sweep_interval_radians": [
+        -0.5410520681182421,
+        0.8203047484373349
+      ],
+      "vertex_edge_face_correspondence": {
+        "edges": {
+          "24": "fusion:0:369-sweep-start-edge-0",
+          "33": "fusion:0:369-sweep-orbit-edge-1",
+          "35": "fusion:0:369-sweep-start-edge-1",
+          "37": "fusion:0:369-sweep-start-edge-3",
+          "50": "fusion:0:369-sweep-orbit-edge-2",
+          "52": "fusion:0:369-sweep-end-edge-1",
+          "56": "fusion:0:369-sweep-start-edge-2",
+          "62": "fusion:0:369-sweep-orbit-edge-0",
+          "70": "fusion:0:369-sweep-orbit-edge-3",
+          "72": "fusion:0:369-sweep-end-edge-2",
+          "77": "fusion:0:369-sweep-end-edge-0",
+          "85": "fusion:0:369-sweep-end-edge-3"
+        },
+        "faces": {
+          "6": "fusion:0:369-sweep-face-0",
+          "8": "fusion:0:369-sweep-face-3",
+          "12": "fusion:0:369-sweep-face-4",
+          "17": "fusion:0:369-sweep-face-5",
+          "26": "fusion:0:369-sweep-face-2",
+          "44": "fusion:0:369-sweep-face-1"
+        },
+        "vertices": {
+          "40": "fusion:0:369-sweep-start-vertex-0",
+          "41": "fusion:0:369-sweep-start-vertex-1",
+          "54": "fusion:0:369-sweep-end-vertex-1",
+          "57": "fusion:0:369-sweep-start-vertex-2",
+          "60": "fusion:0:369-sweep-start-vertex-3",
+          "73": "fusion:0:369-sweep-end-vertex-2",
+          "82": "fusion:0:369-sweep-end-vertex-0",
+          "86": "fusion:0:369-sweep-end-vertex-3"
+        }
+      }
+    },
+    {
+      "checks": {
+        "angle_interval_radians": true,
+        "area": true,
+        "axis_direction": true,
+        "axis_origin": true,
+        "bounds": true,
+        "centroid": true,
+        "neutral_json_roundtrip": true,
+        "ordered_angle_literals": true,
+        "source_operation": true,
+        "timeline": true,
+        "volume": true
+      },
+      "holdout": true,
+      "material": {
+        "id": "fusion:0:1:material:39B23A39-B20B-4B8E-896D-1561FD91881A:D006A8D1-68E7-4618-AAA2-4688FDF74398_Post2015",
+        "name": "PrismMaterial-018"
+      },
+      "neutral_graph_sha256": "6ee6e7f54b3ccb045e5fda906b49aa95460671f625b76a5aa295c8f032af9768",
+      "source": "holdout_b.f3d",
+      "source_sha256": "ed74c9ac258f9430bfe26eb14d68ae8e1ce80dc006f0b6e5742b0ff56e9ef04d",
+      "stage": "baseline",
+      "sweep_interval_radians": [
+        -0.33161255787892263,
+        1.7976891295541595
+      ],
+      "vertex_edge_face_correspondence": {
+        "edges": {
+          "24": "fusion:0:369-sweep-start-edge-0",
+          "33": "fusion:0:369-sweep-orbit-edge-1",
+          "35": "fusion:0:369-sweep-start-edge-1",
+          "37": "fusion:0:369-sweep-start-edge-3",
+          "50": "fusion:0:369-sweep-orbit-edge-2",
+          "52": "fusion:0:369-sweep-end-edge-1",
+          "56": "fusion:0:369-sweep-start-edge-2",
+          "62": "fusion:0:369-sweep-orbit-edge-0",
+          "70": "fusion:0:369-sweep-orbit-edge-3",
+          "72": "fusion:0:369-sweep-end-edge-2",
+          "77": "fusion:0:369-sweep-end-edge-0",
+          "85": "fusion:0:369-sweep-end-edge-3"
+        },
+        "faces": {
+          "6": "fusion:0:369-sweep-face-0",
+          "8": "fusion:0:369-sweep-face-3",
+          "12": "fusion:0:369-sweep-face-4",
+          "17": "fusion:0:369-sweep-face-5",
+          "26": "fusion:0:369-sweep-face-2",
+          "44": "fusion:0:369-sweep-face-1"
+        },
+        "vertices": {
+          "40": "fusion:0:369-sweep-start-vertex-0",
+          "41": "fusion:0:369-sweep-start-vertex-1",
+          "54": "fusion:0:369-sweep-end-vertex-1",
+          "57": "fusion:0:369-sweep-start-vertex-2",
+          "60": "fusion:0:369-sweep-start-vertex-3",
+          "73": "fusion:0:369-sweep-end-vertex-2",
+          "82": "fusion:0:369-sweep-end-vertex-0",
+          "86": "fusion:0:369-sweep-end-vertex-3"
+        }
+      }
+    },
+    {
+      "checks": {
+        "angle_interval_radians": true,
+        "area": true,
+        "axis_direction": true,
+        "axis_origin": true,
+        "bounds": true,
+        "centroid": true,
+        "neutral_json_roundtrip": true,
+        "ordered_angle_literals": true,
+        "source_operation": true,
+        "timeline": true,
+        "volume": true
+      },
+      "holdout": true,
+      "material": {
+        "id": "fusion:0:1:material:39B23A39-B20B-4B8E-896D-1561FD91881A:D006A8D1-68E7-4618-AAA2-4688FDF74398_Post2015",
+        "name": "PrismMaterial-018"
+      },
+      "neutral_graph_sha256": "70a2ad1cb6cffc70d0eb77107b670d9a1949cf2f71c2382ccf40297f333538fd",
+      "source": "holdout_b_edit_first.f3d",
+      "source_sha256": "73944ea3b74a3604e31b3ecd874ebe2d233a3600a9caac2e74c123ceb08ee0c7",
+      "stage": "edit_first",
+      "sweep_interval_radians": [
+        -0.33161255787892263,
+        1.9198621771937625
+      ],
+      "vertex_edge_face_correspondence": {
+        "edges": {
+          "24": "fusion:0:369-sweep-start-edge-0",
+          "33": "fusion:0:369-sweep-orbit-edge-1",
+          "35": "fusion:0:369-sweep-start-edge-1",
+          "37": "fusion:0:369-sweep-start-edge-3",
+          "50": "fusion:0:369-sweep-orbit-edge-2",
+          "52": "fusion:0:369-sweep-end-edge-1",
+          "56": "fusion:0:369-sweep-start-edge-2",
+          "62": "fusion:0:369-sweep-orbit-edge-0",
+          "70": "fusion:0:369-sweep-orbit-edge-3",
+          "72": "fusion:0:369-sweep-end-edge-2",
+          "77": "fusion:0:369-sweep-end-edge-0",
+          "85": "fusion:0:369-sweep-end-edge-3"
+        },
+        "faces": {
+          "6": "fusion:0:369-sweep-face-0",
+          "8": "fusion:0:369-sweep-face-3",
+          "12": "fusion:0:369-sweep-face-4",
+          "17": "fusion:0:369-sweep-face-5",
+          "26": "fusion:0:369-sweep-face-2",
+          "44": "fusion:0:369-sweep-face-1"
+        },
+        "vertices": {
+          "40": "fusion:0:369-sweep-start-vertex-0",
+          "41": "fusion:0:369-sweep-start-vertex-1",
+          "54": "fusion:0:369-sweep-end-vertex-1",
+          "57": "fusion:0:369-sweep-start-vertex-2",
+          "60": "fusion:0:369-sweep-start-vertex-3",
+          "73": "fusion:0:369-sweep-end-vertex-2",
+          "82": "fusion:0:369-sweep-end-vertex-0",
+          "86": "fusion:0:369-sweep-end-vertex-3"
+        }
+      }
+    },
+    {
+      "checks": {
+        "angle_interval_radians": true,
+        "area": true,
+        "axis_direction": true,
+        "axis_origin": true,
+        "bounds": true,
+        "centroid": true,
+        "neutral_json_roundtrip": true,
+        "ordered_angle_literals": true,
+        "source_operation": true,
+        "timeline": true,
+        "volume": true
+      },
+      "holdout": true,
+      "material": {
+        "id": "fusion:0:1:material:39B23A39-B20B-4B8E-896D-1561FD91881A:D006A8D1-68E7-4618-AAA2-4688FDF74398_Post2015",
+        "name": "PrismMaterial-018"
+      },
+      "neutral_graph_sha256": "744461ef12b39b92530a65f54c40aeb7c3c461998a5b326a87144311814526b9",
+      "source": "holdout_b_edit_second.f3d",
+      "source_sha256": "159f3a4d560263f90591674797ac703d326e47c4b98f503416124153bd115058",
+      "stage": "edit_second",
+      "sweep_interval_radians": [
+        -0.4537856055185257,
+        1.7976891295541595
+      ],
+      "vertex_edge_face_correspondence": {
+        "edges": {
+          "24": "fusion:0:369-sweep-start-edge-0",
+          "33": "fusion:0:369-sweep-orbit-edge-1",
+          "35": "fusion:0:369-sweep-start-edge-1",
+          "37": "fusion:0:369-sweep-start-edge-3",
+          "50": "fusion:0:369-sweep-orbit-edge-2",
+          "52": "fusion:0:369-sweep-end-edge-1",
+          "56": "fusion:0:369-sweep-start-edge-2",
+          "62": "fusion:0:369-sweep-orbit-edge-0",
+          "70": "fusion:0:369-sweep-orbit-edge-3",
+          "72": "fusion:0:369-sweep-end-edge-2",
+          "77": "fusion:0:369-sweep-end-edge-0",
+          "85": "fusion:0:369-sweep-end-edge-3"
+        },
+        "faces": {
+          "6": "fusion:0:369-sweep-face-0",
+          "8": "fusion:0:369-sweep-face-3",
+          "12": "fusion:0:369-sweep-face-4",
+          "17": "fusion:0:369-sweep-face-5",
+          "26": "fusion:0:369-sweep-face-2",
+          "44": "fusion:0:369-sweep-face-1"
+        },
+        "vertices": {
+          "40": "fusion:0:369-sweep-start-vertex-0",
+          "41": "fusion:0:369-sweep-start-vertex-1",
+          "54": "fusion:0:369-sweep-end-vertex-1",
+          "57": "fusion:0:369-sweep-start-vertex-2",
+          "60": "fusion:0:369-sweep-start-vertex-3",
+          "73": "fusion:0:369-sweep-end-vertex-2",
+          "82": "fusion:0:369-sweep-end-vertex-0",
+          "86": "fusion:0:369-sweep-end-vertex-3"
+        }
+      }
+    },
+    {
+      "checks": {
+        "angle_interval_radians": true,
+        "area": true,
+        "axis_direction": true,
+        "axis_origin": true,
+        "bounds": true,
+        "centroid": true,
+        "neutral_json_roundtrip": true,
+        "ordered_angle_literals": true,
+        "source_operation": true,
+        "timeline": true,
+        "volume": true
+      },
+      "holdout": true,
+      "material": {
+        "id": "fusion:0:1:material:39B23A39-B20B-4B8E-896D-1561FD91881A:D006A8D1-68E7-4618-AAA2-4688FDF74398_Post2015",
+        "name": "PrismMaterial-018"
+      },
+      "neutral_graph_sha256": "2539e431d6b631309d37457c92a0e110fd185d974c91c0ea865e5130f284aaa0",
+      "source": "holdout_b_restored.f3d",
+      "source_sha256": "57d0592466bd8ae8aaf9161a193586389fce000a06c83770f3ac4ae520e2d1c5",
+      "stage": "restore_second",
+      "sweep_interval_radians": [
+        -0.33161255787892263,
+        1.7976891295541595
+      ],
+      "vertex_edge_face_correspondence": {
+        "edges": {
+          "24": "fusion:0:369-sweep-start-edge-0",
+          "33": "fusion:0:369-sweep-orbit-edge-1",
+          "35": "fusion:0:369-sweep-start-edge-1",
+          "37": "fusion:0:369-sweep-start-edge-3",
+          "50": "fusion:0:369-sweep-orbit-edge-2",
+          "52": "fusion:0:369-sweep-end-edge-1",
+          "56": "fusion:0:369-sweep-start-edge-2",
+          "62": "fusion:0:369-sweep-orbit-edge-0",
+          "70": "fusion:0:369-sweep-orbit-edge-3",
+          "72": "fusion:0:369-sweep-end-edge-2",
+          "77": "fusion:0:369-sweep-end-edge-0",
+          "85": "fusion:0:369-sweep-end-edge-3"
+        },
+        "faces": {
+          "6": "fusion:0:369-sweep-face-0",
+          "8": "fusion:0:369-sweep-face-3",
+          "12": "fusion:0:369-sweep-face-4",
+          "17": "fusion:0:369-sweep-face-5",
+          "26": "fusion:0:369-sweep-face-2",
+          "44": "fusion:0:369-sweep-face-1"
+        },
+        "vertices": {
+          "40": "fusion:0:369-sweep-start-vertex-0",
+          "41": "fusion:0:369-sweep-start-vertex-1",
+          "54": "fusion:0:369-sweep-end-vertex-1",
+          "57": "fusion:0:369-sweep-start-vertex-2",
+          "60": "fusion:0:369-sweep-start-vertex-3",
+          "73": "fusion:0:369-sweep-end-vertex-2",
+          "82": "fusion:0:369-sweep-end-vertex-0",
+          "86": "fusion:0:369-sweep-end-vertex-3"
+        }
+      }
+    },
+    {
+      "checks": {
+        "angle_interval_radians": true,
+        "area": true,
+        "axis_direction": true,
+        "axis_origin": true,
+        "bounds": true,
+        "centroid": true,
+        "neutral_json_roundtrip": true,
+        "ordered_angle_literals": true,
+        "source_operation": true,
+        "timeline": true,
+        "volume": true
+      },
+      "holdout": false,
+      "material": {
+        "id": "fusion:0:1:material:39B23A39-B20B-4B8E-896D-1561FD91881A:D006A8D1-68E7-4618-AAA2-4688FDF74398_Post2015",
+        "name": "PrismMaterial-018"
+      },
+      "neutral_graph_sha256": "f867bffd223da25c1378cbd05bcddb4bbaeb4ee3427224a628cc20f8932ad040",
+      "source": "origin.f3d",
+      "source_sha256": "95e7362388f82b8aae6c645325863f60c9755f0fac2b6dbf5d787d8b726895b2",
+      "stage": "baseline",
+      "sweep_interval_radians": [
+        -0.4014257279586958,
+        1.064650843716541
+      ],
+      "vertex_edge_face_correspondence": {
+        "edges": {
+          "24": "fusion:0:369-sweep-start-edge-0",
+          "33": "fusion:0:369-sweep-orbit-edge-1",
+          "35": "fusion:0:369-sweep-start-edge-1",
+          "37": "fusion:0:369-sweep-start-edge-3",
+          "50": "fusion:0:369-sweep-orbit-edge-2",
+          "52": "fusion:0:369-sweep-end-edge-1",
+          "56": "fusion:0:369-sweep-start-edge-2",
+          "62": "fusion:0:369-sweep-orbit-edge-0",
+          "70": "fusion:0:369-sweep-orbit-edge-3",
+          "72": "fusion:0:369-sweep-end-edge-2",
+          "77": "fusion:0:369-sweep-end-edge-0",
+          "85": "fusion:0:369-sweep-end-edge-3"
+        },
+        "faces": {
+          "6": "fusion:0:369-sweep-face-0",
+          "8": "fusion:0:369-sweep-face-3",
+          "12": "fusion:0:369-sweep-face-4",
+          "17": "fusion:0:369-sweep-face-5",
+          "26": "fusion:0:369-sweep-face-2",
+          "44": "fusion:0:369-sweep-face-1"
+        },
+        "vertices": {
+          "40": "fusion:0:369-sweep-start-vertex-0",
+          "41": "fusion:0:369-sweep-start-vertex-1",
+          "54": "fusion:0:369-sweep-end-vertex-1",
+          "57": "fusion:0:369-sweep-start-vertex-2",
+          "60": "fusion:0:369-sweep-start-vertex-3",
+          "73": "fusion:0:369-sweep-end-vertex-2",
+          "82": "fusion:0:369-sweep-end-vertex-0",
+          "86": "fusion:0:369-sweep-end-vertex-3"
+        }
+      }
+    },
+    {
+      "checks": {
+        "angle_interval_radians": true,
+        "area": true,
+        "axis_direction": true,
+        "axis_origin": true,
+        "bounds": true,
+        "centroid": true,
+        "neutral_json_roundtrip": true,
+        "ordered_angle_literals": true,
+        "source_operation": true,
+        "timeline": true,
+        "volume": true
+      },
+      "holdout": false,
+      "material": {
+        "id": "fusion:0:1:material:39B23A39-B20B-4B8E-896D-1561FD91881A:D006A8D1-68E7-4618-AAA2-4688FDF74398_Post2015",
+        "name": "PrismMaterial-018"
+      },
+      "neutral_graph_sha256": "7105c56260e900618971e4a9d2c11699f1468365bc1aab94f6362d25d74657a0",
+      "source": "origin_edit_first.f3d",
+      "source_sha256": "5ed15a6ab4623292f370dec98f29fe2ad138bf6d73fbcbfe79eb33fc899e0e7e",
+      "stage": "edit_first",
+      "sweep_interval_radians": [
+        -0.4014257279586958,
+        1.1868238913561442
+      ],
+      "vertex_edge_face_correspondence": {
+        "edges": {
+          "24": "fusion:0:369-sweep-start-edge-0",
+          "33": "fusion:0:369-sweep-orbit-edge-1",
+          "35": "fusion:0:369-sweep-start-edge-1",
+          "37": "fusion:0:369-sweep-start-edge-3",
+          "50": "fusion:0:369-sweep-orbit-edge-2",
+          "52": "fusion:0:369-sweep-end-edge-1",
+          "56": "fusion:0:369-sweep-start-edge-2",
+          "62": "fusion:0:369-sweep-orbit-edge-0",
+          "70": "fusion:0:369-sweep-orbit-edge-3",
+          "72": "fusion:0:369-sweep-end-edge-2",
+          "77": "fusion:0:369-sweep-end-edge-0",
+          "85": "fusion:0:369-sweep-end-edge-3"
+        },
+        "faces": {
+          "6": "fusion:0:369-sweep-face-0",
+          "8": "fusion:0:369-sweep-face-3",
+          "12": "fusion:0:369-sweep-face-4",
+          "17": "fusion:0:369-sweep-face-5",
+          "26": "fusion:0:369-sweep-face-2",
+          "44": "fusion:0:369-sweep-face-1"
+        },
+        "vertices": {
+          "40": "fusion:0:369-sweep-start-vertex-0",
+          "41": "fusion:0:369-sweep-start-vertex-1",
+          "54": "fusion:0:369-sweep-end-vertex-1",
+          "57": "fusion:0:369-sweep-start-vertex-2",
+          "60": "fusion:0:369-sweep-start-vertex-3",
+          "73": "fusion:0:369-sweep-end-vertex-2",
+          "82": "fusion:0:369-sweep-end-vertex-0",
+          "86": "fusion:0:369-sweep-end-vertex-3"
+        }
+      }
+    },
+    {
+      "checks": {
+        "angle_interval_radians": true,
+        "area": true,
+        "axis_direction": true,
+        "axis_origin": true,
+        "bounds": true,
+        "centroid": true,
+        "neutral_json_roundtrip": true,
+        "ordered_angle_literals": true,
+        "source_operation": true,
+        "timeline": true,
+        "volume": true
+      },
+      "holdout": false,
+      "material": {
+        "id": "fusion:0:1:material:39B23A39-B20B-4B8E-896D-1561FD91881A:D006A8D1-68E7-4618-AAA2-4688FDF74398_Post2015",
+        "name": "PrismMaterial-018"
+      },
+      "neutral_graph_sha256": "bd8f4946025c81f4a3fbe09e8f65674c7e1e5e0383c54c5c6277dc681f1ba1e2",
+      "source": "origin_edit_second.f3d",
+      "source_sha256": "2204f0b75bdf0f1586e8da70c0a7eba2b26c97a74a683289abee46e100e148e4",
+      "stage": "edit_second",
+      "sweep_interval_radians": [
+        -0.5235987755982988,
+        1.064650843716541
+      ],
+      "vertex_edge_face_correspondence": {
+        "edges": {
+          "24": "fusion:0:369-sweep-start-edge-0",
+          "33": "fusion:0:369-sweep-orbit-edge-1",
+          "35": "fusion:0:369-sweep-start-edge-1",
+          "37": "fusion:0:369-sweep-start-edge-3",
+          "50": "fusion:0:369-sweep-orbit-edge-2",
+          "52": "fusion:0:369-sweep-end-edge-1",
+          "56": "fusion:0:369-sweep-start-edge-2",
+          "62": "fusion:0:369-sweep-orbit-edge-0",
+          "70": "fusion:0:369-sweep-orbit-edge-3",
+          "72": "fusion:0:369-sweep-end-edge-2",
+          "77": "fusion:0:369-sweep-end-edge-0",
+          "85": "fusion:0:369-sweep-end-edge-3"
+        },
+        "faces": {
+          "6": "fusion:0:369-sweep-face-0",
+          "8": "fusion:0:369-sweep-face-3",
+          "12": "fusion:0:369-sweep-face-4",
+          "17": "fusion:0:369-sweep-face-5",
+          "26": "fusion:0:369-sweep-face-2",
+          "44": "fusion:0:369-sweep-face-1"
+        },
+        "vertices": {
+          "40": "fusion:0:369-sweep-start-vertex-0",
+          "41": "fusion:0:369-sweep-start-vertex-1",
+          "54": "fusion:0:369-sweep-end-vertex-1",
+          "57": "fusion:0:369-sweep-start-vertex-2",
+          "60": "fusion:0:369-sweep-start-vertex-3",
+          "73": "fusion:0:369-sweep-end-vertex-2",
+          "82": "fusion:0:369-sweep-end-vertex-0",
+          "86": "fusion:0:369-sweep-end-vertex-3"
+        }
+      }
+    },
+    {
+      "checks": {
+        "angle_interval_radians": true,
+        "area": true,
+        "axis_direction": true,
+        "axis_origin": true,
+        "bounds": true,
+        "centroid": true,
+        "neutral_json_roundtrip": true,
+        "ordered_angle_literals": true,
+        "source_operation": true,
+        "timeline": true,
+        "volume": true
+      },
+      "holdout": false,
+      "material": {
+        "id": "fusion:0:1:material:39B23A39-B20B-4B8E-896D-1561FD91881A:D006A8D1-68E7-4618-AAA2-4688FDF74398_Post2015",
+        "name": "PrismMaterial-018"
+      },
+      "neutral_graph_sha256": "fd1e17438d75e82c3e7f9e3077a0c519b01a10519b617240781a2086805b2cb8",
+      "source": "origin_restored.f3d",
+      "source_sha256": "b93d89c037608723816f551402d292378a533b16b7f6037ba4e277b937efcc18",
+      "stage": "restore_second",
+      "sweep_interval_radians": [
+        -0.4014257279586958,
+        1.064650843716541
+      ],
+      "vertex_edge_face_correspondence": {
+        "edges": {
+          "24": "fusion:0:369-sweep-start-edge-0",
+          "33": "fusion:0:369-sweep-orbit-edge-1",
+          "35": "fusion:0:369-sweep-start-edge-1",
+          "37": "fusion:0:369-sweep-start-edge-3",
+          "50": "fusion:0:369-sweep-orbit-edge-2",
+          "52": "fusion:0:369-sweep-end-edge-1",
+          "56": "fusion:0:369-sweep-start-edge-2",
+          "62": "fusion:0:369-sweep-orbit-edge-0",
+          "70": "fusion:0:369-sweep-orbit-edge-3",
+          "72": "fusion:0:369-sweep-end-edge-2",
+          "77": "fusion:0:369-sweep-end-edge-0",
+          "85": "fusion:0:369-sweep-end-edge-3"
+        },
+        "faces": {
+          "6": "fusion:0:369-sweep-face-0",
+          "8": "fusion:0:369-sweep-face-3",
+          "12": "fusion:0:369-sweep-face-4",
+          "17": "fusion:0:369-sweep-face-5",
+          "26": "fusion:0:369-sweep-face-2",
+          "44": "fusion:0:369-sweep-face-1"
+        },
+        "vertices": {
+          "40": "fusion:0:369-sweep-start-vertex-0",
+          "41": "fusion:0:369-sweep-start-vertex-1",
+          "54": "fusion:0:369-sweep-end-vertex-1",
+          "57": "fusion:0:369-sweep-start-vertex-2",
+          "60": "fusion:0:369-sweep-start-vertex-3",
+          "73": "fusion:0:369-sweep-end-vertex-2",
+          "82": "fusion:0:369-sweep-end-vertex-0",
+          "86": "fusion:0:369-sweep-end-vertex-3"
+        }
+      }
+    },
+    {
+      "checks": {
+        "angle_interval_radians": true,
+        "area": true,
+        "axis_direction": true,
+        "axis_origin": true,
+        "bounds": true,
+        "centroid": true,
+        "neutral_json_roundtrip": true,
+        "ordered_angle_literals": true,
+        "source_operation": true,
+        "timeline": true,
+        "volume": true
+      },
+      "holdout": false,
+      "material": {
+        "id": "fusion:0:1:material:39B23A39-B20B-4B8E-896D-1561FD91881A:D006A8D1-68E7-4618-AAA2-4688FDF74398_Post2015",
+        "name": "PrismMaterial-018"
+      },
+      "neutral_graph_sha256": "f33f208b2080d681e55ff8d0121396795b1a3ae12e5460601166b3dc7fd4d22c",
+      "source": "radial.f3d",
+      "source_sha256": "d2bf22d22df73e2c1940eb0991e9810edb3ff62cc6df2b1e8586258818377e5a",
+      "stage": "baseline",
+      "sweep_interval_radians": [
+        -0.4014257279586958,
+        1.064650843716541
+      ],
+      "vertex_edge_face_correspondence": {
+        "edges": {
+          "24": "fusion:0:369-sweep-start-edge-0",
+          "33": "fusion:0:369-sweep-orbit-edge-1",
+          "35": "fusion:0:369-sweep-start-edge-1",
+          "37": "fusion:0:369-sweep-start-edge-3",
+          "50": "fusion:0:369-sweep-orbit-edge-2",
+          "52": "fusion:0:369-sweep-end-edge-1",
+          "56": "fusion:0:369-sweep-start-edge-2",
+          "62": "fusion:0:369-sweep-orbit-edge-0",
+          "70": "fusion:0:369-sweep-orbit-edge-3",
+          "72": "fusion:0:369-sweep-end-edge-2",
+          "77": "fusion:0:369-sweep-end-edge-0",
+          "85": "fusion:0:369-sweep-end-edge-3"
+        },
+        "faces": {
+          "6": "fusion:0:369-sweep-face-0",
+          "8": "fusion:0:369-sweep-face-3",
+          "12": "fusion:0:369-sweep-face-4",
+          "17": "fusion:0:369-sweep-face-5",
+          "26": "fusion:0:369-sweep-face-2",
+          "44": "fusion:0:369-sweep-face-1"
+        },
+        "vertices": {
+          "40": "fusion:0:369-sweep-start-vertex-0",
+          "41": "fusion:0:369-sweep-start-vertex-1",
+          "54": "fusion:0:369-sweep-end-vertex-1",
+          "57": "fusion:0:369-sweep-start-vertex-2",
+          "60": "fusion:0:369-sweep-start-vertex-3",
+          "73": "fusion:0:369-sweep-end-vertex-2",
+          "82": "fusion:0:369-sweep-end-vertex-0",
+          "86": "fusion:0:369-sweep-end-vertex-3"
+        }
+      }
+    },
+    {
+      "checks": {
+        "angle_interval_radians": true,
+        "area": true,
+        "axis_direction": true,
+        "axis_origin": true,
+        "bounds": true,
+        "centroid": true,
+        "neutral_json_roundtrip": true,
+        "ordered_angle_literals": true,
+        "source_operation": true,
+        "timeline": true,
+        "volume": true
+      },
+      "holdout": false,
+      "material": {
+        "id": "fusion:0:1:material:39B23A39-B20B-4B8E-896D-1561FD91881A:D006A8D1-68E7-4618-AAA2-4688FDF74398_Post2015",
+        "name": "PrismMaterial-018"
+      },
+      "neutral_graph_sha256": "9a7a2225b8511c316608e28e75202cf3e7f008201402d35c0a2cf3e221805f07",
+      "source": "radial_edit_first.f3d",
+      "source_sha256": "905395ff4d373fca7e7006017ee80c546c04738351d5629dee191e72cd393309",
+      "stage": "edit_first",
+      "sweep_interval_radians": [
+        -0.4014257279586958,
+        1.1868238913561442
+      ],
+      "vertex_edge_face_correspondence": {
+        "edges": {
+          "24": "fusion:0:369-sweep-start-edge-0",
+          "33": "fusion:0:369-sweep-orbit-edge-1",
+          "35": "fusion:0:369-sweep-start-edge-1",
+          "37": "fusion:0:369-sweep-start-edge-3",
+          "50": "fusion:0:369-sweep-orbit-edge-2",
+          "52": "fusion:0:369-sweep-end-edge-1",
+          "56": "fusion:0:369-sweep-start-edge-2",
+          "62": "fusion:0:369-sweep-orbit-edge-0",
+          "70": "fusion:0:369-sweep-orbit-edge-3",
+          "72": "fusion:0:369-sweep-end-edge-2",
+          "77": "fusion:0:369-sweep-end-edge-0",
+          "85": "fusion:0:369-sweep-end-edge-3"
+        },
+        "faces": {
+          "6": "fusion:0:369-sweep-face-0",
+          "8": "fusion:0:369-sweep-face-3",
+          "12": "fusion:0:369-sweep-face-4",
+          "17": "fusion:0:369-sweep-face-5",
+          "26": "fusion:0:369-sweep-face-2",
+          "44": "fusion:0:369-sweep-face-1"
+        },
+        "vertices": {
+          "40": "fusion:0:369-sweep-start-vertex-0",
+          "41": "fusion:0:369-sweep-start-vertex-1",
+          "54": "fusion:0:369-sweep-end-vertex-1",
+          "57": "fusion:0:369-sweep-start-vertex-2",
+          "60": "fusion:0:369-sweep-start-vertex-3",
+          "73": "fusion:0:369-sweep-end-vertex-2",
+          "82": "fusion:0:369-sweep-end-vertex-0",
+          "86": "fusion:0:369-sweep-end-vertex-3"
+        }
+      }
+    },
+    {
+      "checks": {
+        "angle_interval_radians": true,
+        "area": true,
+        "axis_direction": true,
+        "axis_origin": true,
+        "bounds": true,
+        "centroid": true,
+        "neutral_json_roundtrip": true,
+        "ordered_angle_literals": true,
+        "source_operation": true,
+        "timeline": true,
+        "volume": true
+      },
+      "holdout": false,
+      "material": {
+        "id": "fusion:0:1:material:39B23A39-B20B-4B8E-896D-1561FD91881A:D006A8D1-68E7-4618-AAA2-4688FDF74398_Post2015",
+        "name": "PrismMaterial-018"
+      },
+      "neutral_graph_sha256": "438e9f26e0a8e2ec952fcfc189ffc18ebd308a6e58df36f2c0ff5d210b55f494",
+      "source": "radial_edit_second.f3d",
+      "source_sha256": "9883afbfc0f264cedfd4d8bd5dcd4c7f4c346fb2024285e7957ecac1a7d2528d",
+      "stage": "edit_second",
+      "sweep_interval_radians": [
+        -0.5235987755982988,
+        1.064650843716541
+      ],
+      "vertex_edge_face_correspondence": {
+        "edges": {
+          "24": "fusion:0:369-sweep-start-edge-0",
+          "33": "fusion:0:369-sweep-orbit-edge-1",
+          "35": "fusion:0:369-sweep-start-edge-1",
+          "37": "fusion:0:369-sweep-start-edge-3",
+          "50": "fusion:0:369-sweep-orbit-edge-2",
+          "52": "fusion:0:369-sweep-end-edge-1",
+          "56": "fusion:0:369-sweep-start-edge-2",
+          "62": "fusion:0:369-sweep-orbit-edge-0",
+          "70": "fusion:0:369-sweep-orbit-edge-3",
+          "72": "fusion:0:369-sweep-end-edge-2",
+          "77": "fusion:0:369-sweep-end-edge-0",
+          "85": "fusion:0:369-sweep-end-edge-3"
+        },
+        "faces": {
+          "6": "fusion:0:369-sweep-face-0",
+          "8": "fusion:0:369-sweep-face-3",
+          "12": "fusion:0:369-sweep-face-4",
+          "17": "fusion:0:369-sweep-face-5",
+          "26": "fusion:0:369-sweep-face-2",
+          "44": "fusion:0:369-sweep-face-1"
+        },
+        "vertices": {
+          "40": "fusion:0:369-sweep-start-vertex-0",
+          "41": "fusion:0:369-sweep-start-vertex-1",
+          "54": "fusion:0:369-sweep-end-vertex-1",
+          "57": "fusion:0:369-sweep-start-vertex-2",
+          "60": "fusion:0:369-sweep-start-vertex-3",
+          "73": "fusion:0:369-sweep-end-vertex-2",
+          "82": "fusion:0:369-sweep-end-vertex-0",
+          "86": "fusion:0:369-sweep-end-vertex-3"
+        }
+      }
+    },
+    {
+      "checks": {
+        "angle_interval_radians": true,
+        "area": true,
+        "axis_direction": true,
+        "axis_origin": true,
+        "bounds": true,
+        "centroid": true,
+        "neutral_json_roundtrip": true,
+        "ordered_angle_literals": true,
+        "source_operation": true,
+        "timeline": true,
+        "volume": true
+      },
+      "holdout": false,
+      "material": {
+        "id": "fusion:0:1:material:39B23A39-B20B-4B8E-896D-1561FD91881A:D006A8D1-68E7-4618-AAA2-4688FDF74398_Post2015",
+        "name": "PrismMaterial-018"
+      },
+      "neutral_graph_sha256": "701cc3f25cbf87180f3cfd1b129e0296833aeeedd741d0eb4b21152114291a37",
+      "source": "radial_restored.f3d",
+      "source_sha256": "c22ce2a5e92f179694ebf700c50a6e26c25db1bf0a8ca8dd957664cbe914c8ee",
+      "stage": "restore_second",
+      "sweep_interval_radians": [
+        -0.4014257279586958,
+        1.064650843716541
+      ],
+      "vertex_edge_face_correspondence": {
+        "edges": {
+          "24": "fusion:0:369-sweep-start-edge-0",
+          "33": "fusion:0:369-sweep-orbit-edge-1",
+          "35": "fusion:0:369-sweep-start-edge-1",
+          "37": "fusion:0:369-sweep-start-edge-3",
+          "50": "fusion:0:369-sweep-orbit-edge-2",
+          "52": "fusion:0:369-sweep-end-edge-1",
+          "56": "fusion:0:369-sweep-start-edge-2",
+          "62": "fusion:0:369-sweep-orbit-edge-0",
+          "70": "fusion:0:369-sweep-orbit-edge-3",
+          "72": "fusion:0:369-sweep-end-edge-2",
+          "77": "fusion:0:369-sweep-end-edge-0",
+          "85": "fusion:0:369-sweep-end-edge-3"
+        },
+        "faces": {
+          "6": "fusion:0:369-sweep-face-0",
+          "8": "fusion:0:369-sweep-face-3",
+          "12": "fusion:0:369-sweep-face-4",
+          "17": "fusion:0:369-sweep-face-5",
+          "26": "fusion:0:369-sweep-face-2",
+          "44": "fusion:0:369-sweep-face-1"
+        },
+        "vertices": {
+          "40": "fusion:0:369-sweep-start-vertex-0",
+          "41": "fusion:0:369-sweep-start-vertex-1",
+          "54": "fusion:0:369-sweep-end-vertex-1",
+          "57": "fusion:0:369-sweep-start-vertex-2",
+          "60": "fusion:0:369-sweep-start-vertex-3",
+          "73": "fusion:0:369-sweep-end-vertex-2",
+          "82": "fusion:0:369-sweep-end-vertex-0",
+          "86": "fusion:0:369-sweep-end-vertex-3"
+        }
+      }
+    },
+    {
+      "checks": {
+        "angle_interval_radians": true,
+        "area": true,
+        "axis_direction": true,
+        "axis_origin": true,
+        "bounds": true,
+        "centroid": true,
+        "neutral_json_roundtrip": true,
+        "ordered_angle_literals": true,
+        "source_operation": true,
+        "timeline": true,
+        "volume": true
+      },
+      "holdout": false,
+      "material": {
+        "id": "fusion:0:1:material:39B23A39-B20B-4B8E-896D-1561FD91881A:D006A8D1-68E7-4618-AAA2-4688FDF74398_Post2015",
+        "name": "PrismMaterial-018"
+      },
+      "neutral_graph_sha256": "99cf2359ccdaaaa3c237ad29ed934bdd131769025b8c474172c33857bb62c578",
+      "source": "reversed.f3d",
+      "source_sha256": "345797af2e84db3da72c23fe5132669ae596b7758cf2e44e18e7e147f494b032",
+      "stage": "baseline",
+      "sweep_interval_radians": [
+        -0.4014257279586958,
+        1.064650843716541
+      ],
+      "vertex_edge_face_correspondence": {
+        "edges": {
+          "24": "fusion:0:369-sweep-start-edge-0",
+          "33": "fusion:0:369-sweep-orbit-edge-1",
+          "35": "fusion:0:369-sweep-start-edge-1",
+          "37": "fusion:0:369-sweep-start-edge-3",
+          "50": "fusion:0:369-sweep-orbit-edge-2",
+          "52": "fusion:0:369-sweep-end-edge-1",
+          "56": "fusion:0:369-sweep-start-edge-2",
+          "62": "fusion:0:369-sweep-orbit-edge-0",
+          "70": "fusion:0:369-sweep-orbit-edge-3",
+          "72": "fusion:0:369-sweep-end-edge-2",
+          "77": "fusion:0:369-sweep-end-edge-0",
+          "85": "fusion:0:369-sweep-end-edge-3"
+        },
+        "faces": {
+          "6": "fusion:0:369-sweep-face-0",
+          "8": "fusion:0:369-sweep-face-3",
+          "12": "fusion:0:369-sweep-face-4",
+          "17": "fusion:0:369-sweep-face-5",
+          "26": "fusion:0:369-sweep-face-2",
+          "44": "fusion:0:369-sweep-face-1"
+        },
+        "vertices": {
+          "40": "fusion:0:369-sweep-start-vertex-0",
+          "41": "fusion:0:369-sweep-start-vertex-1",
+          "54": "fusion:0:369-sweep-end-vertex-1",
+          "57": "fusion:0:369-sweep-start-vertex-2",
+          "60": "fusion:0:369-sweep-start-vertex-3",
+          "73": "fusion:0:369-sweep-end-vertex-2",
+          "82": "fusion:0:369-sweep-end-vertex-0",
+          "86": "fusion:0:369-sweep-end-vertex-3"
+        }
+      }
+    },
+    {
+      "checks": {
+        "angle_interval_radians": true,
+        "area": true,
+        "axis_direction": true,
+        "axis_origin": true,
+        "bounds": true,
+        "centroid": true,
+        "neutral_json_roundtrip": true,
+        "ordered_angle_literals": true,
+        "source_operation": true,
+        "timeline": true,
+        "volume": true
+      },
+      "holdout": false,
+      "material": {
+        "id": "fusion:0:1:material:39B23A39-B20B-4B8E-896D-1561FD91881A:D006A8D1-68E7-4618-AAA2-4688FDF74398_Post2015",
+        "name": "PrismMaterial-018"
+      },
+      "neutral_graph_sha256": "c66b7a95130fca6fb6a96869964641f980614ac33e38170ce0b032078836172b",
+      "source": "reversed_edit_first.f3d",
+      "source_sha256": "ba4b0d5ec43ab813ab897649f747db9aa9a10a5cbe285f27d375a91fe39fe0d4",
+      "stage": "edit_first",
+      "sweep_interval_radians": [
+        -0.4014257279586958,
+        1.1868238913561442
+      ],
+      "vertex_edge_face_correspondence": {
+        "edges": {
+          "24": "fusion:0:369-sweep-start-edge-0",
+          "33": "fusion:0:369-sweep-orbit-edge-1",
+          "35": "fusion:0:369-sweep-start-edge-1",
+          "37": "fusion:0:369-sweep-start-edge-3",
+          "50": "fusion:0:369-sweep-orbit-edge-2",
+          "52": "fusion:0:369-sweep-end-edge-1",
+          "56": "fusion:0:369-sweep-start-edge-2",
+          "62": "fusion:0:369-sweep-orbit-edge-0",
+          "70": "fusion:0:369-sweep-orbit-edge-3",
+          "72": "fusion:0:369-sweep-end-edge-2",
+          "77": "fusion:0:369-sweep-end-edge-0",
+          "85": "fusion:0:369-sweep-end-edge-3"
+        },
+        "faces": {
+          "6": "fusion:0:369-sweep-face-0",
+          "8": "fusion:0:369-sweep-face-3",
+          "12": "fusion:0:369-sweep-face-4",
+          "17": "fusion:0:369-sweep-face-5",
+          "26": "fusion:0:369-sweep-face-2",
+          "44": "fusion:0:369-sweep-face-1"
+        },
+        "vertices": {
+          "40": "fusion:0:369-sweep-start-vertex-0",
+          "41": "fusion:0:369-sweep-start-vertex-1",
+          "54": "fusion:0:369-sweep-end-vertex-1",
+          "57": "fusion:0:369-sweep-start-vertex-2",
+          "60": "fusion:0:369-sweep-start-vertex-3",
+          "73": "fusion:0:369-sweep-end-vertex-2",
+          "82": "fusion:0:369-sweep-end-vertex-0",
+          "86": "fusion:0:369-sweep-end-vertex-3"
+        }
+      }
+    },
+    {
+      "checks": {
+        "angle_interval_radians": true,
+        "area": true,
+        "axis_direction": true,
+        "axis_origin": true,
+        "bounds": true,
+        "centroid": true,
+        "neutral_json_roundtrip": true,
+        "ordered_angle_literals": true,
+        "source_operation": true,
+        "timeline": true,
+        "volume": true
+      },
+      "holdout": false,
+      "material": {
+        "id": "fusion:0:1:material:39B23A39-B20B-4B8E-896D-1561FD91881A:D006A8D1-68E7-4618-AAA2-4688FDF74398_Post2015",
+        "name": "PrismMaterial-018"
+      },
+      "neutral_graph_sha256": "d5e375703f3fd8f060a53a36093bcc500cf4ff647c143adfcaf6260390f601d9",
+      "source": "reversed_edit_second.f3d",
+      "source_sha256": "e3de1907bd79893ebcecea008b5cb19c6b84600c510c12e339b10a78b535b244",
+      "stage": "edit_second",
+      "sweep_interval_radians": [
+        -0.5235987755982988,
+        1.064650843716541
+      ],
+      "vertex_edge_face_correspondence": {
+        "edges": {
+          "24": "fusion:0:369-sweep-start-edge-0",
+          "33": "fusion:0:369-sweep-orbit-edge-1",
+          "35": "fusion:0:369-sweep-start-edge-1",
+          "37": "fusion:0:369-sweep-start-edge-3",
+          "50": "fusion:0:369-sweep-orbit-edge-2",
+          "52": "fusion:0:369-sweep-end-edge-1",
+          "56": "fusion:0:369-sweep-start-edge-2",
+          "62": "fusion:0:369-sweep-orbit-edge-0",
+          "70": "fusion:0:369-sweep-orbit-edge-3",
+          "72": "fusion:0:369-sweep-end-edge-2",
+          "77": "fusion:0:369-sweep-end-edge-0",
+          "85": "fusion:0:369-sweep-end-edge-3"
+        },
+        "faces": {
+          "6": "fusion:0:369-sweep-face-0",
+          "8": "fusion:0:369-sweep-face-3",
+          "12": "fusion:0:369-sweep-face-4",
+          "17": "fusion:0:369-sweep-face-5",
+          "26": "fusion:0:369-sweep-face-2",
+          "44": "fusion:0:369-sweep-face-1"
+        },
+        "vertices": {
+          "40": "fusion:0:369-sweep-start-vertex-0",
+          "41": "fusion:0:369-sweep-start-vertex-1",
+          "54": "fusion:0:369-sweep-end-vertex-1",
+          "57": "fusion:0:369-sweep-start-vertex-2",
+          "60": "fusion:0:369-sweep-start-vertex-3",
+          "73": "fusion:0:369-sweep-end-vertex-2",
+          "82": "fusion:0:369-sweep-end-vertex-0",
+          "86": "fusion:0:369-sweep-end-vertex-3"
+        }
+      }
+    },
+    {
+      "checks": {
+        "angle_interval_radians": true,
+        "area": true,
+        "axis_direction": true,
+        "axis_origin": true,
+        "bounds": true,
+        "centroid": true,
+        "neutral_json_roundtrip": true,
+        "ordered_angle_literals": true,
+        "source_operation": true,
+        "timeline": true,
+        "volume": true
+      },
+      "holdout": false,
+      "material": {
+        "id": "fusion:0:1:material:39B23A39-B20B-4B8E-896D-1561FD91881A:D006A8D1-68E7-4618-AAA2-4688FDF74398_Post2015",
+        "name": "PrismMaterial-018"
+      },
+      "neutral_graph_sha256": "536641dbcad66ecc9fc890ab9d09f7171700b9819552df2f1ec70035a6772161",
+      "source": "reversed_restored.f3d",
+      "source_sha256": "8f64e56d930084b5f6e7aebd03e10eb27a643fef31e455713f9e534a9ef671f3",
+      "stage": "restore_second",
+      "sweep_interval_radians": [
+        -0.4014257279586958,
+        1.064650843716541
+      ],
+      "vertex_edge_face_correspondence": {
+        "edges": {
+          "24": "fusion:0:369-sweep-start-edge-0",
+          "33": "fusion:0:369-sweep-orbit-edge-1",
+          "35": "fusion:0:369-sweep-start-edge-1",
+          "37": "fusion:0:369-sweep-start-edge-3",
+          "50": "fusion:0:369-sweep-orbit-edge-2",
+          "52": "fusion:0:369-sweep-end-edge-1",
+          "56": "fusion:0:369-sweep-start-edge-2",
+          "62": "fusion:0:369-sweep-orbit-edge-0",
+          "70": "fusion:0:369-sweep-orbit-edge-3",
+          "72": "fusion:0:369-sweep-end-edge-2",
+          "77": "fusion:0:369-sweep-end-edge-0",
+          "85": "fusion:0:369-sweep-end-edge-3"
+        },
+        "faces": {
+          "6": "fusion:0:369-sweep-face-0",
+          "8": "fusion:0:369-sweep-face-3",
+          "12": "fusion:0:369-sweep-face-4",
+          "17": "fusion:0:369-sweep-face-5",
+          "26": "fusion:0:369-sweep-face-2",
+          "44": "fusion:0:369-sweep-face-1"
+        },
+        "vertices": {
+          "40": "fusion:0:369-sweep-start-vertex-0",
+          "41": "fusion:0:369-sweep-start-vertex-1",
+          "54": "fusion:0:369-sweep-end-vertex-1",
+          "57": "fusion:0:369-sweep-start-vertex-2",
+          "60": "fusion:0:369-sweep-start-vertex-3",
+          "73": "fusion:0:369-sweep-end-vertex-2",
+          "82": "fusion:0:369-sweep-end-vertex-0",
+          "86": "fusion:0:369-sweep-end-vertex-3"
+        }
+      }
+    },
+    {
+      "checks": {
+        "angle_interval_radians": true,
+        "area": true,
+        "axis_direction": true,
+        "axis_origin": true,
+        "bounds": true,
+        "centroid": true,
+        "neutral_json_roundtrip": true,
+        "ordered_angle_literals": true,
+        "source_operation": true,
+        "timeline": true,
+        "volume": true
+      },
+      "holdout": false,
+      "material": {
+        "id": "fusion:0:1:material:39B23A39-B20B-4B8E-896D-1561FD91881A:D006A8D1-68E7-4618-AAA2-4688FDF74398_Post2015",
+        "name": "PrismMaterial-018"
+      },
+      "neutral_graph_sha256": "434e71dcbe12a4382d76c0b34b08c47ad9e79262725dc421003928f98bca4bbc",
+      "source": "second.f3d",
+      "source_sha256": "ddbe761ab49380ae79de479cdeed1ba0acab9637637bc63da8edb530ec6ab2e5",
+      "stage": "baseline",
+      "sweep_interval_radians": [
+        -0.6457718232379019,
+        1.064650843716541
+      ],
+      "vertex_edge_face_correspondence": {
+        "edges": {
+          "24": "fusion:0:369-sweep-start-edge-0",
+          "33": "fusion:0:369-sweep-orbit-edge-1",
+          "35": "fusion:0:369-sweep-start-edge-1",
+          "37": "fusion:0:369-sweep-start-edge-3",
+          "50": "fusion:0:369-sweep-orbit-edge-2",
+          "52": "fusion:0:369-sweep-end-edge-1",
+          "56": "fusion:0:369-sweep-start-edge-2",
+          "62": "fusion:0:369-sweep-orbit-edge-0",
+          "70": "fusion:0:369-sweep-orbit-edge-3",
+          "72": "fusion:0:369-sweep-end-edge-2",
+          "77": "fusion:0:369-sweep-end-edge-0",
+          "85": "fusion:0:369-sweep-end-edge-3"
+        },
+        "faces": {
+          "6": "fusion:0:369-sweep-face-0",
+          "8": "fusion:0:369-sweep-face-3",
+          "12": "fusion:0:369-sweep-face-4",
+          "17": "fusion:0:369-sweep-face-5",
+          "26": "fusion:0:369-sweep-face-2",
+          "44": "fusion:0:369-sweep-face-1"
+        },
+        "vertices": {
+          "40": "fusion:0:369-sweep-start-vertex-0",
+          "41": "fusion:0:369-sweep-start-vertex-1",
+          "54": "fusion:0:369-sweep-end-vertex-1",
+          "57": "fusion:0:369-sweep-start-vertex-2",
+          "60": "fusion:0:369-sweep-start-vertex-3",
+          "73": "fusion:0:369-sweep-end-vertex-2",
+          "82": "fusion:0:369-sweep-end-vertex-0",
+          "86": "fusion:0:369-sweep-end-vertex-3"
+        }
+      }
+    },
+    {
+      "checks": {
+        "angle_interval_radians": true,
+        "area": true,
+        "axis_direction": true,
+        "axis_origin": true,
+        "bounds": true,
+        "centroid": true,
+        "neutral_json_roundtrip": true,
+        "ordered_angle_literals": true,
+        "source_operation": true,
+        "timeline": true,
+        "volume": true
+      },
+      "holdout": false,
+      "material": {
+        "id": "fusion:0:1:material:39B23A39-B20B-4B8E-896D-1561FD91881A:D006A8D1-68E7-4618-AAA2-4688FDF74398_Post2015",
+        "name": "PrismMaterial-018"
+      },
+      "neutral_graph_sha256": "336eda817422acd6bc7f124b2282ad9c6273a0b79bf93fb27f410ace2441fcd2",
+      "source": "second_edit_first.f3d",
+      "source_sha256": "6af922f88e13aa3657c867bd323c14c36826db6e097e577a804d67990a1bdced",
+      "stage": "edit_first",
+      "sweep_interval_radians": [
+        -0.6457718232379019,
+        1.1868238913561442
+      ],
+      "vertex_edge_face_correspondence": {
+        "edges": {
+          "24": "fusion:0:369-sweep-start-edge-0",
+          "33": "fusion:0:369-sweep-orbit-edge-1",
+          "35": "fusion:0:369-sweep-start-edge-1",
+          "37": "fusion:0:369-sweep-start-edge-3",
+          "50": "fusion:0:369-sweep-orbit-edge-2",
+          "52": "fusion:0:369-sweep-end-edge-1",
+          "56": "fusion:0:369-sweep-start-edge-2",
+          "62": "fusion:0:369-sweep-orbit-edge-0",
+          "70": "fusion:0:369-sweep-orbit-edge-3",
+          "72": "fusion:0:369-sweep-end-edge-2",
+          "77": "fusion:0:369-sweep-end-edge-0",
+          "85": "fusion:0:369-sweep-end-edge-3"
+        },
+        "faces": {
+          "6": "fusion:0:369-sweep-face-0",
+          "8": "fusion:0:369-sweep-face-3",
+          "12": "fusion:0:369-sweep-face-4",
+          "17": "fusion:0:369-sweep-face-5",
+          "26": "fusion:0:369-sweep-face-2",
+          "44": "fusion:0:369-sweep-face-1"
+        },
+        "vertices": {
+          "40": "fusion:0:369-sweep-start-vertex-0",
+          "41": "fusion:0:369-sweep-start-vertex-1",
+          "54": "fusion:0:369-sweep-end-vertex-1",
+          "57": "fusion:0:369-sweep-start-vertex-2",
+          "60": "fusion:0:369-sweep-start-vertex-3",
+          "73": "fusion:0:369-sweep-end-vertex-2",
+          "82": "fusion:0:369-sweep-end-vertex-0",
+          "86": "fusion:0:369-sweep-end-vertex-3"
+        }
+      }
+    },
+    {
+      "checks": {
+        "angle_interval_radians": true,
+        "area": true,
+        "axis_direction": true,
+        "axis_origin": true,
+        "bounds": true,
+        "centroid": true,
+        "neutral_json_roundtrip": true,
+        "ordered_angle_literals": true,
+        "source_operation": true,
+        "timeline": true,
+        "volume": true
+      },
+      "holdout": false,
+      "material": {
+        "id": "fusion:0:1:material:39B23A39-B20B-4B8E-896D-1561FD91881A:D006A8D1-68E7-4618-AAA2-4688FDF74398_Post2015",
+        "name": "PrismMaterial-018"
+      },
+      "neutral_graph_sha256": "8a33b7e299296af0b6da2dd1bb5ffe6cc092ca1031006969722fce73338a6185",
+      "source": "second_edit_second.f3d",
+      "source_sha256": "b137c82f65801d7fedd657b4b1262a24d396f1fa909b92b3d781080259009a6a",
+      "stage": "edit_second",
+      "sweep_interval_radians": [
+        -0.767944870877505,
+        1.064650843716541
+      ],
+      "vertex_edge_face_correspondence": {
+        "edges": {
+          "24": "fusion:0:369-sweep-start-edge-0",
+          "33": "fusion:0:369-sweep-orbit-edge-1",
+          "35": "fusion:0:369-sweep-start-edge-1",
+          "37": "fusion:0:369-sweep-start-edge-3",
+          "50": "fusion:0:369-sweep-orbit-edge-2",
+          "52": "fusion:0:369-sweep-end-edge-1",
+          "56": "fusion:0:369-sweep-start-edge-2",
+          "62": "fusion:0:369-sweep-orbit-edge-0",
+          "70": "fusion:0:369-sweep-orbit-edge-3",
+          "72": "fusion:0:369-sweep-end-edge-2",
+          "77": "fusion:0:369-sweep-end-edge-0",
+          "85": "fusion:0:369-sweep-end-edge-3"
+        },
+        "faces": {
+          "6": "fusion:0:369-sweep-face-0",
+          "8": "fusion:0:369-sweep-face-3",
+          "12": "fusion:0:369-sweep-face-4",
+          "17": "fusion:0:369-sweep-face-5",
+          "26": "fusion:0:369-sweep-face-2",
+          "44": "fusion:0:369-sweep-face-1"
+        },
+        "vertices": {
+          "40": "fusion:0:369-sweep-start-vertex-0",
+          "41": "fusion:0:369-sweep-start-vertex-1",
+          "54": "fusion:0:369-sweep-end-vertex-1",
+          "57": "fusion:0:369-sweep-start-vertex-2",
+          "60": "fusion:0:369-sweep-start-vertex-3",
+          "73": "fusion:0:369-sweep-end-vertex-2",
+          "82": "fusion:0:369-sweep-end-vertex-0",
+          "86": "fusion:0:369-sweep-end-vertex-3"
+        }
+      }
+    },
+    {
+      "checks": {
+        "angle_interval_radians": true,
+        "area": true,
+        "axis_direction": true,
+        "axis_origin": true,
+        "bounds": true,
+        "centroid": true,
+        "neutral_json_roundtrip": true,
+        "ordered_angle_literals": true,
+        "source_operation": true,
+        "timeline": true,
+        "volume": true
+      },
+      "holdout": false,
+      "material": {
+        "id": "fusion:0:1:material:39B23A39-B20B-4B8E-896D-1561FD91881A:D006A8D1-68E7-4618-AAA2-4688FDF74398_Post2015",
+        "name": "PrismMaterial-018"
+      },
+      "neutral_graph_sha256": "f5f2d9df2415c78d36064e5ec8051ce1b0371d06a9ff282c6f925494e6c430c6",
+      "source": "second_restored.f3d",
+      "source_sha256": "9ac3295e8587bbdd15edce94f9805c34073e6d185cd92ab6c2cdae52cdfba1a0",
+      "stage": "restore_second",
+      "sweep_interval_radians": [
+        -0.6457718232379019,
+        1.064650843716541
+      ],
+      "vertex_edge_face_correspondence": {
+        "edges": {
+          "24": "fusion:0:369-sweep-start-edge-0",
+          "33": "fusion:0:369-sweep-orbit-edge-1",
+          "35": "fusion:0:369-sweep-start-edge-1",
+          "37": "fusion:0:369-sweep-start-edge-3",
+          "50": "fusion:0:369-sweep-orbit-edge-2",
+          "52": "fusion:0:369-sweep-end-edge-1",
+          "56": "fusion:0:369-sweep-start-edge-2",
+          "62": "fusion:0:369-sweep-orbit-edge-0",
+          "70": "fusion:0:369-sweep-orbit-edge-3",
+          "72": "fusion:0:369-sweep-end-edge-2",
+          "77": "fusion:0:369-sweep-end-edge-0",
+          "85": "fusion:0:369-sweep-end-edge-3"
+        },
+        "faces": {
+          "6": "fusion:0:369-sweep-face-0",
+          "8": "fusion:0:369-sweep-face-3",
+          "12": "fusion:0:369-sweep-face-4",
+          "17": "fusion:0:369-sweep-face-5",
+          "26": "fusion:0:369-sweep-face-2",
+          "44": "fusion:0:369-sweep-face-1"
+        },
+        "vertices": {
+          "40": "fusion:0:369-sweep-start-vertex-0",
+          "41": "fusion:0:369-sweep-start-vertex-1",
+          "54": "fusion:0:369-sweep-end-vertex-1",
+          "57": "fusion:0:369-sweep-start-vertex-2",
+          "60": "fusion:0:369-sweep-start-vertex-3",
+          "73": "fusion:0:369-sweep-end-vertex-2",
+          "82": "fusion:0:369-sweep-end-vertex-0",
+          "86": "fusion:0:369-sweep-end-vertex-3"
+        }
+      }
+    },
+    {
+      "checks": {
+        "angle_interval_radians": true,
+        "area": true,
+        "axis_direction": true,
+        "axis_origin": true,
+        "bounds": true,
+        "centroid": true,
+        "neutral_json_roundtrip": true,
+        "ordered_angle_literals": true,
+        "source_operation": true,
+        "timeline": true,
+        "volume": true
+      },
+      "holdout": false,
+      "material": {
+        "id": "fusion:0:1:material:39B23A39-B20B-4B8E-896D-1561FD91881A:D006A8D1-68E7-4618-AAA2-4688FDF74398_Post2015",
+        "name": "PrismMaterial-018"
+      },
+      "neutral_graph_sha256": "8c66b380f60a922ca1e509902f28590788c37778541d9ce696de9bfd43e7f30c",
+      "source": "swapped.f3d",
+      "source_sha256": "c5653fa661f56cba4b74b56457cccfdf5e0f4fb397a9319573f60f3a833e04ea",
+      "stage": "baseline",
+      "sweep_interval_radians": [
+        -1.064650843716541,
+        0.4014257279586958
+      ],
+      "vertex_edge_face_correspondence": {
+        "edges": {
+          "24": "fusion:0:369-sweep-start-edge-0",
+          "33": "fusion:0:369-sweep-orbit-edge-1",
+          "35": "fusion:0:369-sweep-start-edge-1",
+          "37": "fusion:0:369-sweep-start-edge-3",
+          "50": "fusion:0:369-sweep-orbit-edge-2",
+          "52": "fusion:0:369-sweep-end-edge-1",
+          "56": "fusion:0:369-sweep-start-edge-2",
+          "62": "fusion:0:369-sweep-orbit-edge-0",
+          "70": "fusion:0:369-sweep-orbit-edge-3",
+          "72": "fusion:0:369-sweep-end-edge-2",
+          "77": "fusion:0:369-sweep-end-edge-0",
+          "85": "fusion:0:369-sweep-end-edge-3"
+        },
+        "faces": {
+          "6": "fusion:0:369-sweep-face-0",
+          "8": "fusion:0:369-sweep-face-3",
+          "12": "fusion:0:369-sweep-face-4",
+          "17": "fusion:0:369-sweep-face-5",
+          "26": "fusion:0:369-sweep-face-2",
+          "44": "fusion:0:369-sweep-face-1"
+        },
+        "vertices": {
+          "40": "fusion:0:369-sweep-start-vertex-0",
+          "41": "fusion:0:369-sweep-start-vertex-1",
+          "54": "fusion:0:369-sweep-end-vertex-1",
+          "57": "fusion:0:369-sweep-start-vertex-2",
+          "60": "fusion:0:369-sweep-start-vertex-3",
+          "73": "fusion:0:369-sweep-end-vertex-2",
+          "82": "fusion:0:369-sweep-end-vertex-0",
+          "86": "fusion:0:369-sweep-end-vertex-3"
+        }
+      }
+    },
+    {
+      "checks": {
+        "angle_interval_radians": true,
+        "area": true,
+        "axis_direction": true,
+        "axis_origin": true,
+        "bounds": true,
+        "centroid": true,
+        "neutral_json_roundtrip": true,
+        "ordered_angle_literals": true,
+        "source_operation": true,
+        "timeline": true,
+        "volume": true
+      },
+      "holdout": false,
+      "material": {
+        "id": "fusion:0:1:material:39B23A39-B20B-4B8E-896D-1561FD91881A:D006A8D1-68E7-4618-AAA2-4688FDF74398_Post2015",
+        "name": "PrismMaterial-018"
+      },
+      "neutral_graph_sha256": "790e53a241635b91d9e575ade755b81accc4c01426d61c8eed30dffd5a97e017",
+      "source": "swapped_edit_first.f3d",
+      "source_sha256": "cbf7a0e2f36fa7621f9fbc1d0a1f50e309b4bf02b06707459adc7acddb305f2c",
+      "stage": "edit_first",
+      "sweep_interval_radians": [
+        -1.064650843716541,
+        0.5235987755982988
+      ],
+      "vertex_edge_face_correspondence": {
+        "edges": {
+          "24": "fusion:0:369-sweep-start-edge-0",
+          "33": "fusion:0:369-sweep-orbit-edge-1",
+          "35": "fusion:0:369-sweep-start-edge-1",
+          "37": "fusion:0:369-sweep-start-edge-3",
+          "50": "fusion:0:369-sweep-orbit-edge-2",
+          "52": "fusion:0:369-sweep-end-edge-1",
+          "56": "fusion:0:369-sweep-start-edge-2",
+          "62": "fusion:0:369-sweep-orbit-edge-0",
+          "70": "fusion:0:369-sweep-orbit-edge-3",
+          "72": "fusion:0:369-sweep-end-edge-2",
+          "77": "fusion:0:369-sweep-end-edge-0",
+          "85": "fusion:0:369-sweep-end-edge-3"
+        },
+        "faces": {
+          "6": "fusion:0:369-sweep-face-0",
+          "8": "fusion:0:369-sweep-face-3",
+          "12": "fusion:0:369-sweep-face-4",
+          "17": "fusion:0:369-sweep-face-5",
+          "26": "fusion:0:369-sweep-face-2",
+          "44": "fusion:0:369-sweep-face-1"
+        },
+        "vertices": {
+          "40": "fusion:0:369-sweep-start-vertex-0",
+          "41": "fusion:0:369-sweep-start-vertex-1",
+          "54": "fusion:0:369-sweep-end-vertex-1",
+          "57": "fusion:0:369-sweep-start-vertex-2",
+          "60": "fusion:0:369-sweep-start-vertex-3",
+          "73": "fusion:0:369-sweep-end-vertex-2",
+          "82": "fusion:0:369-sweep-end-vertex-0",
+          "86": "fusion:0:369-sweep-end-vertex-3"
+        }
+      }
+    },
+    {
+      "checks": {
+        "angle_interval_radians": true,
+        "area": true,
+        "axis_direction": true,
+        "axis_origin": true,
+        "bounds": true,
+        "centroid": true,
+        "neutral_json_roundtrip": true,
+        "ordered_angle_literals": true,
+        "source_operation": true,
+        "timeline": true,
+        "volume": true
+      },
+      "holdout": false,
+      "material": {
+        "id": "fusion:0:1:material:39B23A39-B20B-4B8E-896D-1561FD91881A:D006A8D1-68E7-4618-AAA2-4688FDF74398_Post2015",
+        "name": "PrismMaterial-018"
+      },
+      "neutral_graph_sha256": "4d83e780833e3b4c3a405d1766ce28abb2a95e563e3f3c9f6da29bb7f25c1dd5",
+      "source": "swapped_edit_second.f3d",
+      "source_sha256": "c02670a1a5481692792700b668f5e674091116a78f7677d17d30f1091fd829ff",
+      "stage": "edit_second",
+      "sweep_interval_radians": [
+        -1.1868238913561442,
+        0.4014257279586958
+      ],
+      "vertex_edge_face_correspondence": {
+        "edges": {
+          "24": "fusion:0:369-sweep-start-edge-0",
+          "33": "fusion:0:369-sweep-orbit-edge-1",
+          "35": "fusion:0:369-sweep-start-edge-1",
+          "37": "fusion:0:369-sweep-start-edge-3",
+          "50": "fusion:0:369-sweep-orbit-edge-2",
+          "52": "fusion:0:369-sweep-end-edge-1",
+          "56": "fusion:0:369-sweep-start-edge-2",
+          "62": "fusion:0:369-sweep-orbit-edge-0",
+          "70": "fusion:0:369-sweep-orbit-edge-3",
+          "72": "fusion:0:369-sweep-end-edge-2",
+          "77": "fusion:0:369-sweep-end-edge-0",
+          "85": "fusion:0:369-sweep-end-edge-3"
+        },
+        "faces": {
+          "6": "fusion:0:369-sweep-face-0",
+          "8": "fusion:0:369-sweep-face-3",
+          "12": "fusion:0:369-sweep-face-4",
+          "17": "fusion:0:369-sweep-face-5",
+          "26": "fusion:0:369-sweep-face-2",
+          "44": "fusion:0:369-sweep-face-1"
+        },
+        "vertices": {
+          "40": "fusion:0:369-sweep-start-vertex-0",
+          "41": "fusion:0:369-sweep-start-vertex-1",
+          "54": "fusion:0:369-sweep-end-vertex-1",
+          "57": "fusion:0:369-sweep-start-vertex-2",
+          "60": "fusion:0:369-sweep-start-vertex-3",
+          "73": "fusion:0:369-sweep-end-vertex-2",
+          "82": "fusion:0:369-sweep-end-vertex-0",
+          "86": "fusion:0:369-sweep-end-vertex-3"
+        }
+      }
+    },
+    {
+      "checks": {
+        "angle_interval_radians": true,
+        "area": true,
+        "axis_direction": true,
+        "axis_origin": true,
+        "bounds": true,
+        "centroid": true,
+        "neutral_json_roundtrip": true,
+        "ordered_angle_literals": true,
+        "source_operation": true,
+        "timeline": true,
+        "volume": true
+      },
+      "holdout": false,
+      "material": {
+        "id": "fusion:0:1:material:39B23A39-B20B-4B8E-896D-1561FD91881A:D006A8D1-68E7-4618-AAA2-4688FDF74398_Post2015",
+        "name": "PrismMaterial-018"
+      },
+      "neutral_graph_sha256": "682c42fe43034b0ec8266fc5e2712a635746ebcdf790d31d552cd0c2aee0efcc",
+      "source": "swapped_restored.f3d",
+      "source_sha256": "688ef3ec4a099faac3177c016dda09f61c1c4600d1c7778457bcc26dbbe078e7",
+      "stage": "restore_second",
+      "sweep_interval_radians": [
+        -1.064650843716541,
+        0.4014257279586958
+      ],
+      "vertex_edge_face_correspondence": {
+        "edges": {
+          "24": "fusion:0:369-sweep-start-edge-0",
+          "33": "fusion:0:369-sweep-orbit-edge-1",
+          "35": "fusion:0:369-sweep-start-edge-1",
+          "37": "fusion:0:369-sweep-start-edge-3",
+          "50": "fusion:0:369-sweep-orbit-edge-2",
+          "52": "fusion:0:369-sweep-end-edge-1",
+          "56": "fusion:0:369-sweep-start-edge-2",
+          "62": "fusion:0:369-sweep-orbit-edge-0",
+          "70": "fusion:0:369-sweep-orbit-edge-3",
+          "72": "fusion:0:369-sweep-end-edge-2",
+          "77": "fusion:0:369-sweep-end-edge-0",
+          "85": "fusion:0:369-sweep-end-edge-3"
+        },
+        "faces": {
+          "6": "fusion:0:369-sweep-face-0",
+          "8": "fusion:0:369-sweep-face-3",
+          "12": "fusion:0:369-sweep-face-4",
+          "17": "fusion:0:369-sweep-face-5",
+          "26": "fusion:0:369-sweep-face-2",
+          "44": "fusion:0:369-sweep-face-1"
+        },
+        "vertices": {
+          "40": "fusion:0:369-sweep-start-vertex-0",
+          "41": "fusion:0:369-sweep-start-vertex-1",
+          "54": "fusion:0:369-sweep-end-vertex-1",
+          "57": "fusion:0:369-sweep-start-vertex-2",
+          "60": "fusion:0:369-sweep-start-vertex-3",
+          "73": "fusion:0:369-sweep-end-vertex-2",
+          "82": "fusion:0:369-sweep-end-vertex-0",
+          "86": "fusion:0:369-sweep-end-vertex-3"
+        }
+      }
+    }
+  ]
+}

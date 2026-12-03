@@ -1,0 +1,5 @@
+# Fusion native controls can save empty texture bounds
+
+An inactive texture mapping can be present without a usable bounds cache. Four independently authored cyan and red circular controls saved the largest finite positive binary64 number in all three minimum coordinates and its negative in all three maximum coordinates. Eight generated driver edit and restore saves and the two direct-modern color diagnostic saves instead retained ordered bounds.
+
+Check the saved mapping only in its observed archive role. The direct generated-save check requires three matching ordered boxes. An independently authored control's empty cache cannot establish the candidate's mapping or the body's actual geometry. [Saved mapping verification](../../../../Changes/Fusion/Adapter/NativeEvidence/FusionDirectSavedAppearanceMappings.md)

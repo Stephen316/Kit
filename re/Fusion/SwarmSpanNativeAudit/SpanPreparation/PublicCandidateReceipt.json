@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "state": "unmeasured",
+  "producer_and_sdk": "e0b6017a47af8991ef9326fec10e0b0ff799c33d",
+  "python": "3.14.6",
+  "intake_sha256": "e625dd3b8d3081761fbe0820dfb5c2203901d626251df75c2ef9b36aff6499f9",
+  "required_fusion_build": "2706.1.17",
+  "plan_sha256": "9a1ed305b4dee506472663119a4c5e2cb88c76eade12b3cdab9d7ddf3973b81a",
+  "expected_geometry_sha256": "1b9633043b6f63ce7122ce3c1eb72a76d302ad3f740961eb3c7d826ee44fa53e",
+  "cases": [
+    {
+      "file": "AmberDiscovery.f3d",
+      "bytes": 97117,
+      "sha256": "be6ffaa0424e7e127ce74bc00ec3968edcec7e28e4579a485f90bf006bb443de",
+      "model_sha256": "97eb3697c44ad9c38309c31e86a206a0f19c1284d0ec20c0d971b5adb3824466",
+      "held_out": false
+    },
+    {
+      "file": "TealHoldout.f3d",
+      "bytes": 97091,
+      "sha256": "13fee293466ae2aeffd3bbd3f4a1150ec22ecba8dee8164956f71b707ccbf9d5",
+      "model_sha256": "ccee367992b5b77da08b9186bc93f3e3796254d3b8bed3b8ca7fbefc3d03d977",
+      "held_out": true
+    }
+  ]
+}

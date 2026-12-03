@@ -22,3 +22,5 @@ Do not remove the prefix check or treat cached geometry as proof of complete sup
 A future rule needs independent controls, held-out counterexamples and coordinated decoder ownership.
 
 See the [campaign evidence](../../../../re/Fusion/UnequalAxis20261127/README.md).
+
+The [typed follow-up](../../../../re/Fusion/UnequalAxisReaderProof20261201/README.md) binds the observed nonzero bytes to the signed bounding-box index field on the selected providers. The follow-up also checks both endpoint and solid owner graphs. The original qualification refusal remains in force while the runtime field significance and complete portable revolution contract are unresolved.

@@ -1,0 +1,65 @@
+{
+  "schema": 4,
+  "state": "unmeasured",
+  "producer_and_sdk": "5db8d7467b364aaefccfe3a3049aa07449b8f978",
+  "producer_entry_git_blob_sha256": "138a76fe9d9d3d3007b9ef6ebf822646180ff8694241502d59262e9e7a5eaf00",
+  "python": "3.14.6",
+  "intake_sha256": "3d746cda776ef7694226bb86b9d1a2ac025b17136cdf51ab29302ed43be70e4a",
+  "required_fusion_build": "2706.1.17",
+  "model_index_sha256": "7a33e50430d90ed6f646bb29d0464a3e441feac8eb217277ef8836796f0822bf",
+  "plan_sha256": "938eef2dc5975b586682dfa86af4c3f401058a3d5f225f4ce3abd92edfa7c773",
+  "expected_geometry_sha256": "92ecec9e9af5b30f76c8cdd49315230ff1d1876e0f73cfad755e020b38e94adb",
+  "finish_schema_sha256": "20a665a9ea4250d2a6d9b416dc8bc280a7d858bfc105377599be71305a8a80ff",
+  "cases": [
+    {
+      "file": "SavedCopperDiscovery.f3d",
+      "bytes": 97175,
+      "sha256": "25d386f8bdd017b9a3b2878c4dd5e8dc34c161af476f7970e843dae504208dee",
+      "model_sha256": "a7420079a855c2fe35ad538f48c0a6f8f7e3e3df482b48ff1ad4952cccf07479",
+      "held_out": false,
+      "matching_rgba_bytes": [
+        191,
+        128,
+        64,
+        255
+      ],
+      "source_rgba_binary64": [
+        "0x1.7f7f800000000p-1",
+        "0x1.0101020000000p-1",
+        "0x1.0101020000000p-2",
+        "0x1.0000000000000p+0"
+      ],
+      "expected_saved_rgba_binary32": [
+        "3f3fbfc0",
+        "3f008081",
+        "3e808081",
+        "3f800000"
+      ]
+    },
+    {
+      "file": "SavedGraphiteHoldout.f3d",
+      "bytes": 97321,
+      "sha256": "c380b3c4cf15fa5e99aa686481d34dc49a6041a735acf6c96729a2a9407e67a1",
+      "model_sha256": "09cfa7c65d4fc8c67af3f56f42872d0ecedcb737488f5e704e846ec507ef51e6",
+      "held_out": true,
+      "matching_rgba_bytes": [
+        204,
+        204,
+        204,
+        255
+      ],
+      "source_rgba_binary64": [
+        "0x1.99999a0000000p-1",
+        "0x1.99999a0000000p-1",
+        "0x1.99999a0000000p-1",
+        "0x1.0000000000000p+0"
+      ],
+      "expected_saved_rgba_binary32": [
+        "3f4ccccd",
+        "3f4ccccd",
+        "3f4ccccd",
+        "3f800000"
+      ]
+    }
+  ]
+}

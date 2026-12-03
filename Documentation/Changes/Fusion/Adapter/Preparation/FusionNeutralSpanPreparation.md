@@ -1,0 +1,17 @@
+# Prepare a model-authored Fusion circular span
+
+`convert.adapters.Fusion.PrepareNeutral(document)` accepts a model-authored Kit interchange `CadDocument` and returns a frozen `SpanCandidate` with `Payload` bytes and their SHA-256 `Digest`. Preparation validates the input, generates one archive, and strictly rereads the result to verify the reconstructed design and bind the digest to the returned bytes.
+
+Run `kit prepare-fusion model.json candidate.f3d` to prepare an archive from a Kit interchange JSON file. The destination directory must exist and the destination must be new. The command prints a JSON report with the byte count, SHA-256 digest, and candidate status. Retain the exact archive when collecting native evidence. A subsequent preparation can allocate different native identifiers.
+
+This path requires Python 3.14 and supports one circular sketch on identity XY and one untapered two-sided solid extrusion. Use one active default configuration, millimetre units, a complete body and feature history, and four explicitly owned controls in feature order. The `d1` and `d3` expressions must be unequal positive plain decimal `mm` literals. Set both taper expressions (`d2` and `d4`) to `0.0 deg` with positive zero values. [Signed-zero behavior](../../../../Gotchas/Conversion/Fusion/Parameters/FusionLiteralZeroTaperSign.md) Supply the body's material name, density, and RGBA. If you include B-rep, it must agree exactly with the reconstructed analytic cylinder. The gate rejects unaccounted fields, unsupported expressions, source-owned platform state, and unsupported design or presentation data. See the [integration model](../../../../../tests/Convert/Integration/Fusion/SpanAuthoring/MakeSpanModel.py) for a complete example.
+
+The strict circular-span projection currently exposes the result through the body’s final-feature owner. Preparation checks that owner against the neutral feature’s explicit output-body relation using a one-to-one mapping for the admitted body and extrusion. Strict reading checks the reciprocal native `dcBodies` and `rOwnFeature` links before projection. The existing public projection and its historical hashes retain their current form.
+
+Preparation runs without Fusion and reports vendor loadability and application usability as unverified. SDK writing and `kit convert` continue to enforce their current native writer policy.
+
+The 17 focused SDK and CLI integration cases passed on Python 3.14.6. They check exact candidate digest and native cap fields, strict readback of custom material and all four owners, and destination safety for unsupported data, malformed ownership, a signed-zero taper contradiction, and attempts to use the ordinary writer. The [native control plan](../../../../../re/Fusion/SwarmSpanNativeAudit/SpanPreparation/Plan.json) freezes separate discovery and holdout inputs for future application measurements. Separate candidates and controls are required when the [Fusion color API uses lower precision than the input](../../../../Gotchas/Conversion/Fusion/Materials/FusionByteColorControlPrecision.md).
+
+See [body material correspondence](FusionSpanMaterialCorrespondence.md) for the exact neutral-to-native mapping and the difference between material record identity and inherited appearance.
+
+Use the [versioned separate body appearance strategy](FusionDirectModernSpanPreparation.md) when preparing an independent active-finish candidate for native measurement.
