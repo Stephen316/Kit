@@ -1,4 +1,4 @@
-from convert.Commands.FusionCommandArgs import AddFusionMut
+from convert.Commands.Fusion.FusionCommandArgs import AddFusionMut
 from argparse import ArgumentParser
 from pathlib import Path as FilePath
 
