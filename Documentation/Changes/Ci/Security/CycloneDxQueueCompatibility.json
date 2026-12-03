@@ -1,0 +1,28 @@
+{
+  "Task": "SbomCliQueue20261203",
+  "Base": "23a4776e93990f432935665684723af44b3db8b2",
+  "DependencyHead": "ff3daebedb425601bcee1af0dc77dbc708c323f3",
+  "RejectedCandidate": "443e686e988d150f1b8d8234c9c503619f80045b",
+  "FailedRun": "https://github.com/TryUniCAD/Kit/actions/runs/47071975064",
+  "FailedJobs": ["CycloneDX SBOM", "Grype"],
+  "Runtime": {
+    "Uv": "0.12.5",
+    "Python": "3.11.15",
+    "CycloneDx": "9.0.0"
+  },
+  "Smoke": {
+    "ExitCode": 0,
+    "Seconds": 3.46,
+    "Format": "CycloneDX",
+    "SpecVersion": "1.6",
+    "Components": 1,
+    "ManifestSha256": "32d4588340e0ba84a95d7612b841118d24433a3c4790a64781542d04f81fb706",
+    "ScriptSha256": "12d3d7e8ec5b5037240e4d91aca9c411a8a06b6f2a5d0ed5c63c7e610731ab7c"
+  },
+  "LocalPolicyChecks": "Not run after automatic approval review rejection; remote policy process checks stay enabled",
+  "Pending": [
+    "Current-head PR CI",
+    "Current-head review",
+    "Native queue scans and acceptance"
+  ]
+}

@@ -1,7 +1,7 @@
 {
   "ObservedOn": "2026-12-01",
   "Repository": "TryUniCAD/Kit",
-  "Purpose": "Reconciled recorded forge observations from both merge parents; PreviousObservation retains incoming revision-bound metadata where newer timestamped branch observations differed. Individual observations are checkpoints, not current readiness or acceptance evidence. PR 397 alone refreshed on 2026-12-02 before the documented main integration; other observations retain their original times. PRs 397 and 441 refreshed on 2026-12-02 before the documented #441 integration; all other entries retain their own observation times.",
+  "Purpose": "Reconciled recorded forge observations from both merge parents; PreviousObservation retains incoming revision-bound metadata where newer timestamped branch observations differed. Individual observations are checkpoints, not current readiness or acceptance evidence. PR 397 alone refreshed on 2026-12-02 before the documented main integration; other observations retain their original times. PRs 397 and 441 refreshed on 2026-12-02 before the documented #441 integration; all other entries retain their own observation times. PR435 refreshed on 2026-12-03 for its isolated CycloneDX queue repair; all other observations retain their recorded dates.",
   "PullRequests": [
     {
       "number": 409,
@@ -2039,7 +2039,11 @@
           "isDraft": false,
           "observedOn": "2026-12-01"
         }
-      }
+      },
+      "headSha": "ff3daebedb425601bcee1af0dc77dbc708c323f3",
+      "baseSha": "23a4776e93990f432935665684723af44b3db8b2",
+      "observedOn": "2026-12-03",
+      "queueState": "dequeued for evidenced CLI repair; candidate scans failed before manifest generation"
     },
     {
       "number": 439,

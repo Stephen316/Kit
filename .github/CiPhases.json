@@ -14,7 +14,8 @@
       "Reviewer process compatibility",
       "Conversion contract compatibility",
       "Bandit preflight",
-      "Verify CI policy and pytest compatibility"
+      "Verify CI policy and pytest compatibility",
+      "SBOM CLI compatibility"
     ]
   },
   "MergeQueue": {

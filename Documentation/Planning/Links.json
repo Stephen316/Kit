@@ -2190,6 +2190,39 @@
       "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/453",
       "VerificationRevision": "d37e5dd89",
       "Verification": "Planning generation and freshness, scoped formatting and diff checks pass; remote process checks and configured approval pending"
+    },
+    {
+      "Id": "SbomCliQueue20261203",
+      "Name": "Repair locked CycloneDX command compatibility before queue enrollment",
+      "Status": "active",
+      "Owner": "jdharcourt",
+      "Agent": "T3 Code Codex /root, gpt-6.1-sol high",
+      "Runner": "OpenAI",
+      "Area": "CI",
+      "Parent": "AccountReviewer",
+      "Dependencies": [],
+      "Source": "Documentation/Changes/Ci/Security/CycloneDxQueueCompatibility.md",
+      "Branch": "fix/cyclonedx-queue-20261203",
+      "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/435",
+      "Exit": "Locked runtime SBOM generation passes on PRs and both unchanged heavy scanner gates pass on the queue candidate before merge",
+      "Blocker": "Current-head verification and native queue acceptance pending; native project synchronization unavailable without read:project",
+      "RejectedCandidate": "443e686e988d150f1b8d8234c9c503619f80045b",
+      "Failure": "CycloneDX SBOM and Grype reject removed --outfile argument before scanning",
+      "Evidence": "https://github.com/TryUniCAD/Kit/actions/runs/47071975064/job/144134096451",
+      "Verification": "Pinned uv 0.12.5 and Python 3.11.15 installed cyclonedx-bom 9.0.0 from the frozen lock; shared production script generated schema-validated CycloneDX 1.6 JSON with the locked runtime component in 3.46 seconds",
+      "LocalPolicyChecks": "Not run: automatic approval review rejected the local policy-test invocation as prohibited unit tests; existing remote CI remains enabled",
+      "ApprovalRefresh": {
+        "PreviousHead": "06ecf9a47d561b2f7796a796445cda041309728b",
+        "IntegratedMain": "1265e8fe8dabdbb3f765c23c8aab69f2afd92aab",
+        "Reason": "GitHub rejected queue enrollment because the configured bot review was stale after a merge-base change despite matching the PR head",
+        "Remaining": "Fresh integrated-head CI and approval; complete queue acceptance remains required"
+      },
+      "QueueConcurrencyIntegration": {
+        "PreviousHead": "858235fb78c2e103fe6e81bbe3708f767b76cae9",
+        "IntegratedMain": "7d9391ade6c518b542bfadc59e4f3b1ad5841fd2",
+        "Reason": "PR453 added independent queue admission and PR policy validation; preserve both new PR gates and both planning claims",
+        "Remaining": "Fresh integrated-head CI and approval; complete queue acceptance remains required"
+      }
     }
   ],
   "Dependencies": {

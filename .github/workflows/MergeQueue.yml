@@ -1165,14 +1165,8 @@ jobs:
       - name: Synchronize the locked environment
         run: uv sync --frozen --all-groups --all-extras --python 3.11
 
-      - name: Export locked runtime requirements
-        run: uv export --frozen --no-dev --no-emit-project --no-hashes --output-file "${RUNNER_TEMP}/RuntimeRequirements.txt"
-
       - name: Generate validated runtime SBOM
-        run: >-
-          uv run cyclonedx-py requirements "${RUNNER_TEMP}/RuntimeRequirements.txt"
-          --outfile "${RUNNER_TEMP}/Kit.cdx.json" --of JSON --sv 1.6
-          --output-reproducible --mc-type application
+        run: bash .github/scripts/Sbom/BuildRuntimeSbom.sh
 
   dlint:
     needs: admission
@@ -1359,14 +1353,8 @@ jobs:
       - name: Synchronize the locked environment
         run: uv sync --frozen --all-groups --all-extras --python 3.11
 
-      - name: Export locked runtime requirements
-        run: uv export --frozen --no-dev --no-emit-project --no-hashes --output-file "${RUNNER_TEMP}/RuntimeRequirements.txt"
-
       - name: Build the CycloneDX manifest
-        run: >-
-          uv run cyclonedx-py requirements "${RUNNER_TEMP}/RuntimeRequirements.txt"
-          --outfile "${RUNNER_TEMP}/Kit.cdx.json" --of JSON --sv 1.6
-          --output-reproducible --mc-type application
+        run: bash .github/scripts/Sbom/BuildRuntimeSbom.sh
 
       - name: Install pinned Grype
         env:
