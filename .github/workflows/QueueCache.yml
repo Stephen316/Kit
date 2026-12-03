@@ -37,6 +37,16 @@ jobs:
       - name: Synchronize the locked environment
         run: uv sync --frozen --no-default-groups --extra dev --python 3.14 --compile-bytecode
 
+      - name: Verify repository CI contracts at process boundaries
+        run: >-
+          uv run --no-sync --python 3.14 pytest tests/Policy/CodeqlPolicyTests.py
+          tests/Policy/CiReportsTests.py tests/Policy/QueueAggregationTests.py
+          tests/Policy/ReviewerAggregationTests.py tests/Steering/AgentSkillsMigrationTests.py
+          tests/Convert/Api/ApiMetadataTests.py tests/Policy/DiffBreakdownTests.py
+          tests/Policy/QueueTailTests.py
+          tests/Policy/ShardPlanTests.py
+          tests/Convert/Commands/CliRuntimeTests.py
+
       - name: Compile repository bytecode with source hashes
         run: >-
           uv run --no-sync --python 3.14 python -m compileall -q -j 0

@@ -2172,6 +2172,24 @@
       "Verification": "Exact complete five-module PR preflight72 cases pass with no skips in10.95 pytest seconds atc2f35b869d5d1d1fbc7244a94b3aeedfdc580105; matching CLI/research Git roots and installed kit;73 phase/aggregation processes pass4.55s; strict registry keys and full candidate gates retained; hosted job 143493167043 passes all 72 cases in 18.77 pytest seconds with 61 seconds total job duration on afab2650a069be42c90fe5611f21219a1412008f",
       "Receipt": "Documentation/Changes/Ci/Testing/Refusals/ConversionContractPreflight.json",
       "IntegrationBase": "075bb51f35f79de903add5ec72c8bb2eedb809a0"
+    },
+    {
+      "Id": "QueueScannerConcurrency20261203",
+      "Name": "Start independent queue security scans alongside test planning",
+      "Status": "active",
+      "Owner": "jdharcourt",
+      "Agent": "T3 Code Codex /root, gpt-6.1-sol medium",
+      "Runner": "OpenAI",
+      "Area": "CI",
+      "Dependencies": [],
+      "Source": "Documentation/Changes/Ci/Scheduling/ConcurrentQueueScans.md",
+      "Branch": "fix/ci-speed-20261203",
+      "Exit": "Current-head PR CI and configured approval; candidate acceptance measured separately",
+      "Blocker": "Native project sync unavailable: credential lacks read:project; remote validation pending",
+      "ExternalResource": "No vendor oracle; independent of PR435 scanner compatibility repair",
+      "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/453",
+      "VerificationRevision": "d37e5dd89",
+      "Verification": "Planning generation and freshness, scoped formatting and diff checks pass; remote process checks and configured approval pending"
     }
   ],
   "Dependencies": {

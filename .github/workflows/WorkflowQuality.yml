@@ -157,7 +157,7 @@ jobs:
 
   policy:
     if: >-
-      always() && !cancelled() && (needs.pr-ci-reuse.outputs.phase == 'legacy' || needs.pr-ci-reuse.outputs.phase == 'merge_group')
+      always() && !cancelled() && needs.pr-ci-reuse.result == 'success'
     needs: pr-ci-reuse
     name: Verify CI policy and pytest compatibility
     runs-on: ubuntu-24.04
@@ -184,6 +184,7 @@ jobs:
           tests/Policy/CiReportsTests.py tests/Policy/QueueAggregationTests.py
           tests/Policy/ReviewerAggregationTests.py tests/Steering/AgentSkillsMigrationTests.py
           tests/Convert/Api/ApiMetadataTests.py tests/Policy/DiffBreakdownTests.py
+          tests/Policy/QueueTailTests.py
           tests/Policy/ShardPlanTests.py
           tests/Convert/Commands/CliRuntimeTests.py
 
