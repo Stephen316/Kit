@@ -13,7 +13,9 @@
       "actionlint",
       "Reviewer process compatibility",
       "Conversion contract compatibility",
-      "Bandit preflight"
+      "Bandit preflight",
+      "Verify CI policy and pytest compatibility",
+      "SBOM CLI compatibility"
     ]
   },
   "MergeQueue": {

@@ -63,21 +63,34 @@ def source_digests(root):
     return digests
 
 
-def read_document(content, allow_partial):
-    from convert.adapters.base.ReadOptions import ReadOptions
-    from convert.adapters.Fusion.Adapter import FusionReader
+class ReadRefusal(ValueError):
+    def __init__(self, strict_reason, partial_reason):
+        self.strict_reason = strict_reason
+        self.partial_reason = partial_reason
+        super().__init__(f"strict: {strict_reason}; partial: {partial_reason}")
 
-    reader = FusionReader()
+
+def read_with_fallback(read, allow_partial):
     try:
-        return reader.Read(content, ReadOptions(strict=True)), "strict", None
+        return read(True), "strict", None
     except ValueError as error:
         if not allow_partial:
             raise
         strict_reason = str(error)[:1024]
     try:
-        return reader.Read(content, ReadOptions(strict=False)), "partial", strict_reason
+        return read(False), "partial", strict_reason
     except ValueError as error:
-        raise ValueError(f"strict: {strict_reason}; partial: {error}") from error
+        raise ReadRefusal(strict_reason, str(error)) from error
+
+
+def read_document(content, allow_partial):
+    from convert.adapters.base.ReadOptions import ReadOptions
+    from convert.adapters.Fusion.Adapter import FusionReader
+
+    reader = FusionReader()
+    return read_with_fallback(
+        lambda strict: reader.Read(content, ReadOptions(strict=strict)), allow_partial
+    )
 
 
 def encode_document(document):

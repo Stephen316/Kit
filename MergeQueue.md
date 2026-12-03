@@ -43,6 +43,11 @@ Python steering, CI process policy, Windows research CLI compatibility, the full
 CodeQL, and the other security and SBOM scans. Fusion and CLI compatibility
 execute through the complete suite.
 
+PR validation also generates a validated runtime SBOM with the locked CycloneDX CLI.
+The same script feeds both CycloneDX SBOM and Grype on the queue candidate.
+This [command compatibility check](Documentation/Changes/Ci/Security/CycloneDxQueueCompatibility.md)
+catches removed CLI options before enrollment; candidate security scans remain required.
+
 Load every entry in `Reviewers` from
 [ReviewBot.json](.agents/skills/standard-pr-practice/ReviewBot.json).
 Review is mention only. When a PR is nearly ready, needs approval, or is being prepared for merge,
@@ -283,3 +288,5 @@ The catalogue fixture roster and trusted native shell checks are described in
 The [abandoned workflow cleanup](Documentation/Changes/Ci/Scheduling/AbandonedWorkflowLanes.md) releases both known heavy workflow families.
 Deleted candidate branches can leave `WorkflowQuality.yml` jobs waiting on shared lanes after their native queue run stops.
 The same active-head, missing-ref, repository, event, and PR-entry checks protect current work.
+
+Independent scanners and test planning share workload admission, then execute concurrently. CI policy and pytest compatibility run on PRs, main cache warming, and candidates to expose workflow regressions before enrollment. This intentional duplicate validation follows the CI-speed request; see [concurrent queue scans](Documentation/Changes/Ci/Scheduling/ConcurrentQueueScans.md).

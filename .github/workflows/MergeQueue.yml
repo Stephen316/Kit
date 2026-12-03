@@ -29,20 +29,14 @@ concurrency:
   queue: max
 
 jobs:
-  test-plan:
+  admission:
     if: github.event_name == 'merge_group' || github.event_name == 'push' || github.event_name == 'workflow_dispatch'
-    name: Test suite / Plan
+    name: Queue workload admission
     runs-on: ubuntu-24.04
-    timeout-minutes: ${{ github.event_name == 'workflow_dispatch' && 75 || 15 }}
+    timeout-minutes: 75
     permissions:
-      actions: read # Reads earlier merge-group test durations to balance shards.
       contents: read
       pull-requests: read # Reads native queue metadata before admitting manual audits.
-    outputs:
-      shards: ${{ steps.plan.outputs.shards }}
-      matrix: ${{ steps.plan.outputs.matrix }}
-      native: ${{ steps.capacity.outputs.native }}
-      count: ${{ steps.capacity.outputs.count }}
     steps:
       - &AuditSource
         name: Validate the requested audit source
@@ -71,6 +65,24 @@ jobs:
           script: |
             const { WaitForQueue } = require(`${process.env.GITHUB_WORKSPACE}/AdmissionHarness/.github/scripts/Scheduling/WaitForQueue.cjs`);
             await WaitForQueue(github, context, core);
+
+  test-plan:
+    needs: admission
+    if: github.event_name == 'merge_group' || github.event_name == 'push' || github.event_name == 'workflow_dispatch'
+    name: Test suite / Plan
+    runs-on: ubuntu-24.04
+    timeout-minutes: ${{ github.event_name == 'workflow_dispatch' && 75 || 15 }}
+    permissions:
+      actions: read # Reads earlier merge-group test durations to balance shards.
+      contents: read
+      pull-requests: read # Reads native queue metadata before admitting manual audits.
+    outputs:
+      shards: ${{ steps.plan.outputs.shards }}
+      matrix: ${{ steps.plan.outputs.matrix }}
+      native: ${{ steps.capacity.outputs.native }}
+      count: ${{ steps.capacity.outputs.count }}
+    steps:
+      - *AuditSource
 
       - name: Checkout repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -834,7 +846,7 @@ jobs:
           echo "The planned shards and verified reuse covered the complete test suite" >> "$GITHUB_STEP_SUMMARY"
 
   analyze:
-    needs: test-plan
+    needs: admission
     if: github.event_name == 'merge_group' || github.event_name == 'push' || github.event_name == 'workflow_dispatch'
     name: Analyze ${{ matrix.language }}
     runs-on: ubuntu-24.04
@@ -918,7 +930,7 @@ jobs:
           retention-days: 14
 
   bandit:
-    needs: test-plan
+    needs: admission
     if: github.event_name == 'merge_group' || github.event_name == 'push' || github.event_name == 'workflow_dispatch'
     name: Bandit
     runs-on: ubuntu-24.04
@@ -946,7 +958,7 @@ jobs:
         run: uv run bandit -q -r src Cli tools .github/scripts -x .venv,examples,modules,re,tests -s B101,B105,B314,B404,B405,B603,B607
 
   semgrep:
-    needs: test-plan
+    needs: admission
     if: github.event_name == 'merge_group' || github.event_name == 'push' || github.event_name == 'workflow_dispatch'
     name: Semgrep
     runs-on: ubuntu-24.04
@@ -977,7 +989,7 @@ jobs:
         run: uv run semgrep scan --config=p/default --error --metrics=off --timeout=30 --exclude=.venv --exclude=examples --exclude=modules --exclude=re
 
   pip-audit:
-    needs: test-plan
+    needs: admission
     if: github.event_name == 'merge_group' || github.event_name == 'push' || github.event_name == 'workflow_dispatch'
     name: pip-audit
     runs-on: ubuntu-24.04
@@ -1007,7 +1019,7 @@ jobs:
           uv run pip-audit --strict --requirement "${RUNNER_TEMP}/runtime-requirements.txt"
 
   safety:
-    needs: test-plan
+    needs: admission
     if: github.event_name == 'merge_group' || github.event_name == 'push' || github.event_name == 'workflow_dispatch'
     name: Safety
     runs-on: ubuntu-24.04
@@ -1037,7 +1049,7 @@ jobs:
           uv run safety check --file "${RUNNER_TEMP}/runtime-requirements.txt" --output text
 
   checkov:
-    needs: test-plan
+    needs: admission
     if: github.event_name == 'merge_group' || github.event_name == 'push' || github.event_name == 'workflow_dispatch'
     name: Checkov
     runs-on: ubuntu-24.04
@@ -1065,7 +1077,7 @@ jobs:
         run: uv run checkov --directory . --quiet --skip-framework secrets --skip-path .venv --skip-path examples --skip-path re
 
   detect-secrets:
-    needs: test-plan
+    needs: admission
     if: github.event_name == 'merge_group' || github.event_name == 'push' || github.event_name == 'workflow_dispatch'
     name: detect-secrets
     runs-on: ubuntu-24.04
@@ -1093,7 +1105,7 @@ jobs:
         run: uv run detect-secrets scan --all-files --exclude-files '(^\.venv/|^examples/|^re/|^uv\.lock$)' --only-verified
 
   syft:
-    needs: test-plan
+    needs: admission
     if: github.event_name == 'merge_group' || github.event_name == 'push' || github.event_name == 'workflow_dispatch'
     name: Syft
     runs-on: ubuntu-24.04
@@ -1130,7 +1142,7 @@ jobs:
             "${RUNNER_TEMP}/Kit.syft.cdx.json"
 
   cyclonedx-sbom:
-    needs: test-plan
+    needs: admission
     if: github.event_name == 'merge_group' || github.event_name == 'push' || github.event_name == 'workflow_dispatch'
     name: CycloneDX SBOM
     runs-on: ubuntu-24.04
@@ -1153,17 +1165,11 @@ jobs:
       - name: Synchronize the locked environment
         run: uv sync --frozen --all-groups --all-extras --python 3.11
 
-      - name: Export locked runtime requirements
-        run: uv export --frozen --no-dev --no-emit-project --no-hashes --output-file "${RUNNER_TEMP}/RuntimeRequirements.txt"
-
       - name: Generate validated runtime SBOM
-        run: >-
-          uv run cyclonedx-py requirements "${RUNNER_TEMP}/RuntimeRequirements.txt"
-          --outfile "${RUNNER_TEMP}/Kit.cdx.json" --of JSON --sv 1.6
-          --output-reproducible --mc-type application
+        run: bash .github/scripts/Sbom/BuildRuntimeSbom.sh
 
   dlint:
-    needs: test-plan
+    needs: admission
     if: github.event_name == 'merge_group' || github.event_name == 'push' || github.event_name == 'workflow_dispatch'
     name: dlint
     runs-on: ubuntu-24.04
@@ -1194,7 +1200,7 @@ jobs:
           src Cli tools .github/scripts
 
   gitleaks:
-    needs: test-plan
+    needs: admission
     if: github.event_name == 'merge_group' || github.event_name == 'push' || github.event_name == 'workflow_dispatch'
     name: Gitleaks
     runs-on: ubuntu-24.04
@@ -1324,7 +1330,7 @@ jobs:
           --redact --verbose .
 
   grype:
-    needs: test-plan
+    needs: admission
     if: github.event_name == 'merge_group' || github.event_name == 'push' || github.event_name == 'workflow_dispatch'
     name: Grype
     runs-on: ubuntu-24.04
@@ -1347,14 +1353,8 @@ jobs:
       - name: Synchronize the locked environment
         run: uv sync --frozen --all-groups --all-extras --python 3.11
 
-      - name: Export locked runtime requirements
-        run: uv export --frozen --no-dev --no-emit-project --no-hashes --output-file "${RUNNER_TEMP}/RuntimeRequirements.txt"
-
       - name: Build the CycloneDX manifest
-        run: >-
-          uv run cyclonedx-py requirements "${RUNNER_TEMP}/RuntimeRequirements.txt"
-          --outfile "${RUNNER_TEMP}/Kit.cdx.json" --of JSON --sv 1.6
-          --output-reproducible --mc-type application
+        run: bash .github/scripts/Sbom/BuildRuntimeSbom.sh
 
       - name: Install pinned Grype
         env:
@@ -1376,7 +1376,7 @@ jobs:
         run: '"${RUNNER_TEMP}/grype" sbom:"${RUNNER_TEMP}/Kit.cdx.json" --fail-on low'
 
   osv-scanner:
-    needs: test-plan
+    needs: admission
     if: github.event_name == 'merge_group' || github.event_name == 'push' || github.event_name == 'workflow_dispatch'
     name: OSV-Scanner
     runs-on: ubuntu-24.04
@@ -1406,7 +1406,7 @@ jobs:
         run: '"${RUNNER_TEMP}/osv-scanner" scan source --lockfile=uv.lock --config .github/config/OsvScanner.toml'
 
   scorecard:
-    needs: test-plan
+    needs: admission
     if: github.event_name == 'merge_group' || github.event_name == 'push' || github.event_name == 'workflow_dispatch'
     name: Scorecard
     runs-on: ubuntu-24.04
@@ -1461,7 +1461,7 @@ jobs:
             Scorecard.json ScorecardCandidate.json
 
   trivy:
-    needs: test-plan
+    needs: admission
     if: github.event_name == 'merge_group' || github.event_name == 'push' || github.event_name == 'workflow_dispatch'
     name: Trivy
     runs-on: ubuntu-24.04
@@ -1497,7 +1497,7 @@ jobs:
           --exit-code 1 .
 
   trufflehog:
-    needs: test-plan
+    needs: admission
     if: github.event_name == 'merge_group' || github.event_name == 'push' || github.event_name == 'workflow_dispatch'
     name: TruffleHog
     runs-on: ubuntu-24.04
@@ -1547,6 +1547,7 @@ jobs:
     if: always()
     needs:
       [
+        admission,
         test-plan,
         test-shard,
         test-report,

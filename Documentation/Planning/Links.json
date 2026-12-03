@@ -2186,6 +2186,57 @@
       "Verification": "Exact complete five-module PR preflight72 cases pass with no skips in10.95 pytest seconds atc2f35b869d5d1d1fbc7244a94b3aeedfdc580105; matching CLI/research Git roots and installed kit;73 phase/aggregation processes pass4.55s; strict registry keys and full candidate gates retained; hosted job 143493167043 passes all 72 cases in 18.77 pytest seconds with 61 seconds total job duration on afab2650a069be42c90fe5611f21219a1412008f",
       "Receipt": "Documentation/Changes/Ci/Testing/Refusals/ConversionContractPreflight.json",
       "IntegrationBase": "075bb51f35f79de903add5ec72c8bb2eedb809a0"
+    },
+    {
+      "Id": "QueueScannerConcurrency20261203",
+      "Name": "Start independent queue security scans alongside test planning",
+      "Status": "active",
+      "Owner": "jdharcourt",
+      "Agent": "T3 Code Codex /root, gpt-6.1-sol medium",
+      "Runner": "OpenAI",
+      "Area": "CI",
+      "Dependencies": [],
+      "Source": "Documentation/Changes/Ci/Scheduling/ConcurrentQueueScans.md",
+      "Branch": "fix/ci-speed-20261203",
+      "Exit": "Current-head PR CI and configured approval; candidate acceptance measured separately",
+      "Blocker": "Native project sync unavailable: credential lacks read:project; remote validation pending",
+      "ExternalResource": "No vendor oracle; independent of PR435 scanner compatibility repair",
+      "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/453",
+      "VerificationRevision": "d37e5dd89",
+      "Verification": "Planning generation and freshness, scoped formatting and diff checks pass; remote process checks and configured approval pending"
+    },
+    {
+      "Id": "SbomCliQueue20261203",
+      "Name": "Repair locked CycloneDX command compatibility before queue enrollment",
+      "Status": "active",
+      "Owner": "jdharcourt",
+      "Agent": "T3 Code Codex /root, gpt-6.1-sol high",
+      "Runner": "OpenAI",
+      "Area": "CI",
+      "Parent": "AccountReviewer",
+      "Dependencies": [],
+      "Source": "Documentation/Changes/Ci/Security/CycloneDxQueueCompatibility.md",
+      "Branch": "fix/cyclonedx-queue-20261203",
+      "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/435",
+      "Exit": "Locked runtime SBOM generation passes on PRs and both unchanged heavy scanner gates pass on the queue candidate before merge",
+      "Blocker": "Current-head verification and native queue acceptance pending; native project synchronization unavailable without read:project",
+      "RejectedCandidate": "443e686e988d150f1b8d8234c9c503619f80045b",
+      "Failure": "CycloneDX SBOM and Grype reject removed --outfile argument before scanning",
+      "Evidence": "https://github.com/TryUniCAD/Kit/actions/runs/47071975064/job/144134096451",
+      "Verification": "Pinned uv 0.12.5 and Python 3.11.15 installed cyclonedx-bom 9.0.0 from the frozen lock; shared production script generated schema-validated CycloneDX 1.6 JSON with the locked runtime component in 3.46 seconds",
+      "LocalPolicyChecks": "Not run: automatic approval review rejected the local policy-test invocation as prohibited unit tests; existing remote CI remains enabled",
+      "ApprovalRefresh": {
+        "PreviousHead": "06ecf9a47d561b2f7796a796445cda041309728b",
+        "IntegratedMain": "1265e8fe8dabdbb3f765c23c8aab69f2afd92aab",
+        "Reason": "GitHub rejected queue enrollment because the configured bot review was stale after a merge-base change despite matching the PR head",
+        "Remaining": "Fresh integrated-head CI and approval; complete queue acceptance remains required"
+      },
+      "QueueConcurrencyIntegration": {
+        "PreviousHead": "858235fb78c2e103fe6e81bbe3708f767b76cae9",
+        "IntegratedMain": "7d9391ade6c518b542bfadc59e4f3b1ad5841fd2",
+        "Reason": "PR453 added independent queue admission and PR policy validation; preserve both new PR gates and both planning claims",
+        "Remaining": "Fresh integrated-head CI and approval; complete queue acceptance remains required"
+      }
     }
   ],
   "Dependencies": {

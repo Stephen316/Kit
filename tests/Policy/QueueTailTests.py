@@ -11,7 +11,9 @@ from tests.Policy.Shards.FindTestShell import FindTestShell
 
 
 # the real gate command must retain its direct completeness dependencies without serializing an identical compatibility verdict
-@TestMark.parametrize("CheckName", ("test-plan", "test-shard", "test-report"))
+@TestMark.parametrize(
+    "CheckName", ("admission", "test-plan", "test-shard", "test-report")
+)
 @TestMark.parametrize(
     "Verdict", ("success", "failure", "cancelled", "skipped", "timed_out", "pending")
 )
@@ -27,7 +29,7 @@ def CheckTailGate(TmpPath: FilePath, CheckName: str, Verdict: str) -> None:
         InputName.strip() for InputName in NeedsMatch[1].split(",") if InputName.strip()
     )
     assert "verify-end-to-end" not in Needs
-    assert {"test-plan", "test-shard", "test-report"}.issubset(Needs)
+    assert {"admission", "test-plan", "test-shard", "test-report"}.issubset(Needs)
     Outcomes = {InputName: {"result": "success"} for InputName in Needs}
     Outcomes[CheckName]["result"] = Verdict
     ScriptPath = TmpPath / "Gate.sh"
