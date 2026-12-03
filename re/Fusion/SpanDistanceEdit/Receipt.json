@@ -1,0 +1,247 @@
+{
+  "generator": {
+    "EditSpan.py": "90840a816929d68a9563686361bc4c04ee718bf693ef24410137dee391f08f8d",
+    "Geometry.py": "b72e7dad74d74f0d00a840e0af88a21610326210c8b9a2ef0aa735cc51a956a3",
+    "Records.py": "fe5b54ceda39c1bafcd41f80adec8c9d6f330830a3e72c9b373ef89d3685764a",
+    "RunLadder.py": "4f12a3511c23505bcf6af3679e767b1a5514978e030199beece5d48ceaf6b334"
+  },
+  "manifest_sha256": "b96644df5b71462453736e2c5b1ba7487ca11b0394f5aeabaaebd6f1cac77f9f",
+  "native_acceptance": false,
+  "native_application_ran": false,
+  "python": "3.14.6",
+  "python_executable_sha256": "0e88c01f0bef4c1216d0f3e990662128163e5e932c2fdac75777084cd4b769e3",
+  "rows": [
+    {
+      "artifacts": {
+        "Candidate.f3d": "e11edfbcadaecb26b9ff4b99617fa125a5af0e22f30044f0f7d0454b26de200f",
+        "CandidateDocument.json": "90e942dd408516f8d59cb404bc3dad8008671c7b1f5b0a9ec5b6e7118873bad1",
+        "NativeExpected.json": "4071bef07809c7a69760b2ef8b92663eab71a93298d563fc8d1545ab119a66ba",
+        "RequestedDocument.json": "fa55d7c98acda54b8f44d083cea61b20531deebafad555b96f677aa34f131cb5",
+        "SourceDocument.json": "b9b75fb6b2c028d4f780dbdc4e980f3a73b4a9fa1da01e8e7bf49245d23d972d"
+      },
+      "candidate_bytes": 145864,
+      "candidate_sha256": "e11edfbcadaecb26b9ff4b99617fa125a5af0e22f30044f0f7d0454b26de200f",
+      "case": "Original_DiscSymmetric_along",
+      "desired_driver_id": "fusion:0:242",
+      "expected_source_sha256": "6a8b62f1be608491ab806ce244d05cf42ecfff368050f070f26be13177fabccd",
+      "mode": "symmetric_full",
+      "new_mm": 34.75,
+      "role": "along",
+      "source": "re/Fusion/Reconstruction/CircularSpans/Controls/Original/DiscSymmetric.f3d",
+      "source_sha256": "6a8b62f1be608491ab806ce244d05cf42ecfff368050f070f26be13177fabccd",
+      "status": "generated_and_read_offline",
+      "typed_model_sha256": "3e44d5fd89b7ba5024d70701a42fcd2b154b6ae7ef258ec206d60a0002c5e66a"
+    },
+    {
+      "artifacts": {
+        "Candidate.f3d": "ddb094ef80651516742c4d16bfaf053912a08db5a189b39bd21a98b7d09d3e48",
+        "CandidateDocument.json": "82757f70b849eec236822acde52261f67b6fc96ba25929e0a427cbfa05dbb564",
+        "NativeExpected.json": "b4966a20f3965851a94b1317794fade36087ccd0f93eeb09975fa70abfa24d28",
+        "RequestedDocument.json": "cd56ed2e00981f28a0ef979a3b336f3161b285f7cd10068bf0d7905eebc4bda1",
+        "SourceDocument.json": "25bfd0b7b3948490b52176b4a27a28f388deffd78744c489c042bf1dd5167a54"
+      },
+      "candidate_bytes": 147020,
+      "candidate_sha256": "ddb094ef80651516742c4d16bfaf053912a08db5a189b39bd21a98b7d09d3e48",
+      "case": "Original_DiscTwoSided_along",
+      "desired_driver_id": "fusion:0:242",
+      "expected_source_sha256": "2c4f2c65e5d664bff10db3f7b841eba3075c4f3620ba8b68784914e443d8bce1",
+      "mode": "two_sided",
+      "new_mm": 34.75,
+      "role": "along",
+      "source": "re/Fusion/Reconstruction/CircularSpans/Controls/Original/DiscTwoSided.f3d",
+      "source_sha256": "2c4f2c65e5d664bff10db3f7b841eba3075c4f3620ba8b68784914e443d8bce1",
+      "status": "generated_and_read_offline",
+      "typed_model_sha256": "f21a872cd8b1100e087ac5c7aada0fcf2931139b6813c1fa5171bd7f311bdaef"
+    },
+    {
+      "artifacts": {
+        "Candidate.f3d": "9d2482da7de05d026ecb05193eaf9d522e0c85d8ab181a47d6e15ba0561c3af2",
+        "CandidateDocument.json": "5ed8af4e0d1d480aeda251015653b4dee902f00edf0dce1ad1b9aa1944b4dab0",
+        "NativeExpected.json": "1810c46eab2b59235baa5b1a211c915dc707fecb76381b2521346c89a242b76b",
+        "RequestedDocument.json": "fe4ceec88820f7a9de636e222a94675a705e3824eab237fd67aa587e5fd4b8ce",
+        "SourceDocument.json": "25bfd0b7b3948490b52176b4a27a28f388deffd78744c489c042bf1dd5167a54"
+      },
+      "candidate_bytes": 147024,
+      "candidate_sha256": "9d2482da7de05d026ecb05193eaf9d522e0c85d8ab181a47d6e15ba0561c3af2",
+      "case": "Original_DiscTwoSided_against",
+      "desired_driver_id": "fusion:0:248",
+      "expected_source_sha256": "2c4f2c65e5d664bff10db3f7b841eba3075c4f3620ba8b68784914e443d8bce1",
+      "mode": "two_sided",
+      "new_mm": 12.625,
+      "role": "against",
+      "source": "re/Fusion/Reconstruction/CircularSpans/Controls/Original/DiscTwoSided.f3d",
+      "source_sha256": "2c4f2c65e5d664bff10db3f7b841eba3075c4f3620ba8b68784914e443d8bce1",
+      "status": "generated_and_read_offline",
+      "typed_model_sha256": "caabded84b8ee3eff85e3033ec7e6fce1683403e8392765fd61b2ab45cca0dc3"
+    },
+    {
+      "artifacts": {
+        "Candidate.f3d": "cfea2a3ebfcabffa629616df635b2759865f6babb465ddb81268e7d943d0f6df",
+        "CandidateDocument.json": "322753ddef283608bde7f65ec6a796aa7222c5ef0b6a8e6b494dd480da22fa91",
+        "NativeExpected.json": "0477acb495d09d22ba819cbc57f5b90f38135660c95a0361d831ca08895f8ddd",
+        "RequestedDocument.json": "af9fc0d1beeb58568ff6a9b4660fdf9b25702c6c1bd12e0a1ba30e42b1952e08",
+        "SourceDocument.json": "35bdb99c42ea565d7466bf467b599965e3a7efa8bbe164981957c3fbab690400"
+      },
+      "candidate_bytes": 146204,
+      "candidate_sha256": "cfea2a3ebfcabffa629616df635b2759865f6babb465ddb81268e7d943d0f6df",
+      "case": "Original_DiscFlip_along",
+      "desired_driver_id": "fusion:0:242",
+      "expected_source_sha256": "c00cb518a622646f9bf1ce659b1ba5ef0a70b94f757feab9eb638d65012a418b",
+      "mode": "one_sided",
+      "new_mm": -34.75,
+      "role": "along",
+      "source": "re/Fusion/Reconstruction/CircularSpans/Controls/Original/DiscFlip.f3d",
+      "source_sha256": "c00cb518a622646f9bf1ce659b1ba5ef0a70b94f757feab9eb638d65012a418b",
+      "status": "generated_and_read_offline",
+      "typed_model_sha256": "9bdd8058d394bcab81997adc8b014cf2d19a62bc70915f307d92ac422d8d07d7"
+    },
+    {
+      "artifacts": {
+        "Candidate.f3d": "88bb0b8c5d845eac2ef98423156c5904e850b01e6ef66a467f22e0e572e2731a",
+        "CandidateDocument.json": "3115dc7dc47667ee310500827174a3ea2cac34e058d80a25e7b5a959edf029e4",
+        "NativeExpected.json": "98eadefa547b3f69f08cb75e69a6683a03a2b8b496371df28c1016fb80906768",
+        "RequestedDocument.json": "cab6b2dc97e03d4346ecc823140752f7026b9f5a17a51bc569d84120431ab38c",
+        "SourceDocument.json": "67be7b8fa7fea1d77524c3820ccf84c29546882a01ae87007a25b69e815d839f"
+      },
+      "candidate_bytes": 145864,
+      "candidate_sha256": "88bb0b8c5d845eac2ef98423156c5904e850b01e6ef66a467f22e0e572e2731a",
+      "case": "HeldOut_DiscSymmetric_along",
+      "desired_driver_id": "fusion:0:242",
+      "expected_source_sha256": "a1284ae38787691a17f1380ba8ccd9179408413ec1803bb828edaad0190e0273",
+      "mode": "symmetric_full",
+      "new_mm": 34.75,
+      "role": "along",
+      "source": "re/Fusion/Reconstruction/CircularSpans/Controls/HeldOut/DiscSymmetric.f3d",
+      "source_sha256": "a1284ae38787691a17f1380ba8ccd9179408413ec1803bb828edaad0190e0273",
+      "status": "generated_and_read_offline",
+      "typed_model_sha256": "8bd70ecb63b00447515db39091fe327a2d5fec92aacc82d38567be45ba2ce14a"
+    },
+    {
+      "artifacts": {
+        "Candidate.f3d": "e3d1c01e14ad46fdc67f56e3da8189d20a52be948e169c209505ee88dc577d28",
+        "CandidateDocument.json": "06f1c2ef120d5154567942b255d2382151943d72560f4c35fa2f8f9a57700b9b",
+        "NativeExpected.json": "0917e881d1d5a3400c0aacb7d4ad3462b777a6e894f729cb27006d9d507b207d",
+        "RequestedDocument.json": "cf85e548757fd92dda58a7337156876f92d670cb595c10e1ebe524699c2cd8ba",
+        "SourceDocument.json": "7ef58f321834a7c1e09fe408d46ff653ea292f157ff7bd21bc5ed7e821780267"
+      },
+      "candidate_bytes": 147020,
+      "candidate_sha256": "e3d1c01e14ad46fdc67f56e3da8189d20a52be948e169c209505ee88dc577d28",
+      "case": "HeldOut_DiscTwoSided_along",
+      "desired_driver_id": "fusion:0:242",
+      "expected_source_sha256": "ec048ee1af28a24850cfc67b615dbebdd621cba992be88d3fde307b51f15f7ac",
+      "mode": "two_sided",
+      "new_mm": 34.75,
+      "role": "along",
+      "source": "re/Fusion/Reconstruction/CircularSpans/Controls/HeldOut/DiscTwoSided.f3d",
+      "source_sha256": "ec048ee1af28a24850cfc67b615dbebdd621cba992be88d3fde307b51f15f7ac",
+      "status": "generated_and_read_offline",
+      "typed_model_sha256": "9ba0a4d0e4d6752452067a1351999b727ada6370c0d9722916292b1a276d9513"
+    },
+    {
+      "artifacts": {
+        "Candidate.f3d": "42e4b1c5eb6b6b656f841e5afc6c4590cb7f643ec540b6765060d3e096ef8118",
+        "CandidateDocument.json": "9fd041af376a200d25665b3df42ae2a48759408d8c8cfe29534a527cf339c81b",
+        "NativeExpected.json": "160221e375607c20f9a0aeeeb36eaba2ded26958c24ba9b2fb8d28ea1ec7404e",
+        "RequestedDocument.json": "cff559564b3bce0ef26d4d95605175c103e61b9bcb3148eab7f94579b1049565",
+        "SourceDocument.json": "7ef58f321834a7c1e09fe408d46ff653ea292f157ff7bd21bc5ed7e821780267"
+      },
+      "candidate_bytes": 147024,
+      "candidate_sha256": "42e4b1c5eb6b6b656f841e5afc6c4590cb7f643ec540b6765060d3e096ef8118",
+      "case": "HeldOut_DiscTwoSided_against",
+      "desired_driver_id": "fusion:0:248",
+      "expected_source_sha256": "ec048ee1af28a24850cfc67b615dbebdd621cba992be88d3fde307b51f15f7ac",
+      "mode": "two_sided",
+      "new_mm": 12.625,
+      "role": "against",
+      "source": "re/Fusion/Reconstruction/CircularSpans/Controls/HeldOut/DiscTwoSided.f3d",
+      "source_sha256": "ec048ee1af28a24850cfc67b615dbebdd621cba992be88d3fde307b51f15f7ac",
+      "status": "generated_and_read_offline",
+      "typed_model_sha256": "0e81c2a87bf8cebb846eabeff460603961a19f5d0cb1af9e8bec035190c7dcf9"
+    },
+    {
+      "artifacts": {
+        "Candidate.f3d": "956b0807c566e6a90edbfc120e9d7453d94b90f3f931f01bbfa8cdd5131c75c8",
+        "CandidateDocument.json": "4c0466de146f35648a137c082b233474d3a54beb5d8ebc0ed04c34f1fb0cdae7",
+        "NativeExpected.json": "e3cff9b35ab6c22fc542e1dfcbd37b09d31a10632f5b578ddff3c58a5dccdd0e",
+        "RequestedDocument.json": "ad61e423680bc6ce0a9b2a6df7f66cc4abd3a0532ae52990da866ece51661518",
+        "SourceDocument.json": "d115e007402d08185c6b4345402e4a85476b790bd2577674425dcfc34035294f"
+      },
+      "candidate_bytes": 146204,
+      "candidate_sha256": "956b0807c566e6a90edbfc120e9d7453d94b90f3f931f01bbfa8cdd5131c75c8",
+      "case": "HeldOut_DiscFlip_along",
+      "desired_driver_id": "fusion:0:242",
+      "expected_source_sha256": "da42534361b137723b75e6d010d2c23a384bc5edd0ac1531401dc2ff908634aa",
+      "mode": "one_sided",
+      "new_mm": -34.75,
+      "role": "along",
+      "source": "re/Fusion/Reconstruction/CircularSpans/Controls/HeldOut/DiscFlip.f3d",
+      "source_sha256": "da42534361b137723b75e6d010d2c23a384bc5edd0ac1531401dc2ff908634aa",
+      "status": "generated_and_read_offline",
+      "typed_model_sha256": "70b4630d82c404439fceec5e08c6079715ced6d23e04fca85a6eaad6d3d12dac"
+    },
+    {
+      "artifacts": {
+        "Candidate.f3d": "2dbcb7ac5c59149bd582b6f47e539ace12d4da642222a9f0f33977fee25ad047",
+        "CandidateDocument.json": "672a26cec00d6b5e72b03490f7c200f3fef679540c44ab706f597f2512934451",
+        "NativeExpected.json": "365923e1a8341496ddb307d8383b0a4bfc86baa8497472f10f03217593610482",
+        "RequestedDocument.json": "98bb9f9ddbaa04f62fc21901c7c9441a7917d4d279ad34bd337b597350d7fb5f",
+        "SourceDocument.json": "ab804c493dfae476d9b88f3a049f4afafada91d0f3dcb42a11a4380fa4afccf7"
+      },
+      "candidate_bytes": 145864,
+      "candidate_sha256": "2dbcb7ac5c59149bd582b6f47e539ace12d4da642222a9f0f33977fee25ad047",
+      "case": "Half_DiscHalf_along",
+      "desired_driver_id": "fusion:0:242",
+      "expected_source_sha256": "706ee7d995e5bee9bfb82ec8427466faf8b2d6510e5b718129081d67ea31ca43",
+      "mode": "symmetric_half",
+      "new_mm": 34.75,
+      "role": "along",
+      "source": "re/Fusion/Reconstruction/CircularSpans/Controls/Half/DiscHalf.f3d",
+      "source_sha256": "706ee7d995e5bee9bfb82ec8427466faf8b2d6510e5b718129081d67ea31ca43",
+      "status": "generated_and_read_offline",
+      "typed_model_sha256": "ca4855a4ca4007dc2ca06537638004c4ec6e8c22e8ba6bc1643686237808febe"
+    },
+    {
+      "artifacts": {
+        "Candidate.f3d": "2097932b6c2eaf910360d45ed59a0fa0634f28969a3fba91a0f899fe558e9c42",
+        "CandidateDocument.json": "7e6bef1b0b39c825eebffaa2f991b37029664f8a20289ffeca1d3a59c3342f10",
+        "NativeExpected.json": "79d5eb3beb78aeb63e132a5469eccc9179f938815cfa6779f6f0343eb886f772",
+        "RequestedDocument.json": "ffb68e721aaa8abeb7d85a52981592d511930157ff30e09c9fa028c25a309cfc",
+        "SourceDocument.json": "44fd37fc275bf15cad8d8a07a3440b0a7f56aa6c733689ea9e6533267dba89e5"
+      },
+      "candidate_bytes": 147020,
+      "candidate_sha256": "2097932b6c2eaf910360d45ed59a0fa0634f28969a3fba91a0f899fe558e9c42",
+      "case": "Rounding_DiscTwoSided_along",
+      "desired_driver_id": "fusion:0:242",
+      "expected_source_sha256": "df2872e467e2f9d2adfb665ca1bb0fcaeba8a7b8afb2a8ff80a418c9e7a359ba",
+      "mode": "two_sided",
+      "new_mm": 34.75,
+      "role": "along",
+      "source": "re/Fusion/Reconstruction/CircularSpans/Controls/Rounding/DiscTwoSided.f3d",
+      "source_sha256": "df2872e467e2f9d2adfb665ca1bb0fcaeba8a7b8afb2a8ff80a418c9e7a359ba",
+      "status": "generated_and_read_offline",
+      "typed_model_sha256": "4d6c5516c607205147fcc30f6e0ace05bec59aa7deb475b9ebb89dcb2c74f179"
+    },
+    {
+      "artifacts": {
+        "Candidate.f3d": "ce74c4079ec3750ef48f6a9054e3631341aaa4bad52c19cb9e97817f40e9ad56",
+        "CandidateDocument.json": "5bf716199930f41b46a1f46538dc801c93a8429afea2d1f65e7049db150dc7ac",
+        "NativeExpected.json": "92fa5401d37103d792a8d25dfe53fe93028847cdac300fc0816ad48780b350a0",
+        "RequestedDocument.json": "77e0479fa2f03a879cd99b91c4266595a96ac3668f16b901d213e52cf0a3d9c2",
+        "SourceDocument.json": "44fd37fc275bf15cad8d8a07a3440b0a7f56aa6c733689ea9e6533267dba89e5"
+      },
+      "candidate_bytes": 147024,
+      "candidate_sha256": "ce74c4079ec3750ef48f6a9054e3631341aaa4bad52c19cb9e97817f40e9ad56",
+      "case": "Rounding_DiscTwoSided_against",
+      "desired_driver_id": "fusion:0:248",
+      "expected_source_sha256": "df2872e467e2f9d2adfb665ca1bb0fcaeba8a7b8afb2a8ff80a418c9e7a359ba",
+      "mode": "two_sided",
+      "new_mm": 12.625,
+      "role": "against",
+      "source": "re/Fusion/Reconstruction/CircularSpans/Controls/Rounding/DiscTwoSided.f3d",
+      "source_sha256": "df2872e467e2f9d2adfb665ca1bb0fcaeba8a7b8afb2a8ff80a418c9e7a359ba",
+      "status": "generated_and_read_offline",
+      "typed_model_sha256": "b70a52cbf90eed986cdd21eab264da4cabf8ef13926522d9c92414fd1dff8b9a"
+    }
+  ],
+  "source_revision": "a0ef4d2e03122a02a0d12b3762263f86d014c913"
+}

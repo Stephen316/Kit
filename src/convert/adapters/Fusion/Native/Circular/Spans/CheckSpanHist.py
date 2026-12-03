@@ -1,4 +1,10 @@
 from convert.adapters.Fusion.Native.Circular.CircleShape import CircleShape
+from convert.adapters.Fusion.Native.Circular.DualFrames.LocalDualView import (
+    LocalDualView,
+)
+from convert.adapters.Fusion.Native.Circular.Spans.CheckOffsetSave import (
+    CheckOffsetSave,
+)
 from convert.adapters.Fusion.Native.Circular.CheckRoundBody import CheckRoundBody
 from convert.adapters.Fusion.Native.Circular.CheckRoundTags import CheckRoundTags
 from convert.adapters.Fusion.Native.Circular.Snapshots.CheckCoverage import (
@@ -24,6 +30,7 @@ from convert.Formats.Fusion.GeometryCodec.Frustum.FrustumBody import FrustumBody
 from convert.adapters.Fusion.Native.Circular.Spans.ReadSpanState import ReadSpanState
 from convert.adapters.Fusion.Native.Circular.Spans.ReadSpanBody import ReadSpanBody
 from convert.adapters.Fusion.Native.Circular.Spans.CheckSpanSave import CheckSpanSave
+from interchange.geometry.Models.Transform import KTransformIdentity, Transform
 
 
 # the active journal and saved snapshot must describe the same tagged editable cylinder
@@ -33,6 +40,7 @@ def CheckSpanHist(
     Model: DocumentModel,
     Shape: CircleShape,
     Solid: FrustumBody,
+    Frame: Transform = KTransformIdentity,
 ) -> None:
     if len(Model.Bodies) != 1 or len(Model.Snapshots) != 1:
         raise ValueError("Native circular span requires one body history and snapshot")
@@ -40,7 +48,8 @@ def CheckSpanHist(
     Snapshot = Model.Snapshots[0].Snapshot
     if not isinstance(History, JournalModel) or not isinstance(Snapshot, GeometryState):
         raise ValueError("Native circular span requires typed journal geometry")
-    State = ReadSpanState(Context, History, Solid)
+    World = ReadSpanState(Context, History, Solid)
+    State = LocalDualView(World, Frame) if Frame != KTransformIdentity else World
     BodyValue, BodyTag = ReadSpanBody(State)
     Operations = CheckSpanOwners(Graph, Context, Model, History, BodyValue, BodyTag)
     CheckCoverage(State)
@@ -59,4 +68,7 @@ def CheckSpanHist(
     CheckRoundTags(Graph, Context, Shape, Operation, TagSet)
     if len(Operations) == 1:
         CheckRoundBody(Graph, Context, TagSet)
-    CheckSpanSave(Snapshot, Context, Shape, Solid, Operations, Primary)
+    if Frame == KTransformIdentity:
+        CheckSpanSave(Snapshot, Context, Shape, Solid, Operations, Primary)
+    else:
+        CheckOffsetSave(Model, Graph, Context, Shape, World, Snapshot, Frame)

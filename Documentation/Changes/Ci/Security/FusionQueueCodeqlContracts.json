@@ -1,0 +1,113 @@
+{
+  "RejectedCandidate": "a6c5f1c6061b69fabb06827a24b32f465786baee",
+  "PreviousHead": "aa2345d28a9d4c35958e85dd91397e5b852ac4f8",
+  "Run": "https://github.com/TryUniCAD/Kit/actions/runs/47060742518",
+  "Job": "https://github.com/TryUniCAD/Kit/actions/runs/47060742518/job/144096045648",
+  "OriginalClassificationSha256": "b9de614ab156629ba16bf2956c36b327f50bd3d936bdb61f8aabf7f9b3088d89",
+  "OriginalSarifSha256": "e705352ed84ce61bdb71690cfd776555aed3085e7d75187b8a7769844a3ae29e",
+  "Findings": [
+    {
+      "Classification": "blocking",
+      "Rule": "py/path-injection",
+      "Locations": [
+        {
+          "Path": "src/convert/engine/CheckInputAlias.py",
+          "Line": 11
+        }
+      ],
+      "Source": [
+        {
+          "Path": "tests/Convert/Api/Fusion/SourceAttributes/RunAttrSdk.py",
+          "Line": 2
+        }
+      ]
+    },
+    {
+      "Classification": "blocking",
+      "Rule": "py/path-injection",
+      "Locations": [
+        {
+          "Path": "src/convert/engine/CheckInputAlias.py",
+          "Line": 12
+        }
+      ],
+      "Source": [
+        {
+          "Path": "tests/Convert/Api/Fusion/SourceAttributes/RunAttrSdk.py",
+          "Line": 2
+        }
+      ]
+    },
+    {
+      "Classification": "blocking",
+      "Rule": "py/path-injection",
+      "Locations": [
+        {
+          "Path": "src/convert/engine/GetRegularStat.py",
+          "Line": 21
+        }
+      ],
+      "Source": [
+        {
+          "Path": "tests/Convert/Api/Fusion/SourceAttributes/RunAttrSdk.py",
+          "Line": 2
+        }
+      ]
+    },
+    {
+      "Classification": "blocking",
+      "Rule": "py/path-injection",
+      "Locations": [
+        {
+          "Path": "src/convert/adapters/Staging/PathStaging.py",
+          "Line": 200
+        }
+      ],
+      "Source": [
+        {
+          "Path": "tests/Convert/Api/Fusion/SourceAttributes/RunAttrSdk.py",
+          "Line": 2
+        }
+      ]
+    },
+    {
+      "Classification": "blocking",
+      "Rule": "py/mismatched-multiple-assignment",
+      "Locations": [
+        {
+          "Path": "src/convert/Formats/Fusion/DocumentCodec/PartFeatures/SpanAuthoring/PrepareSpan.py",
+          "Line": 70
+        }
+      ],
+      "Source": [
+        {
+          "Path": "src/convert/Formats/Fusion/DocumentCodec/BuildBodyPart.py",
+          "Line": 34
+        }
+      ]
+    }
+  ],
+  "SourceHashes": {
+    "src/convert/Formats/Fusion/DocumentCodec/PartFeatures/SpanAuthoring/PrepareSpan.py": "08340cd6fc11fdd903a35b72197df033d58f2dfee0eeca9493f0b49b463da91d",
+    "tests/Convert/Api/Fusion/SourceAttributes/RunAttrSdk.py": "af1139a81087a900eeeb57e6909915269842c01339726d0e5292ff504ffb1399",
+    "tests/Convert/Api/Fusion/SourceAttributes/RunAttrPath.py": "a29d0ee2e4cd43393ab7668c0a738b76f6f853a1a82f29fd084b256bef5c0326",
+    "tests/Convert/Api/Fusion/SourceAttributes/SourceWireTests.py": "6011cfcd7e7ec6779a12852a0719d660af3f2d2e121a7ed9f4c97f3c95316ed2"
+  },
+  "SpanProcesses": {
+    "Passed": 12,
+    "Failed": 0,
+    "Seconds": 28.51,
+    "ReportSha256": "c426134ceb065f82e31ea9323aea769f940e503cdf7645bbd1eade7939f9e8b1",
+    "Scope": "Complete asymmetric symmetric direct-finish and refusal SDK/CLI modules"
+  },
+  "StaticVerification": "Black and steering pass all4 edited Python files; Mypy and Pyright report no findings across repaired spans and source-attribute processes; shared Pyright emits3 unsupported configuration notices",
+  "Boundary": "No production filesystem permission change; no query exclusion, source exclusion or severity change; fresh current-head CI and configured approval plus native candidate CodeQL and complete acceptance remain required",
+  "SdkProcesses": {
+    "Passed": 9,
+    "Failed": 0,
+    "Skipped": 0,
+    "Seconds": 31.65,
+    "ReportSha256": "b2042ff05876131a6bd8fa75eb8355cbb7383a588bd9c6e407916696fdc612aa",
+    "Scope": "Complete source-attribute process directory, including two rejected path/extra-argument cases preserving source and outside sentinel; actual task installed SDK and convert/KitCli"
+  }
+}

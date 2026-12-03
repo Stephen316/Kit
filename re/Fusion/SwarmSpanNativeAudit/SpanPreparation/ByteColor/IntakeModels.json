@@ -1,0 +1,87 @@
+{
+  "application_usable": false,
+  "cases": [
+    {
+      "admitted_neutral_model": true,
+      "case": "ByteIndigoDiscovery",
+      "density_kg_per_m3": 1435.0,
+      "file": "ByteIndigoDiscovery.json",
+      "held_out": false,
+      "material_name": "Preparation ultramarine coating",
+      "native_candidate_generated": false,
+      "portable_rgba": [
+        0.06666666666666667,
+        0.5607843137254902,
+        0.9372549019607843,
+        1.0
+      ],
+      "portable_rgba_binary64": [
+        "0x1.1111111111111p-4",
+        "0x1.1f1f1f1f1f1f2p-1",
+        "0x1.dfdfdfdfdfdfep-1",
+        "0x1.0000000000000p+0"
+      ],
+      "rgba_bytes": [
+        17,
+        143,
+        239,
+        255
+      ],
+      "source_sha256": "b8a3c8f9e5669f9cd58bf1178afa6afc3b166b2d0bb08599d79c18f0f343eb5e"
+    },
+    {
+      "admitted_neutral_model": true,
+      "case": "ByteRedwoodHoldout",
+      "density_kg_per_m3": 2190.0,
+      "file": "ByteRedwoodHoldout.json",
+      "held_out": true,
+      "material_name": "Preparation redwood finish",
+      "native_candidate_generated": false,
+      "portable_rgba": [
+        0.8392156862745098,
+        0.23921568627450981,
+        0.403921568627451,
+        1.0
+      ],
+      "portable_rgba_binary64": [
+        "0x1.adadadadadadbp-1",
+        "0x1.e9e9e9e9e9e9fp-3",
+        "0x1.9d9d9d9d9d9dap-2",
+        "0x1.0000000000000p+0"
+      ],
+      "rgba_bytes": [
+        214,
+        61,
+        103,
+        255
+      ],
+      "source_sha256": "6c61fc599bc5dd91d729ff91cceea390f49b3178f6183b339162b5c070f3ffcd"
+    }
+  ],
+  "earlier_controls": {
+    "AmberDiscovery": {
+      "byte_exact": false,
+      "portable_rgba": [
+        0.75,
+        0.5,
+        0.25,
+        1.0
+      ],
+      "source_sha256": "97eb3697c44ad9c38309c31e86a206a0f19c1284d0ec20c0d971b5adb3824466"
+    },
+    "TealHoldout": {
+      "byte_exact": false,
+      "portable_rgba": [
+        0.25,
+        0.75,
+        0.5,
+        1.0
+      ],
+      "source_sha256": "ccee367992b5b77da08b9186bc93f3e3796254d3b8bed3b8ca7fbefc3d03d977"
+    }
+  },
+  "expectations_sha256": "991e43a2ed2bf63502fbe303f48c9ed9d353481e315375e89c8916d688cb3cce",
+  "plan_sha256": "d81ba76e3df8d8354351190bdafbbf6ec6b6269093badb01822350fecce4a223",
+  "sdk_revision": "93d29589cfa50f9ee6a1ea0600f16030677f960f",
+  "vendor_loadable": false
+}

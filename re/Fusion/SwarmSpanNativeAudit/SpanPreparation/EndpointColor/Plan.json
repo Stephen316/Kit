@@ -1,0 +1,36 @@
+{
+  "schema": 1,
+  "status": "prospective_unmeasured",
+  "sdk_revision": "5db8d7467b364aaefccfe3a3049aa07449b8f978",
+  "expected_native_finish": {"surface_roughness": 0.2, "opaque_translucency": false, "surface_albedo_rgba": [1.0, 1.0, 1.0, 1.0]},
+  "cases": [
+    {
+      "case": "PaletteCyanDiscovery",
+      "held_out": false,
+      "title": "Public preparation cyan endpoint discovery",
+      "sketch_name": "Displaced cyan circle",
+      "feature_name": "Cyan unequal span",
+      "body_name": "Cyan endpoint cylinder",
+      "center_mm": [-24.375, 12.8125],
+      "radius_mm": 4.4375,
+      "along_expression": "21.89500 mm",
+      "against_expression": "9.625 mm",
+      "material": {"name": "Preparation endpoint cyan", "density_kg_per_m3": 1685.0, "rgba_bytes": [0, 255, 255, 255]},
+      "probes": {"d1": "26.109 mm", "d3": "7.335 mm"}
+    },
+    {
+      "case": "PaletteRedHoldout",
+      "held_out": true,
+      "title": "Public preparation red endpoint holdout",
+      "sketch_name": "Displaced red circle",
+      "feature_name": "Red unequal span",
+      "body_name": "Red endpoint cylinder",
+      "center_mm": [41.625, -29.1875],
+      "radius_mm": 2.1875,
+      "along_expression": "6.51300 mm",
+      "against_expression": "34.255 mm",
+      "material": {"name": "Preparation endpoint red", "density_kg_per_m3": 2225.0, "rgba_bytes": [255, 0, 0, 255]},
+      "probes": {"d1": "9.907 mm", "d3": "28.1825 mm"}
+    }
+  ]
+}

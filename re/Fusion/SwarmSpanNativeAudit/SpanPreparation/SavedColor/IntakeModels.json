@@ -1,0 +1,385 @@
+{
+  "application_usable": false,
+  "cases": [
+    {
+      "admitted_neutral_model": true,
+      "case": "SavedCopperDiscovery",
+      "density_kg_per_m3": 1545.0,
+      "expected_appearance_name": "Preparation saved copper finish Appearance",
+      "expected_effective_appearance_bytes": [
+        191,
+        128,
+        64,
+        255
+      ],
+      "expected_opacity_byte": 255,
+      "expected_opaque_albedo_colorproperty_bytes": [
+        191,
+        128,
+        64,
+        255
+      ],
+      "expected_saved_finish": {
+        "opaque_albedo_rgba": [
+          0.7490196228027344,
+          0.501960813999176,
+          0.250980406999588,
+          1.0
+        ],
+        "opaque_translucency": false,
+        "surface_albedo_rgba": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "surface_roughness": 0.2
+      },
+      "file": "SavedCopperDiscovery.json",
+      "held_out_geometry": false,
+      "material_name": "Preparation saved copper finish",
+      "native_candidate_generated": false,
+      "portable_rgba": [
+        0.7490196228027344,
+        0.501960813999176,
+        0.250980406999588,
+        1.0
+      ],
+      "portable_rgba_binary32_little_endian": [
+        "c0bf3f3f",
+        "8180003f",
+        "8180803e",
+        "0000803f"
+      ],
+      "portable_rgba_expanded_binary64": [
+        "0x1.7f7f800000000p-1",
+        "0x1.0101020000000p-1",
+        "0x1.0101020000000p-2",
+        "0x1.0000000000000p+0"
+      ],
+      "source_sha256": "a7420079a855c2fe35ad538f48c0a6f8f7e3e3df482b48ff1ad4952cccf07479"
+    },
+    {
+      "admitted_neutral_model": true,
+      "case": "SavedGraphiteHoldout",
+      "density_kg_per_m3": 2025.0,
+      "expected_appearance_name": "Preparation saved graphite finish Appearance",
+      "expected_effective_appearance_bytes": [
+        204,
+        204,
+        204,
+        255
+      ],
+      "expected_opacity_byte": 255,
+      "expected_opaque_albedo_colorproperty_bytes": [
+        204,
+        204,
+        204,
+        255
+      ],
+      "expected_saved_finish": {
+        "opaque_albedo_rgba": [
+          0.800000011920929,
+          0.800000011920929,
+          0.800000011920929,
+          1.0
+        ],
+        "opaque_translucency": false,
+        "surface_albedo_rgba": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "surface_roughness": 0.2
+      },
+      "file": "SavedGraphiteHoldout.json",
+      "held_out_geometry": true,
+      "material_name": "Preparation saved graphite finish",
+      "native_candidate_generated": false,
+      "portable_rgba": [
+        0.800000011920929,
+        0.800000011920929,
+        0.800000011920929,
+        1.0
+      ],
+      "portable_rgba_binary32_little_endian": [
+        "cdcc4c3f",
+        "cdcc4c3f",
+        "cdcc4c3f",
+        "0000803f"
+      ],
+      "portable_rgba_expanded_binary64": [
+        "0x1.99999a0000000p-1",
+        "0x1.99999a0000000p-1",
+        "0x1.99999a0000000p-1",
+        "0x1.0000000000000p+0"
+      ],
+      "source_sha256": "09cfa7c65d4fc8c67af3f56f42872d0ecedcb737488f5e704e846ec507ef51e6"
+    }
+  ],
+  "earlier_model_sha256": {
+    "AmberDiscovery": "97eb3697c44ad9c38309c31e86a206a0f19c1284d0ec20c0d971b5adb3824466",
+    "ByteIndigoDiscovery": "b8a3c8f9e5669f9cd58bf1178afa6afc3b166b2d0bb08599d79c18f0f343eb5e",
+    "ByteRedwoodHoldout": "6c61fc599bc5dd91d729ff91cceea390f49b3178f6183b339162b5c070f3ffcd",
+    "PaletteCyanDiscovery": "fab778357cbde579cd668256196f24a395c4c5b7fbb8ae26fb663f5d0b7a05d7",
+    "PaletteRedHoldout": "6d0e65ee9a1abaff2220de90acfaa13958f56e58a65df2ca0f8de4d7267c992d",
+    "TealHoldout": "ccee367992b5b77da08b9186bc93f3e3796254d3b8bed3b8ca7fbefc3d03d977"
+  },
+  "expectations_sha256": "92ecec9e9af5b30f76c8cdd49315230ff1d1876e0f73cfad755e020b38e94adb",
+  "historical_controls": [
+    {
+      "discriminates_rounded_reciprocal": false,
+      "file": "PublicDiagnosticAmberDiscovery/ControlBefore/Control.f3d",
+      "opaque_translucency": false,
+      "rgba_bytes": [
+        191,
+        128,
+        64,
+        255
+      ],
+      "rounded_reciprocal_result": [
+        0.7490196228027344,
+        0.501960813999176,
+        0.250980406999588,
+        1.0
+      ],
+      "saved_opaque_albedo": [
+        0.7490196228027344,
+        0.501960813999176,
+        0.250980406999588,
+        1.0
+      ],
+      "saved_surface_albedo": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "saved_surface_roughness": 0.1225,
+      "sha256": "8410931cb90616a8ce29473f097726e36affd2d9409c6ab5e48f7ef19692c2e9"
+    },
+    {
+      "discriminates_rounded_reciprocal": false,
+      "file": "PublicDiagnosticAmberDiscovery/ControlAfter/Control.f3d",
+      "opaque_translucency": false,
+      "rgba_bytes": [
+        191,
+        128,
+        64,
+        255
+      ],
+      "rounded_reciprocal_result": [
+        0.7490196228027344,
+        0.501960813999176,
+        0.250980406999588,
+        1.0
+      ],
+      "saved_opaque_albedo": [
+        0.7490196228027344,
+        0.501960813999176,
+        0.250980406999588,
+        1.0
+      ],
+      "saved_surface_albedo": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "saved_surface_roughness": 0.1225,
+      "sha256": "168112dd6d60bb229fe2173a3e8a810f216abdf2bb93302bba2b7961877890a3"
+    },
+    {
+      "discriminates_rounded_reciprocal": true,
+      "file": "DirectOwnedNativeContrast/ControlBefore/Control.f3d",
+      "opaque_translucency": false,
+      "rgba_bytes": [
+        204,
+        204,
+        204,
+        255
+      ],
+      "rounded_reciprocal_result": [
+        0.8000000715255737,
+        0.8000000715255737,
+        0.8000000715255737,
+        1.0
+      ],
+      "saved_opaque_albedo": [
+        0.800000011920929,
+        0.800000011920929,
+        0.800000011920929,
+        1.0
+      ],
+      "saved_surface_albedo": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "saved_surface_roughness": 0.1225,
+      "sha256": "2ca2509d56f4c65b180ca90c4fa75990c5a287bbc41ba3061e4298f29e1d7e7d"
+    },
+    {
+      "discriminates_rounded_reciprocal": true,
+      "file": "DirectOwnedNativeContrast/ControlAfter/Control.f3d",
+      "opaque_translucency": false,
+      "rgba_bytes": [
+        204,
+        204,
+        204,
+        255
+      ],
+      "rounded_reciprocal_result": [
+        0.8000000715255737,
+        0.8000000715255737,
+        0.8000000715255737,
+        1.0
+      ],
+      "saved_opaque_albedo": [
+        0.800000011920929,
+        0.800000011920929,
+        0.800000011920929,
+        1.0
+      ],
+      "saved_surface_albedo": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "saved_surface_roughness": 0.1225,
+      "sha256": "9f14cab948194ec743e0b45ad18ce8c43d9d5b473e45b53918fc83fbf80e7c76"
+    },
+    {
+      "discriminates_rounded_reciprocal": true,
+      "file": "DirectOwnedShortAlong/ControlBefore/Control.f3d",
+      "opaque_translucency": false,
+      "rgba_bytes": [
+        204,
+        204,
+        204,
+        255
+      ],
+      "rounded_reciprocal_result": [
+        0.8000000715255737,
+        0.8000000715255737,
+        0.8000000715255737,
+        1.0
+      ],
+      "saved_opaque_albedo": [
+        0.800000011920929,
+        0.800000011920929,
+        0.800000011920929,
+        1.0
+      ],
+      "saved_surface_albedo": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "saved_surface_roughness": 0.1225,
+      "sha256": "7600a06eff1d1c50f1a097d834c397d6682cd9f067d5fb4369fe50efb3ce8ba5"
+    },
+    {
+      "discriminates_rounded_reciprocal": true,
+      "file": "DirectOwnedShortAlong/ControlAfter/Control.f3d",
+      "opaque_translucency": false,
+      "rgba_bytes": [
+        204,
+        204,
+        204,
+        255
+      ],
+      "rounded_reciprocal_result": [
+        0.8000000715255737,
+        0.8000000715255737,
+        0.8000000715255737,
+        1.0
+      ],
+      "saved_opaque_albedo": [
+        0.800000011920929,
+        0.800000011920929,
+        0.800000011920929,
+        1.0
+      ],
+      "saved_surface_albedo": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "saved_surface_roughness": 0.1225,
+      "sha256": "28ffdf852cb286dd01102da0f71d7f7ffcab1b3de4daae144206517d256eb13e"
+    },
+    {
+      "discriminates_rounded_reciprocal": true,
+      "file": "V2IndependentDisplacedFractional/ControlBefore/Control.f3d",
+      "opaque_translucency": false,
+      "rgba_bytes": [
+        204,
+        204,
+        204,
+        255
+      ],
+      "rounded_reciprocal_result": [
+        0.8000000715255737,
+        0.8000000715255737,
+        0.8000000715255737,
+        1.0
+      ],
+      "saved_opaque_albedo": [
+        0.800000011920929,
+        0.800000011920929,
+        0.800000011920929,
+        1.0
+      ],
+      "saved_surface_albedo": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "saved_surface_roughness": 0.1225,
+      "sha256": "b1cfbeab044a5e2158a2022f5ed6d1ad172ff46d95db19879b787cd342355a4b"
+    },
+    {
+      "discriminates_rounded_reciprocal": true,
+      "file": "V2IndependentDisplacedFractional/ControlAfter/Control.f3d",
+      "opaque_translucency": false,
+      "rgba_bytes": [
+        204,
+        204,
+        204,
+        255
+      ],
+      "rounded_reciprocal_result": [
+        0.8000000715255737,
+        0.8000000715255737,
+        0.8000000715255737,
+        1.0
+      ],
+      "saved_opaque_albedo": [
+        0.800000011920929,
+        0.800000011920929,
+        0.800000011920929,
+        1.0
+      ],
+      "saved_surface_albedo": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "saved_surface_roughness": 0.1225,
+      "sha256": "44f50669677213659ca74e99e0dff97b7fee11ae5e3afac106c69e8cb1d92bae"
+    }
+  ],
+  "material_schema_sha256": "20a665a9ea4250d2a6d9b416dc8bc280a7d858bfc105377599be71305a8a80ff",
+  "plan_sha256": "938eef2dc5975b586682dfa86af4c3f401058a3d5f225f4ce3abd92edfa7c773",
+  "prior_appearance_report_sha256": "0fe73d1ab8bf669092ffedf94e6b7d5eaa630b5fb77e9ce17364a097c8fe5829",
+  "sdk_revision": "5db8d7467b364aaefccfe3a3049aa07449b8f978",
+  "vendor_loadable": false
+}

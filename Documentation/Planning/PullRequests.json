@@ -1,7 +1,7 @@
 {
   "ObservedOn": "2026-12-01",
   "Repository": "TryUniCAD/Kit",
-  "Purpose": "Reconciled recorded forge observations from both merge parents; PreviousObservation retains incoming revision-bound metadata where newer timestamped branch observations differed. Individual observations are checkpoints, not current readiness or acceptance evidence. PR 397 alone refreshed on 2026-12-02 before the documented main integration; other observations retain their original times.",
+  "Purpose": "Reconciled recorded forge observations from both merge parents; PreviousObservation retains incoming revision-bound metadata where newer timestamped branch observations differed. Individual observations are checkpoints, not current readiness or acceptance evidence. PR 397 alone refreshed on 2026-12-02 before the documented main integration; other observations retain their original times. PRs 397 and 441 refreshed on 2026-12-02 before the documented #441 integration; all other entries retain their own observation times.",
   "PullRequests": [
     {
       "number": 409,
@@ -385,7 +385,7 @@
       "author": "jdharcourt",
       "headBranch": "feat/decoded-cad-read-write-20261127",
       "baseBranch": "main",
-      "state": "open",
+      "state": "merged",
       "isDraft": false,
       "reviewDecision": "approved",
       "checksState": "passing",
@@ -407,11 +407,12 @@
           "observedOn": "2026-12-01"
         }
       },
-      "headSha": "afab2650a069be42c90fe5611f21219a1412008f",
+      "headSha": "ae344812ac9c2436bd028e834983b13d31a5aa66",
       "baseSha": "075bb51f35f79de903add5ec72c8bb2eedb809a0",
       "observedOn": "2026-12-02",
-      "observedAt": "2026-12-02T15:03:32.351687+00:00",
-      "mergeability": "conflicting"
+      "observedAt": "2026-12-02T23:31:55.190120+00:00",
+      "mergeability": "unknown",
+      "mergeCommit": "01fc9a04d4c6397dd1deb2cfa719199447904f37"
     },
     {
       "number": 383,
@@ -1951,11 +1952,11 @@
       "url": "https://github.com/TryUniCAD/Kit/pull/441",
       "author": "Stephen316",
       "headBranch": "codex/fusion-closure-20261201",
-      "baseBranch": "feat/decoded-cad-read-write-20261127",
+      "baseBranch": "main",
       "state": "open",
       "isDraft": false,
       "reviewDecision": "approved",
-      "checksState": "passing",
+      "checksState": "failing",
       "updatedAt": "2026-12-01T21:43:42Z",
       "PreviousObservation": {
         "SourceRevision": "510ac410920f4ec0a9f7fbb2981808a8207a0385",
@@ -1973,7 +1974,12 @@
           "isDraft": false,
           "observedOn": "2026-12-01"
         }
-      }
+      },
+      "headSha": "ca891c4dc80548bd373ece1d23eb2d614cff51a4",
+      "baseSha": "01fc9a04d4c6397dd1deb2cfa719199447904f37",
+      "mergeability": "conflicting",
+      "observedOn": "2026-12-02",
+      "observedAt": "2026-12-02T23:31:55.190204+00:00"
     },
     {
       "number": 434,

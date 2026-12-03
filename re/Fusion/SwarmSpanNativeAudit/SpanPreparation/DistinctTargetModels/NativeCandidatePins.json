@@ -1,0 +1,158 @@
+{
+  "application_usable": false,
+  "cases": [
+    {
+      "candidate_bytes": 97862,
+      "candidate_path": "TargetBlueDiscovery.f3d",
+      "candidate_sha256": "0454ebb1429c50a67c9ce67390a832e141025ecc6b97aa8b9588c74d3fae5106",
+      "case": "TargetBlueDiscovery",
+      "compact_model_sha256": "b83e407efc55c97fad3ba0b291635bce39d5030a720d199a86e72f07484a00b4",
+      "held_out": false,
+      "independent_matching_control": {
+        "against_expression": "7.37500 mm",
+        "along_expression": "16.41250 mm",
+        "body_name": "Blue target cylinder",
+        "case": "TargetBlueDiscovery",
+        "center_mm": [
+          -17.125,
+          23.625
+        ],
+        "default_finish": {
+          "opaque_f0": 0.02,
+          "opaque_translucency": false,
+          "surface_albedo_rgba": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "surface_roughness": 0.2
+        },
+        "feature_name": "Blue unequal span",
+        "held_out": false,
+        "inherited_mode_authored_source_semantic": false,
+        "material": {
+          "density_kg_per_m3": 1415.0,
+          "name": "Preparation target blue",
+          "rgba_bytes": [
+            0,
+            0,
+            255,
+            255
+          ]
+        },
+        "probes": {
+          "d1": "19.731 mm",
+          "d3": "8.6125 mm"
+        },
+        "radius_mm": 3.125,
+        "required_body_appearance_source": 1,
+        "required_face_appearance_sources": [
+          1,
+          1,
+          1
+        ],
+        "sketch_name": "Displaced blue circle",
+        "target_intrinsic_rgba_bytes": [
+          255,
+          255,
+          255,
+          255
+        ],
+        "title": "Distinct finish blue discovery"
+      },
+      "model_path": "TargetBlueDiscovery.json",
+      "model_sha256": "2b985771eeed0ed209ad2ff423dbe59170e82c7db50442a6cd927d6c3bea9336",
+      "strict_offline_checks": [
+        "neutral source graph",
+        "physical material and effective active color",
+        "independent opaque white intrinsic",
+        "stored d1 and d3 bits and literal ownership",
+        "live and snapshot solid and sheet cap wire"
+      ]
+    },
+    {
+      "candidate_bytes": 97862,
+      "candidate_path": "TargetGreenHoldout.f3d",
+      "candidate_sha256": "23f2faa5f5d4516f79101df9c45c6d0978d05f08d99d76f30a992c9a4200daba",
+      "case": "TargetGreenHoldout",
+      "compact_model_sha256": "f0dbb844a08d4d8c0d60d4d8c9ff2c2e6ac63b93daf38f2d90d013d5f158714e",
+      "held_out": true,
+      "independent_matching_control": {
+        "against_expression": "29.31500 mm",
+        "along_expression": "8.93750 mm",
+        "body_name": "Green target cylinder",
+        "case": "TargetGreenHoldout",
+        "center_mm": [
+          31.875,
+          -43.125
+        ],
+        "default_finish": {
+          "opaque_f0": 0.02,
+          "opaque_translucency": false,
+          "surface_albedo_rgba": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "surface_roughness": 0.2
+        },
+        "feature_name": "Green unequal span",
+        "held_out": true,
+        "inherited_mode_authored_source_semantic": false,
+        "material": {
+          "density_kg_per_m3": 2365.0,
+          "name": "Preparation target green",
+          "rgba_bytes": [
+            0,
+            255,
+            0,
+            255
+          ]
+        },
+        "probes": {
+          "d1": "11.183 mm",
+          "d3": "24.1725 mm"
+        },
+        "radius_mm": 5.625,
+        "required_body_appearance_source": 1,
+        "required_face_appearance_sources": [
+          1,
+          1,
+          1
+        ],
+        "sketch_name": "Displaced green circle",
+        "target_intrinsic_rgba_bytes": [
+          255,
+          255,
+          255,
+          255
+        ],
+        "title": "Distinct finish green holdout"
+      },
+      "model_path": "TargetGreenHoldout.json",
+      "model_sha256": "b459547cffd0f22a977bd857cb2e5c104f3fce41da654f63133dd254c4a8ae8e",
+      "strict_offline_checks": [
+        "neutral source graph",
+        "physical material and effective active color",
+        "independent opaque white intrinsic",
+        "stored d1 and d3 bits and literal ownership",
+        "live and snapshot solid and sheet cap wire"
+      ]
+    }
+  ],
+  "expected_fusion_executable_sha256": "2cbbbc14ab4dd4dd40c21ba85861317d2d6f532abbc1b71c37835e22e7090abc",
+  "expected_geometry_sha256": "a0b6dbc5c1594d6c708763aee1e79853faa3522eb412ec678b6cc0adc08dd56e",
+  "finish_mode": "direct-modern-v1",
+  "independent_model_index_sha256": "d97a8114a54d2c4280b2327d1138b9c8d76af4de854b04cf03ec00935b8f4c54",
+  "materialized_manifest_sha256": "7e95c57e6dc4dee47ae76bd34b2f4839645352fea668fc333aba3546b84b2e3f",
+  "native_measured": false,
+  "plan_sha256": "077cf5ef651508ee48d0dfa844d6b79bea37a1e43096c5ee2cbd98ebb895f818",
+  "producer_commit": "1ec688c8007977f23b6b0f403dd30fa4267d1904",
+  "required_fusion_build": "2706.1.17",
+  "schema": "fusion-direct-modern-prepared-native-intake-v1",
+  "scope": "prepared only; independent controls, full fresh process brackets and a qualified receipt pending",
+  "sdk_revision": "1ec688c8007977f23b6b0f403dd30fa4267d1904",
+  "vendor_loadable": false
+}

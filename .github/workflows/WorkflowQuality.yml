@@ -114,6 +114,8 @@ jobs:
             --report-log="${RUNNER_TEMP}/ConversionContracts/Report.jsonl" \
             tests/Interchange/Document/DocumentTests.py \
             tests/Interchange/Compatibility/PythonCompatibilityTests.py \
+            tests/Convert/Api/Fusion/SourceAttributes/SourceAttrTests.py \
+            tests/Convert/Api/Fusion/SourceAttributes/SourceWireTests.py \
             tests/Convert/Integration/Fusion/RimFillet/Public/RimReadTests.py \
             tests/CliResearch/RimFillets/ConversionTests.py \
             tests/Convert/Integration/Solidworks/Reverse/SourceGuardTests.py

@@ -1,7 +1,7 @@
 {
   "SchemaVersion": 1,
   "ObservedOn": "2026-12-02",
-  "MainRevision": "075bb51f35f79de903add5ec72c8bb2eedb809a0",
+  "MainRevision": "01fc9a04d4c6397dd1deb2cfa719199447904f37",
   "ScopeLinks": [
     {
       "ScopeId": "sw:family:sketchconics:circle",
@@ -1795,7 +1795,41 @@
       "ObservedHead": "13a25915cddb72b117ae37354bd86ccfea9deebf",
       "StackBase": "https://github.com/TryUniCAD/Kit/pull/397",
       "SourceDependencies": "PR397 depends on396; exact native receipt work406 remains separate",
-      "Verification": "139 strict source reads and 2780 comparisons retained with 109 prior XY documents unchanged and 20 non-XY held-outs sharing campaign lineage. Public PrepareNeutral/prepare-fusion source at 5db8d7467b364aaefccfe3a3049aa07449b8f978 independently passed 17 SDK/CLI integration checks at tree 170a541e759996bd69422cdbf1ee167f9435431c. Separate native source-free and public endpoint-color runs retain exact geometry/driver results, raw identity/reference differences and material limits; they do not establish whole-archive publication. Intake verification pins 2423c715605a4d47c3c5ca6cc2ac99d8b03bc427 on tree499195b6cf7e64c0aa196eab1b91ded000cdf150 across205 selected cases; later measured-publication changes are outside that result. Coordinator independently passed27 preparation/publication SDK/CLI cases at73478d8 on treed095937b294738be2b803d6cd978e68c5e621753 and reproduced the44-observation metric report byte-for-byte; modern material diagnostic6lifetimes remains separate from production qualification. Root matched blue8 native receipt sets and6 archive hashes, replayed22 geometry and16 candidate material observations plus4 saved-material comparisons at69ba composed source; all4 saves retain legacy_appearance/body_texture_mapping. Later716613a1 restored-material SDK/CLI process test passed in the12-case targeted composition; no whole-source or publication qualification"
+      "Verification": "139 strict source reads and 2780 comparisons retained with 109 prior XY documents unchanged and 20 non-XY held-outs sharing campaign lineage. Public PrepareNeutral/prepare-fusion source at 5db8d7467b364aaefccfe3a3049aa07449b8f978 independently passed 17 SDK/CLI integration checks at tree 170a541e759996bd69422cdbf1ee167f9435431c. Separate native source-free and public endpoint-color runs retain exact geometry/driver results, raw identity/reference differences and material limits; they do not establish whole-archive publication. Intake verification pins 2423c715605a4d47c3c5ca6cc2ac99d8b03bc427 on tree499195b6cf7e64c0aa196eab1b91ded000cdf150 across205 selected cases; later measured-publication changes are outside that result. Coordinator independently passed27 preparation/publication SDK/CLI cases at73478d8 on treed095937b294738be2b803d6cd978e68c5e621753 and reproduced the44-observation metric report byte-for-byte; modern material diagnostic6lifetimes remains separate from production qualification. Root matched blue8 native receipt sets and6 archive hashes, replayed22 geometry and16 candidate material observations plus4 saved-material comparisons at69ba composed source; all4 saves retain legacy_appearance/body_texture_mapping. Later716613a1 restored-material SDK/CLI process test passed in the12-case targeted composition; no whole-source or publication qualification",
+      "QueueIntegration": {
+        "Owner": "Codex root",
+        "Agent": "T3 Code Codex /root, gpt-6.1-sol high",
+        "Runner": "OpenAI",
+        "Branch": "fix/pr441-main-integration-20261202",
+        "RemoteBranch": "codex/fusion-closure-20261201",
+        "PreviousHead": "ca891c4dc80548bd373ece1d23eb2d614cff51a4",
+        "AcceptedMain": "01fc9a04d4c6397dd1deb2cfa719199447904f37",
+        "Status": "in progress",
+        "Scope": "Reconcile accepted source and planning histories, preserve strict source guards and organize seven new promotion change entries into focused folders; preserve unqualified archive generation and strict public measurement/source-extension refusals and require both complete source-attribute modules in PR conversion preflight",
+        "Evidence": "Documentation/Changes/Fusion/Readers/FusionClosureMainIntegration.md",
+        "Blocker": "Fresh repaired-head CI and configured approval plus complete native candidate CodeQL and queue acceptance; native project synchronization unavailable; native CAD acceptance unchanged",
+        "Verification": "233 composed SDK reader cases pass22.93s; wider installed CLI/SDK run78 passed and3 stale measurement expectations failed in80.19s; repaired complete source-attribute directory7 passed18.20s;73 CI phase/aggregation processes passed4.27s; path policy and19 planning views pass; native acceptance unchanged",
+        "Receipt": "Documentation/Changes/Fusion/Readers/FusionClosureMainIntegration.json",
+        "PolicyEvidence": "Documentation/Gotchas/Ci/Scheduling/GitHubTargetEventPolicyBlocksAggregation.md",
+        "PreviousPolicyBlocker": "GitHub default public-repository pull_request_target policy blocks all nine trusted metadata workflows during startup, including required CI Agg. Head dcb0e0c2ffbecb98a73ad5c7c192f34d7442103b has63 passing visible checks and current approval; auto-merge enabled but no queue entry. Explicit authorization is required for a narrowly scoped Actions event policy; all existing CI and queue gates remain enabled.",
+        "ActionsPolicy": {
+          "Id": 20467,
+          "ApprovedOn": "2026-12-03",
+          "Status": "active; creation and separate GET verified",
+          "Evidence": "Documentation/Changes/Ci/Scheduling/TrustedMetadataEventPolicy.md",
+          "Scope": "Exact nine existing metadata workflow paths; only pull_request_target and merge_group; no branch protection or CI/queue gate changes"
+        },
+        "CandidateCodeqlRepair": {
+          "Candidate": "a6c5f1c6061b69fabb06827a24b32f465786baee",
+          "PreviousHead": "aa2345d28a9d4c35958e85dd91397e5b852ac4f8",
+          "Findings": "Four py/path-injection flows from SDK fixture argv paths and one py/mismatched-multiple-assignment in PrepareSpan",
+          "Evidence": "Documentation/Changes/Ci/Security/FusionQueueCodeqlContracts.md",
+          "Receipt": "Documentation/Changes/Ci/Security/FusionQueueCodeqlContracts.json",
+          "Status": "in progress",
+          "Scope": "Bound the source-attribute SDK process driver to fixed names and supported formats; require exact generated-body cardinality; preserve production paths and all scan gates",
+          "Verification": "Complete source-attribute process directory9 passed31.65s including2 negative path-argument processes;12 asymmetric symmetric direct-finish and refusal SDK/CLI cases passed28.51s; Black steering Mypy and Pyright pass; native CodeQL rerun not yet executed"
+        }
+      }
     },
     {
       "Id": "SwarmSharedClosure",

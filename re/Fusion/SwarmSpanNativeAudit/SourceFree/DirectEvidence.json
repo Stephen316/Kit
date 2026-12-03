@@ -1,0 +1,166 @@
+{
+  "producer_revision": "ad03a5c3becaaf1730b88c7b0ca90b462da26d3d",
+  "sdk_revision": "9f84f440e464e9cfc74f2fb92cc1f2a026ab3c02",
+  "frozen_requests_sha256": "8f7b3945cb7067290b5988c3dd9dc2055d9c17d76eb3a33cb70bcd75b4a1239e",
+  "constructor_sha256": "7e767df4ffc6d32b10e0365db4b40074f78d843cda1a85579bd04b239e766c8c",
+  "verification_sha256": "e22a28b1b6c45f2e2f0761d4ae8facc1d05a46f7f721c64ae84a6472f74a5e16",
+  "guard_sha256": "5aa3d0c80048827a0bd33d94853242741642751f15a50911157132cdd52b4e3f",
+  "native_intake": {
+    "packet_sha256": "34d4bd68a1f0192d8c0320e44de5bfd93c9f4dd20c8edfaf4014e7f581691c6a",
+    "cases": [
+      {
+        "case": "OwnedNativeContrast",
+        "candidate_sha256": "bb8d0da3371d877c3e44ec241a0e7038fffeaf23b3bcd6f80956ad76f7b5e732",
+        "request_sha256": "b0f7b71e0f5a1a572f7f15259af7a42c710e82b76c9a36d938f1eebb5a4e187f",
+        "analytic_probe_states": 3,
+        "baseline_volume_mm3": 7853.981633974483
+      },
+      {
+        "case": "OwnedShortAlong",
+        "candidate_sha256": "66e2d2ff469c826a616dc1766c92a9bac33e4aea706f99c2289618d029bd3687",
+        "request_sha256": "6e5f572b94800be7e4de10119e1a0fae5749ff699e6e00503b1024d67058a1d4",
+        "analytic_probe_states": 3,
+        "baseline_volume_mm3": 1651.299638543135
+      }
+    ],
+    "native_measurements_present": false,
+    "independent_control_hashes_present": false
+  },
+  "cases": [
+    {
+      "case": "Authored",
+      "held_out": false,
+      "request_sha256": "9d7054756ff6964375d460d05df7192f3c625d3b001e7c8b9fdb4a3b90fac334",
+      "candidate_sha256": "54c09c899daa010fdb2922addac5f8e8194472c9fdfc69ed047d21f8fd07a549",
+      "expected_geometry": {
+        "bounds_mm": [
+          [
+            -1.625,
+            -17.875,
+            -4.375
+          ],
+          [
+            10.625,
+            -5.625,
+            12.75
+          ]
+        ],
+        "center_mm": [
+          4.5,
+          -11.75,
+          4.1875
+        ],
+        "area_mm2": 894.7648576505429,
+        "volume_mm3": 2018.3321536989565
+      },
+      "direct_roles": {
+        "AlongDistance": "d1",
+        "TaperAngle": "d2",
+        "AgainstDistance": "d3",
+        "Side2TaperAngle": "d4"
+      },
+      "user_parameter_count": 0,
+      "typed_snapshot_roots": {
+        "solid": 1,
+        "profile": 2,
+        "sketch": 3
+      },
+      "sdk_cli_json_exact": true,
+      "native_archive_input_reads": 0,
+      "persisted_native_export_refusal": "UnqualifiedGeometry records are not conversion-ready; use kit decode or kit research for inspection",
+      "destination_unchanged": true,
+      "native_acceptance": false
+    },
+    {
+      "case": "Fractional",
+      "held_out": true,
+      "request_sha256": "2981358afe47ee48ad8c4e778cddf00637adb3a1c6cac98aa98e879ea261e4bf",
+      "candidate_sha256": "9b60ef2fd67434e34aeb8b40c87e3158d53dcfe5ae3107f5d245fd1f0ee7fce6",
+      "expected_geometry": {
+        "bounds_mm": [
+          [
+            -8.25,
+            51.53125,
+            -8.890625
+          ],
+          [
+            -6.375,
+            53.40625,
+            8.875
+          ]
+        ],
+        "center_mm": [
+          -7.3125,
+          52.46875,
+          -0.0078125
+        ],
+        "area_mm2": 110.17050018594674,
+        "volume_mm3": 49.05382938260552
+      },
+      "direct_roles": {
+        "AlongDistance": "d1",
+        "TaperAngle": "d2",
+        "AgainstDistance": "d3",
+        "Side2TaperAngle": "d4"
+      },
+      "user_parameter_count": 0,
+      "typed_snapshot_roots": {
+        "solid": 1,
+        "profile": 2,
+        "sketch": 3
+      },
+      "sdk_cli_json_exact": true,
+      "native_archive_input_reads": 0,
+      "persisted_native_export_refusal": "UnqualifiedGeometry records are not conversion-ready; use kit decode or kit research for inspection",
+      "destination_unchanged": true,
+      "native_acceptance": false
+    },
+    {
+      "case": "Uneven",
+      "held_out": true,
+      "request_sha256": "9b44558d4f72581d34d70bb90e5eb3c6e2ab59ec14a4f2380c7409a6c94e38c2",
+      "candidate_sha256": "e0d7c2cbfba5bf9642d73e1e715c748bcbe0907593975762ad2bcae20ed5006b",
+      "expected_geometry": {
+        "bounds_mm": [
+          [
+            85.0,
+            -68.0625,
+            -96.6875
+          ],
+          [
+            121.75,
+            -31.3125,
+            0.4375
+          ]
+        ],
+        "center_mm": [
+          103.375,
+          -49.6875,
+          -48.125
+        ],
+        "area_mm2": 13334.882717243576,
+        "volume_mm3": 103023.33394756791
+      },
+      "direct_roles": {
+        "AlongDistance": "d1",
+        "TaperAngle": "d2",
+        "AgainstDistance": "d3",
+        "Side2TaperAngle": "d4"
+      },
+      "user_parameter_count": 0,
+      "typed_snapshot_roots": {
+        "solid": 1,
+        "profile": 2,
+        "sketch": 3
+      },
+      "sdk_cli_json_exact": true,
+      "native_archive_input_reads": 0,
+      "persisted_native_export_refusal": "UnqualifiedGeometry records are not conversion-ready; use kit decode or kit research for inspection",
+      "destination_unchanged": true,
+      "native_acceptance": false
+    }
+  ],
+  "python": "3.14.6",
+  "vendor_loadable": false,
+  "application_usable": false
+}

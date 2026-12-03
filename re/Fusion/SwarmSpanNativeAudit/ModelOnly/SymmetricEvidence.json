@@ -1,0 +1,1407 @@
+{
+  "application_usable": false,
+  "cases": [
+    {
+      "candidate_sha256": "61f22f879fb38d8b471053f5c2c984d36e0798d560f4ad7132c5bfb0694eff70",
+      "case": "FullDiscovery",
+      "destination_unchanged": true,
+      "generation_exit": 0,
+      "held_out": false,
+      "malformed_owner_refusals": {
+        "owner": {
+          "candidate_sha256": "75b5c90d6e4f8b704f6bd9c14587521f51a60b540ab45965c231a7a206e9d02b",
+          "cli": "{\"error\": \"ValueError\", \"message\": \"Native extrusion parameter owner is inconsistent\"}",
+          "output_created": false,
+          "sdk": "Native extrusion parameter owner is inconsistent"
+        },
+        "reciprocal": {
+          "candidate_sha256": "7dc3a307598b38bae8f812d2a973a1fa92f8f40cac0711c9e3f4d6da9ec7d8bb",
+          "cli": "{\"error\": \"ValueError\", \"message\": \"Native parameter binding is not reciprocal\"}",
+          "output_created": false,
+          "sdk": "Native parameter binding is not reciprocal"
+        }
+      },
+      "mode": "symmetric_full",
+      "native_archive_input_reads": 0,
+      "persisted_export_refusal": "UnqualifiedGeometry records are not conversion-ready; use kit decode or kit research for inspection",
+      "physical_metrics": {
+        "AlongDistance": {
+          "actual": 26.5,
+          "expected": 26.5,
+          "ulp_delta": 0
+        },
+        "TaperAngle": {
+          "actual": 0.0,
+          "expected": 0.0,
+          "ulp_delta": 0
+        },
+        "area_mm2": {
+          "actual": 712.7488332831844,
+          "expected": 712.7488332831844,
+          "ulp_delta": 0
+        },
+        "bounds_0_0": {
+          "actual": 8.625,
+          "expected": 8.625,
+          "ulp_delta": 0
+        },
+        "bounds_0_1": {
+          "actual": -8.375,
+          "expected": -8.375,
+          "ulp_delta": 0
+        },
+        "bounds_0_2": {
+          "actual": -13.25,
+          "expected": -13.25,
+          "ulp_delta": 0
+        },
+        "bounds_1_0": {
+          "actual": 16.125,
+          "expected": 16.125,
+          "ulp_delta": 0
+        },
+        "bounds_1_1": {
+          "actual": -0.875,
+          "expected": -0.875,
+          "ulp_delta": 0
+        },
+        "bounds_1_2": {
+          "actual": 13.25,
+          "expected": 13.25,
+          "ulp_delta": 0
+        },
+        "cache_center_0": {
+          "actual": 12.375,
+          "expected": 12.375,
+          "ulp_delta": 0
+        },
+        "cache_center_1": {
+          "actual": -4.625,
+          "expected": -4.625,
+          "ulp_delta": 0
+        },
+        "cache_center_2": {
+          "actual": 0.0,
+          "expected": 0.0,
+          "ulp_delta": 0
+        },
+        "sketch_radius": {
+          "actual": 3.75,
+          "expected": 3.75,
+          "ulp_delta": 0
+        },
+        "sketch_x": {
+          "actual": 12.375,
+          "expected": 12.375,
+          "ulp_delta": 0
+        },
+        "sketch_y": {
+          "actual": -4.625,
+          "expected": -4.625,
+          "ulp_delta": 0
+        },
+        "volume_mm3": {
+          "actual": 1170.7341373143213,
+          "expected": 1170.7341373143213,
+          "ulp_delta": 0
+        }
+      },
+      "readiness_request": {
+        "candidate_sha256": "61f22f879fb38d8b471053f5c2c984d36e0798d560f4ad7132c5bfb0694eff70",
+        "driver": {
+          "baseline_restore_expression": "26.5 mm",
+          "name": "d1",
+          "role": "AlongDistance",
+          "unit": "mm"
+        },
+        "expected_native_solid": {
+          "bodies": 1,
+          "edges": 2,
+          "faces": 3,
+          "solid": true,
+          "vertices": 2
+        },
+        "material_match": {
+          "appearance_id": "2e35a85c-2394-4c33-a292-bbbb70962341",
+          "density_kg_per_cm3": 0.001,
+          "physical_id": "9b084820-cbf2-4eb5-a5e5-47234371a4a4",
+          "physical_name": "Kit Generic Material",
+          "rgba": [
+            0.8,
+            0.8,
+            0.8,
+            1.0
+          ]
+        },
+        "native_control": "Independently author the same model and effective material. Measure exact physical and appearance names/IDs and density in both fresh bracketing controls.",
+        "request_sha256": "59934a84d8447b21290d5852d1ce0340e907a64e40c5d0c0f9e29b6b8d219114",
+        "request_status": "unmeasured",
+        "same_model": {
+          "distance_mm": 26.5,
+          "mode": "symmetric_full",
+          "radius_mm": 3.75,
+          "title": "Full discovery span",
+          "x_mm": 12.375,
+          "y_mm": -4.625
+        },
+        "states": {
+          "baseline": {
+            "area_cm2": 7.1274883328318435,
+            "bounds_cm": [
+              [
+                0.8625,
+                -0.8375,
+                -1.325
+              ],
+              [
+                1.6125,
+                -0.0875,
+                1.325
+              ]
+            ],
+            "center_cm": [
+              1.2375,
+              -0.4625,
+              0.0
+            ],
+            "driver_value_mm": 26.5,
+            "mass_kg": 0.0011707341373143215,
+            "volume_cm3": 1.1707341373143212
+          },
+          "edited": {
+            "area_cm2": 7.804894248762142,
+            "bounds_cm": [
+              [
+                0.8625,
+                -0.8375,
+                -1.46875
+              ],
+              [
+                1.6125,
+                -0.0875,
+                1.46875
+              ]
+            ],
+            "center_cm": [
+              1.2375,
+              -0.4625,
+              0.0
+            ],
+            "driver_value_mm": 29.375,
+            "mass_kg": 0.0012977477465512524,
+            "volume_cm3": 1.2977477465512526
+          },
+          "restored": {
+            "area_cm2": 7.1274883328318435,
+            "bounds_cm": [
+              [
+                0.8625,
+                -0.8375,
+                -1.325
+              ],
+              [
+                1.6125,
+                -0.0875,
+                1.325
+              ]
+            ],
+            "center_cm": [
+              1.2375,
+              -0.4625,
+              0.0
+            ],
+            "driver_value_mm": 26.5,
+            "mass_kg": 0.0011707341373143215,
+            "volume_cm3": 1.1707341373143212
+          }
+        },
+        "timeline": [
+          "Circle sketch",
+          "Circular symmetric extrusion"
+        ]
+      },
+      "request_sha256": "59934a84d8447b21290d5852d1ce0340e907a64e40c5d0c0f9e29b6b8d219114",
+      "sdk_cli_json_exact": true,
+      "status": "offline_verified",
+      "typed_snapshot_roots": {
+        "profile": 2,
+        "sketch": 3,
+        "solid": 1
+      }
+    },
+    {
+      "candidate_sha256": "056a6dc66b009f6c327250dc85861a36ce124962ccbf1b636979808b28790717",
+      "case": "FullFractional",
+      "destination_unchanged": true,
+      "generation_exit": 0,
+      "held_out": true,
+      "malformed_owner_refusals": {
+        "owner": {
+          "candidate_sha256": "087833ea978c67d775b0933b8699c7c3d9ab373af8de8c4ec0304c1e761aad52",
+          "cli": "{\"error\": \"ValueError\", \"message\": \"Native extrusion parameter owner is inconsistent\"}",
+          "output_created": false,
+          "sdk": "Native extrusion parameter owner is inconsistent"
+        },
+        "reciprocal": {
+          "candidate_sha256": "08ff53709701a1449263d9919e6ec1ddb1abcf8cc71f12e437de962549cae954",
+          "cli": "{\"error\": \"ValueError\", \"message\": \"Native parameter binding is not reciprocal\"}",
+          "output_created": false,
+          "sdk": "Native parameter binding is not reciprocal"
+        }
+      },
+      "mode": "symmetric_full",
+      "native_archive_input_reads": 0,
+      "persisted_export_refusal": "UnqualifiedGeometry records are not conversion-ready; use kit decode or kit research for inspection",
+      "physical_metrics": {
+        "AlongDistance": {
+          "actual": 31.335,
+          "expected": 31.335,
+          "ulp_delta": 0
+        },
+        "TaperAngle": {
+          "actual": 0.0,
+          "expected": 0.0,
+          "ulp_delta": 0
+        },
+        "area_mm2": {
+          "actual": 137.4025435538835,
+          "expected": 137.4025435538835,
+          "ulp_delta": 0
+        },
+        "bounds_0_0": {
+          "actual": -18.012999999999998,
+          "expected": -18.013,
+          "ulp_delta": 1
+        },
+        "bounds_0_1": {
+          "actual": 52.507,
+          "expected": 52.507,
+          "ulp_delta": 0
+        },
+        "bounds_0_2": {
+          "actual": -15.6675,
+          "expected": -15.6675,
+          "ulp_delta": 0
+        },
+        "bounds_1_0": {
+          "actual": -16.647,
+          "expected": -16.647,
+          "ulp_delta": 0
+        },
+        "bounds_1_1": {
+          "actual": 53.873,
+          "expected": 53.873,
+          "ulp_delta": 0
+        },
+        "bounds_1_2": {
+          "actual": 15.6675,
+          "expected": 15.6675,
+          "ulp_delta": 0
+        },
+        "cache_center_0": {
+          "actual": -17.33,
+          "expected": -17.33,
+          "ulp_delta": 0
+        },
+        "cache_center_1": {
+          "actual": 53.19,
+          "expected": 53.19,
+          "ulp_delta": 0
+        },
+        "cache_center_2": {
+          "actual": 0.0,
+          "expected": 0.0,
+          "ulp_delta": 0
+        },
+        "sketch_radius": {
+          "actual": 0.683,
+          "expected": 0.683,
+          "ulp_delta": 0
+        },
+        "sketch_x": {
+          "actual": -17.33,
+          "expected": -17.33,
+          "ulp_delta": 0
+        },
+        "sketch_y": {
+          "actual": 53.19,
+          "expected": 53.19,
+          "ulp_delta": 0
+        },
+        "volume_mm3": {
+          "actual": 45.922019545946384,
+          "expected": 45.92201954594637,
+          "ulp_delta": 2
+        }
+      },
+      "readiness_request": {
+        "candidate_sha256": "056a6dc66b009f6c327250dc85861a36ce124962ccbf1b636979808b28790717",
+        "driver": {
+          "baseline_restore_expression": "31.335 mm",
+          "name": "d1",
+          "role": "AlongDistance",
+          "unit": "mm"
+        },
+        "expected_native_solid": {
+          "bodies": 1,
+          "edges": 2,
+          "faces": 3,
+          "solid": true,
+          "vertices": 2
+        },
+        "material_match": {
+          "appearance_id": "f5d01afe-dd68-40fe-b1d2-66be4d750326",
+          "density_kg_per_cm3": 0.001,
+          "physical_id": "d790af79-c049-4f8f-a843-cbaa86e4c3a2",
+          "physical_name": "Kit Generic Material",
+          "rgba": [
+            0.8,
+            0.8,
+            0.8,
+            1.0
+          ]
+        },
+        "native_control": "Independently author the same model and effective material. Measure exact physical and appearance names/IDs and density in both fresh bracketing controls.",
+        "request_sha256": "7abc82696dce85a986fd71e38fab5e59bdc2798b53fd178099b032a574e4005f",
+        "request_status": "unmeasured",
+        "same_model": {
+          "distance_mm": 31.335,
+          "mode": "symmetric_full",
+          "radius_mm": 0.683,
+          "title": "Full fractional span",
+          "x_mm": -17.33,
+          "y_mm": 53.19
+        },
+        "states": {
+          "baseline": {
+            "area_cm2": 1.374025435538835,
+            "bounds_cm": [
+              [
+                -1.8013000000000001,
+                5.2507,
+                -1.56675
+              ],
+              [
+                -1.6646999999999998,
+                5.3873,
+                1.56675
+              ]
+            ],
+            "center_cm": [
+              -1.7329999999999999,
+              5.319,
+              0.0
+            ],
+            "driver_value_mm": 31.335,
+            "mass_kg": 4.592201954594637e-05,
+            "volume_cm3": 0.04592201954594637
+          },
+          "edited": {
+            "area_cm2": 1.15447661524348,
+            "bounds_cm": [
+              [
+                -1.8013000000000001,
+                5.2507,
+                -1.31095
+              ],
+              [
+                -1.6646999999999998,
+                5.3873,
+                1.31095
+              ]
+            ],
+            "center_cm": [
+              -1.7329999999999999,
+              5.319,
+              0.0
+            ],
+            "driver_value_mm": 26.219,
+            "mass_kg": 3.842442733285999e-05,
+            "volume_cm3": 0.038424427332859994
+          },
+          "restored": {
+            "area_cm2": 1.374025435538835,
+            "bounds_cm": [
+              [
+                -1.8013000000000001,
+                5.2507,
+                -1.56675
+              ],
+              [
+                -1.6646999999999998,
+                5.3873,
+                1.56675
+              ]
+            ],
+            "center_cm": [
+              -1.7329999999999999,
+              5.319,
+              0.0
+            ],
+            "driver_value_mm": 31.335,
+            "mass_kg": 4.592201954594637e-05,
+            "volume_cm3": 0.04592201954594637
+          }
+        },
+        "timeline": [
+          "Circle sketch",
+          "Circular symmetric extrusion"
+        ]
+      },
+      "request_sha256": "7abc82696dce85a986fd71e38fab5e59bdc2798b53fd178099b032a574e4005f",
+      "sdk_cli_json_exact": true,
+      "status": "offline_verified",
+      "typed_snapshot_roots": {
+        "profile": 2,
+        "sketch": 3,
+        "solid": 1
+      }
+    },
+    {
+      "candidate_sha256": "df7c0b556520ff0acca1cf18d4427a316e385e43a3e62f3194fbd5d114fe3b26",
+      "case": "FullShallow",
+      "destination_unchanged": true,
+      "generation_exit": 0,
+      "held_out": true,
+      "malformed_owner_refusals": {
+        "owner": {
+          "candidate_sha256": "af46598f0e58ceb3bec7dfc92153235ce1cbaa846bcd193667aa379162ea129a",
+          "cli": "{\"error\": \"ValueError\", \"message\": \"Native extrusion parameter owner is inconsistent\"}",
+          "output_created": false,
+          "sdk": "Native extrusion parameter owner is inconsistent"
+        },
+        "reciprocal": {
+          "candidate_sha256": "450a45c312a4670c99feab35b7f6681e0c5b797ee6d7371a7e3bc8a829ecd67c",
+          "cli": "{\"error\": \"ValueError\", \"message\": \"Native parameter binding is not reciprocal\"}",
+          "output_created": false,
+          "sdk": "Native parameter binding is not reciprocal"
+        }
+      },
+      "mode": "symmetric_full",
+      "native_archive_input_reads": 0,
+      "persisted_export_refusal": "UnqualifiedGeometry records are not conversion-ready; use kit decode or kit research for inspection",
+      "physical_metrics": {
+        "AlongDistance": {
+          "actual": 0.073,
+          "expected": 0.073,
+          "ulp_delta": 0
+        },
+        "TaperAngle": {
+          "actual": 0.0,
+          "expected": 0.0,
+          "ulp_delta": 0
+        },
+        "area_mm2": {
+          "actual": 1185.5748639302467,
+          "expected": 1185.574863930247,
+          "ulp_delta": 1
+        },
+        "bounds_0_0": {
+          "actual": -13.7,
+          "expected": -13.7,
+          "ulp_delta": 0
+        },
+        "bounds_0_1": {
+          "actual": -115.825,
+          "expected": -115.825,
+          "ulp_delta": 0
+        },
+        "bounds_0_2": {
+          "actual": -0.0365,
+          "expected": -0.0365,
+          "ulp_delta": 0
+        },
+        "bounds_1_0": {
+          "actual": 13.7,
+          "expected": 13.7,
+          "ulp_delta": 0
+        },
+        "bounds_1_1": {
+          "actual": -88.425,
+          "expected": -88.425,
+          "ulp_delta": 0
+        },
+        "bounds_1_2": {
+          "actual": 0.0365,
+          "expected": 0.0365,
+          "ulp_delta": 0
+        },
+        "cache_center_0": {
+          "actual": 0.0,
+          "expected": 0.0,
+          "ulp_delta": 0
+        },
+        "cache_center_1": {
+          "actual": -102.125,
+          "expected": -102.125,
+          "ulp_delta": 0
+        },
+        "cache_center_2": {
+          "actual": 0.0,
+          "expected": 0.0,
+          "ulp_delta": 0
+        },
+        "sketch_radius": {
+          "actual": 13.7,
+          "expected": 13.7,
+          "ulp_delta": 0
+        },
+        "sketch_x": {
+          "actual": 0.0,
+          "expected": 0.0,
+          "ulp_delta": 0
+        },
+        "sketch_y": {
+          "actual": -102.125,
+          "expected": -102.125,
+          "ulp_delta": 0
+        },
+        "volume_mm3": {
+          "actual": 43.04412333611558,
+          "expected": 43.04412333611558,
+          "ulp_delta": 0
+        }
+      },
+      "readiness_request": {
+        "candidate_sha256": "df7c0b556520ff0acca1cf18d4427a316e385e43a3e62f3194fbd5d114fe3b26",
+        "driver": {
+          "baseline_restore_expression": "0.073 mm",
+          "name": "d1",
+          "role": "AlongDistance",
+          "unit": "mm"
+        },
+        "expected_native_solid": {
+          "bodies": 1,
+          "edges": 2,
+          "faces": 3,
+          "solid": true,
+          "vertices": 2
+        },
+        "material_match": {
+          "appearance_id": "c64ee296-4c60-430f-87f1-9fbd9eb1f7f0",
+          "density_kg_per_cm3": 0.001,
+          "physical_id": "2396ba3c-7c8b-4b6a-8d9f-c90d8592d8b1",
+          "physical_name": "Kit Generic Material",
+          "rgba": [
+            0.8,
+            0.8,
+            0.8,
+            1.0
+          ]
+        },
+        "native_control": "Independently author the same model and effective material. Measure exact physical and appearance names/IDs and density in both fresh bracketing controls.",
+        "request_sha256": "1919a5059df705231e3f11ddfafa16eb6caa6964df7ab4ee1e94ecb87dacbbf3",
+        "request_status": "unmeasured",
+        "same_model": {
+          "distance_mm": 0.073,
+          "mode": "symmetric_full",
+          "radius_mm": 13.7,
+          "title": "Full shallow span",
+          "x_mm": 0.0,
+          "y_mm": -102.125
+        },
+        "states": {
+          "baseline": {
+            "area_cm2": 11.855748639302469,
+            "bounds_cm": [
+              [
+                -1.3699999999999999,
+                -11.5825,
+                -0.0036499999999999996
+              ],
+              [
+                1.3699999999999999,
+                -8.8425,
+                0.0036499999999999996
+              ]
+            ],
+            "center_cm": [
+              0.0,
+              -10.2125,
+              0.0
+            ],
+            "driver_value_mm": 0.073,
+            "mass_kg": 4.304412333611559e-05,
+            "volume_cm3": 0.04304412333611558
+          },
+          "edited": {
+            "area_cm2": 12.067504550525037,
+            "bounds_cm": [
+              [
+                -1.3699999999999999,
+                -11.5825,
+                -0.01595
+              ],
+              [
+                1.3699999999999999,
+                -8.8425,
+                0.01595
+              ]
+            ],
+            "center_cm": [
+              0.0,
+              -10.2125,
+              0.0
+            ],
+            "driver_value_mm": 0.319,
+            "mass_kg": 0.00018809692252357357,
+            "volume_cm3": 0.1880969225235736
+          },
+          "restored": {
+            "area_cm2": 11.855748639302469,
+            "bounds_cm": [
+              [
+                -1.3699999999999999,
+                -11.5825,
+                -0.0036499999999999996
+              ],
+              [
+                1.3699999999999999,
+                -8.8425,
+                0.0036499999999999996
+              ]
+            ],
+            "center_cm": [
+              0.0,
+              -10.2125,
+              0.0
+            ],
+            "driver_value_mm": 0.073,
+            "mass_kg": 4.304412333611559e-05,
+            "volume_cm3": 0.04304412333611558
+          }
+        },
+        "timeline": [
+          "Circle sketch",
+          "Circular symmetric extrusion"
+        ]
+      },
+      "request_sha256": "1919a5059df705231e3f11ddfafa16eb6caa6964df7ab4ee1e94ecb87dacbbf3",
+      "sdk_cli_json_exact": true,
+      "status": "offline_verified",
+      "typed_snapshot_roots": {
+        "profile": 2,
+        "sketch": 3,
+        "solid": 1
+      }
+    },
+    {
+      "candidate_sha256": "1228a3f3204e697453cfdfec4cd27222464f943c71653ca6abfdd5f0c1495541",
+      "case": "HalfDiscovery",
+      "destination_unchanged": true,
+      "generation_exit": 0,
+      "held_out": false,
+      "malformed_owner_refusals": {
+        "owner": {
+          "candidate_sha256": "32aaa7785356430e7faa8056e82e3aac8193bfaef057dc5848127f73de02425c",
+          "cli": "{\"error\": \"ValueError\", \"message\": \"Native extrusion parameter owner is inconsistent\"}",
+          "output_created": false,
+          "sdk": "Native extrusion parameter owner is inconsistent"
+        },
+        "reciprocal": {
+          "candidate_sha256": "d7ed352086851353dd41dbad943d55c45a7ece1485ac66b9bdab26c9120535d2",
+          "cli": "{\"error\": \"ValueError\", \"message\": \"Native parameter binding is not reciprocal\"}",
+          "output_created": false,
+          "sdk": "Native parameter binding is not reciprocal"
+        }
+      },
+      "mode": "symmetric_half",
+      "native_archive_input_reads": 0,
+      "persisted_export_refusal": "UnqualifiedGeometry records are not conversion-ready; use kit decode or kit research for inspection",
+      "physical_metrics": {
+        "AlongDistance": {
+          "actual": 7.625,
+          "expected": 7.625,
+          "ulp_delta": 0
+        },
+        "TaperAngle": {
+          "actual": 0.0,
+          "expected": 0.0,
+          "ulp_delta": 0
+        },
+        "area_mm2": {
+          "actual": 1397.5178569953346,
+          "expected": 1397.5178569953346,
+          "ulp_delta": 0
+        },
+        "bounds_0_0": {
+          "actual": -6.0,
+          "expected": -6.0,
+          "ulp_delta": 0
+        },
+        "bounds_0_1": {
+          "actual": -30.625,
+          "expected": -30.625,
+          "ulp_delta": 0
+        },
+        "bounds_0_2": {
+          "actual": -7.625,
+          "expected": -7.625,
+          "ulp_delta": 0
+        },
+        "bounds_1_0": {
+          "actual": 12.25,
+          "expected": 12.25,
+          "ulp_delta": 0
+        },
+        "bounds_1_1": {
+          "actual": -12.375,
+          "expected": -12.375,
+          "ulp_delta": 0
+        },
+        "bounds_1_2": {
+          "actual": 7.625,
+          "expected": 7.625,
+          "ulp_delta": 0
+        },
+        "cache_center_0": {
+          "actual": 3.125,
+          "expected": 3.125,
+          "ulp_delta": 0
+        },
+        "cache_center_1": {
+          "actual": -21.5,
+          "expected": -21.5,
+          "ulp_delta": 0
+        },
+        "cache_center_2": {
+          "actual": 0.0,
+          "expected": 0.0,
+          "ulp_delta": 0
+        },
+        "sketch_radius": {
+          "actual": 9.125,
+          "expected": 9.125,
+          "ulp_delta": 0
+        },
+        "sketch_x": {
+          "actual": 3.125,
+          "expected": 3.125,
+          "ulp_delta": 0
+        },
+        "sketch_y": {
+          "actual": -21.5,
+          "expected": -21.5,
+          "ulp_delta": 0
+        },
+        "volume_mm3": {
+          "actual": 3989.19680589758,
+          "expected": 3989.19680589758,
+          "ulp_delta": 0
+        }
+      },
+      "readiness_request": {
+        "candidate_sha256": "1228a3f3204e697453cfdfec4cd27222464f943c71653ca6abfdd5f0c1495541",
+        "driver": {
+          "baseline_restore_expression": "7.625 mm",
+          "name": "d1",
+          "role": "AlongDistance",
+          "unit": "mm"
+        },
+        "expected_native_solid": {
+          "bodies": 1,
+          "edges": 2,
+          "faces": 3,
+          "solid": true,
+          "vertices": 2
+        },
+        "material_match": {
+          "appearance_id": "406838f6-8111-4273-a453-95b4c6d4ecdb",
+          "density_kg_per_cm3": 0.001,
+          "physical_id": "77740ea8-07d3-480e-992f-81410b591ebf",
+          "physical_name": "Kit Generic Material",
+          "rgba": [
+            0.8,
+            0.8,
+            0.8,
+            1.0
+          ]
+        },
+        "native_control": "Independently author the same model and effective material. Measure exact physical and appearance names/IDs and density in both fresh bracketing controls.",
+        "request_sha256": "bd6711f63cfcedf42550b9d77bfb45a7154b0be54bbcb09a552c024c9b3bea75",
+        "request_status": "unmeasured",
+        "same_model": {
+          "distance_mm": 7.625,
+          "mode": "symmetric_half",
+          "radius_mm": 9.125,
+          "title": "Half discovery span",
+          "x_mm": 3.125,
+          "y_mm": -21.5
+        },
+        "states": {
+          "baseline": {
+            "area_cm2": 13.975178569953346,
+            "bounds_cm": [
+              [
+                -0.6,
+                -3.0625,
+                -0.7625
+              ],
+              [
+                1.225,
+                -1.2375,
+                0.7625
+              ]
+            ],
+            "center_cm": [
+              0.3125,
+              -2.15,
+              0.0
+            ],
+            "driver_value_mm": 7.625,
+            "mass_kg": 0.00398919680589758,
+            "volume_cm3": 3.98919680589758
+          },
+          "edited": {
+            "area_cm2": 16.483543954303947,
+            "bounds_cm": [
+              [
+                -0.6,
+                -3.0625,
+                -0.98125
+              ],
+              [
+                1.225,
+                -1.2375,
+                0.98125
+              ]
+            ],
+            "center_cm": [
+              0.3125,
+              -2.15,
+              0.0
+            ],
+            "driver_value_mm": 9.8125,
+            "mass_kg": 0.005133638512507542,
+            "volume_cm3": 5.133638512507542
+          },
+          "restored": {
+            "area_cm2": 13.975178569953346,
+            "bounds_cm": [
+              [
+                -0.6,
+                -3.0625,
+                -0.7625
+              ],
+              [
+                1.225,
+                -1.2375,
+                0.7625
+              ]
+            ],
+            "center_cm": [
+              0.3125,
+              -2.15,
+              0.0
+            ],
+            "driver_value_mm": 7.625,
+            "mass_kg": 0.00398919680589758,
+            "volume_cm3": 3.98919680589758
+          }
+        },
+        "timeline": [
+          "Circle sketch",
+          "Circular symmetric extrusion"
+        ]
+      },
+      "request_sha256": "bd6711f63cfcedf42550b9d77bfb45a7154b0be54bbcb09a552c024c9b3bea75",
+      "sdk_cli_json_exact": true,
+      "status": "offline_verified",
+      "typed_snapshot_roots": {
+        "profile": 2,
+        "sketch": 3,
+        "solid": 1
+      }
+    },
+    {
+      "candidate_sha256": "d087bdaeb1124ee6db2cb827cfc951e3fb51c4f906f9a2695052637a6eb189d1",
+      "case": "HalfFractional",
+      "destination_unchanged": true,
+      "generation_exit": 0,
+      "held_out": true,
+      "malformed_owner_refusals": {
+        "owner": {
+          "candidate_sha256": "a694395ec886486b34e77e0c187cec1a7508345c95fe28dff07fb0b691a200ae",
+          "cli": "{\"error\": \"ValueError\", \"message\": \"Native extrusion parameter owner is inconsistent\"}",
+          "output_created": false,
+          "sdk": "Native extrusion parameter owner is inconsistent"
+        },
+        "reciprocal": {
+          "candidate_sha256": "092715e5e538a2dc286933e66e7880e00fdb0c501ab73d251a11ae2d9c6d3c26",
+          "cli": "{\"error\": \"ValueError\", \"message\": \"Native parameter binding is not reciprocal\"}",
+          "output_created": false,
+          "sdk": "Native parameter binding is not reciprocal"
+        }
+      },
+      "mode": "symmetric_half",
+      "native_archive_input_reads": 0,
+      "persisted_export_refusal": "UnqualifiedGeometry records are not conversion-ready; use kit decode or kit research for inspection",
+      "physical_metrics": {
+        "AlongDistance": {
+          "actual": 37.953,
+          "expected": 37.953,
+          "ulp_delta": 0
+        },
+        "TaperAngle": {
+          "actual": 0.0,
+          "expected": 0.0,
+          "ulp_delta": 0
+        },
+        "area_mm2": {
+          "actual": 221.68344453887516,
+          "expected": 221.68344453887508,
+          "ulp_delta": 3
+        },
+        "bounds_0_0": {
+          "actual": -48.479000000000006,
+          "expected": -48.479,
+          "ulp_delta": 1
+        },
+        "bounds_0_1": {
+          "actual": -12.254999999999999,
+          "expected": -12.255,
+          "ulp_delta": 1
+        },
+        "bounds_0_2": {
+          "actual": -37.953,
+          "expected": -37.953,
+          "ulp_delta": 0
+        },
+        "bounds_1_0": {
+          "actual": -47.555,
+          "expected": -47.555,
+          "ulp_delta": 0
+        },
+        "bounds_1_1": {
+          "actual": -11.331,
+          "expected": -11.331,
+          "ulp_delta": 0
+        },
+        "bounds_1_2": {
+          "actual": 37.953,
+          "expected": 37.953,
+          "ulp_delta": 0
+        },
+        "cache_center_0": {
+          "actual": -48.017,
+          "expected": -48.017,
+          "ulp_delta": 0
+        },
+        "cache_center_1": {
+          "actual": -11.793,
+          "expected": -11.793,
+          "ulp_delta": 0
+        },
+        "cache_center_2": {
+          "actual": 0.0,
+          "expected": 0.0,
+          "ulp_delta": 0
+        },
+        "sketch_radius": {
+          "actual": 0.4620000000000001,
+          "expected": 0.462,
+          "ulp_delta": 1
+        },
+        "sketch_x": {
+          "actual": -48.017,
+          "expected": -48.017,
+          "ulp_delta": 0
+        },
+        "sketch_y": {
+          "actual": -11.793,
+          "expected": -11.793,
+          "ulp_delta": 0
+        },
+        "volume_mm3": {
+          "actual": 50.899079693193165,
+          "expected": 50.899079693193144,
+          "ulp_delta": 3
+        }
+      },
+      "readiness_request": {
+        "candidate_sha256": "d087bdaeb1124ee6db2cb827cfc951e3fb51c4f906f9a2695052637a6eb189d1",
+        "driver": {
+          "baseline_restore_expression": "37.953 mm",
+          "name": "d1",
+          "role": "AlongDistance",
+          "unit": "mm"
+        },
+        "expected_native_solid": {
+          "bodies": 1,
+          "edges": 2,
+          "faces": 3,
+          "solid": true,
+          "vertices": 2
+        },
+        "material_match": {
+          "appearance_id": "865af61a-2604-41a5-9068-c4c22cc43e6f",
+          "density_kg_per_cm3": 0.001,
+          "physical_id": "f4a78987-2b60-4ea6-8abf-b39ab1675574",
+          "physical_name": "Kit Generic Material",
+          "rgba": [
+            0.8,
+            0.8,
+            0.8,
+            1.0
+          ]
+        },
+        "native_control": "Independently author the same model and effective material. Measure exact physical and appearance names/IDs and density in both fresh bracketing controls.",
+        "request_sha256": "36837d29885ecb3c9a0def42595cf538700ef2e2cd1706db54c73ec8f8182592",
+        "request_status": "unmeasured",
+        "same_model": {
+          "distance_mm": 37.953,
+          "mode": "symmetric_half",
+          "radius_mm": 0.462,
+          "title": "Half fractional span",
+          "x_mm": -48.017,
+          "y_mm": -11.793
+        },
+        "states": {
+          "baseline": {
+            "area_cm2": 2.2168344453887507,
+            "bounds_cm": [
+              [
+                -4.8479,
+                -1.2255,
+                -3.7953
+              ],
+              [
+                -4.7555,
+                -1.1331,
+                3.7953
+              ]
+            ],
+            "center_cm": [
+              -4.8017,
+              -1.1793,
+              0.0
+            ],
+            "driver_value_mm": 37.953,
+            "mass_kg": 5.089907969319314e-05,
+            "volume_cm3": 0.05089907969319314
+          },
+          "edited": {
+            "area_cm2": 2.0535791955345406,
+            "bounds_cm": [
+              [
+                -4.8479,
+                -1.2255,
+                -3.5141
+              ],
+              [
+                -4.7555,
+                -1.1331,
+                3.5141
+              ]
+            ],
+            "center_cm": [
+              -4.8017,
+              -1.1793,
+              0.0
+            ],
+            "driver_value_mm": 35.141,
+            "mass_kg": 4.7127883421560885e-05,
+            "volume_cm3": 0.04712788342156088
+          },
+          "restored": {
+            "area_cm2": 2.2168344453887507,
+            "bounds_cm": [
+              [
+                -4.8479,
+                -1.2255,
+                -3.7953
+              ],
+              [
+                -4.7555,
+                -1.1331,
+                3.7953
+              ]
+            ],
+            "center_cm": [
+              -4.8017,
+              -1.1793,
+              0.0
+            ],
+            "driver_value_mm": 37.953,
+            "mass_kg": 5.089907969319314e-05,
+            "volume_cm3": 0.05089907969319314
+          }
+        },
+        "timeline": [
+          "Circle sketch",
+          "Circular symmetric extrusion"
+        ]
+      },
+      "request_sha256": "36837d29885ecb3c9a0def42595cf538700ef2e2cd1706db54c73ec8f8182592",
+      "sdk_cli_json_exact": true,
+      "status": "offline_verified",
+      "typed_snapshot_roots": {
+        "profile": 2,
+        "sketch": 3,
+        "solid": 1
+      }
+    },
+    {
+      "candidate_sha256": "89d11cc51dac098aa5c96442d25ab2ed0fc8ac143894d260edede47242a83714",
+      "case": "HalfShallow",
+      "destination_unchanged": true,
+      "generation_exit": 0,
+      "held_out": true,
+      "malformed_owner_refusals": {
+        "owner": {
+          "candidate_sha256": "33ad8e85082ef9a2ca29f310d16e48054086e98cffc3d85cefc80005b67f4425",
+          "cli": "{\"error\": \"ValueError\", \"message\": \"Native extrusion parameter owner is inconsistent\"}",
+          "output_created": false,
+          "sdk": "Native extrusion parameter owner is inconsistent"
+        },
+        "reciprocal": {
+          "candidate_sha256": "208fa1543b623c34960fad5595842885081c5b105fe32aedd29e7432ef97596d",
+          "cli": "{\"error\": \"ValueError\", \"message\": \"Native parameter binding is not reciprocal\"}",
+          "output_created": false,
+          "sdk": "Native parameter binding is not reciprocal"
+        }
+      },
+      "mode": "symmetric_half",
+      "native_archive_input_reads": 0,
+      "persisted_export_refusal": "UnqualifiedGeometry records are not conversion-ready; use kit decode or kit research for inspection",
+      "physical_metrics": {
+        "AlongDistance": {
+          "actual": 0.3963,
+          "expected": 0.3963,
+          "ulp_delta": 0
+        },
+        "TaperAngle": {
+          "actual": 0.0,
+          "expected": 0.0,
+          "ulp_delta": 0
+        },
+        "area_mm2": {
+          "actual": 184.10515402956472,
+          "expected": 184.10515402956474,
+          "ulp_delta": 1
+        },
+        "bounds_0_0": {
+          "actual": 82.40625,
+          "expected": 82.40625,
+          "ulp_delta": 0
+        },
+        "bounds_0_1": {
+          "actual": 23.3125,
+          "expected": 23.3125,
+          "ulp_delta": 0
+        },
+        "bounds_0_2": {
+          "actual": -0.3963,
+          "expected": -0.3963,
+          "ulp_delta": 0
+        },
+        "bounds_1_0": {
+          "actual": 92.46875,
+          "expected": 92.46875,
+          "ulp_delta": 0
+        },
+        "bounds_1_1": {
+          "actual": 33.375,
+          "expected": 33.375,
+          "ulp_delta": 0
+        },
+        "bounds_1_2": {
+          "actual": 0.3963,
+          "expected": 0.3963,
+          "ulp_delta": 0
+        },
+        "cache_center_0": {
+          "actual": 87.4375,
+          "expected": 87.4375,
+          "ulp_delta": 0
+        },
+        "cache_center_1": {
+          "actual": 28.34375,
+          "expected": 28.34375,
+          "ulp_delta": 0
+        },
+        "cache_center_2": {
+          "actual": 0.0,
+          "expected": 0.0,
+          "ulp_delta": 0
+        },
+        "sketch_radius": {
+          "actual": 5.03125,
+          "expected": 5.03125,
+          "ulp_delta": 0
+        },
+        "sketch_x": {
+          "actual": 87.4375,
+          "expected": 87.4375,
+          "ulp_delta": 0
+        },
+        "sketch_y": {
+          "actual": 28.34375,
+          "expected": 28.34375,
+          "ulp_delta": 0
+        },
+        "volume_mm3": {
+          "actual": 63.031223327612715,
+          "expected": 63.03122332761273,
+          "ulp_delta": 2
+        }
+      },
+      "readiness_request": {
+        "candidate_sha256": "89d11cc51dac098aa5c96442d25ab2ed0fc8ac143894d260edede47242a83714",
+        "driver": {
+          "baseline_restore_expression": "0.3963 mm",
+          "name": "d1",
+          "role": "AlongDistance",
+          "unit": "mm"
+        },
+        "expected_native_solid": {
+          "bodies": 1,
+          "edges": 2,
+          "faces": 3,
+          "solid": true,
+          "vertices": 2
+        },
+        "material_match": {
+          "appearance_id": "5668fb9d-114a-48e1-b845-7b3ec47ca885",
+          "density_kg_per_cm3": 0.001,
+          "physical_id": "0100607c-567a-4bb5-9719-3401b8079aad",
+          "physical_name": "Kit Generic Material",
+          "rgba": [
+            0.8,
+            0.8,
+            0.8,
+            1.0
+          ]
+        },
+        "native_control": "Independently author the same model and effective material. Measure exact physical and appearance names/IDs and density in both fresh bracketing controls.",
+        "request_sha256": "6b4b7b1947cf521cca1602c1b28ed70eddffd2fda46334ce3cbc5993cb45ad02",
+        "request_status": "unmeasured",
+        "same_model": {
+          "distance_mm": 0.3963,
+          "mode": "symmetric_half",
+          "radius_mm": 5.03125,
+          "title": "Half shallow span",
+          "x_mm": 87.4375,
+          "y_mm": 28.34375
+        },
+        "states": {
+          "baseline": {
+            "area_cm2": 1.8410515402956475,
+            "bounds_cm": [
+              [
+                8.240625,
+                2.33125,
+                -0.03963
+              ],
+              [
+                9.246875,
+                3.3375,
+                0.03963
+              ]
+            ],
+            "center_cm": [
+              8.74375,
+              2.834375,
+              0.0
+            ],
+            "driver_value_mm": 0.3963,
+            "mass_kg": 6.303122332761274e-05,
+            "volume_cm3": 0.06303122332761273
+          },
+          "edited": {
+            "area_cm2": 2.066004496857781,
+            "bounds_cm": [
+              [
+                8.240625,
+                2.33125,
+                -0.07521
+              ],
+              [
+                9.246875,
+                3.3375,
+                0.07521
+              ]
+            ],
+            "center_cm": [
+              8.74375,
+              2.834375,
+              0.0
+            ],
+            "driver_value_mm": 0.7521,
+            "mass_kg": 0.0001196209514627745,
+            "volume_cm3": 0.1196209514627745
+          },
+          "restored": {
+            "area_cm2": 1.8410515402956475,
+            "bounds_cm": [
+              [
+                8.240625,
+                2.33125,
+                -0.03963
+              ],
+              [
+                9.246875,
+                3.3375,
+                0.03963
+              ]
+            ],
+            "center_cm": [
+              8.74375,
+              2.834375,
+              0.0
+            ],
+            "driver_value_mm": 0.3963,
+            "mass_kg": 6.303122332761274e-05,
+            "volume_cm3": 0.06303122332761273
+          }
+        },
+        "timeline": [
+          "Circle sketch",
+          "Circular symmetric extrusion"
+        ]
+      },
+      "request_sha256": "6b4b7b1947cf521cca1602c1b28ed70eddffd2fda46334ce3cbc5993cb45ad02",
+      "sdk_cli_json_exact": true,
+      "status": "offline_verified",
+      "typed_snapshot_roots": {
+        "profile": 2,
+        "sketch": 3,
+        "solid": 1
+      }
+    },
+    {
+      "case": "ReverseDiscovery",
+      "held_out": false,
+      "mode": "reverse",
+      "status": "reserved"
+    },
+    {
+      "case": "ReverseFractional",
+      "held_out": true,
+      "mode": "reverse",
+      "status": "reserved"
+    },
+    {
+      "case": "ReverseLong",
+      "held_out": true,
+      "mode": "reverse",
+      "status": "reserved"
+    }
+  ],
+  "corruption_sha256": "3cd60e6b285b2cbeb44aba862387c9319f24b9b02ef603c67756311b0a4c700d",
+  "golden_sha256": "95ed0f9c5be6d7163e9387f487f495ebf447a88730584ad8b198e4b81a6da271",
+  "physical_check_sha256": "7dd400e25e1934550ce3867064f3ae623e52add4e76950e1e585eebc12c6fe15",
+  "plan_sha256": "5a0dc9e08a66b7d2087d07391917dcc14ecc2386cda1dabffca810b3dc5ada64",
+  "producer_dependency_sha256": {
+    "DirectOwned.py": "7e767df4ffc6d32b10e0365db4b40074f78d843cda1a85579bd04b239e766c8c",
+    "Generate.py": "89a8a2c6c88c4d9dc054f254d839db406cb6471b09d1e800191619245ecf18a2",
+    "Snapshot.py": "5cc9e79fe791e5791ff7cadd8162768fcb64fa567d1c50883e473c7540d13515",
+    "Verify.py": "154d5d072911275ae911eaefc791cb35b50b3bfc3774a3a41903264b49a54505"
+  },
+  "producer_sha256": "91c758a86d6324c6666aa301e3b8e46ca16046b2736eb89df42a84a693734dc5",
+  "python": "3.14.6",
+  "runner_sha256": "f6e7e2e24fb062c4923a277a7a31db8f41df524e4d921cf9401ddd2af13c58f3",
+  "sdk_revision": "5cde3c1df2a4cb9ec84dd1699aa7adc31a389c06",
+  "source_guard_sha256": "5aa3d0c80048827a0bd33d94853242741642751f15a50911157132cdd52b4e3f",
+  "vendor_loadable": false
+}

@@ -1,0 +1,108 @@
+{
+  "candidate_measured": false,
+  "model_sha256": "aaee24331dc7d8a5f7226bfb9a45a999f3bfb34f3855773c9e2cd41153c065b0",
+  "native_application_build": "2706.1.17",
+  "paths": {
+    "DistinctCandidate": {
+      "bytes": 97934,
+      "file": "DistinctCandidate.f3d",
+      "sha256": "fd1086fc0387d3f49fea70104a0c6deba4c0fe3aec9f8a5b4c8556e59c3341c5",
+      "typed": {
+        "active_definition": "94d0f045-273f-5e14-a53b-6cc85fd42731",
+        "active_id": "43bed796-88aa-500c-846d-7feb35c5bb56",
+        "density_kg_m3": 1685.0,
+        "effective_rgba": [
+          0.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "intrinsic_definition": "8921faca-428c-4f9e-8a0c-991f865e18fb",
+        "intrinsic_id": "1ace5a6f-7120-4e44-98be-5fd0c78918a5",
+        "intrinsic_rgba": [
+          1.0,
+          0.0,
+          1.0,
+          1.0
+        ],
+        "package_assets": 4,
+        "physical_definition": "dbd2e10c-5260-47d4-8c58-e47cab5a294d",
+        "physical_id": "828b9203-c62d-4192-9656-c2b85488afa6",
+        "result_body_feature": "fusion:0:1111",
+        "snapshot_present": true
+      }
+    },
+    "SharedControl": {
+      "bytes": 97163,
+      "file": "SharedControl.f3d",
+      "sha256": "62f8298130587b5ce98a55037f5d9319b823d0fcef0b7c6a1d9edf2b47d7ca72",
+      "typed": {
+        "active_definition": "bb1acbec-dbc1-41fd-85cf-98ab59ba9fbe",
+        "active_id": "7d1c2866-e290-4014-891c-f08ca3ed23c6",
+        "density_kg_m3": 1685.0,
+        "effective_rgba": [
+          0.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "intrinsic_definition": "bb1acbec-dbc1-41fd-85cf-98ab59ba9fbe",
+        "intrinsic_id": "7d1c2866-e290-4014-891c-f08ca3ed23c6",
+        "intrinsic_rgba": [
+          0.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "package_assets": 3,
+        "physical_definition": "094654d7-3f0b-4402-861f-0267756f8e27",
+        "physical_id": "1ffe76ab-e9ac-4a3e-9c2c-b48d61aee861",
+        "result_body_feature": "fusion:0:1111",
+        "snapshot_present": true
+      }
+    }
+  },
+  "producer_revision": "fae2634aef30bc3c62966732256df93577c7f6c2",
+  "request": {
+    "center_mm": [
+      -24.375,
+      12.8125
+    ],
+    "control_intrinsic_rgba_u8": [
+      0,
+      255,
+      255,
+      255
+    ],
+    "density_kg_m3": 1685.0,
+    "effective_rgba_u8": [
+      0,
+      255,
+      255,
+      255
+    ],
+    "literal_parameters": {
+      "d1": "21.89500 mm",
+      "d2": "0.0 deg",
+      "d3": "9.625 mm",
+      "d4": "0.0 deg"
+    },
+    "names": [
+      "Public preparation cyan endpoint discovery",
+      "Displaced cyan circle",
+      "Cyan unequal span",
+      "Cyan endpoint cylinder",
+      "Preparation endpoint cyan"
+    ],
+    "radius_mm": 4.4375,
+    "split_intrinsic_rgba_u8": [
+      255,
+      0,
+      255,
+      255
+    ]
+  },
+  "reused_native_source": false,
+  "schema": "fusion-direct-modern-body-finish-probe-v1",
+  "script_sha256": "2c77906c1122847170c364ed10524397140ca793b3c79c02b9d846f332ed6f08"
+}

@@ -1,0 +1,495 @@
+{
+  "application_usable": false,
+  "constructor_resources": {
+    "src/convert/Formats/Fusion/ContainerCodec/Assembly/ActClasses.json": "0c9f907572cc011f81d12fbab7af7b7d1e1a0e6231580606ea4ce53733aeb738",
+    "src/convert/Formats/Fusion/ContainerCodec/Browser/BrowserClasses.json": "d4bc057abbfd691c19c21a2a9f86d2ccf0f4c955d72c62f59089b41aec00d10b",
+    "src/convert/Formats/Fusion/DocumentCodec/Materials/Vocabulary/MaterialSchemas.json": "20a665a9ea4250d2a6d9b416dc8bc280a7d858bfc105377599be71305a8a80ff",
+    "src/convert/Formats/Fusion/DocumentCodec/PartFeatures/Vocabulary/FeatureClasses.json": "e89c4ca6175c890c4bf0d51a7750eab688a85fc2d344bd632a2c09ffd1f679ea",
+    "src/convert/Formats/Fusion/DocumentCodec/PartFeatures/Vocabulary/FeatureDefaults.json": "5ac26af8531e342f15a7435b9391747cead0b9d0db9731ba34652f38bfc26124",
+    "src/convert/Formats/Fusion/DocumentCodec/PartFeatures/Vocabulary/PasteDefaults.json": "b04767e7f56fb7778277cef2024382e3b15d1786fd1a1df1b23e72b006fc7e94",
+    "src/convert/Formats/Fusion/DocumentCodec/Vocabulary/DesignClasses.json": "67e5e8667e736985ee2b25b556b7ea67f691980b61ad6f3d6112823fd8830dd1",
+    "src/convert/Formats/Fusion/DocumentCodec/Vocabulary/RectangleClasses.json": "160f9e827429ed67bc06cdd10e7678614f11748249a2266eabf9876a1c5119f5",
+    "src/convert/Formats/Fusion/EntityCodec/Vocabulary/NativeClasses.xz": "294826c3f59ef31422e7bd94fbecb49db32b39cee6fbbe95eb3ede53898cf490"
+  },
+  "extra_parameter_control": {
+    "reason": "Expected exactly four owned literals and no user parameters",
+    "sha256": "3e8b12c4d4791201397bd5b4497d8cd378f9cfde952fc803dda3745bd215a370"
+  },
+  "generator": {
+    "DirectOwned.py": "7e767df4ffc6d32b10e0365db4b40074f78d843cda1a85579bd04b239e766c8c",
+    "DirectOwnedLadder.py": "772ca1469b22e72869126b07f59d0c3bd4213951cc959ad2856b59c6f45b0a11",
+    "Generate.py": "89a8a2c6c88c4d9dc054f254d839db406cb6471b09d1e800191619245ecf18a2",
+    "RunLadder.py": "4c64266e15f247eb8fac9bffa651f66fe5ed7d31bde8d1c75544cafe5c7fd6ef",
+    "Snapshot.py": "5cc9e79fe791e5791ff7cadd8162768fcb64fa567d1c50883e473c7540d13515",
+    "Verify.py": "154d5d072911275ae911eaefc791cb35b50b3bfc3774a3a41903264b49a54505"
+  },
+  "invalid_inputs": {
+    "against_mm": "The research envelope requires unequal TwoSides distances",
+    "along_mm": "Radius and both independent distances must be positive",
+    "radius_mm": "Circle center, radius and distances require finite millimeter values",
+    "x_mm": "Circle center, radius and distances require finite millimeter values"
+  },
+  "native_application_ran": false,
+  "python": "3.14.6",
+  "python_executable_sha256": "0e88c01f0bef4c1216d0f3e990662128163e5e932c2fdac75777084cd4b769e3",
+  "rows": [
+    {
+      "alias_refusal": "Native parameter binding is not reciprocal",
+      "area_mm2": 2199.114857512855,
+      "artifacts": {
+        "AliasedBinding.f3d": "14975ab20f3ccbd57bdc2ab2472bb2961d19769bdc0bd9fc74c647e8fb402078",
+        "Candidate.f3d": "bb8d0da3371d877c3e44ec241a0e7038fffeaf23b3bcd6f80956ad76f7b5e732",
+        "NeutralDocument.json": "7ff0f4edf743c419c0ef82d91fa2f2a35e49b2f99e396e2c99f26887726d63ec",
+        "Request.json": "b0f7b71e0f5a1a572f7f15259af7a42c710e82b76c9a36d938f1eebb5a4e187f"
+      },
+      "bounds_mm": [
+        [
+          10,
+          5,
+          -5
+        ],
+        [
+          30,
+          25,
+          20
+        ]
+      ],
+      "bytes": 97001,
+      "candidate_sha256": "bb8d0da3371d877c3e44ec241a0e7038fffeaf23b3bcd6f80956ad76f7b5e732",
+      "case": "OwnedNativeContrast",
+      "center_cm": [
+        2.0,
+        1.5,
+        0.75
+      ],
+      "cohort": "source_contrast",
+      "inputs_mm": [
+        20,
+        15,
+        10,
+        20,
+        5
+      ],
+      "native_source_geometry": {
+        "build": "2706.1.17",
+        "sha256": "2c4f2c65e5d664bff10db3f7b841eba3075c4f3620ba8b68784914e443d8bce1",
+        "source": "re/Fusion/Reconstruction/CircularSpans/Controls/Original/DiscTwoSided.f3d",
+        "volume_area_and_bounds_agree": true
+      },
+      "parameter_ids": {
+        "rAgainstDistance": "fusion:0:1129",
+        "rAlongDistance": "fusion:0:1123",
+        "rTaperAngle": "fusion:0:1126",
+        "side2TaperAngle": "fusion:0:1132"
+      },
+      "roles": {
+        "AgainstDistance": {
+          "expression": "5 mm",
+          "id": "fusion:0:1129",
+          "name": "d3"
+        },
+        "AlongDistance": {
+          "expression": "20 mm",
+          "id": "fusion:0:1123",
+          "name": "d1"
+        },
+        "Side2TaperAngle": {
+          "expression": "0.0 deg",
+          "id": "fusion:0:1132",
+          "name": "d4"
+        },
+        "TaperAngle": {
+          "expression": "0.0 deg",
+          "id": "fusion:0:1126",
+          "name": "d2"
+        }
+      },
+      "root_ordinals": {
+        "profile": 2,
+        "sketch": 3,
+        "solid": 1
+      },
+      "status": "passed",
+      "strict_read_only": true,
+      "user_parameter_count": 0,
+      "volume_mm3": 7853.981633974483
+    },
+    {
+      "alias_refusal": "Native parameter binding is not reciprocal",
+      "area_mm2": 2197.936760267759,
+      "artifacts": {
+        "AliasedBinding.f3d": "9ef9ffb74e7264e99ae4a4d6c6600438511f0d97152396caaebc2907fa75c3ec",
+        "Candidate.f3d": "94a893494a9f9a2b57de5ea5898f4e7268cb2dd7a95c215ddcaabdc3f9b3de13",
+        "NeutralDocument.json": "57a31661c15c38088ddba09363b64a0d25a5409b90435b7892236e7f587b6ca5",
+        "Request.json": "0b9aa3efc2f87dcba18e0d35e22f6a59d0422c77c9b951351b1fedcece750015"
+      },
+      "bounds_mm": [
+        [
+          -7.25,
+          -7.25,
+          -11
+        ],
+        [
+          7.25,
+          7.25,
+          30
+        ]
+      ],
+      "bytes": 96967,
+      "candidate_sha256": "94a893494a9f9a2b57de5ea5898f4e7268cb2dd7a95c215ddcaabdc3f9b3de13",
+      "case": "OwnedCentered",
+      "center_cm": [
+        0.0,
+        0.0,
+        0.95
+      ],
+      "cohort": "discovery",
+      "inputs_mm": [
+        0,
+        0,
+        7.25,
+        30,
+        11
+      ],
+      "parameter_ids": {
+        "rAgainstDistance": "fusion:0:1129",
+        "rAlongDistance": "fusion:0:1123",
+        "rTaperAngle": "fusion:0:1126",
+        "side2TaperAngle": "fusion:0:1132"
+      },
+      "roles": {
+        "AgainstDistance": {
+          "expression": "11 mm",
+          "id": "fusion:0:1129",
+          "name": "d3"
+        },
+        "AlongDistance": {
+          "expression": "30 mm",
+          "id": "fusion:0:1123",
+          "name": "d1"
+        },
+        "Side2TaperAngle": {
+          "expression": "0.0 deg",
+          "id": "fusion:0:1132",
+          "name": "d4"
+        },
+        "TaperAngle": {
+          "expression": "0.0 deg",
+          "id": "fusion:0:1126",
+          "name": "d2"
+        }
+      },
+      "root_ordinals": {
+        "profile": 2,
+        "sketch": 3,
+        "solid": 1
+      },
+      "status": "passed",
+      "strict_read_only": true,
+      "user_parameter_count": 0,
+      "volume_mm3": 6770.328518026854
+    },
+    {
+      "alias_refusal": "Native parameter binding is not reciprocal",
+      "area_mm2": 1225.2211349000193,
+      "artifacts": {
+        "AliasedBinding.f3d": "433e116bf13a0d7759bbba6fdfb04ffd51ba78f78d885eec5bc63f4eddc0cd7f",
+        "Candidate.f3d": "4d4d87741c549b8e87a55bc0c7d49c8b7ec898ca367e317f43a0b51821dc7f9a",
+        "NeutralDocument.json": "a87db691e0924e572b957ef1c8c2f65a9c48d5bdbca1892bb7262eb3525c5a8d",
+        "Request.json": "b78678cd34d922d6d8d38bcecdbae7f6943316f80e7f1252ba6c24ed67510a6e"
+      },
+      "bounds_mm": [
+        [
+          6,
+          -9,
+          -13
+        ],
+        [
+          16,
+          1,
+          21
+        ]
+      ],
+      "bytes": 96979,
+      "candidate_sha256": "4d4d87741c549b8e87a55bc0c7d49c8b7ec898ca367e317f43a0b51821dc7f9a",
+      "case": "OwnedTranslated",
+      "center_cm": [
+        1.1,
+        -0.4,
+        0.4
+      ],
+      "cohort": "discovery",
+      "inputs_mm": [
+        11,
+        -4,
+        5,
+        21,
+        13
+      ],
+      "parameter_ids": {
+        "rAgainstDistance": "fusion:0:1129",
+        "rAlongDistance": "fusion:0:1123",
+        "rTaperAngle": "fusion:0:1126",
+        "side2TaperAngle": "fusion:0:1132"
+      },
+      "roles": {
+        "AgainstDistance": {
+          "expression": "13 mm",
+          "id": "fusion:0:1129",
+          "name": "d3"
+        },
+        "AlongDistance": {
+          "expression": "21 mm",
+          "id": "fusion:0:1123",
+          "name": "d1"
+        },
+        "Side2TaperAngle": {
+          "expression": "0.0 deg",
+          "id": "fusion:0:1132",
+          "name": "d4"
+        },
+        "TaperAngle": {
+          "expression": "0.0 deg",
+          "id": "fusion:0:1126",
+          "name": "d2"
+        }
+      },
+      "root_ordinals": {
+        "profile": 2,
+        "sketch": 3,
+        "solid": 1
+      },
+      "status": "passed",
+      "strict_read_only": true,
+      "user_parameter_count": 0,
+      "volume_mm3": 2670.3537555513244
+    },
+    {
+      "alias_refusal": "Native parameter binding is not reciprocal",
+      "area_mm2": 993.6268514681968,
+      "artifacts": {
+        "AliasedBinding.f3d": "f516c6589739d546e029d585f25f7e00e4547ccf00fbac6ab35766b6d468b294",
+        "Candidate.f3d": "66e2d2ff469c826a616dc1766c92a9bac33e4aea706f99c2289618d029bd3687",
+        "NeutralDocument.json": "be98cb743d23a9802357246ae9ad8b35a8224e6613fc82fddeffce4beab55529",
+        "Request.json": "6e5f572b94800be7e4de10119e1a0fae5749ff699e6e00503b1024d67058a1d4"
+      },
+      "bounds_mm": [
+        [
+          -12.0,
+          18.5,
+          -38.875
+        ],
+        [
+          -4.75,
+          25.75,
+          1.125
+        ]
+      ],
+      "bytes": 96993,
+      "candidate_sha256": "66e2d2ff469c826a616dc1766c92a9bac33e4aea706f99c2289618d029bd3687",
+      "case": "OwnedShortAlong",
+      "center_cm": [
+        -0.8375,
+        2.2125,
+        -1.8875
+      ],
+      "cohort": "held_out",
+      "inputs_mm": [
+        -8.375,
+        22.125,
+        3.625,
+        1.125,
+        38.875
+      ],
+      "parameter_ids": {
+        "rAgainstDistance": "fusion:0:1129",
+        "rAlongDistance": "fusion:0:1123",
+        "rTaperAngle": "fusion:0:1126",
+        "side2TaperAngle": "fusion:0:1132"
+      },
+      "roles": {
+        "AgainstDistance": {
+          "expression": "38.875 mm",
+          "id": "fusion:0:1129",
+          "name": "d3"
+        },
+        "AlongDistance": {
+          "expression": "1.125 mm",
+          "id": "fusion:0:1123",
+          "name": "d1"
+        },
+        "Side2TaperAngle": {
+          "expression": "0.0 deg",
+          "id": "fusion:0:1132",
+          "name": "d4"
+        },
+        "TaperAngle": {
+          "expression": "0.0 deg",
+          "id": "fusion:0:1126",
+          "name": "d2"
+        }
+      },
+      "root_ordinals": {
+        "profile": 2,
+        "sketch": 3,
+        "solid": 1
+      },
+      "status": "passed",
+      "strict_read_only": true,
+      "user_parameter_count": 0,
+      "volume_mm3": 1651.299638543135
+    },
+    {
+      "alias_refusal": "Native parameter binding is not reciprocal",
+      "area_mm2": 4667.326760759761,
+      "artifacts": {
+        "AliasedBinding.f3d": "99af133acc9baeeb1c23da922af7b35a5720b009506432abf385935584226045",
+        "Candidate.f3d": "0fba3997357d7d23c4c35b056f0ec0981742feacb3616fcf78fcd38ad857e83b",
+        "NeutralDocument.json": "e1d1f0a18c6d0a9aeefc52e70b0a8fdd5bf02f114de1293f0e643585cfc92d55",
+        "Request.json": "e5f67eedf79394eae5127c32f62f46e22e6da78e9aae43eca8a13b0047912b4f"
+      },
+      "bounds_mm": [
+        [
+          4.25,
+          -27.75,
+          -1.375
+        ],
+        [
+          21.5,
+          -10.5,
+          76.125
+        ]
+      ],
+      "bytes": 97005,
+      "candidate_sha256": "0fba3997357d7d23c4c35b056f0ec0981742feacb3616fcf78fcd38ad857e83b",
+      "case": "OwnedShortAgainst",
+      "center_cm": [
+        1.2875,
+        -1.9125,
+        3.7375
+      ],
+      "cohort": "held_out",
+      "inputs_mm": [
+        12.875,
+        -19.125,
+        8.625,
+        76.125,
+        1.375
+      ],
+      "parameter_ids": {
+        "rAgainstDistance": "fusion:0:1129",
+        "rAlongDistance": "fusion:0:1123",
+        "rTaperAngle": "fusion:0:1126",
+        "side2TaperAngle": "fusion:0:1132"
+      },
+      "roles": {
+        "AgainstDistance": {
+          "expression": "1.375 mm",
+          "id": "fusion:0:1129",
+          "name": "d3"
+        },
+        "AlongDistance": {
+          "expression": "76.125 mm",
+          "id": "fusion:0:1123",
+          "name": "d1"
+        },
+        "Side2TaperAngle": {
+          "expression": "0.0 deg",
+          "id": "fusion:0:1132",
+          "name": "d4"
+        },
+        "TaperAngle": {
+          "expression": "0.0 deg",
+          "id": "fusion:0:1126",
+          "name": "d2"
+        }
+      },
+      "root_ordinals": {
+        "profile": 2,
+        "sketch": 3,
+        "solid": 1
+      },
+      "status": "passed",
+      "strict_read_only": true,
+      "user_parameter_count": 0,
+      "volume_mm3": 18112.140677186373
+    },
+    {
+      "alias_refusal": "Native parameter binding is not reciprocal",
+      "area_mm2": 57.03954161673968,
+      "artifacts": {
+        "AliasedBinding.f3d": "6bfd03f94dcc8ca7400ed7da8f639d0fad1ed7fd13491f47b4091b8b9bd18f93",
+        "Candidate.f3d": "c8ca3d51dd272fb4e8d6d731fe43715ccbf444e1f740320f2ac3f958d9064bf0",
+        "NeutralDocument.json": "b1751a79b50f38b12d2f5356339d3acf837335a1e511a8e225b96b7f6856971e",
+        "Request.json": "40e1a62637589a95c43bf79ea3e92714ae2925fc3776c7f978b174891fe87182"
+      },
+      "bounds_mm": [
+        [
+          26.375,
+          7.75,
+          -6.375
+        ],
+        [
+          28.125,
+          9.5,
+          3.125
+        ]
+      ],
+      "bytes": 97003,
+      "candidate_sha256": "c8ca3d51dd272fb4e8d6d731fe43715ccbf444e1f740320f2ac3f958d9064bf0",
+      "case": "OwnedSmallProfile",
+      "center_cm": [
+        2.725,
+        0.8625,
+        -0.1625
+      ],
+      "cohort": "held_out",
+      "inputs_mm": [
+        27.25,
+        8.625,
+        0.875,
+        3.125,
+        6.375
+      ],
+      "parameter_ids": {
+        "rAgainstDistance": "fusion:0:1129",
+        "rAlongDistance": "fusion:0:1123",
+        "rTaperAngle": "fusion:0:1126",
+        "side2TaperAngle": "fusion:0:1132"
+      },
+      "roles": {
+        "AgainstDistance": {
+          "expression": "6.375 mm",
+          "id": "fusion:0:1129",
+          "name": "d3"
+        },
+        "AlongDistance": {
+          "expression": "3.125 mm",
+          "id": "fusion:0:1123",
+          "name": "d1"
+        },
+        "Side2TaperAngle": {
+          "expression": "0.0 deg",
+          "id": "fusion:0:1132",
+          "name": "d4"
+        },
+        "TaperAngle": {
+          "expression": "0.0 deg",
+          "id": "fusion:0:1126",
+          "name": "d2"
+        }
+      },
+      "root_ordinals": {
+        "profile": 2,
+        "sketch": 3,
+        "solid": 1
+      },
+      "status": "passed",
+      "strict_read_only": true,
+      "user_parameter_count": 0,
+      "volume_mm3": 22.85017781634451
+    }
+  ],
+  "sdk_revision": "1550ab5097b6faa16507fb504052ca64d90ddfed",
+  "vendor_loadable": false
+}

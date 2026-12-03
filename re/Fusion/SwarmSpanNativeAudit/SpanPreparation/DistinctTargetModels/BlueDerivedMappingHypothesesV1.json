@@ -1,0 +1,43 @@
+{
+  "schema": "fusion-direct-modern-preheldout-mapping-assessment-v1",
+  "scope": "one-body texture-free direct-modern fixed opaque finish, native build 2706.1.17, two independent distance-only edit and restore saves",
+  "production_qualified": false,
+  "source_revision": "13a25915cddb72b117ae37354bd86ccfea9deebf",
+  "prepared_sdk_revision": "1ec688c8007977f23b6b0f403dd30fa4267d1904",
+  "blue_native_summary_sha256": "a9744aeebb6273a2fc4d34ae019b6ec62cdd0e46076cb5e131c111da1d014dd4",
+  "blue_exact_driver_replay_sha256": "af44123407603cd263af550470abf25f38cf04a8810329231ae5f58e8ea68919",
+  "ground_truth": {
+    "blue_candidate": "0454ebb1429c50a67c9ce67390a832e141025ecc6b97aa8b9588c74d3fae5106",
+    "green_candidate": "23f2faa5f5d4516f79101df9c45c6d0978d05f08d99d76f30a992c9a4200daba",
+    "frozen_native_intake_sha256": "7e95c57e6dc4dee47ae76bd34b2f4839645352fea668fc333aba3546b84b2e3f",
+    "heldout_payload_access": "no Green saved archive bytes inspected before freezing this request"
+  },
+  "predicates": {
+    "alias": {
+      "candidate": "generated body visual asset directly resolves to unique active PrismOpaque and no Generic record",
+      "distance_only_save": "same body and manager selected root ID as exact candidate, roots resolve one GenericSchema Generic typed materialappearance record and its unique root plus _Post2015 active PrismOpaque partner; unchanged active definition and library, no extra referenced or unreferenced assets beyond scoped role inventory",
+      "schema": "GenericSchema and RenderMaterialSchema on each save exactly match the two Blue schema declarations role for role, including definitions, properties, enums, typed defaults and optional connections; normal archive decoder validates schema closure and field encoding",
+      "instance": "full typed alias definitions and properties match Blue generated aliases after substituting only generic_diffuse from the same save's exact active opaque_albedo; generic_reflectivity_at_0deg independently equals exact active opaque_f0, with no asset connections",
+      "negative_contrasts": [
+        "matching color with nonreciprocal body or manager alias root",
+        "matching material and tone with one altered noncolor alias property or one changed schema default",
+        "same alias role with one-ulp diffuse or reflectance difference from the selected active asset"
+      ]
+    },
+    "texture": {
+      "structural_rule": "one body local LayeredTextureMapping with activeLayer integer zero and exactly layers 2 -> ASMTextureMapping and 3 -> ProceduralWoodTextureMapping; exact unique ownership and no unowned mapping nodes; positive zero axes, absent transforms, three exact equal finite ordered cached bounds, finite procedural origin, boolean initialized flag",
+      "blind_geometry_hypothesis": "all six coordinates of the three mapping caches equal the independently evaluated preceding analytic cylinder AABB bits, separating edited archive from rebuilt baseline and restored archive from current edited state; origin recorded exactly and unqualified because Blue d1 maintains a baseline midpoint while Blue d3 maintains zero",
+      "prior_state": {
+        "Edited.f3d": "independent original baseline row, exact analytic xy/radius and original d1/d3 cap station bits",
+        "Restored.f3d": "independent matching single driver edited row, exact analytic xy/radius and edited d1/d3 cap station bits"
+      },
+      "negative_contrasts": [
+        "move all three caches together by 0.0001 cm without changing previous or current model geometry",
+        "substitute exactly the current saved body bounds for the preceding nonidentical driver state",
+        "leave geometry untouched and change layer role, active layer or one of the mutually linked box copies"
+      ],
+      "consequence": "a failed blind cache hypothesis is retained as a field-level discrepancy; never alter true cap/wire checks, accept a new tolerance after seeing the holdout, authorize general Native Texture edit, or qualify receipt"
+    },
+    "stable_material_metadata": "through every distance-only save the active VersionGUID equals the original active definition and remains unchanged; the inactive false color flag and all four exact stored binary32 cache channel bits remain unchanged"
+  }
+}

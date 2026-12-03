@@ -1,0 +1,16 @@
+{
+  "status": "completed",
+  "artifacts": [
+    {
+      "name": "NativeStage.json",
+      "size": 54765,
+      "sha256": "9a8891e597753393cd480ff5b4006a60213fb37b532157db5d09ea40b40a3028"
+    }
+  ],
+  "job": "1295df78635741bb618133d22763990d",
+  "stage_sha256": "9a8891e597753393cd480ff5b4006a60213fb37b532157db5d09ea40b40a3028",
+  "pid": 41532,
+  "process_creation_filetime": 134406050099689897,
+  "native_status": "passed",
+  "terminal_observed_utc_ns": 1796131435811293800
+}

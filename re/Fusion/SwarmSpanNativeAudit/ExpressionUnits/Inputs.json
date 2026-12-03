@@ -1,0 +1,234 @@
+{
+  "corpus": {
+    "LocalOracle/CircularSpanLifecycle/HeldOutAgainstRecovery.json": "4ea0551ef7e5f9cfb26073d681497fd07d4add11b6fe2059f91e85c3d99b7c2c",
+    "LocalOracle/CircularSpanLifecycle/RoundedAgainstDistance.json": "307a330c0fa45133e5f7c63b2cc0493e3bf79b9107856de989e2a027aed49f3b",
+    "OffsetStart20261127/Capture.json": "cad7c753ebf5b48f46ea2a938fb95de355b0e18ab8560ae4f1d9650b0b29b661",
+    "OffsetStart20261127/Expansion/Capture.json": "f3a11266538d5e4d5b0bfb36fa0c11a1b14bbd9fe896e1e198aff60fa82af6c7",
+    "Reconstruction/CircularSpans/Manifest.json": "b96644df5b71462453736e2c5b1ba7487ca11b0394f5aeabaaebd6f1cac77f9f",
+    "TwoSidedDraft20261127/Capture.json": "2e0e4c68d8bf1aaeedbc0ba7af681698024c3bc5643eb96ec62a7959b95fb2ef",
+    "UnequalAxis20261127/Capture.json": "2bf2a069a8da1105dbd2acad150d7f08472fd608715d3ed9cf0eaccbb7323184"
+  },
+  "git_revision": "f687ee452c79f863b7e4771d640e406b3acdc69e",
+  "native": {
+    "NativeHeldOutAgainstRecovery/HeldOut_DiscTwoSided_against/ControlAfter/NativeStage.json": {
+      "raw_sha256": "aee96005036668496fe5446e2b185e51fcb954d4d99ec7a3911c4f5636b0b823",
+      "transport_sha256": "dded73331094f69e897c4a3027760cf64db168214a8b0dab3b9637309623900f"
+    },
+    "NativeHeldOutAgainstRecovery/HeldOut_DiscTwoSided_against/ControlBefore/NativeStage.json": {
+      "raw_sha256": "c0254bbfbccea0b09b55efc455677a59430cbd2db82377d3a6886a0b708376d0",
+      "transport_sha256": "f1bab73011ca893261af264428fb06f9fbe012bccd3a009b27432136933b18ea"
+    },
+    "NativeHeldOutAgainstRecovery/HeldOut_DiscTwoSided_against/Probe1/Candidate/NativeStage.json": {
+      "raw_sha256": "73fa14afd7a4b9a67c4941ff99eff69447d3a4fb593d766075f1688a20f7238e",
+      "transport_sha256": "261f6b279d71534bccbeed2d3c68afe26ae1e15e51525731721403282fe35849"
+    },
+    "NativeHeldOutAgainstRecovery/HeldOut_DiscTwoSided_against/Probe1/ReopenEdited/NativeStage.json": {
+      "raw_sha256": "88a22ed6a14c3bf20a2c8c25182dbe07f371f1425880557893059b01194671eb",
+      "transport_sha256": "29a6b424d039627761767740fb3063b0b09f36e2c051b384099e4785064e3d27"
+    },
+    "NativeHeldOutAgainstRecovery/HeldOut_DiscTwoSided_against/Probe1/ReopenRestored/NativeStage.json": {
+      "raw_sha256": "ea502decabd8f46c6bc85612cf5ed544a4e75d770b863cea4aac2529754a080a",
+      "transport_sha256": "9162a4762778a0da0a0154cf4207e22a61d4450f64b84d6009d5855d6d4caef1"
+    },
+    "NativeHeldOutAgainstRecovery/HeldOut_DiscTwoSided_against/Probe2/Candidate/NativeStage.json": {
+      "raw_sha256": "21191c21e61767ac36b0a78bafa0e0ba01c253c81b75b217d863494efc37ac17",
+      "transport_sha256": "0c40152ae0ab9717d180b38bfd8543a168583118e27670c06222d20c16478077"
+    },
+    "NativeHeldOutAgainstRecovery/HeldOut_DiscTwoSided_against/Probe2/ReopenEdited/NativeStage.json": {
+      "raw_sha256": "2ea4652d5f88964bdf7ef4c9a7fc317dcc4f2c7f7a9c782dcf11a24f8776d9dc",
+      "transport_sha256": "1342877759d29b07a61b5fef14998901dd5fc01b382e775017073396e2c15957"
+    },
+    "NativeHeldOutAgainstRecovery/HeldOut_DiscTwoSided_against/Probe2/ReopenRestored/NativeStage.json": {
+      "raw_sha256": "22c1419b5fca9924a1bf6ff012ddf4edeb1a35b202e68b912d43ebf9735dd913",
+      "transport_sha256": "b78b78bd3b9fb097c14fff75a5af072630a0d0e0155ea1a98e6fa34d6b4036e0"
+    },
+    "NativeHeldOutFlip/HeldOut_DiscFlip_along/ControlAfter/NativeStage.json": {
+      "raw_sha256": "9e3d7e66ae0a7617f759541fc39ee32c0782e636041bc33ea54d8817192da87b",
+      "transport_sha256": "f0e16228224ab1d25edc88d893e171881a3ab6ac64df974eb287571dda69f09d"
+    },
+    "NativeHeldOutFlip/HeldOut_DiscFlip_along/ControlBefore/NativeStage.json": {
+      "raw_sha256": "b6058f8bea013d3fe05f12218301bd2ef4723f5509a16e33ec7e9ed6597bb1d8",
+      "transport_sha256": "f2c2c0c9295ad757d382c92262dd1743d52ee051cc0e3c929e6e786a9d380dd3"
+    },
+    "NativeHeldOutFlip/HeldOut_DiscFlip_along/Probe1/Candidate/NativeStage.json": {
+      "raw_sha256": "973c0c3b2669b98b0efbf0e3494bbc668cd71cc394787b750ba57292c0574680",
+      "transport_sha256": "95713839fccea4fbc180f3f040cb8aeb8bdb919a3637df33b94990b7d30e5912"
+    },
+    "NativeHeldOutFlip/HeldOut_DiscFlip_along/Probe1/ReopenEdited/NativeStage.json": {
+      "raw_sha256": "c7b3aa1c881204eb10412bacbbf80e33844d0c06bb611fdfb3949fd2f7690d4a",
+      "transport_sha256": "1552152565ff50aae850554853106b3fce93b81d7414378b25982107850f9257"
+    },
+    "NativeHeldOutFlip/HeldOut_DiscFlip_along/Probe1/ReopenRestored/NativeStage.json": {
+      "raw_sha256": "3bfb2cdd58bb2a05f140022fd61862453f0789600909ae0edfd820bfe0193756",
+      "transport_sha256": "14e89cf42bbf569b1cf13148f6f11a919ae6ef98cfc9cd34d4391e9c792c47fa"
+    },
+    "NativeRaw/HeldOut_DiscSymmetric_along/ControlAfter/NativeStage.json": {
+      "raw_sha256": "2fbcd0178b3bb3329188feb1ad349dd6f72a0ff7a04e340693031134e630db2b",
+      "transport_sha256": "3d63798c6a9035a1c723238ee7c841c4241f6c0c59c8ee8841f4ff8c1fe7b8c6"
+    },
+    "NativeRaw/HeldOut_DiscSymmetric_along/ControlBefore/NativeStage.json": {
+      "raw_sha256": "8d9476d71ca00ffaa76d16667ca7892f66028de9492f4d9ce9d0f24bf45e5a27",
+      "transport_sha256": "08c93e98255232ea9034d1a057c7359b696cb72a445aa73609555b09e8b979ca"
+    },
+    "NativeRaw/HeldOut_DiscSymmetric_along/Probe1/Candidate/NativeStage.json": {
+      "raw_sha256": "e620a8383e41a482a8f1f8667847e83866df77cc3d8cef0cda1260d5872c0be2",
+      "transport_sha256": "87dd49e9cf95d452cebce506c8857e497d808876895472aebcafab09f5d17c6c"
+    },
+    "NativeRaw/HeldOut_DiscSymmetric_along/Probe1/ReopenEdited/NativeStage.json": {
+      "raw_sha256": "98c04228d2e80589bf815a5d88a3020103dfd9bb680060f72778146db698e422",
+      "transport_sha256": "4dc255dc81b768c67ef74616be62d2ba25385cea16656ac22cc6001dbd7fe636"
+    },
+    "NativeRaw/HeldOut_DiscSymmetric_along/Probe1/ReopenRestored/NativeStage.json": {
+      "raw_sha256": "745bc04056dce2d02bc04d1662ea6546885e3dfab795ce889d4cda79af2d09e6",
+      "transport_sha256": "36b8c1e350e0a0e399b762f25b4d790971c4b1bc78266f4fe8f80b4a59b0bc75"
+    },
+    "NativeRaw/HeldOut_DiscTwoSided_along/ControlAfter/NativeStage.json": {
+      "raw_sha256": "6fc3a8410d8821b745a9d925201fcef026e55698e0d292487839478141436f8c",
+      "transport_sha256": "efc855cf1035d8a7f83a0e01a14f9c76e1c43c6d7bb58e8143abe1de08b42358"
+    },
+    "NativeRaw/HeldOut_DiscTwoSided_along/ControlBefore/NativeStage.json": {
+      "raw_sha256": "2910b4cfb5b39d4922d85fef3294f7fa80b9d9f50a49ada10d17e4b583d640ed",
+      "transport_sha256": "cdfc18658cd3ff21bcccf88a684641801c8385cffeda213bddaac13b769c6c40"
+    },
+    "NativeRaw/HeldOut_DiscTwoSided_along/Probe1/Candidate/NativeStage.json": {
+      "raw_sha256": "f588e787d8f210f47b856f665b823cf37a46613fc13b38eb8cccf01686f68c38",
+      "transport_sha256": "0fdb7fff5d0f2dcafe6bb856da7ea668700e11f31ff218146ff21bf586e70c76"
+    },
+    "NativeRaw/HeldOut_DiscTwoSided_along/Probe1/ReopenEdited/NativeStage.json": {
+      "raw_sha256": "4484c297a4af42e81dca3308d3af44afed31c45a33944653f7530cba5521ca2a",
+      "transport_sha256": "1dd9e9386cbb22a66ef455d16eb765a55f71718dae15ba25d3b8ae8328b631a7"
+    },
+    "NativeRaw/HeldOut_DiscTwoSided_along/Probe1/ReopenRestored/NativeStage.json": {
+      "raw_sha256": "714cb9f9cc71e5270755c4e48b8adf1eba2ab6168217ee05f17402d1c14ac180",
+      "transport_sha256": "b0401c199bc0c65c2b3f59d10274b584e4d04a9bba81629f3763b813308071c4"
+    },
+    "NativeRaw/HeldOut_DiscTwoSided_along/Probe2/Candidate/NativeStage.json": {
+      "raw_sha256": "8646f2501e025ef404f5d6174d5feabd489d19f3cc25a1911181a638cc2eef23",
+      "transport_sha256": "4b491f00aa5384a6ead7cf745c5cfb9b2011414b35e6259c9df12c064cb16fc9"
+    },
+    "NativeRaw/HeldOut_DiscTwoSided_along/Probe2/ReopenEdited/NativeStage.json": {
+      "raw_sha256": "b7f4e4b1cfc996716ebde34eeb74e87261a0c63945e10edc91728f8ce2eaec04",
+      "transport_sha256": "486ee0683059ad9a8a39e4bf5ef04ece7f3afd1ab65742f9aa8b0caaefe6fe98"
+    },
+    "NativeRaw/HeldOut_DiscTwoSided_along/Probe2/ReopenRestored/NativeStage.json": {
+      "raw_sha256": "705d5e8dd42f5b6849deaa1f7b91089aa849c03de66f933d99fbe3e97a96239a",
+      "transport_sha256": "2f8640d34601e95578d497c29b929ae71b703ac0fbab86b620c330a69c1c6b80"
+    },
+    "NativeRaw/Original_DiscFlip_along/ControlAfter/NativeStage.json": {
+      "raw_sha256": "cf6ef00dd4741ef0e98cdbe38268e7679ec3593b77a281107018a199e22f79a6",
+      "transport_sha256": "8bf26a64c79286beb2517fdfeba7c4f872b26d8a5d4031a2095701906c5afb51"
+    },
+    "NativeRaw/Original_DiscFlip_along/ControlAfterRecovery/NativeStage.json": {
+      "raw_sha256": "8c556865724c666f01ca79b0642aeb2496b543ec86900461763d81815f976357",
+      "transport_sha256": "265d67c398fb2773daf9aea93685c28a59df5c2b2ed3f2f1f988221c38f2f91b"
+    },
+    "NativeRaw/Original_DiscFlip_along/ControlBefore/NativeStage.json": {
+      "raw_sha256": "a35b936909c64323aa0a61e277636702576a674a5ad106844cfd0c1f9be3f20c",
+      "transport_sha256": "bbaf5ffbb70150806c60e7ddc535714a589bc1d605d0edd750e0db823aa0fc50"
+    },
+    "NativeRaw/Original_DiscFlip_along/Probe1/Candidate/NativeStage.json": {
+      "raw_sha256": "45e86316356c6f9a09bb34fd290f90daa20ecf937527207c0cd7dc3667ac4d7a",
+      "transport_sha256": "159d95640a74fab799b834b31afab1a5ad05fbc5c0c92138caac1dcb5eccc64a"
+    },
+    "NativeRaw/Original_DiscFlip_along/Probe1/CandidateHistoricalNumericType/NativeStage.json": {
+      "raw_sha256": "60af119f1e06af2f222d0f883b3884a41dbedf84108523c12bfec5385cdfbe4d",
+      "transport_sha256": "d7319448475291dbf218a2500715bedbe5d88275b406a5c25c09f2d66ebd9bbb"
+    },
+    "NativeRaw/Original_DiscFlip_along/Probe1/ReopenEdited/NativeStage.json": {
+      "raw_sha256": "fb5cf30e7b2aeff838239ea5062db95d21fa5b91a223d717ebb93408e1c83f4f",
+      "transport_sha256": "f42496fda8cf0d3cb30cadea486d6b955b9c54dd7e2337986ee68dda6840f9bd"
+    },
+    "NativeRaw/Original_DiscFlip_along/Probe1/ReopenRestored/NativeStage.json": {
+      "raw_sha256": "b4824cf6e2da6e1b180a35cf6584f66ba6367059cea8a9606523d6e1a3bb1953",
+      "transport_sha256": "4cf545f3746efc370f942c9325a1b37698fcfcfc0008c3af7044ad9cb450c8f0"
+    },
+    "NativeRaw/Original_DiscSymmetric_along/ControlAfter/NativeStage.json": {
+      "raw_sha256": "eccb1886787d08c97858c89ec5cb099f1999d7c479af947249762734478ddf01",
+      "transport_sha256": "8bb5432af733c15bdda35784a8054994b93be0931e4ed424a281f3410e0eebc2"
+    },
+    "NativeRaw/Original_DiscSymmetric_along/ControlBefore/NativeStage.json": {
+      "raw_sha256": "d8ee2144af2f0f4aa32ace665ab03ec3c9e4b89ce3ed0223a34dbc104773a43e",
+      "transport_sha256": "426c413c6e8abfbfc257eb00e1ed2dc2797ab90899145b24c3c007e87cd814ab"
+    },
+    "NativeRaw/Original_DiscSymmetric_along/Probe1/Candidate/NativeStage.json": {
+      "raw_sha256": "ba89521c9b7cce1ac3cd978eaf940ada88103d648fa16ade31638e9450bc008c",
+      "transport_sha256": "1528d4c53c25de41f76af126460c5b30a934374787916435fdf9e4e61118b83a"
+    },
+    "NativeRaw/Original_DiscSymmetric_along/Probe1/ReopenEdited/NativeStage.json": {
+      "raw_sha256": "5a02cad7536b8d373b5181e3d1069157b39ef4c8bec08ee786bea944bc41ef39",
+      "transport_sha256": "336475d1bb377037e9cd2167645dcdb7c105822f91545695ca4891a24a99e187"
+    },
+    "NativeRaw/Original_DiscSymmetric_along/Probe1/ReopenRestored/NativeStage.json": {
+      "raw_sha256": "befb23d7ca460d804fe6201a2f60bba3a79d92e441c3bfa9109cf9cf366bfdb2",
+      "transport_sha256": "732fe81b03e73837f063c9694036668c4783a9a1759e3e88f643a1471ae06185"
+    },
+    "NativeRaw/Original_DiscTwoSided_against/ControlAfter/NativeStage.json": {
+      "raw_sha256": "7c72338c88b449e7cec7f31c5fae7b3ddd0e9256254720b2b0b6f4ab8f97bc1b",
+      "transport_sha256": "62c548a3a140cd8d8e0d59211461abd848f2dd9e38a81c2c3e350bf49f1be1d0"
+    },
+    "NativeRaw/Original_DiscTwoSided_against/ControlAfterRecovery/NativeStage.json": {
+      "raw_sha256": "1d940d1327968bfa64d97acbafe5d8cfdee86342652c7414a511761a89aedabf",
+      "transport_sha256": "98acfa2d5a6fd73095fa18f82dc6490d8339d960a016c0c606331e5de6e76573"
+    },
+    "NativeRaw/Original_DiscTwoSided_against/ControlBefore/NativeStage.json": {
+      "raw_sha256": "89164e6ac4433e2a335aded1f392292187e7c53e2d3055da5877847034c99d46",
+      "transport_sha256": "dfaa661aa5ba7df06c2e23bb91d82a4a4f6273c41af9635d9b803c8f0209929f"
+    },
+    "NativeRaw/Original_DiscTwoSided_against/Probe1/Candidate/NativeStage.json": {
+      "raw_sha256": "81667c2044b78541c03d2b8e186a6b476f3c2c6dbacaf6ef87308000eb0d0a10",
+      "transport_sha256": "2deeff383a1711a74371a07f553d1b98fbcc781440b768cfb0b633522c25e311"
+    },
+    "NativeRaw/Original_DiscTwoSided_against/Probe1/ReopenEdited/NativeStage.json": {
+      "raw_sha256": "d75e6e1782870982af7646d77599a6b9f75bd67aa5ee839ae8746e86425e286f",
+      "transport_sha256": "cba0d4dd695d58d1b92c93039a1807c3bb3aee44d18927c326e9f070d668f8ae"
+    },
+    "NativeRaw/Original_DiscTwoSided_against/Probe1/ReopenRestored/NativeStage.json": {
+      "raw_sha256": "efe512b25aee6836f2e717121abe4742737081ffa2926a8792a036e7d96d8cfe",
+      "transport_sha256": "b6cb7def9325bc1cc0519aacb473a294c35acc8bd4c9fba75c752f736f27c961"
+    },
+    "NativeRaw/Original_DiscTwoSided_against/Probe2/Candidate/NativeStage.json": {
+      "raw_sha256": "f422a48f13ba5abfab7fc198206ab64abbc744a5e52e5d2a7e49e255f79b8a50",
+      "transport_sha256": "4c2b0bf8e3ddda762a2ba4e1adbaebc3be86ed6342f4bbd752985edf2f89eaeb"
+    },
+    "NativeRaw/Original_DiscTwoSided_against/Probe2/ReopenEdited/NativeStage.json": {
+      "raw_sha256": "290fee997e0f86c56cb400f915b9afd950097f1a4cf25097aa8cff9eb72ee430",
+      "transport_sha256": "81034f10445b2f271afd8c11b616eb3bab9c14a11f1bc0f6153cdf811126671c"
+    },
+    "NativeRaw/Original_DiscTwoSided_against/Probe2/ReopenRestored/NativeStage.json": {
+      "raw_sha256": "9d15a3c95ea3f067659324db4293381ba5b24d55fa52854c2a056004e0db8493",
+      "transport_sha256": "0be8ee067a099a8e2471765197071184d8fa0edf3635dff4a8e94986586656ef"
+    },
+    "NativeRaw/Original_DiscTwoSided_along/ControlAfter/NativeStage.json": {
+      "raw_sha256": "b2feb16a4008f3fc07c06ceaf889e785020541f467e8e6e6108aa87cea4e46c3",
+      "transport_sha256": "61849f23686639a118136a5284ac8de2885f0fb7d20318e741d63b7401af215d"
+    },
+    "NativeRaw/Original_DiscTwoSided_along/ControlBefore/NativeStage.json": {
+      "raw_sha256": "9181b468565c8254910c836fe4c28c4a2584f62d49dfe518bad0107b1a7e9e9b",
+      "transport_sha256": "cd9ed20f175b64540ab0bcc22676a6f5bce87223f9c492ac14665fce144a9799"
+    },
+    "NativeRaw/Original_DiscTwoSided_along/Probe1/Candidate/NativeStage.json": {
+      "raw_sha256": "795ab330be837d284dc5af0f405e86e51bcff40dfebac1e0f1ed6ea07a256a39",
+      "transport_sha256": "45d11a9aec0d6de7d2b34a49997d431fd5761e0bac5d3ddee861a60c7ff9ce62"
+    },
+    "NativeRaw/Original_DiscTwoSided_along/Probe1/ReopenEdited/NativeStage.json": {
+      "raw_sha256": "f91d58c9d3c3e81ef7d3dcf41d998f855d7e706899270ba807a4ebcb785875a5",
+      "transport_sha256": "642531a673f1b97bda094be22f2cf6ac5504441c2eeb7e1e79ed84141fd164ce"
+    },
+    "NativeRaw/Original_DiscTwoSided_along/Probe1/ReopenRestored/NativeStage.json": {
+      "raw_sha256": "4931dcbcf8ae4ba91f9a81cdcb83864788ab806e71e93a64b9922fd8dbceaa6f",
+      "transport_sha256": "4bbc23c218941c3038b51208b585d6123213b8521923fe6aa79adc85e02e59a4"
+    },
+    "NativeRaw/Original_DiscTwoSided_along/Probe2/Candidate/NativeStage.json": {
+      "raw_sha256": "d5be54cbd1c7d9501f24e55be84f5158fe62a17f7eeec391889b95614200cef4",
+      "transport_sha256": "65ce8e6030f65f5ea4b1908cd26a0a6d992cb305b076bf3a132481447b892cd1"
+    },
+    "NativeRaw/Original_DiscTwoSided_along/Probe2/ReopenEdited/NativeStage.json": {
+      "raw_sha256": "c399dc259e54fe5a3402781c8b14b8245c9536a9aa63b29101d2fc4ac3679598",
+      "transport_sha256": "61b69c4de7e9c184d64abd08bed7f17322ab685fb82a13f98d781d820d88ded6"
+    },
+    "NativeRaw/Original_DiscTwoSided_along/Probe2/ReopenRestored/NativeStage.json": {
+      "raw_sha256": "13764d23fcbbeebe805e32a68b35df9e62a625fc5fec1b60ee9de32f6c4243f5",
+      "transport_sha256": "c741cdd47500e88d0564459027a409c218a0ad618998bce6719de20d0f49a18a"
+    }
+  }
+}

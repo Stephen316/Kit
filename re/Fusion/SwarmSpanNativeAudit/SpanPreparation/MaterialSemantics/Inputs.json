@@ -1,0 +1,41 @@
+{
+  "sdk_revision": "525d11bde671df07ada9c95fba5f9a582b9cbc75",
+  "archives": [
+    {
+      "case": "CyanPrepared",
+      "category": "prepared",
+      "path": "SwarmFusionPublicSpanEndpointNative20261201/PaletteCyanDiscovery.f3d",
+      "sha256": "49e60d1e556b766be3ff3a28ebf54b93d2217421ae2587620d4df62b08f5d189"
+    },
+    {
+      "case": "CyanRestored",
+      "category": "restored",
+      "path": "SwarmNativeModelOnlyLifecycle20261201/PublicEndpointPaletteCyanDiscovery/Probe1Candidate/Restored.f3d",
+      "sha256": "f9ef5efbed58a8aebad3c0a719e26611ad2514431c4a7ac01f4a1c91da1d8f59"
+    },
+    {
+      "case": "RedPrepared",
+      "category": "prepared",
+      "path": "SwarmFusionPublicSpanEndpointNative20261201/PaletteRedHoldout.f3d",
+      "sha256": "c78b18026eeeea60f24a10d03a22e6e692f232b5a6d5d01506cd42396e47d218"
+    },
+    {
+      "case": "RedRestored",
+      "category": "restored",
+      "path": "SwarmNativeModelOnlyLifecycle20261201/PublicEndpointPaletteRedHoldout/Probe1Candidate/Restored.f3d",
+      "sha256": "0e22f314b17d379c4033acf5b0420a670f11288a6a32a983723a351d257667a3"
+    },
+    {
+      "case": "CyanBodyOverride",
+      "category": "body_override",
+      "path": "SwarmNativeModelOnlyLifecycle20261201/EndpointOpaqueCyanControl/ControlOnly/Control.f3d",
+      "sha256": "62d118ae7cc3878b1f5df48b38f1ac8cf533041b59ef1bddd850d180b5403663"
+    },
+    {
+      "case": "StockInherited",
+      "category": "stock_inherited",
+      "path": "SwarmNativeModelOnlyLifecycle20261201/EndpointStockIntrinsicColorPropagation/ControlOnly/Control.f3d",
+      "sha256": "d639fca4cf823f27c318e9270f3dfc0f6e32aaf2b4057d303d6226ae82e5ee5a"
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "status": "model_only_unmeasured",
+  "cases": [
+    {
+      "case": "HalfVioletDiscovery",
+      "held_out": false,
+      "title": "Centered violet independent span",
+      "sketch_name": "Violet displaced circle",
+      "feature_name": "Violet symmetric half",
+      "body_name": "Violet centered solid",
+      "center_mm": [-26.3125, 53.6875],
+      "radius_mm": 4.1875,
+      "along_expression": "14.170090 mm",
+      "edit_expression": "17.2375 mm",
+      "material": {"name": "Preparation violet endpoint", "density_kg_per_m3": 1795.0, "rgba": [1.0, 0.0, 1.0, 1.0]}
+    },
+    {
+      "case": "HalfWhiteHoldout",
+      "held_out": true,
+      "title": "Centered white independent holdout",
+      "sketch_name": "White displaced circle",
+      "feature_name": "White symmetric half",
+      "body_name": "White shallow solid",
+      "center_mm": [63.375, -18.5625],
+      "radius_mm": 14.8125,
+      "along_expression": "2.6813400 mm",
+      "edit_expression": "3.71500 mm",
+      "material": {"name": "Preparation white endpoint", "density_kg_per_m3": 2095.0, "rgba": [1.0, 1.0, 1.0, 1.0]}
+    }
+  ]
+}

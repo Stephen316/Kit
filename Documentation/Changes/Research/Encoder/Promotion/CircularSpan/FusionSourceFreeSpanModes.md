@@ -1,0 +1,11 @@
+# Generate symmetric and reverse Fusion spans from model inputs
+
+The research constructor generates a single untapered circular XY extrusion in symmetric total-distance and symmetric per-side modes. Both modes retain one owned distance, one shared zero taper and no user parameter. A 21 mm total request puts caps at ±10.5 mm. A 21 mm per-side request puts them at ±21 mm. The literal remains 21 mm in both documents.
+
+Use the [symmetric generation procedure](../../../../../../re/Fusion/SourceFreeSpanEdit/Symmetric.md) with a new output path. The constructor derives both geometry and save ownership from the request and opens no native archive as a template. Five cases passed strict reading, typed re-emission and neutral JSON comparison. Three independently authored native controls matched the generated mode and geometry offline. Ten serialized wrong-mode and wrong-binding variants refused. Four invalid model requests also refused.
+
+The strict SDK reads these designs for inspection. Public writer admission still requires native open, rebuild, independent edit, restoration, both saves, fresh reopen and effective material and appearance measurements against healthy controls.
+
+The [reverse generation procedure](../../../../../../re/Fusion/SourceFreeSpanEdit/Reverse.md) covers a negative one-sided literal. It places the other cap on the profile plane and generates both sets of zero-rim sketch link witnesses from computed ownership. Four cases passed typed and neutral readback. Two independently authored native controls matched offline, and eight malformed archives and four invalid requests refused. CLI inspection passed and export refused without touching the destination. The source-free reverse candidates require their own native witnesses.
+
+The [independent verification](../../../../../../re/Fusion/SwarmSpanNativeAudit/ModelOnly/README.md) passed nine predeclared requests, including six sealed holdouts. The SDK and CLI agreed on the persisted graph, both rejected all 18 malformed binding archives, and export refusal preserved the destination. The largest geometry difference was three ULPs. The retained receipts bind candidate-specific material, appearance, and edit and restoration expectations.

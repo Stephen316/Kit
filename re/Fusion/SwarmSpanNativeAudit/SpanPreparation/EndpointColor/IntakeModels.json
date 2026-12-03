@@ -1,0 +1,117 @@
+{
+  "application_usable": false,
+  "cases": [
+    {
+      "admitted_neutral_model": true,
+      "case": "PaletteCyanDiscovery",
+      "density_kg_per_m3": 1685.0,
+      "expected_effective_appearance_bytes": [
+        0,
+        255,
+        255,
+        255
+      ],
+      "expected_opacity_byte": 255,
+      "expected_opaque_albedo_colorproperty_bytes": [
+        0,
+        255,
+        255,
+        255
+      ],
+      "expected_saved_finish": {
+        "opaque_translucency": false,
+        "surface_albedo_rgba": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "surface_roughness": 0.2
+      },
+      "file": "PaletteCyanDiscovery.json",
+      "held_out": false,
+      "material_name": "Preparation endpoint cyan",
+      "native_candidate_generated": false,
+      "portable_rgba": [
+        0.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "portable_rgba_binary64": [
+        "0x0.0p+0",
+        "0x1.0000000000000p+0",
+        "0x1.0000000000000p+0",
+        "0x1.0000000000000p+0"
+      ],
+      "rgba_bytes": [
+        0,
+        255,
+        255,
+        255
+      ],
+      "source_sha256": "fab778357cbde579cd668256196f24a395c4c5b7fbb8ae26fb663f5d0b7a05d7"
+    },
+    {
+      "admitted_neutral_model": true,
+      "case": "PaletteRedHoldout",
+      "density_kg_per_m3": 2225.0,
+      "expected_effective_appearance_bytes": [
+        255,
+        0,
+        0,
+        255
+      ],
+      "expected_opacity_byte": 255,
+      "expected_opaque_albedo_colorproperty_bytes": [
+        255,
+        0,
+        0,
+        255
+      ],
+      "expected_saved_finish": {
+        "opaque_translucency": false,
+        "surface_albedo_rgba": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "surface_roughness": 0.2
+      },
+      "file": "PaletteRedHoldout.json",
+      "held_out": true,
+      "material_name": "Preparation endpoint red",
+      "native_candidate_generated": false,
+      "portable_rgba": [
+        1.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "portable_rgba_binary64": [
+        "0x1.0000000000000p+0",
+        "0x0.0p+0",
+        "0x0.0p+0",
+        "0x1.0000000000000p+0"
+      ],
+      "rgba_bytes": [
+        255,
+        0,
+        0,
+        255
+      ],
+      "source_sha256": "6d0e65ee9a1abaff2220de90acfaa13958f56e58a65df2ca0f8de4d7267c992d"
+    }
+  ],
+  "earlier_model_sha256": {
+    "AmberDiscovery": "97eb3697c44ad9c38309c31e86a206a0f19c1284d0ec20c0d971b5adb3824466",
+    "ByteIndigoDiscovery": "b8a3c8f9e5669f9cd58bf1178afa6afc3b166b2d0bb08599d79c18f0f343eb5e",
+    "ByteRedwoodHoldout": "6c61fc599bc5dd91d729ff91cceea390f49b3178f6183b339162b5c070f3ffcd",
+    "TealHoldout": "ccee367992b5b77da08b9186bc93f3e3796254d3b8bed3b8ca7fbefc3d03d977"
+  },
+  "expectations_sha256": "0166ff48365126f9def094c3843e0b4ac6fc503cbb5d34f76177ec00b9dc9afa",
+  "plan_sha256": "b739e54853a51b47d6c9b8ffd0d2bdb7329cb36e0f265b97ec9d32ec7e6407e0",
+  "sdk_revision": "5db8d7467b364aaefccfe3a3049aa07449b8f978",
+  "vendor_loadable": false
+}

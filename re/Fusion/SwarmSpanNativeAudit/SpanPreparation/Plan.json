@@ -1,0 +1,36 @@
+{
+  "schema": 1,
+  "status": "prospective_unmeasured",
+  "configuration_id": "default",
+  "source": {"format_id": "interchange.json", "path": "", "sha256": ""},
+  "cases": [
+    {
+      "case": "AmberDiscovery",
+      "held_out": false,
+      "title": "Public preparation amber discovery",
+      "sketch_name": "Displaced amber circle",
+      "feature_name": "Amber unequal span",
+      "body_name": "Amber measured cylinder",
+      "center_mm": [-13.3125, 6.125],
+      "radius_mm": 3.375,
+      "along_expression": "18.366 mm",
+      "against_expression": "6.425 mm",
+      "material": {"name": "Preparation amber matte", "density_kg_per_m3": 1260.0, "rgba": [0.75, 0.5, 0.25, 1.0]},
+      "probes": {"d1": "21.119 mm", "d3": "8.375 mm"}
+    },
+    {
+      "case": "TealHoldout",
+      "held_out": true,
+      "title": "Public preparation sealed teal",
+      "sketch_name": "Displaced teal circle",
+      "feature_name": "Teal unequal span",
+      "body_name": "Teal measured cylinder",
+      "center_mm": [37.75, -21.3125],
+      "radius_mm": 7.5625,
+      "along_expression": "4.61500 mm",
+      "against_expression": "30.675 mm",
+      "material": {"name": "Preparation teal finish", "density_kg_per_m3": 1875.0, "rgba": [0.25, 0.75, 0.5, 1.0]},
+      "probes": {"d1": "8.122 mm", "d3": "24.52 mm"}
+    }
+  ]
+}

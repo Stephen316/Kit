@@ -10,7 +10,9 @@ from convert.adapters.Fusion.Native.Graph.NativeNode import NativeNode
 
 # a coincident matrix cannot substitute for the actual owned origin plane recipe
 def CheckFrameRef(
-    Graph: NativeGraph, Context: ExtrudeContext
+    Graph: NativeGraph,
+    Context: ExtrudeContext,
+    Names: tuple[str, ...] = ("XY", "XZ"),
 ) -> tuple[NativeNode, NativeNode, NativeNode]:
     Matrix = ResolveField(
         Graph, Context.SketchFeature, "rSketchPlaneMatrix", "DRMatrix"
@@ -31,7 +33,7 @@ def CheckFrameRef(
         or Graph.Resolve(Origin.Fields["rParent"]) != Context.Component
     ):
         raise ValueError("Native dual frame does not select the owned origin datum")
-    if Datum.Fields["originName"] not in ("XY", "XZ"):
+    if Datum.Fields["originName"] not in Names:
         raise ValueError("Native dual frame requires a qualified principal datum")
     RequireFields(Datum, {"isOrigin": True, "rDcNode": None})
     if (

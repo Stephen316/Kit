@@ -1,0 +1,65 @@
+{
+  "schema": 3,
+  "state": "unmeasured",
+  "producer_and_sdk": "5db8d7467b364aaefccfe3a3049aa07449b8f978",
+  "producer_entry_git_blob_sha256": "138a76fe9d9d3d3007b9ef6ebf822646180ff8694241502d59262e9e7a5eaf00",
+  "python": "3.14.6",
+  "intake_sha256": "b1585291f55e5c114b867ba24b0b094bfaacc0e538362622580ea92ab53d0cda",
+  "required_fusion_build": "2706.1.17",
+  "model_index_sha256": "085f1692916633532334ab52b2dcd7486031f3ae3a7d9e1b5bb9709c5edd36e2",
+  "plan_sha256": "b739e54853a51b47d6c9b8ffd0d2bdb7329cb36e0f265b97ec9d32ec7e6407e0",
+  "expected_geometry_sha256": "0166ff48365126f9def094c3843e0b4ac6fc503cbb5d34f76177ec00b9dc9afa",
+  "finish_schema_sha256": "20a665a9ea4250d2a6d9b416dc8bc280a7d858bfc105377599be71305a8a80ff",
+  "cases": [
+    {
+      "file": "PaletteCyanDiscovery.f3d",
+      "bytes": 97163,
+      "sha256": "49e60d1e556b766be3ff3a28ebf54b93d2217421ae2587620d4df62b08f5d189",
+      "model_sha256": "fab778357cbde579cd668256196f24a395c4c5b7fbb8ae26fb663f5d0b7a05d7",
+      "held_out": false,
+      "matching_rgba_bytes": [
+        0,
+        255,
+        255,
+        255
+      ],
+      "source_rgba_binary64": [
+        "0x0.0p+0",
+        "0x1.0000000000000p+0",
+        "0x1.0000000000000p+0",
+        "0x1.0000000000000p+0"
+      ],
+      "expected_saved_rgba_binary32": [
+        "00000000",
+        "3f800000",
+        "3f800000",
+        "3f800000"
+      ]
+    },
+    {
+      "file": "PaletteRedHoldout.f3d",
+      "bytes": 97139,
+      "sha256": "c78b18026eeeea60f24a10d03a22e6e692f232b5a6d5d01506cd42396e47d218",
+      "model_sha256": "6d0e65ee9a1abaff2220de90acfaa13958f56e58a65df2ca0f8de4d7267c992d",
+      "held_out": true,
+      "matching_rgba_bytes": [
+        255,
+        0,
+        0,
+        255
+      ],
+      "source_rgba_binary64": [
+        "0x1.0000000000000p+0",
+        "0x0.0p+0",
+        "0x0.0p+0",
+        "0x1.0000000000000p+0"
+      ],
+      "expected_saved_rgba_binary32": [
+        "3f800000",
+        "00000000",
+        "00000000",
+        "3f800000"
+      ]
+    }
+  ]
+}

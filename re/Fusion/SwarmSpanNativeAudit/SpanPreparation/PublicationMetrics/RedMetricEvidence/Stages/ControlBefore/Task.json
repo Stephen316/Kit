@@ -1,0 +1,167 @@
+{
+  "case": "PaletteRedHoldout",
+  "build": "2706.1.17",
+  "expected": {
+    "parameters": [
+      {
+        "name": "d1",
+        "role": "AlongDistance",
+        "unit": "mm",
+        "value": 0.6513,
+        "expression": "6.51300 mm"
+      },
+      {
+        "name": "d2",
+        "role": "TaperAngle",
+        "unit": "deg",
+        "value": 0.0,
+        "expression": "0.0 deg"
+      },
+      {
+        "name": "d3",
+        "role": "AgainstDistance",
+        "unit": "mm",
+        "value": 3.4255000000000004,
+        "expression": "34.255 mm"
+      },
+      {
+        "name": "d4",
+        "role": "Side2TaperAngle",
+        "unit": "deg",
+        "value": 0.0,
+        "expression": "0.0 deg"
+      }
+    ],
+    "bodies": [
+      {
+        "name": "Red endpoint cylinder",
+        "solid": true,
+        "faces": 3,
+        "edges": 2,
+        "vertices": 2,
+        "surface_types": [
+          0,
+          0,
+          1
+        ],
+        "area_cm2": 5.9040048913683405,
+        "volume_cm3": 0.6128658218531139,
+        "center_cm": [
+          4.1625,
+          -2.91875,
+          -1.3871
+        ],
+        "min_cm": [
+          3.94375,
+          -3.1375,
+          -3.4255000000000004
+        ],
+        "max_cm": [
+          4.38125,
+          -2.7,
+          0.6513
+        ],
+        "mass_kg": 0.0013636264536231782,
+        "material": {
+          "name": "Preparation endpoint red"
+        },
+        "density_kg_per_cm3": 0.002225,
+        "appearance": {
+          "name": "Preparation endpoint red Appearance"
+        },
+        "appearance_rgba": [
+          255,
+          0,
+          0,
+          255
+        ]
+      }
+    ],
+    "timeline": [
+      {
+        "name": "Displaced red circle",
+        "health": 0,
+        "message": ""
+      },
+      {
+        "name": "Red unequal span",
+        "health": 0,
+        "message": ""
+      }
+    ],
+    "parametric": true,
+    "profiles": [
+      1
+    ],
+    "user_parameter_count": 0,
+    "literal_bits": {
+      "driver_cm": {
+        "d3": "0x1.b676c8b439582p+1",
+        "d1": "0x1.4d77318fc5048p-1"
+      },
+      "cap_cm": [
+        "-0x1.b676c8b439582p+1",
+        "0x1.4d77318fc5048p-1"
+      ]
+    },
+    "expected_feature_owner": "Red unequal span"
+  },
+  "spec": {
+    "case": "PaletteRedHoldout",
+    "held_out": true,
+    "title": "Public preparation red endpoint holdout",
+    "sketch_name": "Displaced red circle",
+    "feature_name": "Red unequal span",
+    "body_name": "Red endpoint cylinder",
+    "center_mm": [
+      41.625,
+      -29.1875
+    ],
+    "radius_mm": 2.1875,
+    "along_expression": "6.51300 mm",
+    "against_expression": "34.255 mm",
+    "material": {
+      "name": "Preparation endpoint red",
+      "density_kg_per_m3": 2225.0,
+      "rgba_bytes": [
+        255,
+        0,
+        0,
+        255
+      ]
+    },
+    "probes": {
+      "d1": "9.907 mm",
+      "d3": "28.1825 mm"
+    },
+    "x_mm": 41.625,
+    "y_mm": -29.1875,
+    "mode": "literal_two_sided",
+    "frozen_finish": {
+      "surface_albedo_colorspace": "colorspace_not_specified",
+      "surface_albedo_urn": "",
+      "surface_anisotropy": 0.0,
+      "surface_anisotropy_urn": "",
+      "surface_cutout_urn": "",
+      "surface_ndf_type": "surface_ndf_ggx",
+      "surface_normal_urn": "",
+      "surface_rotation": 0.0,
+      "surface_rotation_urn": "",
+      "surface_roughness": 0.2,
+      "surface_roughness_urn": "",
+      "opaque_albedo_colorspace": "colorspace_not_specified",
+      "opaque_albedo_urn": "",
+      "opaque_emission": false,
+      "opaque_f0": 0.02,
+      "opaque_f0_urn": "",
+      "opaque_luminance": 0.0,
+      "opaque_luminance_modifier_colorspace": "colorspace_not_specified",
+      "opaque_luminance_modifier_urn": "",
+      "opaque_mfp_modifier_colorspace": "colorspace_not_specified",
+      "opaque_mfp_modifier_urn": "",
+      "opaque_translucency": false
+    }
+  },
+  "stage": "ControlBefore",
+  "sha256": null
+}

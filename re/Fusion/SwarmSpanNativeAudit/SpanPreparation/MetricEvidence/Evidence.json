@@ -1,0 +1,1264 @@
+{
+  "aabb_z_difference_count": 6,
+  "accuracy_return_value_recorded": false,
+  "audit_source_revision": "fae2634aef30bc3c62966732256df93577c7f6c2",
+  "build": "2706.1.17",
+  "cases": {
+    "PaletteCyanDiscovery": {
+      "candidate_sha256": "49e60d1e556b766be3ff3a28ebf54b93d2217421ae2587620d4df62b08f5d189",
+      "exact_baseline_metric_fingerprints": 2,
+      "expected_native_units": {
+        "baseline": {
+          "area_cm2": "10.02553883342913051790612492168956646647191908862940111",
+          "bounds_cm": [
+            "-2.88124999999999997779553950749686919152736663818359375",
+            "0.83750000000000002220446049250313080847263336181640625",
+            "-0.96250000000000002220446049250313080847263336181640625",
+            "-1.99375000000000002220446049250313080847263336181640625",
+            "1.72499999999999997779553950749686919152736663818359375",
+            "2.189500000000000223820961764431558549404144287109375"
+          ],
+          "center_cm": [
+            "-2.4375",
+            "1.28125",
+            "0.613500000000000100808250635964213870465755462646484375"
+          ],
+          "density_kg_per_cm3": "0.001685",
+          "mass_kg": "0.003285585088680343679696082257486554066184797940168356442",
+          "volume_cm3": "1.949902129780619394478387096431189356786230231553920737"
+        },
+        "d1_edited": {
+          "area_cm2": "11.20047092392681181703202019039929514135929067733279412",
+          "bounds_cm": [
+            "-2.88124999999999997779553950749686919152736663818359375",
+            "0.83750000000000002220446049250313080847263336181640625",
+            "-0.96250000000000002220446049250313080847263336181640625",
+            "-1.99375000000000002220446049250313080847263336181640625",
+            "1.72499999999999997779553950749686919152736663818359375",
+            "2.610900000000000442668124378542415797710418701171875"
+          ],
+          "center_cm": [
+            "-2.4375",
+            "1.28125",
+            "0.824200000000000210231831943019642494618892669677734375"
+          ],
+          "density_kg_per_cm3": "0.001685",
+          "mass_kg": "0.003724844465701250227156719800742658443527966282799958886",
+          "volume_cm3": "2.210590187359792419677578516761221628206508179703239695"
+        },
+        "d3_edited": {
+          "area_cm2": "9.387049396495174998557068184148065717316619672525651402",
+          "bounds_cm": [
+            "-2.88124999999999997779553950749686919152736663818359375",
+            "0.83750000000000002220446049250313080847263336181640625",
+            "-0.7335000000000000408562073062057606875896453857421875",
+            "-1.99375000000000002220446049250313080847263336181640625",
+            "1.72499999999999997779553950749686919152736663818359375",
+            "2.189500000000000223820961764431558549404144287109375"
+          ],
+          "center_cm": [
+            "-2.4375",
+            "1.28125",
+            "0.72800000000000009148237722911289893090724945068359375"
+          ],
+          "density_kg_per_cm3": "0.001685",
+          "mass_kg": "0.003046879826844113164898830103358642126559682223790180134",
+          "volume_cm3": "1.808237285960898020711471871429461202706042862783489694"
+        }
+      },
+      "held_out": false,
+      "maxima": {
+        "area_cm2_relative": "2.48749081E-16",
+        "bounds_max_x_abs_cm": "1.11022302E-16",
+        "bounds_max_y_abs_cm": "1.11022302E-16",
+        "bounds_max_z_abs_cm": "4.44089210E-16",
+        "bounds_min_x_abs_cm": "1.11022302E-16",
+        "bounds_min_y_abs_cm": "1.11022302E-16",
+        "bounds_min_z_abs_cm": "0",
+        "center_x_abs_cm": "4.64024374E-11",
+        "center_y_abs_cm": "2.22044605E-16",
+        "center_z_abs_cm": "1.91513472E-14",
+        "density_kg_per_cm3_relative": "7.95604927E-17",
+        "mass_kg_relative": "2.14058669E-14",
+        "mass_volume_density_closure_relative": "2.15490890E-14",
+        "volume_cm3_relative": "4.28210346E-14"
+      },
+      "neutral_source_sha256": "fab778357cbde579cd668256196f24a395c4c5b7fbb8ae26fb663f5d0b7a05d7",
+      "stages": {
+        "ControlAfter": {
+          "artifact_directory": "SwarmNativeModelOnlyLifecycle20261201/PublicEndpointPaletteCyanDiscovery/ControlAfter",
+          "dispatch_sha256": "59960a9db6fba383c18d166e3fc5082b5e928c8b97de011c7746d0c0981fdee3",
+          "invocation_sha256": "9b03c5faeabdf54fb633fe11b4d0735eaf8fcc587d9584061776dd726d2f1a34",
+          "observations": {
+            "authored": {
+              "api_aabb_z_difference": null,
+              "errors": {
+                "area_cm2_relative": "5.83152697E-17",
+                "bounds_max_x_abs_cm": "1.11022302E-16",
+                "bounds_max_y_abs_cm": "1.11022302E-16",
+                "bounds_max_z_abs_cm": "0",
+                "bounds_min_x_abs_cm": "1.11022302E-16",
+                "bounds_min_y_abs_cm": "1.11022302E-16",
+                "bounds_min_z_abs_cm": "0",
+                "center_x_abs_cm": "4.64019934E-11",
+                "center_y_abs_cm": "2.22044605E-16",
+                "center_z_abs_cm": "1.71529457E-14",
+                "density_kg_per_cm3_relative": "7.95604927E-17",
+                "mass_kg_relative": "2.10098819E-14",
+                "mass_volume_density_closure_relative": "2.15490890E-14",
+                "volume_cm3_relative": "4.24794104E-14"
+              },
+              "model_state": "baseline"
+            },
+            "opened": {
+              "api_aabb_z_difference": null,
+              "errors": {
+                "area_cm2_relative": "5.83152697E-17",
+                "bounds_max_x_abs_cm": "1.11022302E-16",
+                "bounds_max_y_abs_cm": "1.11022302E-16",
+                "bounds_max_z_abs_cm": "0",
+                "bounds_min_x_abs_cm": "1.11022302E-16",
+                "bounds_min_y_abs_cm": "1.11022302E-16",
+                "bounds_min_z_abs_cm": "0",
+                "center_x_abs_cm": "4.64019934E-11",
+                "center_y_abs_cm": "2.22044605E-16",
+                "center_z_abs_cm": "1.71529457E-14",
+                "density_kg_per_cm3_relative": "7.95604927E-17",
+                "mass_kg_relative": "2.10098819E-14",
+                "mass_volume_density_closure_relative": "2.15490890E-14",
+                "volume_cm3_relative": "4.24794104E-14"
+              },
+              "model_state": "baseline"
+            },
+            "rebuilt": {
+              "api_aabb_z_difference": null,
+              "errors": {
+                "area_cm2_relative": "5.83152697E-17",
+                "bounds_max_x_abs_cm": "1.11022302E-16",
+                "bounds_max_y_abs_cm": "1.11022302E-16",
+                "bounds_max_z_abs_cm": "0",
+                "bounds_min_x_abs_cm": "1.11022302E-16",
+                "bounds_min_y_abs_cm": "1.11022302E-16",
+                "bounds_min_z_abs_cm": "0",
+                "center_x_abs_cm": "4.64019934E-11",
+                "center_y_abs_cm": "2.22044605E-16",
+                "center_z_abs_cm": "1.71529457E-14",
+                "density_kg_per_cm3_relative": "7.95604927E-17",
+                "mass_kg_relative": "2.10098819E-14",
+                "mass_volume_density_closure_relative": "2.15490890E-14",
+                "volume_cm3_relative": "4.24794104E-14"
+              },
+              "model_state": "baseline"
+            }
+          },
+          "raw_sha256": "c65a43da6cf93b08d6a5752b0aaa7f9056fe7aedede28123bb3f43adaade72c0",
+          "task_sha256": "7d38d373cf825b2b017b999cfa9021ac62629383048585aa64f2de934e16c97d"
+        },
+        "ControlBefore": {
+          "artifact_directory": "SwarmNativeModelOnlyLifecycle20261201/PublicEndpointPaletteCyanDiscovery/ControlBefore",
+          "dispatch_sha256": "ecbfa533164949b7b62275a1656d4ffbd43ad1c0104c0c19ea7b96da76f79998",
+          "invocation_sha256": "98ab7ae699e280536f002c162a82a02f64e69e90bfe9bd915c931eaa11905e8b",
+          "observations": {
+            "authored": {
+              "api_aabb_z_difference": null,
+              "errors": {
+                "area_cm2_relative": "5.83152697E-17",
+                "bounds_max_x_abs_cm": "1.11022302E-16",
+                "bounds_max_y_abs_cm": "1.11022302E-16",
+                "bounds_max_z_abs_cm": "0",
+                "bounds_min_x_abs_cm": "1.11022302E-16",
+                "bounds_min_y_abs_cm": "1.11022302E-16",
+                "bounds_min_z_abs_cm": "0",
+                "center_x_abs_cm": "4.64019934E-11",
+                "center_y_abs_cm": "2.22044605E-16",
+                "center_z_abs_cm": "1.71529457E-14",
+                "density_kg_per_cm3_relative": "7.95604927E-17",
+                "mass_kg_relative": "2.10098819E-14",
+                "mass_volume_density_closure_relative": "2.15490890E-14",
+                "volume_cm3_relative": "4.24794104E-14"
+              },
+              "model_state": "baseline"
+            },
+            "opened": {
+              "api_aabb_z_difference": null,
+              "errors": {
+                "area_cm2_relative": "5.83152697E-17",
+                "bounds_max_x_abs_cm": "1.11022302E-16",
+                "bounds_max_y_abs_cm": "1.11022302E-16",
+                "bounds_max_z_abs_cm": "0",
+                "bounds_min_x_abs_cm": "1.11022302E-16",
+                "bounds_min_y_abs_cm": "1.11022302E-16",
+                "bounds_min_z_abs_cm": "0",
+                "center_x_abs_cm": "4.64019934E-11",
+                "center_y_abs_cm": "2.22044605E-16",
+                "center_z_abs_cm": "1.71529457E-14",
+                "density_kg_per_cm3_relative": "7.95604927E-17",
+                "mass_kg_relative": "2.10098819E-14",
+                "mass_volume_density_closure_relative": "2.15490890E-14",
+                "volume_cm3_relative": "4.24794104E-14"
+              },
+              "model_state": "baseline"
+            },
+            "rebuilt": {
+              "api_aabb_z_difference": null,
+              "errors": {
+                "area_cm2_relative": "5.83152697E-17",
+                "bounds_max_x_abs_cm": "1.11022302E-16",
+                "bounds_max_y_abs_cm": "1.11022302E-16",
+                "bounds_max_z_abs_cm": "0",
+                "bounds_min_x_abs_cm": "1.11022302E-16",
+                "bounds_min_y_abs_cm": "1.11022302E-16",
+                "bounds_min_z_abs_cm": "0",
+                "center_x_abs_cm": "4.64019934E-11",
+                "center_y_abs_cm": "2.22044605E-16",
+                "center_z_abs_cm": "1.71529457E-14",
+                "density_kg_per_cm3_relative": "7.95604927E-17",
+                "mass_kg_relative": "2.10098819E-14",
+                "mass_volume_density_closure_relative": "2.15490890E-14",
+                "volume_cm3_relative": "4.24794104E-14"
+              },
+              "model_state": "baseline"
+            }
+          },
+          "raw_sha256": "bbac6de9f2f98e54bf07a99cbe3aaa7fab2a75b9f0d25c1566d9c344354399bb",
+          "task_sha256": "0d7af45058fba0ca64019b8815bb6a5c14402bd2ecc3acbe1f8e40589d8883f1"
+        },
+        "Probe1Candidate": {
+          "artifact_directory": "SwarmNativeModelOnlyLifecycle20261201/PublicEndpointPaletteCyanDiscovery/Probe1Candidate",
+          "dispatch_sha256": "dfec35561e3e1b10fe4411992e8ff410ff36ee477f039a2d40ebe1d8f6bc9f87",
+          "invocation_sha256": "fcc6395abf07514f671a36bb36e47ea55effb2f9c4487a2420fe52aac274a650",
+          "observations": {
+            "edited": {
+              "api_aabb_z_difference": null,
+              "errors": {
+                "area_cm2_relative": "1.48667637E-17",
+                "bounds_max_x_abs_cm": "1.11022302E-16",
+                "bounds_max_y_abs_cm": "1.11022302E-16",
+                "bounds_max_z_abs_cm": "0",
+                "bounds_min_x_abs_cm": "1.11022302E-16",
+                "bounds_min_y_abs_cm": "1.11022302E-16",
+                "bounds_min_z_abs_cm": "0",
+                "center_x_abs_cm": "4.64019934E-11",
+                "center_y_abs_cm": "2.22044605E-16",
+                "center_z_abs_cm": "1.91513472E-14",
+                "density_kg_per_cm3_relative": "7.95604927E-17",
+                "mass_kg_relative": "2.09401870E-14",
+                "mass_volume_density_closure_relative": "2.13344756E-14",
+                "volume_cm3_relative": "4.21951021E-14"
+              },
+              "model_state": "d1_edited"
+            },
+            "opened": {
+              "api_aabb_z_difference": null,
+              "errors": {
+                "area_cm2_relative": "1.18867909E-16",
+                "bounds_max_x_abs_cm": "1.11022302E-16",
+                "bounds_max_y_abs_cm": "1.11022302E-16",
+                "bounds_max_z_abs_cm": "0",
+                "bounds_min_x_abs_cm": "1.11022302E-16",
+                "bounds_min_y_abs_cm": "0",
+                "bounds_min_z_abs_cm": "0",
+                "center_x_abs_cm": "4.64015493E-11",
+                "center_y_abs_cm": "2.22044605E-16",
+                "center_z_abs_cm": "1.71529457E-14",
+                "density_kg_per_cm3_relative": "7.95604927E-17",
+                "mass_kg_relative": "2.14058669E-14",
+                "mass_volume_density_closure_relative": "2.14947282E-14",
+                "volume_cm3_relative": "4.28210346E-14"
+              },
+              "model_state": "baseline"
+            },
+            "rebuilt": {
+              "api_aabb_z_difference": null,
+              "errors": {
+                "area_cm2_relative": "5.83152697E-17",
+                "bounds_max_x_abs_cm": "1.11022302E-16",
+                "bounds_max_y_abs_cm": "1.11022302E-16",
+                "bounds_max_z_abs_cm": "0",
+                "bounds_min_x_abs_cm": "1.11022302E-16",
+                "bounds_min_y_abs_cm": "1.11022302E-16",
+                "bounds_min_z_abs_cm": "0",
+                "center_x_abs_cm": "4.64019934E-11",
+                "center_y_abs_cm": "2.22044605E-16",
+                "center_z_abs_cm": "1.71529457E-14",
+                "density_kg_per_cm3_relative": "7.95604927E-17",
+                "mass_kg_relative": "2.10098819E-14",
+                "mass_volume_density_closure_relative": "2.15490890E-14",
+                "volume_cm3_relative": "4.24794104E-14"
+              },
+              "model_state": "baseline"
+            },
+            "restored": {
+              "api_aabb_z_difference": null,
+              "errors": {
+                "area_cm2_relative": "5.83152697E-17",
+                "bounds_max_x_abs_cm": "1.11022302E-16",
+                "bounds_max_y_abs_cm": "1.11022302E-16",
+                "bounds_max_z_abs_cm": "0",
+                "bounds_min_x_abs_cm": "1.11022302E-16",
+                "bounds_min_y_abs_cm": "1.11022302E-16",
+                "bounds_min_z_abs_cm": "0",
+                "center_x_abs_cm": "4.64019934E-11",
+                "center_y_abs_cm": "2.22044605E-16",
+                "center_z_abs_cm": "1.71529457E-14",
+                "density_kg_per_cm3_relative": "7.95604927E-17",
+                "mass_kg_relative": "2.10098819E-14",
+                "mass_volume_density_closure_relative": "2.15490890E-14",
+                "volume_cm3_relative": "4.24794104E-14"
+              },
+              "model_state": "baseline"
+            }
+          },
+          "raw_sha256": "486f20baca4e8e10f2dd2f0f5c6fd47804d5d47f8dd4027e5ef467b2f0f6bb74",
+          "task_sha256": "4f7e6e53ff7b4633903befb5a03bf89ed67d78cadbd00027b7031a9e7659536f"
+        },
+        "Probe1ReopenEdited": {
+          "artifact_directory": "SwarmNativeModelOnlyLifecycle20261201/PublicEndpointPaletteCyanDiscovery/Probe1ReopenEdited",
+          "dispatch_sha256": "f0f9e02a8bce4151b10020bf354fd1ef6fcaaf677652f74350fb50049bdbf8c1",
+          "invocation_sha256": "7b9b270e1711b3da0e95fb29cd58d460c76b0b259218483ce7c5d9397f749b3b",
+          "observations": {
+            "opened": {
+              "api_aabb_z_difference": null,
+              "errors": {
+                "area_cm2_relative": "1.48667637E-17",
+                "bounds_max_x_abs_cm": "1.11022302E-16",
+                "bounds_max_y_abs_cm": "1.11022302E-16",
+                "bounds_max_z_abs_cm": "0",
+                "bounds_min_x_abs_cm": "1.11022302E-16",
+                "bounds_min_y_abs_cm": "1.11022302E-16",
+                "bounds_min_z_abs_cm": "0",
+                "center_x_abs_cm": "4.64019934E-11",
+                "center_y_abs_cm": "2.22044605E-16",
+                "center_z_abs_cm": "1.91513472E-14",
+                "density_kg_per_cm3_relative": "7.95604927E-17",
+                "mass_kg_relative": "2.09401870E-14",
+                "mass_volume_density_closure_relative": "2.13344756E-14",
+                "volume_cm3_relative": "4.21951021E-14"
+              },
+              "model_state": "d1_edited"
+            },
+            "rebuilt": {
+              "api_aabb_z_difference": null,
+              "errors": {
+                "area_cm2_relative": "1.48667637E-17",
+                "bounds_max_x_abs_cm": "1.11022302E-16",
+                "bounds_max_y_abs_cm": "1.11022302E-16",
+                "bounds_max_z_abs_cm": "0",
+                "bounds_min_x_abs_cm": "1.11022302E-16",
+                "bounds_min_y_abs_cm": "1.11022302E-16",
+                "bounds_min_z_abs_cm": "0",
+                "center_x_abs_cm": "4.64019934E-11",
+                "center_y_abs_cm": "2.22044605E-16",
+                "center_z_abs_cm": "1.91513472E-14",
+                "density_kg_per_cm3_relative": "7.95604927E-17",
+                "mass_kg_relative": "2.09401870E-14",
+                "mass_volume_density_closure_relative": "2.13344756E-14",
+                "volume_cm3_relative": "4.21951021E-14"
+              },
+              "model_state": "d1_edited"
+            }
+          },
+          "raw_sha256": "8907d801a4cb9016de6293905ccad164e77dff1fe18048fa26f554860a84b156",
+          "task_sha256": "d3ce10abaf7c12c8bb5feb53eea3a0771c370188343e4bba2f142934c28afc59"
+        },
+        "Probe1ReopenRestored": {
+          "artifact_directory": "SwarmNativeModelOnlyLifecycle20261201/PublicEndpointPaletteCyanDiscovery/Probe1ReopenRestored",
+          "dispatch_sha256": "898e2f928e77cdf2038e73e0aec5d026dfdea33ddaf366f8f5218e2069977265",
+          "invocation_sha256": "a7dfee5556dbeb6d1cf55709b718c82054cbfb3ed861103c3ba08c3c5b9fb2a7",
+          "observations": {
+            "opened": {
+              "api_aabb_z_difference": null,
+              "errors": {
+                "area_cm2_relative": "5.83152697E-17",
+                "bounds_max_x_abs_cm": "1.11022302E-16",
+                "bounds_max_y_abs_cm": "1.11022302E-16",
+                "bounds_max_z_abs_cm": "0",
+                "bounds_min_x_abs_cm": "1.11022302E-16",
+                "bounds_min_y_abs_cm": "1.11022302E-16",
+                "bounds_min_z_abs_cm": "0",
+                "center_x_abs_cm": "4.64019934E-11",
+                "center_y_abs_cm": "2.22044605E-16",
+                "center_z_abs_cm": "1.71529457E-14",
+                "density_kg_per_cm3_relative": "7.95604927E-17",
+                "mass_kg_relative": "2.10098819E-14",
+                "mass_volume_density_closure_relative": "2.15490890E-14",
+                "volume_cm3_relative": "4.24794104E-14"
+              },
+              "model_state": "baseline"
+            },
+            "rebuilt": {
+              "api_aabb_z_difference": null,
+              "errors": {
+                "area_cm2_relative": "5.83152697E-17",
+                "bounds_max_x_abs_cm": "1.11022302E-16",
+                "bounds_max_y_abs_cm": "1.11022302E-16",
+                "bounds_max_z_abs_cm": "0",
+                "bounds_min_x_abs_cm": "1.11022302E-16",
+                "bounds_min_y_abs_cm": "1.11022302E-16",
+                "bounds_min_z_abs_cm": "0",
+                "center_x_abs_cm": "4.64019934E-11",
+                "center_y_abs_cm": "2.22044605E-16",
+                "center_z_abs_cm": "1.71529457E-14",
+                "density_kg_per_cm3_relative": "7.95604927E-17",
+                "mass_kg_relative": "2.10098819E-14",
+                "mass_volume_density_closure_relative": "2.15490890E-14",
+                "volume_cm3_relative": "4.24794104E-14"
+              },
+              "model_state": "baseline"
+            }
+          },
+          "raw_sha256": "1bf843a39948b880ce86199d59abc67dbad66fd181f5cab22a502517e96e4187",
+          "task_sha256": "5fda762ac113e6fe0a76a721c5dec83885cbb36c7354db5c8e8db6ad3e5e737f"
+        },
+        "Probe2Candidate": {
+          "artifact_directory": "SwarmNativeModelOnlyLifecycle20261201/PublicEndpointPaletteCyanDiscovery/Probe2Candidate",
+          "dispatch_sha256": "a4f1a96670c1fa322e99291a3fbcc171017df08f0d1280b90bdc35207561ce5c",
+          "invocation_sha256": "b58a93ec6377189f4caa655138140f90c8889e5d5fac94795574710b1269e08b",
+          "observations": {
+            "edited": {
+              "api_aabb_z_difference": {
+                "actual": [
+                  "-0x1.778d4fdf3b646p-1",
+                  "0x1.184189374bc6ap+1"
+                ],
+                "expected_true_cap": [
+                  "-0x1.778d4fdf3b646p-1",
+                  "0x1.184189374bc6bp+1"
+                ]
+              },
+              "errors": {
+                "area_cm2_relative": "2.48749081E-16",
+                "bounds_max_x_abs_cm": "1.11022302E-16",
+                "bounds_max_y_abs_cm": "1.11022302E-16",
+                "bounds_max_z_abs_cm": "4.44089210E-16",
+                "bounds_min_x_abs_cm": "1.11022302E-16",
+                "bounds_min_y_abs_cm": "1.11022302E-16",
+                "bounds_min_z_abs_cm": "0",
+                "center_x_abs_cm": "4.64024374E-11",
+                "center_y_abs_cm": "0",
+                "center_z_abs_cm": "1.56541446E-14",
+                "density_kg_per_cm3_relative": "7.95604927E-17",
+                "mass_kg_relative": "2.11604692E-14",
+                "mass_volume_density_closure_relative": "2.13260300E-14",
+                "volume_cm3_relative": "4.24069387E-14"
+              },
+              "model_state": "d3_edited"
+            },
+            "opened": {
+              "api_aabb_z_difference": null,
+              "errors": {
+                "area_cm2_relative": "1.18867909E-16",
+                "bounds_max_x_abs_cm": "1.11022302E-16",
+                "bounds_max_y_abs_cm": "1.11022302E-16",
+                "bounds_max_z_abs_cm": "0",
+                "bounds_min_x_abs_cm": "1.11022302E-16",
+                "bounds_min_y_abs_cm": "0",
+                "bounds_min_z_abs_cm": "0",
+                "center_x_abs_cm": "4.64015493E-11",
+                "center_y_abs_cm": "2.22044605E-16",
+                "center_z_abs_cm": "1.71529457E-14",
+                "density_kg_per_cm3_relative": "7.95604927E-17",
+                "mass_kg_relative": "2.14058669E-14",
+                "mass_volume_density_closure_relative": "2.14947282E-14",
+                "volume_cm3_relative": "4.28210346E-14"
+              },
+              "model_state": "baseline"
+            },
+            "rebuilt": {
+              "api_aabb_z_difference": null,
+              "errors": {
+                "area_cm2_relative": "5.83152697E-17",
+                "bounds_max_x_abs_cm": "1.11022302E-16",
+                "bounds_max_y_abs_cm": "1.11022302E-16",
+                "bounds_max_z_abs_cm": "0",
+                "bounds_min_x_abs_cm": "1.11022302E-16",
+                "bounds_min_y_abs_cm": "1.11022302E-16",
+                "bounds_min_z_abs_cm": "0",
+                "center_x_abs_cm": "4.64019934E-11",
+                "center_y_abs_cm": "2.22044605E-16",
+                "center_z_abs_cm": "1.71529457E-14",
+                "density_kg_per_cm3_relative": "7.95604927E-17",
+                "mass_kg_relative": "2.10098819E-14",
+                "mass_volume_density_closure_relative": "2.15490890E-14",
+                "volume_cm3_relative": "4.24794104E-14"
+              },
+              "model_state": "baseline"
+            },
+            "restored": {
+              "api_aabb_z_difference": null,
+              "errors": {
+                "area_cm2_relative": "5.83152697E-17",
+                "bounds_max_x_abs_cm": "1.11022302E-16",
+                "bounds_max_y_abs_cm": "1.11022302E-16",
+                "bounds_max_z_abs_cm": "0",
+                "bounds_min_x_abs_cm": "1.11022302E-16",
+                "bounds_min_y_abs_cm": "1.11022302E-16",
+                "bounds_min_z_abs_cm": "0",
+                "center_x_abs_cm": "4.64019934E-11",
+                "center_y_abs_cm": "2.22044605E-16",
+                "center_z_abs_cm": "1.71529457E-14",
+                "density_kg_per_cm3_relative": "7.95604927E-17",
+                "mass_kg_relative": "2.10098819E-14",
+                "mass_volume_density_closure_relative": "2.15490890E-14",
+                "volume_cm3_relative": "4.24794104E-14"
+              },
+              "model_state": "baseline"
+            }
+          },
+          "raw_sha256": "4719c216307d3a53591ff9ef24da0f8ffc81fca4162ca61315a2dc8cede79d0d",
+          "task_sha256": "b4ffb199d3eb9872bc3b30764156b8293966d7612c999e5de5e4b7f40eb7bc45"
+        },
+        "Probe2ReopenEdited": {
+          "artifact_directory": "SwarmNativeModelOnlyLifecycle20261201/PublicEndpointPaletteCyanDiscovery/Probe2ReopenEdited",
+          "dispatch_sha256": "fcd202432bc2ee735c01538694b7e6da87d9e0b01001007648389d6bfeae888e",
+          "invocation_sha256": "3b96d397ea2e86e00f4131e584196059f7626e5def05eaa3556118778ea67c08",
+          "observations": {
+            "opened": {
+              "api_aabb_z_difference": {
+                "actual": [
+                  "-0x1.778d4fdf3b646p-1",
+                  "0x1.184189374bc6ap+1"
+                ],
+                "expected_true_cap": [
+                  "-0x1.778d4fdf3b646p-1",
+                  "0x1.184189374bc6bp+1"
+                ]
+              },
+              "errors": {
+                "area_cm2_relative": "2.48749081E-16",
+                "bounds_max_x_abs_cm": "1.11022302E-16",
+                "bounds_max_y_abs_cm": "1.11022302E-16",
+                "bounds_max_z_abs_cm": "4.44089210E-16",
+                "bounds_min_x_abs_cm": "1.11022302E-16",
+                "bounds_min_y_abs_cm": "1.11022302E-16",
+                "bounds_min_z_abs_cm": "0",
+                "center_x_abs_cm": "4.64024374E-11",
+                "center_y_abs_cm": "0",
+                "center_z_abs_cm": "1.56541446E-14",
+                "density_kg_per_cm3_relative": "7.95604927E-17",
+                "mass_kg_relative": "2.11604692E-14",
+                "mass_volume_density_closure_relative": "2.13260300E-14",
+                "volume_cm3_relative": "4.24069387E-14"
+              },
+              "model_state": "d3_edited"
+            },
+            "rebuilt": {
+              "api_aabb_z_difference": {
+                "actual": [
+                  "-0x1.778d4fdf3b646p-1",
+                  "0x1.184189374bc6ap+1"
+                ],
+                "expected_true_cap": [
+                  "-0x1.778d4fdf3b646p-1",
+                  "0x1.184189374bc6bp+1"
+                ]
+              },
+              "errors": {
+                "area_cm2_relative": "2.48749081E-16",
+                "bounds_max_x_abs_cm": "1.11022302E-16",
+                "bounds_max_y_abs_cm": "1.11022302E-16",
+                "bounds_max_z_abs_cm": "4.44089210E-16",
+                "bounds_min_x_abs_cm": "1.11022302E-16",
+                "bounds_min_y_abs_cm": "1.11022302E-16",
+                "bounds_min_z_abs_cm": "0",
+                "center_x_abs_cm": "4.64024374E-11",
+                "center_y_abs_cm": "0",
+                "center_z_abs_cm": "1.56541446E-14",
+                "density_kg_per_cm3_relative": "7.95604927E-17",
+                "mass_kg_relative": "2.11604692E-14",
+                "mass_volume_density_closure_relative": "2.13260300E-14",
+                "volume_cm3_relative": "4.24069387E-14"
+              },
+              "model_state": "d3_edited"
+            }
+          },
+          "raw_sha256": "74f90f28b21d5fa5d05a6adf96b73d319666f595afde00d16860f351090fd6f9",
+          "task_sha256": "1fc6313f4355af1d45d87ea50897acc144c4972cc4dbe8a8c94d4c8cd853ebae"
+        },
+        "Probe2ReopenRestored": {
+          "artifact_directory": "SwarmNativeModelOnlyLifecycle20261201/PublicEndpointPaletteCyanDiscovery/Probe2ReopenRestored",
+          "dispatch_sha256": "912be38532516b6abbe33df1f43b75a551ca89754adc54a9020795bb30a6a14f",
+          "invocation_sha256": "c0d967b0114ae5bb6d4c8edb524a089cfa6175845c132fb07de84f9c290d1bb7",
+          "observations": {
+            "opened": {
+              "api_aabb_z_difference": null,
+              "errors": {
+                "area_cm2_relative": "5.83152697E-17",
+                "bounds_max_x_abs_cm": "1.11022302E-16",
+                "bounds_max_y_abs_cm": "1.11022302E-16",
+                "bounds_max_z_abs_cm": "0",
+                "bounds_min_x_abs_cm": "1.11022302E-16",
+                "bounds_min_y_abs_cm": "1.11022302E-16",
+                "bounds_min_z_abs_cm": "0",
+                "center_x_abs_cm": "4.64019934E-11",
+                "center_y_abs_cm": "2.22044605E-16",
+                "center_z_abs_cm": "1.71529457E-14",
+                "density_kg_per_cm3_relative": "7.95604927E-17",
+                "mass_kg_relative": "2.10098819E-14",
+                "mass_volume_density_closure_relative": "2.15490890E-14",
+                "volume_cm3_relative": "4.24794104E-14"
+              },
+              "model_state": "baseline"
+            },
+            "rebuilt": {
+              "api_aabb_z_difference": null,
+              "errors": {
+                "area_cm2_relative": "5.83152697E-17",
+                "bounds_max_x_abs_cm": "1.11022302E-16",
+                "bounds_max_y_abs_cm": "1.11022302E-16",
+                "bounds_max_z_abs_cm": "0",
+                "bounds_min_x_abs_cm": "1.11022302E-16",
+                "bounds_min_y_abs_cm": "1.11022302E-16",
+                "bounds_min_z_abs_cm": "0",
+                "center_x_abs_cm": "4.64019934E-11",
+                "center_y_abs_cm": "2.22044605E-16",
+                "center_z_abs_cm": "1.71529457E-14",
+                "density_kg_per_cm3_relative": "7.95604927E-17",
+                "mass_kg_relative": "2.10098819E-14",
+                "mass_volume_density_closure_relative": "2.15490890E-14",
+                "volume_cm3_relative": "4.24794104E-14"
+              },
+              "model_state": "baseline"
+            }
+          },
+          "raw_sha256": "f5b7a65ecf2d46ba11ef765a20c870f6e445192a0c202a6ba043ca80eb149fb4",
+          "task_sha256": "f51a1e8cd549f21955a8b23485f9ca3a83f2e3a71163c60bf2cff413849747c2"
+        }
+      }
+    },
+    "PaletteRedHoldout": {
+      "candidate_sha256": "c78b18026eeeea60f24a10d03a22e6e692f232b5a6d5d01506cd42396e47d218",
+      "exact_baseline_metric_fingerprints": 2,
+      "expected_native_units": {
+        "baseline": {
+          "area_cm2": "5.904004891368341483202210853638233903813975726875261885",
+          "bounds_cm": [
+            "3.9437499999999996447286321199499070644378662109375",
+            "-3.13750000000000017763568394002504646778106689453125",
+            "-3.42550000000000043343106881366111338138580322265625",
+            "4.3812499999999996447286321199499070644378662109375",
+            "-2.70000000000000017763568394002504646778106689453125",
+            "0.65129999999999999005240169935859739780426025390625"
+          ],
+          "center_cm": [
+            "4.1624999999999996447286321199499070644378662109375",
+            "-2.91875000000000017763568394002504646778106689453125",
+            "-1.38710000000000022168933355715125799179077148437500"
+          ],
+          "density_kg_per_cm3": "0.002225",
+          "mass_kg": "0.001363626453623178462795531688452709894681609902344543212",
+          "volume_cm3": "0.6128658218531139158631603094169482672726336639750756008"
+        },
+        "d1_edited": {
+          "area_cm2": "6.370492130518255954796139200551982982149934992402063823",
+          "bounds_cm": [
+            "3.9437499999999996447286321199499070644378662109375",
+            "-3.13750000000000017763568394002504646778106689453125",
+            "-3.42550000000000043343106881366111338138580322265625",
+            "4.3812499999999996447286321199499070644378662109375",
+            "-2.70000000000000017763568394002504646778106689453125",
+            "0.99070000000000002504663143554353155195713043212890625"
+          ],
+          "center_cm": [
+            "4.1624999999999996447286321199499070644378662109375",
+            "-2.91875000000000017763568394002504646778106689453125",
+            "-1.217400000000000204192218689058790914714336395263671875"
+          ],
+          "density_kg_per_cm3": "0.002225",
+          "mass_kg": "0.001477150496588177179906085344752423049292274989228604777",
+          "volume_cm3": "0.6638878636351358111937462223606395727156292086420695628"
+        },
+        "d3_edited": {
+          "area_cm2": "5.069372080602915539900216221516416197353597800677584927",
+          "bounds_cm": [
+            "3.9437499999999996447286321199499070644378662109375",
+            "-3.13750000000000017763568394002504646778106689453125",
+            "-2.818250000000000365929508916451595723628997802734375",
+            "4.3812499999999996447286321199499070644378662109375",
+            "-2.70000000000000017763568394002504646778106689453125",
+            "0.65129999999999999005240169935859739780426025390625"
+          ],
+          "center_cm": [
+            "4.1624999999999996447286321199499070644378662109375",
+            "-2.91875000000000017763568394002504646778106689453125",
+            "-1.0834750000000001879385536085464991629123687744140625"
+          ],
+          "density_kg_per_cm3": "0.002225",
+          "mass_kg": "0.001160510734440811133624772838526189413773478867961280421",
+          "volume_cm3": "0.5215778581756454533145046465286244556285298282972046836"
+        }
+      },
+      "held_out": true,
+      "maxima": {
+        "area_cm2_relative": "2.33079989E-16",
+        "bounds_max_x_abs_cm": "0",
+        "bounds_max_y_abs_cm": "0",
+        "bounds_max_z_abs_cm": "3.33066907E-16",
+        "bounds_min_x_abs_cm": "4.44089210E-16",
+        "bounds_min_y_abs_cm": "0",
+        "bounds_min_z_abs_cm": "0",
+        "center_x_abs_cm": "4.57491822E-11",
+        "center_y_abs_cm": "1.33226763E-15",
+        "center_z_abs_cm": "4.44089210E-16",
+        "density_kg_per_cm3_relative": "8.42023080E-18",
+        "mass_kg_relative": "4.29760272E-14",
+        "mass_volume_density_closure_relative": "6.63194258E-17",
+        "volume_cm3_relative": "4.29117863E-14"
+      },
+      "neutral_source_sha256": "6d0e65ee9a1abaff2220de90acfaa13958f56e58a65df2ca0f8de4d7267c992d",
+      "stages": {
+        "ControlAfter": {
+          "artifact_directory": "SwarmNativeModelOnlyLifecycle20261201/PublicEndpointPaletteRedHoldout/ControlAfter",
+          "dispatch_sha256": "98a1986d8e8b035cef2f5c446617b089586ecbebf5110e36a835e6b542528e09",
+          "invocation_sha256": "dafd77d9c5a13f47f05b530d118f244bf6457d30a071b53bbe5b88d1b634fe44",
+          "observations": {
+            "authored": {
+              "api_aabb_z_difference": null,
+              "errors": {
+                "area_cm2_relative": "1.57804423E-17",
+                "bounds_max_x_abs_cm": "0",
+                "bounds_max_y_abs_cm": "0",
+                "bounds_max_z_abs_cm": "0",
+                "bounds_min_x_abs_cm": "0",
+                "bounds_min_y_abs_cm": "0",
+                "bounds_min_z_abs_cm": "0",
+                "center_x_abs_cm": "4.57491822E-11",
+                "center_y_abs_cm": "1.33226763E-15",
+                "center_z_abs_cm": "4.44089210E-16",
+                "density_kg_per_cm3_relative": "8.42023080E-18",
+                "mass_kg_relative": "4.26181852E-14",
+                "mass_volume_density_closure_relative": "3.07724367E-18",
+                "volume_cm3_relative": "4.26128422E-14"
+              },
+              "model_state": "baseline"
+            },
+            "opened": {
+              "api_aabb_z_difference": null,
+              "errors": {
+                "area_cm2_relative": "1.57804423E-17",
+                "bounds_max_x_abs_cm": "0",
+                "bounds_max_y_abs_cm": "0",
+                "bounds_max_z_abs_cm": "0",
+                "bounds_min_x_abs_cm": "0",
+                "bounds_min_y_abs_cm": "0",
+                "bounds_min_z_abs_cm": "0",
+                "center_x_abs_cm": "4.57491822E-11",
+                "center_y_abs_cm": "1.33226763E-15",
+                "center_z_abs_cm": "4.44089210E-16",
+                "density_kg_per_cm3_relative": "8.42023080E-18",
+                "mass_kg_relative": "4.26181852E-14",
+                "mass_volume_density_closure_relative": "3.07724367E-18",
+                "volume_cm3_relative": "4.26128422E-14"
+              },
+              "model_state": "baseline"
+            },
+            "rebuilt": {
+              "api_aabb_z_difference": null,
+              "errors": {
+                "area_cm2_relative": "1.57804423E-17",
+                "bounds_max_x_abs_cm": "0",
+                "bounds_max_y_abs_cm": "0",
+                "bounds_max_z_abs_cm": "0",
+                "bounds_min_x_abs_cm": "0",
+                "bounds_min_y_abs_cm": "0",
+                "bounds_min_z_abs_cm": "0",
+                "center_x_abs_cm": "4.57491822E-11",
+                "center_y_abs_cm": "1.33226763E-15",
+                "center_z_abs_cm": "4.44089210E-16",
+                "density_kg_per_cm3_relative": "8.42023080E-18",
+                "mass_kg_relative": "4.26181852E-14",
+                "mass_volume_density_closure_relative": "3.07724367E-18",
+                "volume_cm3_relative": "4.26128422E-14"
+              },
+              "model_state": "baseline"
+            }
+          },
+          "raw_sha256": "229ca6865e472bd147aba92814406a2f9e511785a0b48332363bf837d10cb321",
+          "task_sha256": "5b3051dc2a69f84d0ffb43aa74ca4d479732c527412b82009a6db7c551670c3e"
+        },
+        "ControlBefore": {
+          "artifact_directory": "SwarmNativeModelOnlyLifecycle20261201/PublicEndpointPaletteRedHoldout/ControlBefore",
+          "dispatch_sha256": "be61393e5b52511ec79a1594ad34b338a1b8e9a2d31816e4dfa8e885295d4c74",
+          "invocation_sha256": "be85166002e58db48e65a2d75694198719442d0c840c771bb407393e14aa0aa5",
+          "observations": {
+            "authored": {
+              "api_aabb_z_difference": null,
+              "errors": {
+                "area_cm2_relative": "1.57804423E-17",
+                "bounds_max_x_abs_cm": "0",
+                "bounds_max_y_abs_cm": "0",
+                "bounds_max_z_abs_cm": "0",
+                "bounds_min_x_abs_cm": "0",
+                "bounds_min_y_abs_cm": "0",
+                "bounds_min_z_abs_cm": "0",
+                "center_x_abs_cm": "4.57491822E-11",
+                "center_y_abs_cm": "1.33226763E-15",
+                "center_z_abs_cm": "4.44089210E-16",
+                "density_kg_per_cm3_relative": "8.42023080E-18",
+                "mass_kg_relative": "4.26181852E-14",
+                "mass_volume_density_closure_relative": "3.07724367E-18",
+                "volume_cm3_relative": "4.26128422E-14"
+              },
+              "model_state": "baseline"
+            },
+            "opened": {
+              "api_aabb_z_difference": null,
+              "errors": {
+                "area_cm2_relative": "1.57804423E-17",
+                "bounds_max_x_abs_cm": "0",
+                "bounds_max_y_abs_cm": "0",
+                "bounds_max_z_abs_cm": "0",
+                "bounds_min_x_abs_cm": "0",
+                "bounds_min_y_abs_cm": "0",
+                "bounds_min_z_abs_cm": "0",
+                "center_x_abs_cm": "4.57491822E-11",
+                "center_y_abs_cm": "1.33226763E-15",
+                "center_z_abs_cm": "4.44089210E-16",
+                "density_kg_per_cm3_relative": "8.42023080E-18",
+                "mass_kg_relative": "4.26181852E-14",
+                "mass_volume_density_closure_relative": "3.07724367E-18",
+                "volume_cm3_relative": "4.26128422E-14"
+              },
+              "model_state": "baseline"
+            },
+            "rebuilt": {
+              "api_aabb_z_difference": null,
+              "errors": {
+                "area_cm2_relative": "1.57804423E-17",
+                "bounds_max_x_abs_cm": "0",
+                "bounds_max_y_abs_cm": "0",
+                "bounds_max_z_abs_cm": "0",
+                "bounds_min_x_abs_cm": "0",
+                "bounds_min_y_abs_cm": "0",
+                "bounds_min_z_abs_cm": "0",
+                "center_x_abs_cm": "4.57491822E-11",
+                "center_y_abs_cm": "1.33226763E-15",
+                "center_z_abs_cm": "4.44089210E-16",
+                "density_kg_per_cm3_relative": "8.42023080E-18",
+                "mass_kg_relative": "4.26181852E-14",
+                "mass_volume_density_closure_relative": "3.07724367E-18",
+                "volume_cm3_relative": "4.26128422E-14"
+              },
+              "model_state": "baseline"
+            }
+          },
+          "raw_sha256": "bf70d357144c1962733c754e29d9d26672290b64e947b82934f49a5c38610a83",
+          "task_sha256": "7378b5db1c3406eae294a2c4e12cc797702f0fa0bbb1a783e8204dd070aaabfb"
+        },
+        "Probe1Candidate": {
+          "artifact_directory": "SwarmNativeModelOnlyLifecycle20261201/PublicEndpointPaletteRedHoldout/Probe1Candidate",
+          "dispatch_sha256": "4593a04401c5d1bdf82f3c534b798fc8315ef7360209ffd39e95329377851185",
+          "invocation_sha256": "670707cc78324a0b65b465befaf11ea49ec57fab04437294616ffb14cb9716b8",
+          "observations": {
+            "edited": {
+              "api_aabb_z_difference": {
+                "actual": [
+                  "-0x1.b676c8b439582p+1",
+                  "0x1.fb3d07c84b5e0p-1"
+                ],
+                "expected_true_cap": [
+                  "-0x1.b676c8b439582p+1",
+                  "0x1.fb3d07c84b5ddp-1"
+                ]
+              },
+              "errors": {
+                "area_cm2_relative": "2.33079989E-16",
+                "bounds_max_x_abs_cm": "0",
+                "bounds_max_y_abs_cm": "0",
+                "bounds_max_z_abs_cm": "3.33066907E-16",
+                "bounds_min_x_abs_cm": "0",
+                "bounds_min_y_abs_cm": "0",
+                "bounds_min_z_abs_cm": "0",
+                "center_x_abs_cm": "4.57474059E-11",
+                "center_y_abs_cm": "0",
+                "center_z_abs_cm": "1.66533454E-16",
+                "density_kg_per_cm3_relative": "8.42023080E-18",
+                "mass_kg_relative": "4.29613447E-14",
+                "mass_volume_density_closure_relative": "4.11382474E-17",
+                "volume_cm3_relative": "4.29117863E-14"
+              },
+              "model_state": "d1_edited"
+            },
+            "opened": {
+              "api_aabb_z_difference": null,
+              "errors": {
+                "area_cm2_relative": "1.57804423E-17",
+                "bounds_max_x_abs_cm": "0",
+                "bounds_max_y_abs_cm": "0",
+                "bounds_max_z_abs_cm": "0",
+                "bounds_min_x_abs_cm": "4.44089210E-16",
+                "bounds_min_y_abs_cm": "0",
+                "bounds_min_z_abs_cm": "0",
+                "center_x_abs_cm": "4.57491822E-11",
+                "center_y_abs_cm": "8.88178420E-16",
+                "center_z_abs_cm": "4.44089210E-16",
+                "density_kg_per_cm3_relative": "8.42023080E-18",
+                "mass_kg_relative": "4.26181852E-14",
+                "mass_volume_density_closure_relative": "3.07724367E-18",
+                "volume_cm3_relative": "4.26128422E-14"
+              },
+              "model_state": "baseline"
+            },
+            "rebuilt": {
+              "api_aabb_z_difference": null,
+              "errors": {
+                "area_cm2_relative": "1.57804423E-17",
+                "bounds_max_x_abs_cm": "0",
+                "bounds_max_y_abs_cm": "0",
+                "bounds_max_z_abs_cm": "0",
+                "bounds_min_x_abs_cm": "0",
+                "bounds_min_y_abs_cm": "0",
+                "bounds_min_z_abs_cm": "0",
+                "center_x_abs_cm": "4.57491822E-11",
+                "center_y_abs_cm": "1.33226763E-15",
+                "center_z_abs_cm": "4.44089210E-16",
+                "density_kg_per_cm3_relative": "8.42023080E-18",
+                "mass_kg_relative": "4.26181852E-14",
+                "mass_volume_density_closure_relative": "3.07724367E-18",
+                "volume_cm3_relative": "4.26128422E-14"
+              },
+              "model_state": "baseline"
+            },
+            "restored": {
+              "api_aabb_z_difference": null,
+              "errors": {
+                "area_cm2_relative": "1.57804423E-17",
+                "bounds_max_x_abs_cm": "0",
+                "bounds_max_y_abs_cm": "0",
+                "bounds_max_z_abs_cm": "0",
+                "bounds_min_x_abs_cm": "0",
+                "bounds_min_y_abs_cm": "0",
+                "bounds_min_z_abs_cm": "0",
+                "center_x_abs_cm": "4.57491822E-11",
+                "center_y_abs_cm": "1.33226763E-15",
+                "center_z_abs_cm": "4.44089210E-16",
+                "density_kg_per_cm3_relative": "8.42023080E-18",
+                "mass_kg_relative": "4.26181852E-14",
+                "mass_volume_density_closure_relative": "3.07724367E-18",
+                "volume_cm3_relative": "4.26128422E-14"
+              },
+              "model_state": "baseline"
+            }
+          },
+          "raw_sha256": "58a4c65a177e5c721bfbe04572d33f1a3c81c83189fd78ecc4374fa9cb3c475a",
+          "task_sha256": "1eb8bb621481392b3ab5ee093ad90b420e2761997c2201641489b41c09f70f50"
+        },
+        "Probe1ReopenEdited": {
+          "artifact_directory": "SwarmNativeModelOnlyLifecycle20261201/PublicEndpointPaletteRedHoldout/Probe1ReopenEdited",
+          "dispatch_sha256": "b0764d466ce9219e6a3c7f8f1c1557a089fd12660ca545c05e21ed3fd7e13f68",
+          "invocation_sha256": "82f26f8927223767dd0460cee03e8d8e3ca40098e4fd18a694ae72b7bb59d091",
+          "observations": {
+            "opened": {
+              "api_aabb_z_difference": {
+                "actual": [
+                  "-0x1.b676c8b439582p+1",
+                  "0x1.fb3d07c84b5e0p-1"
+                ],
+                "expected_true_cap": [
+                  "-0x1.b676c8b439582p+1",
+                  "0x1.fb3d07c84b5ddp-1"
+                ]
+              },
+              "errors": {
+                "area_cm2_relative": "2.33079989E-16",
+                "bounds_max_x_abs_cm": "0",
+                "bounds_max_y_abs_cm": "0",
+                "bounds_max_z_abs_cm": "3.33066907E-16",
+                "bounds_min_x_abs_cm": "0",
+                "bounds_min_y_abs_cm": "0",
+                "bounds_min_z_abs_cm": "0",
+                "center_x_abs_cm": "4.57474059E-11",
+                "center_y_abs_cm": "0",
+                "center_z_abs_cm": "1.66533454E-16",
+                "density_kg_per_cm3_relative": "8.42023080E-18",
+                "mass_kg_relative": "4.29613447E-14",
+                "mass_volume_density_closure_relative": "4.11382474E-17",
+                "volume_cm3_relative": "4.29117863E-14"
+              },
+              "model_state": "d1_edited"
+            },
+            "rebuilt": {
+              "api_aabb_z_difference": {
+                "actual": [
+                  "-0x1.b676c8b439582p+1",
+                  "0x1.fb3d07c84b5e0p-1"
+                ],
+                "expected_true_cap": [
+                  "-0x1.b676c8b439582p+1",
+                  "0x1.fb3d07c84b5ddp-1"
+                ]
+              },
+              "errors": {
+                "area_cm2_relative": "2.33079989E-16",
+                "bounds_max_x_abs_cm": "0",
+                "bounds_max_y_abs_cm": "0",
+                "bounds_max_z_abs_cm": "3.33066907E-16",
+                "bounds_min_x_abs_cm": "0",
+                "bounds_min_y_abs_cm": "0",
+                "bounds_min_z_abs_cm": "0",
+                "center_x_abs_cm": "4.57474059E-11",
+                "center_y_abs_cm": "0",
+                "center_z_abs_cm": "1.66533454E-16",
+                "density_kg_per_cm3_relative": "8.42023080E-18",
+                "mass_kg_relative": "4.29613447E-14",
+                "mass_volume_density_closure_relative": "4.11382474E-17",
+                "volume_cm3_relative": "4.29117863E-14"
+              },
+              "model_state": "d1_edited"
+            }
+          },
+          "raw_sha256": "5971c614c1def4bcabfb6d08ffa8d7e1cf289780776c11b6c147eaa3eed79ffe",
+          "task_sha256": "0584803db09919115a9d12f4f2ab4e12cc050a9d0caa163947948fe04c2ce8fb"
+        },
+        "Probe1ReopenRestored": {
+          "artifact_directory": "SwarmNativeModelOnlyLifecycle20261201/PublicEndpointPaletteRedHoldout/Probe1ReopenRestored",
+          "dispatch_sha256": "edd480054c1b16047ffe2e2075306cceb734d6f447291605349bf622c02a2936",
+          "invocation_sha256": "29ee193da0257c048b73912f579c8c5d0bb547bf8a4a555a14b086cc65673996",
+          "observations": {
+            "opened": {
+              "api_aabb_z_difference": null,
+              "errors": {
+                "area_cm2_relative": "1.57804423E-17",
+                "bounds_max_x_abs_cm": "0",
+                "bounds_max_y_abs_cm": "0",
+                "bounds_max_z_abs_cm": "0",
+                "bounds_min_x_abs_cm": "0",
+                "bounds_min_y_abs_cm": "0",
+                "bounds_min_z_abs_cm": "0",
+                "center_x_abs_cm": "4.57491822E-11",
+                "center_y_abs_cm": "1.33226763E-15",
+                "center_z_abs_cm": "4.44089210E-16",
+                "density_kg_per_cm3_relative": "8.42023080E-18",
+                "mass_kg_relative": "4.26181852E-14",
+                "mass_volume_density_closure_relative": "3.07724367E-18",
+                "volume_cm3_relative": "4.26128422E-14"
+              },
+              "model_state": "baseline"
+            },
+            "rebuilt": {
+              "api_aabb_z_difference": null,
+              "errors": {
+                "area_cm2_relative": "1.57804423E-17",
+                "bounds_max_x_abs_cm": "0",
+                "bounds_max_y_abs_cm": "0",
+                "bounds_max_z_abs_cm": "0",
+                "bounds_min_x_abs_cm": "0",
+                "bounds_min_y_abs_cm": "0",
+                "bounds_min_z_abs_cm": "0",
+                "center_x_abs_cm": "4.57491822E-11",
+                "center_y_abs_cm": "1.33226763E-15",
+                "center_z_abs_cm": "4.44089210E-16",
+                "density_kg_per_cm3_relative": "8.42023080E-18",
+                "mass_kg_relative": "4.26181852E-14",
+                "mass_volume_density_closure_relative": "3.07724367E-18",
+                "volume_cm3_relative": "4.26128422E-14"
+              },
+              "model_state": "baseline"
+            }
+          },
+          "raw_sha256": "715e9d8984dabcf6c66647210eaf509c58e86f6ccb4e0c9fb73d2c71c63c0aa7",
+          "task_sha256": "7386a22e07c3733f11ba83f47d91a874d9653747370254dd8ec360363fa1f359"
+        },
+        "Probe2Candidate": {
+          "artifact_directory": "SwarmNativeModelOnlyLifecycle20261201/PublicEndpointPaletteRedHoldout/Probe2Candidate",
+          "dispatch_sha256": "436aad0a0b5fcced230fbc40a4fbb54b138be49196a2bdf4ab3c76ded145de05",
+          "invocation_sha256": "ba51f7c520cd987036811a8e928db409c52c184ca5b0ae09c2537bc6b445a61b",
+          "observations": {
+            "edited": {
+              "api_aabb_z_difference": null,
+              "errors": {
+                "area_cm2_relative": "1.06830358E-16",
+                "bounds_max_x_abs_cm": "0",
+                "bounds_max_y_abs_cm": "0",
+                "bounds_max_z_abs_cm": "0",
+                "bounds_min_x_abs_cm": "0",
+                "bounds_min_y_abs_cm": "0",
+                "bounds_min_z_abs_cm": "0",
+                "center_x_abs_cm": "4.57474059E-11",
+                "center_y_abs_cm": "4.44089210E-16",
+                "center_z_abs_cm": "0",
+                "density_kg_per_cm3_relative": "8.42023080E-18",
+                "mass_kg_relative": "4.29760272E-14",
+                "mass_volume_density_closure_relative": "6.63194258E-17",
+                "volume_cm3_relative": "4.29012875E-14"
+              },
+              "model_state": "d3_edited"
+            },
+            "opened": {
+              "api_aabb_z_difference": null,
+              "errors": {
+                "area_cm2_relative": "1.57804423E-17",
+                "bounds_max_x_abs_cm": "0",
+                "bounds_max_y_abs_cm": "0",
+                "bounds_max_z_abs_cm": "0",
+                "bounds_min_x_abs_cm": "4.44089210E-16",
+                "bounds_min_y_abs_cm": "0",
+                "bounds_min_z_abs_cm": "0",
+                "center_x_abs_cm": "4.57491822E-11",
+                "center_y_abs_cm": "8.88178420E-16",
+                "center_z_abs_cm": "4.44089210E-16",
+                "density_kg_per_cm3_relative": "8.42023080E-18",
+                "mass_kg_relative": "4.26181852E-14",
+                "mass_volume_density_closure_relative": "3.07724367E-18",
+                "volume_cm3_relative": "4.26128422E-14"
+              },
+              "model_state": "baseline"
+            },
+            "rebuilt": {
+              "api_aabb_z_difference": null,
+              "errors": {
+                "area_cm2_relative": "1.57804423E-17",
+                "bounds_max_x_abs_cm": "0",
+                "bounds_max_y_abs_cm": "0",
+                "bounds_max_z_abs_cm": "0",
+                "bounds_min_x_abs_cm": "0",
+                "bounds_min_y_abs_cm": "0",
+                "bounds_min_z_abs_cm": "0",
+                "center_x_abs_cm": "4.57491822E-11",
+                "center_y_abs_cm": "1.33226763E-15",
+                "center_z_abs_cm": "4.44089210E-16",
+                "density_kg_per_cm3_relative": "8.42023080E-18",
+                "mass_kg_relative": "4.26181852E-14",
+                "mass_volume_density_closure_relative": "3.07724367E-18",
+                "volume_cm3_relative": "4.26128422E-14"
+              },
+              "model_state": "baseline"
+            },
+            "restored": {
+              "api_aabb_z_difference": null,
+              "errors": {
+                "area_cm2_relative": "1.57804423E-17",
+                "bounds_max_x_abs_cm": "0",
+                "bounds_max_y_abs_cm": "0",
+                "bounds_max_z_abs_cm": "0",
+                "bounds_min_x_abs_cm": "0",
+                "bounds_min_y_abs_cm": "0",
+                "bounds_min_z_abs_cm": "0",
+                "center_x_abs_cm": "4.57491822E-11",
+                "center_y_abs_cm": "1.33226763E-15",
+                "center_z_abs_cm": "4.44089210E-16",
+                "density_kg_per_cm3_relative": "8.42023080E-18",
+                "mass_kg_relative": "4.26181852E-14",
+                "mass_volume_density_closure_relative": "3.07724367E-18",
+                "volume_cm3_relative": "4.26128422E-14"
+              },
+              "model_state": "baseline"
+            }
+          },
+          "raw_sha256": "76ec50c80984f8a953d3ab2d4b7a0efc0d5bb149d43f053753ffd7c9eb69a38e",
+          "task_sha256": "62d7231e457b175bf9177849438e02fc6ddd6e21c303d837a672705d22cddc62"
+        },
+        "Probe2ReopenEdited": {
+          "artifact_directory": "SwarmNativeModelOnlyLifecycle20261201/PublicEndpointPaletteRedHoldout/Probe2ReopenEdited",
+          "dispatch_sha256": "b4a64432a95bbb3c70b208bd82d384cfd8bb6ea798e3c7a03c7ff12db661af84",
+          "invocation_sha256": "018d9afdb917f745cefedcc8738061f185aadae065eb0bdd099f3eb3ddf6cde9",
+          "observations": {
+            "opened": {
+              "api_aabb_z_difference": null,
+              "errors": {
+                "area_cm2_relative": "1.06830358E-16",
+                "bounds_max_x_abs_cm": "0",
+                "bounds_max_y_abs_cm": "0",
+                "bounds_max_z_abs_cm": "0",
+                "bounds_min_x_abs_cm": "0",
+                "bounds_min_y_abs_cm": "0",
+                "bounds_min_z_abs_cm": "0",
+                "center_x_abs_cm": "4.57474059E-11",
+                "center_y_abs_cm": "4.44089210E-16",
+                "center_z_abs_cm": "0",
+                "density_kg_per_cm3_relative": "8.42023080E-18",
+                "mass_kg_relative": "4.29760272E-14",
+                "mass_volume_density_closure_relative": "6.63194258E-17",
+                "volume_cm3_relative": "4.29012875E-14"
+              },
+              "model_state": "d3_edited"
+            },
+            "rebuilt": {
+              "api_aabb_z_difference": null,
+              "errors": {
+                "area_cm2_relative": "1.06830358E-16",
+                "bounds_max_x_abs_cm": "0",
+                "bounds_max_y_abs_cm": "0",
+                "bounds_max_z_abs_cm": "0",
+                "bounds_min_x_abs_cm": "0",
+                "bounds_min_y_abs_cm": "0",
+                "bounds_min_z_abs_cm": "0",
+                "center_x_abs_cm": "4.57474059E-11",
+                "center_y_abs_cm": "4.44089210E-16",
+                "center_z_abs_cm": "0",
+                "density_kg_per_cm3_relative": "8.42023080E-18",
+                "mass_kg_relative": "4.29760272E-14",
+                "mass_volume_density_closure_relative": "6.63194258E-17",
+                "volume_cm3_relative": "4.29012875E-14"
+              },
+              "model_state": "d3_edited"
+            }
+          },
+          "raw_sha256": "0dec132c2f5452d02c9c909093167642d30ed8e4e48b1939c069efb48640d6f6",
+          "task_sha256": "c78905ae448206c317920351f6c74370a568a2be6d1f23ae1c521786a2c93860"
+        },
+        "Probe2ReopenRestored": {
+          "artifact_directory": "SwarmNativeModelOnlyLifecycle20261201/PublicEndpointPaletteRedHoldout/Probe2ReopenRestored",
+          "dispatch_sha256": "aa2ff02015e963e733d448501fbb61349f7db5d813aa465de885f1e28e8340f8",
+          "invocation_sha256": "c4e92f16a4c38201edfa74512185de1b568d874a5014e5902842ee3c5ed26152",
+          "observations": {
+            "opened": {
+              "api_aabb_z_difference": null,
+              "errors": {
+                "area_cm2_relative": "1.57804423E-17",
+                "bounds_max_x_abs_cm": "0",
+                "bounds_max_y_abs_cm": "0",
+                "bounds_max_z_abs_cm": "0",
+                "bounds_min_x_abs_cm": "0",
+                "bounds_min_y_abs_cm": "0",
+                "bounds_min_z_abs_cm": "0",
+                "center_x_abs_cm": "4.57491822E-11",
+                "center_y_abs_cm": "1.33226763E-15",
+                "center_z_abs_cm": "4.44089210E-16",
+                "density_kg_per_cm3_relative": "8.42023080E-18",
+                "mass_kg_relative": "4.26181852E-14",
+                "mass_volume_density_closure_relative": "3.07724367E-18",
+                "volume_cm3_relative": "4.26128422E-14"
+              },
+              "model_state": "baseline"
+            },
+            "rebuilt": {
+              "api_aabb_z_difference": null,
+              "errors": {
+                "area_cm2_relative": "1.57804423E-17",
+                "bounds_max_x_abs_cm": "0",
+                "bounds_max_y_abs_cm": "0",
+                "bounds_max_z_abs_cm": "0",
+                "bounds_min_x_abs_cm": "0",
+                "bounds_min_y_abs_cm": "0",
+                "bounds_min_z_abs_cm": "0",
+                "center_x_abs_cm": "4.57491822E-11",
+                "center_y_abs_cm": "1.33226763E-15",
+                "center_z_abs_cm": "4.44089210E-16",
+                "density_kg_per_cm3_relative": "8.42023080E-18",
+                "mass_kg_relative": "4.26181852E-14",
+                "mass_volume_density_closure_relative": "3.07724367E-18",
+                "volume_cm3_relative": "4.26128422E-14"
+              },
+              "model_state": "baseline"
+            }
+          },
+          "raw_sha256": "9a8891e597753393cd480ff5b4006a60213fb37b532157db5d09ea40b40a3028",
+          "task_sha256": "86fa16612c9cb098ee4006fe2f7d750c8732aa488d01825ca8359b37432d2c86"
+        }
+      }
+    }
+  },
+  "input_sha256": {
+    "SwarmFusionPublicSpanEndpointNative20261201/Golden.json": "0166ff48365126f9def094c3843e0b4ac6fc503cbb5d34f76177ec00b9dc9afa",
+    "SwarmFusionPublicSpanEndpointNative20261201/Plan.json": "b739e54853a51b47d6c9b8ffd0d2bdb7329cb36e0f265b97ec9d32ec7e6407e0",
+    "SwarmFusionSpanDistanceEditEvidence04/NativeRaw/MeasureStageNumeric.py": "6bfd1b45b20f03fdd0ff93df3a9c4c3abfcb24ab04d437b6deeec3e0dc511b98",
+    "SwarmNativeAcceptance20261201/re/Fusion/LocalOracle/CircularSpanLifecycle/PublicEndpointPaletteLifecycle.json": "0cf7a48c6053c80f21e66ff9bb92207c3495273de9b00bd8390ed27efd22b792",
+    "SwarmNativeModelOnlyLifecycle20261201/PublicEndpointPaletteRunner/ModelStage.py": "ded53a6c2e7422c4216ca7557eae2f281160723cb19601296b888932eab21ad6",
+    "SwarmNativeModelOnlyLifecycle20261201/PublicEndpointPaletteRunner/RunModelOracle.py": "8fd61033090d0bbc0ac050fb658f13b5f47d83bfc7274163e5b319a2e3b689b4",
+    "SwarmNativeModelOnlyLifecycle20261201/PublicSpanEndpointNativePlan.json": "29afe1dc96811cff08fc22ba60758b8aacd792af04756461e9a22144f09907ac"
+  },
+  "no_new_native_acceptance": true,
+  "observation_count": 44,
+  "observer_requests": "body.getPhysicalProperties(adsk.fusion.CalculationAccuracy.VeryHighCalculationAccuracy)"
+}

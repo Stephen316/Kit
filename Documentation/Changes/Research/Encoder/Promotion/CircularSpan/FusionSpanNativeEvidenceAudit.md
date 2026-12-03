@@ -1,0 +1,7 @@
+# Audit Fusion span edits through native saves
+
+The offline auditor reads a pinned native intake and its raw stage reports. It verifies source, candidate, report and derivative digests, the exact application build and process sequence, independent distance edits, healthy controls, and restored geometry. It checks observed material, appearance, density and mass against their peers and strictly rereads the saved Fusion derivatives through the selected SDK. It reports incomplete evidence and preserves the raw files.
+
+Follow the [audit procedure](../../../../../../re/Fusion/SwarmSpanNativeAudit/README.md) with the absolute intake path and its independently retained SHA-256. The initial run independently checked all eleven candidate expectations and verified two completed native lifecycles across thirteen raw stage records. It refused a third case's incomplete progress record rather than counting a partially recorded edit. A complete packet and independent writer qualification remain required before any public writer admission can change.
+
+A later audit recognizes the explicitly linked recovery closing control only when its stage script, chronology and process identity are proven. Five lifecycles passed in the full packet snapshot. A sixth recovered case passed in isolation and remained refused in the full packet because an earlier legacy stage reused its process ID without independent lifetime evidence. Five cases were still pending. See the [process reuse gotcha](../../../../../Gotchas/Research/Workers/Verification/FusionNativeProcessReuse.md).

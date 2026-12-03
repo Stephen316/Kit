@@ -1,0 +1,36 @@
+{
+  "schema": 1,
+  "status": "prospective_unmeasured",
+  "configuration_id": "default",
+  "source": {"format_id": "interchange.json", "path": "", "sha256": ""},
+  "cases": [
+    {
+      "case": "ByteIndigoDiscovery",
+      "held_out": false,
+      "title": "Public preparation indigo discovery",
+      "sketch_name": "Displaced indigo circle",
+      "feature_name": "Indigo unequal span",
+      "body_name": "Indigo control cylinder",
+      "center_mm": [-18.625, 11.3125],
+      "radius_mm": 5.1875,
+      "along_expression": "19.7250 mm",
+      "against_expression": "8.3375 mm",
+      "material": {"name": "Preparation ultramarine coating", "density_kg_per_m3": 1435.0, "rgba_bytes": [17, 143, 239, 255]},
+      "probes": {"d1": "24.203 mm", "d3": "11.625 mm"}
+    },
+    {
+      "case": "ByteRedwoodHoldout",
+      "held_out": true,
+      "title": "Public preparation sealed redwood",
+      "sketch_name": "Displaced redwood circle",
+      "feature_name": "Redwood unequal span",
+      "body_name": "Redwood control cylinder",
+      "center_mm": [26.34375, -38.8125],
+      "radius_mm": 2.71875,
+      "along_expression": "6.71900 mm",
+      "against_expression": "33.215 mm",
+      "material": {"name": "Preparation redwood finish", "density_kg_per_m3": 2190.0, "rgba_bytes": [214, 61, 103, 255]},
+      "probes": {"d1": "9.315 mm", "d3": "27.53125 mm"}
+    }
+  ]
+}

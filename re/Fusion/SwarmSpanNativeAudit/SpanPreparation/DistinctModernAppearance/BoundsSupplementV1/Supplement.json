@@ -1,0 +1,61 @@
+{
+  "schema": "fusion-circular-span-native-bounds-supplement-v1",
+  "application_build": "2706.1.17",
+  "official_api": "https://help.autodesk.com/cloudhelp/ENU/Fusion-360-API/files/fusion_BRepBody_preciseBoundingBox.htm",
+  "anchored_research": {
+    "original_grouped_sdk_revision": "fae2634aef30bc3c62966732256df93577c7f6c2",
+    "distinct_recipe_commit": "b3089c82929bf03ec0cd4a55c2c1b95866f334b5",
+    "distinct_recipe_git_lf_sha256": "6b9cd120192ec5d89798bf707ff8a7353d8201501e109300b8c8778f2d9200ed",
+    "distinct_recipe_frozen_windows_sha256": "949a918b89f60af42f9e7b9087c9bb5774974e04ff281bff8571a572a4258df9",
+    "distinct_packet_git_lf_sha256": "d64b2f978dc58f9444fa111a9bb36565c3c516df480580c9815d0fac5f061ab7",
+    "distinct_packet_frozen_windows_sha256": "aa5eda79c9fd3f946b0a6286ce2896257b6698be96ab23c7554191d386a80d4f",
+    "shared_archive_sha256": "62f8298130587b5ce98a55037f5d9319b823d0fcef0b7c6a1d9edf2b47d7ca72",
+    "distinct_archive_sha256": "fd1086fc0387d3f49fea70104a0c6deba4c0fe3aec9f8a5b4c8556e59c3341c5",
+    "public_cyan_prepared_sha256": "49e60d1e556b766be3ff3a28ebf54b93d2217421ae2587620d4df62b08f5d189",
+    "public_red_prepared_sha256": "c78b18026eeeea60f24a10d03a22e6e692f232b5a6d5d01506cd42396e47d218"
+  },
+  "observer": {
+    "helper": "CaptureBounds.py",
+    "record_schema": "fusion-circular-span-body-bounds-v1",
+    "call": "capture_bounds(body, observation['literal_measurement']['actual']['cap_cm'])",
+    "timing": "After the existing raw observation for the same solid and phase, before any subsequent edit, rebuild, save or reopen. Read boundingBox before preciseBoundingBox.",
+    "point_axes": [
+      "X",
+      "Y",
+      "Z"
+    ],
+    "unit": "cm",
+    "encoding": "Python float.hex of the direct API coordinate, without scaling, rounding, reordering or substituting bounds.",
+    "preserved_source_fields": [
+      "planar_face_origins",
+      "rim_curve_centers",
+      "seam_vertex_positions"
+    ],
+    "recording": "Keep the legacy NativeStage payload and inventory intact. Store opt-in results separately with the stage name, phase, actual input digest, job, PID, process creation and exact SHA-256 of the corresponding raw NativeStage observation artifact. Retain both captured and error statuses. An error is not a measurement.",
+    "analysis": "Compare both boxes to each other on all axes. Compare Z extrema separately to the three unchanged cap carriers, the existing bounding-box entries, and known analytical stations. Preserve and report every difference, including signed zero and one-ULP differences. Do not select one box as the accepted answer or change a tolerance or publication gate."
+  },
+  "plans": {
+    "distinct_modern_appearance": {
+      "SharedOpen": [
+        "opened",
+        "rebuilt"
+      ],
+      "SplitOpenEditRestore": [
+        "opened",
+        "rebuilt",
+        "active_color_edited",
+        "active_color_restored"
+      ],
+      "SplitReopenEdit": [
+        "opened",
+        "rebuilt"
+      ],
+      "SplitReopenRestore": [
+        "opened",
+        "rebuilt"
+      ]
+    },
+    "old_public_cyan_red_followup": "If the sole native owner schedules an endpoint follow-up, attach the same observer to the already scheduled per-state observations for both frozen inputs. Prioritize stage/phase rows already known for Z discrepancies, preserving raw phase and archive custody. This supplement requests no new geometry, parameter, or color edits and no extra native processes."
+  },
+  "qualification": "diagnostic_only"
+}

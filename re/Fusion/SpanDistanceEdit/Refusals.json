@@ -1,0 +1,40 @@
+{
+  "refusals": [
+    {
+      "case": "zero",
+      "reason": "Distance edit requires a finite nonzero millimeter value"
+    },
+    {
+      "case": "nonfinite",
+      "reason": "Distance edit requires a finite nonzero millimeter value"
+    },
+    {
+      "case": "negative_against",
+      "reason": "Distance edit must change the value and preserve its sign and precision"
+    },
+    {
+      "case": "positive_reverse",
+      "reason": "Distance edit must change the value and preserve its sign and precision"
+    },
+    {
+      "case": "missing_role",
+      "reason": "Requested independent distance role is absent"
+    },
+    {
+      "case": "stale_volume",
+      "reason": "Requested graph contains changes outside the selected distance edit"
+    },
+    {
+      "case": "source_digest",
+      "reason": "Requested graph contains changes outside the selected distance edit"
+    },
+    {
+      "case": "changed_feature",
+      "reason": "Requested graph contains changes outside the selected distance edit"
+    }
+  ],
+  "source_sha256": [
+    "2c4f2c65e5d664bff10db3f7b841eba3075c4f3620ba8b68784914e443d8bce1",
+    "c00cb518a622646f9bf1ce659b1ba5ef0a70b94f757feab9eb638d65012a418b"
+  ]
+}

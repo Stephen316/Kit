@@ -1,0 +1,406 @@
+{
+  "application_usable": false,
+  "constructor_resources": {
+    "src/convert/Formats/Fusion/ContainerCodec/Assembly/ActClasses.json": "0c9f907572cc011f81d12fbab7af7b7d1e1a0e6231580606ea4ce53733aeb738",
+    "src/convert/Formats/Fusion/ContainerCodec/Browser/BrowserClasses.json": "d4bc057abbfd691c19c21a2a9f86d2ccf0f4c955d72c62f59089b41aec00d10b",
+    "src/convert/Formats/Fusion/DocumentCodec/Materials/Vocabulary/MaterialSchemas.json": "20a665a9ea4250d2a6d9b416dc8bc280a7d858bfc105377599be71305a8a80ff",
+    "src/convert/Formats/Fusion/DocumentCodec/PartFeatures/Vocabulary/FeatureClasses.json": "e89c4ca6175c890c4bf0d51a7750eab688a85fc2d344bd632a2c09ffd1f679ea",
+    "src/convert/Formats/Fusion/DocumentCodec/PartFeatures/Vocabulary/FeatureDefaults.json": "5ac26af8531e342f15a7435b9391747cead0b9d0db9731ba34652f38bfc26124",
+    "src/convert/Formats/Fusion/DocumentCodec/PartFeatures/Vocabulary/PasteDefaults.json": "b04767e7f56fb7778277cef2024382e3b15d1786fd1a1df1b23e72b006fc7e94",
+    "src/convert/Formats/Fusion/DocumentCodec/Vocabulary/DesignClasses.json": "67e5e8667e736985ee2b25b556b7ea67f691980b61ad6f3d6112823fd8830dd1",
+    "src/convert/Formats/Fusion/DocumentCodec/Vocabulary/RectangleClasses.json": "160f9e827429ed67bc06cdd10e7678614f11748249a2266eabf9876a1c5119f5",
+    "src/convert/Formats/Fusion/EntityCodec/Vocabulary/NativeClasses.xz": "294826c3f59ef31422e7bd94fbecb49db32b39cee6fbbe95eb3ede53898cf490"
+  },
+  "generator": {
+    "Generate.py": "89a8a2c6c88c4d9dc054f254d839db406cb6471b09d1e800191619245ecf18a2",
+    "RunLadder.py": "4c64266e15f247eb8fac9bffa651f66fe5ed7d31bde8d1c75544cafe5c7fd6ef",
+    "Snapshot.py": "5cc9e79fe791e5791ff7cadd8162768fcb64fa567d1c50883e473c7540d13515",
+    "Verify.py": "154d5d072911275ae911eaefc791cb35b50b3bfc3774a3a41903264b49a54505"
+  },
+  "input_refusals": {
+    "boolean_center": "Circle center, radius and distances require finite millimeter values",
+    "equal_distances": "The research envelope requires unequal TwoSides distances",
+    "negative_against": "Radius and both independent distances must be positive",
+    "nonfinite_center": "Circle center, radius and distances require finite millimeter values",
+    "zero_radius": "Radius and both independent distances must be positive"
+  },
+  "native_application_ran": false,
+  "python": "3.14.6",
+  "python_executable_sha256": "0e88c01f0bef4c1216d0f3e990662128163e5e932c2fdac75777084cd4b769e3",
+  "rows": [
+    {
+      "area_mm2": 2197.936760267759,
+      "artifacts": {
+        "Candidate.f3d": "34750f07b0ad968154ef7904f3e525f6f4d577b3167d6589695429e750aa3bf9",
+        "NeutralDocument.json": "0e1b8493db5beadef57065d8dd7dd987bfdbc548cf5533de2dfc87d61a828277",
+        "Request.json": "55703b23680ea4269cd62e534df61d180e7c24840bd80a9fe8d2d937eb239da6",
+        "WrongLiveCap.f3d": "5f6b7b9ab4d8276821818c66cee201c91fd3890091c4ba56bf4c1e775639df5f",
+        "WrongSavedRim.f3d": "eb10f626fced96afdb1186a806cb5821b69d61a09976dccc0226a5a6bb0ebc74"
+      },
+      "bounds_mm": [
+        [
+          -7.25,
+          -7.25,
+          -11
+        ],
+        [
+          7.25,
+          7.25,
+          30
+        ]
+      ],
+      "bytes": 97159,
+      "candidate_sha256": "34750f07b0ad968154ef7904f3e525f6f4d577b3167d6589695429e750aa3bf9",
+      "case": "Centered",
+      "center_cm": [
+        0.0,
+        0.0,
+        0.95
+      ],
+      "cohort": "discovery",
+      "derived_refusals": {
+        "WrongLiveCap": {
+          "reason": "Native Fusion saved geometry or parameter values disagree",
+          "sha256": "5f6b7b9ab4d8276821818c66cee201c91fd3890091c4ba56bf4c1e775639df5f"
+        },
+        "WrongSavedRim": {
+          "reason": "Native circular span label identifies another physical station",
+          "sha256": "eb10f626fced96afdb1186a806cb5821b69d61a09976dccc0226a5a6bb0ebc74"
+        }
+      },
+      "inputs_mm": [
+        0,
+        0,
+        7.25,
+        30,
+        11
+      ],
+      "parameter_ids": {
+        "rAgainstDistance": "fusion:0:1130",
+        "rAlongDistance": "fusion:0:1124",
+        "rTaperAngle": "fusion:0:1127",
+        "side2TaperAngle": "fusion:0:1133"
+      },
+      "root_ordinals": {
+        "profile": 2,
+        "sketch": 3,
+        "solid": 1
+      },
+      "status": "passed",
+      "strict_read_only": true,
+      "volume_mm3": 6770.328518026854
+    },
+    {
+      "area_mm2": 1225.2211349000193,
+      "artifacts": {
+        "Candidate.f3d": "ca051c9de31d223b0cc221f3aa59ee0f6d9018083cd5947aca6745315ab85537",
+        "NeutralDocument.json": "8224d325d6c5c16c54767cfb0e233b6640d1e501d0a953ba021628c3243ffd70",
+        "Request.json": "77bf7cdd94eab7d505ebde757c455e18755a57053223d247978b3c1a6b8a393d",
+        "WrongLiveCap.f3d": "a4ac73497b79c5d80c09c3742ff4b4521e8e2ace263a5f8b5e5c1d145177bffb",
+        "WrongSavedRim.f3d": "f4a19f6b999ecdd323222544fc8ee1af864bb243872a7e6d3d7cc96d35cc913e"
+      },
+      "bounds_mm": [
+        [
+          6,
+          -9,
+          -13
+        ],
+        [
+          16,
+          1,
+          21
+        ]
+      ],
+      "bytes": 97171,
+      "candidate_sha256": "ca051c9de31d223b0cc221f3aa59ee0f6d9018083cd5947aca6745315ab85537",
+      "case": "Translated",
+      "center_cm": [
+        1.1,
+        -0.4,
+        0.4
+      ],
+      "cohort": "discovery",
+      "derived_refusals": {
+        "WrongLiveCap": {
+          "reason": "Native Fusion saved geometry or parameter values disagree",
+          "sha256": "a4ac73497b79c5d80c09c3742ff4b4521e8e2ace263a5f8b5e5c1d145177bffb"
+        },
+        "WrongSavedRim": {
+          "reason": "Native circular span label identifies another physical station",
+          "sha256": "f4a19f6b999ecdd323222544fc8ee1af864bb243872a7e6d3d7cc96d35cc913e"
+        }
+      },
+      "inputs_mm": [
+        11,
+        -4,
+        5,
+        21,
+        13
+      ],
+      "parameter_ids": {
+        "rAgainstDistance": "fusion:0:1130",
+        "rAlongDistance": "fusion:0:1124",
+        "rTaperAngle": "fusion:0:1127",
+        "side2TaperAngle": "fusion:0:1133"
+      },
+      "root_ordinals": {
+        "profile": 2,
+        "sketch": 3,
+        "solid": 1
+      },
+      "status": "passed",
+      "strict_read_only": true,
+      "volume_mm3": 2670.3537555513244
+    },
+    {
+      "area_mm2": 3116.656261901924,
+      "artifacts": {
+        "Candidate.f3d": "d3540b9ebc7a55ba6fe82b52a186b9b82a0ac35396fd0d7a246c3ca7db67a779",
+        "NeutralDocument.json": "6f8371dc38f43cd71d194265fbe75f4c441a3537c8d8f35aef9a240ff5c99015",
+        "Request.json": "b39617f4bba5d9117d0c745d4eaee51e3c7a7d88b4af9c9e61b99d297dcbf94e",
+        "WrongLiveCap.f3d": "e582bc071f201000f7c04b07c693baf6d05b1f6ecf84c3b4f86824fd4c2cdeae",
+        "WrongSavedRim.f3d": "8221edd928d7b7fdbb707a142b21cbd149cd35bcfd4ad77c1ed0d79e1f57b7c7"
+      },
+      "bounds_mm": [
+        [
+          -17.5,
+          14.5,
+          -96.125
+        ],
+        [
+          -7.75,
+          24.25,
+          0.75
+        ]
+      ],
+      "bytes": 97187,
+      "candidate_sha256": "d3540b9ebc7a55ba6fe82b52a186b9b82a0ac35396fd0d7a246c3ca7db67a779",
+      "case": "ShortAlong",
+      "center_cm": [
+        -1.2625,
+        1.9375,
+        -4.76875
+      ],
+      "cohort": "held_out",
+      "derived_refusals": {
+        "WrongLiveCap": {
+          "reason": "Native Fusion saved geometry or parameter values disagree",
+          "sha256": "e582bc071f201000f7c04b07c693baf6d05b1f6ecf84c3b4f86824fd4c2cdeae"
+        },
+        "WrongSavedRim": {
+          "reason": "Native circular span label identifies another physical station",
+          "sha256": "8221edd928d7b7fdbb707a142b21cbd149cd35bcfd4ad77c1ed0d79e1f57b7c7"
+        }
+      },
+      "inputs_mm": [
+        -12.625,
+        19.375,
+        4.875,
+        0.75,
+        96.125
+      ],
+      "parameter_ids": {
+        "rAgainstDistance": "fusion:0:1130",
+        "rAlongDistance": "fusion:0:1124",
+        "rTaperAngle": "fusion:0:1127",
+        "side2TaperAngle": "fusion:0:1133"
+      },
+      "root_ordinals": {
+        "profile": 2,
+        "sketch": 3,
+        "solid": 1
+      },
+      "status": "passed",
+      "strict_read_only": true,
+      "volume_mm3": 7232.872812959586
+    },
+    {
+      "area_mm2": 13564.317155726054,
+      "artifacts": {
+        "Candidate.f3d": "3ea44b11ee9953d4deb19b49c5b1d0bbe215876566606ea27f740d2b44b3372e",
+        "NeutralDocument.json": "bebf04d8504de1374872d041ca53df4675bbe4818c7c93864c7ffcaf08c97046",
+        "Request.json": "77b1fa077d3708c442cf242f0331a4fd1bc2694bd23ec3271706e7b485dea4ea",
+        "WrongLiveCap.f3d": "9ac69bcce16f136ebc98897cd20248948eb5b68be0dd3d25bdddb5ec1291989c",
+        "WrongSavedRim.f3d": "b254ee4f452ed646e8253f2cd7aee188f7bc10e056a9ffa12218e8eada501e2f"
+      },
+      "bounds_mm": [
+        [
+          8.25,
+          -32.5,
+          -2.125
+        ],
+        [
+          46.0,
+          5.25,
+          93.375
+        ]
+      ],
+      "bytes": 97187,
+      "candidate_sha256": "3ea44b11ee9953d4deb19b49c5b1d0bbe215876566606ea27f740d2b44b3372e",
+      "case": "LongAlong",
+      "center_cm": [
+        2.7125,
+        -1.3625,
+        4.5625
+      ],
+      "cohort": "held_out",
+      "derived_refusals": {
+        "WrongLiveCap": {
+          "reason": "Native Fusion saved geometry or parameter values disagree",
+          "sha256": "9ac69bcce16f136ebc98897cd20248948eb5b68be0dd3d25bdddb5ec1291989c"
+        },
+        "WrongSavedRim": {
+          "reason": "Native circular span label identifies another physical station",
+          "sha256": "b254ee4f452ed646e8253f2cd7aee188f7bc10e056a9ffa12218e8eada501e2f"
+        }
+      },
+      "inputs_mm": [
+        27.125,
+        -13.625,
+        18.875,
+        93.375,
+        2.125
+      ],
+      "parameter_ids": {
+        "rAgainstDistance": "fusion:0:1130",
+        "rAlongDistance": "fusion:0:1124",
+        "rTaperAngle": "fusion:0:1127",
+        "side2TaperAngle": "fusion:0:1133"
+      },
+      "root_ordinals": {
+        "profile": 2,
+        "sketch": 3,
+        "solid": 1
+      },
+      "status": "passed",
+      "strict_read_only": true,
+      "volume_mm3": 106887.56040663803
+    },
+    {
+      "area_mm2": 75.59457322700439,
+      "artifacts": {
+        "Candidate.f3d": "a15f74782d6edfcf611c51fc91ba80e1e4eecc534e7b02bf86977f47ebfc45e1",
+        "NeutralDocument.json": "67f1bdcd1643522651cbbc9651a8ca7836f345120dccc25a8bfa3e94442f3d8d",
+        "Request.json": "0005a5feb4980b3970bd6395e2f3fbe495aab477a345ffdd11a58150cb087380",
+        "WrongLiveCap.f3d": "a8ae6783a7d3a935fe6b8314088610ec28527d824c59d174c8c604fa17d95a35",
+        "WrongSavedRim.f3d": "ed48fefb24887a5aca1eff9c6965c671cbebd69718dece909047ff2ef9e1f04b"
+      },
+      "bounds_mm": [
+        [
+          -2.0,
+          -22.5,
+          -4.625
+        ],
+        [
+          0.75,
+          -19.75,
+          2.75
+        ]
+      ],
+      "bytes": 97185,
+      "candidate_sha256": "a15f74782d6edfcf611c51fc91ba80e1e4eecc534e7b02bf86977f47ebfc45e1",
+      "case": "TinyCircle",
+      "center_cm": [
+        -0.0625,
+        -2.1125,
+        -0.09375
+      ],
+      "cohort": "held_out",
+      "derived_refusals": {
+        "WrongLiveCap": {
+          "reason": "Native Fusion saved geometry or parameter values disagree",
+          "sha256": "a8ae6783a7d3a935fe6b8314088610ec28527d824c59d174c8c604fa17d95a35"
+        },
+        "WrongSavedRim": {
+          "reason": "Native circular span label identifies another physical station",
+          "sha256": "ed48fefb24887a5aca1eff9c6965c671cbebd69718dece909047ff2ef9e1f04b"
+        }
+      },
+      "inputs_mm": [
+        -0.625,
+        -21.125,
+        1.375,
+        2.75,
+        4.625
+      ],
+      "parameter_ids": {
+        "rAgainstDistance": "fusion:0:1130",
+        "rAlongDistance": "fusion:0:1124",
+        "rTaperAngle": "fusion:0:1127",
+        "side2TaperAngle": "fusion:0:1133"
+      },
+      "root_ordinals": {
+        "profile": 2,
+        "sketch": 3,
+        "solid": 1
+      },
+      "status": "passed",
+      "strict_read_only": true,
+      "volume_mm3": 43.80435537886237
+    },
+    {
+      "area_mm2": 5625.905219186347,
+      "artifacts": {
+        "Candidate.f3d": "ac37687b098ac1c54605e6d7704ad199356385a538f8d802fb05c46960d4bfa8",
+        "NeutralDocument.json": "6b0868d76287107aba6fde95f67d4d2dee5474526c5c1d822dfce2762361f27a",
+        "Request.json": "ceff6bd2414fc2c2eed6392f3e2bad2ac46a836ecfd442d9dd7d554cdc207f27",
+        "WrongLiveCap.f3d": "72315d39fb2f67d574b51f349916f1416009291009fe8745b3e1bc08702651e5",
+        "WrongSavedRim.f3d": "c63b331facd65d3ac2218fcbd80e8dbea376919999ab21688f7c586c2050db1c"
+      },
+      "bounds_mm": [
+        [
+          21.75,
+          13.5,
+          -44.125
+        ],
+        [
+          40.0,
+          31.75,
+          44.875
+        ]
+      ],
+      "bytes": 97201,
+      "candidate_sha256": "ac37687b098ac1c54605e6d7704ad199356385a538f8d802fb05c46960d4bfa8",
+      "case": "BothShifted",
+      "center_cm": [
+        3.0875,
+        2.2625,
+        0.0375
+      ],
+      "cohort": "held_out",
+      "derived_refusals": {
+        "WrongLiveCap": {
+          "reason": "Native Fusion saved geometry or parameter values disagree",
+          "sha256": "72315d39fb2f67d574b51f349916f1416009291009fe8745b3e1bc08702651e5"
+        },
+        "WrongSavedRim": {
+          "reason": "Native circular span label identifies another physical station",
+          "sha256": "c63b331facd65d3ac2218fcbd80e8dbea376919999ab21688f7c586c2050db1c"
+        }
+      },
+      "inputs_mm": [
+        30.875,
+        22.625,
+        9.125,
+        44.875,
+        44.125
+      ],
+      "parameter_ids": {
+        "rAgainstDistance": "fusion:0:1130",
+        "rAlongDistance": "fusion:0:1124",
+        "rTaperAngle": "fusion:0:1127",
+        "side2TaperAngle": "fusion:0:1133"
+      },
+      "root_ordinals": {
+        "profile": 2,
+        "sketch": 3,
+        "solid": 1
+      },
+      "status": "passed",
+      "strict_read_only": true,
+      "volume_mm3": 23281.214145894075
+    }
+  ],
+  "sdk_revision": "ee000d4c60183474e0b8eee66d300f07e2d402c4",
+  "vendor_loadable": false
+}

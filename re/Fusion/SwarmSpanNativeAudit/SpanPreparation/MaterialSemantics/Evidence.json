@@ -1,0 +1,351 @@
+{
+  "archive_observations": {
+    "CyanBodyOverride": {
+      "active_appearance": {
+        "definition_id": "Prism-1169",
+        "instance_id": "058CA6FB-4376-407F-AE9F-95CE6B151D31_Post2015",
+        "name": "Endpoint cyan feasibility Appearance",
+        "rgba": [
+          "0x0.0p+0",
+          "0x1.0000000000000p+0",
+          "0x1.0000000000000p+0",
+          "0x1.0000000000000p+0"
+        ],
+        "roughness": "0x1.999999999999ap-3",
+        "surface_color_space": 0
+      },
+      "archive_sha256": "62d118ae7cc3878b1f5df48b38f1ac8cf533041b59ef1bddd850d180b5403663",
+      "body_id": "fusion:0:266",
+      "category": "body_override",
+      "density_si_binary64": "0x1.9000000000000p+10",
+      "final_feature_id": "fusion:0:234",
+      "intrinsic_appearance": {
+        "definition_id": "PrismMaterial-022_physmat_aspects:Prism-374",
+        "instance_id": "B507A0AC-DCDC-4960-8E2E-CC42EA416EEE",
+        "name": "Prism-374",
+        "rgba": [
+          "0x1.ed8e4af38376ap-1",
+          "0x1.ed8e4af38376ap-1",
+          "0x1.e8ccc1ca527bdp-1",
+          "0x1.0000000000000p+0"
+        ],
+        "roughness": "0x1.0eecc87dbda07p-2",
+        "surface_color_space": 1
+      },
+      "manager_id": "fusion:0:1",
+      "material_id": "fusion:0:1:material:B7BA8AB1-57E4-4B55-8448-40B64EBC3BE8:058CA6FB-4376-407F-AE9F-95CE6B151D31_Post2015",
+      "package_asset_count": 13,
+      "persisted_public_write_refusal": {
+        "detail": "fusion.f3d does not support the destination",
+        "error": "AdapterNotFoundError"
+      },
+      "physical_instance_id": "B7BA8AB1-57E4-4B55-8448-40B64EBC3BE8",
+      "physical_name": "Endpoint cyan feasibility",
+      "prepared_input_refusal": {
+        "detail": "Fusion span does not preserve the supplied source custody",
+        "error": "ValueError"
+      },
+      "strict_source_metadata": {
+        "fusion.read_only": true
+      }
+    },
+    "CyanPrepared": {
+      "active_appearance": {
+        "definition_id": "46eb9e46-ba08-40a5-934c-715971930a18",
+        "instance_id": "fc074ded-9a65-420a-81db-8c9cc742c782",
+        "name": "Preparation endpoint cyan Appearance",
+        "rgba": [
+          "0x0.0p+0",
+          "0x1.0000000000000p+0",
+          "0x1.0000000000000p+0",
+          "0x1.0000000000000p+0"
+        ],
+        "roughness": "0x1.999999999999ap-3",
+        "surface_color_space": 0
+      },
+      "archive_sha256": "49e60d1e556b766be3ff3a28ebf54b93d2217421ae2587620d4df62b08f5d189",
+      "body_id": "fusion:0:1140",
+      "category": "prepared",
+      "density_si_binary64": "0x1.a540000000000p+10",
+      "final_feature_id": "fusion:0:1111",
+      "intrinsic_appearance": {
+        "definition_id": "46eb9e46-ba08-40a5-934c-715971930a18",
+        "instance_id": "fc074ded-9a65-420a-81db-8c9cc742c782",
+        "name": "Preparation endpoint cyan Appearance",
+        "rgba": [
+          "0x0.0p+0",
+          "0x1.0000000000000p+0",
+          "0x1.0000000000000p+0",
+          "0x1.0000000000000p+0"
+        ],
+        "roughness": "0x1.999999999999ap-3",
+        "surface_color_space": 0
+      },
+      "manager_id": "fusion:0:1001",
+      "material_id": "fusion:0:1001:material:64e42900-6eff-4ac0-a563-0a3342838dcd:fc074ded-9a65-420a-81db-8c9cc742c782",
+      "package_asset_count": 3,
+      "persisted_public_write_refusal": {
+        "detail": "fusion.f3d does not support the destination",
+        "error": "AdapterNotFoundError"
+      },
+      "physical_instance_id": "64e42900-6eff-4ac0-a563-0a3342838dcd",
+      "physical_name": "Preparation endpoint cyan",
+      "prepared_input_refusal": {
+        "detail": "Fusion span does not preserve the supplied source custody",
+        "error": "ValueError"
+      },
+      "strict_source_metadata": {
+        "fusion.read_only": true
+      }
+    },
+    "CyanRestored": {
+      "active_appearance": {
+        "definition_id": "46eb9e46-ba08-40a5-934c-715971930a18",
+        "instance_id": "fc074ded-9a65-420a-81db-8c9cc742c782_Post2015",
+        "name": "Preparation endpoint cyan Appearance",
+        "rgba": [
+          "0x0.0p+0",
+          "0x1.0000000000000p+0",
+          "0x1.0000000000000p+0",
+          "0x1.0000000000000p+0"
+        ],
+        "roughness": "0x1.999999999999ap-3",
+        "surface_color_space": 0
+      },
+      "archive_sha256": "f9ef5efbed58a8aebad3c0a719e26611ad2514431c4a7ac01f4a1c91da1d8f59",
+      "body_id": "fusion:0:1140",
+      "category": "restored",
+      "density_si_binary64": "0x1.a540000000000p+10",
+      "final_feature_id": "fusion:0:1111",
+      "intrinsic_appearance": {
+        "definition_id": "46eb9e46-ba08-40a5-934c-715971930a18",
+        "instance_id": "D80A504E-D563-4FDE-985D-C3ED0605313E",
+        "name": "Preparation endpoint cyan Appearance",
+        "rgba": [
+          "0x0.0p+0",
+          "0x1.0000000000000p+0",
+          "0x1.0000000000000p+0",
+          "0x1.0000000000000p+0"
+        ],
+        "roughness": "0x1.999999999999ap-3",
+        "surface_color_space": 0
+      },
+      "manager_id": "fusion:0:1001",
+      "material_id": "fusion:0:1001:material:64e42900-6eff-4ac0-a563-0a3342838dcd:fc074ded-9a65-420a-81db-8c9cc742c782_Post2015",
+      "package_asset_count": 5,
+      "persisted_public_write_refusal": {
+        "detail": "fusion.f3d does not support the destination",
+        "error": "AdapterNotFoundError"
+      },
+      "physical_instance_id": "64e42900-6eff-4ac0-a563-0a3342838dcd",
+      "physical_name": "Preparation endpoint cyan",
+      "prepared_input_refusal": {
+        "detail": "Fusion span does not preserve the supplied source custody",
+        "error": "ValueError"
+      },
+      "strict_source_metadata": {
+        "fusion.read_only": true
+      }
+    },
+    "RedPrepared": {
+      "active_appearance": {
+        "definition_id": "aca2c298-6883-4af3-b09a-ea154960f231",
+        "instance_id": "5e185da9-a6c7-49fe-81fa-7e85c6c2cc5c",
+        "name": "Preparation endpoint red Appearance",
+        "rgba": [
+          "0x1.0000000000000p+0",
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "0x1.0000000000000p+0"
+        ],
+        "roughness": "0x1.999999999999ap-3",
+        "surface_color_space": 0
+      },
+      "archive_sha256": "c78b18026eeeea60f24a10d03a22e6e692f232b5a6d5d01506cd42396e47d218",
+      "body_id": "fusion:0:1140",
+      "category": "prepared",
+      "density_si_binary64": "0x1.1620000000000p+11",
+      "final_feature_id": "fusion:0:1111",
+      "intrinsic_appearance": {
+        "definition_id": "aca2c298-6883-4af3-b09a-ea154960f231",
+        "instance_id": "5e185da9-a6c7-49fe-81fa-7e85c6c2cc5c",
+        "name": "Preparation endpoint red Appearance",
+        "rgba": [
+          "0x1.0000000000000p+0",
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "0x1.0000000000000p+0"
+        ],
+        "roughness": "0x1.999999999999ap-3",
+        "surface_color_space": 0
+      },
+      "manager_id": "fusion:0:1001",
+      "material_id": "fusion:0:1001:material:f29a273a-1f68-43c3-88b6-36e7f01f9fad:5e185da9-a6c7-49fe-81fa-7e85c6c2cc5c",
+      "package_asset_count": 3,
+      "persisted_public_write_refusal": {
+        "detail": "fusion.f3d does not support the destination",
+        "error": "AdapterNotFoundError"
+      },
+      "physical_instance_id": "f29a273a-1f68-43c3-88b6-36e7f01f9fad",
+      "physical_name": "Preparation endpoint red",
+      "prepared_input_refusal": {
+        "detail": "Fusion span does not preserve the supplied source custody",
+        "error": "ValueError"
+      },
+      "strict_source_metadata": {
+        "fusion.read_only": true
+      }
+    },
+    "RedRestored": {
+      "active_appearance": {
+        "definition_id": "aca2c298-6883-4af3-b09a-ea154960f231",
+        "instance_id": "5e185da9-a6c7-49fe-81fa-7e85c6c2cc5c_Post2015",
+        "name": "Preparation endpoint red Appearance",
+        "rgba": [
+          "0x1.0000000000000p+0",
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "0x1.0000000000000p+0"
+        ],
+        "roughness": "0x1.999999999999ap-3",
+        "surface_color_space": 0
+      },
+      "archive_sha256": "0e22f314b17d379c4033acf5b0420a670f11288a6a32a983723a351d257667a3",
+      "body_id": "fusion:0:1140",
+      "category": "restored",
+      "density_si_binary64": "0x1.1620000000000p+11",
+      "final_feature_id": "fusion:0:1111",
+      "intrinsic_appearance": {
+        "definition_id": "aca2c298-6883-4af3-b09a-ea154960f231",
+        "instance_id": "F0177FD2-8A96-4889-A561-9E7A773D25E3",
+        "name": "Preparation endpoint red Appearance",
+        "rgba": [
+          "0x1.0000000000000p+0",
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "0x1.0000000000000p+0"
+        ],
+        "roughness": "0x1.999999999999ap-3",
+        "surface_color_space": 0
+      },
+      "manager_id": "fusion:0:1001",
+      "material_id": "fusion:0:1001:material:f29a273a-1f68-43c3-88b6-36e7f01f9fad:5e185da9-a6c7-49fe-81fa-7e85c6c2cc5c_Post2015",
+      "package_asset_count": 5,
+      "persisted_public_write_refusal": {
+        "detail": "fusion.f3d does not support the destination",
+        "error": "AdapterNotFoundError"
+      },
+      "physical_instance_id": "f29a273a-1f68-43c3-88b6-36e7f01f9fad",
+      "physical_name": "Preparation endpoint red",
+      "prepared_input_refusal": {
+        "detail": "Fusion span does not preserve the supplied source custody",
+        "error": "ValueError"
+      },
+      "strict_source_metadata": {
+        "fusion.read_only": true
+      }
+    },
+    "StockInherited": {
+      "active_appearance": {
+        "definition_id": "PrismMaterial-022_physmat_aspects:Prism-374",
+        "instance_id": "16700A26-0F84-48BE-853D-8EFBCE0F38BA_Post2015",
+        "name": "Prism-374",
+        "rgba": [
+          "0x1.ed8e4af38376ap-1",
+          "0x1.ed8e4af38376ap-1",
+          "0x1.e8ccc1ca527bdp-1",
+          "0x1.0000000000000p+0"
+        ],
+        "roughness": "0x1.0eecc87dbda07p-2",
+        "surface_color_space": 1
+      },
+      "archive_sha256": "d639fca4cf823f27c318e9270f3dfc0f6e32aaf2b4057d303d6226ae82e5ee5a",
+      "body_id": "fusion:0:266",
+      "category": "stock_inherited",
+      "density_si_binary64": "0x1.9000000000000p+10",
+      "final_feature_id": "fusion:0:234",
+      "intrinsic_appearance": {
+        "definition_id": "PrismMaterial-022_physmat_aspects:Prism-374",
+        "instance_id": "85757CC7-6804-4EA8-8D10-538987B8810F",
+        "name": "Prism-374",
+        "rgba": [
+          "0x1.ed8e4af38376ap-1",
+          "0x1.ed8e4af38376ap-1",
+          "0x1.e8ccc1ca527bdp-1",
+          "0x1.0000000000000p+0"
+        ],
+        "roughness": "0x1.0eecc87dbda07p-2",
+        "surface_color_space": 1
+      },
+      "manager_id": "fusion:0:1",
+      "material_id": "fusion:0:1:material:8671F34D-3F5F-48FA-A0EB-F67A5B30869E:16700A26-0F84-48BE-853D-8EFBCE0F38BA_Post2015",
+      "package_asset_count": 11,
+      "persisted_public_write_refusal": {
+        "detail": "fusion.f3d does not support the destination",
+        "error": "AdapterNotFoundError"
+      },
+      "physical_instance_id": "8671F34D-3F5F-48FA-A0EB-F67A5B30869E",
+      "physical_name": "Independent intrinsic cyan",
+      "prepared_input_refusal": {
+        "detail": "Fusion span does not preserve the supplied source custody",
+        "error": "ValueError"
+      },
+      "strict_source_metadata": {
+        "fusion.read_only": true
+      }
+    }
+  },
+  "changes_public_qualification": false,
+  "input_sha256": "93212b78449df085405097e4d2f6ee75c9282daa021880b8b9c6ed1e540c08cd",
+  "model_checks": {
+    "matched_relabelled_logical_pair": true,
+    "model_sha256": "fab778357cbde579cd668256196f24a395c4c5b7fbb8ae26fb663f5d0b7a05d7",
+    "refusals": {
+      "dangling_body_material_ref": {
+        "detail": "Fusion span does not preserve the supplied solid topology, metrics or body ownership",
+        "error": "ValueError"
+      },
+      "different_density": {
+        "detail": "Fusion span does not preserve the supplied prepared circular span",
+        "error": "ValueError"
+      },
+      "different_effective_rgba": {
+        "detail": "Fusion span does not preserve the supplied prepared circular span",
+        "error": "ValueError"
+      },
+      "different_physical_name": {
+        "detail": "Fusion span does not preserve the supplied prepared circular span",
+        "error": "ValueError"
+      },
+      "extra_material_record": {
+        "detail": "Fusion span requires one complete circular extrusion graph",
+        "error": "ValueError"
+      },
+      "material_id_collides_with_body": {
+        "detail": "Fusion span record identities must be nonempty and distinct",
+        "error": "ValueError"
+      },
+      "missing_body_material_ref": {
+        "detail": "Fusion span does not preserve the supplied solid topology, metrics or body ownership",
+        "error": "ValueError"
+      },
+      "missing_material_record": {
+        "detail": "Fusion span requires one complete circular extrusion graph",
+        "error": "ValueError"
+      },
+      "native_ownership_in_model_attributes": {
+        "detail": "Fusion span does not preserve the supplied solid topology, metrics or body ownership",
+        "error": "ValueError"
+      },
+      "native_provenance": {
+        "detail": "Fusion span does not preserve the supplied source custody",
+        "error": "ValueError"
+      },
+      "unqualified_model": {
+        "detail": "Fusion span does not preserve the supplied document metadata, units, schema or extra data",
+        "error": "ValueError"
+      }
+    }
+  },
+  "sdk_revision": "525d11bde671df07ada9c95fba5f9a582b9cbc75"
+}

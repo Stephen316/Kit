@@ -1,0 +1,216 @@
+{
+  "baseline_sdk_revision": "2f1a0da73db6e1aa08a74c51c661f94efbf738bf",
+  "candidate_generated": false,
+  "cases": {
+    "HalfVioletDiscovery": {
+      "baseline": {
+        "analytic_bounds_mm": [
+          [
+            -30.5,
+            49.5,
+            -14.17009
+          ],
+          [
+            -22.125,
+            57.875,
+            14.17009
+          ]
+        ],
+        "analytic_center_mm": [
+          -26.3125,
+          53.6875,
+          0.0
+        ],
+        "area_mm2": 855.8305344079271,
+        "exact_native_caps_cm": [
+          "-0x1.6ac11a11233e0p+0",
+          "0x1.6ac11a11233e0p+0"
+        ],
+        "exact_projected_caps_mm": [
+          "-0x1.c57160956c0d8p+3",
+          "0x1.c57160956c0d8p+3"
+        ],
+        "exact_projected_drivers_mm": {
+          "d1": "0x1.c57160956c0d8p+3"
+        },
+        "expected_expression": {
+          "d1": "14.170090 mm",
+          "d2": "0.0 deg"
+        },
+        "mass_kg": 0.002802377064965895,
+        "volume_mm3": 1561.2128495631728
+      },
+      "d1_edited": {
+        "analytic_bounds_mm": [
+          [
+            -30.5,
+            49.5,
+            -17.2375
+          ],
+          [
+            -22.125,
+            57.875,
+            17.2375
+          ]
+        ],
+        "analytic_center_mm": [
+          -26.3125,
+          53.6875,
+          0.0
+        ],
+        "area_mm2": 1017.2427924938538,
+        "exact_native_caps_cm": [
+          "-0x1.b947ae147ae15p+0",
+          "0x1.b947ae147ae15p+0"
+        ],
+        "exact_projected_caps_mm": [
+          "-0x1.13ccccccccccdp+4",
+          "0x1.13ccccccccccdp+4"
+        ],
+        "exact_projected_drivers_mm": {
+          "d1": "0x1.13ccccccccccdp+4"
+        },
+        "expected_expression": {
+          "d1": "17.2375 mm",
+          "d2": "0.0 deg"
+        },
+        "mass_kg": 0.0034090097280503944,
+        "volume_mm3": 1899.1697649305818
+      },
+      "held_out_geometry": false,
+      "history": {
+        "against": null,
+        "along": "d1",
+        "extrusion_name": "Violet symmetric half",
+        "feature_order": [
+          "sketch",
+          "new_body"
+        ],
+        "mode": "symmetric_half",
+        "owned_driver_names_in_order": [
+          "d1",
+          "d2"
+        ],
+        "result_body_name": "Violet centered solid",
+        "second_taper": "d2",
+        "sketch_name": "Violet displaced circle",
+        "start_offset": null,
+        "taper": "d2"
+      },
+      "restore": "baseline",
+      "source_sha256": "784cdeabe1307c0cab9277af7147d8770533f2b4242c141d6ba224ca2a44c768",
+      "topology": {
+        "edges": 2,
+        "faces": 3,
+        "solid": 1,
+        "vertices": 2
+      }
+    },
+    "HalfWhiteHoldout": {
+      "baseline": {
+        "analytic_bounds_mm": [
+          [
+            48.5625,
+            -33.375,
+            -2.68134
+          ],
+          [
+            78.1875,
+            -3.75,
+            2.68134
+          ]
+        ],
+        "analytic_center_mm": [
+          63.375,
+          -18.5625,
+          0.0
+        ],
+        "area_mm2": 1877.6975942082324,
+        "exact_native_caps_cm": [
+          "-0x1.1291b823c85c3p-2",
+          "0x1.1291b823c85c3p-2"
+        ],
+        "exact_projected_caps_mm": [
+          "-0x1.5736262cba734p+1",
+          "0x1.5736262cba734p+1"
+        ],
+        "exact_projected_drivers_mm": {
+          "d1": "0x1.5736262cba734p+1"
+        },
+        "expected_expression": {
+          "d1": "2.6813400 mm",
+          "d2": "0.0 deg"
+        },
+        "mass_kg": 0.007744127762976494,
+        "volume_mm3": 3696.4810324470136
+      },
+      "d1_edited": {
+        "analytic_bounds_mm": [
+          [
+            48.5625,
+            -33.375,
+            -3.715
+          ],
+          [
+            78.1875,
+            -3.75,
+            3.715
+          ]
+        ],
+        "analytic_center_mm": [
+          63.375,
+          -18.5625,
+          0.0
+        ],
+        "area_mm2": 2070.102409950078,
+        "exact_native_caps_cm": [
+          "-0x1.7c6a7ef9db22dp-2",
+          "0x1.7c6a7ef9db22dp-2"
+        ],
+        "exact_projected_caps_mm": [
+          "-0x1.db851eb851eb8p+1",
+          "0x1.db851eb851eb8p+1"
+        ],
+        "exact_projected_drivers_mm": {
+          "d1": "0x1.db851eb851eb8p+1"
+        },
+        "expected_expression": {
+          "d1": "3.71500 mm",
+          "d2": "0.0 deg"
+        },
+        "mass_kg": 0.010729498921978442,
+        "volume_mm3": 5121.479199035056
+      },
+      "held_out_geometry": true,
+      "history": {
+        "against": null,
+        "along": "d1",
+        "extrusion_name": "White symmetric half",
+        "feature_order": [
+          "sketch",
+          "new_body"
+        ],
+        "mode": "symmetric_half",
+        "owned_driver_names_in_order": [
+          "d1",
+          "d2"
+        ],
+        "result_body_name": "White shallow solid",
+        "second_taper": "d2",
+        "sketch_name": "White displaced circle",
+        "start_offset": null,
+        "taper": "d2"
+      },
+      "restore": "baseline",
+      "source_sha256": "bcdcfc26007241a03641c2a9d8abbfd4a0766877e5dd7eb2d40c0fe7536ff888",
+      "topology": {
+        "edges": 2,
+        "faces": 3,
+        "solid": 1,
+        "vertices": 2
+      }
+    }
+  },
+  "native_publication_qualified": false,
+  "plan_sha256": "eb952a16b8eda6f3e4f3f5b3062d53437cbb7df2da3d82eeb8bdda09cee49bd9"
+}

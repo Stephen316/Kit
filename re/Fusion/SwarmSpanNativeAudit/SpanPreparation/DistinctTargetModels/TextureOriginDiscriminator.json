@@ -1,0 +1,23 @@
+{
+  "schema": "fusion-direct-inactive-origin-discriminator-v1",
+  "status": "proposed_not_dispatched",
+  "latest_sdk_and_reviewer": "71ef7ffd6421fbf92bde3f3e3064982df695c125",
+  "candidate_producer": "1ec688c8007977f23b6b0f403dd30fa4267d1904",
+  "fusion_build": "2706.1.17",
+  "native_owner_only": true,
+  "candidate_sha256": "0454ebb1429c50a67c9ce67390a832e141025ecc6b97aa8b9588c74d3fae5106",
+  "blue_native_summary_sha256": "a9744aeebb6273a2fc4d34ae019b6ec62cdd0e46076cb5e131c111da1d014dd4",
+  "last_blue_d1_edited_archive_sha256": "8f5480dab7b95f9e90049e5c4673f35faecf2ecd8a1c6eb7c43648471f25064b",
+  "last_blue_d3_edited_archive_sha256": "8f6b6b984692895cd295f6249fd41725d04d4d4db72c541bdce92f10ffccb47d",
+  "unresolved": "Blue D1 kept baseline midpoint; Blue D3 kept +0 in all axes; Green D1/D3 kept the baseline midpoint. All eight direct driver archives separately proved the preceding analytic mapping bounds and exact current geometry.",
+  "purpose": "Distinguish whether inactive mapping origin is initialized at a no-edit save or assigned as part of the driver/rebuild path. No geometry or material mode changes and no origin mutation.",
+  "precondition": "sole native owner verifies controller idle and decides whether a new diagnostic fits existing authorization. Do not use prior evidence as a substitute for a fresh observation.",
+  "sequence": [
+    "Open exact sealed Blue candidate in a fresh process, record baseline and rebuilt properties with frozen direct reviewer.",
+    "Export one exact no-edit baseline archive before changing an owned literal. Record its texture origin, initialized flag, three box caches, visible texture status, physical and active roles, and ordinary and precise bbox bits.",
+    "In the same document change only d3 7.37500 mm to 8.6125 mm, use the existing observation and rebuild order, then retain edited and restored archives.",
+    "Compare to already frozen Blue D3 process, using baseline export as the one extra factor. Bind exact saved origin everywhere and preserve unexpected outcomes. A same or different result is diagnostic only."
+  ],
+  "preserve": "Keep all candidate bytes, prior dispatches, saved files, alias records, exact cap and driver checks. No target shape/finish modifications, CAD code substitutions, or publication seal changes.",
+  "publication_qualified": false
+}

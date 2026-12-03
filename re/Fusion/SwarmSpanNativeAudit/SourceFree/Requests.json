@@ -1,0 +1,21 @@
+{
+  "producer_revision": "1550ab5097b6faa16507fb504052ca64d90ddfed",
+  "sdk_revision": "5a2ac07c5001a19acae6d1a450c89321f349bc3a",
+  "cases": [
+    {
+      "name": "Authored",
+      "held_out": false,
+      "request": {"title": "Authored disc", "x_mm": 4.5, "y_mm": -11.75, "radius_mm": 6.125, "along_mm": 12.75, "against_mm": 4.375}
+    },
+    {
+      "name": "Fractional",
+      "held_out": true,
+      "request": {"title": "Fractional disc", "x_mm": -7.3125, "y_mm": 52.46875, "radius_mm": 0.9375, "along_mm": 8.875, "against_mm": 8.890625}
+    },
+    {
+      "name": "Uneven",
+      "held_out": true,
+      "request": {"title": "Uneven disc", "x_mm": 103.375, "y_mm": -49.6875, "radius_mm": 18.375, "along_mm": 0.4375, "against_mm": 96.6875}
+    }
+  ]
+}

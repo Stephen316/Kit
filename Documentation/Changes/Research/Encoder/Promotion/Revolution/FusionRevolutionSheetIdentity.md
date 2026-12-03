@@ -1,0 +1,9 @@
+# Verify saved Fusion revolve sheets and persistent face identity
+
+The research proof resolves the separately owned profile and sketch sheets from the saved revolve snapshot. It compares each finite line trim and directed coedge with the selected source curve, including its paired attributes. It binds the four swept-side face keys to the actual curve adjacency and native operation. End faces retain their distinct start and end roles. Across edits, the persistent identity uses the asset, solid body, operation and source curve owners. The current native handle and history state are validated for each save.
+
+Use the [saved-sheet proof and reproduction procedure](../../../../../../re/Fusion/UnequalAxisReaderProof20261201/SheetIdentityProof.md) against the pinned unequal-axis corpus. All 46 sources, including eight holds, passed. The run checked 92 sheets, 368 directed coedges, 736 sheet attributions and 276 solid face keys. Eleven four-stage edit groups preserved source-bound identities through 33 changing handle and history occurrences. Four malformed ownership or trim variants refused.
+
+The result establishes the archive relationships within this measured family. Native face-token lookup through fresh reopen and rebuild still needs the pinned independent contrast. Complete portable revolution admission remains gated.
+
+Fusion's API allows a token lookup to return zero or several entities. The native contrast requires one matching face on the result body for the measured fixed-topology edits. It compares resolved face objects and their roles, because a token string can change for the same face. See [Design.findEntityByToken](https://help.autodesk.com/cloudhelp/ENU/Fusion-360-API/files/fusion_Design_findEntityByToken.htm) and [BRepFace.entityToken](https://help.autodesk.com/cloudhelp/ENU/Fusion-360-API/files/fusion_BRepFace_entityToken.htm).

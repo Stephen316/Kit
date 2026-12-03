@@ -1,0 +1,208 @@
+{
+  "application_usable": false,
+  "constructor_resources": {
+    "src/convert/Formats/Fusion/ContainerCodec/Assembly/ActClasses.json": "0c9f907572cc011f81d12fbab7af7b7d1e1a0e6231580606ea4ce53733aeb738",
+    "src/convert/Formats/Fusion/ContainerCodec/Browser/BrowserClasses.json": "d4bc057abbfd691c19c21a2a9f86d2ccf0f4c955d72c62f59089b41aec00d10b",
+    "src/convert/Formats/Fusion/DocumentCodec/Materials/Vocabulary/MaterialSchemas.json": "20a665a9ea4250d2a6d9b416dc8bc280a7d858bfc105377599be71305a8a80ff",
+    "src/convert/Formats/Fusion/DocumentCodec/PartFeatures/Vocabulary/FeatureClasses.json": "e89c4ca6175c890c4bf0d51a7750eab688a85fc2d344bd632a2c09ffd1f679ea",
+    "src/convert/Formats/Fusion/DocumentCodec/PartFeatures/Vocabulary/FeatureDefaults.json": "5ac26af8531e342f15a7435b9391747cead0b9d0db9731ba34652f38bfc26124",
+    "src/convert/Formats/Fusion/DocumentCodec/PartFeatures/Vocabulary/PasteDefaults.json": "b04767e7f56fb7778277cef2024382e3b15d1786fd1a1df1b23e72b006fc7e94",
+    "src/convert/Formats/Fusion/DocumentCodec/Vocabulary/DesignClasses.json": "67e5e8667e736985ee2b25b556b7ea67f691980b61ad6f3d6112823fd8830dd1",
+    "src/convert/Formats/Fusion/DocumentCodec/Vocabulary/RectangleClasses.json": "160f9e827429ed67bc06cdd10e7678614f11748249a2266eabf9876a1c5119f5",
+    "src/convert/Formats/Fusion/EntityCodec/Vocabulary/NativeClasses.xz": "294826c3f59ef31422e7bd94fbecb49db32b39cee6fbbe95eb3ede53898cf490"
+  },
+  "generator": {
+    "DirectOwned.py": "7e767df4ffc6d32b10e0365db4b40074f78d843cda1a85579bd04b239e766c8c",
+    "DirectOwnedLadder.py": "772ca1469b22e72869126b07f59d0c3bd4213951cc959ad2856b59c6f45b0a11",
+    "Generate.py": "89a8a2c6c88c4d9dc054f254d839db406cb6471b09d1e800191619245ecf18a2",
+    "Reverse.py": "505047415d81ad1b2d7c5037927e1539c6d594f680c6204031d98f292eaae127",
+    "ReverseLadder.py": "398cf77446cfaf805a7576d974633746b7bc6467c68e4adc2f84510a6788f825",
+    "RunLadder.py": "4c64266e15f247eb8fac9bffa651f66fe5ed7d31bde8d1c75544cafe5c7fd6ef",
+    "Snapshot.py": "5cc9e79fe791e5791ff7cadd8162768fcb64fa567d1c50883e473c7540d13515",
+    "SymmetricLadder.py": "6d5ee699de44f7478c0d0bf57a7859ed357146b29a0a32d3ebb50929168f244f",
+    "Verify.py": "154d5d072911275ae911eaefc791cb35b50b3bfc3774a3a41903264b49a54505"
+  },
+  "input_refusals": {
+    "nonfinite_center": "Circle center, radius and distance require finite millimeter values",
+    "positive_distance": "Reverse extrusion requires a positive radius and a negative distance",
+    "unsupported_mode": "Expected the negative one-sided reverse mode",
+    "zero_radius": "Reverse extrusion requires a positive radius and a negative distance"
+  },
+  "native_application_ran": false,
+  "python": "3.14.6",
+  "python_executable_sha256": "0e88c01f0bef4c1216d0f3e990662128163e5e932c2fdac75777084cd4b769e3",
+  "rows": [
+    {
+      "area_mm2": 1884.9555921538758,
+      "artifacts": {
+        "AliasedBinding.f3d": "8901286236fc6947bd0a421896a539325b29d56b64614624d00a9c40d5909d0a",
+        "Candidate.f3d": "6552bd27f9a9724a3cdc766318cb7d15b35b30b1ca7b2f487a8147220835f990",
+        "NeutralDocument.json": "72d6e18bb4d40ea4f92698c70921a30e54d582cdc36be9231511608522f9c465",
+        "Request.json": "1e4a1d44e6edb636db81d5482f1c7f0f4f8f6460b243a253185e025c95f789aa",
+        "WrongCoincidentCurve.f3d": "bc67f1fc76ef660f6d4c3c175c97a1e2cb6833f6ecd4ba826c1cf4e6f097f72b"
+      },
+      "bytes": 96413,
+      "candidate_sha256": "6552bd27f9a9724a3cdc766318cb7d15b35b30b1ca7b2f487a8147220835f990",
+      "case": "ReverseControl",
+      "distance_parameter": "fusion:0:1123",
+      "independent_source_geometry": {
+        "build": "2706.1.17",
+        "path": "re/Fusion/Reconstruction/CircularSpans/Controls/Original/DiscFlip.f3d",
+        "sha256": "c00cb518a622646f9bf1ce659b1ba5ef0a70b94f757feab9eb638d65012a418b"
+      },
+      "inputs_mm": [
+        20,
+        15,
+        10,
+        -20
+      ],
+      "mode": "one_sided",
+      "refusals": {
+        "AliasedBinding.f3d": "Native parameter binding is not reciprocal",
+        "WrongCoincidentCurve.f3d": "Native circular source link belongs to another curve"
+      },
+      "root_ordinals": {
+        "profile": 2,
+        "sketch": 3,
+        "solid": 1
+      },
+      "station_mm": [
+        -20,
+        0.0
+      ],
+      "status": "passed",
+      "strict_read_only": true,
+      "taper_parameter": "fusion:0:1126",
+      "true_height_mm": 20,
+      "user_parameter_count": 0,
+      "volume_mm3": 6283.185307179587
+    },
+    {
+      "area_mm2": 1671.32729170977,
+      "artifacts": {
+        "AliasedBinding.f3d": "40fdd1da8d19b9c30faa44a1ea947444fd52d29a8d17a0e8ac08d7bbaa9dcb96",
+        "Candidate.f3d": "138694aa6438ff944cc4032c65df1e4546e9e07cec56426c673a41e1dac4a466",
+        "NeutralDocument.json": "656e43ecff27c96f3b0d4a997d11e6f74268526bb199aa87e737daab91868a14",
+        "Request.json": "e7ec82f83d01846a3a9a6abc8fca0d995c264c42fc3d58bd3994d84438d24d79",
+        "WrongCoincidentCurve.f3d": "6dbbf3356c4de8ee3c683e969ea4498f53366adbce93473da4a5910cf2790ac8"
+      },
+      "bytes": 96455,
+      "candidate_sha256": "138694aa6438ff944cc4032c65df1e4546e9e07cec56426c673a41e1dac4a466",
+      "case": "ReverseHoldoutControl",
+      "distance_parameter": "fusion:0:1123",
+      "independent_source_geometry": {
+        "build": "2706.1.17",
+        "path": "re/Fusion/Reconstruction/CircularSpans/Controls/HeldOut/DiscFlip.f3d",
+        "sha256": "da42534361b137723b75e6d010d2c23a384bc5edd0ac1531401dc2ff908634aa"
+      },
+      "inputs_mm": [
+        13,
+        -7,
+        7,
+        -31
+      ],
+      "mode": "one_sided",
+      "refusals": {
+        "AliasedBinding.f3d": "Native parameter binding is not reciprocal",
+        "WrongCoincidentCurve.f3d": "Native circular source link belongs to another curve"
+      },
+      "root_ordinals": {
+        "profile": 2,
+        "sketch": 3,
+        "solid": 1
+      },
+      "station_mm": [
+        -31,
+        0.0
+      ],
+      "status": "passed",
+      "strict_read_only": true,
+      "taper_parameter": "fusion:0:1126",
+      "true_height_mm": 31,
+      "user_parameter_count": 0,
+      "volume_mm3": 4772.079240802896
+    },
+    {
+      "area_mm2": 671.908128786517,
+      "artifacts": {
+        "AliasedBinding.f3d": "ac447ae3b01069076537208d4acc063430d64c53515c253cabf504492c239e23",
+        "Candidate.f3d": "d22335b2983ca89b3736716cf7444753124874a5b2e1501a3fb049caf4aaade5",
+        "NeutralDocument.json": "7480bc0ae87cfce3e73a3fe066d508b03b206d8707cdcbf2d7b4aac467d7bd10",
+        "Request.json": "aa974c29c8b4ad9f182bd56751da3853164fa76fe827be187eb33a28555711c7",
+        "WrongCoincidentCurve.f3d": "54e14fdf4722ddb764fef57e76f7d1d26772a7f0030b40e9c877642bb2e04d8d"
+      },
+      "bytes": 96437,
+      "candidate_sha256": "d22335b2983ca89b3736716cf7444753124874a5b2e1501a3fb049caf4aaade5",
+      "case": "ReverseFractional",
+      "distance_parameter": "fusion:0:1123",
+      "inputs_mm": [
+        -19.875,
+        13.625,
+        7.375,
+        -7.125
+      ],
+      "mode": "one_sided",
+      "refusals": {
+        "AliasedBinding.f3d": "Native parameter binding is not reciprocal",
+        "WrongCoincidentCurve.f3d": "Native circular source link belongs to another curve"
+      },
+      "root_ordinals": {
+        "profile": 2,
+        "sketch": 3,
+        "solid": 1
+      },
+      "station_mm": [
+        -7.125,
+        0.0
+      ],
+      "status": "passed",
+      "strict_read_only": true,
+      "taper_parameter": "fusion:0:1126",
+      "true_height_mm": 7.125,
+      "user_parameter_count": 0,
+      "volume_mm3": 1217.4714639596211
+    },
+    {
+      "area_mm2": 145.69135931022666,
+      "artifacts": {
+        "AliasedBinding.f3d": "817a814336d2d863ff1f794e0e5065a4866156246915fb72efafc0ce3bb1c60c",
+        "Candidate.f3d": "5f7892858b90cbabbc039f663eafab8455f7f1dafb23f564f71b453a18632c81",
+        "NeutralDocument.json": "342689df6e123ad79f5820c57ea306be474fe29825548ab2491e0aa85c69f62e",
+        "Request.json": "3e5e6c96994792ac0794b5b2a69739bd7883f45a5eea52c8ce4a20cc7e886290",
+        "WrongCoincidentCurve.f3d": "18c30e739d0099f345e0ae27036d48ca5c331ba899caf078ed1e8f86e3c5e3a7"
+      },
+      "bytes": 96445,
+      "candidate_sha256": "5f7892858b90cbabbc039f663eafab8455f7f1dafb23f564f71b453a18632c81",
+      "case": "ReverseSmallRadius",
+      "distance_parameter": "fusion:0:1123",
+      "inputs_mm": [
+        12.125,
+        -27.375,
+        0.875,
+        -25.625
+      ],
+      "mode": "one_sided",
+      "refusals": {
+        "AliasedBinding.f3d": "Native parameter binding is not reciprocal",
+        "WrongCoincidentCurve.f3d": "Native circular source link belongs to another curve"
+      },
+      "root_ordinals": {
+        "profile": 2,
+        "sketch": 3,
+        "solid": 1
+      },
+      "station_mm": [
+        -25.625,
+        0.0
+      ],
+      "status": "passed",
+      "strict_read_only": true,
+      "taper_parameter": "fusion:0:1126",
+      "true_height_mm": 25.625,
+      "user_parameter_count": 0,
+      "volume_mm3": 61.63534805724506
+    }
+  ],
+  "sdk_revision": "e796a05ac4b11b6cbf675b5c8fe95dfd1b35a0f4",
+  "vendor_loadable": false
+}

@@ -1,6 +1,7 @@
 from dataclasses import replace as ReplaceData
 
 from interchange.document.Models.DocumentModel import CadDocument
+from interchange.Records.RecordSource import CadSource
 
 
 # geometry qualification needs a fresh authoritative sdk projection independent of supplied neutral geometry
@@ -27,6 +28,5 @@ def CanonicalFusion(Document: CadDocument, ContractName: str) -> CadDocument:
     if not isinstance(ModelValue, DocumentModel):
         raise ValueError("Qualified geometry requires a native document model")
     Projector = ProjectVendor if Version == 2 else ProjectNative
-    return ReplaceData(
-        Projector(ModelValue, Document.source), metadata={ContractName: Contract}
-    )
+    Source = CadSource("fusion.f3d", Document.source.path, Document.source.sha256)
+    return ReplaceData(Projector(ModelValue, Source), metadata={ContractName: Contract})

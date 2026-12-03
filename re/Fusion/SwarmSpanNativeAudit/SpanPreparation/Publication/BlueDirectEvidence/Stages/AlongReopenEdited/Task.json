@@ -1,0 +1,284 @@
+{
+  "case": "TargetBlueDiscoveryControlRoleRetryV2",
+  "stage": "ProbeD1ReopenEdited",
+  "build": "2706.1.17",
+  "spec": {
+    "against_expression": "7.37500 mm",
+    "along_expression": "16.41250 mm",
+    "body_name": "Blue target cylinder",
+    "case": "TargetBlueDiscovery",
+    "center_mm": [
+      -17.125,
+      23.625
+    ],
+    "default_finish": {
+      "opaque_f0": 0.02,
+      "opaque_translucency": false,
+      "surface_albedo_rgba": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "surface_roughness": 0.2
+    },
+    "feature_name": "Blue unequal span",
+    "held_out": false,
+    "inherited_mode_authored_source_semantic": false,
+    "material": {
+      "density_kg_per_m3": 1415.0,
+      "name": "Preparation target blue",
+      "rgba_bytes": [
+        0,
+        0,
+        255,
+        255
+      ]
+    },
+    "probes": {
+      "d1": "19.731 mm",
+      "d3": "8.6125 mm"
+    },
+    "radius_mm": 3.125,
+    "required_body_appearance_source": 1,
+    "required_face_appearance_sources": [
+      1,
+      1,
+      1
+    ],
+    "sketch_name": "Displaced blue circle",
+    "target_intrinsic_rgba_bytes": [
+      255,
+      255,
+      255,
+      255
+    ],
+    "title": "Distinct finish blue discovery",
+    "frozen_finish": {
+      "surface_albedo_colorspace": "colorspace_not_specified",
+      "surface_albedo_urn": "",
+      "surface_anisotropy": 0.0,
+      "surface_anisotropy_urn": "",
+      "surface_cutout_urn": "",
+      "surface_ndf_type": "surface_ndf_ggx",
+      "surface_normal_urn": "",
+      "surface_rotation": 0.0,
+      "surface_rotation_urn": "",
+      "surface_roughness": 0.2,
+      "surface_roughness_urn": "",
+      "opaque_albedo_colorspace": "colorspace_not_specified",
+      "opaque_albedo_urn": "",
+      "opaque_emission": false,
+      "opaque_f0": 0.02,
+      "opaque_f0_urn": "",
+      "opaque_luminance": 0.0,
+      "opaque_luminance_modifier_colorspace": "colorspace_not_specified",
+      "opaque_luminance_modifier_urn": "",
+      "opaque_mfp_modifier_colorspace": "colorspace_not_specified",
+      "opaque_mfp_modifier_urn": "",
+      "opaque_translucency": false
+    },
+    "x_mm": -17.125,
+    "y_mm": 23.625,
+    "mode": "literal_two_sided",
+    "native_independent_stock": "ABS Plastic",
+    "independent_control_projection": true
+  },
+  "expected": {
+    "parameters": [
+      {
+        "name": "d1",
+        "role": "AlongDistance",
+        "unit": "mm",
+        "value": 1.9731000000000003,
+        "expression": "19.731 mm"
+      },
+      {
+        "name": "d2",
+        "role": "TaperAngle",
+        "unit": "deg",
+        "value": 0.0,
+        "expression": "0.0 deg"
+      },
+      {
+        "name": "d3",
+        "role": "AgainstDistance",
+        "unit": "mm",
+        "value": 0.7375,
+        "expression": "7.37500 mm"
+      },
+      {
+        "name": "d4",
+        "role": "Side2TaperAngle",
+        "unit": "deg",
+        "value": 0.0,
+        "expression": "0.0 deg"
+      }
+    ],
+    "bodies": [
+      {
+        "name": "Blue target cylinder",
+        "solid": true,
+        "faces": 3,
+        "edges": 2,
+        "vertices": 2,
+        "surface_types": [
+          0,
+          0,
+          1
+        ],
+        "area_cm2": 5.935842969417065,
+        "volume_cm3": 0.8316016647285638,
+        "center_cm": [
+          -1.7125,
+          2.3625,
+          0.6178
+        ],
+        "min_cm": [
+          -2.025,
+          2.05,
+          -0.7375
+        ],
+        "max_cm": [
+          -1.4,
+          2.675,
+          1.9731
+        ],
+        "mass_kg": 0.0011767163555909178,
+        "material": {
+          "name": "Preparation target blue"
+        },
+        "density_kg_per_cm3": 0.001415,
+        "appearance": {
+          "name": "Preparation target blue Appearance"
+        },
+        "appearance_rgba": [
+          0,
+          0,
+          255,
+          255
+        ]
+      }
+    ],
+    "timeline": [
+      {
+        "name": "Displaced blue circle",
+        "health": 0,
+        "message": ""
+      },
+      {
+        "name": "Blue unequal span",
+        "health": 0,
+        "message": ""
+      }
+    ],
+    "parametric": true,
+    "profiles": [
+      1
+    ],
+    "user_parameter_count": 0,
+    "literal_bits": {
+      "driver_cm": {
+        "d1": "0x1.f91d14e3bcd37p+0",
+        "d3": "0x1.799999999999ap-1"
+      },
+      "cap_cm": [
+        "-0x1.799999999999ap-1",
+        "0x1.f91d14e3bcd37p+0"
+      ]
+    },
+    "expected_feature_owner": "Blue unequal span",
+    "sealed_geometry_channels": {
+      "analytic_bounds_mm": [
+        [
+          -20.25,
+          20.5,
+          -7.375
+        ],
+        [
+          -14.0,
+          26.75,
+          19.731
+        ]
+      ],
+      "analytic_center_mm": [
+        -17.125,
+        23.625,
+        6.178
+      ],
+      "area_mm2": 593.5842969417065,
+      "bounding_box_native_cm_hex": [
+        [
+          "-0x1.0333333333333p+1",
+          "0x1.0666666666666p+1",
+          "-0x1.799999999999ap-1"
+        ],
+        [
+          "-0x1.6666666666666p+0",
+          "0x1.5666666666666p+1",
+          "0x1.f91d14e3bcd37p+0"
+        ]
+      ],
+      "cap_plane_origins_cm_hex": [
+        [
+          "-0x1.b666666666666p+0",
+          "0x1.2e66666666666p+1",
+          "-0x1.799999999999ap-1"
+        ],
+        [
+          "-0x1.b666666666666p+0",
+          "0x1.2e66666666666p+1",
+          "0x1.f91d14e3bcd37p+0"
+        ]
+      ],
+      "exact_native_caps_cm": [
+        "-0x1.799999999999ap-1",
+        "0x1.f91d14e3bcd37p+0"
+      ],
+      "exact_projected_caps_mm": [
+        "-0x1.d800000000000p+2",
+        "0x1.3bb22d0e56042p+4"
+      ],
+      "exact_projected_drivers_mm": {
+        "d1": "0x1.3bb22d0e56042p+4",
+        "d3": "0x1.d800000000000p+2"
+      },
+      "expected_expression": {
+        "d1": "19.731 mm",
+        "d2": "0.0 deg",
+        "d3": "7.37500 mm",
+        "d4": "0.0 deg"
+      },
+      "mass_kg": 0.0011767163555909178,
+      "planar_profile_and_sketch_datum_cm_hex": "0x0.0p+0",
+      "rim_centers_cm_hex": [
+        [
+          "-0x1.b666666666666p+0",
+          "0x1.2e66666666666p+1",
+          "-0x1.799999999999ap-1"
+        ],
+        [
+          "-0x1.b666666666666p+0",
+          "0x1.2e66666666666p+1",
+          "0x1.f91d14e3bcd37p+0"
+        ]
+      ],
+      "rim_radius_cm_hex": "0x1.4000000000000p-2",
+      "seam_point_carriers_cm_hex": [
+        [
+          "-0x1.0333333333333p+1",
+          "0x1.2e66666666666p+1",
+          "-0x1.799999999999ap-1"
+        ],
+        [
+          "-0x1.0333333333333p+1",
+          "0x1.2e66666666666p+1",
+          "0x1.f91d14e3bcd37p+0"
+        ]
+      ],
+      "volume_mm3": 831.6016647285638
+    }
+  },
+  "sha256": "8f5480dab7b95f9e90049e5c4673f35faecf2ecd8a1c6eb7c43648471f25064b",
+  "native_independent_control": false
+}

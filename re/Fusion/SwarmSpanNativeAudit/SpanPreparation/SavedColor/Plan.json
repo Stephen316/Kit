@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "status": "prospective_unmeasured",
+  "sdk_revision": "5db8d7467b364aaefccfe3a3049aa07449b8f978",
+  "prior_appearance_report": "43521e467b9a60adb70bc4ed6c61a457c036690a:re/Fusion/LocalOracle/CircularSpanLifecycle/PublicAmberAppearanceDiagnostic.json",
+  "expected_native_finish": {"surface_roughness": 0.2, "opaque_translucency": false, "surface_albedo_rgba": [1.0, 1.0, 1.0, 1.0]},
+  "historical_control_groups": [
+    {"case": "PublicDiagnosticAmberDiscovery", "rgba_bytes": [191, 128, 64, 255], "ControlBefore": "8410931cb90616a8ce29473f097726e36affd2d9409c6ab5e48f7ef19692c2e9", "ControlAfter": "168112dd6d60bb229fe2173a3e8a810f216abdf2bb93302bba2b7961877890a3"},
+    {"case": "DirectOwnedNativeContrast", "rgba_bytes": [204, 204, 204, 255], "ControlBefore": "2ca2509d56f4c65b180ca90c4fa75990c5a287bbc41ba3061e4298f29e1d7e7d", "ControlAfter": "9f14cab948194ec743e0b45ad18ce8c43d9d5b473e45b53918fc83fbf80e7c76"},
+    {"case": "DirectOwnedShortAlong", "rgba_bytes": [204, 204, 204, 255], "ControlBefore": "7600a06eff1d1c50f1a097d834c397d6682cd9f067d5fb4369fe50efb3ce8ba5", "ControlAfter": "28ffdf852cb286dd01102da0f71d7f7ffcab1b3de4daae144206517d256eb13e"},
+    {"case": "V2IndependentDisplacedFractional", "rgba_bytes": [204, 204, 204, 255], "ControlBefore": "b1cfbeab044a5e2158a2022f5ed6d1ad172ff46d95db19879b787cd342355a4b", "ControlAfter": "44f50669677213659ca74e99e0dff97b7fee11ae5e3afac106c69e8cb1d92bae"}
+  ],
+  "cases": [
+    {
+      "case": "SavedCopperDiscovery",
+      "held_out": false,
+      "title": "Public preparation saved copper discovery",
+      "sketch_name": "Displaced copper circle",
+      "feature_name": "Copper unequal span",
+      "body_name": "Copper precision cylinder",
+      "center_mm": [3.875, -46.25],
+      "radius_mm": 4.8125,
+      "along_expression": "16.3875 mm",
+      "against_expression": "10.12500 mm",
+      "material": {"name": "Preparation saved copper finish", "density_kg_per_m3": 1545.0, "rgba_bytes": [191, 128, 64, 255]},
+      "probes": {"d1": "23.05 mm", "d3": "12.719 mm"}
+    },
+    {
+      "case": "SavedGraphiteHoldout",
+      "held_out": true,
+      "title": "Public preparation saved graphite holdout",
+      "sketch_name": "Displaced graphite circle",
+      "feature_name": "Graphite unequal span",
+      "body_name": "Graphite precision cylinder",
+      "center_mm": [-31.4375, 67.8125],
+      "radius_mm": 6.34375,
+      "along_expression": "27.3125 mm",
+      "against_expression": "5.68500 mm",
+      "material": {"name": "Preparation saved graphite finish", "density_kg_per_m3": 2025.0, "rgba_bytes": [204, 204, 204, 255]},
+      "probes": {"d1": "19.615 mm", "d3": "9.0175 mm"}
+    }
+  ]
+}
