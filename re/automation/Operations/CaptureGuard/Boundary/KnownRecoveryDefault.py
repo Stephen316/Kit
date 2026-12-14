@@ -393,7 +393,8 @@ def reclassify_drops(payload, runtime, free_bytes):
                 if other.get("failure"):
                     counts[JobKey(capture, other)] += 1
             match = KnownRetry(policy, capture, path, life, counts, dict(crashed_jobs=[]))
-            if match is not None and Record(path)["sha256"] == evidence["lifetime_sha256"]:
+            if (match is not None and Record(path)["sha256"] == evidence["lifetime_sha256"]
+                    and Record(evidence["schedule"])["sha256"] == evidence["schedule_sha256"]):
                 drops.append(dict(lifetime=Record(path), schedule=Record(evidence["schedule"]),
                                   report=match["report"], event=match["event"],
                                   **({"classification": "known_cxpa_retry"} if "exit_second" in match else {})))

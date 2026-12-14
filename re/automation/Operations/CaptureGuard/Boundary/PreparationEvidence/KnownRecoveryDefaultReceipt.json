@@ -1,5 +1,5 @@
 {
-  "observed_utc": "2026-12-14T14:30:39.406090+00:00",
+  "observed_utc": "2026-12-14T14:35:08.113423+00:00",
   "candidate_guard_sha256": "27036106a41f68f10b9690e89b4b435b754bf86155572f9033b5fdaa33540c33",
   "restored_guard_sha256": "f4931d6c75dfeb55fb070f04d8413102e3ddfa124caafa01886875097efde985",
   "predecessor_fallback_sha256": "e2350bb63a9840c6f9b8e35476e64ef446be28f83af9a2ef9e5f3a9e9a04f7af",
@@ -79,55 +79,55 @@
     },
     "replayed_transitions": [
       [
-        "2026-12-14T14:30:03.450734+00:00",
+        "2026-12-14T14:34:15.632342+00:00",
         "known_signature_retry",
         "Run18",
         "HostParallel7.json"
       ],
       [
-        "2026-12-14T14:30:05.130145+00:00",
+        "2026-12-14T14:34:19.003934+00:00",
         "qualifying_exit",
         "Run18",
         "HostParallel5.json"
       ],
       [
-        "2026-12-14T14:30:06.309036+00:00",
+        "2026-12-14T14:34:21.347345+00:00",
         "known_signature_retry",
         "Run20",
         "HostParallel5.json"
       ],
       [
-        "2026-12-14T14:30:08.981651+00:00",
+        "2026-12-14T14:34:23.076030+00:00",
         "known_signature_retry",
         "Run20",
         "HostParallel5.json"
       ],
       [
-        "2026-12-14T14:30:10.418662+00:00",
+        "2026-12-14T14:34:25.668919+00:00",
         "known_signature_retry",
         "Run20",
         "HostParallel5.json"
       ],
       [
-        "2026-12-14T14:30:11.597435+00:00",
+        "2026-12-14T14:34:27.869787+00:00",
         "known_signature_retry",
         "Run20",
         "HostParallel5.json"
       ],
       [
-        "2026-12-14T14:30:13.090348+00:00",
+        "2026-12-14T14:34:29.711192+00:00",
         "known_signature_retry",
         "Run21",
         "HostParallel5.json"
       ],
       [
-        "2026-12-14T14:30:14.734381+00:00",
+        "2026-12-14T14:34:31.408455+00:00",
         "known_signature_retry",
         "Run21",
         "HostParallel5.json"
       ],
       [
-        "2026-12-14T14:30:15.915129+00:00",
+        "2026-12-14T14:34:32.742430+00:00",
         "qualifying_exit",
         "Run21",
         "HostFresh.json"
@@ -135,12 +135,12 @@
     ]
   },
   "measured_memory": {
-    "free_bytes": 14767378432,
+    "free_bytes": 14536417280,
     "workers": 7,
     "per_worker_bytes": 1096264704,
     "reserve_bytes": 6442450944,
     "required_bytes": 14116303872,
-    "projected_free_bytes": 7093525504,
+    "projected_free_bytes": 6862564352,
     "admitted": true,
     "selected": {
       "path": "D:/Cg27A/HostParallel7.json",
@@ -148,12 +148,12 @@
     },
     "candidates": [
       {
-        "free_bytes": 14767378432,
+        "free_bytes": 14536417280,
         "workers": 7,
         "per_worker_bytes": 1096264704,
         "reserve_bytes": 6442450944,
         "required_bytes": 14116303872,
-        "projected_free_bytes": 7093525504,
+        "projected_free_bytes": 6862564352,
         "admitted": true,
         "host": {
           "path": "D:/Cg27A/HostParallel7.json",
