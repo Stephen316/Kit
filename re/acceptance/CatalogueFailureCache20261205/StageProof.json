@@ -1,0 +1,236 @@
+{
+  "native_jobs_enqueued": 0,
+  "original_after": {
+    "capture": "d32794f13fe4f844a19d62987d83879eeb7d14505c1b3fc75bb3f6317b867bb0",
+    "store": "5aa79b061118b7f1fb5be3927f9b8a42964cef0b480a13b5e4e3e6763aabe44f"
+  },
+  "original_before": {
+    "capture": "d32794f13fe4f844a19d62987d83879eeb7d14505c1b3fc75bb3f6317b867bb0",
+    "store": "5aa79b061118b7f1fb5be3927f9b8a42964cef0b480a13b5e4e3e6763aabe44f"
+  },
+  "original_store": "C:\\Users\\jdhar\\Desktop\\Kit-main\\.rescratch\\CD7\\Programme\\Catalogue\\Store",
+  "phases": {
+    "cold": {
+      "artifacts": 8,
+      "cache": {
+        "public_decode_document": {
+          "hits": 0,
+          "misses": 8
+        },
+        "research_evidence": {
+          "hits": 0,
+          "misses": 8
+        },
+        "saved_compute_seconds": 0.0,
+        "seconds": 10.816494400089141,
+        "source_pins": {
+          "public_decode_document": {
+            "manifest_sha256": "0033966cf7d90df55ef109f6224e58d469feecc7822bd2da76de502ca586ab6b",
+            "revision": "68e6121649e2087cf9a5dde4868e02bce762c591a322930bc4ea106bb33ca0d1"
+          },
+          "research_evidence": {
+            "manifest_sha256": "3c865f6ca8e36a31b9dce3a433c967528b38318a23c2abaf2271730bb4683711",
+            "revision": "9aa480705ada18acee35d75c18aaec7f5a14bf7f5ed36ef1ac9af02c3c841999"
+          }
+        }
+      },
+      "clusters": [
+        "8292d2e8f405cca2602a047bd0f0557b270121be8c618ce732c76db129a6c1be",
+        "900a7c2cad06f2157984955892ae4d4d288c7ce17890de6d4c2569601c6fd7df",
+        "c622e7e33ad5c41ce8128da2ef72b907782738996a11ce1abb5de2f85e94a0d1",
+        "b4f4f8077da57ea3184307bf47fb5fe74d222a2200b38806d58ec690b726d4fe",
+        "fe7cff8e9f89f2027acc9bac1550737b218a6a290d0d389a82d115f995cce839",
+        "bbce2106c0a778e7e6bea392e03d096c6352146757740faab5af56a858f05b56",
+        "b4130b9e7541915562463eb5a18d9285a325e7a16cdea3dacd3310dc9928c57a"
+      ],
+      "issues": 448,
+      "job": "cache-source-proof:first",
+      "receipt": "73d89df8ea5713bb674e38a72b2e71433886f903cc7f7a60846efb07497970ca",
+      "result": "a49c36d8d0c071dc2b45ab9263b17426f5003728c373bbfcb5271df21c804f61",
+      "samples": 8,
+      "status": "decode_unresolved"
+    },
+    "cold_process": {
+      "result": "{\"active_limit\":1,\"adaptive_reason\":\"initial\",\"adaptive_revision\":1,\"additional_sessions\":1,\"at\":1796429208.1853075,\"calculated_capacity\":1,\"estimated_memory_bytes\":268435456,\"event\":\"admission\",\"healthy_seconds\":null,\"host\":{\"available_memory_bytes\":16022704128,\"cpu_busy_fraction_1m\":null,\"load_average_1m\":null,\"logical_cpus\":20,\"memory_pressure_required\":false,\"memory_some_avg10\":null,\"memory_source\":\"windows:GlobalMemoryStatusEx:ullAvailPhys\"},\"host_measured_at\":1796429208.121864,\"pending_deadline_stops\":0,\"pool\":\"inference\",\"reason\":null,\"reserved_cpus\":2,\"reserved_memory_bytes\":4294967296,\"running\":0,\"threads_per_session\":1,\"unreserved_memory_bytes\":11727736832,\"upward_blocked_reason\":\"no work started\"}\n{\"at\":1796429209.6409044,\"attempt\":1,\"event\":\"started\",\"group_size\":1,\"job\":\"cache-source-proof:first\",\"launch_monotonic_ns\":352248044901700,\"pid\":34208,\"pool\":\"inference\",\"session\":\"18ee32d8d207faa0-898f6e5b\"}\n{\"at\":1796429234.5707045,\"estimate_bytes\":268435456,\"event\":\"memory_estimate\",\"group_size\":1,\"job\":\"cache-source-proof:first\",\"kind\":\"catalogue.decode\",\"samples\":1,\"session\":\"18ee32d8d207faa0-898f6e5b\",\"source\":\"initial\",\"tool_version\":\"cache-source-proof:initial\"}\n{\"at\":1796429234.5708022,\"attempt\":1,\"event\":\"finished\",\"job\":\"cache-source-proof:first\",\"outcome\":\"completed\",\"pool\":\"inference\",\"reason\":\"recorded deterministic reader results for accepted native samples\",\"receipt\":{\"attempt\":1,\"duration_seconds\":24.965102195739746,\"ended_at\":1796429233.840357,\"exit_status\":0,\"job_id\":\"cache-source-proof:first\",\"kind\":\"catalogue.decode\",\"logs\":{\"stderr\":{\"dropped_bytes\":0,\"limit_bytes\":1048576,\"retained_bytes\":0,\"seen_bytes\":0},\"stdout\":{\"dropped_bytes\":0,\"limit_bytes\":1048576,\"retained_bytes\":0,\"seen_bytes\":0}},\"memory_limit_bytes\":1073741824,\"orphan\":false,\"peak_memory_bytes\":4833280,\"pid\":34208,\"pool\":\"inference\",\"process_start\":\"windows:134409028091152530\",\"receipt_version\":1,\"sampled_group_peak_memory_bytes\":106713088,\"session\":\"18ee32d8d207faa0-898f6e5b\",\"signal\":null,\"started_at\":1796429208.8752549,\"stop_reason\":null},\"session\":\"18ee32d8d207faa0-898f6e5b\",\"stale\":false}\n{\"active_limit\":1,\"adaptive_reason\":\"initial\",\"adaptive_revision\":1,\"additional_sessions\":1,\"at\":1796429234.586373,\"calculated_capacity\":1,\"estimated_memory_bytes\":268435456,\"event\":\"admission\",\"healthy_seconds\":24.94574910000665,\"host\":{\"available_memory_bytes\":16203579392,\"cpu_busy_fraction_1m\":null,\"load_average_1m\":null,\"logical_cpus\":20,\"memory_pressure_required\":false,\"memory_some_avg10\":null,\"memory_source\":\"windows:GlobalMemoryStatusEx:ullAvailPhys\"},\"host_measured_at\":1796429233.337011,\"pending_deadline_stops\":0,\"pool\":\"inference\",\"reason\":null,\"reserved_cpus\":2,\"reserved_memory_bytes\":4294967296,\"running\":0,\"threads_per_session\":1,\"unreserved_memory_bytes\":11908612096,\"upward_blocked_reason\":\"healthy minute incomplete\"}\n{\"summary\":{\"finished\":{\"completed\":1},\"orphans\":0,\"stale\":0,\"started\":1}}\n",
+      "seconds": 28.23809350002557,
+      "stdout_sha256": "040ae86469c4816af2669f4ea0fccfbf63e47b993cc4ab5252deed8bd96e8bd0"
+    },
+    "comparison": {
+      "artifacts": 8,
+      "cache": {
+        "public_decode_document": {
+          "hits": 8,
+          "misses": 0
+        },
+        "research_evidence": {
+          "hits": 0,
+          "misses": 8
+        },
+        "saved_compute_seconds": 9.55692399997497,
+        "seconds": 2.7206349999760278,
+        "source_pins": {
+          "public_decode_document": {
+            "manifest_sha256": "b7f7a5faba55b9b61961026e71d452dc0811014ea54d5f41e6dcf4dea284ae4e",
+            "revision": "f9c48bfaecdf1d27c781a77f2bc82723626f11694bc2f645e5c74b4b84945b00"
+          },
+          "research_evidence": {
+            "manifest_sha256": "b265fc9b5a61055c33302241af5dd2199f918ffa333b0a032ba4050d91af73ed",
+            "revision": "cbe7af91876d40b4dcccd274083985473e200a143ae72ce5218cb2c0c06fb3dc"
+          }
+        }
+      },
+      "clusters": [
+        "aaf73e7e8ce04159b3a043397d4bed0079e3a00365135d776cc24736ebc098c9",
+        "ad4e3e4a6f6d9403a9124d344e80822d24058c0da86c2fb14a9f90abdf02b1d5",
+        "6c5805a8c4ed616b96bc2abbecaa0f3cb81e708880b68e14337fc9b3eb5955a3",
+        "43bc4ffcaad5d9b5dee221edfc56ed0a03a91ffde6f3251b21bdef3e8e7348d3",
+        "fa27a53499fcbe1676268e1671021b1baf548870264e673c5bd4cda925017806",
+        "2ea6b8731a6c6b50a220b12880297f9b93253ce36076883045507eb8d9eae519",
+        "9097c4800b2630b4a8ed71481b3e9a0445bdef1b7517dd4c661667af840ddedf"
+      ],
+      "issues": 448,
+      "job": "failure-replay:9c389d9c87b6e3a4de0f574626e815525148f438cc3340ff654c9f8d4b734763",
+      "receipt": "3dcbdd6f1abc51e872b36c0c06494d8984473ca7164c025f0a34207ebd0cdad4",
+      "result": "b0961729322f58c0cd94138eae5ecbce61a6de1508c0d18909a94d1251b23f3f",
+      "samples": 8,
+      "status": "decode_unresolved"
+    },
+    "comparison_process": {
+      "result": "{\"active_limit\":1,\"adaptive_reason\":\"initial\",\"adaptive_revision\":1,\"additional_sessions\":1,\"at\":1796429307.672064,\"calculated_capacity\":1,\"estimated_memory_bytes\":268435456,\"event\":\"admission\",\"healthy_seconds\":null,\"host\":{\"available_memory_bytes\":16640217088,\"cpu_busy_fraction_1m\":null,\"load_average_1m\":null,\"logical_cpus\":20,\"memory_pressure_required\":false,\"memory_some_avg10\":null,\"memory_source\":\"windows:GlobalMemoryStatusEx:ullAvailPhys\"},\"host_measured_at\":1796429307.621995,\"pending_deadline_stops\":0,\"pool\":\"inference\",\"reason\":null,\"reserved_cpus\":2,\"reserved_memory_bytes\":4294967296,\"running\":0,\"threads_per_session\":1,\"unreserved_memory_bytes\":12345249792,\"upward_blocked_reason\":\"no work started\"}\n{\"at\":1796429308.6810076,\"attempt\":1,\"event\":\"started\",\"group_size\":1,\"job\":\"failure-replay:9c389d9c87b6e3a4de0f574626e815525148f438cc3340ff654c9f8d4b734763\",\"launch_monotonic_ns\":352347086179100,\"pid\":32368,\"pool\":\"inference\",\"session\":\"18ee32effbe60490-0ccb22d6\"}\n{\"at\":1796429325.3755689,\"estimate_bytes\":268435456,\"event\":\"memory_estimate\",\"group_size\":1,\"job\":\"failure-replay:9c389d9c87b6e3a4de0f574626e815525148f438cc3340ff654c9f8d4b734763\",\"kind\":\"catalogue.decode\",\"samples\":1,\"session\":\"18ee32effbe60490-0ccb22d6\",\"source\":\"initial\",\"tool_version\":\"failure-replay:01bacc07a6fd623376a45d03f3fb042a7aab8b4dc5e3a6f04e0db617ddbe1a70\"}\n{\"at\":1796429325.3756332,\"attempt\":1,\"event\":\"finished\",\"job\":\"failure-replay:9c389d9c87b6e3a4de0f574626e815525148f438cc3340ff654c9f8d4b734763\",\"outcome\":\"completed\",\"pool\":\"inference\",\"reason\":\"recorded deterministic reader results for accepted native samples\",\"receipt\":{\"attempt\":1,\"duration_seconds\":16.484901189804077,\"ended_at\":1796429324.7352157,\"exit_status\":0,\"job_id\":\"failure-replay:9c389d9c87b6e3a4de0f574626e815525148f438cc3340ff654c9f8d4b734763\",\"kind\":\"catalogue.decode\",\"logs\":{\"stderr\":{\"dropped_bytes\":0,\"limit_bytes\":1048576,\"retained_bytes\":0,\"seen_bytes\":0},\"stdout\":{\"dropped_bytes\":0,\"limit_bytes\":1048576,\"retained_bytes\":0,\"seen_bytes\":0}},\"memory_limit_bytes\":1073741824,\"orphan\":false,\"peak_memory_bytes\":4833280,\"pid\":32368,\"pool\":\"inference\",\"process_start\":\"windows:134409029082977920\",\"receipt_version\":1,\"sampled_group_peak_memory_bytes\":50282496,\"session\":\"18ee32effbe60490-0ccb22d6\",\"signal\":null,\"started_at\":1796429308.2503145,\"stop_reason\":null},\"session\":\"18ee32effbe60490-0ccb22d6\",\"stale\":false}\n{\"active_limit\":1,\"adaptive_reason\":\"initial\",\"adaptive_revision\":1,\"additional_sessions\":1,\"at\":1796429325.3853836,\"calculated_capacity\":1,\"estimated_memory_bytes\":268435456,\"event\":\"admission\",\"healthy_seconds\":16.704563400009647,\"host\":{\"available_memory_bytes\":16391315456,\"cpu_busy_fraction_1m\":null,\"load_average_1m\":null,\"logical_cpus\":20,\"memory_pressure_required\":false,\"memory_some_avg10\":null,\"memory_source\":\"windows:GlobalMemoryStatusEx:ullAvailPhys\"},\"host_measured_at\":1796429322.727745,\"pending_deadline_stops\":0,\"pool\":\"inference\",\"reason\":null,\"reserved_cpus\":2,\"reserved_memory_bytes\":4294967296,\"running\":0,\"threads_per_session\":1,\"unreserved_memory_bytes\":12096348160,\"upward_blocked_reason\":\"healthy minute incomplete\"}\n{\"summary\":{\"finished\":{\"completed\":1},\"orphans\":0,\"stale\":0,\"started\":1}}\n",
+      "seconds": 19.24406519997865,
+      "stdout_sha256": "dda93985e0994149aaa0ddc8ff6b651d0f98e672a7d40d74b7d280091ab114ce"
+    },
+    "comparison_queue": {
+      "result": "{\"batches\":[{\"jobs\":[\"failure-replay:9c389d9c87b6e3a4de0f574626e815525148f438cc3340ff654c9f8d4b734763\"],\"native_jobs_enqueued\":0,\"request\":\"9c389d9c87b6e3a4de0f574626e815525148f438cc3340ff654c9f8d4b734763\",\"seal\":\"6d04285ce0c1402fdf37b9e29e3b52ed8cbc4f7cf9071e29d411431b439c2c4f\",\"submission\":{\"cycle_searches\":0,\"jobs\":[{\"attempts\":0,\"deadline\":null,\"fingerprint\":\"f6a0ea86b573bd9dd24b98b9be84304b03a77ebc3fda7b9ea56f549ccf59982d\",\"generation\":1,\"id\":\"failure-replay:9c389d9c87b6e3a4de0f574626e815525148f438cc3340ff654c9f8d4b734763\",\"kind\":\"catalogue.decode\",\"lease_until\":null,\"reason\":\"prerequisites changed\",\"receipt\":null,\"result\":null,\"state\":\"queued\"}],\"next_after\":null,\"reconciled_jobs\":1}}],\"cluster\":\"0fe9c9bef3968500f2849f4c8417e311e52ab5102e0e7925941fa7f7103a1408\",\"native_jobs_enqueued\":0,\"repair_provider\":\"not_configured\"}\n",
+      "seconds": 5.465308799990453,
+      "stdout_sha256": "e5d846cc90f2296c812d41d8f243680e1b7da7125dd0658a5fd482b2191036f6"
+    },
+    "dedup": {
+      "result": "{\"batches\":[{\"deduplicated\":true,\"jobs\":[\"failure-replay:8731124b9c233987f98e71877f012779daaed79d5a07abd088f92fb7ddf4487d\"],\"request\":\"8731124b9c233987f98e71877f012779daaed79d5a07abd088f92fb7ddf4487d\"}],\"cluster\":\"8292d2e8f405cca2602a047bd0f0557b270121be8c618ce732c76db129a6c1be\",\"native_jobs_enqueued\":0,\"repair_provider\":\"not_configured\"}\n",
+      "seconds": 5.136296300042886,
+      "stdout_sha256": "90694a0103fcafd0f65c76e7d1dca0d8982424d2a5b11cd859caae34a06b1296"
+    },
+    "refusal": {
+      "reason": "runner exited with status 1",
+      "result": "1e614eeec28604f50c524dfe3030934a8cde1a9f523f52ee3e5dea72f2ca779a",
+      "state": "failed"
+    },
+    "refusal_process": {
+      "result": "{\"active_limit\":1,\"adaptive_reason\":\"initial\",\"adaptive_revision\":1,\"additional_sessions\":1,\"at\":1796429327.3368979,\"calculated_capacity\":1,\"estimated_memory_bytes\":268435456,\"event\":\"admission\",\"healthy_seconds\":null,\"host\":{\"available_memory_bytes\":16240914432,\"cpu_busy_fraction_1m\":null,\"load_average_1m\":null,\"logical_cpus\":20,\"memory_pressure_required\":false,\"memory_some_avg10\":null,\"memory_source\":\"windows:GlobalMemoryStatusEx:ullAvailPhys\"},\"host_measured_at\":1796429327.2751386,\"pending_deadline_stops\":0,\"pool\":\"inference\",\"reason\":null,\"reserved_cpus\":2,\"reserved_memory_bytes\":4294967296,\"running\":0,\"threads_per_session\":1,\"unreserved_memory_bytes\":11945947136,\"upward_blocked_reason\":\"no work started\"}\n{\"at\":1796429328.3875036,\"attempt\":1,\"event\":\"started\",\"group_size\":1,\"job\":\"cache-source-proof:changed-dependency\",\"launch_monotonic_ns\":352366792914800,\"pid\":36252,\"pool\":\"inference\",\"session\":\"18ee32f49003bb00-e9c81ce0\"}\n{\"at\":1796429329.3407266,\"attempt\":1,\"event\":\"finished\",\"job\":\"cache-source-proof:changed-dependency\",\"outcome\":\"retry\",\"pool\":\"inference\",\"reason\":\"runner exited with status 1\",\"receipt\":{\"attempt\":1,\"duration_seconds\":0.907822847366333,\"ended_at\":1796429328.8889318,\"exit_status\":1,\"job_id\":\"cache-source-proof:changed-dependency\",\"kind\":\"catalogue.decode\",\"logs\":{\"stderr\":{\"dropped_bytes\":0,\"limit_bytes\":1048576,\"retained_bytes\":1124,\"seen_bytes\":1124},\"stdout\":{\"dropped_bytes\":0,\"limit_bytes\":1048576,\"retained_bytes\":0,\"seen_bytes\":0}},\"memory_limit_bytes\":1073741824,\"orphan\":false,\"peak_memory_bytes\":4829184,\"pid\":36252,\"pool\":\"inference\",\"process_start\":\"windows:134409029280254920\",\"receipt_version\":1,\"sampled_group_peak_memory_bytes\":0,\"session\":\"18ee32f49003bb00-e9c81ce0\",\"signal\":null,\"started_at\":1796429327.981109,\"stop_reason\":null},\"session\":\"18ee32f49003bb00-e9c81ce0\",\"stale\":false}\n{\"active_limit\":1,\"adaptive_reason\":\"initial\",\"adaptive_revision\":1,\"additional_sessions\":1,\"at\":1796429329.346925,\"calculated_capacity\":1,\"estimated_memory_bytes\":268435456,\"event\":\"admission\",\"healthy_seconds\":0.006179699965287,\"host\":{\"available_memory_bytes\":16240914432,\"cpu_busy_fraction_1m\":null,\"load_average_1m\":null,\"logical_cpus\":20,\"memory_pressure_required\":false,\"memory_some_avg10\":null,\"memory_source\":\"windows:GlobalMemoryStatusEx:ullAvailPhys\"},\"host_measured_at\":1796429327.2751386,\"pending_deadline_stops\":0,\"pool\":\"inference\",\"reason\":null,\"reserved_cpus\":2,\"reserved_memory_bytes\":4294967296,\"running\":0,\"threads_per_session\":1,\"unreserved_memory_bytes\":11945947136,\"upward_blocked_reason\":\"healthy minute incomplete\"}\n{\"summary\":{\"finished\":{\"retry\":1},\"orphans\":0,\"stale\":0,\"started\":1}}\n",
+      "seconds": 3.775603400019463,
+      "stdout_sha256": "3074238af8f8f23589c201f4ce8ec50ca022735783278fd718284a0160e62d6a"
+    },
+    "sdk": {
+      "artifacts": 8,
+      "cache": {
+        "public_decode_document": {
+          "hits": 0,
+          "misses": 8
+        },
+        "research_evidence": {
+          "hits": 0,
+          "misses": 8
+        },
+        "saved_compute_seconds": 0.0,
+        "seconds": 12.168961899995338,
+        "source_pins": {
+          "public_decode_document": {
+            "manifest_sha256": "b7f7a5faba55b9b61961026e71d452dc0811014ea54d5f41e6dcf4dea284ae4e",
+            "revision": "f9c48bfaecdf1d27c781a77f2bc82723626f11694bc2f645e5c74b4b84945b00"
+          },
+          "research_evidence": {
+            "manifest_sha256": "3c865f6ca8e36a31b9dce3a433c967528b38318a23c2abaf2271730bb4683711",
+            "revision": "9aa480705ada18acee35d75c18aaec7f5a14bf7f5ed36ef1ac9af02c3c841999"
+          }
+        }
+      },
+      "clusters": [
+        "0fe9c9bef3968500f2849f4c8417e311e52ab5102e0e7925941fa7f7103a1408",
+        "23620011c072e3c1f8de427bfe66a182f49d972d14fcf862eed2b78015ee885d",
+        "4535565d6275104ece616435b54d95f9e31d2666a78903b0016bb1ee0112fc58",
+        "83db1ce61ff8eec771725e171f757719754ba64a1ef27770ee2839775db61441",
+        "36785365f3476e18c214af29e21d291b7350ed8fd947ae943a694b94a37155e7",
+        "c2c509ba3cadc41172d5d612d9d74a86df5caa14bba7de603f06432edcfcc6bf",
+        "5e8effadfc6fa5e4a65c5cbcc66582ab6aac1f78aeb48495157f490b97fc36cb"
+      ],
+      "issues": 448,
+      "job": "failure-replay:8731124b9c233987f98e71877f012779daaed79d5a07abd088f92fb7ddf4487d",
+      "receipt": "f564f255293eade26ac3e6e17b5b7c48cfb8eee023041098042dfae630125664",
+      "result": "3758173416e48e57dc8e79e5f9ca11c4fce7fea85edf397b0e9be384f7ea104d",
+      "samples": 8,
+      "status": "decode_unresolved"
+    },
+    "sdk_process": {
+      "result": "{\"active_limit\":1,\"adaptive_reason\":\"initial\",\"adaptive_revision\":1,\"additional_sessions\":1,\"at\":1796429268.3748348,\"calculated_capacity\":1,\"estimated_memory_bytes\":268435456,\"event\":\"admission\",\"healthy_seconds\":null,\"host\":{\"available_memory_bytes\":15387099136,\"cpu_busy_fraction_1m\":null,\"load_average_1m\":null,\"logical_cpus\":20,\"memory_pressure_required\":false,\"memory_some_avg10\":null,\"memory_source\":\"windows:GlobalMemoryStatusEx:ullAvailPhys\"},\"host_measured_at\":1796429268.302835,\"pending_deadline_stops\":0,\"pool\":\"inference\",\"reason\":null,\"reserved_cpus\":2,\"reserved_memory_bytes\":4294967296,\"running\":0,\"threads_per_session\":1,\"unreserved_memory_bytes\":11092131840,\"upward_blocked_reason\":\"no work started\"}\n{\"at\":1796429269.5802531,\"attempt\":1,\"event\":\"started\",\"group_size\":1,\"job\":\"failure-replay:8731124b9c233987f98e71877f012779daaed79d5a07abd088f92fb7ddf4487d\",\"launch_monotonic_ns\":352307984957300,\"pid\":30572,\"pool\":\"inference\",\"session\":\"18ee32e6d59a0ec0-3a339aef\"}\n{\"at\":1796429295.6087756,\"estimate_bytes\":268435456,\"event\":\"memory_estimate\",\"group_size\":1,\"job\":\"failure-replay:8731124b9c233987f98e71877f012779daaed79d5a07abd088f92fb7ddf4487d\",\"kind\":\"catalogue.decode\",\"samples\":1,\"session\":\"18ee32e6d59a0ec0-3a339aef\",\"source\":\"initial\",\"tool_version\":\"failure-replay:921237fb84dcd806dbfcc15f0582ab420c96e3add9e4e85ee0c34b262273d4ee\"}\n{\"at\":1796429295.6088307,\"attempt\":1,\"event\":\"finished\",\"job\":\"failure-replay:8731124b9c233987f98e71877f012779daaed79d5a07abd088f92fb7ddf4487d\",\"outcome\":\"completed\",\"pool\":\"inference\",\"reason\":\"recorded deterministic reader results for accepted native samples\",\"receipt\":{\"attempt\":1,\"duration_seconds\":25.94878387451172,\"ended_at\":1796429295.0196674,\"exit_status\":0,\"job_id\":\"failure-replay:8731124b9c233987f98e71877f012779daaed79d5a07abd088f92fb7ddf4487d\",\"kind\":\"catalogue.decode\",\"logs\":{\"stderr\":{\"dropped_bytes\":0,\"limit_bytes\":1048576,\"retained_bytes\":0,\"seen_bytes\":0},\"stdout\":{\"dropped_bytes\":0,\"limit_bytes\":1048576,\"retained_bytes\":0,\"seen_bytes\":0}},\"memory_limit_bytes\":1073741824,\"orphan\":false,\"peak_memory_bytes\":4829184,\"pid\":30572,\"pool\":\"inference\",\"process_start\":\"windows:134409028691183576\",\"receipt_version\":1,\"sampled_group_peak_memory_bytes\":106848256,\"session\":\"18ee32e6d59a0ec0-3a339aef\",\"signal\":null,\"started_at\":1796429269.0708835,\"stop_reason\":null},\"session\":\"18ee32e6d59a0ec0-3a339aef\",\"stale\":false}\n{\"active_limit\":1,\"adaptive_reason\":\"initial\",\"adaptive_revision\":1,\"additional_sessions\":1,\"at\":1796429295.6169956,\"calculated_capacity\":1,\"estimated_memory_bytes\":268435456,\"event\":\"admission\",\"healthy_seconds\":26.03704220004147,\"host\":{\"available_memory_bytes\":16644521984,\"cpu_busy_fraction_1m\":null,\"load_average_1m\":null,\"logical_cpus\":20,\"memory_pressure_required\":false,\"memory_some_avg10\":null,\"memory_source\":\"windows:GlobalMemoryStatusEx:ullAvailPhys\"},\"host_measured_at\":1796429294.0156853,\"pending_deadline_stops\":0,\"pool\":\"inference\",\"reason\":null,\"reserved_cpus\":2,\"reserved_memory_bytes\":4294967296,\"running\":0,\"threads_per_session\":1,\"unreserved_memory_bytes\":12349554688,\"upward_blocked_reason\":\"healthy minute incomplete\"}\n{\"summary\":{\"finished\":{\"completed\":1},\"orphans\":0,\"stale\":0,\"started\":1}}\n",
+      "seconds": 29.2503114999854,
+      "stdout_sha256": "fa73228cb426ee90eeb42a7867ef5fa2de8892054a32e7839918e98d116600aa"
+    },
+    "sdk_queue": {
+      "result": "{\"batches\":[{\"jobs\":[\"failure-replay:8731124b9c233987f98e71877f012779daaed79d5a07abd088f92fb7ddf4487d\"],\"native_jobs_enqueued\":0,\"request\":\"8731124b9c233987f98e71877f012779daaed79d5a07abd088f92fb7ddf4487d\",\"seal\":\"6d04285ce0c1402fdf37b9e29e3b52ed8cbc4f7cf9071e29d411431b439c2c4f\",\"submission\":{\"cycle_searches\":0,\"jobs\":[{\"attempts\":0,\"deadline\":null,\"fingerprint\":\"29379abfd712fecb62ce28a3f1008387b45371b4ae6248919e733d60ecb29f6b\",\"generation\":1,\"id\":\"failure-replay:8731124b9c233987f98e71877f012779daaed79d5a07abd088f92fb7ddf4487d\",\"kind\":\"catalogue.decode\",\"lease_until\":null,\"reason\":\"prerequisites changed\",\"receipt\":null,\"result\":null,\"state\":\"queued\"}],\"next_after\":null,\"reconciled_jobs\":1}}],\"cluster\":\"8292d2e8f405cca2602a047bd0f0557b270121be8c618ce732c76db129a6c1be\",\"native_jobs_enqueued\":0,\"repair_provider\":\"not_configured\"}\n",
+      "seconds": 6.314800899999682,
+      "stdout_sha256": "788bfc18ce791a30ce447141f8679d1cd56fee2d8a562ac942f605f2e63bf774"
+    },
+    "staged_refusal": {
+      "attempts": 1,
+      "published_artifacts": 0,
+      "reason": "staged replay artifacts differ from their native capture seal",
+      "receipt": "0131539dadec5ab180ff7a031d663f701495ca79db9737b0fe19e8570e0fdc49",
+      "result": "50e305ce5c6345d2ee6f8459538ab7096e201fad1c566b4855f7ebbd84c87c3c",
+      "state": "failed"
+    },
+    "unchanged": {
+      "result": "{\"batches\":[{\"deduplicated\":true,\"jobs\":[],\"reason\":\"unchanged known failure; decoder/specification fix required\",\"request\":\"300c33c4d023739afc01411ba4670f09c517d84abeb470579d608cfad9a16663\"}],\"cluster\":\"8292d2e8f405cca2602a047bd0f0557b270121be8c618ce732c76db129a6c1be\",\"native_jobs_enqueued\":0,\"repair_provider\":\"not_configured\"}\n",
+      "seconds": 6.108321900013834,
+      "stdout_sha256": "995a0aaf346b73c1752ecc7860bcf864a7aa34a2fc14a8d95c94cacc676ee04b"
+    },
+    "warm": {
+      "artifacts": 8,
+      "cache": {
+        "public_decode_document": {
+          "hits": 8,
+          "misses": 0
+        },
+        "research_evidence": {
+          "hits": 8,
+          "misses": 0
+        },
+        "saved_compute_seconds": 8.257463300018571,
+        "seconds": 2.6065420999657363,
+        "source_pins": {
+          "public_decode_document": {
+            "manifest_sha256": "0033966cf7d90df55ef109f6224e58d469feecc7822bd2da76de502ca586ab6b",
+            "revision": "68e6121649e2087cf9a5dde4868e02bce762c591a322930bc4ea106bb33ca0d1"
+          },
+          "research_evidence": {
+            "manifest_sha256": "3c865f6ca8e36a31b9dce3a433c967528b38318a23c2abaf2271730bb4683711",
+            "revision": "9aa480705ada18acee35d75c18aaec7f5a14bf7f5ed36ef1ac9af02c3c841999"
+          }
+        }
+      },
+      "clusters": [
+        "8292d2e8f405cca2602a047bd0f0557b270121be8c618ce732c76db129a6c1be",
+        "900a7c2cad06f2157984955892ae4d4d288c7ce17890de6d4c2569601c6fd7df",
+        "c622e7e33ad5c41ce8128da2ef72b907782738996a11ce1abb5de2f85e94a0d1",
+        "b4f4f8077da57ea3184307bf47fb5fe74d222a2200b38806d58ec690b726d4fe",
+        "fe7cff8e9f89f2027acc9bac1550737b218a6a290d0d389a82d115f995cce839",
+        "bbce2106c0a778e7e6bea392e03d096c6352146757740faab5af56a858f05b56",
+        "b4130b9e7541915562463eb5a18d9285a325e7a16cdea3dacd3310dc9928c57a"
+      ],
+      "issues": 448,
+      "job": "cache-source-proof:warm",
+      "receipt": "cbc182372986d0ccd5cbc8e280db6a2a9823156566791b844ccd126e343591d8",
+      "result": "b21ada2ac5be58c833acd5a07cecda88e8eecd1a3ef6f953d39c9727e85f72c7",
+      "samples": 8,
+      "status": "decode_unresolved"
+    },
+    "warm_process": {
+      "result": "{\"active_limit\":1,\"adaptive_reason\":\"initial\",\"adaptive_revision\":1,\"additional_sessions\":1,\"at\":1796429236.677373,\"calculated_capacity\":1,\"estimated_memory_bytes\":268435456,\"event\":\"admission\",\"healthy_seconds\":null,\"host\":{\"available_memory_bytes\":16171626496,\"cpu_busy_fraction_1m\":null,\"load_average_1m\":null,\"logical_cpus\":20,\"memory_pressure_required\":false,\"memory_some_avg10\":null,\"memory_source\":\"windows:GlobalMemoryStatusEx:ullAvailPhys\"},\"host_measured_at\":1796429236.6159034,\"pending_deadline_stops\":0,\"pool\":\"inference\",\"reason\":null,\"reserved_cpus\":2,\"reserved_memory_bytes\":4294967296,\"running\":0,\"threads_per_session\":1,\"unreserved_memory_bytes\":11876659200,\"upward_blocked_reason\":\"no work started\"}\n{\"at\":1796429237.9907806,\"attempt\":1,\"event\":\"started\",\"group_size\":1,\"job\":\"cache-source-proof:warm\",\"launch_monotonic_ns\":352276395114200,\"pid\":2324,\"pool\":\"inference\",\"session\":\"18ee32df744938b4-9891683a\"}\n{\"at\":1796429253.821124,\"estimate_bytes\":268435456,\"event\":\"memory_estimate\",\"group_size\":1,\"job\":\"cache-source-proof:warm\",\"kind\":\"catalogue.decode\",\"samples\":2,\"session\":\"18ee32df744938b4-9891683a\",\"source\":\"initial\",\"tool_version\":\"cache-source-proof:initial\"}\n{\"at\":1796429253.8211894,\"attempt\":1,\"event\":\"finished\",\"job\":\"cache-source-proof:warm\",\"outcome\":\"completed\",\"pool\":\"inference\",\"reason\":\"recorded deterministic reader results for accepted native samples\",\"receipt\":{\"attempt\":1,\"duration_seconds\":15.553285837173462,\"ended_at\":1796429253.034142,\"exit_status\":0,\"job_id\":\"cache-source-proof:warm\",\"kind\":\"catalogue.decode\",\"logs\":{\"stderr\":{\"dropped_bytes\":0,\"limit_bytes\":1048576,\"retained_bytes\":0,\"seen_bytes\":0},\"stdout\":{\"dropped_bytes\":0,\"limit_bytes\":1048576,\"retained_bytes\":0,\"seen_bytes\":0}},\"memory_limit_bytes\":1073741824,\"orphan\":false,\"peak_memory_bytes\":4833280,\"pid\":2324,\"pool\":\"inference\",\"process_start\":\"windows:134409028375352434\",\"receipt_version\":1,\"sampled_group_peak_memory_bytes\":50843648,\"session\":\"18ee32df744938b4-9891683a\",\"signal\":null,\"started_at\":1796429237.4808562,\"stop_reason\":null},\"session\":\"18ee32df744938b4-9891683a\",\"stale\":false}\n{\"active_limit\":1,\"adaptive_reason\":\"initial\",\"adaptive_revision\":1,\"additional_sessions\":1,\"at\":1796429253.8318965,\"calculated_capacity\":1,\"estimated_memory_bytes\":268435456,\"event\":\"admission\",\"healthy_seconds\":15.841289700008929,\"host\":{\"available_memory_bytes\":15831879680,\"cpu_busy_fraction_1m\":null,\"load_average_1m\":null,\"logical_cpus\":20,\"memory_pressure_required\":false,\"memory_some_avg10\":null,\"memory_source\":\"windows:GlobalMemoryStatusEx:ullAvailPhys\"},\"host_measured_at\":1796429252.0298111,\"pending_deadline_stops\":0,\"pool\":\"inference\",\"reason\":null,\"reserved_cpus\":2,\"reserved_memory_bytes\":4294967296,\"running\":0,\"threads_per_session\":1,\"unreserved_memory_bytes\":11536912384,\"upward_blocked_reason\":\"healthy minute incomplete\"}\n{\"summary\":{\"finished\":{\"completed\":1},\"orphans\":0,\"stale\":0,\"started\":1}}\n",
+      "seconds": 19.06796979997307,
+      "stdout_sha256": "7fc806e46ae84d80eb83b4190521b9cf3e35b0c72baf46c50b7a61e6fcaacbd4"
+    }
+  },
+  "seal": "6d04285ce0c1402fdf37b9e29e3b52ed8cbc4f7cf9071e29d411431b439c2c4f",
+  "source_runtime": "3698275",
+  "scope": "schema1 stage-cache/source-invalidation proof before captured-validator schema2 hardening",
+  "script_sha256": "dcf40e9f8b6232246992bb8e2828c60696364d270357e84bca68905493f16f44"
+}

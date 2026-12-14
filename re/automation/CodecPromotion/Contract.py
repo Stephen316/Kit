@@ -22,8 +22,13 @@ def relative(path):
 
 
 def validate(contract, discovery):
-    if set(contract) != {"mode", "target_suffix", "cases"} or contract["mode"] not in ("reader", "writer"):
+    if set(contract) - {"writer_stage"} != {"mode", "target_suffix", "cases"} or contract["mode"] not in ("reader", "writer"):
         raise ValueError("invalid qualification contract")
+    stage = contract.get("writer_stage", "public")
+    if stage not in {"public", "research_candidate"} or stage == "research_candidate" and (
+        contract["mode"] != "writer" or contract["target_suffix"].casefold() != ".sldprt"
+    ):
+        raise ValueError("research candidate qualification is restricted to the bounded SOLIDWORKS writer")
     if contract["mode"] == "writer":
         if not re.fullmatch(r"\.[A-Za-z0-9]{1,12}", contract["target_suffix"]):
             raise ValueError("writer requires a destination extension")

@@ -82,7 +82,7 @@ def MeasurePart(document, app):
         props = body.GetMassProperties(1.0)
         if props is None or len(props) < 6:
             raise ValueError("native body has no measured mass properties")
-        bodies.append({"name": body.Name, "volume_mm3": float(props[3]) * 1e9, "center_mm": [float(item) * 1000 for item in props[:3]], "faces": int(Member(body, "GetFaceCount")), "edges": int(Member(body, "GetEdgeCount")), "vertices": len(Member(body, "GetVertices") or ()), "geometry": MeasureBrep(body, f"body:{index}", semantics["gaps"])})
+        bodies.append({"name": body.Name, "volume_mm3": float(props[3]) * 1e9, "center_mm": [float(item) * 1000 for item in props[:3]], "faces": int(Member(body, "GetFaceCount")), "edges": int(Member(body, "GetEdgeCount")), "vertices": len(Member(body, "GetVertices") or ()), "geometry": MeasureBrep(body, f"body:{index}", semantics["gaps"], document.Extension)})
     return {"bodies": bodies, "features": features, "parameters": parameters, "sketches": sketches, "semantics": semantics, "configuration": str(document.ConfigurationManager.ActiveConfiguration.Name)}
 
 

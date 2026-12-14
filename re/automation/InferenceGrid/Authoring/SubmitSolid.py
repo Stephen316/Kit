@@ -41,7 +41,15 @@ def SubmitSolid(Directory, PlanValue, Resource):
         CaptureJob = "catalogue-capture:" + digest(
             [PlanValue["inputs_sha256"], Identity]
         )
-        DecodeJob = "catalogue-decode:" + digest(CaptureJob)
+        WithEvidence = PlanValue.get("solidworks_native_evidence_version") == 1
+        DecodeSeed = [CaptureJob, "native-evidence@1"] if WithEvidence else CaptureJob
+        DecodeJob = "catalogue-decode:" + digest(DecodeSeed)
+        DecodeInputs = {
+            "native.accepted": {"dependency": CaptureJob},
+            "bundle": {"dependency": CaptureJob, "artifact": "bundle"},
+        }
+        if WithEvidence:
+            DecodeInputs["native.report"] = {"dependency": CaptureJob, "artifact": "report"}
         Common = {
             "tool_version": PlanValue["source_revision"],
             "rule_version": "catalogue-authoring@1",
@@ -61,10 +69,7 @@ def SubmitSolid(Directory, PlanValue, Resource):
                 "id": DecodeJob,
                 "kind": "catalogue.decode",
                 "depends_on": [CaptureJob],
-                "inputs": {
-                    "native.accepted": {"dependency": CaptureJob},
-                    "bundle": {"dependency": CaptureJob, "artifact": "bundle"},
-                },
+                "inputs": DecodeInputs,
                 "options": {"application": "solidworks"},
             },
         ]

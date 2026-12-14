@@ -8,6 +8,11 @@ The scope job checks out an immutable accepted default-branch revision. Its sele
 `CodeqlDecoding.json` from that same revision and compares exact base and head
 commits. Only the complete eligible decoding path set can skip PR analysis.
 Writer, mixed, renamed-from-writer, planning-only, empty, divergent
+
+The scope job checks out the immutable target-base revision. Its selector reads
+`DecodingResearch.json` from that same revision and compares exact base and head
+commits. Only the complete eligible decoding path set can skip PR analysis.
+Production, writer, mixed, renamed-from-production, planning-only, empty, divergent
 and comparisons of 300 files or more retain analysis. Missing trusted selector
 or policy retains full PR analysis; API errors and invalid policy fail the gate.
 Binary decoding assets can skip PR CodeQL, but still require full queue acceptance.
@@ -40,6 +45,8 @@ text and binary research, companions, mixed code, renames, writers, invalid or
 missing policy, API refusal, oversized and divergent comparisons. Remote CI and
 configured review were required before the activation recorded below.
 
+configured review are required before activation; no activation is claimed here.
+
 The findings gate runs with isolated Python imports from a sparse checkout of
 the immutable PR base. Rules, query suites and model extensions use that same
 trusted checkout. C# and Java include research sources to avoid an empty database.
@@ -59,6 +66,9 @@ with pinned official artifact and SARIF actions, exact analyzed ref/SHA and no
 candidate checkout or candidate command. Findings still block readiness, and
 alerts are published even when findings fail analysis. No new privileged trigger
 or security suppression is introduced. The accepted default-branch rollout and current-head replacement checks passed before activation.
+
+or security suppression is introduced. Initial activation remains pending the
+trusted default-branch rollout and all current-head gates.
 
 The dependency-ownership rebuild also uses the accepted builder and its locked
 compiler, while reading the proposed board sources as data. Package lifecycle

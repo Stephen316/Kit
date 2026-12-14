@@ -140,7 +140,7 @@ Inventory declarations are research obligations, not qualified support. No autom
 | SOLIDWORKS | Extrusion family / alpha | sw:family:extrude:thin-extrude | Thin extrude | CadCampaign20261204 |
 | SOLIDWORKS | Extrusion family / alpha | sw:family:extrude:surface-extrude | Surface extrude | Unmapped — check current claims |
 | SOLIDWORKS | Extrusion family / alpha | sw:family:extrude:two-direction-extrude | Two direction extrude | CadCampaign20261204 |
-| SOLIDWORKS | Extrusion family / alpha | sw:family:extrude:midplane-extrude | Midplane extrude | CadCampaign20261204 |
+| SOLIDWORKS | Extrusion family / alpha | sw:family:extrude:midplane-extrude | Midplane extrude | CadCampaign20261204, A04-MidplaneTermination |
 | SOLIDWORKS | Extrusion family / alpha | sw:family:extrude:offset-start-extrude | Offset start extrude | CadCampaign20261204 |
 | SOLIDWORKS | Extrusion family / alpha | sw:family:extrude:up-to-geometry-extrude | Up to geometry extrude | CadCampaign20261204 |
 | SOLIDWORKS | Revolution family / solid | sw:family:revolve:boss-base-revolve | Boss base revolve | PR244 |
@@ -199,7 +199,7 @@ Inventory declarations are research obligations, not qualified support. No autom
 | SOLIDWORKS | Multibody operations / solid | sw:family:bodyboolean:keep-body | Keep body | Unmapped — check current claims |
 | SOLIDWORKS | Multibody operations / solid | sw:family:bodyboolean:save-bodies | Save bodies | Unmapped — check current claims |
 | SOLIDWORKS | Multibody operations / solid | sw:family:bodyboolean:join | Join | Unmapped — check current claims |
-| SOLIDWORKS | Body transforms and derivation / solid | sw:family:bodytransform:move-bodies | Move bodies | A08c-MoveBody |
+| SOLIDWORKS | Body transforms and derivation / solid | sw:family:bodytransform:move-bodies | Move bodies | A08c-MoveBodyDecode, A08c-MoveBody |
 | SOLIDWORKS | Body transforms and derivation / solid | sw:family:bodytransform:copy-bodies | Copy bodies | Unmapped — check current claims |
 | SOLIDWORKS | Body transforms and derivation / solid | sw:family:bodytransform:scale | Scale | A08c-ScaleBody |
 | SOLIDWORKS | Body transforms and derivation / solid | sw:family:bodytransform:mirror-body | Mirror body | Unmapped — check current claims |

@@ -21,6 +21,7 @@ def ReadOptions(Value: object) -> dict[str, str | bool]:
             "--input",
             "--pause",
             "--resume",
+            "--repair-saved",
             "--help",
         }:
             raise ValueError(
@@ -32,7 +33,12 @@ def ReadOptions(Value: object) -> dict[str, str | bool]:
             not Setting or len(Setting) > 4096 or not Setting.isprintable()
         ):
             raise ValueError("Run defaults values must contain printable bounded text")
-        if Option in {"--catalogue", "--solidworks-catalogue", "--fusion-catalogue"}:
+        if Option in {
+            "--catalogue",
+            "--solidworks-catalogue",
+            "--fusion-catalogue",
+            "--codex-repair",
+        }:
             Setting = PresetPath(Setting)
         Options[Option] = Setting
     return Options

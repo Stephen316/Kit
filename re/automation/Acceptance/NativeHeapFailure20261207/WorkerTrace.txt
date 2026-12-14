@@ -1,0 +1,18 @@
+Traceback (most recent call last):
+  File "C:\Users\jdhar\.codex\worktrees\reader-writer-candidate-8354b8ae93aae084\Kit-main\re\automation\EncoderRoundTrip\DesktopWorker.py", line 122, in <module>
+    main(Path(sys.argv[1]), int(sys.argv[2]))
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\jdhar\.codex\worktrees\reader-writer-candidate-8354b8ae93aae084\Kit-main\re\automation\EncoderRoundTrip\DesktopWorker.py", line 100, in main
+    record = MeasureSource(
+        app, folder, item, retain_document=True, edit_prefix=f"{name.stem}-edit-",
+        save_campaign=campaign, fresh_reopen=request["operation"] == "reopen",
+    )
+  File "C:\Users\jdhar\.codex\worktrees\reader-writer-candidate-8354b8ae93aae084\Kit-main\re\automation\NativeAcceptance\SolidWorksMeasure.py", line 115, in MeasureSource
+    result["opened"] = MeasurePart(document, app)
+                       ~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "C:\Users\jdhar\.codex\worktrees\reader-writer-candidate-8354b8ae93aae084\Kit-main\re\automation\NativeAcceptance\SolidWorksMeasure.py", line 56, in MeasurePart
+    name = str(feature.Name)
+               ^^^^^^^^^^^^
+  File "C:\Users\jdhar\AppData\Roaming\uv\tools\unicad-kit\Lib\site-packages\win32com\client\dynamic.py", line 631, in __getattr__
+    raise AttributeError(f"{self._username_}.{attr}")
+AttributeError: <unknown>.Name

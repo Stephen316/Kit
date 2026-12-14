@@ -1,0 +1,7 @@
+# Owned native heap failure retry
+
+Reader-writer desktop sessions now defer an otherwise incomplete worker failure until owned-process exit is confirmed. The witnessed `<unknown>.Name` AttributeError is retryable only when the attached owned process exits unforced with Windows STATUS_HEAP_CORRUPTION (0xC0000374). The original failure and cleanup details remain in their session folder; the lifetime records the confirmed crash and bounded backoff.
+
+The existing attempt limit, fresh process ownership, source hashes and complete healthy-control native acceptance remain mandatory. A live or forcibly stopped process, unconfirmed exit, other error, or explicit load/save rejection cannot use this rule. Exhaustion remains a failed group. Capacity reports distinguish native heap failures from clean reopen failures.
+
+The actual blocked batch 5 evidence is retained under `re/automation/Acceptance/NativeHeapFailure20261207`. Its native process exited -1073740940 after the nonretryable worker AttributeError; termination AccessDenied was secondary. Four real owned-process protocol scenarios passed: fresh retry succeeds, retries exhaust, a live-server Name failure stays blocked, and an unrelated validation failure stays blocked despite a fatal application-peer exit. The peers were Python processes with genuine Windows ownership/exit records; no CAD process was launched. Fresh native acceptance remains pending. This repairs retry handling; it does not prove a vendor heap defect has disappeared or establish a codec rejection.

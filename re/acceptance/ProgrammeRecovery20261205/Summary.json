@@ -1,0 +1,65 @@
+{
+  "base": "bdc44435bbad1bbf73b096e3feddaf335d8ad0a6",
+  "cache_process_suite": "2 passed within original 41.19s mixed suite; compiler fixture path correctly refused before its corrected isolated rerun",
+  "candidate": "45c43f58d94de87dc92ef86db62d736c2fa379d5",
+  "checkpoint_refusals": [
+    "missing provenance artifact",
+    "corrupt raw checkpoint artifact",
+    "binding mismatch",
+    "captured producer source mismatch"
+  ],
+  "cli_route": "independently executed by native owner, installed kit.exe explicit-root --help success in 4.556s",
+  "compiler_corrected_test": "1 passed in 2.41s",
+  "failure_history": [
+    "initial current-store canonical report mismatch solely desktop_checkpoint annotation, refused before decoding",
+    "first read-only adapter attempt omitted run context, fixed in45",
+    "compiler fixture initially targeted an inside-source output, guard refused; outside-source rerun passed"
+  ],
+  "limitations": [
+    "bounded research candidate; no fresh native acceptance or conversion qualification",
+    "all declared bundles remain decode_unresolved and portable_complete false",
+    "no automatic repair model provider configured",
+    "current D programme source and original captures are unchanged",
+    "next native use requires fresh candidate-pinned plan; never resume old source-pinned plan"
+  ],
+  "native_cad_launched": false,
+  "owner": "Codex failure-cache integration worker",
+  "receipts": {
+    "current": {
+      "issues": 459,
+      "original_unchanged": true,
+      "path": "<retained-raw-receipts>/current/Receipt.json",
+      "samples": 7,
+      "sha256": "de7401db43fc41c97783ab975254098b0f9052f3b4dc8dcc6c6438c5832f6d33"
+    },
+    "legacy": {
+      "issues": 448,
+      "original_unchanged": true,
+      "path": "<retained-raw-receipts>/legacy/Receipt.json",
+      "samples": 8,
+      "sha256": "a1ffc69bb8bad44b1d234ebed8b6f7acd93a5f1d1803d48d423fea672ece2ff0"
+    },
+    "reused": {
+      "issues": 649,
+      "original_unchanged": true,
+      "path": "<retained-raw-receipts>/reused/Receipt.json",
+      "samples": 11,
+      "sha256": "b524922d4007827fafefb23b998f28d3aaa82a3035cf57a7a2469ef56941738e"
+    }
+  },
+  "retry_process": "exit 0; independent wall duration not measured separately from source-pin precheck",
+  "schema": 1,
+  "sdk_cli_trees_unchanged": true,
+  "shared_suite": "CatalogueCheckpointReplayTests joins existing suite discovery; requires explicitly configured original corpus",
+  "source_manifest": "<retained-local-source-manifest>",
+  "source_prs": {
+    "482": "1eab2f81096dabfb57b2cd505fc85ca08a9b7795",
+    "488": "06e2e13a98830960055fa486a1a28ba811324222",
+    "489": "de274d9914fcbd9243f2d32be28115e8896761c3",
+    "490": "8daf3402bea9114462607b34aaff22d3ad3e4ae3"
+  },
+  "task": "A08-ProgrammeRecoveryComposition",
+  "telemetry_process_seconds": 19.424450700000307,
+  "telemetry_records": 640,
+  "telemetry_writers": 8
+}

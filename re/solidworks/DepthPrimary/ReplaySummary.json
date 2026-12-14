@@ -1,0 +1,1078 @@
+{
+  "sdk_base_revision": "734bdc6c3236733cab1feb4538a53979e1f9902f",
+  "sdk_source_sha256": "b0c868626cae957eaf85f483adc5ebdbf95008cd5fdab2d316edcc69686086f7",
+  "automation_source_sha256": "88d44495a15472084a137364b11893a97601941df65ac61df7550495bcfd0cbd",
+  "native_source_file": "fe9f601888b55181a98a011ee45192a342cc139c222ae6bc3129ad15f5426c85",
+  "tool_sha256": "d19fbb90b8eb25e6135d201aa93769c9fde2312f064ed8666c0c671adac7e8d5",
+  "fingerprint_algorithm": "sha256 compact json of sorted relative python path and sha256 pairs rooted at src or re/automation",
+  "portable_complete": false,
+  "native_acceptance": "not_established",
+  "rows": [
+    {
+      "session": "Session0000",
+      "samples": 10,
+      "depths": [
+        {
+          "absolute_tolerance_mm": 1e-10,
+          "native_mm": 10.0,
+          "path": "/feature_timeline/$tuple/25/definition/length/value",
+          "reader_mm": 10.0,
+          "relative_tolerance": 1e-10,
+          "scope": "primary_extrusion_depth_only",
+          "status": "matched"
+        },
+        {
+          "absolute_tolerance_mm": 1e-10,
+          "native_mm": 10.0,
+          "path": "/feature_timeline/$tuple/25/definition/length/value",
+          "reader_mm": 10.0,
+          "relative_tolerance": 1e-10,
+          "scope": "primary_extrusion_depth_only",
+          "status": "matched"
+        },
+        {
+          "absolute_tolerance_mm": 1e-10,
+          "native_mm": 10.0,
+          "path": "/feature_timeline/$tuple/25/definition/length/value",
+          "reader_mm": 10.0,
+          "relative_tolerance": 1e-10,
+          "scope": "primary_extrusion_depth_only",
+          "status": "matched"
+        },
+        {
+          "absolute_tolerance_mm": 1e-10,
+          "native_mm": 10.0,
+          "path": "/feature_timeline/$tuple/25/definition/length/value",
+          "reader_mm": 10.0,
+          "relative_tolerance": 1e-10,
+          "scope": "primary_extrusion_depth_only",
+          "status": "matched"
+        },
+        {
+          "absolute_tolerance_mm": 1e-10,
+          "native_mm": 10.0,
+          "path": "/feature_timeline/$tuple/25/definition/length/value",
+          "reader_mm": 10.0,
+          "relative_tolerance": 1e-10,
+          "scope": "primary_extrusion_depth_only",
+          "status": "matched"
+        },
+        {
+          "absolute_tolerance_mm": 1e-10,
+          "native_mm": 10.5,
+          "path": "/feature_timeline/$tuple/25/definition/length/value",
+          "reader_mm": 10.5,
+          "relative_tolerance": 1e-10,
+          "scope": "primary_extrusion_depth_only",
+          "status": "matched"
+        },
+        {
+          "absolute_tolerance_mm": 1e-10,
+          "native_mm": 10.0,
+          "path": "/feature_timeline/$tuple/25/definition/length/value",
+          "reader_mm": 10.0,
+          "relative_tolerance": 1e-10,
+          "scope": "primary_extrusion_depth_only",
+          "status": "matched"
+        },
+        {
+          "absolute_tolerance_mm": 1e-10,
+          "native_mm": 10.0,
+          "path": "/feature_timeline/$tuple/25/definition/length/value",
+          "reader_mm": 10.0,
+          "relative_tolerance": 1e-10,
+          "scope": "primary_extrusion_depth_only",
+          "status": "matched"
+        },
+        {
+          "absolute_tolerance_mm": 1e-10,
+          "native_mm": 10.0,
+          "path": "/feature_timeline/$tuple/25/definition/length/value",
+          "reader_mm": 10.0,
+          "relative_tolerance": 1e-10,
+          "scope": "primary_extrusion_depth_only",
+          "status": "matched"
+        },
+        {
+          "absolute_tolerance_mm": 1e-10,
+          "native_mm": 10.0,
+          "path": "/feature_timeline/$tuple/25/definition/length/value",
+          "reader_mm": 10.0,
+          "relative_tolerance": 1e-10,
+          "scope": "primary_extrusion_depth_only",
+          "status": "matched"
+        }
+      ],
+      "qualification_preserved": true,
+      "baseline_result_sha256": "b3f1fd4da865016b59f0f1ac72cd03d86b3e9063127b7402d6aee3c56f0013d4",
+      "result_sha256": "989aabfbb97eb9adf92a995eed8b9b92c51aba785d90c88ac67a53df2770f3f4"
+    },
+    {
+      "session": "Session0001",
+      "samples": 6,
+      "depths": [],
+      "qualification_preserved": true,
+      "baseline_result_sha256": "2a3654c38d9b44d51052ca63cf752a3065090b33b33ef567330c3547c256ca30",
+      "result_sha256": "2a3654c38d9b44d51052ca63cf752a3065090b33b33ef567330c3547c256ca30"
+    },
+    {
+      "session": "Session0002",
+      "samples": 10,
+      "depths": [
+        {
+          "absolute_tolerance_mm": 1e-10,
+          "native_mm": 10.0,
+          "path": "/feature_timeline/$tuple/25/definition/length/value",
+          "reader_mm": 10.0,
+          "relative_tolerance": 1e-10,
+          "scope": "primary_extrusion_depth_only",
+          "status": "matched"
+        },
+        {
+          "absolute_tolerance_mm": 1e-10,
+          "native_mm": 10.0,
+          "path": "/feature_timeline/$tuple/25/definition/length/value",
+          "reader_mm": 10.0,
+          "relative_tolerance": 1e-10,
+          "scope": "primary_extrusion_depth_only",
+          "status": "matched"
+        },
+        {
+          "absolute_tolerance_mm": 1e-10,
+          "native_mm": 10.0,
+          "path": "/feature_timeline/$tuple/25/definition/length/value",
+          "reader_mm": 10.0,
+          "relative_tolerance": 1e-10,
+          "scope": "primary_extrusion_depth_only",
+          "status": "matched"
+        },
+        {
+          "absolute_tolerance_mm": 1e-10,
+          "native_mm": 10.0,
+          "path": "/feature_timeline/$tuple/25/definition/length/value",
+          "reader_mm": 10.0,
+          "relative_tolerance": 1e-10,
+          "scope": "primary_extrusion_depth_only",
+          "status": "matched"
+        },
+        {
+          "absolute_tolerance_mm": 1e-10,
+          "native_mm": 10.0,
+          "path": "/feature_timeline/$tuple/25/definition/length/value",
+          "reader_mm": 10.0,
+          "relative_tolerance": 1e-10,
+          "scope": "primary_extrusion_depth_only",
+          "status": "matched"
+        },
+        {
+          "absolute_tolerance_mm": 1e-10,
+          "native_mm": 10.5,
+          "path": "/feature_timeline/$tuple/25/definition/length/value",
+          "reader_mm": 10.5,
+          "relative_tolerance": 1e-10,
+          "scope": "primary_extrusion_depth_only",
+          "status": "matched"
+        },
+        {
+          "absolute_tolerance_mm": 1e-10,
+          "native_mm": 10.0,
+          "path": "/feature_timeline/$tuple/25/definition/length/value",
+          "reader_mm": 10.0,
+          "relative_tolerance": 1e-10,
+          "scope": "primary_extrusion_depth_only",
+          "status": "matched"
+        },
+        {
+          "absolute_tolerance_mm": 1e-10,
+          "native_mm": 10.0,
+          "path": "/feature_timeline/$tuple/25/definition/length/value",
+          "reader_mm": 10.0,
+          "relative_tolerance": 1e-10,
+          "scope": "primary_extrusion_depth_only",
+          "status": "matched"
+        },
+        {
+          "absolute_tolerance_mm": 1e-10,
+          "native_mm": 10.0,
+          "path": "/feature_timeline/$tuple/25/definition/length/value",
+          "reader_mm": 10.0,
+          "relative_tolerance": 1e-10,
+          "scope": "primary_extrusion_depth_only",
+          "status": "matched"
+        },
+        {
+          "absolute_tolerance_mm": 1e-10,
+          "native_mm": 10.0,
+          "path": "/feature_timeline/$tuple/25/definition/length/value",
+          "reader_mm": 10.0,
+          "relative_tolerance": 1e-10,
+          "scope": "primary_extrusion_depth_only",
+          "status": "matched"
+        }
+      ],
+      "qualification_preserved": true,
+      "baseline_result_sha256": "4b235d9c5087d8814c2a2ce389b707dff0d9992030c5f9dc6a441f9e388f6fe5",
+      "result_sha256": "902c20b2983880e25612ffa74aec0e98b4586b00728cd306943e59fdedbfbf4c"
+    },
+    {
+      "session": "Session0003",
+      "samples": 8,
+      "depths": [],
+      "qualification_preserved": true,
+      "baseline_result_sha256": "25dc492eff78c73d3674d80f6c0679f7ceb2c4a8ff7d8fb2c6c9b9a13e81e1a1",
+      "result_sha256": "25dc492eff78c73d3674d80f6c0679f7ceb2c4a8ff7d8fb2c6c9b9a13e81e1a1"
+    },
+    {
+      "session": "Session0004",
+      "samples": 10,
+      "depths": [
+        {
+          "absolute_tolerance_mm": 1e-10,
+          "native_mm": 10.0,
+          "path": "/feature_timeline/$tuple/25/definition/length/value",
+          "reader_mm": 10.0,
+          "relative_tolerance": 1e-10,
+          "scope": "primary_extrusion_depth_only",
+          "status": "matched"
+        },
+        {
+          "absolute_tolerance_mm": 1e-10,
+          "native_mm": 10.0,
+          "path": "/feature_timeline/$tuple/25/definition/length/value",
+          "reader_mm": 10.0,
+          "relative_tolerance": 1e-10,
+          "scope": "primary_extrusion_depth_only",
+          "status": "matched"
+        },
+        {
+          "absolute_tolerance_mm": 1e-10,
+          "native_mm": 10.0,
+          "path": "/feature_timeline/$tuple/25/definition/length/value",
+          "reader_mm": 10.0,
+          "relative_tolerance": 1e-10,
+          "scope": "primary_extrusion_depth_only",
+          "status": "matched"
+        },
+        {
+          "absolute_tolerance_mm": 1e-10,
+          "native_mm": 10.0,
+          "path": "/feature_timeline/$tuple/25/definition/length/value",
+          "reader_mm": 10.0,
+          "relative_tolerance": 1e-10,
+          "scope": "primary_extrusion_depth_only",
+          "status": "matched"
+        },
+        {
+          "absolute_tolerance_mm": 1e-10,
+          "native_mm": 10.0,
+          "path": "/feature_timeline/$tuple/25/definition/length/value",
+          "reader_mm": 10.0,
+          "relative_tolerance": 1e-10,
+          "scope": "primary_extrusion_depth_only",
+          "status": "matched"
+        },
+        {
+          "absolute_tolerance_mm": 1e-10,
+          "native_mm": 10.5,
+          "path": "/feature_timeline/$tuple/25/definition/length/value",
+          "reader_mm": 10.5,
+          "relative_tolerance": 1e-10,
+          "scope": "primary_extrusion_depth_only",
+          "status": "matched"
+        },
+        {
+          "absolute_tolerance_mm": 1e-10,
+          "native_mm": 10.0,
+          "path": "/feature_timeline/$tuple/25/definition/length/value",
+          "reader_mm": 10.0,
+          "relative_tolerance": 1e-10,
+          "scope": "primary_extrusion_depth_only",
+          "status": "matched"
+        },
+        {
+          "absolute_tolerance_mm": 1e-10,
+          "native_mm": 10.0,
+          "path": "/feature_timeline/$tuple/25/definition/length/value",
+          "reader_mm": 10.0,
+          "relative_tolerance": 1e-10,
+          "scope": "primary_extrusion_depth_only",
+          "status": "matched"
+        },
+        {
+          "absolute_tolerance_mm": 1e-10,
+          "native_mm": 10.0,
+          "path": "/feature_timeline/$tuple/25/definition/length/value",
+          "reader_mm": 10.0,
+          "relative_tolerance": 1e-10,
+          "scope": "primary_extrusion_depth_only",
+          "status": "matched"
+        },
+        {
+          "absolute_tolerance_mm": 1e-10,
+          "native_mm": 10.0,
+          "path": "/feature_timeline/$tuple/25/definition/length/value",
+          "reader_mm": 10.0,
+          "relative_tolerance": 1e-10,
+          "scope": "primary_extrusion_depth_only",
+          "status": "matched"
+        }
+      ],
+      "qualification_preserved": true,
+      "baseline_result_sha256": "cf35c5459efaa841cadb59b89d7b8df28b9ec99ee85917b66b3596584f6b5510",
+      "result_sha256": "999a47b09e0c4c1aab01aaba2cf0488876b99bf97f8b652bdec100c31b379296"
+    },
+    {
+      "session": "Session0005",
+      "samples": 8,
+      "depths": [],
+      "qualification_preserved": true,
+      "baseline_result_sha256": "d0191715c493c9b28aa900a89b8b4a066946195a90bb5dfcd0f52aaee5fb25d6",
+      "result_sha256": "d0191715c493c9b28aa900a89b8b4a066946195a90bb5dfcd0f52aaee5fb25d6"
+    },
+    {
+      "session": "Session0006",
+      "samples": 8,
+      "depths": [],
+      "qualification_preserved": true,
+      "baseline_result_sha256": "60c53419435c5d28fe7b0a3f92743aa0380f0b7229061fab8c6822a08f5632ac",
+      "result_sha256": "60c53419435c5d28fe7b0a3f92743aa0380f0b7229061fab8c6822a08f5632ac"
+    },
+    {
+      "session": "Session0007",
+      "samples": 11,
+      "depths": [],
+      "qualification_preserved": true,
+      "baseline_result_sha256": "cc8984808f68cd10aa2c8d4f3e0c6178c669ad78e4db6aa285069fb55bcf61c4",
+      "result_sha256": "cc8984808f68cd10aa2c8d4f3e0c6178c669ad78e4db6aa285069fb55bcf61c4"
+    },
+    {
+      "session": "Session0008",
+      "samples": 11,
+      "depths": [],
+      "qualification_preserved": true,
+      "baseline_result_sha256": "732f3354bbd545413bb82d220e0da836d4a5c61e5f5b38e35d9901af393e84e8",
+      "result_sha256": "732f3354bbd545413bb82d220e0da836d4a5c61e5f5b38e35d9901af393e84e8"
+    },
+    {
+      "session": "Session0009",
+      "samples": 10,
+      "depths": [
+        {
+          "absolute_tolerance_mm": 1e-10,
+          "native_mm": 10.0,
+          "path": "/feature_timeline/$tuple/25/definition/length/value",
+          "reader_mm": 10.0,
+          "relative_tolerance": 1e-10,
+          "scope": "primary_extrusion_depth_only",
+          "status": "matched"
+        },
+        {
+          "absolute_tolerance_mm": 1e-10,
+          "native_mm": 10.0,
+          "path": "/feature_timeline/$tuple/25/definition/length/value",
+          "reader_mm": 10.0,
+          "relative_tolerance": 1e-10,
+          "scope": "primary_extrusion_depth_only",
+          "status": "matched"
+        },
+        {
+          "absolute_tolerance_mm": 1e-10,
+          "native_mm": 10.0,
+          "path": "/feature_timeline/$tuple/25/definition/length/value",
+          "reader_mm": 10.0,
+          "relative_tolerance": 1e-10,
+          "scope": "primary_extrusion_depth_only",
+          "status": "matched"
+        },
+        {
+          "absolute_tolerance_mm": 1e-10,
+          "native_mm": 10.0,
+          "path": "/feature_timeline/$tuple/25/definition/length/value",
+          "reader_mm": 10.0,
+          "relative_tolerance": 1e-10,
+          "scope": "primary_extrusion_depth_only",
+          "status": "matched"
+        },
+        {
+          "absolute_tolerance_mm": 1e-10,
+          "native_mm": 10.0,
+          "path": "/feature_timeline/$tuple/25/definition/length/value",
+          "reader_mm": 10.0,
+          "relative_tolerance": 1e-10,
+          "scope": "primary_extrusion_depth_only",
+          "status": "matched"
+        },
+        {
+          "absolute_tolerance_mm": 1e-10,
+          "native_mm": 10.5,
+          "path": "/feature_timeline/$tuple/25/definition/length/value",
+          "reader_mm": 10.5,
+          "relative_tolerance": 1e-10,
+          "scope": "primary_extrusion_depth_only",
+          "status": "matched"
+        },
+        {
+          "absolute_tolerance_mm": 1e-10,
+          "native_mm": 10.0,
+          "path": "/feature_timeline/$tuple/25/definition/length/value",
+          "reader_mm": 10.0,
+          "relative_tolerance": 1e-10,
+          "scope": "primary_extrusion_depth_only",
+          "status": "matched"
+        },
+        {
+          "absolute_tolerance_mm": 1e-10,
+          "native_mm": 10.0,
+          "path": "/feature_timeline/$tuple/25/definition/length/value",
+          "reader_mm": 10.0,
+          "relative_tolerance": 1e-10,
+          "scope": "primary_extrusion_depth_only",
+          "status": "matched"
+        },
+        {
+          "absolute_tolerance_mm": 1e-10,
+          "native_mm": 10.0,
+          "path": "/feature_timeline/$tuple/25/definition/length/value",
+          "reader_mm": 10.0,
+          "relative_tolerance": 1e-10,
+          "scope": "primary_extrusion_depth_only",
+          "status": "matched"
+        },
+        {
+          "absolute_tolerance_mm": 1e-10,
+          "native_mm": 10.0,
+          "path": "/feature_timeline/$tuple/25/definition/length/value",
+          "reader_mm": 10.0,
+          "relative_tolerance": 1e-10,
+          "scope": "primary_extrusion_depth_only",
+          "status": "matched"
+        }
+      ],
+      "qualification_preserved": true,
+      "baseline_result_sha256": "0f52f4e251436041b1e0f0708ad5bfef1a3b08e3deabb3fa97c2e3dcc3369bfb",
+      "result_sha256": "15d6544112193f8b0984d26cb1347ddeb001117b2084f2b431eb4f859e75324b"
+    },
+    {
+      "session": "Session0010",
+      "samples": 6,
+      "depths": [],
+      "qualification_preserved": true,
+      "baseline_result_sha256": "a424d9471fb61b2a93b1bcfc5f66afad83386f5ae680d9e5ba96468c0536fe85",
+      "result_sha256": "a424d9471fb61b2a93b1bcfc5f66afad83386f5ae680d9e5ba96468c0536fe85"
+    },
+    {
+      "session": "Session0011",
+      "samples": 8,
+      "depths": [
+        {
+          "absolute_tolerance_mm": 1e-10,
+          "native_mm": 10.0,
+          "path": "/feature_timeline/$tuple/25/definition/length/value",
+          "reader_mm": 10.0,
+          "relative_tolerance": 1e-10,
+          "scope": "primary_extrusion_depth_only",
+          "status": "matched"
+        },
+        {
+          "absolute_tolerance_mm": 1e-10,
+          "native_mm": 10.0,
+          "path": "/feature_timeline/$tuple/25/definition/length/value",
+          "reader_mm": 10.0,
+          "relative_tolerance": 1e-10,
+          "scope": "primary_extrusion_depth_only",
+          "status": "matched"
+        },
+        {
+          "absolute_tolerance_mm": 1e-10,
+          "native_mm": 10.0,
+          "path": "/feature_timeline/$tuple/25/definition/length/value",
+          "reader_mm": 10.0,
+          "relative_tolerance": 1e-10,
+          "scope": "primary_extrusion_depth_only",
+          "status": "matched"
+        },
+        {
+          "absolute_tolerance_mm": 1e-10,
+          "native_mm": 10.0,
+          "path": "/feature_timeline/$tuple/25/definition/length/value",
+          "reader_mm": 10.0,
+          "relative_tolerance": 1e-10,
+          "scope": "primary_extrusion_depth_only",
+          "status": "matched"
+        },
+        {
+          "absolute_tolerance_mm": 1e-10,
+          "native_mm": 16.0,
+          "path": "/feature_timeline/$tuple/25/definition/length/value",
+          "reader_mm": 16.0,
+          "relative_tolerance": 1e-10,
+          "scope": "primary_extrusion_depth_only",
+          "status": "matched"
+        },
+        {
+          "absolute_tolerance_mm": 1e-10,
+          "native_mm": 10.0,
+          "path": "/feature_timeline/$tuple/25/definition/length/value",
+          "reader_mm": 10.0,
+          "relative_tolerance": 1e-10,
+          "scope": "primary_extrusion_depth_only",
+          "status": "matched"
+        },
+        {
+          "absolute_tolerance_mm": 1e-10,
+          "native_mm": 10.0,
+          "path": "/feature_timeline/$tuple/25/definition/length/value",
+          "reader_mm": 10.0,
+          "relative_tolerance": 1e-10,
+          "scope": "primary_extrusion_depth_only",
+          "status": "matched"
+        },
+        {
+          "absolute_tolerance_mm": 1e-10,
+          "native_mm": 10.0,
+          "path": "/feature_timeline/$tuple/25/definition/length/value",
+          "reader_mm": 10.0,
+          "relative_tolerance": 1e-10,
+          "scope": "primary_extrusion_depth_only",
+          "status": "matched"
+        }
+      ],
+      "qualification_preserved": true,
+      "baseline_result_sha256": "0f271ea76467870716ed307d9d4f9b0d9077918eeada1e6e1b664b71dd40c054",
+      "result_sha256": "0f271ea76467870716ed307d9d4f9b0d9077918eeada1e6e1b664b71dd40c054"
+    },
+    {
+      "session": "Session0012",
+      "samples": 10,
+      "depths": [
+        {
+          "absolute_tolerance_mm": 1e-10,
+          "native_mm": 10.0,
+          "path": "/feature_timeline/$tuple/25/definition/length/value",
+          "reader_mm": 10.0,
+          "relative_tolerance": 1e-10,
+          "scope": "primary_extrusion_depth_only",
+          "status": "matched"
+        },
+        {
+          "absolute_tolerance_mm": 1e-10,
+          "native_mm": 10.0,
+          "path": "/feature_timeline/$tuple/25/definition/length/value",
+          "reader_mm": 10.0,
+          "relative_tolerance": 1e-10,
+          "scope": "primary_extrusion_depth_only",
+          "status": "matched"
+        },
+        {
+          "absolute_tolerance_mm": 1e-10,
+          "native_mm": 10.0,
+          "path": "/feature_timeline/$tuple/25/definition/length/value",
+          "reader_mm": 10.0,
+          "relative_tolerance": 1e-10,
+          "scope": "primary_extrusion_depth_only",
+          "status": "matched"
+        },
+        {
+          "absolute_tolerance_mm": 1e-10,
+          "native_mm": 10.0,
+          "path": "/feature_timeline/$tuple/25/definition/length/value",
+          "reader_mm": 10.0,
+          "relative_tolerance": 1e-10,
+          "scope": "primary_extrusion_depth_only",
+          "status": "matched"
+        },
+        {
+          "absolute_tolerance_mm": 1e-10,
+          "native_mm": 10.0,
+          "path": "/feature_timeline/$tuple/25/definition/length/value",
+          "reader_mm": 10.0,
+          "relative_tolerance": 1e-10,
+          "scope": "primary_extrusion_depth_only",
+          "status": "matched"
+        },
+        {
+          "absolute_tolerance_mm": 1e-10,
+          "native_mm": 10.5,
+          "path": "/feature_timeline/$tuple/25/definition/length/value",
+          "reader_mm": 10.5,
+          "relative_tolerance": 1e-10,
+          "scope": "primary_extrusion_depth_only",
+          "status": "matched"
+        },
+        {
+          "absolute_tolerance_mm": 1e-10,
+          "native_mm": 10.0,
+          "path": "/feature_timeline/$tuple/25/definition/length/value",
+          "reader_mm": 10.0,
+          "relative_tolerance": 1e-10,
+          "scope": "primary_extrusion_depth_only",
+          "status": "matched"
+        },
+        {
+          "absolute_tolerance_mm": 1e-10,
+          "native_mm": 10.0,
+          "path": "/feature_timeline/$tuple/25/definition/length/value",
+          "reader_mm": 10.0,
+          "relative_tolerance": 1e-10,
+          "scope": "primary_extrusion_depth_only",
+          "status": "matched"
+        },
+        {
+          "absolute_tolerance_mm": 1e-10,
+          "native_mm": 10.0,
+          "path": "/feature_timeline/$tuple/25/definition/length/value",
+          "reader_mm": 10.0,
+          "relative_tolerance": 1e-10,
+          "scope": "primary_extrusion_depth_only",
+          "status": "matched"
+        },
+        {
+          "absolute_tolerance_mm": 1e-10,
+          "native_mm": 10.0,
+          "path": "/feature_timeline/$tuple/25/definition/length/value",
+          "reader_mm": 10.0,
+          "relative_tolerance": 1e-10,
+          "scope": "primary_extrusion_depth_only",
+          "status": "matched"
+        }
+      ],
+      "qualification_preserved": true,
+      "baseline_result_sha256": "7275458486ec78307a2cab28256ee4a83b4d3bf10653a528176222f1d3f1ce4c",
+      "result_sha256": "154c5c2c43a2de65744223a30eaffcee230d261bf66feef0b24f46140743ee05"
+    },
+    {
+      "session": "Session0013",
+      "samples": 8,
+      "depths": [],
+      "qualification_preserved": true,
+      "baseline_result_sha256": "4cbcab34ad6d35c4db8ed542ed62e4440f3644e378cc9b69d7d19a9ccfacfba0",
+      "result_sha256": "4cbcab34ad6d35c4db8ed542ed62e4440f3644e378cc9b69d7d19a9ccfacfba0"
+    },
+    {
+      "session": "Session0014",
+      "samples": 10,
+      "depths": [
+        {
+          "absolute_tolerance_mm": 1e-10,
+          "native_mm": 7.0,
+          "path": "/feature_timeline/$tuple/25/definition/length/value",
+          "reader_mm": 7.0,
+          "relative_tolerance": 1e-10,
+          "scope": "primary_extrusion_depth_only",
+          "status": "matched"
+        },
+        {
+          "absolute_tolerance_mm": 1e-10,
+          "native_mm": 7.0,
+          "path": "/feature_timeline/$tuple/25/definition/length/value",
+          "reader_mm": 7.0,
+          "relative_tolerance": 1e-10,
+          "scope": "primary_extrusion_depth_only",
+          "status": "matched"
+        },
+        {
+          "absolute_tolerance_mm": 1e-10,
+          "native_mm": 7.0,
+          "path": "/feature_timeline/$tuple/25/definition/length/value",
+          "reader_mm": 7.0,
+          "relative_tolerance": 1e-10,
+          "scope": "primary_extrusion_depth_only",
+          "status": "matched"
+        },
+        {
+          "absolute_tolerance_mm": 1e-10,
+          "native_mm": 7.0,
+          "path": "/feature_timeline/$tuple/25/definition/length/value",
+          "reader_mm": 7.0,
+          "relative_tolerance": 1e-10,
+          "scope": "primary_extrusion_depth_only",
+          "status": "matched"
+        },
+        {
+          "absolute_tolerance_mm": 1e-10,
+          "native_mm": 7.0,
+          "path": "/feature_timeline/$tuple/25/definition/length/value",
+          "reader_mm": 7.0,
+          "relative_tolerance": 1e-10,
+          "scope": "primary_extrusion_depth_only",
+          "status": "matched"
+        },
+        {
+          "absolute_tolerance_mm": 1e-10,
+          "native_mm": 7.35,
+          "path": "/feature_timeline/$tuple/25/definition/length/value",
+          "reader_mm": 7.35,
+          "relative_tolerance": 1e-10,
+          "scope": "primary_extrusion_depth_only",
+          "status": "matched"
+        },
+        {
+          "absolute_tolerance_mm": 1e-10,
+          "native_mm": 7.0,
+          "path": "/feature_timeline/$tuple/25/definition/length/value",
+          "reader_mm": 7.0,
+          "relative_tolerance": 1e-10,
+          "scope": "primary_extrusion_depth_only",
+          "status": "matched"
+        },
+        {
+          "absolute_tolerance_mm": 1e-10,
+          "native_mm": 7.0,
+          "path": "/feature_timeline/$tuple/25/definition/length/value",
+          "reader_mm": 7.0,
+          "relative_tolerance": 1e-10,
+          "scope": "primary_extrusion_depth_only",
+          "status": "matched"
+        },
+        {
+          "absolute_tolerance_mm": 1e-10,
+          "native_mm": 7.0,
+          "path": "/feature_timeline/$tuple/25/definition/length/value",
+          "reader_mm": 7.0,
+          "relative_tolerance": 1e-10,
+          "scope": "primary_extrusion_depth_only",
+          "status": "matched"
+        },
+        {
+          "absolute_tolerance_mm": 1e-10,
+          "native_mm": 7.0,
+          "path": "/feature_timeline/$tuple/25/definition/length/value",
+          "reader_mm": 7.0,
+          "relative_tolerance": 1e-10,
+          "scope": "primary_extrusion_depth_only",
+          "status": "matched"
+        }
+      ],
+      "qualification_preserved": true,
+      "baseline_result_sha256": "4b83b9e25e9c5c89ba540c16aed36c319bda9be500f9ac999953e96bd0c27578",
+      "result_sha256": "63fd65281e2ef951e5458eba12eb8c373d4ce8bec8c376135d415a4c4d39bf49"
+    },
+    {
+      "session": "Session0015",
+      "samples": 11,
+      "depths": [],
+      "qualification_preserved": true,
+      "baseline_result_sha256": "e7544e42df55c338347110e62f1c60c41578b7c9c624eb5d05b2f7aca02675cc",
+      "result_sha256": "e7544e42df55c338347110e62f1c60c41578b7c9c624eb5d05b2f7aca02675cc"
+    },
+    {
+      "session": "Session0016",
+      "samples": 11,
+      "depths": [],
+      "qualification_preserved": true,
+      "baseline_result_sha256": "217f633ec6c771fc3f0bf0071c9d8dd786c9c08a5e290c7266ebb44aeee3d6a5",
+      "result_sha256": "217f633ec6c771fc3f0bf0071c9d8dd786c9c08a5e290c7266ebb44aeee3d6a5"
+    },
+    {
+      "session": "Session0017",
+      "samples": 8,
+      "depths": [
+        {
+          "absolute_tolerance_mm": 1e-10,
+          "native_mm": 7.0,
+          "path": "/feature_timeline/$tuple/25/definition/length/value",
+          "reader_mm": 7.0,
+          "relative_tolerance": 1e-10,
+          "scope": "primary_extrusion_depth_only",
+          "status": "matched"
+        },
+        {
+          "absolute_tolerance_mm": 1e-10,
+          "native_mm": 7.0,
+          "path": "/feature_timeline/$tuple/25/definition/length/value",
+          "reader_mm": 7.0,
+          "relative_tolerance": 1e-10,
+          "scope": "primary_extrusion_depth_only",
+          "status": "matched"
+        },
+        {
+          "absolute_tolerance_mm": 1e-10,
+          "native_mm": 7.0,
+          "path": "/feature_timeline/$tuple/25/definition/length/value",
+          "reader_mm": 7.0,
+          "relative_tolerance": 1e-10,
+          "scope": "primary_extrusion_depth_only",
+          "status": "matched"
+        },
+        {
+          "absolute_tolerance_mm": 1e-10,
+          "native_mm": 7.0,
+          "path": "/feature_timeline/$tuple/25/definition/length/value",
+          "reader_mm": 7.0,
+          "relative_tolerance": 1e-10,
+          "scope": "primary_extrusion_depth_only",
+          "status": "matched"
+        },
+        {
+          "absolute_tolerance_mm": 1e-10,
+          "native_mm": 7.35,
+          "path": "/feature_timeline/$tuple/25/definition/length/value",
+          "reader_mm": 7.35,
+          "relative_tolerance": 1e-10,
+          "scope": "primary_extrusion_depth_only",
+          "status": "matched"
+        },
+        {
+          "absolute_tolerance_mm": 1e-10,
+          "native_mm": 7.0,
+          "path": "/feature_timeline/$tuple/25/definition/length/value",
+          "reader_mm": 7.0,
+          "relative_tolerance": 1e-10,
+          "scope": "primary_extrusion_depth_only",
+          "status": "matched"
+        },
+        {
+          "absolute_tolerance_mm": 1e-10,
+          "native_mm": 7.0,
+          "path": "/feature_timeline/$tuple/25/definition/length/value",
+          "reader_mm": 7.0,
+          "relative_tolerance": 1e-10,
+          "scope": "primary_extrusion_depth_only",
+          "status": "matched"
+        },
+        {
+          "absolute_tolerance_mm": 1e-10,
+          "native_mm": 7.0,
+          "path": "/feature_timeline/$tuple/25/definition/length/value",
+          "reader_mm": 7.0,
+          "relative_tolerance": 1e-10,
+          "scope": "primary_extrusion_depth_only",
+          "status": "matched"
+        }
+      ],
+      "qualification_preserved": true,
+      "baseline_result_sha256": "b67bec59ecf7c73c0b1febb6502b5d5f31b47f80a3da0051c01332f93f70307b",
+      "result_sha256": "b67bec59ecf7c73c0b1febb6502b5d5f31b47f80a3da0051c01332f93f70307b"
+    },
+    {
+      "session": "Session0018",
+      "samples": 10,
+      "depths": [
+        {
+          "absolute_tolerance_mm": 1e-10,
+          "native_mm": 10.0,
+          "path": "/feature_timeline/$tuple/25/definition/length/value",
+          "reader_mm": 10.0,
+          "relative_tolerance": 1e-10,
+          "scope": "primary_extrusion_depth_only",
+          "status": "matched"
+        },
+        {
+          "absolute_tolerance_mm": 1e-10,
+          "native_mm": 10.0,
+          "path": "/feature_timeline/$tuple/25/definition/length/value",
+          "reader_mm": 10.0,
+          "relative_tolerance": 1e-10,
+          "scope": "primary_extrusion_depth_only",
+          "status": "matched"
+        },
+        {
+          "absolute_tolerance_mm": 1e-10,
+          "native_mm": 10.0,
+          "path": "/feature_timeline/$tuple/25/definition/length/value",
+          "reader_mm": 10.0,
+          "relative_tolerance": 1e-10,
+          "scope": "primary_extrusion_depth_only",
+          "status": "matched"
+        },
+        {
+          "absolute_tolerance_mm": 1e-10,
+          "native_mm": 10.0,
+          "path": "/feature_timeline/$tuple/25/definition/length/value",
+          "reader_mm": 10.0,
+          "relative_tolerance": 1e-10,
+          "scope": "primary_extrusion_depth_only",
+          "status": "matched"
+        },
+        {
+          "absolute_tolerance_mm": 1e-10,
+          "native_mm": 10.0,
+          "path": "/feature_timeline/$tuple/25/definition/length/value",
+          "reader_mm": 10.0,
+          "relative_tolerance": 1e-10,
+          "scope": "primary_extrusion_depth_only",
+          "status": "matched"
+        },
+        {
+          "absolute_tolerance_mm": 1e-10,
+          "native_mm": 10.5,
+          "path": "/feature_timeline/$tuple/25/definition/length/value",
+          "reader_mm": 10.5,
+          "relative_tolerance": 1e-10,
+          "scope": "primary_extrusion_depth_only",
+          "status": "matched"
+        },
+        {
+          "absolute_tolerance_mm": 1e-10,
+          "native_mm": 10.0,
+          "path": "/feature_timeline/$tuple/25/definition/length/value",
+          "reader_mm": 10.0,
+          "relative_tolerance": 1e-10,
+          "scope": "primary_extrusion_depth_only",
+          "status": "matched"
+        },
+        {
+          "absolute_tolerance_mm": 1e-10,
+          "native_mm": 10.0,
+          "path": "/feature_timeline/$tuple/25/definition/length/value",
+          "reader_mm": 10.0,
+          "relative_tolerance": 1e-10,
+          "scope": "primary_extrusion_depth_only",
+          "status": "matched"
+        },
+        {
+          "absolute_tolerance_mm": 1e-10,
+          "native_mm": 10.0,
+          "path": "/feature_timeline/$tuple/25/definition/length/value",
+          "reader_mm": 10.0,
+          "relative_tolerance": 1e-10,
+          "scope": "primary_extrusion_depth_only",
+          "status": "matched"
+        },
+        {
+          "absolute_tolerance_mm": 1e-10,
+          "native_mm": 10.0,
+          "path": "/feature_timeline/$tuple/25/definition/length/value",
+          "reader_mm": 10.0,
+          "relative_tolerance": 1e-10,
+          "scope": "primary_extrusion_depth_only",
+          "status": "matched"
+        }
+      ],
+      "qualification_preserved": true,
+      "baseline_result_sha256": "3e13c5030bf067654eb49e03066901740f5e74a34863ffb5151d7b9af0364e5b",
+      "result_sha256": "49d7ee93920577490f3b5911ba76a25cc999a0ca0f416b7766e0e9209ab0a685"
+    },
+    {
+      "session": "Session0019",
+      "samples": 11,
+      "depths": [],
+      "qualification_preserved": true,
+      "baseline_result_sha256": "077129ac1fea85b9447ef6cef8062640a3da7014e1d247b0511fb7de12ebdd18",
+      "result_sha256": "077129ac1fea85b9447ef6cef8062640a3da7014e1d247b0511fb7de12ebdd18"
+    },
+    {
+      "session": "Session0020",
+      "samples": 11,
+      "depths": [],
+      "qualification_preserved": true,
+      "baseline_result_sha256": "0490a45b22dc9914bd0083b272fd43a8006d368361e86682cd51bdaebe5b4456",
+      "result_sha256": "0490a45b22dc9914bd0083b272fd43a8006d368361e86682cd51bdaebe5b4456"
+    },
+    {
+      "session": "Session0021",
+      "samples": 11,
+      "depths": [],
+      "qualification_preserved": true,
+      "baseline_result_sha256": "6f39675a3de541054e989ba277d6a9243ddd4f18a6e166fa17f64535b4dd9614",
+      "result_sha256": "6f39675a3de541054e989ba277d6a9243ddd4f18a6e166fa17f64535b4dd9614"
+    },
+    {
+      "session": "Session0022",
+      "samples": 10,
+      "depths": [
+        {
+          "absolute_tolerance_mm": 1e-10,
+          "native_mm": 10.0,
+          "path": "/feature_timeline/$tuple/25/definition/length/value",
+          "reader_mm": 10.0,
+          "relative_tolerance": 1e-10,
+          "scope": "primary_extrusion_depth_only",
+          "status": "matched"
+        },
+        {
+          "absolute_tolerance_mm": 1e-10,
+          "native_mm": 10.0,
+          "path": "/feature_timeline/$tuple/25/definition/length/value",
+          "reader_mm": 10.0,
+          "relative_tolerance": 1e-10,
+          "scope": "primary_extrusion_depth_only",
+          "status": "matched"
+        },
+        {
+          "absolute_tolerance_mm": 1e-10,
+          "native_mm": 10.0,
+          "path": "/feature_timeline/$tuple/25/definition/length/value",
+          "reader_mm": 10.0,
+          "relative_tolerance": 1e-10,
+          "scope": "primary_extrusion_depth_only",
+          "status": "matched"
+        },
+        {
+          "absolute_tolerance_mm": 1e-10,
+          "native_mm": 10.0,
+          "path": "/feature_timeline/$tuple/25/definition/length/value",
+          "reader_mm": 10.0,
+          "relative_tolerance": 1e-10,
+          "scope": "primary_extrusion_depth_only",
+          "status": "matched"
+        },
+        {
+          "absolute_tolerance_mm": 1e-10,
+          "native_mm": 10.0,
+          "path": "/feature_timeline/$tuple/25/definition/length/value",
+          "reader_mm": 10.0,
+          "relative_tolerance": 1e-10,
+          "scope": "primary_extrusion_depth_only",
+          "status": "matched"
+        },
+        {
+          "absolute_tolerance_mm": 1e-10,
+          "native_mm": 10.5,
+          "path": "/feature_timeline/$tuple/25/definition/length/value",
+          "reader_mm": 10.5,
+          "relative_tolerance": 1e-10,
+          "scope": "primary_extrusion_depth_only",
+          "status": "matched"
+        },
+        {
+          "absolute_tolerance_mm": 1e-10,
+          "native_mm": 10.0,
+          "path": "/feature_timeline/$tuple/25/definition/length/value",
+          "reader_mm": 10.0,
+          "relative_tolerance": 1e-10,
+          "scope": "primary_extrusion_depth_only",
+          "status": "matched"
+        },
+        {
+          "absolute_tolerance_mm": 1e-10,
+          "native_mm": 10.0,
+          "path": "/feature_timeline/$tuple/25/definition/length/value",
+          "reader_mm": 10.0,
+          "relative_tolerance": 1e-10,
+          "scope": "primary_extrusion_depth_only",
+          "status": "matched"
+        },
+        {
+          "absolute_tolerance_mm": 1e-10,
+          "native_mm": 10.0,
+          "path": "/feature_timeline/$tuple/25/definition/length/value",
+          "reader_mm": 10.0,
+          "relative_tolerance": 1e-10,
+          "scope": "primary_extrusion_depth_only",
+          "status": "matched"
+        },
+        {
+          "absolute_tolerance_mm": 1e-10,
+          "native_mm": 10.0,
+          "path": "/feature_timeline/$tuple/25/definition/length/value",
+          "reader_mm": 10.0,
+          "relative_tolerance": 1e-10,
+          "scope": "primary_extrusion_depth_only",
+          "status": "matched"
+        }
+      ],
+      "qualification_preserved": true,
+      "baseline_result_sha256": "ada93c5e6835f15b273970e789d0b4a6722c34d4381ba2bdf88ba8c31b24a7d1",
+      "result_sha256": "61de78b7d6d59ef2a9a0b2df0a285b46e83fe935a578dfa1e82460907875650b"
+    },
+    {
+      "session": "Session0023",
+      "samples": 6,
+      "depths": [],
+      "qualification_preserved": true,
+      "baseline_result_sha256": "d21f915cb3ed09501e849c94ba3bd5bcef3231fb834966506eddde0128304dbb",
+      "result_sha256": "d21f915cb3ed09501e849c94ba3bd5bcef3231fb834966506eddde0128304dbb"
+    }
+  ]
+}

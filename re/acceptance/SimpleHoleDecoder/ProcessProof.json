@@ -1,0 +1,3769 @@
+{
+  "schema": 1,
+  "executed_revision": "fef053f7d7ff3f09fb457c9d734ae4b937fe6042",
+  "sdk_source_sha256": "1bd2d4b96e6b3bda587ea82c0b00f0a772ad2d6f4b743f3ff3c9f80df2426ef9",
+  "census": {
+    "schema": 1,
+    "native_verified_samples": 4,
+    "archives": 20,
+    "portable_complete": false,
+    "native_oracle_used": false,
+    "classification_only": true,
+    "unresolved": {
+      "complete_source_inventory_comparison_not_established": 20,
+      "direction_frame_operation_require_independent_evidence": 20,
+      "native_acceptance_unavailable": 20,
+      "native_only_record": 569,
+      "native_source_comparison_missing_native_name": 20,
+      "reader_diagnostic": 20,
+      "retained_bytes_are_not_portable_semantics": 589,
+      "unresolved_inch_dimension": 8
+    },
+    "native_only_labels_or_paths": {
+      "/sketches/$tuple/0/entities/$tuple/8/geometry": 20,
+      "/sketches/$tuple/1/entities/$tuple/1/geometry": 20,
+      "Ambient": 20,
+      "Annotations": 20,
+      "Comments": 20,
+      "Design Binder": 20,
+      "Directional1": 20,
+      "Directional2": 20,
+      "Directional3": 20,
+      "Equations": 20,
+      "Exploded Views 19": 20,
+      "Favorites": 20,
+      "Front Plane": 20,
+      "History": 20,
+      "Lights and Cameras": 20,
+      "Markups": 20,
+      "Material <not specified>": 20,
+      "Notes": 20,
+      "Notes1___EndTag___": 20,
+      "Origin": 20,
+      "RecipeFeature": 9,
+      "RecipeProfile": 20,
+      "Right Plane": 20,
+      "SeedProfile": 20,
+      "Selection Sets": 20,
+      "Sensors": 20,
+      "Solid Bodies": 20,
+      "Surface Bodies": 20,
+      "Top Plane": 20
+    },
+    "observed_cached_diagnostic_codes": {
+      "solidworks.part_text_properties_unavailable": 20
+    },
+    "confirmed_manufactured_absent_metadata": [],
+    "runs": [
+      {
+        "run": "SimpleHoleRetest20261205",
+        "result_sha256": "364f65b8ff11475fd151148f080499427bc2e359754b8d83ad0111e21d12d5ca",
+        "database_sha256": "30915d96a007f8a0aae2f3e9bd5a0058e423731144e8b17230edfa6efd4aa8a1"
+      }
+    ],
+    "archives_index": [
+      {
+        "run": "SimpleHoleRetest20261205",
+        "sample": "solidworks:54baa3c3f6a592a7",
+        "file": "hole-simple-solidworks-baseline-a.SLDPRT",
+        "source_sha256": "6a56d5e97b8a7f65855ea3802c0d320361a16cc6c7890be01c2099f10d272d52",
+        "neutral_sha256": "7a3e9b63570783d71cd87da12efe0f04227fa04d4a06f6aec7a5f394d4d203c3",
+        "decode_result": "0ce52e6c10daa390fe91d5d3d3a586686c3576c4239bda9ddfc21a8c933bfefc",
+        "reasons": {
+          "complete_source_inventory_comparison_not_established": 1,
+          "native_acceptance_unavailable": 1,
+          "reader_diagnostic": 1,
+          "native_only_record": 28,
+          "retained_bytes_are_not_portable_semantics": 29,
+          "native_source_comparison_missing_native_name": 1,
+          "direction_frame_operation_require_independent_evidence": 1
+        }
+      },
+      {
+        "run": "SimpleHoleRetest20261205",
+        "sample": "solidworks:54baa3c3f6a592a7",
+        "file": "hole-simple-solidworks-baseline-b.SLDPRT",
+        "source_sha256": "b44513c12ebd3fdedc5259b0183ec0111320601ae37e290f9455c9f984da4309",
+        "neutral_sha256": "0d7fd65c47001e6efd1c1e2f1fc6b1c2f81de244d3ae6f7ec77e7553495271eb",
+        "decode_result": "0ce52e6c10daa390fe91d5d3d3a586686c3576c4239bda9ddfc21a8c933bfefc",
+        "reasons": {
+          "complete_source_inventory_comparison_not_established": 1,
+          "native_acceptance_unavailable": 1,
+          "reader_diagnostic": 1,
+          "native_only_record": 28,
+          "retained_bytes_are_not_portable_semantics": 29,
+          "native_source_comparison_missing_native_name": 1,
+          "direction_frame_operation_require_independent_evidence": 1
+        }
+      },
+      {
+        "run": "SimpleHoleRetest20261205",
+        "sample": "solidworks:54baa3c3f6a592a7",
+        "file": "hole-simple-solidworks-edit-diameter_mm-8.SLDPRT",
+        "source_sha256": "7c985ac339a07a8fafa228776234062850aad93da7b9bb89d2ee774f5e0a075d",
+        "neutral_sha256": "5a03d7c58a81d6b658728cae23483a226c767fc86d5a522b5a5d7a393dfdb455",
+        "decode_result": "0ce52e6c10daa390fe91d5d3d3a586686c3576c4239bda9ddfc21a8c933bfefc",
+        "reasons": {
+          "complete_source_inventory_comparison_not_established": 1,
+          "native_acceptance_unavailable": 1,
+          "reader_diagnostic": 1,
+          "native_only_record": 28,
+          "retained_bytes_are_not_portable_semantics": 29,
+          "native_source_comparison_missing_native_name": 1,
+          "direction_frame_operation_require_independent_evidence": 1
+        }
+      },
+      {
+        "run": "SimpleHoleRetest20261205",
+        "sample": "solidworks:54baa3c3f6a592a7",
+        "file": "hole-simple-solidworks-through-all.SLDPRT",
+        "source_sha256": "c4e804052c5f4ecaa5f0dafa8ae231294adf1fb7a82e907442c0d7fbab49cb32",
+        "neutral_sha256": "294a86a162ea01962d2152d30cb8e3339690cc976b86b4c705dc9075e16c7eed",
+        "decode_result": "0ce52e6c10daa390fe91d5d3d3a586686c3576c4239bda9ddfc21a8c933bfefc",
+        "reasons": {
+          "complete_source_inventory_comparison_not_established": 1,
+          "native_acceptance_unavailable": 1,
+          "reader_diagnostic": 1,
+          "native_only_record": 29,
+          "retained_bytes_are_not_portable_semantics": 30,
+          "native_source_comparison_missing_native_name": 1,
+          "direction_frame_operation_require_independent_evidence": 1
+        }
+      },
+      {
+        "run": "SimpleHoleRetest20261205",
+        "sample": "solidworks:54baa3c3f6a592a7",
+        "file": "hole-simple-solidworks-units-inch.SLDPRT",
+        "source_sha256": "bc4ff3591415e5a5b7b4f8f7cd81dfb21f6d995e7dcd1aa94623a236225d4776",
+        "neutral_sha256": "02e91128ff0f5c80615a0e9e226089c6a7fb15ffd2ea209731313736caf91847",
+        "decode_result": "0ce52e6c10daa390fe91d5d3d3a586686c3576c4239bda9ddfc21a8c933bfefc",
+        "reasons": {
+          "complete_source_inventory_comparison_not_established": 1,
+          "native_acceptance_unavailable": 1,
+          "reader_diagnostic": 1,
+          "native_only_record": 29,
+          "retained_bytes_are_not_portable_semantics": 30,
+          "native_source_comparison_missing_native_name": 1,
+          "direction_frame_operation_require_independent_evidence": 1,
+          "unresolved_inch_dimension": 2
+        }
+      },
+      {
+        "run": "SimpleHoleRetest20261205",
+        "sample": "solidworks:56c018c876f0e30c",
+        "file": "hole-simple-solidworks-baseline-a.SLDPRT",
+        "source_sha256": "3c2aa774b74f545494f3afed56dbb316226e14e7a79e7bbcfb7c3c9ed6c78295",
+        "neutral_sha256": "a9e2a31c75de424689b929bd5864653646653463d9a53a685d85d8c84600b001",
+        "decode_result": "a0deed76b202642a40d85cc13c2b1b9c66d8d70f29ae40771da1ba0399e2ff67",
+        "reasons": {
+          "complete_source_inventory_comparison_not_established": 1,
+          "native_acceptance_unavailable": 1,
+          "reader_diagnostic": 1,
+          "native_only_record": 28,
+          "retained_bytes_are_not_portable_semantics": 29,
+          "native_source_comparison_missing_native_name": 1,
+          "direction_frame_operation_require_independent_evidence": 1
+        }
+      },
+      {
+        "run": "SimpleHoleRetest20261205",
+        "sample": "solidworks:56c018c876f0e30c",
+        "file": "hole-simple-solidworks-baseline-b.SLDPRT",
+        "source_sha256": "66294143a505c19b7caec0635aa9807b2038ec7ea3457fdc8649169a73fcc12c",
+        "neutral_sha256": "e72691b27fae54225f76e8187821a44befd5b936a1e8fcc72ab22b33ed7b23ae",
+        "decode_result": "a0deed76b202642a40d85cc13c2b1b9c66d8d70f29ae40771da1ba0399e2ff67",
+        "reasons": {
+          "complete_source_inventory_comparison_not_established": 1,
+          "native_acceptance_unavailable": 1,
+          "reader_diagnostic": 1,
+          "native_only_record": 28,
+          "retained_bytes_are_not_portable_semantics": 29,
+          "native_source_comparison_missing_native_name": 1,
+          "direction_frame_operation_require_independent_evidence": 1
+        }
+      },
+      {
+        "run": "SimpleHoleRetest20261205",
+        "sample": "solidworks:56c018c876f0e30c",
+        "file": "hole-simple-solidworks-edit-diameter_mm-7.6.SLDPRT",
+        "source_sha256": "b28095da54496c85e4477856b2fbe7504f63ab874a222d7c1a16ebd913e8008a",
+        "neutral_sha256": "4e53c0238e4e89b1d3c1f2691212d6044b4485e8f8a29ec7d9bd737c825233fa",
+        "decode_result": "a0deed76b202642a40d85cc13c2b1b9c66d8d70f29ae40771da1ba0399e2ff67",
+        "reasons": {
+          "complete_source_inventory_comparison_not_established": 1,
+          "native_acceptance_unavailable": 1,
+          "reader_diagnostic": 1,
+          "native_only_record": 28,
+          "retained_bytes_are_not_portable_semantics": 29,
+          "native_source_comparison_missing_native_name": 1,
+          "direction_frame_operation_require_independent_evidence": 1
+        }
+      },
+      {
+        "run": "SimpleHoleRetest20261205",
+        "sample": "solidworks:56c018c876f0e30c",
+        "file": "hole-simple-solidworks-through-all.SLDPRT",
+        "source_sha256": "70ffe3cbedf8b34d5722c1d218df9b99db9000a719a99a2d99593c72cd7eb8bc",
+        "neutral_sha256": "da1cfaca107cdf33cb225aa27caa569072e348d9e153200c038fe3569d41ccda",
+        "decode_result": "a0deed76b202642a40d85cc13c2b1b9c66d8d70f29ae40771da1ba0399e2ff67",
+        "reasons": {
+          "complete_source_inventory_comparison_not_established": 1,
+          "native_acceptance_unavailable": 1,
+          "reader_diagnostic": 1,
+          "native_only_record": 29,
+          "retained_bytes_are_not_portable_semantics": 30,
+          "native_source_comparison_missing_native_name": 1,
+          "direction_frame_operation_require_independent_evidence": 1
+        }
+      },
+      {
+        "run": "SimpleHoleRetest20261205",
+        "sample": "solidworks:56c018c876f0e30c",
+        "file": "hole-simple-solidworks-units-inch.SLDPRT",
+        "source_sha256": "672c456ceaa20ba124e61c63bf1c4bea80d7df3ed752e669e49de5fadd29596a",
+        "neutral_sha256": "02b804d68cee51affed0a2ea081f47eb70ade1c44be6691a9935a40095336799",
+        "decode_result": "a0deed76b202642a40d85cc13c2b1b9c66d8d70f29ae40771da1ba0399e2ff67",
+        "reasons": {
+          "complete_source_inventory_comparison_not_established": 1,
+          "native_acceptance_unavailable": 1,
+          "reader_diagnostic": 1,
+          "native_only_record": 29,
+          "retained_bytes_are_not_portable_semantics": 30,
+          "native_source_comparison_missing_native_name": 1,
+          "direction_frame_operation_require_independent_evidence": 1,
+          "unresolved_inch_dimension": 2
+        }
+      },
+      {
+        "run": "SimpleHoleRetest20261205",
+        "sample": "solidworks:adcace132108183e",
+        "file": "hole-simple-solidworks-baseline-a.SLDPRT",
+        "source_sha256": "99856150dc9bd2ad7bac5f165f15124d72542ce81a25cb693e224b6cb6fd4b23",
+        "neutral_sha256": "23776d27ea84435fe1cd1ee3318292729980f7cf6f0e8eabf73b82c44d381d8e",
+        "decode_result": "1df5ae00c128e95aacf136384d7fb7b587d6f53cb85a13ebd08180278074dcc0",
+        "reasons": {
+          "complete_source_inventory_comparison_not_established": 1,
+          "native_acceptance_unavailable": 1,
+          "reader_diagnostic": 1,
+          "native_only_record": 28,
+          "retained_bytes_are_not_portable_semantics": 29,
+          "native_source_comparison_missing_native_name": 1,
+          "direction_frame_operation_require_independent_evidence": 1
+        }
+      },
+      {
+        "run": "SimpleHoleRetest20261205",
+        "sample": "solidworks:adcace132108183e",
+        "file": "hole-simple-solidworks-baseline-b.SLDPRT",
+        "source_sha256": "2197f04a6c0852a709a82c3d375db0511fead2c0688bf4f3af5a87cbf008d351",
+        "neutral_sha256": "ca0256c8108f6dd2a9113ea4bd42ea9b479d57dd736fde2e0f6edf1c803046b7",
+        "decode_result": "1df5ae00c128e95aacf136384d7fb7b587d6f53cb85a13ebd08180278074dcc0",
+        "reasons": {
+          "complete_source_inventory_comparison_not_established": 1,
+          "native_acceptance_unavailable": 1,
+          "reader_diagnostic": 1,
+          "native_only_record": 28,
+          "retained_bytes_are_not_portable_semantics": 29,
+          "native_source_comparison_missing_native_name": 1,
+          "direction_frame_operation_require_independent_evidence": 1
+        }
+      },
+      {
+        "run": "SimpleHoleRetest20261205",
+        "sample": "solidworks:adcace132108183e",
+        "file": "hole-simple-solidworks-edit-diameter_mm-7.6125.SLDPRT",
+        "source_sha256": "df4a49114b5dbc9d3b534c41ec33cc9a74ea6e6e2a752b48e3fbee93bfd4a1bf",
+        "neutral_sha256": "f385a179cb5f2f36ee245d0d1fc50b838fc52c534bbfe0aae526c7cb931cffb8",
+        "decode_result": "1df5ae00c128e95aacf136384d7fb7b587d6f53cb85a13ebd08180278074dcc0",
+        "reasons": {
+          "complete_source_inventory_comparison_not_established": 1,
+          "native_acceptance_unavailable": 1,
+          "reader_diagnostic": 1,
+          "native_only_record": 29,
+          "retained_bytes_are_not_portable_semantics": 30,
+          "native_source_comparison_missing_native_name": 1,
+          "direction_frame_operation_require_independent_evidence": 1
+        }
+      },
+      {
+        "run": "SimpleHoleRetest20261205",
+        "sample": "solidworks:adcace132108183e",
+        "file": "hole-simple-solidworks-through-all.SLDPRT",
+        "source_sha256": "863941e9b6b9a9dc9d2d804b03e57a4cb2918a3f0e8494efac70ce588fee32c1",
+        "neutral_sha256": "42ba6b31bde48c3d1c811194fed2f116e5f6b653fb4ad075615f5dd38e576b46",
+        "decode_result": "1df5ae00c128e95aacf136384d7fb7b587d6f53cb85a13ebd08180278074dcc0",
+        "reasons": {
+          "complete_source_inventory_comparison_not_established": 1,
+          "native_acceptance_unavailable": 1,
+          "reader_diagnostic": 1,
+          "native_only_record": 29,
+          "retained_bytes_are_not_portable_semantics": 30,
+          "native_source_comparison_missing_native_name": 1,
+          "direction_frame_operation_require_independent_evidence": 1
+        }
+      },
+      {
+        "run": "SimpleHoleRetest20261205",
+        "sample": "solidworks:adcace132108183e",
+        "file": "hole-simple-solidworks-units-inch.SLDPRT",
+        "source_sha256": "6191612ebdfc5ef5182cf132f1e333f13a54515f0948a35ee975b57bb7ab2b8a",
+        "neutral_sha256": "9b9d0a3a3aede37a1e028ca154317c2846063221586c0e654ab834d4fe0cca0d",
+        "decode_result": "1df5ae00c128e95aacf136384d7fb7b587d6f53cb85a13ebd08180278074dcc0",
+        "reasons": {
+          "complete_source_inventory_comparison_not_established": 1,
+          "native_acceptance_unavailable": 1,
+          "reader_diagnostic": 1,
+          "native_only_record": 29,
+          "retained_bytes_are_not_portable_semantics": 30,
+          "native_source_comparison_missing_native_name": 1,
+          "direction_frame_operation_require_independent_evidence": 1,
+          "unresolved_inch_dimension": 2
+        }
+      },
+      {
+        "run": "SimpleHoleRetest20261205",
+        "sample": "solidworks:da6ab4a5b7f39de2",
+        "file": "hole-simple-solidworks-baseline-a.SLDPRT",
+        "source_sha256": "c5ef4ee02fe3635d5fec4201411f560b10bae99cbe07e1d11a7fe73cbfd2aa42",
+        "neutral_sha256": "29c9f161d10de403b325937949580ddd33745ba13723398af14a8edef355a4c4",
+        "decode_result": "7e93dc6fe5cf12c0bba34e5d2efb89905ee8c602fb4ab9874f3519b9961d84f5",
+        "reasons": {
+          "complete_source_inventory_comparison_not_established": 1,
+          "native_acceptance_unavailable": 1,
+          "reader_diagnostic": 1,
+          "native_only_record": 28,
+          "retained_bytes_are_not_portable_semantics": 29,
+          "native_source_comparison_missing_native_name": 1,
+          "direction_frame_operation_require_independent_evidence": 1
+        }
+      },
+      {
+        "run": "SimpleHoleRetest20261205",
+        "sample": "solidworks:da6ab4a5b7f39de2",
+        "file": "hole-simple-solidworks-baseline-b.SLDPRT",
+        "source_sha256": "6969a0262317a0741ec0f4190f1d133c16ce5b70d65cadb4359ce06ceaaeb14c",
+        "neutral_sha256": "9ae23ebeb21066c7b3d09277b1ea084abc42d708657b3746962d7bf8b8acbdba",
+        "decode_result": "7e93dc6fe5cf12c0bba34e5d2efb89905ee8c602fb4ab9874f3519b9961d84f5",
+        "reasons": {
+          "complete_source_inventory_comparison_not_established": 1,
+          "native_acceptance_unavailable": 1,
+          "reader_diagnostic": 1,
+          "native_only_record": 28,
+          "retained_bytes_are_not_portable_semantics": 29,
+          "native_source_comparison_missing_native_name": 1,
+          "direction_frame_operation_require_independent_evidence": 1
+        }
+      },
+      {
+        "run": "SimpleHoleRetest20261205",
+        "sample": "solidworks:da6ab4a5b7f39de2",
+        "file": "hole-simple-solidworks-edit-diameter_mm-4.2.SLDPRT",
+        "source_sha256": "138615c573b0fd831ecbc105f45925fd7b442e22faaa3ba4aaea93c92e0be984",
+        "neutral_sha256": "4dbb9017ad46912f11eab93c184ee8ab37328c68562c1648207ebf6b5f2e25ce",
+        "decode_result": "7e93dc6fe5cf12c0bba34e5d2efb89905ee8c602fb4ab9874f3519b9961d84f5",
+        "reasons": {
+          "complete_source_inventory_comparison_not_established": 1,
+          "native_acceptance_unavailable": 1,
+          "reader_diagnostic": 1,
+          "native_only_record": 28,
+          "retained_bytes_are_not_portable_semantics": 29,
+          "native_source_comparison_missing_native_name": 1,
+          "direction_frame_operation_require_independent_evidence": 1
+        }
+      },
+      {
+        "run": "SimpleHoleRetest20261205",
+        "sample": "solidworks:da6ab4a5b7f39de2",
+        "file": "hole-simple-solidworks-through-all.SLDPRT",
+        "source_sha256": "6edaf417f49160735767cd6b0181429833c9df37cfc2b1fa1f9610b3e5a7ed7b",
+        "neutral_sha256": "31d5bfbbd65b1170a106d0d2c10b5fd38eacbeded0aa841a2956528d16f12363",
+        "decode_result": "7e93dc6fe5cf12c0bba34e5d2efb89905ee8c602fb4ab9874f3519b9961d84f5",
+        "reasons": {
+          "complete_source_inventory_comparison_not_established": 1,
+          "native_acceptance_unavailable": 1,
+          "reader_diagnostic": 1,
+          "native_only_record": 29,
+          "retained_bytes_are_not_portable_semantics": 30,
+          "native_source_comparison_missing_native_name": 1,
+          "direction_frame_operation_require_independent_evidence": 1
+        }
+      },
+      {
+        "run": "SimpleHoleRetest20261205",
+        "sample": "solidworks:da6ab4a5b7f39de2",
+        "file": "hole-simple-solidworks-units-inch.SLDPRT",
+        "source_sha256": "7c77fca004847b9e9dce44b787bb29534b246da2b8c1ccc468d6d8ee29e0c1b2",
+        "neutral_sha256": "bc06035d73609258d355547d815fa90367d7a25236e8f5d49d961695abcafdb2",
+        "decode_result": "7e93dc6fe5cf12c0bba34e5d2efb89905ee8c602fb4ab9874f3519b9961d84f5",
+        "reasons": {
+          "complete_source_inventory_comparison_not_established": 1,
+          "native_acceptance_unavailable": 1,
+          "reader_diagnostic": 1,
+          "native_only_record": 29,
+          "retained_bytes_are_not_portable_semantics": 30,
+          "native_source_comparison_missing_native_name": 1,
+          "direction_frame_operation_require_independent_evidence": 1,
+          "unresolved_inch_dimension": 2
+        }
+      }
+    ]
+  },
+  "archives": [
+    {
+      "sample": "solidworks:54baa3c3f6a592a7",
+      "file": "hole-simple-solidworks-baseline-a.SLDPRT",
+      "source_sha256": "6a56d5e97b8a7f65855ea3802c0d320361a16cc6c7890be01c2099f10d272d52",
+      "neutral_sha256": "7a3e9b63570783d71cd87da12efe0f04227fa04d4a06f6aec7a5f394d4d203c3",
+      "original_neutral_identical": true,
+      "unresolved_identical": true,
+      "unresolved_counts": {
+        "reader_diagnostic": 1,
+        "native_only_record": 28,
+        "retained_bytes_are_not_portable_semantics": 29,
+        "direction_frame_operation_require_independent_evidence": 1,
+        "native_source_comparison_missing_native_name": 1,
+        "complete_source_inventory_comparison_not_established": 1,
+        "native_acceptance_unavailable": 1
+      },
+      "parameters": [
+        {
+          "id": "sldprt:parameter:43:D1",
+          "name": "D1",
+          "value": {
+            "$type": "ParameterValue",
+            "kind": {
+              "$enum": "ValueKind",
+              "value": "length"
+            },
+            "unit": "mm",
+            "value": 5.0
+          },
+          "attributes": {
+            "dimension_kind": "depth",
+            "native_operands": {
+              "$tuple": []
+            },
+            "native_role": "native",
+            "native_unit": "m",
+            "native_value": 0.005,
+            "source_text": "5"
+          }
+        },
+        {
+          "id": "sldprt:parameter:36:D1",
+          "name": "D1",
+          "value": {
+            "$type": "ParameterValue",
+            "kind": {
+              "$enum": "ValueKind",
+              "value": "length"
+            },
+            "unit": "mm",
+            "value": 6.0
+          },
+          "attributes": {
+            "dimension_kind": "diameter",
+            "native_operands": {
+              "$tuple": [
+                {
+                  "entity_index": 0,
+                  "kind_code": 33082,
+                  "offset": 16281
+                }
+              ]
+            },
+            "native_role": "driving",
+            "native_unit": "m",
+            "native_value": 0.006000000000000002,
+            "source_text": "<MOD-DIAM>6"
+          }
+        }
+      ],
+      "owner_trace": [],
+      "native_source_comparison_sha256": "2854c78684d7d4fcd2ee085c1dfdf3c806b4af9d8f5cc55c3421bae814123a1a"
+    },
+    {
+      "sample": "solidworks:54baa3c3f6a592a7",
+      "file": "hole-simple-solidworks-baseline-b.SLDPRT",
+      "source_sha256": "b44513c12ebd3fdedc5259b0183ec0111320601ae37e290f9455c9f984da4309",
+      "neutral_sha256": "0d7fd65c47001e6efd1c1e2f1fc6b1c2f81de244d3ae6f7ec77e7553495271eb",
+      "original_neutral_identical": true,
+      "unresolved_identical": true,
+      "unresolved_counts": {
+        "reader_diagnostic": 1,
+        "native_only_record": 28,
+        "retained_bytes_are_not_portable_semantics": 29,
+        "direction_frame_operation_require_independent_evidence": 1,
+        "native_source_comparison_missing_native_name": 1,
+        "complete_source_inventory_comparison_not_established": 1,
+        "native_acceptance_unavailable": 1
+      },
+      "parameters": [
+        {
+          "id": "sldprt:parameter:43:D1",
+          "name": "D1",
+          "value": {
+            "$type": "ParameterValue",
+            "kind": {
+              "$enum": "ValueKind",
+              "value": "length"
+            },
+            "unit": "mm",
+            "value": 5.0
+          },
+          "attributes": {
+            "dimension_kind": "depth",
+            "native_operands": {
+              "$tuple": []
+            },
+            "native_role": "native",
+            "native_unit": "m",
+            "native_value": 0.005,
+            "source_text": "5"
+          }
+        },
+        {
+          "id": "sldprt:parameter:36:D1",
+          "name": "D1",
+          "value": {
+            "$type": "ParameterValue",
+            "kind": {
+              "$enum": "ValueKind",
+              "value": "length"
+            },
+            "unit": "mm",
+            "value": 6.0
+          },
+          "attributes": {
+            "dimension_kind": "diameter",
+            "native_operands": {
+              "$tuple": [
+                {
+                  "entity_index": 0,
+                  "kind_code": 33082,
+                  "offset": 16673
+                }
+              ]
+            },
+            "native_role": "driving",
+            "native_unit": "m",
+            "native_value": 0.006000000000000002,
+            "source_text": "<MOD-DIAM>6"
+          }
+        }
+      ],
+      "owner_trace": [],
+      "native_source_comparison_sha256": "25eed50745d56bff4b4fd1fda35c7501b167f7e2e400383c94b8da98909eae32"
+    },
+    {
+      "sample": "solidworks:54baa3c3f6a592a7",
+      "file": "hole-simple-solidworks-edit-diameter_mm-8.SLDPRT",
+      "source_sha256": "7c985ac339a07a8fafa228776234062850aad93da7b9bb89d2ee774f5e0a075d",
+      "neutral_sha256": "5a03d7c58a81d6b658728cae23483a226c767fc86d5a522b5a5d7a393dfdb455",
+      "original_neutral_identical": true,
+      "unresolved_identical": true,
+      "unresolved_counts": {
+        "reader_diagnostic": 1,
+        "native_only_record": 28,
+        "retained_bytes_are_not_portable_semantics": 29,
+        "direction_frame_operation_require_independent_evidence": 1,
+        "native_source_comparison_missing_native_name": 1,
+        "complete_source_inventory_comparison_not_established": 1,
+        "native_acceptance_unavailable": 1
+      },
+      "parameters": [
+        {
+          "id": "sldprt:parameter:43:D1",
+          "name": "D1",
+          "value": {
+            "$type": "ParameterValue",
+            "kind": {
+              "$enum": "ValueKind",
+              "value": "length"
+            },
+            "unit": "mm",
+            "value": 5.0
+          },
+          "attributes": {
+            "dimension_kind": "depth",
+            "native_operands": {
+              "$tuple": []
+            },
+            "native_role": "native",
+            "native_unit": "m",
+            "native_value": 0.005,
+            "source_text": "5"
+          }
+        },
+        {
+          "id": "sldprt:parameter:36:D1",
+          "name": "D1",
+          "value": {
+            "$type": "ParameterValue",
+            "kind": {
+              "$enum": "ValueKind",
+              "value": "length"
+            },
+            "unit": "mm",
+            "value": 8.0
+          },
+          "attributes": {
+            "dimension_kind": "diameter",
+            "native_operands": {
+              "$tuple": [
+                {
+                  "entity_index": 0,
+                  "kind_code": 33082,
+                  "offset": 16673
+                }
+              ]
+            },
+            "native_role": "driving",
+            "native_unit": "m",
+            "native_value": 0.008,
+            "source_text": "<MOD-DIAM>8"
+          }
+        }
+      ],
+      "owner_trace": [],
+      "native_source_comparison_sha256": "e1d7386d50cfa778eeb0b48e41c250f95baa571eea0dded71fe875baefcf01b4"
+    },
+    {
+      "sample": "solidworks:54baa3c3f6a592a7",
+      "file": "hole-simple-solidworks-through-all.SLDPRT",
+      "source_sha256": "c4e804052c5f4ecaa5f0dafa8ae231294adf1fb7a82e907442c0d7fbab49cb32",
+      "neutral_sha256": "294a86a162ea01962d2152d30cb8e3339690cc976b86b4c705dc9075e16c7eed",
+      "original_neutral_identical": true,
+      "unresolved_identical": true,
+      "unresolved_counts": {
+        "reader_diagnostic": 1,
+        "native_only_record": 29,
+        "retained_bytes_are_not_portable_semantics": 30,
+        "direction_frame_operation_require_independent_evidence": 1,
+        "native_source_comparison_missing_native_name": 1,
+        "complete_source_inventory_comparison_not_established": 1,
+        "native_acceptance_unavailable": 1
+      },
+      "parameters": [
+        {
+          "id": "sldprt:parameter:36:D1",
+          "name": "D1",
+          "value": {
+            "$type": "ParameterValue",
+            "kind": {
+              "$enum": "ValueKind",
+              "value": "length"
+            },
+            "unit": "mm",
+            "value": 6.0
+          },
+          "attributes": {
+            "dimension_kind": "diameter",
+            "native_operands": {
+              "$tuple": [
+                {
+                  "entity_index": 0,
+                  "kind_code": 33082,
+                  "offset": 16281
+                }
+              ]
+            },
+            "native_role": "driving",
+            "native_unit": "m",
+            "native_value": 0.006000000000000002,
+            "source_text": "<MOD-DIAM>6"
+          }
+        }
+      ],
+      "owner_trace": [],
+      "native_source_comparison_sha256": "821b04717184fd0eaf475075f710942c7fdb3d31cd743b8fe460b7d8d9178909"
+    },
+    {
+      "sample": "solidworks:54baa3c3f6a592a7",
+      "file": "hole-simple-solidworks-units-inch.SLDPRT",
+      "source_sha256": "bc4ff3591415e5a5b7b4f8f7cd81dfb21f6d995e7dcd1aa94623a236225d4776",
+      "neutral_sha256": "02e91128ff0f5c80615a0e9e226089c6a7fb15ffd2ea209731313736caf91847",
+      "original_neutral_identical": true,
+      "unresolved_identical": true,
+      "unresolved_counts": {
+        "reader_diagnostic": 1,
+        "native_only_record": 29,
+        "retained_bytes_are_not_portable_semantics": 30,
+        "direction_frame_operation_require_independent_evidence": 1,
+        "unresolved_inch_dimension": 2,
+        "native_source_comparison_missing_native_name": 1,
+        "complete_source_inventory_comparison_not_established": 1,
+        "native_acceptance_unavailable": 1
+      },
+      "parameters": [
+        {
+          "id": "sldprt:parameter:43:D1",
+          "name": "D1",
+          "value": {
+            "$type": "ParameterValue",
+            "kind": {
+              "$enum": "ValueKind",
+              "value": "length"
+            },
+            "unit": "in",
+            "value": 0.2
+          },
+          "attributes": {
+            "dimension_kind": "depth",
+            "native_operands": {
+              "$tuple": []
+            },
+            "native_role": "unresolved",
+            "native_unit": null,
+            "native_value": null,
+            "source_text": "0.2",
+            "unresolved_inch_dimension": true
+          }
+        },
+        {
+          "id": "sldprt:parameter:36:D1",
+          "name": "D1",
+          "value": {
+            "$type": "ParameterValue",
+            "kind": {
+              "$enum": "ValueKind",
+              "value": "length"
+            },
+            "unit": "in",
+            "value": 0.24
+          },
+          "attributes": {
+            "dimension_kind": "diameter",
+            "native_operands": {
+              "$tuple": []
+            },
+            "native_role": "unresolved",
+            "native_unit": null,
+            "native_value": null,
+            "source_text": "<MOD-DIAM>0.24",
+            "unresolved_inch_dimension": true
+          }
+        }
+      ],
+      "owner_trace": [
+        {
+          "stage": "owner_rosters",
+          "owners": [
+            {
+              "id": 43,
+              "name": "RecipeFeature",
+              "kind": "Cut",
+              "record": {
+                "offset": 15075,
+                "text_end": 15107,
+                "name": "RecipeFeature",
+                "object_id": 43,
+                "class_token": 32772
+              },
+              "same_name_scalars": []
+            },
+            {
+              "id": 36,
+              "name": "RecipeProfile",
+              "kind": "Sketch",
+              "record": {
+                "offset": 15137,
+                "text_end": 15169,
+                "name": "RecipeProfile",
+                "object_id": 36,
+                "class_token": 32772
+              },
+              "same_name_scalars": [
+                {
+                  "name": "D1",
+                  "name_offset": 16205,
+                  "value_offset": 16237,
+                  "value": 0.006000000000000002,
+                  "object_id": 35,
+                  "role": "driving",
+                  "operands": [
+                    {
+                      "offset": 16281,
+                      "kind_code": 33082,
+                      "entity_index": 0
+                    }
+                  ]
+                },
+                {
+                  "name": "D1",
+                  "name_offset": 24548,
+                  "value_offset": 24580,
+                  "value": 0.005,
+                  "object_id": 37,
+                  "role": "native",
+                  "operands": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "stage": "inch_binding",
+          "dimension": {
+            "name": "D1",
+            "value_mm": 0.2,
+            "kind": "depth",
+            "source_text": "0.2",
+            "native_value": null,
+            "native_offset": null,
+            "native_role": null,
+            "operands": [],
+            "inch_display_value": null,
+            "native_stream": null,
+            "TypedOwner": null
+          },
+          "decimals": 2,
+          "named_scalars": [],
+          "result": {
+            "name": "D1",
+            "value_mm": null,
+            "kind": "depth",
+            "source_text": "0.2",
+            "native_value": null,
+            "native_offset": null,
+            "native_role": null,
+            "operands": [],
+            "inch_display_value": 0.2,
+            "native_stream": null,
+            "TypedOwner": null
+          }
+        },
+        {
+          "stage": "inch_binding",
+          "dimension": {
+            "name": "D1",
+            "value_mm": 0.24,
+            "kind": "diameter",
+            "source_text": "<MOD-DIAM>0.24",
+            "native_value": null,
+            "native_offset": null,
+            "native_role": null,
+            "operands": [],
+            "inch_display_value": null,
+            "native_stream": null,
+            "TypedOwner": null
+          },
+          "decimals": 2,
+          "named_scalars": [
+            {
+              "name": "D1",
+              "name_offset": 16205,
+              "value_offset": 16237,
+              "value": 0.006000000000000002,
+              "object_id": 35,
+              "role": "driving",
+              "operands": [
+                {
+                  "offset": 16281,
+                  "kind_code": 33082,
+                  "entity_index": 0
+                }
+              ]
+            },
+            {
+              "name": "D1",
+              "name_offset": 24548,
+              "value_offset": 24580,
+              "value": 0.005,
+              "object_id": 37,
+              "role": "native",
+              "operands": []
+            }
+          ],
+          "result": {
+            "name": "D1",
+            "value_mm": null,
+            "kind": "diameter",
+            "source_text": "<MOD-DIAM>0.24",
+            "native_value": null,
+            "native_offset": null,
+            "native_role": null,
+            "operands": [],
+            "inch_display_value": 0.24,
+            "native_stream": null,
+            "TypedOwner": null
+          }
+        },
+        {
+          "stage": "inch_binding",
+          "dimension": {
+            "name": "D1",
+            "value_mm": null,
+            "kind": "depth",
+            "source_text": "0.2",
+            "native_value": null,
+            "native_offset": null,
+            "native_role": null,
+            "operands": [],
+            "inch_display_value": 0.2,
+            "native_stream": null,
+            "TypedOwner": null
+          },
+          "decimals": 2,
+          "named_scalars": [
+            {
+              "name": "D1",
+              "name_offset": 16205,
+              "value_offset": 16237,
+              "value": 0.006000000000000002,
+              "object_id": 35,
+              "role": "driving",
+              "operands": [
+                {
+                  "offset": 16281,
+                  "kind_code": 33082,
+                  "entity_index": 0
+                }
+              ]
+            },
+            {
+              "name": "D1",
+              "name_offset": 24548,
+              "value_offset": 24580,
+              "value": 0.005,
+              "object_id": 37,
+              "role": "native",
+              "operands": []
+            }
+          ],
+          "result": {
+            "name": "D1",
+            "value_mm": null,
+            "kind": "depth",
+            "source_text": "0.2",
+            "native_value": null,
+            "native_offset": null,
+            "native_role": null,
+            "operands": [],
+            "inch_display_value": 0.2,
+            "native_stream": null,
+            "TypedOwner": null
+          }
+        }
+      ],
+      "native_source_comparison_sha256": "c0030d48268652fcd39f757e40d1325ba99f5898a16ebdc942fcfb19bac56adc"
+    },
+    {
+      "sample": "solidworks:56c018c876f0e30c",
+      "file": "hole-simple-solidworks-baseline-a.SLDPRT",
+      "source_sha256": "3c2aa774b74f545494f3afed56dbb316226e14e7a79e7bbcfb7c3c9ed6c78295",
+      "neutral_sha256": "a9e2a31c75de424689b929bd5864653646653463d9a53a685d85d8c84600b001",
+      "original_neutral_identical": true,
+      "unresolved_identical": true,
+      "unresolved_counts": {
+        "reader_diagnostic": 1,
+        "native_only_record": 28,
+        "retained_bytes_are_not_portable_semantics": 29,
+        "direction_frame_operation_require_independent_evidence": 1,
+        "native_source_comparison_missing_native_name": 1,
+        "complete_source_inventory_comparison_not_established": 1,
+        "native_acceptance_unavailable": 1
+      },
+      "parameters": [
+        {
+          "id": "sldprt:parameter:43:D1",
+          "name": "D1",
+          "value": {
+            "$type": "ParameterValue",
+            "kind": {
+              "$enum": "ValueKind",
+              "value": "length"
+            },
+            "unit": "mm",
+            "value": 5.0
+          },
+          "attributes": {
+            "dimension_kind": "depth",
+            "native_operands": {
+              "$tuple": []
+            },
+            "native_role": "native",
+            "native_unit": "m",
+            "native_value": 0.005,
+            "source_text": "5"
+          }
+        },
+        {
+          "id": "sldprt:parameter:36:D1",
+          "name": "D1",
+          "value": {
+            "$type": "ParameterValue",
+            "kind": {
+              "$enum": "ValueKind",
+              "value": "length"
+            },
+            "unit": "mm",
+            "value": 8.0
+          },
+          "attributes": {
+            "dimension_kind": "diameter",
+            "native_operands": {
+              "$tuple": [
+                {
+                  "entity_index": 0,
+                  "kind_code": 33082,
+                  "offset": 16281
+                }
+              ]
+            },
+            "native_role": "driving",
+            "native_unit": "m",
+            "native_value": 0.008,
+            "source_text": "<MOD-DIAM>8"
+          }
+        }
+      ],
+      "owner_trace": [],
+      "native_source_comparison_sha256": "6ce24ed6d082edc36cc773ffe1088aeebd5e2c0bd7a6a3fb749bf47abbdad656"
+    },
+    {
+      "sample": "solidworks:56c018c876f0e30c",
+      "file": "hole-simple-solidworks-baseline-b.SLDPRT",
+      "source_sha256": "66294143a505c19b7caec0635aa9807b2038ec7ea3457fdc8649169a73fcc12c",
+      "neutral_sha256": "e72691b27fae54225f76e8187821a44befd5b936a1e8fcc72ab22b33ed7b23ae",
+      "original_neutral_identical": true,
+      "unresolved_identical": true,
+      "unresolved_counts": {
+        "reader_diagnostic": 1,
+        "native_only_record": 28,
+        "retained_bytes_are_not_portable_semantics": 29,
+        "direction_frame_operation_require_independent_evidence": 1,
+        "native_source_comparison_missing_native_name": 1,
+        "complete_source_inventory_comparison_not_established": 1,
+        "native_acceptance_unavailable": 1
+      },
+      "parameters": [
+        {
+          "id": "sldprt:parameter:43:D1",
+          "name": "D1",
+          "value": {
+            "$type": "ParameterValue",
+            "kind": {
+              "$enum": "ValueKind",
+              "value": "length"
+            },
+            "unit": "mm",
+            "value": 5.0
+          },
+          "attributes": {
+            "dimension_kind": "depth",
+            "native_operands": {
+              "$tuple": []
+            },
+            "native_role": "native",
+            "native_unit": "m",
+            "native_value": 0.005,
+            "source_text": "5"
+          }
+        },
+        {
+          "id": "sldprt:parameter:36:D1",
+          "name": "D1",
+          "value": {
+            "$type": "ParameterValue",
+            "kind": {
+              "$enum": "ValueKind",
+              "value": "length"
+            },
+            "unit": "mm",
+            "value": 8.0
+          },
+          "attributes": {
+            "dimension_kind": "diameter",
+            "native_operands": {
+              "$tuple": [
+                {
+                  "entity_index": 0,
+                  "kind_code": 33082,
+                  "offset": 16673
+                }
+              ]
+            },
+            "native_role": "driving",
+            "native_unit": "m",
+            "native_value": 0.008,
+            "source_text": "<MOD-DIAM>8"
+          }
+        }
+      ],
+      "owner_trace": [],
+      "native_source_comparison_sha256": "5094e5369be0dc9bd5755721d4f10cace2cb5364e7a909a48a968d14f0e41a6d"
+    },
+    {
+      "sample": "solidworks:56c018c876f0e30c",
+      "file": "hole-simple-solidworks-edit-diameter_mm-7.6.SLDPRT",
+      "source_sha256": "b28095da54496c85e4477856b2fbe7504f63ab874a222d7c1a16ebd913e8008a",
+      "neutral_sha256": "4e53c0238e4e89b1d3c1f2691212d6044b4485e8f8a29ec7d9bd737c825233fa",
+      "original_neutral_identical": true,
+      "unresolved_identical": true,
+      "unresolved_counts": {
+        "reader_diagnostic": 1,
+        "native_only_record": 28,
+        "retained_bytes_are_not_portable_semantics": 29,
+        "direction_frame_operation_require_independent_evidence": 1,
+        "native_source_comparison_missing_native_name": 1,
+        "complete_source_inventory_comparison_not_established": 1,
+        "native_acceptance_unavailable": 1
+      },
+      "parameters": [
+        {
+          "id": "sldprt:parameter:43:D1",
+          "name": "D1",
+          "value": {
+            "$type": "ParameterValue",
+            "kind": {
+              "$enum": "ValueKind",
+              "value": "length"
+            },
+            "unit": "mm",
+            "value": 5.0
+          },
+          "attributes": {
+            "dimension_kind": "depth",
+            "native_operands": {
+              "$tuple": []
+            },
+            "native_role": "native",
+            "native_unit": "m",
+            "native_value": 0.005,
+            "source_text": "5"
+          }
+        },
+        {
+          "id": "sldprt:parameter:36:D1",
+          "name": "D1",
+          "value": {
+            "$type": "ParameterValue",
+            "kind": {
+              "$enum": "ValueKind",
+              "value": "length"
+            },
+            "unit": "mm",
+            "value": 7.6
+          },
+          "attributes": {
+            "dimension_kind": "diameter",
+            "native_operands": {
+              "$tuple": [
+                {
+                  "entity_index": 0,
+                  "kind_code": 33082,
+                  "offset": 16673
+                }
+              ]
+            },
+            "native_role": "driving",
+            "native_unit": "m",
+            "native_value": 0.0076,
+            "source_text": "<MOD-DIAM>7.6"
+          }
+        }
+      ],
+      "owner_trace": [],
+      "native_source_comparison_sha256": "554ad4da8acca464223804f3d6d8077e69d0986d76f880e06928da70e276661a"
+    },
+    {
+      "sample": "solidworks:56c018c876f0e30c",
+      "file": "hole-simple-solidworks-through-all.SLDPRT",
+      "source_sha256": "70ffe3cbedf8b34d5722c1d218df9b99db9000a719a99a2d99593c72cd7eb8bc",
+      "neutral_sha256": "da1cfaca107cdf33cb225aa27caa569072e348d9e153200c038fe3569d41ccda",
+      "original_neutral_identical": true,
+      "unresolved_identical": true,
+      "unresolved_counts": {
+        "reader_diagnostic": 1,
+        "native_only_record": 29,
+        "retained_bytes_are_not_portable_semantics": 30,
+        "direction_frame_operation_require_independent_evidence": 1,
+        "native_source_comparison_missing_native_name": 1,
+        "complete_source_inventory_comparison_not_established": 1,
+        "native_acceptance_unavailable": 1
+      },
+      "parameters": [
+        {
+          "id": "sldprt:parameter:36:D1",
+          "name": "D1",
+          "value": {
+            "$type": "ParameterValue",
+            "kind": {
+              "$enum": "ValueKind",
+              "value": "length"
+            },
+            "unit": "mm",
+            "value": 8.0
+          },
+          "attributes": {
+            "dimension_kind": "diameter",
+            "native_operands": {
+              "$tuple": [
+                {
+                  "entity_index": 0,
+                  "kind_code": 33082,
+                  "offset": 16281
+                }
+              ]
+            },
+            "native_role": "driving",
+            "native_unit": "m",
+            "native_value": 0.008,
+            "source_text": "<MOD-DIAM>8"
+          }
+        }
+      ],
+      "owner_trace": [],
+      "native_source_comparison_sha256": "0968904eec79c79ace548fb2515da8e6ab82542fdc0b586bab0aaf33386a41fd"
+    },
+    {
+      "sample": "solidworks:56c018c876f0e30c",
+      "file": "hole-simple-solidworks-units-inch.SLDPRT",
+      "source_sha256": "672c456ceaa20ba124e61c63bf1c4bea80d7df3ed752e669e49de5fadd29596a",
+      "neutral_sha256": "02b804d68cee51affed0a2ea081f47eb70ade1c44be6691a9935a40095336799",
+      "original_neutral_identical": true,
+      "unresolved_identical": true,
+      "unresolved_counts": {
+        "reader_diagnostic": 1,
+        "native_only_record": 29,
+        "retained_bytes_are_not_portable_semantics": 30,
+        "direction_frame_operation_require_independent_evidence": 1,
+        "unresolved_inch_dimension": 2,
+        "native_source_comparison_missing_native_name": 1,
+        "complete_source_inventory_comparison_not_established": 1,
+        "native_acceptance_unavailable": 1
+      },
+      "parameters": [
+        {
+          "id": "sldprt:parameter:43:D1",
+          "name": "D1",
+          "value": {
+            "$type": "ParameterValue",
+            "kind": {
+              "$enum": "ValueKind",
+              "value": "length"
+            },
+            "unit": "in",
+            "value": 0.2
+          },
+          "attributes": {
+            "dimension_kind": "depth",
+            "native_operands": {
+              "$tuple": []
+            },
+            "native_role": "unresolved",
+            "native_unit": null,
+            "native_value": null,
+            "source_text": "0.2",
+            "unresolved_inch_dimension": true
+          }
+        },
+        {
+          "id": "sldprt:parameter:36:D1",
+          "name": "D1",
+          "value": {
+            "$type": "ParameterValue",
+            "kind": {
+              "$enum": "ValueKind",
+              "value": "length"
+            },
+            "unit": "in",
+            "value": 0.31
+          },
+          "attributes": {
+            "dimension_kind": "diameter",
+            "native_operands": {
+              "$tuple": []
+            },
+            "native_role": "unresolved",
+            "native_unit": null,
+            "native_value": null,
+            "source_text": "<MOD-DIAM>0.31",
+            "unresolved_inch_dimension": true
+          }
+        }
+      ],
+      "owner_trace": [
+        {
+          "stage": "owner_rosters",
+          "owners": [
+            {
+              "id": 43,
+              "name": "RecipeFeature",
+              "kind": "Cut",
+              "record": {
+                "offset": 15075,
+                "text_end": 15107,
+                "name": "RecipeFeature",
+                "object_id": 43,
+                "class_token": 32772
+              },
+              "same_name_scalars": []
+            },
+            {
+              "id": 36,
+              "name": "RecipeProfile",
+              "kind": "Sketch",
+              "record": {
+                "offset": 15137,
+                "text_end": 15169,
+                "name": "RecipeProfile",
+                "object_id": 36,
+                "class_token": 32772
+              },
+              "same_name_scalars": [
+                {
+                  "name": "D1",
+                  "name_offset": 16205,
+                  "value_offset": 16237,
+                  "value": 0.008,
+                  "object_id": 35,
+                  "role": "driving",
+                  "operands": [
+                    {
+                      "offset": 16281,
+                      "kind_code": 33082,
+                      "entity_index": 0
+                    }
+                  ]
+                },
+                {
+                  "name": "D1",
+                  "name_offset": 24548,
+                  "value_offset": 24580,
+                  "value": 0.005,
+                  "object_id": 37,
+                  "role": "native",
+                  "operands": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "stage": "inch_binding",
+          "dimension": {
+            "name": "D1",
+            "value_mm": 0.2,
+            "kind": "depth",
+            "source_text": "0.2",
+            "native_value": null,
+            "native_offset": null,
+            "native_role": null,
+            "operands": [],
+            "inch_display_value": null,
+            "native_stream": null,
+            "TypedOwner": null
+          },
+          "decimals": 2,
+          "named_scalars": [],
+          "result": {
+            "name": "D1",
+            "value_mm": null,
+            "kind": "depth",
+            "source_text": "0.2",
+            "native_value": null,
+            "native_offset": null,
+            "native_role": null,
+            "operands": [],
+            "inch_display_value": 0.2,
+            "native_stream": null,
+            "TypedOwner": null
+          }
+        },
+        {
+          "stage": "inch_binding",
+          "dimension": {
+            "name": "D1",
+            "value_mm": 0.31,
+            "kind": "diameter",
+            "source_text": "<MOD-DIAM>0.31",
+            "native_value": null,
+            "native_offset": null,
+            "native_role": null,
+            "operands": [],
+            "inch_display_value": null,
+            "native_stream": null,
+            "TypedOwner": null
+          },
+          "decimals": 2,
+          "named_scalars": [
+            {
+              "name": "D1",
+              "name_offset": 16205,
+              "value_offset": 16237,
+              "value": 0.008,
+              "object_id": 35,
+              "role": "driving",
+              "operands": [
+                {
+                  "offset": 16281,
+                  "kind_code": 33082,
+                  "entity_index": 0
+                }
+              ]
+            },
+            {
+              "name": "D1",
+              "name_offset": 24548,
+              "value_offset": 24580,
+              "value": 0.005,
+              "object_id": 37,
+              "role": "native",
+              "operands": []
+            }
+          ],
+          "result": {
+            "name": "D1",
+            "value_mm": null,
+            "kind": "diameter",
+            "source_text": "<MOD-DIAM>0.31",
+            "native_value": null,
+            "native_offset": null,
+            "native_role": null,
+            "operands": [],
+            "inch_display_value": 0.31,
+            "native_stream": null,
+            "TypedOwner": null
+          }
+        },
+        {
+          "stage": "inch_binding",
+          "dimension": {
+            "name": "D1",
+            "value_mm": null,
+            "kind": "depth",
+            "source_text": "0.2",
+            "native_value": null,
+            "native_offset": null,
+            "native_role": null,
+            "operands": [],
+            "inch_display_value": 0.2,
+            "native_stream": null,
+            "TypedOwner": null
+          },
+          "decimals": 2,
+          "named_scalars": [
+            {
+              "name": "D1",
+              "name_offset": 16205,
+              "value_offset": 16237,
+              "value": 0.008,
+              "object_id": 35,
+              "role": "driving",
+              "operands": [
+                {
+                  "offset": 16281,
+                  "kind_code": 33082,
+                  "entity_index": 0
+                }
+              ]
+            },
+            {
+              "name": "D1",
+              "name_offset": 24548,
+              "value_offset": 24580,
+              "value": 0.005,
+              "object_id": 37,
+              "role": "native",
+              "operands": []
+            }
+          ],
+          "result": {
+            "name": "D1",
+            "value_mm": null,
+            "kind": "depth",
+            "source_text": "0.2",
+            "native_value": null,
+            "native_offset": null,
+            "native_role": null,
+            "operands": [],
+            "inch_display_value": 0.2,
+            "native_stream": null,
+            "TypedOwner": null
+          }
+        }
+      ],
+      "native_source_comparison_sha256": "0d2dbceb751e0be3ae000a76b78ad5647c2402f2af1601fb9c5319b5f9b6eaed"
+    },
+    {
+      "sample": "solidworks:adcace132108183e",
+      "file": "hole-simple-solidworks-baseline-a.SLDPRT",
+      "source_sha256": "99856150dc9bd2ad7bac5f165f15124d72542ce81a25cb693e224b6cb6fd4b23",
+      "neutral_sha256": "23776d27ea84435fe1cd1ee3318292729980f7cf6f0e8eabf73b82c44d381d8e",
+      "original_neutral_identical": true,
+      "unresolved_identical": true,
+      "unresolved_counts": {
+        "reader_diagnostic": 1,
+        "native_only_record": 28,
+        "retained_bytes_are_not_portable_semantics": 29,
+        "direction_frame_operation_require_independent_evidence": 1,
+        "native_source_comparison_missing_native_name": 1,
+        "complete_source_inventory_comparison_not_established": 1,
+        "native_acceptance_unavailable": 1
+      },
+      "parameters": [
+        {
+          "id": "sldprt:parameter:43:D1",
+          "name": "D1",
+          "value": {
+            "$type": "ParameterValue",
+            "kind": {
+              "$enum": "ValueKind",
+              "value": "length"
+            },
+            "unit": "mm",
+            "value": 5.0
+          },
+          "attributes": {
+            "dimension_kind": "depth",
+            "native_operands": {
+              "$tuple": []
+            },
+            "native_role": "native",
+            "native_unit": "m",
+            "native_value": 0.005,
+            "source_text": "5"
+          }
+        },
+        {
+          "id": "sldprt:parameter:36:D1",
+          "name": "D1",
+          "value": {
+            "$type": "ParameterValue",
+            "kind": {
+              "$enum": "ValueKind",
+              "value": "length"
+            },
+            "unit": "mm",
+            "value": 7.25
+          },
+          "attributes": {
+            "dimension_kind": "diameter",
+            "native_operands": {
+              "$tuple": [
+                {
+                  "entity_index": 0,
+                  "kind_code": 33082,
+                  "offset": 16281
+                }
+              ]
+            },
+            "native_role": "driving",
+            "native_unit": "m",
+            "native_value": 0.0072499999999999995,
+            "source_text": "<MOD-DIAM>7.25"
+          }
+        }
+      ],
+      "owner_trace": [],
+      "native_source_comparison_sha256": "bc99b744042cd62013230ea266eb40a96cbffc4fe4463fb7b84d6632ad6e0711"
+    },
+    {
+      "sample": "solidworks:adcace132108183e",
+      "file": "hole-simple-solidworks-baseline-b.SLDPRT",
+      "source_sha256": "2197f04a6c0852a709a82c3d375db0511fead2c0688bf4f3af5a87cbf008d351",
+      "neutral_sha256": "ca0256c8108f6dd2a9113ea4bd42ea9b479d57dd736fde2e0f6edf1c803046b7",
+      "original_neutral_identical": true,
+      "unresolved_identical": true,
+      "unresolved_counts": {
+        "reader_diagnostic": 1,
+        "native_only_record": 28,
+        "retained_bytes_are_not_portable_semantics": 29,
+        "direction_frame_operation_require_independent_evidence": 1,
+        "native_source_comparison_missing_native_name": 1,
+        "complete_source_inventory_comparison_not_established": 1,
+        "native_acceptance_unavailable": 1
+      },
+      "parameters": [
+        {
+          "id": "sldprt:parameter:43:D1",
+          "name": "D1",
+          "value": {
+            "$type": "ParameterValue",
+            "kind": {
+              "$enum": "ValueKind",
+              "value": "length"
+            },
+            "unit": "mm",
+            "value": 5.0
+          },
+          "attributes": {
+            "dimension_kind": "depth",
+            "native_operands": {
+              "$tuple": []
+            },
+            "native_role": "native",
+            "native_unit": "m",
+            "native_value": 0.005,
+            "source_text": "5"
+          }
+        },
+        {
+          "id": "sldprt:parameter:36:D1",
+          "name": "D1",
+          "value": {
+            "$type": "ParameterValue",
+            "kind": {
+              "$enum": "ValueKind",
+              "value": "length"
+            },
+            "unit": "mm",
+            "value": 7.25
+          },
+          "attributes": {
+            "dimension_kind": "diameter",
+            "native_operands": {
+              "$tuple": [
+                {
+                  "entity_index": 0,
+                  "kind_code": 33082,
+                  "offset": 16673
+                }
+              ]
+            },
+            "native_role": "driving",
+            "native_unit": "m",
+            "native_value": 0.0072499999999999995,
+            "source_text": "<MOD-DIAM>7.25"
+          }
+        }
+      ],
+      "owner_trace": [],
+      "native_source_comparison_sha256": "658f72439a92003dada69bd5d79aa3fc3061f06ff06d93f791c04589e4c9c561"
+    },
+    {
+      "sample": "solidworks:adcace132108183e",
+      "file": "hole-simple-solidworks-edit-diameter_mm-7.6125.SLDPRT",
+      "source_sha256": "df4a49114b5dbc9d3b534c41ec33cc9a74ea6e6e2a752b48e3fbee93bfd4a1bf",
+      "neutral_sha256": "f385a179cb5f2f36ee245d0d1fc50b838fc52c534bbfe0aae526c7cb931cffb8",
+      "original_neutral_identical": true,
+      "unresolved_identical": true,
+      "unresolved_counts": {
+        "reader_diagnostic": 1,
+        "native_only_record": 29,
+        "retained_bytes_are_not_portable_semantics": 30,
+        "direction_frame_operation_require_independent_evidence": 1,
+        "native_source_comparison_missing_native_name": 1,
+        "complete_source_inventory_comparison_not_established": 1,
+        "native_acceptance_unavailable": 1
+      },
+      "parameters": [
+        {
+          "id": "sldprt:parameter:43:D1",
+          "name": "D1",
+          "value": {
+            "$type": "ParameterValue",
+            "kind": {
+              "$enum": "ValueKind",
+              "value": "length"
+            },
+            "unit": "mm",
+            "value": 5.0
+          },
+          "attributes": {
+            "dimension_kind": "depth",
+            "native_operands": {
+              "$tuple": []
+            },
+            "native_role": "native",
+            "native_unit": "m",
+            "native_value": 0.005,
+            "source_text": "5"
+          }
+        },
+        {
+          "id": "sldprt:parameter:36:D1",
+          "name": "D1",
+          "value": {
+            "$type": "ParameterValue",
+            "kind": {
+              "$enum": "ValueKind",
+              "value": "length"
+            },
+            "unit": "mm",
+            "value": 7.61
+          },
+          "attributes": {
+            "dimension_kind": "diameter",
+            "native_operands": {
+              "$tuple": []
+            },
+            "native_role": "unresolved",
+            "native_unit": "m",
+            "native_value": 0.0076100000000000004,
+            "source_text": "<MOD-DIAM>7.61"
+          }
+        }
+      ],
+      "owner_trace": [],
+      "native_source_comparison_sha256": "6881cfa781c58ba1548425451b10523ae58f8c8b6ba364b1d36ffda2bd207b94"
+    },
+    {
+      "sample": "solidworks:adcace132108183e",
+      "file": "hole-simple-solidworks-through-all.SLDPRT",
+      "source_sha256": "863941e9b6b9a9dc9d2d804b03e57a4cb2918a3f0e8494efac70ce588fee32c1",
+      "neutral_sha256": "42ba6b31bde48c3d1c811194fed2f116e5f6b653fb4ad075615f5dd38e576b46",
+      "original_neutral_identical": true,
+      "unresolved_identical": true,
+      "unresolved_counts": {
+        "reader_diagnostic": 1,
+        "native_only_record": 29,
+        "retained_bytes_are_not_portable_semantics": 30,
+        "direction_frame_operation_require_independent_evidence": 1,
+        "native_source_comparison_missing_native_name": 1,
+        "complete_source_inventory_comparison_not_established": 1,
+        "native_acceptance_unavailable": 1
+      },
+      "parameters": [
+        {
+          "id": "sldprt:parameter:36:D1",
+          "name": "D1",
+          "value": {
+            "$type": "ParameterValue",
+            "kind": {
+              "$enum": "ValueKind",
+              "value": "length"
+            },
+            "unit": "mm",
+            "value": 7.25
+          },
+          "attributes": {
+            "dimension_kind": "diameter",
+            "native_operands": {
+              "$tuple": [
+                {
+                  "entity_index": 0,
+                  "kind_code": 33082,
+                  "offset": 16281
+                }
+              ]
+            },
+            "native_role": "driving",
+            "native_unit": "m",
+            "native_value": 0.0072499999999999995,
+            "source_text": "<MOD-DIAM>7.25"
+          }
+        }
+      ],
+      "owner_trace": [],
+      "native_source_comparison_sha256": "d3fdc8edd9f7dcd7868f0be882f966e2f3935cb51eb0ea1980c1e119751418ad"
+    },
+    {
+      "sample": "solidworks:adcace132108183e",
+      "file": "hole-simple-solidworks-units-inch.SLDPRT",
+      "source_sha256": "6191612ebdfc5ef5182cf132f1e333f13a54515f0948a35ee975b57bb7ab2b8a",
+      "neutral_sha256": "9b9d0a3a3aede37a1e028ca154317c2846063221586c0e654ab834d4fe0cca0d",
+      "original_neutral_identical": true,
+      "unresolved_identical": true,
+      "unresolved_counts": {
+        "reader_diagnostic": 1,
+        "native_only_record": 29,
+        "retained_bytes_are_not_portable_semantics": 30,
+        "direction_frame_operation_require_independent_evidence": 1,
+        "unresolved_inch_dimension": 2,
+        "native_source_comparison_missing_native_name": 1,
+        "complete_source_inventory_comparison_not_established": 1,
+        "native_acceptance_unavailable": 1
+      },
+      "parameters": [
+        {
+          "id": "sldprt:parameter:43:D1",
+          "name": "D1",
+          "value": {
+            "$type": "ParameterValue",
+            "kind": {
+              "$enum": "ValueKind",
+              "value": "length"
+            },
+            "unit": "in",
+            "value": 0.2
+          },
+          "attributes": {
+            "dimension_kind": "depth",
+            "native_operands": {
+              "$tuple": []
+            },
+            "native_role": "unresolved",
+            "native_unit": null,
+            "native_value": null,
+            "source_text": "0.2",
+            "unresolved_inch_dimension": true
+          }
+        },
+        {
+          "id": "sldprt:parameter:36:D1",
+          "name": "D1",
+          "value": {
+            "$type": "ParameterValue",
+            "kind": {
+              "$enum": "ValueKind",
+              "value": "length"
+            },
+            "unit": "in",
+            "value": 0.29
+          },
+          "attributes": {
+            "dimension_kind": "diameter",
+            "native_operands": {
+              "$tuple": []
+            },
+            "native_role": "unresolved",
+            "native_unit": null,
+            "native_value": null,
+            "source_text": "<MOD-DIAM>0.29",
+            "unresolved_inch_dimension": true
+          }
+        }
+      ],
+      "owner_trace": [
+        {
+          "stage": "owner_rosters",
+          "owners": [
+            {
+              "id": 43,
+              "name": "RecipeFeature",
+              "kind": "Cut",
+              "record": {
+                "offset": 15075,
+                "text_end": 15107,
+                "name": "RecipeFeature",
+                "object_id": 43,
+                "class_token": 32772
+              },
+              "same_name_scalars": []
+            },
+            {
+              "id": 36,
+              "name": "RecipeProfile",
+              "kind": "Sketch",
+              "record": {
+                "offset": 15137,
+                "text_end": 15169,
+                "name": "RecipeProfile",
+                "object_id": 36,
+                "class_token": 32772
+              },
+              "same_name_scalars": [
+                {
+                  "name": "D1",
+                  "name_offset": 16205,
+                  "value_offset": 16237,
+                  "value": 0.0072499999999999995,
+                  "object_id": 35,
+                  "role": "driving",
+                  "operands": [
+                    {
+                      "offset": 16281,
+                      "kind_code": 33082,
+                      "entity_index": 0
+                    }
+                  ]
+                },
+                {
+                  "name": "D1",
+                  "name_offset": 24548,
+                  "value_offset": 24580,
+                  "value": 0.005,
+                  "object_id": 37,
+                  "role": "native",
+                  "operands": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "stage": "inch_binding",
+          "dimension": {
+            "name": "D1",
+            "value_mm": 0.2,
+            "kind": "depth",
+            "source_text": "0.2",
+            "native_value": null,
+            "native_offset": null,
+            "native_role": null,
+            "operands": [],
+            "inch_display_value": null,
+            "native_stream": null,
+            "TypedOwner": null
+          },
+          "decimals": 2,
+          "named_scalars": [],
+          "result": {
+            "name": "D1",
+            "value_mm": null,
+            "kind": "depth",
+            "source_text": "0.2",
+            "native_value": null,
+            "native_offset": null,
+            "native_role": null,
+            "operands": [],
+            "inch_display_value": 0.2,
+            "native_stream": null,
+            "TypedOwner": null
+          }
+        },
+        {
+          "stage": "inch_binding",
+          "dimension": {
+            "name": "D1",
+            "value_mm": 0.29,
+            "kind": "diameter",
+            "source_text": "<MOD-DIAM>0.29",
+            "native_value": null,
+            "native_offset": null,
+            "native_role": null,
+            "operands": [],
+            "inch_display_value": null,
+            "native_stream": null,
+            "TypedOwner": null
+          },
+          "decimals": 2,
+          "named_scalars": [
+            {
+              "name": "D1",
+              "name_offset": 16205,
+              "value_offset": 16237,
+              "value": 0.0072499999999999995,
+              "object_id": 35,
+              "role": "driving",
+              "operands": [
+                {
+                  "offset": 16281,
+                  "kind_code": 33082,
+                  "entity_index": 0
+                }
+              ]
+            },
+            {
+              "name": "D1",
+              "name_offset": 24548,
+              "value_offset": 24580,
+              "value": 0.005,
+              "object_id": 37,
+              "role": "native",
+              "operands": []
+            }
+          ],
+          "result": {
+            "name": "D1",
+            "value_mm": null,
+            "kind": "diameter",
+            "source_text": "<MOD-DIAM>0.29",
+            "native_value": null,
+            "native_offset": null,
+            "native_role": null,
+            "operands": [],
+            "inch_display_value": 0.29,
+            "native_stream": null,
+            "TypedOwner": null
+          }
+        },
+        {
+          "stage": "inch_binding",
+          "dimension": {
+            "name": "D1",
+            "value_mm": null,
+            "kind": "depth",
+            "source_text": "0.2",
+            "native_value": null,
+            "native_offset": null,
+            "native_role": null,
+            "operands": [],
+            "inch_display_value": 0.2,
+            "native_stream": null,
+            "TypedOwner": null
+          },
+          "decimals": 2,
+          "named_scalars": [
+            {
+              "name": "D1",
+              "name_offset": 16205,
+              "value_offset": 16237,
+              "value": 0.0072499999999999995,
+              "object_id": 35,
+              "role": "driving",
+              "operands": [
+                {
+                  "offset": 16281,
+                  "kind_code": 33082,
+                  "entity_index": 0
+                }
+              ]
+            },
+            {
+              "name": "D1",
+              "name_offset": 24548,
+              "value_offset": 24580,
+              "value": 0.005,
+              "object_id": 37,
+              "role": "native",
+              "operands": []
+            }
+          ],
+          "result": {
+            "name": "D1",
+            "value_mm": null,
+            "kind": "depth",
+            "source_text": "0.2",
+            "native_value": null,
+            "native_offset": null,
+            "native_role": null,
+            "operands": [],
+            "inch_display_value": 0.2,
+            "native_stream": null,
+            "TypedOwner": null
+          }
+        }
+      ],
+      "native_source_comparison_sha256": "8196986ed1ce3e37191eacba981d4a75573248ce386ac086035664ed59b39786"
+    },
+    {
+      "sample": "solidworks:da6ab4a5b7f39de2",
+      "file": "hole-simple-solidworks-baseline-a.SLDPRT",
+      "source_sha256": "c5ef4ee02fe3635d5fec4201411f560b10bae99cbe07e1d11a7fe73cbfd2aa42",
+      "neutral_sha256": "29c9f161d10de403b325937949580ddd33745ba13723398af14a8edef355a4c4",
+      "original_neutral_identical": true,
+      "unresolved_identical": true,
+      "unresolved_counts": {
+        "reader_diagnostic": 1,
+        "native_only_record": 28,
+        "retained_bytes_are_not_portable_semantics": 29,
+        "direction_frame_operation_require_independent_evidence": 1,
+        "native_source_comparison_missing_native_name": 1,
+        "complete_source_inventory_comparison_not_established": 1,
+        "native_acceptance_unavailable": 1
+      },
+      "parameters": [
+        {
+          "id": "sldprt:parameter:43:D1",
+          "name": "D1",
+          "value": {
+            "$type": "ParameterValue",
+            "kind": {
+              "$enum": "ValueKind",
+              "value": "length"
+            },
+            "unit": "mm",
+            "value": 5.0
+          },
+          "attributes": {
+            "dimension_kind": "depth",
+            "native_operands": {
+              "$tuple": []
+            },
+            "native_role": "native",
+            "native_unit": "m",
+            "native_value": 0.005,
+            "source_text": "5"
+          }
+        },
+        {
+          "id": "sldprt:parameter:36:D1",
+          "name": "D1",
+          "value": {
+            "$type": "ParameterValue",
+            "kind": {
+              "$enum": "ValueKind",
+              "value": "length"
+            },
+            "unit": "mm",
+            "value": 4.0
+          },
+          "attributes": {
+            "dimension_kind": "diameter",
+            "native_operands": {
+              "$tuple": [
+                {
+                  "entity_index": 0,
+                  "kind_code": 33082,
+                  "offset": 16281
+                }
+              ]
+            },
+            "native_role": "driving",
+            "native_unit": "m",
+            "native_value": 0.004,
+            "source_text": "<MOD-DIAM>4"
+          }
+        }
+      ],
+      "owner_trace": [],
+      "native_source_comparison_sha256": "6ae894fb5bdf2c40402b3541a27613e159018e80cd71f9ff81fd2ebebe6e803e"
+    },
+    {
+      "sample": "solidworks:da6ab4a5b7f39de2",
+      "file": "hole-simple-solidworks-baseline-b.SLDPRT",
+      "source_sha256": "6969a0262317a0741ec0f4190f1d133c16ce5b70d65cadb4359ce06ceaaeb14c",
+      "neutral_sha256": "9ae23ebeb21066c7b3d09277b1ea084abc42d708657b3746962d7bf8b8acbdba",
+      "original_neutral_identical": true,
+      "unresolved_identical": true,
+      "unresolved_counts": {
+        "reader_diagnostic": 1,
+        "native_only_record": 28,
+        "retained_bytes_are_not_portable_semantics": 29,
+        "direction_frame_operation_require_independent_evidence": 1,
+        "native_source_comparison_missing_native_name": 1,
+        "complete_source_inventory_comparison_not_established": 1,
+        "native_acceptance_unavailable": 1
+      },
+      "parameters": [
+        {
+          "id": "sldprt:parameter:43:D1",
+          "name": "D1",
+          "value": {
+            "$type": "ParameterValue",
+            "kind": {
+              "$enum": "ValueKind",
+              "value": "length"
+            },
+            "unit": "mm",
+            "value": 5.0
+          },
+          "attributes": {
+            "dimension_kind": "depth",
+            "native_operands": {
+              "$tuple": []
+            },
+            "native_role": "native",
+            "native_unit": "m",
+            "native_value": 0.005,
+            "source_text": "5"
+          }
+        },
+        {
+          "id": "sldprt:parameter:36:D1",
+          "name": "D1",
+          "value": {
+            "$type": "ParameterValue",
+            "kind": {
+              "$enum": "ValueKind",
+              "value": "length"
+            },
+            "unit": "mm",
+            "value": 4.0
+          },
+          "attributes": {
+            "dimension_kind": "diameter",
+            "native_operands": {
+              "$tuple": [
+                {
+                  "entity_index": 0,
+                  "kind_code": 33082,
+                  "offset": 16673
+                }
+              ]
+            },
+            "native_role": "driving",
+            "native_unit": "m",
+            "native_value": 0.004,
+            "source_text": "<MOD-DIAM>4"
+          }
+        }
+      ],
+      "owner_trace": [],
+      "native_source_comparison_sha256": "945b75bcb6cd9c8c1c16db232613b9a0b97068f5e6feb0db8ce019e3652c828f"
+    },
+    {
+      "sample": "solidworks:da6ab4a5b7f39de2",
+      "file": "hole-simple-solidworks-edit-diameter_mm-4.2.SLDPRT",
+      "source_sha256": "138615c573b0fd831ecbc105f45925fd7b442e22faaa3ba4aaea93c92e0be984",
+      "neutral_sha256": "4dbb9017ad46912f11eab93c184ee8ab37328c68562c1648207ebf6b5f2e25ce",
+      "original_neutral_identical": true,
+      "unresolved_identical": true,
+      "unresolved_counts": {
+        "reader_diagnostic": 1,
+        "native_only_record": 28,
+        "retained_bytes_are_not_portable_semantics": 29,
+        "direction_frame_operation_require_independent_evidence": 1,
+        "native_source_comparison_missing_native_name": 1,
+        "complete_source_inventory_comparison_not_established": 1,
+        "native_acceptance_unavailable": 1
+      },
+      "parameters": [
+        {
+          "id": "sldprt:parameter:43:D1",
+          "name": "D1",
+          "value": {
+            "$type": "ParameterValue",
+            "kind": {
+              "$enum": "ValueKind",
+              "value": "length"
+            },
+            "unit": "mm",
+            "value": 5.0
+          },
+          "attributes": {
+            "dimension_kind": "depth",
+            "native_operands": {
+              "$tuple": []
+            },
+            "native_role": "native",
+            "native_unit": "m",
+            "native_value": 0.005,
+            "source_text": "5"
+          }
+        },
+        {
+          "id": "sldprt:parameter:36:D1",
+          "name": "D1",
+          "value": {
+            "$type": "ParameterValue",
+            "kind": {
+              "$enum": "ValueKind",
+              "value": "length"
+            },
+            "unit": "mm",
+            "value": 4.2
+          },
+          "attributes": {
+            "dimension_kind": "diameter",
+            "native_operands": {
+              "$tuple": [
+                {
+                  "entity_index": 0,
+                  "kind_code": 33082,
+                  "offset": 16673
+                }
+              ]
+            },
+            "native_role": "driving",
+            "native_unit": "m",
+            "native_value": 0.004200000000000001,
+            "source_text": "<MOD-DIAM>4.2"
+          }
+        }
+      ],
+      "owner_trace": [],
+      "native_source_comparison_sha256": "e9913bd9d3de03e7e7996df2528ce12b117fe789d282453a64009f2c9a0bd29e"
+    },
+    {
+      "sample": "solidworks:da6ab4a5b7f39de2",
+      "file": "hole-simple-solidworks-through-all.SLDPRT",
+      "source_sha256": "6edaf417f49160735767cd6b0181429833c9df37cfc2b1fa1f9610b3e5a7ed7b",
+      "neutral_sha256": "31d5bfbbd65b1170a106d0d2c10b5fd38eacbeded0aa841a2956528d16f12363",
+      "original_neutral_identical": true,
+      "unresolved_identical": true,
+      "unresolved_counts": {
+        "reader_diagnostic": 1,
+        "native_only_record": 29,
+        "retained_bytes_are_not_portable_semantics": 30,
+        "direction_frame_operation_require_independent_evidence": 1,
+        "native_source_comparison_missing_native_name": 1,
+        "complete_source_inventory_comparison_not_established": 1,
+        "native_acceptance_unavailable": 1
+      },
+      "parameters": [
+        {
+          "id": "sldprt:parameter:36:D1",
+          "name": "D1",
+          "value": {
+            "$type": "ParameterValue",
+            "kind": {
+              "$enum": "ValueKind",
+              "value": "length"
+            },
+            "unit": "mm",
+            "value": 4.0
+          },
+          "attributes": {
+            "dimension_kind": "diameter",
+            "native_operands": {
+              "$tuple": [
+                {
+                  "entity_index": 0,
+                  "kind_code": 33082,
+                  "offset": 16281
+                }
+              ]
+            },
+            "native_role": "driving",
+            "native_unit": "m",
+            "native_value": 0.004,
+            "source_text": "<MOD-DIAM>4"
+          }
+        }
+      ],
+      "owner_trace": [],
+      "native_source_comparison_sha256": "6107aa5992bf255bec7c5250678ca7c0ddf16929f53146ecc70e96747a2595ca"
+    },
+    {
+      "sample": "solidworks:da6ab4a5b7f39de2",
+      "file": "hole-simple-solidworks-units-inch.SLDPRT",
+      "source_sha256": "7c77fca004847b9e9dce44b787bb29534b246da2b8c1ccc468d6d8ee29e0c1b2",
+      "neutral_sha256": "bc06035d73609258d355547d815fa90367d7a25236e8f5d49d961695abcafdb2",
+      "original_neutral_identical": true,
+      "unresolved_identical": true,
+      "unresolved_counts": {
+        "reader_diagnostic": 1,
+        "native_only_record": 29,
+        "retained_bytes_are_not_portable_semantics": 30,
+        "direction_frame_operation_require_independent_evidence": 1,
+        "unresolved_inch_dimension": 2,
+        "native_source_comparison_missing_native_name": 1,
+        "complete_source_inventory_comparison_not_established": 1,
+        "native_acceptance_unavailable": 1
+      },
+      "parameters": [
+        {
+          "id": "sldprt:parameter:43:D1",
+          "name": "D1",
+          "value": {
+            "$type": "ParameterValue",
+            "kind": {
+              "$enum": "ValueKind",
+              "value": "length"
+            },
+            "unit": "in",
+            "value": 0.2
+          },
+          "attributes": {
+            "dimension_kind": "depth",
+            "native_operands": {
+              "$tuple": []
+            },
+            "native_role": "unresolved",
+            "native_unit": null,
+            "native_value": null,
+            "source_text": "0.2",
+            "unresolved_inch_dimension": true
+          }
+        },
+        {
+          "id": "sldprt:parameter:36:D1",
+          "name": "D1",
+          "value": {
+            "$type": "ParameterValue",
+            "kind": {
+              "$enum": "ValueKind",
+              "value": "length"
+            },
+            "unit": "in",
+            "value": 0.16
+          },
+          "attributes": {
+            "dimension_kind": "diameter",
+            "native_operands": {
+              "$tuple": []
+            },
+            "native_role": "unresolved",
+            "native_unit": null,
+            "native_value": null,
+            "source_text": "<MOD-DIAM>0.16",
+            "unresolved_inch_dimension": true
+          }
+        }
+      ],
+      "owner_trace": [
+        {
+          "stage": "owner_rosters",
+          "owners": [
+            {
+              "id": 43,
+              "name": "RecipeFeature",
+              "kind": "Cut",
+              "record": {
+                "offset": 15075,
+                "text_end": 15107,
+                "name": "RecipeFeature",
+                "object_id": 43,
+                "class_token": 32772
+              },
+              "same_name_scalars": []
+            },
+            {
+              "id": 36,
+              "name": "RecipeProfile",
+              "kind": "Sketch",
+              "record": {
+                "offset": 15137,
+                "text_end": 15169,
+                "name": "RecipeProfile",
+                "object_id": 36,
+                "class_token": 32772
+              },
+              "same_name_scalars": [
+                {
+                  "name": "D1",
+                  "name_offset": 16205,
+                  "value_offset": 16237,
+                  "value": 0.004,
+                  "object_id": 35,
+                  "role": "driving",
+                  "operands": [
+                    {
+                      "offset": 16281,
+                      "kind_code": 33082,
+                      "entity_index": 0
+                    }
+                  ]
+                },
+                {
+                  "name": "D1",
+                  "name_offset": 24548,
+                  "value_offset": 24580,
+                  "value": 0.005,
+                  "object_id": 37,
+                  "role": "native",
+                  "operands": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "stage": "inch_binding",
+          "dimension": {
+            "name": "D1",
+            "value_mm": 0.2,
+            "kind": "depth",
+            "source_text": "0.2",
+            "native_value": null,
+            "native_offset": null,
+            "native_role": null,
+            "operands": [],
+            "inch_display_value": null,
+            "native_stream": null,
+            "TypedOwner": null
+          },
+          "decimals": 2,
+          "named_scalars": [],
+          "result": {
+            "name": "D1",
+            "value_mm": null,
+            "kind": "depth",
+            "source_text": "0.2",
+            "native_value": null,
+            "native_offset": null,
+            "native_role": null,
+            "operands": [],
+            "inch_display_value": 0.2,
+            "native_stream": null,
+            "TypedOwner": null
+          }
+        },
+        {
+          "stage": "inch_binding",
+          "dimension": {
+            "name": "D1",
+            "value_mm": 0.16,
+            "kind": "diameter",
+            "source_text": "<MOD-DIAM>0.16",
+            "native_value": null,
+            "native_offset": null,
+            "native_role": null,
+            "operands": [],
+            "inch_display_value": null,
+            "native_stream": null,
+            "TypedOwner": null
+          },
+          "decimals": 2,
+          "named_scalars": [
+            {
+              "name": "D1",
+              "name_offset": 16205,
+              "value_offset": 16237,
+              "value": 0.004,
+              "object_id": 35,
+              "role": "driving",
+              "operands": [
+                {
+                  "offset": 16281,
+                  "kind_code": 33082,
+                  "entity_index": 0
+                }
+              ]
+            },
+            {
+              "name": "D1",
+              "name_offset": 24548,
+              "value_offset": 24580,
+              "value": 0.005,
+              "object_id": 37,
+              "role": "native",
+              "operands": []
+            }
+          ],
+          "result": {
+            "name": "D1",
+            "value_mm": null,
+            "kind": "diameter",
+            "source_text": "<MOD-DIAM>0.16",
+            "native_value": null,
+            "native_offset": null,
+            "native_role": null,
+            "operands": [],
+            "inch_display_value": 0.16,
+            "native_stream": null,
+            "TypedOwner": null
+          }
+        },
+        {
+          "stage": "inch_binding",
+          "dimension": {
+            "name": "D1",
+            "value_mm": null,
+            "kind": "depth",
+            "source_text": "0.2",
+            "native_value": null,
+            "native_offset": null,
+            "native_role": null,
+            "operands": [],
+            "inch_display_value": 0.2,
+            "native_stream": null,
+            "TypedOwner": null
+          },
+          "decimals": 2,
+          "named_scalars": [
+            {
+              "name": "D1",
+              "name_offset": 16205,
+              "value_offset": 16237,
+              "value": 0.004,
+              "object_id": 35,
+              "role": "driving",
+              "operands": [
+                {
+                  "offset": 16281,
+                  "kind_code": 33082,
+                  "entity_index": 0
+                }
+              ]
+            },
+            {
+              "name": "D1",
+              "name_offset": 24548,
+              "value_offset": 24580,
+              "value": 0.005,
+              "object_id": 37,
+              "role": "native",
+              "operands": []
+            }
+          ],
+          "result": {
+            "name": "D1",
+            "value_mm": null,
+            "kind": "depth",
+            "source_text": "0.2",
+            "native_value": null,
+            "native_offset": null,
+            "native_role": null,
+            "operands": [],
+            "inch_display_value": 0.2,
+            "native_stream": null,
+            "TypedOwner": null
+          }
+        }
+      ],
+      "native_source_comparison_sha256": "99593197541328118b8a7895beb31ccee983ce8ddd0b451dcd4e28f6ea53a51c"
+    }
+  ],
+  "original_store_and_result_unchanged": true,
+  "native_oracle_used": false,
+  "native_jobs_enqueued": 0,
+  "decoder_rule_changed": false,
+  "portable_complete": false,
+  "seconds": 27.89695759999813,
+  "raw_receipt_sha256": "4b4e6cddf93bf48e88158e767ada896803f40731a880e67ae8afdc3dd67d80d3",
+  "raw_receipt_path": "D:/KitRuns/SimpleHoleDecoderInvestigation20261205/AllArchivesFinal/Receipt.json",
+  "executed_script_sha256": "997aaf93ff7c14ecca8d4b930080013c7e7c06506fb4655f9cf95af3098e723d",
+  "script_was_uncommitted_at_execution": true,
+  "sdk_base_revision": "fef053f7d7ff3f09fb457c9d734ae4b937fe6042",
+  "failed_attempt": {
+    "path": "D:/KitRuns/SimpleHoleDecoderInvestigation20261205/AllArchives",
+    "handle": 58352,
+    "exit": 1,
+    "reason": "full ReaderEvidence detail was compared against retained CompareDocument schema before using its exact comparison boundary",
+    "sdk_source_unchanged": true
+  },
+  "projection_inventory": [
+    {
+      "sample": "solidworks:54baa3c3f6a592a7",
+      "file": "hole-simple-solidworks-baseline-a.SLDPRT",
+      "cache_artifact": "5f18e4a2fc84ed8b95390939f102b8c77c1415896ca12d332118a872c3d03677",
+      "feature_definition": "HoleFeature",
+      "hole_metadata": {
+        "diameter_mm": 6.0,
+        "length_mm": 5.0,
+        "termination_code": 0
+      },
+      "dimension_parameters": [
+        {
+          "id": "sldprt:parameter:43:D1",
+          "value": {
+            "$type": "ParameterValue",
+            "kind": {
+              "$enum": "ValueKind",
+              "value": "length"
+            },
+            "unit": "mm",
+            "value": 5.0
+          },
+          "attributes": {
+            "dimension_kind": "depth",
+            "native_operands": {
+              "$tuple": []
+            },
+            "native_role": "native",
+            "native_unit": "m",
+            "native_value": 0.005,
+            "source_text": "5"
+          }
+        },
+        {
+          "id": "sldprt:parameter:36:D1",
+          "value": {
+            "$type": "ParameterValue",
+            "kind": {
+              "$enum": "ValueKind",
+              "value": "length"
+            },
+            "unit": "mm",
+            "value": 6.0
+          },
+          "attributes": {
+            "dimension_kind": "diameter",
+            "native_operands": {
+              "$tuple": [
+                {
+                  "entity_index": 0,
+                  "kind_code": 33082,
+                  "offset": 16281
+                }
+              ]
+            },
+            "native_role": "driving",
+            "native_unit": "m",
+            "native_value": 0.006000000000000002,
+            "source_text": "<MOD-DIAM>6"
+          }
+        }
+      ]
+    },
+    {
+      "sample": "solidworks:54baa3c3f6a592a7",
+      "file": "hole-simple-solidworks-baseline-b.SLDPRT",
+      "cache_artifact": "44b2fe0240ff125b1a219763ae01fa45ffda6209c158a63fe0dbe494e3283601",
+      "feature_definition": "HoleFeature",
+      "hole_metadata": {
+        "diameter_mm": 6.0,
+        "length_mm": 5.0,
+        "termination_code": 0
+      },
+      "dimension_parameters": [
+        {
+          "id": "sldprt:parameter:43:D1",
+          "value": {
+            "$type": "ParameterValue",
+            "kind": {
+              "$enum": "ValueKind",
+              "value": "length"
+            },
+            "unit": "mm",
+            "value": 5.0
+          },
+          "attributes": {
+            "dimension_kind": "depth",
+            "native_operands": {
+              "$tuple": []
+            },
+            "native_role": "native",
+            "native_unit": "m",
+            "native_value": 0.005,
+            "source_text": "5"
+          }
+        },
+        {
+          "id": "sldprt:parameter:36:D1",
+          "value": {
+            "$type": "ParameterValue",
+            "kind": {
+              "$enum": "ValueKind",
+              "value": "length"
+            },
+            "unit": "mm",
+            "value": 6.0
+          },
+          "attributes": {
+            "dimension_kind": "diameter",
+            "native_operands": {
+              "$tuple": [
+                {
+                  "entity_index": 0,
+                  "kind_code": 33082,
+                  "offset": 16673
+                }
+              ]
+            },
+            "native_role": "driving",
+            "native_unit": "m",
+            "native_value": 0.006000000000000002,
+            "source_text": "<MOD-DIAM>6"
+          }
+        }
+      ]
+    },
+    {
+      "sample": "solidworks:54baa3c3f6a592a7",
+      "file": "hole-simple-solidworks-edit-diameter_mm-8.SLDPRT",
+      "cache_artifact": "a03def4d48bfc2f067ec1ad487e7f60d6b54d8b833a5c93c0e7c127a449ea8ad",
+      "feature_definition": "HoleFeature",
+      "hole_metadata": {
+        "diameter_mm": 8.0,
+        "length_mm": 5.0,
+        "termination_code": 0
+      },
+      "dimension_parameters": [
+        {
+          "id": "sldprt:parameter:43:D1",
+          "value": {
+            "$type": "ParameterValue",
+            "kind": {
+              "$enum": "ValueKind",
+              "value": "length"
+            },
+            "unit": "mm",
+            "value": 5.0
+          },
+          "attributes": {
+            "dimension_kind": "depth",
+            "native_operands": {
+              "$tuple": []
+            },
+            "native_role": "native",
+            "native_unit": "m",
+            "native_value": 0.005,
+            "source_text": "5"
+          }
+        },
+        {
+          "id": "sldprt:parameter:36:D1",
+          "value": {
+            "$type": "ParameterValue",
+            "kind": {
+              "$enum": "ValueKind",
+              "value": "length"
+            },
+            "unit": "mm",
+            "value": 8.0
+          },
+          "attributes": {
+            "dimension_kind": "diameter",
+            "native_operands": {
+              "$tuple": [
+                {
+                  "entity_index": 0,
+                  "kind_code": 33082,
+                  "offset": 16673
+                }
+              ]
+            },
+            "native_role": "driving",
+            "native_unit": "m",
+            "native_value": 0.008,
+            "source_text": "<MOD-DIAM>8"
+          }
+        }
+      ]
+    },
+    {
+      "sample": "solidworks:54baa3c3f6a592a7",
+      "file": "hole-simple-solidworks-through-all.SLDPRT",
+      "cache_artifact": "c0bfcc8a38843f4a1a8167a50ca0dc0cee38e3c3e229aa2a61a8b3f91bccb5a8",
+      "feature_definition": "NativeFeatureDefinition",
+      "hole_metadata": {
+        "diameter_mm": 6.0,
+        "length_mm": null,
+        "termination_code": 0
+      },
+      "dimension_parameters": [
+        {
+          "id": "sldprt:parameter:36:D1",
+          "value": {
+            "$type": "ParameterValue",
+            "kind": {
+              "$enum": "ValueKind",
+              "value": "length"
+            },
+            "unit": "mm",
+            "value": 6.0
+          },
+          "attributes": {
+            "dimension_kind": "diameter",
+            "native_operands": {
+              "$tuple": [
+                {
+                  "entity_index": 0,
+                  "kind_code": 33082,
+                  "offset": 16281
+                }
+              ]
+            },
+            "native_role": "driving",
+            "native_unit": "m",
+            "native_value": 0.006000000000000002,
+            "source_text": "<MOD-DIAM>6"
+          }
+        }
+      ]
+    },
+    {
+      "sample": "solidworks:54baa3c3f6a592a7",
+      "file": "hole-simple-solidworks-units-inch.SLDPRT",
+      "cache_artifact": "038fa1e9a6d39a5e5af79e6f215eeb59b624de90700b0be9d492b3e523bf35e2",
+      "feature_definition": "NativeFeatureDefinition",
+      "hole_metadata": {
+        "diameter_mm": null,
+        "length_mm": null,
+        "termination_code": 0
+      },
+      "dimension_parameters": [
+        {
+          "id": "sldprt:parameter:43:D1",
+          "value": {
+            "$type": "ParameterValue",
+            "kind": {
+              "$enum": "ValueKind",
+              "value": "length"
+            },
+            "unit": "in",
+            "value": 0.2
+          },
+          "attributes": {
+            "dimension_kind": "depth",
+            "native_operands": {
+              "$tuple": []
+            },
+            "native_role": "unresolved",
+            "native_unit": null,
+            "native_value": null,
+            "source_text": "0.2",
+            "unresolved_inch_dimension": true
+          }
+        },
+        {
+          "id": "sldprt:parameter:36:D1",
+          "value": {
+            "$type": "ParameterValue",
+            "kind": {
+              "$enum": "ValueKind",
+              "value": "length"
+            },
+            "unit": "in",
+            "value": 0.24
+          },
+          "attributes": {
+            "dimension_kind": "diameter",
+            "native_operands": {
+              "$tuple": []
+            },
+            "native_role": "unresolved",
+            "native_unit": null,
+            "native_value": null,
+            "source_text": "<MOD-DIAM>0.24",
+            "unresolved_inch_dimension": true
+          }
+        }
+      ]
+    },
+    {
+      "sample": "solidworks:56c018c876f0e30c",
+      "file": "hole-simple-solidworks-baseline-a.SLDPRT",
+      "cache_artifact": "24d9d927f6b2979a096f50fbcf9d897408b3deadf45c059ac6fdd24e16cd65e8",
+      "feature_definition": "HoleFeature",
+      "hole_metadata": {
+        "diameter_mm": 8.0,
+        "length_mm": 5.0,
+        "termination_code": 0
+      },
+      "dimension_parameters": [
+        {
+          "id": "sldprt:parameter:43:D1",
+          "value": {
+            "$type": "ParameterValue",
+            "kind": {
+              "$enum": "ValueKind",
+              "value": "length"
+            },
+            "unit": "mm",
+            "value": 5.0
+          },
+          "attributes": {
+            "dimension_kind": "depth",
+            "native_operands": {
+              "$tuple": []
+            },
+            "native_role": "native",
+            "native_unit": "m",
+            "native_value": 0.005,
+            "source_text": "5"
+          }
+        },
+        {
+          "id": "sldprt:parameter:36:D1",
+          "value": {
+            "$type": "ParameterValue",
+            "kind": {
+              "$enum": "ValueKind",
+              "value": "length"
+            },
+            "unit": "mm",
+            "value": 8.0
+          },
+          "attributes": {
+            "dimension_kind": "diameter",
+            "native_operands": {
+              "$tuple": [
+                {
+                  "entity_index": 0,
+                  "kind_code": 33082,
+                  "offset": 16281
+                }
+              ]
+            },
+            "native_role": "driving",
+            "native_unit": "m",
+            "native_value": 0.008,
+            "source_text": "<MOD-DIAM>8"
+          }
+        }
+      ]
+    },
+    {
+      "sample": "solidworks:56c018c876f0e30c",
+      "file": "hole-simple-solidworks-baseline-b.SLDPRT",
+      "cache_artifact": "ce7f9cb9acfbc1e386d626f17fd48e9aeb2a2f3049533be22ed6f02b78d9e12a",
+      "feature_definition": "HoleFeature",
+      "hole_metadata": {
+        "diameter_mm": 8.0,
+        "length_mm": 5.0,
+        "termination_code": 0
+      },
+      "dimension_parameters": [
+        {
+          "id": "sldprt:parameter:43:D1",
+          "value": {
+            "$type": "ParameterValue",
+            "kind": {
+              "$enum": "ValueKind",
+              "value": "length"
+            },
+            "unit": "mm",
+            "value": 5.0
+          },
+          "attributes": {
+            "dimension_kind": "depth",
+            "native_operands": {
+              "$tuple": []
+            },
+            "native_role": "native",
+            "native_unit": "m",
+            "native_value": 0.005,
+            "source_text": "5"
+          }
+        },
+        {
+          "id": "sldprt:parameter:36:D1",
+          "value": {
+            "$type": "ParameterValue",
+            "kind": {
+              "$enum": "ValueKind",
+              "value": "length"
+            },
+            "unit": "mm",
+            "value": 8.0
+          },
+          "attributes": {
+            "dimension_kind": "diameter",
+            "native_operands": {
+              "$tuple": [
+                {
+                  "entity_index": 0,
+                  "kind_code": 33082,
+                  "offset": 16673
+                }
+              ]
+            },
+            "native_role": "driving",
+            "native_unit": "m",
+            "native_value": 0.008,
+            "source_text": "<MOD-DIAM>8"
+          }
+        }
+      ]
+    },
+    {
+      "sample": "solidworks:56c018c876f0e30c",
+      "file": "hole-simple-solidworks-edit-diameter_mm-7.6.SLDPRT",
+      "cache_artifact": "a866520388415aaec6b2419b4e3c8bab7dd26efa3501e50f0422599bcd81ab86",
+      "feature_definition": "HoleFeature",
+      "hole_metadata": {
+        "diameter_mm": 7.6,
+        "length_mm": 5.0,
+        "termination_code": 0
+      },
+      "dimension_parameters": [
+        {
+          "id": "sldprt:parameter:43:D1",
+          "value": {
+            "$type": "ParameterValue",
+            "kind": {
+              "$enum": "ValueKind",
+              "value": "length"
+            },
+            "unit": "mm",
+            "value": 5.0
+          },
+          "attributes": {
+            "dimension_kind": "depth",
+            "native_operands": {
+              "$tuple": []
+            },
+            "native_role": "native",
+            "native_unit": "m",
+            "native_value": 0.005,
+            "source_text": "5"
+          }
+        },
+        {
+          "id": "sldprt:parameter:36:D1",
+          "value": {
+            "$type": "ParameterValue",
+            "kind": {
+              "$enum": "ValueKind",
+              "value": "length"
+            },
+            "unit": "mm",
+            "value": 7.6
+          },
+          "attributes": {
+            "dimension_kind": "diameter",
+            "native_operands": {
+              "$tuple": [
+                {
+                  "entity_index": 0,
+                  "kind_code": 33082,
+                  "offset": 16673
+                }
+              ]
+            },
+            "native_role": "driving",
+            "native_unit": "m",
+            "native_value": 0.0076,
+            "source_text": "<MOD-DIAM>7.6"
+          }
+        }
+      ]
+    },
+    {
+      "sample": "solidworks:56c018c876f0e30c",
+      "file": "hole-simple-solidworks-through-all.SLDPRT",
+      "cache_artifact": "35384b9cb59e5b318574b6bf5554003d9c77a0a1ac2d555382152d25cd5ab186",
+      "feature_definition": "NativeFeatureDefinition",
+      "hole_metadata": {
+        "diameter_mm": 8.0,
+        "length_mm": null,
+        "termination_code": 0
+      },
+      "dimension_parameters": [
+        {
+          "id": "sldprt:parameter:36:D1",
+          "value": {
+            "$type": "ParameterValue",
+            "kind": {
+              "$enum": "ValueKind",
+              "value": "length"
+            },
+            "unit": "mm",
+            "value": 8.0
+          },
+          "attributes": {
+            "dimension_kind": "diameter",
+            "native_operands": {
+              "$tuple": [
+                {
+                  "entity_index": 0,
+                  "kind_code": 33082,
+                  "offset": 16281
+                }
+              ]
+            },
+            "native_role": "driving",
+            "native_unit": "m",
+            "native_value": 0.008,
+            "source_text": "<MOD-DIAM>8"
+          }
+        }
+      ]
+    },
+    {
+      "sample": "solidworks:56c018c876f0e30c",
+      "file": "hole-simple-solidworks-units-inch.SLDPRT",
+      "cache_artifact": "450b6d80b5316b674f04b289b14455164c1bfcb63c731f968873f03df8b2810f",
+      "feature_definition": "NativeFeatureDefinition",
+      "hole_metadata": {
+        "diameter_mm": null,
+        "length_mm": null,
+        "termination_code": 0
+      },
+      "dimension_parameters": [
+        {
+          "id": "sldprt:parameter:43:D1",
+          "value": {
+            "$type": "ParameterValue",
+            "kind": {
+              "$enum": "ValueKind",
+              "value": "length"
+            },
+            "unit": "in",
+            "value": 0.2
+          },
+          "attributes": {
+            "dimension_kind": "depth",
+            "native_operands": {
+              "$tuple": []
+            },
+            "native_role": "unresolved",
+            "native_unit": null,
+            "native_value": null,
+            "source_text": "0.2",
+            "unresolved_inch_dimension": true
+          }
+        },
+        {
+          "id": "sldprt:parameter:36:D1",
+          "value": {
+            "$type": "ParameterValue",
+            "kind": {
+              "$enum": "ValueKind",
+              "value": "length"
+            },
+            "unit": "in",
+            "value": 0.31
+          },
+          "attributes": {
+            "dimension_kind": "diameter",
+            "native_operands": {
+              "$tuple": []
+            },
+            "native_role": "unresolved",
+            "native_unit": null,
+            "native_value": null,
+            "source_text": "<MOD-DIAM>0.31",
+            "unresolved_inch_dimension": true
+          }
+        }
+      ]
+    },
+    {
+      "sample": "solidworks:adcace132108183e",
+      "file": "hole-simple-solidworks-baseline-a.SLDPRT",
+      "cache_artifact": "75be6e6093c4dfc788ab87bc51fd22eb5f570138a238252fe7d51decab279d95",
+      "feature_definition": "HoleFeature",
+      "hole_metadata": {
+        "diameter_mm": 7.25,
+        "length_mm": 5.0,
+        "termination_code": 0
+      },
+      "dimension_parameters": [
+        {
+          "id": "sldprt:parameter:43:D1",
+          "value": {
+            "$type": "ParameterValue",
+            "kind": {
+              "$enum": "ValueKind",
+              "value": "length"
+            },
+            "unit": "mm",
+            "value": 5.0
+          },
+          "attributes": {
+            "dimension_kind": "depth",
+            "native_operands": {
+              "$tuple": []
+            },
+            "native_role": "native",
+            "native_unit": "m",
+            "native_value": 0.005,
+            "source_text": "5"
+          }
+        },
+        {
+          "id": "sldprt:parameter:36:D1",
+          "value": {
+            "$type": "ParameterValue",
+            "kind": {
+              "$enum": "ValueKind",
+              "value": "length"
+            },
+            "unit": "mm",
+            "value": 7.25
+          },
+          "attributes": {
+            "dimension_kind": "diameter",
+            "native_operands": {
+              "$tuple": [
+                {
+                  "entity_index": 0,
+                  "kind_code": 33082,
+                  "offset": 16281
+                }
+              ]
+            },
+            "native_role": "driving",
+            "native_unit": "m",
+            "native_value": 0.0072499999999999995,
+            "source_text": "<MOD-DIAM>7.25"
+          }
+        }
+      ]
+    },
+    {
+      "sample": "solidworks:adcace132108183e",
+      "file": "hole-simple-solidworks-baseline-b.SLDPRT",
+      "cache_artifact": "8bad6c907e2311c9e2c2b1acbd84ec9f5bd44ce9d13efb16b19e5e3bcb45bc51",
+      "feature_definition": "HoleFeature",
+      "hole_metadata": {
+        "diameter_mm": 7.25,
+        "length_mm": 5.0,
+        "termination_code": 0
+      },
+      "dimension_parameters": [
+        {
+          "id": "sldprt:parameter:43:D1",
+          "value": {
+            "$type": "ParameterValue",
+            "kind": {
+              "$enum": "ValueKind",
+              "value": "length"
+            },
+            "unit": "mm",
+            "value": 5.0
+          },
+          "attributes": {
+            "dimension_kind": "depth",
+            "native_operands": {
+              "$tuple": []
+            },
+            "native_role": "native",
+            "native_unit": "m",
+            "native_value": 0.005,
+            "source_text": "5"
+          }
+        },
+        {
+          "id": "sldprt:parameter:36:D1",
+          "value": {
+            "$type": "ParameterValue",
+            "kind": {
+              "$enum": "ValueKind",
+              "value": "length"
+            },
+            "unit": "mm",
+            "value": 7.25
+          },
+          "attributes": {
+            "dimension_kind": "diameter",
+            "native_operands": {
+              "$tuple": [
+                {
+                  "entity_index": 0,
+                  "kind_code": 33082,
+                  "offset": 16673
+                }
+              ]
+            },
+            "native_role": "driving",
+            "native_unit": "m",
+            "native_value": 0.0072499999999999995,
+            "source_text": "<MOD-DIAM>7.25"
+          }
+        }
+      ]
+    },
+    {
+      "sample": "solidworks:adcace132108183e",
+      "file": "hole-simple-solidworks-edit-diameter_mm-7.6125.SLDPRT",
+      "cache_artifact": "bae2a7383ec0614f02198e1e56262e1e7da654188a1773649be9874fc50c7ac5",
+      "feature_definition": "NativeFeatureDefinition",
+      "hole_metadata": {
+        "diameter_mm": null,
+        "length_mm": 5.0,
+        "termination_code": 0
+      },
+      "dimension_parameters": [
+        {
+          "id": "sldprt:parameter:43:D1",
+          "value": {
+            "$type": "ParameterValue",
+            "kind": {
+              "$enum": "ValueKind",
+              "value": "length"
+            },
+            "unit": "mm",
+            "value": 5.0
+          },
+          "attributes": {
+            "dimension_kind": "depth",
+            "native_operands": {
+              "$tuple": []
+            },
+            "native_role": "native",
+            "native_unit": "m",
+            "native_value": 0.005,
+            "source_text": "5"
+          }
+        },
+        {
+          "id": "sldprt:parameter:36:D1",
+          "value": {
+            "$type": "ParameterValue",
+            "kind": {
+              "$enum": "ValueKind",
+              "value": "length"
+            },
+            "unit": "mm",
+            "value": 7.61
+          },
+          "attributes": {
+            "dimension_kind": "diameter",
+            "native_operands": {
+              "$tuple": []
+            },
+            "native_role": "unresolved",
+            "native_unit": "m",
+            "native_value": 0.0076100000000000004,
+            "source_text": "<MOD-DIAM>7.61"
+          }
+        }
+      ]
+    },
+    {
+      "sample": "solidworks:adcace132108183e",
+      "file": "hole-simple-solidworks-through-all.SLDPRT",
+      "cache_artifact": "4f9f526f72718d8a6efe375cffc5d1794f1034239c40303d8b24e52bc001e118",
+      "feature_definition": "NativeFeatureDefinition",
+      "hole_metadata": {
+        "diameter_mm": 7.25,
+        "length_mm": null,
+        "termination_code": 0
+      },
+      "dimension_parameters": [
+        {
+          "id": "sldprt:parameter:36:D1",
+          "value": {
+            "$type": "ParameterValue",
+            "kind": {
+              "$enum": "ValueKind",
+              "value": "length"
+            },
+            "unit": "mm",
+            "value": 7.25
+          },
+          "attributes": {
+            "dimension_kind": "diameter",
+            "native_operands": {
+              "$tuple": [
+                {
+                  "entity_index": 0,
+                  "kind_code": 33082,
+                  "offset": 16281
+                }
+              ]
+            },
+            "native_role": "driving",
+            "native_unit": "m",
+            "native_value": 0.0072499999999999995,
+            "source_text": "<MOD-DIAM>7.25"
+          }
+        }
+      ]
+    },
+    {
+      "sample": "solidworks:adcace132108183e",
+      "file": "hole-simple-solidworks-units-inch.SLDPRT",
+      "cache_artifact": "50e061676737b5a835bb253057f6d72a04b57c630f0b668eac3fb096b5a1ec4c",
+      "feature_definition": "NativeFeatureDefinition",
+      "hole_metadata": {
+        "diameter_mm": null,
+        "length_mm": null,
+        "termination_code": 0
+      },
+      "dimension_parameters": [
+        {
+          "id": "sldprt:parameter:43:D1",
+          "value": {
+            "$type": "ParameterValue",
+            "kind": {
+              "$enum": "ValueKind",
+              "value": "length"
+            },
+            "unit": "in",
+            "value": 0.2
+          },
+          "attributes": {
+            "dimension_kind": "depth",
+            "native_operands": {
+              "$tuple": []
+            },
+            "native_role": "unresolved",
+            "native_unit": null,
+            "native_value": null,
+            "source_text": "0.2",
+            "unresolved_inch_dimension": true
+          }
+        },
+        {
+          "id": "sldprt:parameter:36:D1",
+          "value": {
+            "$type": "ParameterValue",
+            "kind": {
+              "$enum": "ValueKind",
+              "value": "length"
+            },
+            "unit": "in",
+            "value": 0.29
+          },
+          "attributes": {
+            "dimension_kind": "diameter",
+            "native_operands": {
+              "$tuple": []
+            },
+            "native_role": "unresolved",
+            "native_unit": null,
+            "native_value": null,
+            "source_text": "<MOD-DIAM>0.29",
+            "unresolved_inch_dimension": true
+          }
+        }
+      ]
+    },
+    {
+      "sample": "solidworks:da6ab4a5b7f39de2",
+      "file": "hole-simple-solidworks-baseline-a.SLDPRT",
+      "cache_artifact": "c0350dabab1d80d11fe006635039617773fa45b35d7364489a78d2a3bb301f58",
+      "feature_definition": "HoleFeature",
+      "hole_metadata": {
+        "diameter_mm": 4.0,
+        "length_mm": 5.0,
+        "termination_code": 0
+      },
+      "dimension_parameters": [
+        {
+          "id": "sldprt:parameter:43:D1",
+          "value": {
+            "$type": "ParameterValue",
+            "kind": {
+              "$enum": "ValueKind",
+              "value": "length"
+            },
+            "unit": "mm",
+            "value": 5.0
+          },
+          "attributes": {
+            "dimension_kind": "depth",
+            "native_operands": {
+              "$tuple": []
+            },
+            "native_role": "native",
+            "native_unit": "m",
+            "native_value": 0.005,
+            "source_text": "5"
+          }
+        },
+        {
+          "id": "sldprt:parameter:36:D1",
+          "value": {
+            "$type": "ParameterValue",
+            "kind": {
+              "$enum": "ValueKind",
+              "value": "length"
+            },
+            "unit": "mm",
+            "value": 4.0
+          },
+          "attributes": {
+            "dimension_kind": "diameter",
+            "native_operands": {
+              "$tuple": [
+                {
+                  "entity_index": 0,
+                  "kind_code": 33082,
+                  "offset": 16281
+                }
+              ]
+            },
+            "native_role": "driving",
+            "native_unit": "m",
+            "native_value": 0.004,
+            "source_text": "<MOD-DIAM>4"
+          }
+        }
+      ]
+    },
+    {
+      "sample": "solidworks:da6ab4a5b7f39de2",
+      "file": "hole-simple-solidworks-baseline-b.SLDPRT",
+      "cache_artifact": "bc968030d081f493207ae6a2cf32bdd64ab323dd5cc1b1e123a9345560985009",
+      "feature_definition": "HoleFeature",
+      "hole_metadata": {
+        "diameter_mm": 4.0,
+        "length_mm": 5.0,
+        "termination_code": 0
+      },
+      "dimension_parameters": [
+        {
+          "id": "sldprt:parameter:43:D1",
+          "value": {
+            "$type": "ParameterValue",
+            "kind": {
+              "$enum": "ValueKind",
+              "value": "length"
+            },
+            "unit": "mm",
+            "value": 5.0
+          },
+          "attributes": {
+            "dimension_kind": "depth",
+            "native_operands": {
+              "$tuple": []
+            },
+            "native_role": "native",
+            "native_unit": "m",
+            "native_value": 0.005,
+            "source_text": "5"
+          }
+        },
+        {
+          "id": "sldprt:parameter:36:D1",
+          "value": {
+            "$type": "ParameterValue",
+            "kind": {
+              "$enum": "ValueKind",
+              "value": "length"
+            },
+            "unit": "mm",
+            "value": 4.0
+          },
+          "attributes": {
+            "dimension_kind": "diameter",
+            "native_operands": {
+              "$tuple": [
+                {
+                  "entity_index": 0,
+                  "kind_code": 33082,
+                  "offset": 16673
+                }
+              ]
+            },
+            "native_role": "driving",
+            "native_unit": "m",
+            "native_value": 0.004,
+            "source_text": "<MOD-DIAM>4"
+          }
+        }
+      ]
+    },
+    {
+      "sample": "solidworks:da6ab4a5b7f39de2",
+      "file": "hole-simple-solidworks-edit-diameter_mm-4.2.SLDPRT",
+      "cache_artifact": "deb136da20ed64d80fe16eecde9874dc5a46444375afeedb6b62a24c342d4216",
+      "feature_definition": "HoleFeature",
+      "hole_metadata": {
+        "diameter_mm": 4.2,
+        "length_mm": 5.0,
+        "termination_code": 0
+      },
+      "dimension_parameters": [
+        {
+          "id": "sldprt:parameter:43:D1",
+          "value": {
+            "$type": "ParameterValue",
+            "kind": {
+              "$enum": "ValueKind",
+              "value": "length"
+            },
+            "unit": "mm",
+            "value": 5.0
+          },
+          "attributes": {
+            "dimension_kind": "depth",
+            "native_operands": {
+              "$tuple": []
+            },
+            "native_role": "native",
+            "native_unit": "m",
+            "native_value": 0.005,
+            "source_text": "5"
+          }
+        },
+        {
+          "id": "sldprt:parameter:36:D1",
+          "value": {
+            "$type": "ParameterValue",
+            "kind": {
+              "$enum": "ValueKind",
+              "value": "length"
+            },
+            "unit": "mm",
+            "value": 4.2
+          },
+          "attributes": {
+            "dimension_kind": "diameter",
+            "native_operands": {
+              "$tuple": [
+                {
+                  "entity_index": 0,
+                  "kind_code": 33082,
+                  "offset": 16673
+                }
+              ]
+            },
+            "native_role": "driving",
+            "native_unit": "m",
+            "native_value": 0.004200000000000001,
+            "source_text": "<MOD-DIAM>4.2"
+          }
+        }
+      ]
+    },
+    {
+      "sample": "solidworks:da6ab4a5b7f39de2",
+      "file": "hole-simple-solidworks-through-all.SLDPRT",
+      "cache_artifact": "c65803c61b956f54920a2b90904ee327f3c6dba4f7fbfa4f6e706528692fd981",
+      "feature_definition": "NativeFeatureDefinition",
+      "hole_metadata": {
+        "diameter_mm": 4.0,
+        "length_mm": null,
+        "termination_code": 0
+      },
+      "dimension_parameters": [
+        {
+          "id": "sldprt:parameter:36:D1",
+          "value": {
+            "$type": "ParameterValue",
+            "kind": {
+              "$enum": "ValueKind",
+              "value": "length"
+            },
+            "unit": "mm",
+            "value": 4.0
+          },
+          "attributes": {
+            "dimension_kind": "diameter",
+            "native_operands": {
+              "$tuple": [
+                {
+                  "entity_index": 0,
+                  "kind_code": 33082,
+                  "offset": 16281
+                }
+              ]
+            },
+            "native_role": "driving",
+            "native_unit": "m",
+            "native_value": 0.004,
+            "source_text": "<MOD-DIAM>4"
+          }
+        }
+      ]
+    },
+    {
+      "sample": "solidworks:da6ab4a5b7f39de2",
+      "file": "hole-simple-solidworks-units-inch.SLDPRT",
+      "cache_artifact": "593b4dae1413f3cc56dd2a6fc4f9ca426aa45834b1f44a2fd5c3ca0527c7ef78",
+      "feature_definition": "NativeFeatureDefinition",
+      "hole_metadata": {
+        "diameter_mm": null,
+        "length_mm": null,
+        "termination_code": 0
+      },
+      "dimension_parameters": [
+        {
+          "id": "sldprt:parameter:43:D1",
+          "value": {
+            "$type": "ParameterValue",
+            "kind": {
+              "$enum": "ValueKind",
+              "value": "length"
+            },
+            "unit": "in",
+            "value": 0.2
+          },
+          "attributes": {
+            "dimension_kind": "depth",
+            "native_operands": {
+              "$tuple": []
+            },
+            "native_role": "unresolved",
+            "native_unit": null,
+            "native_value": null,
+            "source_text": "0.2",
+            "unresolved_inch_dimension": true
+          }
+        },
+        {
+          "id": "sldprt:parameter:36:D1",
+          "value": {
+            "$type": "ParameterValue",
+            "kind": {
+              "$enum": "ValueKind",
+              "value": "length"
+            },
+            "unit": "in",
+            "value": 0.16
+          },
+          "attributes": {
+            "dimension_kind": "diameter",
+            "native_operands": {
+              "$tuple": []
+            },
+            "native_role": "unresolved",
+            "native_unit": null,
+            "native_value": null,
+            "source_text": "<MOD-DIAM>0.16",
+            "unresolved_inch_dimension": true
+          }
+        }
+      ]
+    }
+  ],
+  "analysis_capability": {
+    "command": "npx -y rea-agents@6.7.0 doctor --client codex --json",
+    "exit_code": 1,
+    "raw_sha256": "2abdb56a4539036eb3142d57edadaa321582c082911aba34286e5306353eb37f",
+    "healthy": false,
+    "scope_checks": [
+      {
+        "name": "node",
+        "ok": true,
+        "classification": "healthy"
+      },
+      {
+        "name": "registration:codex",
+        "ok": false,
+        "classification": "config_drift"
+      }
+    ],
+    "analysis_engines": [
+      {
+        "name": "hopper",
+        "ok": false,
+        "classification": "missing_analysis_engine"
+      },
+      {
+        "name": "ghidra",
+        "ok": false,
+        "classification": "missing_analysis_engine"
+      },
+      {
+        "name": "ida-registration",
+        "ok": false,
+        "classification": "missing_analysis_engine"
+      }
+    ],
+    "setup_or_configuration_changed": false
+  }
+}

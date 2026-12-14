@@ -2,6 +2,8 @@ import os as OsTools
 import subprocess as ProcessTools
 from pathlib import Path
 from tests.Policy.GeneratedCoverage.CopyPlan import CopyPlan
+from tests.Policy.GeneratedCoverage.CommitPlan import CommitPlan
+from tests.Policy.GeneratedCoverage.SeedRevision import SeedRevision
 
 
 # real project inputs and isolated git objects exercise reconstruction without changing checkout state or publishing refs
@@ -39,6 +41,7 @@ def CreatePlan(TempPath: Path, CaseName: str) -> tuple[str, str, dict[str, str]]
         ["git", "read-tree", Revision], cwd=TempPath, env=EnvState, check=False
     )
     assert ProcessInfo.returncode == 0, ProcessInfo.stderr
+    Revision = SeedRevision(RootPath, TempPath, Revision, EnvState)
     FileNames = CopyPlan(RootPath, TempPath, CaseName, EnvState)
     ProcessInfo = ProcessTools.run(
         ["git", "add", "--", *FileNames], cwd=TempPath, env=EnvState, check=False
@@ -64,21 +67,5 @@ def CreatePlan(TempPath: Path, CaseName: str) -> tuple[str, str, dict[str, str]]
             check=False,
         )
         assert ProcessInfo.returncode == 0, ProcessInfo.stderr
-    TreeName = ProcessTools.run(
-        ["git", "write-tree"],
-        cwd=TempPath,
-        env=EnvState,
-        capture_output=True,
-        text=True,
-        check=True,
-    ).stdout.strip()
-    HeadSha = ProcessTools.run(
-        ["git", "commit-tree", TreeName, "-p", Revision],
-        input="coverage process\n",
-        cwd=TempPath,
-        env=EnvState,
-        capture_output=True,
-        text=True,
-        check=True,
-    ).stdout.strip()
+    HeadSha = CommitPlan(TempPath, Revision, EnvState)
     return Revision, HeadSha, EnvState

@@ -1,0 +1,224 @@
+{
+  "after_reason_counts": {
+    "complete_source_inventory_comparison_not_established": 16,
+    "direction_frame_operation_require_independent_evidence": 16,
+    "native_acceptance_unavailable": 16,
+    "native_only_record": 416,
+    "native_source_comparison_missing_native_name": 16,
+    "reader_diagnostic": 16,
+    "retained_bytes_are_not_portable_semantics": 432
+  },
+  "after_total": 928,
+  "archives": [
+    {
+      "after_count": 58,
+      "before_count": 58,
+      "file": "move-body-solidworks-baseline-a.SLDPRT",
+      "neutral_unchanged": true,
+      "sample": "solidworks:1a548a0877538707",
+      "source_sha256": "acdf0da47bae4089303220f8d6fd0d7f3afdd6a366ce5f5f61f1b685d8ff74ee"
+    },
+    {
+      "after_count": 58,
+      "before_count": 58,
+      "file": "move-body-solidworks-baseline-b.SLDPRT",
+      "neutral_unchanged": true,
+      "sample": "solidworks:1a548a0877538707",
+      "source_sha256": "15992a6d1a8981df85fbf5e44c5cb4667e706486710fe6f8efc577b4d1f10041"
+    },
+    {
+      "after_count": 58,
+      "before_count": 58,
+      "file": "move-body-solidworks-edit-dx_mm-19.SLDPRT",
+      "neutral_unchanged": true,
+      "sample": "solidworks:1a548a0877538707",
+      "source_sha256": "b75eba31947be8e02e42a92fe99a62fefdf55b81f915c57bb01724210b891b81"
+    },
+    {
+      "after_count": 58,
+      "before_count": 58,
+      "file": "move-body-solidworks-units-inch.SLDPRT",
+      "neutral_unchanged": true,
+      "sample": "solidworks:1a548a0877538707",
+      "source_sha256": "64d89b39f0a3793e448ca67f80d35f8d557b350389fdf7134c2d5cfed05eace5"
+    },
+    {
+      "after_count": 58,
+      "before_count": 58,
+      "file": "move-body-solidworks-baseline-a.SLDPRT",
+      "neutral_unchanged": true,
+      "sample": "solidworks:2ee856fdb8ccab8b",
+      "source_sha256": "6157558c17f12c4d42cf86a195a015efc702c463801f1d8dc0b4b5f2e4b74d26"
+    },
+    {
+      "after_count": 58,
+      "before_count": 58,
+      "file": "move-body-solidworks-baseline-b.SLDPRT",
+      "neutral_unchanged": true,
+      "sample": "solidworks:2ee856fdb8ccab8b",
+      "source_sha256": "8f20262e24ff5042d050d69bfc97279953ce4f61d13e93d136340bc0818d53db"
+    },
+    {
+      "after_count": 58,
+      "before_count": 58,
+      "file": "move-body-solidworks-edit-dx_mm-5.25.SLDPRT",
+      "neutral_unchanged": true,
+      "sample": "solidworks:2ee856fdb8ccab8b",
+      "source_sha256": "afbb2cf538a3251a45a09e0c720cc80d7a913673e18e65de764dd1888c0a571c"
+    },
+    {
+      "after_count": 58,
+      "before_count": 58,
+      "file": "move-body-solidworks-units-inch.SLDPRT",
+      "neutral_unchanged": true,
+      "sample": "solidworks:2ee856fdb8ccab8b",
+      "source_sha256": "8daa1518cccd1d97fe427f860e4e974ef7dbbf7bc3fef89a9b86ce8d05c06a2f"
+    },
+    {
+      "after_count": 58,
+      "before_count": 58,
+      "file": "move-body-solidworks-baseline-a.SLDPRT",
+      "neutral_unchanged": true,
+      "sample": "solidworks:4d00930e6fc9acf2",
+      "source_sha256": "83623736cc4afe0713ad6b307a12d264f46837588717bbe5c197322acf0d6431"
+    },
+    {
+      "after_count": 58,
+      "before_count": 58,
+      "file": "move-body-solidworks-baseline-b.SLDPRT",
+      "neutral_unchanged": true,
+      "sample": "solidworks:4d00930e6fc9acf2",
+      "source_sha256": "bff9e0b8ab002c006a45815b5659cdb63f9230cfb54f361aefdb91102736db7b"
+    },
+    {
+      "after_count": 58,
+      "before_count": 58,
+      "file": "move-body-solidworks-edit-dx_mm-15.SLDPRT",
+      "neutral_unchanged": true,
+      "sample": "solidworks:4d00930e6fc9acf2",
+      "source_sha256": "8ac37f6a6f00f732a1da1b8372ade7b15a7fe820eafb764aa7cbb34f46dd2b89"
+    },
+    {
+      "after_count": 58,
+      "before_count": 58,
+      "file": "move-body-solidworks-units-inch.SLDPRT",
+      "neutral_unchanged": true,
+      "sample": "solidworks:4d00930e6fc9acf2",
+      "source_sha256": "e866de3e58b6f5130b3d660abc082aede50f339c2361df13fa426a049e9eb9f0"
+    },
+    {
+      "after_count": 58,
+      "before_count": 58,
+      "file": "move-body-solidworks-baseline-a.SLDPRT",
+      "neutral_unchanged": true,
+      "sample": "solidworks:99489a5ceb1c9118",
+      "source_sha256": "aa6d4fff62ea65aa4cccfc551da3b04cc22f9035b00ee36ade9d4e746fc7c861"
+    },
+    {
+      "after_count": 58,
+      "before_count": 58,
+      "file": "move-body-solidworks-baseline-b.SLDPRT",
+      "neutral_unchanged": true,
+      "sample": "solidworks:99489a5ceb1c9118",
+      "source_sha256": "7753b75ffcc65c50382e1afb9745172a09794600a53f2f375debea5f3aec67e5"
+    },
+    {
+      "after_count": 58,
+      "before_count": 60,
+      "file": "move-body-solidworks-edit-dx_mm-13.125.SLDPRT",
+      "neutral_unchanged": false,
+      "sample": "solidworks:99489a5ceb1c9118",
+      "source_sha256": "909206f85dfab2a01eb5ac173c45da5038b4ac39562c5a6847efdf9fa31ce726"
+    },
+    {
+      "after_count": 58,
+      "before_count": 58,
+      "file": "move-body-solidworks-units-inch.SLDPRT",
+      "neutral_unchanged": true,
+      "sample": "solidworks:99489a5ceb1c9118",
+      "source_sha256": "a004e3f40518c01fc92104b265fcfc22929ac388e24eee6ba63f67f8655d4387"
+    }
+  ],
+  "before_reason_counts": {
+    "complete_source_inventory_comparison_not_established": 16,
+    "direction_frame_operation_require_independent_evidence": 16,
+    "native_acceptance_unavailable": 16,
+    "native_only_record": 417,
+    "native_source_comparison_missing_native_name": 16,
+    "reader_diagnostic": 16,
+    "retained_bytes_are_not_portable_semantics": 433
+  },
+  "before_total": 930,
+  "changed_archives": [
+    {
+      "definition": {
+        "$type": "MoveBodyFeature",
+        "copy": false,
+        "translation": {
+          "$type": "Vector3",
+          "x": 13.125,
+          "y": 0.0,
+          "z": 0.0
+        }
+      },
+      "file": "move-body-solidworks-edit-dx_mm-13.125.SLDPRT",
+      "parameter_attributes": {
+        "dimension_kind": "length",
+        "native_operands": {
+          "$tuple": []
+        },
+        "native_role": "native",
+        "native_unit": "m",
+        "native_value": 0.013125,
+        "source_text": "13.13"
+      },
+      "parameter_value": {
+        "$type": "ParameterValue",
+        "kind": {
+          "$enum": "ValueKind",
+          "value": "length"
+        },
+        "unit": "mm",
+        "value": 13.125
+      },
+      "provenance": {
+        "$type": "Provenance",
+        "adapter": "solidworks.sldprt",
+        "attributes": {},
+        "confidence": 1.0,
+        "native_id": "39:D1",
+        "spans": {
+          "$tuple": [
+            {
+              "$type": "ProvenanceSpan",
+              "length": 8,
+              "offset": 17400,
+              "record_kind": "dimension-scalar",
+              "stream": "Contents/Config-0-ResolvedFeatures"
+            }
+          ]
+        }
+      },
+      "sample": "solidworks:99489a5ceb1c9118",
+      "source_sha256": "909206f85dfab2a01eb5ac173c45da5038b4ac39562c5a6847efdf9fa31ce726"
+    }
+  ],
+  "decoder_identity_sha256": "9c64a0cc2c9d07bbb304979f3a29590363f144473292f28165f1391dc5d07594",
+  "native_acceptance": "not_established",
+  "native_recapture": false,
+  "original_catalogue_sha256": "b92402c47c3b75095f976abf04811760170030188b08197d8a5bd91039441734",
+  "original_plan_sha256": "a2f61e11d7ccb12928511e5f0f2bdc53f24bf18d87e6dfdea74accf608e620de",
+  "portable_complete": false,
+  "remaining_root_causes": {
+    "complete_source_inventory_comparison_not_established": "complete inventory comparison is not yet established",
+    "direction_frame_operation_require_independent_evidence": "seed extrusion direction frame and operation require independent semantic evidence",
+    "native_acceptance_unavailable": "source native qualification does not attest SDK conversion output",
+    "native_only_record": "structural and unsupported native record semantics remain",
+    "native_source_comparison_missing_native_name": "unnamed Exploded Views receives a reader fallback display label",
+    "reader_diagnostic": "part properties require a compatible native property manager",
+    "retained_bytes_are_not_portable_semantics": "opaque source bytes and native payloads remain"
+  },
+  "replay_sha256": "4c5820ecdecf995b0c9856f875a6b3106948c06e69d23786f71013d82ecd7a3f",
+  "schema": 1,
+  "scope_id": "A08c-MoveBodyDecode"
+}

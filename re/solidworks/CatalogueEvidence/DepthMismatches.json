@@ -1,0 +1,719 @@
+{
+  "status": "source_fingerprinted_offline_replay",
+  "sdk_base_revision": "734bdc6c3236733cab1feb4538a53979e1f9902f",
+  "reader_source_sha256": "0afaa034616f5f662ca6709e005456b16eaa3ca6c74696f77f697f7dfe4252b2",
+  "replay_tool_sha256": "bb1a48aaccccd21c83fbb9c453234e034d57aa913722ab9a5371ae873a8d63b1",
+  "summary_sha256": "fe88ff519bb5b5823fbe7bfdbb2afe9c3e1b6b28332ba4a9a43f8c6a87f1e3e8",
+  "portable_complete": false,
+  "native_acceptance": "not_established",
+  "mismatches": [
+    {
+      "file": "extrude-offset-start-solidworks-basis-xz.SLDPRT",
+      "variant": "basis-xz",
+      "sample_id": "solidworks:0984c28632171204",
+      "report_sha256": "ce32d0f252a794f10162c3eb6e74bd6d3831e04aefd95aa70e06938db9a0b8ff",
+      "capture_result_sha256": "89943ca56e6e28c8989be85d4686f5ac7f69b6a74fb08e84b60a8f49d9ea1a0b",
+      "bundle_artifact": "bundle.0",
+      "bundle_sha256": "4bed216542609130fd883c4fbf9ccc688abdf687d54f790afaf352f93367a430",
+      "source_sha256": "984cca8b11b5259bb5e76b4e72256624803939c43cdfaae66007346c692fa3d0",
+      "result_path": ".rescratch/NativeCaptureEvidenceBinding/.rescratch/ReplaySourceBound/Session0000/result.json",
+      "result_sha256": "b3f1fd4da865016b59f0f1ac72cd03d86b3e9063127b7402d6aee3c56f0013d4",
+      "comparison": {
+        "absolute_tolerance_mm": 1e-10,
+        "native_mm": 10.0,
+        "path": "/feature_timeline/$tuple/25/definition/length/value",
+        "reader_mm": 5.0,
+        "relative_tolerance": 1e-10,
+        "scope": "primary_extrusion_depth_only",
+        "status": "mismatch"
+      },
+      "case_sha256": "0984c2863217120421f2631f8c8680ed87aac9d099161e06c7e7542a2e90aac9",
+      "case_recipe": "extrude-offset-start",
+      "case_parameters": {
+        "depth_mm": 10.0,
+        "height_mm": 26.0,
+        "offset_mm": 5.0,
+        "width_mm": 40.0
+      },
+      "case_pointer": "/result/records/cases/solidworks:0984c28632171204/case"
+    },
+    {
+      "file": "extrude-offset-start-solidworks-direction-negative.SLDPRT",
+      "variant": "direction-negative",
+      "sample_id": "solidworks:0984c28632171204",
+      "report_sha256": "ce32d0f252a794f10162c3eb6e74bd6d3831e04aefd95aa70e06938db9a0b8ff",
+      "capture_result_sha256": "89943ca56e6e28c8989be85d4686f5ac7f69b6a74fb08e84b60a8f49d9ea1a0b",
+      "bundle_artifact": "bundle.0",
+      "bundle_sha256": "4bed216542609130fd883c4fbf9ccc688abdf687d54f790afaf352f93367a430",
+      "source_sha256": "0437e24c9f95fdb34618fa88fae3d1c9ee25f06e94f902fc2bdca284059cee88",
+      "result_path": ".rescratch/NativeCaptureEvidenceBinding/.rescratch/ReplaySourceBound/Session0000/result.json",
+      "result_sha256": "b3f1fd4da865016b59f0f1ac72cd03d86b3e9063127b7402d6aee3c56f0013d4",
+      "comparison": {
+        "absolute_tolerance_mm": 1e-10,
+        "native_mm": 10.0,
+        "path": "/feature_timeline/$tuple/25/definition/length/value",
+        "reader_mm": 5.0,
+        "relative_tolerance": 1e-10,
+        "scope": "primary_extrusion_depth_only",
+        "status": "mismatch"
+      },
+      "case_sha256": "0984c2863217120421f2631f8c8680ed87aac9d099161e06c7e7542a2e90aac9",
+      "case_recipe": "extrude-offset-start",
+      "case_parameters": {
+        "depth_mm": 10.0,
+        "height_mm": 26.0,
+        "offset_mm": 5.0,
+        "width_mm": 40.0
+      },
+      "case_pointer": "/result/records/cases/solidworks:0984c28632171204/case"
+    },
+    {
+      "file": "extrude-thin-solidworks-baseline-b.SLDPRT",
+      "variant": "baseline-b",
+      "sample_id": "solidworks:29c1e59beb3cb368",
+      "report_sha256": "ce32d0f252a794f10162c3eb6e74bd6d3831e04aefd95aa70e06938db9a0b8ff",
+      "capture_result_sha256": "89943ca56e6e28c8989be85d4686f5ac7f69b6a74fb08e84b60a8f49d9ea1a0b",
+      "bundle_artifact": "bundle.10",
+      "bundle_sha256": "2d1e62e9bd2e445a55e101eeba51ea8a946066e9b3f775ad56e16f70e0f9041e",
+      "source_sha256": "3d38df6929773876ed4ed1a652c50c57eca00cacfce627ce3615325b7c3a0c51",
+      "result_path": ".rescratch/NativeCaptureEvidenceBinding/.rescratch/ReplaySourceBound/Session0002/result.json",
+      "result_sha256": "4b235d9c5087d8814c2a2ce389b707dff0d9992030c5f9dc6a441f9e388f6fe5",
+      "comparison": {
+        "absolute_tolerance_mm": 1e-10,
+        "native_mm": 10.0,
+        "path": "/feature_timeline/$tuple/25/definition/length/value",
+        "reader_mm": 2.0,
+        "relative_tolerance": 1e-10,
+        "scope": "primary_extrusion_depth_only",
+        "status": "mismatch"
+      },
+      "case_sha256": "29c1e59beb3cb368d3c2d212a07e0d4daec2e9afb42bce1962370906fdec6693",
+      "case_recipe": "extrude-thin",
+      "case_parameters": {
+        "depth_mm": 10.0,
+        "length_mm": 40.0,
+        "thickness_mm": 2.0
+      },
+      "case_pointer": "/result/records/cases/solidworks:29c1e59beb3cb368/case"
+    },
+    {
+      "file": "extrude-thin-solidworks-basis-yz.SLDPRT",
+      "variant": "basis-yz",
+      "sample_id": "solidworks:29c1e59beb3cb368",
+      "report_sha256": "ce32d0f252a794f10162c3eb6e74bd6d3831e04aefd95aa70e06938db9a0b8ff",
+      "capture_result_sha256": "89943ca56e6e28c8989be85d4686f5ac7f69b6a74fb08e84b60a8f49d9ea1a0b",
+      "bundle_artifact": "bundle.10",
+      "bundle_sha256": "2d1e62e9bd2e445a55e101eeba51ea8a946066e9b3f775ad56e16f70e0f9041e",
+      "source_sha256": "50c03daa3c1a7c45f300475adf85babdd03d85572a126f8e7a4b91eb3e67b603",
+      "result_path": ".rescratch/NativeCaptureEvidenceBinding/.rescratch/ReplaySourceBound/Session0002/result.json",
+      "result_sha256": "4b235d9c5087d8814c2a2ce389b707dff0d9992030c5f9dc6a441f9e388f6fe5",
+      "comparison": {
+        "absolute_tolerance_mm": 1e-10,
+        "native_mm": 10.0,
+        "path": "/feature_timeline/$tuple/25/definition/length/value",
+        "reader_mm": 2.0,
+        "relative_tolerance": 1e-10,
+        "scope": "primary_extrusion_depth_only",
+        "status": "mismatch"
+      },
+      "case_sha256": "29c1e59beb3cb368d3c2d212a07e0d4daec2e9afb42bce1962370906fdec6693",
+      "case_recipe": "extrude-thin",
+      "case_parameters": {
+        "depth_mm": 10.0,
+        "length_mm": 40.0,
+        "thickness_mm": 2.0
+      },
+      "case_pointer": "/result/records/cases/solidworks:29c1e59beb3cb368/case"
+    },
+    {
+      "file": "extrude-thin-solidworks-edit-depth_mm-10.5.SLDPRT",
+      "variant": "edit-depth_mm-10.5",
+      "sample_id": "solidworks:29c1e59beb3cb368",
+      "report_sha256": "ce32d0f252a794f10162c3eb6e74bd6d3831e04aefd95aa70e06938db9a0b8ff",
+      "capture_result_sha256": "89943ca56e6e28c8989be85d4686f5ac7f69b6a74fb08e84b60a8f49d9ea1a0b",
+      "bundle_artifact": "bundle.10",
+      "bundle_sha256": "2d1e62e9bd2e445a55e101eeba51ea8a946066e9b3f775ad56e16f70e0f9041e",
+      "source_sha256": "0f164469908d2d014bc7e7828cb114a3f4765b2593a918a23f3991cc00431d6b",
+      "result_path": ".rescratch/NativeCaptureEvidenceBinding/.rescratch/ReplaySourceBound/Session0002/result.json",
+      "result_sha256": "4b235d9c5087d8814c2a2ce389b707dff0d9992030c5f9dc6a441f9e388f6fe5",
+      "comparison": {
+        "absolute_tolerance_mm": 1e-10,
+        "native_mm": 10.5,
+        "path": "/feature_timeline/$tuple/25/definition/length/value",
+        "reader_mm": 2.0,
+        "relative_tolerance": 1e-10,
+        "scope": "primary_extrusion_depth_only",
+        "status": "mismatch"
+      },
+      "case_sha256": "29c1e59beb3cb368d3c2d212a07e0d4daec2e9afb42bce1962370906fdec6693",
+      "case_recipe": "extrude-thin",
+      "case_parameters": {
+        "depth_mm": 10.0,
+        "length_mm": 40.0,
+        "thickness_mm": 2.0
+      },
+      "case_pointer": "/result/records/cases/solidworks:29c1e59beb3cb368/case"
+    },
+    {
+      "file": "extrude-thin-solidworks-edit-length_mm-42.SLDPRT",
+      "variant": "edit-length_mm-42",
+      "sample_id": "solidworks:29c1e59beb3cb368",
+      "report_sha256": "ce32d0f252a794f10162c3eb6e74bd6d3831e04aefd95aa70e06938db9a0b8ff",
+      "capture_result_sha256": "89943ca56e6e28c8989be85d4686f5ac7f69b6a74fb08e84b60a8f49d9ea1a0b",
+      "bundle_artifact": "bundle.10",
+      "bundle_sha256": "2d1e62e9bd2e445a55e101eeba51ea8a946066e9b3f775ad56e16f70e0f9041e",
+      "source_sha256": "14a5fb4ff39f6b87bba72b6e1a9836f8fdd52d94726757d2dbaa042a81ae395f",
+      "result_path": ".rescratch/NativeCaptureEvidenceBinding/.rescratch/ReplaySourceBound/Session0002/result.json",
+      "result_sha256": "4b235d9c5087d8814c2a2ce389b707dff0d9992030c5f9dc6a441f9e388f6fe5",
+      "comparison": {
+        "absolute_tolerance_mm": 1e-10,
+        "native_mm": 10.0,
+        "path": "/feature_timeline/$tuple/25/definition/length/value",
+        "reader_mm": 2.0,
+        "relative_tolerance": 1e-10,
+        "scope": "primary_extrusion_depth_only",
+        "status": "mismatch"
+      },
+      "case_sha256": "29c1e59beb3cb368d3c2d212a07e0d4daec2e9afb42bce1962370906fdec6693",
+      "case_recipe": "extrude-thin",
+      "case_parameters": {
+        "depth_mm": 10.0,
+        "length_mm": 40.0,
+        "thickness_mm": 2.0
+      },
+      "case_pointer": "/result/records/cases/solidworks:29c1e59beb3cb368/case"
+    },
+    {
+      "file": "extrude-thin-solidworks-edit-thickness_mm-3.SLDPRT",
+      "variant": "edit-thickness_mm-3",
+      "sample_id": "solidworks:29c1e59beb3cb368",
+      "report_sha256": "ce32d0f252a794f10162c3eb6e74bd6d3831e04aefd95aa70e06938db9a0b8ff",
+      "capture_result_sha256": "89943ca56e6e28c8989be85d4686f5ac7f69b6a74fb08e84b60a8f49d9ea1a0b",
+      "bundle_artifact": "bundle.10",
+      "bundle_sha256": "2d1e62e9bd2e445a55e101eeba51ea8a946066e9b3f775ad56e16f70e0f9041e",
+      "source_sha256": "8c1e305723f1fc7ff5e6abc5e0dde5a7045df26ddf554cb37bf8c66058f5b9ca",
+      "result_path": ".rescratch/NativeCaptureEvidenceBinding/.rescratch/ReplaySourceBound/Session0002/result.json",
+      "result_sha256": "4b235d9c5087d8814c2a2ce389b707dff0d9992030c5f9dc6a441f9e388f6fe5",
+      "comparison": {
+        "absolute_tolerance_mm": 1e-10,
+        "native_mm": 10.0,
+        "path": "/feature_timeline/$tuple/25/definition/length/value",
+        "reader_mm": 3.0,
+        "relative_tolerance": 1e-10,
+        "scope": "primary_extrusion_depth_only",
+        "status": "mismatch"
+      },
+      "case_sha256": "29c1e59beb3cb368d3c2d212a07e0d4daec2e9afb42bce1962370906fdec6693",
+      "case_recipe": "extrude-thin",
+      "case_parameters": {
+        "depth_mm": 10.0,
+        "length_mm": 40.0,
+        "thickness_mm": 2.0
+      },
+      "case_pointer": "/result/records/cases/solidworks:29c1e59beb3cb368/case"
+    },
+    {
+      "file": "extrude-two-direction-solidworks-basis-yz.SLDPRT",
+      "variant": "basis-yz",
+      "sample_id": "solidworks:10c31abb35e18b46",
+      "report_sha256": "ce32d0f252a794f10162c3eb6e74bd6d3831e04aefd95aa70e06938db9a0b8ff",
+      "capture_result_sha256": "89943ca56e6e28c8989be85d4686f5ac7f69b6a74fb08e84b60a8f49d9ea1a0b",
+      "bundle_artifact": "bundle.2",
+      "bundle_sha256": "782d6cc89c0c40a7b7c3bc48fbff1a69f08d548d2fd7ee9d87a5dda320e0d6db",
+      "source_sha256": "905184d5fee1ea6ac2ce9885d60afa7ae17cb264501d8d9214cc59730bdfb937",
+      "result_path": ".rescratch/NativeCaptureEvidenceBinding/.rescratch/ReplaySourceBound/Session0004/result.json",
+      "result_sha256": "cf35c5459efaa841cadb59b89d7b8df28b9ec99ee85917b66b3596584f6b5510",
+      "comparison": {
+        "absolute_tolerance_mm": 1e-10,
+        "native_mm": 10.0,
+        "path": "/feature_timeline/$tuple/25/definition/length/value",
+        "reader_mm": 3.5,
+        "relative_tolerance": 1e-10,
+        "scope": "primary_extrusion_depth_only",
+        "status": "mismatch"
+      },
+      "case_sha256": "10c31abb35e18b461acfb03713848a886464383e05dc11aab6ee1fc2ec8d4bcc",
+      "case_recipe": "extrude-two-direction",
+      "case_parameters": {
+        "depth1_mm": 10.0,
+        "depth2_mm": 3.5,
+        "height_mm": 20.0,
+        "width_mm": 40.0
+      },
+      "case_pointer": "/result/records/cases/solidworks:10c31abb35e18b46/case"
+    },
+    {
+      "file": "extrude-two-direction-solidworks-units-inch.SLDPRT",
+      "variant": "units-inch",
+      "sample_id": "solidworks:10c31abb35e18b46",
+      "report_sha256": "ce32d0f252a794f10162c3eb6e74bd6d3831e04aefd95aa70e06938db9a0b8ff",
+      "capture_result_sha256": "89943ca56e6e28c8989be85d4686f5ac7f69b6a74fb08e84b60a8f49d9ea1a0b",
+      "bundle_artifact": "bundle.2",
+      "bundle_sha256": "782d6cc89c0c40a7b7c3bc48fbff1a69f08d548d2fd7ee9d87a5dda320e0d6db",
+      "source_sha256": "8b5ca43a1cbef645e689519da996fe916ecda091509e6715793eabf23ef61a86",
+      "result_path": ".rescratch/NativeCaptureEvidenceBinding/.rescratch/ReplaySourceBound/Session0004/result.json",
+      "result_sha256": "cf35c5459efaa841cadb59b89d7b8df28b9ec99ee85917b66b3596584f6b5510",
+      "comparison": {
+        "absolute_tolerance_mm": 1e-10,
+        "native_mm": 10.0,
+        "path": "/feature_timeline/$tuple/25/definition/length/value",
+        "reader_mm": 3.5,
+        "relative_tolerance": 1e-10,
+        "scope": "primary_extrusion_depth_only",
+        "status": "mismatch"
+      },
+      "case_sha256": "10c31abb35e18b461acfb03713848a886464383e05dc11aab6ee1fc2ec8d4bcc",
+      "case_recipe": "extrude-two-direction",
+      "case_parameters": {
+        "depth1_mm": 10.0,
+        "depth2_mm": 3.5,
+        "height_mm": 20.0,
+        "width_mm": 40.0
+      },
+      "case_pointer": "/result/records/cases/solidworks:10c31abb35e18b46/case"
+    },
+    {
+      "file": "extrude-thin-solidworks-baseline-b.SLDPRT",
+      "variant": "baseline-b",
+      "sample_id": "solidworks:21d19929ee4e80ae",
+      "report_sha256": "ce32d0f252a794f10162c3eb6e74bd6d3831e04aefd95aa70e06938db9a0b8ff",
+      "capture_result_sha256": "89943ca56e6e28c8989be85d4686f5ac7f69b6a74fb08e84b60a8f49d9ea1a0b",
+      "bundle_artifact": "bundle.7",
+      "bundle_sha256": "de6f7a12da9038295e138d152580c2d9afe19a54a4ec392bfd68ae94ecdd5080",
+      "source_sha256": "36f47c9140f7be66401ebe8475071b68c952860c083b571150a83df3f4ba881e",
+      "result_path": ".rescratch/NativeCaptureEvidenceBinding/.rescratch/ReplaySourceBound/Session0009/result.json",
+      "result_sha256": "0f52f4e251436041b1e0f0708ad5bfef1a3b08e3deabb3fa97c2e3dcc3369bfb",
+      "comparison": {
+        "absolute_tolerance_mm": 1e-10,
+        "native_mm": 10.0,
+        "path": "/feature_timeline/$tuple/25/definition/length/value",
+        "reader_mm": 2.0,
+        "relative_tolerance": 1e-10,
+        "scope": "primary_extrusion_depth_only",
+        "status": "mismatch"
+      },
+      "case_sha256": "21d19929ee4e80ae7b349b7aecc9427d828bdf5ebda6f8df9d184b82376252bf",
+      "case_recipe": "extrude-thin",
+      "case_parameters": {
+        "depth_mm": 10.0,
+        "length_mm": 28.0,
+        "thickness_mm": 2.0
+      },
+      "case_pointer": "/result/records/cases/solidworks:21d19929ee4e80ae/case"
+    },
+    {
+      "file": "extrude-thin-solidworks-basis-xz.SLDPRT",
+      "variant": "basis-xz",
+      "sample_id": "solidworks:21d19929ee4e80ae",
+      "report_sha256": "ce32d0f252a794f10162c3eb6e74bd6d3831e04aefd95aa70e06938db9a0b8ff",
+      "capture_result_sha256": "89943ca56e6e28c8989be85d4686f5ac7f69b6a74fb08e84b60a8f49d9ea1a0b",
+      "bundle_artifact": "bundle.7",
+      "bundle_sha256": "de6f7a12da9038295e138d152580c2d9afe19a54a4ec392bfd68ae94ecdd5080",
+      "source_sha256": "4fcbca958d1904fda96a289d022ab8c8b85476b81e17813236ff7bc14549e054",
+      "result_path": ".rescratch/NativeCaptureEvidenceBinding/.rescratch/ReplaySourceBound/Session0009/result.json",
+      "result_sha256": "0f52f4e251436041b1e0f0708ad5bfef1a3b08e3deabb3fa97c2e3dcc3369bfb",
+      "comparison": {
+        "absolute_tolerance_mm": 1e-10,
+        "native_mm": 10.0,
+        "path": "/feature_timeline/$tuple/25/definition/length/value",
+        "reader_mm": 2.0,
+        "relative_tolerance": 1e-10,
+        "scope": "primary_extrusion_depth_only",
+        "status": "mismatch"
+      },
+      "case_sha256": "21d19929ee4e80ae7b349b7aecc9427d828bdf5ebda6f8df9d184b82376252bf",
+      "case_recipe": "extrude-thin",
+      "case_parameters": {
+        "depth_mm": 10.0,
+        "length_mm": 28.0,
+        "thickness_mm": 2.0
+      },
+      "case_pointer": "/result/records/cases/solidworks:21d19929ee4e80ae/case"
+    },
+    {
+      "file": "extrude-thin-solidworks-edit-depth_mm-10.5.SLDPRT",
+      "variant": "edit-depth_mm-10.5",
+      "sample_id": "solidworks:21d19929ee4e80ae",
+      "report_sha256": "ce32d0f252a794f10162c3eb6e74bd6d3831e04aefd95aa70e06938db9a0b8ff",
+      "capture_result_sha256": "89943ca56e6e28c8989be85d4686f5ac7f69b6a74fb08e84b60a8f49d9ea1a0b",
+      "bundle_artifact": "bundle.7",
+      "bundle_sha256": "de6f7a12da9038295e138d152580c2d9afe19a54a4ec392bfd68ae94ecdd5080",
+      "source_sha256": "9d36080c1e9939797127ae87dbcfe5d6bb6d551a174f17c3571525a029abff9a",
+      "result_path": ".rescratch/NativeCaptureEvidenceBinding/.rescratch/ReplaySourceBound/Session0009/result.json",
+      "result_sha256": "0f52f4e251436041b1e0f0708ad5bfef1a3b08e3deabb3fa97c2e3dcc3369bfb",
+      "comparison": {
+        "absolute_tolerance_mm": 1e-10,
+        "native_mm": 10.5,
+        "path": "/feature_timeline/$tuple/25/definition/length/value",
+        "reader_mm": 2.0,
+        "relative_tolerance": 1e-10,
+        "scope": "primary_extrusion_depth_only",
+        "status": "mismatch"
+      },
+      "case_sha256": "21d19929ee4e80ae7b349b7aecc9427d828bdf5ebda6f8df9d184b82376252bf",
+      "case_recipe": "extrude-thin",
+      "case_parameters": {
+        "depth_mm": 10.0,
+        "length_mm": 28.0,
+        "thickness_mm": 2.0
+      },
+      "case_pointer": "/result/records/cases/solidworks:21d19929ee4e80ae/case"
+    },
+    {
+      "file": "extrude-thin-solidworks-edit-length_mm-29.4.SLDPRT",
+      "variant": "edit-length_mm-29.4",
+      "sample_id": "solidworks:21d19929ee4e80ae",
+      "report_sha256": "ce32d0f252a794f10162c3eb6e74bd6d3831e04aefd95aa70e06938db9a0b8ff",
+      "capture_result_sha256": "89943ca56e6e28c8989be85d4686f5ac7f69b6a74fb08e84b60a8f49d9ea1a0b",
+      "bundle_artifact": "bundle.7",
+      "bundle_sha256": "de6f7a12da9038295e138d152580c2d9afe19a54a4ec392bfd68ae94ecdd5080",
+      "source_sha256": "c841f6ffd16ef744dde60619c2b6ad8c60dadb4b2d5785ad726d9b1187f8c555",
+      "result_path": ".rescratch/NativeCaptureEvidenceBinding/.rescratch/ReplaySourceBound/Session0009/result.json",
+      "result_sha256": "0f52f4e251436041b1e0f0708ad5bfef1a3b08e3deabb3fa97c2e3dcc3369bfb",
+      "comparison": {
+        "absolute_tolerance_mm": 1e-10,
+        "native_mm": 10.0,
+        "path": "/feature_timeline/$tuple/25/definition/length/value",
+        "reader_mm": 2.0,
+        "relative_tolerance": 1e-10,
+        "scope": "primary_extrusion_depth_only",
+        "status": "mismatch"
+      },
+      "case_sha256": "21d19929ee4e80ae7b349b7aecc9427d828bdf5ebda6f8df9d184b82376252bf",
+      "case_recipe": "extrude-thin",
+      "case_parameters": {
+        "depth_mm": 10.0,
+        "length_mm": 28.0,
+        "thickness_mm": 2.0
+      },
+      "case_pointer": "/result/records/cases/solidworks:21d19929ee4e80ae/case"
+    },
+    {
+      "file": "extrude-thin-solidworks-edit-thickness_mm-3.SLDPRT",
+      "variant": "edit-thickness_mm-3",
+      "sample_id": "solidworks:21d19929ee4e80ae",
+      "report_sha256": "ce32d0f252a794f10162c3eb6e74bd6d3831e04aefd95aa70e06938db9a0b8ff",
+      "capture_result_sha256": "89943ca56e6e28c8989be85d4686f5ac7f69b6a74fb08e84b60a8f49d9ea1a0b",
+      "bundle_artifact": "bundle.7",
+      "bundle_sha256": "de6f7a12da9038295e138d152580c2d9afe19a54a4ec392bfd68ae94ecdd5080",
+      "source_sha256": "92ee5d2540ee7587e6d482574bed1a7c3357734a15085b8dd41eab2101f1c9e3",
+      "result_path": ".rescratch/NativeCaptureEvidenceBinding/.rescratch/ReplaySourceBound/Session0009/result.json",
+      "result_sha256": "0f52f4e251436041b1e0f0708ad5bfef1a3b08e3deabb3fa97c2e3dcc3369bfb",
+      "comparison": {
+        "absolute_tolerance_mm": 1e-10,
+        "native_mm": 10.0,
+        "path": "/feature_timeline/$tuple/25/definition/length/value",
+        "reader_mm": 3.0,
+        "relative_tolerance": 1e-10,
+        "scope": "primary_extrusion_depth_only",
+        "status": "mismatch"
+      },
+      "case_sha256": "21d19929ee4e80ae7b349b7aecc9427d828bdf5ebda6f8df9d184b82376252bf",
+      "case_recipe": "extrude-thin",
+      "case_parameters": {
+        "depth_mm": 10.0,
+        "length_mm": 28.0,
+        "thickness_mm": 2.0
+      },
+      "case_pointer": "/result/records/cases/solidworks:21d19929ee4e80ae/case"
+    },
+    {
+      "file": "extrude-thin-solidworks-units-inch.SLDPRT",
+      "variant": "units-inch",
+      "sample_id": "solidworks:21d19929ee4e80ae",
+      "report_sha256": "ce32d0f252a794f10162c3eb6e74bd6d3831e04aefd95aa70e06938db9a0b8ff",
+      "capture_result_sha256": "89943ca56e6e28c8989be85d4686f5ac7f69b6a74fb08e84b60a8f49d9ea1a0b",
+      "bundle_artifact": "bundle.7",
+      "bundle_sha256": "de6f7a12da9038295e138d152580c2d9afe19a54a4ec392bfd68ae94ecdd5080",
+      "source_sha256": "f4e9594a640b7de84af8ec937613b4f3f6a02b7a5f4d826749e247c782cbf0a5",
+      "result_path": ".rescratch/NativeCaptureEvidenceBinding/.rescratch/ReplaySourceBound/Session0009/result.json",
+      "result_sha256": "0f52f4e251436041b1e0f0708ad5bfef1a3b08e3deabb3fa97c2e3dcc3369bfb",
+      "comparison": {
+        "absolute_tolerance_mm": 1e-10,
+        "native_mm": 10.0,
+        "path": "/feature_timeline/$tuple/25/definition/length/value",
+        "reader_mm": 2.0,
+        "relative_tolerance": 1e-10,
+        "scope": "primary_extrusion_depth_only",
+        "status": "mismatch"
+      },
+      "case_sha256": "21d19929ee4e80ae7b349b7aecc9427d828bdf5ebda6f8df9d184b82376252bf",
+      "case_recipe": "extrude-thin",
+      "case_parameters": {
+        "depth_mm": 10.0,
+        "length_mm": 28.0,
+        "thickness_mm": 2.0
+      },
+      "case_pointer": "/result/records/cases/solidworks:21d19929ee4e80ae/case"
+    },
+    {
+      "file": "extrude-two-direction-solidworks-basis-xz.SLDPRT",
+      "variant": "basis-xz",
+      "sample_id": "solidworks:31c46a41ba546c5d",
+      "report_sha256": "0be3503c6d36b88cf5d4c2c6ac158bb2c078041884f1d94d9b9f581dafc8d244",
+      "capture_result_sha256": "10eeef5d3d612287e8914ec7782e5f8c081578a00d73bc3d0dd878daa5795e8b",
+      "bundle_artifact": "bundle.0",
+      "bundle_sha256": "5173dd1af3b4cc46a41a456cac3eaacec334c93bfff6fc658fa641a0d90b71f0",
+      "source_sha256": "76cf72f2de29174917b3c6345b3576d1c586d0e4991a6bec3d0618e1b030e1f5",
+      "result_path": ".rescratch/NativeCaptureEvidenceBinding/.rescratch/ReplaySourceBound/Session0012/result.json",
+      "result_sha256": "7275458486ec78307a2cab28256ee4a83b4d3bf10653a528176222f1d3f1ce4c",
+      "comparison": {
+        "absolute_tolerance_mm": 1e-10,
+        "native_mm": 10.0,
+        "path": "/feature_timeline/$tuple/25/definition/length/value",
+        "reader_mm": 5.0,
+        "relative_tolerance": 1e-10,
+        "scope": "primary_extrusion_depth_only",
+        "status": "mismatch"
+      },
+      "case_sha256": "31c46a41ba546c5d33a7a39a2d45a4bbbf7305558ab07fb95c0415db25878b46",
+      "case_recipe": "extrude-two-direction",
+      "case_parameters": {
+        "depth1_mm": 10.0,
+        "depth2_mm": 5.0,
+        "height_mm": 20.0,
+        "width_mm": 28.0
+      },
+      "case_pointer": "/result/records/cases/solidworks:31c46a41ba546c5d/case"
+    },
+    {
+      "file": "extrude-two-direction-solidworks-basis-yz.SLDPRT",
+      "variant": "basis-yz",
+      "sample_id": "solidworks:31c46a41ba546c5d",
+      "report_sha256": "0be3503c6d36b88cf5d4c2c6ac158bb2c078041884f1d94d9b9f581dafc8d244",
+      "capture_result_sha256": "10eeef5d3d612287e8914ec7782e5f8c081578a00d73bc3d0dd878daa5795e8b",
+      "bundle_artifact": "bundle.0",
+      "bundle_sha256": "5173dd1af3b4cc46a41a456cac3eaacec334c93bfff6fc658fa641a0d90b71f0",
+      "source_sha256": "2cbecc117e1e8611f390719a06cd1b30df4674910cf4761ab4da4058d1b380c1",
+      "result_path": ".rescratch/NativeCaptureEvidenceBinding/.rescratch/ReplaySourceBound/Session0012/result.json",
+      "result_sha256": "7275458486ec78307a2cab28256ee4a83b4d3bf10653a528176222f1d3f1ce4c",
+      "comparison": {
+        "absolute_tolerance_mm": 1e-10,
+        "native_mm": 10.0,
+        "path": "/feature_timeline/$tuple/25/definition/length/value",
+        "reader_mm": 5.0,
+        "relative_tolerance": 1e-10,
+        "scope": "primary_extrusion_depth_only",
+        "status": "mismatch"
+      },
+      "case_sha256": "31c46a41ba546c5d33a7a39a2d45a4bbbf7305558ab07fb95c0415db25878b46",
+      "case_recipe": "extrude-two-direction",
+      "case_parameters": {
+        "depth1_mm": 10.0,
+        "depth2_mm": 5.0,
+        "height_mm": 20.0,
+        "width_mm": 28.0
+      },
+      "case_pointer": "/result/records/cases/solidworks:31c46a41ba546c5d/case"
+    },
+    {
+      "file": "extrude-two-direction-solidworks-basis-yz.SLDPRT",
+      "variant": "basis-yz",
+      "sample_id": "solidworks:4c7a5dab72a91f21",
+      "report_sha256": "0be3503c6d36b88cf5d4c2c6ac158bb2c078041884f1d94d9b9f581dafc8d244",
+      "capture_result_sha256": "10eeef5d3d612287e8914ec7782e5f8c081578a00d73bc3d0dd878daa5795e8b",
+      "bundle_artifact": "bundle.10",
+      "bundle_sha256": "94d9b9e0970bb7dd8b17cc51fedead46e18913a741712d984bd798df73d71f98",
+      "source_sha256": "963b8bbb1857eea5e295451a8aad5a42d95cf5c2e808c471166f63b852e54f91",
+      "result_path": ".rescratch/NativeCaptureEvidenceBinding/.rescratch/ReplaySourceBound/Session0014/result.json",
+      "result_sha256": "4b83b9e25e9c5c89ba540c16aed36c319bda9be500f9ac999953e96bd0c27578",
+      "comparison": {
+        "absolute_tolerance_mm": 1e-10,
+        "native_mm": 7.0,
+        "path": "/feature_timeline/$tuple/25/definition/length/value",
+        "reader_mm": 5.0,
+        "relative_tolerance": 1e-10,
+        "scope": "primary_extrusion_depth_only",
+        "status": "mismatch"
+      },
+      "case_sha256": "4c7a5dab72a91f21fe7ce9b91c9ac56ca97943aecf8b319b4a902432948a7ffd",
+      "case_recipe": "extrude-two-direction",
+      "case_parameters": {
+        "depth1_mm": 7.0,
+        "depth2_mm": 5.0,
+        "height_mm": 20.0,
+        "width_mm": 40.0
+      },
+      "case_pointer": "/result/records/cases/solidworks:4c7a5dab72a91f21/case"
+    },
+    {
+      "file": "extrude-two-direction-solidworks-direction-negative.SLDPRT",
+      "variant": "direction-negative",
+      "sample_id": "solidworks:4c7a5dab72a91f21",
+      "report_sha256": "0be3503c6d36b88cf5d4c2c6ac158bb2c078041884f1d94d9b9f581dafc8d244",
+      "capture_result_sha256": "10eeef5d3d612287e8914ec7782e5f8c081578a00d73bc3d0dd878daa5795e8b",
+      "bundle_artifact": "bundle.10",
+      "bundle_sha256": "94d9b9e0970bb7dd8b17cc51fedead46e18913a741712d984bd798df73d71f98",
+      "source_sha256": "35841f2186da84491af92a5416600c8b70476091c72d2eb89d62b2dd5cc5fa36",
+      "result_path": ".rescratch/NativeCaptureEvidenceBinding/.rescratch/ReplaySourceBound/Session0014/result.json",
+      "result_sha256": "4b83b9e25e9c5c89ba540c16aed36c319bda9be500f9ac999953e96bd0c27578",
+      "comparison": {
+        "absolute_tolerance_mm": 1e-10,
+        "native_mm": 7.0,
+        "path": "/feature_timeline/$tuple/25/definition/length/value",
+        "reader_mm": 5.0,
+        "relative_tolerance": 1e-10,
+        "scope": "primary_extrusion_depth_only",
+        "status": "mismatch"
+      },
+      "case_sha256": "4c7a5dab72a91f21fe7ce9b91c9ac56ca97943aecf8b319b4a902432948a7ffd",
+      "case_recipe": "extrude-two-direction",
+      "case_parameters": {
+        "depth1_mm": 7.0,
+        "depth2_mm": 5.0,
+        "height_mm": 20.0,
+        "width_mm": 40.0
+      },
+      "case_pointer": "/result/records/cases/solidworks:4c7a5dab72a91f21/case"
+    },
+    {
+      "file": "extrude-two-direction-solidworks-units-inch.SLDPRT",
+      "variant": "units-inch",
+      "sample_id": "solidworks:4c7a5dab72a91f21",
+      "report_sha256": "0be3503c6d36b88cf5d4c2c6ac158bb2c078041884f1d94d9b9f581dafc8d244",
+      "capture_result_sha256": "10eeef5d3d612287e8914ec7782e5f8c081578a00d73bc3d0dd878daa5795e8b",
+      "bundle_artifact": "bundle.10",
+      "bundle_sha256": "94d9b9e0970bb7dd8b17cc51fedead46e18913a741712d984bd798df73d71f98",
+      "source_sha256": "2b42662eccde2477761ca96a294286c4989fa76410f52d237a52996d32ba0844",
+      "result_path": ".rescratch/NativeCaptureEvidenceBinding/.rescratch/ReplaySourceBound/Session0014/result.json",
+      "result_sha256": "4b83b9e25e9c5c89ba540c16aed36c319bda9be500f9ac999953e96bd0c27578",
+      "comparison": {
+        "absolute_tolerance_mm": 1e-10,
+        "native_mm": 7.0,
+        "path": "/feature_timeline/$tuple/25/definition/length/value",
+        "reader_mm": 5.0,
+        "relative_tolerance": 1e-10,
+        "scope": "primary_extrusion_depth_only",
+        "status": "mismatch"
+      },
+      "case_sha256": "4c7a5dab72a91f21fe7ce9b91c9ac56ca97943aecf8b319b4a902432948a7ffd",
+      "case_recipe": "extrude-two-direction",
+      "case_parameters": {
+        "depth1_mm": 7.0,
+        "depth2_mm": 5.0,
+        "height_mm": 20.0,
+        "width_mm": 40.0
+      },
+      "case_pointer": "/result/records/cases/solidworks:4c7a5dab72a91f21/case"
+    },
+    {
+      "file": "extrude-two-direction-solidworks-baseline-a.SLDPRT",
+      "variant": "baseline-a",
+      "sample_id": "solidworks:3a3ae50c3dbb082e",
+      "report_sha256": "0be3503c6d36b88cf5d4c2c6ac158bb2c078041884f1d94d9b9f581dafc8d244",
+      "capture_result_sha256": "10eeef5d3d612287e8914ec7782e5f8c081578a00d73bc3d0dd878daa5795e8b",
+      "bundle_artifact": "bundle.4",
+      "bundle_sha256": "3ace5cc8385100045af2ab4ea56207451b1954e0081b811a5615734eab9a4832",
+      "source_sha256": "70b70f89c5df046caed50e736f52a42405133370ac5265e927c8b980a2c205f1",
+      "result_path": ".rescratch/NativeCaptureEvidenceBinding/.rescratch/ReplaySourceBound/Session0018/result.json",
+      "result_sha256": "3e13c5030bf067654eb49e03066901740f5e74a34863ffb5151d7b9af0364e5b",
+      "comparison": {
+        "absolute_tolerance_mm": 1e-10,
+        "native_mm": 10.0,
+        "path": "/feature_timeline/$tuple/25/definition/length/value",
+        "reader_mm": 5.0,
+        "relative_tolerance": 1e-10,
+        "scope": "primary_extrusion_depth_only",
+        "status": "mismatch"
+      },
+      "case_sha256": "3a3ae50c3dbb082e32ffa02b5a657dea13ccf3a0a87d776f56ffee9a0f96c998",
+      "case_recipe": "extrude-two-direction",
+      "case_parameters": {
+        "depth1_mm": 10.0,
+        "depth2_mm": 5.0,
+        "height_mm": 26.0,
+        "width_mm": 40.0
+      },
+      "case_pointer": "/result/records/cases/solidworks:3a3ae50c3dbb082e/case"
+    },
+    {
+      "file": "extrude-two-direction-solidworks-direction-negative.SLDPRT",
+      "variant": "direction-negative",
+      "sample_id": "solidworks:3a3ae50c3dbb082e",
+      "report_sha256": "0be3503c6d36b88cf5d4c2c6ac158bb2c078041884f1d94d9b9f581dafc8d244",
+      "capture_result_sha256": "10eeef5d3d612287e8914ec7782e5f8c081578a00d73bc3d0dd878daa5795e8b",
+      "bundle_artifact": "bundle.4",
+      "bundle_sha256": "3ace5cc8385100045af2ab4ea56207451b1954e0081b811a5615734eab9a4832",
+      "source_sha256": "bfa3d689d03b168de7f783f92790bc49b1b2b42d44698d674a6636299991fb4a",
+      "result_path": ".rescratch/NativeCaptureEvidenceBinding/.rescratch/ReplaySourceBound/Session0018/result.json",
+      "result_sha256": "3e13c5030bf067654eb49e03066901740f5e74a34863ffb5151d7b9af0364e5b",
+      "comparison": {
+        "absolute_tolerance_mm": 1e-10,
+        "native_mm": 10.0,
+        "path": "/feature_timeline/$tuple/25/definition/length/value",
+        "reader_mm": 5.0,
+        "relative_tolerance": 1e-10,
+        "scope": "primary_extrusion_depth_only",
+        "status": "mismatch"
+      },
+      "case_sha256": "3a3ae50c3dbb082e32ffa02b5a657dea13ccf3a0a87d776f56ffee9a0f96c998",
+      "case_recipe": "extrude-two-direction",
+      "case_parameters": {
+        "depth1_mm": 10.0,
+        "depth2_mm": 5.0,
+        "height_mm": 26.0,
+        "width_mm": 40.0
+      },
+      "case_pointer": "/result/records/cases/solidworks:3a3ae50c3dbb082e/case"
+    },
+    {
+      "file": "extrude-two-direction-solidworks-units-inch.SLDPRT",
+      "variant": "units-inch",
+      "sample_id": "solidworks:3a3ae50c3dbb082e",
+      "report_sha256": "0be3503c6d36b88cf5d4c2c6ac158bb2c078041884f1d94d9b9f581dafc8d244",
+      "capture_result_sha256": "10eeef5d3d612287e8914ec7782e5f8c081578a00d73bc3d0dd878daa5795e8b",
+      "bundle_artifact": "bundle.4",
+      "bundle_sha256": "3ace5cc8385100045af2ab4ea56207451b1954e0081b811a5615734eab9a4832",
+      "source_sha256": "669ec2b72973bff230ef10046e8b04224419c91ab3728d68a7f4fe7e3fcbddc4",
+      "result_path": ".rescratch/NativeCaptureEvidenceBinding/.rescratch/ReplaySourceBound/Session0018/result.json",
+      "result_sha256": "3e13c5030bf067654eb49e03066901740f5e74a34863ffb5151d7b9af0364e5b",
+      "comparison": {
+        "absolute_tolerance_mm": 1e-10,
+        "native_mm": 10.0,
+        "path": "/feature_timeline/$tuple/25/definition/length/value",
+        "reader_mm": 5.0,
+        "relative_tolerance": 1e-10,
+        "scope": "primary_extrusion_depth_only",
+        "status": "mismatch"
+      },
+      "case_sha256": "3a3ae50c3dbb082e32ffa02b5a657dea13ccf3a0a87d776f56ffee9a0f96c998",
+      "case_recipe": "extrude-two-direction",
+      "case_parameters": {
+        "depth1_mm": 10.0,
+        "depth2_mm": 5.0,
+        "height_mm": 26.0,
+        "width_mm": 40.0
+      },
+      "case_pointer": "/result/records/cases/solidworks:3a3ae50c3dbb082e/case"
+    },
+    {
+      "file": "extrude-thin-solidworks-midplane-wall.SLDPRT",
+      "variant": "midplane-wall",
+      "sample_id": "solidworks:4152f586cb425a76",
+      "report_sha256": "0be3503c6d36b88cf5d4c2c6ac158bb2c078041884f1d94d9b9f581dafc8d244",
+      "capture_result_sha256": "10eeef5d3d612287e8914ec7782e5f8c081578a00d73bc3d0dd878daa5795e8b",
+      "bundle_artifact": "bundle.8",
+      "bundle_sha256": "fb194a72b0db3498d8599b06834765f07e79df985c1fd6391bc3e96829a3f971",
+      "source_sha256": "0b0431430ceb4b302695c2811556bed1064de6381ebacc565ba9089652dc8eae",
+      "result_path": ".rescratch/NativeCaptureEvidenceBinding/.rescratch/ReplaySourceBound/Session0022/result.json",
+      "result_sha256": "ada93c5e6835f15b273970e789d0b4a6722c34d4381ba2bdf88ba8c31b24a7d1",
+      "comparison": {
+        "absolute_tolerance_mm": 1e-10,
+        "native_mm": 10.0,
+        "path": "/feature_timeline/$tuple/25/definition/length/value",
+        "reader_mm": 2.6,
+        "relative_tolerance": 1e-10,
+        "scope": "primary_extrusion_depth_only",
+        "status": "mismatch"
+      },
+      "case_sha256": "4152f586cb425a7628d564665d9fbcc87eec9ceaf0eb9b891730e6e6466751c8",
+      "case_recipe": "extrude-thin",
+      "case_parameters": {
+        "depth_mm": 10.0,
+        "length_mm": 40.0,
+        "thickness_mm": 2.6
+      },
+      "case_pointer": "/result/records/cases/solidworks:4152f586cb425a76/case"
+    }
+  ]
+}

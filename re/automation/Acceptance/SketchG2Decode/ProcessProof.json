@@ -1,0 +1,184 @@
+{
+  "public_sdk_source_fingerprint": "e38475778302c9ab7e6607ece624825758e748ac36dbfc0a8ec596f29c9fed15",
+  "originals_unchanged": true,
+  "archives": 64,
+  "genuine_unknown_controls": [
+    {
+      "key": "ContinuousCatalogue20261205:solidworks:10c31abb35e18b46:extrude-two-direction-solidworks-baseline-a.SLDPRT",
+      "findings": [
+        {
+          "path": "/feature_timeline/$tuple/25/attributes/end_condition",
+          "reason": "uninterpreted_native_code",
+          "value": "native:None"
+        },
+        {
+          "path": "/feature_timeline/$tuple/25/definition/end_condition",
+          "reason": "uninterpreted_native_code",
+          "value": "native:None"
+        }
+      ]
+    },
+    {
+      "key": "ContinuousCatalogue20261205:solidworks:5401f0cf1aa6fbfc:extrude-up-to-solidworks-baseline-a.SLDPRT",
+      "findings": [
+        {
+          "path": "/sketches/$tuple/1/constraints/$tuple/2/attributes/native_references/$tuple/0",
+          "reason": "uninterpreted_native_code",
+          "value": "native:8136:0"
+        }
+      ]
+    }
+  ],
+  "module_build": "34.4.1.1011",
+  "refusal_cases": [
+    {
+      "case": "unmeasured_schema",
+      "error_type": "BodyUnsupported",
+      "reason": "unsupported SOLIDWORKS body class sgPntPntDist schema 2",
+      "buffer_sha256": "331cf903fd19a616079942fe6cf3cc02633431500aacd1ea8171e5955b801a02",
+      "declared_generation": 19000
+    },
+    {
+      "case": "unadmitted_base_class",
+      "error_type": "BodyUnsupported",
+      "reason": "unsupported SOLIDWORKS body class sgValG2Dim schema 1",
+      "buffer_sha256": "4c9a3f0f24f8d160a2c6d11dbbe5dbb08721fa9e3aaeefba6f549ed0889a656a",
+      "declared_generation": 19000
+    },
+    {
+      "case": "null_array_element",
+      "error_type": "ValueError",
+      "reason": "SOLIDWORKS body moProfileFeature_c field Branch at 7412: SOLIDWORKS body moProfileFeature_c field Branch/pd_f80 at 7412: SOLIDWORKS body moProfileFeature_c/sgSketch field Branch/pd_f80/dims at 7412: SOLIDWORKS body moProfileFeature_c/sgSketch/sk.sgSketch.FUN_4c5a0f00 field Branch/pd_f80/dims/val_g2 at 7412: SOLIDWORKS body moProfileFeature_c/sgSketch/sk.sgSketch.FUN_4c5a0f00 field Branch/pd_f80/dims/val_g2/resolved_saved_layout at 7412: SOLIDWORKS body moProfileFeature_c/sgSketch/sk.sgSketch.FUN_4c5a0f00 field Branch/pd_f80/dims/val_g2/resolved_saved_layout/saved_point_distances_v19000 at 7412: SOLIDWORKS body moProfileFeature_c/sgSketch/sk.sgSketch.FUN_4c5a0f00 field Branch/pd_f80/dims/val_g2/resolved_saved_layout/saved_point_distances_v19000/Branch at 7412: archive object must be an archive node",
+      "buffer_sha256": "0bb44033693431596629ec22e62945641e91016e19868145e3330a99520015e6",
+      "declared_generation": 19000
+    },
+    {
+      "case": "non_null_plane",
+      "error_type": "BodyUnsupported",
+      "reason": "unsupported SOLIDWORKS native field path non-null point distance planes are unsupported",
+      "buffer_sha256": "e02ef273e051fbc58d1d7534798a87a83ca0511f39156847bcfda07204230c87",
+      "declared_generation": 19000
+    },
+    {
+      "case": "truncated_vector",
+      "error_type": "ValueError",
+      "reason": "SOLIDWORKS body moProfileFeature_c field Branch at 7605: SOLIDWORKS body moProfileFeature_c field Branch/pd_f80 at 7605: SOLIDWORKS body moProfileFeature_c/sgSketch field Branch/pd_f80/dims at 7605: SOLIDWORKS body moProfileFeature_c/sgSketch/sk.sgSketch.FUN_4c5a0f00 field Branch/pd_f80/dims/val_g2 at 7605: SOLIDWORKS body moProfileFeature_c/sgSketch/sk.sgSketch.FUN_4c5a0f00 field Branch/pd_f80/dims/val_g2/resolved_saved_layout at 7605: SOLIDWORKS body moProfileFeature_c/sgSketch/sk.sgSketch.FUN_4c5a0f00 field Branch/pd_f80/dims/val_g2/resolved_saved_layout/saved_point_distances_v19000 at 7605: SOLIDWORKS body moProfileFeature_c/sgSketch/sk.sgSketch.FUN_4c5a0f00 field Branch/pd_f80/dims/val_g2/resolved_saved_layout/saved_point_distances_v19000/d at 7605: SOLIDWORKS body moProfileFeature_c/sgSketch/sk.sgSketch.FUN_4c5a0f00/sgPntPntDist field Branch/pd_f80/dims/val_g2/resolved_saved_layout/saved_point_distances_v19000/d/saved_point_distances_v19000 at 7605: SOLIDWORKS body moProfileFeature_c/sgSketch/sk.sgSketch.FUN_4c5a0f00/sgPntPntDist field Branch/pd_f80/dims/val_g2/resolved_saved_layout/saved_point_distances_v19000/d/saved_point_distances_v19000/direction at 7605: SOLIDWORKS body moProfileFeature_c/sgSketch/sk.sgSketch.FUN_4c5a0f00/sgPntPntDist/mgVector_c.restore field Branch/pd_f80/dims/val_g2/resolved_saved_layout/saved_point_distances_v19000/d/saved_point_distances_v19000/direction/z at 7605: truncated SOLIDWORKS archive field at 7605",
+      "buffer_sha256": "0f6807ce954b061d5ff20d7937fa6073ac49bf7ea843e547bb9951f8db1d541d",
+      "declared_generation": 19000
+    },
+    {
+      "case": "unmeasured_generation",
+      "error_type": "BodyUnsupported",
+      "reason": "unsupported SOLIDWORKS ordinary body archive version 18999",
+      "buffer_sha256": "a4ad0844a6da93528b34d69eb5e07d9cca589b29d9802a2fd00583ec864e7a04",
+      "declared_generation": 18999
+    }
+  ],
+  "scope_status": "complete bounded native-record grammar; all full semantic/portable obligations remain unfinished",
+  "canonical_semantic_digests_identical": 64,
+  "rea_evidence": "ev_53c4a411a998c52ee94b313c381abe12d85d7f00345a00498956fbafa8fd820f",
+  "native_executed": false,
+  "source_corpora": [
+    {
+      "run": "FutureCatalogueQualificationPendingRun01",
+      "result_sha256": "4a213fed70cc7ab5e890aeb53263f68644ac649da572dd4db7a1e1d66d707c7f",
+      "database_sha256": "784c7208f1551560d5e9385514235b408a98ab0f2899c1d16e44c73c9d120a5d"
+    },
+    {
+      "run": "ContinuousCatalogue20261205",
+      "result_sha256": "fee072fa0c585e5bb6488201ba26caaf4161fb7db31e02d0a8c8de3a5855ce0c",
+      "database_sha256": "ac17e98a83b3b9739f12e66b820228b51006d8108b8796f44e16a808583cd562"
+    }
+  ],
+  "sdk_runs_repeated_after_fixture_correction": false,
+  "final_receipt_sha256": "f15967b003f2b57472429c50389f23d8f48db6448e9aae50b88dec919b22446a",
+  "portable_complete": false,
+  "module_sha256": "2201734ebe0106efde5a93e306067b4b5e2fdb0ba70bf38ce9a59242b283cb99",
+  "documents_byte_identical": 64,
+  "complete_reference_handles": 92.0,
+  "execution_history": [
+    {
+      "failure": "null fixture expected later custom guard; earlier existing class_of guard rejected it",
+      "completed": "both64archive SDK runs and all equality checks",
+      "seconds": 103.3928072,
+      "stage": "full baseline and candidate SDK comparison",
+      "exit_code": 1
+    },
+    {
+      "failure": "generation fixture expected later guard; existing ordinary-version guard rejected18999",
+      "seconds": 3.01,
+      "stage": "remaining refusal checks first correction",
+      "exit_code": 1
+    },
+    {
+      "exit_code": 0,
+      "stage": "six corrected refusal checks"
+    },
+    {
+      "seconds": 10.0626659,
+      "stage": "read-only retained-output final seal",
+      "exit_code": 0
+    }
+  ],
+  "typed_prefix_progress_archives": 46,
+  "complete_point_distance_records": 92.0,
+  "baseline_revision": "fef053f7d7ff3f09fb457c9d734ae4b937fe6042",
+  "unresolved_and_native_comparisons_identical": 64,
+  "scope": "A08c-SketchG2",
+  "source_files": {
+    "src\\convert\\adapters\\solidworks\\Archive\\Bodies\\Layouts\\Resolved\\SketchFields.py": "d7760b115af539f696b1538411420ee66dbfe861014af3204a0a55ae23989ee1",
+    "src\\convert\\adapters\\solidworks\\Archive\\Bodies\\Layouts\\Resolved\\Saved\\SavedLayouts.py": "ac9b2b05436d9865d450e030f8c5592d070050a5e0c1695c4995f086a1b131f2",
+    "src\\convert\\adapters\\solidworks\\Archive\\Resolved\\MakeResolvedCtx.py": "4e0199c8a92ac1c1dc1101617463de74c46d0881fbc0c4848fb2dd3c3270440b",
+    "src\\convert\\adapters\\solidworks\\Archive\\Bodies\\Layouts\\Resolved\\Saved\\PointDistances\\ArrayFields.py": "4a709fcd3ba2d730af2f705e2fb3f243848cc9140abb67457e21339b9d83c56b",
+    "src\\convert\\adapters\\solidworks\\Archive\\Bodies\\Layouts\\Resolved\\Saved\\PointDistances\\BodyFields.py": "f1153064680972f675ac200e1366f9a87a79129dc07a888d383dbe20d4917490",
+    "src\\convert\\adapters\\solidworks\\Archive\\Bodies\\Layouts\\Resolved\\Saved\\PointDistances\\Fields.py": "5c8611fd227a13f07dd9d2dd06011cf36689dbb8d52e8c77d7f0a20bbde6d29b",
+    "src\\convert\\adapters\\solidworks\\Archive\\Bodies\\Layouts\\Resolved\\Saved\\PointDistances\\PointDistanceRules.py": "b630836f731d0caa2cfe4d1e29050ce1301b92c50c8fbe8cfa45ace648bd01ce"
+  },
+  "original_runtime_revision": "5886b8f384b2c4e1d92af6c5b0d4a3c904bec51a",
+  "ci_naming_repair": {
+    "grammar_changed": false,
+    "declared_rename": "PointDistanceRules to DistanceRules",
+    "ast_equivalence": [
+      {
+        "prior_path": "src/convert/adapters/solidworks/Archive/Bodies/Layouts/Resolved/Saved/PointDistances/ArrayFields.py",
+        "current_path": "src/convert/adapters/solidworks/Archive/Bodies/Layouts/Resolved/Saved/PointDistances/ArrayFields.py",
+        "prior_sha256": "4a709fcd3ba2d730af2f705e2fb3f243848cc9140abb67457e21339b9d83c56b",
+        "current_sha256": "ce557b209f6760217e994fb91d873d7b0321e0d6ff12c6771dfbc1a2a6f46a76",
+        "ast_identical_after_declared_rename": true
+      },
+      {
+        "prior_path": "src/convert/adapters/solidworks/Archive/Bodies/Layouts/Resolved/Saved/PointDistances/Fields.py",
+        "current_path": "src/convert/adapters/solidworks/Archive/Bodies/Layouts/Resolved/Saved/PointDistances/Fields.py",
+        "prior_sha256": "5c8611fd227a13f07dd9d2dd06011cf36689dbb8d52e8c77d7f0a20bbde6d29b",
+        "current_sha256": "0dd7f1ecb23a692b688d0e5214e3efb05ecb1de97c159311e38c7d58959a1f51",
+        "ast_identical_after_declared_rename": true
+      },
+      {
+        "prior_path": "src/convert/adapters/solidworks/Archive/Bodies/Layouts/Resolved/Saved/PointDistances/PointDistanceRules.py",
+        "current_path": "src/convert/adapters/solidworks/Archive/Bodies/Layouts/Resolved/Saved/PointDistances/DistanceRules.py",
+        "prior_sha256": "b630836f731d0caa2cfe4d1e29050ce1301b92c50c8fbe8cfa45ace648bd01ce",
+        "current_sha256": "b919f876781699874a392dd743f7b2294675405f22bd5f34442d2fcc4d0bca23",
+        "ast_identical_after_declared_rename": true
+      }
+    ],
+    "real_reader_controls": 4,
+    "complete_point_records": 4,
+    "complete_reference_handles": 4,
+    "circle_controls_parsed": 2,
+    "next_fillet_refusal": "Fillet_c schema 1",
+    "process_exit_code": 0,
+    "process_seconds": 3.3068997,
+    "result_sha256": "774d5a91fdc34a709130157ecfe556662150afb1aa6c1280f04182f66003a980",
+    "source_files": {
+      "src\\convert\\adapters\\solidworks\\Archive\\Bodies\\Layouts\\Resolved\\SketchFields.py": "d7760b115af539f696b1538411420ee66dbfe861014af3204a0a55ae23989ee1",
+      "src\\convert\\adapters\\solidworks\\Archive\\Bodies\\Layouts\\Resolved\\Saved\\SavedLayouts.py": "ac9b2b05436d9865d450e030f8c5592d070050a5e0c1695c4995f086a1b131f2",
+      "src\\convert\\adapters\\solidworks\\Archive\\Resolved\\MakeResolvedCtx.py": "4e0199c8a92ac1c1dc1101617463de74c46d0881fbc0c4848fb2dd3c3270440b",
+      "src\\convert\\adapters\\solidworks\\Archive\\Bodies\\Layouts\\Resolved\\Saved\\PointDistances\\ArrayFields.py": "ce557b209f6760217e994fb91d873d7b0321e0d6ff12c6771dfbc1a2a6f46a76",
+      "src\\convert\\adapters\\solidworks\\Archive\\Bodies\\Layouts\\Resolved\\Saved\\PointDistances\\BodyFields.py": "f1153064680972f675ac200e1366f9a87a79129dc07a888d383dbe20d4917490",
+      "src\\convert\\adapters\\solidworks\\Archive\\Bodies\\Layouts\\Resolved\\Saved\\PointDistances\\DistanceRules.py": "b919f876781699874a392dd743f7b2294675405f22bd5f34442d2fcc4d0bca23",
+      "src\\convert\\adapters\\solidworks\\Archive\\Bodies\\Layouts\\Resolved\\Saved\\PointDistances\\Fields.py": "0dd7f1ecb23a692b688d0e5214e3efb05ecb1de97c159311e38c7d58959a1f51"
+    },
+    "full_64_archive_sdk_repeated": false,
+    "original_64_archive_proof_bound_to": "5886b8f384b2c4e1d92af6c5b0d4a3c904bec51a"
+  }
+}

@@ -1,4 +1,5 @@
 import os
+import json
 import queue
 import subprocess
 import sys
@@ -27,7 +28,7 @@ class WindowsClaimTransport:
             read_response, write_response = os.pipe()
             child.callback(os.close, write_response)
             self.reader = parent.enter_context(os.fdopen(read_response, "rb"))
-            errors = child.enter_context(open(os.devnull, "wb"))
+            errors = child.enter_context(os.fdopen(os.dup(sys.stderr.fileno()), "wb"))
             self.process = WindowsProcess(
                 [sys.executable, str(SERVER), str(store), str(claims)],
                 Path.cwd(),
@@ -84,6 +85,8 @@ class WindowsClaimTransport:
                 raise ClaimExchangeLost("Windows claim helper response was lost")
             if response == {"sequence": self.sequence, "error": "stale_owner"}:
                 raise StaleOwner("a03 rejected the replaced supervisor owner")
+            if response.get("error") == "claim_failed" and isinstance(response.get("sqlite"), dict):
+                raise ClaimExchangeLost("Windows claim helper sqlite error: " + json.dumps(response["sqlite"], ensure_ascii=True)[:2048])
             value = response.get("result")
             if (
                 set(response) != {"sequence", "result"}

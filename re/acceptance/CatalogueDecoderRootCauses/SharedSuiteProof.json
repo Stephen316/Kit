@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "executed_revision": "2653059c3939d03c0bc05d89f06f26617592a7bc",
+  "exit_code": 0,
+  "passed": 1,
+  "pytest_reported_seconds": 63.57,
+  "probe_seconds": 51.3536400999983,
+  "archives": 38,
+  "fixed": 16,
+  "unchanged": 22,
+  "genuine_unknown_controls": 2,
+  "corpus_samples": 70,
+  "corpus_archives": 606,
+  "native_oracle_used": false,
+  "originals_unchanged": true,
+  "raw_receipt_sha256": "e56f7988ad8b035355f46dc3be1549bde92fdb6fc424e1d49fafd2b2157c2981",
+  "junit_sha256": "61d037fbc95a3fa754aeef6a07851306c41a879b464d2f3206dcb3e05e38f407",
+  "command": "KIT_CATALOGUE_DECODER_CORPUS=retained-programmes uv run --locked --no-sync --project <trusted-development-root> python -B -m pytest tests/Research/Inference/Scope/CatalogueDecodeTests.py -q --basetemp <unused-private-output>",
+  "prior_attempts": [
+    {
+      "outcome": "strict comparison refused unaccounted derived semantic fingerprint change after both SDK reads",
+      "sdk_implementation_unchanged": true
+    },
+    {
+      "outcome": "sparse source omitted shared pytest fixture aliases before archive reads",
+      "pytest_seconds": 0.1
+    },
+    {
+      "outcome": "unsupported sparse add flag did not restore fixtures before archive reads",
+      "pytest_seconds": 0.09
+    },
+    {
+      "outcome": "git archive export attributes omitted baseline research modules",
+      "pytest_seconds": 26.87
+    },
+    {
+      "outcome": "broader guard predecessor shared boundary passed",
+      "pytest_seconds": 57.08,
+      "qualification": "final guard was subsequently narrowed to chamfer only and rerun"
+    }
+  ]
+}

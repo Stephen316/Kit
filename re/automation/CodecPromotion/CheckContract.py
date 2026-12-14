@@ -25,7 +25,7 @@ def main():
     for case in contract["cases"]:
         sample = root / case["file"]
         verify_file(sample, case["sha256"])
-        values = probe(sample, contract["mode"], contract["target_suffix"], list(case["expect"]))
+        values = probe(sample, contract["mode"], contract["target_suffix"], list(case["expect"]), contract.get("writer_stage", "public"))
         if not matches(values, case["expect"].values()):
             raise ValueError("codec regression for " + case["file"])
 

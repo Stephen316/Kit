@@ -1,0 +1,15 @@
+{
+  "runtime": "C:\\Users\\jdhar\\.codex\\worktrees\\reader-writer-automatic-run-20261207\\Kit-main",
+  "revision": "a3838016c37b792efc1bf1967dfb7e9369afa011",
+  "source_union": {
+    "reader_writer_correction": "9a725528888b927bfc9ed8c5fd29c89f52adadf5",
+    "continuous_controller": "3596f0e12090994844727b595f4eceff41346f71"
+  },
+  "repair_plan": "D:\\KitRuns\\ReaderWriterAutomaticPlan20261207\\CorrectionPlan.json",
+  "repair_plan_sha256": "a5e37ad46bfe26b5da71271db074312bfba9eb9698386122021a5e17de194dba",
+  "original_live_runtime": "ba58c5eb793fea87e5868864674a327331574a62",
+  "live_run_preserved": true,
+  "native_processes_started": 0,
+  "reader_source_equals_affected_qualified_base": true,
+  "scope": "bounded known native carrier failure; unsupported later failures and stale plans block"
+}

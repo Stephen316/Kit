@@ -1,5 +1,6 @@
 import argparse
 import json
+import os
 from pathlib import Path
 import subprocess
 import sys
@@ -24,6 +25,7 @@ def main(argv=None):
     run.add_argument("--output", type=Path, required=True)
     run.add_argument("--depth-mm", type=float, required=True)
     run.add_argument("--native-locator-directory")
+    run.add_argument("--codec-repair-plan", type=Path)
     batch = commands.add_parser("solidworks-batch", allow_abbrev=False)
     batch.add_argument("--source", type=Path, required=True)
     batch.add_argument("--output", type=Path, required=True)
@@ -62,6 +64,16 @@ def main(argv=None):
         "--no-standby", action="store_true", help="release the desktop between owned work sessions"
     )
     batch.add_argument("--attempts", type=int, default=2)
+    batch.add_argument("--codec-repair-plan", type=Path)
+    infer = commands.add_parser("infer-failure", allow_abbrev=False)
+    infer.add_argument("--failure", type=Path, required=True)
+    infer.add_argument("--feature", required=True)
+    infer.add_argument("--scope", required=True)
+    infer.add_argument("--output", type=Path, required=True)
+    saved = commands.add_parser("repair-failure", allow_abbrev=False)
+    saved.add_argument("--result", type=Path, required=True)
+    saved.add_argument("--plan", type=Path, required=True)
+    saved.add_argument("--output", type=Path, required=True)
     attach = commands.add_parser("attach-receipt", allow_abbrev=False)
     attach.add_argument("--output", type=Path, required=True)
     attach.add_argument("--role", choices=ROLES, required=True)
@@ -70,7 +82,17 @@ def main(argv=None):
     try:
         if args.root.resolve() != ROOT:
             raise ValueError("root must be this round-trip tool's SDK checkout")
-        if args.command == "attach-receipt":
+        if args.command == "infer-failure":
+            from EncoderRoundTrip.FailureInference import infer_failure
+
+            result = infer_failure(ROOT, args.output.resolve(), args.scope, args.feature, args.failure.resolve(strict=True))
+        elif args.command == "repair-failure":
+            from EncoderRoundTrip.CodecCorrection import repair_failed_round_trip
+            from InferenceInputs import parse_metadata, read_file
+
+            result = repair_failed_round_trip(ROOT, args.output, parse_metadata(read_file(args.result, 4 * 1024 * 1024)), args.plan,
+                                             input_directory=args.result.resolve().parent)
+        elif args.command == "attach-receipt":
             result = attach_receipt(args.output, args.role, args.receipt)
         elif args.command == "solidworks-batch":
             if (args.retry_from is None) != (args.retry_sha256 is None):
@@ -110,8 +132,25 @@ def main(argv=None):
                 {"dimension": "depth", "value_mm": args.depth_mm},
                 native_locator_directory=args.native_locator_directory,
             )
+        if args.command in {"run", "solidworks-batch"} and os.environ.get("KIT_CODEC_CORRECTION_ACTIVE") != "1":
+            repair_plan = args.codec_repair_plan
+            if repair_plan is None:
+                standing = Path.home() / ".kit/desktop/ReaderWriterRepair.json"
+                repair_plan = standing if standing.is_file() else None
+            if repair_plan is not None:
+                from EncoderRoundTrip.CodecCorrection import repair_failed_round_trip
+
+                try:
+                    result["codec_correction"] = repair_failed_round_trip(
+                        ROOT, args.output, result, repair_plan
+                    )
+                except (OSError, ValueError, RuntimeError, KeyError, TypeError, subprocess.SubprocessError) as error:
+                    result["codec_correction"] = {
+                        "status": "blocked", "native_acceptance": "not_established",
+                        "error": str(error)[:2048], "error_type": type(error).__name__,
+                    }
         print(json.dumps(result, sort_keys=True, allow_nan=False))
-        return 3 if result["status"] in {"incomplete", "failed"} else 0
+        return 3 if result["status"] in {"incomplete", "failed", "blocked", "awaiting_native_acceptance"} else 0
     except (OSError, ValueError, RuntimeError, subprocess.SubprocessError) as error:
         print(
             json.dumps({"error": str(error)[:2048], "error_type": type(error).__name__}, sort_keys=True),

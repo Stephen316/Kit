@@ -1,0 +1,90 @@
+{
+  "schema": 1,
+  "task": "A08-ReaderRecovery",
+  "code_revision": "c59b4b215551e327dc245b20ca42a3aa08e7a06c",
+  "process_checks": {
+    "passed": 6,
+    "failures": 0,
+    "skipped": 0,
+    "seconds": 85.616,
+    "report": "ProcessChecks.xml",
+    "image": "sha256:dd5ef8c56677c7f88f426ff1437819754ceddfc0ec55d642441cf66cf242ae20",
+    "network": "none",
+    "cad_launches": 0,
+    "live_ai_calls": 0
+  },
+  "parser_guard_checks": 15,
+  "retained_replay": {
+    "sdk_revision": "2e3477e8ccf7ea3e0b5fa0f2ffd6dd18cb6f90bd",
+    "native_revision": "9c6ed33236d687a01f91c46ebdf55e2a1d49b615",
+    "catalogue_sha256": "4ee824462271b2f3a9665c0835d9b27e763a295932ce4e40462425db0943778e",
+    "cases": 50,
+    "archives": 464,
+    "metadata_rejections": 0,
+    "status_counts": {
+      "unresolved": 464
+    },
+    "new_ai_calls": 0,
+    "previous_charges": 59,
+    "native_acceptance": "not_established"
+  },
+  "next_batch": {
+    "runtime_revision": "418054187812fcd21d275d172081b2cc7ef10eaa",
+    "cases": 12,
+    "verified_cases_excluded": 50,
+    "remaining_ai_calls": 41,
+    "tooling_repair_enabled": true,
+    "native_processes_observed": 4
+  },
+  "review": {
+    "independent_p1": 0,
+    "independent_p2_open": 0,
+    "p2_fixed": "unrelated reader failures incorrectly admitted to tooling recovery",
+    "configured_review": "unavailable per user",
+    "remote_ci": "Actions disabled HTTP 422",
+    "merge_group_acceptance": "not run"
+  },
+  "compatibility": {
+    "passed": 11,
+    "failures": 0,
+    "skipped": 0,
+    "seconds": 233.55,
+    "report": "Compatibility.xml",
+    "code_revision": "c59b4b215551e327dc245b20ca42a3aa08e7a06c",
+    "live_ai_calls": 0,
+    "cad_launches": 0
+  },
+  "qualification_queue": {
+    "runtime_revision": "418054187812fcd21d275d172081b2cc7ef10eaa",
+    "mode": "qualification",
+    "cases": 27,
+    "features": [
+      "draft",
+      "circle",
+      "simple_hole",
+      "move_body",
+      "shell",
+      "fillet",
+      "chamfer",
+      "scale",
+      "mirror"
+    ],
+    "shares_remaining_call_cap": 41,
+    "p05_holdout_cases": 0,
+    "condition": "predecessor native child sealed healthy with 12 verified cases",
+    "status": "running",
+    "previous_native_verified_cases": 12,
+    "overlaps_previous_offline_decode": true,
+    "native_handoff_result_sha256": "522371b328b64d957dbe058969860de348f2105672428934b28f6368aa4c2f84",
+    "native_handoff_receipt_sha256": "682e941eab22327bf3fb3406799dc6e59bd4a5369f9e787c4a442c4f8a2ce399"
+  },
+  "source_blob_sha256": {
+    "re/automation/InferenceInputs.py": "78ea399c05447547e8044cf59d4ef6d9ddeac68c779ccc32fb8e67a7b9224d8a",
+    "re/automation/InferenceGrid/Authoring/NativeReport.py": "50aca0af9dbe04df6b6ddad2a5f3a6b9c1483d3320445f478d02ecd50b6b0d14",
+    "re/automation/InferenceGrid/Authoring/ReadNativeEvidence.py": "e7e3d4287c614ad30231a4eb50e0f0475c528892144ad7c07a4223a66da6f463",
+    "re/automation/EncoderRoundTrip/ToolingRepair.py": "50ccf4431b6db81f1707cc9d0773df040f4f6b90188de4e3cb13a9c6d110be63",
+    "re/automation/EncoderRoundTrip/ToolingCheck.py": "b4c5879ca5f773a013a5da15a6afcd60a66aa3110182286c719098e5fc99d4c3",
+    "re/automation/EncoderRoundTrip/ToolingProbe.py": "b4da9c88643829ceea6c51a8a04cc1b4c6ad45e19a34417798eace403e99a319",
+    "re/automation/EncoderRoundTrip/BackgroundRepairs.py": "77962292389309d74cb0d8815de9817e2653515eec597a21fe50375bd76eb0d3"
+  }
+}

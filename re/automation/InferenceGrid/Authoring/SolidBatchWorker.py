@@ -19,7 +19,7 @@ from CaptureTools.Catalogue.SolidWorks.RunSolidBatch import RunSolidBatch
 from CaptureTools.Catalogue.SolidWorks.CatalogueOracle import OracleWaitEnd
 from InferenceGrid.Authoring.OracleSession import OracleSession
 from CaptureTools.Catalogue.SolidWorks.SolidBatchSize import KSolidBatchCases
-from CaptureTools.Catalogue.SolidWorks.SolidRecovery import SolidRecovery
+from CaptureTools.Catalogue.SolidWorks.SolidRecovery import CAPTURE_CONTRACT_FAILURE, SolidRecovery
 from InferenceGrid.Authoring.PackNative import PackNative
 from InferenceGrid.Authoring.NativeAttempt import MakeNativePath
 from InferenceGrid.Authoring.SolidSources import ReadSolidPins
@@ -156,6 +156,9 @@ def MainBatchJob():
     except SolidRecovery as Fault:
         print(Fault, file=stderr)
         raise SystemExit(Fault.status) from None
+    except (ValueError, KeyError, TypeError) as Fault:
+        print(f"SOLIDWORKS capture contract: {type(Fault).__name__}: {Fault}", file=stderr)
+        raise SystemExit(CAPTURE_CONTRACT_FAILURE) from None
 
 
 if __name__ == "__main__":

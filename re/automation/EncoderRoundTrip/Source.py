@@ -5,7 +5,6 @@ from EncoderRoundTrip.Artifacts import DOCUMENT_LIMIT, canonical_json, digest, r
 
 def decode_document(content, format_id):
     from convert import open_document
-    from interchange.document.Models.DocumentModel import CadDocument
 
     if format_id == "solidworks.sldprt":
         from convert.adapters.solidworks.Container.Container import SldprtArchive
@@ -21,6 +20,13 @@ def decode_document(content, format_id):
     neutral = canonical_json(document.to_dict())
     if len(neutral) > DOCUMENT_LIMIT:
         raise ValueError("neutral document exceeds 64 MiB")
+    rebuilt = restore_neutral(neutral, comparison)
+    return rebuilt, neutral, comparison is not None
+
+
+def restore_neutral(neutral, comparison):
+    from interchange.document.Models.DocumentModel import CadDocument
+
     rebuilt = CadDocument.from_json(neutral.decode("utf-8"))
     rebuilt.assert_valid()
     if canonical_json(rebuilt.to_dict()) != neutral:
@@ -30,7 +36,7 @@ def decode_document(content, format_id):
         from interchange.Core.Common import FreezeMapping
 
         rebuilt = replace(rebuilt, metadata=FreezeMapping({**rebuilt.metadata, key: archive}))
-    return rebuilt, neutral, comparison is not None
+    return rebuilt
 
 
 def _without_source_archive(document, content):

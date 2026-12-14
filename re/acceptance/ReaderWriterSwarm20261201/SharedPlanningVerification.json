@@ -1,0 +1,19 @@
+{
+  "Source": "re/automation/Acceptance/ReaderWriterSwarm20261201/CompatibilityLinkedReaders.json",
+  "EarlierSources": [
+    "re/automation/Acceptance/ReaderWriterSwarm20261201/Compatibility.json",
+    "re/automation/Acceptance/ReaderWriterSwarm20261201/CompatibilityRefresh.json",
+    "re/automation/Acceptance/ReaderWriterSwarm20261201/CompatibilityExpansion.json",
+    "re/automation/Acceptance/ReaderWriterSwarm20261201/CompatibilityIntake.json",
+    "re/automation/Acceptance/ReaderWriterSwarm20261201/CompatibilityPublication.json",
+    "re/automation/Acceptance/ReaderWriterSwarm20261201/CompatibilityMeasured.json"
+  ],
+  "MaterialProof": "re/automation/Acceptance/ReaderWriterSwarm20261201/FusionMaterialBijection.json",
+  "SourceFreeNative": "re/Fusion/LocalOracle/CircularSpanLifecycle/DirectOwnedNativeContrastLifecycle.json",
+  "SourceFreeEvidenceRevision": "41a1285f65a99394e9c773ab386df12a39c53954",
+  "SourceFreeCandidateSha256": "bb8d0da3371d877c3e44ec241a0e7038fffeaf23b3bcd6f80956ad76f7b5e732",
+  "NativeScope": "One source-free candidate completed 8 distinct native processes and 4 strict saved reads; exact restored graph equality remains false, with explicit scoped material correspondence and whole publication qualification false",
+  "PriorCuboid": "re/Fusion/LocalOracle/EncoderRoundTrip/MaterialMatchedBaseline/RunRecord.json",
+  "AliasRepair": "38 selected API/registry process cases passed at6b41; four independent path/handle/hard-link counterexamples now refuse before input reads or mutation",
+  "BlueNative": "Root verified8 receipt sets,6 archive digests and8 ordered native lifetimes with22 geometry/16 candidate material replays; four saved material checks retain both unresolved groups; complete restored graph has two linked material-id differences; no publication receipt"
+}

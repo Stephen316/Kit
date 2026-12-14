@@ -1,0 +1,127 @@
+{
+  "after": {
+    "original_capture": "d32794f13fe4f844a19d62987d83879eeb7d14505c1b3fc75bb3f6317b867bb0",
+    "original_store": "5aa79b061118b7f1fb5be3927f9b8a42964cef0b480a13b5e4e3e6763aabe44f"
+  },
+  "before": {
+    "original_capture": "d32794f13fe4f844a19d62987d83879eeb7d14505c1b3fc75bb3f6317b867bb0",
+    "original_store": "5aa79b061118b7f1fb5be3927f9b8a42964cef0b480a13b5e4e3e6763aabe44f"
+  },
+  "captured_dependencies": 25,
+  "checkpoint_provenance_artifact": null,
+  "eligible_parsed_unresolved_bundles": 12,
+  "native_jobs_enqueued": 0,
+  "original_decode_job": "catalogue-decode:0db6377fea9ae1ac7e406c22f69b557bfc55e1a5c3f69574cde439fbc6060e83",
+  "phases": {
+    "cold": {
+      "artifacts": 8,
+      "cache": {
+        "available": true,
+        "public_decode_document": {
+          "hits": 0,
+          "misses": 8
+        },
+        "research_evidence": {
+          "hits": 0,
+          "misses": 8
+        },
+        "saved_compute_seconds": 0.0,
+        "seconds": 8.893398899998829,
+        "source_pins": {
+          "public_decode_document": {
+            "manifest_sha256": "8f436462e2f5045816c1f9ac15e91ebedbbe280df5c1ab2e711a228db56b7de2",
+            "revision": "f81e44140099d2b601134e81f27881405339d383320088246c93fa6035a66c47"
+          },
+          "research_evidence": {
+            "manifest_sha256": "1d75e4ad50bf654713eebf7feea815921c9cd331393c0b8fd56027c1d9cc68ef",
+            "revision": "00ceb6b953544a7f7d5618ec5128a315307e19e482e6139aab0bbf7a7f524dd6"
+          }
+        },
+        "unavailable_reason": null
+      },
+      "cluster": "59b3c90a2571c4bec55e829789a8229e8690cc3933069d35260db86612780e61",
+      "issues": 448,
+      "job": "cache-schema-proof:cold",
+      "receipt": "5fd53f287ba877eafedc35fa365f00838ddcc1c84a313b1914fdbcd4da64bfde",
+      "result": "92cca9ec33680f2d343d2baa507a5956e30e65380f4b2bda71ef0cbbb75022d0",
+      "samples": 8,
+      "status": "decode_unresolved"
+    },
+    "cold_process": {
+      "exit_status": 0,
+      "seconds": 21.347906299999522,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "3f090f198c5a783c29acca729a11b4584141fc39edce9475c3faaba2538f0076",
+      "supervisor_summary": {
+        "finished": {
+          "completed": 1
+        },
+        "orphans": 0,
+        "stale": 0,
+        "started": 1
+      }
+    },
+    "warm": {
+      "artifacts": 8,
+      "cache": {
+        "available": true,
+        "public_decode_document": {
+          "hits": 8,
+          "misses": 0
+        },
+        "research_evidence": {
+          "hits": 8,
+          "misses": 0
+        },
+        "saved_compute_seconds": 6.619392500001595,
+        "seconds": 2.0968229000000065,
+        "source_pins": {
+          "public_decode_document": {
+            "manifest_sha256": "8f436462e2f5045816c1f9ac15e91ebedbbe280df5c1ab2e711a228db56b7de2",
+            "revision": "f81e44140099d2b601134e81f27881405339d383320088246c93fa6035a66c47"
+          },
+          "research_evidence": {
+            "manifest_sha256": "1d75e4ad50bf654713eebf7feea815921c9cd331393c0b8fd56027c1d9cc68ef",
+            "revision": "00ceb6b953544a7f7d5618ec5128a315307e19e482e6139aab0bbf7a7f524dd6"
+          }
+        },
+        "unavailable_reason": null
+      },
+      "cluster": "59b3c90a2571c4bec55e829789a8229e8690cc3933069d35260db86612780e61",
+      "issues": 448,
+      "job": "cache-schema-proof:warm",
+      "receipt": "32a01b2565454448caf203ae83b756275042f199e41b81993671ff79c2fef418",
+      "result": "78d3b29a9e9bdd30505786fa282ecc364ac32a8825f52a9e3d4cee7b7867d074",
+      "samples": 8,
+      "status": "decode_unresolved"
+    },
+    "warm_process": {
+      "exit_status": 0,
+      "seconds": 14.316864800000076,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "8205892038ffacb8007f1c899b55da293e286e3298039033a6f5ec00dbe9b545",
+      "supervisor_summary": {
+        "finished": {
+          "completed": 1
+        },
+        "orphans": 0,
+        "stale": 0,
+        "started": 1
+      }
+    }
+  },
+  "private_source": {
+    "revision": "45c43f58d94de87dc92ef86db62d736c2fa379d5",
+    "root": "<private-source>"
+  },
+  "published_script_sha256": "c3b6781fc1f0c622967132bb04f897c8ad974a2828a4ea9a1ad3d6ae2af693aa",
+  "raw_receipt_sha256": "a1ffc69bb8bad44b1d234ebed8b6f7acd93a5f1d1803d48d423fea672ece2ff0",
+  "runtime_source": "45c43f58d94de87dc92ef86db62d736c2fa379d5",
+  "schema": 1,
+  "scope": "positive legacy or reused-checkpoint compatibility on the declared selected bundle",
+  "script_publication": "identical source text with CRLF normalized to LF; original executed script hash retained",
+  "script_sha256": "4fd3d7de687f9cb557e40dd489c6bc2c2c5e3a9dcb4fc9c5336becda6bf245fc",
+  "seal": "f038eb289c80731687726a88d2f1000b3739aa4d453b51885e32bc4d0dd750ed",
+  "seal_schema": 2,
+  "source_store_decode_jobs": 12
+}

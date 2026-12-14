@@ -9,9 +9,8 @@
 from types import MappingProxyType
 
 from convert.adapters.solidworks.Archive.Partition.KernelShapes import KKernelShapes
-from convert.adapters.solidworks.Archive.Partition.MakeXmtShape import MakeXmtShape
 
-# the attributed solid boundary uses two carrier classes outside the shared grammar
+# attributed solid ownership retains its bounded roster within the shared wire grammar
 KAttributedShapes = MappingProxyType(
     {
         **{
@@ -37,16 +36,10 @@ KAttributedShapes = MappingProxyType(
                 83,
                 98,
                 101,
+                133,
+                141,
             )
         },
-        133: MakeXmtShape(
-            "TRIMMED_CURVE",
-            "node_id:d attributes_features:p1019 owner:p1010 next:p1008 previous:p1008 geometric_owner:p141 sense:c basis_curve:p1008 point_1:v point_2:v parm_1:f parm_2:f",
-        ),
-        141: MakeXmtShape(
-            "GEOMETRIC_OWNER",
-            "owner:p1003 next:p141 previous:p141 shared_geometry:p1003",
-        ),
     }
 )
 

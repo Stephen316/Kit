@@ -6,6 +6,7 @@ from ClaimWire import CLAIM_NAME, read_frame, send_frame
 from Ledger import Ledger
 from RecoveryFence import StaleOwner, check_owner, owner_digest
 from SingleClaim import claim_to_file
+from SqliteControl import error_detail
 
 
 def handle(store, claims, sequence, request):
@@ -40,13 +41,15 @@ def run(store, claims, source, sink):
         except StaleOwner:
             send_frame(sink, {"sequence": sequence, "error": "stale_owner"})
             return
+        except sqlite3.Error as error:
+            send_frame(sink, {"sequence": sequence, "error": "claim_failed", "sqlite": error_detail(error)})
+            return
         except (
             OSError,
             ValueError,
             KeyError,
             TypeError,
             RecursionError,
-            sqlite3.Error,
         ):
             send_frame(sink, {"sequence": sequence, "error": "claim_failed"})
             return

@@ -1,0 +1,212 @@
+{
+  "reports": [
+    {
+      "capture_result_sha256": "89943ca56e6e28c8989be85d4686f5ac7f69b6a74fb08e84b60a8f49d9ea1a0b",
+      "report_sha256": "ce32d0f252a794f10162c3eb6e74bd6d3831e04aefd95aa70e06938db9a0b8ff",
+      "samples": [
+        {
+          "file": "extrude-midplane-solidworks-baseline-a.SLDPRT",
+          "source_sha256": "47121befd9e321eda523fdc8697ee0587fe909d98ea6ded87b38f4476527bb84",
+          "bundle_sha256": "a74ec25a5a7c271ed4d2669cc64e6df983b096e3c2c2382a9d692b57573bfe97",
+          "native_end1": 6,
+          "native_depth_mm": 10.0,
+          "reader_end_condition": "native:6",
+          "reader_symmetric": false,
+          "reader_depth_mm": 10.0,
+          "neutral_sha256": "74c0014b730420dff024813108e67e680b65389d0c676076ca54d2ccf6ad4579",
+          "remaining_unresolved": 56
+        },
+        {
+          "file": "extrude-midplane-solidworks-baseline-b.SLDPRT",
+          "source_sha256": "d4bc025d5bf166d77d77674d8923c8fb92ac644c37ae034ac558c6ab54f4d42c",
+          "bundle_sha256": "a74ec25a5a7c271ed4d2669cc64e6df983b096e3c2c2382a9d692b57573bfe97",
+          "native_end1": 6,
+          "native_depth_mm": 10.0,
+          "reader_end_condition": "native:6",
+          "reader_symmetric": false,
+          "reader_depth_mm": 10.0,
+          "neutral_sha256": "1c04c4d245d807cd0fcbf79bd7ee37fdc6f09b8c56b8daf4707f6cdee2f84e73",
+          "remaining_unresolved": 56
+        },
+        {
+          "file": "extrude-midplane-solidworks-basis-xz.SLDPRT",
+          "source_sha256": "5a483c1224da213a4ad219cbdeb3d869ed3af572ef1c9ba51b57ae3d0c08cb6f",
+          "bundle_sha256": "a74ec25a5a7c271ed4d2669cc64e6df983b096e3c2c2382a9d692b57573bfe97",
+          "native_end1": 6,
+          "native_depth_mm": 10.0,
+          "reader_end_condition": "native:6",
+          "reader_symmetric": false,
+          "reader_depth_mm": 10.0,
+          "neutral_sha256": "81587bf986a4420b7d551e6c30a1504a2507d1d991e80de84068fed63d356d7b",
+          "remaining_unresolved": 58
+        },
+        {
+          "file": "extrude-midplane-solidworks-basis-yz.SLDPRT",
+          "source_sha256": "8a51e44cc2a00f6fdfb937f9871cbfc475b7bce08856e39ae43a9a80ff67aa7b",
+          "bundle_sha256": "a74ec25a5a7c271ed4d2669cc64e6df983b096e3c2c2382a9d692b57573bfe97",
+          "native_end1": 6,
+          "native_depth_mm": 10.0,
+          "reader_end_condition": "native:6",
+          "reader_symmetric": false,
+          "reader_depth_mm": 10.0,
+          "neutral_sha256": "169ca5f138b665edb798886839df99030cf5eff0d0307ffc10201974339987ad",
+          "remaining_unresolved": 56
+        },
+        {
+          "file": "extrude-midplane-solidworks-edit-depth_mm-16.SLDPRT",
+          "source_sha256": "606ac9b177dc02272ebe3578a6fb2a2f3eaef5c84ea79da596f514aa176b2297",
+          "bundle_sha256": "a74ec25a5a7c271ed4d2669cc64e6df983b096e3c2c2382a9d692b57573bfe97",
+          "native_end1": 6,
+          "native_depth_mm": 16.0,
+          "reader_end_condition": "native:6",
+          "reader_symmetric": false,
+          "reader_depth_mm": 16.0,
+          "neutral_sha256": "653fb53199c3b19238ac24afa579dc5c4d6f3bf6e3cf28de5d527fe8b15c7c9c",
+          "remaining_unresolved": 56
+        },
+        {
+          "file": "extrude-midplane-solidworks-edit-height_mm-21.SLDPRT",
+          "source_sha256": "b88000ed8acb36293722fce663aef552e5950a3688aeda9a95211560573c5dff",
+          "bundle_sha256": "a74ec25a5a7c271ed4d2669cc64e6df983b096e3c2c2382a9d692b57573bfe97",
+          "native_end1": 6,
+          "native_depth_mm": 10.0,
+          "reader_end_condition": "native:6",
+          "reader_symmetric": false,
+          "reader_depth_mm": 10.0,
+          "neutral_sha256": "74e2b59bebafd268430ac28608cda46c6d327062812dd5bdcec7e36e0d45c4f7",
+          "remaining_unresolved": 56
+        },
+        {
+          "file": "extrude-midplane-solidworks-edit-width_mm-29.4.SLDPRT",
+          "source_sha256": "b5a5a2cef875d39dddcdb686511289da835c5df72a7c60ea577f935a5ee6e25c",
+          "bundle_sha256": "a74ec25a5a7c271ed4d2669cc64e6df983b096e3c2c2382a9d692b57573bfe97",
+          "native_end1": 6,
+          "native_depth_mm": 10.0,
+          "reader_end_condition": "native:6",
+          "reader_symmetric": false,
+          "reader_depth_mm": 10.0,
+          "neutral_sha256": "10c374984bbe08c576c45d618abe531be25c667c19f4407b83ca8708b158530b",
+          "remaining_unresolved": 56
+        },
+        {
+          "file": "extrude-midplane-solidworks-units-inch.SLDPRT",
+          "source_sha256": "8df0346662c47f4b6e6b4e4d16ed1fc5e278fdae5fdca51a238eff96480c1f2b",
+          "bundle_sha256": "a74ec25a5a7c271ed4d2669cc64e6df983b096e3c2c2382a9d692b57573bfe97",
+          "native_end1": 6,
+          "native_depth_mm": 10.0,
+          "reader_end_condition": "native:6",
+          "reader_symmetric": false,
+          "reader_depth_mm": 10.0,
+          "neutral_sha256": "e90d23564035a979a8c30c4c1d9e9c76e43128b2213079f5998d859168c1f24e",
+          "remaining_unresolved": 56
+        }
+      ],
+      "portable_complete": false,
+      "native_acceptance": "not_established"
+    },
+    {
+      "capture_result_sha256": "10eeef5d3d612287e8914ec7782e5f8c081578a00d73bc3d0dd878daa5795e8b",
+      "report_sha256": "0be3503c6d36b88cf5d4c2c6ac158bb2c078041884f1d94d9b9f581dafc8d244",
+      "samples": [
+        {
+          "file": "extrude-midplane-solidworks-baseline-a.SLDPRT",
+          "source_sha256": "bc38c88e7e490e568b72823aaa3078103dd32efdec98eb9c78c2eb1ff1df6e56",
+          "bundle_sha256": "264d14cdc93d8badedc83172d5fa1eef70e5e35541c2ff0c52206b7038b2a1cc",
+          "native_end1": 6,
+          "native_depth_mm": 7.0,
+          "reader_end_condition": "native:6",
+          "reader_symmetric": false,
+          "reader_depth_mm": 7.0,
+          "neutral_sha256": "45aa8ca32fed2a0bcce7573f9933166edb1151e299d88cb19a6118b49c49daf2",
+          "remaining_unresolved": 56
+        },
+        {
+          "file": "extrude-midplane-solidworks-baseline-b.SLDPRT",
+          "source_sha256": "17d2c49be5b565f1e4919974e3f8a9c0795818640ae6d6f9e75df477017e9411",
+          "bundle_sha256": "264d14cdc93d8badedc83172d5fa1eef70e5e35541c2ff0c52206b7038b2a1cc",
+          "native_end1": 6,
+          "native_depth_mm": 7.0,
+          "reader_end_condition": "native:6",
+          "reader_symmetric": false,
+          "reader_depth_mm": 7.0,
+          "neutral_sha256": "f73623c7dcb44063373a30e417942eef9db4754d6d0e6269ae7f163bf1899332",
+          "remaining_unresolved": 56
+        },
+        {
+          "file": "extrude-midplane-solidworks-basis-xz.SLDPRT",
+          "source_sha256": "7f4882e31fd2c3a2b47c221e05bc6bc929b28e0a597c4d7e7bc5cce69e4fe285",
+          "bundle_sha256": "264d14cdc93d8badedc83172d5fa1eef70e5e35541c2ff0c52206b7038b2a1cc",
+          "native_end1": 6,
+          "native_depth_mm": 7.0,
+          "reader_end_condition": "native:6",
+          "reader_symmetric": false,
+          "reader_depth_mm": 7.0,
+          "neutral_sha256": "cc7b354391864a232d9c1af178d05a92c2c69f109e39aae1a681863c466393d7",
+          "remaining_unresolved": 58
+        },
+        {
+          "file": "extrude-midplane-solidworks-basis-yz.SLDPRT",
+          "source_sha256": "69b219517bcdbbbf22d8ca40663cd6ab1b653a4714ac06863ac3529ec522329f",
+          "bundle_sha256": "264d14cdc93d8badedc83172d5fa1eef70e5e35541c2ff0c52206b7038b2a1cc",
+          "native_end1": 6,
+          "native_depth_mm": 7.0,
+          "reader_end_condition": "native:6",
+          "reader_symmetric": false,
+          "reader_depth_mm": 7.0,
+          "neutral_sha256": "9d66e1fef468688ba871ed3cf55d0bea0118583088b0a49ccb98f78c94c34b52",
+          "remaining_unresolved": 56
+        },
+        {
+          "file": "extrude-midplane-solidworks-edit-depth_mm-7.35.SLDPRT",
+          "source_sha256": "fce8c43bf4fc14f006041da018eebef0201380bb47e5aa0243d9909e038242a8",
+          "bundle_sha256": "264d14cdc93d8badedc83172d5fa1eef70e5e35541c2ff0c52206b7038b2a1cc",
+          "native_end1": 6,
+          "native_depth_mm": 7.35,
+          "reader_end_condition": "native:6",
+          "reader_symmetric": false,
+          "reader_depth_mm": 7.35,
+          "neutral_sha256": "08993bdad26920361cb7ac176602bf44a39378a5c89c7bbdc13868eec0b23055",
+          "remaining_unresolved": 56
+        },
+        {
+          "file": "extrude-midplane-solidworks-edit-height_mm-21.SLDPRT",
+          "source_sha256": "783d312209e719000e9af8a502473f9e64ace5703cccd770e294eb858a738b8c",
+          "bundle_sha256": "264d14cdc93d8badedc83172d5fa1eef70e5e35541c2ff0c52206b7038b2a1cc",
+          "native_end1": 6,
+          "native_depth_mm": 7.0,
+          "reader_end_condition": "native:6",
+          "reader_symmetric": false,
+          "reader_depth_mm": 7.0,
+          "neutral_sha256": "613677f52424523ad49021df467c5df5ed5c7d5126ebe824ca76d4425e2f11d6",
+          "remaining_unresolved": 56
+        },
+        {
+          "file": "extrude-midplane-solidworks-edit-width_mm-42.SLDPRT",
+          "source_sha256": "5335cdfc72ae6bb4b7b3c854b6f3dc7ad55e7a3e449b8666f6e02137ceb2a708",
+          "bundle_sha256": "264d14cdc93d8badedc83172d5fa1eef70e5e35541c2ff0c52206b7038b2a1cc",
+          "native_end1": 6,
+          "native_depth_mm": 7.0,
+          "reader_end_condition": "native:6",
+          "reader_symmetric": false,
+          "reader_depth_mm": 7.0,
+          "neutral_sha256": "805b25b8b60f2d40fbf8cf96a5f0025ba73e780f6cc88badf98ac6543a896cac",
+          "remaining_unresolved": 56
+        },
+        {
+          "file": "extrude-midplane-solidworks-units-inch.SLDPRT",
+          "source_sha256": "ef17f41f3059ef47678082af25c33061a7859b5abf5ac8f80c98c9444d6fa460",
+          "bundle_sha256": "264d14cdc93d8badedc83172d5fa1eef70e5e35541c2ff0c52206b7038b2a1cc",
+          "native_end1": 6,
+          "native_depth_mm": 7.0,
+          "reader_end_condition": "native:6",
+          "reader_symmetric": false,
+          "reader_depth_mm": 7.0,
+          "neutral_sha256": "a84499cf6d669f4b74c3ef6b2ea9637cf1858e744c2ecfe01ad73e6596b54486",
+          "remaining_unresolved": 56
+        }
+      ],
+      "portable_complete": false,
+      "native_acceptance": "not_established"
+    }
+  ]
+}

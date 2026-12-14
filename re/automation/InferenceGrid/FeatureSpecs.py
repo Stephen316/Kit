@@ -235,7 +235,7 @@ def PairIdentities():
 
 # the specification is validated as a whole before any plan uses one recipe
 @cache
-def ReadSpecs():
+def ReadSpecs(ValidateRoutes=True):
     Raw = SpecPath.read_bytes()
     if not 0 < len(Raw) <= SpecBytes:
         raise ValueError("recipe specifications exceed the supported byte limit")
@@ -251,7 +251,8 @@ def ReadSpecs():
             raise ValueError(f"recipe {Value['id']} is repeated")
         ReadEntries(Value, Index)
         Recipes[Value["id"]] = Value
-    CheckRoutes(Recipes, Index)
+    if ValidateRoutes:
+        CheckRoutes(Recipes, Index)
     return {"root": Root, "seeds": Seeds, "recipes": Recipes, "index": Index}
 
 

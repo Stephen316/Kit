@@ -1,0 +1,169 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="2" skipped="0" tests="3" time="64.539" timestamp="2026-12-08T22:23:35.937356+00:00" hostname="ebbc3eb67c9a"><testcase classname="tests.CliResearch.CatalogueReplay.CapturePriorityTests" name="CheckOverlap[False-False]" time="21.245"><failure message="AssertionError: assert 3 == 2&#10; +  where 3 = &lt;built-in method count of list object at 0x744b2123c180&gt;('catalogue-child')&#10; +    where &lt;built-in method count of list object at 0x744b2123c180&gt; = ['catalogue-child', 'catalogue-child', 'codex', 'native-repair-overlap', 'catalogue-child'].count">TmpPath = PosixPath('/tmp/pytest-of-root/pytest-0/CheckOverlap_False_False_0')
+SeedSaved = False, PauseRun = False
+
+    @TestMark.skipif(Platform == "win32", reason="uses posix executable protocol peers")
+    @TestMark.parametrize("SeedSaved", (False, True))
+    @TestMark.parametrize("PauseRun", (False, True))
+    def CheckOverlap(TmpPath: FilePath, SeedSaved: bool, PauseRun: bool) -&gt; None:
+        RootPath = ResearchRoot()
+        Capture = TmpPath / "Capture"
+        _ = RunPipeline(
+            RootPath / "re/solidworks/CatalogueEvidence/OfflineReplayFixture.py",
+            Capture,
+            "fresh_process",
+            "--grouped",
+        )
+        Checkout = BuildCheckout(TmpPath, RootPath, CapturePriority=True)
+        Profile = TmpPath / "Profile.json"
+        _ = Profile.write_text(
+            DumpJson(
+                {
+                    "image": "sha256:" + "a" * 64,
+                    "modules": [
+                        "src/convert/adapters/solidworks/Core/Extrusion/ReadEndMode.py"
+                    ],
+                    "guidance": "Preserve the evidenced decoder rule and collect distinguishing native controls",
+                    "max_calls": 1,
+                }
+            ),
+            encoding="utf-8",
+        )
+        EnvValue = {
+            **RepairEnv(TmpPath, UseDocker=False),
+            "KIT_CAPTURE_PRIORITY": "1",
+            "PYTHONPATH": str(RootPath / "re/automation"),
+        }
+        EnvValue.pop("KIT_SOLIDWORKS_REPAIR_PROFILE", None)
+        if PauseRun:
+            EnvValue["KIT_CAPTURE_PRIORITY_PAUSE"] = "1"
+        Command = [
+            PythonExe,
+            "-m",
+            "KitCli",
+            "run",
+            "--root",
+            str(Checkout),
+            "solidworks",
+            "--capture-priority",
+            "--directory",
+            str(TmpPath / "Programme"),
+        ]
+        if SeedSaved:
+            ProfileValue = LoadJson(Profile.read_bytes())
+            ProfileValue["saved_catalogue"] = str(Capture / "CatalogueResult.json")
+            Standing = TmpPath / ".kit/desktop/SolidWorksRepair.json"
+            Standing.parent.mkdir(parents=True)
+            _ = Standing.write_text(DumpJson(ProfileValue), encoding="utf-8")
+            EnvValue["KIT_SOLIDWORKS_REPAIR_PROFILE"] = str(Standing)
+        else:
+            Command.extend(("--codex-repair", str(Profile)))
+        for Extra in (
+            ["--catalogue", "fixture", "--solidworks-host", str(TmpPath / "Host.json")],
+            ["--resume"],
+        ):
+            Reply = RunProcess(
+                [*Command, *Extra],
+                cwd=TmpPath,
+                env=EnvValue,
+                check=False,
+                capture_output=True,
+                encoding="utf-8",
+                timeout=180,
+            )
+            ExpectedCode = 0 if PauseRun and "--resume" not in Extra else 2
+            assert Reply.returncode == ExpectedCode, Reply.stdout + Reply.stderr
+            Outcome = LoadJson(Reply.stdout)
+            assert Outcome["capture_priority"] is True
+            assert Outcome["repairs"]["repair_blocked"] is True
+            assert (TmpPath / "Programme/CatalogueChunk000002Receipt.json").is_file()
+        Trace = (TmpPath / "Calls.log").read_text(encoding="utf-8").splitlines()
+&gt;       assert Trace.count("catalogue-child") == (3 if PauseRun else 2)
+E       AssertionError: assert 3 == 2
+E        +  where 3 = &lt;built-in method count of list object at 0x744b2123c180&gt;('catalogue-child')
+E        +    where &lt;built-in method count of list object at 0x744b2123c180&gt; = ['catalogue-child', 'catalogue-child', 'codex', 'native-repair-overlap', 'catalogue-child'].count
+
+tests/CliResearch/CatalogueReplay/CapturePriorityTests.py:90: AssertionError</failure></testcase><testcase classname="tests.CliResearch.CatalogueReplay.CapturePriorityTests" name="CheckOverlap[False-True]" time="19.698"><failure message="AssertionError: assert 3 == 2&#10; +  where 3 = &lt;built-in method count of list object at 0x744b21d329c0&gt;('catalogue-child')&#10; +    where &lt;built-in method count of list object at 0x744b21d329c0&gt; = ['catalogue-child', 'catalogue-child', 'codex', 'native-repair-overlap', 'catalogue-child'].count">TmpPath = PosixPath('/tmp/pytest-of-root/pytest-0/CheckOverlap_False_True_0')
+SeedSaved = True, PauseRun = False
+
+    @TestMark.skipif(Platform == "win32", reason="uses posix executable protocol peers")
+    @TestMark.parametrize("SeedSaved", (False, True))
+    @TestMark.parametrize("PauseRun", (False, True))
+    def CheckOverlap(TmpPath: FilePath, SeedSaved: bool, PauseRun: bool) -&gt; None:
+        RootPath = ResearchRoot()
+        Capture = TmpPath / "Capture"
+        _ = RunPipeline(
+            RootPath / "re/solidworks/CatalogueEvidence/OfflineReplayFixture.py",
+            Capture,
+            "fresh_process",
+            "--grouped",
+        )
+        Checkout = BuildCheckout(TmpPath, RootPath, CapturePriority=True)
+        Profile = TmpPath / "Profile.json"
+        _ = Profile.write_text(
+            DumpJson(
+                {
+                    "image": "sha256:" + "a" * 64,
+                    "modules": [
+                        "src/convert/adapters/solidworks/Core/Extrusion/ReadEndMode.py"
+                    ],
+                    "guidance": "Preserve the evidenced decoder rule and collect distinguishing native controls",
+                    "max_calls": 1,
+                }
+            ),
+            encoding="utf-8",
+        )
+        EnvValue = {
+            **RepairEnv(TmpPath, UseDocker=False),
+            "KIT_CAPTURE_PRIORITY": "1",
+            "PYTHONPATH": str(RootPath / "re/automation"),
+        }
+        EnvValue.pop("KIT_SOLIDWORKS_REPAIR_PROFILE", None)
+        if PauseRun:
+            EnvValue["KIT_CAPTURE_PRIORITY_PAUSE"] = "1"
+        Command = [
+            PythonExe,
+            "-m",
+            "KitCli",
+            "run",
+            "--root",
+            str(Checkout),
+            "solidworks",
+            "--capture-priority",
+            "--directory",
+            str(TmpPath / "Programme"),
+        ]
+        if SeedSaved:
+            ProfileValue = LoadJson(Profile.read_bytes())
+            ProfileValue["saved_catalogue"] = str(Capture / "CatalogueResult.json")
+            Standing = TmpPath / ".kit/desktop/SolidWorksRepair.json"
+            Standing.parent.mkdir(parents=True)
+            _ = Standing.write_text(DumpJson(ProfileValue), encoding="utf-8")
+            EnvValue["KIT_SOLIDWORKS_REPAIR_PROFILE"] = str(Standing)
+        else:
+            Command.extend(("--codex-repair", str(Profile)))
+        for Extra in (
+            ["--catalogue", "fixture", "--solidworks-host", str(TmpPath / "Host.json")],
+            ["--resume"],
+        ):
+            Reply = RunProcess(
+                [*Command, *Extra],
+                cwd=TmpPath,
+                env=EnvValue,
+                check=False,
+                capture_output=True,
+                encoding="utf-8",
+                timeout=180,
+            )
+            ExpectedCode = 0 if PauseRun and "--resume" not in Extra else 2
+            assert Reply.returncode == ExpectedCode, Reply.stdout + Reply.stderr
+            Outcome = LoadJson(Reply.stdout)
+            assert Outcome["capture_priority"] is True
+            assert Outcome["repairs"]["repair_blocked"] is True
+            assert (TmpPath / "Programme/CatalogueChunk000002Receipt.json").is_file()
+        Trace = (TmpPath / "Calls.log").read_text(encoding="utf-8").splitlines()
+&gt;       assert Trace.count("catalogue-child") == (3 if PauseRun else 2)
+E       AssertionError: assert 3 == 2
+E        +  where 3 = &lt;built-in method count of list object at 0x744b21d329c0&gt;('catalogue-child')
+E        +    where &lt;built-in method count of list object at 0x744b21d329c0&gt; = ['catalogue-child', 'catalogue-child', 'codex', 'native-repair-overlap', 'catalogue-child'].count
+
+tests/CliResearch/CatalogueReplay/CapturePriorityTests.py:90: AssertionError</failure></testcase><testcase classname="tests.CliResearch.CatalogueReplay.CapturePriorityTests" name="CheckOverlap[True-False]" time="14.461" /><testcase time="0.001" /></testsuite></testsuites>

@@ -11,6 +11,8 @@ RPC_LOST = 71
 SHUTDOWN_TIMEOUT = 72
 ORACLE_BUSY = 73
 ORACLE_BUSY_REASON = "SOLIDWORKS shared oracle is busy; explicit resource availability verification required"
+UNSAFE_NATIVE_EXIT = 75
+CAPTURE_CONTRACT_FAILURE = 74
 
 
 class SolidRecovery(Exception):

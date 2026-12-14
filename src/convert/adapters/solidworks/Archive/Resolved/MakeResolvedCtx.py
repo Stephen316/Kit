@@ -65,6 +65,10 @@ def MakeResolvedCtx(
             else KResolvedSchemas
         ),
         UsageValue,
-        FlagsValue={**LinkContext, "resolved_saved_layout": int(ReadSource)},
+        FlagsValue={
+            **LinkContext,
+            "resolved_saved_layout": int(ReadSource),
+            "saved_point_distances_v19000": int(ReadSource and VersionValue == 19000),
+        },
         PartRootValue=OwnerValue,
     )

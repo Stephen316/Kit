@@ -19,6 +19,8 @@ ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT / "re/automation"))
 from InferenceArchiveGate import GateStore
 from InferenceHoldoutGate import HOLDOUT_LINEAGE, SCOPE, submit
+from CodecPatch import revision
+from GapRepair.ProcessSmoke import exercise_saved_reader
 
 
 def exercise(work, store, statuses, mode, image):
@@ -102,3 +104,4 @@ if __name__ == "__main__":
         results = gate.run()
         for mode in ("reader", "writer"):
             exercise(work, gate.store, results, mode, sys.argv[1])
+        exercise_saved_reader(ROOT, work, sys.argv[1], revision())

@@ -114,24 +114,28 @@ def unique_object(pairs):
 def parse_metadata(content):
     try:
         value = json.loads(content, object_pairs_hook=unique_object)
-        if not isinstance(value, dict):
-            raise ValueError("inference metadata must be an object")
-        pending = [(value, 0)]
-        visited = 0
-        while pending:
-            item, depth = pending.pop()
-            visited += 1
-            if depth > 64 or visited + len(pending) > 200000:
-                raise ValueError("inference metadata exceeds its structural limit")
-            if isinstance(item, dict):
-                pending.extend((child, depth + 1) for child in item.values())
-            elif isinstance(item, list):
-                pending.extend((child, depth + 1) for child in item)
-            elif isinstance(item, float) and not math.isfinite(item):
-                raise ValueError("inference metadata contains a nonfinite number")
+        validate_metadata(value)
         return value
     except RecursionError as error:
         raise ValueError("inference metadata exceeds its structural limit") from error
+
+
+def validate_metadata(value, *, depth=0):
+    if not isinstance(value, dict):
+        raise ValueError("inference metadata must be an object")
+    pending = [(value, depth)]
+    visited = 0
+    while pending:
+        item, level = pending.pop()
+        visited += 1
+        if level > 64 or visited + len(pending) > 200000:
+            raise ValueError("inference metadata exceeds its structural limit")
+        if isinstance(item, dict):
+            pending.extend((child, level + 1) for child in item.values())
+        elif isinstance(item, list):
+            pending.extend((child, level + 1) for child in item)
+        elif isinstance(item, float) and not math.isfinite(item):
+            raise ValueError("inference metadata contains a nonfinite number")
 
 
 def read_input(session, descriptor, limit):

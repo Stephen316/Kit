@@ -1,0 +1,54 @@
+{
+  "task": "A08-CapturePriority",
+  "authorization": "User explicitly approved local process checks after remote audit dispatch was refused because GitHub Actions is disabled",
+  "image": "sha256:dd5ef8c56677c7f88f426ff1437819754ceddfc0ec55d642441cf66cf242ae20",
+  "python": "3.14.10",
+  "git": "2.47.3",
+  "cpu_limit": 4,
+  "memory_limit": "4 GiB",
+  "network": "disabled",
+  "live_model_calls": 0,
+  "native_cad_launches": 0,
+  "results": [
+    {
+      "revision": "d8306f8483defa94de9473f8fb1a46cfe88122cb",
+      "report": "InitialAttempt.xml",
+      "tests": 3,
+      "failures": 2,
+      "errors": 0,
+      "skipped": 0,
+      "seconds": 64.539
+    },
+    {
+      "revision": "bebc24d3fd90f6c10c9085bdf458c1447f8bd131",
+      "report": "CapturePriority.xml",
+      "tests": 7,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "seconds": 137.038
+    },
+    {
+      "revision": "bebc24d3fd90f6c10c9085bdf458c1447f8bd131",
+      "report": "SerialCompatibility.xml",
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "seconds": 76.581
+    }
+  ],
+  "initial_attempt": "Two fixture-state assertions failed and one scenario passed before interruption; original assertions were retained and the fixture now publishes terminal decoder states",
+  "limits": [
+    "Focused process coverage only",
+    "Windows native and model operation is separate evidence",
+    "Full current-head CI and merge-group acceptance are not established"
+  ],
+  "controller_source_sha256": {
+    "re/automation/EncoderRoundTrip/Programme.py": "3b3b62ca104b842c055129b250f08e8f2ede7138215f89e60f35233f18e28055",
+    "re/automation/EncoderRoundTrip/CatalogueProgramme.py": "d28f773173c1b0a38744d2835b5fa189ddacf6b3124688407b52511898a1fcff",
+    "re/automation/EncoderRoundTrip/CapturePriority.py": "aa24a4a98db4a40e6cdb44c8a5e2157d2b07a6aae2b58758fe9cff687a5a2ac2",
+    "re/automation/EncoderRoundTrip/CaptureRecovery.py": "1bdff8a58e14a2b4a30896bb3b9743240da8395af23b806d52d9b35b453b0cb8",
+    "re/automation/EncoderRoundTrip/BackgroundRepairs.py": "a3e3e542a181cbd813f7c3a747afc38f74f65eb91e1257d8435bb25773f29c6c"
+  }
+}

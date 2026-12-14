@@ -1,0 +1,7 @@
+# Saved edit readback corpus
+
+These eight vendor-saved parts and independent reopen measurements come from run `ContinuousReaderWriter20261207B`, batch 1, at capture revision `721836ed414557a29627b83e037b43de7ab3777f`. Manifest.json pins each part and measurement. Case00 was the discovery input; cases 01–07 were reserved for replay after the two shared declarations were selected. They cover control and Kit-authored origins and three independently edited depths of the same seven-line profile. They do not prove unrelated geometry.
+
+The shared declarations already have loader evidence in [SavedTrimmedCarrierBoundary](../records/SavedTrimmedCarrierBoundary.md) and [SavedActiveOwnerBoundary](../records/SavedActiveOwnerBoundary.md). This repair changes their dispatch ownership, without guessing fields or skipping unknown records. No vendor software or writer payload is distributed.
+
+Run Python 3.14 `re/solidworks/SavedEdit20261207/Verify.py` from a checkout with SDK dependencies. It invokes the public strict reader and existing native acceptance semantic comparator, checks every source digest before and after, and requires all 23 comparisons per case to pass. It never starts CAD. The original measurements include full topology, boundary geometry, volume, centroid, history, parameters, sketch and feature semantics. Fresh native acceptance on the repaired revision remains a separate requirement.

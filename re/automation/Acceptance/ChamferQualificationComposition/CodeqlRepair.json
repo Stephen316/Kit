@@ -1,0 +1,40 @@
+{
+  "parent_revision": "86cd3f0a6749fb8b2a50b2f3f09856aaa34e56cb",
+  "historical_native_source": "0309cd59bfc7a7a24cfe0137b944b196c1b764c5",
+  "native_source_pins": 255,
+  "changed_source_pins": [
+    {
+      "path": "re/automation/CaptureTools/Catalogue/SolidWorks/ConfiguredCapture.cs",
+      "native_sha256": "18be1b48a42fbbe7ced440b3594a5c603abbb3316ce9833839e005eb6ceb2db2",
+      "candidate_sha256": "3a72e46f4473bcc5a6d14d31b0e2ce5bea946eba4afb9250cd63100ba2486fb8"
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/ChamferProgram.cs",
+      "native_sha256": "a32f1f59b61b6e2ee0fb4e0c33d1594550bc421a239bec700a0f87f0484d9212",
+      "candidate_sha256": "16ba8f78b6f6199f877a666390d6e6b98008b82c8b58cd07b5a11b23143bb7c5"
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/ProgramMeasure.cs",
+      "native_sha256": "a45839ad73e98b9bbb0e4b2969c5df153d2295246e00daa3b7ac80a1a5b46ce9",
+      "candidate_sha256": "c27263d5212175fe87e28b7d6511c2262a873a7437a932f352dcc9634bed57f6"
+    }
+  ],
+  "changed_process_proof_paths": [
+    "re/automation/CaptureTools/Catalogue/SolidWorks/ConfiguredCapture.cs",
+    "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/ChamferProgram.cs",
+    "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/ProgramMeasure.cs"
+  ],
+  "native_repeated": false,
+  "candidate_byte_identical_to_native_source": false,
+  "candidate_native_acceptance_claimed": false,
+  "equivalence_basis": [
+    "NumberValue rejects NaN and infinity before exact Double.Equals comparisons",
+    "TryGetValue preserves guarded program retrieval without repeated dictionary lookups",
+    "logical conjunction preserves edge-program short-circuit evaluation"
+  ],
+  "pending_verification": [
+    "current-head C# CodeQL after accepted query-pack repair",
+    "C#5 compile and process compatibility through repository CI",
+    "configured current-head review and merge-queue acceptance"
+  ]
+}

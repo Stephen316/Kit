@@ -1,0 +1,17 @@
+{
+  "attempt": "SchemaProofResumedRetry",
+  "current": {
+    "capture": "d32794f13fe4f844a19d62987d83879eeb7d14505c1b3fc75bb3f6317b867bb0",
+    "store": "5aa79b061118b7f1fb5be3927f9b8a42964cef0b480a13b5e4e3e6763aabe44f"
+  },
+  "failure": "git archive required unavailable promisor blob before actual sdk replay",
+  "final_attempt": "SchemaProof.json",
+  "matches_prior_reference": true,
+  "missing_git_blob": "059603a765649aaf4aef5c96dfa4c530a61298f1",
+  "new_proof_before_digest_was_not_persisted": true,
+  "preparation_failure": "export attributes omitted research tools from initial archive; caught at import before decode",
+  "prior_reference": {
+    "capture": "d32794f13fe4f844a19d62987d83879eeb7d14505c1b3fc75bb3f6317b867bb0",
+    "store": "5aa79b061118b7f1fb5be3927f9b8a42964cef0b480a13b5e4e3e6763aabe44f"
+  }
+}

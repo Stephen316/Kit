@@ -1,0 +1,19 @@
+{
+  "branch": "codex/reader-writer-candidate-6d12f92edc07537a",
+  "checkout": "C:\\Users\\jdhar\\.codex\\worktrees\\reader-writer-candidate-6d12f92edc07537a\\Kit-main",
+  "identity": "6d12f92edc07537a98f4c38f140d84ce28f2a67c311c078f9b9bc248ea140b5f",
+  "native_acceptance": "established",
+  "revision": "b3718b7166beae44dce5a1cdd518ce6df2d9e557",
+  "source": "C:\\Users\\jdhar\\.codex\\worktrees\\reader-writer-candidate-6d12f92edc07537a\\Kit-main\\re\\solidworks\\measurements\\2026\\AutomationSemantics\\Acceptance703\\Writer\\reconstruction.SLDPRT",
+  "source_relative": "re/solidworks/measurements/2026/AutomationSemantics/Acceptance703/Writer/reconstruction.SLDPRT",
+  "source_sha256": "483d819c9b42b8d261a3510745f28a7a2bda3bda90230061df4200996372b773",
+  "status": "accepted",
+  "template": "C:\\ProgramData\\SOLIDWORKS\\SOLIDWORKS 2026\\templates\\Part.PRTDOT",
+  "template_sha256": "e338c3a1de8734934e78c3fa1558833330ee54cec13fc38f9d8f0f460e97954a",
+  "evidence": {
+    "batch_sha256": "5797dfadf1de6d931354b211830bf799d42fac4414c672e63ba35476613745fd",
+    "native_reports": {
+      "Batch001": "fbda708395d616d2daf32a1a3011f90a63ca0439b97557b85cf93a5ce8eb410f"
+    }
+  }
+}

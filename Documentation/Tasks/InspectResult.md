@@ -90,3 +90,9 @@ Do not substitute byte identity, a mode label, or a passing static check.
 - [Conversion result](../../src/convert/engine/EngineResult.py)
 - [Writer result](../../src/convert/adapters/base/WriteResult.py)
 - [Transfer contract](../../src/convert/adapters/base/TransferContract.py)
+
+For bounded SOLIDWORKS extrusion inspection, the reader consumes its existing
+primary bound length consistently. XML order can otherwise confuse depth with a
+start offset, wall thickness or second direction. This scalar repair does not
+qualify those complete feature semantics; see the
+[measured scope and limits](../Changes/Solidworks/Inspection/Model/SolidworksPrimaryExtrusionDimension.md).

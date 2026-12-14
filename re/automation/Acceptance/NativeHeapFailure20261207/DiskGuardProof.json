@@ -1,0 +1,58 @@
+{
+  "cases": [
+    {
+      "case": "unset",
+      "exit_code": 0,
+      "result": {
+        "status": "admitted",
+        "native_launches": 0
+      }
+    },
+    {
+      "case": "valid",
+      "exit_code": 0,
+      "result": {
+        "status": "admitted",
+        "native_launches": 0
+      }
+    },
+    {
+      "case": "malformed",
+      "exit_code": 2,
+      "result": {
+        "status": "blocked",
+        "error": "invalid explicit native system disk reserve",
+        "native_launches": 0
+      }
+    },
+    {
+      "case": "too-small",
+      "exit_code": 2,
+      "result": {
+        "status": "blocked",
+        "error": "invalid explicit native system disk reserve",
+        "native_launches": 0
+      }
+    },
+    {
+      "case": "reserve-unavailable",
+      "exit_code": 2,
+      "result": {
+        "status": "blocked",
+        "error": "native admission blocked by explicit disk reserve: system=787345408 temp=1637913268224",
+        "native_launches": 0
+      }
+    },
+    {
+      "case": "same-drive-temp",
+      "exit_code": 2,
+      "result": {
+        "status": "blocked",
+        "error": "guarded native smoke requires temporary storage on another drive",
+        "native_launches": 0
+      }
+    }
+  ],
+  "native_launches": 0,
+  "scope": "real filesystem admission command; no native execution"
+}

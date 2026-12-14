@@ -1,0 +1,77 @@
+{
+  "schema": 1,
+  "baseline_sdk_tree": "0dacc2c2ea82a7e81aea1746fdc4e5a35a571b6d",
+  "active_pr476_sdk_tree": "2cb035c0cca926654fde3e4b2e322038c72c8ab5",
+  "samples": 70,
+  "archives": 606,
+  "original_unresolved_occurrences": 35128,
+  "causes": [
+    {
+      "id": "manufactured_absent_chamfer_termination",
+      "confidence": "confirmed",
+      "occurrences": 16,
+      "scope": "cached chamfer documents and real before-after controls",
+      "finding": "Python absence was converted to native:None for chamfer distance metadata",
+      "resolution": "bounded omission with all other contexts preserved; no native grammar rule inferred"
+    },
+    {
+      "id": "synthetic_name_comparison",
+      "confidence": "confirmed",
+      "occurrences": 606,
+      "scope": "606 repeated comparison labels; synthesis provenance directly observed in36 cached documents and source fallback",
+      "finding": "Exploded Views 19 is the fallback label for an unnamed keyword-only feature in observed cache records",
+      "resolution": "remains unresolved; no name or record drop and no broad provenance inference"
+    },
+    {
+      "id": "native_record_and_retained_payload_ownership",
+      "confidence": "not found",
+      "native_only_records": 15574,
+      "retained_payload_findings": 16180,
+      "finding": "native-only definitions and geometry plus retained source bytes do not establish portable semantics",
+      "resolution": "requires typed owner and loader field evidence; repeated labels do not establish equivalence or dispensability"
+    },
+    {
+      "id": "part_property_manager",
+      "confidence": "not found",
+      "reader_diagnostic_occurrences": 606,
+      "diagnostic_directly_observed_in_cached_documents": 36,
+      "diagnostic_code": "solidworks.part_text_properties_unavailable",
+      "resolution": "preserve diagnostic; unknown manager/schema cannot be treated as an empty property set"
+    },
+    {
+      "id": "required_termination_and_reference_codes",
+      "confidence": "not found",
+      "uninterpreted_occurrences_before": 231,
+      "confirmed_manufactured_subset": 16,
+      "finding": "two-direction missing termination and up-to native reference native:8136:0 remain genuine unresolved evidence",
+      "resolution": "preserved by real archive controls; stored-field ownership and reference joins require further evidence"
+    },
+    {
+      "id": "direction_frame_operation_scope",
+      "confidence": "not found",
+      "occurrences": 719,
+      "finding": "existing typed extrusions have only bounded independent comparison, not complete direction/frame/operation qualification",
+      "related_existing_delivery": "PR4768459afb9b1fa97f587efb5392ebbd47a97a4fbbb has separate guarded semantic work and a different SDK tree",
+      "resolution": "do not clear from depth/name matches or assume active PR content is installed"
+    },
+    {
+      "id": "inventory_and_target_acceptance",
+      "confidence": "not found",
+      "inventory_findings": 606,
+      "target_acceptance_findings": 606,
+      "finding": "input native verification is distinct from full source inventory or emitted target acceptance",
+      "resolution": "all documents remain unresolved and portable_complete false"
+    },
+    {
+      "id": "chamfer_mode_and_angle_disagreement",
+      "confidence": "confirmed",
+      "format_rule_confidence": "not found",
+      "occurrences": 16,
+      "finding": "captured API type1/equal_distance false/angle values disagree with existing SDK equal_distance mode and null angle",
+      "resolution": "unresolved; this metadata fix does not repair or qualify chamfer geometry or editable intent",
+      "next_action": "trace chamfer serializer mode and angle/distance ownership with recorded loader/domain evidence before changing projection"
+    }
+  ],
+  "native_oracle_used": false,
+  "portable_complete": false
+}

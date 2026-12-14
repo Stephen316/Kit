@@ -310,6 +310,8 @@ Do not remove `kit.research_read_status: unqualified` metadata to force conversi
 
 For durable research jobs, use the existing controller and configured supervisor:
 
+Keep eligible capture, replay and evidence work moving while an agent repairs another item. Quarantine a blocked repair or exhausted unchanged action individually; do not pause the whole programme for recoverable model selection, source-context or tooling import errors. Reuse the existing capture-priority queue and supervisor. Recover an actually exited worker through its recorded process identity, sealed receipts and existing leases, without charging an already reserved model decision again. Keep the no-repeat guard and distinguish a genuinely empty eligible queue from an active repair. Run immutable controller snapshots while making changes, and admit upgrades at a safe call boundary.
+
 ```sh
 kit research --root /path/to/KitPr94 controller --store /tmp/KitResearchState init --max-running 4
 kit research --root /path/to/KitPr94 controller --store /tmp/KitResearchState status

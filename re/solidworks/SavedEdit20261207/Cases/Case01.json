@@ -1,0 +1,1435 @@
+{
+  "bodies": [
+    {
+      "center_mm": [
+        2.318484042553192,
+        2.0166223404255312,
+        5.351500000000001
+      ],
+      "edges": 21,
+      "faces": 9,
+      "geometry": {
+        "edges": [
+          {
+            "end_mm": [
+              -16.0,
+              4.0,
+              0.0
+            ],
+            "kind": "line",
+            "start_mm": [
+              -16.0,
+              4.0,
+              10.703000000000003
+            ]
+          },
+          {
+            "end_mm": [
+              -9.0,
+              -12.0,
+              0.0
+            ],
+            "kind": "line",
+            "start_mm": [
+              -9.0,
+              -12.0,
+              10.703000000000003
+            ]
+          },
+          {
+            "end_mm": [
+              12.0,
+              -10.0,
+              0.0
+            ],
+            "kind": "line",
+            "start_mm": [
+              12.0,
+              -10.0,
+              10.703000000000003
+            ]
+          },
+          {
+            "end_mm": [
+              21.0,
+              2.0,
+              0.0
+            ],
+            "kind": "line",
+            "start_mm": [
+              21.0,
+              2.0,
+              10.703000000000003
+            ]
+          },
+          {
+            "end_mm": [
+              17.0,
+              15.0,
+              0.0
+            ],
+            "kind": "line",
+            "start_mm": [
+              17.0,
+              15.0,
+              10.703000000000003
+            ]
+          },
+          {
+            "end_mm": [
+              2.0,
+              11.0,
+              0.0
+            ],
+            "kind": "line",
+            "start_mm": [
+              2.0,
+              11.0,
+              10.703000000000003
+            ]
+          },
+          {
+            "end_mm": [
+              -4.0,
+              19.0,
+              0.0
+            ],
+            "kind": "line",
+            "start_mm": [
+              -4.0,
+              19.0,
+              10.703000000000003
+            ]
+          },
+          {
+            "end_mm": [
+              -4.0,
+              19.0,
+              10.703000000000003
+            ],
+            "kind": "line",
+            "start_mm": [
+              2.0,
+              11.0,
+              10.703000000000003
+            ]
+          },
+          {
+            "end_mm": [
+              2.0,
+              11.0,
+              10.703000000000003
+            ],
+            "kind": "line",
+            "start_mm": [
+              17.0,
+              15.0,
+              10.703000000000003
+            ]
+          },
+          {
+            "end_mm": [
+              17.0,
+              15.0,
+              10.703000000000003
+            ],
+            "kind": "line",
+            "start_mm": [
+              21.0,
+              2.0,
+              10.703000000000003
+            ]
+          },
+          {
+            "end_mm": [
+              21.0,
+              2.0,
+              10.703000000000003
+            ],
+            "kind": "line",
+            "start_mm": [
+              12.0,
+              -10.0,
+              10.703000000000003
+            ]
+          },
+          {
+            "end_mm": [
+              12.0,
+              -10.0,
+              10.703000000000003
+            ],
+            "kind": "line",
+            "start_mm": [
+              -9.0,
+              -12.0,
+              10.703000000000003
+            ]
+          },
+          {
+            "end_mm": [
+              -9.0,
+              -12.0,
+              10.703000000000003
+            ],
+            "kind": "line",
+            "start_mm": [
+              -16.0,
+              4.0,
+              10.703000000000003
+            ]
+          },
+          {
+            "end_mm": [
+              -16.0,
+              4.0,
+              10.703000000000003
+            ],
+            "kind": "line",
+            "start_mm": [
+              -4.0,
+              19.0,
+              10.703000000000003
+            ]
+          },
+          {
+            "end_mm": [
+              -4.0,
+              19.0,
+              0.0
+            ],
+            "kind": "line",
+            "start_mm": [
+              2.0,
+              11.0,
+              0.0
+            ]
+          },
+          {
+            "end_mm": [
+              2.0,
+              11.0,
+              0.0
+            ],
+            "kind": "line",
+            "start_mm": [
+              17.0,
+              15.0,
+              0.0
+            ]
+          },
+          {
+            "end_mm": [
+              17.0,
+              15.0,
+              0.0
+            ],
+            "kind": "line",
+            "start_mm": [
+              21.0,
+              2.0,
+              0.0
+            ]
+          },
+          {
+            "end_mm": [
+              21.0,
+              2.0,
+              0.0
+            ],
+            "kind": "line",
+            "start_mm": [
+              12.0,
+              -10.0,
+              0.0
+            ]
+          },
+          {
+            "end_mm": [
+              12.0,
+              -10.0,
+              0.0
+            ],
+            "kind": "line",
+            "start_mm": [
+              -9.0,
+              -12.0,
+              0.0
+            ]
+          },
+          {
+            "end_mm": [
+              -9.0,
+              -12.0,
+              0.0
+            ],
+            "kind": "line",
+            "start_mm": [
+              -16.0,
+              4.0,
+              0.0
+            ]
+          },
+          {
+            "end_mm": [
+              -16.0,
+              4.0,
+              0.0
+            ],
+            "kind": "line",
+            "start_mm": [
+              -4.0,
+              19.0,
+              0.0
+            ]
+          }
+        ],
+        "faces": [
+          {
+            "kind": "plane",
+            "loops": [
+              [
+                {
+                  "end_mm": [
+                    -16.0,
+                    4.0,
+                    0.0
+                  ],
+                  "start_mm": [
+                    -4.0,
+                    19.0,
+                    0.0
+                  ]
+                },
+                {
+                  "end_mm": [
+                    -16.0,
+                    4.0,
+                    0.0
+                  ],
+                  "start_mm": [
+                    -16.0,
+                    4.0,
+                    10.703000000000003
+                  ]
+                },
+                {
+                  "end_mm": [
+                    -16.0,
+                    4.0,
+                    10.703000000000003
+                  ],
+                  "start_mm": [
+                    -4.0,
+                    19.0,
+                    10.703000000000003
+                  ]
+                },
+                {
+                  "end_mm": [
+                    -4.0,
+                    19.0,
+                    0.0
+                  ],
+                  "start_mm": [
+                    -4.0,
+                    19.0,
+                    10.703000000000003
+                  ]
+                }
+              ]
+            ],
+            "normal": [
+              0.7808688094430304,
+              -0.6246950475544243,
+              0.0
+            ],
+            "offset_mm": -14.992681141306182
+          },
+          {
+            "kind": "plane",
+            "loops": [
+              [
+                {
+                  "end_mm": [
+                    -9.0,
+                    -12.0,
+                    0.0
+                  ],
+                  "start_mm": [
+                    -16.0,
+                    4.0,
+                    0.0
+                  ]
+                },
+                {
+                  "end_mm": [
+                    -9.0,
+                    -12.0,
+                    0.0
+                  ],
+                  "start_mm": [
+                    -9.0,
+                    -12.0,
+                    10.703000000000003
+                  ]
+                },
+                {
+                  "end_mm": [
+                    -9.0,
+                    -12.0,
+                    10.703000000000003
+                  ],
+                  "start_mm": [
+                    -16.0,
+                    4.0,
+                    10.703000000000003
+                  ]
+                },
+                {
+                  "end_mm": [
+                    -16.0,
+                    4.0,
+                    0.0
+                  ],
+                  "start_mm": [
+                    -16.0,
+                    4.0,
+                    10.703000000000003
+                  ]
+                }
+              ]
+            ],
+            "normal": [
+              0.9161573349021892,
+              0.4008188340197078,
+              -0.0
+            ],
+            "offset_mm": -13.055242022356197
+          },
+          {
+            "kind": "plane",
+            "loops": [
+              [
+                {
+                  "end_mm": [
+                    12.0,
+                    -10.0,
+                    0.0
+                  ],
+                  "start_mm": [
+                    -9.0,
+                    -12.0,
+                    0.0
+                  ]
+                },
+                {
+                  "end_mm": [
+                    12.0,
+                    -10.0,
+                    0.0
+                  ],
+                  "start_mm": [
+                    12.0,
+                    -10.0,
+                    10.703000000000003
+                  ]
+                },
+                {
+                  "end_mm": [
+                    12.0,
+                    -10.0,
+                    10.703000000000003
+                  ],
+                  "start_mm": [
+                    -9.0,
+                    -12.0,
+                    10.703000000000003
+                  ]
+                },
+                {
+                  "end_mm": [
+                    -9.0,
+                    -12.0,
+                    0.0
+                  ],
+                  "start_mm": [
+                    -9.0,
+                    -12.0,
+                    10.703000000000003
+                  ]
+                }
+              ]
+            ],
+            "normal": [
+              -0.09480909262799547,
+              0.9954954725939522,
+              0.0
+            ],
+            "offset_mm": -11.092663837475468
+          },
+          {
+            "kind": "plane",
+            "loops": [
+              [
+                {
+                  "end_mm": [
+                    21.0,
+                    2.0,
+                    0.0
+                  ],
+                  "start_mm": [
+                    12.0,
+                    -10.0,
+                    0.0
+                  ]
+                },
+                {
+                  "end_mm": [
+                    21.0,
+                    2.0,
+                    0.0
+                  ],
+                  "start_mm": [
+                    21.0,
+                    2.0,
+                    10.703000000000003
+                  ]
+                },
+                {
+                  "end_mm": [
+                    21.0,
+                    2.0,
+                    10.703000000000003
+                  ],
+                  "start_mm": [
+                    12.0,
+                    -10.0,
+                    10.703000000000003
+                  ]
+                },
+                {
+                  "end_mm": [
+                    12.0,
+                    -10.0,
+                    0.0
+                  ],
+                  "start_mm": [
+                    12.0,
+                    -10.0,
+                    10.703000000000003
+                  ]
+                }
+              ]
+            ],
+            "normal": [
+              -0.7999999999999999,
+              0.6,
+              0.0
+            ],
+            "offset_mm": -15.6
+          },
+          {
+            "kind": "plane",
+            "loops": [
+              [
+                {
+                  "end_mm": [
+                    17.0,
+                    15.0,
+                    0.0
+                  ],
+                  "start_mm": [
+                    21.0,
+                    2.0,
+                    0.0
+                  ]
+                },
+                {
+                  "end_mm": [
+                    17.0,
+                    15.0,
+                    0.0
+                  ],
+                  "start_mm": [
+                    17.0,
+                    15.0,
+                    10.703000000000003
+                  ]
+                },
+                {
+                  "end_mm": [
+                    17.0,
+                    15.0,
+                    10.703000000000003
+                  ],
+                  "start_mm": [
+                    21.0,
+                    2.0,
+                    10.703000000000003
+                  ]
+                },
+                {
+                  "end_mm": [
+                    21.0,
+                    2.0,
+                    0.0
+                  ],
+                  "start_mm": [
+                    21.0,
+                    2.0,
+                    10.703000000000003
+                  ]
+                }
+              ]
+            ],
+            "normal": [
+              -0.9557790087219502,
+              -0.29408584883752314,
+              0.0
+            ],
+            "offset_mm": -20.659530880836
+          },
+          {
+            "kind": "plane",
+            "loops": [
+              [
+                {
+                  "end_mm": [
+                    2.0,
+                    11.0,
+                    0.0
+                  ],
+                  "start_mm": [
+                    17.0,
+                    15.0,
+                    0.0
+                  ]
+                },
+                {
+                  "end_mm": [
+                    2.0,
+                    11.0,
+                    0.0
+                  ],
+                  "start_mm": [
+                    2.0,
+                    11.0,
+                    10.703000000000003
+                  ]
+                },
+                {
+                  "end_mm": [
+                    2.0,
+                    11.0,
+                    10.703000000000003
+                  ],
+                  "start_mm": [
+                    17.0,
+                    15.0,
+                    10.703000000000003
+                  ]
+                },
+                {
+                  "end_mm": [
+                    17.0,
+                    15.0,
+                    0.0
+                  ],
+                  "start_mm": [
+                    17.0,
+                    15.0,
+                    10.703000000000003
+                  ]
+                }
+              ]
+            ],
+            "normal": [
+              0.2576626505603324,
+              -0.9662349396012464,
+              0.0
+            ],
+            "offset_mm": -10.113259034493044
+          },
+          {
+            "kind": "plane",
+            "loops": [
+              [
+                {
+                  "end_mm": [
+                    -4.0,
+                    19.0,
+                    0.0
+                  ],
+                  "start_mm": [
+                    2.0,
+                    11.0,
+                    0.0
+                  ]
+                },
+                {
+                  "end_mm": [
+                    -4.0,
+                    19.0,
+                    0.0
+                  ],
+                  "start_mm": [
+                    -4.0,
+                    19.0,
+                    10.703000000000003
+                  ]
+                },
+                {
+                  "end_mm": [
+                    -4.0,
+                    19.0,
+                    10.703000000000003
+                  ],
+                  "start_mm": [
+                    2.0,
+                    11.0,
+                    10.703000000000003
+                  ]
+                },
+                {
+                  "end_mm": [
+                    2.0,
+                    11.0,
+                    0.0
+                  ],
+                  "start_mm": [
+                    2.0,
+                    11.0,
+                    10.703000000000003
+                  ]
+                }
+              ]
+            ],
+            "normal": [
+              -0.8000000000000002,
+              -0.6,
+              0.0
+            ],
+            "offset_mm": -8.2
+          },
+          {
+            "kind": "plane",
+            "loops": [
+              [
+                {
+                  "end_mm": [
+                    -16.0,
+                    4.0,
+                    10.703000000000003
+                  ],
+                  "start_mm": [
+                    -4.0,
+                    19.0,
+                    10.703000000000003
+                  ]
+                },
+                {
+                  "end_mm": [
+                    -9.0,
+                    -12.0,
+                    10.703000000000003
+                  ],
+                  "start_mm": [
+                    -16.0,
+                    4.0,
+                    10.703000000000003
+                  ]
+                },
+                {
+                  "end_mm": [
+                    12.0,
+                    -10.0,
+                    10.703000000000003
+                  ],
+                  "start_mm": [
+                    -9.0,
+                    -12.0,
+                    10.703000000000003
+                  ]
+                },
+                {
+                  "end_mm": [
+                    21.0,
+                    2.0,
+                    10.703000000000003
+                  ],
+                  "start_mm": [
+                    12.0,
+                    -10.0,
+                    10.703000000000003
+                  ]
+                },
+                {
+                  "end_mm": [
+                    17.0,
+                    15.0,
+                    10.703000000000003
+                  ],
+                  "start_mm": [
+                    21.0,
+                    2.0,
+                    10.703000000000003
+                  ]
+                },
+                {
+                  "end_mm": [
+                    2.0,
+                    11.0,
+                    10.703000000000003
+                  ],
+                  "start_mm": [
+                    17.0,
+                    15.0,
+                    10.703000000000003
+                  ]
+                },
+                {
+                  "end_mm": [
+                    -4.0,
+                    19.0,
+                    10.703000000000003
+                  ],
+                  "start_mm": [
+                    2.0,
+                    11.0,
+                    10.703000000000003
+                  ]
+                }
+              ]
+            ],
+            "normal": [
+              -0.0,
+              0.0,
+              -1.0
+            ],
+            "offset_mm": -10.703000000000003
+          },
+          {
+            "kind": "plane",
+            "loops": [
+              [
+                {
+                  "end_mm": [
+                    -16.0,
+                    4.0,
+                    0.0
+                  ],
+                  "start_mm": [
+                    -4.0,
+                    19.0,
+                    0.0
+                  ]
+                },
+                {
+                  "end_mm": [
+                    -4.0,
+                    19.0,
+                    0.0
+                  ],
+                  "start_mm": [
+                    2.0,
+                    11.0,
+                    0.0
+                  ]
+                },
+                {
+                  "end_mm": [
+                    2.0,
+                    11.0,
+                    0.0
+                  ],
+                  "start_mm": [
+                    17.0,
+                    15.0,
+                    0.0
+                  ]
+                },
+                {
+                  "end_mm": [
+                    17.0,
+                    15.0,
+                    0.0
+                  ],
+                  "start_mm": [
+                    21.0,
+                    2.0,
+                    0.0
+                  ]
+                },
+                {
+                  "end_mm": [
+                    21.0,
+                    2.0,
+                    0.0
+                  ],
+                  "start_mm": [
+                    12.0,
+                    -10.0,
+                    0.0
+                  ]
+                },
+                {
+                  "end_mm": [
+                    12.0,
+                    -10.0,
+                    0.0
+                  ],
+                  "start_mm": [
+                    -9.0,
+                    -12.0,
+                    0.0
+                  ]
+                },
+                {
+                  "end_mm": [
+                    -9.0,
+                    -12.0,
+                    0.0
+                  ],
+                  "start_mm": [
+                    -16.0,
+                    4.0,
+                    0.0
+                  ]
+                }
+              ]
+            ],
+            "normal": [
+              -0.0,
+              0.0,
+              -1.0
+            ],
+            "offset_mm": 0.0
+          }
+        ],
+        "vertices_mm": [
+          [
+            -4.0,
+            19.0,
+            10.703000000000003
+          ],
+          [
+            2.0,
+            11.0,
+            10.703000000000003
+          ],
+          [
+            17.0,
+            15.0,
+            10.703000000000003
+          ],
+          [
+            21.0,
+            2.0,
+            10.703000000000003
+          ],
+          [
+            12.0,
+            -10.0,
+            10.703000000000003
+          ],
+          [
+            -9.0,
+            -12.0,
+            10.703000000000003
+          ],
+          [
+            -16.0,
+            4.0,
+            10.703000000000003
+          ],
+          [
+            -4.0,
+            19.0,
+            0.0
+          ],
+          [
+            2.0,
+            11.0,
+            0.0
+          ],
+          [
+            17.0,
+            15.0,
+            0.0
+          ],
+          [
+            21.0,
+            2.0,
+            0.0
+          ],
+          [
+            12.0,
+            -10.0,
+            0.0
+          ],
+          [
+            -9.0,
+            -12.0,
+            0.0
+          ],
+          [
+            -16.0,
+            4.0,
+            0.0
+          ]
+        ]
+      },
+      "name": "Boss-Extrude1",
+      "vertices": 14,
+      "volume_mm3": 8048.656000000003
+    }
+  ],
+  "configuration": "Default",
+  "features": [
+    {
+      "health": 0,
+      "message": "",
+      "name": "Comments",
+      "suppressed": false,
+      "type": "CommentsFolder"
+    },
+    {
+      "health": 0,
+      "message": "",
+      "name": "Favorites",
+      "suppressed": false,
+      "type": "FavoriteFolder"
+    },
+    {
+      "health": 0,
+      "message": "",
+      "name": "History",
+      "suppressed": false,
+      "type": "HistoryFolder"
+    },
+    {
+      "health": 0,
+      "message": "",
+      "name": "Selection Sets",
+      "suppressed": false,
+      "type": "SelectionSetFolder"
+    },
+    {
+      "health": 0,
+      "message": "",
+      "name": "Sensors",
+      "suppressed": false,
+      "type": "SensorFolder"
+    },
+    {
+      "health": 0,
+      "message": "",
+      "name": "Design Binder",
+      "suppressed": false,
+      "type": "DocsFolder"
+    },
+    {
+      "health": 0,
+      "message": "",
+      "name": "Annotations",
+      "suppressed": false,
+      "type": "DetailCabinet"
+    },
+    {
+      "health": 0,
+      "message": "",
+      "name": "Surface Bodies",
+      "suppressed": false,
+      "type": "SurfaceBodyFolder"
+    },
+    {
+      "health": 0,
+      "message": "",
+      "name": "Solid Bodies",
+      "suppressed": false,
+      "type": "SolidBodyFolder"
+    },
+    {
+      "health": 0,
+      "message": "",
+      "name": "Lights and Cameras",
+      "suppressed": false,
+      "type": "EnvFolder"
+    },
+    {
+      "health": 0,
+      "message": "",
+      "name": "Markups",
+      "suppressed": false,
+      "type": "InkMarkupFolder"
+    },
+    {
+      "health": 0,
+      "message": "",
+      "name": "Equations",
+      "suppressed": false,
+      "type": "EqnFolder"
+    },
+    {
+      "health": 0,
+      "message": "",
+      "name": "Material <not specified>",
+      "suppressed": false,
+      "type": "MaterialFolder"
+    },
+    {
+      "health": 0,
+      "message": "",
+      "name": "Front Plane",
+      "suppressed": false,
+      "type": "RefPlane"
+    },
+    {
+      "health": 0,
+      "message": "",
+      "name": "Top Plane",
+      "suppressed": false,
+      "type": "RefPlane"
+    },
+    {
+      "health": 0,
+      "message": "",
+      "name": "Right Plane",
+      "suppressed": false,
+      "type": "RefPlane"
+    },
+    {
+      "health": 0,
+      "message": "",
+      "name": "Origin",
+      "suppressed": false,
+      "type": "OriginProfileFeature"
+    },
+    {
+      "health": 0,
+      "message": "",
+      "name": "Sketch1",
+      "suppressed": false,
+      "type": "ProfileFeature"
+    },
+    {
+      "health": 0,
+      "message": "",
+      "name": "Boss-Extrude1",
+      "suppressed": false,
+      "type": "Extrusion"
+    }
+  ],
+  "parameters": [
+    {
+      "dimension_type": 2,
+      "driving": true,
+      "name": "D1@Boss-Extrude1",
+      "unit": "m",
+      "value": 0.010703000000000002
+    }
+  ],
+  "semantics": {
+    "features": [
+      {
+        "dependencies": [],
+        "kind": "sketch",
+        "name": "Sketch1"
+      },
+      {
+        "bindings": {
+          "length": "D1@Boss-Extrude1",
+          "start_offset": null,
+          "taper": null
+        },
+        "dependencies": [
+          "Sketch1"
+        ],
+        "direction": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "end_condition": "blind",
+        "kind": "extrude",
+        "length_mm": 10.703000000000003,
+        "name": "Boss-Extrude1",
+        "operation": "create",
+        "profile": "Sketch1",
+        "side_mode": "one_sided",
+        "start_offset_mm": 0.0,
+        "taper_rad": 0.0
+      }
+    ],
+    "gaps": [],
+    "parameters": [
+      {
+        "dependencies": [],
+        "expression": null,
+        "name": "D1@Boss-Extrude1",
+        "owner": "Boss-Extrude1",
+        "role": "driving"
+      }
+    ],
+    "schema": 1,
+    "sketches": [
+      {
+        "constraints": [],
+        "entities": [
+          {
+            "construction": false,
+            "fixed": false,
+            "geometry": {
+              "end_mm": [
+                -9.0,
+                -12.0,
+                0.0
+              ],
+              "start_mm": [
+                -16.0,
+                4.0,
+                0.0
+              ]
+            },
+            "kind": "line",
+            "owner": "Sketch1"
+          },
+          {
+            "construction": false,
+            "fixed": false,
+            "geometry": {
+              "end_mm": [
+                12.0,
+                -10.0,
+                0.0
+              ],
+              "start_mm": [
+                -9.0,
+                -12.0,
+                0.0
+              ]
+            },
+            "kind": "line",
+            "owner": "Sketch1"
+          },
+          {
+            "construction": false,
+            "fixed": false,
+            "geometry": {
+              "end_mm": [
+                21.0,
+                2.0,
+                0.0
+              ],
+              "start_mm": [
+                12.0,
+                -10.0,
+                0.0
+              ]
+            },
+            "kind": "line",
+            "owner": "Sketch1"
+          },
+          {
+            "construction": false,
+            "fixed": false,
+            "geometry": {
+              "end_mm": [
+                17.0,
+                15.0,
+                0.0
+              ],
+              "start_mm": [
+                21.0,
+                2.0,
+                0.0
+              ]
+            },
+            "kind": "line",
+            "owner": "Sketch1"
+          },
+          {
+            "construction": false,
+            "fixed": false,
+            "geometry": {
+              "end_mm": [
+                2.0,
+                11.0,
+                0.0
+              ],
+              "start_mm": [
+                17.0,
+                15.0,
+                0.0
+              ]
+            },
+            "kind": "line",
+            "owner": "Sketch1"
+          },
+          {
+            "construction": false,
+            "fixed": false,
+            "geometry": {
+              "end_mm": [
+                -4.0,
+                19.0,
+                0.0
+              ],
+              "start_mm": [
+                2.0,
+                11.0,
+                0.0
+              ]
+            },
+            "kind": "line",
+            "owner": "Sketch1"
+          },
+          {
+            "construction": false,
+            "fixed": false,
+            "geometry": {
+              "end_mm": [
+                -16.0,
+                4.0,
+                0.0
+              ],
+              "start_mm": [
+                -4.0,
+                19.0,
+                0.0
+              ]
+            },
+            "kind": "line",
+            "owner": "Sketch1"
+          },
+          {
+            "construction": false,
+            "fixed": false,
+            "geometry": {
+              "point_mm": [
+                -16.0,
+                4.0,
+                0.0
+              ]
+            },
+            "kind": "point",
+            "owner": "Sketch1"
+          },
+          {
+            "construction": false,
+            "fixed": false,
+            "geometry": {
+              "point_mm": [
+                -9.0,
+                -12.0,
+                0.0
+              ]
+            },
+            "kind": "point",
+            "owner": "Sketch1"
+          },
+          {
+            "construction": false,
+            "fixed": false,
+            "geometry": {
+              "point_mm": [
+                12.0,
+                -10.0,
+                0.0
+              ]
+            },
+            "kind": "point",
+            "owner": "Sketch1"
+          },
+          {
+            "construction": false,
+            "fixed": false,
+            "geometry": {
+              "point_mm": [
+                21.0,
+                2.0,
+                0.0
+              ]
+            },
+            "kind": "point",
+            "owner": "Sketch1"
+          },
+          {
+            "construction": false,
+            "fixed": false,
+            "geometry": {
+              "point_mm": [
+                17.0,
+                15.0,
+                0.0
+              ]
+            },
+            "kind": "point",
+            "owner": "Sketch1"
+          },
+          {
+            "construction": false,
+            "fixed": false,
+            "geometry": {
+              "point_mm": [
+                2.0,
+                11.0,
+                0.0
+              ]
+            },
+            "kind": "point",
+            "owner": "Sketch1"
+          },
+          {
+            "construction": false,
+            "fixed": false,
+            "geometry": {
+              "point_mm": [
+                -4.0,
+                19.0,
+                0.0
+              ]
+            },
+            "kind": "point",
+            "owner": "Sketch1"
+          }
+        ],
+        "frame": {
+          "origin_mm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "x_axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "y_axis": [
+            0.0,
+            1.0,
+            0.0
+          ]
+        },
+        "name": "Sketch1",
+        "support": {
+          "kind": "principal_plane",
+          "normal": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      }
+    ]
+  },
+  "sketches": [
+    {
+      "constraints": 0,
+      "dimensions": 0,
+      "entities": 7,
+      "name": "Sketch1"
+    }
+  ]
+}

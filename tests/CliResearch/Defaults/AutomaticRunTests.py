@@ -66,7 +66,15 @@ def StopProgramme(
 def CheckContinuous(TmpPath: FilePath) -> None:
     Environment = {**KEnvironment, "HOME": str(TmpPath), "USERPROFILE": str(TmpPath)}
     _ = Environment.pop("KIT_RUN_DEFAULTS", None)
-    Command = (KPythonPath, "-m", "KitCli", "run", "solidworks")
+    Command = (
+        KPythonPath,
+        "-m",
+        "KitCli",
+        "run",
+        "--root",
+        str(FilePath(__file__).resolve().parents[3]),
+        "solidworks",
+    )
     RunsPath = TmpPath / ".kit/Runs"
     StdOut = TmpPath / "ProgrammeOutput.json"
     StdErr = TmpPath / "ProgrammeProgress.log"
@@ -75,7 +83,7 @@ def CheckContinuous(TmpPath: FilePath) -> None:
         StdErr.open("w", encoding="utf-8") as Progress,
     ):
         with OpenProcess(
-            (*Command, "--max-seconds", "1"),
+            (*Command, "--offline", "--max-seconds", "1"),
             cwd=TmpPath,
             env=Environment,
             stdout=Output,

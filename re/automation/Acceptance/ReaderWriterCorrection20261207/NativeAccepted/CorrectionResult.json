@@ -1,0 +1,56 @@
+{
+  "base": "2a0aff194d1b6332d410282c24038788c91d0244",
+  "failure_sha256": "278d3af7174c97012b23d547f29441306111c401f5863df01e462e188d282c7b",
+  "native_acceptance": "established",
+  "original_input_sha256": "483d819c9b42b8d261a3510745f28a7a2bda3bda90230061df4200996372b773",
+  "plan_sha256": "d37a53dba8c59c6ce083da696cb14be3aa745ec8fb91d3f64c7299727f9c1467",
+  "portable_complete": false,
+  "repairs": [
+    {
+      "base": "2a0aff194d1b6332d410282c24038788c91d0244",
+      "baseline_passed": 0,
+      "mode": "reader",
+      "passed": 7,
+      "patch": "D:\\KitRuns\\ReaderWriterCarrierCorrection20261207\\CodecCorrection\\reader.patch",
+      "receipt": "0349c615304a5adf0ac4dfce6d80eee6290e69c2a4e6b50580d3a5b7c748bca9",
+      "sha256": "0d365b6a3835f8c32ed3c8d17439bdf26ac3884a8120a4141c4542cfb057d481",
+      "status": "offline_candidate"
+    }
+  ],
+  "schema": 1,
+  "status": "completed",
+  "deployment": {
+    "branch": "codex/reader-writer-candidate-6d12f92edc07537a",
+    "checkout": "C:\\Users\\jdhar\\.codex\\worktrees\\reader-writer-candidate-6d12f92edc07537a\\Kit-main",
+    "identity": "6d12f92edc07537a98f4c38f140d84ce28f2a67c311c078f9b9bc248ea140b5f",
+    "native_acceptance": "established",
+    "revision": "b3718b7166beae44dce5a1cdd518ce6df2d9e557",
+    "source": "C:\\Users\\jdhar\\.codex\\worktrees\\reader-writer-candidate-6d12f92edc07537a\\Kit-main\\re\\solidworks\\measurements\\2026\\AutomationSemantics\\Acceptance703\\Writer\\reconstruction.SLDPRT",
+    "source_relative": "re/solidworks/measurements/2026/AutomationSemantics/Acceptance703/Writer/reconstruction.SLDPRT",
+    "source_sha256": "483d819c9b42b8d261a3510745f28a7a2bda3bda90230061df4200996372b773",
+    "status": "accepted",
+    "template": "C:\\ProgramData\\SOLIDWORKS\\SOLIDWORKS 2026\\templates\\Part.PRTDOT",
+    "template_sha256": "e338c3a1de8734934e78c3fa1558833330ee54cec13fc38f9d8f0f460e97954a",
+    "evidence": {
+      "batch_sha256": "5797dfadf1de6d931354b211830bf799d42fac4414c672e63ba35476613745fd",
+      "native_reports": {
+        "Batch001": "fbda708395d616d2daf32a1a3011f90a63ca0439b97557b85cf93a5ce8eb410f"
+      }
+    }
+  },
+  "pinned_assessment_revalidation": {
+    "discovery_sources": [
+      "229b1a12424a2156d4f8f130f702c0c63b7806e980dccaafb75ff7482cb568dd"
+    ],
+    "failure_sha256": "24a35029da2cf981982dc58a89b9884de4fcf690e19d12110ee9afd1199b3b52",
+    "job": "inference:a223923c0af104faca308b91e2f59b61cc3401d6c3b8ece8f3e5c48b18d8b9f4",
+    "model_execution": false,
+    "native_execution": false,
+    "receipt": "a3853126e59ac9005b2af62e7c8e7dd439d2324c36050884373ff0dc2f752290",
+    "scope": "solidworks-saved-carrier-dispatch",
+    "source_revision": "2049bbf71fa0de403c61426beedd1fc5f6e14f78",
+    "status": "completed",
+    "store": "D:\\KitRuns\\ReaderWriterPinnedCarrierInference20261207B\\Store"
+  },
+  "scope": "bounded accepted automatic correction of retained B failure; not activation into live ba58"
+}

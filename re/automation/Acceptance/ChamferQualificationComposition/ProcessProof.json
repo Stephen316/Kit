@@ -1,0 +1,92 @@
+{
+  "runtime_base": "4c227cb0796aa022902766aead8187e03cbe72da",
+  "chamfer_source": "8c59e537f7b1c69561a97692c2b75f1c13373f4a",
+  "exit_status": 0,
+  "passed": 94,
+  "pytest_seconds": 132.86,
+  "whole_seconds": 133.4185876,
+  "native_launched": false,
+  "runtime_sources": [
+    {
+      "path": "re/automation/CaptureTools/Catalogue/Recipes/RecipeRegistry.py",
+      "sha256": "ca434c2002d703991dca3fa21c91dc391a27786b295c46a2734b7c43e0291937"
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/Recipes/RecipeProgram.py",
+      "sha256": "366c389773cca6b473919c3ecaf646a2628ac68c928485b60dde540e70e81c2e"
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/Recipes/ExpectedRecipe.py",
+      "sha256": "1644fb1f1be0c79670f324e28f7b7bea39bab24b3376626fbb545e7c35143baf"
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/Recipes/ExpectedChamfer.py",
+      "sha256": "7f23fcb496ecfc1f4c59d2afd12eb290c254e42211d62ee9853d2b1df4267773"
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/SolidWorks/ConfiguredCapture.cs",
+      "sha256": "18be1b48a42fbbe7ced440b3594a5c603abbb3316ce9833839e005eb6ceb2db2"
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/SolidWorks/CheckChamfer.py",
+      "sha256": "a433c15f7ad36de1b3733bd780a3af9a5621ef93f2866f245b807c969b6e7a1d"
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/SolidWorks/CheckProfile.py",
+      "sha256": "16ffdd1c8605d9e4c39a1041bf7e4bc29dbb5ccb2072228e29ae740c6666a539"
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/SolidWorks/CheckProgramShape.py",
+      "sha256": "596eb689504506346f21e6079ed441ea9c6facad190b907f34f3c714440ecca5"
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/SolidWorks/CheckProgramOps.py",
+      "sha256": "7be3512015839bdb5723da29253bb11cbd7169e8fe87b0d026eb77943af49963"
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/BuildProgram.cs",
+      "sha256": "12e9f9ebd6ce29ce618c31410d9cd73429613c35e62953ad32f7de1b67bd0698"
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/ChamferProgram.cs",
+      "sha256": "a32f1f59b61b6e2ee0fb4e0c33d1594550bc421a239bec700a0f87f0484d9212"
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/ProgramData.cs",
+      "sha256": "bf419bb123ff8ad1ea3a8a30bab357a8e6930281878d3393a4047e6c3a1f2945"
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/ProgramEdit.cs",
+      "sha256": "1bc4ba6306507fe2aa351d5ed41b4077899e3e687d8c996156ecfe7ec9989aeb"
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/ProgramMeasure.cs",
+      "sha256": "a45839ad73e98b9bbb0e4b2969c5df153d2295246e00daa3b7ac80a1a5b46ce9"
+    }
+  ],
+  "preserved_sources": [
+    {
+      "path": "re/automation/CaptureTools/SolidWorksAuthoring/SolidWorksCapture.cs",
+      "sha256": "d83f242337f34f664125a9841d1f994a6ad5dcc87a3fc42c5cb05c0f41dfabf7"
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/FilletProgram.cs",
+      "sha256": "80ce8b57a8ada2a11a2fdc94be22c65278ea07697649a8ba2164fc317b4897b7"
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/SolidWorks/CheckFillet.py",
+      "sha256": "c059f0ad14e7a6b516321a3d3d81cc52a94ef34d6d165e16f0d3dccf6c279814"
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/SolidWorks/DesktopCheckpoints.py",
+      "sha256": "c42e33c3f866aab4ad082bb285d5a6598a2fd36845dfb9ea2cec68805b5ce669"
+    },
+    {
+      "path": "re/automation/FailureRecovery/CheckpointProof.py",
+      "sha256": "afe459944263ea150619c1bd8ce37745e45152057112761b946d8213af07cb94"
+    }
+  ],
+  "cases_sha256": "7d8f07b5c7911d0ca164c440263eaff5da2517a08bf91adf048205c8adb4bf0d",
+  "stdout_sha256": "99fc61fe5f2255887a060b87bd78d7aaeb00e835eb6adb2f7f45b3699b4c9788",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}

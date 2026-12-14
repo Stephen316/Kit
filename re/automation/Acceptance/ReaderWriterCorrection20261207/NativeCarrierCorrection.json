@@ -1,0 +1,302 @@
+{
+  "scope": "offline automatic correction of retained failed B batch; not a live ba58 handoff",
+  "source_revision": "2a0aff194d1b6332d410282c24038788c91d0244",
+  "original_failure": {
+    "batch_size": 24,
+    "builder_workers": 1,
+    "builder_workers_requested": 1,
+    "capacity": {
+      "affinity_logical_cpus": 20,
+      "author_infrastructure_failures": 0,
+      "available_commit_bytes_min": 23941828608,
+      "available_physical_bytes_min": 12197416960,
+      "clean_reopen_failures": 0,
+      "commit_limit_bytes": 51424800768,
+      "cpu_reserve_cores": 1,
+      "host_busy_cores_mean": 5.423988047808764,
+      "host_busy_cores_peak": 16.506,
+      "initial_instance_working_set_bytes": 2147483648,
+      "installed_logical_cpus": 20,
+      "launch_failure": null,
+      "limits_while_waiting_samples": {
+        "author_cooldown": 0,
+        "ceiling": 0,
+        "commit": 0,
+        "cpu": 0,
+        "exit_wait": 0,
+        "memory": 0,
+        "native_retry_cooldown": 0,
+        "sharing_cooldown": 0,
+        "startup": 0
+      },
+      "max_admitted_instances": 1,
+      "max_native_attached": 1,
+      "max_native_attached_work": 1,
+      "max_native_starting": 1,
+      "max_tracked_work_instances": 1,
+      "measured_process_cpu_seconds": {
+        "work": 208.203,
+        "worker": 0.062
+      },
+      "memory_reserve_bytes": 2147483648,
+      "monitor_error": null,
+      "native_resource_estimates": [
+        {
+          "estimated_commit_bytes": 3831434240,
+          "estimated_cores": 0.909,
+          "estimated_working_set_bytes": 2147483648,
+          "max_files": 4,
+          "operation": "author",
+          "startup_commit_bytes": 2818572288,
+          "startup_working_set_bytes": 2147483648,
+          "successful_peak_samples": 1
+        },
+        {
+          "estimated_commit_bytes": 3084513280,
+          "estimated_cores": 1.214,
+          "estimated_working_set_bytes": 2147483648,
+          "max_files": 1,
+          "operation": "control",
+          "startup_commit_bytes": 2147483648,
+          "startup_working_set_bytes": 2147483648,
+          "successful_peak_samples": 2
+        },
+        {
+          "estimated_commit_bytes": 3740866560,
+          "estimated_cores": 0.973,
+          "estimated_working_set_bytes": 2147483648,
+          "max_files": 4,
+          "operation": "edit",
+          "startup_commit_bytes": 2684354560,
+          "startup_working_set_bytes": 2147483648,
+          "successful_peak_samples": 2
+        },
+        {
+          "estimated_commit_bytes": 4530314240,
+          "estimated_cores": 1.176,
+          "estimated_working_set_bytes": 2147483648,
+          "max_files": 8,
+          "operation": "reopen",
+          "startup_commit_bytes": 3221225472,
+          "startup_working_set_bytes": 2147483648,
+          "successful_peak_samples": 1
+        }
+      ],
+      "native_startup_ceiling": 2,
+      "native_startup_wait_samples": 0,
+      "offline_decision_count": 5,
+      "offline_worker_budget_bytes": 536870912,
+      "physical_memory_bytes": 34244931584,
+      "processor_model": "Intel(R) Core(TM) i9-10900 CPU @ 2.80GHz",
+      "recent_offline_decisions": [
+        {
+          "available_commit_bytes": 26786635776,
+          "available_physical_bytes": 13953916928,
+          "ceiling": 24,
+          "cpu_slots": 14,
+          "elapsed_seconds": 54.876,
+          "host_busy_cores": 4.159,
+          "memory_slots": 21,
+          "ready": 2,
+          "reserved_native_bytes": 0,
+          "reserved_native_commit_bytes": 0,
+          "selected_workers": 2
+        },
+        {
+          "available_commit_bytes": 25365966848,
+          "available_physical_bytes": 13604098048,
+          "ceiling": 32,
+          "cpu_slots": 9,
+          "elapsed_seconds": 135.912,
+          "host_busy_cores": 9.537,
+          "memory_slots": 21,
+          "ready": 4,
+          "reserved_native_bytes": 0,
+          "reserved_native_commit_bytes": 0,
+          "selected_workers": 4
+        },
+        {
+          "available_commit_bytes": 24746659840,
+          "available_physical_bytes": 12740415488,
+          "ceiling": 32,
+          "cpu_slots": 12,
+          "elapsed_seconds": 181.232,
+          "host_busy_cores": 6.502,
+          "memory_slots": 19,
+          "ready": 4,
+          "reserved_native_bytes": 0,
+          "reserved_native_commit_bytes": 0,
+          "selected_workers": 4
+        },
+        {
+          "available_commit_bytes": 23941828608,
+          "available_physical_bytes": 12197416960,
+          "ceiling": 32,
+          "cpu_slots": 15,
+          "elapsed_seconds": 224.148,
+          "host_busy_cores": 3.98,
+          "memory_slots": 18,
+          "ready": 8,
+          "reserved_native_bytes": 0,
+          "reserved_native_commit_bytes": 0,
+          "selected_workers": 8
+        },
+        {
+          "available_commit_bytes": 27859791872,
+          "available_physical_bytes": 13767151616,
+          "ceiling": 32,
+          "cpu_slots": 13,
+          "elapsed_seconds": 253.897,
+          "host_busy_cores": 5.567,
+          "memory_slots": 21,
+          "ready": 2,
+          "reserved_native_bytes": 0,
+          "reserved_native_commit_bytes": 0,
+          "selected_workers": 2
+        }
+      ],
+      "registration_timeouts": 0,
+      "sample_seconds": 1,
+      "samples": 252,
+      "sharing_violations": 0,
+      "tracked_working_set_bytes_peak": 1324920832,
+      "worker_ceiling": 1
+    },
+    "comparison_workers": 32,
+    "elapsed_seconds": 254.78055589999713,
+    "files_per_builder": 12,
+    "files_per_editor": 16,
+    "files_per_reopen": 24,
+    "keep_ready": false,
+    "launch_offset_seconds": 1.0,
+    "native_schedule": "phased",
+    "preparation_schedule": "streamed",
+    "record_recovery": true,
+    "requested_trials": 2,
+    "source_cache": "on",
+    "status": "failed",
+    "timing_summary": {
+      "attempted_trials": 2,
+      "completed_trials": 2,
+      "median_batch_seconds_per_trial": {
+        "total_seconds": 122.1955622999958,
+        "verification_seconds": 120.49475065000297
+      },
+      "median_batch_stage_seconds": {
+        "build_seconds": 32.22892049999791,
+        "checks_and_receipts_seconds": 0.035093099999357946,
+        "preparation_verification_overlap_seconds": 32.23159759999544,
+        "preparation_wall_seconds": 32.22994669999753,
+        "reader_decode_seconds": 2.83338470000308,
+        "reader_seconds": 3.95565180000267,
+        "total_seconds": 244.3911245999916,
+        "verification_seconds": 240.98950130000594,
+        "writer_and_staging_seconds": 9.683099200003198
+      },
+      "median_trial_seconds": {
+        "total_seconds": 244.37342814999283,
+        "verification_seconds": 240.98950130000594
+      },
+      "passed_trials": 0,
+      "verified_trials_per_hour": 0.0
+    },
+    "trials": [
+      {
+        "batch": "Batch001",
+        "completed_at_epoch_seconds": 1796604422.2996066,
+        "depth_mm": 12.31,
+        "status": "failed",
+        "total_seconds": 244.3733891999873,
+        "trial": 1,
+        "verification_seconds": 240.98950130000594
+      },
+      {
+        "batch": "Batch001",
+        "completed_at_epoch_seconds": 1796604422.2996838,
+        "depth_mm": 18.73,
+        "status": "failed",
+        "total_seconds": 244.37346709999838,
+        "trial": 2,
+        "verification_seconds": 240.98950130000594
+      }
+    ],
+    "waves": [
+      {
+        "build_seconds": 32.22892049999791,
+        "checks_and_receipts_seconds": 0.035093099999357946,
+        "finalization_workers": 2,
+        "preparation_timeline": {
+          "finished_at_epoch_seconds": 1796604255.4935606,
+          "ready": [
+            {
+              "prepared_at_epoch_seconds": 1796604255.473935,
+              "trial": 1
+            },
+            {
+              "prepared_at_epoch_seconds": 1796604255.4863436,
+              "trial": 2
+            }
+          ],
+          "started_at_epoch_seconds": 1796604223.2619634
+        },
+        "preparation_verification_overlap_seconds": 32.23159759999544,
+        "preparation_wall_seconds": 32.22994669999753,
+        "reader_cache_hits": 1,
+        "reader_decode_seconds": 2.83338470000308,
+        "reader_decodes": 1,
+        "reader_seconds": 3.95565180000267,
+        "recovery": {
+          "ledger_sha256": "9e31419971927702516724d80053f148f3d9617cc598e0bbe16ed732647fdc28",
+          "plan_sha256": "5b118d7a753ed3e0f7e5c4027f89c34999acc60d7560f01e25e082f3a702a7b6",
+          "published_receipts": {},
+          "report_sha256": "500471b7aea235d25672fd14fe62e6cf667524b53955bc6f5d13d17ddbb613a9",
+          "wave": "Batch001"
+        },
+        "total_seconds": 244.3911245999916,
+        "trials": 2,
+        "verification_complete": true,
+        "verification_seconds": 240.98950130000594,
+        "writer_and_staging_seconds": 9.683099200003198
+      }
+    ],
+    "workers": 1,
+    "writer_workers": 24
+  },
+  "correction": {
+    "base": "2a0aff194d1b6332d410282c24038788c91d0244",
+    "failure_sha256": "278d3af7174c97012b23d547f29441306111c401f5863df01e462e188d282c7b",
+    "native_acceptance": "not_established",
+    "original_input_sha256": "483d819c9b42b8d261a3510745f28a7a2bda3bda90230061df4200996372b773",
+    "plan_sha256": "d37a53dba8c59c6ce083da696cb14be3aa745ec8fb91d3f64c7299727f9c1467",
+    "portable_complete": false,
+    "repairs": [
+      {
+        "base": "2a0aff194d1b6332d410282c24038788c91d0244",
+        "baseline_passed": 0,
+        "mode": "reader",
+        "passed": 7,
+        "patch": "D:\\KitRuns\\ReaderWriterCarrierCorrection20261207\\CodecCorrection\\reader.patch",
+        "receipt": "0349c615304a5adf0ac4dfce6d80eee6290e69c2a4e6b50580d3a5b7c748bca9",
+        "sha256": "0d365b6a3835f8c32ed3c8d17439bdf26ac3884a8120a4141c4542cfb057d481",
+        "status": "offline_candidate"
+      }
+    ],
+    "schema": 1,
+    "status": "awaiting_native_acceptance"
+  },
+  "deployment": {
+    "branch": "codex/reader-writer-candidate-6d12f92edc07537a",
+    "checkout": "C:\\Users\\jdhar\\.codex\\worktrees\\reader-writer-candidate-6d12f92edc07537a\\Kit-main",
+    "identity": "6d12f92edc07537a98f4c38f140d84ce28f2a67c311c078f9b9bc248ea140b5f",
+    "native_acceptance": "not_established",
+    "revision": "b3718b7166beae44dce5a1cdd518ce6df2d9e557",
+    "source": "C:\\Users\\jdhar\\.codex\\worktrees\\reader-writer-candidate-6d12f92edc07537a\\Kit-main\\re\\solidworks\\measurements\\2026\\AutomationSemantics\\Acceptance703\\Writer\\reconstruction.SLDPRT",
+    "source_relative": "re/solidworks/measurements/2026/AutomationSemantics/Acceptance703/Writer/reconstruction.SLDPRT",
+    "source_sha256": "483d819c9b42b8d261a3510745f28a7a2bda3bda90230061df4200996372b773",
+    "status": "prepared",
+    "template": "C:\\ProgramData\\SOLIDWORKS\\SOLIDWORKS 2026\\templates\\Part.PRTDOT",
+    "template_sha256": "e338c3a1de8734934e78c3fa1558833330ee54cec13fc38f9d8f0f460e97954a"
+  },
+  "native_runs": 0,
+  "candidate_full_snapshot_comparisons": 184
+}

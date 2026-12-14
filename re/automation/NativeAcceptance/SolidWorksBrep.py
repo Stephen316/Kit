@@ -19,14 +19,37 @@ def ReadEdge(edge):
     return {"kind": "line", "start_mm": ReadPoint(Member(edge, "GetStartVertex")), "end_mm": ReadPoint(Member(edge, "GetEndVertex"))}
 
 
-def MeasureBrep(body, label, gaps):
+def EdgeReference(extension, edge):
+    if extension is None:
+        return None
+    import pywintypes
+
+    try:
+        reference = extension.GetPersistReference3(edge)
+        if isinstance(reference, (memoryview, bytes, bytearray, tuple, list)) and reference:
+            return bytes(reference)
+    except (pywintypes.com_error, AttributeError, TypeError, ValueError, OverflowError):
+        # Some native edges do not expose a persistent reference. Measure those directly.
+        return None
+    return None
+
+
+def MeasureBrep(body, label, gaps, extension=None):
     try:
         vertices = Member(body, "GetVertices") or ()
         edges = Member(body, "GetEdges") or ()
         faces = Member(body, "GetFaces") or ()
         if max(len(vertices), len(edges), len(faces)) > 16384:
             raise ValueError("native body topology exceeds the measurement limit")
-        result = {"vertices_mm": [ReadPoint(vertex) for vertex in vertices], "edges": [ReadEdge(edge) for edge in edges], "faces": []}
+        result = {"vertices_mm": [ReadPoint(vertex) for vertex in vertices], "edges": [], "faces": []}
+        by_reference = {}
+        for edge in edges:
+            measured = ReadEdge(edge)
+            result["edges"].append(measured)
+            reference = EdgeReference(extension, edge)
+            if reference is not None:
+                # Ambiguous identifiers cannot establish which measured edge belongs to a loop.
+                by_reference[reference] = None if reference in by_reference else measured
         for face in faces:
             surface = Member(face, "GetSurface")
             if surface is None or not Member(surface, "IsPlane"):
@@ -42,7 +65,11 @@ def MeasureBrep(body, label, gaps):
                 loop_edges = Member(loop, "GetEdges") or ()
                 if len(loop_edges) < 3 or len(loop_edges) > 16384:
                     raise ValueError("native planar loop has unsupported edge cardinality")
-                loops.append([{key: value for key, value in ReadEdge(edge).items() if key != "kind"} for edge in loop_edges])
+                boundary = []
+                for edge in loop_edges:
+                    measured = by_reference.get(EdgeReference(extension, edge)) or ReadEdge(edge)
+                    boundary.append({"start_mm": measured["start_mm"], "end_mm": measured["end_mm"]})
+                loops.append(boundary)
             if not loops:
                 raise ValueError("native planar face has no bounded loops")
             result["faces"].append({"kind": "plane", "normal": normal, "offset_mm": sum(a * b for a, b in zip(normal, values[3:])) * 1000, "loops": loops})

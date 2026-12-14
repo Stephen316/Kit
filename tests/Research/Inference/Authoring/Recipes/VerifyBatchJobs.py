@@ -41,6 +41,10 @@ def VerifyBatchJobs(Report: dict[str, object], PlanValue: dict[str, object]) -> 
         Capture = JobsById[ReadText(CaptureIds[0])]
         Decoder = JobsById[ReadText(Submission["decode"])]
         assert Decoder["depends_on"] == [Capture["id"]]
+        assert ReadObject(Decoder["inputs"])["native.report"] == {
+            "dependency": Capture["id"],
+            "artifact": "report",
+        }
         Selector = ReadObject(ReadObject(Decoder["inputs"])["bundle"])
         assert Selector["dependency"] == Capture["id"]
         ArtifactRole = ReadText(Selector["artifact"])

@@ -1,0 +1,16 @@
+{
+  "source": "0309cd59bfc7a7a24cfe0137b944b196c1b764c5",
+  "samples": 4,
+  "distances": [
+    0.5,
+    2.0,
+    2.75,
+    5.0
+  ],
+  "selected_features": "family:chamfer:angle-distance-chamfer",
+  "unselected": 584,
+  "old66_overlap": 0,
+  "store_exists": false,
+  "plan_sha256": "869290db0e9ee056587417f44b386732d742e60c88d1b2eaffb3e3fcccd3ac3e",
+  "cases_sha256": "7d8f07b5c7911d0ca164c440263eaff5da2517a08bf91adf048205c8adb4bf0d"
+}

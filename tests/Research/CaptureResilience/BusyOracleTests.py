@@ -85,7 +85,7 @@ def CheckBusyBudget(TmpPath: FilePath) -> None:
         Observed = Harness.ReadJob("capture:busy")
         assert Observed["attempts"] == 4, Observed
         assert Observed["state"] == (
-            "completed" if ModeName == "busy" else "failed"
+            "completed" if ModeName == "busy" else "rejected"
         ), Observed
         Expected = 0 if ModeName == "busy" else 1
         Evidence = Harness.ReadResult("capture:busy")
@@ -94,6 +94,10 @@ def CheckBusyBudget(TmpPath: FilePath) -> None:
         )
         if ModeName == "busy-fault":
             assert "exit 19" in str(Evidence["stderr_tail"])
+            assert Evidence["result"] is None
+            assert "unclassified SOLIDWORKS capture worker exit" in str(
+                Observed["reason"]
+            )
 
 
 # unrelated runner kinds keep their existing generic exit semantics even when they return the reserved number

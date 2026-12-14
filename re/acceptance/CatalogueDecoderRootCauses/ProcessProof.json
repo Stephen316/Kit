@@ -1,0 +1,734 @@
+{
+  "schema": 1,
+  "baseline_revision": "024a053702ec3cbeb8a2f10a6baa28fef8f81148",
+  "candidate_revision": "2653059c3939d03c0bc05d89f06f26617592a7bc",
+  "census_samples": 70,
+  "census_archives": 606,
+  "before_sdk": {
+    "exit_code": 0,
+    "seconds": 32.99427889999788,
+    "command": [
+      "<local-user-home>\\Desktop\\Kit-main\\.venv\\Scripts\\python.exe",
+      "-B",
+      "<local-user-home>\\.codex\\worktrees\\catalogue-decoder-root-causes\\Kit-main\\re\\automation\\Acceptance\\CatalogueDecoderRootCauses\\ReadSdk.py",
+      "D:\\KitRuns\\CatalogueDecoderSharedConservative20261205\\CheckArchives0\\BaselineSource",
+      "D:\\KitRuns\\CatalogueDecoderSharedConservative20261205\\CheckArchives0\\Proof\\Inputs.json",
+      "D:\\KitRuns\\CatalogueDecoderSharedConservative20261205\\CheckArchives0\\Proof\\Baseline"
+    ]
+  },
+  "after_sdk": {
+    "exit_code": 0,
+    "seconds": 13.415290799999639,
+    "command": [
+      "<local-user-home>\\Desktop\\Kit-main\\.venv\\Scripts\\python.exe",
+      "-B",
+      "<local-user-home>\\.codex\\worktrees\\catalogue-decoder-root-causes\\Kit-main\\re\\automation\\Acceptance\\CatalogueDecoderRootCauses\\ReadSdk.py",
+      "<local-user-home>\\.codex\\worktrees\\catalogue-decoder-root-causes\\Kit-main",
+      "D:\\KitRuns\\CatalogueDecoderSharedConservative20261205\\CheckArchives0\\Proof\\Inputs.json",
+      "D:\\KitRuns\\CatalogueDecoderSharedConservative20261205\\CheckArchives0\\Proof\\Candidate"
+    ]
+  },
+  "sources": {
+    "src\\convert\\adapters\\solidworks\\Core\\Adapter.py": "25b14955d495f9fbb5a31fc10b7fe6937615f5adcd746c872759229ff0879a85",
+    "src\\convert\\adapters\\solidworks\\Core\\Extrusion\\ReadLengthAttrs.py": "6425c34e9cf1f56e4a8e417da3ae9fa6b80b910f56120a709e6c7a3f331275a7",
+    "re\\automation\\Acceptance\\CatalogueDecoderRootCauses\\Census.py": "b7f6ecec145880c6d4fa414ce58147e51a2afa5439953a6c3c0acb95f9b7fbee",
+    "re\\automation\\Acceptance\\CatalogueDecoderRootCauses\\Probe.py": "880f3343e457b61b632a731747ab8f30a5736e3530ec91e6fa95d200ff3310bd",
+    "re\\automation\\Acceptance\\CatalogueDecoderRootCauses\\ReadSdk.py": "10e4726ea954e911180dc7580a75fd2acacbab0a8f7f8504ee8c778813beb9ad"
+  },
+  "checks": {
+    "fixed_archives": [
+      {
+        "key": "ChamferQualification20261205:solidworks:64da561d12aaece9:chamfer-angle-distance-solidworks-baseline-a.SLDPRT",
+        "source_sha256": "9a785ffc56acbb3b529b599643b540c4f9e3266cc8a802382b48f23ba3861e6b",
+        "before_neutral_sha256": "7e2afd23d2e799fd8aae8497179e8f1d4e1678f935965e767a51b8ae2ea8a299",
+        "after_neutral_sha256": "571428660a4f9506d86c045c12912f4525370baa1f719aa9716c07c7798f318a",
+        "removed_only_manufactured_metadata_paths": [
+          "/feature_timeline/$tuple/26/attributes/end_condition"
+        ],
+        "unresolved_before": 59,
+        "unresolved_after": 58,
+        "all_other_document_fields_identical": true,
+        "native_comparisons_identical": true,
+        "canonical_semantic_fingerprint": {
+          "before": "db82c2270fe266f208a6455ce4cf29f5e174e6521ae65ccf14fcffcbb52b29e2",
+          "after": "b2d1d0357ba7ab4a103cb6a2ccab949e2278c30a3f936fdbb84941a7b57806ee",
+          "expected_from_only_metadata_repair": "b2d1d0357ba7ab4a103cb6a2ccab949e2278c30a3f936fdbb84941a7b57806ee"
+        }
+      },
+      {
+        "key": "ChamferQualification20261205:solidworks:64da561d12aaece9:chamfer-angle-distance-solidworks-baseline-b.SLDPRT",
+        "source_sha256": "459dc0b1b9647031b8464dd8e7932812cae5a02f6eaa9cdd546fbb19680eb58e",
+        "before_neutral_sha256": "bca8855f02efc7d55ea1277c2bbc6d8fd18d1d2098ce7a20d9bcdea9f2d255fd",
+        "after_neutral_sha256": "4bb6529eb30ce9eb990183c7045f6060e0dfe3c685ea2c2981243cc51f5cd3ab",
+        "removed_only_manufactured_metadata_paths": [
+          "/feature_timeline/$tuple/26/attributes/end_condition"
+        ],
+        "unresolved_before": 59,
+        "unresolved_after": 58,
+        "all_other_document_fields_identical": true,
+        "native_comparisons_identical": true,
+        "canonical_semantic_fingerprint": {
+          "before": "564186a8a672ccac4a37521422f0bf73532956d91073e397447993ce70cd8a7f",
+          "after": "fa0b70da57cac12d7469d59cb8eb6ab6a5213e30bb957c6350aed0492f5f4367",
+          "expected_from_only_metadata_repair": "fa0b70da57cac12d7469d59cb8eb6ab6a5213e30bb957c6350aed0492f5f4367"
+        }
+      },
+      {
+        "key": "ChamferQualification20261205:solidworks:64da561d12aaece9:chamfer-angle-distance-solidworks-edit-distance_mm-4.75.SLDPRT",
+        "source_sha256": "28f5eceb759817b663208f77d3e994520dff969c81309c998c777ef169d2d9bb",
+        "before_neutral_sha256": "b403fe4fa3fa7e8b46b6915e6aac218e2db03a0c7ca455a06716bbab30bbaa75",
+        "after_neutral_sha256": "fe181da74a59c6389622d44894ede307f291b57a9d9a0f30b373d53950358aca",
+        "removed_only_manufactured_metadata_paths": [
+          "/feature_timeline/$tuple/26/attributes/end_condition"
+        ],
+        "unresolved_before": 59,
+        "unresolved_after": 58,
+        "all_other_document_fields_identical": true,
+        "native_comparisons_identical": true,
+        "canonical_semantic_fingerprint": {
+          "before": "2ec6deacfb253a31e406e8580b55468b21a9e353bae726d8dfb299c05dfc5f9f",
+          "after": "ef4e156217cf46ba5e24f45093459b508a2370e5bedff46916dc685a9939e532",
+          "expected_from_only_metadata_repair": "ef4e156217cf46ba5e24f45093459b508a2370e5bedff46916dc685a9939e532"
+        }
+      },
+      {
+        "key": "ChamferQualification20261205:solidworks:64da561d12aaece9:chamfer-angle-distance-solidworks-units-inch.SLDPRT",
+        "source_sha256": "597a2b7670740e7061973b3d9fd1e102f7374ae70850ddfa861f7d06deed411c",
+        "before_neutral_sha256": "4aabe23f9321a90e8a5a1cf7dc3d24536f9dc8bb4f14f6624ecba1bf9dfdcc3d",
+        "after_neutral_sha256": "ee3cca97f678f9244e9be2810ac342d7b0425440ab843045ebb85b6918f39be7",
+        "removed_only_manufactured_metadata_paths": [
+          "/feature_timeline/$tuple/26/attributes/end_condition"
+        ],
+        "unresolved_before": 59,
+        "unresolved_after": 58,
+        "all_other_document_fields_identical": true,
+        "native_comparisons_identical": true,
+        "canonical_semantic_fingerprint": {
+          "before": "125e65e696d0eb288330d36df9daedf4d56f1135a0f1e11a81fa4058fae9d96f",
+          "after": "54bf10d95b31f5aa3b66139d683d42311b50d506e5738aef3775f7d890573171",
+          "expected_from_only_metadata_repair": "54bf10d95b31f5aa3b66139d683d42311b50d506e5738aef3775f7d890573171"
+        }
+      },
+      {
+        "key": "ChamferQualification20261205:solidworks:983522849000d89e:chamfer-angle-distance-solidworks-baseline-a.SLDPRT",
+        "source_sha256": "84507e6574782a3d6bd8e45fb1b07de60255a3b3807301e2b14a06a8c2b1f258",
+        "before_neutral_sha256": "5d1fdb459b1ab25d947fa40dd30ab06654051e8e9ada70912235476475fbb1cc",
+        "after_neutral_sha256": "5d8cd72f27733d8affc2762920d0c336e16839b671cda309c7c7254bb8165636",
+        "removed_only_manufactured_metadata_paths": [
+          "/feature_timeline/$tuple/26/attributes/end_condition"
+        ],
+        "unresolved_before": 59,
+        "unresolved_after": 58,
+        "all_other_document_fields_identical": true,
+        "native_comparisons_identical": true,
+        "canonical_semantic_fingerprint": {
+          "before": "7f594881dc53c1cf7ad41c289713e789f435fcfea3e36c19d65f29ae55947132",
+          "after": "50695812b701add397b8178e3c0dda776f8a08c75de8d344896c57ed9c5c8a7c",
+          "expected_from_only_metadata_repair": "50695812b701add397b8178e3c0dda776f8a08c75de8d344896c57ed9c5c8a7c"
+        }
+      },
+      {
+        "key": "ChamferQualification20261205:solidworks:983522849000d89e:chamfer-angle-distance-solidworks-baseline-b.SLDPRT",
+        "source_sha256": "328db458ccba89693dc5a98125da05dad4194e48d2f6d9debc2f2a591c00795d",
+        "before_neutral_sha256": "01a3e0e9bcce1a595c9ee2fabbb3b7475ace0b3a91d301574dcf7e9f18f5a27f",
+        "after_neutral_sha256": "65e1aacf272fbbf1d05e5ae23f6012476b7276fc187d015306d6bd6fecdffee5",
+        "removed_only_manufactured_metadata_paths": [
+          "/feature_timeline/$tuple/26/attributes/end_condition"
+        ],
+        "unresolved_before": 59,
+        "unresolved_after": 58,
+        "all_other_document_fields_identical": true,
+        "native_comparisons_identical": true,
+        "canonical_semantic_fingerprint": {
+          "before": "d55c007b1bcf29660194ed2180a53cd332e1cc8434dd082914bff8c8b1173e56",
+          "after": "bc39cf7f4e388264c445aa9de42315b675ebfc1cfe701ca5c45053621dc48ce6",
+          "expected_from_only_metadata_repair": "bc39cf7f4e388264c445aa9de42315b675ebfc1cfe701ca5c45053621dc48ce6"
+        }
+      },
+      {
+        "key": "ChamferQualification20261205:solidworks:983522849000d89e:chamfer-angle-distance-solidworks-edit-distance_mm-2.8875.SLDPRT",
+        "source_sha256": "26ab6aed231ee6405dfce84c4d8d7c9052c40c6ddb59fdca7856dc4e6684b35f",
+        "before_neutral_sha256": "cceb9ab6034d81c28a6a07bbed9922bbda382c23933085002e7650d2c4364876",
+        "after_neutral_sha256": "65801a9e057489d32971433ed431cab48170ef15fc8c6b4d7f10671031f990b7",
+        "removed_only_manufactured_metadata_paths": [
+          "/feature_timeline/$tuple/26/attributes/end_condition"
+        ],
+        "unresolved_before": 59,
+        "unresolved_after": 58,
+        "all_other_document_fields_identical": true,
+        "native_comparisons_identical": true,
+        "canonical_semantic_fingerprint": {
+          "before": "3dec3f3793f5072840b9fb0fb68b17dc5cb17c084acfcaf1c2707052011ec177",
+          "after": "233248ebd61ff409895efa6ddc2915523ac551e91991402a582e1f037cc7788b",
+          "expected_from_only_metadata_repair": "233248ebd61ff409895efa6ddc2915523ac551e91991402a582e1f037cc7788b"
+        }
+      },
+      {
+        "key": "ChamferQualification20261205:solidworks:983522849000d89e:chamfer-angle-distance-solidworks-units-inch.SLDPRT",
+        "source_sha256": "33eecbf75b24afc4fdb9c7f2db6045fb4b7e8b9a68896f0d8da83f5ef1b49439",
+        "before_neutral_sha256": "7832a427a9c6b384ef4232df4efbe1541b1bf08bcbbb0f0f548873e0a5310fd9",
+        "after_neutral_sha256": "06ca98c5f8eea84600fcfaf96c1fde535f93b7b78dc4f9785c764af010a98d74",
+        "removed_only_manufactured_metadata_paths": [
+          "/feature_timeline/$tuple/26/attributes/end_condition"
+        ],
+        "unresolved_before": 59,
+        "unresolved_after": 58,
+        "all_other_document_fields_identical": true,
+        "native_comparisons_identical": true,
+        "canonical_semantic_fingerprint": {
+          "before": "30f3f86586f77e5468886cc269af75cfa970dae56a3c4247559ec00e26a19436",
+          "after": "63c38eb833a8d05a083e436c429a0646a3d2a03b2b5eefe458512f26d32feb83",
+          "expected_from_only_metadata_repair": "63c38eb833a8d05a083e436c429a0646a3d2a03b2b5eefe458512f26d32feb83"
+        }
+      },
+      {
+        "key": "ChamferQualification20261205:solidworks:cc7d941df499ed88:chamfer-angle-distance-solidworks-baseline-a.SLDPRT",
+        "source_sha256": "f9c9d78c647a5c7f2411da71a8561bab8d07416bc71f1c7625be30c2718d9979",
+        "before_neutral_sha256": "edeb56e3a74e38a2bbe84963d43fc524fe3dffe0700631e9b4beead3fa2983ed",
+        "after_neutral_sha256": "eceb16543e6432ca3e2a116efc6f3d95a86f2c4343cda5558cb915c292eef017",
+        "removed_only_manufactured_metadata_paths": [
+          "/feature_timeline/$tuple/26/attributes/end_condition"
+        ],
+        "unresolved_before": 59,
+        "unresolved_after": 58,
+        "all_other_document_fields_identical": true,
+        "native_comparisons_identical": true,
+        "canonical_semantic_fingerprint": {
+          "before": "fdbe8eff8ac3edf4ca6b0b4e6d48aa95c566b768c9946a65fafd9f263a79deb6",
+          "after": "523467b272c66490ee4400ce05d8b3499d976b27bfc7f69b8ab498c378f4cbea",
+          "expected_from_only_metadata_repair": "523467b272c66490ee4400ce05d8b3499d976b27bfc7f69b8ab498c378f4cbea"
+        }
+      },
+      {
+        "key": "ChamferQualification20261205:solidworks:cc7d941df499ed88:chamfer-angle-distance-solidworks-baseline-b.SLDPRT",
+        "source_sha256": "3036b9759d32d7a8122285d039c984d1d20542fdf8041825726b5264172cc8eb",
+        "before_neutral_sha256": "337525b92d9f83c94e2f10fb0ff54da246cd6372b0bcf4585bef3cae4c484027",
+        "after_neutral_sha256": "fc67dab9488884a8a58ecf6d9c6cd29dd4e548f969632d3aacb78e9219cab83c",
+        "removed_only_manufactured_metadata_paths": [
+          "/feature_timeline/$tuple/26/attributes/end_condition"
+        ],
+        "unresolved_before": 59,
+        "unresolved_after": 58,
+        "all_other_document_fields_identical": true,
+        "native_comparisons_identical": true,
+        "canonical_semantic_fingerprint": {
+          "before": "e638a16c532bdd2adffd14157c7525b3fb092aba2026f3a803da8077004bffb4",
+          "after": "c57a0a90763751f24a9862c649260d17c4a8e247e53e4b650dcefe56a2337507",
+          "expected_from_only_metadata_repair": "c57a0a90763751f24a9862c649260d17c4a8e247e53e4b650dcefe56a2337507"
+        }
+      },
+      {
+        "key": "ChamferQualification20261205:solidworks:cc7d941df499ed88:chamfer-angle-distance-solidworks-edit-distance_mm-0.525.SLDPRT",
+        "source_sha256": "bd92eae7b6666a2aa9e6ada32d1b76171ed31e45a286fd944b1e4461ec839632",
+        "before_neutral_sha256": "d35bea529224822f65ec9030a1f412ffbe56aad900908688be22f350f636e38c",
+        "after_neutral_sha256": "1364850874731e58a8bfbaec38d09c82ec3f681f1d9c626d6ef71454849ee310",
+        "removed_only_manufactured_metadata_paths": [
+          "/feature_timeline/$tuple/26/attributes/end_condition"
+        ],
+        "unresolved_before": 59,
+        "unresolved_after": 58,
+        "all_other_document_fields_identical": true,
+        "native_comparisons_identical": true,
+        "canonical_semantic_fingerprint": {
+          "before": "6c88654cb1f2a3d41495236f99aa0da91f78ad99fe91c04847a7171959e61157",
+          "after": "8b5f2c254d600b0771d61c3e3af863276916f1800b7172065dd737f67624cff3",
+          "expected_from_only_metadata_repair": "8b5f2c254d600b0771d61c3e3af863276916f1800b7172065dd737f67624cff3"
+        }
+      },
+      {
+        "key": "ChamferQualification20261205:solidworks:cc7d941df499ed88:chamfer-angle-distance-solidworks-units-inch.SLDPRT",
+        "source_sha256": "3e67eba8d432250a57dcd57413c27b494f1f2efa10671dc15f45f61d1b2df045",
+        "before_neutral_sha256": "345d56ab8799dbc129e4fbfea35f3d221df03298f8ab5aee6bdb71e490c7bf59",
+        "after_neutral_sha256": "1ead2c6f589371ffaf379051032b468fed51601f9aa0604e0f8fd89c9574eb76",
+        "removed_only_manufactured_metadata_paths": [
+          "/feature_timeline/$tuple/26/attributes/end_condition"
+        ],
+        "unresolved_before": 59,
+        "unresolved_after": 58,
+        "all_other_document_fields_identical": true,
+        "native_comparisons_identical": true,
+        "canonical_semantic_fingerprint": {
+          "before": "151f3b3b56fc10fe03ce887f2f2b6fb5bc257207aae638eea1f45abd89228a93",
+          "after": "493d70689e509e8052d8bf1845fb5aaf06781beed8759176bdf6b6f4212cf640",
+          "expected_from_only_metadata_repair": "493d70689e509e8052d8bf1845fb5aaf06781beed8759176bdf6b6f4212cf640"
+        }
+      },
+      {
+        "key": "ChamferQualification20261205:solidworks:e7c41af5fe853c0f:chamfer-angle-distance-solidworks-baseline-a.SLDPRT",
+        "source_sha256": "a875a5f3a32e628edec3b3e199ff61e4acf4ad290fdc148bd40ed62c5ec9526f",
+        "before_neutral_sha256": "00a82aab002de30a387a9bd12ad8efe3e60fa1156eab62e83403514c795fafe6",
+        "after_neutral_sha256": "7ad1b2f2eb78da48dae0f75a3f994d538e782dc734a47bcf2a1d1c9561cf37ba",
+        "removed_only_manufactured_metadata_paths": [
+          "/feature_timeline/$tuple/26/attributes/end_condition"
+        ],
+        "unresolved_before": 59,
+        "unresolved_after": 58,
+        "all_other_document_fields_identical": true,
+        "native_comparisons_identical": true,
+        "canonical_semantic_fingerprint": {
+          "before": "e67f8b976212de46481c51f4eba287531111c1c4299c06036c5a058383f40c99",
+          "after": "7c2f03ca6f9d566b5a874462acd94e3f5cab034e9deab27d6b9de2503c9af51d",
+          "expected_from_only_metadata_repair": "7c2f03ca6f9d566b5a874462acd94e3f5cab034e9deab27d6b9de2503c9af51d"
+        }
+      },
+      {
+        "key": "ChamferQualification20261205:solidworks:e7c41af5fe853c0f:chamfer-angle-distance-solidworks-baseline-b.SLDPRT",
+        "source_sha256": "525ca4dfed51dd1a3fb620c69f6236d746a44790f4d8a41fa557d28cbe96cd93",
+        "before_neutral_sha256": "79c5feb185c8d2ed7813472899d75b29f5c5c1696d41da7fd9ef70a3f1be36fb",
+        "after_neutral_sha256": "af8f03b5c6d4c93283c0203a3dd8fb4185538abca1e9e0bcdf0affebef28574f",
+        "removed_only_manufactured_metadata_paths": [
+          "/feature_timeline/$tuple/26/attributes/end_condition"
+        ],
+        "unresolved_before": 59,
+        "unresolved_after": 58,
+        "all_other_document_fields_identical": true,
+        "native_comparisons_identical": true,
+        "canonical_semantic_fingerprint": {
+          "before": "03eeb01f068cd414781bb8fb960658f97c5174e8ec29518ccee8d53ae49ce9d0",
+          "after": "d5181d7e9a5e41fd2986697fc5300803dd34f04e4929744d4b7c4ff9457f6578",
+          "expected_from_only_metadata_repair": "d5181d7e9a5e41fd2986697fc5300803dd34f04e4929744d4b7c4ff9457f6578"
+        }
+      },
+      {
+        "key": "ChamferQualification20261205:solidworks:e7c41af5fe853c0f:chamfer-angle-distance-solidworks-edit-distance_mm-3.SLDPRT",
+        "source_sha256": "5a847152cf356ca8202c4db4af31cfd5da71323bfd90d9d71f1b9cff0a29b1aa",
+        "before_neutral_sha256": "4a8af5356e031506631e59ba1a81f2c16b4cb506a1bf898b6dcbcf41da36356a",
+        "after_neutral_sha256": "35998898624dd3991d9199318e19c14f9a8b039c197d451a367f29d75792fc12",
+        "removed_only_manufactured_metadata_paths": [
+          "/feature_timeline/$tuple/26/attributes/end_condition"
+        ],
+        "unresolved_before": 59,
+        "unresolved_after": 58,
+        "all_other_document_fields_identical": true,
+        "native_comparisons_identical": true,
+        "canonical_semantic_fingerprint": {
+          "before": "abd9d2fcaf26e4be0dd255a1eaad272ceef48a94dfb1c49715f85e4039554e4b",
+          "after": "d65b6b6b0678e32906fff3f4112b0c72124794d3d629e7aa1dca54bc765765a6",
+          "expected_from_only_metadata_repair": "d65b6b6b0678e32906fff3f4112b0c72124794d3d629e7aa1dca54bc765765a6"
+        }
+      },
+      {
+        "key": "ChamferQualification20261205:solidworks:e7c41af5fe853c0f:chamfer-angle-distance-solidworks-units-inch.SLDPRT",
+        "source_sha256": "cf5923d928fe3ae200eaa9666ecee1af6f849c56ca43a16f0a1fb9ccae40c9de",
+        "before_neutral_sha256": "ce8424175dcc0592da1e06dde54a837cf78a1764fedc1a307a68133a84564d4d",
+        "after_neutral_sha256": "6cb4c76ebe0c0d7ea358c8a3a8407b5d0ce2f7dfc4ca439b9592637ebaa6bee6",
+        "removed_only_manufactured_metadata_paths": [
+          "/feature_timeline/$tuple/26/attributes/end_condition"
+        ],
+        "unresolved_before": 59,
+        "unresolved_after": 58,
+        "all_other_document_fields_identical": true,
+        "native_comparisons_identical": true,
+        "canonical_semantic_fingerprint": {
+          "before": "f71ab630fe38dc534d59a68c2bfd391520bc17e2074cefe7f159f3fa9e53404a",
+          "after": "6199283394ac4d21a26c7b6cd740de9e291793e1670dbc8399934fdbeeba6cd5",
+          "expected_from_only_metadata_repair": "6199283394ac4d21a26c7b6cd740de9e291793e1670dbc8399934fdbeeba6cd5"
+        }
+      }
+    ],
+    "unchanged_controls": [
+      {
+        "key": "ContinuousCatalogue20261205:solidworks:10c31abb35e18b46:extrude-two-direction-solidworks-baseline-a.SLDPRT",
+        "source_sha256": "74853adc39be0e7dbd20659935052333d5fc4e38b65e197061f0d14656f145f3",
+        "before_neutral_sha256": "589671ad68fd6949298a74d06c812dc6062b9923c6b609efca7be4fdc4355da2",
+        "after_neutral_sha256": "589671ad68fd6949298a74d06c812dc6062b9923c6b609efca7be4fdc4355da2",
+        "removed_only_manufactured_metadata_paths": [],
+        "unresolved_before": 58,
+        "unresolved_after": 58,
+        "all_other_document_fields_identical": true,
+        "native_comparisons_identical": true,
+        "canonical_semantic_fingerprint": {
+          "before": "f0263c07edf49048a64f9bc93e525c9189ce8adf64a12b6688a60918b58e6a0f",
+          "after": "f0263c07edf49048a64f9bc93e525c9189ce8adf64a12b6688a60918b58e6a0f",
+          "expected_from_only_metadata_repair": "f0263c07edf49048a64f9bc93e525c9189ce8adf64a12b6688a60918b58e6a0f"
+        }
+      },
+      {
+        "key": "ContinuousCatalogue20261205:solidworks:5401f0cf1aa6fbfc:extrude-up-to-solidworks-baseline-a.SLDPRT",
+        "source_sha256": "736f9709d47e3d050213635a1e6f9ec58bbd05ab1321427f4ac1985844cb658b",
+        "before_neutral_sha256": "d50046bf4f5518182a622ab8d8154322d963045e09b22d08896ca5218cf56d78",
+        "after_neutral_sha256": "d50046bf4f5518182a622ab8d8154322d963045e09b22d08896ca5218cf56d78",
+        "removed_only_manufactured_metadata_paths": [],
+        "unresolved_before": 65,
+        "unresolved_after": 65,
+        "all_other_document_fields_identical": true,
+        "native_comparisons_identical": true,
+        "canonical_semantic_fingerprint": {
+          "before": "3163e18d153961a8274f9f7a42d3b98d02962df4274aa773733c9be9e1633050",
+          "after": "3163e18d153961a8274f9f7a42d3b98d02962df4274aa773733c9be9e1633050",
+          "expected_from_only_metadata_repair": "3163e18d153961a8274f9f7a42d3b98d02962df4274aa773733c9be9e1633050"
+        }
+      },
+      {
+        "key": "FilletQualification20261205:solidworks:3307a9e6c4393fe4:fillet-constant-solidworks-baseline-a.SLDPRT",
+        "source_sha256": "c6b6df84109120a83d15df1900658f2b0c41f776d455158c49be73c086d08bb5",
+        "before_neutral_sha256": "3225636c1463bc33f34c66a6f1e6a3676ccf32abb11700c2ec608f55c22ec47a",
+        "after_neutral_sha256": "3225636c1463bc33f34c66a6f1e6a3676ccf32abb11700c2ec608f55c22ec47a",
+        "removed_only_manufactured_metadata_paths": [],
+        "unresolved_before": 58,
+        "unresolved_after": 58,
+        "all_other_document_fields_identical": true,
+        "native_comparisons_identical": true,
+        "canonical_semantic_fingerprint": {
+          "before": "51399135ddd40aedf98b528cce7b3369a35a27ecc9ae72d3707afad9082e5521",
+          "after": "51399135ddd40aedf98b528cce7b3369a35a27ecc9ae72d3707afad9082e5521",
+          "expected_from_only_metadata_repair": "51399135ddd40aedf98b528cce7b3369a35a27ecc9ae72d3707afad9082e5521"
+        }
+      },
+      {
+        "key": "FilletQualification20261205:solidworks:3307a9e6c4393fe4:fillet-constant-solidworks-baseline-b.SLDPRT",
+        "source_sha256": "71ca4932e207d18365459ee5b75c5a057a95e8a5b2699c8a9c0411815c9ac57a",
+        "before_neutral_sha256": "46bd15632789232abc97ce150ea0437e22792769864eb131908f0695d4b334fc",
+        "after_neutral_sha256": "46bd15632789232abc97ce150ea0437e22792769864eb131908f0695d4b334fc",
+        "removed_only_manufactured_metadata_paths": [],
+        "unresolved_before": 58,
+        "unresolved_after": 58,
+        "all_other_document_fields_identical": true,
+        "native_comparisons_identical": true,
+        "canonical_semantic_fingerprint": {
+          "before": "22dc2d63e3edfe69229a954ea9c3a16e4b949a491cc3afcb03fcb69c7b45bca7",
+          "after": "22dc2d63e3edfe69229a954ea9c3a16e4b949a491cc3afcb03fcb69c7b45bca7",
+          "expected_from_only_metadata_repair": "22dc2d63e3edfe69229a954ea9c3a16e4b949a491cc3afcb03fcb69c7b45bca7"
+        }
+      },
+      {
+        "key": "FilletQualification20261205:solidworks:3307a9e6c4393fe4:fillet-constant-solidworks-edit-radius_mm-3.SLDPRT",
+        "source_sha256": "de2fa88b5e761081669e3bee4b14ea8017be37b65d89a3d9f798527531f42fed",
+        "before_neutral_sha256": "7b9a620bcb617058565e0e671bbf4365a79e3cc583f47f2497ec2dcf68b2394d",
+        "after_neutral_sha256": "7b9a620bcb617058565e0e671bbf4365a79e3cc583f47f2497ec2dcf68b2394d",
+        "removed_only_manufactured_metadata_paths": [],
+        "unresolved_before": 58,
+        "unresolved_after": 58,
+        "all_other_document_fields_identical": true,
+        "native_comparisons_identical": true,
+        "canonical_semantic_fingerprint": {
+          "before": "c19c85f8be8be3af755871ebd67ad1a158fa826cc14e45f8ff5ae84f734c7b4a",
+          "after": "c19c85f8be8be3af755871ebd67ad1a158fa826cc14e45f8ff5ae84f734c7b4a",
+          "expected_from_only_metadata_repair": "c19c85f8be8be3af755871ebd67ad1a158fa826cc14e45f8ff5ae84f734c7b4a"
+        }
+      },
+      {
+        "key": "FilletQualification20261205:solidworks:3307a9e6c4393fe4:fillet-constant-solidworks-tangent-chain-off.SLDPRT",
+        "source_sha256": "f3c6b0a285c41bda29a8b9a29bc76980215c192cd8bbd8481bf8b546b5908f02",
+        "before_neutral_sha256": "0f4e9e4e056fc2fae179e9c60258965eb777537a79769516509d243f1334f28b",
+        "after_neutral_sha256": "0f4e9e4e056fc2fae179e9c60258965eb777537a79769516509d243f1334f28b",
+        "removed_only_manufactured_metadata_paths": [],
+        "unresolved_before": 58,
+        "unresolved_after": 58,
+        "all_other_document_fields_identical": true,
+        "native_comparisons_identical": true,
+        "canonical_semantic_fingerprint": {
+          "before": "490f9c6a644deb72a2dc3d5371eea1320cf7e06773455550e85231e625ea9c44",
+          "after": "490f9c6a644deb72a2dc3d5371eea1320cf7e06773455550e85231e625ea9c44",
+          "expected_from_only_metadata_repair": "490f9c6a644deb72a2dc3d5371eea1320cf7e06773455550e85231e625ea9c44"
+        }
+      },
+      {
+        "key": "FilletQualification20261205:solidworks:3307a9e6c4393fe4:fillet-constant-solidworks-units-inch.SLDPRT",
+        "source_sha256": "4001ac437a101dcbfcda31f944294cade667fa51782336341a0af1c406a49f2c",
+        "before_neutral_sha256": "a7b685927c0d55a0e77e243c5675b4a469fe708bb12538d409e9d066f4919dd8",
+        "after_neutral_sha256": "a7b685927c0d55a0e77e243c5675b4a469fe708bb12538d409e9d066f4919dd8",
+        "removed_only_manufactured_metadata_paths": [],
+        "unresolved_before": 58,
+        "unresolved_after": 58,
+        "all_other_document_fields_identical": true,
+        "native_comparisons_identical": true,
+        "canonical_semantic_fingerprint": {
+          "before": "8a9a91e32971bb554bd8a4127e118e3503ce46094fdefb0e733616f6e49c69be",
+          "after": "8a9a91e32971bb554bd8a4127e118e3503ce46094fdefb0e733616f6e49c69be",
+          "expected_from_only_metadata_repair": "8a9a91e32971bb554bd8a4127e118e3503ce46094fdefb0e733616f6e49c69be"
+        }
+      },
+      {
+        "key": "FilletQualification20261205:solidworks:654428ec9e02af94:fillet-constant-solidworks-baseline-a.SLDPRT",
+        "source_sha256": "f2947f098676013fef2dd4404e3934e7f3fe46ce35673befea988a41c7f302d2",
+        "before_neutral_sha256": "a730220eeca0a4d1a2d9dff4dcf33d65a81c2f785d96aaa12462d04f008ac168",
+        "after_neutral_sha256": "a730220eeca0a4d1a2d9dff4dcf33d65a81c2f785d96aaa12462d04f008ac168",
+        "removed_only_manufactured_metadata_paths": [],
+        "unresolved_before": 58,
+        "unresolved_after": 58,
+        "all_other_document_fields_identical": true,
+        "native_comparisons_identical": true,
+        "canonical_semantic_fingerprint": {
+          "before": "72ebcff732853e2f5addef35421264cba112ee42ac2d5f6759ed3d91b591fe4e",
+          "after": "72ebcff732853e2f5addef35421264cba112ee42ac2d5f6759ed3d91b591fe4e",
+          "expected_from_only_metadata_repair": "72ebcff732853e2f5addef35421264cba112ee42ac2d5f6759ed3d91b591fe4e"
+        }
+      },
+      {
+        "key": "FilletQualification20261205:solidworks:654428ec9e02af94:fillet-constant-solidworks-baseline-b.SLDPRT",
+        "source_sha256": "cbdd54aec52b1da7114e859045dbc6c2d1eec7e8bfcd4c4c01bfc7a09543cfc6",
+        "before_neutral_sha256": "4b5c05ac25023059d7098d808d8e5d5411b6da11ca06d72703ce4a2a469aa21e",
+        "after_neutral_sha256": "4b5c05ac25023059d7098d808d8e5d5411b6da11ca06d72703ce4a2a469aa21e",
+        "removed_only_manufactured_metadata_paths": [],
+        "unresolved_before": 58,
+        "unresolved_after": 58,
+        "all_other_document_fields_identical": true,
+        "native_comparisons_identical": true,
+        "canonical_semantic_fingerprint": {
+          "before": "d054678c144bf17a4fa7372ee80122e8b9d0388e3fe77348f31c131bbbbd6965",
+          "after": "d054678c144bf17a4fa7372ee80122e8b9d0388e3fe77348f31c131bbbbd6965",
+          "expected_from_only_metadata_repair": "d054678c144bf17a4fa7372ee80122e8b9d0388e3fe77348f31c131bbbbd6965"
+        }
+      },
+      {
+        "key": "FilletQualification20261205:solidworks:654428ec9e02af94:fillet-constant-solidworks-edit-radius_mm-0.525.SLDPRT",
+        "source_sha256": "6b130096e733e5d0c96501f27726be62957e1377ea56780f7ec5d8d400031567",
+        "before_neutral_sha256": "d3311fdc90b6ba783c937d1668a8bbaaee7f1a65cf87f8652bf91c3bcb57a1c7",
+        "after_neutral_sha256": "d3311fdc90b6ba783c937d1668a8bbaaee7f1a65cf87f8652bf91c3bcb57a1c7",
+        "removed_only_manufactured_metadata_paths": [],
+        "unresolved_before": 58,
+        "unresolved_after": 58,
+        "all_other_document_fields_identical": true,
+        "native_comparisons_identical": true,
+        "canonical_semantic_fingerprint": {
+          "before": "880584d24654c753d27c74a6f24feab7ba949da49ead9e0b3e29aa534f577042",
+          "after": "880584d24654c753d27c74a6f24feab7ba949da49ead9e0b3e29aa534f577042",
+          "expected_from_only_metadata_repair": "880584d24654c753d27c74a6f24feab7ba949da49ead9e0b3e29aa534f577042"
+        }
+      },
+      {
+        "key": "FilletQualification20261205:solidworks:654428ec9e02af94:fillet-constant-solidworks-tangent-chain-off.SLDPRT",
+        "source_sha256": "d01bc875643ebc3b48791637fa7a325beaf9675388f7dd0627fa13c77dbd2bd7",
+        "before_neutral_sha256": "6f859df1e47f521d89d8ce78e721755acb587a08fdb7f499b4fc774d2d5dc75d",
+        "after_neutral_sha256": "6f859df1e47f521d89d8ce78e721755acb587a08fdb7f499b4fc774d2d5dc75d",
+        "removed_only_manufactured_metadata_paths": [],
+        "unresolved_before": 58,
+        "unresolved_after": 58,
+        "all_other_document_fields_identical": true,
+        "native_comparisons_identical": true,
+        "canonical_semantic_fingerprint": {
+          "before": "5327e364209f52dc9575478d3e1a89c9f955db373395253ae655378392ca1c50",
+          "after": "5327e364209f52dc9575478d3e1a89c9f955db373395253ae655378392ca1c50",
+          "expected_from_only_metadata_repair": "5327e364209f52dc9575478d3e1a89c9f955db373395253ae655378392ca1c50"
+        }
+      },
+      {
+        "key": "FilletQualification20261205:solidworks:654428ec9e02af94:fillet-constant-solidworks-units-inch.SLDPRT",
+        "source_sha256": "8f0127bcd8914a7228505a8a7f98e6c1b9070c055ee7de7691085487a504b19c",
+        "before_neutral_sha256": "de81b3ef449a4ec43567c2842aa6eeefa8683dc375df1844840ac89901e023a3",
+        "after_neutral_sha256": "de81b3ef449a4ec43567c2842aa6eeefa8683dc375df1844840ac89901e023a3",
+        "removed_only_manufactured_metadata_paths": [],
+        "unresolved_before": 58,
+        "unresolved_after": 58,
+        "all_other_document_fields_identical": true,
+        "native_comparisons_identical": true,
+        "canonical_semantic_fingerprint": {
+          "before": "131245d803ec024084cff85b27eb1c01c79ea3de75426b5c6343180b8f2028dd",
+          "after": "131245d803ec024084cff85b27eb1c01c79ea3de75426b5c6343180b8f2028dd",
+          "expected_from_only_metadata_repair": "131245d803ec024084cff85b27eb1c01c79ea3de75426b5c6343180b8f2028dd"
+        }
+      },
+      {
+        "key": "FilletQualification20261205:solidworks:8d65ed7fa3bd56ea:fillet-constant-solidworks-baseline-a.SLDPRT",
+        "source_sha256": "f1aafb9d12e199381cfc82942506375304c210e70cd9235dec80e157ddb14c93",
+        "before_neutral_sha256": "ee32e05f3ef56994877da7afd793ad5859773652142a0c5fe26f8e4737ce13cf",
+        "after_neutral_sha256": "ee32e05f3ef56994877da7afd793ad5859773652142a0c5fe26f8e4737ce13cf",
+        "removed_only_manufactured_metadata_paths": [],
+        "unresolved_before": 58,
+        "unresolved_after": 58,
+        "all_other_document_fields_identical": true,
+        "native_comparisons_identical": true,
+        "canonical_semantic_fingerprint": {
+          "before": "5340309641e324a0f615ed9fa62c2e795f162d53d573a2a97d0f507af59eabb7",
+          "after": "5340309641e324a0f615ed9fa62c2e795f162d53d573a2a97d0f507af59eabb7",
+          "expected_from_only_metadata_repair": "5340309641e324a0f615ed9fa62c2e795f162d53d573a2a97d0f507af59eabb7"
+        }
+      },
+      {
+        "key": "FilletQualification20261205:solidworks:8d65ed7fa3bd56ea:fillet-constant-solidworks-baseline-b.SLDPRT",
+        "source_sha256": "086ed7c426112913ad083735ee43a7cfe24360820e8d3a31d6430870ce8de2c3",
+        "before_neutral_sha256": "3c1a1ff71ab59d30943f1801977ec57704f83e27232ebebbb490820cd6261269",
+        "after_neutral_sha256": "3c1a1ff71ab59d30943f1801977ec57704f83e27232ebebbb490820cd6261269",
+        "removed_only_manufactured_metadata_paths": [],
+        "unresolved_before": 58,
+        "unresolved_after": 58,
+        "all_other_document_fields_identical": true,
+        "native_comparisons_identical": true,
+        "canonical_semantic_fingerprint": {
+          "before": "3035a98a716384b02e7cc5575e61826a0a8b07ba22549e366872e5b95bc6fa12",
+          "after": "3035a98a716384b02e7cc5575e61826a0a8b07ba22549e366872e5b95bc6fa12",
+          "expected_from_only_metadata_repair": "3035a98a716384b02e7cc5575e61826a0a8b07ba22549e366872e5b95bc6fa12"
+        }
+      },
+      {
+        "key": "FilletQualification20261205:solidworks:8d65ed7fa3bd56ea:fillet-constant-solidworks-edit-radius_mm-2.8875.SLDPRT",
+        "source_sha256": "b561ec94a61c95338758c2018af9e686933d5ce46176feeade98c713920138ce",
+        "before_neutral_sha256": "5c662b9679b2dbae6a852a59de321b1c1c148421226693dac05806dbb3b16f8c",
+        "after_neutral_sha256": "5c662b9679b2dbae6a852a59de321b1c1c148421226693dac05806dbb3b16f8c",
+        "removed_only_manufactured_metadata_paths": [],
+        "unresolved_before": 58,
+        "unresolved_after": 58,
+        "all_other_document_fields_identical": true,
+        "native_comparisons_identical": true,
+        "canonical_semantic_fingerprint": {
+          "before": "1608fb2abe13dd81f30db05e9f7433c7a3ed18ec2909323a7f380cff7219bd3b",
+          "after": "1608fb2abe13dd81f30db05e9f7433c7a3ed18ec2909323a7f380cff7219bd3b",
+          "expected_from_only_metadata_repair": "1608fb2abe13dd81f30db05e9f7433c7a3ed18ec2909323a7f380cff7219bd3b"
+        }
+      },
+      {
+        "key": "FilletQualification20261205:solidworks:8d65ed7fa3bd56ea:fillet-constant-solidworks-tangent-chain-off.SLDPRT",
+        "source_sha256": "f5beb83b7e3c219a444b9ebf2edfd57eca694f710fdddf0bd7538409781eb2c3",
+        "before_neutral_sha256": "db5fb4731d1128f321519a3d5c500395f2a053e5fa7b2256f9b79c65b31ad771",
+        "after_neutral_sha256": "db5fb4731d1128f321519a3d5c500395f2a053e5fa7b2256f9b79c65b31ad771",
+        "removed_only_manufactured_metadata_paths": [],
+        "unresolved_before": 58,
+        "unresolved_after": 58,
+        "all_other_document_fields_identical": true,
+        "native_comparisons_identical": true,
+        "canonical_semantic_fingerprint": {
+          "before": "d1811cbd6c1a9c6b6f48245476def1f82c5fc3626bf4e03ae118c37ad02ec569",
+          "after": "d1811cbd6c1a9c6b6f48245476def1f82c5fc3626bf4e03ae118c37ad02ec569",
+          "expected_from_only_metadata_repair": "d1811cbd6c1a9c6b6f48245476def1f82c5fc3626bf4e03ae118c37ad02ec569"
+        }
+      },
+      {
+        "key": "FilletQualification20261205:solidworks:8d65ed7fa3bd56ea:fillet-constant-solidworks-units-inch.SLDPRT",
+        "source_sha256": "5ae9c87d5d2d9c75aed446f7def017d3e78d04bbeadf2ae924102c01923f0431",
+        "before_neutral_sha256": "c1d959f08f2f5dd4e07270491e70faf3b7cc758a5d08d43a9b9ee7ea45e5b75b",
+        "after_neutral_sha256": "c1d959f08f2f5dd4e07270491e70faf3b7cc758a5d08d43a9b9ee7ea45e5b75b",
+        "removed_only_manufactured_metadata_paths": [],
+        "unresolved_before": 58,
+        "unresolved_after": 58,
+        "all_other_document_fields_identical": true,
+        "native_comparisons_identical": true,
+        "canonical_semantic_fingerprint": {
+          "before": "2c107c2fed364417e57654de80b567e1e8bf86ecfbe47bf426853a701baf9227",
+          "after": "2c107c2fed364417e57654de80b567e1e8bf86ecfbe47bf426853a701baf9227",
+          "expected_from_only_metadata_repair": "2c107c2fed364417e57654de80b567e1e8bf86ecfbe47bf426853a701baf9227"
+        }
+      },
+      {
+        "key": "FilletQualification20261205:solidworks:c3ee7f08a5a05e56:fillet-constant-solidworks-baseline-a.SLDPRT",
+        "source_sha256": "353d9098c9dacc117b101d29af564fae928098bbb4ae67350c624c10a4674716",
+        "before_neutral_sha256": "4db0ed2749d21c0593a0104a1e660e293ac00a7d5023cf0fc0978d70a3a690da",
+        "after_neutral_sha256": "4db0ed2749d21c0593a0104a1e660e293ac00a7d5023cf0fc0978d70a3a690da",
+        "removed_only_manufactured_metadata_paths": [],
+        "unresolved_before": 58,
+        "unresolved_after": 58,
+        "all_other_document_fields_identical": true,
+        "native_comparisons_identical": true,
+        "canonical_semantic_fingerprint": {
+          "before": "f8017797cf3196ec4057e78c7de290379265056b39598934fd6d7e9da2b716f2",
+          "after": "f8017797cf3196ec4057e78c7de290379265056b39598934fd6d7e9da2b716f2",
+          "expected_from_only_metadata_repair": "f8017797cf3196ec4057e78c7de290379265056b39598934fd6d7e9da2b716f2"
+        }
+      },
+      {
+        "key": "FilletQualification20261205:solidworks:c3ee7f08a5a05e56:fillet-constant-solidworks-baseline-b.SLDPRT",
+        "source_sha256": "1808d67905eadd55e161a39e5097e9f5c9a405e649de7aaf8e3a2308f56b0451",
+        "before_neutral_sha256": "22674ee7b08157aa5862a760afab7772298bb178174c95084df1aa829740c46d",
+        "after_neutral_sha256": "22674ee7b08157aa5862a760afab7772298bb178174c95084df1aa829740c46d",
+        "removed_only_manufactured_metadata_paths": [],
+        "unresolved_before": 58,
+        "unresolved_after": 58,
+        "all_other_document_fields_identical": true,
+        "native_comparisons_identical": true,
+        "canonical_semantic_fingerprint": {
+          "before": "f75e3dfea04f4aef92921fb55f7e72d303964a2e00fb2e10ade0d24fd8a17c12",
+          "after": "f75e3dfea04f4aef92921fb55f7e72d303964a2e00fb2e10ade0d24fd8a17c12",
+          "expected_from_only_metadata_repair": "f75e3dfea04f4aef92921fb55f7e72d303964a2e00fb2e10ade0d24fd8a17c12"
+        }
+      },
+      {
+        "key": "FilletQualification20261205:solidworks:c3ee7f08a5a05e56:fillet-constant-solidworks-edit-radius_mm-4.75.SLDPRT",
+        "source_sha256": "109f388bb21e5fa6675d0d9fd37728c8ff6c8eadaa8362ab1312870abfe3866c",
+        "before_neutral_sha256": "358022bad3dd3a95ac020785c272c6e0cbae3708f0a66163503e4c468decac1c",
+        "after_neutral_sha256": "358022bad3dd3a95ac020785c272c6e0cbae3708f0a66163503e4c468decac1c",
+        "removed_only_manufactured_metadata_paths": [],
+        "unresolved_before": 58,
+        "unresolved_after": 58,
+        "all_other_document_fields_identical": true,
+        "native_comparisons_identical": true,
+        "canonical_semantic_fingerprint": {
+          "before": "26cba3cf744e5869dc5e694b18fd34e71d6f4ef46149dc038c851744f2c44830",
+          "after": "26cba3cf744e5869dc5e694b18fd34e71d6f4ef46149dc038c851744f2c44830",
+          "expected_from_only_metadata_repair": "26cba3cf744e5869dc5e694b18fd34e71d6f4ef46149dc038c851744f2c44830"
+        }
+      },
+      {
+        "key": "FilletQualification20261205:solidworks:c3ee7f08a5a05e56:fillet-constant-solidworks-tangent-chain-off.SLDPRT",
+        "source_sha256": "36598780d024f85432d50cd9db512feb84afcf33863bee490086cac042e2540d",
+        "before_neutral_sha256": "d92febaac58487f96609cf98ee298fa625f8530ac9526c32a3ac858da0879c61",
+        "after_neutral_sha256": "d92febaac58487f96609cf98ee298fa625f8530ac9526c32a3ac858da0879c61",
+        "removed_only_manufactured_metadata_paths": [],
+        "unresolved_before": 58,
+        "unresolved_after": 58,
+        "all_other_document_fields_identical": true,
+        "native_comparisons_identical": true,
+        "canonical_semantic_fingerprint": {
+          "before": "cdce910aa7400104748fdc8f6fa726d65b880f6cb07bf1a8a9259d10de699c4b",
+          "after": "cdce910aa7400104748fdc8f6fa726d65b880f6cb07bf1a8a9259d10de699c4b",
+          "expected_from_only_metadata_repair": "cdce910aa7400104748fdc8f6fa726d65b880f6cb07bf1a8a9259d10de699c4b"
+        }
+      },
+      {
+        "key": "FilletQualification20261205:solidworks:c3ee7f08a5a05e56:fillet-constant-solidworks-units-inch.SLDPRT",
+        "source_sha256": "1afb11e2c757615b6db7012187f22436650ed150df1b20fde9957ad566a9938f",
+        "before_neutral_sha256": "7f6e8a47f71a7c5f6e20aa95e4ebf85304300f5769cbdb67ec99708cda0e7908",
+        "after_neutral_sha256": "7f6e8a47f71a7c5f6e20aa95e4ebf85304300f5769cbdb67ec99708cda0e7908",
+        "removed_only_manufactured_metadata_paths": [],
+        "unresolved_before": 58,
+        "unresolved_after": 58,
+        "all_other_document_fields_identical": true,
+        "native_comparisons_identical": true,
+        "canonical_semantic_fingerprint": {
+          "before": "4e23e3142e32a483f7fc53dc7f327fa61e7cff31c5a3a079fdf7d0934426d48f",
+          "after": "4e23e3142e32a483f7fc53dc7f327fa61e7cff31c5a3a079fdf7d0934426d48f",
+          "expected_from_only_metadata_repair": "4e23e3142e32a483f7fc53dc7f327fa61e7cff31c5a3a079fdf7d0934426d48f"
+        }
+      }
+    ],
+    "genuine_unknown_controls": [
+      {
+        "key": "ContinuousCatalogue20261205:solidworks:10c31abb35e18b46:extrude-two-direction-solidworks-baseline-a.SLDPRT",
+        "unknowns": [
+          {
+            "path": "/feature_timeline/$tuple/25/attributes/end_condition",
+            "reason": "uninterpreted_native_code",
+            "value": "native:None"
+          },
+          {
+            "path": "/feature_timeline/$tuple/25/definition/end_condition",
+            "reason": "uninterpreted_native_code",
+            "value": "native:None"
+          }
+        ]
+      },
+      {
+        "key": "ContinuousCatalogue20261205:solidworks:5401f0cf1aa6fbfc:extrude-up-to-solidworks-baseline-a.SLDPRT",
+        "unknowns": [
+          {
+            "path": "/sketches/$tuple/1/constraints/$tuple/2/attributes/native_references/$tuple/0",
+            "reason": "uninterpreted_native_code",
+            "value": "native:8136:0"
+          }
+        ]
+      }
+    ],
+    "all_other_unresolved_findings_preserved": true,
+    "portable_complete": false
+  },
+  "originals_unchanged": [
+    {
+      "run": "ContinuousCatalogue20261205",
+      "database_sha256": "ac17e98a83b3b9739f12e66b820228b51006d8108b8796f44e16a808583cd562",
+      "result_sha256": "fee072fa0c585e5bb6488201ba26caaf4161fb7db31e02d0a8c8de3a5855ce0c"
+    },
+    {
+      "run": "FilletQualification20261205",
+      "database_sha256": "b066848a0d2cf46496324506053b427fc6e3dddec00c90f96b1c792a9ab53c67",
+      "result_sha256": "f869e3bf1375f9bc15b8f73976f02b49be9d2f6d510c8f4e02a90069fbefb8f3"
+    },
+    {
+      "run": "ChamferQualification20261205",
+      "database_sha256": "81d8b05eaf89e7bfd82b98af013adc66c324e1b99f3d106b7e544b58d29bd415",
+      "result_sha256": "3e2d553d0c5a9fa2266307e44c1e35b76869dc6fd051383ed86d2a4d400ced86"
+    }
+  ],
+  "native_oracle_used": false,
+  "native_jobs_enqueued": 0,
+  "seconds": 51.3536400999983,
+  "raw_receipt_sha256": "e56f7988ad8b035355f46dc3be1549bde92fdb6fc424e1d49fafd2b2157c2981"
+}

@@ -1,0 +1,23 @@
+{
+  "base": "6008e242c0d3276163e62414de4a8e6eaccc76e0",
+  "planning_source": "f91ee72f2e2eb3576ee28957d1f320ac93016c0b",
+  "paths": {
+    "re/automation/InferenceGrid/Authoring/BuildAuthorPlan.py": "91c406becba5092f6d2e21121334742b1d95debc4562e8a54f8a2d0f3a0a3122",
+    "re/automation/InferenceGrid/Authoring/RecipeState.py": "59af4b9f988774368ea79d7782349fb16f2e821752666f567ad69000d730c284",
+    "tests/Research/Inference/Authoring/CataloguePlanTests.py": "610bd101643ca6f1e5b4b6bd4e986244c317f19043b724cfbde1cf43d422dee3",
+    "tests/Research/Inference/Authoring/Recipes/RecipePlanTests.py": "1f3cf5bab6f0ff86a50d62861f01c94aa4096c54a9318701f08c06882342adba"
+  },
+  "historical_sources_immutable": true,
+  "native_launched": false,
+  "old_plan_resume": false,
+  "duplicate_62_cases": false,
+  "proof_state": "passed",
+  "raw_receipt_sha256": "b437b24074b6aa33e61cc82cb2586f11313023530c4fd0c28e1f2119a5da5815",
+  "installed_cli_exit": 0,
+  "planning_checks_passed": 12,
+  "reader_seconds": 178.1992793999998,
+  "archives": 5,
+  "unresolved_issues": 290,
+  "originals_unchanged": true,
+  "native_jobs_enqueued": 0
+}

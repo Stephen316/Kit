@@ -1,0 +1,136 @@
+{
+  "schema": 1,
+  "native_verified_samples": 1,
+  "archives": 5,
+  "portable_complete": false,
+  "native_oracle_used": false,
+  "classification_only": true,
+  "unresolved": {
+    "complete_source_inventory_comparison_not_established": 5,
+    "native_acceptance_unavailable": 5,
+    "native_only_record": 125,
+    "native_source_comparison_missing_native_name": 5,
+    "reader_diagnostic": 5,
+    "retained_bytes_are_not_portable_semantics": 130
+  },
+  "native_only_labels_or_paths": {
+    "Ambient": 5,
+    "Annotations": 5,
+    "CircleSketch": 5,
+    "Comments": 5,
+    "Design Binder": 5,
+    "Directional1": 5,
+    "Directional2": 5,
+    "Directional3": 5,
+    "Equations": 5,
+    "Exploded Views 19": 5,
+    "Favorites": 5,
+    "Front Plane": 5,
+    "History": 5,
+    "Lights and Cameras": 5,
+    "Markups": 5,
+    "Material <not specified>": 5,
+    "Notes": 5,
+    "Notes1___EndTag___": 5,
+    "Origin": 5,
+    "Right Plane": 5,
+    "Selection Sets": 5,
+    "Sensors": 5,
+    "Solid Bodies": 5,
+    "Surface Bodies": 5,
+    "Top Plane": 5
+  },
+  "observed_cached_diagnostic_codes": {
+    "solidworks.part_text_properties_unavailable": 5
+  },
+  "confirmed_manufactured_absent_metadata": [],
+  "runs": [
+    {
+      "run": "PendingCircleQualification20261205",
+      "result_sha256": "56f20edc1f7ddf17ab558cb10163b50f52a89a29bc262731cba11b56451fb077",
+      "database_sha256": "28abc001ac8ca8bce18462ab80d897f1199706b7c0aa974d2fba92f1b3254ec2"
+    }
+  ],
+  "archives_index": [
+    {
+      "run": "PendingCircleQualification20261205",
+      "sample": "solidworks:acbd2717cf0b9d1e",
+      "file": "P02-solidworks-baseline-a.SLDPRT",
+      "source_sha256": "e525f533fc564c4ba01c80bf152776f784d603ea970ec2e610abb59b2589af9b",
+      "neutral_sha256": "89580d0d8c00675248cf72d16fe22bfa5dfdbe51015a7b9ee34e9bad17a75c21",
+      "decode_result": "3be34eacff5a71c36e5e172b92251ec189627d6fba14d2ed4106c1a01aa0c972",
+      "reasons": {
+        "complete_source_inventory_comparison_not_established": 1,
+        "native_acceptance_unavailable": 1,
+        "reader_diagnostic": 1,
+        "native_only_record": 25,
+        "retained_bytes_are_not_portable_semantics": 26,
+        "native_source_comparison_missing_native_name": 1
+      }
+    },
+    {
+      "run": "PendingCircleQualification20261205",
+      "sample": "solidworks:acbd2717cf0b9d1e",
+      "file": "P02-solidworks-baseline-b.SLDPRT",
+      "source_sha256": "a6d2342c8fc0ed7da098ac7696adebd11615aaabc52750846af9b1db65762c6e",
+      "neutral_sha256": "2f226ab817e0fb436065c5db52d87bc0afbdefa7da627f8164799ee65843c301",
+      "decode_result": "3be34eacff5a71c36e5e172b92251ec189627d6fba14d2ed4106c1a01aa0c972",
+      "reasons": {
+        "complete_source_inventory_comparison_not_established": 1,
+        "native_acceptance_unavailable": 1,
+        "reader_diagnostic": 1,
+        "native_only_record": 25,
+        "retained_bytes_are_not_portable_semantics": 26,
+        "native_source_comparison_missing_native_name": 1
+      }
+    },
+    {
+      "run": "PendingCircleQualification20261205",
+      "sample": "solidworks:acbd2717cf0b9d1e",
+      "file": "P02-solidworks-edit-diameter_mm-11.SLDPRT",
+      "source_sha256": "373799cc517c56f04ca16ef58e2130e35184863a2ae0c8c69bfa59161940d4da",
+      "neutral_sha256": "e97452ab0f5ff3ae877c8090e4eacc8c85b08ad8499b8f853f779a8bcbb41851",
+      "decode_result": "3be34eacff5a71c36e5e172b92251ec189627d6fba14d2ed4106c1a01aa0c972",
+      "reasons": {
+        "complete_source_inventory_comparison_not_established": 1,
+        "native_acceptance_unavailable": 1,
+        "reader_diagnostic": 1,
+        "native_only_record": 25,
+        "retained_bytes_are_not_portable_semantics": 26,
+        "native_source_comparison_missing_native_name": 1
+      }
+    },
+    {
+      "run": "PendingCircleQualification20261205",
+      "sample": "solidworks:acbd2717cf0b9d1e",
+      "file": "P02-solidworks-plane-yz.SLDPRT",
+      "source_sha256": "542d65f4243fef2a683200ba428d66740705f0bb2152dd78dd19fd07b0157ece",
+      "neutral_sha256": "d2bfdc488c1d9ccda5c1d2bd01471e291e677d1e931ade436725109da48661ad",
+      "decode_result": "3be34eacff5a71c36e5e172b92251ec189627d6fba14d2ed4106c1a01aa0c972",
+      "reasons": {
+        "complete_source_inventory_comparison_not_established": 1,
+        "native_acceptance_unavailable": 1,
+        "reader_diagnostic": 1,
+        "native_only_record": 25,
+        "retained_bytes_are_not_portable_semantics": 26,
+        "native_source_comparison_missing_native_name": 1
+      }
+    },
+    {
+      "run": "PendingCircleQualification20261205",
+      "sample": "solidworks:acbd2717cf0b9d1e",
+      "file": "P02-solidworks-units-inch.SLDPRT",
+      "source_sha256": "9ca72032a27f44f927b22f3fb1c7895246d98a5e70341263cf3dd03139fa4105",
+      "neutral_sha256": "6c7a7df1b312a2e51949b61e41005241b3e5f14069dca7a6fb3485bf08f821d4",
+      "decode_result": "3be34eacff5a71c36e5e172b92251ec189627d6fba14d2ed4106c1a01aa0c972",
+      "reasons": {
+        "complete_source_inventory_comparison_not_established": 1,
+        "native_acceptance_unavailable": 1,
+        "reader_diagnostic": 1,
+        "native_only_record": 25,
+        "retained_bytes_are_not_portable_semantics": 26,
+        "native_source_comparison_missing_native_name": 1
+      }
+    }
+  ]
+}

@@ -1,0 +1,212 @@
+{
+  "schema": "kit-chamfer-semantic-probe-plan/1",
+  "task_id": "A08c-ChamferSemanticControls",
+  "owner": "Codex /root/chamfer_semantics",
+  "source_revision": "6d556775500b4266064a1cc0b8e7806f25388d94",
+  "execution_status": "not_run",
+  "native_execution_owner": "parent coordinated desktop owner",
+  "production_acceptance": "unqualified",
+  "seed": {
+    "width_mm": 40,
+    "depth_mm": 20,
+    "height_mm": 10,
+    "edge": "seed_max_uv_vertical"
+  },
+  "scope": "research capture preparation only; no decoder promotion",
+  "controls": {
+    "before": "control-before",
+    "after": "control-after",
+    "invalidate_batch_on_control_failure": true,
+    "fresh_reopen_required": true
+  },
+  "cases": [
+    {
+      "id": "control-before",
+      "split": "control",
+      "requested": {
+        "mode": "angle_distance",
+        "distance_mm": 2,
+        "angle_deg": 45,
+        "second_distance_mm": null,
+        "units": "mm"
+      },
+      "automation_case": {
+        "recipe": "chamfer-angle-distance",
+        "parameters": {
+          "distance_mm": 2
+        },
+        "options": {
+          "basis": "XY",
+          "direction": 1,
+          "variant": "baseline"
+        }
+      },
+      "status": "existing_control_compilable"
+    },
+    {
+      "id": "angle-30",
+      "split": "training",
+      "requested": {
+        "mode": "angle_distance",
+        "distance_mm": 2,
+        "angle_deg": 30,
+        "second_distance_mm": null,
+        "units": "mm"
+      },
+      "automation_case": null,
+      "status": "blocked_capture_extension"
+    },
+    {
+      "id": "angle-60",
+      "split": "training",
+      "requested": {
+        "mode": "angle_distance",
+        "distance_mm": 2,
+        "angle_deg": 60,
+        "second_distance_mm": null,
+        "units": "mm"
+      },
+      "automation_case": null,
+      "status": "blocked_capture_extension"
+    },
+    {
+      "id": "distance-1-25-angle-30",
+      "split": "training",
+      "requested": {
+        "mode": "angle_distance",
+        "distance_mm": 1.25,
+        "angle_deg": 30,
+        "second_distance_mm": null,
+        "units": "mm"
+      },
+      "automation_case": null,
+      "status": "blocked_capture_extension"
+    },
+    {
+      "id": "two-distances-2-3",
+      "split": "training",
+      "requested": {
+        "mode": "two_distances",
+        "distance_mm": 2,
+        "angle_deg": null,
+        "second_distance_mm": 3,
+        "units": "mm"
+      },
+      "automation_case": null,
+      "status": "blocked_capture_extension"
+    },
+    {
+      "id": "equal-distance-2",
+      "split": "training",
+      "requested": {
+        "mode": "equal_distance",
+        "distance_mm": 2,
+        "angle_deg": null,
+        "second_distance_mm": 2,
+        "units": "mm"
+      },
+      "automation_case": null,
+      "status": "blocked_capture_extension"
+    },
+    {
+      "id": "angle-37-5",
+      "split": "held_out",
+      "requested": {
+        "mode": "angle_distance",
+        "distance_mm": 1.75,
+        "angle_deg": 37.5,
+        "second_distance_mm": null,
+        "units": "mm"
+      },
+      "automation_case": null,
+      "status": "blocked_capture_extension"
+    },
+    {
+      "id": "two-distances-1-25-2-75",
+      "split": "held_out",
+      "requested": {
+        "mode": "two_distances",
+        "distance_mm": 1.25,
+        "angle_deg": null,
+        "second_distance_mm": 2.75,
+        "units": "mm"
+      },
+      "automation_case": null,
+      "status": "blocked_capture_extension"
+    },
+    {
+      "id": "equal-distance-1-75",
+      "split": "held_out",
+      "requested": {
+        "mode": "equal_distance",
+        "distance_mm": 1.75,
+        "angle_deg": null,
+        "second_distance_mm": 1.75,
+        "units": "mm"
+      },
+      "automation_case": null,
+      "status": "blocked_capture_extension"
+    },
+    {
+      "id": "angle-37-5-inch",
+      "split": "held_out",
+      "requested": {
+        "mode": "angle_distance",
+        "distance_mm": 1.75,
+        "angle_deg": 37.5,
+        "second_distance_mm": null,
+        "units": "inch"
+      },
+      "automation_case": null,
+      "status": "blocked_capture_extension"
+    },
+    {
+      "id": "control-after",
+      "split": "control",
+      "requested": {
+        "mode": "angle_distance",
+        "distance_mm": 2,
+        "angle_deg": 45,
+        "second_distance_mm": null,
+        "units": "mm"
+      },
+      "automation_case": {
+        "recipe": "chamfer-angle-distance",
+        "parameters": {
+          "distance_mm": 2
+        },
+        "options": {
+          "basis": "XY",
+          "direction": 1,
+          "variant": "baseline"
+        }
+      },
+      "status": "existing_control_compilable"
+    }
+  ],
+  "required_observations": [
+    "source_sha256",
+    "capture_source_revision",
+    "open_errors",
+    "open_warnings",
+    "body_count",
+    "volume_mm3",
+    "center_of_mass_mm",
+    "bounds_mm",
+    "feature_tree",
+    "chamfer_type",
+    "equal_distance",
+    "distance1_m",
+    "distance2_m",
+    "angle_rad",
+    "selected_edges_mm",
+    "parameter_bindings",
+    "edit_restore_reopen_receipts"
+  ],
+  "dependencies": [
+    "A08c-ChamferQualification",
+    "exclusive licensed oracle window",
+    "reviewed compiler/native/readback/moment extensions for blocked cases"
+  ],
+  "promotion_gate": "loader-backed typed mode rule and deterministic held-out comparison; API enum alone does not prove serialized header meaning"
+}

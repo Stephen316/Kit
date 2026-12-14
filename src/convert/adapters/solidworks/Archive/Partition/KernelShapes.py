@@ -9,6 +9,9 @@ from convert.adapters.solidworks.Archive.Partition.Fields.AttributeShapes import
 from convert.adapters.solidworks.Archive.Partition.Fields.BoundaryShapes import (
     KBoundaryShapes,
 )
+from convert.adapters.solidworks.Archive.Partition.Fields.CarrierShapes import (
+    KCarrierShapes,
+)
 from convert.adapters.solidworks.Archive.Partition.Fields.SolidShapes import (
     KSolidShapes,
 )
@@ -24,5 +27,6 @@ KKernelShapes = MappingProxyType(
         **KBoundaryShapes,
         **KAnalyticShapes,
         **KAttributeShapes,
+        **KCarrierShapes,
     }
 )

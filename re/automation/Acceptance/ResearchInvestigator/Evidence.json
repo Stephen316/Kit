@@ -1,0 +1,192 @@
+{
+  "schema": 1,
+  "task": "A08-ResearchInvestigator",
+  "implementation_revision": "0ffd110474376e42d4a9e91bf1407cc170ca510f",
+  "base_revision": "3a88a45385fc63923bfa5610cf935baa3862dbe5",
+  "native_executor_revision": "418054187812fcd21d275d172081b2cc7ef10eaa",
+  "process_checks": {
+    "status": "passed",
+    "scenarios": 11,
+    "seconds": 139.73,
+    "python": "3.14",
+    "image": "sha256:dd5ef8c56677c7f88f426ff1437819754ceddfc0ec55d642441cf66cf242ae20",
+    "junit_sha256": "eefd8128616f05fd2c1c75162d77283ccca2f584e26a3116fc25c9d2ee4411c4"
+  },
+  "retained_preflight": {
+    "native_verified_cases": 89,
+    "feature_labels": 17,
+    "selected_move_body_failure_groups": 52,
+    "retained_boss_depth_controls": "insufficient_comparable_native_readbacks_refused"
+  },
+  "live_model": {
+    "provider": "codex",
+    "model": "gpt-6.2-sol",
+    "effort": "medium",
+    "prior_preserved_charges": 100,
+    "actual_tool_receipts": [
+      {
+        "charge": 101,
+        "tool": "failure_groups",
+        "request_sha256": "0cd4989f73131a7f4c820d196c36598955621961f4fb14b96fd3df7f128db5f1",
+        "response_sha256": "ac7775ca175bcc582d944cb73fe3b11370c93f89fa267e82ea6da8e1a6a934d3",
+        "tool_result_sha256": "c748e71c5d2005bd552b9c93f26cbbafe75b1c73eea6f943e41d664b269cc4ff",
+        "gap_groups": 50
+      },
+      {
+        "charge": 102,
+        "tool": "search_source",
+        "request_sha256": "0aac68c08d6d923e5e49f2dacf17ce3124295a1e9e958c3b70b19a1b64954b4a",
+        "response_sha256": "0ca009f171d773aa54e2091118cfc4e6a2439d00481f041d2ee0e498b02fd9be",
+        "tool_result_sha256": "575229963f9d3c4929ac4e8ecd8bb9dbc148560413ea0269f84e8cf3b56ba367",
+        "gap_groups": 0
+      },
+      {
+        "charge": 103,
+        "tool": "create_note",
+        "request_sha256": "718d87b5709a91e19e8f1b7e85164da55a1c9b064b2891ca857d4df9e1ff2d68",
+        "response_sha256": "b297c136a3fde9f753b172e25587d5543dbc0fba8ab13b647d1fa8d24ff2550a",
+        "tool_result_sha256": "88a3edfd16dce8ded7d3c84f8ec255c83fb80b1083295b0a9241fada9d5a1449",
+        "gap_groups": 0
+      },
+      {
+        "charge": 104,
+        "tool": "create_note",
+        "request_sha256": "bad86aeff52575fafa40c0cb69e2c9720e946f186d076b4a30c583a59a0c633f",
+        "response_sha256": "576bcdbb4f27cb58c4540137ab64bc757550b5088d647ce2d05f284f3f5ef96a",
+        "tool_result_sha256": "88a3edfd16dce8ded7d3c84f8ec255c83fb80b1083295b0a9241fada9d5a1449",
+        "gap_groups": 0
+      },
+      {
+        "charge": 105,
+        "tool": "create_note",
+        "request_sha256": "5151d9fd5b79b58d620447415f9f514e78142556ae0ad8d7c97df728e74248d3",
+        "response_sha256": "695ce2ab9c42323122f05aa8e9e06c0fbd4c59ab5425eb52458e56b7f2ba9e82",
+        "tool_result_sha256": "88a3edfd16dce8ded7d3c84f8ec255c83fb80b1083295b0a9241fada9d5a1449",
+        "gap_groups": 0
+      }
+    ],
+    "started_at": "2026-12-09T01:54:27.849017+00:00",
+    "pid": 33456,
+    "process_start": "windows:134412548643630879",
+    "rollover": "checked in-place controller upgrade preserves the completed native capture; final runtime identity is recorded in the local handoff and PR body",
+    "initial_outcome": "no_progress_after_two_successful_tools_and_three_rejected_note_requests",
+    "transport_correction": "advertise_exact_argument_schemas_and_preserve_tool_before_arguments_output_schema_order",
+    "initial_successful_tools": 2,
+    "initial_rejected_tools": 3,
+    "second_run": {
+      "charged_decisions": 7,
+      "outcome": "paused_during_tool",
+      "successful_native_dispatch": true,
+      "source_read_privacy_false_positive": "repaired",
+      "all_reservations_retained": true
+    }
+  },
+  "capability_gaps": [
+    "target_bound_loader_adapter_and_authenticated_loader_evidence",
+    "native_scalar_readback_adapters_beyond_unique_primary_extrusion_depth"
+  ],
+  "formal_gates": {
+    "ci": "unavailable_current_permission_probe_http_403",
+    "configured_approval": "missing",
+    "external_code_owner_status": "failed_no_credits",
+    "queue_acceptance": "not_run",
+    "native_project_assignment": "automatic_approval_rejected_ownership_mutation"
+  },
+  "raw_assets": "local_only",
+  "portable_complete": false,
+  "native_acceptance": "not_established",
+  "cohort_check": {
+    "gap_handles": 100,
+    "semantic_keys": 50,
+    "multi_store_keys": 50,
+    "stores_preserved": true,
+    "restart_group_count": 100
+  },
+  "native_exit_process": {
+    "catalogue_exit_code": 2,
+    "catalogue_status": "coverage_incomplete",
+    "authenticated_native_cases": 2,
+    "native_stage": "complete",
+    "failure_grouping": "usable",
+    "recaptures": 0,
+    "tampered_report": "rejected_on_restart",
+    "protocol_fixture_only": true
+  },
+  "audit_repairs": [
+    "explicit_model_argument_schemas_and_discriminator_order",
+    "separate_store_cohort_identities_and_fresh_evidence_qualification_binding",
+    "native_readback_truth_and_option_controls",
+    "bounded_atomic_records_and_sharded_failure_indexes",
+    "owned_branch_repository_and_external_source_change_guards",
+    "authenticated_native_evidence_despite_decoder_exit_failure"
+  ],
+  "privacy": {
+    "explicit_inputs": "sanitized_and_process_checked",
+    "raw_cad_streams_vendor_binaries": "not_exposed_by_broker",
+    "initial_cli_working_directory": "private_run_directory",
+    "initial_implicit_directory_exclusion": "unverified",
+    "current_cli_working_directory": "generic_filesystem_root",
+    "stdin_binding": "exact_input_bytes_sha256_and_schema_sha256_before_transport"
+  },
+  "native_host_admission": {
+    "requires_mode": "fresh_process",
+    "requires_byte_pin": true,
+    "nonindependent_host": "rejected_before_dispatch",
+    "changed_host": "rejected_before_dispatch"
+  },
+  "controller_upgrade": {
+    "status": "process_verified",
+    "old_proposals": "preserved",
+    "native_inputs_and_authorization": "immutable",
+    "new_source_generation": true,
+    "ledger": "cumulative_preserved"
+  },
+  "controller_drift": {
+    "status": "process_verified",
+    "first_decision": "completed",
+    "next_tool": "rejected_before_intent",
+    "subsequent_reservations": "rejected"
+  },
+  "actual_native_capture": {
+    "capture_id": "capture-887e2c84c7cefd8f",
+    "child_exit_code": 0,
+    "worker_error": null,
+    "status": "native_evidence_available",
+    "catalogue_status": "paused",
+    "native_stage": "complete",
+    "native_verified_cases": 3,
+    "capture_receipt": "c7d877767c8a5522ccbbdfd668d90da3af51f1ad0786eff81c19845e486e994c",
+    "portable_complete": false,
+    "native_acceptance": "not_established",
+    "trigger_charge": 111,
+    "controller_revision": "b022fd164bd8cf1f4028939ac5b9e03c7c55196e",
+    "native_executor_revision": "418054187812fcd21d275d172081b2cc7ef10eaa",
+    "requested_depths_mm": [
+      17,
+      29,
+      43
+    ],
+    "raw_parts": "local_only"
+  },
+  "actual_correlation": {
+    "discovery_values_mm": [
+      7.0,
+      10.0,
+      17.0,
+      29.0
+    ],
+    "withheld_cases": 1,
+    "stream_count": 37,
+    "status": "refuted",
+    "hypotheses": 4,
+    "confidence": "not found",
+    "loader_evidence": "unavailable",
+    "format_rule_confirmed": false
+  },
+  "actual_numeric_comparison": {
+    "reader_mm": 17,
+    "native_mm": 17,
+    "status": "matched",
+    "scope": "primary_extrusion_depth_only"
+  }
+}

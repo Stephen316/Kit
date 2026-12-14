@@ -8,6 +8,7 @@ import time
 import tempfile
 from threading import Lock
 
+from EncoderRoundTrip.DesktopCrashRetry import heap_failure
 from NativeAcceptance.Records import FileHash, ReadBytes, ReadJson, WriteJson
 
 
@@ -258,6 +259,8 @@ class DesktopSession:
             self.capacity.block_launches(error)
 
     def try_launch(self):
+        from EncoderRoundTrip.DesktopDiskFloor import check_disk_floor
+        check_disk_floor()
         from EncoderRoundTrip.DesktopProcess import DesktopProcess
 
         with self.launch_lock:
@@ -363,6 +366,7 @@ class DesktopSession:
         retry_delay = 0
         representative = False
         rejected = None
+        incomplete = False
         record = {
             "pid": cad.pid,
             "started": start,
@@ -427,7 +431,8 @@ class DesktopSession:
                         raise ValueError("native group rejection lacks an owned worker failure")
                     record.update(worker_exit_code=worker_code, worker_failure=failure)
                 elif worker_code != 0 or failure:
-                    raise RuntimeError(f"owned session incomplete; inspect {folder}")
+                    incomplete = True
+                    record.update(worker_exit_code=worker_code, worker_failure=failure, timed_out=time.monotonic() >= limit)
                 else:
                     if not self.observe_attachment(cad, folder, token, record):
                         raise ValueError("native measurement lacks the attachment receipt")
@@ -449,6 +454,20 @@ class DesktopSession:
                     cad, folder, record, self.capacity, representative=representative,
                     on_unconfirmed=self.block_launches,
                 )
+        if incomplete and heap_failure(record, failure, rejected):
+            retryable = True
+            reason = "owned_native_heap_failure"
+            backoff = (
+                self.capacity.native_retry_backoff(reason, retry)
+                if self.capacity is not None
+                else {"delay_seconds": min(8, 3 * (retry + 1))}
+            )
+            retry_delay = backoff["delay_seconds"]
+            record.update(unexpected_native_exit=True, native_exit_code=record["exit_code"],
+                          native_retry_backoff={"reason": reason, **backoff})
+            WriteJson(folder / "Lifetime.json", record)
+        elif incomplete:
+            raise RuntimeError(f"owned session incomplete; inspect {folder}")
         if retryable:
             return folder, None, retry_delay
         if not record.get("exit_observed") or (rejected is None and not record.get("forced_stop")):

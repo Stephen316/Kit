@@ -1,0 +1,21 @@
+{
+  "cases": [
+    "CheckCacheReuse",
+    "CheckQueueView"
+  ],
+  "native_application_launched": false,
+  "observed_console": "2 passed in 48.69s",
+  "source_revision": "2f4deceff3ac30f5663328b165cd82207fa660ca",
+  "suite": "tests/Research/Inference/Scope/CatalogueFailureCacheTests.py",
+  "tests": {
+    "errors": "0",
+    "failures": "0",
+    "hostname": "thy-pc",
+    "name": "pytest",
+    "skipped": "0",
+    "tests": "2",
+    "time": "48.545",
+    "timestamp": "2026-12-05T01:12:40.502112+00:00"
+  },
+  "xml_sha256": "960c59944cd7a8f30817388d802f251d1db3069c84c3ea143f6857f8b591f57b"
+}

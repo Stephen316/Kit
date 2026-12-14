@@ -1,0 +1,98 @@
+{
+  "task": "A03-SqliteContentionRecovery",
+  "owner": "Codex Sol 6.1 implementation child",
+  "baseline_revision": "e6589dd994ba8f89aeec211fc4af4720383ca033",
+  "incident_revision": "c4978ddfe85e8b1dd61dfaa341481dee37b2cf54",
+  "executable_revision": "a9d68b35c",
+  "delivery_pr": "https://github.com/TryUniCAD/Kit/pull/561",
+  "revision_note": "Ledger.py and Controller.py are identical at these two original revisions. Patched executions used the task working tree; source digests accompany the external handoff report.",
+  "claims": [
+    {
+      "claim": "The original controller uses a 30 second SQLite busy timeout, DELETE journal, FULL synchronization, and BEGIN IMMEDIATE transactions",
+      "confidence": "proven_from_source",
+      "source": "re/automation/Ledger.py at incident_revision"
+    },
+    {
+      "claim": "The original error wrapper discards the SQLite message and code, and A03 raises a fatal admission exception for the rejection",
+      "confidence": "proven_from_source",
+      "source": "re/automation/Controller.py and Adapters.py at incident_revision"
+    },
+    {
+      "claim": "A 33 second writer lock can reproduce the reported wrapper in concurrent controller processes",
+      "confidence": "reproduced",
+      "requests": 16,
+      "original_failed_claims": 13,
+      "patched_failed_claims": 0,
+      "patched_completed": 16,
+      "patched_attempts": 16
+    },
+    {
+      "claim": "A busy COMMIT can retain its original transaction until an independent reader releases",
+      "confidence": "reproduced",
+      "reader_lock_seconds": 33,
+      "committed_event_count": 1,
+      "sqlite_errorcode": 5,
+      "sqlite_errorname": "SQLITE_BUSY",
+      "message": "database is locked"
+    },
+    {
+      "claim": "The repaired real supervisor survives a 33 second writer lock with one simulated capture and 24 fast inference jobs",
+      "confidence": "reproduced",
+      "completed_once": 25,
+      "lease_seconds": 60,
+      "supervisor_exit": 0,
+      "renewal_errors": 0,
+      "native_cad_launches": 0
+    },
+    {
+      "claim": "Existing lease servicing survives a delayed individual admission longer than the native lease",
+      "confidence": "reproduced",
+      "native_lease_seconds": 9,
+      "individual_claim_seconds": 16.06557273864746,
+      "native_completed_once": true,
+      "source": "re/automation/Investigator/HeartbeatSmoke.py healthy scenario"
+    },
+    {
+      "claim": "Non-busy SQLite errors retain their actual text and code without retries",
+      "confidence": "reproduced",
+      "sqlite_errorcode": 26,
+      "message": "file is not a database"
+    },
+    {
+      "claim": "The historical supervisor crashes were caused by contention",
+      "confidence": "correlation",
+      "limit": "The copied log contains only OperationalError and cannot recover the original SQLite message or identify the lock holder"
+    }
+  ],
+  "self_review": {
+    "scope": "Independent P1/P2 source pass over retry safety, transaction lifetime, ownership, leases, accounting, ambiguous publication and diagnostic propagation",
+    "remaining_p1_p2_findings_in_patch": [],
+    "limits": [
+      "The total store retry deadline is 90 seconds; exhausted contention and non-busy failures remain explicit errors",
+      "Existing lease and execution deadlines are never extended",
+      "No live deployment or inspection was performed",
+      "Original historical SQLite cause remains unverified"
+    ]
+  },
+  "additional_checks": {
+    "controller_lease_parallel_and_initial_contention_selection": "5 passed",
+    "additional_supervisor_fence_selection": "3 failed on Windows: two worker phase PID assertions and a POSIX-only fcntl adapter import; no pass is claimed",
+    "syntax": "passed for all changed Python files",
+    "test_black": "passed",
+    "new_process_cases": "4 passed in 192.55 seconds through the actual process integration wrapper; collected through the existing complete-suite planner",
+    "steering": "passed for the new integration wrapper",
+    "installed_cli": "private Python 3.14 CLI controller init/status and idle supervisor run passed",
+    "shared_planner": "all four collected cases planned; existing Windows and macOS selections verified"
+  },
+  "remote_gates": {
+    "project_sync": "GraphQL rate limited on lookup and retry; live status unchanged",
+    "hosted_ci": "not verified",
+    "configured_approval": "not verified",
+    "merge_group_acceptance": "not run; no merge requested"
+  },
+  "ai_calls": {
+    "implementation_agent_invocations": 1,
+    "subagents_spawned": 0,
+    "research_model_provider_calls": 0
+  }
+}

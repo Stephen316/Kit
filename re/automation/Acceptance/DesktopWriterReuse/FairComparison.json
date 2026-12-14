@@ -1,0 +1,322 @@
+{
+  "schema": 1,
+  "date": "2026-12-05",
+  "scope": "fresh full desktop trials for grouped reopens and writer-source/native-edge reuse",
+  "order": [
+    "01Before",
+    "02After",
+    "03After",
+    "04Before"
+  ],
+  "revisions": {
+    "After": "95cba78cefb88cbd2bf043d95ffe6c5067c8dc31",
+    "Before": "9ccabd711a73afd597dfe3d474c38c709afa3907"
+  },
+  "depths_mm": [
+    2.37,
+    3.83,
+    5.29,
+    7.61,
+    11.47,
+    13.93,
+    17.89,
+    23.41,
+    31.67,
+    43.19,
+    2.37,
+    3.83,
+    5.29,
+    7.61,
+    11.47,
+    13.93,
+    17.89,
+    23.41,
+    31.67,
+    43.19,
+    2.37,
+    3.83,
+    5.29,
+    7.61
+  ],
+  "flags": [
+    "--batch-size",
+    "24",
+    "--workers",
+    "6",
+    "--builder-workers",
+    "1",
+    "--files-per-builder",
+    "12",
+    "--files-per-editor",
+    "16",
+    "--files-per-reopen",
+    "24",
+    "--writer-workers",
+    "24",
+    "--comparison-workers",
+    "32",
+    "--launch-offset",
+    "1",
+    "--attempts",
+    "3",
+    "--native-schedule",
+    "phased",
+    "--source-cache",
+    "on",
+    "--preparation-schedule",
+    "streamed",
+    "--record-recovery"
+  ],
+  "common_conditions": {
+    "same_sdk_tree": true,
+    "same_cli_tree": true,
+    "same_installed_cli": true,
+    "same_source_and_template": true,
+    "native_release": "SOLIDWORKS 2026",
+    "fixed_page_file_gib": 16,
+    "observed_commit_limit_gib": 47.9,
+    "separate_output_and_temporary_directories_per_run": true
+  },
+  "runs": [
+    {
+      "variant": "Before",
+      "outer_elapsed_seconds": 651.6097018,
+      "inner_elapsed_seconds": 641.809423499999,
+      "stage_seconds": {
+        "build_seconds": 241.745,
+        "checks_and_receipts_seconds": 15.105,
+        "preparation_verification_overlap_seconds": 241.806,
+        "preparation_wall_seconds": 241.803,
+        "reader_decode_seconds": 4.742,
+        "reader_seconds": 11.478,
+        "total_seconds": 627.845,
+        "verification_seconds": 609.914,
+        "writer_and_staging_seconds": 21.369
+      },
+      "accumulated_process_seconds": {
+        "author": 240.98,
+        "edit": 1044.25,
+        "measure": 18.11,
+        "reopen": 387.12
+      },
+      "admission_wait_samples": {
+        "author_cooldown": 0,
+        "ceiling": 0,
+        "commit": 0,
+        "cpu": 0,
+        "exit_wait": 0,
+        "memory": 106,
+        "native_retry_cooldown": 0,
+        "sharing_cooldown": 0,
+        "startup": 28
+      },
+      "passed_trials": 24,
+      "originals": 96,
+      "fresh_reopens": 96,
+      "writer_receipts": 48,
+      "healthy_controls": true,
+      "confirmed_owned_phase_exits": 17,
+      "desktop_released": true,
+      "retries": 0,
+      "conversion_qualified": false,
+      "writer_source_reuse": 0
+    },
+    {
+      "variant": "After",
+      "outer_elapsed_seconds": 629.6673403999994,
+      "inner_elapsed_seconds": 619.3832360999986,
+      "stage_seconds": {
+        "build_seconds": 235.946,
+        "checks_and_receipts_seconds": 13.699,
+        "preparation_verification_overlap_seconds": 235.961,
+        "preparation_wall_seconds": 235.959,
+        "reader_decode_seconds": 4.658,
+        "reader_seconds": 13.37,
+        "total_seconds": 579.907,
+        "verification_seconds": 561.856,
+        "writer_and_staging_seconds": 19.409
+      },
+      "accumulated_process_seconds": {
+        "author": 235.45,
+        "edit": 873.16,
+        "measure": 18.93,
+        "reopen": 348.51
+      },
+      "admission_wait_samples": {
+        "author_cooldown": 0,
+        "ceiling": 0,
+        "commit": 0,
+        "cpu": 0,
+        "exit_wait": 0,
+        "memory": 92,
+        "native_retry_cooldown": 0,
+        "sharing_cooldown": 0,
+        "startup": 28
+      },
+      "passed_trials": 24,
+      "originals": 96,
+      "fresh_reopens": 96,
+      "writer_receipts": 48,
+      "healthy_controls": true,
+      "confirmed_owned_phase_exits": 17,
+      "desktop_released": true,
+      "retries": 0,
+      "conversion_qualified": false,
+      "writer_source_reuse": 24,
+      "provisional_count": 24,
+      "first_provisional_native_reopen_seconds": 521.698,
+      "first_to_last_provisional_seconds": 42.249,
+      "first_passed_trial_seconds": 611.53,
+      "slowest_passed_trial_seconds": 618.159
+    },
+    {
+      "variant": "After",
+      "outer_elapsed_seconds": 609.4045041999998,
+      "inner_elapsed_seconds": 601.050011700001,
+      "stage_seconds": {
+        "build_seconds": 236.079,
+        "checks_and_receipts_seconds": 14.023,
+        "preparation_verification_overlap_seconds": 236.125,
+        "preparation_wall_seconds": 236.123,
+        "reader_decode_seconds": 4.937,
+        "reader_seconds": 11.308,
+        "total_seconds": 585.762,
+        "verification_seconds": 568.259,
+        "writer_and_staging_seconds": 18.511
+      },
+      "accumulated_process_seconds": {
+        "author": 235.6,
+        "edit": 926.32,
+        "measure": 17.83,
+        "reopen": 347.12
+      },
+      "admission_wait_samples": {
+        "author_cooldown": 0,
+        "ceiling": 0,
+        "commit": 0,
+        "cpu": 0,
+        "exit_wait": 0,
+        "memory": 94,
+        "native_retry_cooldown": 0,
+        "sharing_cooldown": 0,
+        "startup": 25
+      },
+      "passed_trials": 24,
+      "originals": 96,
+      "fresh_reopens": 96,
+      "writer_receipts": 48,
+      "healthy_controls": true,
+      "confirmed_owned_phase_exits": 17,
+      "desktop_released": true,
+      "retries": 0,
+      "conversion_qualified": false,
+      "writer_source_reuse": 24,
+      "provisional_count": 24,
+      "first_provisional_native_reopen_seconds": 504.563,
+      "first_to_last_provisional_seconds": 41.202,
+      "first_passed_trial_seconds": 593.437,
+      "slowest_passed_trial_seconds": 599.934
+    },
+    {
+      "variant": "Before",
+      "outer_elapsed_seconds": 652.7163896999991,
+      "inner_elapsed_seconds": 644.5619028000001,
+      "stage_seconds": {
+        "build_seconds": 241.168,
+        "checks_and_receipts_seconds": 13.656,
+        "preparation_verification_overlap_seconds": 241.211,
+        "preparation_wall_seconds": 241.209,
+        "reader_decode_seconds": 5.045,
+        "reader_seconds": 12.327,
+        "total_seconds": 631.345,
+        "verification_seconds": 614.728,
+        "writer_and_staging_seconds": 22.373
+      },
+      "accumulated_process_seconds": {
+        "author": 240.56,
+        "edit": 1112.22,
+        "measure": 18.2,
+        "reopen": 390.09
+      },
+      "admission_wait_samples": {
+        "author_cooldown": 0,
+        "ceiling": 0,
+        "commit": 0,
+        "cpu": 0,
+        "exit_wait": 0,
+        "memory": 105,
+        "native_retry_cooldown": 0,
+        "sharing_cooldown": 0,
+        "startup": 27
+      },
+      "passed_trials": 24,
+      "originals": 96,
+      "fresh_reopens": 96,
+      "writer_receipts": 48,
+      "healthy_controls": true,
+      "confirmed_owned_phase_exits": 17,
+      "desktop_released": true,
+      "retries": 0,
+      "conversion_qualified": false,
+      "writer_source_reuse": 0
+    }
+  ],
+  "variants": {
+    "After": {
+      "mean_batch_seconds": 610.2166238999998,
+      "mean_outer_seconds": 619.5359222999996,
+      "outer_range_seconds": [
+        609.4045041999998,
+        629.6673403999994
+      ],
+      "runs": 2,
+      "verified_trials_per_hour": 139.4592256720867
+    },
+    "Before": {
+      "mean_batch_seconds": 643.1856631499995,
+      "mean_outer_seconds": 652.1630457499996,
+      "outer_range_seconds": [
+        651.6097018,
+        652.7163896999991
+      ],
+      "runs": 2,
+      "verified_trials_per_hour": 132.4822075753133
+    }
+  },
+  "pairs": [
+    {
+      "after": "02After",
+      "before": "01Before",
+      "runtime_reduction_percent": 3.3674086403850834,
+      "saved_seconds": 21.942361400000664
+    },
+    {
+      "after": "03After",
+      "before": "04Before",
+      "runtime_reduction_percent": 6.635636270740242,
+      "saved_seconds": 43.311885499999335
+    }
+  ],
+  "saved_seconds_per_24_trials": 32.62712345,
+  "runtime_reduction_percent": 5.0029089600558745,
+  "throughput_increase_percent": 5.266381217875682,
+  "limitations": [
+    "two runs per revision on one Windows host",
+    "this fixed 24-trial cohort",
+    "combined native-trial changes rather than individual attribution",
+    "fresh trials do not exercise interrupted-group recovery or retained-catalogue replay",
+    "conversion_qualified remains false"
+  ],
+  "excluded_pilot": {
+    "reason": "Concurrent full checkout and disk activity during the first baseline pilot.",
+    "outer_elapsed_seconds": 798.3244154999993,
+    "inner_elapsed_seconds": 786.5625617000005,
+    "passed_trials": 24,
+    "originals": 96,
+    "fresh_reopens": 96,
+    "writer_receipts": 48,
+    "confirmed_owned_phase_exits": 17,
+    "retries": 0,
+    "memory_settings_unchanged": true
+  }
+}

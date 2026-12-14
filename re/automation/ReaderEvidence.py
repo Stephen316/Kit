@@ -94,7 +94,7 @@ def is_sketch_reference(value, path, sketches, steps):
     )
 
 
-def reader_evidence(document, *, limit=200000):
+def reader_evidence(document, *, limit=200000, native_evidence=None):
     if type(limit) is not int or not 1 <= limit <= 20000000:
         raise ValueError("reader evidence limit must be between 1 and 20000000 entries")
     sketch_rows, steps = root_sketch_rows(document)
@@ -230,13 +230,39 @@ def reader_evidence(document, *, limit=200000):
             record["status"] = "typed_unverified"
             recognized.add(id(missing))
     unresolved = [issue for issue in unresolved if id(issue) not in recognized]
-    unresolved.append(
-        {
-            "path": "",
-            "reason": "independent_source_inventory_and_native_acceptance_unavailable",
-        }
-    )
+    native = None
+    if native_evidence is not None:
+        from NativeSourceEvidence import native_source_evidence
+
+        native = native_source_evidence(document, native_evidence)
+        for comparison in native["comparisons"]:
+            if comparison["status"] != "matched":
+                unresolved.append(
+                    {
+                        "path": comparison["path"],
+                        "reason": "native_source_comparison_" + comparison["status"],
+                    }
+                )
+        unresolved.append(
+            {
+                "path": "",
+                "reason": "complete_source_inventory_comparison_not_established",
+            }
+        )
+        if not native["independent"]:
+            unresolved.append(
+                {"path": "", "reason": "independent_source_inventory_unavailable"}
+            )
+        unresolved.append({"path": "", "reason": "native_acceptance_unavailable"})
+    else:
+        unresolved.append(
+            {
+                "path": "",
+                "reason": "independent_source_inventory_and_native_acceptance_unavailable",
+            }
+        )
     return {
+        "native_source_evidence": native,
         "records": records,
         "fields": fields,
         "unresolved": unresolved,

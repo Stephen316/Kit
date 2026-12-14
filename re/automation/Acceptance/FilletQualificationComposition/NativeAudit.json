@@ -1,0 +1,660 @@
+{
+  "schema": 1,
+  "scope_id": "A08c-FilletConstant",
+  "owner": "/root/resume_native/diagnose_cf3_native",
+  "native_owner": "/root/resume_native",
+  "run": "D:/KitRuns/FilletQualification20261205",
+  "capture_directory": "D:/KitRuns/FilletQualification20261205/Catalogue/NativeAttempts/18ee3de1ac77bcd0-d247e702/Capture",
+  "composed_source": "427d7c5c1578ffb8bf5a9366ef1996fe2d9201f1",
+  "builder_source": "9fa73f3fb12bcf32209dbddc641ba58713850488",
+  "cache_base": "45c43f58d94de87dc92ef86db62d736c2fa379d5",
+  "acceptance_scope": "bounded research desktop catalogue with planned owned force stops; not ordinary graceful-exit or production CAD acceptance",
+  "programme": {
+    "exit_code": 2,
+    "status": "blocked",
+    "reason": "authoring jobs are settled with unresolved coverage",
+    "catalogue_status": "coverage_incomplete",
+    "reported_elapsed_seconds": 265.991,
+    "parent_exec_wall_seconds": 271.2182833,
+    "result_sha256": "f41d6576a9489f39ef52f6bc3e3f67d74c2acd3c3a95fb570eaad1166d151831"
+  },
+  "catalogue_result_sha256": "f869e3bf1375f9bc15b8f73976f02b49be9d2f6d510c8f4e02a90069fbefb8f3",
+  "authoring_plan_file_sha256": "dc54e5626154fa7c6d815a2cd8434cdaafc65ab247257e6c52716b203741d19d",
+  "authoring_plan_inputs_sha256": "08cfff0fb70b16511a2c0590a3f2f30767b384e81f00266b3623a579d46cff6d",
+  "native_result_object_sha256": "81890133f11b3d95ae10ded85db7c2a0911eadfdf3a4e5dd3d4cbabb90d96927",
+  "controller_process_receipts": [
+    {
+      "job_id": "catalogue-capture-batch:da3fd161f950840b19654d2816274cc8141af8f0dadace4f3d5a7d6ed6ffedb3",
+      "controller_receipt_sha256": "961b3ee73365750859bb56017a928a47754e4cbd921d21383c39214fc96a7c7b",
+      "result_sha256": "81890133f11b3d95ae10ded85db7c2a0911eadfdf3a4e5dd3d4cbabb90d96927",
+      "process_exit_status": 0,
+      "source_tool_version": "427d7c5c1578ffb8bf5a9366ef1996fe2d9201f1"
+    },
+    {
+      "job_id": "catalogue-decode:1e9d27dbe9df40432c629cef336792f5994ce4407002fec5f5d3c24426d39490",
+      "controller_receipt_sha256": "c8db375c7a99fbc7f5cfb3a9681f1fb3d2f3ced4b4b563b5f746dac3ae7d3325",
+      "result_sha256": "9e499b436dac9e1a1c5a75871e43bc35a8a989538ff86996f83a98a8c045dba8",
+      "process_exit_status": 0,
+      "source_tool_version": "427d7c5c1578ffb8bf5a9366ef1996fe2d9201f1"
+    },
+    {
+      "job_id": "catalogue-decode:96fe90fda146198dc785b5fd99e2ae440fb6a593a353c4bec42f842d91ffd4a7",
+      "controller_receipt_sha256": "524b4c15706d7e31033329254f214c128ca9e7f5e2c199c36a3b3f076ae65ecd",
+      "result_sha256": "20bf720543b13d4fbfd993457ce56d39dab2457febef11324a31cf0fe6e745b8",
+      "process_exit_status": 0,
+      "source_tool_version": "427d7c5c1578ffb8bf5a9366ef1996fe2d9201f1"
+    },
+    {
+      "job_id": "catalogue-decode:a1e7efe3bf5ba7bf4385033045ca151eaca087a05a70bc691b986b7af7c999bb",
+      "controller_receipt_sha256": "cd07e4cc51fee24e7c2ea0d88f0a8dbc0457d6089a1a47bb29d96f038444b7e5",
+      "result_sha256": "f08e56673ed703eaf376a455619d2507346bcee9cfc6dbf711542277f20e43c9",
+      "process_exit_status": 0,
+      "source_tool_version": "427d7c5c1578ffb8bf5a9366ef1996fe2d9201f1"
+    },
+    {
+      "job_id": "catalogue-decode:942561778522f1c89b35d6420a7c451044730b08b45f5c32521f9bb6077c322c",
+      "controller_receipt_sha256": "1392f03c9d332c4a12cdb25f66ee56cf3313ace637c43a2d90f08cf1eacb8806",
+      "result_sha256": "c13dbfbbd61b596dd41295bf23e58599bdd4b5e8ee019ef11f8e8801519df64b",
+      "process_exit_status": 0,
+      "source_tool_version": "427d7c5c1578ffb8bf5a9366ef1996fe2d9201f1"
+    }
+  ],
+  "published_artifacts": [
+    {
+      "name": "bundle.0",
+      "sha256": "9f49d1474d3d63bd1fd62f47e55fde7aa4632fd64cb36e70f579636632938cc4",
+      "size_bytes": 288130
+    },
+    {
+      "name": "bundle.1",
+      "sha256": "bf8aaa447d67395ffdd2188ae77f1f1fa6fb1a758b8e3ad19c0a18feed004a0e",
+      "size_bytes": 292559
+    },
+    {
+      "name": "bundle.2",
+      "sha256": "8954385af43f72c0fc48c35d81cb9755e664515118f09e9c9e61d29e0d93e705",
+      "size_bytes": 260830
+    },
+    {
+      "name": "bundle.3",
+      "sha256": "5218aba86b2b3045bbcc5c0f4ad08483dacfd4dcfaa0332e15001687e9e7491a",
+      "size_bytes": 268421
+    },
+    {
+      "name": "report",
+      "sha256": "ee124a2688cb914732565b8b4c7f6a1ae2eddb70962b9d389be99f6f5153ad38",
+      "size_bytes": 452323
+    }
+  ],
+  "archives": [
+    {
+      "case": "solidworks:654428ec9e02af94",
+      "file": "fillet-constant-solidworks-baseline-a.SLDPRT",
+      "sha256": "f2947f098676013fef2dd4404e3934e7f3fe46ce35673befea988a41c7f302d2",
+      "size_bytes": 50908
+    },
+    {
+      "case": "solidworks:654428ec9e02af94",
+      "file": "fillet-constant-solidworks-baseline-b.SLDPRT",
+      "sha256": "cbdd54aec52b1da7114e859045dbc6c2d1eec7e8bfcd4c4c01bfc7a09543cfc6",
+      "size_bytes": 60922
+    },
+    {
+      "case": "solidworks:654428ec9e02af94",
+      "file": "fillet-constant-solidworks-edit-radius_mm-0.525.SLDPRT",
+      "sha256": "6b130096e733e5d0c96501f27726be62957e1377ea56780f7ec5d8d400031567",
+      "size_bytes": 60692
+    },
+    {
+      "case": "solidworks:654428ec9e02af94",
+      "file": "fillet-constant-solidworks-units-inch.SLDPRT",
+      "sha256": "8f0127bcd8914a7228505a8a7f98e6c1b9070c055ee7de7691085487a504b19c",
+      "size_bytes": 59611
+    },
+    {
+      "case": "solidworks:654428ec9e02af94",
+      "file": "fillet-constant-solidworks-tangent-chain-off.SLDPRT",
+      "sha256": "d01bc875643ebc3b48791637fa7a325beaf9675388f7dd0627fa13c77dbd2bd7",
+      "size_bytes": 59550
+    },
+    {
+      "case": "solidworks:c3ee7f08a5a05e56",
+      "file": "fillet-constant-solidworks-baseline-a.SLDPRT",
+      "sha256": "353d9098c9dacc117b101d29af564fae928098bbb4ae67350c624c10a4674716",
+      "size_bytes": 53266
+    },
+    {
+      "case": "solidworks:c3ee7f08a5a05e56",
+      "file": "fillet-constant-solidworks-baseline-b.SLDPRT",
+      "sha256": "1808d67905eadd55e161a39e5097e9f5c9a405e649de7aaf8e3a2308f56b0451",
+      "size_bytes": 54178
+    },
+    {
+      "case": "solidworks:c3ee7f08a5a05e56",
+      "file": "fillet-constant-solidworks-edit-radius_mm-4.75.SLDPRT",
+      "sha256": "109f388bb21e5fa6675d0d9fd37728c8ff6c8eadaa8362ab1312870abfe3866c",
+      "size_bytes": 54282
+    },
+    {
+      "case": "solidworks:c3ee7f08a5a05e56",
+      "file": "fillet-constant-solidworks-units-inch.SLDPRT",
+      "sha256": "1afb11e2c757615b6db7012187f22436650ed150df1b20fde9957ad566a9938f",
+      "size_bytes": 52826
+    },
+    {
+      "case": "solidworks:c3ee7f08a5a05e56",
+      "file": "fillet-constant-solidworks-tangent-chain-off.SLDPRT",
+      "sha256": "36598780d024f85432d50cd9db512feb84afcf33863bee490086cac042e2540d",
+      "size_bytes": 52995
+    },
+    {
+      "case": "solidworks:8d65ed7fa3bd56ea",
+      "file": "fillet-constant-solidworks-baseline-a.SLDPRT",
+      "sha256": "f1aafb9d12e199381cfc82942506375304c210e70cd9235dec80e157ddb14c93",
+      "size_bytes": 51303
+    },
+    {
+      "case": "solidworks:8d65ed7fa3bd56ea",
+      "file": "fillet-constant-solidworks-baseline-b.SLDPRT",
+      "sha256": "086ed7c426112913ad083735ee43a7cfe24360820e8d3a31d6430870ce8de2c3",
+      "size_bytes": 52905
+    },
+    {
+      "case": "solidworks:8d65ed7fa3bd56ea",
+      "file": "fillet-constant-solidworks-edit-radius_mm-2.8875.SLDPRT",
+      "sha256": "b561ec94a61c95338758c2018af9e686933d5ce46176feeade98c713920138ce",
+      "size_bytes": 52975
+    },
+    {
+      "case": "solidworks:8d65ed7fa3bd56ea",
+      "file": "fillet-constant-solidworks-units-inch.SLDPRT",
+      "sha256": "5ae9c87d5d2d9c75aed446f7def017d3e78d04bbeadf2ae924102c01923f0431",
+      "size_bytes": 51131
+    },
+    {
+      "case": "solidworks:8d65ed7fa3bd56ea",
+      "file": "fillet-constant-solidworks-tangent-chain-off.SLDPRT",
+      "sha256": "f5beb83b7e3c219a444b9ebf2edfd57eca694f710fdddf0bd7538409781eb2c3",
+      "size_bytes": 51638
+    },
+    {
+      "case": "solidworks:3307a9e6c4393fe4",
+      "file": "fillet-constant-solidworks-baseline-a.SLDPRT",
+      "sha256": "c6b6df84109120a83d15df1900658f2b0c41f776d455158c49be73c086d08bb5",
+      "size_bytes": 61282
+    },
+    {
+      "case": "solidworks:3307a9e6c4393fe4",
+      "file": "fillet-constant-solidworks-baseline-b.SLDPRT",
+      "sha256": "71ca4932e207d18365459ee5b75c5a057a95e8a5b2699c8a9c0411815c9ac57a",
+      "size_bytes": 61002
+    },
+    {
+      "case": "solidworks:3307a9e6c4393fe4",
+      "file": "fillet-constant-solidworks-edit-radius_mm-3.SLDPRT",
+      "sha256": "de2fa88b5e761081669e3bee4b14ea8017be37b65d89a3d9f798527531f42fed",
+      "size_bytes": 61941
+    },
+    {
+      "case": "solidworks:3307a9e6c4393fe4",
+      "file": "fillet-constant-solidworks-units-inch.SLDPRT",
+      "sha256": "4001ac437a101dcbfcda31f944294cade667fa51782336341a0af1c406a49f2c",
+      "size_bytes": 51275
+    },
+    {
+      "case": "solidworks:3307a9e6c4393fe4",
+      "file": "fillet-constant-solidworks-tangent-chain-off.SLDPRT",
+      "sha256": "f3c6b0a285c41bda29a8b9a29bc76980215c192cd8bbd8481bf8b546b5908f02",
+      "size_bytes": 51762
+    }
+  ],
+  "cases": [
+    {
+      "sample": "solidworks:654428ec9e02af94",
+      "directory": "Caseab105249534566b2",
+      "radius_mm": 0.5,
+      "edited_radius_mm": 0.525,
+      "measurement_sha256": "5c9fb9302dab97543a30bacfa11739616ebfe9c5ddb38a33bb51eb0b2420437f",
+      "configuration_sha256": "ab105249534566b270ec6c04adce0c2cef4b6d7b765ec0479554db3b9f83f360",
+      "archives": 5,
+      "witnesses": 12,
+      "max_volume_error_mm3": 1.8189894035458565e-12,
+      "max_center_error_mm": 7.105427357601002e-15,
+      "author_pid": 37780,
+      "reopen_pid": 34904
+    },
+    {
+      "sample": "solidworks:c3ee7f08a5a05e56",
+      "directory": "Caseb91a875904a4187e",
+      "radius_mm": 5,
+      "edited_radius_mm": 4.75,
+      "measurement_sha256": "ab1359e2629b124f7377ba3aa080aee1d6b9ba92f62b94fa94dfdbef66bcb134",
+      "configuration_sha256": "b91a875904a4187e7d8862c1809568d122a8a817a0f75639ec054e2160699e4d",
+      "archives": 5,
+      "witnesses": 12,
+      "max_volume_error_mm3": 2.7284841053187847e-12,
+      "max_center_error_mm": 3.552713678800501e-15,
+      "author_pid": 28932,
+      "reopen_pid": 6060
+    },
+    {
+      "sample": "solidworks:8d65ed7fa3bd56ea",
+      "directory": "Casebca49e4dc2109b82",
+      "radius_mm": 2.75,
+      "edited_radius_mm": 2.8875,
+      "measurement_sha256": "705e2c0ac3eee5a9650f256b123afd46024ce33082a7f55b2438e1353990a127",
+      "configuration_sha256": "bca49e4dc2109b823b072fabc5b3b392b8666255e251221bbf24149b5c62c48e",
+      "archives": 5,
+      "witnesses": 12,
+      "max_volume_error_mm3": 2.7284841053187847e-12,
+      "max_center_error_mm": 3.552713678800501e-15,
+      "author_pid": 36296,
+      "reopen_pid": 25192
+    },
+    {
+      "sample": "solidworks:3307a9e6c4393fe4",
+      "directory": "Casef61a52cbd3da003c",
+      "radius_mm": 2,
+      "edited_radius_mm": 3,
+      "measurement_sha256": "8af91a4b662f53cf26c966f08f3dc2d160812517960b33ef53c7adae6fdb1176",
+      "configuration_sha256": "f61a52cbd3da003c6cca787e50011138d5923b488976730b8cd0cbd3a7633056",
+      "archives": 5,
+      "witnesses": 12,
+      "max_volume_error_mm3": 2.7284841053187847e-12,
+      "max_center_error_mm": 3.552713678800501e-15,
+      "author_pid": 36916,
+      "reopen_pid": 19364
+    }
+  ],
+  "witness_count": 48,
+  "archive_count": 20,
+  "owners": [
+    {
+      "case": "solidworks:654428ec9e02af94",
+      "phase": "first",
+      "pid": 37780,
+      "exit_method": "owned_force_stop",
+      "forced": true,
+      "exit_observed": true,
+      "exit_code": 1,
+      "normal_exit_requested": false,
+      "documents_at_stop": 2,
+      "planned": 2
+    },
+    {
+      "case": "solidworks:654428ec9e02af94",
+      "phase": "second",
+      "pid": 34904,
+      "exit_method": "owned_force_stop",
+      "forced": true,
+      "exit_observed": true,
+      "exit_code": 1,
+      "normal_exit_requested": false,
+      "documents_at_stop": 6,
+      "planned": 6
+    },
+    {
+      "case": "solidworks:c3ee7f08a5a05e56",
+      "phase": "first",
+      "pid": 28932,
+      "exit_method": "owned_force_stop",
+      "forced": true,
+      "exit_observed": true,
+      "exit_code": 1,
+      "normal_exit_requested": false,
+      "documents_at_stop": 2,
+      "planned": 2
+    },
+    {
+      "case": "solidworks:c3ee7f08a5a05e56",
+      "phase": "second",
+      "pid": 6060,
+      "exit_method": "owned_force_stop",
+      "forced": true,
+      "exit_observed": true,
+      "exit_code": 1,
+      "normal_exit_requested": false,
+      "documents_at_stop": 6,
+      "planned": 6
+    },
+    {
+      "case": "solidworks:8d65ed7fa3bd56ea",
+      "phase": "first",
+      "pid": 36296,
+      "exit_method": "owned_force_stop",
+      "forced": true,
+      "exit_observed": true,
+      "exit_code": 1,
+      "normal_exit_requested": false,
+      "documents_at_stop": 2,
+      "planned": 2
+    },
+    {
+      "case": "solidworks:8d65ed7fa3bd56ea",
+      "phase": "second",
+      "pid": 25192,
+      "exit_method": "owned_force_stop",
+      "forced": true,
+      "exit_observed": true,
+      "exit_code": 1,
+      "normal_exit_requested": false,
+      "documents_at_stop": 6,
+      "planned": 6
+    },
+    {
+      "case": "solidworks:3307a9e6c4393fe4",
+      "phase": "first",
+      "pid": 36916,
+      "exit_method": "owned_force_stop",
+      "forced": true,
+      "exit_observed": true,
+      "exit_code": 1,
+      "normal_exit_requested": false,
+      "documents_at_stop": 2,
+      "planned": 2
+    },
+    {
+      "case": "solidworks:3307a9e6c4393fe4",
+      "phase": "second",
+      "pid": 19364,
+      "exit_method": "owned_force_stop",
+      "forced": true,
+      "exit_observed": true,
+      "exit_code": 1,
+      "normal_exit_requested": false,
+      "documents_at_stop": 6,
+      "planned": 6
+    }
+  ],
+  "owner_counts": {
+    "observed": 8,
+    "planned_forced": 8,
+    "graceful": 0
+  },
+  "source_pins": {
+    "count": 251,
+    "canonical_manifest_sha256": "7c0a83799e61781805962b4f887d89cf2da92ffd175e633dff65a45db14c1cc6",
+    "actual_file_mismatches": []
+  },
+  "builder_comparison": {
+    "whole_files_equal": 15,
+    "whole_files_compared": 17,
+    "paths": [
+      {
+        "path": "re/automation/CaptureTools/Catalogue/Recipes/ExpectedFillet.py",
+        "builder_sha256": "e50b582c20926333c60758d83c3b7a59fac90e10cbf2130c1e867ff0791792bb",
+        "composed_sha256": "e50b582c20926333c60758d83c3b7a59fac90e10cbf2130c1e867ff0791792bb",
+        "byte_equal": true
+      },
+      {
+        "path": "re/automation/CaptureTools/Catalogue/Recipes/ExpectedRecipe.py",
+        "builder_sha256": "8e27f49200721d276e2d4deee34bbba520cbdfe50f7091477c5bf70ff7ba1ad1",
+        "composed_sha256": "8e27f49200721d276e2d4deee34bbba520cbdfe50f7091477c5bf70ff7ba1ad1",
+        "byte_equal": true
+      },
+      {
+        "path": "re/automation/CaptureTools/Catalogue/Recipes/RecipeProgram.py",
+        "builder_sha256": "c6807d901daf8d868dafbf89b61561f78160dcd206ccd59846491ab6b40f38dc",
+        "composed_sha256": "c6807d901daf8d868dafbf89b61561f78160dcd206ccd59846491ab6b40f38dc",
+        "byte_equal": true
+      },
+      {
+        "path": "re/automation/CaptureTools/Catalogue/Recipes/RecipeRegistry.py",
+        "builder_sha256": "61220c1c485f4b465102ff9e98cdcf40b681bb08b51f0d6ef56534688e9298cc",
+        "composed_sha256": "61220c1c485f4b465102ff9e98cdcf40b681bb08b51f0d6ef56534688e9298cc",
+        "byte_equal": true
+      },
+      {
+        "path": "re/automation/CaptureTools/Catalogue/Recipes/RecipeRules.py",
+        "builder_sha256": "b14240b009f33a8efad14245137458c8c9efa649a109780a95922938fce722f8",
+        "composed_sha256": "b14240b009f33a8efad14245137458c8c9efa649a109780a95922938fce722f8",
+        "byte_equal": true
+      },
+      {
+        "path": "re/automation/CaptureTools/Catalogue/SolidWorks/CheckFillet.py",
+        "builder_sha256": "c059f0ad14e7a6b516321a3d3d81cc52a94ef34d6d165e16f0d3dccf6c279814",
+        "composed_sha256": "c059f0ad14e7a6b516321a3d3d81cc52a94ef34d6d165e16f0d3dccf6c279814",
+        "byte_equal": true
+      },
+      {
+        "path": "re/automation/CaptureTools/Catalogue/SolidWorks/CheckProfile.py",
+        "builder_sha256": "9bcce7a62ed3008136b3f6aa7a7d3033d6f91e5ac3d9d4603d5aa47b38b947b1",
+        "composed_sha256": "9bcce7a62ed3008136b3f6aa7a7d3033d6f91e5ac3d9d4603d5aa47b38b947b1",
+        "byte_equal": true
+      },
+      {
+        "path": "re/automation/CaptureTools/Catalogue/SolidWorks/CheckProgramOps.py",
+        "builder_sha256": "3c764587d4db7427a7f0b3b131718b0d1d270d3d583653ceed1636dd072a7c9f",
+        "composed_sha256": "3c764587d4db7427a7f0b3b131718b0d1d270d3d583653ceed1636dd072a7c9f",
+        "byte_equal": true
+      },
+      {
+        "path": "re/automation/CaptureTools/Catalogue/SolidWorks/CheckProgramShape.py",
+        "builder_sha256": "a1a19a11190ba4fa9a7f87c53a97270d600e0bf70689cdf4baacca605fb77175",
+        "composed_sha256": "a1a19a11190ba4fa9a7f87c53a97270d600e0bf70689cdf4baacca605fb77175",
+        "byte_equal": true
+      },
+      {
+        "path": "re/automation/CaptureTools/Catalogue/SolidWorks/ConfiguredCapture.cs",
+        "builder_sha256": "282a412b59866c67b08aac69c91f8faf3aea5c5cd85dd84814e239cf453c5904",
+        "composed_sha256": "9262a25d34ad125d7e475721d5c56f46915ada15cb21b5a9a043ec5db5fc9862",
+        "byte_equal": false
+      },
+      {
+        "path": "re/automation/CaptureTools/Catalogue/SolidWorks/FilletSelectorProbe.ps1",
+        "builder_sha256": "754d3bc027b673aed61da9b5af8939c574f7e43442d8adec9e19ea0344230c03",
+        "composed_sha256": "754d3bc027b673aed61da9b5af8939c574f7e43442d8adec9e19ea0344230c03",
+        "byte_equal": true
+      },
+      {
+        "path": "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/BuildProgram.cs",
+        "builder_sha256": "2ff761f67b35021f4b42fe95b002519f93e548e5b9a7f46753c382d1aeae9129",
+        "composed_sha256": "dec6794e23afbf8e18c1a81e82e6802e89849e5c0847c34737024c081406041b",
+        "byte_equal": false
+      },
+      {
+        "path": "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/FilletProgram.cs",
+        "builder_sha256": "80ce8b57a8ada2a11a2fdc94be22c65278ea07697649a8ba2164fc317b4897b7",
+        "composed_sha256": "80ce8b57a8ada2a11a2fdc94be22c65278ea07697649a8ba2164fc317b4897b7",
+        "byte_equal": true
+      },
+      {
+        "path": "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/ProgramData.cs",
+        "builder_sha256": "6714a60d7d5a8c62b167b31cbba10893822f9ff998f43d8473e8ad3b5993f9de",
+        "composed_sha256": "6714a60d7d5a8c62b167b31cbba10893822f9ff998f43d8473e8ad3b5993f9de",
+        "byte_equal": true
+      },
+      {
+        "path": "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/ProgramEdit.cs",
+        "builder_sha256": "cb6261e58b2096fc9a6d6f351001b29e629b3406492b2f2bf30fa4098f1dafd0",
+        "composed_sha256": "cb6261e58b2096fc9a6d6f351001b29e629b3406492b2f2bf30fa4098f1dafd0",
+        "byte_equal": true
+      },
+      {
+        "path": "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/ProgramMeasure.cs",
+        "builder_sha256": "449d4053fea69bcaac2f63fb17478bcf2be7a473bc94a914b13b6d3251353207",
+        "composed_sha256": "449d4053fea69bcaac2f63fb17478bcf2be7a473bc94a914b13b6d3251353207",
+        "byte_equal": true
+      },
+      {
+        "path": "re/automation/CaptureTools/Catalogue/SolidWorks/RunSolidWorks.ps1",
+        "builder_sha256": "fec230a393265a942624a83d848799a41f01d7a593c3674dd15dcfe6614b7383",
+        "composed_sha256": "fec230a393265a942624a83d848799a41f01d7a593c3674dd15dcfe6614b7383",
+        "byte_equal": true
+      }
+    ],
+    "fillet_configuration_block_equal": true,
+    "known_differences": [
+      {
+        "path": "re/automation/CaptureTools/Catalogue/SolidWorks/ConfiguredCapture.cs",
+        "only_builder": [
+          "        Check(owned!=null && owned.GetDocumentCount()==0, \"Configured authoring requires an empty owned application\");",
+          "            try { run.FinishStages(phase,completed); }",
+          "            finally { owned.SetUserPreferenceToggle(10,preference); }"
+        ],
+        "only_composed": [
+          "        Check(owned!=null && (DesktopRetain ? owned.GetDocumentCount()==DesktopRetained.Count : owned.GetDocumentCount()==0), \"Configured authoring requires an empty owned application\");",
+          "        run.StageProcessId=owned.GetProcessID();",
+          "        Exception failure=null;",
+          "        } catch(Exception error) {",
+          "            failure=error;",
+          "            throw;",
+          "            run.FinishConfiguredStages(phase,completed,failure,()=>owned.SetUserPreferenceToggle(10,preference));"
+        ]
+      },
+      {
+        "path": "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/BuildProgram.cs",
+        "only_builder": [
+          "        } catch { Close(Document); throw; }"
+        ],
+        "only_composed": [
+          "        } catch(Exception failure) { CloseAfterFailure(Document,failure); throw; }"
+        ]
+      }
+    ],
+    "whole_runtime_equivalence_claimed": false
+  },
+  "desktop_acceptance_guards": {
+    "dispatch": {
+      "path": "re/automation/CaptureTools/Catalogue/SolidWorks/VerifySolid.py",
+      "lines": "66-69",
+      "sha256": "39e77443abda3e6c957a353300936de961dc0ae0f5a6d6ad0aaee90a7d2162fe"
+    },
+    "strict_guard": {
+      "path": "re/automation/CaptureTools/Catalogue/SolidWorks/VerifyDesktopCatalogue.py",
+      "lines": "14-27,39-51",
+      "sha256": "90be49976012867858d15207bacd91088a954d0572fb0e4ed5b15abe51b61bb6"
+    }
+  },
+  "checkpoints": [
+    {
+      "radius_mm": 2,
+      "reused": false,
+      "sha256": "cf157882194534a2f87fb8d59dedfd123f427ea80f90ac62efe0ea288b775164"
+    },
+    {
+      "radius_mm": 0.5,
+      "reused": false,
+      "sha256": "fb53998682a8abaed592a0e941c9d3fb5f45ec3b8aafb9737fc9afd5626c67ee"
+    },
+    {
+      "radius_mm": 2.75,
+      "reused": false,
+      "sha256": "a6f0641a7fc970ffa0d31e17c5221a6ec8da43f58b19829c4f14eb4455ed4041"
+    },
+    {
+      "radius_mm": 5,
+      "reused": false,
+      "sha256": "bca372ae0430ff887ec82950227811d777c96a3648e816455a296ada6490361b"
+    }
+  ],
+  "decoder": {
+    "native_verified_samples": 4,
+    "status": "decode_unresolved",
+    "portable_complete": false,
+    "results": [
+      {
+        "sample": "solidworks:3307a9e6c4393fe4",
+        "result_sha256": "9e499b436dac9e1a1c5a75871e43bc35a8a989538ff86996f83a98a8c045dba8",
+        "archives": 5,
+        "status": "decode_unresolved",
+        "portable_complete": false,
+        "unresolved_reasons": [
+          "complete_source_inventory_comparison_not_established",
+          "direction_frame_operation_require_independent_evidence",
+          "native_acceptance_unavailable",
+          "native_only_record",
+          "native_source_comparison_missing_native_name",
+          "reader_diagnostic",
+          "retained_bytes_are_not_portable_semantics"
+        ]
+      },
+      {
+        "sample": "solidworks:654428ec9e02af94",
+        "result_sha256": "20bf720543b13d4fbfd993457ce56d39dab2457febef11324a31cf0fe6e745b8",
+        "archives": 5,
+        "status": "decode_unresolved",
+        "portable_complete": false,
+        "unresolved_reasons": [
+          "complete_source_inventory_comparison_not_established",
+          "direction_frame_operation_require_independent_evidence",
+          "native_acceptance_unavailable",
+          "native_only_record",
+          "native_source_comparison_missing_native_name",
+          "reader_diagnostic",
+          "retained_bytes_are_not_portable_semantics"
+        ]
+      },
+      {
+        "sample": "solidworks:8d65ed7fa3bd56ea",
+        "result_sha256": "f08e56673ed703eaf376a455619d2507346bcee9cfc6dbf711542277f20e43c9",
+        "archives": 5,
+        "status": "decode_unresolved",
+        "portable_complete": false,
+        "unresolved_reasons": [
+          "complete_source_inventory_comparison_not_established",
+          "direction_frame_operation_require_independent_evidence",
+          "native_acceptance_unavailable",
+          "native_only_record",
+          "native_source_comparison_missing_native_name",
+          "reader_diagnostic",
+          "retained_bytes_are_not_portable_semantics"
+        ]
+      },
+      {
+        "sample": "solidworks:c3ee7f08a5a05e56",
+        "result_sha256": "c13dbfbbd61b596dd41295bf23e58599bdd4b5e8ee019ef11f8e8801519df64b",
+        "archives": 5,
+        "status": "decode_unresolved",
+        "portable_complete": false,
+        "unresolved_reasons": [
+          "complete_source_inventory_comparison_not_established",
+          "direction_frame_operation_require_independent_evidence",
+          "native_acceptance_unavailable",
+          "native_only_record",
+          "native_source_comparison_missing_native_name",
+          "reader_diagnostic",
+          "retained_bytes_are_not_portable_semantics"
+        ]
+      }
+    ],
+    "unresolved_counts": {
+      "complete_source_inventory_comparison_not_established": 20,
+      "native_acceptance_unavailable": 20,
+      "reader_diagnostic": 20,
+      "native_only_record": 520,
+      "retained_bytes_are_not_portable_semantics": 540,
+      "native_source_comparison_missing_native_name": 20,
+      "direction_frame_operation_require_independent_evidence": 20
+    },
+    "nonmatching_comparisons": [
+      {
+        "comparison": {
+          "name": "Exploded Views 19",
+          "path": "/feature_timeline/$tuple/23/name",
+          "scope": "reader_name_presence_only",
+          "status": "missing_native_name"
+        },
+        "count": 20
+      }
+    ]
+  },
+  "original62": {
+    "sample_overlap": 0,
+    "authoring_plan_sha256": "fe8dfe7521c9b3714f3864b8b159b0e7702be9b330d839161ed13b601dce9141",
+    "catalogue_result_sha256": "fee072fa0c585e5bb6488201ba26caaf4161fb7db31e02d0a8c8de3a5855ce0c",
+    "original_bytes_unchanged": true
+  },
+  "method": "read-only JSON/artifact hashing and independent numerical audit in persistent Node runtime; no CAD decoding, process proof, app launch or attachment",
+  "audit_schema_note": "Controller receipts and process receipts are separate schemas; their binding was checked by job/fingerprint/result hash rather than object equality",
+  "findings": [],
+  "unfinished": [
+    "curvature-continuous variation",
+    "discovery admission",
+    "all decoder semantics",
+    "portable completeness",
+    "ordinary graceful-exit qualification",
+    "full CAD/conversion acceptance",
+    "merge-group queue acceptance"
+  ]
+}

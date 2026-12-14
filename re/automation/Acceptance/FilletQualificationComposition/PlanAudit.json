@@ -1,0 +1,15 @@
+{
+  "source": "427d7c5c1578ffb8bf5a9366ef1996fe2d9201f1",
+  "samples": 4,
+  "radii": [
+    0.5,
+    2.0,
+    2.75,
+    5.0
+  ],
+  "selected_features": "family:fillet:constant-radius-fillet",
+  "unselected": 584,
+  "old62_overlap": 0,
+  "store_exists": false,
+  "plan_sha256": "2250054df38f5a1683836ab0841064909c992341b24ebd9c4339a1ac94d221de"
+}

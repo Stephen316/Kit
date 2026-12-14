@@ -20,6 +20,10 @@ Concurrent controller requests serialize through SQLite; workers return results 
 See [SQLite transaction behavior](https://www.sqlite.org/lang_transaction.html).
 
 This implementation selects SQLite's rollback journal and `synchronous=FULL`.
+Admission and busy commits retry the same SQLite transaction within a 90-second store deadline.
+Other SQLite errors fail immediately with their original message, numeric code, and symbolic name.
+Keep supervisor standard error with its event stream for these diagnostics.
+See [contention recovery](../../Changes/Research/Controller/SqliteContentionRecovery.md) for retry boundaries and process evidence.
 Objects are staged, flushed and published through an exclusive hard link before metadata refers to them.
 Existing objects are verified and never overwritten silently.
 Job definitions, input snapshots, execution receipts and worker result records have independent content hashes.

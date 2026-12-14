@@ -34,7 +34,7 @@ def revision():
     return git(ROOT, "rev-parse", "HEAD", stdout=subprocess.PIPE).stdout.decode().strip()
 
 
-def snapshot(tree, base):
+def snapshot(tree, base, *, research=False):
     with TemporaryFile() as buffer:
         git(ROOT, "archive", base, "--", "src", "Cli", stdout=buffer)
         buffer.seek(0)
@@ -43,6 +43,13 @@ def snapshot(tree, base):
                 if not (member.isreg() or member.isdir()):
                     raise ValueError("codec snapshot must contain only regular source files")
                 archive.extract(member, tree, filter="data")
+    if research:
+        for path in ("re/automation/EncoderRoundTrip/Solidworks.py", "re/automation/EncoderRoundTrip/Source.py",
+                     "re/automation/EncoderRoundTrip/Artifacts.py", "re/tooling/sw2026/PreparePlainPartEvidence.py"):
+            data = git(ROOT, "cat-file", "blob", f"{base}:{path}", stdout=subprocess.PIPE).stdout
+            target = tree / path
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_bytes(data)
     tree.chmod(0o755)
 
 
@@ -87,6 +94,13 @@ def produce(args):
         raise ValueError("cite a tracked format research note from the pinned revision")
     if finding["scope"] != spec["scope"]:
         raise ValueError("finding and request scopes differ")
+    discovery_finding = finding
+    failure_report = getattr(args, "failure_report", None)
+    if failure_report is not None:
+        failure = parse_metadata(read_file(failure_report, 4 * 1024 * 1024))
+        if failure.get("status") not in {"failed", "incomplete"}:
+            raise ValueError("codec correction requires a failed round trip")
+        finding = {**finding, "round_trip_failure": failure}
     contract = spec["contract"]
     validate(contract, sources)
     modules = spec["modules"]
@@ -98,7 +112,7 @@ def produce(args):
     with TemporaryDirectory() as folder:
         work = Path(folder)
         tree = work / "kit"
-        snapshot(tree, base)
+        snapshot(tree, base, research=contract.get("writer_stage") == "research_candidate")
         originals = {p: (read_file(tree / p, 128 * 1024).decode() if (tree / p).exists() else "") for p in modules}
         inputs = []
         for index, case in enumerate(contract["cases"]):
@@ -148,7 +162,7 @@ def produce(args):
             f"tests/Research/CodecPromotion/{name}Tests.py": regression(name),
             f"re/automation/CodecPromotion/Cases/{name}.json": json.dumps(contract, indent=2) + "\n",
             f"Documentation/Changes/Research/{category}/Promotion/{name}.md": (
-                f"# {name}\n\n{spec['rule']}\n\nPublic CLI {contract['mode']} qualification passed "
+                f"# {name}\n\n{spec['rule']}\n\n{contract.get('writer_stage', 'public')} {contract['mode']} qualification passed "
                 f"{len(inputs)} pinned cases. The original codec passed {sum(before)}. "
                 f"Format evidence: `{note}`. Base `{base}`, evidence receipt `{args.receipt}`, qualification image `{args.image}`.\n"
             ),
@@ -161,7 +175,7 @@ def produce(args):
             target.write_text(text, encoding="utf-8")
         git(tree, "add", "--", *modules, *additions)
         patch = git(tree, "diff", "--no-ext-diff", "--cached", "--full-index", base_tree, stdout=subprocess.PIPE).stdout
-        if revision() != base or evidence(args.store, args.job, args.receipt) != (finding, sources):
+        if revision() != base or evidence(args.store, args.job, args.receipt) != (discovery_finding, sources):
             raise ValueError("checkout or receipt changed during qualification")
         with TemporaryDirectory(dir=args.output.parent) as publish:
             staged = Path(publish) / "candidate.patch"

@@ -5,7 +5,7 @@ import ctypes.wintypes
 import json
 import math
 import os
-from threading import Condition, Event, Thread
+from threading import Condition, Event, Thread, local
 import time
 import winreg
 
@@ -14,6 +14,7 @@ import win32api
 import win32process
 
 from ApplicationWorkers.WindowsIdentity import GET_PROCESS_TIMES
+from EncoderRoundTrip.NativeAdmission import NativeAdmission
 from NativeAcceptance.Records import WriteJson
 from WindowsApi import KERNEL, require_success
 from WindowsCpuLoad import system_cpu_times, ticks
@@ -160,6 +161,8 @@ class DesktopCapacity:
         self.max_attached = 0
         self.max_attached_work = 0
         self.waiting_workloads = Counter()
+        self.native_admission = NativeAdmission(SAMPLE_SECONDS)
+        self.admission_scope = local()
         self.latest = None
         self.time_started = time.monotonic()
         self.cpu_samples = 0
@@ -178,6 +181,7 @@ class DesktopCapacity:
         self.sharing_violations = 0
         self.author_failures = 0
         self.clean_reopen_failures = 0
+        self.native_heap_failures = 0
         self.registration_timeouts = 0
         self.recent_registration_timeouts = deque()
         self.native_retry_resume_at = 0.0
@@ -237,9 +241,11 @@ class DesktopCapacity:
             "host_busy_cores_peak": self.cpu_peak if self.cpu_samples else None,
             "tracked_working_set_bytes_peak": self.max_tracked_rss,
             "limits_while_waiting_samples": self.admission_limited_samples,
+            "native_admission": self.native_admission.snapshot(),
             "sharing_violations": self.sharing_violations,
             "author_infrastructure_failures": self.author_failures,
             "clean_reopen_failures": self.clean_reopen_failures,
+            "native_heap_failures": self.native_heap_failures,
             "registration_timeouts": self.registration_timeouts,
             "offline_worker_budget_bytes": OFFLINE_WORKER_BYTES,
             "offline_decision_count": self.offline_decision_count,
@@ -301,6 +307,7 @@ class DesktopCapacity:
                 "native_resource_estimates": self.resource_estimates(),
                 "admitted_work": self.admitted, "waiting_work": self.waiters, "owned_processes": rows,
                 "effective_worker_ceiling": self.effective_ceiling(now),
+                "native_admission": self.native_admission.snapshot(),
                 "native_starting": len(self.starting_pids),
                 "native_attached": len(self.attached_pids),
                 "extended_exit_waits": len(self.extended_exit_waits),
@@ -378,6 +385,8 @@ class DesktopCapacity:
                 self.recent_registration_timeouts.append(now)
                 if len(self.recent_registration_timeouts) < 2:
                     return {"delay_seconds": 0, "admitted_work": self.admitted}
+            elif reason == "owned_native_heap_failure":
+                self.native_heap_failures += 1
             elif operation == "author":
                 self.author_failures += 1
             else:
@@ -480,6 +489,7 @@ class DesktopCapacity:
     def resume_after_exit_wait(self, process):
         with self.condition:
             self.extended_exit_waits.discard(process)
+            self.native_admission.reconsider()
             self.condition.notify_all()
 
     def block_launches(self, error):
@@ -518,21 +528,46 @@ class DesktopCapacity:
         return None
 
     @contextmanager
+    def cancel_on(self, cancelled):
+        previous = getattr(self.admission_scope, "cancelled", None)
+        self.admission_scope.cancelled = cancelled
+        try:
+            yield
+        finally:
+            self.admission_scope.cancelled = previous
+
+    def cancel_admissions(self, cancelled):
+        with self.condition:
+            cancelled.set()
+            self.condition.notify_all()
+
+    @contextmanager
     def admit(self, launch=None, *, operation="measure", file_count=1):
         workload = workload_key(operation, file_count)
+        cancelled = getattr(self.admission_scope, "cancelled", None)
         lane = object()
         with self.condition:
+            ticket = self.native_admission.enqueue(workload, time.monotonic())
             self.waiters += 1
             self.waiting_workloads[workload] += 1
+            self.condition.notify_all()
             low_memory_since = None
+            granted = False
             try:
                 while True:
                     if self.launch_failure is not None:
                         raise RuntimeError("native launches blocked after unconfirmed owned process exit") from self.launch_failure
                     if self.error is not None or self.stopped.is_set():
                         raise RuntimeError("desktop utilization monitor is unavailable") from self.error
+                    if cancelled is not None and cancelled.is_set():
+                        raise RuntimeError("native verification admission was cancelled")
+                    now = time.monotonic()
+                    if self.native_admission.select(now) is not ticket:
+                        self.condition.wait(timeout=SAMPLE_SECONDS)
+                        continue
+                    # Evaluate subclass admission hooks in the selected waiter's own thread.
                     limit = self.limit(memory_status() if launch is not None else None, workload=workload)
-                    wait_for = SAMPLE_SECONDS
+                    delay = SAMPLE_SECONDS
                     if limit is None:
                         launched, delay = launch() if launch is not None else (None, 0)
                         if not delay:
@@ -543,28 +578,38 @@ class DesktopCapacity:
                             self.lanes[lane] = (workload, pid)
                             self.admitted += 1
                             self.max_running = max(self.max_running, self.admitted)
+                            granted = True
                             break
-                        wait_for = min(delay, SAMPLE_SECONDS)
+                    now = time.monotonic()
                     if limit in ("memory", "commit") and not self.admitted:
-                        now = time.monotonic()
-                        low_memory_since = now if low_memory_since is None else low_memory_since
-                        if now - low_memory_since >= LOW_MEMORY_TIMEOUT:
+                        if low_memory_since is None:
+                            low_memory_since = now
+                        elif now - low_memory_since >= LOW_MEMORY_TIMEOUT:
                             raise RuntimeError("physical memory or Windows commit headroom remained below the desktop launch reserve for 45 seconds")
                     else:
                         low_memory_since = None
-                    self.condition.wait(timeout=wait_for)
+                    self.native_admission.defer(ticket, limit or "launch_spacing", now, delay)
+                    self.condition.notify_all()
+                    self.condition.wait(timeout=min(delay, SAMPLE_SECONDS))
             finally:
+                self.native_admission.finish_wait(ticket, time.monotonic(), granted)
                 self.waiters -= 1
                 self.waiting_workloads[workload] -= 1
                 if not self.waiting_workloads[workload]:
                     del self.waiting_workloads[workload]
+                self.condition.notify_all()
         try:
             yield launched
         finally:
             with self.condition:
                 self.admitted -= 1
                 del self.lanes[lane]
+                self.native_admission.reconsider()
                 self.condition.notify_all()
+
+    def note_native_lifetime(self, role, life):
+        with self.condition:
+            self.native_admission.note_lifetime(role, life)
 
     def track(self, process, kind):
         with self.condition:
@@ -594,6 +639,7 @@ class DesktopCapacity:
             state = self.processes.pop(process.pid, None)
             self.starting_pids.discard(process.pid)
             self.attached_pids.discard(process.pid)
+            self.native_admission.reconsider()
             self.condition.notify_all()
             if state is not None:
                 values = process_counters(process)

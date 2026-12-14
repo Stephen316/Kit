@@ -62,6 +62,7 @@ def RunSolidJob(SessionPath, HostPath):
                 "case": CaseValue,
                 "archives": Manifest,
                 "native_verified": True,
+                "verification_mode": ReportValue["verification_mode"],
                 "source_pins": SourcePins,
                 "execution": Execution,
             },

@@ -24,7 +24,7 @@ No model or CAD installation is required.
 The command does not select a native history in a multiple-history archive.
 Partial results are research evidence and the qualified Fusion writer does not accept them.
 Unknown semantics remain research work rather than inferred successful decoding.
-See [the retained-evidence gotcha](../../Gotchas/Research/ReaderReplayIsNotPortableSemantics.md).
+See [the retained-evidence gotcha](../../Gotchas/Research/Readers/Qualification/ReaderReplayIsNotPortableSemantics.md).
 
 ## Verification
 

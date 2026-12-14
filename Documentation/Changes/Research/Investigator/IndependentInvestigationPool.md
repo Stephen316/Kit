@@ -1,0 +1,15 @@
+# Independent investigation pool
+
+An independent investigation admission binds the original programme, authoring plan and authoring run by byte hash. It also binds the controller and native revisions, the operator authorization, the original cumulative ledger, the approved repair profile and the local Codex login directory. The scope is `independent_investigator`. This lets a capture programme with no embedded repair profile run separately admitted repair investigations.
+
+Create an `InvestigationPool(root, admission_path, admission_sha)`, then call `submit(profile_path, profile_sha, semantic_question_key)` with a SHA-256 question identity and a pinned investigator profile. Each profile uses the pool's `Questions/<question>` directory and the original approval and model settings. The pool rejects native hosts, static loader scopes and changes to repair consent. The admission and authentication directory path stay in the local configuration. Credentials remain in the login directory.
+
+Set `baseline_intake` to the retained repair intake's manifest path and byte digest. Set `progressive_authority` to the authorized watcher's path and digest, or null when only the retained intake may be used. Progressive supplements must preserve the baseline reservation set and derive from its exact bytes. Their samples must match settled intake and decoder receipts in the original programme store. Worker profiles acquire catalogues through these intakes.
+
+Run the command returned by `pool.command()` with the existing supervisor. It admits up to two resolver sessions through the adaptive capacity budget. The pool starts with one session and admits a second after the supervisor observes a healthy minute with sufficient CPU, physical memory and commit headroom. The controller retains claims and results, and investigator working state stays in the durable question directory. A repeated submission returns the existing job. An exited worker can recover the same question through its original investigator state. A reserved decision with no response remains interrupted and retains its charge.
+
+Status follows the controller's pagination. The feeder considers queued jobs beyond historical terminal jobs when deciding whether to start the supervisor.
+
+The registered process scenario passed locally on Windows with the existing supervisor and authored provider processes. The two successful provider calls overlapped for approximately ten seconds. An interrupted worker resolved to `interrupted_model_request` on its second claim with its original reservation, and the other questions completed. Duplicate submission kept one job and broadened consent was refused before dispatch. The local proof hash is `7548476090c52bb2f0fbc845c596c081ec1f03e6fa4254131f1487d65aafffbdc`. The process made zero cloud calls and zero native CAD launches.
+
+The authority explicitly pins a retained baseline intake and optional progressive publication authority. Progressive supplements must bind completed original-store jobs and checkpoint custody. Supervisor recovery scans every status page, including work beyond one hundred terminal jobs.

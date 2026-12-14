@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "base": "a3838016c37b792efc1bf1967dfb7e9369afa011",
+  "repairs": [
+    {
+      "request": "D:\\KitRuns\\ReaderWriterAutomaticPlan20261207\\ReaderRequest.json",
+      "request_sha256": "1b82427b1ce27c61f28c9547d926936128f3a4f58328c6213148e964513126c3",
+      "image": "sha256:3332e20a8a9a6cc89dbf05a3cd7c81f0fb19ae84bf56040ccda2d25a789f84d5",
+      "inference_feature": "solidworks:saved-carrier-dispatch"
+    }
+  ],
+  "deployment": {
+    "source": "re/solidworks/measurements/2026/AutomationSemantics/Acceptance703/Writer/reconstruction.SLDPRT",
+    "source_sha256": "483d819c9b42b8d261a3510745f28a7a2bda3bda90230061df4200996372b773",
+    "template": "C:\\ProgramData\\SOLIDWORKS\\SOLIDWORKS 2026\\templates\\Part.PRTDOT",
+    "template_sha256": "e338c3a1de8734934e78c3fa1558833330ee54cec13fc38f9d8f0f460e97954a",
+    "depths_mm": [
+      12.31,
+      18.73
+    ],
+    "native_ready": true
+  }
+}

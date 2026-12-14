@@ -1,0 +1,87 @@
+{
+  "schema": 1,
+  "scope_id": "A08c-MoveBodyDecode",
+  "base_revision": "00e5c6bb28b1586252e5272580ba0fb146def35e",
+  "native_recapture": false,
+  "private_cad_staged": false,
+  "archive_replay": {
+    "tool": "kit research catalogue-replay",
+    "archives": 16,
+    "elapsed_seconds": 25.631,
+    "outer_cli_exit_code": 1,
+    "status": "decode_unresolved",
+    "replay_sha256": "4c5820ecdecf995b0c9856f875a6b3106948c06e69d23786f71013d82ecd7a3f",
+    "decoder_identity_sha256": "9c64a0cc2c9d07bbb304979f3a29590363f144473292f28165f1391dc5d07594",
+    "unchanged_neutral_documents": 15,
+    "changed_neutral_documents": 1,
+    "before_unresolved_entries": 930,
+    "after_unresolved_entries": 928
+  },
+  "final_process_integration": {
+    "passed_checks": 1,
+    "native_stream_scenarios": 13,
+    "elapsed_seconds": 2.37,
+    "junit_sha256": "a86c3efc0b2a4011d42bec588804ffb0f1ebf444c802af3d8168c8faaa33fb16",
+    "private_cad_fixture_used": false,
+    "controls": [
+      "two exact rounded coordinates",
+      "duplicate XML identity",
+      "duplicate scalar identity",
+      "missing native identity",
+      "display only role",
+      "inconsistent rounding",
+      "foreign owner",
+      "mismatched feature owner name",
+      "nonmove feature family",
+      "unknown unit",
+      "unknown precision",
+      "nonfinite scalar"
+    ]
+  },
+  "sources_at_archive_replay": [
+    {
+      "path": "src/convert/adapters/solidworks/Core/Native.py",
+      "sha256": "5aee65e55dbe2f6145afdb479074911165d82d1d7d984c5347e08642fde05a19"
+    },
+    {
+      "path": "src/convert/adapters/solidworks/Core/Dimensions/Move/IsMoveRounding.py",
+      "sha256": "1296d7ae63df7f90060024c763d1d204a794194ff337bb93248be653677a77b5"
+    },
+    {
+      "path": "src/convert/adapters/solidworks/Core/Dimensions/Move/ReadMoveDims.py",
+      "sha256": "7f7720fae30c12b2fb9a691d9b5763a7eb638de7a57221be8d491c30b5bda6d4"
+    },
+    {
+      "path": "src/convert/adapters/solidworks/Core/Dimensions/Move/ReadMoveLength.py",
+      "sha256": "1b6c2cf5cb42ce299fa7ebccf27f70aad063c46d5e32b9e50819ee78c7f62c51"
+    }
+  ],
+  "final_sources": [
+    {
+      "path": "src/convert/adapters/solidworks/Core/Native.py",
+      "sha256": "5aee65e55dbe2f6145afdb479074911165d82d1d7d984c5347e08642fde05a19"
+    },
+    {
+      "path": "src/convert/adapters/solidworks/Core/Dimensions/Move/IsMoveRounding.py",
+      "sha256": "88ed82e47f9e06afb190e1aeca1dc9e70a2ffd50366d8bfbadb406837541cf1e"
+    },
+    {
+      "path": "src/convert/adapters/solidworks/Core/Dimensions/Move/ReadMoveDims.py",
+      "sha256": "7f7720fae30c12b2fb9a691d9b5763a7eb638de7a57221be8d491c30b5bda6d4"
+    },
+    {
+      "path": "src/convert/adapters/solidworks/Core/Dimensions/Move/ReadMoveLength.py",
+      "sha256": "1b6c2cf5cb42ce299fa7ebccf27f70aad063c46d5e32b9e50819ee78c7f62c51"
+    }
+  ],
+  "post_archive_source_change": "Only imported decimal names in IsMoveRounding were changed to compliant aliases and formatted; final component process integration executes those aliases. Native parsing and binding behavior were unchanged.",
+  "remaining": [
+    "all16archive statuses unresolved",
+    "native only and retained byte semantics",
+    "source inventory and SDK target acceptance",
+    "property manager diagnostic and unnamed folder comparison",
+    "seed direction and operation semantics",
+    "remote CI/review and merge queue acceptance",
+    "narrow publication base pending parent selection"
+  ]
+}

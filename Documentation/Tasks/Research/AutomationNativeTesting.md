@@ -393,3 +393,11 @@ The baseline translates one editable 40 x 20 x 10 mm seed along +X by 10 mm and 
 Rotation and copying remain unsupported.
 Retain native definition, source-body ownership, placement, edit/restore and fresh-reopen evidence with healthy controls.
 See [the bounded builder contract](../../Changes/Research/Builders/MoveBodyTranslation.md).
+
+## Ledger contention during idle checks
+
+The authoring supervisor retains possible pending native work when its short ledger read encounters SQLite BUSY or LOCKED.
+It retries through the next poll without changing leases or receipts.
+Other read failures remain errors.
+See [native pending contention](../../Changes/Research/Supervisor/Idle/NativePendingContention.md).
+Preserve source pins and the failed receipt when arranging recovery of an interrupted run.

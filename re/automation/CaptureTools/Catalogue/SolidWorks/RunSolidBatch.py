@@ -71,12 +71,15 @@ def RunSolidBatch(Cases, OutputDirectory, HostConfig, Revision=None, WaitCheck=N
                     ReceiptFile.write(Evidence)
     Reports = []
     for CaseValue, CaseOutput in zip(Normal, CasePaths, strict=True):
-        if Desktop is not None and Checkpoints is not None:
-            Report = Checkpoints.reports[digest(CaseValue)]
+        Configured = str(CaseOutput / "ConfiguredCase.json")
+        Checkpoint = Checkpoints.reports.get(digest(CaseValue)) if Checkpoints is not None else None
+        if Checkpoint is not None:
+            Report = Checkpoint
+        elif Configured in DesktopRejected:
+            Report = {"case": CaseValue, "native_rejection": DesktopRejected[Configured]}
+        elif Desktop is not None and Checkpoints is not None:
+            raise ValueError("catalogue case lacks qualified or rejected evidence after desktop execution")
         else:
-            if str(CaseOutput / "ConfiguredCase.json") in DesktopRejected:
-                Reports.append({"case": CaseValue, "native_rejection": DesktopRejected[str(CaseOutput / "ConfiguredCase.json")]})
-                continue
             try:
                 Report = VerifySolid(CaseValue, CaseOutput, Routine=Routine)
             except ValueError as Error:

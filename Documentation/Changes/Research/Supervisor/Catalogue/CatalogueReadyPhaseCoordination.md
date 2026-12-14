@@ -1,0 +1,9 @@
+# Catalogue ready phase coordination
+
+Catalogue staggered capture now records the next fresh verifier intent atomically after confirmed author exit and before releasing its resource lane. This closes the measured race in which another lighter author consumed the slot before the completed group's receipt hashing queued its verifier.
+
+The catalogue-only scheduler offers a two-second priority window after owned exits. The oldest ready verifier gets an opportunity, with an author opportunity after two verifier admissions. Preparing intents expire after five seconds, cancellation removes abandoned intents, and the window expires instead of holding a role indefinitely. Every launch still passes the unchanged CPU, physical-memory, commit, startup and owned-exit checks. The two GiB reserve and peak-growth estimator are unchanged. Phased capture and the generic desktop scheduler keep their existing admission behavior.
+
+Inspect `PhaseScheduling.jsonl` and `PhaseScheduling.json` beside native utilization receipts for announcements, readiness, grants, bounded priority waits and cancellations. These events coordinate readiness; they do not reserve additional memory or qualify a case.
+
+Six real Windows controlled-Python process checks passed in 12.70 seconds for atomic handoff, cancellation, expiration, bounded verifier/author fairness, failed-verifier retry and changed-baseline recapture, without launching CAD. Confirmed failed verifier exit restores its next preparing intent. Re-authoring cancels its own stale verifier intent before admission. Fresh native qualification and a complete matched-catalogue timing comparison remain pending. No throughput improvement is claimed. Reusable cross-chunk resource profiles and parked native prewarming are deferred; neither is implemented by this change.

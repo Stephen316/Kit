@@ -48,6 +48,12 @@ def evidence(store, job, receipt_pin):
             if not candidate["holdout"] or candidate["confidence"] != "partial" or assessment["counterexamples"]:
                 raise ValueError("field hypothesis lacks independent support")
             finding = {key: candidate[key] for key in ("relative_offset", "encoding")}
+        elif row["kind"] == "inference.native-layout":
+            from NativeLayoutInference import AUTHORITIES, SCOPE
+
+            if records["scope"] != SCOPE or assessment["status"] != "supported_layout" or assessment["missing_classes"] != [133, 141] or assessment["authorities"] != {name: item[1] for name, item in AUTHORITIES.items()} or assessment["node_count"] < 1 or assessment["resolved_pointers"] < 1:
+                raise ValueError("native layout assessment has no unresolved fully traced carrier dispatch")
+            finding = assessment
         else:
             raise ValueError("unresolved or refuted inference cannot generate codec code")
         return {"scope": records["scope"], "kind": row["kind"], "finding": finding}, set(records["source_sha256"])

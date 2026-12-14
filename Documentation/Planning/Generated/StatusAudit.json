@@ -95,18 +95,33 @@
     466,
     467,
     468,
-    469,
-    470,
-    471,
-    472,
-    473,
-    474,
-    475,
-    476,
-    477,
-    478
+    508,
+    510,
+    513,
+    515,
+    516,
+    525,
+    531,
+    536,
+    545,
+    544,
+    543,
+    541,
+    542
   ],
   "ExplicitActiveScopeLinks": [
+    {
+      "ScopeId": "sw:family:bodytransform:move-bodies",
+      "TaskId": "A08c-MoveBodyDecode",
+      "Boundary": "Existing owned scalar framing and saved metric precision recover only the exact coordinate; other native records and product acceptance remain unresolved",
+      "Stages": {
+        "decode": {
+          "Status": "active",
+          "Evidence": "re/automation/Acceptance/MoveBodyDecode/EvidenceGroups.json",
+          "Revision": ""
+        }
+      }
+    },
     {
       "ScopeId": "sw:family:sketchconics:circle",
       "TaskId": "PR373",
@@ -1147,6 +1162,18 @@
       "ScopeId": "sw:family:document:part-document",
       "TaskId": "A08-Retry",
       "Stages": {}
+    },
+    {
+      "ScopeId": "sw:family:extrude:midplane-extrude",
+      "TaskId": "A04-MidplaneTermination",
+      "Boundary": "Code 6 and symmetry only; broader ownership unchanged",
+      "Stages": {
+        "decode": {
+          "Status": "active",
+          "Evidence": "Documentation/Reference/Research/AutomationSteps.md#a04-midplanetermination-established-midplane-projection",
+          "Revision": ""
+        }
+      }
     }
   ],
   "Policy": "Historical task states and bounded active contributions are distinct from full feature qualification"

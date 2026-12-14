@@ -21,7 +21,7 @@ from EncoderRoundTrip.Artifacts import (
     require_directory,
     write_artifact,
 )
-from EncoderRoundTrip.Source import decode_document, decode_writer_input, encode_writer_input
+from EncoderRoundTrip.Source import _without_source_archive, decode_document, decode_writer_input, encode_writer_input, restore_neutral
 from NativeAcceptance.Records import ReadBytes
 
 
@@ -82,7 +82,51 @@ def _error(error, status, stage, started):
     }
 
 
-def _read_source(source, format_id, suffix, directory):
+def _restore_snapshot(content, format_id, snapshot):
+    from convert.adapters.solidworks.Core.Adapter import KSourceBytesKey
+
+    if format_id != "solidworks.sldprt" or snapshot["source_sha256"] != digest(content):
+        raise ValueError("writer source differs from the campaign decode")
+    neutral = ReadBytes(snapshot["path"], DOCUMENT_LIMIT)
+    if digest(neutral) != snapshot["neutral_sha256"]:
+        raise ValueError("campaign writer neutral bytes changed")
+    comparison = (KSourceBytesKey, content) if snapshot["comparison_only_archive"] else None
+    document = restore_neutral(neutral, comparison)
+    if document.source.sha256 != snapshot["source_sha256"] or document.source.format_id != format_id:
+        raise ValueError("campaign writer document differs from its pinned source")
+    return document, neutral
+
+
+class CampaignWriterSource:
+    def __init__(self, root, source, snapshot):
+        self.root, self.source, self.snapshot = root, source, snapshot
+        began = perf_counter_ns()
+        self.checkout = _checkout_identity(root, APPLICATIONS["solidworks"][2])
+        self.checkout_seconds = (perf_counter_ns() - began) / 1e9
+        if self.checkout != snapshot["checkout"]:
+            raise ValueError("writer worker started against a different campaign SDK epoch")
+        began = perf_counter_ns()
+        content = ReadBytes(source, NATIVE_LIMIT)
+        self.document, self.neutral = _restore_snapshot(content, "solidworks.sldprt", snapshot)
+        self.restore_seconds = (perf_counter_ns() - began) / 1e9
+
+    def request(self, root, source, application, snapshot):
+        if (root, source, application, snapshot) != (self.root, self.source, "solidworks", self.snapshot):
+            raise ValueError("writer worker received a request outside its pinned campaign")
+        return self.checkout
+
+    def verify_document(self, source):
+        content = ReadBytes(source, NATIVE_LIMIT)
+        document, comparison = _without_source_archive(self.document, content)
+        if (
+            digest(content) != self.snapshot["source_sha256"]
+            or (comparison is not None) != self.snapshot["comparison_only_archive"]
+            or canonical_json(document.to_dict()) != self.neutral
+        ):
+            raise ValueError("worker's cached typed source changed during candidate generation")
+
+
+def _read_source(source, format_id, suffix, directory, snapshot=None, campaign_source=None):
     started = perf_counter_ns()
     stage = "read_native"
     evidence = {}
@@ -92,7 +136,16 @@ def _read_source(source, format_id, suffix, directory):
         content = ReadBytes(source, NATIVE_LIMIT)
         evidence = {"name": source.name, "sha256": digest(content), "bytes": len(content)}
         stage = "decode_native"
-        document, neutral, comparison_only_archive = decode_document(content, format_id)
+        if snapshot is None:
+            document, neutral, comparison_only_archive = decode_document(content, format_id)
+        else:
+            comparison_only_archive = snapshot["comparison_only_archive"]
+            if campaign_source is None:
+                document, neutral = _restore_snapshot(content, format_id, snapshot)
+            else:
+                if evidence["sha256"] != snapshot["source_sha256"]:
+                    raise ValueError("writer source differs from the campaign decode")
+                document, neutral = campaign_source.document, campaign_source.neutral
         stage = "persist_neutral"
         artifact = write_artifact(directory, "document.json", neutral)
         return document, {
@@ -194,6 +247,10 @@ def _checkout_identity(root, module_name):
     }
     files.update(root / name for name in SHARED_INPUTS)
     files.update(Path(__file__).parent / name for name in ("Artifacts.py", "Command.py", "Pipeline.py", "Receipts.py", "Source.py"))
+    files.update(
+        path for name in ("CampaignOfflinePool.py", "DesktopPreparation.py", "DesktopReceipts.py")
+        if (path := Path(__file__).parent / name).is_file()
+    )
     if module_path.is_file():
         files.add(module_path)
     if module_name == "EncoderRoundTrip.Solidworks":
@@ -259,7 +316,10 @@ def _locators(output, suffix, native_locator_directory):
     return {role: parent / (role + suffix) for role in ROLES}
 
 
-def run_round_trip(root, source, output, application, edit, *, native_locator_directory=None):
+def run_round_trip(
+    root, source, output, application, edit, *,
+    native_locator_directory=None, writer_snapshot=None, _campaign_source=None,
+):
     if application not in APPLICATIONS:
         raise ValueError("unknown round-trip application")
     edit = _edit_depth(edit)
@@ -271,10 +331,17 @@ def run_round_trip(root, source, output, application, edit, *, native_locator_di
     require_directory(output.parent)
     format_id, suffix, module_name = APPLICATIONS[application]
     locators = _locators(output, suffix, native_locator_directory)
-    checkout = _checkout_identity(root, module_name)
+    checkout = (
+        _checkout_identity(root, module_name) if _campaign_source is None
+        else _campaign_source.request(root, source, application, writer_snapshot)
+    )
+    if writer_snapshot is not None and checkout != writer_snapshot["checkout"]:
+        raise ValueError("SDK or pipeline sources differ from the campaign writer decode")
     directory = absolute(tempfile.mkdtemp(prefix=".encoder-round-trip-", dir=output.parent))
     try:
-        document, source_result = _read_source(source, format_id, suffix, directory)
+        document, source_result = _read_source(
+            source, format_id, suffix, directory, writer_snapshot, _campaign_source,
+        )
         if document is None:
             candidates = {
                 role: {"status": "blocked", "reason": "source was not decoded", "elapsed_ns": 0}
@@ -289,7 +356,9 @@ def run_round_trip(root, source, output, application, edit, *, native_locator_di
                 reconstruction.get("artifact", {}).get("sha256"),
             )
             candidates = {"reconstruction": reconstruction, "edited": edited}
-        if checkout != _checkout_identity(root, module_name):
+        if _campaign_source is not None:
+            _campaign_source.verify_document(source)
+        elif checkout != _checkout_identity(root, module_name):
             raise ValueError("SDK or pipeline sources changed during the round trip, retry against a stable checkout")
         identity = _identity(checkout, application, source_result, candidates, edit, locators)
         complete_candidates = all(candidates[role]["status"] == "awaiting_native" for role in ROLES)
@@ -304,6 +373,7 @@ def run_round_trip(root, source, output, application, edit, *, native_locator_di
                 "generation_ns": sum(candidates[role]["elapsed_ns"] for role in ROLES),
             },
             "models_used": False,
+            **({"source_decode_mode": "campaign_reuse"} if writer_snapshot is not None else {}),
             "vendor_loadable": False,
             "application_usable": False,
             "elapsed_ns": perf_counter_ns() - started,

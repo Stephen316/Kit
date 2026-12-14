@@ -24,7 +24,7 @@ Use a pinned SLDPRT path and an unused output directory.
 No model or CAD installation is required.
 Assemblies, embedded Kit documents and unqualified portable-conversion claims are outside this command's scope.
 Unknown semantics remain research work rather than inferred successful decoding.
-See [the retained-evidence gotcha](../../Gotchas/Research/ReaderReplayIsNotPortableSemantics.md).
+See [the retained-evidence gotcha](../../Gotchas/Research/Readers/Qualification/ReaderReplayIsNotPortableSemantics.md).
 
 ## Verification
 

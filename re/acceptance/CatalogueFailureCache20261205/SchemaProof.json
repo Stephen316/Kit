@@ -1,0 +1,579 @@
+{
+  "after": {
+    "original_capture": "d32794f13fe4f844a19d62987d83879eeb7d14505c1b3fc75bb3f6317b867bb0",
+    "original_store": "5aa79b061118b7f1fb5be3927f9b8a42964cef0b480a13b5e4e3e6763aabe44f"
+  },
+  "before": {
+    "original_capture": "d32794f13fe4f844a19d62987d83879eeb7d14505c1b3fc75bb3f6317b867bb0",
+    "original_store": "5aa79b061118b7f1fb5be3927f9b8a42964cef0b480a13b5e4e3e6763aabe44f"
+  },
+  "captured_dependencies": 25,
+  "native_jobs_enqueued": 0,
+  "non_decode_job_counts_after": {
+    "capture.catalogue.solidworks.batch": 1
+  },
+  "non_decode_job_counts_before": {
+    "capture.catalogue.solidworks.batch": 1
+  },
+  "phases": {
+    "actual_sdk": {
+      "artifacts": 8,
+      "cache": {
+        "available": true,
+        "public_decode_document": {
+          "hits": 0,
+          "misses": 8
+        },
+        "research_evidence": {
+          "hits": 0,
+          "misses": 8
+        },
+        "saved_compute_seconds": 0.0,
+        "seconds": 10.263468000000557,
+        "source_pins": {
+          "public_decode_document": {
+            "manifest_sha256": "499a71845b25815605964da239c5cd7fd59a6e379bded41457fea3d968cab000",
+            "revision": "ba8c42cbcf56641c0941692b2ddde8c3ad8408406a8090c20d5ebb68ddcbcc15"
+          },
+          "research_evidence": {
+            "manifest_sha256": "fcc745f62db383c2e4d12987dccb649ff1199ecbd92690bb66d20b6a9d5e76fb",
+            "revision": "27fa53d91447b197986d62287b4291ae7809679983b246ffad1c416e01d64f30"
+          }
+        },
+        "unavailable_reason": null
+      },
+      "cluster": "952f4a93a8c6ec2cfdc8a789ad1c269cf0412d9f643a9715491d525008106605",
+      "issues": 448,
+      "job": "failure-replay:b6fdc1ca22c43f4361fdc75c74b219e31512e8ed9713813119f9f7812b14b7c6",
+      "receipt": "97c417bf66d0f33200c816753f8e593691b5d843946ce6f2738225c8df03f543",
+      "result": "f1c6ac27c6db87b92b65ac4065e30f712666a307a0bd7d893214cedd3e72cc18",
+      "samples": 8,
+      "sdk_manifest_sha256": "32356243f3cf264aed1471460bb3cc03f4d547149a5cb62ee06357791959be55",
+      "sdk_revision": "8459afb9b1fa97f587efb5392ebbd47a97a4fbbb",
+      "status": "decode_unresolved"
+    },
+    "actual_sdk_process": {
+      "exit_status": 0,
+      "seconds": 23.77825310000003,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "c6bc07eac38ff623ed43c87c5d8ebb8d573d9f29fb861d0458a9ff84807bfbcc",
+      "supervisor_summary": {
+        "finished": {
+          "completed": 1
+        },
+        "orphans": 0,
+        "stale": 0,
+        "started": 1
+      }
+    },
+    "actual_sdk_queue": {
+      "controller_result": {
+        "batches": [
+          {
+            "jobs": [
+              "failure-replay:b6fdc1ca22c43f4361fdc75c74b219e31512e8ed9713813119f9f7812b14b7c6"
+            ],
+            "native_jobs_enqueued": 0,
+            "request": "b6fdc1ca22c43f4361fdc75c74b219e31512e8ed9713813119f9f7812b14b7c6",
+            "seal": "930283f86d6474ba1dacb8368c96507ab05c050825520f7603f3883c62a78bc2",
+            "submission": {
+              "cycle_searches": 0,
+              "jobs": [
+                {
+                  "attempts": 0,
+                  "deadline": null,
+                  "fingerprint": "04bede74bf72e0a542361fb8cdf3cd0f4bc0751008205db5165b70fd703a19b2",
+                  "generation": 1,
+                  "id": "failure-replay:b6fdc1ca22c43f4361fdc75c74b219e31512e8ed9713813119f9f7812b14b7c6",
+                  "kind": "catalogue.decode",
+                  "lease_until": null,
+                  "reason": "prerequisites changed",
+                  "receipt": null,
+                  "result": null,
+                  "state": "queued"
+                }
+              ],
+              "next_after": null,
+              "reconciled_jobs": 1
+            }
+          }
+        ],
+        "cluster": "7e88e5d4973acd55fbf5e0bf2b657187665f376500c6420e1c2d86ae8ac23858",
+        "native_jobs_enqueued": 0,
+        "repair_provider": "not_configured"
+      },
+      "exit_status": 0,
+      "seconds": 21.51775819999989,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "41f72726cc2452a0146f68281af76b53682a9fa0365f21cc0006bfddd5a53abf"
+    },
+    "capture_fault_process": {
+      "exit_status": 0,
+      "seconds": 3.441467300000113,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "269424d36742fd5534833d34a3751b24d920354d2f5e0768b5ff6c845d0fe098",
+      "supervisor_summary": {
+        "finished": {
+          "retry": 1
+        },
+        "orphans": 0,
+        "stale": 0,
+        "started": 1
+      }
+    },
+    "capture_refusal": {
+      "attempts": 1,
+      "published_artifacts": 0,
+      "reason": "native capture controller identity changed after sealing",
+      "receipt": "3b4d7fea0a39b5e4cf26628ca3380c850bd49149899bf201eec4d36139516260",
+      "result": "1e62ce881af2ed9c0f1bae9f72a7f932a869199490c00dce017a385e9043c61f",
+      "state": "failed"
+    },
+    "cold": {
+      "artifacts": 8,
+      "cache": {
+        "available": true,
+        "public_decode_document": {
+          "hits": 0,
+          "misses": 8
+        },
+        "research_evidence": {
+          "hits": 0,
+          "misses": 8
+        },
+        "saved_compute_seconds": 0.0,
+        "seconds": 9.881462600000305,
+        "source_pins": {
+          "public_decode_document": {
+            "manifest_sha256": "dd3c643ae739d23fa6b6a9a013e2352eb3b117ab2519e3e9750d11c4e2aa3d43",
+            "revision": "13e77d4e5103924d1c2a513eeb98f6fa7c19e52fde488a329b2b922f64ab9766"
+          },
+          "research_evidence": {
+            "manifest_sha256": "fcc745f62db383c2e4d12987dccb649ff1199ecbd92690bb66d20b6a9d5e76fb",
+            "revision": "27fa53d91447b197986d62287b4291ae7809679983b246ffad1c416e01d64f30"
+          }
+        },
+        "unavailable_reason": null
+      },
+      "cluster": "7e88e5d4973acd55fbf5e0bf2b657187665f376500c6420e1c2d86ae8ac23858",
+      "issues": 448,
+      "job": "cache-schema-proof:cold",
+      "receipt": "2c31d3360dd01be93d8d3dedceb868ab59555870cdcbba68552a981a36177dd2",
+      "result": "fb9684fd53bb06920d6cdaaa0e88fbf4a0a89650b75e07b2d4bf8e87b3073d78",
+      "samples": 8,
+      "status": "decode_unresolved"
+    },
+    "cold_process": {
+      "exit_status": 0,
+      "seconds": 22.460836900000004,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "01e45d0e76341f26ccf6b03805533962688087e5e4256de0a36afed5d96f49ec",
+      "supervisor_summary": {
+        "finished": {
+          "completed": 1
+        },
+        "orphans": 0,
+        "stale": 0,
+        "started": 1
+      }
+    },
+    "comparison": {
+      "artifacts": 8,
+      "cache": {
+        "available": true,
+        "public_decode_document": {
+          "hits": 8,
+          "misses": 0
+        },
+        "research_evidence": {
+          "hits": 0,
+          "misses": 8
+        },
+        "saved_compute_seconds": 6.648880599999757,
+        "seconds": 4.2789054000002125,
+        "source_pins": {
+          "public_decode_document": {
+            "manifest_sha256": "9ff00246c26de8c20e5c194196fd144f55ad2c56ee701cdfdb5218fb278f033e",
+            "revision": "b25d2f61b0b2d7aff6b4b6613b926b6154969250fb56c42c524e0f1844ff951b"
+          },
+          "research_evidence": {
+            "manifest_sha256": "32b07799410e5ae735a65f676c34d624e58655405d01c953a7e09f00605666a3",
+            "revision": "8e22d3dbb4b83e854faa3232a4568b51210af9ea3f5a124fbb596cc5c006d46c"
+          }
+        },
+        "unavailable_reason": null
+      },
+      "cluster": "94e49142e39559e7ee0e10fb3c3e8cbc0caea407ba292d76f52b15cbd6804ae6",
+      "issues": 448,
+      "job": "failure-replay:46b9e7bc8c65cbe89b9aea495eee90da60d83edbaa165ca4d744885957717743",
+      "receipt": "db74d8efaf6c2efcccee926aef43f6bedd5dd9dd8566bc064797cfb0956b590f",
+      "result": "d5a7f794ba55b7d0410b4e049591bb228c7d57413c2c41550fe07d3c2ebbb434",
+      "samples": 8,
+      "status": "decode_unresolved"
+    },
+    "comparison_process": {
+      "exit_status": 0,
+      "seconds": 17.489122799999905,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "5804e85bcee96ec76a7d840bba502b48dc79f0ecf4bb08243f86dcf7953553b8",
+      "supervisor_summary": {
+        "finished": {
+          "completed": 1
+        },
+        "orphans": 0,
+        "stale": 0,
+        "started": 1
+      }
+    },
+    "comparison_queue": {
+      "controller_result": {
+        "batches": [
+          {
+            "jobs": [
+              "failure-replay:46b9e7bc8c65cbe89b9aea495eee90da60d83edbaa165ca4d744885957717743"
+            ],
+            "native_jobs_enqueued": 0,
+            "request": "46b9e7bc8c65cbe89b9aea495eee90da60d83edbaa165ca4d744885957717743",
+            "seal": "930283f86d6474ba1dacb8368c96507ab05c050825520f7603f3883c62a78bc2",
+            "submission": {
+              "cycle_searches": 0,
+              "jobs": [
+                {
+                  "attempts": 0,
+                  "deadline": null,
+                  "fingerprint": "9509da20daae9fc34af09b0181c417c109623a1d4390d2da776e80b942c80bf6",
+                  "generation": 1,
+                  "id": "failure-replay:46b9e7bc8c65cbe89b9aea495eee90da60d83edbaa165ca4d744885957717743",
+                  "kind": "catalogue.decode",
+                  "lease_until": null,
+                  "reason": "prerequisites changed",
+                  "receipt": null,
+                  "result": null,
+                  "state": "queued"
+                }
+              ],
+              "next_after": null,
+              "reconciled_jobs": 1
+            }
+          }
+        ],
+        "cluster": "54ec81a8fb6d7ddace8d6a7fdc6551eef03a97571810b9f58c9dba032f540dc6",
+        "native_jobs_enqueued": 0,
+        "repair_provider": "not_configured"
+      },
+      "exit_status": 0,
+      "seconds": 5.027570400000059,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "5ade553c7e0c7073c6be2a936c4de4fb17259f0206ad59b7f248bf5cf77eb995"
+    },
+    "custom_layout": {
+      "artifacts": 8,
+      "cache": {
+        "available": false,
+        "public_decode_document": {
+          "hits": 0,
+          "misses": 8
+        },
+        "research_evidence": {
+          "hits": 0,
+          "misses": 8
+        },
+        "saved_compute_seconds": 0.0,
+        "seconds": 6.920752900000252,
+        "source_pins": {
+          "public_decode_document": {
+            "manifest_sha256": null,
+            "revision": "13e77d4e5103924d1c2a513eeb98f6fa7c19e52fde488a329b2b922f64ab9766"
+          },
+          "research_evidence": {
+            "manifest_sha256": null,
+            "revision": "27fa53d91447b197986d62287b4291ae7809679983b246ffad1c416e01d64f30"
+          }
+        },
+        "unavailable_reason": "supervisor did not supply a co-located authenticated cache store"
+      },
+      "cluster": null,
+      "issues": 448,
+      "job": "cache-schema-proof:custom-layout",
+      "receipt": "3b2c90108bef4684ed1e1b08dd6ef23bd01defea7eae445e5f476f3f8d897109",
+      "result": "56cabb12172ec0120ea6bdbd00a077c7629e0f1dd9e2255455b4d208e53c41d0",
+      "samples": 8,
+      "status": "decode_unresolved"
+    },
+    "custom_process": {
+      "exit_status": 0,
+      "seconds": 19.83069230000001,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "6471740e66862b4a8e533824f6e3d559b2338d7fc23c3dc61590d341f4ea993b",
+      "supervisor_summary": {
+        "finished": {
+          "completed": 1
+        },
+        "orphans": 0,
+        "stale": 0,
+        "started": 1
+      }
+    },
+    "custom_sealed_process": {
+      "exit_status": 0,
+      "seconds": 3.0258037999999488,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "ebdc54edccc4b64e44a296280582fff1becb873cba3f9e49594ca3502fef451b",
+      "supervisor_summary": {
+        "finished": {
+          "retry": 1
+        },
+        "orphans": 0,
+        "stale": 0,
+        "started": 1
+      }
+    },
+    "custom_sealed_refusal": {
+      "attempts": 1,
+      "published_artifacts": 0,
+      "reason": "sealed replay requires its authenticated co-located controller cache store",
+      "receipt": "fddf8707d9dd4f006ed6a47e61ccead2fb7beaa552818278a391914f667b9754",
+      "result": "ea10d366c6e7d91a0f02dfb836faab8b1cf836f61b1d01fcff5bbb1970e774df",
+      "state": "failed"
+    },
+    "dedup": {
+      "controller_result": {
+        "batches": [
+          {
+            "deduplicated": true,
+            "jobs": [
+              "failure-replay:f30e66cd653221dccd0793314f82c0b9ea717ec7377923e5e139ccc0e50be6d5"
+            ],
+            "request": "f30e66cd653221dccd0793314f82c0b9ea717ec7377923e5e139ccc0e50be6d5"
+          }
+        ],
+        "cluster": "7e88e5d4973acd55fbf5e0bf2b657187665f376500c6420e1c2d86ae8ac23858",
+        "native_jobs_enqueued": 0,
+        "repair_provider": "not_configured"
+      },
+      "exit_status": 0,
+      "seconds": 4.763971900000115,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "76cf01d84980a317146863e51e3b00ece99326e8c53e507764b607e619ed417a"
+    },
+    "old_seal_process": {
+      "exit_status": 0,
+      "seconds": 3.099017700000104,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "bda77e8efa9187f979af84121a10ea0e34a53acd00ab4dd09aeddc8ce0a1eeaf",
+      "supervisor_summary": {
+        "finished": {
+          "retry": 1
+        },
+        "orphans": 0,
+        "stale": 0,
+        "started": 1
+      }
+    },
+    "old_seal_refusal": {
+      "attempts": 1,
+      "published_artifacts": 0,
+      "reason": "native capture seal predates captured validator-source binding",
+      "receipt": "4a9596b890353b8039f3f6e497f5583bd9b244357b6d22e507f63a8f5da94d85",
+      "result": "47d129c5f8e7f5ec75f446e6730b8f77c86cf38c9310cd75e18774998ece009b",
+      "state": "failed"
+    },
+    "sdk": {
+      "artifacts": 8,
+      "cache": {
+        "available": true,
+        "public_decode_document": {
+          "hits": 0,
+          "misses": 8
+        },
+        "research_evidence": {
+          "hits": 0,
+          "misses": 8
+        },
+        "saved_compute_seconds": 0.0,
+        "seconds": 9.851855899999691,
+        "source_pins": {
+          "public_decode_document": {
+            "manifest_sha256": "9ff00246c26de8c20e5c194196fd144f55ad2c56ee701cdfdb5218fb278f033e",
+            "revision": "b25d2f61b0b2d7aff6b4b6613b926b6154969250fb56c42c524e0f1844ff951b"
+          },
+          "research_evidence": {
+            "manifest_sha256": "fcc745f62db383c2e4d12987dccb649ff1199ecbd92690bb66d20b6a9d5e76fb",
+            "revision": "27fa53d91447b197986d62287b4291ae7809679983b246ffad1c416e01d64f30"
+          }
+        },
+        "unavailable_reason": null
+      },
+      "cluster": "54ec81a8fb6d7ddace8d6a7fdc6551eef03a97571810b9f58c9dba032f540dc6",
+      "issues": 448,
+      "job": "failure-replay:f30e66cd653221dccd0793314f82c0b9ea717ec7377923e5e139ccc0e50be6d5",
+      "receipt": "c333dc6a5516a6283cb1a12c1e8d60db3771fdb623fa30c2316751a3ad977352",
+      "result": "aae5b4d10a28c431ebb6278b0aa8421dd67dc693a8f4cf0d043249f697cc777e",
+      "samples": 8,
+      "status": "decode_unresolved"
+    },
+    "sdk_process": {
+      "exit_status": 0,
+      "seconds": 23.583980199999814,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "3a92e413bac921ef1a5edcf78bdd863ae42ad55baa0ed863f1f9f8ec31f01d7b",
+      "supervisor_summary": {
+        "finished": {
+          "completed": 1
+        },
+        "orphans": 0,
+        "stale": 0,
+        "started": 1
+      }
+    },
+    "sdk_queue": {
+      "controller_result": {
+        "batches": [
+          {
+            "jobs": [
+              "failure-replay:f30e66cd653221dccd0793314f82c0b9ea717ec7377923e5e139ccc0e50be6d5"
+            ],
+            "native_jobs_enqueued": 0,
+            "request": "f30e66cd653221dccd0793314f82c0b9ea717ec7377923e5e139ccc0e50be6d5",
+            "seal": "930283f86d6474ba1dacb8368c96507ab05c050825520f7603f3883c62a78bc2",
+            "submission": {
+              "cycle_searches": 0,
+              "jobs": [
+                {
+                  "attempts": 0,
+                  "deadline": null,
+                  "fingerprint": "9e0e243de4a001a793ebb0ae851bdc2e3966ddc71e8c59f05894877cab41e433",
+                  "generation": 1,
+                  "id": "failure-replay:f30e66cd653221dccd0793314f82c0b9ea717ec7377923e5e139ccc0e50be6d5",
+                  "kind": "catalogue.decode",
+                  "lease_until": null,
+                  "reason": "prerequisites changed",
+                  "receipt": null,
+                  "result": null,
+                  "state": "queued"
+                }
+              ],
+              "next_after": null,
+              "reconciled_jobs": 1
+            }
+          }
+        ],
+        "cluster": "7e88e5d4973acd55fbf5e0bf2b657187665f376500c6420e1c2d86ae8ac23858",
+        "native_jobs_enqueued": 0,
+        "repair_provider": "not_configured"
+      },
+      "exit_status": 0,
+      "seconds": 5.1182966999999735,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "12f167f501cc279b4a98e8855f903dc835530d97eb986d63a8ace97477c05975"
+    },
+    "spec_refusal": {
+      "exit_status": 1,
+      "expected_refusal": "canonical native validator, specification or control differs from captured source pins",
+      "seconds": 4.900150599999961,
+      "stderr_sha256": "e2ef1e4ebe6d2a9a0f6288296aaa274af7f746fcd122da315d1354a40ee40a1b",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "staged_fault_process": {
+      "exit_status": 0,
+      "seconds": 3.292412499999955,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "797f35ae9dbdb91329dfcc2c8b18b1cc1307c2ea07888fd024835dd22d71d87c",
+      "supervisor_summary": {
+        "finished": {
+          "retry": 1
+        },
+        "orphans": 0,
+        "stale": 0,
+        "started": 1
+      }
+    },
+    "staged_refusal": {
+      "attempts": 1,
+      "published_artifacts": 0,
+      "reason": "staged replay artifacts differ from their native capture seal",
+      "receipt": "41f6b5d65b4d98b692e325c812e0993099360b328b362068be9052c1724c060b",
+      "result": "b66bd282c60cdb4db77481570bf25cd2ffe24df4a23543b40ee512a4e87f3d5f",
+      "state": "failed"
+    },
+    "unchanged": {
+      "controller_result": {
+        "batches": [
+          {
+            "deduplicated": true,
+            "jobs": [],
+            "reason": "unchanged known failure; decoder/specification fix required",
+            "request": "246260117de814862a93b31e1aa62fede363ef6265e563fc319ca6a1890cea8f"
+          }
+        ],
+        "cluster": "7e88e5d4973acd55fbf5e0bf2b657187665f376500c6420e1c2d86ae8ac23858",
+        "native_jobs_enqueued": 0,
+        "repair_provider": "not_configured"
+      },
+      "exit_status": 0,
+      "seconds": 4.689906399999927,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "57d0524b4c33e2ec6016f7438544c1785b4c255f3da1fcf845caab01b89496ed"
+    },
+    "warm": {
+      "artifacts": 8,
+      "cache": {
+        "available": true,
+        "public_decode_document": {
+          "hits": 8,
+          "misses": 0
+        },
+        "research_evidence": {
+          "hits": 8,
+          "misses": 0
+        },
+        "saved_compute_seconds": 6.6361345999998775,
+        "seconds": 3.3293610999999146,
+        "source_pins": {
+          "public_decode_document": {
+            "manifest_sha256": "dd3c643ae739d23fa6b6a9a013e2352eb3b117ab2519e3e9750d11c4e2aa3d43",
+            "revision": "13e77d4e5103924d1c2a513eeb98f6fa7c19e52fde488a329b2b922f64ab9766"
+          },
+          "research_evidence": {
+            "manifest_sha256": "fcc745f62db383c2e4d12987dccb649ff1199ecbd92690bb66d20b6a9d5e76fb",
+            "revision": "27fa53d91447b197986d62287b4291ae7809679983b246ffad1c416e01d64f30"
+          }
+        },
+        "unavailable_reason": null
+      },
+      "cluster": "7e88e5d4973acd55fbf5e0bf2b657187665f376500c6420e1c2d86ae8ac23858",
+      "issues": 448,
+      "job": "cache-schema-proof:warm",
+      "receipt": "1d030debaea9b23ec197a8a2c7a0103956903715a1c34f52efd4d07610562bf6",
+      "result": "9caed95e84b17b0d5a1d57752ffc9833ab4401b9a753555820c86a8de4d01eea",
+      "samples": 8,
+      "status": "decode_unresolved"
+    },
+    "warm_process": {
+      "exit_status": 0,
+      "seconds": 16.022982299999967,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "30e9fc22281a932627c6f05b8d70d1683809204dee841d5f53d7cb41331de1bd",
+      "supervisor_summary": {
+        "finished": {
+          "completed": 1
+        },
+        "orphans": 0,
+        "stale": 0,
+        "started": 1
+      }
+    }
+  },
+  "private_source": {
+    "revision": "2f4deceff3ac30f5663328b165cd82207fa660ca",
+    "root": "<private-source>"
+  },
+  "raw_receipt_sha256": "9800f390f7be87738e2042ed07ae3b1ebe0a4512041ca86036d21eae87286aa4",
+  "runtime_source": "2f4deceff3ac30f5663328b165cd82207fa660ca",
+  "schema": 1,
+  "scope": "eight retained CD7 archives; source-bound research cache/replay evidence only; all448 issues remain unresolved; no native application or repair provider",
+  "script_sha256": "6e59651688650f3f32713789dff8a9567bb26d52bf9e122cd05be5d818295779",
+  "seal": "930283f86d6474ba1dacb8368c96507ab05c050825520f7603f3883c62a78bc2",
+  "seal_schema": 2,
+  "source_capture_seal_sha256": "fafc7d1ab5c85aa6137d2ba059e551ab77b7ed2e304dcb006e0c61af18304a43"
+}

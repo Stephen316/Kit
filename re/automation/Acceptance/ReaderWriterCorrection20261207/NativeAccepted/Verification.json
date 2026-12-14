@@ -1,0 +1,13 @@
+{
+  "candidate_revision": "b3718b7166beae44dce5a1cdd518ce6df2d9e557",
+  "trials": 2,
+  "native_cases": 8,
+  "controls_healthy": true,
+  "sources_unchanged": true,
+  "proof": {
+    "batch_sha256": "5797dfadf1de6d931354b211830bf799d42fac4414c672e63ba35476613745fd",
+    "native_reports": {
+      "Batch001": "fbda708395d616d2daf32a1a3011f90a63ca0439b97557b85cf93a5ce8eb410f"
+    }
+  }
+}

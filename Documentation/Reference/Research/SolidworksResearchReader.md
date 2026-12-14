@@ -46,6 +46,11 @@ It always reports `portable_complete: false`.
 Its `document.json` also carries `kit.research_read_status = unqualified` in document metadata. The public reader can open that file for inspection. Public writing and conversion reject it before staging a destination, even when the side receipt is absent. Regenerate older research artifacts to attach the marker.
 Complete semantic qualification and native acceptance remain unavailable. Bounded source-owned meanings can be independently measured without qualifying the complete feature or document.
 
+The reader preserves established midplane extrusion intent as `mid_plane` with
+`symmetric: true`. This bounded mapping does not resolve other native records.
+See [midplane termination](../../Changes/Solidworks/Inspection/Parts/SolidworksMidplaneTermination.md)
+for the source-bound verification and limits.
+
 | File            | Content                                                                                          |
 | --------------- | ------------------------------------------------------------------------------------------------ |
 | `document.json` | Unchanged SDK `CadDocument` serialization, including retained native evidence                    |
@@ -89,7 +94,7 @@ Consequently, the receipt reports byte accounting as unavailable and never claim
 
 Retained native bytes are research evidence and can contain the source design.
 They are not portable design semantics or an authorized writer template.
-See [the replay-evidence gotcha](../../Gotchas/Research/ReaderReplayIsNotPortableSemantics.md).
+See [the replay-evidence gotcha](../../Gotchas/Research/Readers/Qualification/ReaderReplayIsNotPortableSemantics.md).
 
 ## If the command fails
 
@@ -170,3 +175,20 @@ Rendered usability and full language conformance remain unverified.
 Unresolved equation and inch-dimension markers block public and direct interchange writes even after the source format is relabeled. See [retained semantic markers](../../Changes/Research/Qualification/ReidentifiedWriteMarkers.md).
 
 The bounded positive offset-plane refinement uses a dedicated live definition and the actual source-owned distance rather than a parameter-name heuristic. It reconciles the complete inverse transform in source metres before converting the world frame to millimetres. See [live offset-plane source intent](../../Changes/Solidworks/Inspection/Parts/SolidworksBoundOffsetPlane.md) for the measured domain, native-principal producer limitation and pending qualification. Unsupported source branches retain native custody; writers refuse the dedicated definition.
+
+### Absent chamfer termination metadata
+
+The reader omits an inapplicable `end_condition` attribute when a chamfer has no termination code.
+It retains raw null termination metadata, required termination gaps in other families and every actual unsupported code.
+The [bounded repair](../../Changes/Conversion/Solidworks/Readers/Metadata/AbsentTerminationMetadata.md) records real SDK/archive controls.
+This removes a manufactured diagnostic and establishes no new chamfer semantics, native writing or conversion acceptance.
+
+The [simple-hole diagnostic](../../Changes/Research/Readers/Holes/SimpleHoleDecoderCensus.md) records unchanged twenty-archive evidence. Duplicate D1 inch dimensions, through-all fields and high-precision metric circle binding remain unresolved; the diagnostic changes no production rule.
+
+## Rounded metric move dimensions
+
+The reader preserves an exact move coordinate when its unique owned native scalar agrees with the saved metric display precision.
+For example, the archived 13.125 mm coordinate retains its exact value while its displayed `13.13` text remains separate evidence.
+Ambiguous owners or scalars and unknown or inconsistent formatting remain unresolved.
+See [the bounded scalar-binding evidence](../../Changes/Research/Readers/Dimensions/MoveMetricScalarBinding.md).
+This mapping does not resolve other native records or establish complete portable semantics.

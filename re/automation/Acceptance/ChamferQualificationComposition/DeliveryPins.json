@@ -1,0 +1,15 @@
+{
+  "native_source": "0309cd59bfc7a7a24cfe0137b944b196c1b764c5",
+  "approved_metadata_parent": "024a053702ec3cbeb8a2f10a6baa28fef8f81148",
+  "native_pins_checked": 255,
+  "process_proof_paths_checked": 19,
+  "mismatches": 0,
+  "runtime_diff_from_native_source": [],
+  "native_repeated": false,
+  "path_policy_tracked_paths": 22687,
+  "planning_freshness_passed": true,
+  "original_audit_sha256": "bdb3a62223a2770048f8baa648eee515ecd4a09b3d51e2aecd350a39ad27102e",
+  "staged_audit_git_blob": "59f3f7dacad35b6fa7f6d40ca8070b7caed1f7b4",
+  "evidence_storage": "Git normalizes JSON line endings to LF; original raw receipts remain at their recorded local paths and hashes; parsed evidence is unchanged",
+  "portable_acceptance": false
+}

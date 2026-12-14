@@ -1,0 +1,25 @@
+{
+  "revision": "2c47fcd532b0252b342b2486c59e0c147bc91d28",
+  "image": "sha256:3332e20a8a9a6cc89dbf05a3cd7c81f0fb19ae84bf56040ccda2d25a789f84d5",
+  "image_retained": true,
+  "native_runs": 0,
+  "trials": [
+    {
+      "trial": 1,
+      "depth_mm": 12.310000000000002,
+      "volume_mm3": 9257.120000000003,
+      "passed": true,
+      "input_sha256": "028fd026a1d7ecdda8be76356fc9c89e38de7250670d098efcfc1a50c2414afb",
+      "native_measurement_sha256": "30afd5cc4a86aeda4e5574b21047592463a36c487360a5fca7f07ccd73e70765"
+    },
+    {
+      "trial": 2,
+      "depth_mm": 18.73,
+      "volume_mm3": 14084.960000000001,
+      "passed": true,
+      "input_sha256": "63fac48305eea6d05287b3790c8f15db30e02c475bc872ae6f77eda854e70e85",
+      "native_measurement_sha256": "5b9d0f0178e540d48dc14d42070fbbad835364143dcfc46b3cc5f7ae95398e64"
+    }
+  ],
+  "scope": "unchanged-candidate offline prepared-writer probe smoke; no promotion or native acceptance"
+}

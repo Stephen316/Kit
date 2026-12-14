@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "task": "A08-SharedRepairWait",
+  "code_revision": "dd46a94004c33bdb909dc3b4e0a099151c21a108",
+  "process_checks": {
+    "passed": 10,
+    "failures": 0,
+    "skipped": 0,
+    "seconds": 207.17,
+    "new_real_lock_scenarios": 3,
+    "existing_capture_priority_scenarios": 7,
+    "report": "ProcessChecks.xml",
+    "image": "sha256:dd5ef8c56677c7f88f426ff1437819754ceddfc0ec55d642441cf66cf242ae20",
+    "network": "none",
+    "cad_launches": 0,
+    "live_ai_calls": 0
+  },
+  "independent_review": {
+    "p1_open": 0,
+    "p2_open": 0,
+    "p2_fixed": "source revision changed while waiting for shared ownership",
+    "configured_review": "unavailable per user",
+    "remote_ci": "Actions disabled HTTP 422",
+    "merge_group": "not run"
+  },
+  "observed_run": {
+    "runtime_revision": "418054187812fcd21d275d172081b2cc7ef10eaa",
+    "qualification_report_sha256": "dcaa7836d7c3bfc1bc140604eecc756f9166f09a826643d27cb96f1f32aa5546",
+    "reader_report_sha256": "e3f047eee302d3d6a14da5d63a43e05d569e728489c1011e49e667ac2df73cb9",
+    "native_verified": 27,
+    "reader_requests": 27,
+    "reader_failures": 0,
+    "original_repair_blocker": "Busy on shared Repair.lock",
+    "resumed_without_native_recapture": true,
+    "current_repair_blocker": "call_budget_exhausted",
+    "prior_requests": 59,
+    "new_scope_requests": 41,
+    "total_requests": 100,
+    "total_response_statuses": {
+      "needs_evidence": 100
+    },
+    "qualification_group_statuses": {
+      "call_budget_exhausted": 23,
+      "needs_evidence": 41,
+      "requires_independent_evidence": 2
+    },
+    "portable_complete": false,
+    "native_acceptance": "not_established"
+  },
+  "source_blob_sha256": {
+    "re/automation/EncoderRoundTrip/BackgroundRepairs.py": "efb63cf5a39fd1e53841640383eb1f60ca4b45d76de69d91c03c2c31d122470d",
+    "re/automation/EncoderRoundTrip/CapturePriority.py": "7dd730eccaeb90c322235a31dd7c7396b8cf8834b8d5259115f9cf2dd6ee5286",
+    "re/automation/EncoderRoundTrip/ToolingRepair.py": "594eee11ba39ca47328026747488b1e9faf4de7a155ae2f0709abad85375825b",
+    "re/automation/GapRepair/Run.py": "c4b2e0163ab53e5c3e10e6c1add9f1746b6e31bf84bf05d088caec47c9bcab92"
+  }
+}

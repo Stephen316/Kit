@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "revision": "85d42c12d14238cc84fb94bf72f5ebf8df45a6e1",
+  "command": "uv run --locked --no-sync --project <trusted-development-checkout> python -B -m CaptureTools.Catalogue.SolidWorks.Telemetry.OpenLogProbe",
+  "exit_code": 0,
+  "wall_seconds": 21.320312699999704,
+  "writers": 8,
+  "records": 640,
+  "all_owned_exits_confirmed": true,
+  "native_cad_launched": false,
+  "success_failure_cleanup_callback_invoked_once": true,
+  "primary_failure_does_not_repeat_cleanup": true,
+  "telemetry_and_cleanup_errors_retained": true,
+  "incomplete_trailing_record_preserved_and_refused": true,
+  "source_hashes": {
+    "re/automation/CaptureTools/Catalogue/SolidWorks/ConfiguredCapture.cs": "7c68141e0fc41cfe9875396eebc5158b1511247b1f6ca60fde1b24adb18f5029",
+    "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/AnnularLifecycle.cs": "1fea1e97db6288a70ba17651a894e122f02e1cc414bd2c8ad321094a9ebe8b90",
+    "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/BuildProgram.cs": "dc78cf614dea9a1ec793a6342eb1de1e451d8c7425ab7b1912c47cf8aa260baf",
+    "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/DesktopRetained.cs": "6094a618411334a51006b0bb0350c571a918d166714dfd86105fe57c984c45d7",
+    "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/OpenSketchRead.cs": "52b6d8b49d74238caeab52a89d6fa8089a44ecd6f9eb60e9bede1fc9dcc23951",
+    "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/PhaseTiming.cs": "9f9d7845475450002e165fe0c22883d2a0dfdb08927bed2298c59ea3ee851eda",
+    "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/ProfileContours.cs": "53a33ff503e0f37cd31f09c9af14483999d71b5c020ae704f05fe7d98d81edcc",
+    "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/ProgramBatch.cs": "2f113b3023c12e2a911271fa3c4d0ed2af0e8dda71c3d08a165eaa1a44782bef",
+    "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/ProgramData.cs": "56e17b502a7c7c2ee2afbbed1c7caa73990a920b107d51b4a5cedc245634b9d9",
+    "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/ProgramEdit.cs": "b59574ac4b13e0fa91534e2b87a044e53f7a02a98212d793df2c7433e9db83ea",
+    "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/ProgramFrame.cs": "ad593d7514b58c6d2dd63cf86afc85570db72ee670934141accac3c8736b8f4d",
+    "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/ProgramMeasure.cs": "c7734e40f45a6776e4c173b4db5b9c9228af91328f25883dfc241549973abc57",
+    "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/ProgramPhases.cs": "23f5961c1c0c6786c72e936af6df291f7a6d632d5ee39365217cb61755650644",
+    "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/ProgramProfile.cs": "847566dd62f10a56c917d7db973f238d0b53dbd2128685b7b726844a6c756c1d",
+    "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/RevolveProgram.cs": "9251645bb71d9c42403746a2f979b823b015e40ff37176d34da41f4c8445e72a",
+    "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/RoutineServer.cs": "ce41d1227ccdc6b5404ca5487a89b6d8bda4efcb13670f631f9b34c171d01aad",
+    "re/automation/CaptureTools/Catalogue/SolidWorks/SolidOwner.cs": "501bea45b1bfe2cf4d2428d50f138b9c87febf56249e3e7c17d5547b926953b8",
+    "re/automation/CaptureTools/Catalogue/SolidWorks/Telemetry/OpenLogPeer.ps1": "2719d18a5d5b616e4852ad050f179e70f3cc66a5844059c61766c165583bef52",
+    "re/automation/CaptureTools/Catalogue/SolidWorks/Telemetry/OpenLogProbe.py": "316decd10e883556eadc7d7daea0a5519a55032c64f6402707601a9dc4e5e558",
+    "re/automation/CaptureTools/SolidWorksAuthoring/SolidWorksCapture.cs": "8c8ace61ff9d6f958355dcd26c2fff0f7bc421169d12d32835425d958da7eeb8"
+  },
+  "limitations": [
+    "compiled production emitter and real Windows process/mutex/filesystem boundary; callback is an owned fixture, not a native COM document",
+    "native document closure and fresh native operation are separate acceptance obligations",
+    "frozen historical candidate and active qualification source were not modified"
+  ]
+}

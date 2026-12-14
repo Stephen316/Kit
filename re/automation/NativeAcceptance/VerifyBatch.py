@@ -1,3 +1,4 @@
+from concurrent.futures import ThreadPoolExecutor
 from contextlib import contextmanager
 import hashlib
 import json
@@ -150,7 +151,7 @@ def DesktopRetryCandidate(entry):
     )
 
 
-def VerifyBatch(root, application, samples, output, *, local_only=False, local_measure=None, prepare_cases=None, partial_desktop_cases=False):
+def VerifyBatch(root, application, samples, output, *, local_only=False, local_measure=None, prepare_cases=None, partial_desktop_cases=False, overlap_closing_control=False):
     if local_measure is not None and (not local_only or application != "solidworks"):
         raise ValueError("owned desktop measurement requires local SOLIDWORKS verification")
     measure = local_measure if local_measure is not None else MeasureFile
@@ -158,6 +159,8 @@ def VerifyBatch(root, application, samples, output, *, local_only=False, local_m
         raise ValueError("batched reopen requires local owned measurements")
     if partial_desktop_cases and prepare_cases is None:
         raise ValueError("partial desktop cases require a batched owned SOLIDWORKS provider")
+    if overlap_closing_control and not partial_desktop_cases:
+        raise ValueError("overlapping closing control requires owned desktop phase verification")
     if not local_only:
         from NativeAcceptance.RemoteBatch import RemoteBatch
 
@@ -228,6 +231,20 @@ def VerifyBatch(root, application, samples, output, *, local_only=False, local_m
     last_end = None
     desktop_processes = OwnedDesktopProcesses() if partial_desktop_cases else None
     retry_candidate_indexes = set()
+    closing_executor = None
+    closing_measurement = None
+
+    def MeasureClosingControl():
+        with closing(measure(application, availability, control, suffix, "control")) as measurement:
+            return next(measurement)[1]
+
+    def NativePhasesFinished():
+        nonlocal closing_executor, closing_measurement
+        if closing_measurement is not None:
+            raise ValueError("desktop phases published completion more than once")
+        closing_executor = ThreadPoolExecutor(max_workers=1, thread_name_prefix="desktop-closing-control")
+        closing_measurement = closing_executor.submit(MeasureClosingControl)
+
     try:
         with closing(measure(application, availability, control, suffix, "control")) as measurement:
             _, before = next(measurement)
@@ -241,7 +258,10 @@ def VerifyBatch(root, application, samples, output, *, local_only=False, local_m
             raise ValueError("starting control failed; native verification batch is invalid")
         process_ids.add(before["pid"])
         build = before["build"]
-        case_measures = prepare_cases(samples) if prepare_cases is not None else None
+        case_measures = (
+            prepare_cases(samples, on_native_complete=NativePhasesFinished)
+            if overlap_closing_control else prepare_cases(samples) if prepare_cases is not None else None
+        )
         if partial_desktop_cases and not callable(case_measures):
             raise ValueError("desktop case preparation did not return an owned measurement provider")
         owned_sessions = {}
@@ -391,9 +411,10 @@ def VerifyBatch(root, application, samples, output, *, local_only=False, local_m
         report["error"] = f"{type(error).__name__}: {error}"[:2048]
     finally:
         try:
-            with closing(measure(application, availability, control, suffix, "control")) as measurement:
-                _, after = next(measurement)
-                report["controls"]["after"] = Persist("control-after", after)
+            after = MeasureClosingControl() if closing_measurement is None else closing_measurement.result()
+            if overlap_closing_control:
+                report["closing_control_overlapped"] = closing_measurement is not None
+            report["controls"]["after"] = Persist("control-after", after)
             healthy = before_healthy and HealthyControl(after) and (partial_desktop_cases or after["pid"] not in process_ids) and after["build"] == build
             if partial_desktop_cases:
                 after_life = DesktopIdentity(after, control_digest, None, ("measure",))
@@ -408,6 +429,9 @@ def VerifyBatch(root, application, samples, output, *, local_only=False, local_m
             healthy = False
             after_evidence = report["controls"].get("after", {}) if partial_desktop_cases else {}
             report["controls"]["after"] = {**after_evidence, "status": "failed", "error": str(error)[:2048]}
+        finally:
+            if closing_executor is not None:
+                closing_executor.shutdown(wait=True)
         try:
             current = {str(path): FileHash(path) for base in (root / "src", root / "re/automation/NativeAcceptance") for path in base.rglob("*.py")}
             stable = sources == current and (not partial_desktop_cases or Revision(root) == revision)

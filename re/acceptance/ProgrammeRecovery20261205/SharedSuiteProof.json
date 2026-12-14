@@ -1,0 +1,22 @@
+{
+  "fixture": "explicitly configured original terminal programme checkpoint store",
+  "hosted_ci_capability": "explicit skip when original corpus is not configured",
+  "native_cad_launched": false,
+  "observed_console": "1 passed in 132.34s",
+  "original_preservation": "before/after equality asserted by full controller harness",
+  "runtime_source": "45c43f58d94de87dc92ef86db62d736c2fa379d5",
+  "schema": 1,
+  "source_helper_sha256": "599374415ac94c20ff0fd8e7ffc25df12f19f38cd77d3e2322b62abd386bb9d7",
+  "suite": "tests/Research/Inference/Scope/CatalogueCheckpointReplayTests.py",
+  "test_source_sha256": "6ac72a7e718a00f151e110763f13253659f06e77c620d251a401349b714c9e8d",
+  "tests": {
+    "errors": "0",
+    "failures": "0",
+    "name": "pytest",
+    "skipped": "0",
+    "tests": "1",
+    "time": "132.303",
+    "timestamp": "2026-12-05T03:05:18.888371+00:00"
+  },
+  "xml_sha256": "f5045724972df6fa0c0c41ab1de4d27d6309ca21b1b565648953f024b84e12e9"
+}

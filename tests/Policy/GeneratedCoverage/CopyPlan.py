@@ -27,7 +27,12 @@ def CopyPlan(
         assert Path(CopiedPath).is_file()
     LinkPath = TempPath / "Documentation/Planning/Links.json"
     LinkData = JsonTools.loads(LinkPath.read_text())
-    LinkData["ExtraTasks"][0]["Blocker"] += " Coverage process boundary verification"
+    if CaseName != "baseline":
+        LinkData["ExtraTasks"][0][
+            "Blocker"
+        ] += " Coverage process boundary verification"
+    if CaseName == "oversize":
+        LinkData["ExtraTasks"][0]["Exit"] += "x" * 160001
     if CaseName == "budget":
         LinkData["ExtraTasks"][0]["Exit"] += " Coverage process budget boundary"
     if CaseName.startswith("view"):

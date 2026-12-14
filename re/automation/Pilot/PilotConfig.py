@@ -8,7 +8,7 @@
 
 import sys
 
-from InferenceRunner import FIELD_KIND, GAP_KIND, RESCAN_KIND, result_schema
+from InferenceRunner import FIELD_KIND, GAP_KIND, RESCAN_KIND, LAYOUT_KIND, result_schema
 from Pilot.PilotFiles import WriteRecord
 
 
@@ -42,7 +42,7 @@ def PilotConfig(
             Rescan["group_max_members"] = GroupMaxMembers
     Registry = WriteRecord(
         Directory / "Registry.json",
-        {"runners": {FIELD_KIND: Entry, GAP_KIND: Entry, RESCAN_KIND: Rescan}},
+        {"runners": {FIELD_KIND: Entry, GAP_KIND: Entry, RESCAN_KIND: Rescan, LAYOUT_KIND: Entry}},
     )
     Config = WriteRecord(
         Directory / "Supervisor.json",

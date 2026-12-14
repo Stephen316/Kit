@@ -1,13 +1,58 @@
 # Conversion completion backlog
 
+Task `A08-InvestigatorLifecycle` repairs bounded progress carry-over, operator objective admission and future proposal checkout materialization.
+Codex owns the separate repair, dependent on PR #545's exact final revision.
+The [owning register](../Reference/Research/AutomationSteps.md#a08-investigatorlifecycle) retains its scope, delivery and exit requirements.
+The original campaign remains stopped with all 174 cumulative charges intact.
+This work changes no production support boundary or SDK/native semantics.
+
+Task `A08-InvestigatorLoader`, owned by Codex `/root`, connects PR #541's investigator to PR #542's separate local loader capability.
+The [owning register](../Reference/Research/AutomationSteps.md#a08-investigatorloader) records dependencies, delivery and exit requirements.
+The [change entry](../Changes/Research/Investigator/AuthenticatedLoaderQueries.md) preserves the distinction between static evidence and unproven field semantics.
+This integration does not broaden production conversion support.
+
+Task `A08-ResearchInvestigator` is active on `codex/research-investigator`, owned by verified publishing account Stephen316 and the delegated Codex implementation session.
+The [owning register](../Reference/Research/AutomationSteps.md#a08-researchinvestigator) records the iterative investigator scope, dependent on PR #540.
+This research controller does not change the production boundary.
+
+Task `A08-SharedRepairWait` is active, owned by Codex `/root` on `codex/shared-repair-wait`.
+The [owning register](../Reference/Research/AutomationSteps.md#a08-sharedrepairwait) records the shared-lock scheduling fix, dependent on PR #539.
+
+Task `A08-ReaderRecovery` is checking in [PR #539](https://github.com/TryUniCAD/Kit/pull/539), owned by Codex `/root` on `codex/solidworks-reader-recovery`.
+The [owning register](../Reference/Research/AutomationSteps.md#a08-readerrecovery) records the bounded reader and automatic isolated tooling repair scope, depending on PR #538.
+Production support and native acceptance remain unchanged.
+
+Task `A08-CapturePriority` is active, owned by Codex `/root` on `codex/solidworks-capture-priority`.
+It adds independent native capture and repair scheduling on unmerged PR #536 through [PR #538](https://github.com/TryUniCAD/Kit/pull/538).
+The [owning register](../Reference/Research/AutomationSteps.md#a08-capturepriority) records dependencies and exit conditions.
+The [change entry](../Changes/Research/Supervisor/Catalogue/CapturePriorityScheduling.md) describes the operational boundary.
+This work does not complete B13 or change the roadmap's production support boundary.
+
 `A08c-SolidWorksFailureDiagnostics` is checking in [PR #478](https://github.com/TryUniCAD/Kit/pull/478).
 The [automation register](../Reference/Research/AutomationSteps.md#status-and-ownership) owns its configured capture diagnostic scope and remaining native evidence.
 The production conversion boundary is unchanged.
+
+Codex owns A10-CatalogueReplaySpeed on codex/solidworks-replay-speed. It depends on PR #526 and requires shared baseline caching, isolated batch replay and bounded request reservations. See [the change](../Changes/Research/Readers/Catalogue/CachedBatchReplay.md).
+
+Codex owns [A10-CatalogueGapReplay](../Reference/Research/AutomationSteps.md#a10-cataloguegapreplay) on `feat/solidworks-codex-gap-replay`.
+The active scope groups SOLIDWORKS reader gaps, requests opt-in Codex proposals and replays retained files before further native work.
+Delivery is [PR #522](https://github.com/TryUniCAD/Kit/pull/522).
+The [unattended follow-up](../Changes/Research/Readers/Catalogue/UnattendedCatalogueRepairs.md) connects a standing host profile and saved-case intake to the same programme.
+The [saved comparison follow-up](../Changes/Research/Readers/Catalogue/SavedFailureComparisons.md) supplies deterministic expected and actual values to the local report, authorized Codex requests and offline replay.
+It depends on the catalogue programme, sealed replay receipts and the pinned offline codec qualification image.
+Exit requires grouped requests, saved-file comparison and durable resume evidence for the delivered revision.
+
+`A08c-SketchG2` is checking the bounded saved point-distance record/reference grammar under its [owning register](../../re/automation/Acceptance/SketchG2Decode/Task.json). Codex owns this scope on the PR #497 decoder baseline; [measured evidence](../../re/automation/Acceptance/SketchG2Decode/ProcessProof.json) retains 64 unchanged public outputs and unfinished feature/portable requirements. Its separate delivery [PR #518](https://github.com/TryUniCAD/Kit/pull/518) is a draft with current-revision gates pending. This does not complete B03 or a feature family.
 
 `A08c-SolidWorksOpenRetry` is checking in the [automation register](../Reference/Research/AutomationSteps.md#status-and-ownership).
 It adds bounded native startup recovery and stage measurements to the continuous capture dependency in PR #288.
 
 ## Purpose and authority
+
+The active [A03 SQLite contention child](../Reference/Research/AutomationSteps.md#a03-sqlitecontentionrecovery)
+repairs controller transaction recovery in a separate PR based on #554.
+Its disposable process evidence does not close B13's operating pilot or establish the historical crash's exact SQLite cause.
+Live project synchronization and current-head remote gates remain pending as recorded in the owning register.
 
 `A08c-ContinuousSolidWorks` is checking under the [automation register](../Reference/Research/AutomationSteps.md#status-and-ownership).
 Codex owns persistent research capture and document reopening on `codex/solidworks-capture-batching`.
@@ -122,6 +167,17 @@ Dependencies are the existing interchange codec and public document APIs.
 The exit requires identical canonical JSON, preserved validation and compatibility behavior, current-head CI, and configured review.
 The [change entry](../Changes/Research/Readers/Performance/RecordLayoutCache.md) records the paired measurements and verification.
 This task does not change the supported format boundary or close B14 release qualification.
+
+## A08-CATALOGUE-FAILURE-CACHE
+
+Codex owns immutable research decode caching and selective retained-capture replay on `codex/batched-failure-recovery`.
+Delivery is [PR 482](https://github.com/TryUniCAD/Kit/pull/482), based on the validated controller and retry integration.
+The [owning register](../Reference/Research/AutomationSteps.md#a08-catalogue-failure-cache) retains its dependencies and exit condition.
+Source-bound schema-2 checks passed on eight retained archives, including actual PR 476 SDK invalidation and refusal guards.
+All 448 issues remain unresolved, and the original evidence hashes stayed unchanged.
+Current-head CI and configured approval remain required.
+Model repair is not configured, and general native failure classification remains open.
+This delivery does not change the production snapshot or complete B13.
 
 ## Important gap boundaries
 
@@ -706,6 +762,11 @@ Whole-source admission, writing, and measured native acceptance remain open.
 
 ## Shared research queue coordination
 
+Task `A08-RetainedOwnerOperator` owns the separately delivered read-only investigator boundary under the [automation register](../Reference/Research/AutomationSteps.md#a08-retainedowneroperator).
+It depends on PRs #541–#544 and preserves the exhausted original static attempt and existing production boundary.
+The [change entry](../Changes/Research/Investigator/RetainedOwnerEvidence.md) records process evidence and remaining qualification gaps.
+This delivery does not complete B02, B03, B05 or B13.
+
 Task `A08b-SharedQueue` is active in the [owning register](../Reference/Research/AutomationSteps.md#a08b-sharedqueue-shared-research-requests-and-advice-budgets).
 Codex owns `codex/shared-research-queue`; delivery is [PR #272](https://github.com/TryUniCAD/Kit/pull/272).
 Dependencies are the existing controller, supervisor, priority scheduler and optional advisor integration.
@@ -934,3 +995,82 @@ B02, B03, B05 and the production support boundary remain unchanged.
 
 PR #530 integrates lifecycle main `679457827236f2ed79ebfb46614cc16e20149c8f` with both source histories and all original evidence retained.
 The [owning register](../Reference/Research/AutomationSteps.md#a08c-catalogueintegration) records process proof and current delivery gates.
+
+## Catalogue source evidence transport
+
+Task `A04-CatalogueNativeEvidence` is active in the [owning register](../Reference/Research/AutomationSteps.md#a04-cataloguenativeevidence--bound-catalogue-source-observations).
+Codex owns the offline report binding repair on `codex/native-capture-evidence-binding`; delivery is [PR #471](https://github.com/TryUniCAD/Kit/pull/471).
+Accepted capture receipts, selected native bundles and hash-bound reports are prerequisites.
+Exit requires real worker transport coverage, revision-bound capture replay and current PR readiness.
+This scope preserves native-only and output acceptance gaps and does not change the production snapshot.
+
+### B02-SW-EXTRUSION-PRIMARY-CONSUMPTION
+
+Task `A04-ExtrusionPrimaryConsumption` is checking, owned by Codex on
+`codex/native-depth-mismatch`. It depends on accepted native catalogue evidence
+and PR #471's binding transport. Scope: consume the existing selected primary
+length and its native-copy offset together. Delivery is [PR #472](https://github.com/TryUniCAD/Kit/pull/472).
+Exit: revision-bound worker replay, public-reader regressions, current PR CI and
+configured review. The 223-source replay changed 24 primary-depth mismatches to
+matches while retaining all qualification gaps. The existing native-offset
+selection policy remains unproven as a general ownership rule.
+[Evidence and remaining requirements](../../re/solidworks/DepthPrimary/Findings.md).
+
+### A08h-TrialGroupedFreshReopens
+
+Task `A08h-TrialGroupedFreshReopens` is checking. Codex owns the
+`codex/trial-first-reopens` branch and groups saved edits by desktop trial.
+It depends on [PR #466](https://github.com/TryUniCAD/Kit/pull/466) for paired
+writer receipts, streamed readiness and fresh verification worker ownership.
+Delivery is [PR #481](https://github.com/TryUniCAD/Kit/pull/481), tracked through
+the [organization project](https://github.com/orgs/TryUniCAD/projects/1).
+The parent agent owns the licensed Windows desktop. Exit requires real process
+validation of grouping, index preservation, no early receipts and a matched
+native timing run. See [trial-grouped verification](../Changes/Research/Encoder/Desktop/TrialGroupedFreshReopens.md).
+
+The combined source completed 24 native trials in 742.026 seconds. Provisional
+results appeared 139.365 seconds apart, with final results gated by the healthy
+closing control and exact receipts. Current-revision CI and review are pending.
+
+### A08h-DesktopMeasurementReuse
+
+Codex owns campaign-scoped writer input and body-scoped native edge reuse on
+`codex/trial-measurement-reuse`. Delivery is [PR #485](https://github.com/TryUniCAD/Kit/pull/485),
+dependent on [PR #481](https://github.com/TryUniCAD/Kit/pull/481). Verification
+uses the licensed Windows desktop. All 24 trials at `4b62d9eed` passed native
+reopen and receipt verification. The [measurement record](../Changes/Research/Encoder/Desktop/DesktopMeasurementReuse.md)
+gives direct writer parity, tamper refusal, exact geometry and campaign timings.
+The bounded task is checking pending current-head CI and configured review.
+
+## A08-ProgrammeRecoveryComposition
+
+Codex owns the bounded programme recovery integration on `codex/programme-cache-delivery`, delivered through [PR 493](https://github.com/TryUniCAD/Kit/pull/493).
+It depends on frozen programme `bdc44435` and source PRs 482, 488, 489 and 490.
+The [owning register](../Reference/Research/AutomationSteps.md#a08-programmerecoverycomposition) retains its scope and exit.
+The [composition entry](../Changes/Research/Supervisor/Catalogue/Recovery/CatalogueProgrammeRecoveryComposition.md) links source-bound controller and process evidence.
+Runtime `45c43f58d` passed current, recovered-checkpoint and legacy replay while preserving all unresolved flags and original hashes.
+Shared-suite coverage requires the original configured corpus.
+Current-head CI, configured approval and independent fresh native acceptance remain separate gates.
+This integration does not change the production support boundary or complete B13.
+
+### Bounded fillet research qualification
+
+Task `A08c-FilletQualification`, owned by Codex `/root/resume_native`, delivers [PR494](https://github.com/TryUniCAD/Kit/pull/494), stacked on PR493 and depending on PR492's builder. Four source427 qualification cases passed the declared desktop-group native contract; all eight owners used planned observed force stops and all four decodes remain unresolved. The [composition entry](../Changes/Research/Catalogue/FilletQualificationComposition.md) links the immutable 20-archive/48-witness audit and acceptance limits. Current delivery CI/configured review remain pending. Discovery promotion, portable conversion and production format support remain unfinished.
+
+The bounded [final programme candidate](../Changes/Research/Supervisor/Catalogue/Recovery/FinalProgrammeCandidate.md) is delivered in [PR496](https://github.com/TryUniCAD/Kit/pull/496), owned by Stephen316/Codex. It composes approved reserved-mode planning onto PR494 and retains existing native sources. Its planning, strict source refusal and immutable reader replay evidence do not qualify portable semantics or new native outputs; future source-pinned cases remain native-owner work.
+
+Task `A08-DecoderRootCauses`, owned by Stephen316/Codex, repairs only fabricated chamfer termination metadata. The [measured entry](../Changes/Conversion/Solidworks/Readers/Metadata/AbsentTerminationMetadata.md) records 16 repairs and 22 unchanged archive controls. All broader semantics, including captured chamfer mode/angle disagreement, remain unresolved; current-head delivery gates are pending.
+
+### A08h-FairDesktopTrialComparison
+
+Codex owns the matched desktop trial report on `codex/fair-trial-comparison`.
+Delivery is [PR #504](https://github.com/TryUniCAD/Kit/pull/504), stacked on [PR #485](https://github.com/TryUniCAD/Kit/pull/485).
+The exit evidence is a four-run before/after series and an audit of every original, fresh reopen and writer receipt.
+The [comparison](../Changes/Research/Encoder/Desktop/FairDesktopTrialComparison.md) records 96 passing research trials and a 5.0% reduction in mean command time.
+The report is in review.
+
+Task `A08-SimpleHoleDecoder`, owned by Stephen316/Codex, groups the preserved retest findings through the [diagnostic entry](../Changes/Research/Readers/Holes/SimpleHoleDecoderCensus.md). All twenty decodes remain unresolved; no production decoder repair is proven. Loader ownership evidence and current-head delivery gates remain separate requirements.
+
+[A08d reader-writer correction](../Reference/Research/AutomationSteps.md#reader-and-writer-correction-dispatch), owned by Codex in PR #532 with controller PR #533, now has bounded live failure-to-candidate-to-next-passing-batch evidence for the saved-carrier reader defect. The [live proof](../../re/automation/Acceptance/ReaderWriterLiveCorrection20261207/Proof.json) does not close catalogue coverage, arbitrary writer repair, full format conversion, current PR gates or the still-running overnight duration.
+
+Saved-edit readback repair is active under [A04-SavedEditTypedIntent](../Reference/Research/AutomationSteps.md#a04-savededittypedintent-shared-carrier-dispatch), owned by Codex on `codex/saved-edit-typed-intent`. Its eight-case offline replay does not establish fresh native acceptance or broaden the supported production conversion boundary.

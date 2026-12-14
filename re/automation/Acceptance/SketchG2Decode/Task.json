@@ -1,0 +1,53 @@
+{
+  "scope": "A08c-SketchG2",
+  "owner": "/root/resume_native/diagnose_cf3_native",
+  "status": "checking",
+  "baseline_revision": "fef053f7d7ff3f09fb457c9d734ae4b937fe6042",
+  "scope_description": "Prove the shared positive sgSketch val_g2 field grammar against pinned non-scale controls and exact-host loader authority without relaxing strict unsupported guards",
+  "dependencies": [
+    "PR497 reader baseline",
+    "native producer 3ccf169f7d94b8e9d2556c1e855678ab46a86d8f",
+    "A08c-ScaleBodyDecode separately owns moScale suffix"
+  ],
+  "delivery_pr": "https://github.com/TryUniCAD/Kit/pull/518",
+  "exit_condition": "Loader-proven bounded grammar, authentic training and held-out controls, strict unsupported negative controls and full-output preservation through real reader process boundaries; no portable qualification claim",
+  "native_oracle_owner": "/root/resume_native",
+  "scratch": "D:/KitRuns/Pending14Decoder20261205",
+  "publication": "Draft PR518 published; source CI repair in progress",
+  "next_blocker": "Remote current-head CI and actual configured approval remain pending; draft retained; unrelated grammars and portable qualification unfinished",
+  "actual_verification": {
+    "receipt": "D:/KitRuns/Pending14Decoder20261205/PointDistanceProduction03.Receipt.json",
+    "exit_code": 0,
+    "seconds": 3.3068997,
+    "complete_point_records": 4,
+    "complete_reference_handles": 4,
+    "circle_controls_parsed": 2,
+    "whole_fillet_graphs": "strict refusal at Fillet_c schema 1",
+    "research_overrides": false,
+    "native_executed": false,
+    "portable_qualification": false
+  },
+  "preservation_proof": {
+    "point_records": 92,
+    "genuine_unknown_controls": 2,
+    "archives": 64,
+    "receipt_sha256": "f15967b003f2b57472429c50389f23d8f48db6448e9aae50b88dec919b22446a",
+    "native_executed": false,
+    "strict_refusals": 6,
+    "public_documents_byte_identical": 64,
+    "originals_unchanged": true,
+    "reference_handles": 92,
+    "typed_progress": 46
+  },
+  "implementation_revision": "5886b8f384b2c4e1d92af6c5b0d4a3c904bec51a",
+  "readiness": "Draft; remote CI/current-head configured review and queue acceptance pending; no merge/queue authorization",
+  "prior_review": {
+    "head": "610599cc990d61ef24dc27d5c2e55480f03867a4",
+    "state": "COMMENTED",
+    "report": "neutral",
+    "score": "5/5 scoped diff",
+    "findings": 0,
+    "approval_blocker": "PR remains draft",
+    "identity_verified": true
+  }
+}

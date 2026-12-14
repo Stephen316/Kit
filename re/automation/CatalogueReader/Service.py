@@ -3,7 +3,7 @@ from threading import Event, Thread
 from uuid import uuid4
 
 from CatalogueReader.Claim import ClaimCancelled, ReaderClaim
-from CatalogueReader.Config import configure_reader, uses_solidworks
+from CatalogueReader.Config import configure_reader, configure_workers, parallel_workers, uses_solidworks
 from CatalogueReader.Budget import ReaderBudget
 from InferenceSession import read_session
 from Sessions import read_bounded, write_private
@@ -11,7 +11,7 @@ from SolidworksReadClient import SolidworksReadClient
 
 
 class CatalogueReader:
-    def __init__(self, directory, root, config, reserve=None):
+    def __init__(self, directory, root, config, reserve=None, *, parallel=True):
         self.directory = Path(directory).resolve()
         self.root = Path(root).resolve()
         self.config = Path(config).resolve()
@@ -25,9 +25,19 @@ class CatalogueReader:
         self.reserve = reserve
         self.reserved_memory = 0
         self.cancelled = None
+        self.parallel = parallel
 
     def __enter__(self):
         if not uses_solidworks(self.directory):
+            return self
+        workers = parallel_workers(self.config) if self.parallel else 1
+        if workers > 1:
+            self.config = configure_workers(self.config, self.directory / "ReaderWorkers" / uuid4().hex)
+            write_private(self.directory / "SolidworksReaderPool.json", {
+                "mode": "worker_processes", "worker_ceiling": workers,
+                "memory_accounting": "supervisor_session_process_group",
+                "shared_reader": False, "configuration": str(self.config),
+            })
             return self
         self.endpoint = self.directory / "ReaderSessions" / uuid4().hex
         self.endpoint.mkdir(mode=0o700, parents=True)

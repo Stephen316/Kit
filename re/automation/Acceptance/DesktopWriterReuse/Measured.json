@@ -1,0 +1,59 @@
+{
+  "revision": "4b62d9eedbe657cbc385e4d1317eb2f040c35ade",
+  "batch_sha256": "733725a56780ce19f25e4bf0975ca0e03e7fa69c1307685f2fbcb9a7e5b3b96c",
+  "native_verification_sha256": "85df51ff73a1907c8c80f4a9813b268ffcb31276d761e18834832277fda67e37",
+  "elapsed_seconds": 742.026,
+  "verified_trials_per_hour": 116.438,
+  "passed_trials": 24,
+  "native_cases": 96,
+  "passing_native_cases": 96,
+  "healthy_controls": true,
+  "sources_unchanged": true,
+  "writer_receipts": 48,
+  "writer_source_reuse": 24,
+  "outer_control_to_last_reopen_seconds": 668.976,
+  "accumulated_process_seconds": {
+    "author": 153.6,
+    "edit": 407.17,
+    "measure": 23.47,
+    "reopen": 187.95
+  },
+  "all_owned_exits_confirmed": true,
+  "operation_counts": {
+    "author": 4,
+    "reopen": 4,
+    "edit": 7,
+    "measure": 2
+  },
+  "stage_seconds": {
+    "build_seconds": 306.86,
+    "checks_and_receipts_seconds": 21.94,
+    "preparation_verification_overlap_seconds": 306.971,
+    "preparation_wall_seconds": 306.969,
+    "reader_decode_seconds": 5.998,
+    "reader_seconds": 8.578,
+    "total_seconds": 727.635,
+    "verification_seconds": 702.333,
+    "writer_and_staging_seconds": 22.373
+  },
+  "admission_wait_samples": {
+    "author_cooldown": 0,
+    "ceiling": 0,
+    "commit": 495,
+    "cpu": 0,
+    "exit_wait": 0,
+    "memory": 0,
+    "native_retry_cooldown": 0,
+    "sharing_cooldown": 0,
+    "startup": 11
+  },
+  "peak_native_work_instances": 2,
+  "minimum_available_commit_gib": 4.91,
+  "commit_limit_gib": 33.893,
+  "converted": false,
+  "first_provisional_native_reopen_seconds": 549.9,
+  "first_passed_trial_seconds": 728.144,
+  "slowest_passed_trial_seconds": 740.477,
+  "provisional_count": 24,
+  "first_to_last_provisional_seconds": 139.365
+}

@@ -1,0 +1,391 @@
+diff --git a/Documentation/Changes/Research/Readers/Promotion/SavedCarrierFix.md b/Documentation/Changes/Research/Readers/Promotion/SavedCarrierFix.md
+new file mode 100644
+index 0000000000000000000000000000000000000000..3cd17e8f305a54cc09f4f91abacc48a9c125ae11
+--- /dev/null
++++ b/Documentation/Changes/Research/Readers/Promotion/SavedCarrierFix.md
+@@ -0,0 +1,5 @@
++# SavedCarrierFix
++
++The independently traced kind 133 TRIMMED_CURVE and kind 141 GEOMETRIC_OWNER already exist in Current/Attributed/AttributedShapes.py, matching exact loader descriptors. Their existing layouts must be shared with ordinary KKernelShapes dispatch, preserving field order, pointer classes, attributed roster and existing graph/body guards. Move the two existing MakeXmtShape declarations into a new Fields/CarrierShapes.py with immutable KCarrierShapes; import that mapping into KernelShapes, and make AttributedShapes select the same shared entries. Do not copy captured bytes, fit values to this profile, skip records, weaken pointer or ownership checks, round dimensions, or strip feature names. Preserve existing license notices and copy the full existing AttributedShapes SPDX header onto the new shared file. Preserve unrelated behavior. Add the repository mandatory rationale comment immediately above every new declaration or module binding. The corroborated discovery checks the complete graph and 1250 typed pointers. Held-out expectations come from independent native saved-reopen measurements.
++
++public reader qualification passed 7 pinned cases. The original codec passed 0. Format evidence: `re/solidworks/records/SavedActiveOwnerBoundary.md`. Base `2a0aff194d1b6332d410282c24038788c91d0244`, evidence receipt `0349c615304a5adf0ac4dfce6d80eee6290e69c2a4e6b50580d3a5b7c748bca9`, qualification image `sha256:3332e20a8a9a6cc89dbf05a3cd7c81f0fb19ae84bf56040ccda2d25a789f84d5`.
+diff --git a/re/automation/CodecPromotion/Cases/SavedCarrierFix.json b/re/automation/CodecPromotion/Cases/SavedCarrierFix.json
+new file mode 100644
+index 0000000000000000000000000000000000000000..edbe93b5da5dafc7675f2612447ce422176ac511
+--- /dev/null
++++ b/re/automation/CodecPromotion/Cases/SavedCarrierFix.json
+@@ -0,0 +1,209 @@
++{
++  "mode": "reader",
++  "target_suffix": "",
++  "cases": [
++    {
++      "file": "re/solidworks/SavedEdit20261207/Cases/Case01.SLDPRT",
++      "sha256": "b83acc6d30a3e5dff8025e20d91f190fff15ef9dc7d46b9b79875f6456d2691e",
++      "expect": {
++        "/document/parameters/$tuple/0/value/value": 10.703000000000003,
++        "/document/feature_timeline/$tuple/25/operation/value": "create",
++        "/document/bodies/$tuple/0/topology/volume": 8048.656000000003,
++        "/document/bodies/$tuple/0/topology/face_count": 9,
++        "/document/bodies/$tuple/0/topology/edge_count": 21,
++        "/document/bodies/$tuple/0/topology/vertex_count": 14,
++        "/document/bodies/$tuple/0/attributes/solidworks.body_centroid_mm/$tuple/0": 2.318484042553192,
++        "/document/bodies/$tuple/0/attributes/solidworks.body_centroid_mm/$tuple/1": 2.0166223404255312,
++        "/document/bodies/$tuple/0/attributes/solidworks.body_centroid_mm/$tuple/2": 5.351500000000001,
++        "/document/sketches/$tuple/0/entities/$tuple/0/geometry/end/x": -9.0,
++        "/document/sketches/$tuple/0/entities/$tuple/0/geometry/end/y": -12.0,
++        "/document/sketches/$tuple/0/entities/$tuple/1/geometry/end/x": 12.0,
++        "/document/sketches/$tuple/0/entities/$tuple/1/geometry/end/y": -10.0,
++        "/document/sketches/$tuple/0/entities/$tuple/2/geometry/end/x": 21.0,
++        "/document/sketches/$tuple/0/entities/$tuple/2/geometry/end/y": 2.0,
++        "/document/sketches/$tuple/0/entities/$tuple/3/geometry/end/x": 17.0,
++        "/document/sketches/$tuple/0/entities/$tuple/3/geometry/end/y": 15.0,
++        "/document/sketches/$tuple/0/entities/$tuple/4/geometry/end/x": 2.0,
++        "/document/sketches/$tuple/0/entities/$tuple/4/geometry/end/y": 11.0,
++        "/document/sketches/$tuple/0/entities/$tuple/5/geometry/end/x": -4.0,
++        "/document/sketches/$tuple/0/entities/$tuple/5/geometry/end/y": 19.0,
++        "/document/sketches/$tuple/0/entities/$tuple/6/geometry/end/x": -16.0,
++        "/document/sketches/$tuple/0/entities/$tuple/6/geometry/end/y": 4.0
++      }
++    },
++    {
++      "file": "re/solidworks/SavedEdit20261207/Cases/Case02.SLDPRT",
++      "sha256": "d6379c1fa6918d499e6fbc832533938eb4fc35eb4a35c8f9da2f2c3fef00eadc",
++      "expect": {
++        "/document/parameters/$tuple/0/value/value": 13.541,
++        "/document/feature_timeline/$tuple/25/operation/value": "create",
++        "/document/bodies/$tuple/0/topology/volume": 10182.832,
++        "/document/bodies/$tuple/0/topology/face_count": 9,
++        "/document/bodies/$tuple/0/topology/edge_count": 21,
++        "/document/bodies/$tuple/0/topology/vertex_count": 14,
++        "/document/bodies/$tuple/0/attributes/solidworks.body_centroid_mm/$tuple/0": 2.318484042553192,
++        "/document/bodies/$tuple/0/attributes/solidworks.body_centroid_mm/$tuple/1": 2.0166223404255312,
++        "/document/bodies/$tuple/0/attributes/solidworks.body_centroid_mm/$tuple/2": 6.7705,
++        "/document/sketches/$tuple/0/entities/$tuple/0/geometry/end/x": -9.0,
++        "/document/sketches/$tuple/0/entities/$tuple/0/geometry/end/y": -12.0,
++        "/document/sketches/$tuple/0/entities/$tuple/1/geometry/end/x": 12.0,
++        "/document/sketches/$tuple/0/entities/$tuple/1/geometry/end/y": -10.0,
++        "/document/sketches/$tuple/0/entities/$tuple/2/geometry/end/x": 21.0,
++        "/document/sketches/$tuple/0/entities/$tuple/2/geometry/end/y": 2.0,
++        "/document/sketches/$tuple/0/entities/$tuple/3/geometry/end/x": 17.0,
++        "/document/sketches/$tuple/0/entities/$tuple/3/geometry/end/y": 15.0,
++        "/document/sketches/$tuple/0/entities/$tuple/4/geometry/end/x": 2.0,
++        "/document/sketches/$tuple/0/entities/$tuple/4/geometry/end/y": 11.0,
++        "/document/sketches/$tuple/0/entities/$tuple/5/geometry/end/x": -4.0,
++        "/document/sketches/$tuple/0/entities/$tuple/5/geometry/end/y": 19.0,
++        "/document/sketches/$tuple/0/entities/$tuple/6/geometry/end/x": -16.0,
++        "/document/sketches/$tuple/0/entities/$tuple/6/geometry/end/y": 4.0
++      }
++    },
++    {
++      "file": "re/solidworks/SavedEdit20261207/Cases/Case03.SLDPRT",
++      "sha256": "0b7d019a93b6ec49da8dab607812a7b1da352eec9e33df841e9f0d234b9f789d",
++      "expect": {
++        "/document/parameters/$tuple/0/value/value": 20.603,
++        "/document/feature_timeline/$tuple/25/operation/value": "create",
++        "/document/bodies/$tuple/0/topology/volume": 15493.456000000004,
++        "/document/bodies/$tuple/0/topology/face_count": 9,
++        "/document/bodies/$tuple/0/topology/edge_count": 21,
++        "/document/bodies/$tuple/0/topology/vertex_count": 14,
++        "/document/bodies/$tuple/0/attributes/solidworks.body_centroid_mm/$tuple/0": 2.318484042553191,
++        "/document/bodies/$tuple/0/attributes/solidworks.body_centroid_mm/$tuple/1": 2.0166223404255317,
++        "/document/bodies/$tuple/0/attributes/solidworks.body_centroid_mm/$tuple/2": 10.3015,
++        "/document/sketches/$tuple/0/entities/$tuple/0/geometry/end/x": -9.0,
++        "/document/sketches/$tuple/0/entities/$tuple/0/geometry/end/y": -12.0,
++        "/document/sketches/$tuple/0/entities/$tuple/1/geometry/end/x": 12.0,
++        "/document/sketches/$tuple/0/entities/$tuple/1/geometry/end/y": -10.0,
++        "/document/sketches/$tuple/0/entities/$tuple/2/geometry/end/x": 21.0,
++        "/document/sketches/$tuple/0/entities/$tuple/2/geometry/end/y": 2.0,
++        "/document/sketches/$tuple/0/entities/$tuple/3/geometry/end/x": 17.0,
++        "/document/sketches/$tuple/0/entities/$tuple/3/geometry/end/y": 15.0,
++        "/document/sketches/$tuple/0/entities/$tuple/4/geometry/end/x": 2.0,
++        "/document/sketches/$tuple/0/entities/$tuple/4/geometry/end/y": 11.0,
++        "/document/sketches/$tuple/0/entities/$tuple/5/geometry/end/x": -4.0,
++        "/document/sketches/$tuple/0/entities/$tuple/5/geometry/end/y": 19.0,
++        "/document/sketches/$tuple/0/entities/$tuple/6/geometry/end/x": -16.0,
++        "/document/sketches/$tuple/0/entities/$tuple/6/geometry/end/y": 4.0
++      }
++    },
++    {
++      "file": "re/solidworks/SavedEdit20261207/Cases/Case04.SLDPRT",
++      "sha256": "458891cff51315da08f718348e33a013b4a69dba791dc8fb36657c9e2380acde",
++      "expect": {
++        "/document/parameters/$tuple/0/value/value": 10.703000000000003,
++        "/document/feature_timeline/$tuple/17/operation/value": "create",
++        "/document/bodies/$tuple/0/topology/volume": 8048.656000000003,
++        "/document/bodies/$tuple/0/topology/face_count": 9,
++        "/document/bodies/$tuple/0/topology/edge_count": 21,
++        "/document/bodies/$tuple/0/topology/vertex_count": 14,
++        "/document/bodies/$tuple/0/attributes/solidworks.body_centroid_mm/$tuple/0": 2.3184840425531905,
++        "/document/bodies/$tuple/0/attributes/solidworks.body_centroid_mm/$tuple/1": 2.0166223404255312,
++        "/document/bodies/$tuple/0/attributes/solidworks.body_centroid_mm/$tuple/2": 5.351500000000001,
++        "/document/sketches/$tuple/0/entities/$tuple/0/geometry/end/x": -9.000000000000002,
++        "/document/sketches/$tuple/0/entities/$tuple/0/geometry/end/y": -12.0,
++        "/document/sketches/$tuple/0/entities/$tuple/1/geometry/end/x": 12.0,
++        "/document/sketches/$tuple/0/entities/$tuple/1/geometry/end/y": -10.0,
++        "/document/sketches/$tuple/0/entities/$tuple/2/geometry/end/x": 21.0,
++        "/document/sketches/$tuple/0/entities/$tuple/2/geometry/end/y": 2.0,
++        "/document/sketches/$tuple/0/entities/$tuple/3/geometry/end/x": 17.0,
++        "/document/sketches/$tuple/0/entities/$tuple/3/geometry/end/y": 15.0,
++        "/document/sketches/$tuple/0/entities/$tuple/4/geometry/end/x": 2.0,
++        "/document/sketches/$tuple/0/entities/$tuple/4/geometry/end/y": 11.0,
++        "/document/sketches/$tuple/0/entities/$tuple/5/geometry/end/x": -4.0,
++        "/document/sketches/$tuple/0/entities/$tuple/5/geometry/end/y": 19.0,
++        "/document/sketches/$tuple/0/entities/$tuple/6/geometry/end/x": -16.0,
++        "/document/sketches/$tuple/0/entities/$tuple/6/geometry/end/y": 4.0
++      }
++    },
++    {
++      "file": "re/solidworks/SavedEdit20261207/Cases/Case05.SLDPRT",
++      "sha256": "e1e291f19325f85dcf31b883b549e6efa51eeab95af3113293ba7ef89f71c7cb",
++      "expect": {
++        "/document/parameters/$tuple/0/value/value": 10.703000000000003,
++        "/document/feature_timeline/$tuple/17/operation/value": "create",
++        "/document/bodies/$tuple/0/topology/volume": 8048.656000000003,
++        "/document/bodies/$tuple/0/topology/face_count": 9,
++        "/document/bodies/$tuple/0/topology/edge_count": 21,
++        "/document/bodies/$tuple/0/topology/vertex_count": 14,
++        "/document/bodies/$tuple/0/attributes/solidworks.body_centroid_mm/$tuple/0": 2.3184840425531905,
++        "/document/bodies/$tuple/0/attributes/solidworks.body_centroid_mm/$tuple/1": 2.0166223404255312,
++        "/document/bodies/$tuple/0/attributes/solidworks.body_centroid_mm/$tuple/2": 5.351500000000001,
++        "/document/sketches/$tuple/0/entities/$tuple/0/geometry/end/x": -9.000000000000002,
++        "/document/sketches/$tuple/0/entities/$tuple/0/geometry/end/y": -12.0,
++        "/document/sketches/$tuple/0/entities/$tuple/1/geometry/end/x": 12.0,
++        "/document/sketches/$tuple/0/entities/$tuple/1/geometry/end/y": -10.0,
++        "/document/sketches/$tuple/0/entities/$tuple/2/geometry/end/x": 21.0,
++        "/document/sketches/$tuple/0/entities/$tuple/2/geometry/end/y": 2.0,
++        "/document/sketches/$tuple/0/entities/$tuple/3/geometry/end/x": 17.0,
++        "/document/sketches/$tuple/0/entities/$tuple/3/geometry/end/y": 15.0,
++        "/document/sketches/$tuple/0/entities/$tuple/4/geometry/end/x": 2.0,
++        "/document/sketches/$tuple/0/entities/$tuple/4/geometry/end/y": 11.0,
++        "/document/sketches/$tuple/0/entities/$tuple/5/geometry/end/x": -4.0,
++        "/document/sketches/$tuple/0/entities/$tuple/5/geometry/end/y": 19.0,
++        "/document/sketches/$tuple/0/entities/$tuple/6/geometry/end/x": -16.0,
++        "/document/sketches/$tuple/0/entities/$tuple/6/geometry/end/y": 4.0
++      }
++    },
++    {
++      "file": "re/solidworks/SavedEdit20261207/Cases/Case06.SLDPRT",
++      "sha256": "244f3efdd1ebf6dba21646644a0495833ab51eb82c54ffa45b41f9be4e605893",
++      "expect": {
++        "/document/parameters/$tuple/0/value/value": 13.541000000000002,
++        "/document/feature_timeline/$tuple/17/operation/value": "create",
++        "/document/bodies/$tuple/0/topology/volume": 10182.832000000002,
++        "/document/bodies/$tuple/0/topology/face_count": 9,
++        "/document/bodies/$tuple/0/topology/edge_count": 21,
++        "/document/bodies/$tuple/0/topology/vertex_count": 14,
++        "/document/bodies/$tuple/0/attributes/solidworks.body_centroid_mm/$tuple/0": 2.318484042553191,
++        "/document/bodies/$tuple/0/attributes/solidworks.body_centroid_mm/$tuple/1": 2.016622340425531,
++        "/document/bodies/$tuple/0/attributes/solidworks.body_centroid_mm/$tuple/2": 6.770500000000001,
++        "/document/sketches/$tuple/0/entities/$tuple/0/geometry/end/x": -9.000000000000002,
++        "/document/sketches/$tuple/0/entities/$tuple/0/geometry/end/y": -12.0,
++        "/document/sketches/$tuple/0/entities/$tuple/1/geometry/end/x": 12.0,
++        "/document/sketches/$tuple/0/entities/$tuple/1/geometry/end/y": -10.0,
++        "/document/sketches/$tuple/0/entities/$tuple/2/geometry/end/x": 21.0,
++        "/document/sketches/$tuple/0/entities/$tuple/2/geometry/end/y": 2.0,
++        "/document/sketches/$tuple/0/entities/$tuple/3/geometry/end/x": 17.0,
++        "/document/sketches/$tuple/0/entities/$tuple/3/geometry/end/y": 15.0,
++        "/document/sketches/$tuple/0/entities/$tuple/4/geometry/end/x": 2.0,
++        "/document/sketches/$tuple/0/entities/$tuple/4/geometry/end/y": 11.0,
++        "/document/sketches/$tuple/0/entities/$tuple/5/geometry/end/x": -4.0,
++        "/document/sketches/$tuple/0/entities/$tuple/5/geometry/end/y": 19.0,
++        "/document/sketches/$tuple/0/entities/$tuple/6/geometry/end/x": -16.0,
++        "/document/sketches/$tuple/0/entities/$tuple/6/geometry/end/y": 4.0
++      }
++    },
++    {
++      "file": "re/solidworks/SavedEdit20261207/Cases/Case07.SLDPRT",
++      "sha256": "7c7bfc741a4e3ebe57503a42fa1b63b351e65b2e48f1f07e3e77e4344463e803",
++      "expect": {
++        "/document/parameters/$tuple/0/value/value": 20.603,
++        "/document/feature_timeline/$tuple/17/operation/value": "create",
++        "/document/bodies/$tuple/0/topology/volume": 15493.456000000006,
++        "/document/bodies/$tuple/0/topology/face_count": 9,
++        "/document/bodies/$tuple/0/topology/edge_count": 21,
++        "/document/bodies/$tuple/0/topology/vertex_count": 14,
++        "/document/bodies/$tuple/0/attributes/solidworks.body_centroid_mm/$tuple/0": 2.3184840425531914,
++        "/document/bodies/$tuple/0/attributes/solidworks.body_centroid_mm/$tuple/1": 2.0166223404255317,
++        "/document/bodies/$tuple/0/attributes/solidworks.body_centroid_mm/$tuple/2": 10.3015,
++        "/document/sketches/$tuple/0/entities/$tuple/0/geometry/end/x": -9.000000000000002,
++        "/document/sketches/$tuple/0/entities/$tuple/0/geometry/end/y": -12.0,
++        "/document/sketches/$tuple/0/entities/$tuple/1/geometry/end/x": 12.0,
++        "/document/sketches/$tuple/0/entities/$tuple/1/geometry/end/y": -10.0,
++        "/document/sketches/$tuple/0/entities/$tuple/2/geometry/end/x": 21.0,
++        "/document/sketches/$tuple/0/entities/$tuple/2/geometry/end/y": 2.0,
++        "/document/sketches/$tuple/0/entities/$tuple/3/geometry/end/x": 17.0,
++        "/document/sketches/$tuple/0/entities/$tuple/3/geometry/end/y": 15.0,
++        "/document/sketches/$tuple/0/entities/$tuple/4/geometry/end/x": 2.0,
++        "/document/sketches/$tuple/0/entities/$tuple/4/geometry/end/y": 11.0,
++        "/document/sketches/$tuple/0/entities/$tuple/5/geometry/end/x": -4.0,
++        "/document/sketches/$tuple/0/entities/$tuple/5/geometry/end/y": 19.0,
++        "/document/sketches/$tuple/0/entities/$tuple/6/geometry/end/x": -16.0,
++        "/document/sketches/$tuple/0/entities/$tuple/6/geometry/end/y": 4.0
++      }
++    }
++  ]
++}
+diff --git a/src/convert/adapters/solidworks/Archive/Partition/Current/Attributed/AttributedShapes.py b/src/convert/adapters/solidworks/Archive/Partition/Current/Attributed/AttributedShapes.py
+index 66eaa1b94ad084afd70e6f9dc0bca6a188a6c72f..74f1af417f3235383721b9d8595b51410cb551fb 100644
+--- a/src/convert/adapters/solidworks/Archive/Partition/Current/Attributed/AttributedShapes.py
++++ b/src/convert/adapters/solidworks/Archive/Partition/Current/Attributed/AttributedShapes.py
+@@ -9,44 +9,35 @@
+ from types import MappingProxyType
+ 
+ from convert.adapters.solidworks.Archive.Partition.KernelShapes import KKernelShapes
+-from convert.adapters.solidworks.Archive.Partition.MakeXmtShape import MakeXmtShape
+ 
+-# the attributed solid boundary uses two carrier classes outside the shared grammar
++# The attributed solid boundary selects its fixed roster from the shared kernel grammar.
+ KAttributedShapes = MappingProxyType(
+     {
+-        **{
+-            KindValue: KKernelShapes[KindValue]
+-            for KindValue in (
+-                12,
+-                13,
+-                14,
+-                15,
+-                16,
+-                17,
+-                18,
+-                19,
+-                29,
+-                30,
+-                50,
+-                70,
+-                74,
+-                79,
+-                80,
+-                81,
+-                82,
+-                83,
+-                98,
+-                101,
+-            )
+-        },
+-        133: MakeXmtShape(
+-            "TRIMMED_CURVE",
+-            "node_id:d attributes_features:p1019 owner:p1010 next:p1008 previous:p1008 geometric_owner:p141 sense:c basis_curve:p1008 point_1:v point_2:v parm_1:f parm_2:f",
+-        ),
+-        141: MakeXmtShape(
+-            "GEOMETRIC_OWNER",
+-            "owner:p1003 next:p141 previous:p141 shared_geometry:p1003",
+-        ),
++        KindValue: KKernelShapes[KindValue]
++        for KindValue in (
++            12,
++            13,
++            14,
++            15,
++            16,
++            17,
++            18,
++            19,
++            29,
++            30,
++            50,
++            70,
++            74,
++            79,
++            80,
++            81,
++            82,
++            83,
++            98,
++            101,
++            133,
++            141,
++        )
+     }
+ )
+ 
+diff --git a/src/convert/adapters/solidworks/Archive/Partition/Fields/CarrierShapes.py b/src/convert/adapters/solidworks/Archive/Partition/Fields/CarrierShapes.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..9b2df7198442c471c663592c7213793003d4eb51
+--- /dev/null
++++ b/src/convert/adapters/solidworks/Archive/Partition/Fields/CarrierShapes.py
+@@ -0,0 +1,29 @@
++# SPDX-License-Identifier: LicenseRef-PolyForm-Strict-1.0.0
++# SPDX-FileCopyrightText: Copyright (c) 2026 Parashell, Odin Glynn-Martin
++#
++# This SPDX license identifier and copyright notice must not be
++# removed, altered, or obscured. Doing so is a material breach of
++# the PolyForm Strict License 1.0.0 and voids all licenses granted
++# to you under it immediately and permanently.
++
++# Both partition readers depend on a fixed carrier roster.
++from types import MappingProxyType
++
++# Carrier fields use the same typed descriptors as the other kernel classes.
++from convert.adapters.solidworks.Archive.Partition.MakeXmtShape import MakeXmtShape
++
++# Ordinary and attributed current partitions use the same saved carrier layouts.
++KCarrierShapes = MappingProxyType(
++    {
++        # The trimmed curve descriptor preserves the loader's field order and pointer classes.
++        133: MakeXmtShape(
++            "TRIMMED_CURVE",
++            "node_id:d attributes_features:p1019 owner:p1010 next:p1008 previous:p1008 geometric_owner:p141 sense:c basis_curve:p1008 point_1:v point_2:v parm_1:f parm_2:f",
++        ),
++        # The geometric owner descriptor preserves typed ownership and linkage.
++        141: MakeXmtShape(
++            "GEOMETRIC_OWNER",
++            "owner:p1003 next:p141 previous:p141 shared_geometry:p1003",
++        ),
++    }
++)
+diff --git a/src/convert/adapters/solidworks/Archive/Partition/KernelShapes.py b/src/convert/adapters/solidworks/Archive/Partition/KernelShapes.py
+index 2c75f069a1a4943264e4c1a41f96b33b795f9c0b..9c9a4c59f81f86130a61ca086fc80a4d662c6ffd 100644
+--- a/src/convert/adapters/solidworks/Archive/Partition/KernelShapes.py
++++ b/src/convert/adapters/solidworks/Archive/Partition/KernelShapes.py
+@@ -9,6 +9,10 @@ from convert.adapters.solidworks.Archive.Partition.Fields.AttributeShapes import
+ from convert.adapters.solidworks.Archive.Partition.Fields.BoundaryShapes import (
+     KBoundaryShapes,
+ )
++# Ordinary dispatch uses the saved carrier descriptors shared with attributed dispatch.
++from convert.adapters.solidworks.Archive.Partition.Fields.CarrierShapes import (
++    KCarrierShapes,
++)
+ from convert.adapters.solidworks.Archive.Partition.Fields.SolidShapes import (
+     KSolidShapes,
+ )
+@@ -16,7 +20,7 @@ from convert.adapters.solidworks.Archive.Partition.Fields.WorldShapes import (
+     KWorldShapes,
+ )
+ 
+-# ordinary current partitions admit only source mapped kernel classes in this grammar
++# Ordinary current partitions admit the source-mapped kernel classes, including saved carriers.
+ KKernelShapes = MappingProxyType(
+     {
+         **KWorldShapes,
+@@ -24,5 +28,6 @@ KKernelShapes = MappingProxyType(
+         **KBoundaryShapes,
+         **KAnalyticShapes,
+         **KAttributeShapes,
++        **KCarrierShapes,
+     }
+ )
+diff --git a/tests/Research/CodecPromotion/SavedCarrierFixTests.py b/tests/Research/CodecPromotion/SavedCarrierFixTests.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..1c40b34bb34d922060af2284cbe6387e977129ac
+--- /dev/null
++++ b/tests/Research/CodecPromotion/SavedCarrierFixTests.py
+@@ -0,0 +1,18 @@
++from pathlib import Path as FilePath
++from subprocess import run as RunProcess
++from sys import executable as PythonExe
++
++
++# the public codec must reproduce independently measured values for the pinned samples
++def CheckCodecCases() -> None:
++    RootPath = FilePath(__file__).resolve().parents[3]
++    _ = RunProcess(
++        [
++            PythonExe,
++            str(RootPath / "re/automation/CodecPromotion/CheckContract.py"),
++            str(RootPath / "re/automation/CodecPromotion/Cases/SavedCarrierFix.json"),
++        ],
++        cwd=RootPath,
++        check=True,
++        timeout=300,
++    )

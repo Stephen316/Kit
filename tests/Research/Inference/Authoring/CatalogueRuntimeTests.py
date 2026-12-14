@@ -128,3 +128,26 @@ def CheckResume(TmpPath: FilePath) -> None:
     assert (
         Rejected.returncode == 1 and "worker configuration changed" in Rejected.stderr
     )
+
+
+# an independent ledger writer must not abort the authoring idle observer
+def CheckNativeBusy(TmpPath: FilePath) -> None:
+    Result = RunProcess(
+        [
+            PythonExe,
+            "-B",
+            str(
+                KSourceRoot
+                / "re/automation/InferenceGrid/Authoring/NativePendingFixture.py"
+            ),
+            "check",
+            str(TmpPath / "Store"),
+        ],
+        cwd=KSourceRoot,
+        capture_output=True,
+        text=True,
+        timeout=30,
+        check=False,
+    )
+    assert Result.returncode == 0, Result.stdout + Result.stderr
+    assert DecodeJson(Result.stdout)["status"] == "passed"

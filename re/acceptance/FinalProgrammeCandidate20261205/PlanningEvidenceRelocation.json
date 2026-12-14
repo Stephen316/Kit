@@ -1,0 +1,19 @@
+{
+  "observed_remote_failure": "Reviewer process compatibility / GeneratedBudget CheckPlanBudget input_complete false",
+  "strict_limits_unchanged": true,
+  "local_denied_test_executed": false,
+  "moves": [
+    {
+      "task": "SwarmSharedClosure",
+      "field": "Verification",
+      "source": "re/acceptance/ReaderWriterSwarm20261201/SharedPlanningVerification.json",
+      "exact_original_object_preserved": true
+    },
+    {
+      "task": "SwarmFusionClosure",
+      "field": "QueueIntegration",
+      "source": "re/acceptance/ReaderWriterSwarm20261201/FusionPlanningQueueIntegration.json",
+      "exact_original_object_preserved": true
+    }
+  ]
+}

@@ -36,6 +36,7 @@ class GroupSession(Session):
             member.directory = self.directory / "jobs" / f"{index:02d}"
             member.stop_at = self.stop_at
             member.preparation_heartbeat = self.keep_leases
+            member.preparation_owner = self
             self.members.append(member)
 
     def keep_leases(self):
@@ -45,7 +46,9 @@ class GroupSession(Session):
                 session.renew(now)
         if now < self.next_renew:
             return
-        renewed = self.supervisor.adapter.RenewGroup(self.claim_path)
+        from LeaseServicing import service_call
+        renewed = service_call(self.supervisor,self.supervisor.adapter.RenewGroup,self.claim_path,
+                               preparing=(self,),renewing=(self,))
         if renewed["stale"]:
             raise ValueError("group lease became stale during input preparation")
         self.next_renew = now + self.renew_every

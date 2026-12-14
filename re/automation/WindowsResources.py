@@ -38,7 +38,9 @@ def host_resources(windows_cpu=None):
     logical_cpus = min(cpus, int(affinity).bit_count())
     if logical_cpus < 1:
         raise OSError("Windows process CPU affinity is empty")
-    resources = {"logical_cpus": logical_cpus, "available_memory_bytes": memory.available_physical, "memory_source": "windows:GlobalMemoryStatusEx:ullAvailPhys"}
+    resources = {"logical_cpus": logical_cpus, "available_memory_bytes": memory.available_physical,
+                 "available_commit_bytes": memory.available_pagefile,
+                 "memory_source": "windows:GlobalMemoryStatusEx:ullAvailPhys"}
     if windows_cpu is not None:
         resources["cpu_busy_fraction_1m"] = windows_cpu.sample(affinity == system_affinity)
     return resources

@@ -1,0 +1,27 @@
+# Fillet qualification composition
+
+This research candidate composes the frozen programme recovery source `45c43f58d94de87dc92ef86db62d736c2fa379d5` with the independently authored constant-radius fillet builder from [PR 492](https://github.com/TryUniCAD/Kit/pull/492). It preserves the recovery source's checkpoint handling, bounded retries, original-exception preservation and serialized open-attempt telemetry. The installed default and original 62-case catalogue store remain unchanged.
+
+The input is `re/automation/Acceptance/CatalogueFillet/Cases.json`, SHA256 `c6627cbad6def12a1a25f30629236aa691721163e28b1090f65b07fe6992cd9c`. Its four radii are 0.5, 2, 2.75 and 5 mm. Only fresh qualification controls are authorized; discovery promotion and portable CAD acceptance remain unfinished. Every native attempt needs a new source-pinned plan and unused output directory.
+
+The builder must retain typed fillet definition, unique semantic edge selection, independent mass-property predictions, driving seed dimensions, body identity, controlled edit and fresh-process reopen measurements. Curvature-continuous profiles and ambiguous selections are refused. API constants are independently authored from documented API knowledge; the runtime must not add an unbound constants-assembly dependency.
+
+## Verification
+
+The base recovery candidate's immutable manifests were independently checked: 642 research, 4766 public decoder and 247 native source files matched, and its CLI/SDK trees equal the installed base. Current/reused/legacy sealed-reader process receipts preserve 459/649/448 unresolved findings with zero native jobs and unchanged original hashes. The explicit-root installed CLI help process passed in 4.556 seconds without starting CAD.
+
+The compiler and selector process evidence passed. Four native research qualification controls subsequently passed at source `427d7c5c1578ffb8bf5a9366ef1996fe2d9201f1`; their exact acceptance mode and unfinished semantics are recorded below. Earlier builder-only process proofs are retained separately and do not establish native acceptance of this composition. No merge or queue enrollment is authorized by implementation alone.
+
+The composed compiler/registry/roster/planner/selector selection passed all 80 process checks in 122.87 seconds (whole command 123.414834 seconds), without launching CAD. [Source hashes and process proof](../../../../re/automation/Acceptance/FilletQualificationComposition/SourcePins.json) bind the exact runtime inputs. That process proof does not establish portable CAD acceptance. The [prepare-only routing gotcha](../../../Gotchas/Research/Workers/SolidWorks/Scheduling/ProgrammePrepareOnlyRouting.md) explains the separate safe planning invocation.
+
+## Native research qualification
+
+The installed public programme completed its four new cases at source `427d7c5c1578ffb8bf5a9366ef1996fe2d9201f1` in 271.2182833 seconds and returned 2 because every decode remained unresolved. The canonical catalogue records four native-verified samples, 20 archive hashes and 48 baseline, edit, restore, variation and reopen witnesses. Named driving seed dimensions, XY/+Z construction, SeedBody, typed fillet options and semantic edge ownership matched. Independent square-minus-quarter-disc predictions differed by at most 2.73e-12 cubic millimetres in volume and 7.11e-15 millimetres in centroid.
+
+This is the explicit desktop-group research acceptance mode: all eight owners ended with planned, observed owned force stops, not graceful native exits. Authors retained two planned documents and second owners six; the pinned desktop verifier requires the retained roster, healthy controls, fresh owner and owned-exit evidence. It does not substitute for standalone ordinary-exit or production application acceptance. [The complete audit](../../../../re/automation/Acceptance/FilletQualificationComposition/NativeAudit.json) preserves exact guard, archive, source and report hashes, including all 20 unmatched Exploded Views19 name observations. No nodes or unresolved flags were dropped.
+
+The planning audit selected these four cases only, left the other 584 features unselected, created no controller store and proved no ID overlap with the original 62. The actual run used a separate unused directory. The old 62 remain reader-only under their pinned compatible root; changed shared verifier modules intentionally refuse their old seals under a new fillet root. Per-recipe seal decomposition is unproven and no guard is weakened.
+
+The native source remains materialized and unchanged. This separate delivery checkout incorporates PR493's independently process-proven telemetry cleanup repair after the qualification. The captured native observations remain bound to source427, not a claim of native acceptance of every later delivery revision. Final integration, discovery promotion, curvature-continuous profiles, semantic decoding and portable conversion remain unfinished.
+
+The separate delivery composition also passed the real eight-writer telemetry/cleanup boundary and full-source fillet compiler/selector boundary together in 25.1304835 seconds, with all 640 records and owned exits accounted for and no CAD started. [Delivery process evidence](../../../../re/automation/Acceptance/FilletQualificationComposition/DeliveryCompatibilityProof.json) retains the source hashes. Cleanup callbacks were exercised; actual native document cleanup during a logging failure was not exercised. This does not alter the source427 native attestation.

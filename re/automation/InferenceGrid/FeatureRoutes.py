@@ -6,6 +6,7 @@
 # the PolyForm Strict License 1.0.0 and voids all licenses granted
 # to you under it immediately and permanently.
 
+from InferenceGrid.FeatureCarriers import SubmitCarriers, StatusCarriers
 from functools import partial
 from typing import Callable, NamedTuple
 
@@ -88,6 +89,7 @@ RectangleRecipe = FeatureRecipe(
 
 # the catalogue identity selects one bounded evidence scope per supported route
 FeatureRecipes = {
+    "solidworks:saved-carrier-dispatch": FeatureRecipe("solidworks-saved-carrier-dispatch", "SavedCarrier", "inference.native-layout", None, SubmitCarriers, StatusCarriers, None),
     "family:sketchlines:corner-rectangle": RectangleRecipe,
     "family:sketchdimensions:linear-dimension": RectangleRecipe,
     "family:sketchdimensions:driving-dimension": RectangleRecipe,

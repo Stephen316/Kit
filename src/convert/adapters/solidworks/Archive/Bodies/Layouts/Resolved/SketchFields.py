@@ -1,5 +1,8 @@
 from types import MappingProxyType
 
+from convert.adapters.solidworks.Archive.Bodies.Layouts.Resolved.Saved.PointDistances.ArrayFields import (
+    KPointDistanceArray,
+)
 from convert.adapters.solidworks.Archive.Bodies.Layouts.Resolved.Saved.SavedBodyRules import (
     SavedBodyRules,
 )
@@ -856,7 +859,7 @@ KSketchFields = MappingProxyType(
                 "val_g2",
                 "u16",
                 BodyValue=SavedBodyRules(
-                    (NativeField("Node", "d", "sgValG2Dim"),),
+                    KPointDistanceArray,
                     (NativeField("Fail", "alternate sk.sgSketch.FUN_4c5a0f00 val_g2"),),
                 ),
                 CountValue="ng2",

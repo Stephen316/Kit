@@ -71,20 +71,22 @@ def SubmitBatch(Directory, PlanValue, Resource):
                 }
             ]
             for IndexValue, Sample in enumerate(Batch):
-                DecodeJob = "catalogue-decode:" + digest([CaptureJob, Sample["sample"]])
+                DecodeSeed = [CaptureJob, Sample["sample"]]
+                DecodeInputs = {
+                    "native.accepted": {"dependency": CaptureJob},
+                    "bundle": {"dependency": CaptureJob, "artifact": f"bundle.{IndexValue}"},
+                }
+                if PlanValue.get("solidworks_native_evidence_version") == 1:
+                    DecodeSeed.append("native-evidence@1")
+                    DecodeInputs["native.report"] = {"dependency": CaptureJob, "artifact": "report"}
+                DecodeJob = "catalogue-decode:" + digest(DecodeSeed)
                 Jobs.append(
                     {
                         **Common,
                         "id": DecodeJob,
                         "kind": "catalogue.decode",
                         "depends_on": [CaptureJob],
-                        "inputs": {
-                            "native.accepted": {"dependency": CaptureJob},
-                            "bundle": {
-                                "dependency": CaptureJob,
-                                "artifact": f"bundle.{IndexValue}",
-                            },
-                        },
+                        "inputs": DecodeInputs,
                         "options": {"application": "solidworks"},
                     }
                 )

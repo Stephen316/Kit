@@ -1,0 +1,38 @@
+[
+  {
+    "fixture": "Baseline.SLDPRT",
+    "source_sha256": "47121befd9e321eda523fdc8697ee0587fe909d98ea6ded87b38f4476527bb84",
+    "native_depth_mm": 10.0,
+    "native_end1": 6,
+    "report_sha256": "ce32d0f252a794f10162c3eb6e74bd6d3831e04aefd95aa70e06938db9a0b8ff",
+    "capture_result_sha256": "89943ca56e6e28c8989be85d4686f5ac7f69b6a74fb08e84b60a8f49d9ea1a0b",
+    "bundle_sha256": "a74ec25a5a7c271ed4d2669cc64e6df983b096e3c2c2382a9d692b57573bfe97"
+  },
+  {
+    "fixture": "Inclined.SLDPRT",
+    "source_sha256": "5a483c1224da213a4ad219cbdeb3d869ed3af572ef1c9ba51b57ae3d0c08cb6f",
+    "native_depth_mm": 10.0,
+    "native_end1": 6,
+    "report_sha256": "ce32d0f252a794f10162c3eb6e74bd6d3831e04aefd95aa70e06938db9a0b8ff",
+    "capture_result_sha256": "89943ca56e6e28c8989be85d4686f5ac7f69b6a74fb08e84b60a8f49d9ea1a0b",
+    "bundle_sha256": "a74ec25a5a7c271ed4d2669cc64e6df983b096e3c2c2382a9d692b57573bfe97"
+  },
+  {
+    "fixture": "Inches.SLDPRT",
+    "source_sha256": "8df0346662c47f4b6e6b4e4d16ed1fc5e278fdae5fdca51a238eff96480c1f2b",
+    "native_depth_mm": 10.0,
+    "native_end1": 6,
+    "report_sha256": "ce32d0f252a794f10162c3eb6e74bd6d3831e04aefd95aa70e06938db9a0b8ff",
+    "capture_result_sha256": "89943ca56e6e28c8989be85d4686f5ac7f69b6a74fb08e84b60a8f49d9ea1a0b",
+    "bundle_sha256": "a74ec25a5a7c271ed4d2669cc64e6df983b096e3c2c2382a9d692b57573bfe97"
+  },
+  {
+    "fixture": "HeldDepth.SLDPRT",
+    "source_sha256": "fce8c43bf4fc14f006041da018eebef0201380bb47e5aa0243d9909e038242a8",
+    "native_depth_mm": 7.35,
+    "native_end1": 6,
+    "report_sha256": "0be3503c6d36b88cf5d4c2c6ac158bb2c078041884f1d94d9b9f581dafc8d244",
+    "capture_result_sha256": "10eeef5d3d612287e8914ec7782e5f8c081578a00d73bc3d0dd878daa5795e8b",
+    "bundle_sha256": "264d14cdc93d8badedc83172d5fa1eef70e5e35541c2ff0c52206b7038b2a1cc"
+  }
+]

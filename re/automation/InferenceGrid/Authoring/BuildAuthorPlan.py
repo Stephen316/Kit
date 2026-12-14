@@ -72,4 +72,5 @@ def BuildAuthorPlan(
         ResultValue["solidworks_batch_version"] = 1
         ResultValue["solidworks_batch_size"] = KSolidBatchCases
         ResultValue["solidworks_capture_attempts"] = 3
+        ResultValue["solidworks_native_evidence_version"] = 1
     return ResultValue

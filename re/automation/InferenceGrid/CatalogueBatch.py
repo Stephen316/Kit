@@ -107,6 +107,8 @@ def RunCatalogueBatch(
         Config, _, _ = PilotConfig(
             Directory, SourceRoot, Workers, GroupMaxMembers=KCatalogueGroupSize
         )
+        from CatalogueReader.ParallelGroups import configure_groups
+        configure_groups(Config, Workers, KCatalogueGroupSize, Reserve)
         ClaimLimit = min(KMaxBatchWorkers, Workers * KCatalogueGroupSize)
         if Native is not None:
             ClaimLimit = KMaxBatchWorkers
@@ -337,6 +339,10 @@ def RunSupervisor(
     Handoffs=None,
     Resume=False,
     CheckRunning=None,
+    SupervisorRoot=None,
+    OverlayAdmission=None,
+    OverlayChunk=None,
+    OverlayReady=False,
 ):
     AdviceArgs = Advice.arguments() if Advice else []
     MemoryArgs = [] if Reserve is None else ["--reserved-memory-mib", str(Reserve)]
@@ -352,7 +358,7 @@ def RunSupervisor(
                 Command = [
                     sys.executable,
                     "-B",
-                    str(SourceRoot / "re/automation/Supervisor.py"),
+                    str((SupervisorRoot or SourceRoot) / "re/automation/Supervisor.py"),
                     "--config",
                     str(Reader.config),
                     "run",
@@ -384,6 +390,18 @@ def RunSupervisor(
                         timeout=MaxSeconds + AdviceSeconds + 90,
                         check=False,
                     )
+                if OverlayAdmission is not None:
+                    from hashlib import sha256 as OverlayHash
+                    from pathlib import Path as OverlayPath
+                    import secrets
+                    write_private(Directory.parent / "ControllerAdmissions" / OverlayAdmission["admission_sha256"] /
+                                  ("SupervisorDispatch-" + secrets.token_hex(12) + ".json"), {
+                        "schema": 1, "admission_sha256": OverlayAdmission["admission_sha256"], "chunk": OverlayChunk,
+                        "supervisor_overlay": OverlayAdmission["supervisor_overlay"], "native_root": str(SourceRoot),
+                        "config": str(Reader.config), "config_sha256": OverlayHash(Reader.config.read_bytes()).hexdigest(),
+                        "registry_sha256": OverlayHash(OverlayPath(read_record(Reader.config)["registry"]).read_bytes()).hexdigest(),
+                        "command": Command, "original_reader_configuration": True,
+                        "native_resource_readmission": OverlayReady, "supervisor_returncode": Process.returncode})
         if Process.returncode:
             return {"stage": Stage, "exit_code": Process.returncode}
     except (OSError, RuntimeError, subprocess.TimeoutExpired) as Error:

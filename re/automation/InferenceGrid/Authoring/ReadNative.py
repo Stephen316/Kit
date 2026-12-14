@@ -26,7 +26,7 @@ def ReadNative(SessionPath, PacketValue):
     Manifest = Accepted["output_artifacts"]
     NativeFiles = {}
     for RoleValue, Descriptor in InputsValue.items():
-        if RoleValue == "native.accepted":
+        if RoleValue in {"native.accepted", "native.report"}:
             continue
         Binding = Descriptor["binding"]
         Artifact = Manifest[Binding["artifact"]]

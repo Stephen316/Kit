@@ -1,0 +1,24 @@
+{
+  "runtime_base": "a3838016c37b792efc1bf1967dfb7e9369afa011",
+  "accepted_revision": "a6ac5b3cbb930fcf7fb70325662e823e04ca99a6",
+  "original_batch_status": "failed",
+  "first_receipt_status": "repaired",
+  "native_cases": 8,
+  "native_controls_healthy": true,
+  "native_sources_unchanged": true,
+  "handoff_verified": true,
+  "next_batch_started_from_accepted_candidate": true,
+  "subsequent_batch_passed": true,
+  "original_live_c_preserved_paused": true,
+  "repair_agent_native_launches": 0,
+  "scope": "bounded known saved-carrier correction and authenticated continued execution; no broader format or arbitrary-failure completion claim",
+  "subsequent_batch": 2,
+  "subsequent_revision": "a6ac5b3cbb930fcf7fb70325662e823e04ca99a6",
+  "subsequent_native_proof": {
+    "batch_sha256": "3789e62b754457ebcf89a2e895285f336f1554d32f203599f7dc4f217d73a354",
+    "native_reports": {
+      "Batch001": "9ca64118832ab47e70eb8c67ec938353e785aea57f7ed2bdef64f1c9c455b401"
+    }
+  },
+  "subsequent_native_cases": 8
+}
