@@ -53,8 +53,11 @@ def CheckPlanBudget(TmpPath: Path, CaseName: str) -> None:
     assert any(
         Source.get("target_matches_before") is True for Source in Context["files"]
     )
-    assert not any("omitted" in Source for Source in Context["files"])
-    assert (
-        len([Source for Source in Context["files"] if "verified_generated" in Source])
-        == 2
-    )
+    VerifyCount(Context)
+
+
+# both generated records must survive the complete bounded reconstruction
+def VerifyCount(Context: dict[str, object]) -> None:
+    Files = CastValue(list[dict[str, object]], Context["files"])
+    assert not any("omitted" in Source for Source in Files)
+    assert len([Source for Source in Files if "verified_generated" in Source]) == 2

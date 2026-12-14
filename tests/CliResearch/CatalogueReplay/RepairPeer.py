@@ -1,8 +1,14 @@
 from json import dumps as DumpJson, loads as LoadJson
 from os import environ as ProcessEnvironment, pathsep as PathSeparator
+from os.path import abspath as AbsolutePath, normcase as NormalizeCase
 from pathlib import Path as FilePath
 from subprocess import run as RunProcess
-from sys import argv as Arguments, executable as PythonExe, stdin as InputStream
+from sys import (
+    argv as Arguments,
+    executable as PythonExe,
+    platform as Platform,
+    stdin as InputStream,
+)
 from tempfile import NamedTemporaryFile
 from time import monotonic as ClockTime, sleep as SleepFor
 
@@ -41,10 +47,14 @@ def WriteReply(Sources: dict[str, str]) -> None:
     assert Arguments[Arguments.index("--model") + 1] == "gpt-6.1-terra"
     assert 'model_reasoning_effort="low"' in Arguments
     PathValue = FilePath.cwd() / "Candidate.json"
-    assert (
-        FilePath(Arguments[Arguments.index("--output-last-message") + 1]).resolve()
-        == PathValue.resolve()
-    )
+    Supplied = Arguments[Arguments.index("--output-last-message") + 1]
+    SuppliedPath = AbsolutePath(Supplied)
+    if Platform == "darwin" and SuppliedPath.startswith(("/var/", "/tmp/")):
+        SuppliedPath = "/private" + SuppliedPath
+    assert NormalizeCase(SuppliedPath) in {
+        NormalizeCase(AbsolutePath(str(PathValue))),
+        NormalizeCase(str(PathValue.resolve())),
+    }
     with PathValue.open("x", encoding="utf-8") as Output:
         _ = Output.write(
             DumpJson(
