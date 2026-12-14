@@ -349,3 +349,10 @@ These limits are intentional for A08a:
 - [Parallel research sessions](ParallelSessions.md)
 - [Durable research controller](ResearchController.md)
 - [Step register](AutomationSteps.md)
+
+## Catalogue attachment recovery
+
+Desktop catalogue capture recovers confirmed registration timeouts and late owned native exits within each group's three-attempt limit.
+Inspect the failed worker's `Lifetime.json` and its group's `.Recovery.json` before interpreting a partial or rejected batch.
+Unconfirmed exit still blocks launches, and successful sibling evidence remains intact.
+See [owned attachment recovery](../../Changes/Research/Workers/SolidWorks/OwnedAttachmentRecovery.md) for diagnostic compatibility, evidence limits, and pinned-source deployment requirements.

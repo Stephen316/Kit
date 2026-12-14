@@ -1,0 +1,125 @@
+{
+  "schema_version": 1,
+  "kind": "read_only_incident_summary",
+  "runner_source_pin": "3d6f8f40a9668cae963b901f21a0d6f6f3556509",
+  "comparison_source_pin": "c545150cf6c8a7cf98080f2e6f8b39481c708893",
+  "host": "D:/Cg27A/HostParallel5.json",
+  "attempts": [
+    {
+      "capture_root": "D:/Cg27A/Run20/NativeAttempts/18f11c4af5b62734-9552dadc/Capture",
+      "worker_directory": "first-b0ejoe48",
+      "sha256": {
+        "Worker.log": "3998ebce68967488a9d4b1d61638d43fa5fa72a00e4a01cbacd44cb5a50aacf7",
+        "Lifetime.json": "685a7e43b280eff340a92e9c7a484321e81ef2679786bf93ac79f23bcaf54730",
+        "DesktopUtilization.jsonl": "548baa54559df9ae316d206fdc918ef77f7d9d2a3d6cf4ded3250de072e8492a"
+      },
+      "lifetime": {
+        "created": 134417224848128475,
+        "ended": 1797249010.5063965,
+        "exit_code": 1,
+        "exit_observed": true,
+        "exit_wait_budget_seconds": 90,
+        "exit_wait_seconds": 0.12110859999984314,
+        "exit_wait_timeouts": 0,
+        "failure": "catalogue first native worker failed; inspect D:\\Cg27A\\Run20\\NativeAttempts\\18f11c4af5b62734-9552dadc\\Capture\\first-b0ejoe48",
+        "forced_stop": true,
+        "manifest_sha256": "772f671ee239b2d57731ac48520fa36ef75e32c82e62b5b97ea297058cf0f207",
+        "native_exit_code": null,
+        "nonce": "1f4df172af878c71da7c369d14db5877928e91ebf1adf242",
+        "operation": "author",
+        "phase": "first",
+        "pid": 32144,
+        "planned_retained_documents": 2,
+        "process_commit_limit_bytes": null,
+        "started": 1797248884.810818,
+        "timed_out": false,
+        "unexpected_native_exit": false,
+        "worker_exit_code": 1
+      },
+      "log": "D:\\KitRuns\\Combined3d6f8f40a\\re\\automation\\CaptureTools\\Catalogue\\SolidWorks\\RunRetainedSolid.ps1 : Exception calling \n\"AttachOwned\" with \"3\" argument(s): \"Owned SOLIDWORKS automation unavailable owned_rot=581 rejected_calls=0 \nprocess_exited=False\"\n    + CategoryInfo          : NotSpecified: (:) [RunRetainedSolid.ps1], MethodInvocationException\n    + FullyQualifiedErrorId : InvalidOperationException,RunRetainedSolid.ps1\n \n",
+      "utilization": {
+        "samples": 324,
+        "first_owned_sample_seconds": 36.076,
+        "last_owned_sample_seconds": 160.335,
+        "last_owned_process": {
+          "pid": 32144,
+          "kind": "work",
+          "workload": [
+            "author",
+            4
+          ],
+          "native_startup_state": "starting",
+          "cpu_seconds": 6.9062,
+          "working_set_bytes": 300249088,
+          "peak_working_set_bytes": 300318720,
+          "commit_bytes": 182734848,
+          "peak_commit_bytes": 189313024,
+          "busy_cores": 0.0
+        },
+        "minimum_available_physical_bytes": 14345748480,
+        "maximum_attached": 5
+      }
+    },
+    {
+      "capture_root": "D:/Cg27A/Run20/NativeAttempts/18f11c9dec8b1810-a82c9f5b/Capture",
+      "worker_directory": "first-wngf7tc7",
+      "sha256": {
+        "Worker.log": "0dcca5587440535cd5047ea5f6b353ae2383ff3cac626a256a216aa334bdd64d",
+        "Lifetime.json": "de4febecacabede7b681686fee1c9903bb4065315759a2ff7da84d54da2037bd",
+        "DesktopUtilization.jsonl": "1cf57bef9e1d3eca93bab8edd99c1a918762257738df883967e28b11b550c137"
+      },
+      "lifetime": {
+        "created": 134417228251561827,
+        "ended": 1797249239.4056416,
+        "exit_code": 1,
+        "exit_observed": true,
+        "exit_wait_budget_seconds": 90,
+        "exit_wait_seconds": 0.4779443000002175,
+        "exit_wait_timeouts": 0,
+        "failure": "catalogue first native worker failed; inspect D:\\Cg27A\\Run20\\NativeAttempts\\18f11c9dec8b1810-a82c9f5b\\Capture\\first-wngf7tc7",
+        "manifest_sha256": "40174c17f84567a6992d47bdc1f762739ca6771cca9ba7a3d3a1d0f3bb5db56d",
+        "native_exit_code": null,
+        "nonce": "20a833fb95df213970adecba53090cb8a0ee3778a73e220f",
+        "operation": "author",
+        "phase": "first",
+        "pid": 12872,
+        "planned_retained_documents": 2,
+        "process_commit_limit_bytes": null,
+        "started": 1797249225.1547415,
+        "termination_error": "error: (5, 'TerminateProcess', 'Access is denied.')",
+        "timed_out": false,
+        "unexpected_native_exit": false,
+        "worker_exit_code": 1
+      },
+      "log": "D:\\KitRuns\\Combined3d6f8f40a\\re\\automation\\CaptureTools\\Catalogue\\SolidWorks\\RunRetainedSolid.ps1 : Exception calling \n\"AttachOwned\" with \"3\" argument(s): \"The held SOLIDWORKS process identity changed during passive attachment\"\n    + CategoryInfo          : NotSpecified: (:) [RunRetainedSolid.ps1], MethodInvocationException\n    + FullyQualifiedErrorId : InvalidOperationException,RunRetainedSolid.ps1\n \n",
+      "utilization": {
+        "samples": 318,
+        "first_owned_sample_seconds": 1.012,
+        "last_owned_sample_seconds": 14.183,
+        "last_owned_process": {
+          "pid": 12872,
+          "kind": "work",
+          "workload": [
+            "author",
+            4
+          ],
+          "native_startup_state": "starting",
+          "cpu_seconds": 8.6406,
+          "working_set_bytes": 420388864,
+          "peak_working_set_bytes": 443584512,
+          "commit_bytes": 321003520,
+          "peak_commit_bytes": 346030080,
+          "busy_cores": 0.401
+        },
+        "minimum_available_physical_bytes": 12263288832,
+        "maximum_attached": 5
+      }
+    }
+  ],
+  "limits": [
+    "No process operations or native canary",
+    "Missing PID registration cause remains unproven",
+    "Generic identity error does not identify which verification predicate failed",
+    "Controlled recovery coverage is distinct from native acceptance"
+  ]
+}
