@@ -27,3 +27,9 @@ The hosted reviewer process fixture exhausted its old padding target after plann
 An automatic documentation merge inserted incomplete older selector and activation fragments into the accepted CodeQL change record. The record is restored to the exact accepted base blob; no workflow, selector or security gate changed. [Merge gotcha](../../../Gotchas/Git/OverlappingDocumentationMergeArtifacts.md).
 
 The historical schema-1 cache proof mutates its supplied source root without restoration. Its pinned bytes remain unchanged; use the documented schema-2 process on a marked private source copy. [Historical proof gotcha](../../../Gotchas/Research/Offline/HistoricalStageProofMutatesRoot.md).
+
+## Scope inspection update
+
+The consolidation review inspected the public reader and CLI changes, historical merge resolutions, investigator and capture/recovery orchestration, the changed research process fixtures, and the source-bound replay and refusal scripts. All 170 changed JSON blobs parsed, all 16 CAD controls matched their source manifests, and the 188 audited historical evidence blobs matched their recorded source hashes. These checks do not establish native conversion acceptance or prove uninspected semantics.
+
+Fresh bounded source readback confirmed all eleven source PRs remained open under Stephen316 with their pinned heads unchanged, and each pinned tip remained an ancestor. The #554 controller directories retain their source-tip code apart from the identified metadata integration, fixture repair and saved-mode routing repair. The #561 transaction and contention paths retain their source-tip blobs. Source PR body reconciliation retains the historical investigator and lifecycle observations in the owning register. Further independent research and test semantic inspection and the six unmapped source-parent relationships remain open; do not close sources or treat this entry as approval.
