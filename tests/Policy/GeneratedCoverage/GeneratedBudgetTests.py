@@ -32,7 +32,7 @@ def CheckPlanBudget(TmpPath: Path) -> None:
             Source["target"] = None
             Source["target_matches_before"] = True
     PullData = CastValue(dict[str, object], Request["PullData"])
-    Padding = 870000 - len(JsonTools.dumps(Initial).encode())
+    Padding = 899000 - len(JsonTools.dumps(Initial).encode())
     assert Padding > 0
     PullData["body"] = "b" * Padding
     Content = RunPlanContext(TmpPath, Request, EnvState)
@@ -51,7 +51,7 @@ def CheckPlanBudget(TmpPath: Path) -> None:
 
 
 # oversized planning sources must fail closed even when generated outputs can otherwise be rebuilt
-def CheckOversizedPlanInput(TmpPath: Path) -> None:
+def CheckOversized(TmpPath: Path) -> None:
     BeforeSha, HeadValue, EnvState = CreatePlan(TmpPath, "oversized")
     Request = MakePlanRequest(TmpPath, BeforeSha, HeadValue, EnvState)
     Context = JsonTools.loads(RunPlanContext(TmpPath, Request, EnvState))
