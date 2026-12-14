@@ -1909,4 +1909,4 @@ Exit: controlled process recovery and refusal scenarios, current-head CI and act
 Merge-queue acceptance, native startup root-cause analysis, and later-cohort deployment remain separate.
 The operator retains the native oracle and prohibits a canary.
 No live process or file under the capture and runner roots is changed.
-See the [change and evidence record](../../Changes/Research/Workers/SolidWorks/OwnedAttachmentRecovery.md).
+See the [change and evidence record](../../Changes/Research/Workers/SolidWorks/Attachment/OwnedAttachmentRecovery.md).

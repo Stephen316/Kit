@@ -2681,7 +2681,7 @@
       "Runner": "OpenAI",
       "Parent": "A08",
       "Dependencies": ["A08"],
-      "Source": "Documentation/Changes/Research/Workers/SolidWorks/OwnedAttachmentRecovery.md",
+      "Source": "Documentation/Changes/Research/Workers/SolidWorks/Attachment/OwnedAttachmentRecovery.md",
       "Branch": "codex/catalogue-owned-attach-recovery",
       "Exit": "Controlled process recovery and refusal scenarios plus current-head CI and actual configured approval",
       "Blocker": "Native canary prohibited by operator hold; deployment and merge-queue acceptance remain separate",

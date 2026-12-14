@@ -24,7 +24,7 @@ The existing source hashes, verifier baseline checks, retained-file hashes, and 
 
 ## Incident evidence
 
-The [read-only incident summary](../../../../../re/automation/Acceptance/CatalogueOwnedAttach/RunTwentyEvidence.json) preserves both lifetimes, diagnostics, hashes, and utilization summaries.
+The [read-only incident summary](../../../../../../re/automation/Acceptance/CatalogueOwnedAttach/RunTwentyEvidence.json) preserves both lifetimes, diagnostics, hashes, and utilization summaries.
 Run20 used source `3d6f8f40a9668cae963b901f21a0d6f6f3556509`, qualification mode, fresh processes, and five desktop workers.
 
 The first worker recorded `owned_rot=581`, zero rejected calls, no attachment, and confirmed forced cleanup.
@@ -66,4 +66,4 @@ Preserve `operator_hold.no_canary`, the existing worker policy, prior evidence, 
 Verify that the next prepared cohort records the new source root and revision before its dispatch.
 That deployment is separate work and was not authorized or performed here.
 
-See the [owning register](../../../../Reference/Research/AutomationSteps.md#a08-ownedattachrecovery) and [attachment diagnostic gotcha](../../../../Gotchas/Research/Workers/SolidWorks/AttachmentFailureClassification.md).
+See the [owning register](../../../../../Reference/Research/AutomationSteps.md#a08-ownedattachrecovery) and [attachment diagnostic gotcha](../../../../../Gotchas/Research/Workers/SolidWorks/Attachment/AttachmentFailureClassification.md).

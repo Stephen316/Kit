@@ -28,4 +28,4 @@ Unconfirmed exit still blocks launches.
 A live identity failure that requires successful force cleanup remains a failure.
 The native startup cause remains unresolved until separate native evidence identifies it.
 
-See the [incident and change record](../../../../Changes/Research/Workers/SolidWorks/OwnedAttachmentRecovery.md).
+See the [incident and change record](../../../../../Changes/Research/Workers/SolidWorks/Attachment/OwnedAttachmentRecovery.md).
