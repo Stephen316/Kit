@@ -61,15 +61,22 @@ class CatalogueDesktop:
         self.next_launch=0.0
         self.campaign=token_hex(24)
 
-    def launch(self):
+    def launch(self,folder,streams):
         from EncoderRoundTrip.DesktopProcess import DesktopProcess
+        from CaptureTools.Catalogue.SolidWorks.StartupEvidence import BoundedStream
         with self.launch_lock:
             delay=self.next_launch-monotonic()
             if delay>0:
                 return None,delay
             self.next_launch=monotonic()+1.0
-            return (time(),DesktopProcess([str(self.exe)],self.exe.parent,allow_descendants=True,
-                environment=NativeSolidEnv(self.host),commit_limit_bytes=self.capacity.native_commit_limit())),0
+            streams.extend([BoundedStream(folder/'NativeStdout.log'),BoundedStream(folder/'NativeStderr.log')])
+            try:
+                return (time(),DesktopProcess([str(self.exe)],self.exe.parent,allow_descendants=True,
+                    stdout=streams[0].writer,stderr=streams[1].writer,
+                    environment=NativeSolidEnv(self.host),commit_limit_bytes=self.capacity.native_commit_limit())),0
+            finally:
+                for stream in streams:
+                    stream.writer.close()
 
     def phase(self,manifest,phase,count):
         from EncoderRoundTrip.DesktopProcess import DesktopProcess
@@ -82,7 +89,10 @@ class CatalogueDesktop:
         life={"phase":phase,"operation":operation,"manifest_sha256":pin,"nonce":nonce,"planned_retained_documents":count}
         failure=None
         result=None
-        with self.capacity.admit_phase(manifest,phase,self.launch,file_count=count) as (started,cad):
+        streams=[]
+        startup_failure=None
+        # the admission callback must retain output in this exact attempt directory
+        with self.capacity.admit_phase(manifest,phase,lambda: self.launch(folder,streams),file_count=count) as (started,cad):
             life.update(pid=cad.pid,started=started,process_commit_limit_bytes=cad.commit_limit_bytes)
             worker=None
             try:
@@ -139,6 +149,12 @@ class CatalogueDesktop:
                     if resource is not None:
                         life['resource_stop']=resource
             finally:
+                if failure is not None and 'attached' not in life:
+                    try:
+                        from CaptureTools.Catalogue.SolidWorks.StartupEvidence import observe_exit
+                        startup_failure=observe_exit(cad,started)
+                    except Exception as error:
+                        life['startup_evidence_error']=str(error)
                 try:
                     try:
                         resource=self.capacity.resource_failure(cad)
@@ -159,6 +175,19 @@ class CatalogueDesktop:
                     stop_owned(cad,folder,life,self.capacity,representative=result is not None,
                         on_unconfirmed=self.capacity.block_launches)
             self.capacity.phase_finished(manifest,phase,failure is None and result is not None)
+        try:
+            for stream in streams:
+                stream.thread.join(timeout=0.25)
+            write_private(folder/'NativeStreams.json',{'stdout':streams[0].snapshot(),'stderr':streams[1].snapshot()})
+            if startup_failure is not None:
+                from CaptureTools.Catalogue.SolidWorks.StartupEvidence import record_exit
+                record_exit(folder,startup_failure)
+        except Exception as error:
+            life['startup_evidence_error']=str(error)
+            try:
+                write_private(folder/'Lifetime.json',life)
+            except Exception:
+                pass
         if failure is not None:
             if isinstance(failure,ValueError):
                 raise failure
