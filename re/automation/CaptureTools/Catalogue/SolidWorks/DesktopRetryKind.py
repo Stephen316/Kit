@@ -5,7 +5,8 @@ from re import search
 def DesktopRetryKind(life,log):
     if life.get('exit_observed') is not True:
         return None
-    if life.get('unexpected_native_exit'):
+    if (life.get('unexpected_native_exit') or
+        (life.get('forced_stop') is not True and type(life.get('exit_code')) is int)):
         return 'native_exit'
     if life.get('owned_hung') and life.get('attached') is not None:
         return 'owned_ui_hung'

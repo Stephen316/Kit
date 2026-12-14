@@ -13,3 +13,5 @@ The discovery-default activation remains on operator hold. Eleven file pairs and
 On Windows with Python 3.14.6, the recovery filesystem process check passed 29 scenarios. The routine-cohort process check passed generated-host pinning, routine and fresh preparation, and routine evidence exclusion. These checks do not start CAD or establish native acceptance. Each source tip was verified as an ancestor of the local integration candidate; source heads and project links must be refreshed before disposition.
 
 The admission, custody, successor-selection and seven-worker-ladder process checks also passed. The planning builder regenerated 19 views and its freshness check passed. Project updates and source-task link transfer remain pending because GitHub project access was rate limited; no remote project update is claimed.
+
+The merged revolution-cut authoring consumer compiled against installed interop without launching CAD. Four disposable catalogue recovery processes passed late attachment exit, registration timeout, unconfirmed exit refusal and attached timeout refusal after preserving the late-exit classifier.
