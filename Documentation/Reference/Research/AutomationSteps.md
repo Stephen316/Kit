@@ -42,7 +42,7 @@ Delivery: [PR #548](https://github.com/TryUniCAD/Kit/pull/548), against `codex/i
 Status: checking; registered process verification passed, with no campaign admission or new live calls.
 Native project item `PVTI_lADOFJcHKs4BtfoKzhPxK2I` is In Progress with the Codex agent and local runner.
 Exit: real CLI migration, privacy, charge preservation, history and checkout evidence; current-head CI and actual configured approval.
-The stopped parent campaign, native executor and cumulative 174 charges remain unchanged.
+The earlier read-only snapshot preserved the stopped parent campaign, native executor and 174 cumulative charges. The source PR subsequently records an authorized migration with three more decisions and 177 cumulative reservations, stopping on missing selected-contour, owner and region readback; it reports no new analyzer or native launches. The later automatic-evidence-repair audit separately records 357 reservations.
 Read-only progress reconstruction recovered 41 completed receipts across five scopes and 30 distinct results, with zero index omissions.
 SDK semantics, native acceptance, broader sketch qualification and merge-group acceptance remain unfinished.
 Configured approval remains pending.
