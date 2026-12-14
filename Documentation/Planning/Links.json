@@ -4,6 +4,12 @@
   "MainRevision": "734bdc6c3236733cab1feb4538a53979e1f9902f",
   "ScopeLinks": [
     {
+      "ScopeId": "sw:family:document:part-document",
+      "TaskId": "A08-OwnedAttachRecovery",
+      "Boundary": "Owned catalogue infrastructure recovery only; no native or conversion acceptance",
+      "Stages": {}
+    },
+    {
       "ScopeId": "sw:family:sketchconics:circle",
       "TaskId": "PR373",
       "Boundary": "Circle and relation field candidates; no full circle-family acceptance",
@@ -2665,6 +2671,23 @@
       "Source": "Documentation/Reference/Research/AutomationSteps.md",
       "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/509",
       "Exit": "See source"
+    },
+    {
+      "Id": "A08-OwnedAttachRecovery",
+      "Name": "Per-group recovery for owned catalogue attachment failures",
+      "Status": "checking",
+      "Owner": "Codex implementation worker",
+      "Agent": "T3 Code owned attach recovery worker",
+      "Runner": "OpenAI",
+      "Parent": "A08",
+      "Dependencies": ["A08"],
+      "Source": "Documentation/Changes/Research/Workers/SolidWorks/Attachment/OwnedAttachmentRecovery.md",
+      "Branch": "codex/catalogue-owned-attach-recovery",
+      "Exit": "Controlled process recovery and refusal scenarios plus current-head CI and actual configured approval",
+      "Blocker": "Native canary prohibited by operator hold; deployment and merge-queue acceptance remain separate",
+      "Evidence": "re/automation/Acceptance/CatalogueOwnedAttach/RunTwentyEvidence.json",
+      "ProjectItem": "PVTI_lADOFJcHKs4BtfoKzhRUfEc",
+      "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/596"
     }
   ],
   "Dependencies": {

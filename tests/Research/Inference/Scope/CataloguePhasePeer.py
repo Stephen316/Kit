@@ -47,11 +47,24 @@ def WritePhase(
 def RunPhase() -> int:
     Marker, PhaseInput, Outcome = Arguments[1:]
     PhaseName = {"first": "first", "second": "second"}[PhaseInput]
-    if Outcome in {"registration", "validation"}:
-        Message = (
-            "Owned SOLIDWORKS automation \r\r\nunavailable global_rot=0 owned_rot=587 rejected_calls=0 process_exited=False"
-            if Outcome == "registration"
-            else "Configured authoring input hash changed"
+    if Outcome in {
+        "registration",
+        "legacy_registration",
+        "attachment_exit",
+        "identity",
+        "validation",
+        "attached_timeout",
+        "unconfirmed_registration",
+        "registration_exhausted",
+    }:
+        Message = {
+            "legacy_registration": "Owned SOLIDWORKS automation unavailable global_rot=0 owned_rot=587 rejected_calls=0 process_exited=False",
+            "attachment_exit": "The held SOLIDWORKS process identity changed during passive attachment",
+            "identity": "The held SOLIDWORKS process identity changed during passive attachment",
+            "validation": "Configured authoring input hash changed",
+        }.get(
+            Outcome,
+            "Owned SOLIDWORKS automation \r\r\nunavailable owned_rot=581 rejected_calls=0 process_exited=False",
         )
         print(Message, file=ErrorOutput)
         return 1

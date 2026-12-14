@@ -225,6 +225,8 @@ flowchart LR
   DecodingPrCodeql["DecodingPrCodeql: Selective CodeQL scanning for decoding pull requests"]
   DecodingResearchCi --> DecodingPrCodeql
   A08c-MoveBody["A08c-MoveBody: Move"]
+  A08-OwnedAttachRecovery["A08-OwnedAttachRecovery: Per-group recovery for owned catalogue attachment failures"]
+  A08 --> A08-OwnedAttachRecovery
 ```
 
 Source gates and detailed child prerequisites remain binding.

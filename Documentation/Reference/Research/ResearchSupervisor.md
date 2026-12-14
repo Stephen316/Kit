@@ -388,3 +388,10 @@ Historical reclassification preserves original bytes and recomputes the highest 
 Every rung can recover through twelve clean batches and measured memory admission up to seven.
 Serial probation records an incident-clearance receipt before a rise. Memory refusals are re-evaluated at each boundary.
 See [the operator procedure](../../../re/automation/Operations/CaptureGuard/KnownStartupRecovery.md) and [the change record](../../Changes/Research/Supervisor/Runtime/KnownStartupRecovery.md).
+
+## Catalogue attachment recovery
+
+Desktop catalogue capture recovers confirmed registration timeouts and late owned native exits within each group's three-attempt limit.
+Inspect the failed worker's `Lifetime.json` and its group's `.Recovery.json` before interpreting a partial or rejected batch.
+Unconfirmed exit still blocks launches, and successful sibling evidence remains intact.
+See [owned attachment recovery](../../Changes/Research/Workers/SolidWorks/Attachment/OwnedAttachmentRecovery.md) for diagnostic compatibility, evidence limits, and pinned-source deployment requirements.

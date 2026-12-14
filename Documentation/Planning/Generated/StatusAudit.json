@@ -108,6 +108,12 @@
   ],
   "ExplicitActiveScopeLinks": [
     {
+      "ScopeId": "sw:family:document:part-document",
+      "TaskId": "A08-OwnedAttachRecovery",
+      "Boundary": "Owned catalogue infrastructure recovery only; no native or conversion acceptance",
+      "Stages": {}
+    },
+    {
       "ScopeId": "sw:family:sketchconics:circle",
       "TaskId": "PR373",
       "Boundary": "Circle and relation field candidates; no full circle-family acceptance",

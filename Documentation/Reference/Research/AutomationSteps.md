@@ -2072,3 +2072,16 @@ Scope: opt-in standby processes and hash-bound verifier copies for desktop `fres
 Dependencies: [PR #586](https://github.com/TryUniCAD/Kit/pull/586) at `de1c8ea4fe13e896ba8ae2a9b7a428001fae8a0a` and the licensed SOLIDWORKS oracle.
 Delivery: [draft PR #587](https://github.com/TryUniCAD/Kit/pull/587) and its [verification record](../../Changes/Research/Supervisor/Catalogue/Scheduling/SolidWorksDesktopStandby.md).
 Exit: a matched one-worker native smoke, verified receipts and idle-exit replacement, current-head CI and configured review. The live SOLIDWORKS owner blocked native admission.
+
+## A08-OwnedAttachRecovery
+
+Owner: Codex implementation worker, branch `codex/catalogue-owned-attach-recovery`, runner OpenAI, 2026-12-14.
+Status: checking in [PR #596](https://github.com/TryUniCAD/Kit/pull/596). Current-head CI, configured approval, and process-suite execution remain pending.
+Scope: restore per-group recovery for current attachment timeout diagnostics and native exits observed during owned cleanup.
+Dependencies: main `218701b09e38ac8832d59273a0183dc17b3a5c55`, existing desktop group recovery, and read-only Run20 incident evidence.
+Project item `PVTI_lADOFJcHKs4BtfoKzhRUfEc` was set to In Progress and read back with its owner and runner.
+Exit: controlled process recovery and refusal scenarios, current-head CI and actual configured approval.
+Merge-queue acceptance, native startup root-cause analysis, and later-cohort deployment remain separate.
+The operator retains the native oracle and prohibits a canary.
+No live process or file under the capture and runner roots is changed.
+See the [change and evidence record](../../Changes/Research/Workers/SolidWorks/Attachment/OwnedAttachmentRecovery.md).
