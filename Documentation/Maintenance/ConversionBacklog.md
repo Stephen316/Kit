@@ -2,7 +2,7 @@
 
 PRs #566, #567 and #568 closed unmerged as superseded by #601; their exact tips, source branches, task links and unfinished conditions remain. This is not implementation acceptance. #569 remains open on the preserved #568 branch.
 
-Capture operations replacement: [PR #601](https://github.com/TryUniCAD/Kit/pull/601) preserves the source histories and task evidence for CaptureQueue20261209, B13-SW-COMBINED-PIN-20261210, B13-SW-GUARD-RESTORE-20261210, B13-SW-PARALLEL-CAPTURE and B13-SW-GUARD-RECOVERY-PARALLEL-20261210. Original delivery links and unfinished exits remain below. Project task-link transfer is unverified while the GraphQL API is rate limited.
+Capture operations replacement: [PR #601](https://github.com/TryUniCAD/Kit/pull/601) preserves the source histories and task evidence for CaptureQueue20261209, B13-SW-COMBINED-PIN-20261210, B13-SW-GUARD-RESTORE-20261210, B13-SW-PARALLEL-CAPTURE and B13-SW-GUARD-RECOVERY-PARALLEL-20261210. Original delivery links and unfinished exits remain below. The #564 task card links #601 and retains its In Progress status and owner; the separate #565 scoped task and #569 mappings remain unverified.
 
 ## B13 generated capture concurrency follow-up
 
@@ -154,7 +154,7 @@ This task does not change the supported format boundary or close B14 release qua
 ### B13-SW-CAPTURE-QUEUE-20261209
 
 The Sol implementation session owns the separate `fix/solidworks-routine-shutdown` delivery.
-Its delivery is [PR #564](https://github.com/TryUniCAD/Kit/pull/564).
+Original delivery [PR #564](https://github.com/TryUniCAD/Kit/pull/564) closed unmerged as superseded by [PR #601](https://github.com/TryUniCAD/Kit/pull/601); this does not establish implementation acceptance.
 Its scope is owned routine shutdown, sealed forced-cleanup recovery and sustained native capture queue operation.
 It depends on the licensed serialized oracle and the pinned catalogue tools.
 Exit requires the Windows process regression, relevant existing local tests and a receipt for the deployed candidate pin.

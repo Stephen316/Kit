@@ -2,7 +2,7 @@
 
 PR #580 closed unmerged as superseded by #601; its exact tip and evidence remain in #601 and #603, and historical attribution remains open. This is not implementation acceptance.
 
-Capture operations replacement: [PR #601](https://github.com/TryUniCAD/Kit/pull/601) retains the source histories and original delivery evidence for A08c-SolidWorksStartupObservability, A08-DecodeDeadlinePersistence, A08c-CircleDriving, B13-SW-GUARD-RECOVERY-PARALLEL-20261210 and A08a-StaleLeaseDiagnostics. Their existing owners, dependencies, outstanding evidence and source PR links remain in force. Project task-link transfer remains unverified while the GraphQL API is rate limited.
+Capture operations replacement: [PR #601](https://github.com/TryUniCAD/Kit/pull/601) retains the source histories and original delivery evidence for A08c-SolidWorksStartupObservability, A08-DecodeDeadlinePersistence, A08c-CircleDriving, B13-SW-GUARD-RECOVERY-PARALLEL-20261210 and A08a-StaleLeaseDiagnostics. Their existing owners, dependencies, outstanding evidence and source PR links remain in force. Project task mappings for #559, #562, the separate #565 scoped task and #569 remain unverified. The #564 task card links #601 and retains its In Progress status and owner.
 
 ## A08-DecodeDeadlinePersistence
 
