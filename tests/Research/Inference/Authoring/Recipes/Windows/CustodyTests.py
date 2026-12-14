@@ -25,5 +25,6 @@ def CheckCustody(TmpPath: FilePath) -> None:
     )
     assert Process.returncode == 0, Process.stdout + Process.stderr
     assert (
-        "custody process drain hold release expiry overrun and fencing passed" in Process.stdout
+        "custody process drain hold release expiry overrun and fencing passed"
+        in Process.stdout
     )

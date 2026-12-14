@@ -15,3 +15,5 @@ On Windows with Python 3.14.6, the recovery filesystem process check passed 29 s
 The admission, custody, successor-selection and seven-worker-ladder process checks also passed. The planning builder regenerated 19 views and its freshness check passed. Project updates and source-task link transfer remain pending because GitHub project access was rate limited; no remote project update is claimed.
 
 The merged revolution-cut authoring consumer compiled against installed interop without launching CAD. Four disposable catalogue recovery processes passed late attachment exit, registration timeout, unconfirmed exit refusal and attached timeout refusal after preserving the late-exit classifier.
+
+The numeric replay executable confines its input and output to fixed files beside its disposable executable. A compiled process accepted those files and refused an external output path. The Python replay passed 20,562 numeric values across two cultures and two literal forms. A fresh remote CodeQL run is still required to assess the reported findings.

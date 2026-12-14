@@ -9,13 +9,18 @@ from tests.Research.SupervisorClient import KRepoRoot
 
 
 # a hung owned process must be stopped and must hold launches through the real catalogue phase without spending attempts on blocked siblings
-@CaseMark.skipif(KPlatform != "win32", reason="Windows job objects and hung window detection")
+@CaseMark.skipif(
+    KPlatform != "win32", reason="Windows job objects and hung window detection"
+)
 def CheckOwnedHang(TmpPath: FilePath) -> None:
     Process = RunProcess(
         [
             PythonExe,
             "-B",
-            str(KRepoRoot / "re/automation/CaptureTools/Catalogue/SolidWorks/OwnedHangProbe.py"),
+            str(
+                KRepoRoot
+                / "re/automation/CaptureTools/Catalogue/SolidWorks/OwnedHangProbe.py"
+            ),
             str(TmpPath / "OwnedHang"),
         ],
         capture_output=True,
@@ -26,6 +31,6 @@ def CheckOwnedHang(TmpPath: FilePath) -> None:
     assert Process.returncode == 0, Process.stdout + Process.stderr
     assert (
         "passed owned hang scenarios: HungWindowDetection, SiblingHangRealPhases, "
-        "BlockedRetryBound, RetryClassification, LongP02Build, WindowHandoffAndBriefOverlap, StandbyReplacement"
+        + "BlockedRetryBound, RetryClassification, LongP02Build, WindowHandoffAndBriefOverlap, StandbyReplacement"
         in Process.stdout
     )

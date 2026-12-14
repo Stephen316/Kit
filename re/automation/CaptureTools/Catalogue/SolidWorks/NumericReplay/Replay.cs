@@ -10,6 +10,12 @@ public static class NumericReplay
 {
     public static void Main(string[] Args)
     {
+        string Directory = AppDomain.CurrentDomain.BaseDirectory;
+        string InputPath = Path.Combine(Directory, "Input.json");
+        string OutputPath = Path.Combine(Directory, "Output.json");
+        if (Args.Length != 3 || !String.Equals(Path.GetFullPath(Args[0]), InputPath, StringComparison.OrdinalIgnoreCase)
+            || !String.Equals(Path.GetFullPath(Args[1]), OutputPath, StringComparison.OrdinalIgnoreCase))
+            throw new ArgumentException("Replay input and output must be the fixed files beside the executable");
         Thread.CurrentThread.CurrentCulture = CultureInfo.GetCultureInfo(Args[2]);
 #if LEGACY
         var Json = new JavaScriptSerializer { MaxJsonLength = int.MaxValue };
@@ -18,9 +24,9 @@ public static class NumericReplay
 #else
         var Json = new CaptureJson();
 #endif
-        var Input = Json.Deserialize<Dictionary<string, object>>(File.ReadAllText(Args[0]));
+        var Input = Json.Deserialize<Dictionary<string, object>>(File.ReadAllText(InputPath));
         if (!Input.ContainsKey("values")) {
-            File.WriteAllText(Args[1], Json.Serialize(Json.Deserialize<Dictionary<string, object>>(Json.Serialize(Input))));
+            File.WriteAllText(OutputPath, Json.Serialize(Json.Deserialize<Dictionary<string, object>>(Json.Serialize(Input))));
             return;
         }
         var Values = (System.Collections.IEnumerable)Input["values"];
@@ -39,16 +45,16 @@ public static class NumericReplay
         var Row = new Dictionary<string, object> { { "edits", Recorded }, { "bits", Bits }, { "payload", Input["payload"] } };
 #if CAPTURE
         var Write = typeof(SolidWorksCapture).GetMethod("Write", BindingFlags.NonPublic | BindingFlags.Static);
-        Write.Invoke(null, new object[] { Args[1], Row });
-        string First = File.ReadAllText(Args[1]);
+        Write.Invoke(null, new object[] { OutputPath, Row });
+        string First = File.ReadAllText(OutputPath);
 #else
         string First = Json.Serialize(Row);
 #endif
         var Reopened = Json.Deserialize<Dictionary<string, object>>(First);
 #if CAPTURE
-        Write.Invoke(null, new object[] { Args[1], Reopened });
+        Write.Invoke(null, new object[] { OutputPath, Reopened });
 #else
-        File.WriteAllText(Args[1], Json.Serialize(Reopened));
+        File.WriteAllText(OutputPath, Json.Serialize(Reopened));
 #endif
     }
 }

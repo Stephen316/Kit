@@ -42,11 +42,11 @@ def CheckTransport(TmpPath: Path, RecipeKey: str, Height: float) -> None:
     assert Process.returncode == 0, Process.stdout + Process.stderr
     Observed = DecodeJson(ResultPath.read_bytes())
     Expected = {
-        Edit["parameter"]: Edit["value"]
-        for Edit in CaseValue["options"]["program"]["edits"]
+        Entry["parameter"]: Entry["value"]
+        for Entry in CaseValue["options"]["program"]["edits"]
     }
     assert Observed.keys() == Expected.keys()
     assert all(
-        float(Observed[Name]).hex() == Value.hex() for Name, Value in Expected.items()
+        float(Observed[Field]).hex() == Value.hex() for Field, Value in Expected.items()
     )
     assert not (TmpPath / "Capture").exists()

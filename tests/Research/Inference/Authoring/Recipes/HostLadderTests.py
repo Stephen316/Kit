@@ -132,12 +132,15 @@ def CheckMixedGate(TmpPath: FilePath) -> None:
 
 # an interrupted running canary must hold only its own variant and never block admission forever
 @CaseMark.skipif(KPlatform != "win32", reason="Windows process creation time liveness")
-def CheckCanaryInterruption(TmpPath: FilePath) -> None:
+def CheckCanaryStop(TmpPath: FilePath) -> None:
     Process = RunProcess(
         [
             PythonExe,
             "-B",
-            str(KRepoRoot / "re/automation/Operations/CaptureGuard/CheckCanaryInterruption.py"),
+            str(
+                KRepoRoot
+                / "re/automation/Operations/CaptureGuard/CheckCanaryInterruption.py"
+            ),
             str(TmpPath / "CanaryInterruption"),
         ],
         capture_output=True,
