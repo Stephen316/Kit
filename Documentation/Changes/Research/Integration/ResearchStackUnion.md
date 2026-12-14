@@ -25,3 +25,5 @@ Four shared planning tasks also lost baseline provenance fields in the inherited
 The hosted reviewer process fixture exhausted its old padding target after planning history was preserved. The bounded fixture adjustment requires actual budget pressure and preserves the 900,000-byte budget and completeness checks. [Budget fixture gotcha](../../../Gotchas/Review/Planning/PlanningBudgetFixturePressure.md).
 
 An automatic documentation merge inserted incomplete older selector and activation fragments into the accepted CodeQL change record. The record is restored to the exact accepted base blob; no workflow, selector or security gate changed. [Merge gotcha](../../../Gotchas/Git/OverlappingDocumentationMergeArtifacts.md).
+
+The historical schema-1 cache proof mutates its supplied source root without restoration. Its pinned bytes remain unchanged; use the documented schema-2 process on a marked private source copy. [Historical proof gotcha](../../../Gotchas/Research/Offline/HistoricalStageProofMutatesRoot.md).
