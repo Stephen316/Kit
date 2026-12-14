@@ -14,6 +14,11 @@ def CheckPlanBudget(TmpPath: Path) -> None:
     Baseline = RunPlanContext(TmpPath, Request, EnvState)
     Initial = JsonTools.loads(Baseline)
     assert Initial["input_complete"] is True
+    LinkSource = next(
+        Source for Source in Initial["files"]
+        if Source["path"] == "Documentation/Planning/Links.json"
+    )
+    assert 160000 < len(LinkSource["after"].encode()) <= 200000
     Initial["related_context"]["sources"] = []
     for Source in Initial["files"]:
         if isinstance(Source.get("before"), str) and isinstance(
@@ -42,3 +47,17 @@ def CheckPlanBudget(TmpPath: Path) -> None:
         len([Source for Source in Context["files"] if "verified_generated" in Source])
         == 2
     )
+
+
+# oversized planning sources must fail closed even when generated outputs can otherwise be rebuilt
+def CheckOversizedPlanInput(TmpPath: Path) -> None:
+    BeforeSha, HeadValue, EnvState = CreatePlan(TmpPath, "oversized")
+    Request = MakePlanRequest(TmpPath, BeforeSha, HeadValue, EnvState)
+    Context = JsonTools.loads(RunPlanContext(TmpPath, Request, EnvState))
+    LinkSource = next(
+        Source for Source in Context["files"]
+        if Source["path"] == "Documentation/Planning/Links.json"
+    )
+    assert Context["input_complete"] is False
+    assert "omitted" in LinkSource
+    assert not any("verified_generated" in Source for Source in Context["files"])
