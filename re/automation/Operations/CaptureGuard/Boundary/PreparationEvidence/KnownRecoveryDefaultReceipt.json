@@ -1,6 +1,6 @@
 {
-  "observed_utc": "2026-12-12T00:37:16.081091+00:00",
-  "candidate_guard_sha256": "6190fe6804d252f1796cd73017b4227fd06b20d353822d4fda311f019957c45d",
+  "observed_utc": "2026-12-14T13:35:49.161525+00:00",
+  "candidate_guard_sha256": "6dfca68ade2d652c41fd2492701d98586b985097ce5047aad1a91084ce076b5a",
   "restored_guard_sha256": "f4931d6c75dfeb55fb070f04d8413102e3ddfa124caafa01886875097efde985",
   "predecessor_fallback_sha256": "e2350bb63a9840c6f9b8e35476e64ef446be28f83af9a2ef9e5f3a9e9a04f7af",
   "stage_evidence_files": 53,
@@ -22,43 +22,41 @@
   },
   "history": "exact Run13 fallback archive with unchanged Run11 history",
   "selected_ceiling": "HostParallel7.json",
+  "first_install_upgrade": {
+    "upgrade": "verified twice from the first install",
+    "interrupted_upgrade": "resumed after the matcher was published",
+    "damaged_matcher": "refused without publication",
+    "restore_from_first_install": "f4931d6c75dfeb55fb070f04d8413102e3ddfa124caafa01886875097efde985"
+  },
+  "live_wer_matches": {
+    "Run18": "b4a62bc5-f3d1-408c-ad9d-70d71b67c7a9",
+    "Run20": "e0689a1b-98aa-4442-9ff5-1e24f6805b91",
+    "Run21": null
+  },
   "measured_memory": {
-    "free_bytes": 12240404480,
-    "workers": 5,
+    "free_bytes": 16058437632,
+    "workers": 7,
     "per_worker_bytes": 1096264704,
     "reserve_bytes": 6442450944,
-    "required_bytes": 11923774464,
-    "projected_free_bytes": 6759080960,
+    "required_bytes": 14116303872,
+    "projected_free_bytes": 8384584704,
     "admitted": true,
     "selected": {
-      "sha256": "a133b6df9e61d63f2334f7be089ba00b30fed24ee9d35f2fbb3dcb0ac0bd7405",
-      "path": "D:\\Cg27A\\HostParallel5.json"
+      "path": "D:/Cg27A/HostParallel7.json",
+      "sha256": "a8122c76cbbf60f6825c3163edc0f4e1d2210f5fa253c53ff87e1608f013e6d1"
     },
     "candidates": [
       {
-        "free_bytes": 12240404480,
+        "free_bytes": 16058437632,
         "workers": 7,
         "per_worker_bytes": 1096264704,
         "reserve_bytes": 6442450944,
         "required_bytes": 14116303872,
-        "projected_free_bytes": 4566551552,
-        "admitted": false,
+        "projected_free_bytes": 8384584704,
+        "admitted": true,
         "host": {
           "path": "D:/Cg27A/HostParallel7.json",
           "sha256": "a8122c76cbbf60f6825c3163edc0f4e1d2210f5fa253c53ff87e1608f013e6d1"
-        }
-      },
-      {
-        "free_bytes": 12240404480,
-        "workers": 5,
-        "per_worker_bytes": 1096264704,
-        "reserve_bytes": 6442450944,
-        "required_bytes": 11923774464,
-        "projected_free_bytes": 6759080960,
-        "admitted": true,
-        "host": {
-          "sha256": "a133b6df9e61d63f2334f7be089ba00b30fed24ee9d35f2fbb3dcb0ac0bd7405",
-          "path": "D:\\Cg27A\\HostParallel5.json"
         }
       }
     ],
@@ -79,15 +77,15 @@
     "qualification": {
       "mode": "fresh_process",
       "owner": null,
-      "workers": 5,
-      "host_sha256": "a133b6df9e61d63f2334f7be089ba00b30fed24ee9d35f2fbb3dcb0ac0bd7405",
+      "workers": 7,
+      "host_sha256": "a8122c76cbbf60f6825c3163edc0f4e1d2210f5fa253c53ff87e1608f013e6d1",
       "plan_sha256": "34f218ac686ee60d9645864ab0e666ca3f2b50ae7949b0e818ac7c4391802bb7"
     },
     "holdout": {
       "mode": "fresh_process",
       "owner": null,
-      "workers": 5,
-      "host_sha256": "a133b6df9e61d63f2334f7be089ba00b30fed24ee9d35f2fbb3dcb0ac0bd7405",
+      "workers": 7,
+      "host_sha256": "a8122c76cbbf60f6825c3163edc0f4e1d2210f5fa253c53ff87e1608f013e6d1",
       "plan_sha256": "9866c9ddb44db9ff908a17e0dfddc6dc556442f2e66935ae1ac23e4ba67e45e1"
     }
   },

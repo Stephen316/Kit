@@ -70,10 +70,15 @@ def MatchWer(life, directory, *, roots=None, event_files=None):
                     continue
                 for root in roots:
                     for path in sorted(pathlib.Path(root).glob('AppCrash_SLDWORKS.exe_*/Report.wer')):
-                        report = Fields(ReadRegular(path))
-                        ids = [report.get(k, '').lower() for k in ('ReportIdentifier', 'IntegratorReportIdentifier')]
-                        sig = {report[k]: report.get(k.replace('.Name', '.Value'), '') for k in report if k.startswith('Sig[') and k.endswith('.Name')}
-                        moment = int(report.get('EventTime', '0')) / 10000000 - 11644473600
+                        # One unrelated report that is ACL denied or malformed must not hide the matching report;
+                        # a 2026-12-07 archive entry denied to the capture user voided every live exemption.
+                        try:
+                            report = Fields(ReadRegular(path))
+                            ids = [report.get(k, '').lower() for k in ('ReportIdentifier', 'IntegratorReportIdentifier')]
+                            sig = {report[k]: report.get(k.replace('.Name', '.Value'), '') for k in report if k.startswith('Sig[') and k.endswith('.Name')}
+                            moment = int(report.get('EventTime', '0')) / 10000000 - 11644473600
+                        except (OSError, ValueError):
+                            continue
                         if (identity not in ids or not started <= moment <= ended + 10
                                 or not Signature(*(sig.get(k, '') for k in ('Application Name', 'Application Version', 'Fault Module Name', 'Exception Code', 'Exception Offset')))):
                             continue

@@ -13,6 +13,7 @@ import ResearchDefault as research
 LIVE = research.LIVE
 BUNDLE = "KnownStartupRecovery"
 BASE_GUARD = "f4931d6c75dfeb55fb070f04d8413102e3ddfa124caafa01886875097efde985"
+PREVIOUS_GUARD = "6190fe6804d252f1796cd73017b4227fd06b20d353822d4fda311f019957c45d"
 FALLBACK = "ParallelHostFallback.json"
 FALLBACK_PIN = "e2350bb63a9840c6f9b8e35476e64ef446be28f83af9a2ef9e5f3a9e9a04f7af"
 REQUEST_PIN = "6d3bb0dec8703fb586f882ca6e5c4730c9767cf109838da79929c28f0f038187"
@@ -27,11 +28,14 @@ MODULES = {
     "HostJournal.py": "2a5de0045face01737a0440517c054b464f74a7650d580dd827b8c68e4d37b2e",
     "HostReclassify.py": "16242d7156ebf702fb1e36ec1ed9db72a49b5716413154efe65b5bcb97d30122",
     "HostRecovery.py": "cd11f971f661655c9dfe9c98818b3b5c435c21da9996d06408b7231c769c2a54",
-    "KnownWer.py": "8b97a644cf9e581afe362d5d7dc44a92e55b98d796d1f742d0848c00ea1fd449",
+    "KnownWer.py": "9b61cf28d7c705290b16ee8cee9d089f23089cc905fb1780c24b9324899716c2",
     "MemoryAdmission.py": "4b3e7aab586a53267a09a33e4ca9c602d7054781f7ccb6622d27d6792fb8fd99",
     "ParallelHost.py": "bf85e6609bcad7f72d2efa150b2c5188b432fb816746c497758655cbe0a0450e",
     "WerEvents.ps1": "195538264f163c8d87fadfed4c80689719bb6844324917b2d7082d3e3ff1f061",
 }
+# The reviewed stage and the first live install hold the matcher that one unreadable WER report defeats.
+PREVIOUS_MODULES = {**MODULES, "KnownWer.py": "8b97a644cf9e581afe362d5d7dc44a92e55b98d796d1f742d0848c00ea1fd449"}
+WER_SOURCE = Path(__file__).resolve().parent.parent / "KnownWer.py"
 EVIDENCE_PREFIXES = ("Evidence/Run11/", "Evidence/Run13/", "Evidence/WER/")
 
 
@@ -66,7 +70,7 @@ def evidence_pins(manifest):
 
 
 def stage_inputs(stage):
-    pins = {**STAGE_FILES, **{f"Files/{name}": pin for name, pin in MODULES.items()}}
+    pins = {**STAGE_FILES, **{f"Files/{name}": pin for name, pin in PREVIOUS_MODULES.items()}}
     raws = {name: checked(stage / name, pin) for name, pin in pins.items()}
     manifest = json.loads(raws["Manifest.json"])
     research.require(manifest["candidate_pin"] == research.PIN, "stage source pin changed")
@@ -97,13 +101,13 @@ def baseline_inputs(runtime):
     return config, raws[FALLBACK]
 
 
-def render(original):
+def render(original, modules=MODULES):
     research.require(research.digest(original) == BASE_GUARD, "research-default guard drift")
     text = original.decode()
     text = research.replace_once(text, "from ParallelHost import ParallelHost\n", "")
     init = f"""recovery=guard/{BUNDLE!r}
 module_dir=recovery/'Modules'
-module_pins={MODULES!r}
+module_pins={modules!r}
 if (module_dir.resolve(strict=True)!=module_dir.absolute()
         or {{path.name for path in module_dir.iterdir()}}!=set(module_pins)):
     raise ValueError('recovery module roster changed')
@@ -159,12 +163,12 @@ def archived_pointer(path):
     return raw
 
 
-def inspect_payload(payload, published=None):
+def inspect_payload(payload, published=None, modules=MODULES):
     research.require(payload.resolve(strict=True) == payload.absolute(), "recovery payload custody changed")
     published = payload if published is None else published
     module_dir = payload / "Modules"
-    research.require({path.name for path in module_dir.iterdir()} == set(MODULES), "recovery module roster changed")
-    for name, pin in MODULES.items():
+    research.require({path.name for path in module_dir.iterdir()} == set(modules), "recovery module roster changed")
+    for name, pin in modules.items():
         checked(module_dir / name, pin)
     original = checked(payload / "GuardBefore.py", BASE_GUARD)
     state = payload / "State"
@@ -258,7 +262,8 @@ def build_payload(runtime, original, free_bytes, stage_raws):
         (temp / "Modules").mkdir(parents=True)
         (temp / "State").mkdir()
         for name in MODULES:
-            write(temp / "Modules" / name, stage_raws[f"Files/{name}"])
+            write(temp / "Modules" / name, stage_raws[f"Files/{name}"] if MODULES[name] == PREVIOUS_MODULES[name]
+                  else checked(WER_SOURCE, MODULES[name]))
         write(temp / "GuardBefore.py", original)
         stage = stage_for(runtime)
         request = stage / "Reclassification.json"
@@ -307,18 +312,42 @@ def restore_baseline(runtime):
                       (FALLBACK, FALLBACK_PIN)):
         checked(runtime / name, pin)
     pin = research.digest(share_read(runtime / "GuardCombined.py"))
-    research.require(pin in (BASE_GUARD, research.RECOVERY_GUARD), "unexpected guard bytes")
+    research.require(pin in (BASE_GUARD, research.RECOVERY_GUARD, PREVIOUS_GUARD), "unexpected guard bytes")
     return pin, original
+
+
+# Replace only the matcher under a first install that has already run, keeping its state and journal.
+# The module is published before the guard, so an interrupted upgrade leaves a guard that refuses to start.
+def upgrade(runtime):
+    stage_inputs(stage_for(runtime))
+    baseline_inputs(runtime)
+    guard = runtime / "GuardCombined.py"
+    if research.digest(share_read(guard)) != PREVIOUS_GUARD:
+        return
+    payload = runtime / BUNDLE
+    matcher = payload / "Modules/KnownWer.py"
+    if research.digest(share_read(matcher)) == PREVIOUS_MODULES["KnownWer.py"]:
+        original, _ = inspect_payload(payload, modules=PREVIOUS_MODULES)
+        research.require(research.digest(render(original, PREVIOUS_MODULES)) == PREVIOUS_GUARD,
+                         "first recovery guard pin changed")
+        research.publish(matcher, checked(WER_SOURCE, MODULES["KnownWer.py"]), PREVIOUS_MODULES["KnownWer.py"])
+    original, _ = inspect_payload(payload)
+    patched = render(original)
+    research.require(research.digest(patched) == research.RECOVERY_GUARD, "recovery guard pin changed")
+    research.publish(guard, patched, PREVIOUS_GUARD)
 
 
 def operate(runtime, action, free_bytes=None):
     if action in ("restore", "verify-restored"):
         pin, original = restore_baseline(runtime)
-        if action == "restore" and pin == research.RECOVERY_GUARD:
-            research.publish(runtime / "GuardCombined.py", original, research.RECOVERY_GUARD)
+        if action == "restore" and pin != BASE_GUARD:
+            research.publish(runtime / "GuardCombined.py", original, pin)
         pin, _ = restore_baseline(runtime)
         research.require(pin == BASE_GUARD, "recovery is still active")
         return dict(installed=False, guard_sha256=pin, legacy_fallback_sha256=FALLBACK_PIN)
+    if action == "upgrade":
+        upgrade(runtime)
+        action = "verify"
     pin, original, patched, state, stage_raws = inspect(runtime)
     guard = runtime / "GuardCombined.py"
     if action == "activate" and pin == BASE_GUARD:
@@ -348,7 +377,7 @@ def operate(runtime, action, free_bytes=None):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("action", choices=("verify", "activate", "restore", "verify-restored"))
+    parser.add_argument("action", choices=("verify", "activate", "upgrade", "restore", "verify-restored"))
     action = parser.parse_args().action
     research.source_check()
     if action in ("verify", "verify-restored"):

@@ -60,6 +60,29 @@ The recovered ceiling removes both historical drops. Each fresh cohort selection
 After a new qualifying drop, the policy requires twelve fresh clean batches per rise and enough measured memory.
 See the [startup recovery policy](../../../Reference/Research/ResearchSupervisor.md#capture-guard-startup-recovery) for the recovery and evidence rules.
 
+## Upgrade the first install
+
+The first install on 2026-12-12 ran guard 6190fe68 with a WER matcher that stopped at the first unreadable report.
+A 2026-12-07 SLDWORKS report in the WER ReportArchive is denied to the capture user and sorts first.
+Every live sldappu.dll retry therefore counted as a qualifying exit. Run18 dropped the ceiling from seven to five and Run20 from five to three.
+The fixed matcher skips an unreadable or malformed report and still requires the exact event, report identity, time window and signature.
+
+The upgrade replaces only `Modules/KnownWer.py` and then the guard. It keeps the recovery state, journal and progress.
+It refuses unless the guard is the first-install digest and every other module, the payload and the journal still verify.
+It publishes the matcher before the guard, so an interrupted upgrade leaves a guard that refuses to start. Repeat the upgrade in the same drained window to finish it.
+The discovery verifier reports drift while the first-install guard is still active.
+
+Drain the guard as for activation, then run the upgrade under the owner stop sentinel.
+
+```powershell
+& $python -B $installer upgrade
+& $python -B $installer verify
+& $python -B $research verify
+```
+
+Both verifiers must report installed true. Then restart capture as described above.
+The upgrade does not change the active ceiling. Past drops stay in the journal, and future known retries are exempt.
+
 ## Restore
 
 Use the same owner drain and both boundary mutexes. The checkpoint must be settled. After a crash or reboot, reseal it first, with an archived copy and a receipt.
@@ -96,7 +119,8 @@ All file digests are SHA-256. The stage directory is D:/Cg27A/RuntimeGuard/Ceili
 | ------------------------------------------------------------ | ---------------------------------------------------------------- |
 | Stage Source git HEAD                                        | c545150cf6c8a7cf98080f2e6f8b39481c708893                         |
 | Runtime GuardCombined.py before activation and after restore | f4931d6c75dfeb55fb070f04d8413102e3ddfa124caafa01886875097efde985 |
-| Runtime GuardCombined.py after activation                    | 6190fe6804d252f1796cd73017b4227fd06b20d353822d4fda311f019957c45d |
+| Runtime GuardCombined.py after activation                    | 6dfca68ade2d652c41fd2492701d98586b985097ce5047aad1a91084ce076b5a |
+| Runtime GuardCombined.py of the first install                | 6190fe6804d252f1796cd73017b4227fd06b20d353822d4fda311f019957c45d |
 | Runtime CombinedDeployment.json                              | 524cf5d19887b0a952446246e148b4d8939963a96ffa6352c758393c8eb11d46 |
 | Runtime ParallelHost.py                                      | d97f9de4c650c1c67003c751a2451852647d2b436127aeddff4a61a033d32671 |
 | Runtime ParallelHostFallback.json                            | e2350bb63a9840c6f9b8e35476e64ef446be28f83af9a2ef9e5f3a9e9a04f7af |
@@ -114,7 +138,8 @@ All file digests are SHA-256. The stage directory is D:/Cg27A/RuntimeGuard/Ceili
 | Stage Files/HostJournal.py and active copy                   | 2a5de0045face01737a0440517c054b464f74a7650d580dd827b8c68e4d37b2e |
 | Stage Files/HostRecovery.py and active copy                  | cd11f971f661655c9dfe9c98818b3b5c435c21da9996d06408b7231c769c2a54 |
 | Stage Files/HostReclassify.py and active copy                | 16242d7156ebf702fb1e36ec1ed9db72a49b5716413154efe65b5bcb97d30122 |
-| Stage Files/KnownWer.py and active copy                      | 8b97a644cf9e581afe362d5d7dc44a92e55b98d796d1f742d0848c00ea1fd449 |
+| Stage Files/KnownWer.py and first-install copy               | 8b97a644cf9e581afe362d5d7dc44a92e55b98d796d1f742d0848c00ea1fd449 |
+| Source KnownWer.py and active copy                           | 9b61cf28d7c705290b16ee8cee9d089f23089cc905fb1780c24b9324899716c2 |
 | Stage Files/WerEvents.ps1 and active copy                    | 195538264f163c8d87fadfed4c80689719bb6844324917b2d7082d3e3ff1f061 |
 | Runtime, stage and active MemoryAdmission.py                 | 4b3e7aab586a53267a09a33e4ca9c602d7054781f7ccb6622d27d6792fb8fd99 |
 
@@ -127,7 +152,9 @@ Each pointer must match its archive, and each archived predecessor must match th
 
 The [replay receipt](../../../../re/automation/Operations/CaptureGuard/Boundary/PreparationEvidence/KnownRecoveryDefaultReceipt.json) records the copied evidence and measured selection.
 The replay verifies repeated activation and restore and rejects drift before replacement.
-It admitted three fresh workers from 9,820,200,960 free bytes and preserved the six GiB reserve.
+It upgrades a first-install copy twice, resumes an interrupted upgrade, refuses a damaged matcher and restores from the first install.
+It runs the fixed matcher against the live WER archive. Run18 and Run20 match their reports. The Run21 exit with code 1 has no report and does not match.
+It admitted seven fresh workers from 16,058,437,632 free bytes and preserved the six GiB reserve.
 It calls the real cohort builder in prepare-only mode with the copied selection.
 The 29-scenario filesystem recovery probe also passed against the pinned stage module bytes.
 The result is process evidence. Live custody, activation, and native capture are operator work.

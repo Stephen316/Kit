@@ -29,6 +29,11 @@ def copy_inputs(home):
              "CombinedDeployment.json", installer.FALLBACK, research.ROUTINE_HOST + ".json")
     for name in names:
         (runtime / name).write_bytes(installer.share_read(installer.LIVE / name))
+    # The live guard may already carry a recovery layer; every replay starts from the discovery default.
+    base = research.render(installer.LIVE, installer.LIVE / (research.ROUTINE_HOST + ".json"),
+                           installer.checked(research.BACKUP, research.ORIGINAL))
+    assert research.digest(base) == installer.BASE_GUARD
+    (runtime / "GuardCombined.py").write_bytes(base)
     config = json.loads((runtime / "CombinedDeployment.json").read_bytes())
     for row in config["generated_host_policy"].values():
         path = Path(row["path"])
@@ -91,6 +96,65 @@ def restore_refusals(runtime, free_bytes):
         assert success(runtime, "verify", free_bytes)["installed"]
         refusals[path.relative_to(runtime).as_posix()] = "restored despite damaged recovery payload"
     return refusals
+
+
+def upgrade_trial(runtime, free_bytes):
+    guard = runtime / "GuardCombined.py"
+    matcher = runtime / installer.BUNDLE / "Modules/KnownWer.py"
+    current = success(runtime, "verify", free_bytes)
+    original = (runtime / installer.BUNDLE / "GuardBefore.py").read_bytes()
+    previous_guard = installer.render(original, installer.PREVIOUS_MODULES)
+    previous_matcher = installer.checked(installer.stage_for(runtime) / "Files/KnownWer.py",
+                                         installer.PREVIOUS_MODULES["KnownWer.py"])
+    assert research.digest(previous_guard) == installer.PREVIOUS_GUARD
+
+    def first_install():
+        guard.write_bytes(previous_guard)
+        matcher.write_bytes(previous_matcher)
+
+    first_install()
+    stale = run_operation(runtime, "verify", free_bytes)
+    assert stale.returncode and "unexpected guard bytes" in stale.stderr
+    assert success(runtime, "upgrade", free_bytes) == success(runtime, "upgrade", free_bytes) == current
+    guard.write_bytes(previous_guard)
+    assert success(runtime, "upgrade", free_bytes) == current
+    first_install()
+    matcher.write_bytes(b"unexpected bytes")
+    refused = run_operation(runtime, "upgrade", free_bytes)
+    assert refused.returncode and "bytes changed" in refused.stderr
+    assert guard.read_bytes() == previous_guard and matcher.read_bytes() == b"unexpected bytes"
+    first_install()
+    restored = success(runtime, "restore", free_bytes)
+    assert restored["guard_sha256"] == installer.BASE_GUARD
+    guard.write_bytes(previous_guard)
+    assert success(runtime, "upgrade", free_bytes) == current
+    return dict(upgrade="verified twice from the first install", interrupted_upgrade="resumed after the matcher was published",
+                damaged_matcher="refused without publication", restore_from_first_install=restored["guard_sha256"])
+
+
+def live_wer(runtime):
+    program = """
+import json,sys
+from pathlib import Path
+sys.path.insert(0,sys.argv[1])
+from KnownWer import MatchWer
+result={}
+for name,path in json.loads(sys.argv[3]).items():
+    match=MatchWer(json.loads(Path(path).read_bytes()),sys.argv[2])
+    result[name]=None if match is None else match['report_id']
+print(json.dumps(result))
+"""
+    lifetimes = dict(
+        Run18=r"D:\Cg27A\Run18\NativeAttempts\18f060fab4c9b8b4-626ca0dc\Capture\first-jb529ac_\Lifetime.json",
+        Run20=r"D:\Cg27A\Run20\NativeAttempts\18f11c4af5b62734-9552dadc\Capture\first-ls_qhnk_\Lifetime.json",
+        Run21=r"D:\Cg27A\Run21\NativeAttempts\18f12014eae3f728-0e688beb\Capture\first-ajiprtc7\Lifetime.json")
+    archive = runtime.parent / "LiveWer"
+    archive.mkdir()
+    result = subprocess.run([sys.executable, "-I", "-B", "-c", program, str(runtime / installer.BUNDLE / "Modules"),
+                             str(archive), json.dumps(lifetimes)], capture_output=True, check=True, text=True, timeout=120)
+    matches = json.loads(result.stdout)
+    assert matches["Run18"] and matches["Run20"] and matches["Run21"] is None, matches
+    return matches
 
 
 def measure_free_memory():
@@ -242,6 +306,8 @@ def trial(home):
     proof = transition["reclassified_drops"][0]["proof"]
     installer.checked(Path(proof["event"]["path"]), proof["event"]["sha256"])
     installer.checked(Path(proof["retry"]["path"]), proof["retry"]["sha256"])
+    upgraded = upgrade_trial(runtime, free_bytes)
+    wer = live_wer(runtime)
     plans, memory = prepared_modes(runtime, config, free_bytes)
     refusals = restore_refusals(runtime, free_bytes)
     restored = success(runtime, "restore", free_bytes)
@@ -259,6 +325,7 @@ def trial(home):
                 historical_classifications={row["cohort"]: row["kind"] for row in transition["reclassified_drops"]},
                 history="exact Run13 fallback archive with unchanged Run11 history",
                 selected_ceiling=Path(transition["selected"]["path"]).name,
+                first_install_upgrade=upgraded, live_wer_matches=wer,
                 measured_memory=memory, plans=plans, routine_excluded_from_fresh_probation=True,
                 live_activation=False, native_dispatch=False)
 
