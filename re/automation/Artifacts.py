@@ -113,15 +113,23 @@ class Artifacts:
                         )
                     hasher.update(chunk)
                     output.write(chunk)
+                checksum = hasher.hexdigest()
+                if os.name == "nt" and self.path(checksum).exists():
+                    self.verify(checksum)
+                    return checksum, count
                 output.flush()
                 os.fsync(output.fileno())
-            return self.publish(staged, hasher.hexdigest()), count
+            return self.publish(staged, checksum), count
         finally:
             if staged is not None:
                 staged.unlink(missing_ok=True)
 
     def put_record(self, record):
         content = canonical(record).encode("utf-8")
+        checksum = hashlib.sha256(content).hexdigest()
+        if os.name == "nt" and self.path(checksum).exists():
+            self.verify(checksum)
+            return checksum
         staged = None
         try:
             with tempfile.NamedTemporaryFile(dir=self.objects, delete=False) as output:
@@ -129,7 +137,7 @@ class Artifacts:
                 output.write(content)
                 output.flush()
                 os.fsync(output.fileno())
-            return self.publish(staged, hashlib.sha256(content).hexdigest())
+            return self.publish(staged, checksum)
         finally:
             if staged is not None:
                 staged.unlink(missing_ok=True)

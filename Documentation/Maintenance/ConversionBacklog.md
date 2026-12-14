@@ -25,6 +25,10 @@ It adds bounded native startup recovery and stage measurements to the continuous
 
 ## Purpose and authority
 
+The bounded active investigation `A08-DecodeDeadlinePersistence` is tracked in the [automation register](../Reference/Research/AutomationSteps.md).
+Its [artifact reuse change](../Changes/Research/Controller/VerifiedArtifactReuse.md) addresses verified duplicate Windows persistence; historical deadline attribution and remote gates remain open.
+This child does not complete B03, B13 or a production CAD support milestone.
+
 `A08c-ContinuousSolidWorks` is checking under the [automation register](../Reference/Research/AutomationSteps.md#status-and-ownership).
 Codex owns persistent research capture and document reopening on `codex/solidworks-capture-batching`.
 Delivery is [PR #288](https://github.com/TryUniCAD/Kit/pull/288).

@@ -1,5 +1,19 @@
 # Research automation implementation steps
 
+## A08-DecodeDeadlinePersistence
+
+Task `A08-DecodeDeadlinePersistence` is active, owned by Codex Sol 6.1 on `repair/catalogue-deadline-sol`.
+Scope: profile copied sealed decoder inputs and avoid redundant Windows artifact synchronization while preserving integrity and new-artifact durability.
+Dependencies: current main `218701b09e38ac8832d59273a0183dc17b3a5c55`, pinned incident runtime `c4978ddfe85e8b1dd61dfaa341481dee37b2cf54`, and independently retained captures.
+PR #554 owns cache/source preparation; PR #561 owns SQLite contention recovery.
+PRs #557, #559 and #560 retain their separate preflight, startup diagnostics and property-reader work.
+Delivery: [PR #562](https://github.com/TryUniCAD/Kit/pull/562), with the [change entry](../../Changes/Research/Controller/VerifiedArtifactReuse.md) and [evidence record](../../../re/automation/Acceptance/DecodeDeadline/ArtifactReuseEvidence.json).
+Exit: real controller intake checks, byte-identical affected and held-out neutral outputs, measured duplicate synchronization avoidance, current-head CI and configured approval.
+Historical attribution of the live deadline stops and successful supervised deadline replay remain separate unfinished requirements.
+Project synchronization: field lookup succeeded, but paginated task lookup and retry returned the GitHub GraphQL rate limit before a native In Progress update could be verified.
+No live store, process, source pin, settled receipt, deadline or qualification was modified.
+The production support boundary and roadmap milestones are unchanged.
+
 ## Status and ownership
 
 Task `A08c-CircleDriving` is active, owned by the circle repair implementation agent on `fix/recipe-circle-driving-20261210`.

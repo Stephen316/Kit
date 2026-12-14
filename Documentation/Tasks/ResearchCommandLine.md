@@ -569,6 +569,16 @@ Paused runs do not start a native batch.
 Later scopes remain dependent on every predecessor job; a memory reserve can therefore leave the first scope queued and later scopes waiting for evidence.
 See [native verification queue repairs](../Changes/Research/Automation/NativeVerificationQueueRepairs.md) for file-boundary behavior and verification evidence.
 
+## Investigate decoder deadlines
+
+Separate input preparation, source pinning, public reader execution, cache persistence and result publication when profiling a deadline stop.
+Record wall time, CPU time, input hashes and the exact source revision for each stage.
+A small working set does not establish that the reader used the execution budget.
+Use copied sealed captures and a separate output directory; keep active stores and settled receipts unchanged.
+On Windows, repeated verified artifact intake avoids synchronizing disposable duplicate data, while new artifacts retain normal durability.
+The [artifact reuse change](../Changes/Research/Controller/VerifiedArtifactReuse.md) records measured boundaries and the remaining historical-attribution limit.
+Do not resize a deadline from an input-size or memory correlation alone.
+
 ## Related information
 
 - [Queue Fusion diagnostic repairs](../Changes/Research/Inference/Validation/QueueFusionDiagnosticRepairs.md)
