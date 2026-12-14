@@ -4,7 +4,7 @@ from pathlib import Path as FilePath
 from subprocess import CompletedProcess, run as RunProcess
 from sys import executable as PythonExe
 
-from tests.Research.Controller.CatalogueExhaustedTests import PrepareFixture
+from tests.Research.Controller.PrepareFixture import PrepareFixture
 
 
 # native startup process fixtures need stable installed path placeholders and isolated operator configuration

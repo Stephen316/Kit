@@ -38,12 +38,12 @@ The normal controller retried the same job. The replacement revalidated and
 skipped one case, launched the other group, and published two verified
 bundles. Both decodes remained unresolved. The complete interruption run took
 291.166 seconds including setup, the native retry, interruption and shutdown.
-The [run receipt](../../../../../re/automation/Acceptance/CatalogueGroupCheckpoints20261205/InterruptResume.json)
+The [run receipt](../../../../../../re/automation/Acceptance/CatalogueGroupCheckpoints20261205/InterruptResume.json)
 binds the case selection, attempts, seals and result hashes. A matched
 uninterrupted timing comparison remains open.
 
 The seal uses the phase and case receipt rosters for accepted archive bytes.
-It excludes transient lock sidecars. See the [retained lock finding](../../../../Gotchas/Research/Workers/SolidWorks/Scheduling/RetainedLockSidecars.md).
+It excludes transient lock sidecars. See the [retained lock finding](../../../../../Gotchas/Research/Workers/SolidWorks/Scheduling/RetainedLockSidecars.md).
 
 The existing catalogue crash-recovery integration suite passed eight scenarios in
 10.89 seconds, including restart after a sealed terminal rejection and refusal

@@ -12,5 +12,5 @@ Cache the process identity before work and publish failure diagnostics without a
 Keep secondary publication and restoration errors visible while preserving an existing primary exception.
 Continue to reject cleanup failure after otherwise successful work.
 
-The [diagnostic change](../../Changes/Research/Encoder/Desktop/SolidWorksFailureDiagnostics.md) records the cases and compiler-bound verification.
+The [diagnostic change](../../../Changes/Research/Encoder/Desktop/SolidWorksFailureDiagnostics.md) records the cases and compiler-bound verification.
 Native reproduction with the repaired diagnostics remains required before assigning a recipe or API cause.

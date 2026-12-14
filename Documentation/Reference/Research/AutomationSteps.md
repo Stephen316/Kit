@@ -151,7 +151,7 @@ Verification: seven capture-priority and four serial-compatibility process cases
 The original native checkout and repair reservations are preserved by the live controller handoff.
 GitHub rejected the remote audit because Actions is disabled; current-head CI and configured approval remain unavailable.
 See the [revision-bound process reports](../../../re/automation/Acceptance/CapturePriority/Evidence.json).
-See [behavior, usage and verification](../../Changes/Research/Supervisor/Catalogue/CapturePriorityScheduling.md).
+See [behavior, usage and verification](../../Changes/Research/Supervisor/Catalogue/Scheduling/CapturePriorityScheduling.md).
 
 ## Status and ownership
 
@@ -2312,7 +2312,7 @@ Status: active implementation. Owner: Codex troubleshooting agent, branch codex/
 
 ### A04-SavedEditTypedIntent: shared carrier dispatch
 
-Owner: Codex on `codex/saved-edit-typed-intent`. Scope: independently edited saved-prism readback through existing traced 133/141 declarations, preserving independently qualified typed intent. Dependencies: saved trim and geometric-owner loader traces, current typed pointer validator, existing native semantic comparator. Delivery PR: [#534](https://github.com/TryUniCAD/Kit/pull/534). Exit: strict public-reader replay of the retained one discovery and seven held-out native saves, followed by repaired-revision fresh native acceptance and current CI/review. Offline prototype passes 184 comparisons; native acceptance remains pending. This is separate from PR #472's primary dimension ownership work and does not close the parent A04 programme. See [change entry](../../Changes/Research/Readers/SavedEditCarrierReadback.md).
+Owner: Codex on `codex/saved-edit-typed-intent`. Scope: independently edited saved-prism readback through existing traced 133/141 declarations, preserving independently qualified typed intent. Dependencies: saved trim and geometric-owner loader traces, current typed pointer validator, existing native semantic comparator. Delivery PR: [#534](https://github.com/TryUniCAD/Kit/pull/534). Exit: strict public-reader replay of the retained one discovery and seven held-out native saves, followed by repaired-revision fresh native acceptance and current CI/review. Offline prototype passes 184 comparisons; native acceptance remains pending. This is separate from PR #472's primary dimension ownership work and does not close the parent A04 programme. See [change entry](../../Changes/Research/Readers/Saved/SavedEditCarrierReadback.md).
 
 ## A08-OwnedNativeHeapRetry
 
@@ -2334,8 +2334,8 @@ Owner: Codex /root, Stephen316. Status: In Progress. Scope: reject missing decod
 fingerprint metadata before programme dispatch and retain it in investigator sparse
 worktrees. Dependency: PR #554. Delivery: `fix/runtime-metadata-preflight`, separate
 [PR #557](https://github.com/TryUniCAD/Kit/pull/557), with replacement [PR #600](https://github.com/TryUniCAD/Kit/pull/600). Exit: current-head process integration evidence and configured remote
-checks/review. See [change](../../Changes/Research/Supervisor/RuntimeMetadataPreflight.md)
-and [gotcha](../../Gotchas/Research/Supervisor/SparseRuntimeFingerprintMetadata.md).
+checks/review. See [change](../../Changes/Research/Supervisor/Runtime/RuntimeMetadataPreflight.md)
+and [gotcha](../../Gotchas/Research/Supervisor/Investigator/SparseRuntimeFingerprintMetadata.md).
 
 ## ResearchStackUnion
 

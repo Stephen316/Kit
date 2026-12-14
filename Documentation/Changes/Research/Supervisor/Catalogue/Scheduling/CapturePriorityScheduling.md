@@ -53,7 +53,7 @@ All seven capture-priority scenarios passed at `bebc24d3fd90f6c10c9085bdf458c144
 All four existing serial-repair process cases passed at that revision in 76.581 seconds.
 The user explicitly authorized local execution after GitHub rejected the shared audit because repository Actions were disabled.
 The network-disabled Linux image used Python 3.14.10 and Git 2.47.3.
-The [evidence record](../../../../../re/automation/Acceptance/CapturePriority/Evidence.json) retains the passing reports and initial fixture-state failures.
+The [evidence record](../../../../../../re/automation/Acceptance/CapturePriority/Evidence.json) retains the passing reports and initial fixture-state failures.
 These process runs made zero live model calls and launched no CAD application.
 Full current-head CI, configured approval and merge-group acceptance remain unavailable or pending.
 

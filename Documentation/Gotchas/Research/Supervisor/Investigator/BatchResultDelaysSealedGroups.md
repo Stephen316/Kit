@@ -4,4 +4,4 @@ A verified desktop group can finish while other groups in its native batch still
 
 Use the progressive checkpoint intake when the group receipt already exists and its source, batch execution, independent reopen controls and archive hashes pass validation. It creates a separate decoder input without altering the batch's job or dependencies. Keep the report and its catalogue descriptor together for later investigation.
 
-See [progressive checkpoint evidence](../../../Changes/Research/Investigator/ProgressiveCheckpointEvidence.md).
+See [progressive checkpoint evidence](../../../../Changes/Research/Investigator/ProgressiveCheckpointEvidence.md).

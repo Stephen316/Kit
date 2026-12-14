@@ -25,7 +25,7 @@ Production support and native acceptance remain unchanged. The consolidated deli
 Task `A08-CapturePriority` is active, owned by Codex `/root` on `codex/solidworks-capture-priority`.
 It adds independent native capture and repair scheduling on unmerged PR #536 through [PR #538](https://github.com/TryUniCAD/Kit/pull/538).
 The [owning register](../Reference/Research/AutomationSteps.md#a08-capturepriority) records dependencies and exit conditions.
-The [change entry](../Changes/Research/Supervisor/Catalogue/CapturePriorityScheduling.md) describes the operational boundary.
+The [change entry](../Changes/Research/Supervisor/Catalogue/Scheduling/CapturePriorityScheduling.md) describes the operational boundary.
 This work does not complete B13 or change the roadmap's production support boundary. The consolidated delivery is [PR #600](https://github.com/TryUniCAD/Kit/pull/600).
 
 `A08c-SolidWorksFailureDiagnostics` is checking in [PR #478](https://github.com/TryUniCAD/Kit/pull/478).

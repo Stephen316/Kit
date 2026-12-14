@@ -20,5 +20,5 @@ These are process integration checks with no real CAD launch or live AI call.
 All ten process scenarios passed at `dd46a94004c33bdb909dc3b4e0a099151c21a108` in 207.17 seconds: three real-lock scenarios and seven existing capture-priority scenarios.
 The stale-revision scenario requires no model reservation after a pinned checkout changes while waiting.
 Both repair lanes repeat the revision check after acquiring the lock.
-See [recorded evidence](../../../../../re/automation/Acceptance/SharedRepairWait/Evidence.json).
+See [recorded evidence](../../../../../../re/automation/Acceptance/SharedRepairWait/Evidence.json).
 Remote Actions dispatch remains disabled and configured review unavailable; those and merge-group acceptance remain separate gates.

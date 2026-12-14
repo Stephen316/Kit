@@ -27,7 +27,7 @@ For native reader failures during capture-priority operation, opt in to `--tooli
 See [native report recovery](../Changes/Research/Readers/Catalogue/NativeReportRecovery.md) for source sharing, isolated verification, retained replay and cumulative call limits.
 
 When capture-priority runs share `--repair-state`, the background queue waits for its existing owner without holding native capture.
-See [shared repair ownership](../Changes/Research/Supervisor/Catalogue/SharedRepairLockWaiting.md) for waiting status, pause/resume and source-pin checks.
+See [shared repair ownership](../Changes/Research/Supervisor/Catalogue/Scheduling/SharedRepairLockWaiting.md) for waiting status, pause/resume and source-pin checks.
 
 ## Purpose
 
@@ -371,7 +371,7 @@ Set `verification_mode` to `fresh_process` in the private host configuration for
 For optional CPU/RAM-admitted catalogue groups and overlapping fresh verification, see [catalogue desktop batching](../Changes/Research/Supervisor/Catalogue/CatalogueDesktopBatching.md).
 A resumed desktop capture can reuse already verified groups from an earlier worker attempt. Keep `NativeCheckpoints` and the referenced `NativeAttempts` folders together. See [catalogue group checkpoints](../Changes/Research/Supervisor/Catalogue/Checkpoints/CatalogueGroupCheckpoints.md).
 
-A resumed desktop capture can reuse already verified groups from an earlier worker attempt. Keep `NativeCheckpoints` and the referenced `NativeAttempts` folders together. See [catalogue group checkpoints](../Changes/Research/Supervisor/Catalogue/CatalogueGroupCheckpoints.md).
+A resumed desktop capture can reuse already verified groups from an earlier worker attempt. Keep `NativeCheckpoints` and the referenced `NativeAttempts` folders together. See [catalogue group checkpoints](../Changes/Research/Supervisor/Catalogue/Scheduling/CatalogueGroupCheckpoints.md).
 Fresh desktop catalogue batches qualify a repeated builder cohort's canary before admitting its other cases. Inspect the cohort circuit and retained phase lifetime when a canary fails. See [desktop trial failure prevention](../Changes/Research/Encoder/Desktop/DesktopTrialFailurePrevention.md).
 See [continuous SOLIDWORKS capture](../Changes/Research/Supervisor/Catalogue/ContinuousSolidWorksSession.md) for lifecycle and evidence limits.
 Startup and part opens retry up to three times.
@@ -491,7 +491,7 @@ Keep the source report beside its original `Store`.
 Missing provider access or an exhausted model allowance stops repair dispatch while independent native work can continue.
 Native controls, application ownership, memory admission and finite recipe coverage remain required.
 The runner does not select work from the live GitHub Project or import historical native captures automatically.
-See [behavior and verification](../Changes/Research/Supervisor/Catalogue/CapturePriorityScheduling.md).
+See [behavior and verification](../Changes/Research/Supervisor/Catalogue/Scheduling/CapturePriorityScheduling.md).
 
 ### Use serial repairs
 
@@ -836,7 +836,7 @@ Parallel native workers share `open-attempts.jsonl` within their capture.
 The [serialized telemetry writer](../Changes/Research/Supervisor/Catalogue/Scheduling/CatalogueOpenAttemptTelemetry.md) retains complete records and rejects unresolved file failures.
 Keep failed logs and their checkpoint receipts. Never edit a log to qualify a capture.
 
-Staggered catalogue groups use [bounded ready-phase coordination](../Changes/Research/Supervisor/Catalogue/CatalogueReadyPhaseCoordination.md) to offer a finished author's fresh verifier an admission opportunity. Resource limits remain authoritative; inspect its separate phase scheduling events beside the native utilization timeline.
+Staggered catalogue groups use [bounded ready-phase coordination](../Changes/Research/Supervisor/Catalogue/StackUnion/CatalogueReadyPhaseCoordination.md) to offer a finished author's fresh verifier an admission opportunity. Resource limits remain authoritative; inspect its separate phase scheduling events beside the native utilization timeline.
 
 For explicitly authorized memory experiments only, a desktop host may set `"desktop_learned_commit_margin": 1.10`. This changes mature same-bucket commit estimates, adds held-process allocation limits and owned pressure cleanup, and falls back conservatively for an affected group. The [experiment entry](../Changes/Research/Supervisor/Catalogue/Scheduling/CatalogueLearnedCommitExperiment.md) describes the exact unchanged reserves, sampling prerequisite, receipts and descendant-containment limits. Omit the option for the conservative default.
 

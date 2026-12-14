@@ -18,4 +18,4 @@ The native lane advances independently when its own controls and resources permi
 Keep the original plan, native source revision and call reservations when resuming an existing run.
 Do not delete repair receipts or restart with a fresh allowance to bypass a consumed budget.
 
-See [capture-priority scheduling](../../../Changes/Research/Supervisor/Catalogue/CapturePriorityScheduling.md) for commands, evidence and limits.
+See [capture-priority scheduling](../../../../Changes/Research/Supervisor/Catalogue/Scheduling/CapturePriorityScheduling.md) for commands, evidence and limits.

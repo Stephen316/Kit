@@ -10,4 +10,4 @@ Keep the byte, identity, selected-case, finite-number and duplicate-key checks.
 Raising the global allowance would hide the batching error and affect unrelated inference requests.
 
 Tooling failures belong to the isolated tooling repair lane, rather than a model profile that can only edit semantic CAD adapters.
-See [native report recovery](../../../Changes/Research/Readers/Catalogue/NativeReportRecovery.md).
+See [native report recovery](../../../../Changes/Research/Readers/Catalogue/NativeReportRecovery.md).

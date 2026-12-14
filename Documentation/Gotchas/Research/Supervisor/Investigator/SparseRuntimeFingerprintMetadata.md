@@ -18,4 +18,4 @@ their pinned Git bytes. Run the runtime metadata preflight before dispatch, reta
 failed receipts, and replay qualified captures through the existing recovery path.
 Do not recapture successful controls or reset accounting.
 
-See [runtime metadata preflight](../../../Changes/Research/Supervisor/RuntimeMetadataPreflight.md).
+See [runtime metadata preflight](../../../../Changes/Research/Supervisor/Runtime/RuntimeMetadataPreflight.md).

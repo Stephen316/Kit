@@ -21,4 +21,4 @@ The original receipt, metadata guard and failed outcome remain unchanged.
 An unknown failure or contradictory evidence stops recovery.
 
 This procedure does not repair decoding or establish portable conversion acceptance.
-See [capture-priority scheduling](../../../Changes/Research/Supervisor/Catalogue/CapturePriorityScheduling.md).
+See [capture-priority scheduling](../../../../Changes/Research/Supervisor/Catalogue/Scheduling/CapturePriorityScheduling.md).
