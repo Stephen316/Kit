@@ -41,7 +41,10 @@ def WriteReply(Sources: dict[str, str]) -> None:
     assert Arguments[Arguments.index("--model") + 1] == "gpt-6.1-terra"
     assert 'model_reasoning_effort="low"' in Arguments
     PathValue = FilePath.cwd() / "Candidate.json"
-    assert Arguments[Arguments.index("--output-last-message") + 1] == str(PathValue)
+    assert (
+        FilePath(Arguments[Arguments.index("--output-last-message") + 1]).resolve()
+        == PathValue.resolve()
+    )
     with PathValue.open("x", encoding="utf-8") as Output:
         _ = Output.write(
             DumpJson(
