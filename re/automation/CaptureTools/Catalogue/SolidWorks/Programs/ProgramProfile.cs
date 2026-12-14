@@ -51,13 +51,15 @@ public sealed partial class SolidWorksCapture
             ISketchSegment Circle;
             try {
                 Manager.AddToDB=true;
-                Circle=(ISketchSegment)Manager.CreateCircleByRadius(Centre[0],Centre[1],0,Diameter/2);
+                Circle=Manager.CreateCircleByRadius(Centre[0],Centre[1],0,Diameter/2);
             } finally { Manager.AddToDB=PreviousAddToDB; }
             Check(Circle!=null,"Create recipe circle");
-            double CreatedDiameter=((ISketchArc)Circle).GetRadius()*2;
+            var Arc=Circle as ISketchArc;
+            Check(Arc!=null,"Created recipe circle must expose arc geometry");
+            double CreatedDiameter=Arc.GetRadius()*2;
             Console.WriteLine("Recipe circle "+BasisName+" requested "+Diameter.ToString("R")+" created "+CreatedDiameter.ToString("R"));
             Check(Math.Abs(CreatedDiameter-Diameter)<1e-8,"Created recipe circle differs from planned diameter");
-            var CentrePoint=((ISketchArc)Circle).IGetCenterPoint2();
+            var CentrePoint=Arc.IGetCenterPoint2();
             if(Math.Abs(OriginValues[0])+Math.Abs(OriginValues[1])<1e-12) {
                 if(Sketch.RelationManager.GetRelationsCount(0)==0) {
                     Document.ClearSelection2(true); Origin(Document); Select(CentrePoint,true);
@@ -70,7 +72,7 @@ public sealed partial class SolidWorksCapture
             Document.ClearSelection2(true); Select(Circle);
             var Display=Document.IAddDiameterDimension2(.071,.072,.073);
             Check(Display!=null,"Create recipe circle diameter dimension");
-            var Dimension=(IDimension)Display.GetDimension2(0);
+            IDimension Dimension=Display.GetDimension2(0);
             Check(Dimension!=null && Dimension.DrivenState==2,"Recipe circle diameter must be driving");
             Console.WriteLine("Recipe circle diameter before drive "+Dimension.SystemValue.ToString("R"));
             Check(Dimension.SetSystemValue3(Diameter,1,null)==0,"Set recipe circle diameter");
