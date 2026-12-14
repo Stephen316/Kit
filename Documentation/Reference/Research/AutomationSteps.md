@@ -1,5 +1,9 @@
 # Research automation implementation steps
 
+## Capture recovery consolidation delivery
+
+[PR #603](https://github.com/TryUniCAD/Kit/pull/603) consolidates the deliveries linked below while retaining their historical PRs and acceptance evidence. It is a partial delivery for `A08-CombinedCandidate`; the other owners and their separate work remain in place. The affected verified project items are `A08-CohortSelection`, `A08-KnownSignatureRecovery`, `A08-CombinedCandidate`, `A08-CATALOGUE-DESKTOP-STANDBY`, `A08-OwnedAttachRecovery`, `A08-RotAttachDiagnostics`, `B13-SW-PARALLEL-SEVEN-20261210`, `B13-CAPTURE-AUTOGATE-20261210` and `B13-REVOLVE-TRANSPORT-20261210`. Their existing statuses, dependencies and unfinished exits remain unchanged. The consolidation does not establish native acceptance or authorize deployment.
+
 ## A08-RotAttachDiagnostics
 
 Task `A08-RotAttachDiagnostics` is In Progress, owned by the research diagnostic agent.
