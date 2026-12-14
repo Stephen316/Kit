@@ -25,8 +25,8 @@ STAGE_FILES = {
 }
 MODULES = {
     "HostJournal.py": "2a5de0045face01737a0440517c054b464f74a7650d580dd827b8c68e4d37b2e",
-    "HostReclassify.py": "69a1688dbfad99cf0069d378ad15f11bebadc1223cf6e05abda65959b2855b2d",
-    "HostRecovery.py": "84642b42470438a739e88c6af7315e44a34c970cfddef2478ba706e850b9b915",
+    "HostReclassify.py": "69088e42cd96155f71e334f75b2f45ef65e1a5ada02c4d8b9adccd9846652c4a",
+    "HostRecovery.py": "ce01094c591a2e041352d3fd478f978e4a9daf64af027b9892012035b76ea78a",
     "KnownWer.py": "9109f3d81528bf1a6e16af74742df0255a753ae9569a0e2008215a9ddaa0cc51",
     "MemoryAdmission.py": "4b3e7aab586a53267a09a33e4ca9c602d7054781f7ccb6622d27d6792fb8fd99",
     "ParallelHost.py": "bf85e6609bcad7f72d2efa150b2c5188b432fb816746c497758655cbe0a0450e",
@@ -394,13 +394,20 @@ def reclassify_drops(payload, runtime, free_bytes):
     # Every recorded drop came from a SOLIDWORKS startup exit; the reclassification checks each handled lifetime.
     while node["kind"] not in RECOVERY_KINDS:
         evidence = node.get("evidence", {})
+        handled = evidence.get("handled_lifetimes", [])
         if (node["kind"] == "qualifying_exit" and evidence.get("lifetime_sha256")
-                and all(Record(item.rsplit("#", 1)[0])["sha256"] == item.rsplit("#", 1)[1]
-                        and startup_exit(json.loads(ReadRegular(Path(item.rsplit("#", 1)[0]))))
-                        for item in evidence.get("handled_lifetimes", []))
-                and Record(evidence["schedule"])["sha256"] == evidence["schedule_sha256"]):
-            drops.append(dict(lifetime=Record(evidence["lifetime"]), schedule=Record(evidence["schedule"]),
-                              classification="ignored_startup_exit"))
+                and evidence.get("lifetime", "") + "#" + evidence["lifetime_sha256"] in handled):
+            # A drop whose evidence has moved stays a drop; refusing it here keeps the upgrade from stranding.
+            try:
+                proven = (all(Record(item.rsplit("#", 1)[0])["sha256"] == item.rsplit("#", 1)[1]
+                              and startup_exit(json.loads(ReadRegular(Path(item.rsplit("#", 1)[0]))))
+                              for item in handled)
+                          and Record(evidence["schedule"])["sha256"] == evidence["schedule_sha256"])
+            except (OSError, ValueError):
+                proven = False
+            if proven:
+                drops.append(dict(lifetime=Record(evidence["lifetime"]), schedule=Record(evidence["schedule"]),
+                                  classification="ignored_startup_exit"))
         node = node["history"][0]
     if not drops:
         return

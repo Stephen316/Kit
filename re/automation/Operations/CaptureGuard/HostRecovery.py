@@ -154,8 +154,9 @@ def ObserveHost(host, entries, *, free_memory_bytes=None, budget=None):
                 known.append(dict(evidence, successful_startup_retry=StartupRetry(
                     schedule.parent, path, life, counts, progress, JobKey(schedule.parent, life), window)))
             pins = [evidence['lifetime'] + '#' + evidence['lifetime_sha256'] for _, _, evidence in fresh]
-            Transition(host, entry, current, dict(known[0], handled_lifetimes=pins, ignored_startup_exits=known),
-                       'ignored_startup_exit')
+            # The rung is unchanged, so the exits go to progress; a fallback transition per exit would nest
+            # receipts until the guard could no longer parse its own state.
+            progress.setdefault('ignored_startup_exits', []).extend(known)
             progress.setdefault('known_lifetimes',[]).extend(item['lifetime']+'#'+item['lifetime_sha256'] for item in known)
             progress['crashed_jobs'].extend(JobKey(schedule.parent, life) for _, life, _ in fresh)
             handled.update(pins)

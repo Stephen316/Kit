@@ -93,7 +93,7 @@ Those two exits have no WER report, no CXPA exception and empty worker logs.
 ### Startup exits never lower the rung
 
 On 2026-12-14 the operator ruled that SOLIDWORKS startup exits are normal and random. The capture retries them, so they are not evidence of overload.
-The guard now records every exit before attachment as an ignored startup exit and keeps the current rung, whether or not its retry succeeded.
+The guard now records every exit before attachment in its progress state as an ignored startup exit and keeps the current rung, whether or not its retry succeeded. It writes no fallback transition for them, so receipt nesting stays bounded.
 Measured memory admission is the only limit on concurrency. A batch whose only failures are ignored startup exits still counts as a clean batch for promotion.
 The upgrade also accepts the startup retry install (guard b2192365). It reclassifies every recorded drop whose handled lifetimes are all unchanged startup exits, with no WER or CXPA signature.
 On 2026-12-14 the replay of the live state reclassified the Run18 and Run20 drops and restored the seven-worker ceiling. Its first observation pass kept seven and selected five from the measured memory.
@@ -134,7 +134,7 @@ All file digests are SHA-256. The stage directory is D:/Cg27A/RuntimeGuard/Ceili
 | ------------------------------------------------------------ | ---------------------------------------------------------------- |
 | Stage Source git HEAD                                        | c545150cf6c8a7cf98080f2e6f8b39481c708893                         |
 | Runtime GuardCombined.py before activation and after restore | f4931d6c75dfeb55fb070f04d8413102e3ddfa124caafa01886875097efde985 |
-| Runtime GuardCombined.py after activation                    | 3d89037707563ca6d15be91fd07f59741f8f5d8335fa0e6302a80f29322522bc |
+| Runtime GuardCombined.py after activation                    | 49d80caca1cec01b1e04c54750786c07ede540c1b4a645bdc8fb54995fc8a281 |
 | Runtime GuardCombined.py of the first install                | 6190fe6804d252f1796cd73017b4227fd06b20d353822d4fda311f019957c45d |
 | Runtime GuardCombined.py of the WER matcher fix              | 6dfca68ade2d652c41fd2492701d98586b985097ce5047aad1a91084ce076b5a |
 | Runtime GuardCombined.py of the startup retry install       | b21923653cca77c5eba08af299e189fd1e2ada1d9a5234f7f682cd49d3606131 |
@@ -154,9 +154,9 @@ All file digests are SHA-256. The stage directory is D:/Cg27A/RuntimeGuard/Ceili
 | Stage Files/ParallelHost.py and active copy                  | bf85e6609bcad7f72d2efa150b2c5188b432fb816746c497758655cbe0a0450e |
 | Stage Files/HostJournal.py and active copy                   | 2a5de0045face01737a0440517c054b464f74a7650d580dd827b8c68e4d37b2e |
 | Stage Files/HostRecovery.py and earlier copies               | cd11f971f661655c9dfe9c98818b3b5c435c21da9996d06408b7231c769c2a54 |
-| Source HostRecovery.py and active copy                       | 84642b42470438a739e88c6af7315e44a34c970cfddef2478ba706e850b9b915 |
+| Source HostRecovery.py and active copy                       | ce01094c591a2e041352d3fd478f978e4a9daf64af027b9892012035b76ea78a |
 | Stage Files/HostReclassify.py and earlier copies             | 16242d7156ebf702fb1e36ec1ed9db72a49b5716413154efe65b5bcb97d30122 |
-| Source HostReclassify.py and active copy                     | 69a1688dbfad99cf0069d378ad15f11bebadc1223cf6e05abda65959b2855b2d |
+| Source HostReclassify.py and active copy                     | 69088e42cd96155f71e334f75b2f45ef65e1a5ada02c4d8b9adccd9846652c4a |
 | Stage Files/KnownWer.py and first-install copy               | 8b97a644cf9e581afe362d5d7dc44a92e55b98d796d1f742d0848c00ea1fd449 |
 | KnownWer.py of the WER matcher fix                           | 9b61cf28d7c705290b16ee8cee9d089f23089cc905fb1780c24b9324899716c2 |
 | Source KnownWer.py and active copy                           | 9109f3d81528bf1a6e16af74742df0255a753ae9569a0e2008215a9ddaa0cc51 |

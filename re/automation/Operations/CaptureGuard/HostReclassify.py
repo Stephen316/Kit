@@ -44,7 +44,11 @@ def ReclassifyHost(host, record, *, free_memory_bytes=None, budget=None):
         seen.add(pin)
         original = drops[pin]['evidence']
         if candidate.get('classification') == 'ignored_startup_exit':
-            for handled in original.get('handled_lifetimes', []):
+            handled_lifetimes = original.get('handled_lifetimes', [])
+            if (Record(candidate['lifetime']['path']) != candidate['lifetime']
+                    or original['lifetime'] + '#' + original['lifetime_sha256'] not in handled_lifetimes):
+                raise ValueError('reclassification evidence changed')
+            for handled in handled_lifetimes:
                 handled_path, handled_pin = handled.rsplit('#', 1)
                 if Record(handled_path)['sha256'] != handled_pin:
                     raise ValueError('reclassification evidence changed')

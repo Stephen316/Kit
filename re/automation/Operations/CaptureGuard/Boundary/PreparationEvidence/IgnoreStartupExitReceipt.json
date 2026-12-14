@@ -1,6 +1,6 @@
 {
-  "observed_utc": "2026-12-14T18:52:19.181539+00:00",
-  "candidate_guard_sha256": "3d89037707563ca6d15be91fd07f59741f8f5d8335fa0e6302a80f29322522bc",
+  "observed_utc": "2026-12-14T18:58:09.241974+00:00",
+  "candidate_guard_sha256": "49d80caca1cec01b1e04c54750786c07ede540c1b4a645bdc8fb54995fc8a281",
   "restored_guard_sha256": "f4931d6c75dfeb55fb070f04d8413102e3ddfa124caafa01886875097efde985",
   "predecessor_fallback_sha256": "e2350bb63a9840c6f9b8e35476e64ef446be28f83af9a2ef9e5f3a9e9a04f7af",
   "stage_evidence_files": 53,
@@ -81,44 +81,19 @@
     "observation_floor": 1797041799.287442,
     "first_guard_observation": {
       "pointer": "D:/Cg27A/HostParallel7.json",
-      "kind": "ignored_startup_exit",
-      "cohort": "Run20",
+      "kind": "historical_host_reclassification",
+      "cohort": null,
       "selected": "D:\\Cg27A\\HostParallel5.json"
     },
-    "replayed_transitions": [
-      [
-        "2026-12-14T18:50:34.048782+00:00",
-        "ignored_startup_exit",
-        "Run18",
-        "HostParallel7.json"
-      ],
-      [
-        "2026-12-14T18:50:50.137149+00:00",
-        "ignored_startup_exit",
-        "Run20",
-        "HostParallel7.json"
-      ],
-      [
-        "2026-12-14T18:50:51.384446+00:00",
-        "ignored_startup_exit",
-        "Run20",
-        "HostParallel7.json"
-      ],
-      [
-        "2026-12-14T18:50:52.322313+00:00",
-        "ignored_startup_exit",
-        "Run20",
-        "HostParallel7.json"
-      ]
-    ]
+    "replayed_transitions": []
   },
   "measured_memory": {
-    "free_bytes": 12765720576,
+    "free_bytes": 13616119808,
     "workers": 5,
     "per_worker_bytes": 1096264704,
     "reserve_bytes": 6442450944,
     "required_bytes": 11923774464,
-    "projected_free_bytes": 7284397056,
+    "projected_free_bytes": 8134796288,
     "admitted": true,
     "selected": {
       "sha256": "a133b6df9e61d63f2334f7be089ba00b30fed24ee9d35f2fbb3dcb0ac0bd7405",
@@ -126,12 +101,12 @@
     },
     "candidates": [
       {
-        "free_bytes": 12765720576,
+        "free_bytes": 13616119808,
         "workers": 7,
         "per_worker_bytes": 1096264704,
         "reserve_bytes": 6442450944,
         "required_bytes": 14116303872,
-        "projected_free_bytes": 5091867648,
+        "projected_free_bytes": 5942266880,
         "admitted": false,
         "host": {
           "path": "D:/Cg27A/HostParallel7.json",
@@ -139,12 +114,12 @@
         }
       },
       {
-        "free_bytes": 12765720576,
+        "free_bytes": 13616119808,
         "workers": 5,
         "per_worker_bytes": 1096264704,
         "reserve_bytes": 6442450944,
         "required_bytes": 11923774464,
-        "projected_free_bytes": 7284397056,
+        "projected_free_bytes": 8134796288,
         "admitted": true,
         "host": {
           "sha256": "a133b6df9e61d63f2334f7be089ba00b30fed24ee9d35f2fbb3dcb0ac0bd7405",
