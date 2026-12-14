@@ -23,7 +23,7 @@ def CheckReceipts() -> None:
         _ = (OutputPath / "SketchIdentity.json").write_text(
             JsonCodec.dumps(Report), encoding="utf-8"
         )
-        (OutputPath / "sketch-identity-owner.json").write_text(
+        _ = (OutputPath / "sketch-identity-owner.json").write_text(
             JsonCodec.dumps(
                 {
                     "pid": 7,
@@ -34,7 +34,7 @@ def CheckReceipts() -> None:
             ),
             encoding="utf-8",
         )
-        (OutputPath / "sketch-identity-native.json").write_text(
+        _ = (OutputPath / "sketch-identity-native.json").write_text(
             JsonCodec.dumps(
                 {
                     "pid": 7,
