@@ -2,7 +2,7 @@
 
 This change combines the research capture, recovery, native measurement and guard work from PRs #570–#574, #576–#579, #581–#588, #596 and #597. The source histories remain reachable. PRs #575 and #580 are inherited dependencies of #597 and retain their independent ownership.
 
-The candidate preserves source-bound admission and recovery evidence, routine and fresh-process capture paths, and the explicit revolution-axis selection with failure diagnostics. It does not activate a live guard or change the production conversion boundary.
+The candidate preserves source-bound admission and recovery evidence, routine and fresh-process capture paths, and profile-only revolution selection with failure diagnostics. It does not activate a live guard or change the production conversion boundary.
 
 ## Remaining conditions
 
@@ -17,3 +17,5 @@ The admission, custody, successor-selection and seven-worker-ladder process chec
 The merged revolution-cut authoring consumer compiled against installed interop without launching CAD. Four disposable catalogue recovery processes passed late attachment exit, registration timeout, unconfirmed exit refusal and attached timeout refusal after preserving the late-exit classifier.
 
 The numeric replay executable confines its input and output to fixed files beside its disposable executable. A compiled process accepted those files and refused an external output path. The Python replay passed 20,562 numeric values across two cultures and two literal forms. A fresh remote CodeQL run is still required to assess the reported findings.
+
+PR #574 records that its native canary refuted the mark-4 axis selection: all eight cut cases still failed, two boss variants failed dimension binding, and the thin case failed body measurements. Earlier profile-only runs produced receipts in 86 of 87 case directories. The consolidation therefore retains profile-only selection and #574 failure diagnostics while preserving #570 host fallback and source history. The recorded outcomes do not establish native acceptance for this integrated revision. PRs #570 and #574 remain open pending scope mapping. A compiled subprocess probe used a controlled feature-manager substitute to exercise success and failure for eight profile-only selection cases without starting CAD. The source record reports the earlier canary results but does not publish the raw native receipts; fresh revision-bound native controls remain required.

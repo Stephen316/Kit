@@ -1,5 +1,7 @@
 # Select the typed revolution axis explicitly
 
+**Historical proposal:** the later [revolve-cut investigation](../../../../re/solidworks/records/RevolveCutAuthoring.md) refuted this selection as a cut repair and recorded boss regressions. The consolidated candidate uses profile-only selection; the independent host fallback remains.
+
 The SOLIDWORKS research catalogue now selects the profile's construction axis before it calls `FeatureRevolve2`.
 The selection uses mark 4, as required by the vendor API.
 The existing profile selection uses mark 0.

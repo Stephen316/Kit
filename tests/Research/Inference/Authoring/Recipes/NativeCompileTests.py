@@ -8,6 +8,8 @@
 
 from json import dumps as EncodeJson, loads as DecodeJson
 from pathlib import Path as FilePath
+from subprocess import run as RunProcess
+from sys import platform as KPlatform
 
 from pytest import mark as CaseMark
 
@@ -17,6 +19,7 @@ from tests.Research.Inference.Authoring.Recipes.RunProbe import RunProbe
 from tests.Research.Inference.Authoring.Recipes.Windows.RunBatchProbe import (
     RunBatchProbe,
 )
+from tests.Research.SupervisorClient import KRepoRoot
 
 
 # registered native interop must compile and validate every typed program before any application startup
@@ -71,3 +74,35 @@ def CheckInteropPin(TmpPath: FilePath) -> None:
     Process = CompileCapture(CasePath, OutputPath)
     assert Process.returncode != 0
     assert not OutputPath.exists()
+
+
+# the compiled authoring process must retain the measured profile selection contract on success and failure
+@CaseMark.skipif(KPlatform != "win32", reason="Windows Framework compiler")
+def CheckRevPick(TmpPath: FilePath) -> None:
+    Compiler = FilePath("C:/Windows/Microsoft.NET/Framework64/v4.0.30319/csc.exe")
+    Output = TmpPath / "RevolveProbe.exe"
+    Compile = RunProcess(
+        [
+            str(Compiler),
+            "/nologo",
+            f"/out:{Output}",
+            str(KRepoRoot / "re/automation/Acceptance/RevolveSelection/Probe.cs"),
+            str(
+                KRepoRoot
+                / "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/RevolveProgram.cs"
+            ),
+        ],
+        capture_output=True,
+        text=True,
+        check=False,
+        timeout=30,
+    )
+    assert Compile.returncode == 0, Compile.stdout + Compile.stderr
+    Process = RunProcess(
+        [str(Output)], capture_output=True, text=True, check=False, timeout=30
+    )
+    assert Process.returncode == 0, Process.stdout + Process.stderr
+    assert (
+        "profile-only selection and failure receipt passed for eight process cases"
+        in Process.stdout
+    )

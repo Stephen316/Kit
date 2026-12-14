@@ -1,5 +1,7 @@
 # Typed revolution axis selection
 
+Historical proposal: the later [revolve-cut evidence](../records/RevolveCutAuthoring.md) refutes mark-4 selection as a repair and records boss regressions. The consolidated authoring path uses profile-only selection. The native cause and current-revision acceptance remain open.
+
 Task: B13-REVOLVE-AXIS-20261210. Owner: revolve-cut implementation agent.
 Scope: research catalogue authoring only. Exit condition: current-source native canary acceptance for the cut and retained revolution variants.
 Dependency: an idle oracle admitted through the existing desktop mutex. Delivery PR: recorded in the PR that introduces this file.

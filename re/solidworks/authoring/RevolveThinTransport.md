@@ -18,7 +18,7 @@ The expected geometry and requested model remain unchanged.
 The observed inward result establishes the old side; the documented opposite-direction value supplies the correction.
 Confidence: contract mismatch confirmed; repaired native geometry partial until the canary runs.
 
-PR #570 independently selects the construction axis at mark 4.
+PR #570 originally selected the construction axis at mark 4. The later [revolve-cut evidence](../records/RevolveCutAuthoring.md) refuted that selection; the consolidated path uses profile-only selection.
 The old source produced nonempty inward thin bodies, so missing axis selection does not explain their radial error.
 The combined axis and side behavior still requires fresh native measurement.
 

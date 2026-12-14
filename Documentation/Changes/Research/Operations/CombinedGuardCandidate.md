@@ -9,7 +9,7 @@ The attachment diagnostic process probe compiles the complete capture source.
 Its references now include `System.Numerics.dll`, required by the exact binary64 parser from PR #581.
 The original attachment-diagnostic behavior and all numeric assertions remain active.
 
-The candidate inherits PR #570's mark-4 axis selection through PR #576.
+The historical local candidate inherited PR #570's mark-4 axis selection through PR #576. The later [revolve-cut investigation](../../../../re/solidworks/records/RevolveCutAuthoring.md) refuted that selection; the consolidated authoring source uses profile-only selection.
 That selection is not natively qualified for the live pin's passing revolution variants.
 The installation canary must include midplane revolution, two-direction revolution, circle, and a written-edit body operation.
 Any acceptance drop on a variant that passes on the live pin requires rollback.

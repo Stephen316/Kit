@@ -8,7 +8,6 @@
 
 using System;
 using System.Collections.Generic;
-using System.Linq;
 using SolidWorks.Interop.sldworks;
 
 public sealed partial class SolidWorksCapture
@@ -26,11 +25,6 @@ public sealed partial class SolidWorksCapture
             Thin==null?0:Millimetres(Thin,"thickness_mm"),0,TextValue(Operation,"effect")=="join",true,true);
         Document.ClearSelection2(true);
         Check(Profile.Select2(false,0),"Select typed revolution profile");
-        var Sketch=(ISketch)Profile.GetSpecificFeature2();
-        var Axis=Array(Sketch.GetSketchSegments()).Cast<ISketchSegment>().Single(Segment=>Segment.ConstructionGeometry && Segment is ISketchLine);
-        var AxisSelection=((ISelectionMgr)Document.SelectionManager).CreateSelectData();
-        AxisSelection.Mark=4;
-        Check(Axis.Select4(true,AxisSelection),"Select typed revolution axis");
         var Selection=RevolutionSelection(Document);
         var Feature=Revolve(Cut);
         if(Feature==null) {
