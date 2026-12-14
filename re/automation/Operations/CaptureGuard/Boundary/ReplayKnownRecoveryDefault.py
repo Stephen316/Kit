@@ -99,15 +99,15 @@ def restore_refusals(runtime, free_bytes):
 
 
 def installed_module(runtime, name, pin):
-    if installer.STAGED_MODULES[name] == pin:
+    if installer.STAGED_MODULES.get(name) == pin:
         return installer.checked(installer.stage_for(runtime) / "Files" / name, pin)
     # The WER matcher fix shipped only in source; read its reviewed blob from the commit that introduced it.
     checkout = Path(__file__).resolve().parents[5]
     for revision in ("59919b099", "9284a100ff4157a65be8b5f4ce184cc3ab262254", "9d31d2359", "8cf1104fb"):
-        raw = subprocess.check_output(["git", "-C", str(checkout), "show",
-                                       f"{revision}:re/automation/Operations/CaptureGuard/{name}"])
-        if research.digest(raw) == pin:
-            return raw
+        shown = subprocess.run(["git", "-C", str(checkout), "show",
+                                f"{revision}:re/automation/Operations/CaptureGuard/{name}"], capture_output=True)
+        if shown.returncode == 0 and research.digest(shown.stdout) == pin:
+            return shown.stdout
     raise ValueError('reviewed previous module was not found')
 
 
