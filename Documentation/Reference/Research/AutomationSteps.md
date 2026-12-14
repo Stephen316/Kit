@@ -63,10 +63,10 @@ Delivery: [PR #545](https://github.com/TryUniCAD/Kit/pull/545) against the publi
 Status: local process evidence passed; current-head remote CI and configured approval remain unavailable or pending.
 Exit: authenticated read-only broker contracts, preserved original 24-action combined budget and private state, process-boundary integration checks, and current-head publication gates.
 Evidence: the registered process case passed in 31.71 seconds at `648dbafbdc21530bbdeb482b102b501935c87ac3`, with existing planner/report completeness. Nine retained protocol scenarios and twelve inventory scenarios passed. The real retained check returned 20 field projections, quarantined 14 receipts and preserved 3,980 private files.
-No CAD, analyzer or model launch occurred. Native CAD remains parent-owned.
+That retained-evidence check launched no CAD, analyzer or model. Native CAD remains parent-owned.
 The native project records this child In Progress with its Codex agent and local runner. Remote approval and CI still block completion.
 The partial field candidates, active display-to-driving-parameter join, authored sketch relation state, native corroboration and broader conversion acceptance remain unfinished.
-The old retained boss receipt was resident-reader cancellation, not a depth decoder rejection.
+The source PR later records a live eight-decision scope using the authenticated moDisplayDistanceDim_c fixups dossier, returning three partial rows and preserving 174 cumulative pipeline charges without a new analyzer or native launch. Repeated historical inspection exposed a context carry-over gap; the rows do not establish a decoder fix or semantic qualification. The old retained boss receipt was resident-reader cancellation, not a depth decoder rejection.
 See [retained owner evidence](../../Changes/Research/Investigator/RetainedOwnerEvidence.md).
 
 ## A08-InvestigatorLoader
@@ -98,7 +98,7 @@ Eleven process scenarios passed at `0ffd110474376e42d4a9e91bf1407cc170ca510f` in
 The retained cohort check preserved 100 handles across two stores.
 The actual model dispatched and completed three authenticated 17/29/43 mm controls; existing native evidence was reused after pause.
 The recorded held-out correlation refuted four hypotheses. No confirmed format rule or native conversion acceptance is claimed.
-All 112 reservations remain charged before the final in-place upgrade.
+All 112 reservations remain charged before the final in-place upgrade. The source PR subsequently records 19 live investigator decisions, reuse of three authenticated native cases and a stop on missing authenticated loader analysis; it reports no confirmed format rule, decoder edit or repair PR.
 The [evidence receipt](../../../re/automation/Acceptance/ResearchInvestigator/Evidence.json) binds exact tested revisions and separate research stages.
 Current runtime details remain in the local handoff and PR body.
 Configured approval and CI remain unavailable. Automatic approval rejected the native assignee mutation; no assignee was added.
