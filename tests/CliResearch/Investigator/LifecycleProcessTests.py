@@ -1,4 +1,3 @@
-# caller-owned fixture paths keep protocol artifacts outside live campaign stores
 from pathlib import Path as FilePath
 
 from subprocess import run as RunProcess
@@ -19,10 +18,8 @@ def CheckLifecycle() -> None:
 
 
 # real imported capture artifacts must preserve repetition and unchanged host failure guards across cli upgrades
-def CheckImportedProgress(TmpPath: FilePath) -> None:
-    # the complete candidate supplies the authenticated capture-import and migration implementations
+def CheckProgress(TmpPath: FilePath) -> None:
     RootPath = ResearchRoot()
-    # the child replays protocol artifacts and preseeded decisions without a model or native application
     _ = RunProcess(
         [
             PythonExe,

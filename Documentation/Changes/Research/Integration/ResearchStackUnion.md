@@ -1,4 +1,4 @@
-﻿# Research stack consolidation
+ï»¿# Research stack consolidation
 
 This integration combines the pinned heads of PRs #536, #538, #539, #540, #541, #543, #545, #548, #554, #557 and #561 on current main. It retains both investigator follow-up branches, including runtime metadata admission and SQLite contention recovery. The source branches and their historical evidence remain unchanged.
 
@@ -11,3 +11,7 @@ The replacement is [PR #600](https://github.com/TryUniCAD/Kit/pull/600). A real 
 On the working tree based on `e7dfc8f0b04883ea301cc8666d26380420c7c0fd`, the Python 3.14 source-preparation recovery smoke passed after the fixture repair. The runtime metadata process acceptance, planning freshness check, vendor binary path guard and independent SQLite admission and commit probes also passed. Earlier source-preparation attempts failed on Python 3.13 supervision requirements and then on missing fixture metadata; neither failure is treated as a pass. Full current-head CI and native qualification remain pending.
 
 The first hosted collection and path checks found duplicate process-module basenames and six overflowing documentation directories. The affected source modules now have unique names, newly added documentation is grouped into focused directories with links updated, and the full-tree path policy passes. The native startup helper imports its fixture from the defining module; the focused Mypy check passes. Full hosted checks remain required.
+
+The [planning input gotcha](../../../Gotchas/Research/Planning/CanonicalPlanningInputBytes.md) records canonical byte generation. The unchanged trusted base generator reproduced all 15 changed planning outputs before and after local commit `a809a292c2c747c7353329dc7b330b8b3b2b5754`; all four changed input hashes matched committed blobs. This is reconstruction evidence, not full source review.
+
+The C# CodeQL scan at `1f8a660ca6abb1c095f89c4c030c6d009fc91fc9` reported 584 blocking findings at 38 paths identical to base. The [evidence record](../../../../re/automation/Acceptance/ResearchStackUnion/CsharpCodeqlEvidence.json) preserves rule counts, blob identities, the retained SARIF digest and the hosted artifact. The findings remain blocking and require assessment; unchanged paths do not establish safety. The Python path finding in the fixture was repaired by comparing the requested output to the fixed owned destination without opening an argument-derived path. Real provider processes accepted the owned destination and rejected an outside destination.

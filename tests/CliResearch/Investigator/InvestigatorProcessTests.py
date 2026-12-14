@@ -8,7 +8,7 @@ from tests.CliResearch.ResearchRoot import ResearchRoot
 
 # real cli processes must preserve privacy charges and isolated edits across investigator restarts
 @TestMark.skipif(Platform == "win32", reason="uses posix executable protocol peers")
-def CheckInvestigator() -> None:
+def CheckInvest() -> None:
     RootPath = ResearchRoot()
     _ = RunProcess(
         [PythonExe, str(RootPath / "re/automation/Investigator/ProcessSmoke.py")],

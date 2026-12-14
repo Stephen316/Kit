@@ -6,8 +6,8 @@ from sys import executable as KPythonPath
 from tests.CliResearch.ResearchRoot import ResearchRoot
 
 
-# real sparse Git preparation must fail before catalogue state or native jobs exist
-def CheckRuntimeMetadata(TmpPath: FilePath) -> None:
+# real sparse git preparation must fail before catalogue state or native jobs exist
+def CheckRuntime(TmpPath: FilePath) -> None:
     RootPath = ResearchRoot()
     Result = RunProcess(
         (

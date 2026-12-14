@@ -5,6 +5,7 @@ from subprocess import run as RunProcess
 from sys import argv as Arguments, executable as PythonExe, stdin as InputStream
 from tempfile import NamedTemporaryFile
 from time import monotonic as ClockTime, sleep as SleepFor
+from typing import Any
 
 
 # the provider protocol needs a reproducible candidate that cannot cure the gap
@@ -30,16 +31,18 @@ def Answer() -> None:
         raise SystemExit(4)
     if ProcessEnvironment.get("KIT_GAP_REPAIR_FAIL_PROVIDER"):
         raise SystemExit(4)
+    WriteReply(Packet)
+
+
+# provider output is constrained to the fixture owned destination
+def WriteReply(Packet: dict[str, Any]) -> None:
     assert Packet["finding"]["cases"] == 2
     assert Packet["finding"]["failures"]["examples"]
     assert Packet["finding"]["failures"]["total"] > 0
     assert Arguments[Arguments.index("--model") + 1] == "gpt-6.1-terra"
     assert 'model_reasoning_effort="low"' in Arguments
     PathValue = FilePath.cwd() / "Candidate.json"
-    assert (
-        FilePath(Arguments[Arguments.index("--output-last-message") + 1]).resolve()
-        == PathValue
-    )
+    assert Arguments[Arguments.index("--output-last-message") + 1] == str(PathValue)
     with PathValue.open("x", encoding="utf-8") as Output:
         _ = Output.write(
             DumpJson(

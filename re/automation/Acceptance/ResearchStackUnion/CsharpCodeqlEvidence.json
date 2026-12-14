@@ -1,0 +1,251 @@
+{
+  "base": "218701b09e38ac8832d59273a0183dc17b3a5c55",
+  "analyzed_head": "1f8a660ca6abb1c095f89c4c030c6d009fc91fc9",
+  "job": "https://github.com/TryUniCAD/Kit/actions/runs/49316852529/job/151749544728",
+  "artifact": "https://github.com/TryUniCAD/Kit/actions/runs/49316852529/artifacts/16768301876",
+  "sarif_sha256": "3fcf839097214c1b4a2fac2371b822dc9b122fe33af0ee249b7489e6bf45fc22",
+  "local_sarif": ".rescratch/ResearchStackUnion/CodeqlCsharp.sarif",
+  "classification": "584 blocking findings; unchanged paths do not establish safety or waive the gate",
+  "reported_level": "warning",
+  "rule_counts": {
+    "cs/backdoor/dangerous-native-functions": 1,
+    "cs/call-to-gc": 8,
+    "cs/call-to-unmanaged-code": 69,
+    "cs/catch-of-all-exceptions": 42,
+    "cs/complex-condition": 1,
+    "cs/dereferenced-value-may-be-null": 11,
+    "cs/equality-on-floats": 7,
+    "cs/inefficient-containskey": 11,
+    "cs/linq/missed-select": 2,
+    "cs/linq/missed-where": 5,
+    "cs/misleading-indentation": 1,
+    "cs/missed-using-statement": 3,
+    "cs/path-combine": 98,
+    "cs/unmanaged-code": 35,
+    "cs/useless-cast-to-self": 290
+  },
+  "paths": [
+    {
+      "path": "re/CadCampaign20261204/ReferenceNative/LifetimeObservation/Evidence/BeforeBindingOwner.cs",
+      "base_blob": "4aa635b900d69547131d6e0006c61ad6a3525220",
+      "head_blob": "4aa635b900d69547131d6e0006c61ad6a3525220"
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/SolidWorks/ConfiguredCapture.cs",
+      "base_blob": "bf1587099a4c24c36f1947fa50be49a323677e21",
+      "head_blob": "bf1587099a4c24c36f1947fa50be49a323677e21"
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/SolidWorks/OwnedFrameClose.cs",
+      "base_blob": "b01dff931fe727d36978e81bcc963920bba25101",
+      "head_blob": "b01dff931fe727d36978e81bcc963920bba25101"
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/AnnularLifecycle.cs",
+      "base_blob": "0e11f3d2fc37fc6cc163e163e5d931de82c1ccea",
+      "head_blob": "0e11f3d2fc37fc6cc163e163e5d931de82c1ccea"
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/BuildProgram.cs",
+      "base_blob": "1f8f312c1e3424cecb144377ef75695eb8c5df36",
+      "head_blob": "1f8f312c1e3424cecb144377ef75695eb8c5df36"
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/OpenSketchRead.cs",
+      "base_blob": "e681e4d4573514b30e664d3826275e84d4e9c5cb",
+      "head_blob": "e681e4d4573514b30e664d3826275e84d4e9c5cb"
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/PhaseTiming.cs",
+      "base_blob": "6e47c6bd3cbf5e8af794ee885680f1bae4f85912",
+      "head_blob": "6e47c6bd3cbf5e8af794ee885680f1bae4f85912"
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/ProfileRegionRead.cs",
+      "base_blob": "f4dc8d56a9ef52adf3495203bd0cf6a05ea9666d",
+      "head_blob": "f4dc8d56a9ef52adf3495203bd0cf6a05ea9666d"
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/ProgramData.cs",
+      "base_blob": "4953e60c5a82f1b13b05e36a7fb369eb7e529240",
+      "head_blob": "4953e60c5a82f1b13b05e36a7fb369eb7e529240"
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/ProgramFrame.cs",
+      "base_blob": "56bdd42d0afa7f15663663b02421c51ccfd4c1f7",
+      "head_blob": "56bdd42d0afa7f15663663b02421c51ccfd4c1f7"
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/ProgramMeasure.cs",
+      "base_blob": "f3c081189845c15f27b010b3458708f14f716d64",
+      "head_blob": "f3c081189845c15f27b010b3458708f14f716d64"
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/ProgramPhases.cs",
+      "base_blob": "6c7a2168bf3f6357f79397179458a445debf4200",
+      "head_blob": "6c7a2168bf3f6357f79397179458a445debf4200"
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/ProgramProfile.cs",
+      "base_blob": "2c2d92b34fc73f0f94c51a0930fffcfd4a538d97",
+      "head_blob": "2c2d92b34fc73f0f94c51a0930fffcfd4a538d97"
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/RoutineServer.cs",
+      "base_blob": "69022c5393602b517a7e6f937203d318bf941970",
+      "head_blob": "69022c5393602b517a7e6f937203d318bf941970"
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/SolidWorks/Reference/ReferenceBuild.cs",
+      "base_blob": "951cf18d37d3996ef1dbcdf3ec3a9b6e901d851c",
+      "head_blob": "951cf18d37d3996ef1dbcdf3ec3a9b6e901d851c"
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/SolidWorks/Reference/ReferenceOwner.cs",
+      "base_blob": "4bee85b99566b5c37a819e423b4942cd1d1e1f85",
+      "head_blob": "4bee85b99566b5c37a819e423b4942cd1d1e1f85"
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/SolidWorks/Reference/ReferencePhases.cs",
+      "base_blob": "c81336fd22eb685b639056378614b88f5d2094a8",
+      "head_blob": "c81336fd22eb685b639056378614b88f5d2094a8"
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/SolidWorks/Reference/ReferenceRead.cs",
+      "base_blob": "87ae763d5717bf87e374fc8338f136c35d22bff7",
+      "head_blob": "87ae763d5717bf87e374fc8338f136c35d22bff7"
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/SolidWorks/SolidOwner.cs",
+      "base_blob": "6efff941978fe7b35570ad48db1dd8b13348a527",
+      "head_blob": "6efff941978fe7b35570ad48db1dd8b13348a527"
+    },
+    {
+      "path": "re/automation/CaptureTools/SolidWorksAuthoring/BossWitnessReadback.cs",
+      "base_blob": "2d5f58310f6cadc0a72870e95eee56725c6eb1f4",
+      "head_blob": "2d5f58310f6cadc0a72870e95eee56725c6eb1f4"
+    },
+    {
+      "path": "re/automation/CaptureTools/SolidWorksAuthoring/OriginStateReadback.cs",
+      "base_blob": "8a8de22f4afd547b0f736485c2757ef01892b406",
+      "head_blob": "8a8de22f4afd547b0f736485c2757ef01892b406"
+    },
+    {
+      "path": "re/automation/CaptureTools/SolidWorksAuthoring/P02Readback.cs",
+      "base_blob": "655dfed84ac7e53ef62d7cbdb4efa53ac963f86c",
+      "head_blob": "655dfed84ac7e53ef62d7cbdb4efa53ac963f86c"
+    },
+    {
+      "path": "re/automation/CaptureTools/SolidWorksAuthoring/P04Readback.cs",
+      "base_blob": "cf95d10e0e483789804be9591c4d8a93ca157174",
+      "head_blob": "cf95d10e0e483789804be9591c4d8a93ca157174"
+    },
+    {
+      "path": "re/automation/CaptureTools/SolidWorksAuthoring/ReadbackProgress.cs",
+      "base_blob": "9650e593c0963af691ad7194e4a653437e8ad22a",
+      "head_blob": "9650e593c0963af691ad7194e4a653437e8ad22a"
+    },
+    {
+      "path": "re/automation/CaptureTools/SolidWorksAuthoring/SolidWorksCapture.cs",
+      "base_blob": "d7ff78073f2d2b8521a12d46a94a56716d960a75",
+      "head_blob": "d7ff78073f2d2b8521a12d46a94a56716d960a75"
+    },
+    {
+      "path": "re/automation/InferenceGrid/BuilderDevelopment/NativePlane/PlaneMeasure.cs",
+      "base_blob": "12c80179de7a1da1e0997ba176e7a3208cd347a4",
+      "head_blob": "12c80179de7a1da1e0997ba176e7a3208cd347a4"
+    },
+    {
+      "path": "re/automation/InferenceGrid/BuilderDevelopment/NativePlane/PlaneOwner.cs",
+      "base_blob": "15495f74f60b0b6c496be38e28b36cfdc9ad6c6d",
+      "head_blob": "15495f74f60b0b6c496be38e28b36cfdc9ad6c6d"
+    },
+    {
+      "path": "re/automation/InferenceGrid/BuilderDevelopment/NativePlane/PlanePhases.cs",
+      "base_blob": "00129f886a52bf463e679d7ad518f178390c0e0f",
+      "head_blob": "00129f886a52bf463e679d7ad518f178390c0e0f"
+    },
+    {
+      "path": "re/automation/PairedCaptures/ScopeControl/SolidWorksScopeControl.cs",
+      "base_blob": "1dc71995010e601bfaa20b0308e911b9ec8e0a68",
+      "head_blob": "1dc71995010e601bfaa20b0308e911b9ec8e0a68"
+    },
+    {
+      "path": "re/automation/PairedCaptures/SolidWorksAuthoring/BossWitnessReadback.cs",
+      "base_blob": "21d5c2e151a6894e562f6091038e769ef5293716",
+      "head_blob": "21d5c2e151a6894e562f6091038e769ef5293716"
+    },
+    {
+      "path": "re/automation/PairedCaptures/SolidWorksAuthoring/P02Readback.cs",
+      "base_blob": "655dfed84ac7e53ef62d7cbdb4efa53ac963f86c",
+      "head_blob": "655dfed84ac7e53ef62d7cbdb4efa53ac963f86c"
+    },
+    {
+      "path": "re/automation/PairedCaptures/SolidWorksAuthoring/P04Readback.cs",
+      "base_blob": "f263d6124052f0494bd6e55a0ce5a266eb7939ce",
+      "head_blob": "f263d6124052f0494bd6e55a0ce5a266eb7939ce"
+    },
+    {
+      "path": "re/automation/PairedCaptures/SolidWorksAuthoring/SolidWorksCapture.cs",
+      "base_blob": "5ada3a1b18dc207573aedb4d090508c8fcdf1acd",
+      "head_blob": "5ada3a1b18dc207573aedb4d090508c8fcdf1acd"
+    },
+    {
+      "path": "re/solidworks/CatalogueEvidence/NativeInventoryRead.cs",
+      "base_blob": "d9e8b227275fa8535ac662fd63fb630e651930c4",
+      "head_blob": "d9e8b227275fa8535ac662fd63fb630e651930c4"
+    },
+    {
+      "path": "re/solidworks/WriterResearch/AnnularLifecycleWitness/ConcentricAnnotationCapture.cs",
+      "base_blob": "00ba7ae746827ecd6956514aff174c5702527f05",
+      "head_blob": "00ba7ae746827ecd6956514aff174c5702527f05"
+    },
+    {
+      "path": "re/solidworks/WriterResearch/AnnularLifecycleWitness/ConcentricCapture.cs",
+      "base_blob": "065b68d5c0280ea8b6e14353fc57e8923972f8db",
+      "head_blob": "065b68d5c0280ea8b6e14353fc57e8923972f8db"
+    },
+    {
+      "path": "re/solidworks/WriterResearch/AnnularLifecycleWitness/ConcentricRegionCapture.cs",
+      "base_blob": "8eb604ec331d4a555ce7ddcfc4c230d45bfed040",
+      "head_blob": "8eb604ec331d4a555ce7ddcfc4c230d45bfed040"
+    },
+    {
+      "path": "re/solidworks/WriterResearch/AnnularLifecycleWitness/SignedSweepCapture.cs",
+      "base_blob": "520a6269eabbd9937ccd7552730a852d44c25c1e",
+      "head_blob": "520a6269eabbd9937ccd7552730a852d44c25c1e"
+    }
+  ],
+  "analysis_context": {
+    "workflow": ".github/workflows/CodeqlPullRequest.yml",
+    "build_mode": "none",
+    "source_scope": "CodeQL C# extraction across the repository",
+    "limits": "The following source observations are examples only. Every finding remains blocking until independently assessed."
+  },
+  "examples": [
+    {
+      "rule": "cs/backdoor/dangerous-native-functions",
+      "path": "re/automation/PairedCaptures/ScopeControl/SolidWorksScopeControl.cs",
+      "line": 597,
+      "observation": "ReadOwner calls OpenProcessToken with TokenQuery and reads the process owner and session before process identity checks. This describes the call site, not a safety verdict."
+    },
+    {
+      "rule": "cs/dereferenced-value-may-be-null",
+      "path": "re/automation/CaptureTools/Catalogue/SolidWorks/ConfiguredCapture.cs",
+      "line": 128,
+      "observation": "The options dictionary is checked by a custom guard before indexing; CodeQL reports the dereference. The guard contract and all reachable paths still require assessment."
+    },
+    {
+      "rule": "cs/path-combine",
+      "path": "re/automation/CaptureTools/Catalogue/SolidWorks/Reference/ReferenceOwner.cs",
+      "line": 114,
+      "observation": "A phase-derived filename is combined with an output directory before bounded file reading. Input provenance and path containment require assessment."
+    },
+    {
+      "rule": "cs/call-to-unmanaged-code",
+      "path": "re/automation/CaptureTools/Catalogue/SolidWorks/Reference/ReferenceOwner.cs",
+      "line": 41,
+      "observation": "The finding occurs in vendor-oracle interop code; retain native calls pending semantic assessment rather than removing them."
+    }
+  ]
+}
