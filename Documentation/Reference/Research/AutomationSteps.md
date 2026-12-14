@@ -29,6 +29,21 @@ See the [registration](../../../re/automation/Acceptance/SketchIdentity/Creation
 No original campaign, ledger charge or exhausted OwnerTrace attempt changes.
 Remote project synchronization remains parent-owned and is not claimed by this implementation worker.
 
+Task `A08c-SketchIdentityCorrelation` is active and unqualified, owned by the Codex
+research worker on `codex/sketch-identity-correlation`. Scope: offline verification
+and sanitized comparison of parent-authenticated retained P03 identity inventories
+and typed archive nodes. Dependency: PR #547 at
+`fe1ac390845b1b192a026cd4dcf6b73e62f410e2`, which includes PR #546's findings;
+decoder `418054187812fcd21d275d172081b2cc7ef10eaa` remains separately pinned.
+Delivery: normal [PR #550](https://github.com/TryUniCAD/Kit/pull/550). Exit: source-bound measured
+findings, process-boundary correlation checks through the existing suite, exact next
+falsifiable probe, current-head CI and configured review. See the
+[findings](../../../re/automation/Acceptance/SketchCorrelation/Findings.md) and
+[change entry](../../Changes/Research/Readers/Sketch/SketchIdentityCorrelation.md).
+Parent owns native execution and the project child; synchronization of this
+bounded sub-scope is requested, not claimed complete. Creation-order authoring is
+separately owned. No production support, ledger or OwnerTrace state changes.
+
 Task `A08c-SketchIdentityInventory` is active and unqualified, owned by the Codex
 implementation worker on `codex/sketch-identity-executable`; parent owns the native
 oracle. Scope: retained discovery native identity inventory through the existing
@@ -37,12 +52,13 @@ PR #546 at `40b3b537d80a57d2f27f4e6d461ce172d082b450`, PR #545 at
 `b44ace1dea2fde577e0c48030ca620ad14020544`, authenticated retained discovery
 selection and parent admission of a new source-pinned native executor. Delivery
 is [PR #547](https://github.com/TryUniCAD/Kit/pull/547). Exit requires compile/process evidence, independent P1/P2
-inspection, current-head CI and configured approval. Native dispatch and the full
-identity bijection remain parent-owned and pending. See the
+inspection, current-head CI and configured approval. Parent independently measured
+the retained inventory, a fresh-process repeat and a saved parameter-edit pair at
+the source above. The full identity bijection remains unqualified. See the
 [registration](../../../re/automation/Acceptance/SketchIdentity/Registration.json)
 and [change entry](../../Changes/Research/Readers/Sketch/SketchIdentityExperiment.md).
 The parent native project child remains In Progress; no separate remote project
-state change or native qualification is claimed here.
+state change or native conversion acceptance is claimed here.
 
 Task `A08c-SketchPromotion` is active and unqualified, owned by Codex on
 `codex/sketch-state-contract`. Its scope is offline diagnostic automation and

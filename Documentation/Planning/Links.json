@@ -1084,6 +1084,20 @@
   "Schedules": [],
   "ExtraTasks": [
     {
+      "Id": "A08c-SketchIdentityCorrelation",
+      "Name": "Offline sketch correlation",
+      "Status": "active",
+      "Owner": "Stephen316",
+      "Agent": "Codex research",
+      "Runner": "T3 Code",
+      "Area": "SOLIDWORKS",
+      "Dependencies": ["A08c-SketchIdentityInventory"],
+      "Source": "Documentation/Reference/Research/AutomationSteps.md",
+      "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/550",
+      "Exit": "Source-bound diagnostic and review",
+      "Blocker": "Owner scope not found"
+    },
+    {
       "Id": "A08c-NativeSketchOwnerScope",
       "Name": "Direct native sketch owner-feature metadata",
       "Status": "checking",

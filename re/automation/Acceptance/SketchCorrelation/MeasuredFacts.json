@@ -1,0 +1,389 @@
+{
+  "comparisons": [
+    {
+      "left": 0,
+      "native_nonopaque_observations_equal": true,
+      "right": 1,
+      "same_input": true,
+      "scope": "API observations under equal owner labels only; no cross-save or archive identity assertion",
+      "sections": {
+        "contours_observations_equal": true,
+        "display_parameter_names_roles_equal": true,
+        "features_observations_equal": true,
+        "owner_label_sets_equal": true,
+        "points_observations_equal": true,
+        "regions_observations_equal": true,
+        "relation_type_ordered_operands_equal": true,
+        "relations_observations_equal": true,
+        "segments_observations_equal": true,
+        "unsupported_segments_observations_equal": true
+      }
+    },
+    {
+      "left": 0,
+      "native_nonopaque_observations_equal": true,
+      "right": 2,
+      "same_input": true,
+      "scope": "API observations under equal owner labels only; no cross-save or archive identity assertion",
+      "sections": {
+        "contours_observations_equal": true,
+        "display_parameter_names_roles_equal": true,
+        "features_observations_equal": true,
+        "owner_label_sets_equal": true,
+        "points_observations_equal": true,
+        "regions_observations_equal": true,
+        "relation_type_ordered_operands_equal": true,
+        "relations_observations_equal": true,
+        "segments_observations_equal": true,
+        "unsupported_segments_observations_equal": true
+      }
+    },
+    {
+      "left": 0,
+      "native_nonopaque_observations_equal": false,
+      "right": 3,
+      "same_input": false,
+      "scope": "API observations under equal owner labels only; no cross-save or archive identity assertion",
+      "sections": {
+        "contours_observations_equal": true,
+        "display_parameter_names_roles_equal": true,
+        "features_observations_equal": false,
+        "owner_label_sets_equal": true,
+        "points_observations_equal": true,
+        "regions_observations_equal": true,
+        "relation_type_ordered_operands_equal": true,
+        "relations_observations_equal": false,
+        "segments_observations_equal": true,
+        "unsupported_segments_observations_equal": true
+      }
+    },
+    {
+      "left": 1,
+      "native_nonopaque_observations_equal": true,
+      "right": 2,
+      "same_input": true,
+      "scope": "API observations under equal owner labels only; no cross-save or archive identity assertion",
+      "sections": {
+        "contours_observations_equal": true,
+        "display_parameter_names_roles_equal": true,
+        "features_observations_equal": true,
+        "owner_label_sets_equal": true,
+        "points_observations_equal": true,
+        "regions_observations_equal": true,
+        "relation_type_ordered_operands_equal": true,
+        "relations_observations_equal": true,
+        "segments_observations_equal": true,
+        "unsupported_segments_observations_equal": true
+      }
+    },
+    {
+      "left": 1,
+      "native_nonopaque_observations_equal": false,
+      "right": 3,
+      "same_input": false,
+      "scope": "API observations under equal owner labels only; no cross-save or archive identity assertion",
+      "sections": {
+        "contours_observations_equal": true,
+        "display_parameter_names_roles_equal": true,
+        "features_observations_equal": false,
+        "owner_label_sets_equal": true,
+        "points_observations_equal": true,
+        "regions_observations_equal": true,
+        "relation_type_ordered_operands_equal": true,
+        "relations_observations_equal": false,
+        "segments_observations_equal": true,
+        "unsupported_segments_observations_equal": true
+      }
+    },
+    {
+      "left": 2,
+      "native_nonopaque_observations_equal": false,
+      "right": 3,
+      "same_input": false,
+      "scope": "API observations under equal owner labels only; no cross-save or archive identity assertion",
+      "sections": {
+        "contours_observations_equal": true,
+        "display_parameter_names_roles_equal": true,
+        "features_observations_equal": false,
+        "owner_label_sets_equal": true,
+        "points_observations_equal": true,
+        "regions_observations_equal": true,
+        "relation_type_ordered_operands_equal": true,
+        "relations_observations_equal": false,
+        "segments_observations_equal": true,
+        "unsupported_segments_observations_equal": true
+      }
+    }
+  ],
+  "dependencies_sha256": {
+    "SketchIdentity/Verify.py": "e486a5fa3a25cd71a6821513b9e49b755e5d3b5fb6c9777ec69e4f28021d6ce3",
+    "SketchPromotion/Source.py": "77b88ebec319fe5b859b11ed18841fac24e2401d134d35294507f71e277b058b"
+  },
+  "limitations": [
+    "parent must authenticate discovery lineage; declarations and hashes alone do not authenticate a split",
+    "native numeric operand membership is a candidate until GetSketch owner is independently identified; token bytes never supply ownership",
+    "archive pairs are candidates without API getter to loader member authority",
+    "region references have no native entity ID join",
+    "parameter scalar expression flags and authored versus derived classification remain unqualified",
+    "no heldout inference or evaluation; no native launches or model charges"
+  ],
+  "native_acceptance": "not_established",
+  "native_to_archive_bijection": false,
+  "plan_sha256": "ee0dee4990a781885ff9c2c105e190c12d02ab0e5529f9daae28be175f4b2ddc",
+  "portable_complete": false,
+  "runs": [
+    {
+      "api_revision": "34.4.1",
+      "parent_proof_sha256": "b53ed971c887287ea9799028a37b18fdb3dba689a0e283e9af24646cfab86be7",
+      "results": [
+        {
+          "archive_comparison": {
+            "candidate_basis": "stored point and line f08/f0c pairs only; no coordinate or list-position correspondence",
+            "confidence": "not found",
+            "counts": {
+              "duplicate_line_member_pairs": 0,
+              "duplicate_point_member_pairs": 0,
+              "line_fd0_outside_ordinary_signature": 1,
+              "lines": 5,
+              "logical_one_operand_rows": 4,
+              "logical_two_operand_rows": 1,
+              "nonpositive_line_creation_id": 1,
+              "nonpositive_line_permanent_id": 1,
+              "nonzero_line_flags": 0,
+              "nonzero_point_subtypes": 1,
+              "point_distance_nodes": 2,
+              "points": 5,
+              "region_nodes": 1,
+              "sketches": 1
+            },
+            "missing_authority": "exact-build native GetID getters to serialized member domains and owning sketch binding",
+            "native_sketches_with_ambiguous_member_pair_candidates": 0,
+            "native_sketches_with_unique_member_pair_candidate": 0,
+            "native_sketches_without_member_pair_candidate": 2,
+            "qualified_links": 0
+          },
+          "decoder_source": {
+            "revision": "418054187812fcd21d275d172081b2cc7ef10eaa",
+            "working_source_sha256": "23a488914675a976203a279b33d157840102d6809effe414a5cd322fe1248e56"
+          },
+          "input_sha256": "3b43e7f926d640714b1a2fe83cb824f45a1f60753ec2b6bfef1524025eacecc7",
+          "native_counts": {
+            "contour_memberships": 4,
+            "contours": 1,
+            "display_parameter_joins": 2,
+            "explicit_profile_selections": 0,
+            "features": 25,
+            "features_without_explicit_selection": 1,
+            "line_endpoints": 8,
+            "local_id_pair_candidates": 10,
+            "out_of_roster_relation_operands": 1,
+            "points": 5,
+            "region_edges_without_entity_ids": 4,
+            "regions": 1,
+            "relations": 8,
+            "segments": 4,
+            "sketches": 2,
+            "unresolved_relation_operands": 1
+          },
+          "neutral_sha256": "524d7cfcf2671c02cfa52509f5d3a7f40b55b520fa9d54e6be01539398ac7911"
+        }
+      ],
+      "verification": {
+        "native_acceptance": "not_established",
+        "native_inventory_recorded": true,
+        "native_to_archive_bijection": false,
+        "observation_sha256": "47e83e50758784285a9768560e0f37e519e9a4bb114884fec6f053402c3d07d9",
+        "samples": 1
+      }
+    },
+    {
+      "api_revision": "34.4.1",
+      "parent_proof_sha256": "1edcd683080c231920d5756ca2688e36752cf141c61cc0b1cd2a73a9dec424ea",
+      "results": [
+        {
+          "archive_comparison": {
+            "candidate_basis": "stored point and line f08/f0c pairs only; no coordinate or list-position correspondence",
+            "confidence": "not found",
+            "counts": {
+              "duplicate_line_member_pairs": 0,
+              "duplicate_point_member_pairs": 0,
+              "line_fd0_outside_ordinary_signature": 1,
+              "lines": 5,
+              "logical_one_operand_rows": 4,
+              "logical_two_operand_rows": 1,
+              "nonpositive_line_creation_id": 1,
+              "nonpositive_line_permanent_id": 1,
+              "nonzero_line_flags": 0,
+              "nonzero_point_subtypes": 1,
+              "point_distance_nodes": 2,
+              "points": 5,
+              "region_nodes": 1,
+              "sketches": 1
+            },
+            "missing_authority": "exact-build native GetID getters to serialized member domains and owning sketch binding",
+            "native_sketches_with_ambiguous_member_pair_candidates": 0,
+            "native_sketches_with_unique_member_pair_candidate": 0,
+            "native_sketches_without_member_pair_candidate": 2,
+            "qualified_links": 0
+          },
+          "decoder_source": {
+            "revision": "418054187812fcd21d275d172081b2cc7ef10eaa",
+            "working_source_sha256": "23a488914675a976203a279b33d157840102d6809effe414a5cd322fe1248e56"
+          },
+          "input_sha256": "3b43e7f926d640714b1a2fe83cb824f45a1f60753ec2b6bfef1524025eacecc7",
+          "native_counts": {
+            "contour_memberships": 4,
+            "contours": 1,
+            "display_parameter_joins": 2,
+            "explicit_profile_selections": 0,
+            "features": 25,
+            "features_without_explicit_selection": 1,
+            "line_endpoints": 8,
+            "local_id_pair_candidates": 10,
+            "out_of_roster_relation_operands": 1,
+            "points": 5,
+            "region_edges_without_entity_ids": 4,
+            "regions": 1,
+            "relations": 8,
+            "segments": 4,
+            "sketches": 2,
+            "unresolved_relation_operands": 1
+          },
+          "neutral_sha256": "524d7cfcf2671c02cfa52509f5d3a7f40b55b520fa9d54e6be01539398ac7911"
+        }
+      ],
+      "verification": {
+        "native_acceptance": "not_established",
+        "native_inventory_recorded": true,
+        "native_to_archive_bijection": false,
+        "observation_sha256": "c7bc4dc8fa43252d3e55887a55f1338b4c441c966cb5e11e4daef88a0e9a1eb1",
+        "samples": 1
+      }
+    },
+    {
+      "api_revision": "34.4.1",
+      "parent_proof_sha256": "e577b54b194cb5dfca4a165a0063eae69059da58b216e18dec293aa8f7950a41",
+      "results": [
+        {
+          "archive_comparison": {
+            "candidate_basis": "stored point and line f08/f0c pairs only; no coordinate or list-position correspondence",
+            "confidence": "not found",
+            "counts": {
+              "duplicate_line_member_pairs": 0,
+              "duplicate_point_member_pairs": 0,
+              "line_fd0_outside_ordinary_signature": 1,
+              "lines": 5,
+              "logical_one_operand_rows": 4,
+              "logical_two_operand_rows": 1,
+              "nonpositive_line_creation_id": 1,
+              "nonpositive_line_permanent_id": 1,
+              "nonzero_line_flags": 0,
+              "nonzero_point_subtypes": 1,
+              "point_distance_nodes": 2,
+              "points": 5,
+              "region_nodes": 1,
+              "sketches": 1
+            },
+            "missing_authority": "exact-build native GetID getters to serialized member domains and owning sketch binding",
+            "native_sketches_with_ambiguous_member_pair_candidates": 0,
+            "native_sketches_with_unique_member_pair_candidate": 0,
+            "native_sketches_without_member_pair_candidate": 2,
+            "qualified_links": 0
+          },
+          "decoder_source": {
+            "revision": "418054187812fcd21d275d172081b2cc7ef10eaa",
+            "working_source_sha256": "23a488914675a976203a279b33d157840102d6809effe414a5cd322fe1248e56"
+          },
+          "input_sha256": "3b43e7f926d640714b1a2fe83cb824f45a1f60753ec2b6bfef1524025eacecc7",
+          "native_counts": {
+            "contour_memberships": 4,
+            "contours": 1,
+            "display_parameter_joins": 2,
+            "explicit_profile_selections": 0,
+            "features": 25,
+            "features_without_explicit_selection": 1,
+            "line_endpoints": 8,
+            "local_id_pair_candidates": 10,
+            "out_of_roster_relation_operands": 1,
+            "points": 5,
+            "region_edges_without_entity_ids": 4,
+            "regions": 1,
+            "relations": 8,
+            "segments": 4,
+            "sketches": 2,
+            "unresolved_relation_operands": 1
+          },
+          "neutral_sha256": "524d7cfcf2671c02cfa52509f5d3a7f40b55b520fa9d54e6be01539398ac7911"
+        },
+        {
+          "archive_comparison": {
+            "candidate_basis": "stored point and line f08/f0c pairs only; no coordinate or list-position correspondence",
+            "confidence": "not found",
+            "counts": {
+              "duplicate_line_member_pairs": 0,
+              "duplicate_point_member_pairs": 0,
+              "line_fd0_outside_ordinary_signature": 1,
+              "lines": 5,
+              "logical_one_operand_rows": 4,
+              "logical_two_operand_rows": 1,
+              "nonpositive_line_creation_id": 1,
+              "nonpositive_line_permanent_id": 1,
+              "nonzero_line_flags": 0,
+              "nonzero_point_subtypes": 1,
+              "point_distance_nodes": 2,
+              "points": 5,
+              "region_nodes": 1,
+              "sketches": 1
+            },
+            "missing_authority": "exact-build native GetID getters to serialized member domains and owning sketch binding",
+            "native_sketches_with_ambiguous_member_pair_candidates": 0,
+            "native_sketches_with_unique_member_pair_candidate": 0,
+            "native_sketches_without_member_pair_candidate": 2,
+            "qualified_links": 0
+          },
+          "decoder_source": {
+            "revision": "418054187812fcd21d275d172081b2cc7ef10eaa",
+            "working_source_sha256": "23a488914675a976203a279b33d157840102d6809effe414a5cd322fe1248e56"
+          },
+          "input_sha256": "34420c3396ba8178a053282b4495be733b06673a3852883d7d348286c0358a3c",
+          "native_counts": {
+            "contour_memberships": 4,
+            "contours": 1,
+            "display_parameter_joins": 2,
+            "explicit_profile_selections": 0,
+            "features": 25,
+            "features_without_explicit_selection": 1,
+            "line_endpoints": 8,
+            "local_id_pair_candidates": 10,
+            "out_of_roster_relation_operands": 1,
+            "points": 5,
+            "region_edges_without_entity_ids": 4,
+            "regions": 1,
+            "relations": 8,
+            "segments": 4,
+            "sketches": 2,
+            "unresolved_relation_operands": 1
+          },
+          "neutral_sha256": "42b58693a4094c932f0892c77b64141d002bd382c2b9c5544bb643c1c96a9167"
+        }
+      ],
+      "verification": {
+        "native_acceptance": "not_established",
+        "native_inventory_recorded": true,
+        "native_to_archive_bijection": false,
+        "observation_sha256": "cdc44feb88e7f1d796d908ab6dfe251ce2c4ffea835c0337c3dda85cf3469f2c",
+        "samples": 2
+      }
+    }
+  ],
+  "schema": "kit-sketch-correlation/1",
+  "task": "A08c-SketchIdentityCorrelation",
+  "tool_sha256": {
+    "ArchiveWorker.py": "4fd10c16057c587d5a01bb72bdeaa89de6cdcdc8195f290f5d1e3bd23444decf",
+    "Compare.py": "bc72db443c83c16a78ef3675fb9c2f82389485ed9c437d903aa02ec0afc1c497",
+    "Correlate.py": "b03f8516ed346c7135b4e5b04ad2cf313555fb62a0c7e555a654ef5f31c4fc5a",
+    "Native.py": "a3900643aa783085b652c5e7ede682c6699172949c88d03c6b4aebcb7dfab105",
+    "ProcessSmoke.py": "1cd5867d810fab96e4a5e8c992c9ea50bfb0f99d36dfecbf26bd15fbef7ce7fa",
+    "Run.py": "775776d91d667e0b7a982e6154ab115da0924a2500c206b9fd74c8c5e6dc8ca0"
+  }
+}

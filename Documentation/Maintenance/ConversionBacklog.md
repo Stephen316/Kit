@@ -4,6 +4,14 @@
 It depends on PR #549 and preserves its strict experiment refusals.
 Parent-only native qualification and the production support boundary remain unchanged.
 
+`A08c-SketchIdentityCorrelation` compares newly measured retained discovery
+inventories with pinned typed archive observations in the
+[owning register](../Reference/Research/AutomationSteps.md#status-and-ownership).
+The [source-bound findings](../../re/automation/Acceptance/SketchCorrelation/Findings.md)
+record the native origin/profile split, unresolved operand ownership and region
+selection gap. Native observation consistency does not qualify archive identity.
+Full sketch promotion, B04 and the production support boundary remain unchanged.
+
 `A08c-SketchIdentityInventory` implements the first retained-discovery native
 inventory stage in the [owning register](../Reference/Research/AutomationSteps.md#status-and-ownership).
 The [procedure](../../re/automation/Acceptance/SketchIdentity/README.md) defines

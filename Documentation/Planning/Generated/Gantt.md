@@ -85,6 +85,8 @@ flowchart LR
   A15 --> A16
   A08c-ScaleBody["A08c-ScaleBody: Uniform origin scale qualification"]
   A08c-NeutralDraft["A08c-NeutralDraft: Inward neutral draft controls"]
+  A08c-SketchIdentityCorrelation["A08c-SketchIdentityCorrelation: Offline sketch correlation"]
+  A08c-SketchIdentityInventory --> A08c-SketchIdentityCorrelation
   A08c-NativeSketchOwnerScope["A08c-NativeSketchOwnerScope: Direct native sketch owner-feature metadata"]
   A08c-SketchCreationOrder --> A08c-NativeSketchOwnerScope
   A08c-SketchCreationOrder["A08c-SketchCreationOrder: Independent sketch creation-order authoring controls"]

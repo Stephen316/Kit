@@ -1,0 +1,67 @@
+{
+  "task": "A08c-SketchIdentityCorrelation",
+  "status": "measured_diagnostic_identity_unqualified",
+  "native_source_revision": "fe1ac390845b1b192a026cd4dcf6b73e62f410e2",
+  "native_source_pin_count_parent_verified": 305,
+  "decoder_revision": "418054187812fcd21d275d172081b2cc7ef10eaa",
+  "measured_facts": "MeasuredFacts.json",
+  "measured_facts_sha256": "b4e6ba1d9355a0d8496cebd077befca8df011d50cab58ae85483b34526a45dd9",
+  "parent_owned_native_runs": 3,
+  "inventory_observations": 4,
+  "offline_decoder_processes_final_run": 4,
+  "local_shared_suite": {
+    "collected": 1,
+    "passed": 1,
+    "measured_seconds": 12.4,
+    "planner": "tools.TestShards.PlanShards",
+    "completeness": "tools.TestShards.MergeReports",
+    "completeness_exit_code": 0,
+    "reused": 0,
+    "fixture_scenarios": 4,
+    "fixture_native_health_claim": false,
+    "initial_measured_seconds": 11.3,
+    "wall_seconds": 12.7
+  },
+  "retained_setup_failures": [
+    "API revision check initially expected installed four-part build; corrected distinction without changing native artifacts",
+    "outside-local-roster operand initially refused by new comparison; retained as unresolved instead of inventing an owner",
+    "width parent proof uses distinct original_inputs_unchanged field; admitted explicit documented proof variants",
+    "first local planner launch included PowerShell UTF8 BOM in node ID; retained no-tests result; reran with Python UTF8 writes",
+    "second local pytest setup could not access default external temp directory; retained setup error; final run used unused task-owned basetemp",
+    "initial Windows report used CRLF while Git stores LF; final writer emits LF and process check asserts its bytes"
+  ],
+  "independent_inspection": {
+    "P1": "authored-state-clearing replacement remains guarded and unchanged",
+    "P2": "native roster pairs and opaque owner references cannot qualify archive or cross-sketch identity"
+  },
+  "actions": {
+    "production_source_edits": 0,
+    "native_launches": 0,
+    "analyzer_queries": 0,
+    "live_model_calls": 0,
+    "controller_mutations": 0,
+    "heldout_inference_inputs": 0
+  },
+  "preserved_budgets": {
+    "pipeline_charges": 174,
+    "exhausted_owner_trace_actions": 24
+  },
+  "native_to_archive_bijection": false,
+  "portable_complete": false,
+  "native_acceptance": "not_established",
+  "hosted_ci": "not_established",
+  "configured_review": "not_established",
+  "merge_queue_acceptance": "not_executed",
+  "documentation_review": "technical source review only; rendered and representative-user evaluation not measured; no formal conformance claim",
+  "open_knowledge": {
+    "owner_scope": "not found",
+    "region_ownership": "not found",
+    "parameter_flags": "not found",
+    "fifth_line_active_deleted_helper_status": "not found",
+    "authored_derived_classification": "not found"
+  },
+  "test_source_sha256": {
+    "IdentityCorrelationTests.py": "726c929769086a368b17c23634925defdedf6938c7ed18f8a2008ac48292e554",
+    "ProcessSmoke.py": "1cd5867d810fab96e4a5e8c992c9ea50bfb0f99d36dfecbf26bd15fbef7ce7fa"
+  }
+}
