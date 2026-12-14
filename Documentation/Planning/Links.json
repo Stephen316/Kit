@@ -2745,6 +2745,24 @@
       "Verification": "67 distinct selected local cases have passing results after setup correction; native idle shutdown exited normally without forced cleanup; first capture and decoder completed; 256 cases prepared through supported catalogue tooling",
       "Blocker": "Current-head configured approval unavailable while GitHub Actions is disabled; remote CI is excluded from the operator-authorized local deployment gate; broader CAD and unsupported-family acceptance remain separate",
       "ForgeObservation": "Documentation/Planning/CaptureQueueObservation.json"
+    },
+    {
+      "Id": "B13-SW-GUARD-RESTORE-20261210",
+      "Name": "Restore combined capture guard around live Run07",
+      "Status": "checking",
+      "Owner": "Stephen316",
+      "Agent": "guard restore implementation sub-agent",
+      "Runner": "OpenAI",
+      "Area": "SOLIDWORKS",
+      "Dependencies": ["B13"],
+      "Source": "Documentation/Changes/Research/Workers/SolidWorks/Operations/CaptureGuardRestoration.md",
+      "Branch": "codex/guard-restore-20261210",
+      "ProjectItem": "PVTI_lADOFJcHKs4BtfoKzhQIbaQ",
+      "ExternalResource": "Existing Run07 licensed serialized native owner",
+      "Verification": "Guard 17948 adopted launcher 24960; reader-conflict smokes passed; Run08 queued; D:/KitRuns/RepairResults/GuardRestore-sol.json",
+      "Exit": "Fresh identity-bound live Run07 adoption, advancing status after reader contention, and sealed Run08 registered next; remote delivery checks and configured approval remain separate",
+      "Blocker": "GitHub rejected the documented authorized-comment review dispatch with HTTP 422 because Actions is disabled for this repository; current-head CI and configured approval unavailable. Broader B13 pilot, Run08 completion and future refill execution remain open",
+      "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/567"
     }
   ],
   "Dependencies": {

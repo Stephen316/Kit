@@ -42,3 +42,22 @@ Changed helper bytes fail admission before queued native work.
 These observations remain unqualified research evidence.
 P02 qualification requires independent evidence admission and the frozen-rule protocol.
 See [the A08f change](../../Changes/Research/Workers/SolidWorks/CircularReadbackQueue.md) for process verification and the native build prerequisite.
+
+## Restore the combined capture guard
+
+The combined operational guard can adopt an existing catalogue launcher through an identity-bound `adopt_process` receipt.
+Confirm guard exit before preparing a new deployment.
+Verify the launcher's PID, creation time, exact command, configuration hashes, and native descendant ancestry.
+Preserve the original launch baseline and refill counters.
+Remove stale adoption identities from completed cohorts.
+Register only sealed, unstarted successors through the stopped guard's deployment.
+
+Launch through hidden `Invoke-CimMethod Win32_Process Create` with detached startup information.
+Verify the guard interpreter separately from the virtual-environment launcher.
+Require advancing status timestamps, a live identity-matched adopted launcher, and the expected successor order.
+Retain the intervention receipt and original deployment before making changes.
+
+The 2026-12-10 [restoration entry](../../Changes/Research/Workers/SolidWorks/Operations/CaptureGuardRestoration.md) records the exact incident and verification.
+Its incident script refuses changed identities and must not serve as a later general restart command.
+The deployed procedure lives in `D:/Cg27A/RuntimeGuard/README.Combined.txt`.
+The [status-reader gotcha](../../Gotchas/Research/Supervisor/StatusReadersCanStopCaptureGuard.md) explains publication contention and recovery.

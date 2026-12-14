@@ -966,3 +966,16 @@ B02, B03, B05 and the production support boundary remain unchanged.
 
 PR #530 integrates lifecycle main `679457827236f2ed79ebfb46614cc16e20149c8f` with both source histories and all original evidence retained.
 The [owning register](../Reference/Research/AutomationSteps.md#a08c-catalogueintegration) records process proof and current delivery gates.
+
+## Capture guard restoration
+
+Task `B13-SW-GUARD-RESTORE-20261210` is a bounded operating child of B13.
+Owner: Stephen316 / guard restore implementation sub-agent, branch `codex/guard-restore-20261210`, runner OpenAI.
+Scope: diagnose guard 16300's exit, restore supervision around live Run07, and register sealed Run08 as its next successor.
+Dependencies: combined capture pin `3d6f8f40a9668cae963b901f21a0d6f6f3556509`, unchanged Run07 process custody, and the existing licensed serialized oracle.
+Delivery: [PR #567](https://github.com/TryUniCAD/Kit/pull/567); [PR #566](https://github.com/TryUniCAD/Kit/pull/566) retains combined capture implementation ownership.
+Status: checking; operational restoration passed. Delivery CI and configured current-head approval are unavailable because repository Actions is disabled.
+Exit: a fresh identity-bound adopted Run07, advancing live guard status after reader contention, and sealed Run08 registered next.
+Evidence: guard 17948 adopted launcher 24960; live status advanced after a seven-second protected reader; Run08 registration is queued.
+The [change entry](../Changes/Research/Workers/SolidWorks/Operations/CaptureGuardRestoration.md) records evidence and remaining limits.
+Run08 completion, future refill execution, the full B13 pilot, and production conversion acceptance remain open.
