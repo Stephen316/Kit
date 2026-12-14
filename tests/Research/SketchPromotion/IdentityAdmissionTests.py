@@ -51,14 +51,14 @@ def CheckIdentity() -> None:
         assert JobValue["max_attempts"] == 1
         assert JobValue["tool_version"] == Revision
         assert JobValue["resources"] == ["application:solidworks:catalogue"]
-        CheckConfig(
+        VerifyConfig(
             LocalRoot, AssetPath, ToolPath, Revision, JobValue["kind"], OutputPath
         )
-        CheckIntake(RootPath, LocalRoot, OutputPath, InputPath, Command)
+        VerifyIntake(RootPath, LocalRoot, OutputPath, InputPath, Command)
 
 
 # configuration must keep the registered worker inside its single native pool
-def CheckConfig(
+def VerifyConfig(
     LocalRoot: FilePath,
     AssetPath: FilePath,
     ToolPath: FilePath,
@@ -110,7 +110,7 @@ def CheckConfig(
 
 
 # controller admission must reject reused output and heldout inputs
-def CheckIntake(
+def VerifyIntake(
     RootPath: FilePath,
     LocalRoot: FilePath,
     OutputPath: FilePath,
