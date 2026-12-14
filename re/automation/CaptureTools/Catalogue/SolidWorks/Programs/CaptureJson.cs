@@ -2,6 +2,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Globalization;
+using System.Linq;
 using System.Text;
 using System.Text.RegularExpressions;
 using System.Web.Script.Serialization;
@@ -15,8 +16,8 @@ public sealed class CaptureJson
     {
         string Prefix = "KitNumericToken";
         var Strings = new List<string>();
-        foreach (Match Token in Tokens.Matches(Text)) {
-            if (!Token.Groups["number"].Success) Strings.Add(Structural.Deserialize<string>(Token.Value));
+        foreach (Match Token in Tokens.Matches(Text).Cast<Match>().Where(Item => !Item.Groups["number"].Success)) {
+            Strings.Add(Structural.Deserialize<string>(Token.Value));
         }
         int SuffixLength = 0;
         while (Strings.Exists(Value => Value.StartsWith(Prefix, StringComparison.Ordinal)))
