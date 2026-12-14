@@ -13,7 +13,6 @@ import ResearchDefault as research
 LIVE = research.LIVE
 BUNDLE = "KnownStartupRecovery"
 BASE_GUARD = "f4931d6c75dfeb55fb070f04d8413102e3ddfa124caafa01886875097efde985"
-PREVIOUS_GUARD = "6190fe6804d252f1796cd73017b4227fd06b20d353822d4fda311f019957c45d"
 FALLBACK = "ParallelHostFallback.json"
 FALLBACK_PIN = "e2350bb63a9840c6f9b8e35476e64ef446be28f83af9a2ef9e5f3a9e9a04f7af"
 REQUEST_PIN = "6d3bb0dec8703fb586f882ca6e5c4730c9767cf109838da79929c28f0f038187"
@@ -26,16 +25,28 @@ STAGE_FILES = {
 }
 MODULES = {
     "HostJournal.py": "2a5de0045face01737a0440517c054b464f74a7650d580dd827b8c68e4d37b2e",
-    "HostReclassify.py": "16242d7156ebf702fb1e36ec1ed9db72a49b5716413154efe65b5bcb97d30122",
-    "HostRecovery.py": "cd11f971f661655c9dfe9c98818b3b5c435c21da9996d06408b7231c769c2a54",
-    "KnownWer.py": "9b61cf28d7c705290b16ee8cee9d089f23089cc905fb1780c24b9324899716c2",
+    "HostReclassify.py": "a2da14cb1eace9c7d8c528b0dd5ef7cf00f8ea16e5546071c104ada2359fd351",
+    "HostRecovery.py": "7fc673c214617c074f9ae26f30fde11b8db870bd076555dfb4664609603dd912",
+    "KnownWer.py": "5d7fdf8f40dc53696e0ac4930a17c2bf8ab904f779e851667fc8780d3a60786d",
     "MemoryAdmission.py": "4b3e7aab586a53267a09a33e4ca9c602d7054781f7ccb6622d27d6792fb8fd99",
     "ParallelHost.py": "bf85e6609bcad7f72d2efa150b2c5188b432fb816746c497758655cbe0a0450e",
     "WerEvents.ps1": "195538264f163c8d87fadfed4c80689719bb6844324917b2d7082d3e3ff1f061",
 }
-# The reviewed stage and the first live install hold the matcher that one unreadable WER report defeats.
-PREVIOUS_MODULES = {**MODULES, "KnownWer.py": "8b97a644cf9e581afe362d5d7dc44a92e55b98d796d1f742d0848c00ea1fd449"}
-WER_SOURCE = Path(__file__).resolve().parent.parent / "KnownWer.py"
+# The reviewed stage holds the first-install modules; later module bytes come from this pinned checkout.
+STAGED_MODULES = {
+    **MODULES,
+    "HostReclassify.py": "16242d7156ebf702fb1e36ec1ed9db72a49b5716413154efe65b5bcb97d30122",
+    "HostRecovery.py": "cd11f971f661655c9dfe9c98818b3b5c435c21da9996d06408b7231c769c2a54",
+    "KnownWer.py": "8b97a644cf9e581afe362d5d7dc44a92e55b98d796d1f742d0848c00ea1fd449",
+}
+# Live installs this version upgrades in place: the first install, and the WER matcher fix.
+INSTALLS = {
+    "6190fe6804d252f1796cd73017b4227fd06b20d353822d4fda311f019957c45d": STAGED_MODULES,
+    "6dfca68ade2d652c41fd2492701d98586b985097ce5047aad1a91084ce076b5a":
+        {**STAGED_MODULES, "KnownWer.py": "9b61cf28d7c705290b16ee8cee9d089f23089cc905fb1780c24b9324899716c2"},
+}
+SOURCE = Path(__file__).resolve().parent.parent
+RECOVERY_KINDS = ("clean_batch_recovery", "measured_recovery", "historical_host_reclassification")
 EVIDENCE_PREFIXES = ("Evidence/Run11/", "Evidence/Run13/", "Evidence/WER/")
 
 
@@ -70,7 +81,7 @@ def evidence_pins(manifest):
 
 
 def stage_inputs(stage):
-    pins = {**STAGE_FILES, **{f"Files/{name}": pin for name, pin in PREVIOUS_MODULES.items()}}
+    pins = {**STAGE_FILES, **{f"Files/{name}": pin for name, pin in STAGED_MODULES.items()}}
     raws = {name: checked(stage / name, pin) for name, pin in pins.items()}
     manifest = json.loads(raws["Manifest.json"])
     research.require(manifest["candidate_pin"] == research.PIN, "stage source pin changed")
@@ -190,9 +201,11 @@ def inspect_payload(payload, published=None, modules=MODULES):
                              [("Run13", "known_signature_retry"), ("Run11", "non_exit_startup_observation")],
                              "reviewed classifications changed")
             event = node["reclassified_drops"][0]["proof"]["event"]
-            event_file = Path(event["path"]).relative_to(published / "State/ParallelHostWer")
-            research.require(event_file.parts == (event["sha256"] + ".xml",), "WER archive path changed")
-            checked(state / "ParallelHostWer" / event_file, event["sha256"])
+            recorded = Path(event["path"])
+            # A private copy of the live payload keeps the live publication path in its recorded proof.
+            research.require(recorded.parent in (published / "State/ParallelHostWer", LIVE / BUNDLE / "State/ParallelHostWer")
+                             and recorded.name == event["sha256"] + ".xml", "WER archive path changed")
+            checked(state / "ParallelHostWer" / recorded.name, event["sha256"])
             break
         node = prior
     progress = state / "ParallelHostProgress.json"
@@ -262,8 +275,8 @@ def build_payload(runtime, original, free_bytes, stage_raws):
         (temp / "Modules").mkdir(parents=True)
         (temp / "State").mkdir()
         for name in MODULES:
-            write(temp / "Modules" / name, stage_raws[f"Files/{name}"] if MODULES[name] == PREVIOUS_MODULES[name]
-                  else checked(WER_SOURCE, MODULES[name]))
+            write(temp / "Modules" / name, stage_raws[f"Files/{name}"] if MODULES[name] == STAGED_MODULES[name]
+                  else checked(SOURCE / name, MODULES[name]))
         write(temp / "GuardBefore.py", original)
         stage = stage_for(runtime)
         request = stage / "Reclassification.json"
@@ -312,31 +325,74 @@ def restore_baseline(runtime):
                       (FALLBACK, FALLBACK_PIN)):
         checked(runtime / name, pin)
     pin = research.digest(share_read(runtime / "GuardCombined.py"))
-    research.require(pin in (BASE_GUARD, research.RECOVERY_GUARD, PREVIOUS_GUARD), "unexpected guard bytes")
+    research.require(pin in (BASE_GUARD, research.RECOVERY_GUARD, *INSTALLS), "unexpected guard bytes")
     return pin, original
 
 
-# Replace only the matcher under a first install that has already run, keeping its state and journal.
-# The module is published before the guard, so an interrupted upgrade leaves a guard that refuses to start.
-def upgrade(runtime):
+# Replace the changed modules under an install that has already run, keeping its state and journal, then
+# reclassify the recorded drops whose exits now match a known startup signature. Modules are published before the
+# guard, so an interrupted upgrade leaves a guard that refuses to start until the upgrade is repeated.
+def upgrade(runtime, free_bytes):
+    research.require(free_bytes is not None, "upgrade requires measured memory")
     stage_inputs(stage_for(runtime))
     baseline_inputs(runtime)
     guard = runtime / "GuardCombined.py"
     pin = research.digest(share_read(guard))
-    research.require(pin in (PREVIOUS_GUARD, research.RECOVERY_GUARD), "upgrade requires the first or current recovery guard")
-    if pin != PREVIOUS_GUARD:
+    research.require(pin in (*INSTALLS, research.RECOVERY_GUARD), "upgrade requires a known recovery guard")
+    if pin == research.RECOVERY_GUARD:
         return
+    previous = INSTALLS[pin]
     payload = runtime / BUNDLE
-    matcher = payload / "Modules/KnownWer.py"
-    if research.digest(share_read(matcher)) == PREVIOUS_MODULES["KnownWer.py"]:
-        original, _ = inspect_payload(payload, modules=PREVIOUS_MODULES)
-        research.require(research.digest(render(original, PREVIOUS_MODULES)) == PREVIOUS_GUARD,
-                         "first recovery guard pin changed")
-        research.publish(matcher, checked(WER_SOURCE, MODULES["KnownWer.py"]), PREVIOUS_MODULES["KnownWer.py"])
+    module_dir = payload / "Modules"
+    present = {name: research.digest(share_read(module_dir / name)) for name in MODULES}
+    research.require(all(present[name] in (previous[name], MODULES[name]) for name in MODULES),
+                     "recovery module bytes changed")
+    original, _ = inspect_payload(payload, modules=present)
+    research.require(research.digest(render(original, previous)) == pin, "previous recovery guard pin changed")
+    for name in MODULES:
+        if present[name] != MODULES[name]:
+            research.publish(module_dir / name, checked(SOURCE / name, MODULES[name]), previous[name])
+    command = ("import sys; from pathlib import Path; sys.path.insert(0, sys.argv[1]); "
+               "from KnownRecoveryDefault import reclassify_drops; "
+               "reclassify_drops(Path(sys.argv[2]), Path(sys.argv[3]), int(sys.argv[4]))")
+    subprocess.run([sys.executable, "-I", "-B", "-c", command, str(Path(__file__).parent),
+                    str(payload), str(runtime), str(free_bytes)], check=True, timeout=600)
     original, _ = inspect_payload(payload)
     patched = render(original)
     research.require(research.digest(patched) == research.RECOVERY_GUARD, "recovery guard pin changed")
-    research.publish(guard, patched, PREVIOUS_GUARD)
+    research.publish(guard, patched, pin)
+
+
+def reclassify_drops(payload, runtime, free_bytes):
+    sys.path.insert(0, str(payload / "Modules"))
+    import HostJournal
+    from KnownWer import MatchCxpa, MatchWer, ReadRegular, Record
+    import ParallelHost
+
+    config, _ = baseline_inputs(runtime)
+    state = payload / "State"
+    policy = ParallelHost.ParallelHost(config["generated_host_policy"], state)
+    drops = []
+    node = policy.fallback
+    while node["kind"] not in RECOVERY_KINDS:
+        evidence = node.get("evidence", {})
+        if evidence.get("lifetime_sha256"):
+            life = json.loads(ReadRegular(evidence["lifetime"]))
+            wer = MatchWer(life, state)
+            match = wer or MatchCxpa(life, state)
+            if match is not None:
+                drops.append(dict(lifetime=Record(evidence["lifetime"]), schedule=Record(evidence["schedule"]),
+                                  report=match["report"], event=match["event"],
+                                  **({} if wer else {"classification": "known_cxpa_retry"})))
+        node = node["history"][0]
+    if not drops:
+        return
+    request = dict(kind="historical_host_reclassification", owner="known startup recovery upgrade",
+                   reason="drops recorded while the WER matcher stopped at an unreadable report, and code 1 exits "
+                          "from the sldappu startup fault that SOLIDWORKS handles itself",
+                   previous_sha256=research.digest(ReadRegular(policy.receipt)), drops=drops)
+    path = HostJournal.Archive(state / "Reclassifications", json.dumps(request, indent=2, allow_nan=False).encode())
+    policy.reclassify(Record(path), free_memory_bytes=free_bytes, budget=config["memory_admission"])
 
 
 def operate(runtime, action, free_bytes=None):
@@ -348,7 +404,7 @@ def operate(runtime, action, free_bytes=None):
         research.require(pin == BASE_GUARD, "recovery is still active")
         return dict(installed=False, guard_sha256=pin, legacy_fallback_sha256=FALLBACK_PIN)
     if action == "upgrade":
-        upgrade(runtime)
+        upgrade(runtime, free_bytes)
         action = "verify"
     pin, original, patched, state, stage_raws = inspect(runtime)
     guard = runtime / "GuardCombined.py"
@@ -395,7 +451,7 @@ def main():
         research.require(stop["reason"] == BundleOps.DRAIN_REASON
                          and stop["candidate"] in BundleOps.MANIFEST["accepted_stop_candidates"],
                          "stop ownership changed")
-        result = operate(LIVE, action, BundleOps.memory() if action == "activate" else None)
+        result = operate(LIVE, action, BundleOps.memory() if action in ("activate", "upgrade") else None)
         print(json.dumps(result, indent=2))
 
 

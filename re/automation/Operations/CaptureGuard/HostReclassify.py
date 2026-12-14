@@ -19,11 +19,15 @@ def ReclassifyHost(host, record, *, free_memory_bytes=None, budget=None):
     if (request.get('kind') != 'historical_host_reclassification' or request.get('previous_sha256') != previous
             or not request.get('owner') or not request.get('reason') or not request.get('drops')):
         raise ValueError('reclassification must bind the current unchanged history and review owner')
+    # Drops after the latest reclassification or recovery are judged from that checkpoint, and its observation
+    # floor is kept so the guard then evaluates every failure it skipped while the ceiling was wrongly lowered.
     chain = []
+    base = None
     node = host.fallback
     while node:
         if node.get('kind') in ('clean_batch_recovery', 'measured_recovery', 'historical_host_reclassification'):
-            raise ValueError('historical reclassification is a one time installation operation before recovery')
+            base = node
+            break
         evidence = node.get('evidence', {})
         if evidence.get('lifetime_sha256'):
             chain.append(node)
@@ -57,6 +61,7 @@ def ReclassifyHost(host, record, *, free_memory_bytes=None, budget=None):
         for item in (candidate['report'], candidate['event']):
             if Record(item['path']) != item:
                 raise ValueError('historical WER binding changed')
+        cxpa = candidate.get('classification') == 'known_cxpa_retry'
         counts = collections.Counter()
         for sibling in path.parent.parent.glob('*/Lifetime.json'):
             other = json.loads(ReadRegular(sibling))
@@ -64,16 +69,18 @@ def ReclassifyHost(host, record, *, free_memory_bytes=None, budget=None):
                 counts[JobKey(path.parent.parent, other)] += 1
         prior_roots, prior_events = host.wer_roots, host.event_files
         try:
-            host.wer_roots = [pathlib.Path(candidate['report']['path']).parent.parent]
-            host.event_files = [candidate['event']['path']]
-            match = KnownRetry(host, path.parent.parent, path, life, counts, dict(crashed_jobs=[]))
+            host.wer_roots = [] if cxpa else [pathlib.Path(candidate['report']['path']).parent.parent]
+            host.event_files = [] if cxpa else [candidate['event']['path']]
+            match = KnownRetry(host, path.parent.parent, path, life, counts, dict(crashed_jobs=[]),
+                               cxpa_roots=[pathlib.Path(candidate['report']['path']).parent] if cxpa else [])
         finally:
             host.wer_roots, host.event_files = prior_roots, prior_events
         if match is None or match['report']['sha256'] != candidate['report']['sha256']:
             raise ValueError('historical drop lacks an exact WER bound successful single retry')
-        validated.append(dict(original=original, cohort=drops[pin]['cohort'], kind='known_signature_retry', proof=match))
-    effective = host.policy[host.rungs[0]]
-    incident = False
+        validated.append(dict(original=original, cohort=drops[pin]['cohort'],
+                              kind='known_cxpa_retry' if cxpa else 'known_signature_retry', proof=match))
+    effective = host.policy[host.rungs[0]] if base is None else base['selected']
+    incident = base is not None and base.get('incident_needs_repair', False)
     for node in reversed(chain):
         if node['evidence']['lifetime_sha256'] in seen:
             continue
@@ -98,7 +105,7 @@ def ReclassifyHost(host, record, *, free_memory_bytes=None, budget=None):
         return_to_five='withheld until native recovery evidence exists',
         memory_admission=decisions,
         ceiling='evidence derived; memory is applied only at each selection and never latches',
-        observation_floor=time.time(),
+        observation_floor=time.time() if base is None else base['observation_floor'],
         automatic_promotion='one rung per 12 clean batches through seven subject to measured memory')
     CommitHost(host, receipt)
     return receipt

@@ -60,19 +60,23 @@ The recovered ceiling removes both historical drops. Each fresh cohort selection
 After a new qualifying drop, the policy requires twelve fresh clean batches per rise and enough measured memory.
 See the [startup recovery policy](../../../Reference/Research/ResearchSupervisor.md#capture-guard-startup-recovery) for the recovery and evidence rules.
 
-## Upgrade the first install
+## Upgrade an earlier install
 
-The first install on 2026-12-12 ran guard 6190fe68 with a WER matcher that stopped at the first unreadable report.
-A 2026-12-07 SLDWORKS report in the WER ReportArchive is denied to the capture user and sorts first.
-Every live sldappu.dll retry therefore counted as a qualifying exit. Run18 dropped the ceiling from seven to five and Run20 from five to three.
-The fixed matcher skips an unreadable or malformed report and still requires the exact event, report identity, time window and signature.
+Two live installs predate this version: the first install on 2026-12-12 (guard 6190fe68) and the WER matcher fix (guard 6dfca68a).
+The first install's matcher stopped at the first unreadable WER report. A 2026-12-07 SLDWORKS report is denied to the capture user and sorts first, so every sldappu.dll 0x651a84 retry counted as a qualifying exit.
+A second startup fault, at sldappu.dll 0x3F1017 under 0x685E61 during menu customization, is caught by SOLIDWORKS itself. The process exits with code 1 and WER records nothing.
+The next session zips the SOLIDWORKS performance log into `%LOCALAPPDATA%/SolidWorks/CXPA` with the unhandled stack and the exit second.
+The log has no process id. The matcher therefore requires native exit code 1, exactly one distinct exception block within two seconds of the observed exit, the unhandled flag, both frames and the 34.4.1.1011 archive name. It archives the matching zip in the recovery state.
+Both signatures still need exactly one failure for the job and exactly one later successful retry by another process.
 
-The upgrade replaces only `Modules/KnownWer.py` and then the guard. It keeps the recovery state, journal and progress.
-It refuses any guard other than the first-install or current recovery digest, and any payload, module or journal that does not verify.
-It publishes the matcher before the guard, so an interrupted upgrade leaves a guard that refuses to start. Repeat the upgrade in the same drained window to finish it.
-The discovery verifier reports drift while the first-install guard is still active.
+The upgrade replaces the changed modules, reclassifies the recorded drops, and then replaces the guard. It keeps the recovery state, journal and progress.
+It refuses any guard other than a known install or the current recovery digest, and any module, payload or journal that does not verify.
+Each recorded drop after the latest reclassification is checked against the live WER archive and CXPA logs. Drops that match a signature are reclassified from that checkpoint.
+The reclassification keeps the checkpoint's observation floor. On its first pass the guard evaluates every failure it skipped while the ceiling was wrongly lowered, in end-time order.
+Unexplained exits still count. Modules are published before the guard, so an interrupted upgrade leaves a guard that refuses to start. Repeat the upgrade in the same drained window to finish it.
+The discovery verifier reports drift while an earlier recovery guard is still active.
 
-Drain the guard as for activation, then run the upgrade under the owner stop sentinel.
+Drain the guard as for activation, then run the upgrade under the owner stop sentinel. The installer measures free memory for the reclassification receipt.
 
 ```powershell
 & $python -B $installer upgrade
@@ -81,7 +85,10 @@ Drain the guard as for activation, then run the upgrade under the owner stop sen
 ```
 
 Both verifiers must report installed true. Then restart capture as described above.
-The upgrade does not change the active ceiling. Past drops stay in the journal, and future known retries are exempt.
+
+On 2026-12-14 the replay of the live state reclassified Run18 and Run20 as WER-bound retries and Run21 as a CXPA-bound retry, restoring seven.
+The first guard pass then dropped to five for an unexplained Run18 code 1 exit at seven, and to the one-worker host for an unexplained Run21 code 0 exit at three.
+Those two exits have no WER report, no CXPA exception and empty worker logs.
 
 ## Restore
 
@@ -119,8 +126,9 @@ All file digests are SHA-256. The stage directory is D:/Cg27A/RuntimeGuard/Ceili
 | ------------------------------------------------------------ | ---------------------------------------------------------------- |
 | Stage Source git HEAD                                        | c545150cf6c8a7cf98080f2e6f8b39481c708893                         |
 | Runtime GuardCombined.py before activation and after restore | f4931d6c75dfeb55fb070f04d8413102e3ddfa124caafa01886875097efde985 |
-| Runtime GuardCombined.py after activation                    | 6dfca68ade2d652c41fd2492701d98586b985097ce5047aad1a91084ce076b5a |
+| Runtime GuardCombined.py after activation                    | 4ab31764b86f7d6764e57369a440f39780c2af502a0f6c4f9dffc4633cea9e46 |
 | Runtime GuardCombined.py of the first install                | 6190fe6804d252f1796cd73017b4227fd06b20d353822d4fda311f019957c45d |
+| Runtime GuardCombined.py of the WER matcher fix              | 6dfca68ade2d652c41fd2492701d98586b985097ce5047aad1a91084ce076b5a |
 | Runtime CombinedDeployment.json                              | 524cf5d19887b0a952446246e148b4d8939963a96ffa6352c758393c8eb11d46 |
 | Runtime ParallelHost.py                                      | d97f9de4c650c1c67003c751a2451852647d2b436127aeddff4a61a033d32671 |
 | Runtime ParallelHostFallback.json                            | e2350bb63a9840c6f9b8e35476e64ef446be28f83af9a2ef9e5f3a9e9a04f7af |
@@ -136,10 +144,13 @@ All file digests are SHA-256. The stage directory is D:/Cg27A/RuntimeGuard/Ceili
 | Stage Reclassification.json                                  | 6d3bb0dec8703fb586f882ca6e5c4730c9767cf109838da79929c28f0f038187 |
 | Stage Files/ParallelHost.py and active copy                  | bf85e6609bcad7f72d2efa150b2c5188b432fb816746c497758655cbe0a0450e |
 | Stage Files/HostJournal.py and active copy                   | 2a5de0045face01737a0440517c054b464f74a7650d580dd827b8c68e4d37b2e |
-| Stage Files/HostRecovery.py and active copy                  | cd11f971f661655c9dfe9c98818b3b5c435c21da9996d06408b7231c769c2a54 |
-| Stage Files/HostReclassify.py and active copy                | 16242d7156ebf702fb1e36ec1ed9db72a49b5716413154efe65b5bcb97d30122 |
+| Stage Files/HostRecovery.py and earlier copies               | cd11f971f661655c9dfe9c98818b3b5c435c21da9996d06408b7231c769c2a54 |
+| Source HostRecovery.py and active copy                       | 7fc673c214617c074f9ae26f30fde11b8db870bd076555dfb4664609603dd912 |
+| Stage Files/HostReclassify.py and earlier copies             | 16242d7156ebf702fb1e36ec1ed9db72a49b5716413154efe65b5bcb97d30122 |
+| Source HostReclassify.py and active copy                     | a2da14cb1eace9c7d8c528b0dd5ef7cf00f8ea16e5546071c104ada2359fd351 |
 | Stage Files/KnownWer.py and first-install copy               | 8b97a644cf9e581afe362d5d7dc44a92e55b98d796d1f742d0848c00ea1fd449 |
-| Source KnownWer.py and active copy                           | 9b61cf28d7c705290b16ee8cee9d089f23089cc905fb1780c24b9324899716c2 |
+| KnownWer.py of the WER matcher fix                           | 9b61cf28d7c705290b16ee8cee9d089f23089cc905fb1780c24b9324899716c2 |
+| Source KnownWer.py and active copy                           | 5d7fdf8f40dc53696e0ac4930a17c2bf8ab904f779e851667fc8780d3a60786d |
 | Stage Files/WerEvents.ps1 and active copy                    | 195538264f163c8d87fadfed4c80689719bb6844324917b2d7082d3e3ff1f061 |
 | Runtime, stage and active MemoryAdmission.py                 | 4b3e7aab586a53267a09a33e4ca9c602d7054781f7ccb6622d27d6792fb8fd99 |
 
@@ -152,8 +163,9 @@ Each pointer must match its archive, and each archived predecessor must match th
 
 The [replay receipt](../../../../re/automation/Operations/CaptureGuard/Boundary/PreparationEvidence/KnownRecoveryDefaultReceipt.json) records the copied evidence and measured selection.
 The replay verifies repeated activation and restore and rejects drift before replacement.
-It upgrades a first-install copy twice, resumes an interrupted upgrade, refuses a damaged matcher and restores from the first install.
-It runs the fixed matcher against the live WER archive. Run18 and Run20 match their reports. The Run21 exit with code 1 has no report and does not match.
+It upgrades a copy of each earlier install twice, resumes an interrupted upgrade, refuses a damaged module and restores from each install.
+It matches Run18 and Run20 against the live WER archive and Run21 against its CXPA log. The unexplained Run18 code 1 exit matches neither.
+It upgrades a private copy of the live recovery state and runs one guard observation pass to record the resulting ceiling.
 It admitted seven fresh workers from 16,058,437,632 free bytes and preserved the six GiB reserve.
 It calls the real cohort builder in prepare-only mode with the copied selection.
 The 29-scenario filesystem recovery probe also passed against the pinned stage module bytes.

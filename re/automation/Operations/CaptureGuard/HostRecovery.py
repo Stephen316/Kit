@@ -9,7 +9,7 @@ import secrets
 import time
 
 from HostJournal import CommitHost, Publish
-from KnownWer import MatchWer, ReadRegular, Record
+from KnownWer import MatchCxpa, MatchWer, ReadRegular, Record
 from MemoryAdmission import ProjectMemory
 
 
@@ -32,7 +32,7 @@ def JobKey(capture, life):
     return str(capture) + ':' + str(life.get('manifest_sha256')) + ':' + str(life.get('phase'))
 
 
-def KnownRetry(host, capture, path, life, counts, progress):
+def KnownRetry(host, capture, path, life, counts, progress, cxpa_roots=None):
     key = JobKey(capture, life)
     if (counts[key] != 1 or key in progress['crashed_jobs'] or not life.get('unexpected_native_exit')
             or life.get('exit_observed') is not True or life.get('timed_out') or life.get('resource_stop')
@@ -42,6 +42,8 @@ def KnownRetry(host, capture, path, life, counts, progress):
     if retry is None:
         return None
     match = MatchWer(life, host.receipt.parent, roots=host.wer_roots, event_files=host.event_files)
+    if match is None:
+        match = MatchCxpa(life, host.receipt.parent, roots=cxpa_roots)
     return None if match is None else dict(match, retry=retry)
 
 

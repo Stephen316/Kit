@@ -98,38 +98,113 @@ def restore_refusals(runtime, free_bytes):
     return refusals
 
 
+def installed_module(runtime, name, pin):
+    if installer.STAGED_MODULES[name] == pin:
+        return installer.checked(installer.stage_for(runtime) / "Files" / name, pin)
+    # The WER matcher fix shipped only in source; read its reviewed blob from the commit that introduced it.
+    raw = subprocess.check_output(["git", "-C", str(installer.SOURCE), "show",
+                                   f"59919b099:re/automation/Operations/CaptureGuard/{name}"])
+    assert research.digest(raw) == pin
+    return raw
+
+
 def upgrade_trial(runtime, free_bytes):
     guard = runtime / "GuardCombined.py"
-    matcher = runtime / installer.BUNDLE / "Modules/KnownWer.py"
+    module_dir = runtime / installer.BUNDLE / "Modules"
     current = success(runtime, "verify", free_bytes)
     original = (runtime / installer.BUNDLE / "GuardBefore.py").read_bytes()
-    previous_guard = installer.render(original, installer.PREVIOUS_MODULES)
-    previous_matcher = installer.checked(installer.stage_for(runtime) / "Files/KnownWer.py",
-                                         installer.PREVIOUS_MODULES["KnownWer.py"])
-    assert research.digest(previous_guard) == installer.PREVIOUS_GUARD
+    results = {}
+    for pin, modules in installer.INSTALLS.items():
+        previous_guard = installer.render(original, modules)
+        assert research.digest(previous_guard) == pin
+        previous_modules = {name: installed_module(runtime, name, modules[name]) for name in installer.MODULES}
 
-    def first_install():
+        def previous_install():
+            guard.write_bytes(previous_guard)
+            for name, raw in previous_modules.items():
+                (module_dir / name).write_bytes(raw)
+
+        previous_install()
+        stale = run_operation(runtime, "verify", free_bytes)
+        assert stale.returncode and "unexpected guard bytes" in stale.stderr
+        assert success(runtime, "upgrade", free_bytes) == success(runtime, "upgrade", free_bytes) == current
         guard.write_bytes(previous_guard)
-        matcher.write_bytes(previous_matcher)
+        assert success(runtime, "upgrade", free_bytes) == current
+        previous_install()
+        (module_dir / "KnownWer.py").write_bytes(b"unexpected bytes")
+        refused = run_operation(runtime, "upgrade", free_bytes)
+        assert refused.returncode and "recovery module bytes changed" in refused.stderr
+        assert guard.read_bytes() == previous_guard
+        previous_install()
+        restored = success(runtime, "restore", free_bytes)
+        assert restored["guard_sha256"] == installer.BASE_GUARD
+        guard.write_bytes(previous_guard)
+        assert success(runtime, "upgrade", free_bytes) == current
+        results[pin] = dict(upgrade="verified twice", interrupted_upgrade="resumed after module publication",
+                            damaged_module="refused before guard publication", restore=restored["guard_sha256"])
+    return results
 
-    first_install()
-    stale = run_operation(runtime, "verify", free_bytes)
-    assert stale.returncode and "unexpected guard bytes" in stale.stderr
-    assert success(runtime, "upgrade", free_bytes) == success(runtime, "upgrade", free_bytes) == current
-    guard.write_bytes(previous_guard)
-    assert success(runtime, "upgrade", free_bytes) == current
-    first_install()
-    matcher.write_bytes(b"unexpected bytes")
-    refused = run_operation(runtime, "upgrade", free_bytes)
-    assert refused.returncode and "bytes changed" in refused.stderr
-    assert guard.read_bytes() == previous_guard and matcher.read_bytes() == b"unexpected bytes"
-    first_install()
-    restored = success(runtime, "restore", free_bytes)
-    assert restored["guard_sha256"] == installer.BASE_GUARD
-    guard.write_bytes(previous_guard)
-    assert success(runtime, "upgrade", free_bytes) == current
-    return dict(upgrade="verified twice from the first install", interrupted_upgrade="resumed after the matcher was published",
-                damaged_matcher="refused without publication", restore_from_first_install=restored["guard_sha256"])
+
+def live_state_trial(home, free_bytes):
+    runtime = home / "LiveRuntime"
+    runtime.mkdir()
+    for name in ("ParallelHost.py", "MemoryAdmission.py", "CombinedDeployment.json", installer.FALLBACK,
+                 research.ROUTINE_HOST + ".json"):
+        (runtime / name).write_bytes(installer.share_read(installer.LIVE / name))
+    live_payload = installer.LIVE / installer.BUNDLE
+    for path in live_payload.rglob("*"):
+        if path.is_file():
+            target = runtime / installer.BUNDLE / path.relative_to(live_payload)
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_bytes(installer.share_read(path))
+    guard = installer.share_read(installer.LIVE / "GuardCombined.py")
+    assert research.digest(guard) in installer.INSTALLS
+    (runtime / "GuardCombined.py").write_bytes(guard)
+    stage_raws = installer.stage_inputs(research.STAGE)
+    for relative, raw in stage_raws.items():
+        target = installer.stage_for(runtime) / relative
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_bytes(raw)
+    for name, pin in installer.evidence_pins(json.loads(stage_raws["Manifest.json"])).items():
+        target = installer.stage_for(runtime) / name
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_bytes(installer.checked(research.STAGE / name, pin))
+    before = json.loads((runtime / installer.BUNDLE / "State" / installer.FALLBACK).read_bytes())
+    upgraded = success(runtime, "upgrade", free_bytes)
+    assert upgraded["installed"] and upgraded["guard_sha256"] == research.RECOVERY_GUARD
+    assert success(runtime, "upgrade", free_bytes) == upgraded
+    state = runtime / installer.BUNDLE / "State"
+    after = json.loads((state / installer.FALLBACK).read_bytes())
+    assert after["history"] == [before]
+    status = json.loads(installer.share_read(installer.LIVE / "Status.json"))
+    entries = [entry for entry in status["cohorts"]
+               if entry.get("capture_host", entry.get("generated_host")) == entry.get("generated_host")]
+    (home / "Entries.json").write_text(json.dumps(entries))
+    program = """
+import json,sys
+from pathlib import Path
+sys.path.insert(0,sys.argv[1])
+import ParallelHost
+config=json.loads(Path(sys.argv[3]).read_bytes())
+policy=ParallelHost.ParallelHost(config['generated_host_policy'],Path(sys.argv[2]))
+policy.observe(json.loads(Path(sys.argv[4]).read_bytes()),free_memory_bytes=int(sys.argv[5]),budget=config['memory_admission'])
+selected,_=policy.select(free_memory_bytes=int(sys.argv[5]),budget=config['memory_admission'])
+print(json.dumps(dict(pointer=policy.fallback['selected']['path'],kind=policy.fallback['kind'],cohort=policy.fallback.get('cohort'),
+                      selected=None if selected is None else str(selected))))
+"""
+    observed = subprocess.run([sys.executable, "-I", "-B", "-c", program, str(runtime / installer.BUNDLE / "Modules"),
+                               str(state), str(runtime / "CombinedDeployment.json"), str(home / "Entries.json"), str(free_bytes)],
+                              capture_output=True, check=True, text=True, timeout=600)
+    journal = state / "ParallelHostFallbackJournal"
+    transitions = [json.loads(path.read_bytes()) for path in journal.glob("*.json")]
+    replayed = sorted((row["at"], row["kind"], row.get("cohort"), Path(row["selected"]["path"]).name)
+                      for row in transitions if row["at"] > after["at"])
+    return dict(previous_pointer=dict(kind=before["kind"], cohort=before.get("cohort"),
+                                      selected=Path(before["selected"]["path"]).name),
+                reclassified=[(row["cohort"], row["kind"]) for row in after["reclassified_drops"]],
+                reclassified_ceiling=Path(after["selected"]["path"]).name,
+                observation_floor=after["observation_floor"], first_guard_observation=json.loads(observed.stdout),
+                replayed_transitions=replayed)
 
 
 def live_wer(runtime):
@@ -137,23 +212,27 @@ def live_wer(runtime):
 import json,sys
 from pathlib import Path
 sys.path.insert(0,sys.argv[1])
-from KnownWer import MatchWer
+from KnownWer import MatchCxpa, MatchWer
 result={}
 for name,path in json.loads(sys.argv[3]).items():
-    match=MatchWer(json.loads(Path(path).read_bytes()),sys.argv[2])
-    result[name]=None if match is None else match['report_id']
+    life=json.loads(Path(path).read_bytes())
+    wer=MatchWer(life,sys.argv[2])
+    cxpa=None if wer else MatchCxpa(life,sys.argv[2])
+    result[name]=wer and dict(wer=wer['report_id']) or cxpa and dict(cxpa=cxpa['exit_second'],report=Path(cxpa['report']['path']).name)
 print(json.dumps(result))
 """
     lifetimes = dict(
         Run18=r"D:\Cg27A\Run18\NativeAttempts\18f060fab4c9b8b4-626ca0dc\Capture\first-jb529ac_\Lifetime.json",
         Run20=r"D:\Cg27A\Run20\NativeAttempts\18f11c4af5b62734-9552dadc\Capture\first-ls_qhnk_\Lifetime.json",
-        Run21=r"D:\Cg27A\Run21\NativeAttempts\18f12014eae3f728-0e688beb\Capture\first-ajiprtc7\Lifetime.json")
+        Run21=r"D:\Cg27A\Run21\NativeAttempts\18f12014eae3f728-0e688beb\Capture\first-ajiprtc7\Lifetime.json",
+        Run18Code1=r"D:\Cg27A\Run18\NativeAttempts\18f062f3589671b8-adb52024\Capture\first-su0rh9lf\Lifetime.json")
     archive = runtime.parent / "LiveWer"
     archive.mkdir()
     result = subprocess.run([sys.executable, "-I", "-B", "-c", program, str(runtime / installer.BUNDLE / "Modules"),
                              str(archive), json.dumps(lifetimes)], capture_output=True, check=True, text=True, timeout=120)
     matches = json.loads(result.stdout)
-    assert matches["Run18"] and matches["Run20"] and matches["Run21"] is None, matches
+    assert ("wer" in matches["Run18"] and "wer" in matches["Run20"] and "cxpa" in matches["Run21"]
+            and matches["Run18Code1"] is None), matches
     return matches
 
 
@@ -308,6 +387,7 @@ def trial(home):
     installer.checked(Path(proof["retry"]["path"]), proof["retry"]["sha256"])
     upgraded = upgrade_trial(runtime, free_bytes)
     wer = live_wer(runtime)
+    live_state = live_state_trial(runtime.parent, free_bytes)
     plans, memory = prepared_modes(runtime, config, free_bytes)
     refusals = restore_refusals(runtime, free_bytes)
     restored = success(runtime, "restore", free_bytes)
@@ -325,7 +405,7 @@ def trial(home):
                 historical_classifications={row["cohort"]: row["kind"] for row in transition["reclassified_drops"]},
                 history="exact Run13 fallback archive with unchanged Run11 history",
                 selected_ceiling=Path(transition["selected"]["path"]).name,
-                first_install_upgrade=upgraded, live_wer_matches=wer,
+                installed_upgrades=upgraded, live_wer_matches=wer, live_state_upgrade=live_state,
                 measured_memory=memory, plans=plans, routine_excluded_from_fresh_probation=True,
                 live_activation=False, native_dispatch=False)
 

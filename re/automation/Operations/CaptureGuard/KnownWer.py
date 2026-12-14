@@ -1,10 +1,13 @@
 import hashlib
+import io
 import json
 import math
 import os
 import pathlib
+import re
 import subprocess
 import xml.etree.ElementTree as ET
+import zipfile
 
 
 def ReadRegular(path):
@@ -99,3 +102,56 @@ def MatchWer(life, directory, *, roots=None, event_files=None):
     except (OSError, ValueError, KeyError, TypeError, ET.ParseError, subprocess.SubprocessError):
         return None
     return None
+
+
+# SOLIDWORKS catches this sldappu startup fault in its own handler and exits with code 1, so WER records nothing.
+# The next session zips the performance log into CXPA with the unhandled stack and the exit second, but no pid,
+# so the binding demands one distinct unhandled exception within two seconds of the observed exit.
+def MatchCxpa(life, directory, *, roots=None):
+    try:
+        started, ended = life['started'], life['ended']
+        if (life.get('native_exit_code') != 1 or any(type(t) not in (int, float) or not math.isfinite(t) for t in (started, ended))
+                or not started <= ended):
+            return None
+        if roots is None:
+            roots = [pathlib.Path(os.environ.get('LOCALAPPDATA') or pathlib.Path.home() / 'AppData/Local') / 'SolidWorks/CXPA']
+        blocks = {}
+        for root in roots:
+            for path in sorted(pathlib.Path(root).glob('*_34.4.1.1011.zip')):
+                try:
+                    if path.stat().st_mtime < started - 60:
+                        continue
+                    raw = ReadRegular(path)
+                    if len(raw) > 4000000:
+                        continue
+                    with zipfile.ZipFile(io.BytesIO(raw)) as archive:
+                        text = archive.read('SolidWorksPerformance.log').decode('utf-8', 'replace')
+                except (OSError, ValueError, KeyError, zipfile.BadZipFile):
+                    continue
+                for block in re.finditer(r'<SWEXH>(.*?)</SWEXH>(?:(?!<SWEXH>|\n<S>\n).)*?<FT>(\d+)', text, re.S):
+                    moment = int(block.group(2))
+                    if ended - 2 <= moment <= ended + 2:
+                        blocks.setdefault((moment, block.group(1)), (path, raw))
+        if len(blocks) != 1:
+            return None
+        (moment, body), (path, raw) = blocks.popitem()
+        stack = re.search(r'<RAWSTACK>([^;<]*);', body)
+        frames = [frame.split(':')[-1].upper() for frame in stack.group(1).split(',') if frame.lower().startswith('sldappu:')] if stack else []
+        if '<UNHANDLED>' not in body or frames[:2] != ['003F1017', '00685E61']:
+            return None
+        archive = pathlib.Path(directory) / 'ParallelHostCxpa'
+        archive.mkdir(exist_ok=True)
+        copy = archive / (hashlib.sha256(raw).hexdigest() + '.zip')
+        if copy.exists():
+            if ReadRegular(copy) != raw:
+                raise ValueError('CXPA archive changed')
+        else:
+            with copy.open('xb') as output:
+                output.write(raw)
+                output.flush()
+                os.fsync(output.fileno())
+        return dict(report=Record(path), event=Record(copy), exit_second=moment, started=started, ended=ended,
+                    signature=dict(module='sldappu.dll', exit_code=1, frames=['0x3F1017', '0x685E61'], version='34.4.1.1011',
+                                   source='SOLIDWORKS CXPA performance log'))
+    except (OSError, ValueError, KeyError, TypeError):
+        return None
