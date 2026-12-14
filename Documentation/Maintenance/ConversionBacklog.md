@@ -1,5 +1,7 @@
 # Conversion completion backlog
 
+[PR #599](https://github.com/TryUniCAD/Kit/pull/599) consolidates the sketch promotion, identity inventory, creation-order, correlation and owner-scope deliveries below. Their historical source links and qualification boundaries remain in the owning register.
+
 `A08c-NativeSketchOwnerScope` adds direct owner-feature metadata under the [owning register](../Reference/Research/AutomationSteps.md#status-and-ownership).
 It depends on PR #549 and preserves its strict experiment refusals.
 Parent-only native qualification and the production support boundary remain unchanged.

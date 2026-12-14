@@ -6,7 +6,7 @@ Task `A08c-NativeSketchOwnerScope` is checking, owned by the Codex implementatio
 on `codex/native-sketch-owner-scope`. Scope is direct native sketch owner-feature
 metadata and offline protocol validation. Dependency is PR #549 at
 `bc9eec2be1b45c5c8e16e6fc442034bb62e1c7e6`; its experiment and strict refusals remain intact.
-Delivery is the separate normal [PR #551](https://github.com/TryUniCAD/Kit/pull/551). Exit requires exact installed
+Delivery is the separate normal [PR #551](https://github.com/TryUniCAD/Kit/pull/551) (included in [replacement PR #599](https://github.com/TryUniCAD/Kit/pull/599)). Exit requires exact installed
 interop compilation, shared-suite process coverage, final source pins and requested
 configured review. Parent alone owns native dispatch and project synchronization.
 No capture, model, analyzer or campaign ledger action is authorized for this child.
@@ -20,7 +20,7 @@ Scope is a separately registered pair of independently API-authored P03 line-loo
 Their intended geometry, dimensions and explicit relations match while line creation order changes.
 Optional reversal is a declared additional factor.
 Dependency is PR #547 at `fe1ac390845b1b192a026cd4dcf6b73e62f410e2`.
-Delivery is the separate normal [PR #549](https://github.com/TryUniCAD/Kit/pull/549).
+Delivery is the separate normal [PR #549](https://github.com/TryUniCAD/Kit/pull/549) (included in [replacement PR #599](https://github.com/TryUniCAD/Kit/pull/599)).
 Exit requires source pins, compile/process evidence, P1/P2 inspection and current-head CI and configured approval.
 Parent-only native dispatch, archive binding and all broader identity controls remain separate.
 See the [registration](../../../re/automation/Acceptance/SketchIdentity/CreationOrder/Registration.json),
@@ -35,7 +35,7 @@ and sanitized comparison of parent-authenticated retained P03 identity inventori
 and typed archive nodes. Dependency: PR #547 at
 `fe1ac390845b1b192a026cd4dcf6b73e62f410e2`, which includes PR #546's findings;
 decoder `418054187812fcd21d275d172081b2cc7ef10eaa` remains separately pinned.
-Delivery: normal [PR #550](https://github.com/TryUniCAD/Kit/pull/550). Exit: source-bound measured
+Delivery: normal [PR #550](https://github.com/TryUniCAD/Kit/pull/550) (included in [replacement PR #599](https://github.com/TryUniCAD/Kit/pull/599)). Exit: source-bound measured
 findings, process-boundary correlation checks through the existing suite, exact next
 falsifiable probe, current-head CI and configured review. See the
 [findings](../../../re/automation/Acceptance/SketchCorrelation/Findings.md) and
@@ -51,7 +51,7 @@ controller/capture protocol, without production decoder changes. Dependencies ar
 PR #546 at `40b3b537d80a57d2f27f4e6d461ce172d082b450`, PR #545 at
 `b44ace1dea2fde577e0c48030ca620ad14020544`, authenticated retained discovery
 selection and parent admission of a new source-pinned native executor. Delivery
-is [PR #547](https://github.com/TryUniCAD/Kit/pull/547). Exit requires compile/process evidence, independent P1/P2
+is [PR #547](https://github.com/TryUniCAD/Kit/pull/547) (included in [replacement PR #599](https://github.com/TryUniCAD/Kit/pull/599)). Exit requires compile/process evidence, independent P1/P2
 inspection, current-head CI and configured approval. Parent independently measured
 the retained inventory, a fresh-process repeat and a saved parameter-edit pair at
 the source above. The full identity bijection remains unqualified. See the
@@ -63,7 +63,7 @@ state change or native conversion acceptance is claimed here.
 Task `A08c-SketchPromotion` is active and unqualified, owned by Codex on
 `codex/sketch-state-contract`. Its scope is offline diagnostic automation and
 the complete constrained-line-ring semantic contract. Delivery is a separate
-normal [PR #546](https://github.com/TryUniCAD/Kit/pull/546), with scope recorded in the [research findings](../../../re/automation/Acceptance/SketchPromotion/Findings.md).
+normal [PR #546](https://github.com/TryUniCAD/Kit/pull/546) (included in [replacement PR #599](https://github.com/TryUniCAD/Kit/pull/599)), with scope recorded in the [research findings](../../../re/automation/Acceptance/SketchPromotion/Findings.md).
 Dependencies are decoder `418054187812fcd21d275d172081b2cc7ef10eaa`, bounded
 SketchG2Decode evidence, retained discovery inputs and the parent-owned native oracle.
 The [experiment register](../../../re/automation/Acceptance/SketchPromotion/Experiments.json)

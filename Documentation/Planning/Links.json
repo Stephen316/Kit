@@ -1094,6 +1094,7 @@
       "Dependencies": ["A08c-SketchIdentityInventory"],
       "Source": "Documentation/Reference/Research/AutomationSteps.md",
       "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/550",
+      "Details": "Replacement delivery: https://github.com/TryUniCAD/Kit/pull/599; original PR retained for evidence",
       "Exit": "Source-bound diagnostic and review",
       "Blocker": "Owner scope not found"
     },
@@ -1109,6 +1110,7 @@
       "Source": "Documentation/Reference/Research/AutomationSteps.md",
       "Branch": "codex/native-sketch-owner-scope",
       "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/551",
+      "Details": "Replacement delivery: https://github.com/TryUniCAD/Kit/pull/599; original PR retained for evidence",
       "Exit": "Exact interop compile, shared process coverage, source pins and requested configured review; native qualification remains parent-owned",
       "Blocker": "Hosted CI and actual configured approval unavailable; parent native admission and project synchronization pending"
     },
@@ -1124,6 +1126,7 @@
       "Source": "Documentation/Reference/Research/AutomationSteps.md",
       "Branch": "codex/sketch-creation-order-controls",
       "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/549",
+      "Details": "Replacement delivery: https://github.com/TryUniCAD/Kit/pull/599; original PR retained for evidence",
       "Exit": "Separate registered recipe with source pins compile and shared process evidence plus configured approval; native identity qualification remains separate",
       "Blocker": "Parent independent source admission and native dispatch pending; project synchronization remains parent owned"
     },
@@ -1139,6 +1142,7 @@
       "Source": "Documentation/Reference/Research/AutomationSteps.md",
       "Branch": "codex/sketch-identity-executable",
       "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/547",
+      "Details": "Replacement delivery: https://github.com/TryUniCAD/Kit/pull/599; original PR retained for evidence",
       "Exit": "Source-pinned executable registration, compile/process checks and configured approval; archive identity bijection and native qualification remain separate",
       "Blocker": "Parent source admission and native qualification pending; remote native project synchronization remains parent-owned"
     },
