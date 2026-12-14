@@ -1,0 +1,7 @@
+# Creation calls do not determine the saved relation inventory
+
+The creation-order experiment expected four explicit coincidence relations in addition to horizontal, vertical, fixed and dimensional relations. The first native pair at source `bc9eec2be1b45c5c8e16e6fc442034bb62e1c7e6` instead returned shared adjacent endpoint IDs and four reopened profile points. Both saved profiles contained seven relations: two horizontal, two vertical, one fixed and two distance relations. The separate origin inventory contained one fixed relation.
+
+Both members measured one body, volume 11316 mm3 and center of mass (33.5, 28.5, 6) mm, with a fully defined sketch. One fresh process started once and exited normally with code zero; quantitative controls agreed. The strict verifier refused the pair at the origin relation inventory before reaching the planned profile relation-count assertion. Intended API calls therefore do not prove the independently measured saved relation roster.
+
+Retain this failed qualification and the complete native inventories. Do not retry unchanged, discard the origin relation, or replace expected counts merely to obtain a pass. A new experiment must independently distinguish shared endpoints from distinct coincident points and explain the relation/owner semantics before any acceptance contract changes. Raw evidence and the revision-bound parent refusal receipt remain local; no archive bijection or decoder rule is established.

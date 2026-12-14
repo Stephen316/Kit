@@ -31,3 +31,7 @@ See the [inference and reversal gotcha](../../../../Gotchas/Research/Readers/Ske
 Hosted CI, current-head configured approval and native queue acceptance remain required.
 
 Independent parent review found that native inventories include the built-in origin sketch. The pair verifier now selects RectangleSketch through its unique owner and ProfileFeature identity, verifies the separate OriginProfileFeature roster, and retains both entries without list-position selection. The protocol fixture includes the measured origin shape in opposite list positions and rejects malformed origins or incorrect authored owners.
+
+## First native attempt
+
+Parent dispatched source `bc9eec2be1b45c5c8e16e6fc442034bb62e1c7e6` once. Both parts measured the intended one-body geometry (11316 mm3; center of mass 33.5, 28.5, 6 mm), with healthy controls and a normal zero exit. Qualification failed: the origin had a fixed relation and each profile had seven relations rather than the intended eleven. Shared adjacent endpoint IDs were observed. The original strict verifier remains unchanged, and there is no unchanged retry. See [the recorded gotcha](../../../../Gotchas/Research/Readers/Sketch/CreationCallsDoNotDetermineRelationInventory.md). This native attempt establishes neither archive identity nor CAD conversion acceptance.
