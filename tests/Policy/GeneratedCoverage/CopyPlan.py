@@ -30,14 +30,14 @@ def CopyPlan(
     LinkData["ExtraTasks"][0]["Blocker"] += " Coverage process boundary verification"
     if CaseName == "budget":
         LinkData["ExtraTasks"][0]["Exit"] += " Coverage process budget boundary"
-        Padding = max(0, 170000 - len(JsonTools.dumps(LinkData).encode()))
-        LinkData["ExtraTasks"][0]["Blocker"] += "x" * Padding
-    if CaseName == "oversized":
-        LinkData["ExtraTasks"][0]["Blocker"] += "x" * 200001
     if CaseName.startswith("view"):
         TaskData = LinkData["ExtraTasks"][0]
         TaskData["Status"] = "active" if TaskData["Status"] == "blocked" else "blocked"
-    WriteCount = LinkPath.write_text(JsonTools.dumps(LinkData) + "\n")
+    Content = JsonTools.dumps(LinkData)
+    if CaseName in ("budget", "oversized"):
+        Minimum = 170000 if CaseName == "budget" else 200001
+        Content += " " * max(0, Minimum - len(Content.encode()))
+    WriteCount = LinkPath.write_text(Content + "\n")
     assert WriteCount > 0
     ProcessInfo = ProcessTools.run(
         [
