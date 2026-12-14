@@ -42,3 +42,6 @@ Changed helper bytes fail admission before queued native work.
 These observations remain unqualified research evidence.
 P02 qualification requires independent evidence admission and the frozen-rule protocol.
 See [the A08f change](../../Changes/Research/Workers/SolidWorks/CircularReadbackQueue.md) for process verification and the native build prerequisite.
+
+For on-demand fresh-process checks of retained document-reopen captures, see
+[verify one retained SOLIDWORKS capture edit](../../Changes/Research/Workers/SolidWorks/DeferredCaptureEdit.md).
