@@ -26,7 +26,7 @@ STAGE_FILES = {
 MODULES = {
     "HostJournal.py": "2a5de0045face01737a0440517c054b464f74a7650d580dd827b8c68e4d37b2e",
     "HostReclassify.py": "a838e01b47dc96a45af3b7de8d968a01ecf4216b6b8b71980a76bbc1543d017f",
-    "HostRecovery.py": "1f75ddb9a6dd0d7f00b33f87bc1b5df8b260538d14be396d92599b42b0c0cadc",
+    "HostRecovery.py": "8acae1fa3abb2262d9e73ccfb4fed9e637087c981725568606791281be93d28a",
     "KnownWer.py": "9109f3d81528bf1a6e16af74742df0255a753ae9569a0e2008215a9ddaa0cc51",
     "MemoryAdmission.py": "4b3e7aab586a53267a09a33e4ca9c602d7054781f7ccb6622d27d6792fb8fd99",
     "ParallelHost.py": "bf85e6609bcad7f72d2efa150b2c5188b432fb816746c497758655cbe0a0450e",

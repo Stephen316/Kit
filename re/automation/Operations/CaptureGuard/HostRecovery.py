@@ -135,6 +135,9 @@ def ObserveHost(host, entries, *, free_memory_bytes=None, budget=None):
             continue
         rows = FailureRows(schedule.parent)
         window = ExitWindow(progress, rows)
+        if window != progress.get('startup_exit_observations', []):
+            progress['startup_exit_observations'] = window
+            changed = True
         counts = collections.Counter()
         for path in schedule.parent.glob('*/Lifetime.json'):
             life = json.loads(ReadRegular(path))
@@ -167,7 +170,6 @@ def ObserveHost(host, entries, *, free_memory_bytes=None, budget=None):
                 progress['clean_batches'] = []
             progress.setdefault('known_lifetimes',[]).extend(item['lifetime']+'#'+item['lifetime_sha256'] for item in known)
             progress['crashed_jobs'].extend(JobKey(schedule.parent, life) for _, life, _ in fresh)
-            progress['startup_exit_observations'] = window
             handled.update(pins)
             progress['handled_lifetimes'] = sorted(handled)
             changed = True

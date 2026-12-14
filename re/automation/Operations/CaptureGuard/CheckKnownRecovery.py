@@ -386,13 +386,17 @@ for name, changes, retry_changes, expected in (
     assert host.fallback['kind']==('successful_startup_retry' if expected=='reduced' else 'qualifying_exit')
     passed.append(name)
 
-for name, offset, expected in (('RepeatedAcrossJobs',0,'serial'),('OutsideRepeatWindow',601,'reduced')):
+for name, offset, expected in (('RepeatedAcrossJobs',0,'serial'),('OutsideRepeatWindow',601,'reduced'),('LegacyProgressRepeat',0,'serial')):
     directory,policy,entry,host=fresh(name,no_wer=True)
     observe(host,[entry])
     assert host.fallback['kind']=='successful_startup_retry'
     original=host.receipt.read_bytes()
     host=reload(host);observe(host,[entry])
     assert host.receipt.read_bytes()==original
+    if name == 'LegacyProgressRepeat':
+        progress_path=directory/'ParallelHostProgress.json'
+        value=json.loads(progress_path.read_bytes());value.pop('startup_exit_observations');write(progress_path,value)
+        host=reload(host);observe(host,[entry])
     second,_,_=batch(directory/'Second',policy,no_wer=True)
     capture=pathlib.Path(second['run'])/'NativeAttempts/job/Capture'
     for path in capture.glob('*/Lifetime.json'):
@@ -409,5 +413,5 @@ for name, offset, expected in (('RepeatedAcrossJobs',0,'serial'),('OutsideRepeat
     assert len(json.loads((directory/'ParallelHostProgress.json').read_bytes())['startup_exit_observations'])==2
     passed.append(name)
 
-assert len(passed)==46,passed
-print('passed 46 filesystem recovery scenarios: '+', '.join(passed))
+assert len(passed)==47,passed
+print('passed 47 filesystem recovery scenarios: '+', '.join(passed))

@@ -41,7 +41,7 @@ No canary, merge, live installation, or host migration was performed.
 Native Windows with the existing locked Python 3.14 environment:
 
 - Shared-suite process wrappers: two passed, zero failed.
-- Recovery child: 46 filesystem scenarios passed, including failed retries, restart persistence, repeat-window behavior, and the full recovery ladder.
+- Recovery child: 47 filesystem scenarios passed, including failed retries, restart persistence, legacy progress migration, repeat-window behavior, and the full recovery ladder.
 - Profile child: three command refusals passed; startup registry state remained unchanged.
 - Private installer replay: all three predecessor upgrades passed twice, interrupted publication resumed, damaged modules were refused, and baseline restoration passed.
 - [Installer receipt](../../../../../re/automation/Operations/CaptureGuard/Boundary/PreparationEvidence/StartupRetryUpgradeReceipt.json) records the generated guard hash.

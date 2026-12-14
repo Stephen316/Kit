@@ -2040,7 +2040,7 @@ Scope: signature-independent single successful future startup retry, a 600-secon
 Dependencies: PR #582 policy, PR #588 installer, PR #597 fault matching, dedicated capture account, and a reviewed drained deployment boundary.
 Delivery: [draft PR #598](https://github.com/TryUniCAD/Kit/pull/598), stacked on #597; the existing pending PR remains separate.
 Exit: shared-suite process evidence, source-bound private upgrade replay, independent bundle review, then separately scheduled profile migration and native acceptance.
-Two shared-suite wrappers passed, covering 46 filesystem scenarios and three profile command refusals without registry mutation.
+Two shared-suite wrappers passed, covering 47 filesystem scenarios and three profile command refusals without registry mutation.
 The private upgrade replay passed for all three recorded predecessor installs and restoration.
 The current capture hosts share the interactive account, so application to that profile is blocked pending dedicated account preparation.
 No live installation, canary, merge, or crash-prevention claim is made.
