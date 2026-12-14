@@ -2,7 +2,7 @@
 
 PR #580 closed unmerged as superseded by #601; its exact tip and evidence remain in #601 and #603, and historical attribution remains open. This is not implementation acceptance.
 
-Capture operations replacement: [PR #601](https://github.com/TryUniCAD/Kit/pull/601) retains the source histories and original delivery evidence for A08c-SolidWorksStartupObservability, A08-DecodeDeadlinePersistence, A08c-CircleDriving, B13-SW-GUARD-RECOVERY-PARALLEL-20261210 and A08a-StaleLeaseDiagnostics. Their existing owners, dependencies, outstanding evidence and source PR links remain in force. Project task mappings for #559, #562, the separate #565 scoped task and #569 remain unverified. The #564 task card links #601 and retains its In Progress status and owner.
+Capture operations replacement: [PR #601](https://github.com/TryUniCAD/Kit/pull/601) retains the source histories and original delivery evidence for A08c-SolidWorksStartupObservability, A08-DecodeDeadlinePersistence, A08c-CircleDriving, B13-SW-GUARD-RECOVERY-PARALLEL-20261210 and A08a-StaleLeaseDiagnostics. Their existing owners, dependencies, outstanding evidence and source PR links remain in force. Project task mappings for #559, #562 and #569 remain unverified. The #564 and #565 task cards link #601 and retain their In Progress statuses and owners.
 
 ## A08-DecodeDeadlinePersistence
 
@@ -30,7 +30,7 @@ Task `A08c-CircleDriving` is active, owned by the circle repair implementation a
 Scope: guard typed circle creation and explicitly drive fractional diameters while retaining strict measurement.
 Dependencies: failure pin `9c6c94170f85c32bc5d7bcc4adb4733dac39a6a3`, original Run04 receipts, and an exclusive native replay window.
 The [project card](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=335939062) records its scoped owner and verified In Progress status.
-Delivery: [PR #565](https://github.com/TryUniCAD/Kit/pull/565).
+Original delivery [PR #565](https://github.com/TryUniCAD/Kit/pull/565) closed unmerged as superseded by [PR #601](https://github.com/TryUniCAD/Kit/pull/601); measured native replay remains pending.
 Exit: local Windows process and interop compilation checks, configured review, and fresh native replay of both failures with unchanged tolerance.
 Native replay is held while the live capture owns SOLIDWORKS. No live run or pinned checkout is changed.
 The [change entry](../../Changes/Research/Workers/SolidWorks/Authoring/RecipeCircleDriving.md) records the evidence limits.

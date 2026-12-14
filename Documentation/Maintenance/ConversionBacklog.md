@@ -2,7 +2,7 @@
 
 PRs #566, #567 and #568 closed unmerged as superseded by #601; their exact tips, source branches, task links and unfinished conditions remain. This is not implementation acceptance. #569 remains open on the preserved #568 branch.
 
-Capture operations replacement: [PR #601](https://github.com/TryUniCAD/Kit/pull/601) preserves the source histories and task evidence for CaptureQueue20261209, B13-SW-COMBINED-PIN-20261210, B13-SW-GUARD-RESTORE-20261210, B13-SW-PARALLEL-CAPTURE and B13-SW-GUARD-RECOVERY-PARALLEL-20261210. Original delivery links and unfinished exits remain below. The #564 task card links #601 and retains its In Progress status and owner; the separate #565 scoped task and #569 mappings remain unverified.
+Capture operations replacement: [PR #601](https://github.com/TryUniCAD/Kit/pull/601) preserves the source histories and task evidence for CaptureQueue20261209, B13-SW-COMBINED-PIN-20261210, B13-SW-GUARD-RESTORE-20261210, B13-SW-PARALLEL-CAPTURE and B13-SW-GUARD-RECOVERY-PARALLEL-20261210. Original delivery links and unfinished exits remain below. The #564 and #565 task cards link #601 and retain their In Progress statuses and owners; the #569 mapping remains unverified.
 
 ## B13 generated capture concurrency follow-up
 
@@ -707,7 +707,7 @@ Keep remaining gaps, parked tasks and limitations visible.
 ## Immediate handoff
 
 Task `A08c-CircleDriving` repairs fractional SOLIDWORKS research circle authoring under the [automation register](../Reference/Research/AutomationSteps.md#status-and-ownership).
-The circle repair implementation agent owns `fix/recipe-circle-driving-20261210`, delivered in [PR #565](https://github.com/TryUniCAD/Kit/pull/565).
+The circle repair implementation agent owns `fix/recipe-circle-driving-20261210`; original delivery [PR #565](https://github.com/TryUniCAD/Kit/pull/565) closed unmerged as superseded by [PR #601](https://github.com/TryUniCAD/Kit/pull/601).
 Dependencies are the pinned Run04 evidence and an exclusive native replay window.
 Local Windows checks are the requested implementation gate because GitHub Actions is reported unavailable.
 Fresh native acceptance remains pending; B02, B03, B05 and the production snapshot remain unchanged.
