@@ -52,3 +52,7 @@ The full ledger and native observations remain in the recorded local output dire
 Pause and stop continue to validate the saved plan schema and source-root identity, then write their drain markers even if that checkout has advanced to another Git revision. They do not execute another chunk or rewrite the saved source pin. Start, resume and automatic chunk continuation retain exact revision enforcement.
 
 Three real-process integration checks passed locally: pause after a real Git commit transition, stop after that transition, and existing exhausted-work settlement. Both control cases verify the unchanged saved plan, the native-catalogue pause marker, refusal to resume at the changed revision and absence of a new chunk log. No CAD application was launched and native acceptance was not repeated. Current-head CI, configured review and merge-queue acceptance remain required. See [the revision-drift gotcha](../../../../Gotchas/Research/Workers/SolidWorks/Verification/ProgrammeControlRevisionDrift.md).
+
+## Saved programme routing
+
+Resume and control preserve recorded capture-priority bindings instead of automatically treating an offline saved programme as native capture work. An explicit capture-priority request remains available. A separate programme process with a stubbed catalogue boundary checked offline resume, explicit capture priority and recorded capture priority; no CAD was launched. [Routing gotcha](../../../../Gotchas/Research/Supervisor/Investigator/OfflineResumeCapturePriority.md).
