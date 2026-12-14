@@ -55,12 +55,12 @@ public sealed partial class SolidWorksCapture
         Programs[Filename(Recipe,"baseline-a")]=Program;
         Programs[Filename(Recipe,"baseline-b")]=Program;
         string Baseline=Path.Combine(DirectoryName,Filename(Recipe,"baseline-a"));
-        Check(Hash(Baseline)==TextValue(Saves[0],"sha256"),"Recipe baseline bytes changed");
+        string BaselinePin=TextValue(Saves[0],"sha256"), Opened;
         var Edits=new List<object>();
         var Variants=new List<object>();
         object Status;
         MarkStage("baseline_reopen");
-        var Document=Open(Baseline,out Status);
+        var Document=OpenSaved(Baseline,BaselinePin,out Status,out Opened);
         try {
             Observed["fresh_reopen"]=Row("open_status",Status,"measurements",ProgramMeasure(Document,"as opened",Program));
             Rebuild(Document);
@@ -80,7 +80,7 @@ public sealed partial class SolidWorksCapture
                 ProgramEdit(Document,Program,Parameter,NumberValue(configuredParams,Parameter));
                 Edits.Add(Row("parameter",Parameter,"value",Value,"edited",Changed,"restored",ProgramMeasure(Document,"restored "+Parameter,Program),"saved_file",FileName));
             }
-        } finally { Close(Document); }
+        } finally { CloseSaved(Document,Baseline,Opened,BaselinePin); }
         MarkStage("variant_generation");
         foreach(var Variant in Array(Program["variants"]).Cast<Dictionary<string,object>>()) {
             string Name=TextValue(Variant,"name"), FileName=Filename(Recipe,Name);
@@ -98,14 +98,14 @@ public sealed partial class SolidWorksCapture
         MarkStage("saved_file_verification");
         foreach(var Saved in Saves) {
             string FileName=TextValue(Saved,"file"), SavedPath=Path.Combine(DirectoryName,FileName);
-            Document=Open(SavedPath,out Status);
+            string SavedPin=TextValue(Saved,"sha256");
+            Document=OpenSaved(SavedPath,SavedPin,out Status,out Opened);
             try {
                 Rebuild(Document);
                 var Reading=ProgramMeasure(Document,"reopened and rebuilt",Programs[FileName]);
                 Reading["open_status"]=Status;
                 Reopened[FileName]=Reading;
-            } finally { Close(Document); }
-            Check(Hash(SavedPath)==TextValue(Saved,"sha256"),"Recipe saved bytes changed on reopen");
+            } finally { CloseSaved(Document,SavedPath,Opened,SavedPin); }
         }
         Observed["reopened_files"]=Reopened;
         MarkStage("healthy_control_after");

@@ -1,6 +1,7 @@
 # SPDX-License-Identifier: MIT
 import json
 import sys
+from functools import partial
 from pathlib import Path
 from secrets import token_hex
 from sys import _base_executable as binary
@@ -13,8 +14,10 @@ from CaptureTools.Catalogue.SolidWorks.CatalogueCommitCapacity import CatalogueC
 from CaptureTools.Catalogue.SolidWorks.DesktopCatalogue import CatalogueDesktop, HungSeconds, RetainedCount
 from CaptureTools.Catalogue.SolidWorks.DesktopRecovery import BLOCKED_RETRIES, DesktopGroup, DesktopGroupFailure, DesktopPhaseFailure
 from CaptureTools.Catalogue.SolidWorks.DesktopRetryKind import DesktopRetryKind
+from CaptureTools.Catalogue.SolidWorks.DesktopStandby import DesktopStandby
 from CaptureTools.Catalogue.SolidWorks.OwnedHang import HungWindows
 from EncoderRoundTrip.DesktopProcess import DesktopProcess
+from EncoderRoundTrip.DesktopSession import stop_owned
 
 WINDOW = """
 import ctypes,sys,time
@@ -32,6 +35,18 @@ while time.monotonic()<end:
 time.sleep(600)
 """
 SOLID_OWNER = Path(__file__).with_name("SolidOwner.cs")
+STANDBY_REGISTRATION = """
+import os, site, sys, time
+site.addsitedir(sys.argv[1])
+import pythoncom
+moniker = pythoncom.CreateItemMoniker(None, f'SolidWorks_PID_{os.getpid()}')
+table = pythoncom.GetRunningObjectTable()
+cookie = table.Register(1, moniker, moniker)
+try:
+    time.sleep(120)
+finally:
+    table.Revoke(cookie)
+"""
 
 
 def alive(pid):
@@ -52,7 +67,7 @@ def session(root, capacity, modes):
     desktop.host = {"interop_assembly": str(root/"Interop.dll"), "phase_seconds": 240}
     desktop.capacity = capacity
     desktop.exe = Path(binary)
-    desktop.launch_lock = Lock()
+    desktop.standby = DesktopStandby(desktop, 0)
     desktop.next_launch = 0.0
     desktop.campaign = "probe"
     desktop.hung_seconds = 45
@@ -298,6 +313,43 @@ def classification(root):
         raise AssertionError(value)
 
 
+def standby_replacement(root):
+    def wait_ready(previous=None):
+        deadline = monotonic() + 15
+        with capacity.condition:
+            while True:
+                entry = next((entry for entry in desktop.standby.available
+                              if entry.ready is not None and entry.process.pid != previous), None)
+                if entry is not None:
+                    return entry.process
+                assert monotonic() < deadline, "disposable startup did not register"
+                capacity.condition.wait(timeout=.25)
+
+    with CatalogueCommitCapacity(root, 1, enabled=False) as capacity:
+        desktop = session(root, capacity, [])
+        desktop.standby = DesktopStandby(desktop, 1)
+        desktop.native_command = [binary, "-c", STANDBY_REGISTRATION,
+                                  str(Path(sys.prefix) / "Lib/site-packages")]
+        with desktop.standby:
+            victim = wait_ready()
+            with capacity.condition:
+                victim.kill()
+                victim.wait(timeout=10)
+            expected = wait_ready(victim.pid)
+            assignment = {}
+            launch = partial(CatalogueDesktop.launch, desktop, assignment)
+            with capacity.admit_phase(root / "group.json", "first", launch, file_count=1) as (_, owned):
+                try:
+                    assert owned is expected and owned is not victim and assignment["prestarted"] is True
+                    assert capacity.standby_credit_pid() is None
+                finally:
+                    stop_owned(owned, root, {}, capacity)
+    events = [json.loads(line) for line in (root / "PhaseScheduling.jsonl").read_text().splitlines()]
+    discarded = next(event for event in events if event["event"] == "standby_discarded" and event["pid"] == victim.pid)
+    assert discarded["standby_discard_reason"] == "idle_exit" and discarded["exit_observed"] is True
+    assert [event["pid"] for event in events if event["event"] == "admitted"] == [expected.pid]
+
+
 def main():
     if sys.argv[1] == "--blocked-worker":
         import os
@@ -311,7 +363,8 @@ def main():
     foreign = DesktopProcess([binary, "-c", "import time; time.sleep(300)"], base)
     try:
         scenarios = (("HungWindowDetection", detection), ("SiblingHangRealPhases", lambda root: watchdog(root, foreign)),
-            ("BlockedRetryBound", blocked), ("RetryClassification", classification), ("LongP02Build", long_build), ("WindowHandoffAndBriefOverlap", handoff))
+            ("BlockedRetryBound", blocked), ("RetryClassification", classification), ("LongP02Build", long_build),
+            ("WindowHandoffAndBriefOverlap", handoff), ("StandbyReplacement", standby_replacement))
         for name, check in scenarios:
             root = base/name
             root.mkdir()

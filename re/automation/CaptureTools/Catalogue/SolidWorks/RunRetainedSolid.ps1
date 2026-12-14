@@ -34,7 +34,7 @@ try {
     if ($Native.HasExited -or $Native.StartTime.ToUniversalTime().ToFileTimeUtc() -ne $OwnedCreated) { throw "Owned application lifetime changed after attachment" }
     $Attached=@{ pid=$OwnedPid; nonce=$Nonce; created=$Native.StartTime.ToUniversalTime().ToFileTimeUtc() }
     [IO.File]::WriteAllText((Join-Path $SessionDirectory 'Attached.json'),($Attached | ConvertTo-Json -Compress),[Text.UTF8Encoding]::new($false))
-    $Result=[SolidWorksCapture]::RunRetainedBatch($Application,$Repository,$OutputDirectory,$CasePath,$Phase,$Campaign)
+    $Result=[SolidWorksCapture]::RunRetainedBatch($Application,$Repository,$OutputDirectory,$CasePath,$Phase,$Campaign,$SessionDirectory)
     $Result['nonce']=$Nonce
     [IO.File]::WriteAllText((Join-Path $SessionDirectory 'Native.json'),($Result | ConvertTo-Json -Depth 20 -Compress),[Text.UTF8Encoding]::new($false))
 } finally {

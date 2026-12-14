@@ -26,7 +26,7 @@ def RunSolidBatch(Cases, OutputDirectory, HostConfig, Revision=None, WaitCheck=N
         not isinstance(HostConfig, dict)
         or not {"interop_assembly", "executable"} <= HostConfig.keys()
         or HostConfig.keys()
-        - {"interop_assembly", "executable", "phase_seconds", "native_environment", "verification_mode", "routine_queue", "routine_owner", "desktop_workers", "desktop_group_size", "desktop_schedule", "desktop_learned_commit_margin", "desktop_oracle_wait_seconds"}
+        - {"interop_assembly", "executable", "phase_seconds", "native_environment", "verification_mode", "routine_queue", "routine_owner", "desktop_workers", "desktop_group_size", "desktop_schedule", "desktop_learned_commit_margin", "desktop_oracle_wait_seconds", "desktop_standby"}
     ):
         raise ValueError("SOLIDWORKS host requires executable and interop paths")
     if "native_environment" in HostConfig:

@@ -113,6 +113,9 @@ class CatalogueCheckpoints:
                                for key in ("healthy_control_before", "healthy_control_after"))):
                         raise ValueError("catalogue checkpoint stock control hash differs")
                     paths.extend(owned_path(capture, path.relative_to(capture)) for path in roster)
+                    for row in observed.get("reopen_copies", []):
+                        for key in ("source_path", "copy_path"):
+                            paths.append(owned_path(capture, Path(row[key]).relative_to(capture)))
                 recipe = owned_path(output, case["recipe"])
                 paths.extend(
                     owned_path(recipe, name)

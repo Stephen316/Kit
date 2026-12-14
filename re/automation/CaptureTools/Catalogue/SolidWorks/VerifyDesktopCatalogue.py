@@ -4,6 +4,41 @@ from math import isfinite,isclose
 from pathlib import Path
 
 
+def VerifyReopenCopies(output, report, life, native):
+    root = output.parent.resolve(strict=True)
+    session = Path(life["session_directory"])
+    if (session.parent != root or session.resolve(strict=True) != session
+            or session.is_junction() or not session.name.startswith("second-")):
+        raise ValueError("desktop catalogue reopen copies lack an owned session directory")
+    roster = {Path(row["path"]): row["sha256"] for row in native["retained_documents"]}
+    copies = set()
+    retained = {}
+    initial = {}
+    for row in native["reopen_copies"]:
+        source, copy = Path(row["source_path"]), Path(row["copy_path"])
+        pin = row["sha256"]
+        if (copy.parent != session or copy in copies or not source.is_relative_to(root)
+                or source.is_relative_to(session) or copy.suffix != source.suffix
+                or any(path.resolve(strict=True) != path or path.is_symlink() or path.is_junction()
+                       or sha256(path.read_bytes()).hexdigest() != pin for path in (source, copy))
+                or type(row["retained"]) is not bool or row["retained"] != (copy in roster)
+                or (copy in roster and roster[copy] != pin)):
+            raise ValueError("desktop catalogue reopen copy identity or bytes differ")
+        copies.add(copy)
+        destination = retained if row["retained"] else initial
+        if source in destination:
+            raise ValueError("desktop catalogue reopened the same file twice for one measurement")
+        destination[source] = pin
+    case = output.resolve(strict=True) / report["recipe_id"]
+    for saved in report["saves"]:
+        if retained.get(case / saved["file"]) != saved["sha256"]:
+            raise ValueError("desktop catalogue verification roster lacks a saved case file")
+    first = report["saves"][0]
+    stock = Path(__file__).resolve().parents[5] / "re/solidworks/examples/.SLDPRT/example.SLDPRT"
+    if initial.get(case / first["file"]) != first["sha256"] or roster.keys() - copies != {stock}:
+        raise ValueError("desktop catalogue verification roster lacks its independent baseline reopen")
+
+
 def VerifyDesktopCatalogue(output,report,owners,natives):
     if len(owners)!=2 or len(natives)!=2:
         raise ValueError("desktop catalogue requires both owned phase witnesses")
@@ -25,6 +60,15 @@ def VerifyDesktopCatalogue(output,report,owners,natives):
             or any(not isfinite(life[key]) for key in ("started","attached","ended"))
             or not life["started"]<=life["attached"]<=life["ended"]):
             raise ValueError("desktop catalogue owned force-stop evidence differs")
+        if "standby_pool_size" in life:
+            size=life["standby_pool_size"]
+            started=(life["created"]-116444736000000000)/10_000_000
+            if (type(size) is not int or not 0<=size<=4 or type(life["prestarted"]) is not bool
+                or life["process_started"]!=started or started>life["attached"]
+                or any(not isfinite(life[key]) or life[key]<0 for key in ("idle_seconds","standby_wait_seconds"))
+                or (life["prestarted"] and (size==0 or started>life["started"]))
+                or (not life["prestarted"] and life["idle_seconds"]!=0)):
+                raise ValueError("desktop catalogue standby lifetime evidence differs")
         before,after=native["healthy_control_before"],native["healthy_control_after"]
         if (before["body_count"]<=0 or before["body_count"]!=after["body_count"]
             or before["native_sha256"]!=after["native_sha256"]
@@ -45,6 +89,11 @@ def VerifyDesktopCatalogue(output,report,owners,natives):
     case=str((output/report["recipe_id"]/(report["recipe_id"]+"-solidworks-baseline-a.SLDPRT")).resolve())
     if case.casefold() not in {row["path"].casefold() for row in natives[0]["retained_documents"]}:
         raise ValueError("desktop catalogue authoring roster lacks this case")
+    if "standby_pool_size" in second:
+        if "reopen_copies" not in natives[1]:
+            raise ValueError("desktop catalogue verification lacks fresh reopen copy evidence")
+        VerifyReopenCopies(output,report,second,natives[1])
+        return
     roster={row["path"].casefold() for row in natives[1]["retained_documents"]}
     for saved in report["saves"]:
         if str((output/report["recipe_id"]/saved["file"]).resolve()).casefold() not in roster:

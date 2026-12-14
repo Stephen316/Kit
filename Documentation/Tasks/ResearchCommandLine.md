@@ -664,6 +664,8 @@ For explicitly authorized memory experiments only, a desktop host may set `"desk
 
 For desktop SOLIDWORKS catalogue runs, the host JSON can set `desktop_oracle_wait_seconds` to an integer from zero to 1800. Omission or zero preserves immediate refusal. Waiting requires `desktop_workers` and fresh-process verification. Pause and deadline cancellation preserve controller records; resume a cancelled run with its existing command and `--native-ready` after the oracle owner releases the application. See [oracle admission behavior and evidence limits](../Changes/Research/Supervisor/Catalogue/Admission/CatalogueOracleWait.md).
 
+For `fresh_process` verification with `desktop_workers`, set `desktop_standby` to an integer from zero to four. Zero is the default and starts every process on demand. A positive value requests that many unused processes within the existing worker, startup, memory and commit limits. With one worker, the pool can refill after the phase process exits. Review standby events in `PhaseScheduling.jsonl` and the assignment fields in each phase's `Lifetime.json`. The verifier opens unique copies in the phase session directory and preserves the original archive hashes in its receipts. [Standby behavior and evidence](../Changes/Research/Supervisor/Catalogue/Scheduling/SolidWorksDesktopStandby.md)
+
 ### Inspect catalogue native retries
 
 Read failed phase `Lifetime.json` together with each `DesktopGroup*.Recovery.json` before interpreting resource summaries.

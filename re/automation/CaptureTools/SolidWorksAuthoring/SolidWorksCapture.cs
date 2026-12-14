@@ -368,11 +368,14 @@ public sealed partial class SolidWorksCapture
             var clock=System.Diagnostics.Stopwatch.StartNew();
             Exception operationFailure=null;
             try {
+                if(DesktopReopenDirectory!=null) CheckFreshOpen(path);
                 doc=app.OpenDoc6(path,1,readOnly ? 3 : 1,"",ref errors,ref warnings);
                 Check(doc!=null && errors==0 && (warnings==0 || (readOnly && warnings==2)),
                     "Open "+path+": errors "+errors+", warnings "+warnings);
                 Check(String.Equals(Path.GetFullPath(doc.GetPathName()),Path.GetFullPath(path),StringComparison.OrdinalIgnoreCase),
                     "Open returned a different document "+path);
+                if(DesktopReopenDirectory!=null)
+                    Check(app.GetDocumentCount()==initialDocuments+1,"Open did not add exactly one document "+path);
                 Check(Hash(path)==pin,"Open changed saved bytes "+path);
                 status=Row("errors",errors,"warnings",warnings);
                 record["opened"]=true;
@@ -404,6 +407,30 @@ public sealed partial class SolidWorksCapture
             System.Threading.Thread.Sleep(1000);
         }
         throw new InvalidOperationException("Open attempts exhausted "+path);
+    }
+    void CheckFreshOpen(string path)
+    {
+        Check(app.GetDocumentCount()==DesktopRetained.Count,"Unexpected document count before open "+path);
+        Check(app.GetOpenDocumentByName(path)==null,"Document already open before verification "+path);
+    }
+    IModelDoc2 OpenSaved(string path, string pin, out object status, out string opened)
+    {
+        Check(Hash(path)==pin,"Saved bytes changed before reopen "+path);
+        opened=path;
+        if(DesktopReopenDirectory!=null) {
+            CheckFreshOpen(path);
+            opened=Path.Combine(DesktopReopenDirectory,"r-"+Guid.NewGuid().ToString("N")+Path.GetExtension(path));
+            File.Copy(path,opened);
+            Check(Hash(opened)==pin,"Verification copy differs from saved bytes "+path);
+        }
+        return Open(opened,out status);
+    }
+    void CloseSaved(IModelDoc2 doc, string path, string opened, string pin)
+    {
+        Close(doc);
+        Check(Hash(path)==pin && (opened==path || Hash(opened)==pin),"Saved bytes changed during reopen "+path);
+        if(DesktopReopenDirectory!=null) DesktopReopenCopies.Add(Row("source_path",Path.GetFullPath(path),
+            "copy_path",opened,"sha256",pin,"retained",DesktopRetained.Contains(opened)));
     }
     Dictionary<string,object> Save(IModelDoc2 doc, string path, bool copy)
     {
@@ -597,10 +624,11 @@ public sealed partial class SolidWorksCapture
         Check(status==0 && Math.Abs(d.SystemValue-value)<1e-8,"Set " + name + ": " + status+" value "+d.SystemValue);
         Rebuild(doc);
     }
-    Dictionary<string,object> Reopen(string path)
+    Dictionary<string,object> Reopen(string path, string pin)
     {
         object status;
-        var doc=Open(path,out status);
+        string opened;
+        var doc=OpenSaved(path,pin,out status,out opened);
         try
         {
             Rebuild(doc);
@@ -608,7 +636,7 @@ public sealed partial class SolidWorksCapture
             row["open_status"]=status;
             return row;
         }
-        finally { Close(doc); }
+        finally { CloseSaved(doc,path,opened,pin); }
     }
     static string Filename(string id, string suffix) { return id + "-solidworks-" + suffix + ".SLDPRT"; }
     string Basis(string id) { return configuredCase == null ? (id=="P05"?"XZ":"XY") : (string)configuredOptions["basis"]; }
@@ -644,9 +672,9 @@ public sealed partial class SolidWorksCapture
         Func<string,string> path=suffix=>Path.Combine(dir,Filename(id,suffix));
         object status;
         Check(RoutineReadback || Convert.ToInt32(first["authoring_process_id"])!=app.GetProcessID(),"Baseline repeat requires a fresh SOLIDWORKS process");
-        Check(Hash(path("baseline-a"))==(string)saves[0]["sha256"],"Baseline A hash changed");
+        string baseline=path("baseline-a"), baselinePin=(string)saves[0]["sha256"], opened;
         MarkStage("baseline_reopen");
-        var doc=Open(path("baseline-a"),out status);
+        var doc=OpenSaved(baseline,baselinePin,out status,out opened);
         try
         {
             observations["fresh_reopen"]=Row("open_status",status,"measurements",Measure(doc,"baseline A as opened",true));
@@ -669,7 +697,7 @@ public sealed partial class SolidWorksCapture
             variants.Add(Row("variant","units-inch","reading",Measure(doc,"inch display units",true)));
             saves.Add(Save(doc,path("units-inch"),true));
         }
-        finally { Close(doc); }
+        finally { CloseSaved(doc,baseline,opened,baselinePin); }
         MarkStage("variant_generation");
         if (id != "P05") CaptureVariant(id,dir,"plane-yz","YZ",false,false,saves,variants);
         if (id == "P03") CaptureVariant(id,dir,"direction-negative",basis,true,false,saves,variants);
@@ -682,8 +710,7 @@ public sealed partial class SolidWorksCapture
         {
             var file=(string)save["file"];
             var saved=Path.Combine(dir,file);
-            reopened[file]=Reopen(saved);
-            Check(Hash(saved)==(string)save["sha256"],"Saved bytes changed during reopen " + file);
+            reopened[file]=Reopen(saved,(string)save["sha256"]);
         }
         observations["reopened_files"]=reopened;
         MarkStage("healthy_control_after");

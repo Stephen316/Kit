@@ -2064,3 +2064,11 @@ Exit: full relevant local suite, native regression controls and independently me
 See [mixed admission](../../Changes/Research/Operations/MixedVariantAdmission.md).
 
 See [discovery research default](../../Changes/Research/Operations/DiscoveryResearchDefault.md) for the scoped offline-verified installer and its owner handoff.
+
+### A08-CATALOGUE-DESKTOP-STANDBY
+
+Owner: delegated T3 Code implementation session on `codex/solidworks-standby-pool`. The [project item](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=PVTI_lADOFJcHKs4BtfoKzhQuu6o) is In Progress.
+Scope: opt-in standby processes and hash-bound verifier copies for desktop `fresh_process` capture.
+Dependencies: [PR #586](https://github.com/TryUniCAD/Kit/pull/586) at `de1c8ea4fe13e896ba8ae2a9b7a428001fae8a0a` and the licensed SOLIDWORKS oracle.
+Delivery: [draft PR #587](https://github.com/TryUniCAD/Kit/pull/587) and its [verification record](../../Changes/Research/Supervisor/Catalogue/Scheduling/SolidWorksDesktopStandby.md).
+Exit: a matched one-worker native smoke, verified receipts and idle-exit replacement, current-head CI and configured review. The live SOLIDWORKS owner blocked native admission.

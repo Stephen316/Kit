@@ -37,7 +37,7 @@ def ResumeCommand(root, run, seconds=86400):
 def RoutineHost(directory, selected):
     _, host = ReadHost(selected)
     routine = {key: value for key, value in host.items() if key not in {'desktop_workers', 'desktop_schedule', 'desktop_group_size',
-                                                               'desktop_oracle_wait_seconds', 'desktop_learned_commit_margin'}}
+                                                               'desktop_oracle_wait_seconds', 'desktop_learned_commit_margin', 'desktop_standby'}}
     routine['verification_mode'] = 'document_reopen'
     routine['routine_owner'] = 'batch'
     raw = json.dumps(routine, sort_keys=True, indent=2, allow_nan=False).encode()

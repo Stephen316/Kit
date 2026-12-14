@@ -22,6 +22,7 @@ class CatalogueCommitCapacity(CatalogueCapacity):
         self.reported_stops=set()
         self.process_groups={}
         self.pressure_reserve_bytes=pressure_reserve_bytes
+        self.ready_standby=set()
 
     def __exit__(self,*failure):
         try:
@@ -65,7 +66,42 @@ class CatalogueCommitCapacity(CatalogueCapacity):
             return None
         return self.estimate(request[1])[1]
 
+    def standby_count(self):
+        return sum(state.kind == 'standby' for state in self.processes.values())
+
+    def standby_credit_pid(self):
+        return next((pid for pid in self.processes if pid in self.ready_standby),None)
+
+    def standby_remaining(self,pid):
+        rss,commit,_=self.estimate(('standby',0))
+        row=next((row for row in self.latest['owned_processes'] if row['pid']==pid),{}) if self.latest else {}
+        return max(0,rss-(row.get('working_set_bytes') or 0)),max(0,commit-(row.get('commit_bytes') or 0))
+
     def pending_work(self):
+        pending_cpu,live_cpu,reserved_rss,reserved_commit=self.pending_phases()
+        standby=[pid for pid,state in self.processes.items() if state.kind=='standby']
+        if not standby:
+            return pending_cpu,live_cpu,reserved_rss,reserved_commit
+        _,_,cores=self.estimate(('standby',0))
+        for pid in standby:
+            rss,commit=self.standby_remaining(pid)
+            reserved_rss+=rss
+            reserved_commit+=commit
+            if pid in self.starting_pids:
+                pending_cpu+=cores
+        return pending_cpu,live_cpu,reserved_rss,reserved_commit
+
+    def limit(self,memory=None,*,workload=('measure',1)):
+        extra=self.pressure_reserve_bytes-MEMORY_RESERVE
+        credit=self.standby_credit_pid() if workload[0] in ('author','reopen') else None
+        if credit is not None or (extra and (workload[0]=='standby' or self.standby_count())):
+            memory=dict(self.latest if memory is None else memory)
+            rss,commit=self.standby_remaining(credit) if credit is not None else (0,0)
+            memory['available_physical_bytes']+=rss-extra
+            memory['available_commit_bytes']+=commit-extra
+        return super().limit(memory,workload=workload)
+
+    def pending_phases(self):
         if not self.experimental_commit:
             return super().pending_work()
         observed={row['pid']:row for row in self.latest['owned_processes'] if row['pid'] in self.processes} if self.latest else {}
@@ -110,7 +146,7 @@ class CatalogueCommitCapacity(CatalogueCapacity):
                 if self.latest[key]<self.pressure_reserve_bytes}
             active={pid:state for pid,state in self.processes.items() if state.kind=='work' and state.process.poll() is None}
             pending=any(pid in active for pid in self.pressure_stops)
-            if low and active and not pending:
+            if low and active and not pending and not self.standby_count():
                 starting=[pid for pid in active if pid in self.starting_pids]
                 pid=starting[-1] if starting else next(reversed(active))
                 self.pressure_stops[pid]={'reason':'host_pressure','reserve_bytes':self.pressure_reserve_bytes,**low}
@@ -153,6 +189,7 @@ class CatalogueCommitCapacity(CatalogueCapacity):
             try:
                 return super().untrack(process,representative=representative)
             finally:
+                self.ready_standby.discard(process.pid)
                 self.pressure_stops.pop(process.pid,None)
                 self.process_groups.pop(process.pid,None)
                 self.reported_stops.discard(process)

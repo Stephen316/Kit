@@ -51,7 +51,7 @@ def AuthorConfig(Directory, SourceRoot, Workers, Native, HostPath):
         HostValue = read_record(HostPath)
         if not {"interop_assembly", "executable"} <= set(HostValue) or set(
             HostValue
-        ) - {"interop_assembly", "executable", "phase_seconds", "native_environment", "verification_mode", "routine_owner", "desktop_workers", "desktop_group_size", "desktop_schedule", "desktop_learned_commit_margin", "desktop_oracle_wait_seconds"}:
+        ) - {"interop_assembly", "executable", "phase_seconds", "native_environment", "verification_mode", "routine_owner", "desktop_workers", "desktop_group_size", "desktop_schedule", "desktop_learned_commit_margin", "desktop_oracle_wait_seconds", "desktop_standby"}:
             raise ValueError("SOLIDWORKS host requires interop_assembly and executable")
         for NameValue in ("interop_assembly", "executable"):
             FileValue = Path(HostValue[NameValue])
