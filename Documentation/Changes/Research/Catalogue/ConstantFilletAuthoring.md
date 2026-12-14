@@ -69,6 +69,10 @@ Planning outputs are regenerated from the combined sources rather than selecting
 The preceding head passed its current-head checks, C# analysis with zero findings, and configured approval; that evidence does not substitute for fresh review, CI, or queue acceptance on this integrated head.
 No native application or unit test ran for this integration.
 
+## Earlier pre-measurement implementation record
+
+The following implementation observations predate the source-bound native research qualification above.
+
 The research recipe compiler now generates a typed constant-radius fillet on the
 unique maximum-width/depth vertical edge of the written block seed. Native
 selection derives endpoints from the semantic seed, requires one straight-edge

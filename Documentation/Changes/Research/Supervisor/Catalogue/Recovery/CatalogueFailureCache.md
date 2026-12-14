@@ -21,9 +21,7 @@ Before replay, seal schema 2 requires all original canonical verifier/specificat
 
 Partial neutral documents publish under `research.partial-neutral.*` in a research envelope containing the exact document JSON string, source/document hashes and unresolved qualification flags. This envelope is not a portable interchange document. They are research evidence, never production writer templates. `completed` remains the controller execution outcome; `decode_unresolved`, `portable_complete: false` and `native_acceptance: not_established` remain explicit. No repair model/provider is configured. Existing bounded desktop infrastructure retry remains unchanged. This first delivery does not classify every unknown native worker failure or add cross-run native capture import; those remain separate work.
 
-The [schema-2 process proof](https://github.com/TryUniCAD/Kit/blob/1eab2f81096dabfb57b2cd505fc85ca08a9b7795/re/acceptance/CatalogueFailureCache20261205/SchemaProof.json) uses source `2f4deceff3ac30f5663328b165cd82207fa660ca` and eight retained CD7 archives.
-
-The [schema-2 process proof](../../../../../../re/acceptance/CatalogueFailureCache20261205/SchemaProof.json) uses source `2f4deceff3ac30f5663328b165cd82207fa660ca` and eight retained CD7 archives.
+The [schema-2 process proof](../../../../../../re/acceptance/CatalogueFailureCache20261205/SchemaProof.json), also preserved at its [historical source revision](https://github.com/TryUniCAD/Kit/blob/1eab2f81096dabfb57b2cd505fc85ca08a9b7795/re/acceptance/CatalogueFailureCache20261205/SchemaProof.json), uses source `2f4deceff3ac30f5663328b165cd82207fa660ca` and eight retained CD7 archives.
 All 25 captured native verifier, specification and control dependencies matched.
 Every decode phase retained eight research envelopes and all 448 unresolved issues.
 The original store and capture tree digests were unchanged.
@@ -41,14 +39,9 @@ Unchanged and repeated cluster requests deduplicated.
 The actual PR 476 SDK replay covers these eight archives only and retains all 448 unresolved issues.
 Custom ordinary layouts completed with cache capability explicitly unavailable.
 Sealed custom layouts, old seals, changed specifications, changed capture identities and changed staged metadata refused reuse before publication.
-Two current-source [process suite checks](https://github.com/TryUniCAD/Kit/blob/1eab2f81096dabfb57b2cd505fc85ca08a9b7795/re/acceptance/CatalogueFailureCache20261205/ProcessSuite.json) passed in 48.69 seconds.
-The [archive preparation failure](https://github.com/TryUniCAD/Kit/blob/1eab2f81096dabfb57b2cd505fc85ca08a9b7795/re/acceptance/CatalogueFailureCache20261205/FailedArchiveAttempt.json) remains recorded with its unchanged-original evidence.
+Two current-source [process suite checks](../../../../../../re/acceptance/CatalogueFailureCache20261205/ProcessSuite.json) passed in 48.69 seconds; the [historical source revision](https://github.com/TryUniCAD/Kit/blob/1eab2f81096dabfb57b2cd505fc85ca08a9b7795/re/acceptance/CatalogueFailureCache20261205/ProcessSuite.json) remains linked.
+The [archive preparation failure](../../../../../../re/acceptance/CatalogueFailureCache20261205/FailedArchiveAttempt.json), also linked at its [historical source revision](https://github.com/TryUniCAD/Kit/blob/1eab2f81096dabfb57b2cd505fc85ca08a9b7795/re/acceptance/CatalogueFailureCache20261205/FailedArchiveAttempt.json), remains recorded with its unchanged-original evidence.
 The [offline copy gotcha](../../../../../Gotchas/Research/Offline/GitArchiveResearchCopies.md) explains the safe preparation path.
-The earlier schema-1 [stage proof](https://github.com/TryUniCAD/Kit/blob/1eab2f81096dabfb57b2cd505fc85ca08a9b7795/re/acceptance/CatalogueFailureCache20261205/StageProof.json) remains historical evidence.
-
-Two current-source [process suite checks](../../../../../../re/acceptance/CatalogueFailureCache20261205/ProcessSuite.json) passed in 48.69 seconds.
-The [archive preparation failure](../../../../../../re/acceptance/CatalogueFailureCache20261205/FailedArchiveAttempt.json) remains recorded with its unchanged-original evidence.
-The [offline copy gotcha](../../../../../Gotchas/Research/Offline/GitArchiveResearchCopies.md) explains the safe preparation path.
-The earlier schema-1 [stage proof](../../../../../../re/acceptance/CatalogueFailureCache20261205/StageProof.json) remains historical evidence.
+The earlier schema-1 [stage proof](../../../../../../re/acceptance/CatalogueFailureCache20261205/StageProof.json), also linked at its [historical source revision](https://github.com/TryUniCAD/Kit/blob/1eab2f81096dabfb57b2cd505fc85ca08a9b7795/re/acceptance/CatalogueFailureCache20261205/StageProof.json), remains historical evidence.
 These observations do not establish matched throughput or portable conversion acceptance.
 Current-head CI and configured review remain required.
