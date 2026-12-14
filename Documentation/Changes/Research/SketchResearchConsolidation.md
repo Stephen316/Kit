@@ -14,3 +14,8 @@ Verification for this consolidation: all five source tips are ancestors of the
 combined revision; the planning generator and its freshness check passed, and
 `git diff --check` passed against the fetched main revision. These checks do not
 replace current-head CI, configured review or merge-group acceptance.
+
+Native source pinning now reads the revision's objects in one Git batch while
+retaining individual working-tree byte comparisons. This avoids repeated Git
+process startup during each preparation; it does not cache source validation.
+The original process timeout and source admission requirements remain in force.
