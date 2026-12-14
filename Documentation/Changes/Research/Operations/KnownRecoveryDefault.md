@@ -126,7 +126,7 @@ All file digests are SHA-256. The stage directory is D:/Cg27A/RuntimeGuard/Ceili
 | ------------------------------------------------------------ | ---------------------------------------------------------------- |
 | Stage Source git HEAD                                        | c545150cf6c8a7cf98080f2e6f8b39481c708893                         |
 | Runtime GuardCombined.py before activation and after restore | f4931d6c75dfeb55fb070f04d8413102e3ddfa124caafa01886875097efde985 |
-| Runtime GuardCombined.py after activation                    | 4ab31764b86f7d6764e57369a440f39780c2af502a0f6c4f9dffc4633cea9e46 |
+| Runtime GuardCombined.py after activation                    | 27036106a41f68f10b9690e89b4b435b754bf86155572f9033b5fdaa33540c33 |
 | Runtime GuardCombined.py of the first install                | 6190fe6804d252f1796cd73017b4227fd06b20d353822d4fda311f019957c45d |
 | Runtime GuardCombined.py of the WER matcher fix              | 6dfca68ade2d652c41fd2492701d98586b985097ce5047aad1a91084ce076b5a |
 | Runtime CombinedDeployment.json                              | 524cf5d19887b0a952446246e148b4d8939963a96ffa6352c758393c8eb11d46 |
@@ -147,10 +147,10 @@ All file digests are SHA-256. The stage directory is D:/Cg27A/RuntimeGuard/Ceili
 | Stage Files/HostRecovery.py and earlier copies               | cd11f971f661655c9dfe9c98818b3b5c435c21da9996d06408b7231c769c2a54 |
 | Source HostRecovery.py and active copy                       | 7fc673c214617c074f9ae26f30fde11b8db870bd076555dfb4664609603dd912 |
 | Stage Files/HostReclassify.py and earlier copies             | 16242d7156ebf702fb1e36ec1ed9db72a49b5716413154efe65b5bcb97d30122 |
-| Source HostReclassify.py and active copy                     | a2da14cb1eace9c7d8c528b0dd5ef7cf00f8ea16e5546071c104ada2359fd351 |
+| Source HostReclassify.py and active copy                     | a838e01b47dc96a45af3b7de8d968a01ecf4216b6b8b71980a76bbc1543d017f |
 | Stage Files/KnownWer.py and first-install copy               | 8b97a644cf9e581afe362d5d7dc44a92e55b98d796d1f742d0848c00ea1fd449 |
 | KnownWer.py of the WER matcher fix                           | 9b61cf28d7c705290b16ee8cee9d089f23089cc905fb1780c24b9324899716c2 |
-| Source KnownWer.py and active copy                           | 5d7fdf8f40dc53696e0ac4930a17c2bf8ab904f779e851667fc8780d3a60786d |
+| Source KnownWer.py and active copy                           | 9109f3d81528bf1a6e16af74742df0255a753ae9569a0e2008215a9ddaa0cc51 |
 | Stage Files/WerEvents.ps1 and active copy                    | 195538264f163c8d87fadfed4c80689719bb6844324917b2d7082d3e3ff1f061 |
 | Runtime, stage and active MemoryAdmission.py                 | 4b3e7aab586a53267a09a33e4ca9c602d7054781f7ccb6622d27d6792fb8fd99 |
 
