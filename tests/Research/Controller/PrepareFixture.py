@@ -8,6 +8,8 @@ def PrepareFixture(TmpPath: FilePath) -> FilePath:
     Checkout = TmpPath / "Checkout"
     ChildPath = Checkout / "re/automation/InferenceGrid/RunFeatureCatalogue.py"
     ChildPath.parent.mkdir(parents=True)
+    _ = (Checkout / "pyproject.toml").write_text("[project]\n", encoding="utf-8")
+    _ = (Checkout / "uv.lock").write_text("version = 1\n", encoding="utf-8")
     _ = CopyFile(FilePath(__file__).with_name("CatalogueSettledChild.py"), ChildPath)
     _ = RunProcess(
         ["git", "init", "-q", "--initial-branch=fix/catalogue-fixture", str(Checkout)],
