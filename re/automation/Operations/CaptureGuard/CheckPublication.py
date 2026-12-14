@@ -34,25 +34,36 @@ with tempfile.TemporaryDirectory(prefix='KitGuardPublication') as directory:
     scope = {'state': {'status': 'running'}, 'now': lambda: datetime.datetime.now(datetime.timezone.utc).isoformat(), 'status_path': path, 'json': json}
     exec(compile(ast.Module(body=[save], type_ignores=[]), '<original-save>', 'exec'), scope)
     handle = win32file.CreateFile(str(path), win32con.GENERIC_READ, win32con.FILE_SHARE_READ | win32con.FILE_SHARE_WRITE, None, win32con.OPEN_EXISTING, 0, None)
+    child = None
+    reader = None
     try:
         try:
-            scope['save']()
-        except PermissionError as error:
-            old_error = {'type': type(error).__name__, 'errno': error.errno, 'winerror': getattr(error, 'winerror', None), 'repr': repr(error)}
-        else:
-            raise AssertionError('original publication unexpectedly replaced a protected reader')
-        child = subprocess.Popen([sys.executable, '-B', __file__, 'writer', str(path)], stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
-        first = queue.Queue()
-        reader = threading.Thread(target=lambda: first.put(child.stdout.readline()), daemon=True)
-        reader.start()
-        first_line = first.get(timeout=15)
-        assert first_line, 'writer exited without publishing a result'
-        assert json.loads(first_line)['published'] is False, first_line
-        assert child.poll() is None, 'writer exited while the reader held the destination'
-        assert json.loads(path.read_bytes()) == {'sequence': 0}, 'reader did not retain the old published snapshot'
+            try:
+                scope['save']()
+            except PermissionError as error:
+                old_error = {'type': type(error).__name__, 'errno': error.errno, 'winerror': getattr(error, 'winerror', None), 'repr': repr(error)}
+            else:
+                raise AssertionError('original publication unexpectedly replaced a protected reader')
+            deadline = time.monotonic() + 12.6
+            child = subprocess.Popen([sys.executable, '-B', __file__, 'writer', str(path)], stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
+            first = queue.Queue()
+            reader = threading.Thread(target=lambda: first.put(child.stdout.readline()), daemon=True)
+            reader.start()
+            first_line = first.get(timeout=max(0, deadline - time.monotonic()))
+            assert first_line, 'writer exited without publishing a result'
+            assert json.loads(first_line)['published'] is False, first_line
+            assert child.poll() is None, 'writer exited while the reader held the destination'
+            assert json.loads(path.read_bytes()) == {'sequence': 0}, 'reader did not retain the old published snapshot'
+        finally:
+            handle.Close()
+        output, errors = child.communicate(timeout=max(0, deadline - time.monotonic()))
     finally:
-        handle.Close()
-    output, errors = child.communicate(timeout=10)
+        if child is not None:
+            if child.poll() is None:
+                child.kill()
+            if reader is not None:
+                reader.join(timeout=2)
+            child.communicate()
     assert child.returncode == 0, (output, errors)
     rows = [json.loads(first_line)] + [json.loads(line) for line in output.splitlines()]
     assert rows[0]['published'] is False, rows

@@ -72,10 +72,10 @@
 <text x="16" y="676">A03 · Durable evidence store and job controller</text>
 <text x="16" y="690" fill="#66615b" font-size="10">complete · jdharcourt</text>
 <rect x="680.0" y="665" width="62.0" height="22" rx="2" fill="#526d50"><title>A03: Transactional jobs, dependency invalidation, leases, bounded retries and interruption recovery verified remotely</title></rect>
-<text x="16" y="712">A04 · SOLIDWORKS Ã¢â€ â€™ neutral reader integration</text>
+<text x="16" y="712">A04 · SOLIDWORKS → neutral reader integration</text>
 <text x="16" y="726" fill="#66615b" font-size="10">active · jdharcourt</text>
 <rect x="680.0" y="701" width="62.0" height="22" rx="2" fill="#9b773f"><title>A04: Initial sketches and feature variants preserve required semantics and report unresolved records accurately</title></rect>
-<text x="16" y="748">A05 · Fusion Ã¢â€ â€™ neutral reader integration</text>
+<text x="16" y="748">A05 · Fusion → neutral reader integration</text>
 <text x="16" y="762" fill="#66615b" font-size="10">active · Stephen316</text>
 <rect x="680.0" y="737" width="62.0" height="22" rx="2" fill="#9b773f"><title>A05: Equivalent initial designs serialize through the same contract with independently supported meaning</title></rect>
 <text x="16" y="784">A06 · Semantic graph comparison</text>
@@ -93,10 +93,10 @@
 <text x="16" y="928">A10 · Optional model investigation packets</text>
 <text x="16" y="942" fill="#66615b" font-size="10">planned · Unassigned</text>
 <rect x="960.0" y="917" width="62.0" height="22" rx="2" fill="#77716a"><title>A10: Models-off operation, fixed two-step escalation, a failure log, repeat-failure start-step routing, validated responses, cost limits and false-proposal rejection verified</title></rect>
-<text x="16" y="964">A11 · Portable neutral Ã¢â€ â€™ Fusion writer</text>
+<text x="16" y="964">A11 · Portable neutral → Fusion writer</text>
 <text x="16" y="978" fill="#66615b" font-size="10">blocked · jdharcourt</text>
 <rect x="960.0" y="953" width="62.0" height="22" rx="2" fill="#8b554e"><title>A11: Qualified portable graphs generate native files without source replay, proprietary runtime or opaque replacements</title></rect>
-<text x="16" y="1000">A12 · Portable neutral Ã¢â€ â€™ SOLIDWORKS writer</text>
+<text x="16" y="1000">A12 · Portable neutral → SOLIDWORKS writer</text>
 <text x="16" y="1014" fill="#66615b" font-size="10">blocked · Codex</text>
 <rect x="960.0" y="989" width="62.0" height="22" rx="2" fill="#8b554e"><title>A12: Qualified portable graphs generate native files from understood fields and reject unsupported required semantics</title></rect>
 <text x="16" y="1036">A13 · Bidirectional native acceptance</text>
