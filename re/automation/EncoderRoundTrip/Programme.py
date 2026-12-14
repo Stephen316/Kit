@@ -70,6 +70,9 @@ def main(argv=None):
         root = options.root.resolve(strict=True)
         if root != ROOT:
             raise ValueError("root must identify this programme checkout")
+        if not (options.pause or options.stop):
+            from RuntimeMetadata import require_metadata
+            require_metadata(root)
         native_root = root
         if options.native_root is not None:
             if not options.capture_priority or not (options.resume or options.pause or options.stop):

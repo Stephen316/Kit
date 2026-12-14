@@ -2327,3 +2327,16 @@ Owner Stephen316 / Codex /root, branch codex/remaining-research-consolidation, a
 A08-RemainingResearch publication: [PR #536](https://github.com/TryUniCAD/Kit/pull/536) is the sole pending delivery for this 26-source stack. GitHub readback confirms all 26 originals closed as superseded and all source heads were unchanged before closure; branches remain retained. Source inclusion and closure are complete. Combined acceptance remains checking: the selected suite has 82 successful process cases after the path repair, 12 capability skips and one carrier-inference admission blocked below the unchanged 4 GiB reserve; two additional planning-budget process checks pass. The final SDK/capture selection passes all 10 cases. Pinned Black and Pyright plus scoped steering pass; Pyright reports three existing unrecognized configuration settings. Historical patch context spaces and CRLF bytes remain immutable. Current-head CI, configured review and Windows/native acceptance remain pending. Live project synchronization remains blocked as recorded above.
 
 The follow-up implementation adds progressive sealed-group decoder intake, bounded SDK caught-guard replay and a separately authenticated investigator-only pool/feeder. Original programme repair settings remain unchanged. Revision-pinned process verification and actual live three-stage overlap remain required before claiming that delivery. The recovered native checkpoint later completed all 60 original capture cases and decoder jobs at supervisor revision `c4978ddfe85e8b1dd61dfaa341481dee37b2cf54`, preserving the original native plan and failed attempt. No production decoder repair is inferred from this completion.
+
+## RuntimeMetadataPreflight
+
+Owner: Codex /root, Stephen316. Status: In Progress. Scope: reject missing decoder
+fingerprint metadata before programme dispatch and retain it in investigator sparse
+worktrees. Dependency: PR #554. Delivery: `fix/runtime-metadata-preflight`, separate
+[PR #557](https://github.com/TryUniCAD/Kit/pull/557). Exit: current-head process integration evidence and configured remote
+checks/review. See [change](../../Changes/Research/Supervisor/RuntimeMetadataPreflight.md)
+and [gotcha](../../Gotchas/Research/Supervisor/SparseRuntimeFingerprintMetadata.md).
+
+## ResearchStackUnion
+
+Owner: Codex. Status: In Progress. Scope: integrate pinned PRs #536, #538, #539, #540, #541, #543, #545, #548, #554, #557 and #561 without changing their individual feature owners or acceptance exits. Dependencies: source histories and current main. Delivery: pending publication. Exit: verified inclusive replacement, source supersession with traceability, current-head CI and configured review; native qualification remains separate. GitHub Projects item lookup failed due to the API rate limit; card status and delivery links require retry. [Integration record](../../Changes/Research/Integration/ResearchStackUnion.md).

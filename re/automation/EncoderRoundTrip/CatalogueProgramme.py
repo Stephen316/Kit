@@ -357,6 +357,11 @@ def repair_saved_chunk(root, directory, plan, record, *, seed=False):
 
 def main(root, directory, seconds, arguments, resume, pause, stop, *, chunk_cases=60, native_defaults=False, repair=None, saved_catalogue=None, capture_priority=False, controller_root=None, repair_context=None, controller_admission=None):
     root = Path(root).resolve(strict=True)
+    if not (pause or stop):
+        from RuntimeMetadata import require_metadata
+        require_metadata(root)
+        if controller_root is not None:
+            require_metadata(controller_root)
     directory = Path(directory).resolve()
     plan_path = directory / PLAN
     result_path = directory / RESULT

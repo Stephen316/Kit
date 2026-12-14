@@ -152,6 +152,9 @@ def MainRun():
         if Args.pause and Args.codec_request:
             raise ValueError("codec promotion requires a running or resumed catalogue")
         SourceRoot = Path(__file__).resolve().parents[3]
+        if not Args.pause:
+            from RuntimeMetadata import require_metadata
+            require_metadata(SourceRoot)
         Directory = Args.directory.resolve()
         if Args.pause or Args.resume:
             CheckSavedArgs(Args)

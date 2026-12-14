@@ -13,6 +13,7 @@ from Corpus import git_environment
 from Investigator.Privacy import public_source, public_text
 from Investigator.Storage import Busy, digest, git as run_git, lock, read, record
 from Processes import process_start
+from RuntimeMetadata import REQUIRED_METADATA, require_metadata
 
 
 READ_ROOTS = ("src/convert/", "re/automation/", "re/solidworks/", "re/Playbook/", "Documentation/",
@@ -24,6 +25,7 @@ SPARSE_PATTERNS = (
     "/src/", "/Cli/", "/Documentation/", "/re/automation/", "/re/Playbook/", "/.agents/", "/AGENTS.md",
     "/re/solidworks/**/*.md", "/re/solidworks/**/*.py",
     "!/re/automation/Acceptance/", "!/re/automation/NativeAttempts/",
+    *("/" + name for name in REQUIRED_METADATA),
 )
 
 
@@ -76,6 +78,7 @@ class Sources:
             self.materialize()
         finally:
             os.close(descriptor)
+
         self.paths = set(git(root, "ls-tree", "-r", "--name-only", revision).splitlines())
         self.edits = {}
         for path in directory.glob("SourceEdits/*.json"):
@@ -291,6 +294,7 @@ class Sources:
                 pass
             stage.unlink()
     def check_materialized(self):
+        require_metadata(self.workspace)
         for entry in git(self.workspace, "ls-files", "-t", "-z").split("\0"):
             if not entry:
                 continue
