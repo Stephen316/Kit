@@ -76,6 +76,14 @@ def Replay():
         compiled = run(command + list(map(str, sources)), capture_output=True)
         if compiled.returncode:
             raise RuntimeError(compiled.stdout.decode(errors='replace') + compiled.stderr.decode(errors='replace'))
+        invalid = temp / 'other'
+        invalid.mkdir()
+        (temp / 'Input.json').write_text('{}', encoding='utf-8')
+        for input_path, output_path in ((invalid / 'Input.json', temp / 'Output.json'),
+                                        (temp / 'Input.json', invalid / 'Output.json')):
+            rejected = run([str(executable), str(input_path), str(output_path), 'en-US'], capture_output=True)
+            if rejected.returncode == 0 or output_path.exists():
+                raise RuntimeError('numeric replay accepted an unowned input or output path')
         for culture, scientific in (('en-US', False), ('fr-FR', False), ('en-US', True), ('fr-FR', True)):
             input_path, output_path = temp / 'Input.json', temp / 'Output.json'
             literals = [format(value, '.17e') if scientific else repr(value) for value in values]
