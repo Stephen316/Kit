@@ -3,30 +3,30 @@
 Task `A08-InvestigatorLifecycle` repairs bounded progress carry-over, operator objective admission and future proposal checkout materialization.
 Codex owns the separate repair, dependent on PR #545's exact final revision.
 The [owning register](../Reference/Research/AutomationSteps.md#a08-investigatorlifecycle) retains its scope, delivery and exit requirements.
-The original campaign remains stopped with all 174 cumulative charges intact.
+The original campaign remains stopped with all 174 cumulative charges intact. The consolidated delivery is [PR #600](https://github.com/TryUniCAD/Kit/pull/600).
 This work changes no production support boundary or SDK/native semantics.
 
 Task `A08-InvestigatorLoader`, owned by Codex `/root`, connects PR #541's investigator to PR #542's separate local loader capability.
 The [owning register](../Reference/Research/AutomationSteps.md#a08-investigatorloader) records dependencies, delivery and exit requirements.
 The [change entry](../Changes/Research/Investigator/AuthenticatedLoaderQueries.md) preserves the distinction between static evidence and unproven field semantics.
-This integration does not broaden production conversion support.
+This integration does not broaden production conversion support. The consolidated delivery is [PR #600](https://github.com/TryUniCAD/Kit/pull/600).
 
 Task `A08-ResearchInvestigator` is active on `codex/research-investigator`, owned by verified publishing account Stephen316 and the delegated Codex implementation session.
 The [owning register](../Reference/Research/AutomationSteps.md#a08-researchinvestigator) records the iterative investigator scope, dependent on PR #540.
-This research controller does not change the production boundary.
+This research controller does not change the production boundary. The consolidated delivery is [PR #600](https://github.com/TryUniCAD/Kit/pull/600).
 
 Task `A08-SharedRepairWait` is active, owned by Codex `/root` on `codex/shared-repair-wait`.
-The [owning register](../Reference/Research/AutomationSteps.md#a08-sharedrepairwait) records the shared-lock scheduling fix, dependent on PR #539.
+The [owning register](../Reference/Research/AutomationSteps.md#a08-sharedrepairwait) records the shared-lock scheduling fix, dependent on PR #539. The consolidated delivery is [PR #600](https://github.com/TryUniCAD/Kit/pull/600).
 
 Task `A08-ReaderRecovery` is checking in [PR #539](https://github.com/TryUniCAD/Kit/pull/539), owned by Codex `/root` on `codex/solidworks-reader-recovery`.
 The [owning register](../Reference/Research/AutomationSteps.md#a08-readerrecovery) records the bounded reader and automatic isolated tooling repair scope, depending on PR #538.
-Production support and native acceptance remain unchanged.
+Production support and native acceptance remain unchanged. The consolidated delivery is [PR #600](https://github.com/TryUniCAD/Kit/pull/600).
 
 Task `A08-CapturePriority` is active, owned by Codex `/root` on `codex/solidworks-capture-priority`.
 It adds independent native capture and repair scheduling on unmerged PR #536 through [PR #538](https://github.com/TryUniCAD/Kit/pull/538).
 The [owning register](../Reference/Research/AutomationSteps.md#a08-capturepriority) records dependencies and exit conditions.
 The [change entry](../Changes/Research/Supervisor/Catalogue/CapturePriorityScheduling.md) describes the operational boundary.
-This work does not complete B13 or change the roadmap's production support boundary.
+This work does not complete B13 or change the roadmap's production support boundary. The consolidated delivery is [PR #600](https://github.com/TryUniCAD/Kit/pull/600).
 
 `A08c-SolidWorksFailureDiagnostics` is checking in [PR #478](https://github.com/TryUniCAD/Kit/pull/478).
 The [automation register](../Reference/Research/AutomationSteps.md#status-and-ownership) owns its configured capture diagnostic scope and remaining native evidence.
@@ -52,7 +52,7 @@ It adds bounded native startup recovery and stage measurements to the continuous
 The active [A03 SQLite contention child](../Reference/Research/AutomationSteps.md#a03-sqlitecontentionrecovery)
 repairs controller transaction recovery in a separate PR based on #554.
 Its disposable process evidence does not close B13's operating pilot or establish the historical crash's exact SQLite cause.
-Live project synchronization and current-head remote gates remain pending as recorded in the owning register.
+Live project synchronization and current-head remote gates remain pending as recorded in the owning register. The consolidated delivery is [PR #600](https://github.com/TryUniCAD/Kit/pull/600).
 
 `A08c-ContinuousSolidWorks` is checking under the [automation register](../Reference/Research/AutomationSteps.md#status-and-ownership).
 Codex owns persistent research capture and document reopening on `codex/solidworks-capture-batching`.

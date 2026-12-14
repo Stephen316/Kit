@@ -152,6 +152,8 @@ def exercise(work):
     origin.mkdir(parents=True)
     git(origin, "init")
     for path, content in ((SOURCE, "value = 7\n"), (DOC, "fixture documentation\n"),
+                          ("pyproject.toml", "[project]\nname = \"fixture\"\n"),
+                          ("uv.lock", "version = 1\n"),
                           (".gitattributes", SOURCE + " filter=kit-delayed\n")):
         target = origin / path
         target.parent.mkdir(parents=True, exist_ok=True)
