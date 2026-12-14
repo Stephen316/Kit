@@ -44,4 +44,4 @@ P02 qualification requires independent evidence admission and the frozen-rule pr
 See [the A08f change](../../Changes/Research/Workers/SolidWorks/CircularReadbackQueue.md) for process verification and the native build prerequisite.
 
 For on-demand fresh-process checks of retained document-reopen captures, see
-[verify one retained SOLIDWORKS capture edit](../../Changes/Research/Workers/SolidWorks/DeferredCaptureEdit.md).
+[verify one retained SOLIDWORKS capture edit](../../Changes/Research/Workers/SolidWorks/Verification/DeferredCaptureEdit.md).

@@ -7,4 +7,4 @@ Output serialization then faithfully recorded the changed request.
 Parse the decimal's invariant text as binary64 before converting native units.
 Verify actual capture parsing and serialization across a process boundary.
 Keep requested-value comparisons exact and native measurement checks independent.
-See the [reproduced values](../../../re/solidworks/authoring/RevolveThinTransport.md).
+See the [reproduced values](../../../../re/solidworks/authoring/RevolveThinTransport.md).

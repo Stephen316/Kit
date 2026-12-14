@@ -24,7 +24,7 @@ A probe error is recorded in the probe. It does not replace the original failure
 ## Usage
 
 Run the revolve-cut canary at a capture batch boundary.
-The [evidence record](../../../../../re/solidworks/records/RevolveCutAuthoring.md) gives the cases and how to read the result.
+The [evidence record](../../../../../../re/solidworks/records/RevolveCutAuthoring.md) gives the cases and how to read the result.
 Error code 1040 (`swBodyOperationPartialCoincidence`) names coincident tool and seed faces.
 
 ## Limitations

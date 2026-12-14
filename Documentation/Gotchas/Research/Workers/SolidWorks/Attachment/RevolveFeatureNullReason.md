@@ -22,4 +22,4 @@ Without that selection, the same three boss recipes wrote a receipt in 86 of 87 
 Do not add the mark-4 axis selection for profile sketches that contain one centerline.
 After a null result, record the sketch, the selection and the bodies.
 For a cut, also revolve the profile as a new body and subtract temporary copies with `IBody2.Operations2`, which does return an error code.
-See the [failure probe](../../../../Changes/Research/Workers/SolidWorks/RevolveCutFailureProbe.md) and the [evidence record](../../../../../re/solidworks/records/RevolveCutAuthoring.md).
+See the [failure probe](../../../../../Changes/Research/Workers/SolidWorks/Verification/RevolveCutFailureProbe.md) and the [evidence record](../../../../../../re/solidworks/records/RevolveCutAuthoring.md).

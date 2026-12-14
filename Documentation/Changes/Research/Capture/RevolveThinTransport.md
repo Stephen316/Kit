@@ -14,4 +14,4 @@ All 209 focused process and registered-interop checks passed locally on Windows 
 Black and Markdown formatting checks passed for the changed files.
 Native geometry acceptance remains pending an allocated oracle boundary.
 
-See the [findings and deployment limits](../../../re/solidworks/authoring/RevolveThinTransport.md), [thin-wall gotcha](../../Gotchas/Research/RevolveThinSide.md), and [numeric gotcha](../../Gotchas/Research/DecimalBinaryTransport.md).
+See the [findings and deployment limits](../../../../re/solidworks/authoring/RevolveThinTransport.md), [thin-wall gotcha](../../../Gotchas/Research/Capture/RevolveThinSide.md), and [numeric gotcha](../../../Gotchas/Research/Capture/DecimalBinaryTransport.md).
