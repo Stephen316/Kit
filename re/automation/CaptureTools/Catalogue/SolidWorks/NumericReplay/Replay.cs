@@ -25,11 +25,12 @@ public static class NumericReplay
         var Json = new CaptureJson();
 #endif
         var Input = Json.Deserialize<Dictionary<string, object>>(File.ReadAllText(InputPath));
-        if (!Input.ContainsKey("values")) {
+        object ValueList;
+        if (!Input.TryGetValue("values", out ValueList)) {
             File.WriteAllText(OutputPath, Json.Serialize(Json.Deserialize<Dictionary<string, object>>(Json.Serialize(Input))));
             return;
         }
-        var Values = (System.Collections.IEnumerable)Input["values"];
+        var Values = (System.Collections.IEnumerable)ValueList;
         var Recorded = new List<object>();
         var Bits = new List<string>();
         foreach (var Value in Values) {

@@ -18,7 +18,9 @@ public sealed class CaptureJson
         foreach (Match Token in Tokens.Matches(Text)) {
             if (!Token.Groups["number"].Success) Strings.Add(Structural.Deserialize<string>(Token.Value));
         }
-        while (Strings.Exists(Value => Value.StartsWith(Prefix, StringComparison.Ordinal))) Prefix += "X";
+        int SuffixLength = 0;
+        while (Strings.Exists(Value => Value.StartsWith(Prefix, StringComparison.Ordinal)))
+            Prefix = "KitNumericToken" + new string('X', ++SuffixLength);
         var Numbers = new Dictionary<string, object>();
         string Protected = Tokens.Replace(Text, Match => {
             if (!Match.Groups["number"].Success) return Match.Value;
@@ -38,7 +40,8 @@ public sealed class CaptureJson
     static object Restore(object Value, Dictionary<string, object> Numbers)
     {
         var Text = Value as string;
-        if (Text != null) return Numbers.ContainsKey(Text) ? Numbers[Text] : Text;
+        object Number;
+        if (Text != null) return Numbers.TryGetValue(Text, out Number) ? Number : Text;
         var Map = Value as Dictionary<string, object>;
         if (Map != null) {
             var Result = new Dictionary<string, object>();

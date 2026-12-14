@@ -85,11 +85,11 @@ public sealed class AttachDiagnostics
     {
         var threads=new List<object>();
         foreach(ProcessThread thread in process.Threads) {
-            try {
+            using(thread) {
                 if(threads.Count==256) break;
                 threads.Add(new Dictionary<string,object>{{"tid",thread.Id},
                     {"desktop",ObjectName(GetThreadDesktop((uint)thread.Id))}});
-            } finally { thread.Dispose(); }
+            }
         }
         return new Dictionary<string,object>{{"caller_station",ObjectName(GetProcessWindowStation())},
             {"caller_desktop",ObjectName(GetThreadDesktop(GetCurrentThreadId()))},
@@ -123,6 +123,7 @@ public sealed class AttachDiagnostics
         try {
             Marshal.ThrowExceptionForHR(GetRunningObjectTable(0,out table));
             Marshal.ThrowExceptionForHR(CreateBindCtx(0,out context));
+            if(table==null || context==null) throw new InvalidOperationException("ROT services returned null");
             table.EnumRunning(out enumerator);
             var item=new IMoniker[1]; bool truncated=false; int characters=0;
             while(enumerator.Next(1,item,IntPtr.Zero)==0) {
