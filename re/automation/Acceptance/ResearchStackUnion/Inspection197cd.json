@@ -1,0 +1,170 @@
+{
+  "head": "197cd040ca049c651f00a9cf61a71447c6518e9d",
+  "base": "218701b09e38ac8832d59273a0183dc17b3a5c55",
+  "source_prs": [
+    {
+      "number": 536,
+      "head": "70afab5ffbd81225d83c70e68223de780dde390a",
+      "state": "open",
+      "author": "Stephen316"
+    },
+    {
+      "number": 538,
+      "head": "737059bdf59601b9383d53f30baeb4459f299044",
+      "state": "open",
+      "author": "Stephen316"
+    },
+    {
+      "number": 539,
+      "head": "7fd3bfb5d53ee78bab1ad857fffaa96cd3dba318",
+      "state": "open",
+      "author": "Stephen316"
+    },
+    {
+      "number": 540,
+      "head": "3a88a45385fc63923bfa5610cf935baa3862dbe5",
+      "state": "open",
+      "author": "Stephen316"
+    },
+    {
+      "number": 541,
+      "head": "f8501360633bddacdc78becd75e7ef5b77941d0a",
+      "state": "open",
+      "author": "Stephen316"
+    },
+    {
+      "number": 543,
+      "head": "dfa84cefaf778aecc6b678272c84816cbe642b94",
+      "state": "open",
+      "author": "Stephen316"
+    },
+    {
+      "number": 545,
+      "head": "b44ace1dea2fde577e0c48030ca620ad14020544",
+      "state": "open",
+      "author": "Stephen316"
+    },
+    {
+      "number": 548,
+      "head": "fef2d22e44b9d1efe4ea78956f1a641c45e6b6d4",
+      "state": "open",
+      "author": "Stephen316"
+    },
+    {
+      "number": 554,
+      "head": "e6589dd994ba8f89aeec211fc4af4720383ca033",
+      "state": "open",
+      "author": "Stephen316"
+    },
+    {
+      "number": 557,
+      "head": "468bbbb21c5339f26992f5e24b2f0a52c571e182",
+      "state": "open",
+      "author": "Stephen316"
+    },
+    {
+      "number": 561,
+      "head": "cffe81a177fa734738b9550dc9ace9beceb76c6b",
+      "state": "open",
+      "author": "Stephen316"
+    }
+  ],
+  "binary_controls": [
+    {
+      "path": "re/solidworks/CatalogueEndModes/Fixtures/Baseline.SLDPRT",
+      "sha256": "47121befd9e321eda523fdc8697ee0587fe909d98ea6ded87b38f4476527bb84",
+      "source_pr": 536
+    },
+    {
+      "path": "re/solidworks/CatalogueEndModes/Fixtures/HeldDepth.SLDPRT",
+      "sha256": "fce8c43bf4fc14f006041da018eebef0201380bb47e5aa0243d9909e038242a8",
+      "source_pr": 536
+    },
+    {
+      "path": "re/solidworks/CatalogueEndModes/Fixtures/Inches.SLDPRT",
+      "sha256": "8df0346662c47f4b6e6b4e4d16ed1fc5e278fdae5fdca51a238eff96480c1f2b",
+      "source_pr": 536
+    },
+    {
+      "path": "re/solidworks/CatalogueEndModes/Fixtures/Inclined.SLDPRT",
+      "sha256": "5a483c1224da213a4ad219cbdeb3d869ed3af572ef1c9ba51b57ae3d0c08cb6f",
+      "source_pr": 536
+    },
+    {
+      "path": "re/solidworks/Fixtures/ExtrusionPrimary/InchUnits.SLDPRT",
+      "sha256": "8b5ca43a1cbef645e689519da996fe916ecda091509e6715793eabf23ef61a86",
+      "source_pr": 536
+    },
+    {
+      "path": "re/solidworks/Fixtures/ExtrusionPrimary/OffsetStart.SLDPRT",
+      "sha256": "984cca8b11b5259bb5e76b4e72256624803939c43cdfaae66007346c692fa3d0",
+      "source_pr": 536
+    },
+    {
+      "path": "re/solidworks/Fixtures/ExtrusionPrimary/ThinWall.SLDPRT",
+      "sha256": "3d38df6929773876ed4ed1a652c50c57eca00cacfce627ce3615325b7c3a0c51",
+      "source_pr": 536
+    },
+    {
+      "path": "re/solidworks/Fixtures/ExtrusionPrimary/TwoDirection.SLDPRT",
+      "sha256": "905184d5fee1ea6ac2ce9885d60afa7ae17cb264501d8d9214cc59730bdfb937",
+      "source_pr": 536
+    },
+    {
+      "path": "re/solidworks/SavedEdit20261207/Cases/Case00.SLDPRT",
+      "sha256": "229b1a12424a2156d4f8f130f702c0c63b7806e980dccaafb75ff7482cb568dd",
+      "source_pr": 536
+    },
+    {
+      "path": "re/solidworks/SavedEdit20261207/Cases/Case01.SLDPRT",
+      "sha256": "b83acc6d30a3e5dff8025e20d91f190fff15ef9dc7d46b9b79875f6456d2691e",
+      "source_pr": 536
+    },
+    {
+      "path": "re/solidworks/SavedEdit20261207/Cases/Case02.SLDPRT",
+      "sha256": "d6379c1fa6918d499e6fbc832533938eb4fc35eb4a35c8f9da2f2c3fef00eadc",
+      "source_pr": 536
+    },
+    {
+      "path": "re/solidworks/SavedEdit20261207/Cases/Case03.SLDPRT",
+      "sha256": "0b7d019a93b6ec49da8dab607812a7b1da352eec9e33df841e9f0d234b9f789d",
+      "source_pr": 536
+    },
+    {
+      "path": "re/solidworks/SavedEdit20261207/Cases/Case04.SLDPRT",
+      "sha256": "458891cff51315da08f718348e33a013b4a69dba791dc8fb36657c9e2380acde",
+      "source_pr": 536
+    },
+    {
+      "path": "re/solidworks/SavedEdit20261207/Cases/Case05.SLDPRT",
+      "sha256": "e1e291f19325f85dcf31b883b549e6efa51eeab95af3113293ba7ef89f71c7cb",
+      "source_pr": 536
+    },
+    {
+      "path": "re/solidworks/SavedEdit20261207/Cases/Case06.SLDPRT",
+      "sha256": "244f3efdd1ebf6dba21646644a0495833ab51eb82c54ffa45b41f9be4e605893",
+      "source_pr": 536
+    },
+    {
+      "path": "re/solidworks/SavedEdit20261207/Cases/Case07.SLDPRT",
+      "sha256": "7c7bfc741a4e3ebe57503a42fa1b63b351e65b2e48f1f07e3e77e4344463e803",
+      "source_pr": 536
+    }
+  ],
+  "historical_evidence_sha256_matches": 188,
+  "changed_python_ast_parsed": 293,
+  "outgoing_commits": 464,
+  "changed_paths": 696,
+  "merge_commits": 77,
+  "merges_with_remerge_differences": 66,
+  "code_resolution_events": 69,
+  "reviewed": "production and cli diff, two new merges, code-resolution diffs, source pr descriptions and recorded exits, binary and historical evidence provenance",
+  "remaining": "Full independent semantic review of the research automation and test diff is not complete. Project links, current-head CI and configured review remain outstanding. Historical evidence does not establish CAD acceptance.",
+  "verification": {
+    "public_reader_integration": "8 passed",
+    "cli_default_process_integration": "14 passed",
+    "guard_process": "GuardSmoke197cd.json",
+    "guard_process_executable_head": "197cd040ca049c651f00a9cf61a71447c6518e9d",
+    "recorded_payload_scan": "no recorded payloads in 4852 files"
+  }
+}
