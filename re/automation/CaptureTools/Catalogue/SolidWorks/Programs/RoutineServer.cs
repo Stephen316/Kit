@@ -23,7 +23,7 @@ public sealed partial class SolidWorksCapture
         finally {
             if(app!=null) {
                 try {
-                    if(app.GetProcessID()==process.Id && app.GetDocumentCount()==0) app.ExitApp();
+                    SolidOwner.StopRoutine(app,process,repository,queue);
                 } catch(Exception error) { if(failure==null) failure=error; }
                 System.Runtime.InteropServices.Marshal.FinalReleaseComObject(app);
             }

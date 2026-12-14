@@ -12,8 +12,8 @@ function Wait-OwnedExit {
         [Parameter(Mandatory)] [long]$Created,
         [Parameter(Mandatory)] [bool]$AllowClose,
         [long]$FrameHandle = 0,
-        [int]$ExitWaitMilliseconds = 10000,
-        [int]$CloseWaitMilliseconds = 20000
+        [int]$ExitWaitMilliseconds = 60000,
+        [int]$CloseWaitMilliseconds = 30000
     )
 
     $Observed = $Process.WaitForExit($ExitWaitMilliseconds)

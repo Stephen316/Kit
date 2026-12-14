@@ -187,6 +187,39 @@ public static class SolidOwner
         } catch(COMException error) { record["post_quit_transport_error"]=error.ErrorCode; }
     }
 
+    internal static void StopRoutine(ISldWorks application, Process process, string repository, string output)
+    {
+        var record=new Dictionary<string,object> {
+            {"pid",process.Id},{"created",process.StartTime.ToUniversalTime().ToFileTimeUtc()},
+            {"normal_exit_requested",false},{"frame_handle",0L}
+        };
+        try {
+            if(application.GetProcessID()!=process.Id)
+                throw new InvalidOperationException("Routine shutdown lost its owned application");
+            int documents=application.GetDocumentCount();
+            record["documents_before_close"]=documents;
+            record["close_all_documents"]=documents==0 ? (object)null : application.CloseAllDocuments(true);
+            record["documents_after_close"]=application.GetDocumentCount();
+            if((documents!=0 && !(bool)record["close_all_documents"]) || (int)record["documents_after_close"]!=0)
+                throw new InvalidOperationException("Routine shutdown could not close its scratch documents");
+            CollectNativeReferences();
+            record["frame_handle"]=ReadFrameHandle(application);
+            CloseLastControl(application,process,repository,record);
+            record["normal_exit_method"]="last_background_document";
+            record["normal_exit_requested"]=true;
+        } catch(Exception error) {
+            record["failure"]=error.ToString();
+            throw;
+        } finally {
+            string path=Path.Combine(output,"routine-shutdown.json");
+            using(var stream=new FileStream(path,FileMode.CreateNew,FileAccess.Write,FileShare.None)) {
+                byte[] bytes=new UTF8Encoding(false).GetBytes(new JavaScriptSerializer().Serialize(record)+"\n");
+                stream.Write(bytes,0,bytes.Length);
+                stream.Flush(true);
+            }
+        }
+    }
+
     static void RunOwnedCore(Process process, string executable, string repository,
         string output, string configuration, string phase, bool batch)
     {

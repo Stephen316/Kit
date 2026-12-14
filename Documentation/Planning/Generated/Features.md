@@ -142,7 +142,7 @@ Inventory declarations are research obligations, not qualified support. No autom
 | SOLIDWORKS | Extrusion family / alpha | sw:family:extrude:two-direction-extrude | Two direction extrude | CadCampaign20261204 |
 | SOLIDWORKS | Extrusion family / alpha | sw:family:extrude:midplane-extrude | Midplane extrude | CadCampaign20261204 |
 | SOLIDWORKS | Extrusion family / alpha | sw:family:extrude:offset-start-extrude | Offset start extrude | CadCampaign20261204 |
-| SOLIDWORKS | Extrusion family / alpha | sw:family:extrude:up-to-geometry-extrude | Up to geometry extrude | CadCampaign20261204 |
+| SOLIDWORKS | Extrusion family / alpha | sw:family:extrude:up-to-geometry-extrude | Up to geometry extrude | B13-SW-COMBINED-PIN-20261210, A08c-CircleDriving, CadCampaign20261204 |
 | SOLIDWORKS | Revolution family / solid | sw:family:revolve:boss-base-revolve | Boss base revolve | PR244 |
 | SOLIDWORKS | Revolution family / solid | sw:family:revolve:cut-revolve | Cut revolve | CadCampaign20261204 |
 | SOLIDWORKS | Revolution family / solid | sw:family:revolve:thin-revolve | Thin revolve | PR247 |

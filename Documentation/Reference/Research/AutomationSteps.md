@@ -2,6 +2,17 @@
 
 ## Status and ownership
 
+Task `A08c-CircleDriving` is active, owned by the circle repair implementation agent on `fix/recipe-circle-driving-20261210`.
+Scope: guard typed circle creation and explicitly drive fractional diameters while retaining strict measurement.
+Dependencies: failure pin `9c6c94170f85c32bc5d7bcc4adb4733dac39a6a3`, original Run04 receipts, and an exclusive native replay window.
+The [project card](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=335939062) records its scoped owner and verified In Progress status.
+Delivery: [PR #565](https://github.com/TryUniCAD/Kit/pull/565).
+Exit: local Windows process and interop compilation checks, configured review, and fresh native replay of both failures with unchanged tolerance.
+Native replay is held while the live capture owns SOLIDWORKS. No live run or pinned checkout is changed.
+The [change entry](../../Changes/Research/Workers/SolidWorks/Authoring/RecipeCircleDriving.md) records the evidence limits.
+All 209 selected local Windows checks passed. The three decimal cases also passed the shared shard completeness check.
+The exact native snap or relation mechanism remains unproven; production conversion acceptance remains open.
+
 Catalogue replacement status, 2026-12-05: PRs #474, #475, #478, #479, #480, #483, #487, #488, #489 and #490 are closed as superseded by [PR #529](https://github.com/TryUniCAD/Kit/pull/529). Their exact original base/head scopes were audited in combined source `6ce8b2a6d54edd7c10a788933709da852d2a7028`; all original branches and evidence remain intact. The [source union and closure readback](../../../re/automation/Acceptance/CatalogueLifecycleIntegration20261205/SourceUnion.json) records each retained branch, closure time and overlapping feature resolution. This current replacement status supersedes historical open-PR observations below for those delivery scopes. Original owners, native qualification limits and unfinished requirements carry forward; closure is not merge or feature completion.
 
 The recorded combined source passed all applicable PR checks and received a 5/5 scoped code assessment without findings; draft status prevented actual approval. PR #529 is now ready for review. Fresh checks and actual configured approval on its final metadata head, complete merge-queue acceptance, and the separately recorded native acceptance obligations remain required. PRs #484, #485 and #486 remain separate with their unmerged prerequisites; the builder stack remains separate.
@@ -1890,13 +1901,10 @@ Four complete compiler checks and two lifecycle/telemetry process checks passed 
 Native project item `PVTI_lADOFJcHKs4BtfoKzhOzIEI` is In Progress, assigned to `Stephen316`, with Agent and OpenAI Runner read back.
 Status remains checking until fresh exact-head CI, actual configured approval and native queue acceptance pass.
 
-
 Queue repair update: `A08c-CatalogueIntegration` remains checking in [PR #530](https://github.com/TryUniCAD/Kit/pull/530) after candidate `84f95d95b3ef699e1a7ee7b41bc14e82c7674224` failed Windows shard 8 on the stale disabled-campaign fixture count.
 The scoped correction verifies the complete independent alias grouping and absence of execution, native verification, builder jobs and model spend; production behavior and queue gates remain unchanged.
 The [repair evidence](../../../re/automation/Acceptance/CatalogueBuilderIntegration/DisabledModeRepair.json) records process results and revision pins; exact-head CI, actual configured approval and native candidate acceptance remain the exit condition.
 
-
 Written-campaign repair: `A08c-CatalogueIntegration` remains checking in [PR #530](https://github.com/TryUniCAD/Kit/pull/530) after candidate `4cb5b03f891c133974df945d94572e144031e03a` failed the same stale fixture count on Linux shard 10 and Windows shard 6. The independent exact recipe roster now complements alias-group verification while preserving repetition and fingerprint checks. The [campaign receipt](../../../re/automation/Acceptance/CatalogueBuilderIntegration/CampaignCoverageRepair.json) records the source and process evidence. Scope, owner, dependencies and fresh CI/review/native queue exit conditions remain unchanged.
-
 
 Temporary-checkout repair: `A08c-CatalogueIntegration` remains checking in [PR #530](https://github.com/TryUniCAD/Kit/pull/530) after candidate `d34e07793437c1545c5095890722eb6611b8f38c` encountered an accepted-base admission fixture teardown race. Clone-local automatic maintenance controls preserve all refusal and cleanup checks; [process evidence](../../../re/automation/Acceptance/CatalogueBuilderIntegration/FusionTeardownRepair.json) records seven passing cases and a forced-host Git control. Owner, selected builder scope, dependencies and fresh CI/review/native queue exit conditions remain unchanged.

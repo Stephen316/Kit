@@ -1,7 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 4112" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 4180" role="img" aria-labelledby="title desc">
 <title id="title">Kit scope and status</title>
 <desc id="desc">Calendar Gantt of explicitly supplied windows; undated work has no duration assumption. Current open deliveries and detailed scopes are available in the scheduling board.</desc>
-<rect width="1200" height="4112" fill="#faf9f6"/><g font-family="sans-serif" font-size="12" fill="#262522">
+<rect width="1200" height="4180" fill="#faf9f6"/><g font-family="sans-serif" font-size="12" fill="#262522">
 <text x="16" y="26" font-size="18">Repository scope and status</text>
 <text x="16" y="48">Only explicit windows are dated · source prerequisites still bind · no assumed duration or delivery commitment</text>
 <text x="16" y="104">B01 · Supported version, feature and route matrix</text>
@@ -68,176 +68,180 @@
 <text x="610" y="1124" fill="#615c54">checking · no date asserted</text>
 <text x="16" y="1158">A08c-NeutralDraft · Inward neutral draft controls</text>
 <text x="610" y="1158" fill="#615c54">checking · no date asserted</text>
-<text x="16" y="1192">CliAutomaticWorkflow · Automatic catalogue workflow and cross platform native v</text>
+<text x="16" y="1192">A08c-CircleDriving · Exact fractional circle authoring</text>
 <text x="610" y="1192" fill="#615c54">checking · no date asserted</text>
-<text x="16" y="1226">ReviewerCompleteInputs20261129 · Complete immutable source access and verified </text>
-<text x="610" y="1226" fill="#615c54">active · no date asserted</text>
-<text x="16" y="1260">CaptureRpcRecovery · Count SOLIDWORKS RPC recovery independently of unrelated r</text>
-<text x="610" y="1260" fill="#615c54">active · no date asserted</text>
-<text x="16" y="1294">ReviewerViewCoverage · Exact reconstruction for omitted generated planning view</text>
+<text x="16" y="1226">B13-SW-COMBINED-PIN-20261210 · Combined shutdown and circle capture deployment</text>
+<text x="610" y="1226" fill="#615c54">checking · no date asserted</text>
+<text x="16" y="1260">CliAutomaticWorkflow · Automatic catalogue workflow and cross platform native v</text>
+<text x="610" y="1260" fill="#615c54">checking · no date asserted</text>
+<text x="16" y="1294">ReviewerCompleteInputs20261129 · Complete immutable source access and verified </text>
 <text x="610" y="1294" fill="#615c54">active · no date asserted</text>
-<text x="16" y="1328">ReviewerCloudflare · Free webhook acknowledgement and fast hosted account revie</text>
+<text x="16" y="1328">CaptureRpcRecovery · Count SOLIDWORKS RPC recovery independently of unrelated r</text>
 <text x="610" y="1328" fill="#615c54">active · no date asserted</text>
-<text x="16" y="1362">ReviewerLatency · Immediate mention response and bounded review runtime</text>
+<text x="16" y="1362">ReviewerViewCoverage · Exact reconstruction for omitted generated planning view</text>
 <text x="610" y="1362" fill="#615c54">active · no date asserted</text>
-<text x="16" y="1396">ReviewerInline · Native inline findings and mention driven advisory approval</text>
+<text x="16" y="1396">ReviewerCloudflare · Free webhook acknowledgement and fast hosted account revie</text>
 <text x="610" y="1396" fill="#615c54">active · no date asserted</text>
-<text x="16" y="1430">ReviewerPresentation · Readable native review verdicts findings and verificatio</text>
+<text x="16" y="1430">ReviewerLatency · Immediate mention response and bounded review runtime</text>
 <text x="610" y="1430" fill="#615c54">active · no date asserted</text>
-<text x="16" y="1464">ReviewerCoverage · Verified generated planning coverage for account reviews</text>
+<text x="16" y="1464">ReviewerInline · Native inline findings and mention driven advisory approval</text>
 <text x="610" y="1464" fill="#615c54">active · no date asserted</text>
-<text x="16" y="1498">ReviewerHosted · Hosted reviewer runtime and message lifecycle acceptance</text>
+<text x="16" y="1498">ReviewerPresentation · Readable native review verdicts findings and verificatio</text>
 <text x="610" y="1498" fill="#615c54">active · no date asserted</text>
-<text x="16" y="1532">ReviewerContinuous · Review each proposed revision independently of approval ga</text>
+<text x="16" y="1532">ReviewerCoverage · Verified generated planning coverage for account reviews</text>
 <text x="610" y="1532" fill="#615c54">active · no date asserted</text>
-<text x="16" y="1566">ReviewerLiveEvidence · Live review base and mergeability qualification</text>
+<text x="16" y="1566">ReviewerHosted · Hosted reviewer runtime and message lifecycle acceptance</text>
 <text x="610" y="1566" fill="#615c54">active · no date asserted</text>
-<text x="16" y="1600">ReviewerReactions · Mention review lifecycle reactions</text>
+<text x="16" y="1600">ReviewerContinuous · Review each proposed revision independently of approval ga</text>
 <text x="610" y="1600" fill="#615c54">active · no date asserted</text>
-<text x="16" y="1634">ReviewerRuntime · Explicit default review model and reasoning</text>
+<text x="16" y="1634">ReviewerLiveEvidence · Live review base and mergeability qualification</text>
 <text x="610" y="1634" fill="#615c54">active · no date asserted</text>
-<text x="16" y="1668">ReviewerBranding · Organization reviewer app name and logo</text>
-<text x="610" y="1668" fill="#615c54">complete · no date asserted</text>
-<text x="16" y="1702">ReviewerMentions · Trusted collaborator mention review requests</text>
+<text x="16" y="1668">ReviewerReactions · Mention review lifecycle reactions</text>
+<text x="610" y="1668" fill="#615c54">active · no date asserted</text>
+<text x="16" y="1702">ReviewerRuntime · Explicit default review model and reasoning</text>
 <text x="610" y="1702" fill="#615c54">active · no date asserted</text>
-<text x="16" y="1736">AccountReviewer · Account authenticated review and GitHub App approval</text>
-<text x="610" y="1736" fill="#615c54">active · no date asserted</text>
-<text x="16" y="1770">PlanningViews · Repository planning register and dependency Gantt</text>
+<text x="16" y="1736">ReviewerBranding · Organization reviewer app name and logo</text>
+<text x="610" y="1736" fill="#615c54">complete · no date asserted</text>
+<text x="16" y="1770">ReviewerMentions · Trusted collaborator mention review requests</text>
 <text x="610" y="1770" fill="#615c54">active · no date asserted</text>
-<text x="16" y="1804">FusionRevolveContrast · Unequal two-sided construction-axis revolve contrasts</text>
-<text x="610" y="1804" fill="#615c54">checking · no date asserted</text>
-<text x="16" y="1838">UiInspector · Local decoded-document and evidence inspector</text>
-<text x="610" y="1838" fill="#615c54">proposed · no date asserted</text>
-<text x="16" y="1872">UiConversion · Conversion setup and route eligibility interface</text>
-<text x="610" y="1872" fill="#615c54">proposed · no date asserted</text>
-<text x="16" y="1906">UiPreservation · Preservation differences and refusal explanation interface</text>
+<text x="16" y="1804">AccountReviewer · Account authenticated review and GitHub App approval</text>
+<text x="610" y="1804" fill="#615c54">active · no date asserted</text>
+<text x="16" y="1838">PlanningViews · Repository planning register and dependency Gantt</text>
+<text x="610" y="1838" fill="#615c54">active · no date asserted</text>
+<text x="16" y="1872">FusionRevolveContrast · Unequal two-sided construction-axis revolve contrasts</text>
+<text x="610" y="1872" fill="#615c54">checking · no date asserted</text>
+<text x="16" y="1906">UiInspector · Local decoded-document and evidence inspector</text>
 <text x="610" y="1906" fill="#615c54">proposed · no date asserted</text>
-<text x="16" y="1940">UiResearch · Research queue and blocked-work interface</text>
+<text x="16" y="1940">UiConversion · Conversion setup and route eligibility interface</text>
 <text x="610" y="1940" fill="#615c54">proposed · no date asserted</text>
-<text x="16" y="1974">UxAccessibility · Keyboard navigation and accessible status reporting</text>
+<text x="16" y="1974">UiPreservation · Preservation differences and refusal explanation interface</text>
 <text x="610" y="1974" fill="#615c54">proposed · no date asserted</text>
-<text x="16" y="2008">UxCli · CLI workflow and recovery improvements</text>
+<text x="16" y="2008">UiResearch · Research queue and blocked-work interface</text>
 <text x="610" y="2008" fill="#615c54">proposed · no date asserted</text>
-<text x="16" y="2042">UiPlanning · Planning board schedule editing and scope discovery</text>
-<text x="610" y="2042" fill="#615c54">checking · no date asserted</text>
-<text x="16" y="2076">AgentDispatch · Direct local and Hoplite agent dispatch</text>
+<text x="16" y="2042">UxAccessibility · Keyboard navigation and accessible status reporting</text>
+<text x="610" y="2042" fill="#615c54">proposed · no date asserted</text>
+<text x="16" y="2076">UxCli · CLI workflow and recovery improvements</text>
 <text x="610" y="2076" fill="#615c54">proposed · no date asserted</text>
-<text x="16" y="2110">AutomationRegisterFreshness · Regenerate planning views after the PR288 registe</text>
-<text x="610" y="2110" fill="#615c54">active · no date asserted</text>
-<text x="16" y="2144">ReviewerMateriality · Proportionate reviewer acceptance</text>
-<text x="610" y="2144" fill="#615c54">active · no date asserted</text>
-<text x="16" y="2178">ReviewerPatchBudget · Complete source snapshots within the encoded review budge</text>
+<text x="16" y="2110">UiPlanning · Planning board schedule editing and scope discovery</text>
+<text x="610" y="2110" fill="#615c54">checking · no date asserted</text>
+<text x="16" y="2144">AgentDispatch · Direct local and Hoplite agent dispatch</text>
+<text x="610" y="2144" fill="#615c54">proposed · no date asserted</text>
+<text x="16" y="2178">AutomationRegisterFreshness · Regenerate planning views after the PR288 registe</text>
 <text x="610" y="2178" fill="#615c54">active · no date asserted</text>
-<text x="16" y="2212">ReviewerDiagnostics · Sanitized model execution diagnostics</text>
-<text x="610" y="2212" fill="#615c54">checking · no date asserted</text>
-<text x="16" y="2246">ReviewerExecutionResume · Resume unfinished source assessment in the exact mode</text>
+<text x="16" y="2212">ReviewerMateriality · Proportionate reviewer acceptance</text>
+<text x="610" y="2212" fill="#615c54">active · no date asserted</text>
+<text x="16" y="2246">ReviewerPatchBudget · Complete source snapshots within the encoded review budge</text>
 <text x="610" y="2246" fill="#615c54">active · no date asserted</text>
-<text x="16" y="2280">A11b-GeneratedSnapshot20261126 · Independent fixed-corner Fusion snapshot resea</text>
-<text x="610" y="2280" fill="#615c54">blocked · no date asserted</text>
-<text x="16" y="2314">A05c-FusionLegacyAppearanceDescriptor20261126 · Fusion legacy appearance declar</text>
-<text x="610" y="2314" fill="#615c54">blocked · no date asserted</text>
-<text x="16" y="2348">ReviewerConcurrency · Fifteen independently authenticated review slots</text>
-<text x="610" y="2348" fill="#615c54">active · no date asserted</text>
-<text x="16" y="2382">ReviewerContextBudget · Bound review context and retain safe usage counters</text>
-<text x="610" y="2382" fill="#615c54">active · no date asserted</text>
-<text x="16" y="2416">ReviewerAuthorizedLimits · Authorize one-dollar reviews and forty-dollar daily </text>
+<text x="16" y="2280">ReviewerDiagnostics · Sanitized model execution diagnostics</text>
+<text x="610" y="2280" fill="#615c54">checking · no date asserted</text>
+<text x="16" y="2314">ReviewerExecutionResume · Resume unfinished source assessment in the exact mode</text>
+<text x="610" y="2314" fill="#615c54">active · no date asserted</text>
+<text x="16" y="2348">A11b-GeneratedSnapshot20261126 · Independent fixed-corner Fusion snapshot resea</text>
+<text x="610" y="2348" fill="#615c54">blocked · no date asserted</text>
+<text x="16" y="2382">A05c-FusionLegacyAppearanceDescriptor20261126 · Fusion legacy appearance declar</text>
+<text x="610" y="2382" fill="#615c54">blocked · no date asserted</text>
+<text x="16" y="2416">ReviewerConcurrency · Fifteen independently authenticated review slots</text>
 <text x="610" y="2416" fill="#615c54">active · no date asserted</text>
-<text x="16" y="2450">Pr404QueueSecurity · Repair PR 404 queue gates and embedded assembly mesh filte</text>
+<text x="16" y="2450">ReviewerContextBudget · Bound review context and retain safe usage counters</text>
 <text x="610" y="2450" fill="#615c54">active · no date asserted</text>
-<text x="16" y="2484">ReviewerSourcePages · Reduce review round trips with larger bounded source page</text>
+<text x="16" y="2484">ReviewerAuthorizedLimits · Authorize one-dollar reviews and forty-dollar daily </text>
 <text x="610" y="2484" fill="#615c54">active · no date asserted</text>
-<text x="16" y="2518">Pr403QueueSecurity · Repair PR 403 inherited queue security and process fixture</text>
+<text x="16" y="2518">Pr404QueueSecurity · Repair PR 404 queue gates and embedded assembly mesh filte</text>
 <text x="610" y="2518" fill="#615c54">active · no date asserted</text>
-<text x="16" y="2552">ReviewerBudgetCompletion · Budget sized review completion and one dollar twenty</text>
+<text x="16" y="2552">ReviewerSourcePages · Reduce review round trips with larger bounded source page</text>
 <text x="610" y="2552" fill="#615c54">active · no date asserted</text>
-<text x="16" y="2586">ReviewerExecutionDeadline · Bound review execution and publish failures</text>
+<text x="16" y="2586">Pr403QueueSecurity · Repair PR 403 inherited queue security and process fixture</text>
 <text x="610" y="2586" fill="#615c54">active · no date asserted</text>
-<text x="16" y="2620">ReviewerBudgetBootstrap · Bootstrap the authorized 120 cent review allowance</text>
+<text x="16" y="2620">ReviewerBudgetCompletion · Budget sized review completion and one dollar twenty</text>
 <text x="610" y="2620" fill="#615c54">active · no date asserted</text>
-<text x="16" y="2654">ReviewerDailyBudget100 · Raise the shared daily review allowance to one hundred</text>
+<text x="16" y="2654">ReviewerExecutionDeadline · Bound review execution and publish failures</text>
 <text x="610" y="2654" fill="#615c54">active · no date asserted</text>
-<text x="16" y="2688">ScopedChangedCodeApproval · Approve completed five point scoped changed code re</text>
+<text x="16" y="2688">ReviewerBudgetBootstrap · Bootstrap the authorized 120 cent review allowance</text>
 <text x="610" y="2688" fill="#615c54">active · no date asserted</text>
-<text x="16" y="2722">Pr405QueueSecurity · Repair native dispatch queue security and integration find</text>
+<text x="16" y="2722">ReviewerDailyBudget100 · Raise the shared daily review allowance to one hundred</text>
 <text x="610" y="2722" fill="#615c54">active · no date asserted</text>
-<text x="16" y="2756">ReviewRuntimeScannerIntegration · Integrate shared runtime isolation flags with</text>
+<text x="16" y="2756">ScopedChangedCodeApproval · Approve completed five point scoped changed code re</text>
 <text x="610" y="2756" fill="#615c54">active · no date asserted</text>
-<text x="16" y="2790">ReaderWriterSwarmDelivery · Coordinate complete reader and writer implementatio</text>
+<text x="16" y="2790">Pr405QueueSecurity · Repair native dispatch queue security and integration find</text>
 <text x="610" y="2790" fill="#615c54">active · no date asserted</text>
-<text x="16" y="2824">SwarmSolidworksClosure · Implement SOLIDWORKS reader and writer semantic closur</text>
+<text x="16" y="2824">ReviewRuntimeScannerIntegration · Integrate shared runtime isolation flags with</text>
 <text x="610" y="2824" fill="#615c54">active · no date asserted</text>
-<text x="16" y="2858">SwarmFusionClosure · Implement Fusion reader and writer semantic closure</text>
+<text x="16" y="2858">ReaderWriterSwarmDelivery · Coordinate complete reader and writer implementatio</text>
 <text x="610" y="2858" fill="#615c54">active · no date asserted</text>
-<text x="16" y="2892">SwarmSharedClosure · Implement shared conversion and independent native verific</text>
+<text x="16" y="2892">SwarmSolidworksClosure · Implement SOLIDWORKS reader and writer semantic closur</text>
 <text x="610" y="2892" fill="#615c54">active · no date asserted</text>
-<text x="16" y="2926">A16-DecodedReadWrite20261127 · Decoded SOLIDWORKS and Fusion SDK/CLI read write</text>
+<text x="16" y="2926">SwarmFusionClosure · Implement Fusion reader and writer semantic closure</text>
 <text x="610" y="2926" fill="#615c54">active · no date asserted</text>
-<text x="16" y="2960">A11-GeneratedOffsetSpan20261127 · Source free circular offset span generation</text>
+<text x="16" y="2960">SwarmSharedClosure · Implement shared conversion and independent native verific</text>
 <text x="610" y="2960" fill="#615c54">active · no date asserted</text>
-<text x="16" y="2994">A11-CircularStatePromotion20261127 · Circular typed state preservation and cand</text>
+<text x="16" y="2994">A16-DecodedReadWrite20261127 · Decoded SOLIDWORKS and Fusion SDK/CLI read write</text>
 <text x="610" y="2994" fill="#615c54">active · no date asserted</text>
-<text x="16" y="3028">A12-ReverseBlindBoss20261127 · Reversed cold blind boss reading and guarded pre</text>
+<text x="16" y="3028">A11-GeneratedOffsetSpan20261127 · Source free circular offset span generation</text>
 <text x="610" y="3028" fill="#615c54">active · no date asserted</text>
-<text x="16" y="3062">A11-DualDraftGeometry20261127 · Independent circular draft geometry and complet</text>
+<text x="16" y="3062">A11-CircularStatePromotion20261127 · Circular typed state preservation and cand</text>
 <text x="610" y="3062" fill="#615c54">active · no date asserted</text>
-<text x="16" y="3096">A11-DualDraftRead20261127 · Bounded independent XY circular draft SDK/CLI reads</text>
+<text x="16" y="3096">A12-ReverseBlindBoss20261127 · Reversed cold blind boss reading and guarded pre</text>
 <text x="610" y="3096" fill="#615c54">active · no date asserted</text>
-<text x="16" y="3130">A11-DualDraftFrame20261127 · Source selected principal XZ circular draft readin</text>
+<text x="16" y="3130">A11-DualDraftGeometry20261127 · Independent circular draft geometry and complet</text>
 <text x="610" y="3130" fill="#615c54">active · no date asserted</text>
-<text x="16" y="3164">A12-ColdCliParity20261127 · Exact measured SOLIDWORKS cold read SDK/CLI parity</text>
+<text x="16" y="3164">A11-DualDraftRead20261127 · Bounded independent XY circular draft SDK/CLI reads</text>
 <text x="610" y="3164" fill="#615c54">active · no date asserted</text>
-<text x="16" y="3198">A11-RimFilletRead20261127 · Bounded constant top circular rim fillet reading</text>
+<text x="16" y="3198">A11-DualDraftFrame20261127 · Source selected principal XZ circular draft readin</text>
 <text x="610" y="3198" fill="#615c54">active · no date asserted</text>
-<text x="16" y="3232">A05c-FusionOffsetReader20261127 · Bounded signed offset circular SDK and CLI re</text>
-<text x="610" y="3232" fill="#615c54">checking · no date asserted</text>
-<text x="16" y="3266">QueueEarlyRegression20261201 · Catch recurring queue regressions on PRs and sho</text>
+<text x="16" y="3232">A12-ColdCliParity20261127 · Exact measured SOLIDWORKS cold read SDK/CLI parity</text>
+<text x="610" y="3232" fill="#615c54">active · no date asserted</text>
+<text x="16" y="3266">A11-RimFilletRead20261127 · Bounded constant top circular rim fillet reading</text>
 <text x="610" y="3266" fill="#615c54">active · no date asserted</text>
-<text x="16" y="3300">A16-ConversionContracts20261202 · Run serialization and conversion compatibilit</text>
-<text x="610" y="3300" fill="#615c54">active · no date asserted</text>
-<text x="16" y="3334">QueueScannerConcurrency20261203 · Start independent queue security scans alongs</text>
+<text x="16" y="3300">A05c-FusionOffsetReader20261127 · Bounded signed offset circular SDK and CLI re</text>
+<text x="610" y="3300" fill="#615c54">checking · no date asserted</text>
+<text x="16" y="3334">QueueEarlyRegression20261201 · Catch recurring queue regressions on PRs and sho</text>
 <text x="610" y="3334" fill="#615c54">active · no date asserted</text>
-<text x="16" y="3368">CodeQualityRuntime20261203 · Repair confirmed scene probe and optimized verific</text>
+<text x="16" y="3368">A16-ConversionContracts20261202 · Run serialization and conversion compatibilit</text>
 <text x="610" y="3368" fill="#615c54">active · no date asserted</text>
-<text x="16" y="3402">SbomCliQueue20261203 · Repair locked CycloneDX command compatibility before que</text>
-<text x="610" y="3402" fill="#615c54">complete · no date asserted</text>
-<text x="16" y="3436">CheckovQueue20261203 · Integrate the Checkov dependency update after accepted S</text>
+<text x="16" y="3402">QueueScannerConcurrency20261203 · Start independent queue security scans alongs</text>
+<text x="610" y="3402" fill="#615c54">active · no date asserted</text>
+<text x="16" y="3436">CodeQualityRuntime20261203 · Repair confirmed scene probe and optimized verific</text>
 <text x="610" y="3436" fill="#615c54">active · no date asserted</text>
-<text x="16" y="3470">PrQueueTimingProbe20261203 · Measure unchanged PR CI and merge-queue paths afte</text>
-<text x="610" y="3470" fill="#615c54">active · no date asserted</text>
-<text x="16" y="3504">NativeQueueFanout20261203 · Shorten native queue work through eight-way exact-o</text>
+<text x="16" y="3470">SbomCliQueue20261203 · Repair locked CycloneDX command compatibility before que</text>
+<text x="610" y="3470" fill="#615c54">complete · no date asserted</text>
+<text x="16" y="3504">CheckovQueue20261203 · Integrate the Checkov dependency update after accepted S</text>
 <text x="610" y="3504" fill="#615c54">active · no date asserted</text>
-<text x="16" y="3538">ReviewerAdaptivePriority · Prioritize coherent important code within adaptive r</text>
+<text x="16" y="3538">PrQueueTimingProbe20261203 · Measure unchanged PR CI and merge-queue paths afte</text>
 <text x="610" y="3538" fill="#615c54">active · no date asserted</text>
-<text x="16" y="3572">OfflinePartCorpusReplay · Offline replay delivery</text>
-<text x="610" y="3572" fill="#615c54">complete · no date asserted</text>
-<text x="16" y="3606">OfflinePartReplayDecode · Offline replay</text>
-<text x="610" y="3606" fill="#615c54">complete · no date asserted</text>
-<text x="16" y="3640">OfflineSemanticInventory · Gap inventory</text>
+<text x="16" y="3572">NativeQueueFanout20261203 · Shorten native queue work through eight-way exact-o</text>
+<text x="610" y="3572" fill="#615c54">active · no date asserted</text>
+<text x="16" y="3606">ReviewerAdaptivePriority · Prioritize coherent important code within adaptive r</text>
+<text x="610" y="3606" fill="#615c54">active · no date asserted</text>
+<text x="16" y="3640">OfflinePartCorpusReplay · Offline replay delivery</text>
 <text x="610" y="3640" fill="#615c54">complete · no date asserted</text>
-<text x="16" y="3674">SolidWorksNativeSemanticRepair · Repair native feature and sketch semantic veri</text>
-<text x="610" y="3674" fill="#615c54">active · no date asserted</text>
-<text x="16" y="3708">SolidWorksResidentReader · Keep one reader process for the complete decode sess</text>
-<text x="610" y="3708" fill="#615c54">active · no date asserted</text>
-<text x="16" y="3742">SolidWorksSerialTen · Ten serial reader writer native research runs</text>
-<text x="610" y="3742" fill="#615c54">checking · no date asserted</text>
-<text x="16" y="3776">SolidWorksCatalogueResident · Share the resident reader across automatic SOLIDW</text>
+<text x="16" y="3674">OfflinePartReplayDecode · Offline replay</text>
+<text x="610" y="3674" fill="#615c54">complete · no date asserted</text>
+<text x="16" y="3708">OfflineSemanticInventory · Gap inventory</text>
+<text x="610" y="3708" fill="#615c54">complete · no date asserted</text>
+<text x="16" y="3742">SolidWorksNativeSemanticRepair · Repair native feature and sketch semantic veri</text>
+<text x="610" y="3742" fill="#615c54">active · no date asserted</text>
+<text x="16" y="3776">SolidWorksResidentReader · Keep one reader process for the complete decode sess</text>
 <text x="610" y="3776" fill="#615c54">active · no date asserted</text>
-<text x="16" y="3810">SavedEditReaderRepair · Repair native saved blind prism reader</text>
+<text x="16" y="3810">SolidWorksSerialTen · Ten serial reader writer native research runs</text>
 <text x="610" y="3810" fill="#615c54">checking · no date asserted</text>
-<text x="16" y="3844">DecodingResearchCi · Research artifact checks with full candidate acceptance</text>
+<text x="16" y="3844">SolidWorksCatalogueResident · Share the resident reader across automatic SOLIDW</text>
 <text x="610" y="3844" fill="#615c54">active · no date asserted</text>
-<text x="16" y="3878">CadCampaign20261204 · Multi-family SOLIDWORKS and Fusion deterministic decoding</text>
-<text x="610" y="3878" fill="#615c54">active · no date asserted</text>
-<text x="16" y="3912">CadCampaignFusionBuilders · Eight selected Fusion capture builders and verifier</text>
+<text x="16" y="3878">SavedEditReaderRepair · Repair native saved blind prism reader</text>
+<text x="610" y="3878" fill="#615c54">checking · no date asserted</text>
+<text x="16" y="3912">DecodingResearchCi · Research artifact checks with full candidate acceptance</text>
 <text x="610" y="3912" fill="#615c54">active · no date asserted</text>
-<text x="16" y="3946">CadCampaignReferenceBuilders · Sixteen selected SOLIDWORKS reference and plane </text>
+<text x="16" y="3946">CadCampaign20261204 · Multi-family SOLIDWORKS and Fusion deterministic decoding</text>
 <text x="610" y="3946" fill="#615c54">active · no date asserted</text>
-<text x="16" y="3980">PR491ConflictRepair · Integrate reserved recipe status planning with main</text>
+<text x="16" y="3980">CadCampaignFusionBuilders · Eight selected Fusion capture builders and verifier</text>
 <text x="610" y="3980" fill="#615c54">active · no date asserted</text>
-<text x="16" y="4014">SolidWorksDesktopReaderWriterBatch · Batch native builds and fresh reopens</text>
+<text x="16" y="4014">CadCampaignReferenceBuilders · Sixteen selected SOLIDWORKS reference and plane </text>
 <text x="610" y="4014" fill="#615c54">active · no date asserted</text>
-<text x="16" y="4048">DecodingPrCodeql · Selective CodeQL scanning for decoding pull requests</text>
+<text x="16" y="4048">PR491ConflictRepair · Integrate reserved recipe status planning with main</text>
 <text x="610" y="4048" fill="#615c54">active · no date asserted</text>
-<text x="16" y="4082">A08c-MoveBody · Move</text>
-<text x="610" y="4082" fill="#615c54">checking · no date asserted</text>
+<text x="16" y="4082">SolidWorksDesktopReaderWriterBatch · Batch native builds and fresh reopens</text>
+<text x="610" y="4082" fill="#615c54">active · no date asserted</text>
+<text x="16" y="4116">DecodingPrCodeql · Selective CodeQL scanning for decoding pull requests</text>
+<text x="610" y="4116" fill="#615c54">active · no date asserted</text>
+<text x="16" y="4150">A08c-MoveBody · Move</text>
+<text x="610" y="4150" fill="#615c54">checking · no date asserted</text>
 </g></svg>

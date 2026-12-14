@@ -4,6 +4,30 @@
   "MainRevision": "734bdc6c3236733cab1feb4538a53979e1f9902f",
   "ScopeLinks": [
     {
+      "ScopeId": "sw:family:extrude:up-to-geometry-extrude",
+      "TaskId": "B13-SW-COMBINED-PIN-20261210",
+      "Boundary": "Combined shutdown and circle research pin; preserve active Run04 and replace only unstarted successors",
+      "Stages": {
+        "capture": {
+          "Status": "active",
+          "Evidence": "https://github.com/TryUniCAD/Kit/pull/566",
+          "Revision": "3d6f8f40a9668cae963b901f21a0d6f6f3556509"
+        }
+      }
+    },
+    {
+      "ScopeId": "sw:family:extrude:up-to-geometry-extrude",
+      "TaskId": "A08c-CircleDriving",
+      "Boundary": "Fractional circle authoring guard and explicit driver; fresh native replay pending",
+      "Stages": {
+        "capture": {
+          "Status": "active",
+          "Evidence": "https://github.com/TryUniCAD/Kit/pull/565",
+          "Revision": ""
+        }
+      }
+    },
+    {
       "ScopeId": "sw:family:sketchconics:circle",
       "TaskId": "PR373",
       "Boundary": "Circle and relation field candidates; no full circle-family acceptance",
@@ -1047,6 +1071,34 @@
   ],
   "Schedules": [],
   "ExtraTasks": [
+    {
+      "Id": "A08c-CircleDriving",
+      "Name": "Exact fractional circle authoring",
+      "Status": "checking",
+      "Owner": "circle repair implementation agent",
+      "Parent": "A08",
+      "Dependencies": ["A08"],
+      "Source": "Documentation/Changes/Research/Workers/SolidWorks/Authoring/RecipeCircleDriving.md",
+      "Branch": "fix/recipe-circle-driving-20261210",
+      "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/565",
+      "Exit": "Local process and installed compiler verification, current-head configured review and fresh native replay of the exact fractional circle cases",
+      "Blocker": "Native replay awaits the exclusive oracle; configured approval remains unavailable"
+    },
+    {
+      "Id": "B13-SW-COMBINED-PIN-20261210",
+      "Name": "Combined shutdown and circle capture deployment",
+      "Status": "checking",
+      "Owner": "Stephen316",
+      "Agent": "combined-pin implementation sub-agent t3-7f7e7acb-9e8c61e5d0b8b0a4",
+      "Runner": "OpenAI",
+      "Parent": "B13",
+      "Dependencies": ["A03", "A08"],
+      "Source": "Documentation/Changes/Research/Workers/SolidWorks/Operations/CombinedCapturePin.md",
+      "Branch": "codex/combined-shutdown-circle-20261210",
+      "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/566",
+      "Exit": "Local Windows regression gate, immutable combined pin, supported successor replacement, clean first native settlement, strict circle measurement and sealed receipt",
+      "Blocker": "Native replay waits for Run04 to release the serialized oracle; remote CI and configured approval remain separate readiness requirements"
+    },
     {
       "Id": "CliAutomaticWorkflow",
       "Name": "Automatic catalogue workflow and cross platform native verification hosts",

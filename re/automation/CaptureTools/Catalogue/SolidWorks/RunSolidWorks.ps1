@@ -93,6 +93,11 @@ try {
     if ($QueueDirectory) {
         # the routine owner requests its own exit and publishes no per-phase native receipt
         [SolidWorksCapture]::ServeRoutineOwned($Native, $Executable.FullName, $Repository, $Destination, $SourceRevision)
+        $Receipt = Get-Content -LiteralPath (Join-Path $Destination 'routine-shutdown.json') -Raw | ConvertFrom-Json
+        if ($Receipt.pid -ne $Native.Id -or $Receipt.created -ne $Created -or $Receipt.normal_exit_requested -ne $true) {
+            throw 'The routine exit request receipt does not identify the owned application.'
+        }
+        $FrameHandle = [long]$Receipt.frame_handle
     }
     else {
         if ($Batch) {
@@ -160,7 +165,7 @@ if ($RpcLost -and ($ExitObserved -or $ForcedCleanup) -and -not $QueueDirectory) 
 }
 if ($null -ne $Failure) { throw $Failure }
 if (-not $ExitObserved) {
-    if ($ForcedCleanup -and -not $QueueDirectory) {
+    if ($ForcedCleanup) {
         [Console]::Error.WriteLine('SOLIDWORKS shutdown grace expired; terminated owned application.')
         exit 72
     }

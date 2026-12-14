@@ -76,6 +76,11 @@ flowchart LR
   A15 --> A16
   A08c-ScaleBody["A08c-ScaleBody: Uniform origin scale qualification"]
   A08c-NeutralDraft["A08c-NeutralDraft: Inward neutral draft controls"]
+  A08c-CircleDriving["A08c-CircleDriving: Exact fractional circle authoring"]
+  A08 --> A08c-CircleDriving
+  B13-SW-COMBINED-PIN-20261210["B13-SW-COMBINED-PIN-20261210: Combined shutdown and circle capture deployment"]
+  A03 --> B13-SW-COMBINED-PIN-20261210
+  A08 --> B13-SW-COMBINED-PIN-20261210
   CliAutomaticWorkflow["CliAutomaticWorkflow: Automatic catalogue workflow and cross platform native verification hosts"]
   B10 --> CliAutomaticWorkflow
   ReviewerCompleteInputs20261129["ReviewerCompleteInputs20261129: Complete immutable source access and verified input caching"]

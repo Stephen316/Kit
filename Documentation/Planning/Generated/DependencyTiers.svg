@@ -1,26 +1,26 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 4343" role="img" aria-labelledby="title description">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 4415" role="img" aria-labelledby="title description">
 <title id="title">Kit dependency Gantt</title>
 <desc id="description">Ordinal dependency tiers, not elapsed time or promised delivery dates. Every bar is one task, not a duration. Status and ownership are dated register observations.</desc>
-<rect width="1200" height="4343" fill="#faf9f6"/>
+<rect width="1200" height="4415" fill="#faf9f6"/>
 <g font-family="sans-serif" font-size="12" fill="#242321">
 <text x="16" y="24" font-size="17">Dependency Gantt — no calendar estimates assigned</text>
 <text x="16" y="45">Register observations; source gates and evidence still apply · red blocked · ochre active/checking · green recorded complete</text>
 <text x="610.0" y="70">Tier 0</text>
-<path d="M610.0 80V4343" stroke="#dedbd5"/>
+<path d="M610.0 80V4415" stroke="#dedbd5"/>
 <text x="680.0" y="70">Tier 1</text>
-<path d="M680.0 80V4343" stroke="#dedbd5"/>
+<path d="M680.0 80V4415" stroke="#dedbd5"/>
 <text x="750.0" y="70">Tier 2</text>
-<path d="M750.0 80V4343" stroke="#dedbd5"/>
+<path d="M750.0 80V4415" stroke="#dedbd5"/>
 <text x="820.0" y="70">Tier 3</text>
-<path d="M820.0 80V4343" stroke="#dedbd5"/>
+<path d="M820.0 80V4415" stroke="#dedbd5"/>
 <text x="890.0" y="70">Tier 4</text>
-<path d="M890.0 80V4343" stroke="#dedbd5"/>
+<path d="M890.0 80V4415" stroke="#dedbd5"/>
 <text x="960.0" y="70">Tier 5</text>
-<path d="M960.0 80V4343" stroke="#dedbd5"/>
+<path d="M960.0 80V4415" stroke="#dedbd5"/>
 <text x="1030.0" y="70">Tier 6</text>
-<path d="M1030.0 80V4343" stroke="#dedbd5"/>
+<path d="M1030.0 80V4415" stroke="#dedbd5"/>
 <text x="1100.0" y="70">Tier 7</text>
-<path d="M1100.0 80V4343" stroke="#dedbd5"/>
+<path d="M1100.0 80V4415" stroke="#dedbd5"/>
 <text x="16" y="100">B01 · Supported version, feature and route matrix</text>
 <text x="16" y="114" fill="#66615b" font-size="10">active · Codex B01 matrix worker; scoped delivery below</text>
 <rect x="610.0" y="89" width="62.0" height="22" rx="2" fill="#9b773f"><title>B01: Every intended family has explicit file types, vendor versions, feature scope and directional routes, with evidence or named gaps.</title></rect>
@@ -117,262 +117,268 @@
 <text x="16" y="1216">A08c-NeutralDraft · Inward neutral draft controls</text>
 <text x="16" y="1230" fill="#66615b" font-size="10">checking · Stephen316</text>
 <rect x="610.0" y="1205" width="62.0" height="22" rx="2" fill="#9b773f"><title>A08c-NeutralDraft: Source-bound recovery plus current CI/review; portable acceptance remains open</title></rect>
-<text x="16" y="1252">CliAutomaticWorkflow · Automatic catalogue workflow and cross platform nati…</text>
-<text x="16" y="1266" fill="#66615b" font-size="10">checking · jdharcourt</text>
-<rect x="680.0" y="1241" width="62.0" height="22" rx="2" fill="#9b773f"><title>CliAutomaticWorkflow: CLI process acceptance plus revision bound SSH evidence transport; native host bootstrap and application acceptance on Windows macOS and Linux clients require PR test machine evidence</title></rect>
-<text x="16" y="1288">ReviewerCompleteInputs20261129 · Complete immutable source access and verif…</text>
-<text x="16" y="1302" fill="#66615b" font-size="10">active · jdharcourt</text>
-<rect x="680.0" y="1277" width="62.0" height="22" rx="2" fill="#9b773f"><title>ReviewerCompleteInputs20261129: All necessary immutable sources available through restricted reader with revision bound coverage validation and verified blob cache; process and container checks pass; current head CI and configured approval; protected deployment verified separately</title></rect>
-<text x="16" y="1324">CaptureRpcRecovery · Count SOLIDWORKS RPC recovery independently of unrelat…</text>
-<text x="16" y="1338" fill="#66615b" font-size="10">active · jdharcourt bounded repair; original PR author usehoplite retained</text>
-<rect x="750.0" y="1313" width="62.0" height="22" rx="2" fill="#9b773f"><title>CaptureRpcRecovery: Real controller and supervisor process scenarios cover unrelated failure before first RPC loss and rejection after repeated RPC loss; current head CI and configured approval; native capture acceptance remains open</title></rect>
-<text x="16" y="1360">ReviewerViewCoverage · Exact reconstruction for omitted generated planning …</text>
+<text x="16" y="1252">A08c-CircleDriving · Exact fractional circle authoring</text>
+<text x="16" y="1266" fill="#66615b" font-size="10">checking · circle repair implementation agent</text>
+<rect x="680.0" y="1241" width="62.0" height="22" rx="2" fill="#9b773f"><title>A08c-CircleDriving: Local process and installed compiler verification, current-head configured review and fresh native replay of the exact fractional circle cases</title></rect>
+<text x="16" y="1288">B13-SW-COMBINED-PIN-20261210 · Combined shutdown and circle capture deployment</text>
+<text x="16" y="1302" fill="#66615b" font-size="10">checking · Stephen316</text>
+<rect x="750.0" y="1277" width="62.0" height="22" rx="2" fill="#9b773f"><title>B13-SW-COMBINED-PIN-20261210: Local Windows regression gate, immutable combined pin, supported successor replacement, clean first native settlement, strict circle measurement and sealed receipt</title></rect>
+<text x="16" y="1324">CliAutomaticWorkflow · Automatic catalogue workflow and cross platform nati…</text>
+<text x="16" y="1338" fill="#66615b" font-size="10">checking · jdharcourt</text>
+<rect x="680.0" y="1313" width="62.0" height="22" rx="2" fill="#9b773f"><title>CliAutomaticWorkflow: CLI process acceptance plus revision bound SSH evidence transport; native host bootstrap and application acceptance on Windows macOS and Linux clients require PR test machine evidence</title></rect>
+<text x="16" y="1360">ReviewerCompleteInputs20261129 · Complete immutable source access and verif…</text>
 <text x="16" y="1374" fill="#66615b" font-size="10">active · jdharcourt</text>
-<rect x="680.0" y="1349" width="62.0" height="22" rx="2" fill="#9b773f"><title>ReviewerViewCoverage: Real context CLI verifies all seven supported outputs before and after with unchanged trusted generator and fully supplied changed inputs; tampering including manifest and html plus symlink dependency and stale base controls refuse coverage; current-head CI and native approval</title></rect>
-<text x="16" y="1396">ReviewerCloudflare · Free webhook acknowledgement and fast hosted account r…</text>
-<text x="16" y="1410" fill="#66615b" font-size="10">active · jdharcourt</text>
-<rect x="680.0" y="1385" width="62.0" height="22" rx="2" fill="#9b773f"><title>ReviewerCloudflare: Free signed webhook acknowledges authorized mentions and dispatches protected GitHub hosted reviews; actual native verdict and timing evidence; no account authentication on Cloudflare; hard expiry blocks late approval without claiming runner startup guarantee</title></rect>
-<text x="16" y="1432">ReviewerLatency · Immediate mention response and bounded review runtime</text>
+<rect x="680.0" y="1349" width="62.0" height="22" rx="2" fill="#9b773f"><title>ReviewerCompleteInputs20261129: All necessary immutable sources available through restricted reader with revision bound coverage validation and verified blob cache; process and container checks pass; current head CI and configured approval; protected deployment verified separately</title></rect>
+<text x="16" y="1396">CaptureRpcRecovery · Count SOLIDWORKS RPC recovery independently of unrelat…</text>
+<text x="16" y="1410" fill="#66615b" font-size="10">active · jdharcourt bounded repair; original PR author usehoplite retained</text>
+<rect x="750.0" y="1385" width="62.0" height="22" rx="2" fill="#9b773f"><title>CaptureRpcRecovery: Real controller and supervisor process scenarios cover unrelated failure before first RPC loss and rejection after repeated RPC loss; current head CI and configured approval; native capture acceptance remains open</title></rect>
+<text x="16" y="1432">ReviewerViewCoverage · Exact reconstruction for omitted generated planning …</text>
 <text x="16" y="1446" fill="#66615b" font-size="10">active · jdharcourt</text>
-<rect x="680.0" y="1421" width="62.0" height="22" rx="2" fill="#9b773f"><title>ReviewerLatency: Measured webhook acknowledgement and bounded model runtime with expiry preventing late approval; GitHub queue delay remains an explicit limitation; visible failure and credential persistence verified</title></rect>
-<text x="16" y="1468">ReviewerInline · Native inline findings and mention driven advisory approval</text>
+<rect x="680.0" y="1421" width="62.0" height="22" rx="2" fill="#9b773f"><title>ReviewerViewCoverage: Real context CLI verifies all seven supported outputs before and after with unchanged trusted generator and fully supplied changed inputs; tampering including manifest and html plus symlink dependency and stale base controls refuse coverage; current-head CI and native approval</title></rect>
+<text x="16" y="1468">ReviewerCloudflare · Free webhook acknowledgement and fast hosted account r…</text>
 <text x="16" y="1482" fill="#66615b" font-size="10">active · jdharcourt</text>
-<rect x="610.0" y="1457" width="62.0" height="22" rx="2" fill="#9b773f"><title>ReviewerInline: Native inline findings and P3 advisory approval validated through actual publisher process; review starts only from authorized mentions; agents request near readiness approval or merge; current head CI and configured review pass; deployed acceptance remains separate</title></rect>
-<text x="16" y="1504">ReviewerPresentation · Readable native review verdicts findings and verific…</text>
+<rect x="680.0" y="1457" width="62.0" height="22" rx="2" fill="#9b773f"><title>ReviewerCloudflare: Free signed webhook acknowledges authorized mentions and dispatches protected GitHub hosted reviews; actual native verdict and timing evidence; no account authentication on Cloudflare; hard expiry blocks late approval without claiming runner startup guarantee</title></rect>
+<text x="16" y="1504">ReviewerLatency · Immediate mention response and bounded review runtime</text>
 <text x="16" y="1518" fill="#66615b" font-size="10">active · jdharcourt</text>
-<rect x="610.0" y="1493" width="62.0" height="22" rx="2" fill="#9b773f"><title>ReviewerPresentation: Native review clearly shows the actual verdict soundness coverage grouped P1 P2 P3 findings and collapsible verification while existing request and approval receipt discovery remains compatible</title></rect>
-<text x="16" y="1540">ReviewerCoverage · Verified generated planning coverage for account reviews</text>
+<rect x="680.0" y="1493" width="62.0" height="22" rx="2" fill="#9b773f"><title>ReviewerLatency: Measured webhook acknowledgement and bounded model runtime with expiry preventing late approval; GitHub queue delay remains an explicit limitation; visible failure and credential persistence verified</title></rect>
+<text x="16" y="1540">ReviewerInline · Native inline findings and mention driven advisory approval</text>
 <text x="16" y="1554" fill="#66615b" font-size="10">active · jdharcourt</text>
-<rect x="610.0" y="1529" width="62.0" height="22" rx="2" fill="#9b773f"><title>ReviewerCoverage: Real context process proves exact before and after generated bytes with fully supplied changed inputs and rejects modified generators unsupported inputs stale bases and byte mismatches; deployed reviewer publishes an actual clean current-head approval after matching CI</title></rect>
-<text x="16" y="1576">ReviewerHosted · Hosted reviewer runtime and message lifecycle acceptance</text>
+<rect x="610.0" y="1529" width="62.0" height="22" rx="2" fill="#9b773f"><title>ReviewerInline: Native inline findings and P3 advisory approval validated through actual publisher process; review starts only from authorized mentions; agents request near readiness approval or merge; current head CI and configured review pass; deployed acceptance remains separate</title></rect>
+<text x="16" y="1576">ReviewerPresentation · Readable native review verdicts findings and verific…</text>
 <text x="16" y="1590" fill="#66615b" font-size="10">active · jdharcourt</text>
-<rect x="610.0" y="1565" width="62.0" height="22" rx="2" fill="#9b773f"><title>ReviewerHosted: Hosted model returns validated review data and the installed app publishes findings ratings and current head approval; real authorized mentions and source commits trigger unattended review and verified progress and completion reactions</title></rect>
-<text x="16" y="1612">ReviewerContinuous · Review each proposed revision independently of approva…</text>
+<rect x="610.0" y="1565" width="62.0" height="22" rx="2" fill="#9b773f"><title>ReviewerPresentation: Native review clearly shows the actual verdict soundness coverage grouped P1 P2 P3 findings and collapsible verification while existing request and approval receipt discovery remains compatible</title></rect>
+<text x="16" y="1612">ReviewerCoverage · Verified generated planning coverage for account reviews</text>
 <text x="16" y="1626" fill="#66615b" font-size="10">active · jdharcourt</text>
-<rect x="610.0" y="1601" width="62.0" height="22" rx="2" fill="#9b773f"><title>ReviewerContinuous: Commit changes dispatch a new current-head model review even with failed CI or conflicts; app approval remains gated by current successful CI and mergeability; mentions acknowledge processing and use current trusted policy</title></rect>
-<text x="16" y="1648">ReviewerLiveEvidence · Live review base and mergeability qualification</text>
+<rect x="610.0" y="1601" width="62.0" height="22" rx="2" fill="#9b773f"><title>ReviewerCoverage: Real context process proves exact before and after generated bytes with fully supplied changed inputs and rejects modified generators unsupported inputs stale bases and byte mismatches; deployed reviewer publishes an actual clean current-head approval after matching CI</title></rect>
+<text x="16" y="1648">ReviewerHosted · Hosted reviewer runtime and message lifecycle acceptance</text>
 <text x="16" y="1662" fill="#66615b" font-size="10">active · jdharcourt</text>
-<rect x="610.0" y="1637" width="62.0" height="22" rx="2" fill="#9b773f"><title>ReviewerLiveEvidence: Review snapshots bind live head and target revision; approval alone additionally requires successful matching CI and mergeability</title></rect>
-<text x="16" y="1684">ReviewerReactions · Mention review lifecycle reactions</text>
+<rect x="610.0" y="1637" width="62.0" height="22" rx="2" fill="#9b773f"><title>ReviewerHosted: Hosted model returns validated review data and the installed app publishes findings ratings and current head approval; real authorized mentions and source commits trigger unattended review and verified progress and completion reactions</title></rect>
+<text x="16" y="1684">ReviewerContinuous · Review each proposed revision independently of approva…</text>
 <text x="16" y="1698" fill="#66615b" font-size="10">active · jdharcourt</text>
-<rect x="610.0" y="1673" width="62.0" height="22" rx="2" fill="#9b773f"><title>ReviewerReactions: Authorized mention receives an app reaction when model review starts and a native outcome reaction after publication or failure without exposing credentials to the model</title></rect>
-<text x="16" y="1720">ReviewerRuntime · Explicit default review model and reasoning</text>
+<rect x="610.0" y="1673" width="62.0" height="22" rx="2" fill="#9b773f"><title>ReviewerContinuous: Commit changes dispatch a new current-head model review even with failed CI or conflicts; app approval remains gated by current successful CI and mergeability; mentions acknowledge processing and use current trusted policy</title></rect>
+<text x="16" y="1720">ReviewerLiveEvidence · Live review base and mergeability qualification</text>
 <text x="16" y="1734" fill="#66615b" font-size="10">active · jdharcourt</text>
-<rect x="610.0" y="1709" width="62.0" height="22" rx="2" fill="#9b773f"><title>ReviewerRuntime: Every hosted review passes the configured model and medium reasoning explicitly and reports the requested runtime without fallback</title></rect>
-<text x="16" y="1756">ReviewerBranding · Organization reviewer app name and logo</text>
-<text x="16" y="1770" fill="#66615b" font-size="10">complete · jdharcourt</text>
-<rect x="610.0" y="1745" width="62.0" height="22" rx="2" fill="#526d50"><title>ReviewerBranding: GitHub verifies the requested app display name and organization logo and the reviewer registry matches the actual resulting app and bot identities</title></rect>
-<text x="16" y="1792">ReviewerMentions · Trusted collaborator mention review requests</text>
+<rect x="610.0" y="1709" width="62.0" height="22" rx="2" fill="#9b773f"><title>ReviewerLiveEvidence: Review snapshots bind live head and target revision; approval alone additionally requires successful matching CI and mergeability</title></rect>
+<text x="16" y="1756">ReviewerReactions · Mention review lifecycle reactions</text>
+<text x="16" y="1770" fill="#66615b" font-size="10">active · jdharcourt</text>
+<rect x="610.0" y="1745" width="62.0" height="22" rx="2" fill="#9b773f"><title>ReviewerReactions: Authorized mention receives an app reaction when model review starts and a native outcome reaction after publication or failure without exposing credentials to the model</title></rect>
+<text x="16" y="1792">ReviewerRuntime · Explicit default review model and reasoning</text>
 <text x="16" y="1806" fill="#66615b" font-size="10">active · jdharcourt</text>
-<rect x="610.0" y="1781" width="62.0" height="22" rx="2" fill="#9b773f"><title>ReviewerMentions: Live authorized mentions select the commented PR with current successful CI while rejected public comments never reach protected app or account credential jobs</title></rect>
-<text x="16" y="1828">AccountReviewer · Account authenticated review and GitHub App approval</text>
-<text x="16" y="1842" fill="#66615b" font-size="10">active · jdharcourt</text>
-<rect x="610.0" y="1817" width="62.0" height="22" rx="2" fill="#9b773f"><title>AccountReviewer: Revision bound end to end review posts priority findings and a five point score and approves only complete clean current head reviews after verified PR CI</title></rect>
-<text x="16" y="1864">PlanningViews · Repository planning register and dependency Gantt</text>
-<text x="16" y="1878" fill="#66615b" font-size="10">active · Codex planning agent</text>
-<rect x="610.0" y="1853" width="62.0" height="22" rx="2" fill="#9b773f"><title>PlanningViews: Deterministic views cover registers and catalogues; maintenance instructions and process verification accompany the scoped delivery PR</title></rect>
-<text x="16" y="1900">FusionRevolveContrast · Unequal two-sided construction-axis revolve contrasts</text>
-<text x="16" y="1914" fill="#66615b" font-size="10">checking · jdharcourt</text>
-<rect x="610.0" y="1889" width="62.0" height="22" rx="2" fill="#9b773f"><title>FusionRevolveContrast: Bounded A08h-FusionUnequalAxis20261127 evidence and unresolved findings are recorded in PR393; strict reads, general constraints, complete reconstruction and editable conversion remain open</title></rect>
-<text x="16" y="1936">UiInspector · Local decoded-document and evidence inspector</text>
-<text x="16" y="1950" fill="#66615b" font-size="10">proposed · Unassigned</text>
-<rect x="680.0" y="1925" width="62.0" height="22" rx="2" fill="#77716a"><title>UiInspector: Proposed scope requiring specification and owner claim; implemented behavior must pass process or browser acceptance and accessibility checks</title></rect>
-<text x="16" y="1972">UiConversion · Conversion setup and route eligibility interface</text>
-<text x="16" y="1986" fill="#66615b" font-size="10">proposed · Unassigned</text>
-<rect x="750.0" y="1961" width="62.0" height="22" rx="2" fill="#77716a"><title>UiConversion: Proposed scope requiring specification and owner claim; implemented behavior must pass process or browser acceptance and accessibility checks</title></rect>
-<text x="16" y="2008">UiPreservation · Preservation differences and refusal explanation interface</text>
+<rect x="610.0" y="1781" width="62.0" height="22" rx="2" fill="#9b773f"><title>ReviewerRuntime: Every hosted review passes the configured model and medium reasoning explicitly and reports the requested runtime without fallback</title></rect>
+<text x="16" y="1828">ReviewerBranding · Organization reviewer app name and logo</text>
+<text x="16" y="1842" fill="#66615b" font-size="10">complete · jdharcourt</text>
+<rect x="610.0" y="1817" width="62.0" height="22" rx="2" fill="#526d50"><title>ReviewerBranding: GitHub verifies the requested app display name and organization logo and the reviewer registry matches the actual resulting app and bot identities</title></rect>
+<text x="16" y="1864">ReviewerMentions · Trusted collaborator mention review requests</text>
+<text x="16" y="1878" fill="#66615b" font-size="10">active · jdharcourt</text>
+<rect x="610.0" y="1853" width="62.0" height="22" rx="2" fill="#9b773f"><title>ReviewerMentions: Live authorized mentions select the commented PR with current successful CI while rejected public comments never reach protected app or account credential jobs</title></rect>
+<text x="16" y="1900">AccountReviewer · Account authenticated review and GitHub App approval</text>
+<text x="16" y="1914" fill="#66615b" font-size="10">active · jdharcourt</text>
+<rect x="610.0" y="1889" width="62.0" height="22" rx="2" fill="#9b773f"><title>AccountReviewer: Revision bound end to end review posts priority findings and a five point score and approves only complete clean current head reviews after verified PR CI</title></rect>
+<text x="16" y="1936">PlanningViews · Repository planning register and dependency Gantt</text>
+<text x="16" y="1950" fill="#66615b" font-size="10">active · Codex planning agent</text>
+<rect x="610.0" y="1925" width="62.0" height="22" rx="2" fill="#9b773f"><title>PlanningViews: Deterministic views cover registers and catalogues; maintenance instructions and process verification accompany the scoped delivery PR</title></rect>
+<text x="16" y="1972">FusionRevolveContrast · Unequal two-sided construction-axis revolve contrasts</text>
+<text x="16" y="1986" fill="#66615b" font-size="10">checking · jdharcourt</text>
+<rect x="610.0" y="1961" width="62.0" height="22" rx="2" fill="#9b773f"><title>FusionRevolveContrast: Bounded A08h-FusionUnequalAxis20261127 evidence and unresolved findings are recorded in PR393; strict reads, general constraints, complete reconstruction and editable conversion remain open</title></rect>
+<text x="16" y="2008">UiInspector · Local decoded-document and evidence inspector</text>
 <text x="16" y="2022" fill="#66615b" font-size="10">proposed · Unassigned</text>
-<rect x="750.0" y="1997" width="62.0" height="22" rx="2" fill="#77716a"><title>UiPreservation: Proposed scope requiring specification and owner claim; implemented behavior must pass process or browser acceptance and accessibility checks</title></rect>
-<text x="16" y="2044">UiResearch · Research queue and blocked-work interface</text>
+<rect x="680.0" y="1997" width="62.0" height="22" rx="2" fill="#77716a"><title>UiInspector: Proposed scope requiring specification and owner claim; implemented behavior must pass process or browser acceptance and accessibility checks</title></rect>
+<text x="16" y="2044">UiConversion · Conversion setup and route eligibility interface</text>
 <text x="16" y="2058" fill="#66615b" font-size="10">proposed · Unassigned</text>
-<rect x="750.0" y="2033" width="62.0" height="22" rx="2" fill="#77716a"><title>UiResearch: Proposed scope requiring specification and owner claim; implemented behavior must pass process or browser acceptance and accessibility checks</title></rect>
-<text x="16" y="2080">UxAccessibility · Keyboard navigation and accessible status reporting</text>
+<rect x="750.0" y="2033" width="62.0" height="22" rx="2" fill="#77716a"><title>UiConversion: Proposed scope requiring specification and owner claim; implemented behavior must pass process or browser acceptance and accessibility checks</title></rect>
+<text x="16" y="2080">UiPreservation · Preservation differences and refusal explanation interface</text>
 <text x="16" y="2094" fill="#66615b" font-size="10">proposed · Unassigned</text>
-<rect x="750.0" y="2069" width="62.0" height="22" rx="2" fill="#77716a"><title>UxAccessibility: Proposed scope requiring specification and owner claim; implemented behavior must pass process or browser acceptance and accessibility checks</title></rect>
-<text x="16" y="2116">UxCli · CLI workflow and recovery improvements</text>
+<rect x="750.0" y="2069" width="62.0" height="22" rx="2" fill="#77716a"><title>UiPreservation: Proposed scope requiring specification and owner claim; implemented behavior must pass process or browser acceptance and accessibility checks</title></rect>
+<text x="16" y="2116">UiResearch · Research queue and blocked-work interface</text>
 <text x="16" y="2130" fill="#66615b" font-size="10">proposed · Unassigned</text>
-<rect x="680.0" y="2105" width="62.0" height="22" rx="2" fill="#77716a"><title>UxCli: Proposed scope requiring specification and owner claim; implemented behavior must pass process or browser acceptance and accessibility checks</title></rect>
-<text x="16" y="2152">UiPlanning · Planning board schedule editing and scope discovery</text>
-<text x="16" y="2166" fill="#66615b" font-size="10">checking · jdharcourt</text>
-<rect x="610.0" y="2141" width="62.0" height="22" rx="2" fill="#9b773f"><title>UiPlanning: React scope discovery, status filters, prompt copying and optional schedule exports are implemented in PR392; source generation and bundle build pass, configured review and queue acceptance remain pending</title></rect>
-<text x="16" y="2188">AgentDispatch · Direct local and Hoplite agent dispatch</text>
+<rect x="750.0" y="2105" width="62.0" height="22" rx="2" fill="#77716a"><title>UiResearch: Proposed scope requiring specification and owner claim; implemented behavior must pass process or browser acceptance and accessibility checks</title></rect>
+<text x="16" y="2152">UxAccessibility · Keyboard navigation and accessible status reporting</text>
+<text x="16" y="2166" fill="#66615b" font-size="10">proposed · Unassigned</text>
+<rect x="750.0" y="2141" width="62.0" height="22" rx="2" fill="#77716a"><title>UxAccessibility: Proposed scope requiring specification and owner claim; implemented behavior must pass process or browser acceptance and accessibility checks</title></rect>
+<text x="16" y="2188">UxCli · CLI workflow and recovery improvements</text>
 <text x="16" y="2202" fill="#66615b" font-size="10">proposed · Unassigned</text>
-<rect x="750.0" y="2177" width="62.0" height="22" rx="2" fill="#77716a"><title>AgentDispatch: Supported authenticated runtime adapters launch real jobs from the board, atomically claim and recheck bounded scopes, publish job and agent identities, update native status and assignees, and retain receipts; unavailable adapters stay visibly unavailable and credentials never enter the static client</title></rect>
-<text x="16" y="2224">AutomationRegisterFreshness · Regenerate planning views after the PR288 reg…</text>
-<text x="16" y="2238" fill="#66615b" font-size="10">active · jdharcourt</text>
-<rect x="680.0" y="2213" width="62.0" height="22" rx="2" fill="#9b773f"><title>AutomationRegisterFreshness: Fresh generated baseline, all seven real context reconstruction/refusal cases and current-head PR checks; native queue acceptance before merge</title></rect>
-<text x="16" y="2260">ReviewerMateriality · Proportionate reviewer acceptance</text>
-<text x="16" y="2274" fill="#66615b" font-size="10">active · jdharcourt</text>
-<rect x="610.0" y="2249" width="62.0" height="22" rx="2" fill="#9b773f"><title>ReviewerMateriality: Proportionate findings and scope, clean reviews normally score five, code approval independent of CI; all CI and native queue gates retained before merge; current-head review and verification</title></rect>
-<text x="16" y="2296">ReviewerPatchBudget · Complete source snapshots within the encoded review b…</text>
-<text x="16" y="2310" fill="#66615b" font-size="10">active · Codex swarm root 01a22333-c91a-7753-a913-6ea8091aebc5 retained; jdharcourt owns bounded omissio</text>
-<rect x="680.0" y="2285" width="62.0" height="22" rx="2" fill="#9b773f"><title>ReviewerPatchBudget: Fifteen real Git/context and generated reconstruction scenarios passed in 120.88 seconds; both final-metadata regressions reproduce the old failure and now publish bounded honest coverage. The frozen PR225 input retains 120 snapshots in 789581 bytes and its two count-limit omissions. Current-head CI, configured approval and remote project synchronization remain pending; no source limit or trust gate changes</title></rect>
-<text x="16" y="2332">ReviewerDiagnostics · Sanitized model execution diagnostics</text>
-<text x="16" y="2346" fill="#66615b" font-size="10">checking · jdharcourt</text>
-<rect x="610.0" y="2321" width="62.0" height="22" rx="2" fill="#9b773f"><title>ReviewerDiagnostics: Bounded allowlisted event and ledger metadata retained on success and failure with process integration evidence; model settings and approval gates unchanged</title></rect>
-<text x="16" y="2368">ReviewerExecutionResume · Resume unfinished source assessment in the exact …</text>
-<text x="16" y="2382" fill="#66615b" font-size="10">active · jdharcourt</text>
-<rect x="610.0" y="2357" width="62.0" height="22" rx="2" fill="#9b773f"><title>ReviewerExecutionResume: Exact pinned client resumes prior source assessment and completes required reads; no progress retains incomplete coverage; all current-head review and CI gates remain enforced</title></rect>
-<text x="16" y="2404">A11b-GeneratedSnapshot20261126 · Independent fixed-corner Fusion snapshot r…</text>
-<text x="16" y="2418" fill="#66615b" font-size="10">blocked · Stephen316 original delivery; jdharcourt bounded merge and evidence repair</text>
-<rect x="750.0" y="2393" width="62.0" height="22" rx="2" fill="#8b554e"><title>A11b-GeneratedSnapshot20261126: Independently generated snapshot preserves the bounded requested geometry, owner graph and JSON state; current-head CI and configured approval. Native qualification separately requires auditable raw controls, measurements, edits and save/reopen evidence. Full graphics, previews, face selection and public publication remain open.</title></rect>
-<text x="16" y="2440">A05c-FusionLegacyAppearanceDescriptor20261126 · Fusion legacy appearance de…</text>
-<text x="16" y="2454" fill="#66615b" font-size="10">blocked · Fusion encoder swarm worker 3; verified delivery author Stephen316</text>
-<rect x="750.0" y="2429" width="62.0" height="22" rx="2" fill="#8b554e"><title>A05c-FusionLegacyAppearanceDescriptor20261126: Bounded property streams: 48 named values, exact binary64 and absent links, real process replay and malformed input refusal; full descriptor/package exit separately requires schema resource identity alias semantics and independent native and held-out acceptance</title></rect>
-<text x="16" y="2476">ReviewerConcurrency · Fifteen independently authenticated review slots</text>
-<text x="16" y="2490" fill="#66615b" font-size="10">active · jdharcourt</text>
-<rect x="610.0" y="2465" width="62.0" height="22" rx="2" fill="#9b773f"><title>ReviewerConcurrency: Fifteen independent account sessions execute concurrent reviews and persist their own rotated credentials under separate locks; current-head CI and configured review pass</title></rect>
-<text x="16" y="2512">ReviewerContextBudget · Bound review context and retain safe usage counters</text>
-<text x="16" y="2526" fill="#66615b" font-size="10">active · jdharcourt</text>
-<rect x="610.0" y="2501" width="62.0" height="22" rx="2" fill="#9b773f"><title>ReviewerContextBudget: Complete source is preserved, shared policy context is cacheable, live guards enforce the requested $0.20/$0.25 per-review and shared $8 daily estimates, safe usage survives failures, and unchanged approval gates pass process-boundary validation</title></rect>
-<text x="16" y="2548">ReviewerAuthorizedLimits · Authorize one-dollar reviews and forty-dollar da…</text>
+<rect x="680.0" y="2177" width="62.0" height="22" rx="2" fill="#77716a"><title>UxCli: Proposed scope requiring specification and owner claim; implemented behavior must pass process or browser acceptance and accessibility checks</title></rect>
+<text x="16" y="2224">UiPlanning · Planning board schedule editing and scope discovery</text>
+<text x="16" y="2238" fill="#66615b" font-size="10">checking · jdharcourt</text>
+<rect x="610.0" y="2213" width="62.0" height="22" rx="2" fill="#9b773f"><title>UiPlanning: React scope discovery, status filters, prompt copying and optional schedule exports are implemented in PR392; source generation and bundle build pass, configured review and queue acceptance remain pending</title></rect>
+<text x="16" y="2260">AgentDispatch · Direct local and Hoplite agent dispatch</text>
+<text x="16" y="2274" fill="#66615b" font-size="10">proposed · Unassigned</text>
+<rect x="750.0" y="2249" width="62.0" height="22" rx="2" fill="#77716a"><title>AgentDispatch: Supported authenticated runtime adapters launch real jobs from the board, atomically claim and recheck bounded scopes, publish job and agent identities, update native status and assignees, and retain receipts; unavailable adapters stay visibly unavailable and credentials never enter the static client</title></rect>
+<text x="16" y="2296">AutomationRegisterFreshness · Regenerate planning views after the PR288 reg…</text>
+<text x="16" y="2310" fill="#66615b" font-size="10">active · jdharcourt</text>
+<rect x="680.0" y="2285" width="62.0" height="22" rx="2" fill="#9b773f"><title>AutomationRegisterFreshness: Fresh generated baseline, all seven real context reconstruction/refusal cases and current-head PR checks; native queue acceptance before merge</title></rect>
+<text x="16" y="2332">ReviewerMateriality · Proportionate reviewer acceptance</text>
+<text x="16" y="2346" fill="#66615b" font-size="10">active · jdharcourt</text>
+<rect x="610.0" y="2321" width="62.0" height="22" rx="2" fill="#9b773f"><title>ReviewerMateriality: Proportionate findings and scope, clean reviews normally score five, code approval independent of CI; all CI and native queue gates retained before merge; current-head review and verification</title></rect>
+<text x="16" y="2368">ReviewerPatchBudget · Complete source snapshots within the encoded review b…</text>
+<text x="16" y="2382" fill="#66615b" font-size="10">active · Codex swarm root 01a22333-c91a-7753-a913-6ea8091aebc5 retained; jdharcourt owns bounded omissio</text>
+<rect x="680.0" y="2357" width="62.0" height="22" rx="2" fill="#9b773f"><title>ReviewerPatchBudget: Fifteen real Git/context and generated reconstruction scenarios passed in 120.88 seconds; both final-metadata regressions reproduce the old failure and now publish bounded honest coverage. The frozen PR225 input retains 120 snapshots in 789581 bytes and its two count-limit omissions. Current-head CI, configured approval and remote project synchronization remain pending; no source limit or trust gate changes</title></rect>
+<text x="16" y="2404">ReviewerDiagnostics · Sanitized model execution diagnostics</text>
+<text x="16" y="2418" fill="#66615b" font-size="10">checking · jdharcourt</text>
+<rect x="610.0" y="2393" width="62.0" height="22" rx="2" fill="#9b773f"><title>ReviewerDiagnostics: Bounded allowlisted event and ledger metadata retained on success and failure with process integration evidence; model settings and approval gates unchanged</title></rect>
+<text x="16" y="2440">ReviewerExecutionResume · Resume unfinished source assessment in the exact …</text>
+<text x="16" y="2454" fill="#66615b" font-size="10">active · jdharcourt</text>
+<rect x="610.0" y="2429" width="62.0" height="22" rx="2" fill="#9b773f"><title>ReviewerExecutionResume: Exact pinned client resumes prior source assessment and completes required reads; no progress retains incomplete coverage; all current-head review and CI gates remain enforced</title></rect>
+<text x="16" y="2476">A11b-GeneratedSnapshot20261126 · Independent fixed-corner Fusion snapshot r…</text>
+<text x="16" y="2490" fill="#66615b" font-size="10">blocked · Stephen316 original delivery; jdharcourt bounded merge and evidence repair</text>
+<rect x="750.0" y="2465" width="62.0" height="22" rx="2" fill="#8b554e"><title>A11b-GeneratedSnapshot20261126: Independently generated snapshot preserves the bounded requested geometry, owner graph and JSON state; current-head CI and configured approval. Native qualification separately requires auditable raw controls, measurements, edits and save/reopen evidence. Full graphics, previews, face selection and public publication remain open.</title></rect>
+<text x="16" y="2512">A05c-FusionLegacyAppearanceDescriptor20261126 · Fusion legacy appearance de…</text>
+<text x="16" y="2526" fill="#66615b" font-size="10">blocked · Fusion encoder swarm worker 3; verified delivery author Stephen316</text>
+<rect x="750.0" y="2501" width="62.0" height="22" rx="2" fill="#8b554e"><title>A05c-FusionLegacyAppearanceDescriptor20261126: Bounded property streams: 48 named values, exact binary64 and absent links, real process replay and malformed input refusal; full descriptor/package exit separately requires schema resource identity alias semantics and independent native and held-out acceptance</title></rect>
+<text x="16" y="2548">ReviewerConcurrency · Fifteen independently authenticated review slots</text>
 <text x="16" y="2562" fill="#66615b" font-size="10">active · jdharcourt</text>
-<rect x="610.0" y="2537" width="62.0" height="22" rx="2" fill="#9b773f"><title>ReviewerAuthorizedLimits: Parallel reviewers retain hard 100-cent run reservations and a shared 4000-cent daily pool; reached caps publish deduplicated bot comments without approval; trusted deployment and resumed current-head reviews verified</title></rect>
-<text x="16" y="2584">Pr404QueueSecurity · Repair PR 404 queue gates and embedded assembly mesh f…</text>
+<rect x="610.0" y="2537" width="62.0" height="22" rx="2" fill="#9b773f"><title>ReviewerConcurrency: Fifteen independent account sessions execute concurrent reviews and persist their own rotated credentials under separate locks; current-head CI and configured review pass</title></rect>
+<text x="16" y="2584">ReviewerContextBudget · Bound review context and retain safe usage counters</text>
 <text x="16" y="2598" fill="#66615b" font-size="10">active · jdharcourt</text>
-<rect x="610.0" y="2573" width="62.0" height="22" rx="2" fill="#9b773f"><title>Pr404QueueSecurity: Inherited CodeQL and process-fixture failures repaired; exact planning output regenerated; current-head PR CI and configured approval pass before reenrolment; fresh candidate acceptance remains required</title></rect>
-<text x="16" y="2620">ReviewerSourcePages · Reduce review round trips with larger bounded source …</text>
+<rect x="610.0" y="2573" width="62.0" height="22" rx="2" fill="#9b773f"><title>ReviewerContextBudget: Complete source is preserved, shared policy context is cacheable, live guards enforce the requested $0.20/$0.25 per-review and shared $8 daily estimates, safe usage survives failures, and unchanged approval gates pass process-boundary validation</title></rect>
+<text x="16" y="2620">ReviewerAuthorizedLimits · Authorize one-dollar reviews and forty-dollar da…</text>
 <text x="16" y="2634" fill="#66615b" font-size="10">active · jdharcourt</text>
-<rect x="610.0" y="2609" width="62.0" height="22" rx="2" fill="#9b773f"><title>ReviewerSourcePages: Exact full-source MCP coverage and transport bounds pass; hosted review completes under the unchanged one-dollar cap; current-head approval and native queue acceptance pass</title></rect>
-<text x="16" y="2656">Pr403QueueSecurity · Repair PR 403 inherited queue security and process fix…</text>
+<rect x="610.0" y="2609" width="62.0" height="22" rx="2" fill="#9b773f"><title>ReviewerAuthorizedLimits: Parallel reviewers retain hard 100-cent run reservations and a shared 4000-cent daily pool; reached caps publish deduplicated bot comments without approval; trusted deployment and resumed current-head reviews verified</title></rect>
+<text x="16" y="2656">Pr404QueueSecurity · Repair PR 404 queue gates and embedded assembly mesh f…</text>
 <text x="16" y="2670" fill="#66615b" font-size="10">active · jdharcourt</text>
-<rect x="610.0" y="2645" width="62.0" height="22" rx="2" fill="#9b773f"><title>Pr403QueueSecurity: Inherited CodeQL and process-fixture failures repaired; exact planning output regenerated; current-head PR CI and configured approval pass before reenrolment; fresh candidate acceptance remains required</title></rect>
-<text x="16" y="2692">ReviewerBudgetCompletion · Budget sized review completion and one dollar tw…</text>
+<rect x="610.0" y="2645" width="62.0" height="22" rx="2" fill="#9b773f"><title>Pr404QueueSecurity: Inherited CodeQL and process-fixture failures repaired; exact planning output regenerated; current-head PR CI and configured approval pass before reenrolment; fresh candidate acceptance remains required</title></rect>
+<text x="16" y="2692">ReviewerSourcePages · Reduce review round trips with larger bounded source …</text>
 <text x="16" y="2706" fill="#66615b" font-size="10">active · jdharcourt</text>
-<rect x="610.0" y="2681" width="62.0" height="22" rx="2" fill="#9b773f"><title>ReviewerBudgetCompletion: Budget-sized diff assessment delivers trusted policy, complete reconstructed planning inputs and material referenced evidence within declared bounds; qualifying scoped verdicts may approve; missing evidence and unavailable verdicts complete without fabricated approval; 120-cent run and 4000-cent daily reservation caps remain; current-head review, hosted measurements and native queue acceptance verified</title></rect>
-<text x="16" y="2728">ReviewerExecutionDeadline · Bound review execution and publish failures</text>
+<rect x="610.0" y="2681" width="62.0" height="22" rx="2" fill="#9b773f"><title>ReviewerSourcePages: Exact full-source MCP coverage and transport bounds pass; hosted review completes under the unchanged one-dollar cap; current-head approval and native queue acceptance pass</title></rect>
+<text x="16" y="2728">Pr403QueueSecurity · Repair PR 403 inherited queue security and process fix…</text>
 <text x="16" y="2742" fill="#66615b" font-size="10">active · jdharcourt</text>
-<rect x="610.0" y="2717" width="62.0" height="22" rx="2" fill="#9b773f"><title>ReviewerExecutionDeadline: Trusted execution deadline and explicit failure publication pass exact-head approval and native queue process coverage under unchanged 120-cent run and 4000-cent daily caps</title></rect>
-<text x="16" y="2764">ReviewerBudgetBootstrap · Bootstrap the authorized 120 cent review allowance</text>
+<rect x="610.0" y="2717" width="62.0" height="22" rx="2" fill="#9b773f"><title>Pr403QueueSecurity: Inherited CodeQL and process-fixture failures repaired; exact planning output regenerated; current-head PR CI and configured approval pass before reenrolment; fresh candidate acceptance remains required</title></rect>
+<text x="16" y="2764">ReviewerBudgetCompletion · Budget sized review completion and one dollar tw…</text>
 <text x="16" y="2778" fill="#66615b" font-size="10">active · jdharcourt</text>
-<rect x="610.0" y="2753" width="62.0" height="22" rx="2" fill="#9b773f"><title>ReviewerBudgetBootstrap: 120-cent run reservations retain the 4000-cent shared daily cap; exact-head configured approval and native queue acceptance pass</title></rect>
-<text x="16" y="2800">ReviewerDailyBudget100 · Raise the shared daily review allowance to one hun…</text>
+<rect x="610.0" y="2753" width="62.0" height="22" rx="2" fill="#9b773f"><title>ReviewerBudgetCompletion: Budget-sized diff assessment delivers trusted policy, complete reconstructed planning inputs and material referenced evidence within declared bounds; qualifying scoped verdicts may approve; missing evidence and unavailable verdicts complete without fabricated approval; 120-cent run and 4000-cent daily reservation caps remain; current-head review, hosted measurements and native queue acceptance verified</title></rect>
+<text x="16" y="2800">ReviewerExecutionDeadline · Bound review execution and publish failures</text>
 <text x="16" y="2814" fill="#66615b" font-size="10">active · jdharcourt</text>
-<rect x="610.0" y="2789" width="62.0" height="22" rx="2" fill="#9b773f"><title>ReviewerDailyBudget100: Trusted daily capacity is 10000 cents with existing usage and parallel reservations retained; run cap remains 120 cents; current-head review, CI and queue acceptance verified</title></rect>
-<text x="16" y="2836">ScopedChangedCodeApproval · Approve completed five point scoped changed cod…</text>
+<rect x="610.0" y="2789" width="62.0" height="22" rx="2" fill="#9b773f"><title>ReviewerExecutionDeadline: Trusted execution deadline and explicit failure publication pass exact-head approval and native queue process coverage under unchanged 120-cent run and 4000-cent daily caps</title></rect>
+<text x="16" y="2836">ReviewerBudgetBootstrap · Bootstrap the authorized 120 cent review allowance</text>
 <text x="16" y="2850" fill="#66615b" font-size="10">active · jdharcourt</text>
-<rect x="610.0" y="2825" width="62.0" height="22" rx="2" fill="#9b773f"><title>ScopedChangedCodeApproval: Completed 5/5 adaptive changed-code assessments approve despite declared coverage gaps; real blockers, unfinished execution, integrity, exact revision and queue gates remain enforced; current-head configured review and native process acceptance verified</title></rect>
-<text x="16" y="2872">Pr405QueueSecurity · Repair native dispatch queue security and integration …</text>
+<rect x="610.0" y="2825" width="62.0" height="22" rx="2" fill="#9b773f"><title>ReviewerBudgetBootstrap: 120-cent run reservations retain the 4000-cent shared daily cap; exact-head configured approval and native queue acceptance pass</title></rect>
+<text x="16" y="2872">ReviewerDailyBudget100 · Raise the shared daily review allowance to one hun…</text>
 <text x="16" y="2886" fill="#66615b" font-size="10">active · jdharcourt</text>
-<rect x="610.0" y="2861" width="62.0" height="22" rx="2" fill="#9b773f"><title>Pr405QueueSecurity: Current-head PR checks and configured approval pass; inherited CodeQL, stale planning, authentication-output and service-tier fixture failures repaired; fresh candidate acceptance remains required after requeue</title></rect>
-<text x="16" y="2908">ReviewRuntimeScannerIntegration · Integrate shared runtime isolation flags …</text>
+<rect x="610.0" y="2861" width="62.0" height="22" rx="2" fill="#9b773f"><title>ReviewerDailyBudget100: Trusted daily capacity is 10000 cents with existing usage and parallel reservations retained; run cap remains 120 cents; current-head review, CI and queue acceptance verified</title></rect>
+<text x="16" y="2908">ScopedChangedCodeApproval · Approve completed five point scoped changed cod…</text>
 <text x="16" y="2922" fill="#66615b" font-size="10">active · jdharcourt</text>
-<rect x="750.0" y="2897" width="62.0" height="22" rx="2" fill="#9b773f"><title>ReviewRuntimeScannerIntegration: Production isolation flags preserve direct MCP source/coverage mounts and model validation; real container and source delivery process checks pass; current-head configured approval, all PR CI and native queue acceptance pass</title></rect>
-<text x="16" y="2944">ReaderWriterSwarmDelivery · Coordinate complete reader and writer implement…</text>
-<text x="16" y="2958" fill="#66615b" font-size="10">active · Codex original session</text>
-<rect x="610.0" y="2933" width="62.0" height="22" rx="2" fill="#9b773f"><title>ReaderWriterSwarmDelivery: Every assigned increment has source-owner and generative implementation, revision-bound process and native acceptance, current PR approval and applicable CI; full parent CAD requirements remain explicit</title></rect>
-<text x="16" y="2980">SwarmSolidworksClosure · Implement SOLIDWORKS reader and writer semantic cl…</text>
-<text x="16" y="2994" fill="#66615b" font-size="10">active · Codex SOLIDWORKS worker</text>
-<rect x="1030.0" y="2969" width="62.0" height="22" rx="2" fill="#9b773f"><title>SwarmSolidworksClosure: Selected saved-part semantic and generative-writer increments preserve source ownership and pass SDK, held-out and measured editable-native acceptance</title></rect>
-<text x="16" y="3016">SwarmFusionClosure · Implement Fusion reader and writer semantic closure</text>
-<text x="16" y="3030" fill="#66615b" font-size="10">active · Codex Fusion worker</text>
-<rect x="1030.0" y="3005" width="62.0" height="22" rx="2" fill="#9b773f"><title>SwarmFusionClosure: Selected portable-reader and source-free writer increments pass complete semantic preservation, SDK/CLI compatibility and measured editable-native acceptance</title></rect>
-<text x="16" y="3052">SwarmSharedClosure · Implement shared conversion and independent native ver…</text>
-<text x="16" y="3066" fill="#66615b" font-size="10">active · Codex shared worker</text>
-<rect x="1100.0" y="3041" width="62.0" height="22" rx="2" fill="#9b773f"><title>SwarmSharedClosure: Shared correspondence and SDK/CLI publication pass real-process checks; each claimed native result binds exact candidates and healthy control/edit/restore/rebuild/save/reopen evidence</title></rect>
-<text x="16" y="3088">A16-DecodedReadWrite20261127 · Decoded SOLIDWORKS and Fusion SDK/CLI read w…</text>
-<text x="16" y="3102" fill="#66615b" font-size="10">active · Codex root</text>
-<rect x="1100.0" y="3077" width="62.0" height="22" rx="2" fill="#9b773f"><title>A16-DecodedReadWrite20261127: Every evidenced decoded family has complete semantic reads and donor free generative writes through SDK and CLI with independent target acceptance; full writing and native acceptance remain unfinished</title></rect>
-<text x="16" y="3124">A11-GeneratedOffsetSpan20261127 · Source free circular offset span generation</text>
-<text x="16" y="3138" fill="#66615b" font-size="10">active · Codex root</text>
-<rect x="610.0" y="3113" width="62.0" height="22" rx="2" fill="#9b773f"><title>A11-GeneratedOffsetSpan20261127: Complete generated field rules and native held out edit restore rebuild save and fresh reopen acceptance; current typed candidates and offline checks do not qualify native writing</title></rect>
-<text x="16" y="3160">A11-CircularStatePromotion20261127 · Circular typed state preservation and …</text>
-<text x="16" y="3174" fill="#66615b" font-size="10">active · Codex Fusion worker</text>
-<rect x="610.0" y="3149" width="62.0" height="22" rx="2" fill="#9b773f"><title>A11-CircularStatePromotion20261127: Exact generated candidates pass native lifecycle and full source preservation; neutral distance generation remains distinct and unfinished</title></rect>
-<text x="16" y="3196">A12-ReverseBlindBoss20261127 · Reversed cold blind boss reading and guarded…</text>
-<text x="16" y="3210" fill="#66615b" font-size="10">active · Codex SOLIDWORKS worker</text>
-<rect x="610.0" y="3185" width="62.0" height="22" rx="2" fill="#9b773f"><title>A12-ReverseBlindBoss20261127: Independent saved source grammar and editable generated native acceptance pass SDK and CLI; ghost body grammar cap provenance and native generated reverse acceptance remain unfinished</title></rect>
-<text x="16" y="3232">A11-DualDraftGeometry20261127 · Independent circular draft geometry and com…</text>
+<rect x="610.0" y="2897" width="62.0" height="22" rx="2" fill="#9b773f"><title>ScopedChangedCodeApproval: Completed 5/5 adaptive changed-code assessments approve despite declared coverage gaps; real blockers, unfinished execution, integrity, exact revision and queue gates remain enforced; current-head configured review and native process acceptance verified</title></rect>
+<text x="16" y="2944">Pr405QueueSecurity · Repair native dispatch queue security and integration …</text>
+<text x="16" y="2958" fill="#66615b" font-size="10">active · jdharcourt</text>
+<rect x="610.0" y="2933" width="62.0" height="22" rx="2" fill="#9b773f"><title>Pr405QueueSecurity: Current-head PR checks and configured approval pass; inherited CodeQL, stale planning, authentication-output and service-tier fixture failures repaired; fresh candidate acceptance remains required after requeue</title></rect>
+<text x="16" y="2980">ReviewRuntimeScannerIntegration · Integrate shared runtime isolation flags …</text>
+<text x="16" y="2994" fill="#66615b" font-size="10">active · jdharcourt</text>
+<rect x="750.0" y="2969" width="62.0" height="22" rx="2" fill="#9b773f"><title>ReviewRuntimeScannerIntegration: Production isolation flags preserve direct MCP source/coverage mounts and model validation; real container and source delivery process checks pass; current-head configured approval, all PR CI and native queue acceptance pass</title></rect>
+<text x="16" y="3016">ReaderWriterSwarmDelivery · Coordinate complete reader and writer implement…</text>
+<text x="16" y="3030" fill="#66615b" font-size="10">active · Codex original session</text>
+<rect x="610.0" y="3005" width="62.0" height="22" rx="2" fill="#9b773f"><title>ReaderWriterSwarmDelivery: Every assigned increment has source-owner and generative implementation, revision-bound process and native acceptance, current PR approval and applicable CI; full parent CAD requirements remain explicit</title></rect>
+<text x="16" y="3052">SwarmSolidworksClosure · Implement SOLIDWORKS reader and writer semantic cl…</text>
+<text x="16" y="3066" fill="#66615b" font-size="10">active · Codex SOLIDWORKS worker</text>
+<rect x="1030.0" y="3041" width="62.0" height="22" rx="2" fill="#9b773f"><title>SwarmSolidworksClosure: Selected saved-part semantic and generative-writer increments preserve source ownership and pass SDK, held-out and measured editable-native acceptance</title></rect>
+<text x="16" y="3088">SwarmFusionClosure · Implement Fusion reader and writer semantic closure</text>
+<text x="16" y="3102" fill="#66615b" font-size="10">active · Codex Fusion worker</text>
+<rect x="1030.0" y="3077" width="62.0" height="22" rx="2" fill="#9b773f"><title>SwarmFusionClosure: Selected portable-reader and source-free writer increments pass complete semantic preservation, SDK/CLI compatibility and measured editable-native acceptance</title></rect>
+<text x="16" y="3124">SwarmSharedClosure · Implement shared conversion and independent native ver…</text>
+<text x="16" y="3138" fill="#66615b" font-size="10">active · Codex shared worker</text>
+<rect x="1100.0" y="3113" width="62.0" height="22" rx="2" fill="#9b773f"><title>SwarmSharedClosure: Shared correspondence and SDK/CLI publication pass real-process checks; each claimed native result binds exact candidates and healthy control/edit/restore/rebuild/save/reopen evidence</title></rect>
+<text x="16" y="3160">A16-DecodedReadWrite20261127 · Decoded SOLIDWORKS and Fusion SDK/CLI read w…</text>
+<text x="16" y="3174" fill="#66615b" font-size="10">active · Codex root</text>
+<rect x="1100.0" y="3149" width="62.0" height="22" rx="2" fill="#9b773f"><title>A16-DecodedReadWrite20261127: Every evidenced decoded family has complete semantic reads and donor free generative writes through SDK and CLI with independent target acceptance; full writing and native acceptance remain unfinished</title></rect>
+<text x="16" y="3196">A11-GeneratedOffsetSpan20261127 · Source free circular offset span generation</text>
+<text x="16" y="3210" fill="#66615b" font-size="10">active · Codex root</text>
+<rect x="610.0" y="3185" width="62.0" height="22" rx="2" fill="#9b773f"><title>A11-GeneratedOffsetSpan20261127: Complete generated field rules and native held out edit restore rebuild save and fresh reopen acceptance; current typed candidates and offline checks do not qualify native writing</title></rect>
+<text x="16" y="3232">A11-CircularStatePromotion20261127 · Circular typed state preservation and …</text>
 <text x="16" y="3246" fill="#66615b" font-size="10">active · Codex Fusion worker</text>
-<rect x="610.0" y="3221" width="62.0" height="22" rx="2" fill="#9b773f"><title>A11-DualDraftGeometry20261127: Analytic independent side geometry complete mass tensors and archive counterexamples pass while complete source identity snapshot material and scene gates remain mandatory</title></rect>
-<text x="16" y="3268">A11-DualDraftRead20261127 · Bounded independent XY circular draft SDK/CLI r…</text>
-<text x="16" y="3282" fill="#66615b" font-size="10">active · Codex root</text>
-<rect x="680.0" y="3257" width="62.0" height="22" rx="2" fill="#9b773f"><title>A11-DualDraftRead20261127: Full bounded parameter identity live history snapshots auxiliary checks and source backed SDK/CLI proof; writing and native acceptance remain unfinished</title></rect>
-<text x="16" y="3304">A11-DualDraftFrame20261127 · Source selected principal XZ circular draft re…</text>
-<text x="16" y="3318" fill="#66615b" font-size="10">active · Codex root</text>
-<rect x="750.0" y="3293" width="62.0" height="22" rx="2" fill="#9b773f"><title>A11-DualDraftFrame20261127: Actual frame ownership world geometry mass strict SDK/CLI reads preserved XY controls and encoded counterexamples; arbitrary frames writing and target acceptance remain unfinished</title></rect>
-<text x="16" y="3340">A12-ColdCliParity20261127 · Exact measured SOLIDWORKS cold read SDK/CLI parity</text>
+<rect x="610.0" y="3221" width="62.0" height="22" rx="2" fill="#9b773f"><title>A11-CircularStatePromotion20261127: Exact generated candidates pass native lifecycle and full source preservation; neutral distance generation remains distinct and unfinished</title></rect>
+<text x="16" y="3268">A12-ReverseBlindBoss20261127 · Reversed cold blind boss reading and guarded…</text>
+<text x="16" y="3282" fill="#66615b" font-size="10">active · Codex SOLIDWORKS worker</text>
+<rect x="610.0" y="3257" width="62.0" height="22" rx="2" fill="#9b773f"><title>A12-ReverseBlindBoss20261127: Independent saved source grammar and editable generated native acceptance pass SDK and CLI; ghost body grammar cap provenance and native generated reverse acceptance remain unfinished</title></rect>
+<text x="16" y="3304">A11-DualDraftGeometry20261127 · Independent circular draft geometry and com…</text>
+<text x="16" y="3318" fill="#66615b" font-size="10">active · Codex Fusion worker</text>
+<rect x="610.0" y="3293" width="62.0" height="22" rx="2" fill="#9b773f"><title>A11-DualDraftGeometry20261127: Analytic independent side geometry complete mass tensors and archive counterexamples pass while complete source identity snapshot material and scene gates remain mandatory</title></rect>
+<text x="16" y="3340">A11-DualDraftRead20261127 · Bounded independent XY circular draft SDK/CLI r…</text>
 <text x="16" y="3354" fill="#66615b" font-size="10">active · Codex root</text>
-<rect x="610.0" y="3329" width="62.0" height="22" rx="2" fill="#9b773f"><title>A12-ColdCliParity20261127: Archive process parity exact measured hashes stale and missing receipt refusals unchanged destinations and current head checks; no new native acceptance</title></rect>
-<text x="16" y="3376">A11-RimFilletRead20261127 · Bounded constant top circular rim fillet reading</text>
+<rect x="680.0" y="3329" width="62.0" height="22" rx="2" fill="#9b773f"><title>A11-DualDraftRead20261127: Full bounded parameter identity live history snapshots auxiliary checks and source backed SDK/CLI proof; writing and native acceptance remain unfinished</title></rect>
+<text x="16" y="3376">A11-DualDraftFrame20261127 · Source selected principal XZ circular draft re…</text>
 <text x="16" y="3390" fill="#66615b" font-size="10">active · Codex root</text>
-<rect x="610.0" y="3365" width="62.0" height="22" rx="2" fill="#9b773f"><title>A11-RimFilletRead20261127: Full 22 source graph parameter physical selection live snapshot mass material and scene proof plus SDK/CLI and malformed neutral refusal checks; writer generation and new native lifecycle acceptance remain unfinished</title></rect>
-<text x="16" y="3412">A05c-FusionOffsetReader20261127 · Bounded signed offset circular SDK and CL…</text>
-<text x="16" y="3426" fill="#66615b" font-size="10">checking · jdharcourt / Codex root</text>
-<rect x="610.0" y="3401" width="62.0" height="22" rx="2" fill="#9b773f"><title>A05c-FusionOffsetReader20261127: Current-head CI and configured approval for the recorded bounded read-only source reader; broader frames, writing and editable target conversion remain unfinished</title></rect>
-<text x="16" y="3448">QueueEarlyRegression20261201 · Catch recurring queue regressions on PRs and…</text>
-<text x="16" y="3462" fill="#66615b" font-size="10">active · jdharcourt</text>
-<rect x="610.0" y="3437" width="62.0" height="22" rx="2" fill="#9b773f"><title>QueueEarlyRegression20261201: Reviewer regression processes and Bandit execute on PRs; smaller runtime-planned queue shards preserve complete candidate coverage; current-head PR checks and configured approval pass</title></rect>
-<text x="16" y="3484">A16-ConversionContracts20261202 · Run serialization and conversion compatib…</text>
-<text x="16" y="3498" fill="#66615b" font-size="10">active · Codex root</text>
-<rect x="610.0" y="3473" width="62.0" height="22" rx="2" fill="#9b773f"><title>A16-ConversionContracts20261202: Repair exact registry contracts and require the complete selected serialization SDK JSON and CLI refusal modules in PR CI while preserving complete native queue acceptance</title></rect>
-<text x="16" y="3520">QueueScannerConcurrency20261203 · Start independent queue security scans al…</text>
+<rect x="750.0" y="3365" width="62.0" height="22" rx="2" fill="#9b773f"><title>A11-DualDraftFrame20261127: Actual frame ownership world geometry mass strict SDK/CLI reads preserved XY controls and encoded counterexamples; arbitrary frames writing and target acceptance remain unfinished</title></rect>
+<text x="16" y="3412">A12-ColdCliParity20261127 · Exact measured SOLIDWORKS cold read SDK/CLI parity</text>
+<text x="16" y="3426" fill="#66615b" font-size="10">active · Codex root</text>
+<rect x="610.0" y="3401" width="62.0" height="22" rx="2" fill="#9b773f"><title>A12-ColdCliParity20261127: Archive process parity exact measured hashes stale and missing receipt refusals unchanged destinations and current head checks; no new native acceptance</title></rect>
+<text x="16" y="3448">A11-RimFilletRead20261127 · Bounded constant top circular rim fillet reading</text>
+<text x="16" y="3462" fill="#66615b" font-size="10">active · Codex root</text>
+<rect x="610.0" y="3437" width="62.0" height="22" rx="2" fill="#9b773f"><title>A11-RimFilletRead20261127: Full 22 source graph parameter physical selection live snapshot mass material and scene proof plus SDK/CLI and malformed neutral refusal checks; writer generation and new native lifecycle acceptance remain unfinished</title></rect>
+<text x="16" y="3484">A05c-FusionOffsetReader20261127 · Bounded signed offset circular SDK and CL…</text>
+<text x="16" y="3498" fill="#66615b" font-size="10">checking · jdharcourt / Codex root</text>
+<rect x="610.0" y="3473" width="62.0" height="22" rx="2" fill="#9b773f"><title>A05c-FusionOffsetReader20261127: Current-head CI and configured approval for the recorded bounded read-only source reader; broader frames, writing and editable target conversion remain unfinished</title></rect>
+<text x="16" y="3520">QueueEarlyRegression20261201 · Catch recurring queue regressions on PRs and…</text>
 <text x="16" y="3534" fill="#66615b" font-size="10">active · jdharcourt</text>
-<rect x="610.0" y="3509" width="62.0" height="22" rx="2" fill="#9b773f"><title>QueueScannerConcurrency20261203: Current-head PR CI and configured approval; candidate acceptance measured separately</title></rect>
-<text x="16" y="3556">CodeQualityRuntime20261203 · Repair confirmed scene probe and optimized ver…</text>
-<text x="16" y="3570" fill="#66615b" font-size="10">active · jdharcourt</text>
-<rect x="610.0" y="3545" width="62.0" height="22" rx="2" fill="#9b773f"><title>CodeQualityRuntime20261203: Scene probe reaches wire decoding and focused verification executes under optimized Python; current-head CI and configured review pass</title></rect>
-<text x="16" y="3592">SbomCliQueue20261203 · Repair locked CycloneDX command compatibility before…</text>
-<text x="16" y="3606" fill="#66615b" font-size="10">complete · jdharcourt</text>
-<rect x="610.0" y="3581" width="62.0" height="22" rx="2" fill="#526d50"><title>SbomCliQueue20261203: Locked runtime SBOM generation passes on PRs and both unchanged heavy scanner gates pass on the queue candidate before merge</title></rect>
-<text x="16" y="3628">CheckovQueue20261203 · Integrate the Checkov dependency update after accept…</text>
+<rect x="610.0" y="3509" width="62.0" height="22" rx="2" fill="#9b773f"><title>QueueEarlyRegression20261201: Reviewer regression processes and Bandit execute on PRs; smaller runtime-planned queue shards preserve complete candidate coverage; current-head PR checks and configured approval pass</title></rect>
+<text x="16" y="3556">A16-ConversionContracts20261202 · Run serialization and conversion compatib…</text>
+<text x="16" y="3570" fill="#66615b" font-size="10">active · Codex root</text>
+<rect x="610.0" y="3545" width="62.0" height="22" rx="2" fill="#9b773f"><title>A16-ConversionContracts20261202: Repair exact registry contracts and require the complete selected serialization SDK JSON and CLI refusal modules in PR CI while preserving complete native queue acceptance</title></rect>
+<text x="16" y="3592">QueueScannerConcurrency20261203 · Start independent queue security scans al…</text>
+<text x="16" y="3606" fill="#66615b" font-size="10">active · jdharcourt</text>
+<rect x="610.0" y="3581" width="62.0" height="22" rx="2" fill="#9b773f"><title>QueueScannerConcurrency20261203: Current-head PR CI and configured approval; candidate acceptance measured separately</title></rect>
+<text x="16" y="3628">CodeQualityRuntime20261203 · Repair confirmed scene probe and optimized ver…</text>
 <text x="16" y="3642" fill="#66615b" font-size="10">active · jdharcourt</text>
-<rect x="680.0" y="3617" width="62.0" height="22" rx="2" fill="#9b773f"><title>CheckovQueue20261203: Checkov 3.4.11 and its required locked dependencies preserve accepted scanner compatibility and pass fresh PR gates and complete native queue acceptance</title></rect>
-<text x="16" y="3664">PrQueueTimingProbe20261203 · Measure unchanged PR CI and merge-queue paths …</text>
-<text x="16" y="3678" fill="#66615b" font-size="10">active · jdharcourt</text>
-<rect x="610.0" y="3653" width="62.0" height="22" rx="2" fill="#9b773f"><title>PrQueueTimingProbe20261203: Exact final-head PR checks and configured approval plus measured native queue candidate acceptance; disclose timings, reuse and retries without claiming general speedup</title></rect>
-<text x="16" y="3700">NativeQueueFanout20261203 · Shorten native queue work through eight-way exa…</text>
+<rect x="610.0" y="3617" width="62.0" height="22" rx="2" fill="#9b773f"><title>CodeQualityRuntime20261203: Scene probe reaches wire decoding and focused verification executes under optimized Python; current-head CI and configured review pass</title></rect>
+<text x="16" y="3664">SbomCliQueue20261203 · Repair locked CycloneDX command compatibility before…</text>
+<text x="16" y="3678" fill="#66615b" font-size="10">complete · jdharcourt</text>
+<rect x="610.0" y="3653" width="62.0" height="22" rx="2" fill="#526d50"><title>SbomCliQueue20261203: Locked runtime SBOM generation passes on PRs and both unchanged heavy scanner gates pass on the queue candidate before merge</title></rect>
+<text x="16" y="3700">CheckovQueue20261203 · Integrate the Checkov dependency update after accept…</text>
 <text x="16" y="3714" fill="#66615b" font-size="10">active · jdharcourt</text>
-<rect x="610.0" y="3689" width="62.0" height="22" rx="2" fill="#9b773f"><title>NativeQueueFanout20261203: Current-head PR processes and configured approval; new candidate measurements establish any actual timing gain</title></rect>
-<text x="16" y="3736">ReviewerAdaptivePriority · Prioritize coherent important code within adapti…</text>
+<rect x="680.0" y="3689" width="62.0" height="22" rx="2" fill="#9b773f"><title>CheckovQueue20261203: Checkov 3.4.11 and its required locked dependencies preserve accepted scanner compatibility and pass fresh PR gates and complete native queue acceptance</title></rect>
+<text x="16" y="3736">PrQueueTimingProbe20261203 · Measure unchanged PR CI and merge-queue paths …</text>
 <text x="16" y="3750" fill="#66615b" font-size="10">active · jdharcourt</text>
-<rect x="610.0" y="3725" width="62.0" height="22" rx="2" fill="#9b773f"><title>ReviewerAdaptivePriority: Scoped production collector prioritizes security and executable source, retains complete small changes, deduplicates available planning snapshots, and passes current-head CI and configured review; hosted spending quality remains separately measured</title></rect>
-<text x="16" y="3772">OfflinePartCorpusReplay · Offline replay delivery</text>
-<text x="16" y="3786" fill="#66615b" font-size="10">complete · jdharcourt</text>
-<rect x="750.0" y="3761" width="62.0" height="22" rx="2" fill="#526d50"><title>OfflinePartCorpusReplay: Verified archive, CI and approval</title></rect>
-<text x="16" y="3808">OfflinePartReplayDecode · Offline replay</text>
-<text x="16" y="3822" fill="#66615b" font-size="10">complete · jdharcourt</text>
-<rect x="750.0" y="3797" width="62.0" height="22" rx="2" fill="#526d50"><title>OfflinePartReplayDecode: 79 verified decodes</title></rect>
-<text x="16" y="3844">OfflineSemanticInventory · Gap inventory</text>
+<rect x="610.0" y="3725" width="62.0" height="22" rx="2" fill="#9b773f"><title>PrQueueTimingProbe20261203: Exact final-head PR checks and configured approval plus measured native queue candidate acceptance; disclose timings, reuse and retries without claiming general speedup</title></rect>
+<text x="16" y="3772">NativeQueueFanout20261203 · Shorten native queue work through eight-way exa…</text>
+<text x="16" y="3786" fill="#66615b" font-size="10">active · jdharcourt</text>
+<rect x="610.0" y="3761" width="62.0" height="22" rx="2" fill="#9b773f"><title>NativeQueueFanout20261203: Current-head PR processes and configured approval; new candidate measurements establish any actual timing gain</title></rect>
+<text x="16" y="3808">ReviewerAdaptivePriority · Prioritize coherent important code within adapti…</text>
+<text x="16" y="3822" fill="#66615b" font-size="10">active · jdharcourt</text>
+<rect x="610.0" y="3797" width="62.0" height="22" rx="2" fill="#9b773f"><title>ReviewerAdaptivePriority: Scoped production collector prioritizes security and executable source, retains complete small changes, deduplicates available planning snapshots, and passes current-head CI and configured review; hosted spending quality remains separately measured</title></rect>
+<text x="16" y="3844">OfflinePartCorpusReplay · Offline replay delivery</text>
 <text x="16" y="3858" fill="#66615b" font-size="10">complete · jdharcourt</text>
-<rect x="820.0" y="3833" width="62.0" height="22" rx="2" fill="#526d50"><title>OfflineSemanticInventory: Verified gap ledger</title></rect>
-<text x="16" y="3880">SolidWorksNativeSemanticRepair · Repair native feature and sketch semantic …</text>
-<text x="16" y="3894" fill="#66615b" font-size="10">active · Stephen316</text>
-<rect x="820.0" y="3869" width="62.0" height="22" rx="2" fill="#9b773f"><title>SolidWorksNativeSemanticRepair: Recorded P03 and generated polygon candidates pass fresh controlled native semantic verification and process regressions retain negative coverage</title></rect>
-<text x="16" y="3916">SolidWorksResidentReader · Keep one reader process for the complete decode …</text>
-<text x="16" y="3930" fill="#66615b" font-size="10">active · Stephen316</text>
-<rect x="820.0" y="3905" width="62.0" height="22" rx="2" fill="#9b773f"><title>SolidWorksResidentReader: Same owned reader PID and one SDK initialization across files and separate chunk requests, unchanged decoded documents, recoverable request errors, fatal source drift, bounded protocol and verified EOF/parent cleanup, complete process suite and current-head PR gates</title></rect>
-<text x="16" y="3952">SolidWorksSerialTen · Ten serial reader writer native research runs</text>
-<text x="16" y="3966" fill="#66615b" font-size="10">checking · Stephen316</text>
-<rect x="820.0" y="3941" width="62.0" height="22" rx="2" fill="#9b773f"><title>SolidWorksSerialTen: Ten supported cold line-loop blind-boss runs execute serially with an independent native-built original and edited control, resident decode receipts, two generated candidates, fresh native comparison, dimension edits and reopen evidence, and exact stage outcomes</title></rect>
-<text x="16" y="3988">SolidWorksCatalogueResident · Share the resident reader across automatic SO…</text>
+<rect x="750.0" y="3833" width="62.0" height="22" rx="2" fill="#526d50"><title>OfflinePartCorpusReplay: Verified archive, CI and approval</title></rect>
+<text x="16" y="3880">OfflinePartReplayDecode · Offline replay</text>
+<text x="16" y="3894" fill="#66615b" font-size="10">complete · jdharcourt</text>
+<rect x="750.0" y="3869" width="62.0" height="22" rx="2" fill="#526d50"><title>OfflinePartReplayDecode: 79 verified decodes</title></rect>
+<text x="16" y="3916">OfflineSemanticInventory · Gap inventory</text>
+<text x="16" y="3930" fill="#66615b" font-size="10">complete · jdharcourt</text>
+<rect x="820.0" y="3905" width="62.0" height="22" rx="2" fill="#526d50"><title>OfflineSemanticInventory: Verified gap ledger</title></rect>
+<text x="16" y="3952">SolidWorksNativeSemanticRepair · Repair native feature and sketch semantic …</text>
+<text x="16" y="3966" fill="#66615b" font-size="10">active · Stephen316</text>
+<rect x="820.0" y="3941" width="62.0" height="22" rx="2" fill="#9b773f"><title>SolidWorksNativeSemanticRepair: Recorded P03 and generated polygon candidates pass fresh controlled native semantic verification and process regressions retain negative coverage</title></rect>
+<text x="16" y="3988">SolidWorksResidentReader · Keep one reader process for the complete decode …</text>
 <text x="16" y="4002" fill="#66615b" font-size="10">active · Stephen316</text>
-<rect x="890.0" y="3977" width="62.0" height="22" rx="2" fill="#9b773f"><title>SolidWorksCatalogueResident: Full contract and unresolved scope retained in History</title></rect>
-<text x="16" y="4024">SavedEditReaderRepair · Repair native saved blind prism reader</text>
+<rect x="820.0" y="3977" width="62.0" height="22" rx="2" fill="#9b773f"><title>SolidWorksResidentReader: Same owned reader PID and one SDK initialization across files and separate chunk requests, unchanged decoded documents, recoverable request errors, fatal source drift, bounded protocol and verified EOF/parent cleanup, complete process suite and current-head PR gates</title></rect>
+<text x="16" y="4024">SolidWorksSerialTen · Ten serial reader writer native research runs</text>
 <text x="16" y="4038" fill="#66615b" font-size="10">checking · Stephen316</text>
-<rect x="820.0" y="4013" width="62.0" height="22" rx="2" fill="#9b773f"><title>SavedEditReaderRepair: Full contract and unresolved scope retained in History</title></rect>
-<text x="16" y="4060">DecodingResearchCi · Research artifact checks with full candidate acceptance</text>
-<text x="16" y="4074" fill="#66615b" font-size="10">active · jdharcourt</text>
-<rect x="610.0" y="4049" width="62.0" height="22" rx="2" fill="#9b773f"><title>DecodingResearchCi: Trusted complete candidate classification adds artifact and diff plus history secret checks for research; all product platform security and SBOM gates remain required apart from the explicit conditional PR CodeQL policy; real process coverage and current-head CI and configured review</title></rect>
-<text x="16" y="4096">CadCampaign20261204 · Multi-family SOLIDWORKS and Fusion deterministic deco…</text>
-<text x="16" y="4110" fill="#66615b" font-size="10">active · jdharcourt</text>
-<rect x="820.0" y="4085" width="62.0" height="22" rx="2" fill="#9b773f"><title>CadCampaign20261204: Select non-overlapping qualified feature boundary, record independent discovery and holdout cases, fully decode and verify every selected case with native controls, then publish decoded data with current-head approved PR</title></rect>
-<text x="16" y="4132">CadCampaignFusionBuilders · Eight selected Fusion capture builders and veri…</text>
+<rect x="820.0" y="4013" width="62.0" height="22" rx="2" fill="#9b773f"><title>SolidWorksSerialTen: Ten supported cold line-loop blind-boss runs execute serially with an independent native-built original and edited control, resident decode receipts, two generated candidates, fresh native comparison, dimension edits and reopen evidence, and exact stage outcomes</title></rect>
+<text x="16" y="4060">SolidWorksCatalogueResident · Share the resident reader across automatic SO…</text>
+<text x="16" y="4074" fill="#66615b" font-size="10">active · Stephen316</text>
+<rect x="890.0" y="4049" width="62.0" height="22" rx="2" fill="#9b773f"><title>SolidWorksCatalogueResident: Full contract and unresolved scope retained in History</title></rect>
+<text x="16" y="4096">SavedEditReaderRepair · Repair native saved blind prism reader</text>
+<text x="16" y="4110" fill="#66615b" font-size="10">checking · Stephen316</text>
+<rect x="820.0" y="4085" width="62.0" height="22" rx="2" fill="#9b773f"><title>SavedEditReaderRepair: Full contract and unresolved scope retained in History</title></rect>
+<text x="16" y="4132">DecodingResearchCi · Research artifact checks with full candidate acceptance</text>
 <text x="16" y="4146" fill="#66615b" font-size="10">active · jdharcourt</text>
-<rect x="820.0" y="4121" width="62.0" height="22" rx="2" fill="#9b773f"><title>CadCampaignFusionBuilders: Working native builders and independent expectation/readback verifiers with process checks and root-executed native capture/decode evidence; all unverified states remain explicit</title></rect>
-<text x="16" y="4168">CadCampaignReferenceBuilders · Sixteen selected SOLIDWORKS reference and pl…</text>
+<rect x="610.0" y="4121" width="62.0" height="22" rx="2" fill="#9b773f"><title>DecodingResearchCi: Trusted complete candidate classification adds artifact and diff plus history secret checks for research; all product platform security and SBOM gates remain required apart from the explicit conditional PR CodeQL policy; real process coverage and current-head CI and configured review</title></rect>
+<text x="16" y="4168">CadCampaign20261204 · Multi-family SOLIDWORKS and Fusion deterministic deco…</text>
 <text x="16" y="4182" fill="#66615b" font-size="10">active · jdharcourt</text>
-<rect x="820.0" y="4157" width="62.0" height="22" rx="2" fill="#9b773f"><title>CadCampaignReferenceBuilders: Working native builders and independent expectation/readback verifiers with process checks and root-executed native capture/decode evidence; all unverified states remain explicit</title></rect>
-<text x="16" y="4204">PR491ConflictRepair · Integrate reserved recipe status planning with main</text>
+<rect x="820.0" y="4157" width="62.0" height="22" rx="2" fill="#9b773f"><title>CadCampaign20261204: Select non-overlapping qualified feature boundary, record independent discovery and holdout cases, fully decode and verify every selected case with native controls, then publish decoded data with current-head approved PR</title></rect>
+<text x="16" y="4204">CadCampaignFusionBuilders · Eight selected Fusion capture builders and veri…</text>
 <text x="16" y="4218" fill="#66615b" font-size="10">active · jdharcourt</text>
-<rect x="680.0" y="4193" width="62.0" height="22" rx="2" fill="#9b773f"><title>PR491ConflictRepair: Reconstructed planning and current-head CI and configured review preserve the bounded recipe classification; all native requirements remain separate</title></rect>
-<text x="16" y="4240">SolidWorksDesktopReaderWriterBatch · Batch native builds and fresh reopens</text>
-<text x="16" y="4254" fill="#66615b" font-size="10">active · Stephen316</text>
-<rect x="890.0" y="4229" width="62.0" height="22" rx="2" fill="#9b773f"><title>SolidWorksDesktopReaderWriterBatch: Matched timings, edit receipts and owned exits</title></rect>
-<text x="16" y="4276">DecodingPrCodeql · Selective CodeQL scanning for decoding pull requests</text>
+<rect x="820.0" y="4193" width="62.0" height="22" rx="2" fill="#9b773f"><title>CadCampaignFusionBuilders: Working native builders and independent expectation/readback verifiers with process checks and root-executed native capture/decode evidence; all unverified states remain explicit</title></rect>
+<text x="16" y="4240">CadCampaignReferenceBuilders · Sixteen selected SOLIDWORKS reference and pl…</text>
+<text x="16" y="4254" fill="#66615b" font-size="10">active · jdharcourt</text>
+<rect x="820.0" y="4229" width="62.0" height="22" rx="2" fill="#9b773f"><title>CadCampaignReferenceBuilders: Working native builders and independent expectation/readback verifiers with process checks and root-executed native capture/decode evidence; all unverified states remain explicit</title></rect>
+<text x="16" y="4276">PR491ConflictRepair · Integrate reserved recipe status planning with main</text>
 <text x="16" y="4290" fill="#66615b" font-size="10">active · jdharcourt</text>
-<rect x="680.0" y="4265" width="62.0" height="22" rx="2" fill="#9b773f"><title>DecodingPrCodeql: Separate trusted CodeQL decoding policy includes production decoders and related companions while the queue research policy remains narrower; other PRs retain five language analyses before enrollment; queue and post-merge pushes skip duplicate CodeQL; explicit manual audits and other queue scanners retain their policy; managed replacement activated only after merged workflow verification</title></rect>
-<text x="16" y="4312">A08c-MoveBody · Move</text>
-<text x="16" y="4326" fill="#66615b" font-size="10">checking · Stephen316</text>
-<rect x="610.0" y="4301" width="62.0" height="22" rx="2" fill="#9b773f"><title>A08c-MoveBody: See source</title></rect>
+<rect x="680.0" y="4265" width="62.0" height="22" rx="2" fill="#9b773f"><title>PR491ConflictRepair: Reconstructed planning and current-head CI and configured review preserve the bounded recipe classification; all native requirements remain separate</title></rect>
+<text x="16" y="4312">SolidWorksDesktopReaderWriterBatch · Batch native builds and fresh reopens</text>
+<text x="16" y="4326" fill="#66615b" font-size="10">active · Stephen316</text>
+<rect x="890.0" y="4301" width="62.0" height="22" rx="2" fill="#9b773f"><title>SolidWorksDesktopReaderWriterBatch: Matched timings, edit receipts and owned exits</title></rect>
+<text x="16" y="4348">DecodingPrCodeql · Selective CodeQL scanning for decoding pull requests</text>
+<text x="16" y="4362" fill="#66615b" font-size="10">active · jdharcourt</text>
+<rect x="680.0" y="4337" width="62.0" height="22" rx="2" fill="#9b773f"><title>DecodingPrCodeql: Separate trusted CodeQL decoding policy includes production decoders and related companions while the queue research policy remains narrower; other PRs retain five language analyses before enrollment; queue and post-merge pushes skip duplicate CodeQL; explicit manual audits and other queue scanners retain their policy; managed replacement activated only after merged workflow verification</title></rect>
+<text x="16" y="4384">A08c-MoveBody · Move</text>
+<text x="16" y="4398" fill="#66615b" font-size="10">checking · Stephen316</text>
+<rect x="610.0" y="4373" width="62.0" height="22" rx="2" fill="#9b773f"><title>A08c-MoveBody: See source</title></rect>
 </g></svg>

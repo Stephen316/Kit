@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "cases": [
+    {
+      "application": "solidworks",
+      "feature": "family:extrude:up-to-geometry-extrude",
+      "parameters": {"diameter_mm": 19.261, "plane_z_mm": 30.0},
+      "options": {"basis": "XY", "direction": 1, "variant": "baseline"}
+    },
+    {
+      "application": "solidworks",
+      "feature": "family:extrude:up-to-geometry-extrude",
+      "parameters": {"diameter_mm": 19.672, "plane_z_mm": 30.0},
+      "options": {"basis": "XY", "direction": 1, "variant": "baseline"}
+    }
+  ]
+}

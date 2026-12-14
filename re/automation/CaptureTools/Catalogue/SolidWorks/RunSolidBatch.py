@@ -29,6 +29,8 @@ def RunSolidBatch(Cases, OutputDirectory, HostConfig, Revision=None, WaitCheck=N
         - {"interop_assembly", "executable", "phase_seconds", "native_environment", "verification_mode", "routine_queue", "desktop_workers", "desktop_group_size", "desktop_schedule", "desktop_learned_commit_margin", "desktop_oracle_wait_seconds"}
     ):
         raise ValueError("SOLIDWORKS host requires executable and interop paths")
+    from InferenceGrid.Authoring.RoutineFallback import FreshSolidHost
+    HostConfig = FreshSolidHost(HostConfig)
     if "native_environment" in HostConfig:
         ValidateNative(HostConfig["native_environment"])
     for PathName in ("interop_assembly", "executable"):

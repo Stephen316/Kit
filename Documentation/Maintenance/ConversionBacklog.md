@@ -125,6 +125,17 @@ This task does not change the supported format boundary or close B14 release qua
 
 ## Important gap boundaries
 
+### B13-SW-CAPTURE-QUEUE-20261209
+
+The Sol implementation session owns the separate `fix/solidworks-routine-shutdown` delivery.
+Its scope is owned routine shutdown, sealed forced-cleanup recovery and sustained native capture queue operation.
+It depends on the licensed serialized oracle and the pinned catalogue tools.
+Exit requires the Windows process regression, relevant existing local tests and a receipt for the deployed candidate pin.
+The operator reports remote CI unavailable and authorizes deployment after those local checks.
+The 128-case queue and its six reserved property controls remain research work.
+No feature-semantic, writer or native conversion acceptance milestone is complete.
+[Change entry](../Changes/Research/Workers/SolidWorks/Operations/RoutineShutdownRecovery.md)
+
 ### B08-SW-ASSEMBLY-TESSELLATION
 
 The reader verification swarm owns the SOLIDWORKS assembly inspection repair
@@ -664,6 +675,13 @@ Keep remaining gaps, parked tasks and limitations visible.
 
 ## Immediate handoff
 
+Task `A08c-CircleDriving` repairs fractional SOLIDWORKS research circle authoring under the [automation register](../Reference/Research/AutomationSteps.md#status-and-ownership).
+The circle repair implementation agent owns `fix/recipe-circle-driving-20261210`, delivered in [PR #565](https://github.com/TryUniCAD/Kit/pull/565).
+Dependencies are the pinned Run04 evidence and an exclusive native replay window.
+Local Windows checks are the requested implementation gate because GitHub Actions is reported unavailable.
+Fresh native acceptance remains pending; B02, B03, B05 and the production snapshot remain unchanged.
+See [circle driving](../Changes/Research/Workers/SolidWorks/Authoring/RecipeCircleDriving.md).
+
 `A06g-BulkDecodedComparison` delivered the standalone command in [PR #273](https://github.com/TryUniCAD/Kit/pull/273), merged as `12b98c78`.
 It depends on the existing semantic comparator and codec and reads decoded JSON without running either decoder.
 The [owning register](../Reference/Research/AutomationSteps.md#a06g-bulkdecodedcomparison-standalone-bulk-command) links the final process evidence and queue acceptance.
@@ -923,6 +941,15 @@ The eight original catalogue PRs were closed unmerged after verified inclusion i
 The integration remains checking, with current-head C# source repairs and fresh CI/review pending.
 
 ## Native build failure diagnostics
+
+### B13-SW-COMBINED-PIN-20261210
+
+The combined-pin implementation sub-agent owns [draft PR #566](https://github.com/TryUniCAD/Kit/pull/566).
+This child of B13-SW-CAPTURE-QUEUE-20261209 and A08c-CircleDriving combines the implementations from PRs #564 and #565.
+Dependencies are local Windows regression evidence, preserved Run04 ownership and the serialized native oracle.
+The [combined capture entry](../Changes/Research/Workers/SolidWorks/Operations/CombinedCapturePin.md) records the immutable source and prepared successor cohorts.
+Exit requires a tested immutable pin, supported successor replacement, a clean first native settlement, strict circle measurement and the sealed deployment receipt.
+Native acceptance remains pending while Run04 owns the oracle; broader programme requirements remain open.
 
 Task `A08c-SolidWorksPrimaryFailure` is active under the [automation register](../Reference/Research/AutomationSteps.md).
 Codex owns [PR #489](https://github.com/TryUniCAD/Kit/pull/489) on `codex/catalogue-primary-failure`, depending on PR #478's configured failure recorder.

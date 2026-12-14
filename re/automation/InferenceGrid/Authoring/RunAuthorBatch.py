@@ -215,9 +215,11 @@ def FinishAuthor(
         # both native coordinators must remain alive while the independent decoder pool executes
         def CheckOwners():
             if SolidOwner is not None and SolidOwner.poll() is not None:
-                raise RuntimeError(
-                    "persistent SOLIDWORKS owner exited; inspect SolidWorksQueue"
-                )
+                from InferenceGrid.Authoring.RoutineFallback import MarkFallback
+                if not MarkFallback(Directory, SolidOwner.poll()):
+                    raise RuntimeError(
+                        "persistent SOLIDWORKS owner exited; inspect SolidWorksQueue"
+                    )
             if GuardValue is not None:
                 GuardValue.CheckAlive()
 
