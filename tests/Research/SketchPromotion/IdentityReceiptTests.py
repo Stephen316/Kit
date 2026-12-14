@@ -12,7 +12,7 @@ def CheckReceipts() -> None:
     with TempFiles.TemporaryDirectory() as TempPath:
         OutputPath = FilePath(TempPath)
         Manifest = OutputPath / "Manifest.json"
-        Manifest.write_text("{}", encoding="utf-8")
+        _ = Manifest.write_text("{}", encoding="utf-8")
         Report = {
             "schema": "kit-sketch-identity-observation/1",
             "manifest_sha256": Hashlib.sha256(Manifest.read_bytes()).hexdigest(),
@@ -20,7 +20,7 @@ def CheckReceipts() -> None:
             "native_to_archive_bijection": False,
             "native_acceptance": "not_established",
         }
-        (OutputPath / "SketchIdentity.json").write_text(
+        _ = (OutputPath / "SketchIdentity.json").write_text(
             JsonCodec.dumps(Report), encoding="utf-8"
         )
         (OutputPath / "sketch-identity-owner.json").write_text(
@@ -67,9 +67,7 @@ def CheckReceipts() -> None:
 
 # startup refusal and shutdown codes must be checked across real process boundaries before native dispatch
 def CheckLifecycle(TmpPath: FilePath) -> None:
-    # the fixture must execute the candidate checkout's launcher and verifier
     RootPath = FilePath(__file__).resolve().parents[3]
-    # the child owns only authored protocol artifacts and a non-CAD startup process
     Result = Subprocess.run(
         [
             System.executable,

@@ -17,7 +17,7 @@ def CheckPromotion() -> None:
     with TempFiles.TemporaryDirectory() as TempPath:
         LocalRoot = FilePath(TempPath)
         Manifest = LocalRoot / "Manifest.json"
-        Manifest.write_text(
+        _ = Manifest.write_text(
             JsonCodec.dumps(
                 {
                     "role": "discovery",
