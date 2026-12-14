@@ -23,4 +23,4 @@ def CheckKnownRetry(TmpPath: FilePath) -> None:
         timeout=120,
     )
     assert Process.returncode == 0, Process.stdout + Process.stderr
-    assert "passed 29 filesystem recovery scenarios" in Process.stdout
+    assert "passed 46 filesystem recovery scenarios" in Process.stdout

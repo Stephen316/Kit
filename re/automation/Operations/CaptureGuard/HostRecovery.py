@@ -11,6 +11,7 @@ import time
 from HostJournal import CommitHost, Publish
 from KnownWer import MatchCxpa, MatchWer, ReadRegular, Record
 from MemoryAdmission import ProjectMemory
+from SuccessfulStartup import ExitWindow, StartupRetry
 
 
 def FailureRows(capture):
@@ -133,6 +134,7 @@ def ObserveHost(host, entries, *, free_memory_bytes=None, budget=None):
         if floor is not None and (not order or order <= floor):
             continue
         rows = FailureRows(schedule.parent)
+        window = ExitWindow(progress, rows)
         counts = collections.Counter()
         for path in schedule.parent.glob('*/Lifetime.json'):
             life = json.loads(ReadRegular(path))
@@ -144,25 +146,28 @@ def ObserveHost(host, entries, *, free_memory_bytes=None, budget=None):
             qualified = []
             known = []
             for path, life, evidence in fresh:
-                match = KnownRetry(host, schedule.parent, path, life, counts, progress)
+                match = StartupRetry(schedule.parent, path, life, counts, progress,
+                                     JobKey(schedule.parent, life), window)
                 evidence.update(schedule=str(schedule), schedule_sha256=hashlib.sha256(raw).hexdigest())
                 if match is None:
                     qualified.append(evidence)
                 else:
-                    known.append(dict(evidence, wer=match))
+                    known.append(dict(evidence, successful_startup_retry=match))
             pins = [evidence['lifetime'] + '#' + evidence['lifetime_sha256'] for _, _, evidence in fresh]
             if qualified:
                 selected = host.policy[host.rungs[min(actual_index + 1, len(host.rungs)-1)]]
-                evidence = dict(qualified[0], handled_lifetimes=pins, known_signature_retries=known)
+                evidence = dict(qualified[0], handled_lifetimes=pins, successful_startup_retries=known,
+                                startup_exit_window=window)
                 Transition(host, entry, selected, evidence, 'qualifying_exit')
                 progress.update(selected=selected, activated=time.time())
             else:
-                evidence = dict(known[0], handled_lifetimes=pins, known_signature_retries=known)
-                Transition(host, entry, current, evidence, 'known_signature_retry')
+                evidence = dict(known[0], handled_lifetimes=pins, successful_startup_retries=known)
+                Transition(host, entry, current, evidence, 'successful_startup_retry')
             if qualified:
                 progress['clean_batches'] = []
             progress.setdefault('known_lifetimes',[]).extend(item['lifetime']+'#'+item['lifetime_sha256'] for item in known)
             progress['crashed_jobs'].extend(JobKey(schedule.parent, life) for _, life, _ in fresh)
+            progress['startup_exit_observations'] = window
             handled.update(pins)
             progress['handled_lifetimes'] = sorted(handled)
             changed = True

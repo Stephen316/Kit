@@ -31,6 +31,10 @@ KInheritKeys = (
 
 # only the native application receives its explicitly prepared host profile directories
 def NativeSolidEnv(HostConfig):
+    if 'capture_startup_profile' in HostConfig:
+        from CaptureTools.Catalogue.SolidWorks.StartupProfile import VerifyProfile
+
+        VerifyProfile(HostConfig)
     NativeValues = (
         CaptureNative()
         if "native_environment" not in HostConfig

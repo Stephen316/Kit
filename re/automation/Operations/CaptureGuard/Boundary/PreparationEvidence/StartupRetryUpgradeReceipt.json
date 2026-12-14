@@ -1,0 +1,39 @@
+{
+  "candidate_guard_sha256": "8a7a8ef13aa71e2a5b3f0b26abb58fc7949b21833ea7d89f6d73a11117ca703e",
+  "installed_upgrades": {
+    "6190fe6804d252f1796cd73017b4227fd06b20d353822d4fda311f019957c45d": {
+      "upgrade": "verified twice",
+      "interrupted_upgrade": "resumed after module publication",
+      "damaged_module": "refused before guard publication",
+      "restore": "f4931d6c75dfeb55fb070f04d8413102e3ddfa124caafa01886875097efde985"
+    },
+    "6dfca68ade2d652c41fd2492701d98586b985097ce5047aad1a91084ce076b5a": {
+      "upgrade": "verified twice",
+      "interrupted_upgrade": "resumed after module publication",
+      "damaged_module": "refused before guard publication",
+      "restore": "f4931d6c75dfeb55fb070f04d8413102e3ddfa124caafa01886875097efde985"
+    },
+    "4ab31764b86f7d6764e57369a440f39780c2af502a0f6c4f9dffc4633cea9e46": {
+      "upgrade": "verified twice",
+      "interrupted_upgrade": "resumed after module publication",
+      "damaged_module": "refused before guard publication",
+      "restore": "f4931d6c75dfeb55fb070f04d8413102e3ddfa124caafa01886875097efde985"
+    }
+  },
+  "restore": {
+    "installed": false,
+    "guard_sha256": "f4931d6c75dfeb55fb070f04d8413102e3ddfa124caafa01886875097efde985",
+    "legacy_fallback_sha256": "e2350bb63a9840c6f9b8e35476e64ef446be28f83af9a2ef9e5f3a9e9a04f7af"
+  },
+  "restore_refusals": {
+    "GuardCombined.py": "refused before replacement",
+    "ParallelHostFallback.json": "refused before replacement",
+    "KnownStartupRecovery/Modules/KnownWer.py": "restored despite damaged recovery payload",
+    "KnownStartupRecovery/State/ParallelHostFallback.json": "restored despite damaged recovery payload",
+    "KnownStartupRecovery/State/ParallelHostFallbackJournal/e2350bb63a9840c6f9b8e35476e64ef446be28f83af9a2ef9e5f3a9e9a04f7af.json": "restored despite damaged recovery payload"
+  },
+  "live_activation": false,
+  "native_dispatch": false,
+  "live_state_read": false,
+  "status_read": false
+}

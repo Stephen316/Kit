@@ -102,10 +102,13 @@ def installed_module(runtime, name, pin):
     if installer.STAGED_MODULES[name] == pin:
         return installer.checked(installer.stage_for(runtime) / "Files" / name, pin)
     # The WER matcher fix shipped only in source; read its reviewed blob from the commit that introduced it.
-    raw = subprocess.check_output(["git", "-C", str(installer.SOURCE), "show",
-                                   f"59919b099:re/automation/Operations/CaptureGuard/{name}"])
-    assert research.digest(raw) == pin
-    return raw
+    checkout = Path(__file__).resolve().parents[5]
+    for revision in ("59919b099", "9284a100ff4157a65be8b5f4ce184cc3ab262254"):
+        raw = subprocess.check_output(["git", "-C", str(checkout), "show",
+                                       f"{revision}:re/automation/Operations/CaptureGuard/{name}"])
+        if research.digest(raw) == pin:
+            return raw
+    raise ValueError('reviewed previous module was not found')
 
 
 def upgrade_trial(runtime, free_bytes):
@@ -117,10 +120,12 @@ def upgrade_trial(runtime, free_bytes):
     for pin, modules in installer.INSTALLS.items():
         previous_guard = installer.render(original, modules)
         assert research.digest(previous_guard) == pin
-        previous_modules = {name: installed_module(runtime, name, modules[name]) for name in installer.MODULES}
+        previous_modules = {name: installed_module(runtime, name, modules[name]) for name in modules}
 
         def previous_install():
             guard.write_bytes(previous_guard)
+            for name in set(installer.MODULES) - set(previous_modules):
+                (module_dir / name).unlink(missing_ok=True)
             for name, raw in previous_modules.items():
                 (module_dir / name).write_bytes(raw)
 
@@ -358,14 +363,14 @@ print(json.dumps(research.report(runtime)))
     return json.loads(result.stdout)
 
 
-def trial(home):
+def trial(home, offline_upgrade_only=False):
     runtime, config, names, evidence_count = copy_inputs(home)
     originals = {name: (runtime / name).read_bytes() for name in names}
     free_bytes = measure_free_memory()
     waiting = success(runtime, "verify", free_bytes)
     assert not waiting["installed"] and waiting["recovery_state"] is None
     denied = run_operation(runtime, "activate", 0)
-    assert denied.returncode and "measured memory does not admit" in denied.stderr
+    assert denied.returncode and "measured memory does not admit" in denied.stderr, denied.stderr
     assert not (runtime / installer.BUNDLE).exists() and (runtime / "GuardCombined.py").read_bytes() == originals["GuardCombined.py"]
     first = success(runtime, "activate", free_bytes)
     assert first["installed"] and first["recovery_state"]["kind"] == "historical_host_reclassification"
@@ -386,6 +391,13 @@ def trial(home):
     installer.checked(Path(proof["event"]["path"]), proof["event"]["sha256"])
     installer.checked(Path(proof["retry"]["path"]), proof["retry"]["sha256"])
     upgraded = upgrade_trial(runtime, free_bytes)
+    if offline_upgrade_only:
+        refusals = restore_refusals(runtime, free_bytes)
+        restored = success(runtime, "restore", free_bytes)
+        assert originals == {name: (runtime / name).read_bytes() for name in names}
+        return dict(candidate_guard_sha256=first['guard_sha256'], installed_upgrades=upgraded,
+                    restore=restored, restore_refusals=refusals, live_activation=False,
+                    native_dispatch=False, live_state_read=False, status_read=False)
     wer = live_wer(runtime)
     live_state = live_state_trial(runtime.parent, free_bytes)
     plans, memory = prepared_modes(runtime, config, free_bytes)
@@ -413,6 +425,7 @@ def trial(home):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--receipt", type=Path)
+    parser.add_argument("--offline-upgrade-only", action="store_true")
     args = parser.parse_args()
     scratch_root = Path(tempfile.gettempdir()).resolve(strict=True)
     protected = (installer.LIVE.parent, Path("D:/Cg26E"))
@@ -424,7 +437,7 @@ def main():
     os.environ["GIT_OPTIONAL_LOCKS"] = "0"
     research.source_check()
     with tempfile.TemporaryDirectory(prefix="KitKnownRecoveryReplay-", dir=scratch_root) as work:
-        result = json.dumps(trial(Path(work)), indent=2) + "\n"
+        result = json.dumps(trial(Path(work), args.offline_upgrade_only), indent=2) + "\n"
     if args.receipt is not None:
         with args.receipt.resolve().open("x", encoding="utf-8", newline="\n") as stream:
             stream.write(result)

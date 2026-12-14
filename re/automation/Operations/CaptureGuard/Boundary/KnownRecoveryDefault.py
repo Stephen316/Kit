@@ -26,15 +26,16 @@ STAGE_FILES = {
 MODULES = {
     "HostJournal.py": "2a5de0045face01737a0440517c054b464f74a7650d580dd827b8c68e4d37b2e",
     "HostReclassify.py": "a2da14cb1eace9c7d8c528b0dd5ef7cf00f8ea16e5546071c104ada2359fd351",
-    "HostRecovery.py": "7fc673c214617c074f9ae26f30fde11b8db870bd076555dfb4664609603dd912",
+    "HostRecovery.py": "1f75ddb9a6dd0d7f00b33f87bc1b5df8b260538d14be396d92599b42b0c0cadc",
     "KnownWer.py": "5d7fdf8f40dc53696e0ac4930a17c2bf8ab904f779e851667fc8780d3a60786d",
     "MemoryAdmission.py": "4b3e7aab586a53267a09a33e4ca9c602d7054781f7ccb6622d27d6792fb8fd99",
     "ParallelHost.py": "bf85e6609bcad7f72d2efa150b2c5188b432fb816746c497758655cbe0a0450e",
     "WerEvents.ps1": "195538264f163c8d87fadfed4c80689719bb6844324917b2d7082d3e3ff1f061",
+    "SuccessfulStartup.py": "3e1ce8e88d6aa61fa69ab6cc0da73c034c4077a2443de0964507f74ea0917821",
 }
 # The reviewed stage holds the first-install modules; later module bytes come from this pinned checkout.
 STAGED_MODULES = {
-    **MODULES,
+    **{name: pin for name, pin in MODULES.items() if name != "SuccessfulStartup.py"},
     "HostReclassify.py": "16242d7156ebf702fb1e36ec1ed9db72a49b5716413154efe65b5bcb97d30122",
     "HostRecovery.py": "cd11f971f661655c9dfe9c98818b3b5c435c21da9996d06408b7231c769c2a54",
     "KnownWer.py": "8b97a644cf9e581afe362d5d7dc44a92e55b98d796d1f742d0848c00ea1fd449",
@@ -44,6 +45,10 @@ INSTALLS = {
     "6190fe6804d252f1796cd73017b4227fd06b20d353822d4fda311f019957c45d": STAGED_MODULES,
     "6dfca68ade2d652c41fd2492701d98586b985097ce5047aad1a91084ce076b5a":
         {**STAGED_MODULES, "KnownWer.py": "9b61cf28d7c705290b16ee8cee9d089f23089cc905fb1780c24b9324899716c2"},
+    "4ab31764b86f7d6764e57369a440f39780c2af502a0f6c4f9dffc4633cea9e46": {
+        **{name: pin for name, pin in MODULES.items() if name != "SuccessfulStartup.py"},
+        "HostRecovery.py": "7fc673c214617c074f9ae26f30fde11b8db870bd076555dfb4664609603dd912",
+    },
 }
 SOURCE = Path(__file__).resolve().parent.parent
 RECOVERY_KINDS = ("clean_batch_recovery", "measured_recovery", "historical_host_reclassification")
@@ -275,7 +280,7 @@ def build_payload(runtime, original, free_bytes, stage_raws):
         (temp / "Modules").mkdir(parents=True)
         (temp / "State").mkdir()
         for name in MODULES:
-            write(temp / "Modules" / name, stage_raws[f"Files/{name}"] if MODULES[name] == STAGED_MODULES[name]
+            write(temp / "Modules" / name, stage_raws[f"Files/{name}"] if MODULES[name] == STAGED_MODULES.get(name)
                   else checked(SOURCE / name, MODULES[name]))
         write(temp / "GuardBefore.py", original)
         stage = stage_for(runtime)
@@ -344,14 +349,16 @@ def upgrade(runtime, free_bytes):
     previous = INSTALLS[pin]
     payload = runtime / BUNDLE
     module_dir = payload / "Modules"
-    present = {name: research.digest(share_read(module_dir / name)) for name in MODULES}
-    research.require(all(present[name] in (previous[name], MODULES[name]) for name in MODULES),
+    names = {path.name for path in module_dir.iterdir()}
+    research.require(set(previous) <= names <= set(MODULES), "recovery module roster changed")
+    present = {name: research.digest(share_read(module_dir / name)) for name in names}
+    research.require(all(present[name] in (previous.get(name), MODULES[name]) for name in present),
                      "recovery module bytes changed")
     original, _ = inspect_payload(payload, modules=present)
     research.require(research.digest(render(original, previous)) == pin, "previous recovery guard pin changed")
     for name in MODULES:
-        if present[name] != MODULES[name]:
-            research.publish(module_dir / name, checked(SOURCE / name, MODULES[name]), previous[name])
+        if present.get(name) != MODULES[name]:
+            research.publish(module_dir / name, checked(SOURCE / name, MODULES[name]), previous.get(name))
     command = ("import sys; from pathlib import Path; sys.path.insert(0, sys.argv[1]); "
                "from KnownRecoveryDefault import reclassify_drops; "
                "reclassify_drops(Path(sys.argv[2]), Path(sys.argv[3]), int(sys.argv[4]))")

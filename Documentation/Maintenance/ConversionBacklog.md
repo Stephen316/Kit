@@ -970,4 +970,10 @@ The [scoped installer follow-up](../Reference/Research/AutomationSteps.md#a08-kn
 Its process replay records the highest memory-admitted fresh rung.
 No deployment, native repair acceptance or production support change is claimed.
 
+The separate [A08-StartupRetryProfile](../Reference/Research/AutomationSteps.md#a08-startupretryprofile) task prepares both operator-requested startup routes on #597.
+It loosens future retry classification and adds capture-account Marketplace configuration with recorded restoration.
+Shared-suite process and private upgrade evidence passed; dedicated-account application and native crash prevention remain unverified.
+The current shared interactive profile blocks application until account migration and reviewed drained deployment.
+The production support boundary is unchanged.
+
 Mixed-cohort follow-up: [B13-MixedVariantAdmission](../Reference/Research/AutomationSteps.md#b13-mixedvariantadmission) keeps queued failing variants held while passing work continues. The core bundle is preserved; native deployment remains separate.

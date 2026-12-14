@@ -2032,6 +2032,20 @@ The disposable process replay verifies the composition and exact restoration und
 Independent review and operator activation at the settled boundary remain separate exit conditions.
 See the [activation and restore procedure](../../Changes/Research/Operations/KnownRecoveryDefault.md).
 
+### A08-StartupRetryProfile
+
+Owner: implementation worker on `codex/solidworks-startup-bundle`, coordinated with the capture operator.
+Project 1 item `PVTI_lADOFJcHKs4BtfoKzhRW-qc` is In Progress.
+Scope: signature-independent single successful future startup retry, a 600-second repeat window, and reversible Marketplace startup configuration.
+Dependencies: PR #582 policy, PR #588 installer, PR #597 fault matching, dedicated capture account, and a reviewed drained deployment boundary.
+Delivery: separate draft PR stacked on #597; the existing pending PR remains separate.
+Exit: shared-suite process evidence, source-bound private upgrade replay, independent bundle review, then separately scheduled profile migration and native acceptance.
+Two shared-suite wrappers passed, covering 46 filesystem scenarios and three profile command refusals without registry mutation.
+The private upgrade replay passed for all three recorded predecessor installs and restoration.
+The current capture hosts share the interactive account, so application to that profile is blocked pending dedicated account preparation.
+No live installation, canary, merge, or crash-prevention claim is made.
+See the [change entry](../../Changes/Research/Supervisor/Runtime/SuccessfulStartupRetryProfile.md) and [profile procedure](../../../re/automation/Operations/CaptureGuard/Profiles/StartupProfile.md).
+
 ### A08-CombinedCandidate
 
 Owner: implementation worker with programme coordination. Project 1 item `PVTI_lADOFJcHKs4BtfoKzhQZjRo` is verified In Progress.
