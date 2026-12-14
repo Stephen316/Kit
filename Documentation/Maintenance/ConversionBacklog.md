@@ -1,12 +1,14 @@
 # Conversion completion backlog
 
+PRs #566, #567 and #568 closed unmerged as superseded by #601; their exact tips, source branches, task links and unfinished conditions remain. This is not implementation acceptance. #569 remains open on the preserved #568 branch.
+
 Capture operations replacement: [PR #601](https://github.com/TryUniCAD/Kit/pull/601) preserves the source histories and task evidence for CaptureQueue20261209, B13-SW-COMBINED-PIN-20261210, B13-SW-GUARD-RESTORE-20261210, B13-SW-PARALLEL-CAPTURE and B13-SW-GUARD-RECOVERY-PARALLEL-20261210. Original delivery links and unfinished exits remain below. Project task-link transfer is unverified while the GraphQL API is rate limited.
 
 ## B13 generated capture concurrency follow-up
 
 Task `B13-SW-PARALLEL-CAPTURE` is owned by the parallel capture implementation agent.
 Branch `codex/parallel-capture-host` delivers future-cohort host selection and persistent startup-failure fallback.
-Delivery is [PR #568](https://github.com/TryUniCAD/Kit/pull/568), left open without merging.
+Original delivery [PR #568](https://github.com/TryUniCAD/Kit/pull/568) closed unmerged as superseded by [PR #601](https://github.com/TryUniCAD/Kit/pull/601); the task remains blocked.
 Dependencies are the pinned desktop scheduler and separate guard restoration PR #567.
 Existing sealed cohorts, source pins, native ownership and accounting remain unchanged.
 The [change entry](../Changes/Research/Operations/ParallelCaptureHost.md) records the bounded scope.
