@@ -18,19 +18,28 @@ public sealed partial class SolidWorksCapture
         var End=MapValue(Operation["end"]);
         string Ending=TextValue(End,"kind");
         var Thin=Operation["thin"]==null?null:MapValue(Operation["thin"]);
+        bool Cut=TextValue(Operation,"effect")=="cut";
+        Func<bool,Feature> Revolve=AsCut=>Document.FeatureManager.FeatureRevolve2(Ending!="two_direction",true,Thin!=null,
+            AsCut,Reverse,false,Ending=="midplane"?6:0,0,
+            Radians(Operation,"angle1_deg"),Radians(Operation,"angle2_deg"),false,false,0,0,
+            Thin==null?0:TextValue(Thin,"side")=="midplane"?2:1,
+            Thin==null?0:Millimetres(Thin,"thickness_mm"),0,TextValue(Operation,"effect")=="join",true,true);
         Document.ClearSelection2(true);
         Check(Profile.Select2(false,0),"Select typed revolution profile");
         var Sketch=(ISketch)Profile.GetSpecificFeature2();
         var Axis=Array(Sketch.GetSketchSegments()).Cast<ISketchSegment>().Single(Segment=>Segment.ConstructionGeometry && Segment is ISketchLine);
-        var Selection=((ISelectionMgr)Document.SelectionManager).CreateSelectData();
-        Selection.Mark=4;
-        Check(Axis.Select4(true,Selection),"Select typed revolution axis");
-        var Feature=Document.FeatureManager.FeatureRevolve2(Ending!="two_direction",true,Thin!=null,
-            TextValue(Operation,"effect")=="cut",Reverse,false,Ending=="midplane"?6:0,0,
-            Radians(Operation,"angle1_deg"),Radians(Operation,"angle2_deg"),false,false,0,0,
-            Thin==null?0:TextValue(Thin,"side")=="midplane"?2:1,
-            Thin==null?0:Millimetres(Thin,"thickness_mm"),0,TextValue(Operation,"effect")=="join",true,true);
-        Check(Feature!=null,"Create typed revolution");
+        var AxisSelection=((ISelectionMgr)Document.SelectionManager).CreateSelectData();
+        AxisSelection.Mark=4;
+        Check(Axis.Select4(true,AxisSelection),"Select typed revolution axis");
+        var Selection=RevolutionSelection(Document);
+        var Feature=Revolve(Cut);
+        if(Feature==null) {
+            var Failure=new InvalidOperationException("Create typed revolution");
+            string Probe=Json.Serialize(RevolutionProbe(Document,Profile,Selection,Cut?Revolve:null));
+            Failure.Data["revolution_probe"]=Probe;
+            Console.WriteLine("Revolution probe "+Probe);
+            throw Failure;
+        }
         Feature.Name=TextValue(Operation,"feature_name");
     }
 }
