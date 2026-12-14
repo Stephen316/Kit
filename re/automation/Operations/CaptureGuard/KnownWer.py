@@ -8,6 +8,7 @@ import re
 import subprocess
 import xml.etree.ElementTree as ET
 import zipfile
+import zlib
 
 
 def ReadRegular(path):
@@ -126,7 +127,8 @@ def MatchCxpa(life, directory, *, roots=None):
                         continue
                     with zipfile.ZipFile(io.BytesIO(raw)) as archive:
                         text = archive.read('SolidWorksPerformance.log').decode('utf-8', 'replace')
-                except (OSError, ValueError, KeyError, zipfile.BadZipFile):
+                except (OSError, ValueError, KeyError, EOFError, RuntimeError, NotImplementedError,
+                        zipfile.BadZipFile, zlib.error):
                     continue
                 for block in re.finditer(r'<SWEXH>(.*?)</SWEXH>(?:(?!<SWEXH>|\n<S>\n).)*?<FT>(\d+)', text, re.S):
                     moment = int(block.group(2))

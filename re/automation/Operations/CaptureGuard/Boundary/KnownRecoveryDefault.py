@@ -25,9 +25,9 @@ STAGE_FILES = {
 }
 MODULES = {
     "HostJournal.py": "2a5de0045face01737a0440517c054b464f74a7650d580dd827b8c68e4d37b2e",
-    "HostReclassify.py": "a2da14cb1eace9c7d8c528b0dd5ef7cf00f8ea16e5546071c104ada2359fd351",
+    "HostReclassify.py": "a838e01b47dc96a45af3b7de8d968a01ecf4216b6b8b71980a76bbc1543d017f",
     "HostRecovery.py": "1f75ddb9a6dd0d7f00b33f87bc1b5df8b260538d14be396d92599b42b0c0cadc",
-    "KnownWer.py": "5d7fdf8f40dc53696e0ac4930a17c2bf8ab904f779e851667fc8780d3a60786d",
+    "KnownWer.py": "9109f3d81528bf1a6e16af74742df0255a753ae9569a0e2008215a9ddaa0cc51",
     "MemoryAdmission.py": "4b3e7aab586a53267a09a33e4ca9c602d7054781f7ccb6622d27d6792fb8fd99",
     "ParallelHost.py": "bf85e6609bcad7f72d2efa150b2c5188b432fb816746c497758655cbe0a0450e",
     "WerEvents.ps1": "195538264f163c8d87fadfed4c80689719bb6844324917b2d7082d3e3ff1f061",
@@ -40,12 +40,12 @@ STAGED_MODULES = {
     "HostRecovery.py": "cd11f971f661655c9dfe9c98818b3b5c435c21da9996d06408b7231c769c2a54",
     "KnownWer.py": "8b97a644cf9e581afe362d5d7dc44a92e55b98d796d1f742d0848c00ea1fd449",
 }
-# Live installs this version upgrades in place: the first install, and the WER matcher fix.
+# Upgrades start only from these exact live installs, so every replaced guard and module is known bytes.
 INSTALLS = {
     "6190fe6804d252f1796cd73017b4227fd06b20d353822d4fda311f019957c45d": STAGED_MODULES,
     "6dfca68ade2d652c41fd2492701d98586b985097ce5047aad1a91084ce076b5a":
         {**STAGED_MODULES, "KnownWer.py": "9b61cf28d7c705290b16ee8cee9d089f23089cc905fb1780c24b9324899716c2"},
-    "4ab31764b86f7d6764e57369a440f39780c2af502a0f6c4f9dffc4633cea9e46": {
+    "27036106a41f68f10b9690e89b4b435b754bf86155572f9033b5fdaa33540c33": {
         **{name: pin for name, pin in MODULES.items() if name != "SuccessfulStartup.py"},
         "HostRecovery.py": "7fc673c214617c074f9ae26f30fde11b8db870bd076555dfb4664609603dd912",
     },
@@ -372,8 +372,10 @@ def upgrade(runtime, free_bytes):
 
 def reclassify_drops(payload, runtime, free_bytes):
     sys.path.insert(0, str(payload / "Modules"))
+    import collections
     import HostJournal
-    from KnownWer import MatchCxpa, MatchWer, ReadRegular, Record
+    from HostRecovery import JobKey, KnownRetry
+    from KnownWer import ReadRegular, Record
     import ParallelHost
 
     config, _ = baseline_inputs(runtime)
@@ -381,16 +383,27 @@ def reclassify_drops(payload, runtime, free_bytes):
     policy = ParallelHost.ParallelHost(config["generated_host_policy"], state)
     drops = []
     node = policy.fallback
+    # Offer only drops that the reclassification itself will accept, so a refused request cannot strand the
+    # upgrade after its modules are published.
     while node["kind"] not in RECOVERY_KINDS:
         evidence = node.get("evidence", {})
-        if evidence.get("lifetime_sha256"):
-            life = json.loads(ReadRegular(evidence["lifetime"]))
-            wer = MatchWer(life, state)
-            match = wer or MatchCxpa(life, state)
-            if match is not None:
-                drops.append(dict(lifetime=Record(evidence["lifetime"]), schedule=Record(evidence["schedule"]),
+        forgiven = {evidence.get("lifetime", "") + "#" + evidence.get("lifetime_sha256", "")} | {
+            known["lifetime"] + "#" + known["lifetime_sha256"] for known in evidence.get("known_signature_retries", [])}
+        if (node["kind"] == "qualifying_exit" and evidence.get("lifetime_sha256")
+                and not set(evidence.get("handled_lifetimes", [])) - forgiven):
+            path = Path(evidence["lifetime"])
+            capture = path.parent.parent
+            life = json.loads(ReadRegular(path))
+            counts = collections.Counter()
+            for sibling in capture.glob("*/Lifetime.json"):
+                other = json.loads(ReadRegular(sibling))
+                if other.get("failure"):
+                    counts[JobKey(capture, other)] += 1
+            match = KnownRetry(policy, capture, path, life, counts, dict(crashed_jobs=[]))
+            if match is not None and Record(path)["sha256"] == evidence["lifetime_sha256"]:
+                drops.append(dict(lifetime=Record(path), schedule=Record(evidence["schedule"]),
                                   report=match["report"], event=match["event"],
-                                  **({} if wer else {"classification": "known_cxpa_retry"})))
+                                  **({"classification": "known_cxpa_retry"} if "exit_second" in match else {})))
         node = node["history"][0]
     if not drops:
         return

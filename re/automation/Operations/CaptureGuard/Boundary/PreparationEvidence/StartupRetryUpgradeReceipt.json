@@ -1,5 +1,5 @@
 {
-  "candidate_guard_sha256": "8a7a8ef13aa71e2a5b3f0b26abb58fc7949b21833ea7d89f6d73a11117ca703e",
+  "candidate_guard_sha256": "70182d19afca1f3477acae2966aad5b28208d0dc3d6988aa41e80d65622c3ecd",
   "installed_upgrades": {
     "6190fe6804d252f1796cd73017b4227fd06b20d353822d4fda311f019957c45d": {
       "upgrade": "verified twice",
@@ -13,7 +13,7 @@
       "damaged_module": "refused before guard publication",
       "restore": "f4931d6c75dfeb55fb070f04d8413102e3ddfa124caafa01886875097efde985"
     },
-    "4ab31764b86f7d6764e57369a440f39780c2af502a0f6c4f9dffc4633cea9e46": {
+    "27036106a41f68f10b9690e89b4b435b754bf86155572f9033b5fdaa33540c33": {
       "upgrade": "verified twice",
       "interrupted_upgrade": "resumed after module publication",
       "damaged_module": "refused before guard publication",

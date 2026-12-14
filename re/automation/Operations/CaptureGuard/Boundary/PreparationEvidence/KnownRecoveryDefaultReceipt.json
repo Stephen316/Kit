@@ -1,6 +1,6 @@
 {
-  "observed_utc": "2026-12-14T14:00:31.301140+00:00",
-  "candidate_guard_sha256": "4ab31764b86f7d6764e57369a440f39780c2af502a0f6c4f9dffc4633cea9e46",
+  "observed_utc": "2026-12-14T14:30:39.406090+00:00",
+  "candidate_guard_sha256": "27036106a41f68f10b9690e89b4b435b754bf86155572f9033b5fdaa33540c33",
   "restored_guard_sha256": "f4931d6c75dfeb55fb070f04d8413102e3ddfa124caafa01886875097efde985",
   "predecessor_fallback_sha256": "e2350bb63a9840c6f9b8e35476e64ef446be28f83af9a2ef9e5f3a9e9a04f7af",
   "stage_evidence_files": 53,
@@ -79,55 +79,55 @@
     },
     "replayed_transitions": [
       [
-        "2026-12-14T13:59:52.354308+00:00",
+        "2026-12-14T14:30:03.450734+00:00",
         "known_signature_retry",
         "Run18",
         "HostParallel7.json"
       ],
       [
-        "2026-12-14T13:59:54.023465+00:00",
+        "2026-12-14T14:30:05.130145+00:00",
         "qualifying_exit",
         "Run18",
         "HostParallel5.json"
       ],
       [
-        "2026-12-14T13:59:55.398054+00:00",
+        "2026-12-14T14:30:06.309036+00:00",
         "known_signature_retry",
         "Run20",
         "HostParallel5.json"
       ],
       [
-        "2026-12-14T13:59:56.732767+00:00",
+        "2026-12-14T14:30:08.981651+00:00",
         "known_signature_retry",
         "Run20",
         "HostParallel5.json"
       ],
       [
-        "2026-12-14T13:59:57.949092+00:00",
+        "2026-12-14T14:30:10.418662+00:00",
         "known_signature_retry",
         "Run20",
         "HostParallel5.json"
       ],
       [
-        "2026-12-14T13:59:59.406884+00:00",
+        "2026-12-14T14:30:11.597435+00:00",
         "known_signature_retry",
         "Run20",
         "HostParallel5.json"
       ],
       [
-        "2026-12-14T14:00:01.072489+00:00",
+        "2026-12-14T14:30:13.090348+00:00",
         "known_signature_retry",
         "Run21",
         "HostParallel5.json"
       ],
       [
-        "2026-12-14T14:00:02.357509+00:00",
+        "2026-12-14T14:30:14.734381+00:00",
         "known_signature_retry",
         "Run21",
         "HostParallel5.json"
       ],
       [
-        "2026-12-14T14:00:03.687840+00:00",
+        "2026-12-14T14:30:15.915129+00:00",
         "qualifying_exit",
         "Run21",
         "HostFresh.json"
@@ -135,42 +135,29 @@
     ]
   },
   "measured_memory": {
-    "free_bytes": 12813647872,
-    "workers": 5,
+    "free_bytes": 14767378432,
+    "workers": 7,
     "per_worker_bytes": 1096264704,
     "reserve_bytes": 6442450944,
-    "required_bytes": 11923774464,
-    "projected_free_bytes": 7332324352,
+    "required_bytes": 14116303872,
+    "projected_free_bytes": 7093525504,
     "admitted": true,
     "selected": {
-      "sha256": "a133b6df9e61d63f2334f7be089ba00b30fed24ee9d35f2fbb3dcb0ac0bd7405",
-      "path": "D:\\Cg27A\\HostParallel5.json"
+      "path": "D:/Cg27A/HostParallel7.json",
+      "sha256": "a8122c76cbbf60f6825c3163edc0f4e1d2210f5fa253c53ff87e1608f013e6d1"
     },
     "candidates": [
       {
-        "free_bytes": 12813647872,
+        "free_bytes": 14767378432,
         "workers": 7,
         "per_worker_bytes": 1096264704,
         "reserve_bytes": 6442450944,
         "required_bytes": 14116303872,
-        "projected_free_bytes": 5139794944,
-        "admitted": false,
+        "projected_free_bytes": 7093525504,
+        "admitted": true,
         "host": {
           "path": "D:/Cg27A/HostParallel7.json",
           "sha256": "a8122c76cbbf60f6825c3163edc0f4e1d2210f5fa253c53ff87e1608f013e6d1"
-        }
-      },
-      {
-        "free_bytes": 12813647872,
-        "workers": 5,
-        "per_worker_bytes": 1096264704,
-        "reserve_bytes": 6442450944,
-        "required_bytes": 11923774464,
-        "projected_free_bytes": 7332324352,
-        "admitted": true,
-        "host": {
-          "sha256": "a133b6df9e61d63f2334f7be089ba00b30fed24ee9d35f2fbb3dcb0ac0bd7405",
-          "path": "D:\\Cg27A\\HostParallel5.json"
         }
       }
     ],
@@ -191,15 +178,15 @@
     "qualification": {
       "mode": "fresh_process",
       "owner": null,
-      "workers": 5,
-      "host_sha256": "a133b6df9e61d63f2334f7be089ba00b30fed24ee9d35f2fbb3dcb0ac0bd7405",
+      "workers": 7,
+      "host_sha256": "a8122c76cbbf60f6825c3163edc0f4e1d2210f5fa253c53ff87e1608f013e6d1",
       "plan_sha256": "34f218ac686ee60d9645864ab0e666ca3f2b50ae7949b0e818ac7c4391802bb7"
     },
     "holdout": {
       "mode": "fresh_process",
       "owner": null,
-      "workers": 5,
-      "host_sha256": "a133b6df9e61d63f2334f7be089ba00b30fed24ee9d35f2fbb3dcb0ac0bd7405",
+      "workers": 7,
+      "host_sha256": "a8122c76cbbf60f6825c3163edc0f4e1d2210f5fa253c53ff87e1608f013e6d1",
       "plan_sha256": "9866c9ddb44db9ff908a17e0dfddc6dc556442f2e66935ae1ac23e4ba67e45e1"
     }
   },

@@ -29,7 +29,8 @@ def ReclassifyHost(host, record, *, free_memory_bytes=None, budget=None):
             base = node
             break
         evidence = node.get('evidence', {})
-        if evidence.get('lifetime_sha256'):
+        # Only qualifying exits lowered the ceiling; known retry records keep it and must not be replayed as drops.
+        if node.get('kind', 'qualifying_exit') == 'qualifying_exit' and evidence.get('lifetime_sha256'):
             chain.append(node)
         history = node.get('history', [])
         node = history[0] if history else None
@@ -42,6 +43,11 @@ def ReclassifyHost(host, record, *, free_memory_bytes=None, budget=None):
             raise ValueError('reclassification names an unknown or duplicate historical drop')
         seen.add(pin)
         original = drops[pin]['evidence']
+        # A drop marks every fresh failure of its batch handled; reclassifying it must not forgive an unproven one.
+        forgiven = {original['lifetime'] + '#' + original['lifetime_sha256']} | {
+            known['lifetime'] + '#' + known['lifetime_sha256'] for known in original.get('known_signature_retries', [])}
+        if set(original.get('handled_lifetimes', [])) - forgiven:
+            raise ValueError('historical drop also handled failures that reclassification would not prove')
         for item in (candidate['lifetime'], candidate['schedule']):
             if Record(item['path']) != item:
                 raise ValueError('reclassification evidence changed')
