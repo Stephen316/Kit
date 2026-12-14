@@ -1,26 +1,26 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 4415" role="img" aria-labelledby="title description">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 4487" role="img" aria-labelledby="title description">
 <title id="title">Kit dependency Gantt</title>
 <desc id="description">Ordinal dependency tiers, not elapsed time or promised delivery dates. Every bar is one task, not a duration. Status and ownership are dated register observations.</desc>
-<rect width="1200" height="4415" fill="#faf9f6"/>
+<rect width="1200" height="4487" fill="#faf9f6"/>
 <g font-family="sans-serif" font-size="12" fill="#242321">
 <text x="16" y="24" font-size="17">Dependency Gantt — no calendar estimates assigned</text>
 <text x="16" y="45">Register observations; source gates and evidence still apply · red blocked · ochre active/checking · green recorded complete</text>
 <text x="610.0" y="70">Tier 0</text>
-<path d="M610.0 80V4415" stroke="#dedbd5"/>
+<path d="M610.0 80V4487" stroke="#dedbd5"/>
 <text x="680.0" y="70">Tier 1</text>
-<path d="M680.0 80V4415" stroke="#dedbd5"/>
+<path d="M680.0 80V4487" stroke="#dedbd5"/>
 <text x="750.0" y="70">Tier 2</text>
-<path d="M750.0 80V4415" stroke="#dedbd5"/>
+<path d="M750.0 80V4487" stroke="#dedbd5"/>
 <text x="820.0" y="70">Tier 3</text>
-<path d="M820.0 80V4415" stroke="#dedbd5"/>
+<path d="M820.0 80V4487" stroke="#dedbd5"/>
 <text x="890.0" y="70">Tier 4</text>
-<path d="M890.0 80V4415" stroke="#dedbd5"/>
+<path d="M890.0 80V4487" stroke="#dedbd5"/>
 <text x="960.0" y="70">Tier 5</text>
-<path d="M960.0 80V4415" stroke="#dedbd5"/>
+<path d="M960.0 80V4487" stroke="#dedbd5"/>
 <text x="1030.0" y="70">Tier 6</text>
-<path d="M1030.0 80V4415" stroke="#dedbd5"/>
+<path d="M1030.0 80V4487" stroke="#dedbd5"/>
 <text x="1100.0" y="70">Tier 7</text>
-<path d="M1100.0 80V4415" stroke="#dedbd5"/>
+<path d="M1100.0 80V4487" stroke="#dedbd5"/>
 <text x="16" y="100">B01 · Supported version, feature and route matrix</text>
 <text x="16" y="114" fill="#66615b" font-size="10">active · Codex B01 matrix worker; scoped delivery below</text>
 <rect x="610.0" y="89" width="62.0" height="22" rx="2" fill="#9b773f"><title>B01: Every intended family has explicit file types, vendor versions, feature scope and directional routes, with evidence or named gaps.</title></rect>
@@ -72,10 +72,10 @@
 <text x="16" y="676">A03 · Durable evidence store and job controller</text>
 <text x="16" y="690" fill="#66615b" font-size="10">complete · jdharcourt</text>
 <rect x="680.0" y="665" width="62.0" height="22" rx="2" fill="#526d50"><title>A03: Transactional jobs, dependency invalidation, leases, bounded retries and interruption recovery verified remotely</title></rect>
-<text x="16" y="712">A04 · SOLIDWORKS → neutral reader integration</text>
+<text x="16" y="712">A04 · SOLIDWORKS Ã¢â€ â€™ neutral reader integration</text>
 <text x="16" y="726" fill="#66615b" font-size="10">active · jdharcourt</text>
 <rect x="680.0" y="701" width="62.0" height="22" rx="2" fill="#9b773f"><title>A04: Initial sketches and feature variants preserve required semantics and report unresolved records accurately</title></rect>
-<text x="16" y="748">A05 · Fusion → neutral reader integration</text>
+<text x="16" y="748">A05 · Fusion Ã¢â€ â€™ neutral reader integration</text>
 <text x="16" y="762" fill="#66615b" font-size="10">active · Stephen316</text>
 <rect x="680.0" y="737" width="62.0" height="22" rx="2" fill="#9b773f"><title>A05: Equivalent initial designs serialize through the same contract with independently supported meaning</title></rect>
 <text x="16" y="784">A06 · Semantic graph comparison</text>
@@ -93,10 +93,10 @@
 <text x="16" y="928">A10 · Optional model investigation packets</text>
 <text x="16" y="942" fill="#66615b" font-size="10">planned · Unassigned</text>
 <rect x="960.0" y="917" width="62.0" height="22" rx="2" fill="#77716a"><title>A10: Models-off operation, fixed two-step escalation, a failure log, repeat-failure start-step routing, validated responses, cost limits and false-proposal rejection verified</title></rect>
-<text x="16" y="964">A11 · Portable neutral → Fusion writer</text>
+<text x="16" y="964">A11 · Portable neutral Ã¢â€ â€™ Fusion writer</text>
 <text x="16" y="978" fill="#66615b" font-size="10">blocked · jdharcourt</text>
 <rect x="960.0" y="953" width="62.0" height="22" rx="2" fill="#8b554e"><title>A11: Qualified portable graphs generate native files without source replay, proprietary runtime or opaque replacements</title></rect>
-<text x="16" y="1000">A12 · Portable neutral → SOLIDWORKS writer</text>
+<text x="16" y="1000">A12 · Portable neutral Ã¢â€ â€™ SOLIDWORKS writer</text>
 <text x="16" y="1014" fill="#66615b" font-size="10">blocked · Codex</text>
 <rect x="960.0" y="989" width="62.0" height="22" rx="2" fill="#8b554e"><title>A12: Qualified portable graphs generate native files from understood fields and reject unsupported required semantics</title></rect>
 <text x="16" y="1036">A13 · Bidirectional native acceptance</text>
@@ -381,4 +381,10 @@
 <text x="16" y="4384">A08c-MoveBody · Move</text>
 <text x="16" y="4398" fill="#66615b" font-size="10">checking · Stephen316</text>
 <rect x="610.0" y="4373" width="62.0" height="22" rx="2" fill="#9b773f"><title>A08c-MoveBody: See source</title></rect>
+<text x="16" y="4420">CaptureQueue20261209 · Sustain SOLIDWORKS capture with owned shutdown recovery</text>
+<text x="16" y="4434" fill="#66615b" font-size="10">checking · Stephen316</text>
+<rect x="750.0" y="4409" width="62.0" height="22" rx="2" fill="#9b773f"><title>CaptureQueue20261209: Windows process regression and relevant local integrations pass; a new pinned checkout exits its idle native owner normally, completes its first capture, and maintains a verified successor queue under the no-progress rule</title></rect>
+<text x="16" y="4456">B13-SW-GUARD-RESTORE-20261210 · Restore combined capture guard around live …</text>
+<text x="16" y="4470" fill="#66615b" font-size="10">checking · Stephen316</text>
+<rect x="960.0" y="4445" width="62.0" height="22" rx="2" fill="#9b773f"><title>B13-SW-GUARD-RESTORE-20261210: Fresh identity-bound live Run07 adoption, advancing status after reader contention, and sealed Run08 registered next; remote delivery checks and configured approval remain separate</title></rect>
 </g></svg>

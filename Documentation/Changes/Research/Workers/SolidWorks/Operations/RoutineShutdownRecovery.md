@@ -37,3 +37,5 @@ No unknown dialog or licence prompt is automatically dismissed.
 Closing dirty owned documents through the supported API prevents the ordinary save prompt without a generic dialog clicker.
 
 See [the routine background-lifetime gotcha](../../../../../Gotchas/Research/Workers/SolidWorks/Operations/RoutineBackgroundShutdown.md).
+
+See [the Windows probe temporary-root requirement](../../../../../Gotchas/Research/Workers/Windows/AuthoringProbeTempRoot.md), [planning text-encoding requirement](../../../../../Gotchas/Documentation/PlanningWindowsTextEncoding.md), and [bounded planning observation](../../../../../Planning/CaptureQueueObservation.json).

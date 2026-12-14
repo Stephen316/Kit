@@ -1,7 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 4180" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 4248" role="img" aria-labelledby="title desc">
 <title id="title">Kit scope and status</title>
 <desc id="desc">Calendar Gantt of explicitly supplied windows; undated work has no duration assumption. Current open deliveries and detailed scopes are available in the scheduling board.</desc>
-<rect width="1200" height="4180" fill="#faf9f6"/><g font-family="sans-serif" font-size="12" fill="#262522">
+<rect width="1200" height="4248" fill="#faf9f6"/><g font-family="sans-serif" font-size="12" fill="#262522">
 <text x="16" y="26" font-size="18">Repository scope and status</text>
 <text x="16" y="48">Only explicit windows are dated · source prerequisites still bind · no assumed duration or delivery commitment</text>
 <text x="16" y="104">B01 · Supported version, feature and route matrix</text>
@@ -38,9 +38,9 @@
 <text x="610" y="614" fill="#615c54">blocked · no date asserted</text>
 <text x="16" y="648">A03 · Durable evidence store and job controller</text>
 <text x="610" y="648" fill="#615c54">complete · no date asserted</text>
-<text x="16" y="682">A04 · SOLIDWORKS → neutral reader integration</text>
+<text x="16" y="682">A04 · SOLIDWORKS Ã¢â€ â€™ neutral reader integration</text>
 <text x="610" y="682" fill="#615c54">active · no date asserted</text>
-<text x="16" y="716">A05 · Fusion → neutral reader integration</text>
+<text x="16" y="716">A05 · Fusion Ã¢â€ â€™ neutral reader integration</text>
 <text x="610" y="716" fill="#615c54">active · no date asserted</text>
 <text x="16" y="750">A06 · Semantic graph comparison</text>
 <text x="610" y="750" fill="#615c54">active · no date asserted</text>
@@ -52,9 +52,9 @@
 <text x="610" y="852" fill="#615c54">blocked · no date asserted</text>
 <text x="16" y="886">A10 · Optional model investigation packets</text>
 <text x="610" y="886" fill="#615c54">planned · no date asserted</text>
-<text x="16" y="920">A11 · Portable neutral → Fusion writer</text>
+<text x="16" y="920">A11 · Portable neutral Ã¢â€ â€™ Fusion writer</text>
 <text x="610" y="920" fill="#615c54">blocked · no date asserted</text>
-<text x="16" y="954">A12 · Portable neutral → SOLIDWORKS writer</text>
+<text x="16" y="954">A12 · Portable neutral Ã¢â€ â€™ SOLIDWORKS writer</text>
 <text x="610" y="954" fill="#615c54">blocked · no date asserted</text>
 <text x="16" y="988">A13 · Bidirectional native acceptance</text>
 <text x="610" y="988" fill="#615c54">planned · no date asserted</text>
@@ -244,4 +244,8 @@
 <text x="610" y="4116" fill="#615c54">active · no date asserted</text>
 <text x="16" y="4150">A08c-MoveBody · Move</text>
 <text x="610" y="4150" fill="#615c54">checking · no date asserted</text>
+<text x="16" y="4184">CaptureQueue20261209 · Sustain SOLIDWORKS capture with owned shutdown recovery</text>
+<text x="610" y="4184" fill="#615c54">checking · no date asserted</text>
+<text x="16" y="4218">B13-SW-GUARD-RESTORE-20261210 · Restore combined capture guard around live Run0</text>
+<text x="610" y="4218" fill="#615c54">checking · no date asserted</text>
 </g></svg>

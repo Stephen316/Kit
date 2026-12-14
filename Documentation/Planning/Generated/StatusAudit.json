@@ -1178,7 +1178,7 @@
       "Stages": {
         "capture": {
           "Status": "active",
-          "Evidence": "Documentation/Changes/Research/Workers/SolidWorks/RoutineShutdownRecovery.md"
+          "Evidence": "Documentation/Changes/Research/Workers/SolidWorks/Operations/RoutineShutdownRecovery.md"
         }
       }
     }

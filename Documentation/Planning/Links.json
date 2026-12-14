@@ -1074,7 +1074,7 @@
       "Stages": {
         "capture": {
           "Status": "active",
-          "Evidence": "Documentation/Changes/Research/Workers/SolidWorks/RoutineShutdownRecovery.md"
+          "Evidence": "Documentation/Changes/Research/Workers/SolidWorks/Operations/RoutineShutdownRecovery.md"
         }
       }
     }
@@ -2737,7 +2737,7 @@
       "Runner": "OpenAI",
       "Parent": "B13",
       "Dependencies": ["A03", "A08"],
-      "Source": "Documentation/Changes/Research/Workers/SolidWorks/RoutineShutdownRecovery.md",
+      "Source": "Documentation/Changes/Research/Workers/SolidWorks/Operations/RoutineShutdownRecovery.md",
       "Branch": "fix/solidworks-routine-shutdown",
       "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/564",
       "Exit": "Windows process regression and relevant local integrations pass; a new pinned checkout exits its idle native owner normally, completes its first capture, and maintains a verified successor queue under the no-progress rule",

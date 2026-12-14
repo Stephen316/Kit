@@ -1,0 +1,7 @@
+# Capture operations consolidation
+
+This delivery combines the research changes from PRs #559, #562, #564, #565, #566, #567, #568, #569 and #580 against main. Their original commits and evidence remain in its history. It brings together startup and lease diagnostics, verified artifact reuse, owned shutdown and circle authoring repairs, and capture guard restoration and parallel cohort recovery.
+
+The original change entries and task records retain their individual usage, configuration, ownership, dependencies and evidence. The combined deployment remains subject to fresh native circle measurement and clean native settlement. Five-process concurrency and memory acceptance, historical deadline and lease attribution, and broader CAD conversion acceptance remain open. No new native acceptance or deployment is claimed by this consolidation.
+
+Integration verification includes source-tip ancestry checks, regenerated planning views, and Windows process smokes for host selection, lease observation and protected status publication. The publication smoke now waits for a writer result while holding the protected handle, avoiding the scheduling assumption described in [the gotcha](../../Gotchas/Research/Supervisor/GuardPublicationSmokeHandshake.md). Earlier source-PR validation applies only to its recorded revisions; current-head CI, configured approval and merge-group acceptance remain separate requirements.

@@ -2,6 +2,8 @@ import ast
 import datetime
 import json
 import pathlib
+import queue
+import threading
 import subprocess
 import sys
 import tempfile
@@ -40,14 +42,19 @@ with tempfile.TemporaryDirectory(prefix='KitGuardPublication') as directory:
         else:
             raise AssertionError('original publication unexpectedly replaced a protected reader')
         child = subprocess.Popen([sys.executable, '-B', __file__, 'writer', str(path)], stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
-        time.sleep(2.6)
+        first = queue.Queue()
+        reader = threading.Thread(target=lambda: first.put(child.stdout.readline()), daemon=True)
+        reader.start()
+        first_line = first.get(timeout=15)
+        assert first_line, 'writer exited without publishing a result'
+        assert json.loads(first_line)['published'] is False, first_line
         assert child.poll() is None, 'writer exited while the reader held the destination'
         assert json.loads(path.read_bytes()) == {'sequence': 0}, 'reader did not retain the old published snapshot'
     finally:
         handle.Close()
     output, errors = child.communicate(timeout=10)
     assert child.returncode == 0, (output, errors)
-    rows = [json.loads(line) for line in output.splitlines()]
+    rows = [json.loads(first_line)] + [json.loads(line) for line in output.splitlines()]
     assert rows[0]['published'] is False, rows
     assert rows[-1]['published'] is True, rows
     assert json.loads(path.read_bytes()) == {'sequence': 3}, (output, errors)
