@@ -3,7 +3,7 @@
   "ObservedOn": "2026-12-07",
   "SourceHashes": {
     "Documentation/Planning/Links.json": "02dfb2a0391cd9b35b8917217cf2191f1115a84bb4d4d00a11906248b17ce1a7",
-    "Documentation/Planning/PullRequests.json": "e678176968d6e0660c73e18dd28b4ccbc8a175bcecca5e47c0293ec143411449",
+    "Documentation/Planning/PullRequests.json": "f8d281ae8d9c7a47b8afebdebea71df4dd67eb5773d039bbf5756676df870549",
     "Documentation/Planning/SdkScopes.json": "7f15f5b54276724d664c5f61d353b7208641417290d9a98dc1a020a3373c3a7f",
     "Documentation/Planning/TaskIdentities.json": "6171959aadd12abdc62c9c7c8099c2de93fc5cc0cb9c8689ebdcab02d9bf31f2",
     "Documentation/Maintenance/ConversionBacklog.md": "e1e80b4ed2e4e9492bc8ebe801f0d73dc55b5cbafc09ac5b9d28f61640c87c42",

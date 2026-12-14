@@ -6,7 +6,7 @@ Refreshing the planning pull request snapshot retains earlier base and head iden
 
 ## Actual behavior
 
-The inherited consolidation snapshot retained all baseline pull request rows but omitted fields from 31 earlier observations, including the nested previous observation for PR #121. Four superseded rows also had different later head or base identities, so their old pins could not safely be presented as current.
+The inherited consolidation snapshot retained all baseline pull request rows but omitted fields from 31 earlier observations, including the nested previous observation for PR #121. Four superseded rows also had different later head or base identities, and six more rows had changed state, so their earlier observations could not safely be presented as current.
 
 ## Workaround
 

@@ -3718,7 +3718,25 @@
       "state": "merged",
       "isDraft": false,
       "observedOn": "2026-12-07",
-      "updatedAt": "2026-12-05T18:18:30Z"
+      "updatedAt": "2026-12-05T18:18:30Z",
+      "PreviousObservation": {
+        "SourceRevision": "218701b09e38ac8832d59273a0183dc17b3a5c55",
+        "SnapshotPurpose": "Preserved baseline observation before the later research consolidation refresh; historical only.",
+        "Record": {
+          "number": 470,
+          "title": "feat: measure generated keyword native inventory",
+          "url": "https://github.com/TryUniCAD/Kit/pull/470",
+          "author": "Stephen316",
+          "headBranch": "codex/native-inventory-mismatch",
+          "headSha": "86c4ffcfb05231c176369a1ace93e0a3c05e0e67",
+          "baseBranch": "main",
+          "baseSha": "734bdc6c3236733cab1feb4538a53979e1f9902f",
+          "state": "open",
+          "isDraft": false,
+          "observedOn": "2026-12-04",
+          "updatedAt": "2026-12-04T21:45:52Z"
+        }
+      }
     },
     {
       "number": 471,
@@ -3834,7 +3852,25 @@
       "state": "closed",
       "isDraft": true,
       "observedOn": "2026-12-07",
-      "updatedAt": "2026-12-07T01:26:52Z"
+      "updatedAt": "2026-12-07T01:26:52Z",
+      "PreviousObservation": {
+        "SourceRevision": "218701b09e38ac8832d59273a0183dc17b3a5c55",
+        "SnapshotPurpose": "Preserved baseline observation before the later research consolidation refresh; historical only.",
+        "Record": {
+          "number": 474,
+          "title": "feat(research): schedule retained catalogue native groups",
+          "url": "https://github.com/TryUniCAD/Kit/pull/474",
+          "author": "Stephen316",
+          "headBranch": "codex/catalogue-native-batching",
+          "headSha": "367e5f2000cc506ac3871aab7e569337c2f74e9e",
+          "baseBranch": "codex/solidworks-run-batch",
+          "baseSha": "ca46f2a938fa9f62cb747be87ba2b544798dcebb",
+          "state": "open",
+          "isDraft": false,
+          "observedOn": "2026-12-04",
+          "updatedAt": "2026-12-04T21:45:55Z"
+        }
+      }
     },
     {
       "number": 475,
@@ -3848,7 +3884,25 @@
       "state": "closed",
       "isDraft": true,
       "observedOn": "2026-12-07",
-      "updatedAt": "2026-12-07T01:27:14Z"
+      "updatedAt": "2026-12-07T01:27:14Z",
+      "PreviousObservation": {
+        "SourceRevision": "218701b09e38ac8832d59273a0183dc17b3a5c55",
+        "SnapshotPurpose": "Preserved baseline observation before the later research consolidation refresh; historical only.",
+        "Record": {
+          "number": 475,
+          "title": "fix: retry failed catalogue groups without replaying successful captures",
+          "url": "https://github.com/TryUniCAD/Kit/pull/475",
+          "author": "Stephen316",
+          "headBranch": "codex/catalogue-group-recovery",
+          "headSha": "11815067320eb0d1bb18c69305a60f82ad73eed4",
+          "baseBranch": "codex/catalogue-native-batching",
+          "baseSha": "367e5f2000cc506ac3871aab7e569337c2f74e9e",
+          "state": "open",
+          "isDraft": false,
+          "observedOn": "2026-12-04",
+          "updatedAt": "2026-12-04T22:08:16Z"
+        }
+      }
     },
     {
       "number": 476,
@@ -3862,7 +3916,25 @@
       "state": "merged",
       "isDraft": false,
       "observedOn": "2026-12-07",
-      "updatedAt": "2026-12-05T11:12:16Z"
+      "updatedAt": "2026-12-05T11:12:16Z",
+      "PreviousObservation": {
+        "SourceRevision": "218701b09e38ac8832d59273a0183dc17b3a5c55",
+        "SnapshotPurpose": "Preserved baseline observation before the later research consolidation refresh; historical only.",
+        "Record": {
+          "number": 476,
+          "title": "Decode measured SolidWorks and Fusion feature semantics with native evidence",
+          "url": "https://github.com/TryUniCAD/Kit/pull/476",
+          "author": "jdharcourt",
+          "headBranch": "feat/cad-semantic-decoding-20261204",
+          "headSha": "8459afb9b1fa97f587efb5392ebbd47a97a4fbbb",
+          "baseBranch": "main",
+          "baseSha": "734bdc6c3236733cab1feb4538a53979e1f9902f",
+          "state": "open",
+          "isDraft": false,
+          "observedOn": "2026-12-04",
+          "updatedAt": "2026-12-04T22:27:21Z"
+        }
+      }
     },
     {
       "number": 477,
@@ -3876,7 +3948,25 @@
       "state": "merged",
       "isDraft": false,
       "observedOn": "2026-12-07",
-      "updatedAt": "2026-12-05T09:14:20Z"
+      "updatedAt": "2026-12-05T09:14:20Z",
+      "PreviousObservation": {
+        "SourceRevision": "218701b09e38ac8832d59273a0183dc17b3a5c55",
+        "SnapshotPurpose": "Preserved baseline observation before the later research consolidation refresh; historical only.",
+        "Record": {
+          "number": 477,
+          "title": "Repair owned CAD capture and controller recovery with PC compile evidence",
+          "url": "https://github.com/TryUniCAD/Kit/pull/477",
+          "author": "jdharcourt",
+          "headBranch": "feat/cad-capture-controller-20261204",
+          "headSha": "e2b8aabffaaea1502e187408da8370f407a90ddd",
+          "baseBranch": "main",
+          "baseSha": "734bdc6c3236733cab1feb4538a53979e1f9902f",
+          "state": "open",
+          "isDraft": false,
+          "observedOn": "2026-12-04",
+          "updatedAt": "2026-12-04T22:25:25Z"
+        }
+      }
     },
     {
       "number": 478,
@@ -3890,7 +3980,25 @@
       "state": "closed",
       "isDraft": true,
       "observedOn": "2026-12-07",
-      "updatedAt": "2026-12-07T01:28:19Z"
+      "updatedAt": "2026-12-07T01:28:19Z",
+      "PreviousObservation": {
+        "SourceRevision": "218701b09e38ac8832d59273a0183dc17b3a5c55",
+        "SnapshotPurpose": "Preserved baseline observation before the later research consolidation refresh; historical only.",
+        "Record": {
+          "number": 478,
+          "title": "fix: preserve solidworks phase failure diagnostics",
+          "url": "https://github.com/TryUniCAD/Kit/pull/478",
+          "author": "Stephen316",
+          "headBranch": "codex/catalogue-failure-diagnostics",
+          "headSha": "24a4234907f180cd627641ae278a683a4dca1478",
+          "baseBranch": "codex/catalogue-native-batching",
+          "baseSha": "367e5f2000cc506ac3871aab7e569337c2f74e9e",
+          "state": "open",
+          "isDraft": false,
+          "observedOn": "2026-12-04",
+          "updatedAt": "2026-12-04T22:23:00Z"
+        }
+      }
     },
     {
       "number": 479,
