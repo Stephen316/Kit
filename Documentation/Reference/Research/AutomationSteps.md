@@ -39,7 +39,7 @@ Owner: Codex implementation child on `codex/investigator-lifecycle-context`.
 Scope: durable bounded progress, additive operator objective admission and future proposal checkout materialization.
 Dependency: PR #545 at `b44ace1dea2fde577e0c48030ca620ad14020544`.
 Delivery: [PR #548](https://github.com/TryUniCAD/Kit/pull/548), against `codex/investigator-operator-boundary`. Replacement: [PR #600](https://github.com/TryUniCAD/Kit/pull/600). Current project readback: `PVTI_lADOFJcHKs4BtfoKzhPxK2I` is In Review and records the replacement and CodeQL blocker; earlier status observations are historical.
-Status: checking; registered process verification passed, with no campaign admission or new live calls.
+Status: checking; registered process verification passed. That earlier verification had no campaign admission or new live calls.
 Native project item `PVTI_lADOFJcHKs4BtfoKzhPxK2I` is In Progress with the Codex agent and local runner.
 Exit: real CLI migration, privacy, charge preservation, history and checkout evidence; current-head CI and actual configured approval.
 The earlier read-only snapshot preserved the stopped parent campaign, native executor and 174 cumulative charges. The source PR subsequently records an authorized migration with three more decisions and 177 cumulative reservations, stopping on missing selected-contour, owner and region readback; it reports no new analyzer or native launches. The later automatic-evidence-repair audit separately records 357 reservations.
@@ -47,7 +47,7 @@ Read-only progress reconstruction recovered 41 completed receipts across five sc
 SDK semantics, native acceptance, broader sketch qualification and merge-group acceptance remain unfinished.
 Configured approval remains pending.
 A separate external service reports an expired trial and no credits, and its code-owner report fails.
-PR CI has not supplied an overall aggregate.
+At source publication, PR CI had not supplied an overall aggregate; replacement current-head CI remains required.
 Evidence: at `9f45286046edaf41cac342b905f046ee28a5d56f`, the shared planner/shard/report selection passed three process cases in 352.34 seconds.
 The existing POSIX-only case was skipped on Windows; the completeness report passed for all four selected nodes.
 Sixty retained fixture receipts survived ten upgrades, with seven rejected admissions, accepted migration, bounded tail paging and honest repeat stopping.
@@ -57,7 +57,7 @@ See [behavior and limits](../../Changes/Research/Investigator/DurableInvestigato
 ## A08-RetainedOwnerOperator
 
 Owner: Codex implementation agent on `codex/investigator-operator-boundary`.
-Scope: source-pinned, authenticated retained owner evidence for the persistent investigator, with no new analyzer or model execution.
+Scope: source-pinned, authenticated retained owner evidence for the persistent investigator; the initial capability verification used no new analyzer or model execution.
 Dependencies: PR #541, PR #542 `445c6db570163d7211cd3ececd5dbc35f7c5063c`, PR #543 `dfa84cefaf778aecc6b678272c84816cbe642b94`, and PR #544 `2c9fe40b09ccdcee2284fca683a5590dee8ec431`.
 Delivery: [PR #545](https://github.com/TryUniCAD/Kit/pull/545) against the published PR #543 branch. Replacement: [PR #600](https://github.com/TryUniCAD/Kit/pull/600).
 Status: local process evidence passed; current-head remote CI and configured approval remain unavailable or pending.
@@ -101,7 +101,7 @@ The recorded held-out correlation refuted four hypotheses. No confirmed format r
 All 112 reservations remain charged before the final in-place upgrade. The source PR subsequently records 19 live investigator decisions, reuse of three authenticated native cases and a stop on missing authenticated loader analysis; it reports no confirmed format rule, decoder edit or repair PR.
 The [evidence receipt](../../../re/automation/Acceptance/ResearchInvestigator/Evidence.json) binds exact tested revisions and separate research stages.
 Current runtime details remain in the local handoff and PR body.
-Configured approval and CI remain unavailable. Automatic approval rejected the native assignee mutation; no assignee was added.
+At source publication, configured approval and CI were unavailable. Automatic approval rejected the native assignee mutation; no assignee was added. Replacement current-head CI and review remain required.
 See [behavior and verification](../../Changes/Research/Investigator/TypedResearchInvestigator.md).
 
 ## A08-SharedRepairWait
@@ -116,7 +116,7 @@ Ten process scenarios pass at `dd46a94004c33bdb909dc3b4e0a099151c21a108` in 207.
 Independent P1/P2 review found one stale-revision P2, corrected before verification; no remaining scoped P1/P2 was identified.
 The original runtime completed all 27 qualification captures and reader requests without reader errors. Its saved repair snapshot was resumed after lock release without native recapture; it now records the distinct exhausted-call blocker.
 All 100 approved provider requests are charged and all responses are `needs_evidence`; no semantic fix or portable/native conversion acceptance is claimed.
-Remote Actions dispatch remains disabled and the configured reviewer unavailable; no merge readiness or extra AI allowance is claimed.
+At source publication, remote Actions dispatch and the configured reviewer were unavailable; replacement current-head CI and review remain required. No merge readiness or extra AI allowance is claimed.
 See [revision-bound evidence](../../../re/automation/Acceptance/SharedRepairWait/Evidence.json).
 
 ## A08-ReaderRecovery
@@ -132,10 +132,10 @@ Automatic candidate execution is confined to a network-disabled qualification co
 Verification: six provider/verifier process scenarios passed at `c59b4b215551e327dc245b20ca42a3aa08e7a06c` in 85.62 seconds; all fifteen parser guard checks passed.
 The retained replay at composed SDK/controller `2e3477e8ccf7ea3e0b5fa0f2ffd6dd18cb6f90bd` recovered all 50 verified cases and 464 archives without the metadata rejection; every archive remains semantically unresolved and native acceptance is not established.
 Independent review found one P2 for unrelated reader errors being mislabeled recovered; the correction and unknown-diagnostic regression are in the tested revision. No remaining P1/P2 was identified in the retained-recovery review scope.
-The user authorized applying the fix without waiting for the unavailable configured reviewer. Remote Actions dispatch still returns HTTP 422; CI and merge readiness remain unavailable.
-The next native batch uses composed runtime `418054187812fcd21d275d172081b2cc7ef10eaa`, retries only the twelve unverified native cases, excludes the fifty verified cases, and reserves only 41 remaining calls after the previous 59 charges.
+The user authorized applying the fix without waiting for the then-unavailable configured reviewer. At source publication, remote Actions dispatch returned HTTP 422; replacement current-head CI and configured review remain required.
+The earlier native retry used composed runtime `418054187812fcd21d275d172081b2cc7ef10eaa`, selected only the twelve unverified cases, excluded the fifty verified cases, and retained only 41 remaining calls after the previous 59 charges.
 All eleven existing capture-priority/serial-compatibility process scenarios also pass at the corrected revision in 233.55 seconds.
-The broader qualification campaign is now active: all twelve predecessor cases passed native capture, and its 27 cases across nine feature families overlap the predecessor offline decoding. Both runs share the remaining 41-call ledger; P05 holdouts remain excluded.
+The source PR later records all twelve predecessor cases passing native capture and a 27-case qualification campaign across nine feature families, with overlap against predecessor offline decoding. Both runs shared the remaining 41-call ledger; P05 holdouts remained excluded.
 
 ## A08-CapturePriority
 
@@ -149,7 +149,7 @@ Exit: public process evidence of native/provider overlap, pause/resume and budge
 Production CAD acceptance and unrestricted experiment generation remain separate requirements.
 Verification: seven capture-priority and four serial-compatibility process cases pass at `bebc24d3fd90f6c10c9085bdf458c1447f8bd131` under the user's explicit local-test authorization.
 The original native checkout and repair reservations are preserved by the live controller handoff. The source PR records live overlap of SOLIDWORKS and two repair model subprocesses, 50 native-verified samples, a remaining resident-reader metadata-limit failure and 59 charged needs-evidence results; it claims no verified repair proposal or portable conversion acceptance.
-GitHub rejected the remote audit because Actions is disabled; current-head CI and configured approval remain unavailable.
+At source publication, GitHub rejected the remote audit because Actions was disabled; replacement current-head CI and configured approval remain required.
 See the [revision-bound process reports](../../../re/automation/Acceptance/CapturePriority/Evidence.json).
 See [behavior, usage and verification](../../Changes/Research/Supervisor/Catalogue/Scheduling/CapturePriorityScheduling.md).
 
