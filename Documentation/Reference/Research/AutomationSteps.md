@@ -80,7 +80,7 @@ Current-head CI and configured approval remain separate delivery requirements.
 Field tracing, decoder rules, native acceptance and portable conversion remain unestablished.
 The [change entry](../../Changes/Research/Investigator/AuthenticatedLoaderQueries.md) records configuration and measured limits.
 Checking: all twenty-nine process scenarios passed at `be866f686803eb19511ae4da044e1b4df9c49570`.
-An actual model-selected current-build loader query passed independent host authentication, preserving all 145 pipeline charges.
+An actual model-selected current-build loader query passed independent host authentication, preserving all 145 pipeline charges. The source PR also records a retained-cohort smoke with five total controls, four discovery controls and one intentionally withheld control; that inventory does not establish field tracing or CAD acceptance.
 Current-head CI, configured approval and separate field-tracing work remain unfinished.
 
 ## A08-ResearchInvestigator
@@ -148,7 +148,7 @@ Delivery: [PR #538](https://github.com/TryUniCAD/Kit/pull/538), targeting that r
 Exit: public process evidence of native/provider overlap, pause/resume and budget preservation; current-head CI and configured review; honest live deployment evidence.
 Production CAD acceptance and unrestricted experiment generation remain separate requirements.
 Verification: seven capture-priority and four serial-compatibility process cases pass at `bebc24d3fd90f6c10c9085bdf458c1447f8bd131` under the user's explicit local-test authorization.
-The original native checkout and repair reservations are preserved by the live controller handoff.
+The original native checkout and repair reservations are preserved by the live controller handoff. The source PR records live overlap of SOLIDWORKS and two repair model subprocesses, 50 native-verified samples, a remaining resident-reader metadata-limit failure and 59 charged needs-evidence results; it claims no verified repair proposal or portable conversion acceptance.
 GitHub rejected the remote audit because Actions is disabled; current-head CI and configured approval remain unavailable.
 See the [revision-bound process reports](../../../re/automation/Acceptance/CapturePriority/Evidence.json).
 See [behavior, usage and verification](../../Changes/Research/Supervisor/Catalogue/Scheduling/CapturePriorityScheduling.md).
