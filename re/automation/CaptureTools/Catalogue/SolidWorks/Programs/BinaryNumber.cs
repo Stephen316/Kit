@@ -51,7 +51,7 @@ public static class BinaryNumber
     public static string Format(double Value)
     {
         if (double.IsNaN(Value) || double.IsInfinity(Value)) throw new FormatException("Nonfinite capture number");
-        if (Value == 0 && BitConverter.DoubleToInt64Bits(Value) < 0) return "-0.0";
+        if (BitConverter.DoubleToInt64Bits(Value) == long.MinValue) return "-0.0";
         return Value.ToString("G17", CultureInfo.InvariantCulture);
     }
 }
