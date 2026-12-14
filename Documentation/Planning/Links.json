@@ -1,7 +1,7 @@
 {
   "SchemaVersion": 1,
-  "ObservedOn": "2026-12-04",
-  "MainRevision": "734bdc6c3236733cab1feb4538a53979e1f9902f",
+  "ObservedOn": "2026-12-14",
+  "MainRevision": "218701b09e38ac8832d59273a0183dc17b3a5c55",
   "ScopeLinks": [
     {
       "ScopeId": "sw:family:sketchconics:circle",
@@ -2665,6 +2665,27 @@
       "Source": "Documentation/Reference/Research/AutomationSteps.md",
       "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/509",
       "Exit": "See source"
+    },
+    {
+      "Id": "A08-StartupRetryProfile",
+      "Name": "Successful startup retry policy and reversible capture profile",
+      "Status": "checking",
+      "Owner": "Stephen316",
+      "Agent": "T3 Code Codex /root gpt-6.1-sol high worktree t3-70ed16c8-242cba844b4e567a",
+      "Runner": "OpenAI",
+      "Area": "Infrastructure",
+      "Dependencies": ["A08"],
+      "Source": "Documentation/Reference/Research/AutomationSteps.md",
+      "Branch": "codex/solidworks-startup-bundle",
+      "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/598",
+      "TestedRevision": "274b73ed27f94428e0dbd030f529f6a9e731c136",
+      "ProjectItem": "PVTI_lADOFJcHKs4BtfoKzhRW-qc",
+      "ExternalResource": "No native resource used; later dedicated licensed Windows capture account and operator-owned drained window",
+      "Exit": "Bounded implementation preparation has process and private upgrade evidence; current-head configured review and CI remain pending; live deployment and crash prevention are separate unclaimed stages",
+      "Verification": "47 filesystem scenarios and 3 profile command refusals through 2 shared-suite wrappers; 2 ladder/memory probes; private upgrades and restoration from 3 predecessor builds",
+      "Blocker": "CI reviewer process compatibility CheckPlanBudget input_complete=false; current-head configured review; independent Opus P1/P2 bundle review; dedicated capture account and operator-scheduled drained migration",
+      "ScheduleBasis": "No deployment date assigned; operator holds no_canary and will schedule a drained window",
+      "Details": "re/automation/Operations/CaptureGuard/Profiles/StartupProfile.md"
     }
   ],
   "Dependencies": {

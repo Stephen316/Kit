@@ -4,6 +4,7 @@
 
 Task `A08-StartupRetryProfile` prepares two changes on top of PR #597.
 It does not deploy them or establish native crash recovery.
+Its planning record and generated views preserve this bounded scope and the unfinished deployment stages.
 
 Future startup exits retain their concurrency rung after exactly one successful retry of the same manifest and phase.
 The receipt binds both process lifetimes and the schedule by path and SHA-256.
@@ -54,3 +55,8 @@ Both sessions report `No user login detected`.
 The [procedure](../../../../../re/automation/Operations/CaptureGuard/Profiles/StartupProfile.md#retained-evidence) records archive hashes and the startup stack evidence.
 These observations support a scoped experiment; they do not prove causation.
 Current-head external review, remote CI, merge-group acceptance, and native acceptance remain outstanding.
+The observed CI failure is reviewer process compatibility, where `CheckPlanBudget` reports `input_complete=false`.
+Native project readback verifies In Progress, the responsible account, exact agent session, provider, delivery, and evidence.
+The forge snapshot was refreshed for all 587 recorded deliveries.
+Planning generation and freshness verification passed with the unchanged trusted planning generator.
+This verifies regenerated output bytes; before-byte reconstruction and exhaustive generated-source review are not claimed.
