@@ -1,0 +1,13 @@
+﻿# Capture recovery consolidation
+
+This change combines the research capture, recovery, native measurement and guard work from PRs #570–#574, #576–#579, #581–#588, #596 and #597. The source histories remain reachable. PRs #575 and #580 are inherited dependencies of #597 and retain their independent ownership.
+
+The candidate preserves source-bound admission and recovery evidence, routine and fresh-process capture paths, and the explicit revolution-axis selection with failure diagnostics. It does not activate a live guard or change the production conversion boundary.
+
+## Remaining conditions
+
+The discovery-default activation remains on operator hold. Eleven file pairs and three fresh repeats remain open. The standby pool still needs a matched native smoke, copy-open verification and native author/reopen timing. The recovery installer requires independent review and a separately controlled activation boundary. The handled startup-fault replay does not raise the current live ceiling, and its installation requires independent review. Fresh native canaries, geometry and edit verification, current-head CI and configured approval remain outstanding where the source records require them. Native conversion acceptance is not established by this consolidation.
+
+## Verification
+
+On Windows with Python 3.14.6, the recovery filesystem process check passed 29 scenarios. The routine-cohort process check passed generated-host pinning, routine and fresh preparation, and routine evidence exclusion. These checks do not start CAD or establish native acceptance. Each source tip was verified as an ancestor of the local integration candidate; source heads and project links must be refreshed before disposition.
