@@ -1,4 +1,4 @@
-﻿# Capture recovery consolidation
+# Capture recovery consolidation
 
 This change combines the research capture, recovery, native measurement and guard work from PRs #570–#574, #576–#579, #581–#588, #596 and #597. The source histories remain reachable. PRs #575 and #580 are inherited dependencies of #597 and retain their independent ownership.
 
@@ -11,3 +11,5 @@ The discovery-default activation remains on operator hold. Eleven file pairs and
 ## Verification
 
 On Windows with Python 3.14.6, the recovery filesystem process check passed 29 scenarios. The routine-cohort process check passed generated-host pinning, routine and fresh preparation, and routine evidence exclusion. These checks do not start CAD or establish native acceptance. Each source tip was verified as an ancestor of the local integration candidate; source heads and project links must be refreshed before disposition.
+
+The admission, custody, successor-selection and seven-worker-ladder process checks also passed. The planning builder regenerated 19 views and its freshness check passed. Project updates and source-task link transfer remain pending because GitHub project access was rate limited; no remote project update is claimed.
