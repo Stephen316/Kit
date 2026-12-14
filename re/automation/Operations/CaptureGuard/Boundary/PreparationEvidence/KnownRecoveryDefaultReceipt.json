@@ -1,5 +1,5 @@
 {
-  "observed_utc": "2026-12-14T13:35:49.161525+00:00",
+  "observed_utc": "2026-12-14T13:39:55.052100+00:00",
   "candidate_guard_sha256": "6dfca68ade2d652c41fd2492701d98586b985097ce5047aad1a91084ce076b5a",
   "restored_guard_sha256": "f4931d6c75dfeb55fb070f04d8413102e3ddfa124caafa01886875097efde985",
   "predecessor_fallback_sha256": "e2350bb63a9840c6f9b8e35476e64ef446be28f83af9a2ef9e5f3a9e9a04f7af",
@@ -34,12 +34,12 @@
     "Run21": null
   },
   "measured_memory": {
-    "free_bytes": 16058437632,
+    "free_bytes": 14741233664,
     "workers": 7,
     "per_worker_bytes": 1096264704,
     "reserve_bytes": 6442450944,
     "required_bytes": 14116303872,
-    "projected_free_bytes": 8384584704,
+    "projected_free_bytes": 7067380736,
     "admitted": true,
     "selected": {
       "path": "D:/Cg27A/HostParallel7.json",
@@ -47,12 +47,12 @@
     },
     "candidates": [
       {
-        "free_bytes": 16058437632,
+        "free_bytes": 14741233664,
         "workers": 7,
         "per_worker_bytes": 1096264704,
         "reserve_bytes": 6442450944,
         "required_bytes": 14116303872,
-        "projected_free_bytes": 8384584704,
+        "projected_free_bytes": 7067380736,
         "admitted": true,
         "host": {
           "path": "D:/Cg27A/HostParallel7.json",

@@ -68,7 +68,7 @@ Every live sldappu.dll retry therefore counted as a qualifying exit. Run18 dropp
 The fixed matcher skips an unreadable or malformed report and still requires the exact event, report identity, time window and signature.
 
 The upgrade replaces only `Modules/KnownWer.py` and then the guard. It keeps the recovery state, journal and progress.
-It refuses unless the guard is the first-install digest and every other module, the payload and the journal still verify.
+It refuses any guard other than the first-install or current recovery digest, and any payload, module or journal that does not verify.
 It publishes the matcher before the guard, so an interrupted upgrade leaves a guard that refuses to start. Repeat the upgrade in the same drained window to finish it.
 The discovery verifier reports drift while the first-install guard is still active.
 

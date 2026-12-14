@@ -322,7 +322,9 @@ def upgrade(runtime):
     stage_inputs(stage_for(runtime))
     baseline_inputs(runtime)
     guard = runtime / "GuardCombined.py"
-    if research.digest(share_read(guard)) != PREVIOUS_GUARD:
+    pin = research.digest(share_read(guard))
+    research.require(pin in (PREVIOUS_GUARD, research.RECOVERY_GUARD), "upgrade requires the first or current recovery guard")
+    if pin != PREVIOUS_GUARD:
         return
     payload = runtime / BUNDLE
     matcher = payload / "Modules/KnownWer.py"
