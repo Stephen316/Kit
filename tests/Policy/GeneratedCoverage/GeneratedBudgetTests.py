@@ -34,12 +34,21 @@ def CheckPlanBudget(TmpPath: Path) -> None:
     PullData = CastValue(dict[str, object], Request["PullData"])
     Padding = 899000 - len(JsonTools.dumps(Initial).encode())
     assert Padding > 0
+    assert len(Baseline.encode()) + Padding > 900000
     PullData["body"] = "b" * Padding
     Content = RunPlanContext(TmpPath, Request, EnvState)
     Context = JsonTools.loads(Content)
     assert len(Content.encode()) <= 900000
     assert Context["input_complete"] is True
     assert Context["body"] == PullData["body"]
+    assert (
+        next(
+            Source
+            for Source in Context["files"]
+            if Source["path"] == "Documentation/Planning/Links.json"
+        )["patch"]
+        is None
+    )
     assert any(
         Source.get("target_matches_before") is True for Source in Context["files"]
     )
