@@ -1,0 +1,2626 @@
+{
+  "schema_version": 1,
+  "task_id": "A08c-ReopenModeComparison",
+  "date": "2026-12-11",
+  "owner": "delegated Codex research agent",
+  "project_item": "PVTI_lADOFJcHKs4BtfoKzhQikUQ",
+  "status": "p03_pair_measured_broader_experiment_incomplete",
+  "capture_source_revision": "b374870f3ad569d60066ebb29b9b2ab8d777b672",
+  "source_controls": {
+    "mode_A": "existing fresh_process desktop capture, group size one, one worker",
+    "mode_B": "existing document_reopen routine owner, one case per owned process",
+    "mode_A2": "independent second fresh run scheduled for parts 1, 4 and 5",
+    "local_instrumentation": "launch gates, resource and window-state observation, 1200-second owned stall limit; no new CAD API calls"
+  },
+  "planned_parts": 12,
+  "completed_mode_pairs": 1,
+  "completed_fresh_repeat_pairs": 0,
+  "criteria_changed": false,
+  "criteria_change_justified": false,
+  "conclusion": "The one P03 pair agrees on collected native values within declared tolerance after identifying instrumentation differences. Saved bytes and retained raw decoder fields differ; full-file semantic equivalence and broader generalization remain unqualified.",
+  "limits": {
+    "maximum_comparison_processes": 1,
+    "maximum_global_processes": 2,
+    "minimum_free_physical_bytes": 4831838208,
+    "observed_minimum_free_physical_bytes": 7027290112,
+    "owned_stall_limit_seconds": 1200,
+    "canary_priority_enforced": true,
+    "relative_numeric_tolerance": 1e-9,
+    "absolute_numeric_tolerance": 1e-6,
+    "integer_and_boolean_comparison": "exact",
+    "observed_resumed_B_minimum_free_physical_bytes": 11444031488
+  },
+  "measurement_gaps": [
+    "Legacy P01-P04 rows omit surface area, bounding box, mass and inertia.",
+    "Program recipes add bounds and operation/parameter readback but do not supply a complete native mass-property vector.",
+    "The public strict decoder retains opaque native records and unresolved evidence; it does not prove complete semantic equivalence.",
+    "Historical fresh-build noise is supplemental and does not replace the scheduled fresh-repeat acceptance.",
+    "P03 B ran after the intervening canary; no randomized ordering or independent fresh-repeat noise floor was collected.",
+    "A uses retained desktop controls and owned force-stop; B uses routine controls and normal owned shutdown. Timing includes those lifecycle differences."
+  ],
+  "parts": [
+    {
+      "part": 1,
+      "recipe": "P03",
+      "parameters": {
+        "depth_mm": 10,
+        "height_mm": 20,
+        "width_mm": 46.3705
+      },
+      "options": {
+        "basis": "XY",
+        "direction": 1,
+        "termination": "blind"
+      },
+      "configuration_sha256": "339b3a98986eea4b54f09c86dede784c5e448fa0a2ef8b782119639a7009fca5",
+      "prior_checkpoint_sha256": "33eaa2e9960fa2f21e39e7aa061537d18f2cf6c687b99d0c81595fc9772ef3f9",
+      "prior_verification_mode": "fresh_process",
+      "modes": {
+        "A": {
+          "status": "verified",
+          "wall_seconds": 1413.9373167000012,
+          "launch_count": 2,
+          "launches": [
+            {
+              "pid": 37864,
+              "created": 134414614519253466,
+              "phase": "build",
+              "observed": 1796987851.9288714
+            },
+            {
+              "pid": 36072,
+              "created": 134414621893201289,
+              "phase": "reopen",
+              "observed": 1796988589.3238945
+            }
+          ],
+          "stalls": [
+            {
+              "pid": 37864,
+              "created": 134414614519253466,
+              "phase": "build",
+              "started": 1796987873.4802117,
+              "ended": 1796988581.2355623,
+              "duration_seconds": 707.7553462982178,
+              "kind": "IsHungAppWindow"
+            },
+            {
+              "pid": 36072,
+              "created": 134414621893201289,
+              "phase": "reopen",
+              "started": 1796988595.2836597,
+              "ended": 1796988595.8017097,
+              "duration_seconds": 0.518047571182251,
+              "kind": "IsHungAppWindow"
+            },
+            {
+              "pid": 36072,
+              "created": 134414621893201289,
+              "phase": "reopen",
+              "started": 1796988615.4354398,
+              "ended": 1796989237.834312,
+              "duration_seconds": 622.398871421814,
+              "kind": "IsHungAppWindow"
+            }
+          ],
+          "started": 1796987851.4910085,
+          "ended": 1796989265.4059992,
+          "baseline": {
+            "body_count": 1,
+            "volume_mm3": 9274.100000000002,
+            "center_of_mass_mm": [23.18525, 10, 5]
+          },
+          "baseline_measurement_keys": [
+            "body_count",
+            "center_of_mass_mm",
+            "configuration",
+            "equations",
+            "feature_tree",
+            "label",
+            "sketches",
+            "units_code",
+            "volume_mm3"
+          ],
+          "archive_count": 8,
+          "archive_sha256": {
+            "P03-solidworks-baseline-a.SLDPRT": "8945731baae09b7d34f305dbb2af245d0c75d8ee6953700ad542880d1fe3c218",
+            "P03-solidworks-baseline-b.SLDPRT": "d5db8bac52b5e878cd39a3bf056888c6e71ba559963cb86be38c85dbf2504bed",
+            "P03-solidworks-edit-depth_mm-11.SLDPRT": "32761e2c04f83706354e5cfad9d1234aee783b9a989bcff8a449a5d521f19f69",
+            "P03-solidworks-edit-height_mm-22.SLDPRT": "8156c3bd3f4f5290f8414f15e227782cac3d9c066af08fe471a3669e0ef90147",
+            "P03-solidworks-edit-width_mm-51.00755.SLDPRT": "d423e1c7927ae855a7978feef7b1138bf84451fd7d265b78dd59d198c878dd86",
+            "P03-solidworks-units-inch.SLDPRT": "b3444587e3a0a7bb4f0b735ab8b1dc3f3f8ecdaea94c4f597e11bd34d23736c6",
+            "P03-solidworks-plane-yz.SLDPRT": "2236f76c5123cd05e3af3595d7a90b1ead6cc4121904b38549b1fb614cecc86c",
+            "P03-solidworks-direction-negative.SLDPRT": "f4284f6c522fc2060ed3f14be15fd7354c6828ac085bb44cd3ea55b1e8531efb"
+          },
+          "decoder_outputs": {
+            "P03-solidworks-baseline-a.SLDPRT": {
+              "status": "unresolved",
+              "counts": {
+                "records": 147,
+                "fields": 1398,
+                "unresolved": 54
+              },
+              "neutral_sha256": "cb0e5bff58b99b1f7f0db8e847cc89b394e47b9d2187b9faf0186c749859c3c0",
+              "deterministic": true,
+              "portable_complete": false
+            },
+            "P03-solidworks-baseline-b.SLDPRT": {
+              "status": "unresolved",
+              "counts": {
+                "records": 147,
+                "fields": 1398,
+                "unresolved": 54
+              },
+              "neutral_sha256": "15995539429b457716105f4a882ba19440fa48fd17c0b7ce18f2fc8bc01e5b7b",
+              "deterministic": true,
+              "portable_complete": false
+            },
+            "P03-solidworks-edit-depth_mm-11.SLDPRT": {
+              "status": "unresolved",
+              "counts": {
+                "records": 147,
+                "fields": 1398,
+                "unresolved": 54
+              },
+              "neutral_sha256": "722a6a5ee0aafb41ad29c1ff9f6d0ab79ef53282178ba46f7f286f0ac924313a",
+              "deterministic": true,
+              "portable_complete": false
+            },
+            "P03-solidworks-edit-height_mm-22.SLDPRT": {
+              "status": "unresolved",
+              "counts": {
+                "records": 147,
+                "fields": 1398,
+                "unresolved": 54
+              },
+              "neutral_sha256": "c06fd9afba05e31ad44ae992588b205a595e7f6e18d1b5accfa55f731f70af74",
+              "deterministic": true,
+              "portable_complete": false
+            },
+            "P03-solidworks-edit-width_mm-51.00755.SLDPRT": {
+              "status": "unresolved",
+              "counts": {
+                "records": 147,
+                "fields": 1398,
+                "unresolved": 54
+              },
+              "neutral_sha256": "7cc5ff0eea6cc1575017c97d56a97d58afe475ba14187fafc764e605e191bfde",
+              "deterministic": true,
+              "portable_complete": false
+            },
+            "P03-solidworks-units-inch.SLDPRT": {
+              "status": "unresolved",
+              "counts": {
+                "records": 150,
+                "fields": 1421,
+                "unresolved": 54
+              },
+              "neutral_sha256": "5f575b811a579c7125d2bd9336e7f6e21f73e228b543f1e12dff7cf43680d1c2",
+              "deterministic": true,
+              "portable_complete": false
+            },
+            "P03-solidworks-plane-yz.SLDPRT": {
+              "status": "unresolved",
+              "counts": {
+                "records": 147,
+                "fields": 1398,
+                "unresolved": 54
+              },
+              "neutral_sha256": "705e33505d491e3e0aa8f4c67b4d3db5152d778180ad0d366957d2bc4b064f45",
+              "deterministic": true,
+              "portable_complete": false
+            },
+            "P03-solidworks-direction-negative.SLDPRT": {
+              "status": "unresolved",
+              "counts": {
+                "records": 147,
+                "fields": 1398,
+                "unresolved": 54
+              },
+              "neutral_sha256": "dce25174aecce7999959dfc912964b55932816ae350965afc28d4936e1069fcd",
+              "deterministic": true,
+              "portable_complete": false
+            }
+          },
+          "acceptance_sha256": "7f7bd42caff48d86babcc87e60293fa3b2a896f50f3aaabccfdce5ea835fc09e",
+          "authored_baseline": {
+            "body_count": 1,
+            "volume_mm3": 9274.100000000002,
+            "center_of_mass_mm": [23.18525, 10, 5]
+          },
+          "baseline_a_sha256": "8945731baae09b7d34f305dbb2af245d0c75d8ee6953700ad542880d1fe3c218",
+          "first_phase_receipt_sha256": "b34de9d27d984885eea11a735ab4cb3151d22d69dce80ac2ab25d1dd1e7ff29e",
+          "native_stage_timings": [
+            {
+              "phase": "first",
+              "completed": true,
+              "pid": 37864,
+              "stages": [
+                {
+                  "stage": "preparation",
+                  "seconds": 0.005176
+                },
+                {
+                  "stage": "healthy_control_before",
+                  "seconds": 0.1716242
+                },
+                {
+                  "stage": "baseline_authoring",
+                  "seconds": 720.1824995
+                }
+              ],
+              "failed_stage": null
+            },
+            {
+              "phase": "second",
+              "completed": true,
+              "pid": 36072,
+              "stages": [
+                {
+                  "stage": "preparation",
+                  "seconds": 0.010983999999999999
+                },
+                {
+                  "stage": "baseline_reopen",
+                  "seconds": 631.8917951999999
+                },
+                {
+                  "stage": "edit_generation",
+                  "seconds": 2.3497973
+                },
+                {
+                  "stage": "variant_generation",
+                  "seconds": 7.8369994
+                },
+                {
+                  "stage": "saved_file_verification",
+                  "seconds": 11.4132245
+                },
+                {
+                  "stage": "healthy_control_after",
+                  "seconds": 0.05051
+                },
+                {
+                  "stage": "receipt_publication",
+                  "seconds": 0.050624699999999995
+                }
+              ],
+              "failed_stage": null
+            }
+          ]
+        },
+        "B": {
+          "status": "verified",
+          "started": 1796994338.26245,
+          "ended": 1796994975.8056982,
+          "wall_seconds": 637.5479011000134,
+          "launch_count": 1,
+          "minimum_available_physical_bytes": 11444031488,
+          "verification_mode": "document_reopen",
+          "attempt": "ResumedP03B",
+          "launches": [
+            {
+              "pid": 4260,
+              "created": 134414679405646373,
+              "observed": 1796994340.8620546,
+              "exit_observed": true,
+              "exit_code": 0
+            }
+          ],
+          "stalls": [
+            {
+              "pid": 4260,
+              "created": 134414679405646373,
+              "phase": "build",
+              "started": 1796994359.627484,
+              "ended": 1796994947.415139,
+              "duration_seconds": 587.787654876709,
+              "kind": "IsHungAppWindow"
+            }
+          ],
+          "baseline": {
+            "body_count": 1,
+            "volume_mm3": 9274.1,
+            "center_of_mass_mm": [23.18525, 10, 5]
+          },
+          "baseline_measurement_keys": [
+            "body_count",
+            "center_of_mass_mm",
+            "configuration",
+            "equations",
+            "feature_tree",
+            "label",
+            "sketches",
+            "units_code",
+            "volume_mm3"
+          ],
+          "feature_tree_nodes": 25,
+          "dimension_count": 3,
+          "exact_application_build": "34.4.1",
+          "executable_file_version": "34.4.1.1011",
+          "archive_count": 8,
+          "archive_sha256": {
+            "P03-solidworks-baseline-a.SLDPRT": "b07dd46f99aa18b9f4c39cbf08cd9019314d5bfe5296b5bca8c0518a33eecf99",
+            "P03-solidworks-baseline-b.SLDPRT": "91c0c3d26752be31da2a36e2fe171ff524531f3f96295391b3955bfb1f0b5104",
+            "P03-solidworks-edit-depth_mm-11.SLDPRT": "f27cd5a0044d9ae979f3578669173bd69d446c3b6b50e4bd4a481645b000878f",
+            "P03-solidworks-edit-height_mm-22.SLDPRT": "4c457dd764d70ffa476bb548903902b32059c1256f84699be07d2cb99a15759a",
+            "P03-solidworks-edit-width_mm-51.00755.SLDPRT": "753aaa541db5a773494dd6552b09839682a5b313d427ea950cfa876343339e95",
+            "P03-solidworks-units-inch.SLDPRT": "e78fabb6992fec41670990b68105580fd6bb4cc3ffce13132e0a31e388007a4f",
+            "P03-solidworks-plane-yz.SLDPRT": "9342539be63a18ff996409619e3f1aa47d4c31481b30dc376abc445e9f1f134d",
+            "P03-solidworks-direction-negative.SLDPRT": "b9a72cee6423e3bec0848c528418e382bb058cee574416ceb730b32288e82e36"
+          },
+          "same_process_witness": {
+            "pid": 4260,
+            "created": 134414679405646373,
+            "baseline_unloaded": true,
+            "documents_before_reopen": 0,
+            "documents_after": 0,
+            "baseline_sha256": "b07dd46f99aa18b9f4c39cbf08cd9019314d5bfe5296b5bca8c0518a33eecf99",
+            "configuration_sha256": "339b3a98986eea4b54f09c86dede784c5e448fa0a2ef8b782119639a7009fca5",
+            "manifest_sha256": "13fbd684f46de4a9b81de320084d2640ee8072aa466d72c187cd6bdde55b6854",
+            "revision": "b374870f3ad569d60066ebb29b9b2ab8d777b672",
+            "build": "34.4.1"
+          },
+          "native_stage_timings": [
+            {
+              "phase": "first",
+              "completed": true,
+              "pid": 4260,
+              "stages": [
+                {
+                  "stage": "preparation",
+                  "seconds": 0.0028223
+                },
+                {
+                  "stage": "healthy_control_before",
+                  "seconds": 3.1129137
+                },
+                {
+                  "stage": "baseline_authoring",
+                  "seconds": 597.7535743
+                }
+              ],
+              "failed_stage": null
+            },
+            {
+              "phase": "second",
+              "completed": true,
+              "pid": 4260,
+              "stages": [
+                {
+                  "stage": "preparation",
+                  "seconds": 0.0058874999999999995
+                },
+                {
+                  "stage": "baseline_reopen",
+                  "seconds": 1.5675229
+                },
+                {
+                  "stage": "edit_generation",
+                  "seconds": 2.5676957
+                },
+                {
+                  "stage": "variant_generation",
+                  "seconds": 5.472448099999999
+                },
+                {
+                  "stage": "saved_file_verification",
+                  "seconds": 11.0149335
+                },
+                {
+                  "stage": "healthy_control_after",
+                  "seconds": 0.13541019999999998
+                },
+                {
+                  "stage": "receipt_publication",
+                  "seconds": 0.0490522
+                }
+              ],
+              "failed_stage": null
+            }
+          ],
+          "acceptance_sha256": "cc8e16a64327f09691847e38cf5ca3a644915b9591080f2c26ee9aa05d121ee5",
+          "routine_receipt_sha256": "d83b61a1f1829380e6c7a67332710e63765157f7cc8b16b38c61066aab315087"
+        },
+        "A2": {
+          "status": "not_run",
+          "wall_seconds": null,
+          "launch_count": 0,
+          "launches": [],
+          "stalls": []
+        }
+      },
+      "interrupted_B_attempt": {
+        "status": "canceled_for_canary_priority",
+        "wall_seconds": 450.6250584999798,
+        "launch_count": 1,
+        "launches": [
+          {
+            "pid": 32148,
+            "created": 134414628678334578,
+            "phase": "build_and_reopen",
+            "observed": 1796989268.1514606
+          }
+        ],
+        "stalls": [
+          {
+            "pid": 32148,
+            "created": 134414628678334578,
+            "phase": "build_before_first_baseline_save",
+            "started": 1796989290.9403906,
+            "ended": 1796989715.9976664,
+            "duration_seconds": 425.0572724342346,
+            "kind": "IsHungAppWindow"
+          }
+        ],
+        "started": 1796989265.4204755,
+        "ended": 1796989716.0410593,
+        "failure_type": "RuntimeError",
+        "qualification": "Incomplete native attempt; cleanup error followed explicit operator cancellation and is not an observed model rejection.",
+        "native_stage_timings": [
+          {
+            "phase": "first",
+            "completed": false,
+            "pid": 32148,
+            "stages": [
+              {
+                "stage": "preparation",
+                "seconds": 0.0027973
+              },
+              {
+                "stage": "healthy_control_before",
+                "seconds": 3.6437033
+              },
+              {
+                "stage": "baseline_authoring",
+                "seconds": 430.39058819999997
+              }
+            ],
+            "failed_stage": "baseline_authoring"
+          }
+        ]
+      },
+      "A_vs_B": {
+        "native_values_equal_within_tolerance": true,
+        "archive_roster_equal": true,
+        "native_difference_counts": {
+          "control_path_instrumentation": 8,
+          "generated_unsaved_document_name": 6,
+          "numeric_within_declared_tolerance": 7
+        },
+        "native_observation_differences": [
+          {
+            "path": "/baseline/volume_mm3",
+            "first": 9274.100000000002,
+            "second": 9274.1,
+            "kind": "numeric",
+            "absolute_delta": 1.8189894035458565e-12,
+            "within_verifier_tolerance": true,
+            "classification": "numeric_within_declared_tolerance"
+          },
+          {
+            "path": "/fresh_reopen/measurements/volume_mm3",
+            "first": 9274.100000000002,
+            "second": 9274.1,
+            "kind": "numeric",
+            "absolute_delta": 1.8189894035458565e-12,
+            "within_verifier_tolerance": true,
+            "classification": "numeric_within_declared_tolerance"
+          },
+          {
+            "path": "/healthy_control_after/center_of_mass_mm/0",
+            "first": 0.03422585755621129,
+            "second": 0.034225857556211534,
+            "kind": "numeric",
+            "absolute_delta": 2.42861286636753e-16,
+            "within_verifier_tolerance": true,
+            "classification": "numeric_within_declared_tolerance"
+          },
+          {
+            "path": "/healthy_control_after/center_of_mass_mm/1",
+            "first": -0.017878227577792664,
+            "second": -0.017878227577792158,
+            "kind": "numeric",
+            "absolute_delta": 5.065392549852277e-16,
+            "within_verifier_tolerance": true,
+            "classification": "numeric_within_declared_tolerance"
+          },
+          {
+            "path": "/healthy_control_after/center_of_mass_mm/2",
+            "first": 9.88216068003808,
+            "second": 9.882160680038078,
+            "kind": "numeric",
+            "absolute_delta": 1.7763568394002505e-15,
+            "within_verifier_tolerance": true,
+            "classification": "numeric_within_declared_tolerance"
+          },
+          {
+            "path": "/healthy_control_after/open_status/basis",
+            "first": "retained_readonly_control",
+            "second": null,
+            "kind": "key_presence",
+            "classification": "control_path_instrumentation"
+          },
+          {
+            "path": "/healthy_control_after/open_status/errors",
+            "first": null,
+            "second": 0,
+            "kind": "key_presence",
+            "classification": "control_path_instrumentation"
+          },
+          {
+            "path": "/healthy_control_after/open_status/open_call_performed",
+            "first": false,
+            "second": null,
+            "kind": "key_presence",
+            "classification": "control_path_instrumentation"
+          },
+          {
+            "path": "/healthy_control_after/open_status/warnings",
+            "first": null,
+            "second": 0,
+            "kind": "key_presence",
+            "classification": "control_path_instrumentation"
+          },
+          {
+            "path": "/healthy_control_before/center_of_mass_mm/0",
+            "first": 0.03422585755621147,
+            "second": 0.03422585755621039,
+            "kind": "numeric",
+            "absolute_delta": 1.0824674490095276e-15,
+            "within_verifier_tolerance": true,
+            "classification": "numeric_within_declared_tolerance"
+          },
+          {
+            "path": "/healthy_control_before/center_of_mass_mm/1",
+            "first": -0.01787822757779265,
+            "second": -0.0178782275777927,
+            "kind": "numeric",
+            "absolute_delta": 4.85722573273506e-17,
+            "within_verifier_tolerance": true,
+            "classification": "numeric_within_declared_tolerance"
+          },
+          {
+            "path": "/healthy_control_before/open_status/basis",
+            "first": "retained_readonly_control",
+            "second": null,
+            "kind": "key_presence",
+            "classification": "control_path_instrumentation"
+          },
+          {
+            "path": "/healthy_control_before/open_status/errors",
+            "first": null,
+            "second": 0,
+            "kind": "key_presence",
+            "classification": "control_path_instrumentation"
+          },
+          {
+            "path": "/healthy_control_before/open_status/open_call_performed",
+            "first": false,
+            "second": null,
+            "kind": "key_presence",
+            "classification": "control_path_instrumentation"
+          },
+          {
+            "path": "/healthy_control_before/open_status/warnings",
+            "first": null,
+            "second": 0,
+            "kind": "key_presence",
+            "classification": "control_path_instrumentation"
+          },
+          {
+            "path": "/variants/1/reading/feature_tree/23/dimensions/0/full_name",
+            "first": "width_mm@RectangleSketch@Part1.Part",
+            "second": "width_mm@RectangleSketch@Part2.Part",
+            "kind": "value",
+            "classification": "generated_unsaved_document_name",
+            "classification_basis": {
+              "stable_dimension_name": "width_mm",
+              "saved_readback_exact_equal": true,
+              "unsaved_document_suffixes": ["Part1.Part", "Part2.Part"]
+            }
+          },
+          {
+            "path": "/variants/1/reading/feature_tree/23/dimensions/1/full_name",
+            "first": "height_mm@RectangleSketch@Part1.Part",
+            "second": "height_mm@RectangleSketch@Part2.Part",
+            "kind": "value",
+            "classification": "generated_unsaved_document_name",
+            "classification_basis": {
+              "stable_dimension_name": "height_mm",
+              "saved_readback_exact_equal": true,
+              "unsaved_document_suffixes": ["Part1.Part", "Part2.Part"]
+            }
+          },
+          {
+            "path": "/variants/1/reading/feature_tree/24/dimensions/0/full_name",
+            "first": "depth_mm@BlindBoss@Part1.Part",
+            "second": "depth_mm@BlindBoss@Part2.Part",
+            "kind": "value",
+            "classification": "generated_unsaved_document_name",
+            "classification_basis": {
+              "stable_dimension_name": "depth_mm",
+              "saved_readback_exact_equal": true,
+              "unsaved_document_suffixes": ["Part1.Part", "Part2.Part"]
+            }
+          },
+          {
+            "path": "/variants/2/reading/feature_tree/23/dimensions/0/full_name",
+            "first": "width_mm@RectangleSketch@Part2.Part",
+            "second": "width_mm@RectangleSketch@Part3.Part",
+            "kind": "value",
+            "classification": "generated_unsaved_document_name",
+            "classification_basis": {
+              "stable_dimension_name": "width_mm",
+              "saved_readback_exact_equal": true,
+              "unsaved_document_suffixes": ["Part2.Part", "Part3.Part"]
+            }
+          },
+          {
+            "path": "/variants/2/reading/feature_tree/23/dimensions/1/full_name",
+            "first": "height_mm@RectangleSketch@Part2.Part",
+            "second": "height_mm@RectangleSketch@Part3.Part",
+            "kind": "value",
+            "classification": "generated_unsaved_document_name",
+            "classification_basis": {
+              "stable_dimension_name": "height_mm",
+              "saved_readback_exact_equal": true,
+              "unsaved_document_suffixes": ["Part2.Part", "Part3.Part"]
+            }
+          },
+          {
+            "path": "/variants/2/reading/feature_tree/24/dimensions/0/full_name",
+            "first": "depth_mm@BlindBoss@Part2.Part",
+            "second": "depth_mm@BlindBoss@Part3.Part",
+            "kind": "value",
+            "classification": "generated_unsaved_document_name",
+            "classification_basis": {
+              "stable_dimension_name": "depth_mm",
+              "saved_readback_exact_equal": true,
+              "unsaved_document_suffixes": ["Part2.Part", "Part3.Part"]
+            }
+          }
+        ],
+        "archive_count": 8,
+        "byte_identical_archives": 0,
+        "decoded_exact_equal_archives": 0,
+        "archives": [
+          {
+            "file": "P03-solidworks-baseline-a.SLDPRT",
+            "first_sha256": "8945731baae09b7d34f305dbb2af245d0c75d8ee6953700ad542880d1fe3c218",
+            "second_sha256": "b07dd46f99aa18b9f4c39cbf08cd9019314d5bfe5296b5bca8c0518a33eecf99",
+            "bytes_equal": false,
+            "first_size": 44512,
+            "second_size": 44588,
+            "raw_changed_bytes": 43989,
+            "decoded_document_available": true,
+            "decoded_exact_equal": false,
+            "changed_streams": [
+              {
+                "stream": "Contents/3DExperienceExchange2",
+                "classification": "unresolved_binary_difference",
+                "first_size": 12288,
+                "second_size": 12288,
+                "changed_bytes": 308
+              },
+              {
+                "stream": "Contents/3DExperienceExchange_ConfigHeader",
+                "classification": "unresolved_binary_difference",
+                "first_size": 12288,
+                "second_size": 12288,
+                "changed_bytes": 33
+              },
+              {
+                "stream": "Contents/CMgr",
+                "classification": "unresolved_binary_difference",
+                "first_size": 2195,
+                "second_size": 2195,
+                "changed_bytes": 20
+              },
+              {
+                "stream": "Contents/CMgrHdr2",
+                "classification": "unresolved_binary_difference",
+                "first_size": 137,
+                "second_size": 137,
+                "changed_bytes": 2
+              },
+              {
+                "stream": "Contents/Config-0",
+                "classification": "unresolved_binary_difference",
+                "first_size": 25798,
+                "second_size": 25798,
+                "changed_bytes": 22
+              },
+              {
+                "stream": "Contents/Config-0-ModelHeader",
+                "classification": "unresolved_binary_difference",
+                "first_size": 2357,
+                "second_size": 2357,
+                "changed_bytes": 30
+              },
+              {
+                "stream": "Contents/Config-0-Partition",
+                "classification": "unresolved_binary_difference",
+                "first_size": 3774,
+                "second_size": 3777,
+                "changed_bytes": 3712
+              },
+              {
+                "stream": "Contents/Config-0-ResolvedFeatures",
+                "classification": "unresolved_binary_difference",
+                "first_size": 15035,
+                "second_size": 15035,
+                "changed_bytes": 143
+              },
+              {
+                "stream": "Contents/DisplayLists",
+                "classification": "unresolved_binary_difference",
+                "first_size": 12826,
+                "second_size": 12826,
+                "changed_bytes": 24
+              },
+              {
+                "stream": "Contents/PMISemanticDataDB",
+                "classification": "unresolved_binary_difference",
+                "first_size": 12288,
+                "second_size": 12288,
+                "changed_bytes": 101
+              },
+              {
+                "stream": "Header2",
+                "classification": "unresolved_binary_difference",
+                "first_size": 2357,
+                "second_size": 2357,
+                "changed_bytes": 30
+              },
+              {
+                "stream": "ModelStamps",
+                "classification": "unresolved_binary_difference",
+                "first_size": 12,
+                "second_size": 12,
+                "changed_bytes": 2
+              },
+              {
+                "stream": "SwDocContentMgr/SwDocContentMgrInfo",
+                "classification": "unresolved_binary_difference",
+                "first_size": 463,
+                "second_size": 463,
+                "changed_bytes": 4
+              },
+              {
+                "stream": "ThirdPtyStore/VisualStates",
+                "classification": "unresolved_binary_difference",
+                "first_size": 1789,
+                "second_size": 1789,
+                "changed_bytes": 2
+              },
+              {
+                "stream": "_MO_VERSION_19000/Biography",
+                "classification": "unresolved_binary_difference",
+                "first_size": 1907,
+                "second_size": 1905,
+                "changed_bytes": 159
+              },
+              {
+                "stream": "docProps/ISolidWorksInformation.xml",
+                "classification": "unresolved_binary_difference",
+                "first_size": 10964,
+                "second_size": 10964,
+                "changed_bytes": 9
+              },
+              {
+                "stream": "docProps/core.xml",
+                "classification": "metadata_timestamps",
+                "first_size": 523,
+                "second_size": 523,
+                "changed_bytes": 9
+              },
+              {
+                "stream": "swXmlContents/Features",
+                "classification": "unresolved_binary_difference",
+                "first_size": 784,
+                "second_size": 784,
+                "changed_bytes": 5
+              },
+              {
+                "stream": "swXmlContents/KeyWords",
+                "classification": "unresolved_binary_difference",
+                "first_size": 1765,
+                "second_size": 1765,
+                "changed_bytes": 5
+              }
+            ],
+            "decoder_statuses": ["unresolved", "unresolved"],
+            "decoder_unresolved_counts": [54, 54],
+            "raw_decoded_difference_count": 25,
+            "retained_bytes_or_top_level_provenance_difference_count": 25,
+            "identity_order_or_byte_provenance_difference_count": 0,
+            "recovered_model_projection_exact_equal": true,
+            "recovered_model_residual_difference_count": 0
+          },
+          {
+            "file": "P03-solidworks-baseline-b.SLDPRT",
+            "first_sha256": "d5db8bac52b5e878cd39a3bf056888c6e71ba559963cb86be38c85dbf2504bed",
+            "second_sha256": "91c0c3d26752be31da2a36e2fe171ff524531f3f96295391b3955bfb1f0b5104",
+            "bytes_equal": false,
+            "first_size": 45409,
+            "second_size": 45124,
+            "raw_changed_bytes": 44576,
+            "decoded_document_available": true,
+            "decoded_exact_equal": false,
+            "changed_streams": [
+              {
+                "stream": "Contents/3DExperienceExchange2",
+                "classification": "unresolved_binary_difference",
+                "first_size": 12288,
+                "second_size": 12288,
+                "changed_bytes": 304
+              },
+              {
+                "stream": "Contents/3DExperienceExchange_ConfigHeader",
+                "classification": "unresolved_binary_difference",
+                "first_size": 12288,
+                "second_size": 12288,
+                "changed_bytes": 36
+              },
+              {
+                "stream": "Contents/CMgr",
+                "classification": "unresolved_binary_difference",
+                "first_size": 2503,
+                "second_size": 2501,
+                "changed_bytes": 211
+              },
+              {
+                "stream": "Contents/CMgrHdr2",
+                "classification": "unresolved_binary_difference",
+                "first_size": 137,
+                "second_size": 137,
+                "changed_bytes": 2
+              },
+              {
+                "stream": "Contents/Config-0",
+                "classification": "unresolved_binary_difference",
+                "first_size": 25838,
+                "second_size": 25838,
+                "changed_bytes": 26
+              },
+              {
+                "stream": "Contents/Config-0-ModelHeader",
+                "classification": "unresolved_binary_difference",
+                "first_size": 2665,
+                "second_size": 2663,
+                "changed_bytes": 266
+              },
+              {
+                "stream": "Contents/Config-0-Partition",
+                "classification": "unresolved_binary_difference",
+                "first_size": 3774,
+                "second_size": 3781,
+                "changed_bytes": 3726
+              },
+              {
+                "stream": "Contents/Config-0-ResolvedFeatures",
+                "classification": "unresolved_binary_difference",
+                "first_size": 15343,
+                "second_size": 15341,
+                "changed_bytes": 1586
+              },
+              {
+                "stream": "Contents/DisplayLists",
+                "classification": "unresolved_binary_difference",
+                "first_size": 12826,
+                "second_size": 12826,
+                "changed_bytes": 24
+              },
+              {
+                "stream": "Contents/PMISemanticDataDB",
+                "classification": "unresolved_binary_difference",
+                "first_size": 12288,
+                "second_size": 12288,
+                "changed_bytes": 97
+              },
+              {
+                "stream": "Header2",
+                "classification": "unresolved_binary_difference",
+                "first_size": 2665,
+                "second_size": 2663,
+                "changed_bytes": 266
+              },
+              {
+                "stream": "ModelStamps",
+                "classification": "unresolved_binary_difference",
+                "first_size": 12,
+                "second_size": 12,
+                "changed_bytes": 2
+              },
+              {
+                "stream": "SwDocContentMgr/SwDocContentMgrInfo",
+                "classification": "unresolved_binary_difference",
+                "first_size": 463,
+                "second_size": 463,
+                "changed_bytes": 4
+              },
+              {
+                "stream": "ThirdPtyStore/VisualStates",
+                "classification": "unresolved_binary_difference",
+                "first_size": 1789,
+                "second_size": 1789,
+                "changed_bytes": 2
+              },
+              {
+                "stream": "_MO_VERSION_19000/Biography",
+                "classification": "unresolved_binary_difference",
+                "first_size": 2923,
+                "second_size": 2915,
+                "changed_bytes": 736
+              },
+              {
+                "stream": "docProps/ISolidWorksInformation.xml",
+                "classification": "unresolved_binary_difference",
+                "first_size": 11086,
+                "second_size": 11085,
+                "changed_bytes": 10226
+              },
+              {
+                "stream": "docProps/OpenTime.xml",
+                "classification": "unresolved_binary_difference",
+                "first_size": 447,
+                "second_size": 402,
+                "changed_bytes": 163
+              },
+              {
+                "stream": "docProps/core.xml",
+                "classification": "metadata_timestamps",
+                "first_size": 523,
+                "second_size": 523,
+                "changed_bytes": 9
+              },
+              {
+                "stream": "swXmlContents/Features",
+                "classification": "unresolved_binary_difference",
+                "first_size": 906,
+                "second_size": 905,
+                "changed_bytes": 636
+              },
+              {
+                "stream": "swXmlContents/KeyWords",
+                "classification": "unresolved_binary_difference",
+                "first_size": 1785,
+                "second_size": 1785,
+                "changed_bytes": 60
+              }
+            ],
+            "decoder_statuses": ["unresolved", "unresolved"],
+            "decoder_unresolved_counts": [54, 54],
+            "raw_decoded_difference_count": 82,
+            "retained_bytes_or_top_level_provenance_difference_count": 25,
+            "identity_order_or_byte_provenance_difference_count": 57,
+            "recovered_model_projection_exact_equal": true,
+            "recovered_model_residual_difference_count": 0
+          },
+          {
+            "file": "P03-solidworks-direction-negative.SLDPRT",
+            "first_sha256": "f4284f6c522fc2060ed3f14be15fd7354c6828ac085bb44cd3ea55b1e8531efb",
+            "second_sha256": "b9a72cee6423e3bec0848c528418e382bb058cee574416ceb730b32288e82e36",
+            "bytes_equal": false,
+            "first_size": 45643,
+            "second_size": 44755,
+            "raw_changed_bytes": 45112,
+            "decoded_document_available": true,
+            "decoded_exact_equal": false,
+            "changed_streams": [
+              {
+                "stream": "Contents/3DExperienceExchange2",
+                "classification": "unresolved_binary_difference",
+                "first_size": 12288,
+                "second_size": 12288,
+                "changed_bytes": 312
+              },
+              {
+                "stream": "Contents/3DExperienceExchange_ConfigHeader",
+                "classification": "unresolved_binary_difference",
+                "first_size": 12288,
+                "second_size": 12288,
+                "changed_bytes": 35
+              },
+              {
+                "stream": "Contents/CMgr",
+                "classification": "unresolved_binary_difference",
+                "first_size": 2195,
+                "second_size": 2195,
+                "changed_bytes": 18
+              },
+              {
+                "stream": "Contents/CMgrHdr2",
+                "classification": "unresolved_binary_difference",
+                "first_size": 137,
+                "second_size": 137,
+                "changed_bytes": 2
+              },
+              {
+                "stream": "Contents/Config-0",
+                "classification": "unresolved_binary_difference",
+                "first_size": 25798,
+                "second_size": 25798,
+                "changed_bytes": 20
+              },
+              {
+                "stream": "Contents/Config-0-ModelHeader",
+                "classification": "unresolved_binary_difference",
+                "first_size": 2357,
+                "second_size": 2357,
+                "changed_bytes": 31
+              },
+              {
+                "stream": "Contents/Config-0-Partition",
+                "classification": "unresolved_binary_difference",
+                "first_size": 3778,
+                "second_size": 3782,
+                "changed_bytes": 3725
+              },
+              {
+                "stream": "Contents/Config-0-ResolvedFeatures",
+                "classification": "unresolved_binary_difference",
+                "first_size": 15035,
+                "second_size": 15035,
+                "changed_bytes": 139
+              },
+              {
+                "stream": "Contents/DisplayLists",
+                "classification": "unresolved_binary_difference",
+                "first_size": 12826,
+                "second_size": 12826,
+                "changed_bytes": 24
+              },
+              {
+                "stream": "Contents/PMISemanticDataDB",
+                "classification": "unresolved_binary_difference",
+                "first_size": 12288,
+                "second_size": 12288,
+                "changed_bytes": 107
+              },
+              {
+                "stream": "Header2",
+                "classification": "unresolved_binary_difference",
+                "first_size": 2357,
+                "second_size": 2357,
+                "changed_bytes": 31
+              },
+              {
+                "stream": "ModelStamps",
+                "classification": "unresolved_binary_difference",
+                "first_size": 12,
+                "second_size": 12,
+                "changed_bytes": 2
+              },
+              {
+                "stream": "SwDocContentMgr/SwDocContentMgrInfo",
+                "classification": "unresolved_binary_difference",
+                "first_size": 463,
+                "second_size": 463,
+                "changed_bytes": 4
+              },
+              {
+                "stream": "ThirdPtyStore/VisualStates",
+                "classification": "unresolved_binary_difference",
+                "first_size": 1789,
+                "second_size": 1789,
+                "changed_bytes": 2
+              },
+              {
+                "stream": "_MO_VERSION_19000/Biography",
+                "classification": "unresolved_binary_difference",
+                "first_size": 1923,
+                "second_size": 1921,
+                "changed_bytes": 167
+              },
+              {
+                "stream": "docProps/ISolidWorksInformation.xml",
+                "classification": "unresolved_binary_difference",
+                "first_size": 10972,
+                "second_size": 10972,
+                "changed_bytes": 11
+              },
+              {
+                "stream": "docProps/core.xml",
+                "classification": "metadata_timestamps",
+                "first_size": 523,
+                "second_size": 523,
+                "changed_bytes": 10
+              },
+              {
+                "stream": "swXmlContents/Features",
+                "classification": "unresolved_binary_difference",
+                "first_size": 800,
+                "second_size": 800,
+                "changed_bytes": 6
+              },
+              {
+                "stream": "swXmlContents/KeyWords",
+                "classification": "unresolved_binary_difference",
+                "first_size": 1765,
+                "second_size": 1765,
+                "changed_bytes": 6
+              }
+            ],
+            "decoder_statuses": ["unresolved", "unresolved"],
+            "decoder_unresolved_counts": [54, 54],
+            "raw_decoded_difference_count": 25,
+            "retained_bytes_or_top_level_provenance_difference_count": 25,
+            "identity_order_or_byte_provenance_difference_count": 0,
+            "recovered_model_projection_exact_equal": true,
+            "recovered_model_residual_difference_count": 0
+          },
+          {
+            "file": "P03-solidworks-edit-depth_mm-11.SLDPRT",
+            "first_sha256": "32761e2c04f83706354e5cfad9d1234aee783b9a989bcff8a449a5d521f19f69",
+            "second_sha256": "f27cd5a0044d9ae979f3578669173bd69d446c3b6b50e4bd4a481645b000878f",
+            "bytes_equal": false,
+            "first_size": 46527,
+            "second_size": 45496,
+            "raw_changed_bytes": 45963,
+            "decoded_document_available": true,
+            "decoded_exact_equal": false,
+            "changed_streams": [
+              {
+                "stream": "Contents/3DExperienceExchange2",
+                "classification": "unresolved_binary_difference",
+                "first_size": 12288,
+                "second_size": 12288,
+                "changed_bytes": 304
+              },
+              {
+                "stream": "Contents/3DExperienceExchange_ConfigHeader",
+                "classification": "unresolved_binary_difference",
+                "first_size": 12288,
+                "second_size": 12288,
+                "changed_bytes": 35
+              },
+              {
+                "stream": "Contents/CMgr",
+                "classification": "unresolved_binary_difference",
+                "first_size": 2503,
+                "second_size": 2501,
+                "changed_bytes": 209
+              },
+              {
+                "stream": "Contents/CMgrHdr2",
+                "classification": "unresolved_binary_difference",
+                "first_size": 137,
+                "second_size": 137,
+                "changed_bytes": 2
+              },
+              {
+                "stream": "Contents/Config-0",
+                "classification": "unresolved_binary_difference",
+                "first_size": 25846,
+                "second_size": 25846,
+                "changed_bytes": 24
+              },
+              {
+                "stream": "Contents/Config-0-ModelHeader",
+                "classification": "unresolved_binary_difference",
+                "first_size": 2697,
+                "second_size": 2695,
+                "changed_bytes": 268
+              },
+              {
+                "stream": "Contents/Config-0-Partition",
+                "classification": "unresolved_binary_difference",
+                "first_size": 3785,
+                "second_size": 3784,
+                "changed_bytes": 3458
+              },
+              {
+                "stream": "Contents/Config-0-ResolvedFeatures",
+                "classification": "unresolved_binary_difference",
+                "first_size": 15343,
+                "second_size": 15341,
+                "changed_bytes": 1586
+              },
+              {
+                "stream": "Contents/DisplayLists",
+                "classification": "unresolved_binary_difference",
+                "first_size": 12826,
+                "second_size": 12826,
+                "changed_bytes": 24
+              },
+              {
+                "stream": "Contents/PMISemanticDataDB",
+                "classification": "unresolved_binary_difference",
+                "first_size": 12288,
+                "second_size": 12288,
+                "changed_bytes": 97
+              },
+              {
+                "stream": "Header2",
+                "classification": "unresolved_binary_difference",
+                "first_size": 2697,
+                "second_size": 2695,
+                "changed_bytes": 268
+              },
+              {
+                "stream": "ModelStamps",
+                "classification": "unresolved_binary_difference",
+                "first_size": 12,
+                "second_size": 12,
+                "changed_bytes": 2
+              },
+              {
+                "stream": "SwDocContentMgr/SwDocContentMgrInfo",
+                "classification": "unresolved_binary_difference",
+                "first_size": 463,
+                "second_size": 463,
+                "changed_bytes": 4
+              },
+              {
+                "stream": "ThirdPtyStore/VisualStates",
+                "classification": "unresolved_binary_difference",
+                "first_size": 1789,
+                "second_size": 1789,
+                "changed_bytes": 2
+              },
+              {
+                "stream": "_MO_VERSION_19000/Biography",
+                "classification": "unresolved_binary_difference",
+                "first_size": 2935,
+                "second_size": 2927,
+                "changed_bytes": 747
+              },
+              {
+                "stream": "docProps/ISolidWorksInformation.xml",
+                "classification": "unresolved_binary_difference",
+                "first_size": 11092,
+                "second_size": 11091,
+                "changed_bytes": 10231
+              },
+              {
+                "stream": "docProps/OpenTime.xml",
+                "classification": "unresolved_binary_difference",
+                "first_size": 447,
+                "second_size": 402,
+                "changed_bytes": 163
+              },
+              {
+                "stream": "docProps/core.xml",
+                "classification": "metadata_timestamps",
+                "first_size": 523,
+                "second_size": 523,
+                "changed_bytes": 9
+              },
+              {
+                "stream": "swXmlContents/Features",
+                "classification": "unresolved_binary_difference",
+                "first_size": 918,
+                "second_size": 917,
+                "changed_bytes": 644
+              },
+              {
+                "stream": "swXmlContents/KeyWords",
+                "classification": "unresolved_binary_difference",
+                "first_size": 1785,
+                "second_size": 1785,
+                "changed_bytes": 60
+              }
+            ],
+            "decoder_statuses": ["unresolved", "unresolved"],
+            "decoder_unresolved_counts": [54, 54],
+            "raw_decoded_difference_count": 82,
+            "retained_bytes_or_top_level_provenance_difference_count": 25,
+            "identity_order_or_byte_provenance_difference_count": 57,
+            "recovered_model_projection_exact_equal": true,
+            "recovered_model_residual_difference_count": 0
+          },
+          {
+            "file": "P03-solidworks-edit-height_mm-22.SLDPRT",
+            "first_sha256": "8156c3bd3f4f5290f8414f15e227782cac3d9c066af08fe471a3669e0ef90147",
+            "second_sha256": "4c457dd764d70ffa476bb548903902b32059c1256f84699be07d2cb99a15759a",
+            "bytes_equal": false,
+            "first_size": 45914,
+            "second_size": 45684,
+            "raw_changed_bytes": 45186,
+            "decoded_document_available": true,
+            "decoded_exact_equal": false,
+            "changed_streams": [
+              {
+                "stream": "Contents/3DExperienceExchange2",
+                "classification": "unresolved_binary_difference",
+                "first_size": 12288,
+                "second_size": 12288,
+                "changed_bytes": 304
+              },
+              {
+                "stream": "Contents/3DExperienceExchange_ConfigHeader",
+                "classification": "unresolved_binary_difference",
+                "first_size": 12288,
+                "second_size": 12288,
+                "changed_bytes": 36
+              },
+              {
+                "stream": "Contents/CMgr",
+                "classification": "unresolved_binary_difference",
+                "first_size": 2503,
+                "second_size": 2501,
+                "changed_bytes": 210
+              },
+              {
+                "stream": "Contents/CMgrHdr2",
+                "classification": "unresolved_binary_difference",
+                "first_size": 137,
+                "second_size": 137,
+                "changed_bytes": 2
+              },
+              {
+                "stream": "Contents/Config-0",
+                "classification": "unresolved_binary_difference",
+                "first_size": 25846,
+                "second_size": 25846,
+                "changed_bytes": 25
+              },
+              {
+                "stream": "Contents/Config-0-ModelHeader",
+                "classification": "unresolved_binary_difference",
+                "first_size": 2761,
+                "second_size": 2759,
+                "changed_bytes": 272
+              },
+              {
+                "stream": "Contents/Config-0-Partition",
+                "classification": "unresolved_binary_difference",
+                "first_size": 3774,
+                "second_size": 3773,
+                "changed_bytes": 3656
+              },
+              {
+                "stream": "Contents/Config-0-ResolvedFeatures",
+                "classification": "unresolved_binary_difference",
+                "first_size": 15343,
+                "second_size": 15341,
+                "changed_bytes": 1594
+              },
+              {
+                "stream": "Contents/DisplayLists",
+                "classification": "unresolved_binary_difference",
+                "first_size": 12826,
+                "second_size": 12826,
+                "changed_bytes": 24
+              },
+              {
+                "stream": "Contents/PMISemanticDataDB",
+                "classification": "unresolved_binary_difference",
+                "first_size": 12288,
+                "second_size": 12288,
+                "changed_bytes": 97
+              },
+              {
+                "stream": "Header2",
+                "classification": "unresolved_binary_difference",
+                "first_size": 2761,
+                "second_size": 2759,
+                "changed_bytes": 272
+              },
+              {
+                "stream": "ModelStamps",
+                "classification": "unresolved_binary_difference",
+                "first_size": 12,
+                "second_size": 12,
+                "changed_bytes": 2
+              },
+              {
+                "stream": "SwDocContentMgr/SwDocContentMgrInfo",
+                "classification": "unresolved_binary_difference",
+                "first_size": 463,
+                "second_size": 463,
+                "changed_bytes": 4
+              },
+              {
+                "stream": "ThirdPtyStore/VisualStates",
+                "classification": "unresolved_binary_difference",
+                "first_size": 1789,
+                "second_size": 1789,
+                "changed_bytes": 2
+              },
+              {
+                "stream": "_MO_VERSION_19000/Biography",
+                "classification": "unresolved_binary_difference",
+                "first_size": 2937,
+                "second_size": 2929,
+                "changed_bytes": 748
+              },
+              {
+                "stream": "docProps/ISolidWorksInformation.xml",
+                "classification": "unresolved_binary_difference",
+                "first_size": 11092,
+                "second_size": 11091,
+                "changed_bytes": 10232
+              },
+              {
+                "stream": "docProps/OpenTime.xml",
+                "classification": "unresolved_binary_difference",
+                "first_size": 447,
+                "second_size": 402,
+                "changed_bytes": 163
+              },
+              {
+                "stream": "docProps/core.xml",
+                "classification": "metadata_timestamps",
+                "first_size": 523,
+                "second_size": 523,
+                "changed_bytes": 9
+              },
+              {
+                "stream": "swXmlContents/Features",
+                "classification": "unresolved_binary_difference",
+                "first_size": 920,
+                "second_size": 919,
+                "changed_bytes": 646
+              },
+              {
+                "stream": "swXmlContents/KeyWords",
+                "classification": "unresolved_binary_difference",
+                "first_size": 1785,
+                "second_size": 1785,
+                "changed_bytes": 60
+              }
+            ],
+            "decoder_statuses": ["unresolved", "unresolved"],
+            "decoder_unresolved_counts": [54, 54],
+            "raw_decoded_difference_count": 82,
+            "retained_bytes_or_top_level_provenance_difference_count": 25,
+            "identity_order_or_byte_provenance_difference_count": 57,
+            "recovered_model_projection_exact_equal": true,
+            "recovered_model_residual_difference_count": 0
+          },
+          {
+            "file": "P03-solidworks-edit-width_mm-51.00755.SLDPRT",
+            "first_sha256": "d423e1c7927ae855a7978feef7b1138bf84451fd7d265b78dd59d198c878dd86",
+            "second_sha256": "753aaa541db5a773494dd6552b09839682a5b313d427ea950cfa876343339e95",
+            "bytes_equal": false,
+            "first_size": 45918,
+            "second_size": 45438,
+            "raw_changed_bytes": 45297,
+            "decoded_document_available": true,
+            "decoded_exact_equal": false,
+            "changed_streams": [
+              {
+                "stream": "Contents/3DExperienceExchange2",
+                "classification": "unresolved_binary_difference",
+                "first_size": 12288,
+                "second_size": 12288,
+                "changed_bytes": 304
+              },
+              {
+                "stream": "Contents/3DExperienceExchange_ConfigHeader",
+                "classification": "unresolved_binary_difference",
+                "first_size": 12288,
+                "second_size": 12288,
+                "changed_bytes": 35
+              },
+              {
+                "stream": "Contents/CMgr",
+                "classification": "unresolved_binary_difference",
+                "first_size": 2503,
+                "second_size": 2501,
+                "changed_bytes": 210
+              },
+              {
+                "stream": "Contents/CMgrHdr2",
+                "classification": "unresolved_binary_difference",
+                "first_size": 137,
+                "second_size": 137,
+                "changed_bytes": 2
+              },
+              {
+                "stream": "Contents/Config-0",
+                "classification": "unresolved_binary_difference",
+                "first_size": 25846,
+                "second_size": 25846,
+                "changed_bytes": 25
+              },
+              {
+                "stream": "Contents/Config-0-ModelHeader",
+                "classification": "unresolved_binary_difference",
+                "first_size": 2793,
+                "second_size": 2791,
+                "changed_bytes": 274
+              },
+              {
+                "stream": "Contents/Config-0-Partition",
+                "classification": "unresolved_binary_difference",
+                "first_size": 3769,
+                "second_size": 3772,
+                "changed_bytes": 3670
+              },
+              {
+                "stream": "Contents/Config-0-ResolvedFeatures",
+                "classification": "unresolved_binary_difference",
+                "first_size": 15343,
+                "second_size": 15341,
+                "changed_bytes": 1586
+              },
+              {
+                "stream": "Contents/DisplayLists",
+                "classification": "unresolved_binary_difference",
+                "first_size": 12826,
+                "second_size": 12826,
+                "changed_bytes": 24
+              },
+              {
+                "stream": "Contents/PMISemanticDataDB",
+                "classification": "unresolved_binary_difference",
+                "first_size": 12288,
+                "second_size": 12288,
+                "changed_bytes": 97
+              },
+              {
+                "stream": "Header2",
+                "classification": "unresolved_binary_difference",
+                "first_size": 2793,
+                "second_size": 2791,
+                "changed_bytes": 274
+              },
+              {
+                "stream": "ModelStamps",
+                "classification": "unresolved_binary_difference",
+                "first_size": 12,
+                "second_size": 12,
+                "changed_bytes": 2
+              },
+              {
+                "stream": "SwDocContentMgr/SwDocContentMgrInfo",
+                "classification": "unresolved_binary_difference",
+                "first_size": 463,
+                "second_size": 463,
+                "changed_bytes": 4
+              },
+              {
+                "stream": "ThirdPtyStore/VisualStates",
+                "classification": "unresolved_binary_difference",
+                "first_size": 1789,
+                "second_size": 1789,
+                "changed_bytes": 2
+              },
+              {
+                "stream": "_MO_VERSION_19000/Biography",
+                "classification": "unresolved_binary_difference",
+                "first_size": 2947,
+                "second_size": 2939,
+                "changed_bytes": 753
+              },
+              {
+                "stream": "docProps/ISolidWorksInformation.xml",
+                "classification": "unresolved_binary_difference",
+                "first_size": 11098,
+                "second_size": 11097,
+                "changed_bytes": 10230
+              },
+              {
+                "stream": "docProps/OpenTime.xml",
+                "classification": "unresolved_binary_difference",
+                "first_size": 447,
+                "second_size": 402,
+                "changed_bytes": 163
+              },
+              {
+                "stream": "docProps/core.xml",
+                "classification": "metadata_timestamps",
+                "first_size": 523,
+                "second_size": 523,
+                "changed_bytes": 9
+              },
+              {
+                "stream": "swXmlContents/Features",
+                "classification": "unresolved_binary_difference",
+                "first_size": 930,
+                "second_size": 929,
+                "changed_bytes": 654
+              },
+              {
+                "stream": "swXmlContents/KeyWords",
+                "classification": "unresolved_binary_difference",
+                "first_size": 1785,
+                "second_size": 1785,
+                "changed_bytes": 60
+              }
+            ],
+            "decoder_statuses": ["unresolved", "unresolved"],
+            "decoder_unresolved_counts": [54, 54],
+            "raw_decoded_difference_count": 82,
+            "retained_bytes_or_top_level_provenance_difference_count": 25,
+            "identity_order_or_byte_provenance_difference_count": 57,
+            "recovered_model_projection_exact_equal": true,
+            "recovered_model_residual_difference_count": 0
+          },
+          {
+            "file": "P03-solidworks-plane-yz.SLDPRT",
+            "first_sha256": "2236f76c5123cd05e3af3595d7a90b1ead6cc4121904b38549b1fb614cecc86c",
+            "second_sha256": "9342539be63a18ff996409619e3f1aa47d4c31481b30dc376abc445e9f1f134d",
+            "bytes_equal": false,
+            "first_size": 40256,
+            "second_size": 40192,
+            "raw_changed_bytes": 39723,
+            "decoded_document_available": true,
+            "decoded_exact_equal": false,
+            "changed_streams": [
+              {
+                "stream": "Contents/3DExperienceExchange2",
+                "classification": "unresolved_binary_difference",
+                "first_size": 12288,
+                "second_size": 12288,
+                "changed_bytes": 312
+              },
+              {
+                "stream": "Contents/3DExperienceExchange_ConfigHeader",
+                "classification": "unresolved_binary_difference",
+                "first_size": 12288,
+                "second_size": 12288,
+                "changed_bytes": 34
+              },
+              {
+                "stream": "Contents/CMgr",
+                "classification": "unresolved_binary_difference",
+                "first_size": 2195,
+                "second_size": 2195,
+                "changed_bytes": 19
+              },
+              {
+                "stream": "Contents/CMgrHdr2",
+                "classification": "unresolved_binary_difference",
+                "first_size": 137,
+                "second_size": 137,
+                "changed_bytes": 2
+              },
+              {
+                "stream": "Contents/Config-0",
+                "classification": "unresolved_binary_difference",
+                "first_size": 25870,
+                "second_size": 25870,
+                "changed_bytes": 21
+              },
+              {
+                "stream": "Contents/Config-0-ModelHeader",
+                "classification": "unresolved_binary_difference",
+                "first_size": 2357,
+                "second_size": 2357,
+                "changed_bytes": 31
+              },
+              {
+                "stream": "Contents/Config-0-Partition",
+                "classification": "unresolved_binary_difference",
+                "first_size": 3770,
+                "second_size": 3765,
+                "changed_bytes": 3707
+              },
+              {
+                "stream": "Contents/Config-0-ResolvedFeatures",
+                "classification": "unresolved_binary_difference",
+                "first_size": 15107,
+                "second_size": 15107,
+                "changed_bytes": 132
+              },
+              {
+                "stream": "Contents/DisplayLists",
+                "classification": "unresolved_binary_difference",
+                "first_size": 12898,
+                "second_size": 12898,
+                "changed_bytes": 24
+              },
+              {
+                "stream": "Contents/PMISemanticDataDB",
+                "classification": "unresolved_binary_difference",
+                "first_size": 12288,
+                "second_size": 12288,
+                "changed_bytes": 103
+              },
+              {
+                "stream": "Header2",
+                "classification": "unresolved_binary_difference",
+                "first_size": 2357,
+                "second_size": 2357,
+                "changed_bytes": 31
+              },
+              {
+                "stream": "ModelStamps",
+                "classification": "unresolved_binary_difference",
+                "first_size": 12,
+                "second_size": 12,
+                "changed_bytes": 2
+              },
+              {
+                "stream": "SwDocContentMgr/SwDocContentMgrInfo",
+                "classification": "unresolved_binary_difference",
+                "first_size": 463,
+                "second_size": 463,
+                "changed_bytes": 4
+              },
+              {
+                "stream": "ThirdPtyStore/VisualStates",
+                "classification": "unresolved_binary_difference",
+                "first_size": 1789,
+                "second_size": 1789,
+                "changed_bytes": 2
+              },
+              {
+                "stream": "_MO_VERSION_19000/Biography",
+                "classification": "unresolved_binary_difference",
+                "first_size": 1903,
+                "second_size": 1901,
+                "changed_bytes": 158
+              },
+              {
+                "stream": "docProps/ISolidWorksInformation.xml",
+                "classification": "unresolved_binary_difference",
+                "first_size": 10961,
+                "second_size": 10961,
+                "changed_bytes": 11
+              },
+              {
+                "stream": "docProps/core.xml",
+                "classification": "metadata_timestamps",
+                "first_size": 523,
+                "second_size": 523,
+                "changed_bytes": 10
+              },
+              {
+                "stream": "swXmlContents/Features",
+                "classification": "unresolved_binary_difference",
+                "first_size": 780,
+                "second_size": 780,
+                "changed_bytes": 6
+              },
+              {
+                "stream": "swXmlContents/KeyWords",
+                "classification": "unresolved_binary_difference",
+                "first_size": 1765,
+                "second_size": 1765,
+                "changed_bytes": 61
+              }
+            ],
+            "decoder_statuses": ["unresolved", "unresolved"],
+            "decoder_unresolved_counts": [54, 54],
+            "raw_decoded_difference_count": 73,
+            "retained_bytes_or_top_level_provenance_difference_count": 25,
+            "identity_order_or_byte_provenance_difference_count": 48,
+            "recovered_model_projection_exact_equal": true,
+            "recovered_model_residual_difference_count": 0
+          },
+          {
+            "file": "P03-solidworks-units-inch.SLDPRT",
+            "first_sha256": "b3444587e3a0a7bb4f0b735ab8b1dc3f3f8ecdaea94c4f597e11bd34d23736c6",
+            "second_sha256": "e78fabb6992fec41670990b68105580fd6bb4cc3ffce13132e0a31e388007a4f",
+            "bytes_equal": false,
+            "first_size": 44909,
+            "second_size": 46237,
+            "raw_changed_bytes": 45613,
+            "decoded_document_available": true,
+            "decoded_exact_equal": false,
+            "changed_streams": [
+              {
+                "stream": "Contents/3DExperienceExchange2",
+                "classification": "unresolved_binary_difference",
+                "first_size": 12288,
+                "second_size": 12288,
+                "changed_bytes": 304
+              },
+              {
+                "stream": "Contents/3DExperienceExchange_ConfigHeader",
+                "classification": "unresolved_binary_difference",
+                "first_size": 12288,
+                "second_size": 12288,
+                "changed_bytes": 35
+              },
+              {
+                "stream": "Contents/CMgr",
+                "classification": "unresolved_binary_difference",
+                "first_size": 2503,
+                "second_size": 2501,
+                "changed_bytes": 210
+              },
+              {
+                "stream": "Contents/CMgrHdr2",
+                "classification": "unresolved_binary_difference",
+                "first_size": 137,
+                "second_size": 137,
+                "changed_bytes": 2
+              },
+              {
+                "stream": "Contents/Config-0",
+                "classification": "unresolved_binary_difference",
+                "first_size": 25846,
+                "second_size": 25846,
+                "changed_bytes": 25
+              },
+              {
+                "stream": "Contents/Config-0-ModelHeader",
+                "classification": "unresolved_binary_difference",
+                "first_size": 2825,
+                "second_size": 2823,
+                "changed_bytes": 276
+              },
+              {
+                "stream": "Contents/Config-0-Partition",
+                "classification": "unresolved_binary_difference",
+                "first_size": 3782,
+                "second_size": 3780,
+                "changed_bytes": 3642
+              },
+              {
+                "stream": "Contents/Config-0-ResolvedFeatures",
+                "classification": "unresolved_binary_difference",
+                "first_size": 15343,
+                "second_size": 15341,
+                "changed_bytes": 1578
+              },
+              {
+                "stream": "Contents/DisplayLists",
+                "classification": "unresolved_binary_difference",
+                "first_size": 12826,
+                "second_size": 12826,
+                "changed_bytes": 24
+              },
+              {
+                "stream": "Contents/PMISemanticDataDB",
+                "classification": "unresolved_binary_difference",
+                "first_size": 12288,
+                "second_size": 12288,
+                "changed_bytes": 97
+              },
+              {
+                "stream": "Header2",
+                "classification": "unresolved_binary_difference",
+                "first_size": 2825,
+                "second_size": 2823,
+                "changed_bytes": 276
+              },
+              {
+                "stream": "ModelStamps",
+                "classification": "unresolved_binary_difference",
+                "first_size": 12,
+                "second_size": 12,
+                "changed_bytes": 2
+              },
+              {
+                "stream": "SwDocContentMgr/SwDocContentMgrInfo",
+                "classification": "unresolved_binary_difference",
+                "first_size": 463,
+                "second_size": 463,
+                "changed_bytes": 4
+              },
+              {
+                "stream": "ThirdPtyStore/VisualStates",
+                "classification": "unresolved_binary_difference",
+                "first_size": 1789,
+                "second_size": 1789,
+                "changed_bytes": 2
+              },
+              {
+                "stream": "_MO_VERSION_19000/Biography",
+                "classification": "unresolved_binary_difference",
+                "first_size": 2923,
+                "second_size": 2915,
+                "changed_bytes": 741
+              },
+              {
+                "stream": "docProps/ISolidWorksInformation.xml",
+                "classification": "unresolved_binary_difference",
+                "first_size": 11086,
+                "second_size": 11085,
+                "changed_bytes": 10226
+              },
+              {
+                "stream": "docProps/OpenTime.xml",
+                "classification": "unresolved_binary_difference",
+                "first_size": 447,
+                "second_size": 402,
+                "changed_bytes": 163
+              },
+              {
+                "stream": "docProps/core.xml",
+                "classification": "metadata_timestamps",
+                "first_size": 523,
+                "second_size": 523,
+                "changed_bytes": 9
+              },
+              {
+                "stream": "swXmlContents/Features",
+                "classification": "unresolved_binary_difference",
+                "first_size": 906,
+                "second_size": 905,
+                "changed_bytes": 636
+              },
+              {
+                "stream": "swXmlContents/KeyWords",
+                "classification": "unresolved_binary_difference",
+                "first_size": 1788,
+                "second_size": 1788,
+                "changed_bytes": 54
+              }
+            ],
+            "decoder_statuses": ["unresolved", "unresolved"],
+            "decoder_unresolved_counts": [54, 54],
+            "raw_decoded_difference_count": 94,
+            "retained_bytes_or_top_level_provenance_difference_count": 25,
+            "identity_order_or_byte_provenance_difference_count": 69,
+            "recovered_model_projection_exact_equal": true,
+            "recovered_model_residual_difference_count": 0
+          }
+        ]
+      }
+    },
+    {
+      "part": 2,
+      "recipe": "P01",
+      "parameters": {
+        "height_mm": 20,
+        "width_mm": 47.3295
+      },
+      "options": {
+        "basis": "XY",
+        "direction": 1,
+        "termination": "blind"
+      },
+      "configuration_sha256": "d8762d5b39b85ab21217d30dd8fc1594949503cd10ac5c72454ea110c6f0d2a5",
+      "prior_checkpoint_sha256": "59125b2a46ac95cf6e20e7aa26818d24ca0c8fca0b1fee0bc4bd38a7e76f671f",
+      "prior_verification_mode": "fresh_process",
+      "modes": {
+        "A": {
+          "status": "not_run",
+          "wall_seconds": null,
+          "launch_count": 0,
+          "launches": [],
+          "stalls": []
+        },
+        "B": {
+          "status": "not_run",
+          "wall_seconds": null,
+          "launch_count": 0,
+          "launches": [],
+          "stalls": []
+        },
+        "A2": {
+          "status": "not_scheduled",
+          "wall_seconds": null,
+          "launch_count": 0,
+          "launches": [],
+          "stalls": []
+        }
+      }
+    },
+    {
+      "part": 3,
+      "recipe": "P04",
+      "parameters": {
+        "cut_depth_mm": 4,
+        "cut_height_mm": 8,
+        "cut_width_mm": 10,
+        "depth_mm": 10,
+        "height_mm": 20,
+        "width_mm": 47.3021
+      },
+      "options": {
+        "basis": "XY",
+        "direction": 1,
+        "termination": "blind"
+      },
+      "configuration_sha256": "43e1ae9f16c354ca0449c58f8df4f8c0816e2a3e5d6db8a25b4dfd205caabf73",
+      "prior_checkpoint_sha256": "40ab0a02a7a4adda3ad10a7dbd4f7d79fb9af30cab07d71c4f22e79d07136881",
+      "prior_verification_mode": "fresh_process",
+      "modes": {
+        "A": {
+          "status": "not_run",
+          "wall_seconds": null,
+          "launch_count": 0,
+          "launches": [],
+          "stalls": []
+        },
+        "B": {
+          "status": "not_run",
+          "wall_seconds": null,
+          "launch_count": 0,
+          "launches": [],
+          "stalls": []
+        },
+        "A2": {
+          "status": "not_scheduled",
+          "wall_seconds": null,
+          "launch_count": 0,
+          "launches": [],
+          "stalls": []
+        }
+      }
+    },
+    {
+      "part": 4,
+      "recipe": "P02",
+      "parameters": {
+        "diameter_mm": 21.5628
+      },
+      "options": {
+        "basis": "XY",
+        "direction": 1,
+        "termination": "blind"
+      },
+      "configuration_sha256": "150b6db76725e526df1e4b696f747c077120c5c2b7ee92c6b089acbef2136398",
+      "prior_checkpoint_sha256": "737f09a7651d240cd740742264bceef1badd1ef280536ed83b1e5339ed68bec3",
+      "prior_verification_mode": "fresh_process",
+      "modes": {
+        "A": {
+          "status": "not_run",
+          "wall_seconds": null,
+          "launch_count": 0,
+          "launches": [],
+          "stalls": []
+        },
+        "B": {
+          "status": "not_run",
+          "wall_seconds": null,
+          "launch_count": 0,
+          "launches": [],
+          "stalls": []
+        },
+        "A2": {
+          "status": "not_run",
+          "wall_seconds": null,
+          "launch_count": 0,
+          "launches": [],
+          "stalls": []
+        }
+      }
+    },
+    {
+      "part": 5,
+      "recipe": "revolve-midplane",
+      "parameters": {
+        "angle_deg": 90.0,
+        "height_mm": 31.5227,
+        "inner_radius_mm": 10.0,
+        "outer_radius_mm": 20.0
+      },
+      "options": {
+        "basis": "XZ",
+        "direction": 1,
+        "variant": "baseline"
+      },
+      "configuration_sha256": "4d0cbdbfc666e560ba4c2f55117a068b8d03a14dde9f25b8ce2316613c184221",
+      "prior_checkpoint_sha256": "60cbaa4545ea0d6ee54cfcdd84478caff57a6d3c9570a520fe10eda80ad24e24",
+      "prior_verification_mode": "fresh_process",
+      "modes": {
+        "A": {
+          "status": "not_run",
+          "wall_seconds": null,
+          "launch_count": 0,
+          "launches": [],
+          "stalls": []
+        },
+        "B": {
+          "status": "not_run",
+          "wall_seconds": null,
+          "launch_count": 0,
+          "launches": [],
+          "stalls": []
+        },
+        "A2": {
+          "status": "not_run",
+          "wall_seconds": null,
+          "launch_count": 0,
+          "launches": [],
+          "stalls": []
+        }
+      }
+    },
+    {
+      "part": 6,
+      "recipe": "revolve-two-direction",
+      "parameters": {
+        "angle1_deg": 90.0,
+        "angle2_deg": 45.0,
+        "height_mm": 31.8652,
+        "inner_radius_mm": 10.0,
+        "outer_radius_mm": 20.0
+      },
+      "options": {
+        "basis": "XZ",
+        "direction": 1,
+        "variant": "baseline"
+      },
+      "configuration_sha256": "0ddc298de1e55a635d0e1c48b7cd260bdbaec178b3f5014f69f2f5b2de2732d2",
+      "prior_checkpoint_sha256": "25a75a4db078d0bdde79efb247c1f37b9479725180e132eb1a6cc642fbb268d7",
+      "prior_verification_mode": "fresh_process",
+      "modes": {
+        "A": {
+          "status": "not_run",
+          "wall_seconds": null,
+          "launch_count": 0,
+          "launches": [],
+          "stalls": []
+        },
+        "B": {
+          "status": "not_run",
+          "wall_seconds": null,
+          "launch_count": 0,
+          "launches": [],
+          "stalls": []
+        },
+        "A2": {
+          "status": "not_scheduled",
+          "wall_seconds": null,
+          "launch_count": 0,
+          "launches": [],
+          "stalls": []
+        }
+      }
+    },
+    {
+      "part": 7,
+      "recipe": "move-body",
+      "parameters": {
+        "dx_mm": 19.4119
+      },
+      "options": {
+        "basis": "XY",
+        "direction": 1,
+        "variant": "baseline"
+      },
+      "configuration_sha256": "ad785dfe4eec670a6205dacc2cbe1a90750de9e02f637b83cbb3aa4626998532",
+      "prior_checkpoint_sha256": "52b10faff31bb26834c195c1d121d2e40196515fdc66f012ffa19a34fedae94f",
+      "prior_verification_mode": "fresh_process",
+      "modes": {
+        "A": {
+          "status": "not_run",
+          "wall_seconds": null,
+          "launch_count": 0,
+          "launches": [],
+          "stalls": []
+        },
+        "B": {
+          "status": "not_run",
+          "wall_seconds": null,
+          "launch_count": 0,
+          "launches": [],
+          "stalls": []
+        },
+        "A2": {
+          "status": "not_scheduled",
+          "wall_seconds": null,
+          "launch_count": 0,
+          "launches": [],
+          "stalls": []
+        }
+      }
+    },
+    {
+      "part": 8,
+      "recipe": "extrude-midplane",
+      "parameters": {
+        "depth_mm": 10.0,
+        "height_mm": 20.0,
+        "width_mm": 46.4116
+      },
+      "options": {
+        "basis": "XY",
+        "direction": 1,
+        "variant": "baseline"
+      },
+      "configuration_sha256": "c51c42db0028e8ad7e435e6f21e53ba85ee67a50eb6489f12d115b3c91752d4d",
+      "prior_checkpoint_sha256": "79a271ffe3debf43ce47e312448d688c440922e491f8d06bb5ab73c075007915",
+      "prior_verification_mode": "fresh_process",
+      "modes": {
+        "A": {
+          "status": "not_run",
+          "wall_seconds": null,
+          "launch_count": 0,
+          "launches": [],
+          "stalls": []
+        },
+        "B": {
+          "status": "not_run",
+          "wall_seconds": null,
+          "launch_count": 0,
+          "launches": [],
+          "stalls": []
+        },
+        "A2": {
+          "status": "not_scheduled",
+          "wall_seconds": null,
+          "launch_count": 0,
+          "launches": [],
+          "stalls": []
+        }
+      }
+    },
+    {
+      "part": 9,
+      "recipe": "extrude-two-direction",
+      "parameters": {
+        "depth1_mm": 10.0,
+        "depth2_mm": 5.0,
+        "height_mm": 20.0,
+        "width_mm": 46.028
+      },
+      "options": {
+        "basis": "XY",
+        "direction": 1,
+        "variant": "baseline"
+      },
+      "configuration_sha256": "c02649ef92e0ab5d5d0adb2672f0f732e46e06eb57c8bbdf0ff6ece4c1c659fc",
+      "prior_checkpoint_sha256": "0e78394aa9b754a0fddb9430b6c1f3997a8c7aa4a6c9edcb9e4889c7e84f3018",
+      "prior_verification_mode": "fresh_process",
+      "modes": {
+        "A": {
+          "status": "not_run",
+          "wall_seconds": null,
+          "launch_count": 0,
+          "launches": [],
+          "stalls": []
+        },
+        "B": {
+          "status": "not_run",
+          "wall_seconds": null,
+          "launch_count": 0,
+          "launches": [],
+          "stalls": []
+        },
+        "A2": {
+          "status": "not_scheduled",
+          "wall_seconds": null,
+          "launch_count": 0,
+          "launches": [],
+          "stalls": []
+        }
+      }
+    },
+    {
+      "part": 10,
+      "recipe": "extrude-offset-start",
+      "parameters": {
+        "depth_mm": 10.0,
+        "height_mm": 20.0,
+        "offset_mm": 5.0,
+        "width_mm": 46.0691
+      },
+      "options": {
+        "basis": "XY",
+        "direction": 1,
+        "variant": "baseline"
+      },
+      "configuration_sha256": "6515f5b877a6dfaf5676fd9c7fa520a54a0e83493ae7f773fb9fa274dd48feba",
+      "prior_checkpoint_sha256": "22fa948c31a17b9467e9124c91a337b64f4589b01620957a11edb8ddc8efab95",
+      "prior_verification_mode": "fresh_process",
+      "modes": {
+        "A": {
+          "status": "not_run",
+          "wall_seconds": null,
+          "launch_count": 0,
+          "launches": [],
+          "stalls": []
+        },
+        "B": {
+          "status": "not_run",
+          "wall_seconds": null,
+          "launch_count": 0,
+          "launches": [],
+          "stalls": []
+        },
+        "A2": {
+          "status": "not_scheduled",
+          "wall_seconds": null,
+          "launch_count": 0,
+          "launches": [],
+          "stalls": []
+        }
+      }
+    },
+    {
+      "part": 11,
+      "recipe": "extrude-up-to",
+      "parameters": {
+        "diameter_mm": 15.891,
+        "plane_z_mm": 30.0
+      },
+      "options": {
+        "basis": "XY",
+        "direction": 1,
+        "variant": "baseline"
+      },
+      "configuration_sha256": "d3d95710d0ad996aaae91acb64c827a7bf951227d4ce3826602bd37734af2800",
+      "prior_checkpoint_sha256": "068fc765682680c9f052e6aca750dc5a45ef93e4de2e395680a00e24cfa3a1d3",
+      "prior_verification_mode": "fresh_process",
+      "modes": {
+        "A": {
+          "status": "not_run",
+          "wall_seconds": null,
+          "launch_count": 0,
+          "launches": [],
+          "stalls": []
+        },
+        "B": {
+          "status": "not_run",
+          "wall_seconds": null,
+          "launch_count": 0,
+          "launches": [],
+          "stalls": []
+        },
+        "A2": {
+          "status": "not_scheduled",
+          "wall_seconds": null,
+          "launch_count": 0,
+          "launches": [],
+          "stalls": []
+        }
+      }
+    },
+    {
+      "part": 12,
+      "recipe": "mirror-body",
+      "parameters": {
+        "seed_width_mm": 47.6309
+      },
+      "options": {
+        "basis": "XY",
+        "direction": 1,
+        "variant": "baseline"
+      },
+      "configuration_sha256": "1b0f0e6ca6ba0bc7706e1fa741f3c84aa6a278ebdfcee5da61a79448bbad3228",
+      "prior_checkpoint_sha256": "85a5925bf5e452be3e1eaeea1b7f811057b5f5bd0e74f3f6703fde50db241e4f",
+      "prior_verification_mode": "fresh_process",
+      "modes": {
+        "A": {
+          "status": "not_run",
+          "wall_seconds": null,
+          "launch_count": 0,
+          "launches": [],
+          "stalls": []
+        },
+        "B": {
+          "status": "not_run",
+          "wall_seconds": null,
+          "launch_count": 0,
+          "launches": [],
+          "stalls": []
+        },
+        "A2": {
+          "status": "not_scheduled",
+          "wall_seconds": null,
+          "launch_count": 0,
+          "launches": [],
+          "stalls": []
+        }
+      }
+    }
+  ],
+  "native_acceptance": false,
+  "portable_complete": false,
+  "conversion_qualified": false,
+  "capture_source_instrumentation_sha256": {
+    "local_launcher_sha256": "7ebd1c3f48bdaa2c0c8d2508de8206afec32171233fd382191e96622f1478cf2",
+    "experiment_script_sha256": "298e4d1275e4c00d91b4818625ada594e58e1bd597a08272ffe75d504d8badfc"
+  },
+  "priority_stop": {
+    "reason": "operator_canary_priority_d5cadb660",
+    "pid": 32148,
+    "created": 134414628678334578,
+    "stopped_at_utc": "2026-12-11T11:48:35.5149849Z",
+    "mode": "B",
+    "part": 1,
+    "checkpoint": "mode A fully verified; mode B stalled before first saved baseline",
+    "classification": "explicit priority cancellation, not native failure or hang-limit expiry"
+  },
+  "prior_three_case_observation": {
+    "source_revision": "5c3ae3810c8beb80eceb498748ced66c324673e9",
+    "cases": ["P01", "P03", "P04"],
+    "reported_baseline_measurements_equal": true,
+    "byte_comparison_available": false,
+    "general_equivalence_claim": false,
+    "native_acceptance": false
+  },
+  "retained_setup_probe": {
+    "status": "local_harness_failure_before_native_measurements",
+    "cause": "PyHANDLE was passed to ctypes without conversion to an integer handle",
+    "wall_seconds": 1.3595290999801364,
+    "native_launches": 1,
+    "native_identity_receipt_available": false,
+    "qualification": "excluded from the measured A/B timings; process inventory was empty after the isolated runner exited",
+    "result_sha256": "84e1b411da82ea4a7a63408d2adec14c8562b36f76a3de0a68495f9cd4d19e0b"
+  },
+  "supplemental_historical_fresh_build_noise": {
+    "scope": "supplemental_historical_vs_current_fresh_build_not_A2_acceptance",
+    "first_sha256": "0fa1910a3a84c510b71080f05b723c966828e643358331314bd23aac7dae60db",
+    "second_sha256": "8945731baae09b7d34f305dbb2af245d0c75d8ee6953700ad542880d1fe3c218",
+    "bytes_equal": false,
+    "native_baseline_differences": [
+      {
+        "path": "/volume_mm3",
+        "first": 9274.1,
+        "second": 9274.100000000002,
+        "kind": "numeric",
+        "absolute_delta": 1.8189894035458565e-12,
+        "within_verifier_tolerance": true
+      }
+    ],
+    "changed_streams": [
+      {
+        "stream": "Contents/3DExperienceExchange2",
+        "classification": "unresolved_binary_difference",
+        "changed_bytes": 314
+      },
+      {
+        "stream": "Contents/3DExperienceExchange_ConfigHeader",
+        "classification": "unresolved_binary_difference",
+        "changed_bytes": 38
+      },
+      {
+        "stream": "Contents/CMgr",
+        "classification": "unresolved_binary_difference",
+        "changed_bytes": 24
+      },
+      {
+        "stream": "Contents/CMgrHdr2",
+        "classification": "unresolved_binary_difference",
+        "changed_bytes": 3
+      },
+      {
+        "stream": "Contents/Config-0",
+        "classification": "unresolved_binary_difference",
+        "changed_bytes": 25
+      },
+      {
+        "stream": "Contents/Config-0-ModelHeader",
+        "classification": "unresolved_binary_difference",
+        "changed_bytes": 45
+      },
+      {
+        "stream": "Contents/Config-0-Partition",
+        "classification": "unresolved_binary_difference",
+        "changed_bytes": 3585
+      },
+      {
+        "stream": "Contents/Config-0-ResolvedFeatures",
+        "classification": "unresolved_binary_difference",
+        "changed_bytes": 203
+      },
+      {
+        "stream": "Contents/Definition",
+        "classification": "unresolved_binary_difference",
+        "changed_bytes": 1
+      },
+      {
+        "stream": "Contents/DisplayLists",
+        "classification": "unresolved_binary_difference",
+        "changed_bytes": 13
+      },
+      {
+        "stream": "Contents/PMISemanticDataDB",
+        "classification": "unresolved_binary_difference",
+        "changed_bytes": 1038
+      },
+      {
+        "stream": "Header2",
+        "classification": "unresolved_binary_difference",
+        "changed_bytes": 45
+      },
+      {
+        "stream": "ModelStamps",
+        "classification": "unresolved_binary_difference",
+        "changed_bytes": 3
+      },
+      {
+        "stream": "SwDocContentMgr/SwDocContentMgrInfo",
+        "classification": "unresolved_binary_difference",
+        "changed_bytes": 6
+      },
+      {
+        "stream": "ThirdPtyStore/VisualStates",
+        "classification": "unresolved_binary_difference",
+        "changed_bytes": 3
+      },
+      {
+        "stream": "_MO_VERSION_19000/Biography",
+        "classification": "unresolved_binary_difference",
+        "changed_bytes": 841
+      },
+      {
+        "stream": "docProps/ISolidWorksInformation.xml",
+        "classification": "unresolved_binary_difference",
+        "changed_bytes": 12
+      },
+      {
+        "stream": "docProps/core.xml",
+        "classification": "metadata_timestamps",
+        "changed_bytes": 10
+      },
+      {
+        "stream": "swXmlContents/Features",
+        "classification": "unresolved_binary_difference",
+        "changed_bytes": 4
+      },
+      {
+        "stream": "swXmlContents/KeyWords",
+        "classification": "unresolved_binary_difference",
+        "changed_bytes": 4
+      }
+    ],
+    "decoded_difference_paths": [
+      "/feature_timeline/$tuple/0/definition/object_data/record_data/$bytes",
+      "/feature_timeline/$tuple/1/definition/object_data/record_data/$bytes",
+      "/feature_timeline/$tuple/2/definition/object_data/record_data/$bytes",
+      "/feature_timeline/$tuple/3/definition/object_data/record_data/$bytes",
+      "/feature_timeline/$tuple/4/definition/object_data/record_data/$bytes",
+      "/feature_timeline/$tuple/5/definition/object_data/record_data/$bytes",
+      "/feature_timeline/$tuple/7/definition/object_data/record_data/$bytes",
+      "/feature_timeline/$tuple/8/definition/object_data/record_data/$bytes",
+      "/feature_timeline/$tuple/9/definition/object_data/record_data/$bytes",
+      "/feature_timeline/$tuple/10/definition/object_data/record_data/$bytes",
+      "/feature_timeline/$tuple/11/definition/object_data/record_data/$bytes",
+      "/feature_timeline/$tuple/13/definition/object_data/record_data/$bytes",
+      "/feature_timeline/$tuple/14/definition/object_data/record_data/$bytes",
+      "/feature_timeline/$tuple/15/definition/object_data/record_data/$bytes",
+      "/feature_timeline/$tuple/16/definition/object_data/record_data/$bytes",
+      "/feature_timeline/$tuple/17/definition/object_data/record_data/$bytes",
+      "/feature_timeline/$tuple/24/definition/object_data/record_data/$bytes",
+      "/metadata/file_id",
+      "/metadata/solidworks.summary_save_provenance/created_utc",
+      "/metadata/solidworks.summary_save_provenance/modified_utc",
+      "/metadata/solidworks_source_bytes/$bytes",
+      "/metadata/solidworks_source_semantic_sha256",
+      "/metadata/solidworks_source_sha256",
+      "/source/attributes/file_id",
+      "/source/sha256"
+    ],
+    "decoder_statuses": ["unresolved", "unresolved"],
+    "decoder_unresolved_counts": [54, 54]
+  },
+  "local_receipt_hashes": {
+    "Measured/Completion.json": "dfaf7ba0238c3a9d99563ece00fd8a84787a8e6c0efa36e9d75de76c154a0f19",
+    "Measured/Launches.json": "f0353ba226de68742e45fcef80521fed01e23dc06ea3346613fb6eb1c30394d8",
+    "Measured/Stalls.json": "3f102cafa100e9c5cc6cb44a8b6a2d7bea6443e9f1935145df972744531c86ac",
+    "Measured/Results.json": "9311216368668ea202e501b7103da81cd38e4ee2a5e0dfb23bd1fda88a3ebb24",
+    "PriorityStop.json": "ce0876ef5b6851a98f62e4d254012b4e28b1c1ca19bc67699747eac6bf2b4cf7",
+    "Analysis/HistoricalBuildNoise.json": "3ce51ad0221af6c3ec21e41518aca269d72ab67aa35214887d21cdd8d7737cde",
+    "ResumedP03B/Result.json": "e7bda2ba10f4215c2b3cac7d7f04b7dd7dd2b696384940c94016619453293a66",
+    "ResumedP03B/Acceptance.json": "cc8e16a64327f09691847e38cf5ca3a644915b9591080f2c26ee9aa05d121ee5",
+    "ResumedP03B/Launches.json": "3a7bc0bb0df0175d0f0512a8edd5afdb80debd04fa5079a35c41e7818cb4e795",
+    "ResumedP03B/Stalls.json": "2160a80785b9f0172608ae1219e0a9176e59bd2ddbf6969701a822270f5c19bc",
+    "ResumedP03B/Release.json": "4519fd0ba094367323a57ecc05a5b8f445568b1d020ecf5d38b38a67471a3755",
+    "ResumeCustodyGrant.json": "7673d58ea693e2060a06a61baedce288f72aa4f5d38c9cfb0f185e5027c33479",
+    "Analysis/P03ReservedPair.json": "63df711843854841dafdc78c45141225b158f11423be4f4a64441f68ed8b7963",
+    "Analysis/P03DecodedAlignment.json": "b0ed8d93bc470155e67578905dfc12067d92cbb48f82af83de1679be2abf23bc"
+  },
+  "generated_at_utc": "2026-12-11T13:21:34.225781+00:00",
+  "current_scope": {
+    "task_id": "A08c-ReopenModeComparison",
+    "exit": "one uninterrupted P03 B compared with retained verified A; release before successor canary",
+    "broader_remaining": "eleven paired cases and all three independent fresh repeats remain unexecuted"
+  },
+  "latest_run_source_revision": "b374870f3ad569d60066ebb29b9b2ab8d777b672",
+  "last_native_release": {
+    "at": 1796994975.815839,
+    "launcher_mutex_released": true,
+    "current_sldworks_pids": [],
+    "status": "verified"
+  },
+  "resumed_source_controls": {
+    "retained_A_acceptance_sha256": "7f7bd42caff48d86babcc87e60293fa3b2a896f50f3aaabccfdce5ea835fc09e",
+    "configured_case_sha256": "339b3a98986eea4b54f09c86dede784c5e448fa0a2ef8b782119639a7009fca5",
+    "host_settings_sha256": "1f7982d7b19f1b19897f814e273d26770fcdf06b2914a92aac454fceda8ca5f7",
+    "local_launcher_sha256": "1ee7216625b39d48e9a3d792f64857835cd639f52f150519790988fbe66f1089",
+    "script_sha256": "57307a69560916887143bade355a43cab6111b71a46b7882e4c792a2288d9404"
+  },
+  "timing_comparison": {
+    "A_seconds": 1413.9373167000012,
+    "B_seconds": 637.5479011000134,
+    "A_over_B_observed_wall_ratio": 2.2177742476454236,
+    "scope": "one sequential case, original A and resumed B, different existing lifecycle/control paths; no repeated speedup benchmark",
+    "previous_canceled_B_excluded": true
+  },
+  "decoded_alignment": {
+    "method": "align unique parameters and constraints by id, feature dimension rows by name, and parameter-id collections; compare all other recovered model fields exactly",
+    "separately_compared_and_retained": "top-level source/provenance, nested provenance records, opaque record_data bytes, native_offset and end_spec_offset byte locations",
+    "complete_semantic_equivalence_claimed": false,
+    "original_documents_or_unqualified_markers_modified": false,
+    "all_eight_recovered_model_projections_exact_equal": true,
+    "comparison_tool_sha256": "434ead6db44f172f5b3986dfd58132d41082819411925db8d8397b16f0f0abbd",
+    "alignment_script_sha256": "e18c06db1cda6463b364bb54f8b7b0e32d171178a6c2781fb25b49b797f614c2"
+  },
+  "initial_stop_reason": "operator_canary_priority_d5cadb660",
+  "native_work_status": "reserved P03 pair completed; custody released; no further native starts authorized"
+}
