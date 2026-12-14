@@ -8,10 +8,10 @@ from pathlib import Path as FilePath
 from subprocess import run as RunProcess
 
 # the probe must use the active locked interpreter
-from sys import executable as PythonPath
+from sys import executable as KPythonPath
 
 # the ownership proof uses Windows process creation identity
-from sys import platform as HostPlatform
+from sys import platform as KHostPlatform
 
 # other systems retain collection without importing the Windows API
 from pytest import mark as CaseMark
@@ -21,13 +21,13 @@ from tests.Research.SupervisorClient import KRepoRoot
 
 
 # the probe starts and terminates its own child and refuses recovery while that exact child remains alive
-@CaseMark.skipif(HostPlatform != "win32", reason="Windows routine process integration")
-def CheckRoutineExit(TmpPath: FilePath) -> None:
+@CaseMark.skipif(KHostPlatform != "win32", reason="Windows routine process integration")
+def CheckRoutine(TmpPath: FilePath) -> None:
     ProbePath = (
         KRepoRoot / "re/automation/InferenceGrid/Authoring/RoutineFallbackSmoke.py"
     )
     Process = RunProcess(
-        [PythonPath, "-B", str(ProbePath), str(TmpPath)],
+        [KPythonPath, "-B", str(ProbePath), str(TmpPath)],
         cwd=KRepoRoot,
         capture_output=True,
         text=True,

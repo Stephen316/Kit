@@ -230,6 +230,9 @@ flowchart LR
   DecodingPrCodeql["DecodingPrCodeql: Selective CodeQL scanning for decoding pull requests"]
   DecodingResearchCi --> DecodingPrCodeql
   A08c-MoveBody["A08c-MoveBody: Move"]
+  CaptureQueue20261209["CaptureQueue20261209: Sustain SOLIDWORKS capture with owned shutdown recovery"]
+  A03 --> CaptureQueue20261209
+  A08 --> CaptureQueue20261209
 ```
 
 Source gates and detailed child prerequisites remain binding.

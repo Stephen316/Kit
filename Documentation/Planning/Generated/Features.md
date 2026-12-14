@@ -11,7 +11,7 @@ Inventory declarations are research obligations, not qualified support. No autom
 | SOLIDWORKS | Document foundations / foundation | sw:family:document:origin-and-primary-planes | Origin and primary planes | Unmapped — check current claims |
 | SOLIDWORKS | Document foundations / foundation | sw:family:document:document-tolerances | Document tolerances | Unmapped — check current claims |
 | SOLIDWORKS | Document foundations / foundation | sw:family:document:persistent-identity | Persistent identity | Unmapped — check current claims |
-| SOLIDWORKS | Document foundations / foundation | sw:family:document:document-properties | Document properties | Unmapped — check current claims |
+| SOLIDWORKS | Document foundations / foundation | sw:family:document:document-properties | Document properties | CaptureQueue20261209 |
 | SOLIDWORKS | Selection and topology / foundation | sw:family:selection:vertex-references | Vertex references | Unmapped — check current claims |
 | SOLIDWORKS | Selection and topology / foundation | sw:family:selection:edge-references | Edge references | Unmapped — check current claims |
 | SOLIDWORKS | Selection and topology / foundation | sw:family:selection:face-references | Face references | Unmapped — check current claims |

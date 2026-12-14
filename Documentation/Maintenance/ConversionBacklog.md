@@ -128,11 +128,16 @@ This task does not change the supported format boundary or close B14 release qua
 ### B13-SW-CAPTURE-QUEUE-20261209
 
 The Sol implementation session owns the separate `fix/solidworks-routine-shutdown` delivery.
+Its delivery is [PR #564](https://github.com/TryUniCAD/Kit/pull/564).
 Its scope is owned routine shutdown, sealed forced-cleanup recovery and sustained native capture queue operation.
 It depends on the licensed serialized oracle and the pinned catalogue tools.
 Exit requires the Windows process regression, relevant existing local tests and a receipt for the deployed candidate pin.
+The tested implementation pin is `9c6c94170f85c32bc5d7bcc4adb4733dac39a6a3`.
+Its idle native shutdown canary exited normally without forced cleanup.
+The first candidate capture and decoder jobs completed.
 The operator reports remote CI unavailable and authorizes deployment after those local checks.
 The 128-case queue and its six reserved property controls remain research work.
+An additional 128-case qualification cohort is prepared through the existing catalogue CLI.
 No feature-semantic, writer or native conversion acceptance milestone is complete.
 [Change entry](../Changes/Research/Workers/SolidWorks/Operations/RoutineShutdownRecovery.md)
 

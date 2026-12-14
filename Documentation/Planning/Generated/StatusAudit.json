@@ -1171,6 +1171,16 @@
       "ScopeId": "sw:family:document:part-document",
       "TaskId": "A08-Retry",
       "Stages": {}
+    },
+    {
+      "ScopeId": "sw:family:document:document-properties",
+      "TaskId": "CaptureQueue20261209",
+      "Stages": {
+        "capture": {
+          "Status": "active",
+          "Evidence": "Documentation/Changes/Research/Workers/SolidWorks/RoutineShutdownRecovery.md"
+        }
+      }
     }
   ],
   "Policy": "Historical task states and bounded active contributions are distinct from full feature qualification"

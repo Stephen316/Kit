@@ -1067,6 +1067,16 @@
       "ScopeId": "sw:family:document:part-document",
       "TaskId": "A08-Retry",
       "Stages": {}
+    },
+    {
+      "ScopeId": "sw:family:document:document-properties",
+      "TaskId": "CaptureQueue20261209",
+      "Stages": {
+        "capture": {
+          "Status": "active",
+          "Evidence": "Documentation/Changes/Research/Workers/SolidWorks/RoutineShutdownRecovery.md"
+        }
+      }
     }
   ],
   "Schedules": [],
@@ -2717,6 +2727,24 @@
       "Source": "Documentation/Reference/Research/AutomationSteps.md",
       "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/509",
       "Exit": "See source"
+    },
+    {
+      "Id": "CaptureQueue20261209",
+      "Name": "Sustain SOLIDWORKS capture with owned shutdown recovery",
+      "Status": "checking",
+      "Owner": "Stephen316",
+      "Agent": "Codex gpt-6.1-sol implementation session t3-46546191-37f9bfb3594b7bdc",
+      "Runner": "OpenAI",
+      "Parent": "B13",
+      "Dependencies": ["A03", "A08"],
+      "Source": "Documentation/Changes/Research/Workers/SolidWorks/RoutineShutdownRecovery.md",
+      "Branch": "fix/solidworks-routine-shutdown",
+      "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/564",
+      "Exit": "Windows process regression and relevant local integrations pass; a new pinned checkout exits its idle native owner normally, completes its first capture, and maintains a verified successor queue under the no-progress rule",
+      "VerificationRevision": "9c6c94170f85c32bc5d7bcc4adb4733dac39a6a3",
+      "Verification": "67 distinct selected local cases have passing results after setup correction; native idle shutdown exited normally without forced cleanup; first capture and decoder completed; 256 cases prepared through supported catalogue tooling",
+      "Blocker": "Current-head configured approval unavailable while GitHub Actions is disabled; remote CI is excluded from the operator-authorized local deployment gate; broader CAD and unsupported-family acceptance remain separate",
+      "ForgeObservation": "Documentation/Planning/CaptureQueueObservation.json"
     }
   ],
   "Dependencies": {
