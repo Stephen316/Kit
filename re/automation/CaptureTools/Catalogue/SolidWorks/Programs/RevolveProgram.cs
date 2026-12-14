@@ -28,7 +28,7 @@ public sealed partial class SolidWorksCapture
         var Feature=Document.FeatureManager.FeatureRevolve2(Ending!="two_direction",true,Thin!=null,
             TextValue(Operation,"effect")=="cut",Reverse,false,Ending=="midplane"?6:0,0,
             Radians(Operation,"angle1_deg"),Radians(Operation,"angle2_deg"),false,false,0,0,
-            Thin!=null && TextValue(Thin,"side")=="midplane"?2:0,
+            Thin==null?0:TextValue(Thin,"side")=="midplane"?2:1,
             Thin==null?0:Millimetres(Thin,"thickness_mm"),0,TextValue(Operation,"effect")=="join",true,true);
         Check(Feature!=null,"Create typed revolution");
         Feature.Name=TextValue(Operation,"feature_name");

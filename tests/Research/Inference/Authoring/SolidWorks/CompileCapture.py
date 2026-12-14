@@ -17,13 +17,29 @@ from tests.Research.SupervisorClient import KRepoRoot
 
 # the actual native interop compiler validates the additive authoring contract without launching cad
 def CompileCapture(
-    CasePath: Path, OutputPath: Path, BatchMode: bool = False
+    CasePath: Path,
+    OutputPath: Path,
+    BatchMode: bool = False,
+    TransportPath: Path | None = None,
 ) -> CompletedProcess[str]:
     ExePath, Interop = LoadInterop()
     ShellPath = SystemShell()
     ScriptPath = (
         KRepoRoot / "re/automation/CaptureTools/Catalogue/SolidWorks/RunSolidWorks.ps1"
     )
+    Environment = CompilerEnv(
+        ScriptPath, CasePath, OutputPath, ExePath, Interop, ShellPath
+    )
+    ProbeCommand = ""
+    if TransportPath is not None:
+        Environment["KIT_TRANSPORT_PROBE"] = str(
+            KRepoRoot / "re/automation/Acceptance/RevolveTransport/CheckTransport.ps1"
+        )
+        Environment["KIT_TRANSPORT_OUTPUT"] = str(TransportPath)
+        ProbeCommand = (
+            "; & $env:KIT_TRANSPORT_PROBE -CasePath $env:KIT_COMPILE_CASE "
+            + "-OutputPath $env:KIT_TRANSPORT_OUTPUT"
+        )
     return run(
         [
             str(ShellPath),
@@ -37,10 +53,11 @@ def CompileCapture(
             + "-OutputDirectory $env:KIT_COMPILE_OUTPUT "
             + "-ExecutablePath $env:KIT_COMPILE_EXECUTABLE "
             + "-InteropAssembly $env:KIT_COMPILE_INTEROP -Phase first -CompileOnly"
-            + (" -Batch" if BatchMode else ""),
+            + (" -Batch" if BatchMode else "")
+            + ProbeCommand,
         ],
         cwd=KRepoRoot,
-        env=CompilerEnv(ScriptPath, CasePath, OutputPath, ExePath, Interop, ShellPath),
+        env=Environment,
         capture_output=True,
         text=True,
         check=False,

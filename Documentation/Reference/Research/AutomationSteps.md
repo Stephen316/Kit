@@ -49,6 +49,19 @@ See the [change](../../Changes/Research/Operations/CaptureVariantAcceptanceGate.
 [stopped-guard deployment draft](../../../re/automation/Operations/CaptureGuard/README.md).
 The parent B13 pilot, CAD acceptance and production support boundary remain unfinished.
 
+## B13-REVOLVE-TRANSPORT-20261210
+
+Status: In Progress. Owner: Codex implementation worker on `codex/revolve-thin-roundtrip`.
+Scope: outward thin-revolution arguments and exact compiled edit transport in the research catalogue.
+Dependencies: [PR #570](https://github.com/TryUniCAD/Kit/pull/570), existing typed capture pipeline, and separately allocated native oracle access.
+Delivery: [PR #571](https://github.com/TryUniCAD/Kit/pull/571), stacked on PR #570. Project item `PVTI_lADOFJcHKs4BtfoKzhQMq5I` was read back as In Progress.
+Exit: local compiler/process evidence, prepared native canary, scoped publication and explicit native acceptance limits.
+Full repair acceptance requires fresh native controls, geometry, feature history, independent edits, restoration and saved reopen.
+Local Windows verification passed 209 process and registered-interop checks in 343.78 seconds without CAD startup.
+See the [findings](../../../re/solidworks/authoring/RevolveThinTransport.md).
+Run10, its ledger, source pin, live guard and running processes remain unchanged.
+Production support and B02–B05 remain unfinished.
+
 ## B13-REVOLVE-AXIS-20261210
 
 Owner: Stephen316 / Codex implementation agent. Status: checking.
