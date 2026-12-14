@@ -4,4 +4,4 @@ A generated capture cohort was expected to receive counts at the next loop refre
 
 Read the generated cohort ledger before appending it to live entries. The preparation publication boundary and the pending summary must be exercised together. A compilation check or host-selection smoke alone cannot detect this ordering failure.
 
-See the [recovery change](../../Changes/Research/Operations/GuardGeneratedCountsRecovery.md) and [focused regression](../../../re/automation/Operations/CaptureGuard/CheckRefill.py). Preserve existing owners and immutable cohort bytes during stopped-guard recovery.
+See the [recovery change](../../../Changes/Research/Operations/GuardGeneratedCountsRecovery.md) and [focused regression](../../../../re/automation/Operations/CaptureGuard/CheckRefill.py). Preserve existing owners and immutable cohort bytes during stopped-guard recovery.

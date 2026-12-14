@@ -32,4 +32,4 @@ The existing seven-GiB supervisor admission floor remains unchanged.
 The focused smoke does not establish a safe five-process native memory envelope.
 
 See the [change entry](../Changes/Research/Operations/ParallelCaptureHost.md) and
-[deployment reload gotcha](../Gotchas/Research/Supervisor/GuardDeploymentReload.md).
+[deployment reload gotcha](../Gotchas/Research/Supervisor/CaptureGuard/GuardDeploymentReload.md).

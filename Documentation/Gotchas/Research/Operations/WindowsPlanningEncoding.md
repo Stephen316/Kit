@@ -19,4 +19,4 @@ Use the same interpreter and encoding for generation and verification.
 The restoration then regenerated nineteen views and passed the immediate check.
 Do not edit generated views to compensate for the encoding mismatch.
 
-See the [planning workflow](../../Planning/AgentWorkflow.md#regenerate-and-publish) and [restoration entry](../../Changes/Research/Workers/SolidWorks/Operations/CaptureGuardRestoration.md).
+See the [planning workflow](../../../Planning/AgentWorkflow.md#regenerate-and-publish) and [restoration entry](../../../Changes/Research/Workers/SolidWorks/Operations/CaptureGuardRestoration.md).

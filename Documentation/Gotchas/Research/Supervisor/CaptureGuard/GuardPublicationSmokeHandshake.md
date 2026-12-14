@@ -1,4 +1,4 @@
-﻿# Guard publication smoke needs a writer handshake
+# Guard publication smoke needs a writer handshake
 
 ## Expectation
 

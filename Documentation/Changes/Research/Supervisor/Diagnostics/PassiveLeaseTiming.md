@@ -12,4 +12,4 @@ The observer cannot run while the process is suspended or while native code hold
 
 The process regression failed before implementation because `LeaseWatch` was absent. With the implementation it passed using Python 3.14 on Windows: a real blocking child-process wait produced three sanitized delayed-loop samples, and the observer joined after shutdown. The test is collected by the existing complete-suite planner and selected by the Windows and macOS platform shards. Remote CI and merge-group acceptance remain separate gates.
 
-The [sanitized incident findings](../../../../re/automation/StaleLeaseFindings.json) retain the confirmed chronology and unproven hypotheses. No live capture, pinned checkout, ledger row, receipt or cohort configuration was changed.
+The [sanitized incident findings](../../../../../re/automation/StaleLeaseFindings.json) retain the confirmed chronology and unproven hypotheses. No live capture, pinned checkout, ledger row, receipt or cohort configuration was changed.

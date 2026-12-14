@@ -18,4 +18,4 @@ Use a custody-verified stopped-guard handover before installing them.
 Preserve live native owners, original launch baselines and refill counters.
 Do not replay a previous incident's adoption receipt.
 Keep the live guard unchanged when that handover cannot be established.
-The [change entry](../../../Changes/Research/Operations/ParallelCaptureHost.md) describes the candidate and its acceptance limits.
+The [change entry](../../../../Changes/Research/Operations/ParallelCaptureHost.md) describes the candidate and its acceptance limits.

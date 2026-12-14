@@ -1,22 +1,15 @@
-# retained cleanup receipts must guard a real process boundary before a native retry changes execution mode
 from json import loads as DecodeJson
 
-# each probe keeps its custody records in the test's private directory
 from pathlib import Path as FilePath
 
-# a fresh interpreter isolates the Windows ownership API and fallback journal
 from subprocess import run as RunProcess
 
-# the probe must use the active locked interpreter
 from sys import executable as KPythonPath
 
-# the ownership proof uses Windows process creation identity
 from sys import platform as KHostPlatform
 
-# other systems retain collection without importing the Windows API
 from pytest import mark as CaseMark
 
-# process probes must execute the candidate checkout's own implementation
 from tests.Research.SupervisorClient import KRepoRoot
 
 

@@ -60,4 +60,4 @@ Retain the intervention receipt and original deployment before making changes.
 The 2026-12-10 [restoration entry](../../Changes/Research/Workers/SolidWorks/Operations/CaptureGuardRestoration.md) records the exact incident and verification.
 Its incident script refuses changed identities and must not serve as a later general restart command.
 The deployed procedure lives in `D:/Cg27A/RuntimeGuard/README.Combined.txt`.
-The [status-reader gotcha](../../Gotchas/Research/Supervisor/StatusReadersCanStopCaptureGuard.md) explains publication contention and recovery.
+The [status-reader gotcha](../../Gotchas/Research/Supervisor/CaptureGuard/StatusReadersCanStopCaptureGuard.md) explains publication contention and recovery.
