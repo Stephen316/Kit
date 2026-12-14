@@ -1901,7 +1901,7 @@ Temporary-checkout repair: `A08c-CatalogueIntegration` remains checking in [PR #
 ## A08-OwnedAttachRecovery
 
 Owner: Codex implementation worker, branch `codex/catalogue-owned-attach-recovery`, runner OpenAI, 2026-12-14.
-Status: active implementation. Delivery PR is pending publication.
+Status: checking in [PR #596](https://github.com/TryUniCAD/Kit/pull/596). Current-head CI, configured approval, and process-suite execution remain pending.
 Scope: restore per-group recovery for current attachment timeout diagnostics and native exits observed during owned cleanup.
 Dependencies: main `218701b09e38ac8832d59273a0183dc17b3a5c55`, existing desktop group recovery, and read-only Run20 incident evidence.
 Project item `PVTI_lADOFJcHKs4BtfoKzhRUfEc` was set to In Progress and read back with its owner and runner.
