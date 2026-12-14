@@ -190,6 +190,12 @@ class Session:
         return None
 
     def renew(self, now):
+        renewal_started = time.monotonic()
+        self.supervisor.report("lease_renewal_started", self, {
+            "scheduled_at": self.next_renew,
+            "lateness_seconds": max(0, time.time() - self.next_renew),
+            "supervisor_now": now,
+        })
         try:
             if hasattr(self, "members"):
                 lease = self.supervisor.adapter.RenewGroup(self.claim_path)
@@ -199,9 +205,14 @@ class Session:
             else:
                 lease = self.supervisor.adapter.RenewLease(self.claim_path)
         except Exception as error:
-            self.supervisor.report("renew_error", self, {"error": f"{type(error).__name__}: {error}"[:2048]})
+            self.supervisor.report("renew_error", self, {"error": f"{type(error).__name__}: {error}"[:2048], "duration_seconds": time.monotonic() - renewal_started})
             self.next_renew = now + min(1, self.renew_every)
         else:
+            self.supervisor.report("lease_renewal_finished", self, {
+                "duration_seconds": time.monotonic() - renewal_started,
+                "stale": lease["stale"],
+                "lease_until": lease.get("lease_until"),
+            })
             if lease["stale"]:
                 self.begin_stop("stale_lease", now)
             self.next_renew = now + self.renew_every

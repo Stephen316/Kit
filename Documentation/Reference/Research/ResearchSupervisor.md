@@ -12,6 +12,8 @@ The supervisor does not decode CAD files, launch CAD applications or call models
 Registered runner programs do that work.
 Production conversion must not import this research code.
 
+Lease renewal timing appears in the supervisor event output. Retain `STATE/lease-watch.jsonl` for passive samples of delayed passes. See [passive lease timing](../../Changes/Research/Supervisor/PassiveLeaseTiming.md) for record fields, retention and diagnostic limits.
+
 ## Before you start
 
 You need Python 3.11 or later on Linux or macOS.
