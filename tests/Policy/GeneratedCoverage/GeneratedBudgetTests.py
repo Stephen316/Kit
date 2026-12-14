@@ -15,7 +15,8 @@ def CheckPlanBudget(TmpPath: Path) -> None:
     Initial = JsonTools.loads(Baseline)
     assert Initial["input_complete"] is True
     LinkSource = next(
-        Source for Source in Initial["files"]
+        Source
+        for Source in Initial["files"]
         if Source["path"] == "Documentation/Planning/Links.json"
     )
     assert 160000 < len(LinkSource["after"].encode()) <= 200000
@@ -55,7 +56,8 @@ def CheckOversizedPlanInput(TmpPath: Path) -> None:
     Request = MakePlanRequest(TmpPath, BeforeSha, HeadValue, EnvState)
     Context = JsonTools.loads(RunPlanContext(TmpPath, Request, EnvState))
     LinkSource = next(
-        Source for Source in Context["files"]
+        Source
+        for Source in Context["files"]
         if Source["path"] == "Documentation/Planning/Links.json"
     )
     assert Context["input_complete"] is False
