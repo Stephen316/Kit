@@ -1,5 +1,7 @@
 # Unattended SOLIDWORKS catalogue repair
 
+This entry describes the original serial path. New native catalogue programmes now default to [capture-priority scheduling](../../Supervisor/Catalogue/Scheduling/CapturePriorityScheduling.md), where unavailable repair infrastructure does not hold unrelated eligible native capture. Use the documented offline mode for serial repair without native authoring.
+
 A standing host profile enables grouped Codex requests and saved-file checks in the normal SOLIDWORKS programme. It can name a prior catalogue whose files must be processed before the first native chunk. A restart uses the profile sealed in the programme plan. The original catalogue and object store stay in place.
 
 When the profile selects automatic image preparation, the first actionable gap triggers a Linux container runtime check. The programme builds the qualification image from the pinned base and locked dependencies and records its immutable ID. A missing engine or failed build holds native work before reserving a model call.

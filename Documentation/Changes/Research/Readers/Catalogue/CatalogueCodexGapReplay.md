@@ -1,5 +1,7 @@
 # Group SOLIDWORKS reader gaps for Codex and offline replay
 
+The serial scheduling described below remains available for offline research and saved-result repair. New native catalogue programmes default to [capture-priority scheduling](../../Supervisor/Catalogue/Scheduling/CapturePriorityScheduling.md), which runs eligible native capture independently of repair delays.
+
 The SOLIDWORKS research programme can request a Codex proposal for unresolved rules in saved catalogue cases.
 Use `--codex-repair PROFILE` to enable this step.
 The profile sets the permitted source modules, approved format guidance, call budget and local qualification image.
