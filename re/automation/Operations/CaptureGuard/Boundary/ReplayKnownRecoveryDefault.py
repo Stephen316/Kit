@@ -103,7 +103,7 @@ def installed_module(runtime, name, pin):
         return installer.checked(installer.stage_for(runtime) / "Files" / name, pin)
     # The WER matcher fix shipped only in source; read its reviewed blob from the commit that introduced it.
     checkout = Path(__file__).resolve().parents[5]
-    for revision in ("59919b099", "9284a100ff4157a65be8b5f4ce184cc3ab262254", "9d31d2359"):
+    for revision in ("59919b099", "9284a100ff4157a65be8b5f4ce184cc3ab262254", "9d31d2359", "8cf1104fb"):
         raw = subprocess.check_output(["git", "-C", str(checkout), "show",
                                        f"{revision}:re/automation/Operations/CaptureGuard/{name}"])
         if research.digest(raw) == pin:

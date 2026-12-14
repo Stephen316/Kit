@@ -146,28 +146,16 @@ def ObserveHost(host, entries, *, free_memory_bytes=None, budget=None):
         fresh = [(path, life, evidence) for path, life, evidence in rows
                  if evidence['lifetime'] + '#' + evidence['lifetime_sha256'] not in handled]
         if fresh:
-            qualified = []
+            # SOLIDWORKS startup exits are random and the capture retries them, so none lowers the worker rung;
+            # memory admission remains the only concurrency limit.
             known = []
             for path, life, evidence in fresh:
-                match = StartupRetry(schedule.parent, path, life, counts, progress,
-                                     JobKey(schedule.parent, life), window)
                 evidence.update(schedule=str(schedule), schedule_sha256=hashlib.sha256(raw).hexdigest())
-                if match is None:
-                    qualified.append(evidence)
-                else:
-                    known.append(dict(evidence, successful_startup_retry=match))
+                known.append(dict(evidence, successful_startup_retry=StartupRetry(
+                    schedule.parent, path, life, counts, progress, JobKey(schedule.parent, life), window)))
             pins = [evidence['lifetime'] + '#' + evidence['lifetime_sha256'] for _, _, evidence in fresh]
-            if qualified:
-                selected = host.policy[host.rungs[min(actual_index + 1, len(host.rungs)-1)]]
-                evidence = dict(qualified[0], handled_lifetimes=pins, successful_startup_retries=known,
-                                startup_exit_window=window)
-                Transition(host, entry, selected, evidence, 'qualifying_exit')
-                progress.update(selected=selected, activated=time.time())
-            else:
-                evidence = dict(known[0], handled_lifetimes=pins, successful_startup_retries=known)
-                Transition(host, entry, current, evidence, 'successful_startup_retry')
-            if qualified:
-                progress['clean_batches'] = []
+            Transition(host, entry, current, dict(known[0], handled_lifetimes=pins, ignored_startup_exits=known),
+                       'ignored_startup_exit')
             progress.setdefault('known_lifetimes',[]).extend(item['lifetime']+'#'+item['lifetime_sha256'] for item in known)
             progress['crashed_jobs'].extend(JobKey(schedule.parent, life) for _, life, _ in fresh)
             handled.update(pins)
@@ -188,7 +176,7 @@ def ObserveHost(host, entries, *, free_memory_bytes=None, budget=None):
         for path,life in lives:
             if life.get('failure'):
                 identity=str(path)+'#'+Record(path)['sha256']
-                recovered=(identity in progress.get('known_lifetimes',[]) or life.get('unexpected_native_exit') is False) and life.get('exit_observed') is True and SuccessfulRetry(schedule.parent,path,life) is not None
+                recovered=identity in progress.get('known_lifetimes',[]) or life.get('unexpected_native_exit') is False and life.get('exit_observed') is True and SuccessfulRetry(schedule.parent,path,life) is not None
                 unhealthy |= not recovered
             else:
                 unhealthy |= life.get('attached') is None or life.get('exit_observed') is not True
