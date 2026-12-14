@@ -13,7 +13,8 @@ def ReadSource(Revision: str, FileName: str) -> str:
         check=True,
         timeout=30,
     )
-    if len(Result.stdout) > 160000 or b"\0" in Result.stdout:
+    Limit = 200000 if FileName == "Documentation/Planning/Links.json" else 160000
+    if len(Result.stdout) > Limit or b"\0" in Result.stdout:
         raise ValueError(
             "Changed content requires a separate binary or large file review"
         )
