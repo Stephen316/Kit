@@ -20,8 +20,8 @@ public sealed partial class SolidWorksCapture
         var Samples=Array(Value["samples"]);
         Check(Samples.Length>0 && Samples.Length<=2,"Sketch identity supports one or two retained discovery inputs");
         var Seen=new HashSet<string>(StringComparer.OrdinalIgnoreCase);
-        foreach(var Entry in Samples) {
-            var Sample=MapValue(Entry); string Source=TextValue(Sample,"path");
+        foreach(var Sample in Samples.Select(MapValue)) {
+            string Source=TextValue(Sample,"path");
             Check(Sample.Count==4 && TextValue(Sample,"role")=="discovery" && new[]{"P01","P03","P04"}.Contains(TextValue(Sample,"recipe")) && Path.IsPathRooted(Source)
                 && Path.GetExtension(Source).Equals(".SLDPRT",StringComparison.OrdinalIgnoreCase)
                 && Seen.Add(Path.GetFullPath(Source)) && Hash(Source)==TextValue(Sample,"sha256"),
@@ -44,8 +44,8 @@ public sealed partial class SolidWorksCapture
         var Run=new SolidWorksCapture(Owned,Repository,Output);
         var Before=Run.Control("before");
         var Results=new List<object>();
-        foreach(var Entry in Array(Request["samples"])) {
-            var Sample=MapValue(Entry); string Source=TextValue(Sample,"path"); object Status;
+        foreach(var Sample in Array(Request["samples"]).Select(MapValue)) {
+            string Source=TextValue(Sample,"path"); object Status;
             Check(Hash(Source)==TextValue(Sample,"sha256"),"Sketch identity source changed before open");
             var Document=Run.Open(Source,out Status,true);
             try {
