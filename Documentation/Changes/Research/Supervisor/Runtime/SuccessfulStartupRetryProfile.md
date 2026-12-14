@@ -47,7 +47,7 @@ Native Windows with the existing locked Python 3.14 environment:
 - [Installer receipt](../../../../../re/automation/Operations/CaptureGuard/Boundary/PreparationEvidence/StartupRetryUpgradeReceipt.json) records the generated guard hash.
 - Python steering, Black, Markdown formatting, and whitespace checks passed for the changed applicable files.
 - Full-tree path policy reports an inherited 33-file directory at `Documentation/Changes/Research/Supervisor/Catalogue`.
-  The #597 base already contains those 33 direct Markdown files; this change adds no file there.
+  The #597 base already contains 32 direct Markdown files and one JSON file there; this change adds no file there.
 
 Read-only CXPA evidence on 2026-12-14 records Marketplace loading in 6.86 seconds and 7.22 seconds.
 Both sessions report `No user login detected`.
