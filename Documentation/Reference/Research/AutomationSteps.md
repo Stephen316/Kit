@@ -38,7 +38,7 @@ The continuation adds verified sparse source preparation recovery, caught-guard 
 Owner: Codex implementation child on `codex/investigator-lifecycle-context`.
 Scope: durable bounded progress, additive operator objective admission and future proposal checkout materialization.
 Dependency: PR #545 at `b44ace1dea2fde577e0c48030ca620ad14020544`.
-Delivery: [PR #548](https://github.com/TryUniCAD/Kit/pull/548), against `codex/investigator-operator-boundary`. Replacement: [PR #600](https://github.com/TryUniCAD/Kit/pull/600).
+Delivery: [PR #548](https://github.com/TryUniCAD/Kit/pull/548), against `codex/investigator-operator-boundary`. Replacement: [PR #600](https://github.com/TryUniCAD/Kit/pull/600). Current project readback: `PVTI_lADOFJcHKs4BtfoKzhPxK2I` is In Review and records the replacement and CodeQL blocker; earlier status observations are historical.
 Status: checking; registered process verification passed, with no campaign admission or new live calls.
 Native project item `PVTI_lADOFJcHKs4BtfoKzhPxK2I` is In Progress with the Codex agent and local runner.
 Exit: real CLI migration, privacy, charge preservation, history and checkout evidence; current-head CI and actual configured approval.
@@ -89,7 +89,7 @@ Owner: Codex implementation child on `codex/research-investigator`; verified pub
 Status: checking, dependent on [PR #540](https://github.com/TryUniCAD/Kit/pull/540).
 Scope: persistent iterative research decisions through typed host tools, private evidence, isolated source proposals and independently verified decoder repair PRs.
 Dependencies: retained native receipts, deterministic research pipeline, frozen native executor, existing controller ownership and explicit model authorization.
-Delivery: [PR #541](https://github.com/TryUniCAD/Kit/pull/541). Native project item `PVTI_lADOFJcHKs4BtfoKzhPtEu4` is In Progress with OpenAI runner and the bounded implementation claim. Replacement: [PR #600](https://github.com/TryUniCAD/Kit/pull/600).
+Delivery: [PR #541](https://github.com/TryUniCAD/Kit/pull/541). Native project item `PVTI_lADOFJcHKs4BtfoKzhPtEu4` is In Progress with OpenAI runner and the bounded implementation claim. Replacement: [PR #600](https://github.com/TryUniCAD/Kit/pull/600). Current project readback: `PVTI_lADOFJcHKs4BtfoKzhPtEu4` is In Review and records the replacement and CodeQL blocker; earlier status observations are historical.
 Exit: revision-bound process checks and a real model decision with a completed host tool receipt; current-head CI and configured approval remain required.
 Native resource: one frozen capture executor under existing exclusive host ownership; no P05 dispatch.
 The prior 100 exhausted calls remain charged. New unlimited authorization requires a separate durable journal entry.
@@ -109,7 +109,7 @@ See [behavior and verification](../../Changes/Research/Investigator/TypedResearc
 Owner: Codex `/root` on `codex/shared-repair-wait`.
 Status: checking, dependent on [PR #539](https://github.com/TryUniCAD/Kit/pull/539).
 Scope: wait for competing shared repair ownership while native capture remains independent; interrupt through existing pause/stop and retain cumulative model reservations.
-Delivery: [PR #540](https://github.com/TryUniCAD/Kit/pull/540). Replacement: [PR #600](https://github.com/TryUniCAD/Kit/pull/600).
+Delivery: [PR #540](https://github.com/TryUniCAD/Kit/pull/540). Replacement: [PR #600](https://github.com/TryUniCAD/Kit/pull/600). Current project readback: `PVTI_lADOFJcHKs4BtfoKzhPsQSw` is In Review and records the replacement and CodeQL blocker; earlier status observations are historical.
 Exit: real-lock process evidence of native progress, zero calls while waiting, release/resume and pause behavior; current-head CI and configured review.
 No native resource is needed for verification, and no new model allowance is authorized.
 Ten process scenarios pass at `dd46a94004c33bdb909dc3b4e0a099151c21a108` in 207.17 seconds: three shared-lock scenarios and seven existing capture-priority scenarios.
@@ -125,7 +125,7 @@ Owner: Codex `/root` on `codex/solidworks-reader-recovery`.
 Status: checking, dependent on [PR #538](https://github.com/TryUniCAD/Kit/pull/538).
 Scope: validate native reports per bounded case, replay retained captures after reader tooling failures, and request restricted tooling proposals when automatic replay still fails.
 Native resource: none for verification; retained SOLIDWORKS captures stay local.
-Delivery: [PR #539](https://github.com/TryUniCAD/Kit/pull/539). Replacement: [PR #600](https://github.com/TryUniCAD/Kit/pull/600).
+Delivery: [PR #539](https://github.com/TryUniCAD/Kit/pull/539). Replacement: [PR #600](https://github.com/TryUniCAD/Kit/pull/600). Current project readback: `PVTI_lADOFJcHKs4BtfoKzhPrW9s` is In Review and records the replacement and CodeQL blocker; earlier status observations are historical.
 Exit: process regression checks of oversized batches and unchanged rejection guards; saved-capture replay on the affected reports; isolated tooling proposal verification, shared call accounting and resume evidence; current-head CI and configured review.
 The original failed catalogue, receipts and native source revision remain unchanged.
 Automatic candidate execution is confined to a network-disabled qualification container; host source changes and native acceptance remain outside that recovery action.
@@ -144,7 +144,7 @@ Status: active implementation, tracked in the [UniCAD project](https://github.co
 Project item: `PVTI_lADOFJcHKs4BtfoKzhPoWt8`, native status In Progress with the current agent claim.
 Scope: overlap safe queued native capture with sealed-snapshot Codex repairs, preserving source pins, controls and cumulative call limits.
 Dependencies: the scheduler and repair contracts in unmerged [PR #536](https://github.com/TryUniCAD/Kit/pull/536).
-Delivery: [PR #538](https://github.com/TryUniCAD/Kit/pull/538), targeting that research branch. Replacement: [PR #600](https://github.com/TryUniCAD/Kit/pull/600).
+Delivery: [PR #538](https://github.com/TryUniCAD/Kit/pull/538), targeting that research branch. Replacement: [PR #600](https://github.com/TryUniCAD/Kit/pull/600). Current project readback: `PVTI_lADOFJcHKs4BtfoKzhPoWt8` is In Review and records the replacement and CodeQL blocker; earlier status observations are historical.
 Exit: public process evidence of native/provider overlap, pause/resume and budget preservation; current-head CI and configured review; honest live deployment evidence.
 Production CAD acceptance and unrestricted experiment generation remain separate requirements.
 Verification: seven capture-priority and four serial-compatibility process cases pass at `bebc24d3fd90f6c10c9085bdf458c1447f8bd131` under the user's explicit local-test authorization.
