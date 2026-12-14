@@ -495,6 +495,8 @@ See [behavior and verification](../Changes/Research/Supervisor/Catalogue/Schedul
 
 ### Use serial repairs
 
+New native catalogue programmes select capture priority by default. To use the serial repair path without native authoring, start an offline programme with `--offline`; `--repair-saved` also uses the separate offline saved-result path. Existing programmes retain their saved mode on resume. See the [serial repair routing gotcha](../Gotchas/Research/Supervisor/Investigator/SerialRepairDefault.md).
+
 Enable the optional repair step when running the SOLIDWORKS catalogue research programme.
 Use a trusted checkout, an authenticated Codex CLI and a Linux Docker engine. Use an immutable local qualification image ID or set `image` to `auto`. Automatic preparation uses uv, the checkout's locked Linux wheels and the digest-pinned base image on the first eligible gap. Package downloads need network access. The candidate itself runs offline. See [qualification image requirements](../Gotchas/Ci/Dependencies/CodecQualificationRuntime.md).
 
@@ -514,7 +516,7 @@ Choose a new output directory outside the research checkout.
 Start a catalogue programme with the profile.
 
 ```sh
-kit run --root CHECKOUT solidworks --directory NEW_RUN --codex-repair PROFILE.json
+kit run --root CHECKOUT solidworks --offline --directory NEW_RUN --codex-repair PROFILE.json
 ```
 
 For retained cases, keep `CatalogueResult.json` alongside its original `Store` directory.
