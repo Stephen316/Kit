@@ -22,7 +22,7 @@ public sealed partial class SolidWorksCapture
 
     IModelDoc2 BuildCreationOrder(bool Second,bool Reverse,out object Plan,out object Returned)
     {
-        var Document=(IModelDoc2)app.INewDocument2(template,0,0,0);
+        IModelDoc2 Document=app.INewDocument2(template,0,0,0);
         Check(Document!=null,"New independent creation-order part");
         try {
             Units(Document,5);
@@ -39,7 +39,7 @@ public sealed partial class SolidWorksCapture
                 foreach(int Index in Order) {
                     var Start=Points[Reverse?(Index+1)%4:Index];
                     var End=Points[Reverse?Index:(Index+1)%4];
-                    var Edge=Manager.CreateLine(Start[0],Start[1],Start[2],End[0],End[1],End[2]) as ISketchSegment;
+                    ISketchSegment Edge=Manager.CreateLine(Start[0],Start[1],Start[2],End[0],End[1],End[2]);
                     Check(Edge!=null,"Create independent line");
                     Edges[Index]=Edge;
                     Calls.Add(Row("logical_edge",Index,"call","ISketchManager.CreateLine","arguments_m",Start.Concat(End).ToArray()));

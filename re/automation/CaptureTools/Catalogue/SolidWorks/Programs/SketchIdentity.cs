@@ -69,7 +69,7 @@ public sealed partial class SolidWorksCapture
     {
         var Display=Relation.GetDisplayDimension() as IDisplayDimension;
         return Display==null?Row("status","no_display_dimension"):
-            IdentityParameter(Document,Display.GetDimension2(0) as IDimension);
+            IdentityParameter(Document,Display.GetDimension2(0));
     }
 
     object IdentityContour(IModelDoc2 Document,ISketchContour Contour)
