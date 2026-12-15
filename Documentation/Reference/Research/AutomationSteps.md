@@ -1915,3 +1915,25 @@ The persistent project was saved separately because REA's Windows analysis datab
 The parent independently checked implementation head `d93a9cac1aea9bae3049fce33275473b60334792` and reported no P1/P2 issue within the bounded static-query contract.
 The subsequent per-query snapshot-retention repair has refreshed source-bound process evidence.
 The capability proof records exact source hashes. Formal configured approval and remote acceptance remain pending.
+
+## A08c-OwnerTrace
+
+Status: checking. Owner: Codex serializer owner-chain implementation session on `codex/serializer-owner-chain`.
+Scope: authenticate five current model RTTI roots and expose fixed, budgeted local graph and field queries.
+Dependencies: PR 542 exact source `445c6db570163d7211cd3ececd5dbc35f7c5063c`, verified current model binding and a private exact-target project copy.
+PR 542 and PR 543 were refreshed on 2026-12-09; both remain separate open deliveries at their supplied heads.
+This child does not change those checkouts or the parent journal of 131 model charges.
+Resource: static model analysis only; the parent owns native CAD and the separate archive-module analysis.
+Delivery: [PR 544](https://github.com/TryUniCAD/Kit/pull/544), separate normal PR from this branch; [change entry](../../Changes/Research/SerializerOwnerTracing.md).
+Exit: source-bound real-process scope, tamper, stale-handle and budget refusals, plus current-target field evidence and the exact unresolved owner edge.
+The [local acceptance record](../../../re/automation/OwnerTrace/Acceptance.json) retains source hashes and sanitized provenance.
+The 17-scenario baseline process proof passed at its recorded source hashes.
+The final five-action source delta passed for the current end specification, typed data references and unqualified predicates.
+The conservative complete attempt stopped at 24 actions; the registered process test and UTF-8 planning check also passed.
+The [findings](../../../re/automation/OwnerTrace/Findings.md) retain the exact unresolved active-display-to-driving-parameter join.
+Retained-control replay, runtime owner/cursor confirmation, decoder qualification and every CAD acceptance condition remain open.
+Native project synchronization and formal remote review/Actions are unavailable under the supplied operator constraints.
+Pending project updates are the child claim, native In Progress status, agent/runner, delivery link and evidence readback.
+Remote readback at source commit `ec5a33bcbae015770f3434f0bf08c3cb705567cc` found a mergeable PR but no qualifying CI or configured approval.
+The external code-owner report failed; its accompanying review was skipped because the integration had no remaining credits.
+This child is not formally merge-ready, and no merge, queue enrollment or watch was requested.

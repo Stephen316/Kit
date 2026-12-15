@@ -132,6 +132,15 @@ This task does not change the supported format boundary or close B14 release qua
 
 ## Important gap boundaries
 
+### B03-SW-OWNER-TRACE
+
+`A08c-OwnerTrace` owns the bounded static model owner-chain tool on `codex/serializer-owner-chain`.
+Its separate delivery is [PR 544](https://github.com/TryUniCAD/Kit/pull/544).
+It depends on the exact PR 542 identity source and a verified current-target project copy.
+The [owning register](../Reference/Research/AutomationSteps.md#a08c-ownertrace) records resource ownership, delivery and exit evidence.
+It leaves parent native ownership, retained controls, decoder qualification and the B03 product boundary open.
+The [change entry](../Changes/Research/SerializerOwnerTracing.md) describes the standalone operator contract.
+
 ### B08-SW-ASSEMBLY-TESSELLATION
 
 The reader verification swarm owns the SOLIDWORKS assembly inspection repair

@@ -4,6 +4,18 @@
   "MainRevision": "734bdc6c3236733cab1feb4538a53979e1f9902f",
   "ScopeLinks": [
     {
+      "ScopeId": "sw:family:extrude:boss-base-extrude",
+      "TaskId": "A08c-OwnerTrace",
+      "Boundary": "Bounded static owner-chain evidence only; retained replay, runtime semantics and CAD acceptance remain unqualified",
+      "Stages": {
+        "semantics": {
+          "Status": "checking",
+          "Evidence": "re/automation/OwnerTrace/Acceptance.json",
+          "Revision": ""
+        }
+      }
+    },
+    {
       "ScopeId": "sw:family:sketchconics:circle",
       "TaskId": "PR373",
       "Boundary": "Circle and relation field candidates; no full circle-family acceptance",
@@ -2670,6 +2682,21 @@
       "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/542",
       "Exit": "Real pinned loader queries and retained private snapshot/project; source-bound process evidence; independent P1/P2 check and normal scoped PR",
       "Blocker": "Configured approval, CI, project synchronization and queue acceptance remain unavailable or pending; PR541 typed host integration remains separate"
+    },
+    {
+      "Id": "A08c-OwnerTrace",
+      "Name": "Bounded local serializer owner tracing",
+      "Status": "checking",
+      "Owner": "Codex serializer owner-chain implementation session",
+      "Agent": "Codex",
+      "Runner": "OpenAI",
+      "Area": "Research",
+      "Dependencies": [],
+      "Source": "Documentation/Reference/Research/AutomationSteps.md",
+      "Branch": "codex/serializer-owner-chain",
+      "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/544",
+      "Exit": "Source-bound real process refusals and actual current-target field evidence with an exact unresolved owner edge",
+      "Blocker": "Native project synchronization and formal remote review or Actions unavailable under supplied operator constraints; runtime and retained-control qualification remain parent work"
     },
     {
       "Id": "A08c-MoveBody",

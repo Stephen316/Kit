@@ -63,6 +63,7 @@
     "A08-OpenLog"
   ],
   "OpenDeliveryPRs": [
+    544,
     120,
     121,
     200,
@@ -107,6 +108,18 @@
     478
   ],
   "ExplicitActiveScopeLinks": [
+    {
+      "ScopeId": "sw:family:extrude:boss-base-extrude",
+      "TaskId": "A08c-OwnerTrace",
+      "Boundary": "Bounded static owner-chain evidence only; retained replay, runtime semantics and CAD acceptance remain unqualified",
+      "Stages": {
+        "semantics": {
+          "Status": "checking",
+          "Evidence": "re/automation/OwnerTrace/Acceptance.json",
+          "Revision": ""
+        }
+      }
+    },
     {
       "ScopeId": "sw:family:sketchconics:circle",
       "TaskId": "PR373",

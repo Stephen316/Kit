@@ -225,6 +225,7 @@ flowchart LR
   DecodingPrCodeql["DecodingPrCodeql: Selective CodeQL scanning for decoding pull requests"]
   DecodingResearchCi --> DecodingPrCodeql
   A08-LocalLoaderEvidence["A08-LocalLoaderEvidence: Local authenticated loader capability"]
+  A08c-OwnerTrace["A08c-OwnerTrace: Bounded local serializer owner tracing"]
   A08c-MoveBody["A08c-MoveBody: Move"]
 ```
 
