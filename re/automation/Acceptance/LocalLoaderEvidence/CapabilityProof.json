@@ -1,0 +1,133 @@
+{
+  "schema": 1,
+  "outcomes": [
+    "independent_hmac_target_raw_snapshot_verification",
+    "stale_binding_refused",
+    "target_sha256_refused_before_provider",
+    "node_sha256_refused_before_provider",
+    "dependencies_sha256_refused_before_provider",
+    "Loader.snapshot_tampering_refused",
+    "Latest.json_tampering_refused",
+    "concurrent_process_refused",
+    "unknown_query_refused",
+    "real_followup_query_snapshot_continuity"
+  ],
+  "first_query": {
+    "schema": 1,
+    "status": "static_query_observed",
+    "query": "read-object",
+    "run_id": "Querye969bd8c609c4d8a8e58328701276d7e",
+    "binding_sha256": "219940c77c357deb656447fd050e46130a245839d883eb43582f6b065af88c82",
+    "target_sha256": "e655cafcc779be6bbae72ca185424e4cc273407f36948f2efc1cddce26e1db4b",
+    "target_version": "33.0.0.5050",
+    "rea_version": "6.7.0",
+    "ghidra_version": "12.1.2",
+    "evidence_id": "ev_1595b070e2479f32f160a766e3f738795682454b12910d4c0648d60a6e4bb69e",
+    "match_count": 2,
+    "addresses": [
+      "0x30b2a560",
+      "0x30b33440"
+    ],
+    "raw_result_sha256": "5b5fcaf5080ea1a4cc4ea70eb524f1e5ca9cd02db384d8e92bf2f5781c6bd029",
+    "snapshot_sha256": "ff569dfc766feefda1251b98403242cba7294472e494744b736e893c197b9d2b",
+    "unknowns": [
+      "field_semantics_unproven",
+      "runtime_path_untraced",
+      "defined_inventory_only",
+      "rea_database_ephemeral",
+      "cad_acceptance_unmeasured"
+    ]
+  },
+  "followup_query": {
+    "schema": 1,
+    "status": "static_query_observed",
+    "query": "read-class",
+    "run_id": "Query3751c4f504fe4c639fbe24d6d32956c2",
+    "binding_sha256": "219940c77c357deb656447fd050e46130a245839d883eb43582f6b065af88c82",
+    "target_sha256": "e655cafcc779be6bbae72ca185424e4cc273407f36948f2efc1cddce26e1db4b",
+    "target_version": "33.0.0.5050",
+    "rea_version": "6.7.0",
+    "ghidra_version": "12.1.2",
+    "evidence_id": "ev_40799c6167f5a86f5375947be6e5e3e2d801850a18fc6ede1351e673a1e32e0c",
+    "match_count": 1,
+    "addresses": [
+      "0x30b2a2e0"
+    ],
+    "raw_result_sha256": "ee97ea70cc0307025b0bc9be4ce5cd294bddae8bc4be2dda10ac00ac4ac4885b",
+    "snapshot_sha256": "ff569dfc766feefda1251b98403242cba7294472e494744b736e893c197b9d2b",
+    "unknowns": [
+      "field_semantics_unproven",
+      "runtime_path_untraced",
+      "defined_inventory_only",
+      "rea_database_ephemeral",
+      "cad_acceptance_unmeasured"
+    ]
+  },
+  "source_sha256": {
+    "Bind.py": "868002f52355fe95be5bda0bd740ec9647d8e3e7c6abbf363bd4bc3624b50c3b",
+    "Identity.py": "f8c6210854a30e488fa04436946d8956e1a8997e597c7a77cab385e320ef3a9a",
+    "Query.py": "3ec5812a4480a32cb5e6092cd132b718303b16f34e8baef1680ff646625272e6",
+    "Smoke.py": "38a1735f4609873bffd6165dc2d607f6e0232ef20ab74638fe9560ea2b2da4af"
+  },
+  "limitations": [
+    "operator_controlled_local_store",
+    "static_queries_only",
+    "no_field_rule_or_cad_acceptance"
+  ],
+  "persistence": {
+    "project_sha256": "0836923f5bd1bbc5f68d3684d5a29d034f473671f49812b50a7b9d096156046a",
+    "project_files": 9,
+    "project_bytes": 7357513,
+    "rea_snapshot_sha256": "f12b6d64d7c7df994c87e6f5f3acc01ee4c3e35a2810c422b7b4c26de4cdde60",
+    "java_executable_sha256": "a9604872170258865e88ef4a754744e8853dbce2161d4dc3ac5820fb449ab3ad"
+  },
+  "ghidra_release_verification": {
+    "archive_members": 5225,
+    "mismatches": 0,
+    "archive_sha256": "b62e81a0390618466c019c60d8c2f796ced2509c4c1aea4a37644a77272cf99d"
+  },
+  "module_inventory": [
+    {
+      "signed": "Valid",
+      "sha256": "9FC3E32CF4D0B94116203D86D1D216816AD6111EDC858D3E42777D53D45A0F9E",
+      "name": "sldarchiveu.dll",
+      "bytes": 227144,
+      "version": "33.0.0.5050"
+    },
+    {
+      "signed": "Valid",
+      "sha256": "74B975941F288D9244C7968FB7BC7963EC15A56A20BC78D569DF7AE6E1EFC798",
+      "name": "sldmfcu.dll",
+      "bytes": 8024392,
+      "version": "33.0.0.5050"
+    },
+    {
+      "signed": "Valid",
+      "sha256": "6F26B03CDB38A84EAA467C96610F155F03BBB389F947ECC2427DA3B28B641A94",
+      "name": "sldmodu.dll",
+      "bytes": 53677896,
+      "version": "33.0.0.5050"
+    },
+    {
+      "signed": "Valid",
+      "sha256": "839F54FEB370346E1A4A469DAEFB1C0C6FB858BFBC1EC5D3B6D1767D58087BD5",
+      "name": "sldMoPartu.dll",
+      "bytes": 6778696,
+      "version": "33.0.0.5050"
+    },
+    {
+      "signed": "Valid",
+      "sha256": "E655CAFCC779BE6BBAE72CA185424E4CC273407F36948F2EFC1CDDCE26E1DB4B",
+      "name": "swccu.dll",
+      "bytes": 250696,
+      "version": "33.0.0.5050"
+    }
+  ],
+  "selected_module_provenance": {
+    "status": "Valid",
+    "signer_subject": "CN=Dassault Systemes SolidWorks Corp., O=Dassault Systemes SolidWorks Corp., L=Waltham, S=Massachusetts, C=US",
+    "module_sha256": "e655cafcc779be6bbae72ca185424e4cc273407f36948f2efc1cddce26e1db4b",
+    "signer_thumbprint": "DCBFBB4055B20974CBADAF823B98037E985026FB"
+  },
+  "snapshot_retention": "immutable per query copies verified before and after followup"
+}

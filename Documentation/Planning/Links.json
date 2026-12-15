@@ -2657,6 +2657,21 @@
       "Blocker": "Activation and PR466 merge history are preserved in Source. PR499 whole-workflow query-repair verification and native project sync remain pending; project access lacks read:project"
     },
     {
+      "Id": "A08-LocalLoaderEvidence",
+      "Name": "Local authenticated loader capability",
+      "Status": "checking",
+      "Owner": "Codex local loader implementation child",
+      "Agent": "Codex",
+      "Runner": "OpenAI",
+      "Area": "Infrastructure",
+      "Dependencies": [],
+      "Source": "Documentation/Reference/Research/AutomationSteps.md",
+      "Branch": "codex/local-loader-evidence",
+      "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/542",
+      "Exit": "Real pinned loader queries and retained private snapshot/project; source-bound process evidence; independent P1/P2 check and normal scoped PR",
+      "Blocker": "Configured approval, CI, project synchronization and queue acceptance remain unavailable or pending; PR541 typed host integration remains separate"
+    },
+    {
       "Id": "A08c-MoveBody",
       "Name": "Move",
       "Status": "checking",
