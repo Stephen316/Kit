@@ -22,6 +22,13 @@ using System.Runtime.InteropServices.ComTypes;
 '@
 $Revoke=[KitRotMarker]::Register()
 Add-Type -Path (Join-Path $Catalogue 'AttachDiagnostics.cs') -ReferencedAssemblies @('System.Core.dll',$Web)
+$Release=[AttachDiagnostics].GetMethod('ReleaseRot',[Reflection.BindingFlags]'Static,NonPublic')
+$ReleaseErrors=[Collections.Generic.List[object]]::new()
+$ReleaseArgs=[object[]]::new(2)
+$ReleaseArgs[0]=[object]::new()
+$ReleaseArgs[1]=$ReleaseErrors
+$Release.Invoke($null,$ReleaseArgs)
+if ($ReleaseErrors.Count -ne 1 -or $ReleaseErrors[0].error_type -ne 'ArgumentException') { throw 'ROT release failure evidence missing' }
 Add-Type -Path $InteropAssembly
 $Programs=@(Get-ChildItem (Join-Path $Catalogue 'Programs') -Filter '*.cs' -Recurse | ForEach-Object FullName)
 Add-Type -Path (@((Join-Path $Catalogue '../../SolidWorksAuthoring/SolidWorksCapture.cs'),(Join-Path $Catalogue 'ConfiguredCapture.cs'),(Join-Path $Catalogue 'SolidOwner.cs'))+$Programs) -ReferencedAssemblies @($InteropAssembly,'System.Core.dll',$Web,'System.Numerics.dll')

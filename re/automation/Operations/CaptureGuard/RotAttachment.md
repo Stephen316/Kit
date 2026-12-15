@@ -74,6 +74,7 @@ Pending, failed and truncated inventories are explicit; they never count as comp
 Delayed inventories retain their own collection timestamp.
 The limits are 4096 monikers, 128 windows and 256 owned thread desktops.
 ROT names are limited to 8192 characters each and 524288 characters per inventory; clipping marks the inventory truncated.
+If COM cleanup reports an invalid wrapper or COM release failure, `release_errors` retains the exception type and HRESULT while the observer releases the remaining objects and publishes its result.
 Titles use a 1024-character buffer with an explicit possible-truncation flag.
 A hung third-party moniker cannot block attachment waiting for its display name.
 Existing outer worker custody still bounds worker lifetime.

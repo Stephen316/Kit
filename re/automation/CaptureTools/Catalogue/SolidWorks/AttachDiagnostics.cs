@@ -116,10 +116,19 @@ public sealed class AttachDiagnostics
             {"enumeration_complete",complete},{"scope","caller desktop top-level owned windows only"}};
     }
 
+    static void ReleaseRot(object value,List<object> failures)
+    {
+        if(value==null) return;
+        try { Marshal.ReleaseComObject(value); }
+        catch(InvalidComObjectException error) { failures.Add(new Dictionary<string,object>{{"error_type",error.GetType().Name},{"hresult",error.HResult}}); }
+        catch(ArgumentException error) { failures.Add(new Dictionary<string,object>{{"error_type",error.GetType().Name},{"hresult",error.HResult}}); }
+        catch(COMException error) { failures.Add(new Dictionary<string,object>{{"error_type",error.GetType().Name},{"hresult",error.HResult}}); }
+    }
+
     void ReadRot()
     {
         var result=new Dictionary<string,object>{{"at",DateTime.UtcNow.ToString("o")}};
-        var names=new List<object>(); IRunningObjectTable table=null; IEnumMoniker enumerator=null; IBindCtx context=null;
+        var names=new List<object>(); var releaseErrors=new List<object>(); IRunningObjectTable table=null; IEnumMoniker enumerator=null; IBindCtx context=null;
         try {
             Marshal.ThrowExceptionForHR(GetRunningObjectTable(0,out table));
             Marshal.ThrowExceptionForHR(CreateBindCtx(0,out context));
@@ -134,14 +143,15 @@ public sealed class AttachDiagnostics
                     characters+=name.Length;
                     if(characters>524288) { truncated=true; break; }
                     names.Add(name);
-                } finally { if(item[0]!=null) { Marshal.ReleaseComObject(item[0]); item[0]=null; } }
+                } finally { ReleaseRot(item[0],releaseErrors); item[0]=null; }
             }
             result["names"]=names; result["truncated"]=truncated; result["status"]="complete";
         } catch(Exception error) { result["status"]="error"; result["hresult"]=error.HResult; result["names"]=names; }
         finally {
-            if(enumerator!=null) Marshal.ReleaseComObject(enumerator);
-            if(context!=null) Marshal.ReleaseComObject(context);
-            if(table!=null) Marshal.ReleaseComObject(table);
+            ReleaseRot(enumerator,releaseErrors);
+            ReleaseRot(context,releaseErrors);
+            ReleaseRot(table,releaseErrors);
+            if(releaseErrors.Count!=0) result["release_errors"]=releaseErrors;
         }
         lock(rotLock) rotResult=result;
     }
