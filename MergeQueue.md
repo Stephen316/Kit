@@ -313,4 +313,5 @@ selector skips only eligible decoding scope. Other PRs retain five language
 analyses and an aggregate result before enrollment. Queue candidates and
 post-merge pushes skip duplicate CodeQL. Explicit manual audits retain it.
 Other queue security follows its independent policy.
+The C# PR job verifies the official 2.26.4 bundle digest, selected CLI and executed 1.9.2 query pack; see [the bundle selection change](Documentation/Changes/Ci/Security/VerifiedCsharpCodeqlBundle.md). Other language toolchains and all existing scan gates remain unchanged.
 Managed scanning remains enabled until the replacement has merged and passed.
