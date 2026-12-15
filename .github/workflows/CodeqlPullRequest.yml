@@ -94,13 +94,27 @@ jobs:
           rm -rf .github/codeql
           mkdir -p .github/codeql
           cp -R "${RUNNER_TEMP}/TrustedCodeql/.github/CodeQL/extensions" .github/codeql/extensions
+      - name: Download and verify the C# CodeQL bundle
+        if: matrix.language == 'csharp'
+        run: |
+          curl --fail --location --retry 3 --output "${RUNNER_TEMP}/kit-codeql-csharp.tar.zst" \
+            https://github.com/github/codeql-action/releases/download/codeql-bundle-v2.26.4/codeql-bundle-linux64.tar.zst
+          printf '%s  %s\n' 'a9872c9075f85374a8d03546263c6dc01fde50a29baea9fc08dcc6b25cc2efd5' "${RUNNER_TEMP}/kit-codeql-csharp.tar.zst" | sha256sum --check --strict
       - name: Initialize CodeQL
+        id: codeql-init
         uses: github/codeql-action/init@faaa5d804fc648d0fdb28822a8e36cf7d0a6132c # v4.37.7
         with:
           languages: ${{ matrix.language }}
           build-mode: none
+          tools: ${{ matrix.language == 'csharp' && format('{0}/kit-codeql-csharp.tar.zst', runner.temp) || '' }}
           config-file: ${{ env.CODEQL_POLICY_PATH }}/${{ matrix.config || 'CodeqlConfig.yml' }}
           queries: ${{ matrix.queries && format('{0}/{1}', env.CODEQL_POLICY_PATH, matrix.queries) || '' }}
+      - name: Verify the C# CodeQL CLI version
+        if: matrix.language == 'csharp'
+        env:
+          CODEQL_BINARY: ${{ steps.codeql-init.outputs.codeql-path }}
+        run: |
+          "$CODEQL_BINARY" version --format=json | jq --exit-status '.version == "2.26.4"'
       - name: Analyze pull request
         uses: github/codeql-action/analyze@faaa5d804fc648d0fdb28822a8e36cf7d0a6132c # v4.37.7
         with:
@@ -108,6 +122,10 @@ jobs:
           post-processed-sarif-path: CodeqlResults
           upload: never
           upload-database: false
+      - name: Verify the executed C# query pack
+        if: matrix.language == 'csharp'
+        run: |
+          jq --exit-status '[.runs[].tool.extensions[]? | select(.name == "codeql/csharp-queries")] | length == 1 and all(.[]; .semanticVersion == "1.9.2" or (.semanticVersion | startswith("1.9.2+")))' CodeqlResults/upload.sarif
       - name: Verify exact dependency ownership with the trusted builder
         run: |
           npm ci --ignore-scripts --prefix "${RUNNER_TEMP}/TrustedCodeql/re/automation/Planning/Board"
