@@ -16,3 +16,8 @@ then verifies rooted, relative, traversal and junction refusals. The complete
 native collector also compiled against the registered exact-build interop in
 compile-only mode without starting CAD. Native conversion acceptance is not
 claimed.
+
+Root qualification, filename characters and filename suffixes use separate
+validation steps. After this split, the Windows PowerShell process check still
+passed three real file writes and twelve invalid-path refusals. Hosted CodeQL
+verification of the revised conditions remains required.

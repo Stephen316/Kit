@@ -6,16 +6,23 @@ public static class SketchOutputPaths
 {
     public static string Child(string root, string name)
     {
-        if (String.IsNullOrEmpty(root) || !Path.IsPathRooted(root) ||
-            !(root.StartsWith(@"\\", StringComparison.Ordinal) ||
-              (root.Length >= 3 && Char.IsLetter(root[0]) && root[1] == ':' &&
-               (root[2] == Path.DirectorySeparatorChar || root[2] == Path.AltDirectorySeparatorChar))) ||
-            String.IsNullOrEmpty(name) || name == "." || name == ".." ||
-            name.IndexOfAny(Path.GetInvalidFileNameChars()) >= 0 ||
+        const string invalidPath = "Output requires an absolute directory and a single file name";
+        if (String.IsNullOrEmpty(root) || !Path.IsPathRooted(root))
+            throw new ArgumentException(invalidPath);
+        bool networkRoot = root.StartsWith(@"\\", StringComparison.Ordinal);
+        bool drivePrefix = root.Length >= 3 && Char.IsLetter(root[0]) && root[1] == ':';
+        bool driveRoot = drivePrefix &&
+            (root[2] == Path.DirectorySeparatorChar || root[2] == Path.AltDirectorySeparatorChar);
+        if (!networkRoot && !driveRoot)
+            throw new ArgumentException(invalidPath);
+        if (String.IsNullOrEmpty(name) || name == "." || name == "..")
+            throw new ArgumentException(invalidPath);
+        if (name.IndexOfAny(Path.GetInvalidFileNameChars()) >= 0 ||
             name.IndexOf(Path.DirectorySeparatorChar) >= 0 ||
-            name.IndexOf(Path.AltDirectorySeparatorChar) >= 0 ||
-            name.EndsWith(".", StringComparison.Ordinal) || name.EndsWith(" ", StringComparison.Ordinal))
-            throw new ArgumentException("Output requires an absolute directory and a single file name");
+            name.IndexOf(Path.AltDirectorySeparatorChar) >= 0)
+            throw new ArgumentException(invalidPath);
+        if (name.EndsWith(".", StringComparison.Ordinal) || name.EndsWith(" ", StringComparison.Ordinal))
+            throw new ArgumentException(invalidPath);
         string directory = Path.GetFullPath(root);
         if (!Directory.Exists(directory)) throw new DirectoryNotFoundException(directory);
         var cursor = new DirectoryInfo(directory);
