@@ -1,0 +1,9 @@
+# Verified C# CodeQL bundle selection
+
+Non-decoding pull requests download the official Linux CodeQL 2.26.4 bundle for the C# matrix job, verify its pinned SHA-256, and supply that local archive to the existing pinned initialization action. The job checks the selected CLI version and requires the resulting SARIF to identify exactly one `codeql/csharp-queries` 1.9.2 extension. Other language jobs keep their existing tool selection. The trusted configuration, both C# suites, analysis paths, findings classification, native SARIF publication and aggregate gate remain unchanged. Candidate and post-merge duplicate CodeQL remain governed by the existing conditional policy; no C# merge-group scan is added or removed.
+
+The official release API reports SHA-256 `a9872c9075f85374a8d03546263c6dc01fde50a29baea9fc08dcc6b25cc2efd5` for the Linux archive. A local download matched that digest. The archive contains `codeql/csharp-queries` 1.9.2 with build metadata `1d123a2caa0e4e6256a49d963bfcbd51a01617e8` and CLI 2.26.4; its same-type-cast query includes the upstream unknown-type guard. This inspection does not establish a successful hosted scan. The current PR must demonstrate the selected CLI, actual SARIF pack version and complete results remotely. Existing path diagnostics and every other reported finding remain blocking.
+
+See the [fallback gotcha](../../../Gotchas/Ci/Analysis/Toolchain/CodeqlBundleFallback.md) and [queue policy](../../../../MergeQueue.md#conditional-pr-codeql-rollout).
+
+A separate official Windows bundle passed its published SHA-256 check and reported CLI 2.26.4. A real no-build C# database and bundled 1.9.2 queries reported a known same-type cast and a fixed-name `Path.Combine` call while omitting a cast involving an unresolved type. The SARIF identified `codeql/csharp-queries` `1.9.2+1d123a2caa0e4e6256a49d963bfcbd51a01617e8`. This bounded process smoke does not substitute for the full hosted suites or native acceptance.
