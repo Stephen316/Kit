@@ -8634,10 +8634,10 @@
       "headSha": "6f9c5e6801fc8f9b97d6b276a45104e47501ad53",
       "baseBranch": "main",
       "baseSha": "218701b09e38ac8832d59273a0183dc17b3a5c55",
-      "state": "open",
+      "state": "closed",
       "isDraft": false,
-      "observedOn": "2026-12-14",
-      "updatedAt": "2026-12-11T14:21:37Z"
+      "observedOn": "2026-12-15",
+      "updatedAt": "2026-12-15T15:09:07Z"
     },
     {
       "number": 585,
@@ -8648,10 +8648,10 @@
       "headSha": "ea6a9cfbd1f229b2360b8dd7616d6c5bd42605c6",
       "baseBranch": "codex/known-signature-recovery-20261210",
       "baseSha": "f0774e188609a90ac75b1019dc2f1df09b3738d2",
-      "state": "open",
+      "state": "closed",
       "isDraft": false,
-      "observedOn": "2026-12-14",
-      "updatedAt": "2026-12-11T13:43:23Z"
+      "observedOn": "2026-12-15",
+      "updatedAt": "2026-12-15T15:09:10Z"
     },
     {
       "number": 586,
@@ -8662,10 +8662,10 @@
       "headSha": "de1c8ea4fe13e896ba8ae2a9b7a428001fae8a0a",
       "baseBranch": "main",
       "baseSha": "218701b09e38ac8832d59273a0183dc17b3a5c55",
-      "state": "open",
+      "state": "closed",
       "isDraft": true,
-      "observedOn": "2026-12-14",
-      "updatedAt": "2026-12-11T17:50:08Z"
+      "observedOn": "2026-12-15",
+      "updatedAt": "2026-12-15T15:06:34Z"
     },
     {
       "number": 587,
@@ -8816,10 +8816,10 @@
       "headSha": "97784dd706d05c47bd5396c95b26433939689c14",
       "baseBranch": "codex/known-recovery-default",
       "baseSha": "557fbfa40a12771e43e65eb872b113442c47b818",
-      "state": "open",
+      "state": "closed",
       "isDraft": true,
-      "observedOn": "2026-12-14",
-      "updatedAt": "2026-12-14T14:35:27Z"
+      "observedOn": "2026-12-15",
+      "updatedAt": "2026-12-15T15:06:37Z"
     },
     {
       "number": 598,
@@ -8827,13 +8827,13 @@
       "url": "https://github.com/TryUniCAD/Kit/pull/598",
       "author": "Stephen316",
       "headBranch": "codex/solidworks-startup-bundle",
-      "headSha": "274b73ed27f94428e0dbd030f529f6a9e731c136",
+      "headSha": "8cf1104fb3e90338ee8296bf326fc1730cfaf200",
       "baseBranch": "codex/known-recovery-replay",
       "baseSha": "97784dd706d05c47bd5396c95b26433939689c14",
-      "state": "open",
+      "state": "closed",
       "isDraft": true,
-      "observedOn": "2026-12-14",
-      "updatedAt": "2026-12-14T14:52:23Z"
+      "observedOn": "2026-12-15",
+      "updatedAt": "2026-12-15T15:06:40Z"
     },
     {
       "number": 599,
