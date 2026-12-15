@@ -55,6 +55,9 @@ public sealed class SolidWorksCapture
         if (section == null || section.Length <= 4 || section[0] != 0)
             throw new InvalidOperationException("Section properties for " + name + ": " +
                 (section == null ? "null" : section.Length == 0 ? "empty" : section[0].ToString()));
+        for (int index = 1; index <= 4; index++)
+            if (Double.IsNaN(section[index]) || Double.IsInfinity(section[index]))
+                throw new InvalidOperationException("Section properties for " + name + ": nonfinite measurement");
         return section;
     }
     static string Hash(string path)
@@ -364,7 +367,7 @@ public sealed class SolidWorksCapture
             Row("type",rel.GetRelationType(),"entity_types",rel.GetEntitiesType(),"entities",Array(rel.GetEntities()).Select(DescribeEntity).ToArray())).ToArray();
         doc.ClearSelection2(true);
         feature.Select2(false,0);
-        var section = (double[])doc.Extension.GetSectionProperties2(new object[]{(IFeature)sketch});
+        var section = doc.Extension.GetSectionProperties2(new object[]{(IFeature)sketch}) as double[];
         doc.ClearSelection2(true);
         section = CheckedSection(section, feature.Name);
         return Row("name",feature.Name,"support_type",supportType,"support_name",(support as IFeature)==null?null:((IFeature)support).Name,
