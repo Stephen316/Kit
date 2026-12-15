@@ -23,18 +23,26 @@ STAGE_FILES = {
     "Old/GuardCombined.py": research.ORIGINAL,
     "Reclassification.json": REQUEST_PIN,
 }
-MODULES = {
+PREVIOUS_MODULES = {
     "HostJournal.py": "2a5de0045face01737a0440517c054b464f74a7650d580dd827b8c68e4d37b2e",
-    "HostReclassify.py": "a838e01b47dc96a45af3b7de8d968a01ecf4216b6b8b71980a76bbc1543d017f",
-    "HostRecovery.py": "7fc673c214617c074f9ae26f30fde11b8db870bd076555dfb4664609603dd912",
+    "HostReclassify.py": "69088e42cd96155f71e334f75b2f45ef65e1a5ada02c4d8b9adccd9846652c4a",
+    "HostRecovery.py": "ce01094c591a2e041352d3fd478f978e4a9daf64af027b9892012035b76ea78a",
     "KnownWer.py": "9109f3d81528bf1a6e16af74742df0255a753ae9569a0e2008215a9ddaa0cc51",
     "MemoryAdmission.py": "4b3e7aab586a53267a09a33e4ca9c602d7054781f7ccb6622d27d6792fb8fd99",
     "ParallelHost.py": "bf85e6609bcad7f72d2efa150b2c5188b432fb816746c497758655cbe0a0450e",
     "WerEvents.ps1": "195538264f163c8d87fadfed4c80689719bb6844324917b2d7082d3e3ff1f061",
+    "SuccessfulStartup.py": "3e1ce8e88d6aa61fa69ab6cc0da73c034c4077a2443de0964507f74ea0917821",
+}
+MODULES = {
+    **PREVIOUS_MODULES,
+    "ParallelHost.py": "998c31fe8833c4a6c14a54d1082eba3d53d2a2c60b2b136d6ee5559c6e3b6ed2",
+    "HostRecovery.py": "78ca62df58dd7bb9a29d04c94b66fb08558af84fdabd8e83499581d317b62973",
+    "HostReclassify.py": "4dfe2724d5b1fd36731c8386b4b796e5c93bb73f313c39fe3704ac1de3e2cfe9",
+    "SuccessfulStartup.py": "d96bf1e8073a60f93c5586af67c3a64fc93e8c44fd289931063f795e7c8ee4da",
 }
 # The reviewed stage holds the first-install modules; later module bytes come from this pinned checkout.
 STAGED_MODULES = {
-    **MODULES,
+    **{name: pin for name, pin in PREVIOUS_MODULES.items() if name != "SuccessfulStartup.py"},
     "HostReclassify.py": "16242d7156ebf702fb1e36ec1ed9db72a49b5716413154efe65b5bcb97d30122",
     "HostRecovery.py": "cd11f971f661655c9dfe9c98818b3b5c435c21da9996d06408b7231c769c2a54",
     "KnownWer.py": "8b97a644cf9e581afe362d5d7dc44a92e55b98d796d1f742d0848c00ea1fd449",
@@ -44,6 +52,18 @@ INSTALLS = {
     "6190fe6804d252f1796cd73017b4227fd06b20d353822d4fda311f019957c45d": STAGED_MODULES,
     "6dfca68ade2d652c41fd2492701d98586b985097ce5047aad1a91084ce076b5a":
         {**STAGED_MODULES, "KnownWer.py": "9b61cf28d7c705290b16ee8cee9d089f23089cc905fb1780c24b9324899716c2"},
+    "27036106a41f68f10b9690e89b4b435b754bf86155572f9033b5fdaa33540c33": {
+        **{name: pin for name, pin in PREVIOUS_MODULES.items() if name != "SuccessfulStartup.py"},
+        "HostRecovery.py": "7fc673c214617c074f9ae26f30fde11b8db870bd076555dfb4664609603dd912",
+        "HostReclassify.py": "a838e01b47dc96a45af3b7de8d968a01ecf4216b6b8b71980a76bbc1543d017f",
+    },
+    "49d80caca1cec01b1e04c54750786c07ede540c1b4a645bdc8fb54995fc8a281": PREVIOUS_MODULES,
+    "d626938ccd6c3734ad846053598cda87fafcd61033400bc1968befad3d6a0e5d": PREVIOUS_MODULES,
+    "b21923653cca77c5eba08af299e189fd1e2ada1d9a5234f7f682cd49d3606131": {
+        **PREVIOUS_MODULES,
+        "HostReclassify.py": "a838e01b47dc96a45af3b7de8d968a01ecf4216b6b8b71980a76bbc1543d017f",
+        "HostRecovery.py": "8acae1fa3abb2262d9e73ccfb4fed9e637087c981725568606791281be93d28a",
+    },
 }
 SOURCE = Path(__file__).resolve().parent.parent
 RECOVERY_KINDS = ("clean_batch_recovery", "measured_recovery", "historical_host_reclassification")
@@ -112,7 +132,7 @@ def baseline_inputs(runtime):
     return config, raws[FALLBACK]
 
 
-def render(original, modules=MODULES):
+def render(original, modules=MODULES, fresh_discovery=True):
     research.require(research.digest(original) == BASE_GUARD, "research-default guard drift")
     text = original.decode()
     text = research.replace_once(text, "from ParallelHost import ParallelHost\n", "")
@@ -163,6 +183,13 @@ def observe_recovery(free_bytes):
     text = research.replace_once(text, f"    host_policy.observe(entries)\n    free_bytes={measurement}",
                                  f"    free_bytes={measurement}\n    observe_recovery(free_bytes)")
     text = research.replace_once(text, "        host_policy.observe(entries)\n", f"        observe_recovery({measurement})\n")
+    if fresh_discovery:
+        # The single routine SOLIDWORKS ran discovery at a third of the fresh ladder's rate on this host, so the
+        # operator moved discovery cohorts onto the same measured fresh host as qualification and holdout.
+        start = text.index("def successor_inputs(")
+        end = text.index("\ndef ", start) + 1
+        text = text[:start] + ("def successor_inputs(mode, fresh_path, fresh_record):\n"
+                               "    return root,pin,fresh_path,fresh_record\n\n") + text[end:]
     compile(text, "GuardCombined.py", "exec")
     return text.encode()
 
@@ -275,7 +302,7 @@ def build_payload(runtime, original, free_bytes, stage_raws):
         (temp / "Modules").mkdir(parents=True)
         (temp / "State").mkdir()
         for name in MODULES:
-            write(temp / "Modules" / name, stage_raws[f"Files/{name}"] if MODULES[name] == STAGED_MODULES[name]
+            write(temp / "Modules" / name, stage_raws[f"Files/{name}"] if MODULES[name] == STAGED_MODULES.get(name)
                   else checked(SOURCE / name, MODULES[name]))
         write(temp / "GuardBefore.py", original)
         stage = stage_for(runtime)
@@ -344,14 +371,17 @@ def upgrade(runtime, free_bytes):
     previous = INSTALLS[pin]
     payload = runtime / BUNDLE
     module_dir = payload / "Modules"
-    present = {name: research.digest(share_read(module_dir / name)) for name in MODULES}
-    research.require(all(present[name] in (previous[name], MODULES[name]) for name in MODULES),
+    names = {path.name for path in module_dir.iterdir()}
+    research.require(set(previous) <= names <= set(MODULES), "recovery module roster changed")
+    present = {name: research.digest(share_read(module_dir / name)) for name in names}
+    research.require(all(present[name] in (previous.get(name), MODULES[name]) for name in present),
                      "recovery module bytes changed")
     original, _ = inspect_payload(payload, modules=present)
-    research.require(research.digest(render(original, previous)) == pin, "previous recovery guard pin changed")
+    research.require(research.digest(render(original, previous, fresh_discovery=(pin == research.PREVIOUS_RECOVERY_GUARD))) == pin,
+                     "previous recovery guard pin changed")
     for name in MODULES:
-        if present[name] != MODULES[name]:
-            research.publish(module_dir / name, checked(SOURCE / name, MODULES[name]), previous[name])
+        if present.get(name) != MODULES[name]:
+            research.publish(module_dir / name, checked(SOURCE / name, MODULES[name]), previous.get(name))
     command = ("import sys; from pathlib import Path; sys.path.insert(0, sys.argv[1]); "
                "from KnownRecoveryDefault import reclassify_drops; "
                "reclassify_drops(Path(sys.argv[2]), Path(sys.argv[3]), int(sys.argv[4]))")
@@ -363,11 +393,14 @@ def upgrade(runtime, free_bytes):
     research.publish(guard, patched, pin)
 
 
+def startup_exit(life):
+    from SuccessfulStartup import confirmed_startup_exit
+    return confirmed_startup_exit(life)
+
+
 def reclassify_drops(payload, runtime, free_bytes):
     sys.path.insert(0, str(payload / "Modules"))
-    import collections
     import HostJournal
-    from HostRecovery import JobKey, KnownRetry
     from KnownWer import ReadRegular, Record
     import ParallelHost
 
@@ -376,34 +409,28 @@ def reclassify_drops(payload, runtime, free_bytes):
     policy = ParallelHost.ParallelHost(config["generated_host_policy"], state)
     drops = []
     node = policy.fallback
-    # Offer only drops that the reclassification itself will accept, so a refused request cannot strand the
-    # upgrade after its modules are published.
+    # Every recorded drop came from a SOLIDWORKS startup exit; the reclassification checks each handled lifetime.
     while node["kind"] not in RECOVERY_KINDS:
         evidence = node.get("evidence", {})
-        forgiven = {evidence.get("lifetime", "") + "#" + evidence.get("lifetime_sha256", "")} | {
-            known["lifetime"] + "#" + known["lifetime_sha256"] for known in evidence.get("known_signature_retries", [])}
+        handled = evidence.get("handled_lifetimes", [])
         if (node["kind"] == "qualifying_exit" and evidence.get("lifetime_sha256")
-                and not set(evidence.get("handled_lifetimes", [])) - forgiven):
-            path = Path(evidence["lifetime"])
-            capture = path.parent.parent
-            life = json.loads(ReadRegular(path))
-            counts = collections.Counter()
-            for sibling in capture.glob("*/Lifetime.json"):
-                other = json.loads(ReadRegular(sibling))
-                if other.get("failure"):
-                    counts[JobKey(capture, other)] += 1
-            match = KnownRetry(policy, capture, path, life, counts, dict(crashed_jobs=[]))
-            if (match is not None and Record(path)["sha256"] == evidence["lifetime_sha256"]
-                    and Record(evidence["schedule"])["sha256"] == evidence["schedule_sha256"]):
-                drops.append(dict(lifetime=Record(path), schedule=Record(evidence["schedule"]),
-                                  report=match["report"], event=match["event"],
-                                  **({"classification": "known_cxpa_retry"} if "exit_second" in match else {})))
+                and evidence.get("lifetime", "") + "#" + evidence["lifetime_sha256"] in handled):
+            # A drop whose evidence has moved stays a drop; refusing it here keeps the upgrade from stranding.
+            try:
+                proven = (all(Record(item.rsplit("#", 1)[0])["sha256"] == item.rsplit("#", 1)[1]
+                              and startup_exit(json.loads(ReadRegular(Path(item.rsplit("#", 1)[0]))))
+                              for item in handled)
+                          and Record(evidence["schedule"])["sha256"] == evidence["schedule_sha256"])
+            except (OSError, ValueError):
+                proven = False
+            if proven:
+                drops.append(dict(lifetime=Record(evidence["lifetime"]), schedule=Record(evidence["schedule"]),
+                                  classification="ignored_startup_exit"))
         node = node["history"][0]
     if not drops:
         return
     request = dict(kind="historical_host_reclassification", owner="known startup recovery upgrade",
-                   reason="drops recorded while the WER matcher stopped at an unreadable report, and code 1 exits "
-                          "from the sldappu startup fault that SOLIDWORKS handles itself",
+                   reason="SOLIDWORKS startup exits are random and retried; the operator ruled they never lower the rung",
                    previous_sha256=research.digest(ReadRegular(policy.receipt)), drops=drops)
     path = HostJournal.Archive(state / "Reclassifications", json.dumps(request, indent=2, allow_nan=False).encode())
     policy.reclassify(Record(path), free_memory_bytes=free_bytes, budget=config["memory_admission"])

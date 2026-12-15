@@ -383,7 +383,11 @@ These limits are intentional for A08a:
 
 For the December discovery guard, use the [scoped activation and restore procedure](../../Changes/Research/Operations/KnownRecoveryDefault.md).
 
-The operational host ladder can classify an exact WER-bound startup retry without lowering its ceiling.
+The proposed future-observation policy can classify a single successful startup retry without lowering its ceiling.
+It records native identities and lifetime hashes, and retains fallback for unsuccessful retries and repeated exits within 600 seconds.
+Historical signature-based reclassification remains separate.
+The [capture profile procedure](../../../re/automation/Operations/CaptureGuard/Profiles/StartupProfile.md) prepares reversible Marketplace startup changes for a dedicated account.
+The current shared interactive account requires migration before that profile change can apply.
 Historical reclassification preserves original bytes and recomputes the highest memory-admitted effective rung.
 Every rung can recover through twelve clean batches and measured memory admission up to seven.
 Serial probation records an incident-clearance receipt before a rise. Memory refusals are re-evaluated at each boundary.
@@ -395,3 +399,5 @@ Desktop catalogue capture recovers confirmed registration timeouts and late owne
 Inspect the failed worker's `Lifetime.json` and its group's `.Recovery.json` before interpreting a partial or rejected batch.
 Unconfirmed exit still blocks launches, and successful sibling evidence remains intact.
 See [owned attachment recovery](../../Changes/Research/Workers/SolidWorks/Attachment/OwnedAttachmentRecovery.md) for diagnostic compatibility, evidence limits, and pinned-source deployment requirements.
+
+The consolidated startup recovery policy and its evidence boundary are described in [Startup Capture Consolidation](../../Changes/Research/Operations/StartupCaptureConsolidation.md) and [Startup Exit Evidence and Recovery](../../Gotchas/Research/Supervisor/Runtime/StartupExitEvidenceBoundary.md). Interrupted or unconfirmed startup failures do not qualify clean recovery batches; the native and deployment conditions remain separate.

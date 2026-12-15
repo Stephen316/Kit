@@ -50,9 +50,9 @@ def batch(directory, policy, *, rung='reduced', fail=True, known=True, retry=Tru
     write(capture/'first/Lifetime.json', life)
     if retry:
         write(capture/'retry/Lifetime.json', dict(life, pid=54321, created=created+20000000,
-            started=stamp+1, ended=stamp+2, attached=stamp+1.1, failure=None, unexpected_native_exit=False))
+            started=stamp+1, ended=stamp+2.1, attached=stamp+1.1, failure=None, unexpected_native_exit=False))
     if repeated:
-        write(capture/'repeat/Lifetime.json', dict(life, pid=33333, created=created+10000000, started=stamp+.2, ended=stamp+.3))
+        write(capture/'repeat/Lifetime.json', dict(life, pid=33333, created=created+2500000, started=stamp+.2, ended=stamp+.3))
     report_path = directory/'WER/AppCrash_SLDWORKS.exe_fixture/Report.wer'
     report_path.parent.mkdir(parents=True)
     report_path.write_text('\n'.join(['ReportIdentifier=report-id', 'IntegratorReportIdentifier=linked-id',
@@ -119,23 +119,19 @@ def clean_batches(directory, policy, count, rung='serial'):
 root = pathlib.Path(sys.argv[1]).absolute()
 root.mkdir()
 passed = []
-for name, options, expected in (
-    ('Known', {}, 'reduced'), ('Unknown', dict(known=False), 'serial'),
-    ('Missing', dict(no_wer=True), 'serial'), ('Repeated', dict(repeated=True), 'serial'),
-    ('FailedRetry', dict(retry=False), 'serial'), ('WrongCreation', dict(wrong_time=True), 'serial')):
+for name, options in (
+    ('Known', {}), ('Unknown', dict(known=False)), ('Missing', dict(no_wer=True)),
+    ('Repeated', dict(repeated=True)), ('FailedRetry', dict(retry=False)), ('WrongCreation', dict(wrong_time=True))):
     directory, policy, entry, host = fresh(name, **options)
+    original = host.receipt.read_bytes()
     observe(host, [entry])
-    assert host.fallback['selected'] == policy[expected], (name, host.fallback)
-    if name == 'Known':
-        assert host.fallback['kind'] == 'known_signature_retry'
-        assert host.fallback['evidence']['wer']['report']['sha256']
-        original = host.receipt.read_bytes()
-        host = reload(host)
-        observe(host, [entry])
-        assert host.receipt.read_bytes() == original
-    else:
-        assert host.fallback['incident_needs_repair']
-    assert reload(host).fallback == host.fallback
+    assert host.fallback['selected'] == policy['reduced']
+    progress = json.loads((directory/'ParallelHostProgress.json').read_bytes())
+    assert len(progress.get('ignored_startup_exits', [])) == (2 if name == 'Repeated' else 1), (name, progress)
+    assert host.receipt.read_bytes() == original
+    host = reload(host)
+    observe(host, [entry])
+    assert host.receipt.read_bytes() == original
     passed.append(name)
 
 directory, policy, host = serial_host('Promotion')
@@ -155,13 +151,14 @@ assert any(p.read_bytes() == prior for p in (directory/'ParallelHostFallbackJour
 observe(host, entries)
 assert host.fallback['selected'] == policy['reduced']
 passed.extend(['CleanThreshold', 'RestartAndNoDoubleCount', 'FreshProbationPerRung'])
-entry, _, _ = batch(directory/'AfterRise', policy, known=False)
+entry, _, _ = batch(directory/'AfterRise', policy, known=False, retry=False)
 schedule = pathlib.Path(entry['run'])/'NativeAttempts/job/Capture/DesktopSchedule.json'
 value=json.loads(schedule.read_bytes())
 value['ended'] = time.time()+4
 write(schedule,value)
 observe(host, [entry])
-assert host.fallback['selected'] == policy['serial'] and host.fallback['incident_needs_repair']
+assert host.fallback['selected'] == policy['reduced']
+assert json.loads((directory/'ParallelHostProgress.json').read_bytes())['ignored_startup_exits']
 passed.append('ExitAfterRise')
 
 directory, policy, host = serial_host('Incident')
@@ -191,8 +188,8 @@ passed.append('RejectedBatchBreaksStreak')
 directory, policy, entry, host = fresh('TamperedReport')
 path=host.wer_roots[0]/'AppCrash_SLDWORKS.exe_fixture/Report.wer'
 path.write_text(path.read_text().replace('34.4.1.1011','34.4.1.1012'))
-observe(host, [entry]); assert host.fallback['selected'] == policy['serial']
-passed.append('ExactVersionRequired')
+observe(host, [entry]); assert host.fallback['selected'] == policy['reduced']
+passed.append('SignatureVersionNotRequiredForFutureRetry')
 
 if len(sys.argv)>2:
     source = pathlib.Path(sys.argv[2])
@@ -269,14 +266,14 @@ third=clean_batches(directory/'AtSeven',policy,12,rung='expanded')
 observe(host,third)
 assert host.fallback['selected']==policy['expanded']
 passed.append('NoRiseAboveSeven')
-entry,_,_=batch(directory/'SevenExit',policy,rung='expanded',known=False)
+entry,_,_=batch(directory/'SevenExit',policy,rung='expanded',known=False,retry=False)
 observe(host,[entry])
-assert host.fallback['selected']==policy['parallel']
+assert host.fallback['selected']==policy['expanded']
 assert not json.loads((directory/'ParallelHostProgress.json').read_bytes())['clean_batches']
 passed.append('SevenExitDropsAndResets')
-entry,_,_=batch(directory/'FiveExit',policy,rung='parallel',known=False)
+entry,_,_=batch(directory/'FiveExit',policy,rung='expanded',known=False,retry=False)
 observe(host,[entry])
-assert host.fallback['selected']==policy['reduced']
+assert host.fallback['selected']==policy['expanded']
 assert not json.loads((directory/'ParallelHostProgress.json').read_bytes())['clean_batches']
 passed.append('FiveExitDropsAndResets')
 directory,policy,host=serial_host('MemoryRefusal',incident=False)
@@ -323,7 +320,8 @@ life=json.loads((capture/'first/Lifetime.json').read_bytes())
 life.update(pid=3333,unexpected_native_exit=False,native_exit_code=None,forced_stop=True)
 write(capture/'failed-retry/Lifetime.json',life)
 observe(host,[entry])
-assert host.fallback['selected']==policy['serial']
+assert host.fallback['selected']==policy['reduced']
+assert not json.loads((directory/'ParallelHostProgress.json').read_bytes())['clean_batches']
 passed.append('FailedIntermediateRetryIsNotExempt')
 directory,policy,host=serial_host('ExemptRetryProbation',incident=False)
 write(host.receipt,dict(schema_version=3,selected=policy['reduced'],incident_needs_repair=False,history=[]))
@@ -359,5 +357,122 @@ assert host.select(free_memory_bytes=9*1024**3,budget=budget_value())[1]==policy
 path,selected=host.select(free_memory_bytes=30*1024**3,budget=budget_value())
 assert selected==policy['expanded'] and host.fallback['selected']==policy['expanded']
 passed.append('LowMemoryReclassificationKeepsEvidenceCeiling')
-assert len(passed)==29,passed
-print('passed 29 filesystem recovery scenarios: '+', '.join(passed))
+for name, changes, retry_changes, confirmed in (
+    ('CodeZeroRecovered', {'native_exit_code':0}, {}, True),
+    ('CodeOneRecovered', {'native_exit_code':1}, {}, True),
+    ('OwnedSuccessfulCleanup', {}, {'forced_stop':True}, True),
+    ('TimedOutStartup', {'timed_out':True}, {}, False),
+    ('ResourceStoppedStartup', {'resource_stop':{'reason':'memory'}}, {}, False),
+    ('ForcedStartupCleanup', {'forced_stop':True}, {}, False),
+    ('MissingExitConfirmation', {'exit_observed':False}, {}, False),
+    ('MissingNativeIdentity', {'created':None}, {}, False),
+    ('RetryTimedOut', {}, {'timed_out':True}, True),
+    ('RetryExitedUnexpectedly', {}, {'unexpected_native_exit':True}, True),
+    ('RetryWrongPhase', {}, {'phase':'second'}, True),
+    ('RetryWrongManifest', {}, {'manifest_sha256':'different'}, True),
+    ('RetryReusesPid', {}, {'pid':12345}, True),
+    ('RetryMalformedAttachment', {}, {'attached':float('nan')}, True),
+    ('RetryFailedAfterAttachment', {}, {'failure':'late failure'}, True),
+):
+    directory,policy,entry,host=fresh(name,no_wer=True)
+    capture=pathlib.Path(entry['run'])/'NativeAttempts/job/Capture'
+    for leaf, update in (('first',changes),('retry',retry_changes)):
+        path=capture/leaf/'Lifetime.json'
+        value=json.loads(path.read_bytes());value.update(update);write(path,value)
+    before=host.receipt.read_bytes()
+    observe(host,[entry])
+    assert host.receipt.read_bytes()==before, name
+    progress=json.loads((directory/'ParallelHostProgress.json').read_bytes())
+    key='ignored_startup_exits' if confirmed else 'unconfirmed_startup_failures'
+    assert len(progress.get(key, [])) == 1, (name, progress)
+    if not confirmed:
+        assert not progress['clean_batches']
+        assert not progress.get('known_lifetimes', [])
+    passed.append(name)
+
+for name, offset in (('RepeatedAcrossJobs',0),('OutsideRepeatWindow',601),('LegacyProgressRepeat',0)):
+    directory,policy,entry,host=fresh(name,no_wer=True)
+    observe(host,[entry])
+    original=host.receipt.read_bytes()
+    host=reload(host);observe(host,[entry])
+    assert host.receipt.read_bytes()==original
+    if name == 'LegacyProgressRepeat':
+        progress_path=directory/'ParallelHostProgress.json'
+        value=json.loads(progress_path.read_bytes());value.pop('startup_exit_observations');write(progress_path,value)
+        host=reload(host);observe(host,[entry])
+    second,_,_=batch(directory/'Second',policy,no_wer=True)
+    capture=pathlib.Path(second['run'])/'NativeAttempts/job/Capture'
+    for path in capture.glob('*/Lifetime.json'):
+        value=json.loads(path.read_bytes())
+        for field in ('started','ended','attached'):
+            if value.get(field) is not None:
+                value[field]+=offset
+        value['created']+=offset*10000000
+        write(path,value)
+    schedule=capture/'DesktopSchedule.json'
+    value=json.loads(schedule.read_bytes());value['ended']+=offset;write(schedule,value)
+    observe(host,[second])
+    assert host.fallback['selected']==policy['reduced'], (name,host.fallback)
+    progress=json.loads((directory/'ParallelHostProgress.json').read_bytes())
+    assert len(progress['startup_exit_observations'])==2
+    assert len(progress['ignored_startup_exits'])==2
+    passed.append(name)
+
+directory,policy,entry,host=fresh('MixedConfirmedAndInterrupted',repeated=True)
+capture=pathlib.Path(entry['run'])/'NativeAttempts/job/Capture'
+path=capture/'repeat/Lifetime.json'
+life=json.loads(path.read_bytes());life['resource_stop']={'reason':'memory'};write(path,life)
+schedule=capture/'DesktopSchedule.json'
+value=json.loads(schedule.read_bytes());value['status']='completed';write(schedule,value)
+observe(host,[entry])
+progress=json.loads((directory/'ParallelHostProgress.json').read_bytes())
+assert len(progress['ignored_startup_exits'])==1
+assert len(progress['unconfirmed_startup_failures'])==1
+assert not progress['clean_batches'] and host.fallback['selected']==policy['reduced']
+assert len(progress['handled_lifetimes'])==2
+passed.append('MixedConfirmedAndInterrupted')
+
+directory,policy,entry,host=fresh('HistoricalInterrupted')
+capture=pathlib.Path(entry['run'])/'NativeAttempts/job/Capture'
+path=capture/'first/Lifetime.json'
+life=json.loads(path.read_bytes());life['exit_observed']=False;life_record=write(path,life)
+pin=life_record['path']+'#'+life_record['sha256']
+drop=dict(kind='qualifying_exit',schema_version=3,cohort='PriorDrop',selected=policy['serial'],failed_host=policy['reduced'],incident_needs_repair=True,
+    evidence=dict(lifetime=life_record['path'],lifetime_sha256=life_record['sha256'],handled_lifetimes=[pin],schedule=str(capture/'DesktopSchedule.json'),schedule_sha256=Record(capture/'DesktopSchedule.json')['sha256']),history=[])
+write(host.receipt,drop);host=reload(host);original=host.receipt.read_bytes()
+request=write(directory/'InterruptedReclassification.json',dict(kind='historical_host_reclassification',owner='test-owner',reason='must reject interrupted process',previous_sha256=Record(host.receipt)['sha256'],drops=[dict(classification='ignored_startup_exit',lifetime=life_record,schedule=Record(capture/'DesktopSchedule.json'))]))
+try:
+    host.reclassify(request,free_memory_bytes=30*1024**3,budget=budget_value())
+except ValueError:
+    assert host.receipt.read_bytes()==original
+else:
+    raise AssertionError('unconfirmed historical exit was reclassified')
+passed.append('HistoricalInterrupted')
+
+directory,policy,host=serial_host('InterruptedCannotPromote',incident=False)
+write(host.receipt,dict(schema_version=3,selected=policy['reduced'],incident_needs_repair=False,history=[]))
+host=reload(host);observe(host,[])
+entries=clean_batches(directory/'Clean',policy,11,rung='reduced');observe(host,entries)
+entry,_,_=batch(directory/'Interrupted',policy,rung='reduced')
+capture=pathlib.Path(entry['run'])/'NativeAttempts/job/Capture'
+path=capture/'first/Lifetime.json'; life=json.loads(path.read_bytes());life['timed_out']=True;write(path,life)
+schedule=capture/'DesktopSchedule.json';value=json.loads(schedule.read_bytes());value['status']='completed';write(schedule,value)
+observe(host,entries+[entry])
+progress=json.loads((directory/'ParallelHostProgress.json').read_bytes())
+assert host.fallback['selected']==policy['reduced'] and not progress['clean_batches']
+assert len(progress['unconfirmed_startup_failures'])==1
+passed.append('InterruptedCannotPromote')
+
+directory,policy,entry,host=fresh('LegacyIncorrectExemption')
+capture=pathlib.Path(entry['run'])/'NativeAttempts/job/Capture'
+path=capture/'first/Lifetime.json';life=json.loads(path.read_bytes());life['exit_observed']=False;record=write(path,life)
+pin=record['path']+'#'+record['sha256']
+progress=dict(schema_version=1,selected=policy['reduced'],activated=time.time()-10,clean_batches=[],handled_lifetimes=[pin],known_lifetimes=[pin],crashed_jobs=[],last_ended=0)
+write(directory/'ParallelHostProgress.json',progress)
+observe(host,[entry]);progress=json.loads((directory/'ParallelHostProgress.json').read_bytes())
+assert pin not in progress['known_lifetimes'] and len(progress['unconfirmed_startup_failures'])==1
+assert not progress['clean_batches'] and host.fallback['selected']==policy['reduced']
+passed.append('LegacyIncorrectExemption')
+
+assert len(passed)==51,passed
+print('passed 51 filesystem recovery scenarios: '+', '.join(passed))

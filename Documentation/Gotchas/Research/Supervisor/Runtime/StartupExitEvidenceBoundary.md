@@ -1,0 +1,3 @@
+﻿# Startup Exit Evidence and Recovery
+
+A pre-attachment failure does not by itself establish a spontaneous native process exit. The lifetime must record a confirmed exit and a consistent process identity, without timeout, resource stop, or forced cleanup. Otherwise the failure is retained as unconfirmed and cannot qualify a clean recovery batch. This distinction also applies when replaying historical fallback receipts; mixed batches cannot be forgiven as a whole based on only one confirmed exit.

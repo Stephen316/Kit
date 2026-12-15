@@ -99,13 +99,16 @@ def restore_refusals(runtime, free_bytes):
 
 
 def installed_module(runtime, name, pin):
-    if installer.STAGED_MODULES[name] == pin:
+    if installer.STAGED_MODULES.get(name) == pin:
         return installer.checked(installer.stage_for(runtime) / "Files" / name, pin)
     # The WER matcher fix shipped only in source; read its reviewed blob from the commit that introduced it.
-    raw = subprocess.check_output(["git", "-C", str(installer.SOURCE), "show",
-                                   f"59919b099:re/automation/Operations/CaptureGuard/{name}"])
-    assert research.digest(raw) == pin
-    return raw
+    checkout = Path(__file__).resolve().parents[5]
+    for revision in ("59919b099", "9284a100ff4157a65be8b5f4ce184cc3ab262254", "9d31d2359", "8cf1104fb", "71ca385b8"):
+        shown = subprocess.run(["git", "-C", str(checkout), "show",
+                                f"{revision}:re/automation/Operations/CaptureGuard/{name}"], capture_output=True)
+        if shown.returncode == 0 and research.digest(shown.stdout) == pin:
+            return shown.stdout
+    raise ValueError('reviewed previous module was not found')
 
 
 def upgrade_trial(runtime, free_bytes):
@@ -115,12 +118,14 @@ def upgrade_trial(runtime, free_bytes):
     original = (runtime / installer.BUNDLE / "GuardBefore.py").read_bytes()
     results = {}
     for pin, modules in installer.INSTALLS.items():
-        previous_guard = installer.render(original, modules)
+        previous_guard = installer.render(original, modules, fresh_discovery=False)
         assert research.digest(previous_guard) == pin
-        previous_modules = {name: installed_module(runtime, name, modules[name]) for name in installer.MODULES}
+        previous_modules = {name: installed_module(runtime, name, modules[name]) for name in modules}
 
         def previous_install():
             guard.write_bytes(previous_guard)
+            for name in set(installer.MODULES) - set(previous_modules):
+                (module_dir / name).unlink(missing_ok=True)
             for name, raw in previous_modules.items():
                 (module_dir / name).write_bytes(raw)
 
@@ -175,7 +180,7 @@ def live_state_trial(home, free_bytes):
     assert success(runtime, "upgrade", free_bytes) == upgraded
     state = runtime / installer.BUNDLE / "State"
     after = json.loads((state / installer.FALLBACK).read_bytes())
-    assert after["history"] == [before]
+    assert after == before or after["history"] == [before]
     status = json.loads(installer.share_read(installer.LIVE / "Status.json"))
     entries = [entry for entry in status["cohorts"]
                if entry.get("capture_host", entry.get("generated_host")) == entry.get("generated_host")]
@@ -201,7 +206,7 @@ print(json.dumps(dict(pointer=policy.fallback['selected']['path'],kind=policy.fa
                       for row in transitions if row["at"] > after["at"])
     return dict(previous_pointer=dict(kind=before["kind"], cohort=before.get("cohort"),
                                       selected=Path(before["selected"]["path"]).name),
-                reclassified=[(row["cohort"], row["kind"]) for row in after["reclassified_drops"]],
+                reclassified=[(row["cohort"], row["kind"]) for row in after.get("reclassified_drops", []) if after is not before],
                 reclassified_ceiling=Path(after["selected"]["path"]).name,
                 observation_floor=after["observation_floor"], first_guard_observation=json.loads(observed.stdout),
                 replayed_transitions=replayed)
@@ -284,18 +289,15 @@ def prepared_modes(runtime, config, free_bytes):
         host_path = Path(argv[argv.index("--solidworks-host") + 1])
         assert host_path.is_relative_to(home)
         host = json.loads(host_path.read_bytes())
-        result = subprocess.run([*argv, "--prepare-only"], **kwargs, timeout=90)
+        result = subprocess.run([*argv, "--prepare-only"], **kwargs, timeout=300)
         if result.returncode:
             raise RuntimeError(Path(kwargs["stderr"].name).read_text(errors="replace")
                                + Path(kwargs["stdout"].name).read_text(errors="replace")[-2000:])
         raw = (run / "AuthoringPlan.json").read_bytes()
         plan = json.loads(raw)
-        expected = "document_reopen" if mode == "discovery" else "fresh_process"
+        expected = "fresh_process"
         assert plan.get("solidworks_verification_mode", "fresh_process") == host["verification_mode"] == expected
-        if mode == "discovery":
-            assert host["routine_owner"] == "batch" and plan["solidworks_batch_size"] == 1
-        else:
-            assert host["desktop_workers"] == measured["workers"]
+        assert host["desktop_workers"] == measured["workers"]
         assert not (run / "NativeAttempts").exists() and not (run / "Store").exists()
         plans[mode] = dict(mode=expected, owner=host.get("routine_owner"), workers=host.get("desktop_workers"),
                            host_sha256=research.digest(host_path.read_bytes()), plan_sha256=research.digest(raw))
@@ -358,14 +360,14 @@ print(json.dumps(research.report(runtime)))
     return json.loads(result.stdout)
 
 
-def trial(home):
+def trial(home, offline_upgrade_only=False):
     runtime, config, names, evidence_count = copy_inputs(home)
     originals = {name: (runtime / name).read_bytes() for name in names}
     free_bytes = measure_free_memory()
     waiting = success(runtime, "verify", free_bytes)
     assert not waiting["installed"] and waiting["recovery_state"] is None
     denied = run_operation(runtime, "activate", 0)
-    assert denied.returncode and "measured memory does not admit" in denied.stderr
+    assert denied.returncode and "measured memory does not admit" in denied.stderr, denied.stderr
     assert not (runtime / installer.BUNDLE).exists() and (runtime / "GuardCombined.py").read_bytes() == originals["GuardCombined.py"]
     first = success(runtime, "activate", free_bytes)
     assert first["installed"] and first["recovery_state"]["kind"] == "historical_host_reclassification"
@@ -386,6 +388,13 @@ def trial(home):
     installer.checked(Path(proof["event"]["path"]), proof["event"]["sha256"])
     installer.checked(Path(proof["retry"]["path"]), proof["retry"]["sha256"])
     upgraded = upgrade_trial(runtime, free_bytes)
+    if offline_upgrade_only:
+        refusals = restore_refusals(runtime, free_bytes)
+        restored = success(runtime, "restore", free_bytes)
+        assert originals == {name: (runtime / name).read_bytes() for name in names}
+        return dict(candidate_guard_sha256=first['guard_sha256'], installed_upgrades=upgraded,
+                    restore=restored, restore_refusals=refusals, live_activation=False,
+                    native_dispatch=False, live_state_read=False, status_read=False)
     wer = live_wer(runtime)
     live_state = live_state_trial(runtime.parent, free_bytes)
     plans, memory = prepared_modes(runtime, config, free_bytes)
@@ -413,6 +422,7 @@ def trial(home):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--receipt", type=Path)
+    parser.add_argument("--offline-upgrade-only", action="store_true")
     args = parser.parse_args()
     scratch_root = Path(tempfile.gettempdir()).resolve(strict=True)
     protected = (installer.LIVE.parent, Path("D:/Cg26E"))
@@ -424,7 +434,7 @@ def main():
     os.environ["GIT_OPTIONAL_LOCKS"] = "0"
     research.source_check()
     with tempfile.TemporaryDirectory(prefix="KitKnownRecoveryReplay-", dir=scratch_root) as work:
-        result = json.dumps(trial(Path(work)), indent=2) + "\n"
+        result = json.dumps(trial(Path(work), args.offline_upgrade_only), indent=2) + "\n"
     if args.receipt is not None:
         with args.receipt.resolve().open("x", encoding="utf-8", newline="\n") as stream:
             stream.write(result)

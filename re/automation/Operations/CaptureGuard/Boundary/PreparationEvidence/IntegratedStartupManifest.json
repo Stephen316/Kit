@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "base_guard_sha256": "f4931d6c75dfeb55fb070f04d8413102e3ddfa124caafa01886875097efde985",
+  "previous_guard_sha256": "d626938ccd6c3734ad846053598cda87fafcd61033400bc1968befad3d6a0e5d",
+  "previous_module_sha256": {
+    "HostJournal.py": "2a5de0045face01737a0440517c054b464f74a7650d580dd827b8c68e4d37b2e",
+    "HostReclassify.py": "69088e42cd96155f71e334f75b2f45ef65e1a5ada02c4d8b9adccd9846652c4a",
+    "HostRecovery.py": "ce01094c591a2e041352d3fd478f978e4a9daf64af027b9892012035b76ea78a",
+    "KnownWer.py": "9109f3d81528bf1a6e16af74742df0255a753ae9569a0e2008215a9ddaa0cc51",
+    "MemoryAdmission.py": "4b3e7aab586a53267a09a33e4ca9c602d7054781f7ccb6622d27d6792fb8fd99",
+    "ParallelHost.py": "bf85e6609bcad7f72d2efa150b2c5188b432fb816746c497758655cbe0a0450e",
+    "WerEvents.ps1": "195538264f163c8d87fadfed4c80689719bb6844324917b2d7082d3e3ff1f061",
+    "SuccessfulStartup.py": "3e1ce8e88d6aa61fa69ab6cc0da73c034c4077a2443de0964507f74ea0917821"
+  },
+  "integrated_guard_sha256": "3ec729a0b1b706dc6cf8534f5cc761fd54a671ccf5e8bdfda271997c62e62e59",
+  "integrated_module_sha256": {
+    "HostJournal.py": "2a5de0045face01737a0440517c054b464f74a7650d580dd827b8c68e4d37b2e",
+    "HostReclassify.py": "4dfe2724d5b1fd36731c8386b4b796e5c93bb73f313c39fe3704ac1de3e2cfe9",
+    "HostRecovery.py": "78ca62df58dd7bb9a29d04c94b66fb08558af84fdabd8e83499581d317b62973",
+    "KnownWer.py": "9109f3d81528bf1a6e16af74742df0255a753ae9569a0e2008215a9ddaa0cc51",
+    "MemoryAdmission.py": "4b3e7aab586a53267a09a33e4ca9c602d7054781f7ccb6622d27d6792fb8fd99",
+    "ParallelHost.py": "998c31fe8833c4a6c14a54d1082eba3d53d2a2c60b2b136d6ee5559c6e3b6ed2",
+    "WerEvents.ps1": "195538264f163c8d87fadfed4c80689719bb6844324917b2d7082d3e3ff1f061",
+    "SuccessfulStartup.py": "d96bf1e8073a60f93c5586af67c3a64fc93e8c44fd289931063f795e7c8ee4da"
+  },
+  "verification": "offline render and module bytes only; no installation or native capture",
+  "source_stage": "unchanged; separately prepared and reviewed stage required before deployment"
+}

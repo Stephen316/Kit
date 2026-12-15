@@ -13,7 +13,8 @@ STAGE = LIVE / "CeilingRecoveryStage/CombinedPin-c545150cf"
 SOURCE = STAGE / "Source"
 PIN = "c545150cf6c8a7cf98080f2e6f8b39481c708893"
 ORIGINAL = "f86b76044eace02da72f0ab2f968d264c07d6e19a22b311ae15edcc9e21fc78c"
-RECOVERY_GUARD = '27036106a41f68f10b9690e89b4b435b754bf86155572f9033b5fdaa33540c33'
+PREVIOUS_RECOVERY_GUARD = 'd626938ccd6c3734ad846053598cda87fafcd61033400bc1968befad3d6a0e5d'
+RECOVERY_GUARD = '3ec729a0b1b706dc6cf8534f5cc761fd54a671ccf5e8bdfda271997c62e62e59'
 CONFIG = "524cf5d19887b0a952446246e148b4d8939963a96ffa6352c758393c8eb11d46"
 POLICY = "d97f9de4c650c1c67003c751a2451852647d2b436127aeddff4a61a033d32671"
 ROUTINE_HOST = "43a317b4a8396d9ac7b432d25a20066d2e20d9992e8b769c5913549bd6dd8b91"
@@ -118,13 +119,13 @@ def inspect(runtime):
     guard = runtime / "GuardCombined.py"
     require(guard.resolve(strict=True) == guard.absolute(), "guard path changed")
     current = digest(guard.read_bytes())
-    require(current in (ORIGINAL, digest(patched), RECOVERY_GUARD), "guard drift")
+    require(current in (ORIGINAL, digest(patched), PREVIOUS_RECOVERY_GUARD, RECOVERY_GUARD), "guard drift")
     if host.exists() or current != ORIGINAL:
         checked(host, digest(raw))
-    if current == RECOVERY_GUARD:
-        from KnownRecoveryDefault import BUNDLE, inspect_payload
+    if current in (PREVIOUS_RECOVERY_GUARD, RECOVERY_GUARD):
+        from KnownRecoveryDefault import BUNDLE, MODULES, PREVIOUS_MODULES, inspect_payload
 
-        inspect_payload(runtime / BUNDLE)
+        inspect_payload(runtime / BUNDLE, modules=PREVIOUS_MODULES if current == PREVIOUS_RECOVERY_GUARD else MODULES)
     return host, raw, patched, current
 
 
@@ -175,7 +176,7 @@ def restore(runtime, backup):
 
 def report(runtime):
     host, raw, patched, current = inspect(runtime)
-    expected = RECOVERY_GUARD if current == RECOVERY_GUARD else digest(patched)
+    expected = current if current in (PREVIOUS_RECOVERY_GUARD, RECOVERY_GUARD) else digest(patched)
     return dict(installed=current == expected, guard_sha256=current, expected_sha256=expected,
                 routine_host_sha256=digest(raw), source_pin=PIN, mode="discovery", host=str(host))
 

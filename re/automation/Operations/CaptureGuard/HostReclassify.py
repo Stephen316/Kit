@@ -9,6 +9,7 @@ from HostJournal import CommitHost
 from HostRecovery import JobKey, KnownRetry
 from KnownWer import ReadRegular, Record
 from MemoryAdmission import ProjectMemory
+from SuccessfulStartup import confirmed_startup_exit
 
 
 def ReclassifyHost(host, record, *, free_memory_bytes=None, budget=None):
@@ -43,6 +44,24 @@ def ReclassifyHost(host, record, *, free_memory_bytes=None, budget=None):
             raise ValueError('reclassification names an unknown or duplicate historical drop')
         seen.add(pin)
         original = drops[pin]['evidence']
+        if candidate.get('classification') == 'ignored_startup_exit':
+            handled_lifetimes = original.get('handled_lifetimes', [])
+            if (Record(candidate['lifetime']['path']) != candidate['lifetime']
+                    or original['lifetime'] + '#' + original['lifetime_sha256'] not in handled_lifetimes):
+                raise ValueError('reclassification evidence changed')
+            for handled in handled_lifetimes:
+                handled_path, handled_pin = handled.rsplit('#', 1)
+                if Record(handled_path)['sha256'] != handled_pin:
+                    raise ValueError('reclassification evidence changed')
+                life = json.loads(ReadRegular(pathlib.Path(handled_path)))
+                if not confirmed_startup_exit(life):
+                    raise ValueError('historical drop handled a failure that is not a startup exit')
+            if candidate['schedule']['sha256'] != original['schedule_sha256'] or Record(candidate['schedule']['path']) != candidate['schedule']:
+                raise ValueError('reclassification evidence changed')
+            validated.append(dict(original=original, cohort=drops[pin]['cohort'], kind='ignored_startup_exit',
+                                  proof=dict(handled_lifetimes=original.get('handled_lifetimes', []),
+                                             schedule=candidate['schedule'])))
+            continue
         # A drop marks every fresh failure of its batch handled; reclassifying it must not forgive an unproven one.
         forgiven = {original['lifetime'] + '#' + original['lifetime_sha256']} | {
             known['lifetime'] + '#' + known['lifetime_sha256'] for known in original.get('known_signature_retries', [])}

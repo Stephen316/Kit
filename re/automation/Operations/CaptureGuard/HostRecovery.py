@@ -11,6 +11,7 @@ import time
 from HostJournal import CommitHost, Publish
 from KnownWer import MatchCxpa, MatchWer, ReadRegular, Record
 from MemoryAdmission import ProjectMemory
+from SuccessfulStartup import ExitWindow, StartupRetry, confirmed_startup_exit
 
 
 def FailureRows(capture):
@@ -22,7 +23,7 @@ def FailureRows(capture):
             continue
         reason = None
         if life.get('unexpected_native_exit'):
-            reason = 'native exit before attachment'
+            reason = 'native exit before attachment' if confirmed_startup_exit(life) else 'unconfirmed or interrupted startup failure'
         if reason:
             rows.append((path, life, dict(reason=reason, lifetime=str(path), lifetime_sha256=hashlib.sha256(raw).hexdigest())))
     return rows
@@ -133,6 +134,11 @@ def ObserveHost(host, entries, *, free_memory_bytes=None, budget=None):
         if floor is not None and (not order or order <= floor):
             continue
         rows = FailureRows(schedule.parent)
+        confirmed = [(path, life, evidence) for path, life, evidence in rows if confirmed_startup_exit(life)]
+        window = ExitWindow(progress, confirmed)
+        if window != progress.get('startup_exit_observations', []):
+            progress['startup_exit_observations'] = window
+            changed = True
         counts = collections.Counter()
         for path in schedule.parent.glob('*/Lifetime.json'):
             life = json.loads(ReadRegular(path))
@@ -140,32 +146,42 @@ def ObserveHost(host, entries, *, free_memory_bytes=None, budget=None):
                 counts[JobKey(schedule.parent, life)] += 1
         fresh = [(path, life, evidence) for path, life, evidence in rows
                  if evidence['lifetime'] + '#' + evidence['lifetime_sha256'] not in handled]
+        unresolved_pins = {item['lifetime'] + '#' + item['lifetime_sha256']
+                           for item in progress.get('unconfirmed_startup_failures', [])}
+        uncertain = [(path, life, evidence) for path, life, evidence in rows
+                     if not confirmed_startup_exit(life)
+                     and evidence['lifetime'] + '#' + evidence['lifetime_sha256'] not in unresolved_pins]
+        if uncertain:
+            for path, life, evidence in uncertain:
+                evidence.update(schedule=str(schedule), schedule_sha256=hashlib.sha256(raw).hexdigest())
+            progress.setdefault('unconfirmed_startup_failures', []).extend(evidence for _, _, evidence in uncertain)
+            handled.update(evidence['lifetime'] + '#' + evidence['lifetime_sha256'] for _, _, evidence in uncertain)
+            progress['handled_lifetimes'] = sorted(handled)
+            progress['known_lifetimes'] = [pin for pin in progress.get('known_lifetimes', []) if pin not in handled or pin not in {evidence['lifetime'] + '#' + evidence['lifetime_sha256'] for _, _, evidence in uncertain}]
+            progress['clean_batches'] = []
+            if order:
+                progress['last_ended'] = max(progress['last_ended'], order)
+            changed = True
+        fresh = [(path, life, evidence) for path, life, evidence in fresh if confirmed_startup_exit(life)]
         if fresh:
-            qualified = []
+            # SOLIDWORKS startup exits are random and the capture retries them, so none lowers the worker rung;
+            # memory admission remains the only concurrency limit.
             known = []
             for path, life, evidence in fresh:
-                match = KnownRetry(host, schedule.parent, path, life, counts, progress)
                 evidence.update(schedule=str(schedule), schedule_sha256=hashlib.sha256(raw).hexdigest())
-                if match is None:
-                    qualified.append(evidence)
-                else:
-                    known.append(dict(evidence, wer=match))
+                known.append(dict(evidence, successful_startup_retry=StartupRetry(
+                    schedule.parent, path, life, counts, progress, JobKey(schedule.parent, life), window)))
             pins = [evidence['lifetime'] + '#' + evidence['lifetime_sha256'] for _, _, evidence in fresh]
-            if qualified:
-                selected = host.policy[host.rungs[min(actual_index + 1, len(host.rungs)-1)]]
-                evidence = dict(qualified[0], handled_lifetimes=pins, known_signature_retries=known)
-                Transition(host, entry, selected, evidence, 'qualifying_exit')
-                progress.update(selected=selected, activated=time.time())
-            else:
-                evidence = dict(known[0], handled_lifetimes=pins, known_signature_retries=known)
-                Transition(host, entry, current, evidence, 'known_signature_retry')
-            if qualified:
-                progress['clean_batches'] = []
+            # The rung is unchanged, so the exits go to progress; a fallback transition per exit would nest
+            # receipts until the guard could no longer parse its own state.
+            progress.setdefault('ignored_startup_exits', []).extend(known)
             progress.setdefault('known_lifetimes',[]).extend(item['lifetime']+'#'+item['lifetime_sha256'] for item in known)
             progress['crashed_jobs'].extend(JobKey(schedule.parent, life) for _, life, _ in fresh)
             handled.update(pins)
             progress['handled_lifetimes'] = sorted(handled)
             changed = True
+        if any(not confirmed_startup_exit(life) for _, life, _ in rows):
+            continue
         if any(evidence['lifetime']+'#'+evidence['lifetime_sha256'] not in progress.get('known_lifetimes',[]) for _,_,evidence in rows):
             continue
         if actual != current or not order or order <= progress['activated'] or order <= progress['last_ended']:
@@ -181,10 +197,12 @@ def ObserveHost(host, entries, *, free_memory_bytes=None, budget=None):
         for path,life in lives:
             if life.get('failure'):
                 identity=str(path)+'#'+Record(path)['sha256']
-                recovered=(identity in progress.get('known_lifetimes',[]) or life.get('unexpected_native_exit') is False) and life.get('exit_observed') is True and SuccessfulRetry(schedule.parent,path,life) is not None
+                recovered=(identity in progress.get('known_lifetimes',[]) and confirmed_startup_exit(life)) or (life.get('unexpected_native_exit') is False and life.get('exit_observed') is True and not life.get('timed_out') and not life.get('resource_stop') and not life.get('forced_stop') and SuccessfulRetry(schedule.parent,path,life) is not None)
                 unhealthy |= not recovered
             else:
-                unhealthy |= life.get('attached') is None or life.get('exit_observed') is not True
+                unhealthy |= (life.get('attached') is None or life.get('exit_observed') is not True
+                              or bool(life.get('timed_out')) or bool(life.get('resource_stop'))
+                              or bool(life.get('forced_stop')))
         if not lives or unhealthy:
             progress['clean_batches'] = []
             changed = True

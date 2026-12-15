@@ -13,10 +13,12 @@ The Run11 fallback lifetime records a live attachment failure, not an unexpected
 
 ## Workaround
 
-Require an exact WER signature and its report path and SHA-256.
+For signature-based historical reclassification, require an exact WER signature and its report path and SHA-256.
 Link the report identifier to application-error event 1000.
 Require that event's process ID and creation time to match the failed lifetime.
 Require a single successful retry of the same manifest and phase.
-Keep failures counted when this evidence is missing.
+Keep historical failures counted when this evidence is missing.
+Future observations can use the separately recorded single-successful-retry policy without asserting a crash signature.
+That policy still requires process identity and excludes failed retries and repeated exits within its 600-second window.
 Retain original fallback entries when a reviewed receipt changes their effective classification.
 See [bounded recovery](../../../../../re/automation/Operations/CaptureGuard/KnownStartupRecovery.md).

@@ -13,10 +13,12 @@ The caller must supply a fresh free-memory measurement and the unchanged install
 It patches reviewed source only and refuses absent or ambiguous anchors.
 The memory policy retains the six-GiB reserve and its hash-bound native group estimate.
 
-A single successful same-manifest/phase retry is exempt only with an exact WER report and linked event-1000 identity.
-The event must match the failed PID and process creation time.
-The report must identify version 34.4.1.1011, sldappu.dll, code 0xC0000005, offset 0x651a84.
-Missing reports, failed intermediate retries, repeated failures, and other signatures retain fallback.
+Future observations exempt exactly one successful same-manifest/phase retry with complete native identity and confirmed attachment and exit.
+This explicitly loosens #582's signature requirement; historical reclassification below retains that requirement.
+Failed intermediate retries, missing identity, unconfirmed exits, timeouts, resource stops, and repeated failures retain fallback.
+Two observed startup exits within 600 seconds also retain fallback across jobs and persisted observations.
+The interval is an operational policy choice, not a measured correlation window.
+Each new exemption records both lifetimes and their hashes without describing an unknown exit as a known crash.
 Only an unexpected pre-attachment native exit qualifies for a crash drop.
 A live attachment failure followed by planned owned cleanup is a separate observation.
 
@@ -72,7 +74,7 @@ Duplicate observations bind both lifetime path and hash; distinct jobs cannot hi
 
 Run `CheckKnownRecovery.py UNUSED_DIRECTORY` with the pinned Python runtime.
 The shared complete suite discovers KnownRetryTests.CheckKnownRetry and launches the real filesystem probe.
-Twenty-nine scenarios cover exact signature and identity, missing WER, repeated and intermediate failures,
+Forty-seven scenarios cover future signature-independent retries, historical signature and identity, missing WER, repeated and intermediate failures,
 incident receipt creation, each recovery rung, twenty-four clean batches from three to seven,
 memory refusal and later admission without another batch, an evidence ceiling kept through low memory at reclassification, renewed fallback and historical classification.
 Optional arguments name a read-only fallback copy, deployment-policy copy and reclassification proposal.
@@ -82,4 +84,6 @@ The rate audit found five fully evidenced exemptions and seven non-exempt exits 
 Twelve batches are a short operational probation, not a statistical or native repair qualification.
 At the observed non-exempt rate, twelve independent starts have approximately 91.8% probability of no event.
 This weak confidence relies on immediate renewed fallback and continued measured admission.
-The native canary remains mandatory for claims about repaired CAD behavior.
+Native acceptance remains mandatory for claims about repaired CAD behavior.
+The current operator hold prohibits canaries; these process checks do not authorize one.
+See the [capture profile preparation and restoration procedure](Profiles/StartupProfile.md) for the separate Marketplace experiment.

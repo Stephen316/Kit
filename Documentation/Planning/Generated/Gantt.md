@@ -227,6 +227,8 @@ flowchart LR
   A08c-MoveBody["A08c-MoveBody: Move"]
   A08-OwnedAttachRecovery["A08-OwnedAttachRecovery: Per-group recovery for owned catalogue attachment failures"]
   A08 --> A08-OwnedAttachRecovery
+  A08-StartupRetryProfile["A08-StartupRetryProfile: Successful startup retry policy and reversible capture profile"]
+  A08 --> A08-StartupRetryProfile
 ```
 
 Source gates and detailed child prerequisites remain binding.
