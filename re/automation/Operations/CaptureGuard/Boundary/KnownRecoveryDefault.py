@@ -50,6 +50,7 @@ INSTALLS = {
         "HostRecovery.py": "7fc673c214617c074f9ae26f30fde11b8db870bd076555dfb4664609603dd912",
         "HostReclassify.py": "a838e01b47dc96a45af3b7de8d968a01ecf4216b6b8b71980a76bbc1543d017f",
     },
+    "49d80caca1cec01b1e04c54750786c07ede540c1b4a645bdc8fb54995fc8a281": MODULES,
     "b21923653cca77c5eba08af299e189fd1e2ada1d9a5234f7f682cd49d3606131": {
         **MODULES,
         "HostReclassify.py": "a838e01b47dc96a45af3b7de8d968a01ecf4216b6b8b71980a76bbc1543d017f",
@@ -123,7 +124,7 @@ def baseline_inputs(runtime):
     return config, raws[FALLBACK]
 
 
-def render(original, modules=MODULES):
+def render(original, modules=MODULES, fresh_discovery=True):
     research.require(research.digest(original) == BASE_GUARD, "research-default guard drift")
     text = original.decode()
     text = research.replace_once(text, "from ParallelHost import ParallelHost\n", "")
@@ -174,6 +175,22 @@ def observe_recovery(free_bytes):
     text = research.replace_once(text, f"    host_policy.observe(entries)\n    free_bytes={measurement}",
                                  f"    free_bytes={measurement}\n    observe_recovery(free_bytes)")
     text = research.replace_once(text, "        host_policy.observe(entries)\n", f"        observe_recovery({measurement})\n")
+    if fresh_discovery:
+        # The single routine SOLIDWORKS ran discovery at a third of the fresh ladder's rate on this host, so the
+        # operator moved discovery cohorts onto the same measured fresh host as qualification and holdout.
+        start = text.index("def successor_inputs(")
+        end = text.index("def prepare_next(", start)
+        text = text[:start] + ("def successor_inputs(mode, fresh_path, fresh_record):\n"
+                               "    return root,pin,fresh_path,fresh_record\n\n") + text[end:]
+        # A cohort already sealed on the routine host keeps one SOLIDWORKS until it ends; its queue must not hold
+        # back a fresh cohort that memory admission can run beside it.
+        fresh = ("entry.get('capture_host',entry.get('generated_host'))==entry.get('generated_host')")
+        text = research.replace_once(
+            text, "            pending=sum(entry['counts']['capture_pending'] for entry in entries if not entry['settled'])\n",
+            f"            pending=sum(entry['counts']['capture_pending'] for entry in entries if not entry['settled'] and {fresh})\n")
+        text = research.replace_once(
+            text, "native_pending=sum(entry['counts']['capture_pending'] for entry in entries if entry['name'] in children)",
+            f"native_pending=sum(entry['counts']['capture_pending'] for entry in entries if entry['name'] in children and {fresh})")
     compile(text, "GuardCombined.py", "exec")
     return text.encode()
 
@@ -361,7 +378,8 @@ def upgrade(runtime, free_bytes):
     research.require(all(present[name] in (previous.get(name), MODULES[name]) for name in present),
                      "recovery module bytes changed")
     original, _ = inspect_payload(payload, modules=present)
-    research.require(research.digest(render(original, previous)) == pin, "previous recovery guard pin changed")
+    research.require(research.digest(render(original, previous, fresh_discovery=False)) == pin,
+                     "previous recovery guard pin changed")
     for name in MODULES:
         if present.get(name) != MODULES[name]:
             research.publish(module_dir / name, checked(SOURCE / name, MODULES[name]), previous.get(name))

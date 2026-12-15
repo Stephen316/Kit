@@ -118,7 +118,7 @@ def upgrade_trial(runtime, free_bytes):
     original = (runtime / installer.BUNDLE / "GuardBefore.py").read_bytes()
     results = {}
     for pin, modules in installer.INSTALLS.items():
-        previous_guard = installer.render(original, modules)
+        previous_guard = installer.render(original, modules, fresh_discovery=False)
         assert research.digest(previous_guard) == pin
         previous_modules = {name: installed_module(runtime, name, modules[name]) for name in modules}
 
