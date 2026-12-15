@@ -3,7 +3,7 @@
 `A08-LocalLoaderEvidence` supplies a bounded local static-analysis capability under the
 [automation register](../Reference/Research/AutomationSteps.md#a08-localloaderevidence).
 It remains separate from PR #541 and the parent-owned native oracle.
-Delivery is [PR #542](https://github.com/TryUniCAD/Kit/pull/542), with current-head review and remote acceptance pending.
+Original delivery is [PR #542](https://github.com/TryUniCAD/Kit/pull/542); consolidated delivery is [PR #608](https://github.com/TryUniCAD/Kit/pull/608), with current-head review and remote acceptance pending.
 The [source-bound proof](../../re/automation/Acceptance/LocalLoaderEvidence/CapabilityProof.json) records real loader queries and ten process scenarios.
 This changes research tooling only. Production support and B02–B05 acceptance remain unchanged.
 
@@ -135,7 +135,7 @@ This task does not change the supported format boundary or close B14 release qua
 ### B03-SW-OWNER-TRACE
 
 `A08c-OwnerTrace` owns the bounded static model owner-chain tool on `codex/serializer-owner-chain`.
-Its separate delivery is [PR 544](https://github.com/TryUniCAD/Kit/pull/544).
+Its original delivery is [PR 544](https://github.com/TryUniCAD/Kit/pull/544); consolidated delivery is [PR 608](https://github.com/TryUniCAD/Kit/pull/608).
 It depends on the exact PR 542 identity source and a verified current-target project copy.
 The [owning register](../Reference/Research/AutomationSteps.md#a08c-ownertrace) records resource ownership, delivery and exit evidence.
 It leaves parent native ownership, retained controls, decoder qualification and the B03 product boundary open.

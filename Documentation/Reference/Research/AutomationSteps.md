@@ -1902,7 +1902,7 @@ Temporary-checkout repair: `A08c-CatalogueIntegration` remains checking in [PR #
 
 Owner: Codex implementation child on `codex/local-loader-evidence`.
 Status: checking. Scope: a local, pinned REA 6.7.0/Ghidra loader-query capability and sanitized evidence contract.
-Base: main `218701b09`. Delivery: separate normal [PR #542](https://github.com/TryUniCAD/Kit/pull/542).
+Base: main `218701b09`. Original delivery: [PR #542](https://github.com/TryUniCAD/Kit/pull/542). Consolidated delivery: [PR #608](https://github.com/TryUniCAD/Kit/pull/608) on `codex/loader-serializer-consolidated`; the original source tip remains an ancestor.
 Dependencies: licensed external SOLIDWORKS modules, verified local Ghidra 12.1.2 and Java 21, existing research evidence machinery.
 PR #541 remains open at `f8501360633bddacdc78becd75e7ef5b77941d0a`, targeting its own parent branch.
 This task does not inherit that branch or edit its investigator checkout.
@@ -1918,13 +1918,13 @@ The capability proof records exact source hashes. Formal configured approval and
 
 ## A08c-OwnerTrace
 
-Status: checking. Owner: Codex serializer owner-chain implementation session on `codex/serializer-owner-chain`.
+Status: checking. Owner: Codex serializer owner-chain implementation session, originally on `codex/serializer-owner-chain`. Consolidated delivery: [PR #608](https://github.com/TryUniCAD/Kit/pull/608) on `codex/loader-serializer-consolidated`; original [PR #544](https://github.com/TryUniCAD/Kit/pull/544) and its source tip remain recorded.
 Scope: authenticate five current model RTTI roots and expose fixed, budgeted local graph and field queries.
 Dependencies: PR 542 exact source `445c6db570163d7211cd3ececd5dbc35f7c5063c`, verified current model binding and a private exact-target project copy.
-PR 542 and PR 543 were refreshed on 2026-12-09; both remain separate open deliveries at their supplied heads.
+PR 542 and PR 543 were refreshed on 2026-12-09; the original observation is retained. PR 542 and PR 544 remain open while consolidated delivery transfers; PR 543 remains separate and retains its exact source pin.
 This child does not change those checkouts or the parent journal of 131 model charges.
 Resource: static model analysis only; the parent owns native CAD and the separate archive-module analysis.
-Delivery: [PR 544](https://github.com/TryUniCAD/Kit/pull/544), separate normal PR from this branch; [change entry](../../Changes/Research/SerializerOwnerTracing.md).
+Original delivery: [PR 544](https://github.com/TryUniCAD/Kit/pull/544); consolidated delivery: [PR 608](https://github.com/TryUniCAD/Kit/pull/608); [change entry](../../Changes/Research/SerializerOwnerTracing.md).
 Exit: source-bound real-process scope, tamper, stale-handle and budget refusals, plus current-target field evidence and the exact unresolved owner edge.
 The [local acceptance record](../../../re/automation/OwnerTrace/Acceptance.json) retains source hashes and sanitized provenance.
 The 17-scenario baseline process proof passed at its recorded source hashes.
