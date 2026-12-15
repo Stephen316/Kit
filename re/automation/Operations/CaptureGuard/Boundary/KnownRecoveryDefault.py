@@ -179,7 +179,7 @@ def observe_recovery(free_bytes):
         # The single routine SOLIDWORKS ran discovery at a third of the fresh ladder's rate on this host, so the
         # operator moved discovery cohorts onto the same measured fresh host as qualification and holdout.
         start = text.index("def successor_inputs(")
-        end = text.index("def prepare_next(", start)
+        end = text.index("\ndef ", start) + 1
         text = text[:start] + ("def successor_inputs(mode, fresh_path, fresh_record):\n"
                                "    return root,pin,fresh_path,fresh_record\n\n") + text[end:]
         # A cohort already sealed on the routine host keeps one SOLIDWORKS until it ends; its queue must not hold
