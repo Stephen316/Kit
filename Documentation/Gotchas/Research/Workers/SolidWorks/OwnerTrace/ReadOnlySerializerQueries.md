@@ -8,8 +8,8 @@ Keep unresolved imports and indirect calls explicit.
 
 Direct Java launch also requires `ghidra.GhidraClassLoader` as the system class loader.
 Without it, the launcher exits before executing the independently authored script.
-The [owner-trace host](../../../../../re/automation/OwnerTrace/README.md) supplies that property and verifies read-only project identity.
-Its [acceptance record](../../../../../re/automation/OwnerTrace/Acceptance.json) binds the corrected source to process evidence.
+The [owner-trace host](../../../../../../re/automation/OwnerTrace/README.md) supplies that property and verifies read-only project identity.
+Its [acceptance record](../../../../../../re/automation/OwnerTrace/Acceptance.json) binds the corrected source to process evidence.
 
 REA may create an ephemeral database even when it preserves a workflow snapshot.
 Do not represent that snapshot as a reused persistent database.

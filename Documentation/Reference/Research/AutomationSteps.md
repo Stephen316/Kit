@@ -1924,7 +1924,7 @@ Dependencies: PR 542 exact source `445c6db570163d7211cd3ececd5dbc35f7c5063c`, ve
 PR 542 and PR 543 were refreshed on 2026-12-09; the original observation is retained. PR 542 and PR 544 remain open while consolidated delivery transfers; PR 543 remains separate and retains its exact source pin.
 This child does not change those checkouts or the parent journal of 131 model charges.
 Resource: static model analysis only; the parent owns native CAD and the separate archive-module analysis.
-Original delivery: [PR 544](https://github.com/TryUniCAD/Kit/pull/544); consolidated delivery: [PR 608](https://github.com/TryUniCAD/Kit/pull/608); [change entry](../../Changes/Research/SerializerOwnerTracing.md).
+Original delivery: [PR 544](https://github.com/TryUniCAD/Kit/pull/544); consolidated delivery: [PR 608](https://github.com/TryUniCAD/Kit/pull/608); [change entry](../../Changes/Research/Loader/SerializerOwnerTracing.md).
 Exit: source-bound real-process scope, tamper, stale-handle and budget refusals, plus current-target field evidence and the exact unresolved owner edge.
 The [local acceptance record](../../../re/automation/OwnerTrace/Acceptance.json) retains source hashes and sanitized provenance.
 The 17-scenario baseline process proof passed at its recorded source hashes.

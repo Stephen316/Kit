@@ -139,7 +139,7 @@ Its original delivery is [PR 544](https://github.com/TryUniCAD/Kit/pull/544); co
 It depends on the exact PR 542 identity source and a verified current-target project copy.
 The [owning register](../Reference/Research/AutomationSteps.md#a08c-ownertrace) records resource ownership, delivery and exit evidence.
 It leaves parent native ownership, retained controls, decoder qualification and the B03 product boundary open.
-The [change entry](../Changes/Research/SerializerOwnerTracing.md) describes the standalone operator contract.
+The [change entry](../Changes/Research/Loader/SerializerOwnerTracing.md) describes the standalone operator contract.
 
 ### B08-SW-ASSEMBLY-TESSELLATION
 

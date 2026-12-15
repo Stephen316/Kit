@@ -9,4 +9,4 @@ Regeneration followed by `--check` then passed for the owner-trace register upda
 This process setting does not change global configuration.
 Keep generated files tied to their sources instead of editing them manually.
 
-See the [builder](../../../re/automation/Planning/Build.py) and [owner-trace change](../../Changes/Research/SerializerOwnerTracing.md).
+See the [builder](../../../../re/automation/Planning/Build.py) and [owner-trace change](../../../Changes/Research/Loader/SerializerOwnerTracing.md).

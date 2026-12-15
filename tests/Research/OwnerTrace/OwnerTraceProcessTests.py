@@ -6,7 +6,7 @@ from sys import executable as PythonExe
 
 # the research command must refuse unbound input before any provider can execute
 def CheckOwnerScope(TmpPath: FilePath) -> None:
-    RootPath = FilePath(__file__).resolve().parents[2]
+    RootPath = FilePath(__file__).resolve().parents[3]
     HostPath = RootPath / "re" / "automation" / "OwnerTrace" / "Host.py"
     ConfigPath = TmpPath / "Missing.json"
     Result = RunChild(
