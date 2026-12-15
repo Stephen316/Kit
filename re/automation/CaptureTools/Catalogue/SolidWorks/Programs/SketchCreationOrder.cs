@@ -79,8 +79,8 @@ public sealed partial class SolidWorksCapture
         CheckCreationOrder(Request);
         var Owned=Application as ISldWorks;
         Check(Owned!=null && Owned.GetDocumentCount()==0,"Creation-order requires empty owned process");
-        string Pin=Hash(Manifest),Target=Path.Combine(Output,"SketchIdentity.json");
-        var Paths=new[]{Path.Combine(Output,"CreationOrderA.SLDPRT"),Path.Combine(Output,"CreationOrderB.SLDPRT")};
+        string Pin=Hash(Manifest),Target=SketchOutputPaths.Child(Output,"SketchIdentity.json");
+        var Paths=new[]{SketchOutputPaths.Child(Output,"CreationOrderA.SLDPRT"),SketchOutputPaths.Child(Output,"CreationOrderB.SLDPRT")};
         Check(!File.Exists(Target) && Paths.All(PathName=>!File.Exists(PathName)),"Creation-order requires unused outputs");
         var Run=new SolidWorksCapture(Owned,Repository,Output);
         var Before=Run.Control("before");

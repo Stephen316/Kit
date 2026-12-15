@@ -39,7 +39,7 @@ public sealed partial class SolidWorksCapture
         }
         var Owned=Application as ISldWorks;
         Check(Owned!=null && Owned.GetDocumentCount()==0,"Sketch identity requires an empty owned process");
-        string Pin=Hash(Manifest), Target=Path.Combine(Output,"SketchIdentity.json");
+        string Pin=Hash(Manifest), Target=SketchOutputPaths.Child(Output,"SketchIdentity.json");
         Check(!File.Exists(Target),"Sketch identity output already exists");
         var Run=new SolidWorksCapture(Owned,Repository,Output);
         var Before=Run.Control("before");
