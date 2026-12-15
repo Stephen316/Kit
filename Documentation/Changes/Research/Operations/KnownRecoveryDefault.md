@@ -189,8 +189,8 @@ $replay = (Resolve-Path "$boundary/ReplayKnownRecoveryDefault.py").Path
 
 ## Discovery uses the fresh host
 
-Discovery cohorts previously sealed the routine host: one `document_reopen` SOLIDWORKS owner and one case per batch. Every third cohort therefore ran a single desktop while the recovery ladder allowed seven. Rendered guard `6a10c3a6e4c1062914e425eb92dd573551dcd045b50985fc711afaacc247a1b2` sends every mode through the rung that memory admission and the recovery ceiling select, so discovery runs `fresh_process` at the selected worker count. This matches how discovery ran before the research default layer, for example Run13 with three fresh workers. Sealed cohorts keep the host they sealed.
+Discovery cohorts previously sealed the routine host: one `document_reopen` SOLIDWORKS owner and one case per batch. Every third cohort therefore ran a single desktop while the recovery ladder allowed seven. Rendered guard `d626938ccd6c3734ad846053598cda87fafcd61033400bc1968befad3d6a0e5d` sends every mode through the rung that memory admission and the recovery ceiling select, so discovery runs `fresh_process` at the selected worker count. This matches how discovery ran before the research default layer, for example Run13 with three fresh workers. Sealed cohorts keep the host they sealed.
 
-The refill rule now ignores pending captures in a cohort sealed to the routine host when it decides whether to prepare or start another cohort. A routine queue owns one desktop, so it no longer holds back a fresh cohort beside it. Memory admission still chooses that cohort's rung.
+A discovery cohort already sealed on the routine host keeps its single SOLIDWORKS until it ends. The guard defers preparing and launching while any SOLIDWORKS runs, so the next cohort starts on the fresh ladder after it.
 
 The replay prepared all three modes and saw each select `fresh_process` with the measured worker count. The upgrade check renders each previous pin with the routine discovery path, so pins installed earlier still verify against their own bytes.

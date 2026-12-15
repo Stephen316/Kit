@@ -182,15 +182,6 @@ def observe_recovery(free_bytes):
         end = text.index("\ndef ", start) + 1
         text = text[:start] + ("def successor_inputs(mode, fresh_path, fresh_record):\n"
                                "    return root,pin,fresh_path,fresh_record\n\n") + text[end:]
-        # A cohort already sealed on the routine host keeps one SOLIDWORKS until it ends; its queue must not hold
-        # back a fresh cohort that memory admission can run beside it.
-        fresh = ("entry.get('capture_host',entry.get('generated_host'))==entry.get('generated_host')")
-        text = research.replace_once(
-            text, "            pending=sum(entry['counts']['capture_pending'] for entry in entries if not entry['settled'])\n",
-            f"            pending=sum(entry['counts']['capture_pending'] for entry in entries if not entry['settled'] and {fresh})\n")
-        text = research.replace_once(
-            text, "native_pending=sum(entry['counts']['capture_pending'] for entry in entries if entry['name'] in children)",
-            f"native_pending=sum(entry['counts']['capture_pending'] for entry in entries if entry['name'] in children and {fresh})")
     compile(text, "GuardCombined.py", "exec")
     return text.encode()
 
