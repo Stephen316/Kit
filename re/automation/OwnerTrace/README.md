@@ -137,3 +137,5 @@ Independent owner-chain replay across retained controls and a parent-owned archi
 No units, depth meaning, decoder rule, production support or CAD acceptance follows from static execution authenticity.
 
 The independent-review regression runs `ReviewSmoke.py CONFIG NEW_PROOF` against the retained final private configuration. It uses a rejecting Node protocol fixture and copied cached structured facts; it launches no analyzer, produces no new format finding, and verifies that the original attempt remains unchanged. Its source hashes are recorded separately from the earlier live proofs.
+
+The CodeQL guard repair changes `OwnerTrace.java`. Existing source-bound configurations refuse the changed bytes; prepare a new configuration before another query. Earlier proof hashes remain historical and do not attest the repair.

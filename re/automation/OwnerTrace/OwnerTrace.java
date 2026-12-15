@@ -39,15 +39,18 @@ public class OwnerTrace extends GhidraScript {
         return null;
     }
     private Map<String,Object> row(Object... pairs) {
+        if (pairs.length % 2 != 0) throw new IllegalArgumentException("key_value_pairs_required");
         Map<String,Object> value = new LinkedHashMap<>();
-        for (int i = 0; i < pairs.length; i += 2) value.put((String)pairs[i], pairs[i+1]);
+        for (int i = 0; i + 1 < pairs.length; i += 2) value.put((String)pairs[i], pairs[i+1]);
         return value;
     }
     private String signature(Address target) {
         Function f = getFunctionAt(target);
         String name = imports.has(target.toString()) ? imports.get(target.toString()).getAsString() : "";
-        if (name.isEmpty() && f == null) return "";
-        if (name.isEmpty()) name = f.getName();
+        if (name.isEmpty()) {
+            if (f == null) return "";
+            name = f.getName();
+        }
         try {
             DemangledObject d = DemanglerUtil.demangle(currentProgram, name);
             if (d != null) return d.getSignature(false);

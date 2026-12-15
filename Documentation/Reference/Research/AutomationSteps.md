@@ -1918,6 +1918,8 @@ The capability proof records exact source hashes. Formal configured approval and
 
 ## A08c-OwnerTrace
 
+Current PR 608 repair: two Java CodeQL findings prompted explicit row-arity and function-null guards. Existing source-bound configurations must be re-prepared. Earlier analyzer and process evidence retains its original source hashes; fresh Ghidra execution and current-head CI remain pending. See the [repair entry](../../Changes/Research/Loader/OwnerTraceCodeqlGuards.md).
+
 Status: checking. Owner: Codex serializer owner-chain implementation session, originally on `codex/serializer-owner-chain`. Consolidated delivery: [PR #608](https://github.com/TryUniCAD/Kit/pull/608) on `codex/loader-serializer-consolidated`; original [PR #544](https://github.com/TryUniCAD/Kit/pull/544) and its source tip remain recorded.
 Scope: authenticate five current model RTTI roots and expose fixed, budgeted local graph and field queries.
 Dependencies: PR 542 exact source `445c6db570163d7211cd3ececd5dbc35f7c5063c`, verified current model binding and a private exact-target project copy.
