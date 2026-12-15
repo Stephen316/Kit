@@ -30,6 +30,8 @@ An automatic documentation merge inserted incomplete older selector and activati
 
 The historical schema-1 cache proof mutates its supplied source root without restoration. Its pinned bytes remain unchanged; use the documented schema-2 process on a marked private source copy. [Historical proof gotcha](../../../Gotchas/Research/Offline/HistoricalStageProofMutatesRoot.md).
 
+The standalone configured capture's partial class was missing its catalogue program and owner compile sources. Both capture implementations also indexed an empty native section while formatting its rejection. The [capture closure repair](SectionMeasurementClosure.md) restores the compile sources and validates the section before access; existing native receipts remain bound to their historical source revisions.
+
 ## Scope inspection update
 
 The consolidation review inspected the public reader and CLI changes, historical merge resolutions, investigator and capture/recovery orchestration, the changed research process fixtures, and the source-bound replay and refusal scripts. All 170 changed JSON blobs parsed, all 16 CAD controls matched their source manifests, and the 188 audited historical evidence blobs matched their recorded source hashes. These checks do not establish native conversion acceptance or prove uninspected semantics.

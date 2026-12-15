@@ -49,6 +49,14 @@ public sealed class SolidWorksCapture
         return Vector(u,v,n);
     }
     static void Check(bool ok, string failure) { if (!ok) throw new InvalidOperationException(failure); }
+
+    static double[] CheckedSection(double[] section, string name)
+    {
+        if (section == null || section.Length <= 4 || section[0] != 0)
+            throw new InvalidOperationException("Section properties for " + name + ": " +
+                (section == null ? "null" : section.Length == 0 ? "empty" : section[0].ToString()));
+        return section;
+    }
     static string Hash(string path)
     {
         using (var sha = SHA256.Create())
@@ -358,8 +366,7 @@ public sealed class SolidWorksCapture
         feature.Select2(false,0);
         var section = (double[])doc.Extension.GetSectionProperties2(new object[]{(IFeature)sketch});
         doc.ClearSelection2(true);
-        bool measured = section != null && section.Length > 4 && section[0] == 0;
-        Check(measured,"Section properties for " + feature.Name + ": " + (section==null?"null":section[0].ToString()));
+        section = CheckedSection(section, feature.Name);
         return Row("name",feature.Name,"support_type",supportType,"support_name",(support as IFeature)==null?null:((IFeature)support).Name,
             "model_to_sketch_transform",sketch.ModelToSketchTransform.ArrayData,"entities",entities,
             "relations",relations,"constraint_status",sketch.GetConstrainedStatus(),"fully_defined",sketch.GetConstrainedStatus()==3,
