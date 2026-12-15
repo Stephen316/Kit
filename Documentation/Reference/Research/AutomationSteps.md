@@ -11,7 +11,7 @@ Scope: profile copied sealed decoder inputs and avoid redundant Windows artifact
 Dependencies: current main `218701b09e38ac8832d59273a0183dc17b3a5c55`, pinned incident runtime `c4978ddfe85e8b1dd61dfaa341481dee37b2cf54`, and independently retained captures.
 PR #554 owns cache/source preparation; PR #561 owns SQLite contention recovery.
 PRs #557, #559 and #560 retain their separate preflight, startup diagnostics and property-reader work.
-Delivery: [PR #562](https://github.com/TryUniCAD/Kit/pull/562), with the [change entry](../../Changes/Research/Controller/VerifiedArtifactReuse.md) and [evidence record](../../../re/automation/Acceptance/DecodeDeadline/ArtifactReuseEvidence.json).
+Original delivery [PR #562](https://github.com/TryUniCAD/Kit/pull/562) closed unmerged as superseded by [PR #601](https://github.com/TryUniCAD/Kit/pull/601), with the [change entry](../../Changes/Research/Controller/VerifiedArtifactReuse.md) and [evidence record](../../../re/automation/Acceptance/DecodeDeadline/ArtifactReuseEvidence.json).
 Exit: real controller intake checks, byte-identical affected and held-out neutral outputs, measured duplicate synchronization avoidance, current-head CI and configured approval.
 Historical attribution of the live deadline stops and successful supervised deadline replay remain separate unfinished requirements.
 Project synchronization: field lookup succeeded, but paginated task lookup and retry returned the GitHub GraphQL rate limit before a native In Progress update could be verified.
@@ -41,7 +41,7 @@ Task `A08c-SolidWorksStartupObservability` is active, owned by Codex on
 `codex/solidworks-startup-observability`. Scope: retain bounded native streams,
 held-process startup exit evidence and matching Windows events for catalogue
 attempts. It depends on the existing desktop admission, ownership and recovery
-controls. Delivery is the branch's normal PR, pending creation. Exit requires
+controls. Original delivery [PR #559](https://github.com/TryUniCAD/Kit/pull/559) closed unmerged as superseded by [PR #601](https://github.com/TryUniCAD/Kit/pull/601). Exit requires
 process-boundary evidence, current-head CI and configured review; live native
 failure evidence remains pending. The project card lookup was retried but the
 GitHub API rate limit prevented inventory and status verification. This work does not claim a
@@ -1949,4 +1949,4 @@ Task `B13-SW-GUARD-RECOVERY-PARALLEL-20261210` is owned by the guard recovery im
 
 Project synchronization was attempted after the recovery. PR #568 has no directly linked project item; the broader native project inventory request failed with an API rate-limit error. Updating and reading back the existing capture task card remains pending; no remote status change is claimed.
 
-Delivery is [PR #569](https://github.com/TryUniCAD/Kit/pull/569), stacked on #568; the local focused gate passed and live capture resumed. Configured review was requested, remote checks are not yet reported, and no merge or five-process acceptance is claimed.
+Original delivery [PR #569](https://github.com/TryUniCAD/Kit/pull/569), stacked on #568, closed unmerged as superseded by [PR #601](https://github.com/TryUniCAD/Kit/pull/601); the local focused gate passed and live capture resumed. Configured review was requested, remote checks are not yet reported, and no merge or five-process acceptance is claimed.

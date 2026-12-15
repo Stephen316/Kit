@@ -1,6 +1,6 @@
 # Conversion completion backlog
 
-PRs #566, #567 and #568 closed unmerged as superseded by #601; their exact tips, source branches, task links and unfinished conditions remain. This is not implementation acceptance. #569 remains open on the preserved #568 branch.
+PRs #566, #567 and #568 closed unmerged as superseded by #601; their exact tips, source branches, task links and unfinished conditions remain. This is not implementation acceptance. #569 also closed unmerged as superseded by #601; its original branch and unfinished acceptance remain.
 
 Capture operations replacement: [PR #601](https://github.com/TryUniCAD/Kit/pull/601) preserves the source histories and task evidence for CaptureQueue20261209, B13-SW-COMBINED-PIN-20261210, B13-SW-GUARD-RESTORE-20261210, B13-SW-PARALLEL-CAPTURE and B13-SW-GUARD-RECOVERY-PARALLEL-20261210. Original delivery links and unfinished exits remain below. The #564 and #565 task cards link #601 and retain their In Progress statuses and owners; the #569 mapping remains unverified.
 
