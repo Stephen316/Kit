@@ -19,3 +19,9 @@ Native source pinning now reads the revision's objects in one Git batch while
 retaining individual working-tree byte comparisons. This avoids repeated Git
 process startup during each preparation; it does not cache source validation.
 The original process timeout and source admission requirements remain in force.
+
+The five source PRs were closed unmerged after their exact tips were verified as
+ancestors of replacement `d2987f21f5581c799734202f70e5018ddb5624ec`. Each
+source PR records its replacement and tip. Original branches, task exits and
+unqualified native acceptance remain unchanged. The native parent project item
+remains unidentified; no remote task status change is claimed.

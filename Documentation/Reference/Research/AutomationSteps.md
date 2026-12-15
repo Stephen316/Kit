@@ -2,6 +2,18 @@
 
 ## Status and ownership
 
+The sketch source PRs [#546](https://github.com/TryUniCAD/Kit/pull/546),
+[#547](https://github.com/TryUniCAD/Kit/pull/547),
+[#549](https://github.com/TryUniCAD/Kit/pull/549),
+[#550](https://github.com/TryUniCAD/Kit/pull/550), and
+[#551](https://github.com/TryUniCAD/Kit/pull/551) are closed unmerged as
+superseded by [PR #599](https://github.com/TryUniCAD/Kit/pull/599). Their exact
+source tips are ancestors of replacement `d2987f21f5581c799734202f70e5018ddb5624ec`,
+and each source PR records its tip and replacement. The source branches and
+original evidence remain intact. Closure does not complete the task exits below,
+qualify native identity or establish CAD acceptance. The native parent project
+item has not been identified; no project status change is claimed.
+
 Task `A08c-NativeSketchOwnerScope` is checking, owned by the Codex implementation worker
 on `codex/native-sketch-owner-scope`. Scope is direct native sketch owner-feature
 metadata and offline protocol validation. Dependency is PR #549 at
