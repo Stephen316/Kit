@@ -1925,7 +1925,7 @@ native qualification and unmeasured archive coverage remain open.
 
 Stephen316 / Codex owns this active readback change on
 `codex/measured-feature-progress`. Project item `PVTI_lADOFJcHKs4BtfoKzhSElP4`
-is In Progress. Delivery depends on [#622](https://github.com/TryUniCAD/Kit/pull/622).
+is In Progress. Delivery [#632](https://github.com/TryUniCAD/Kit/pull/632) depends on [#622](https://github.com/TryUniCAD/Kit/pull/622).
 Exit requires independently checking the complete circle and blind boss
 timelines and rejecting measured-only matches with extra rows. See
 [measured feature progress](../../Changes/Research/Offline/Readback/MeasuredFeatureProgress.md).
