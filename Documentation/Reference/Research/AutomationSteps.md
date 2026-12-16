@@ -1905,7 +1905,7 @@ Temporary-checkout repair: `A08c-CatalogueIntegration` remains checking in [PR #
 
 Stephen316 / Codex owns the bounded SOLIDWORKS refill selector on
 `codex/catalogue-evidence-refill`, project item `PVTI_lADOFJcHKs4BtfoKzhSB0zk`
-(In Progress). Delivery PR pending. Dependencies are the pinned catalogue,
+(In Progress). Delivery [PR #616](https://github.com/TryUniCAD/Kit/pull/616). Dependencies are the pinned catalogue,
 existing controller, retained case identities and owner-controlled native host.
 Exit requires reproducible admission of unseen bounded cases, exclusion of
 repeated native rejection without successful counterevidence, and exhaustion
