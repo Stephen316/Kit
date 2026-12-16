@@ -14,16 +14,16 @@ from types import SimpleNamespace
 
 from CycleContext import Load
 from ExperimentPlan import Admission, Normalize
-from LearnSwitches import Observe, Predict
+from LearnSwitches import Observe, Predict, VerifyTrial
 from OperationFields import Examples, Require, Retained
-from ProgressCapture import Capture, ValidReport
+from ProgressCapture import Admit, Capture, ValidReport
 from ReplayRetained import Candidates, SourceKey
 from RetainedCycle import Clean, Pin, Publish, ReadBytes, ROOT
 from Records import digest
 from SwitchCounterexamples import Rank, ValidateGroups
 
 
-def ReadSwitch(config, evidence, evidence_hash, output, execute):
+def ReadSwitch(config, evidence, evidence_hash, output, mode):
     revision = Pin(ROOT)
     Clean(ROOT, revision)
     guard = config.parent
@@ -72,15 +72,22 @@ def ReadSwitch(config, evidence, evidence_hash, output, execute):
                 and ReadBytes(guard / "Status.json") == raw and ReadBytes(evidence) == prior
                 and Candidates(state, None)[2] == pins, "evidence or guard changed")
     Check()
-    if not execute:
+    if mode == "plan":
         print(json.dumps(result))
         return 0 if status == "native_ready" else 3
     if not (target / "Report.json").exists() and status != "native_ready":
         print(json.dumps(result))
         return 3
-    report = Capture(config, target, request)
+    normalized = Normalize(ctx, request["case"])
+    if mode == "replay":
+        admission = Admit(request["case"], request, normalized, settings["capture_revision"], settings["host_sha256"])
+        Require(Load(target / "Admission.json") == admission and Load(target / "ProgressCaptureRequest.json") == request,
+                "changed admission")
+        report = Load(target / "Report.json")
+    else:
+        report = Capture(config, target, request)
     Check()
-    ValidReport(report, target, Normalize(ctx, request["case"]))
+    ValidReport(report, target, normalized)
     files = {item["file"]:ReadBytes(Path(item["path"])) for item in report["archives"]}
     samples = Examples(report["measurements"], files, digest(report), observer=Observe)
     ValidateGroups([baseline, samples], build)
@@ -94,14 +101,35 @@ def ReadSwitch(config, evidence, evidence_hash, output, execute):
     result.update(status="candidate" if len(ranked["survivors"]) == 1 else "held",
                   reason="independent qualification required" if len(ranked["survivors"]) == 1
                   else "no unique surviving projection", comparison=ranked, report=digest(report))
+    if len(ranked["survivors"]) == 1:
+        step, = ranked["survivors"]
+        binding = dict(owner=gap["owner"], field=gap["field"], scope=gap["scope"], step=step)
+        rule = dict(build=build, rules={key:binding})
+        reserved = [Retained(row, observer=Observe) for row in cases[len(fit):]]
+        ValidateGroups([samples, *reserved], build)
+        known = {source for proof in fit for source in proof["archives"]}
+        checkpoints = {proof["checkpoint"] for proof in fit}
+        proofs = []
+        for group in reserved:
+            Require(all(s["source"] not in known and s["checkpoint"] not in checkpoints for s in group),
+                    "holdout overlaps discovery")
+            verified = VerifyTrial(rule, group)
+            for sample in group:
+                feature = sample["inputs"][gap["owner"]]
+                data = bytearray(feature["data"])
+                data[step["offset"]] ^= step["mask"]
+                Require(Predict(step, dict(feature, data=bytes(data))) is not
+                        sample["truth"][gap["owner"]][gap["field"]], "mutated control accepted")
+            proofs.append(dict(checkpoint=group[0]["checkpoint"], files=verified))
+        result.update(status="verified_projection", reason="retained holdouts agreed", rule=rule, holdouts=proofs)
     Check()
     Publish(target / "SwitchComparison.json", result)
     print(json.dumps(result))
-    return 0 if result["status"] == "candidate" else 3
+    return 0 if result["status"] == "verified_projection" else 3
 
 
 if __name__ == "__main__":
     config, proof, pin, output, mode = sys.argv[1:]
-    Require(mode in ("plan", "capture"), "unknown mode")
+    Require(mode in ("plan", "capture", "replay"), "unknown mode")
     sys.exit(ReadSwitch(Path(config).resolve(strict=True), Path(proof).resolve(strict=True), pin,
-                        Path(output).resolve(), mode == "capture"))
+                        Path(output).resolve(), mode))
