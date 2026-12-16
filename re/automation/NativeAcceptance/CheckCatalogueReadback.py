@@ -61,6 +61,8 @@ def Main():
     parser.add_argument("--checkpoint", required=True, action="append")
     parser.add_argument("--reader-root", type=Path, default=ROOT)
     parser.add_argument("--output", required=True, type=Path)
+    parser.add_argument("--require-inventory", action="store_true",
+                        help="also require an unambiguous full timeline in native order")
     args = parser.parse_args()
     root = args.reader_root.resolve(strict=True)
     run = args.run.resolve(strict=True)
@@ -114,10 +116,12 @@ def Main():
     if timeline is not None:
         report["timeline_inventory_summary"] = timeline
     report["feature_progress"] = InventoryProgress(cases)
+    report["inventory_required"] = args.require_inventory
+    verified = all(row["measured_inventory_verified"] for row in report["feature_progress"].values())
     serialized = json.dumps(report, indent=2, allow_nan=False)
     with args.output.open("x", encoding="utf-8") as stream:
         stream.write(serialized + "\n")
-    return 0 if matched else 3
+    return 0 if matched and (not args.require_inventory or verified) else 3
 
 
 if __name__ == "__main__":
