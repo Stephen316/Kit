@@ -216,6 +216,41 @@ def Readback(config, settings, output, children, attempts):
     return dict(state="starting", summary="projecting challenge archives")
 
 
+def Replay(config, settings, output, children, attempts):
+    child = children.get("retained_replay")
+    if child is not None and child.poll() is None:
+        return dict(state="running", pid=child.pid, summary="comparing retained archives")
+    from DecodeRegistry import Prepare
+    identity, plans, _, bound, _, _ = Prepare(config)
+    Require(bound == settings and identity["revision"] == settings["revision"], "replay configuration changed")
+    token = digest(identity)
+    target = output / ("Replay-" + token)
+    progress = target / "Progress.json"
+    if progress.exists():
+        report = Load(progress)
+        Require(report["status"] == "drained" and all(report[k] == v for k,v in identity.items()),
+                "incomplete or stale retained replay")
+        receipts = {p.name: sha256(ReadBytes(p)).hexdigest() for p in target.glob("*.json") if p != progress}
+        total = sum(len(rows) for _, _, _, rows in plans)
+        counts = report["counts"]
+        compared = counts.get("compared", 0)
+        Require(total and total == len(receipts) == compared + counts.get("held", 0)
+                and digest(receipts) == report["receipts"], "retained replay evidence changed")
+        complete = compared == total and not report["unsupported"] and not report["missing"]
+        return dict(state="drained" if complete else "held", detail=str(progress),
+                    summary=f"{compared}/{total} retained comparisons, {len(report['unsupported'])} unsupported")
+    if target.exists() or attempts.get("retained_replay") == token:
+        return dict(state="held", summary="no progress after retained replay")
+    attempts["retained_replay"] = token
+    Publish(output / "Attempts.json", attempts)
+    with (output / "RetainedReplay.log").open("ab") as log:
+        children["retained_replay"] = subprocess.Popen(
+            [sys.executable, "-B", Path(__file__).with_name("DecodeRegistry.py"), config, target],
+            cwd=ROOT, stdout=log, stderr=subprocess.STDOUT,
+            creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
+    return dict(state="starting", summary="comparing retained archives")
+
+
 def Supervise(config):
     settings = Load(config)
     Clean(ROOT, settings["revision"])
@@ -281,6 +316,15 @@ def Supervise(config):
                     state["workers"]["readback"] = Readback(config, settings, output, children, attempts)
                 except (KeyError, ValueError, TypeError, RuntimeError, OSError) as exc:
                     state["workers"]["readback"] = dict(state="held", summary=str(exc)[:160])
+            if settings.get("retained_replay") is True:
+                workers = state["workers"]
+                if not any(workers[k]["state"] in ("running", "starting", "waiting for native owner")
+                           for k in settings["workers"]):
+                    try:
+                        Require(settings.get("registry"), "retained replay needs a registry")
+                        workers["retained_replay"] = Replay(config, settings, output, children, attempts)
+                    except (KeyError, ValueError, TypeError, RuntimeError, OSError, subprocess.CalledProcessError) as exc:
+                        workers["retained_replay"] = dict(state="held", summary=str(exc)[:160])
             advice = guard / "ResearchAdvice.sqlite3"
             calls = 0
             if advice.exists():

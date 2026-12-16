@@ -133,7 +133,7 @@ def Compare(task):
     return digest(identity), record
 
 
-def Run(config, output):
+def Prepare(config):
     revision = Pin(ROOT)
     Clean(ROOT, revision)
     settings = Load(config)
@@ -180,10 +180,21 @@ def Run(config, output):
     if recipes.get("mirror-body"):
         plans.append(("operation/mirror-body", "mirror", dict(reader=sdk, revision=revision), recipes["mirror-body"]))
     unsupported = sorted(set(recipes) - {key.split("/")[-1] for key, _, _, _ in plans})
+    identity = dict(revision=revision, reader=sdk, registry=digest(registry), sources=pins,
+                    operations=digest(operations), unsupported=unsupported)
+    return identity, plans, reader, settings, registry, operations
+
+
+def Run(config, output):
+    identity, plans, reader, settings, registry, operations = Prepare(config)
+    guard = config.parent
+    index = Path(settings["output"]) / "Rules.json"
+    revision, sdk, pins, unsupported = (identity[k] for k in ("revision","reader","sources","unsupported"))
     output.mkdir(exist_ok=False)
+    receipts = {}
     counts = Counter()
     coverage = defaultdict(Counter)
-    summary = dict(revision=revision, reader=sdk, registry=digest(registry), sources=pins, operations=digest(operations), unsupported=unsupported,
+    summary = dict(**identity,
                    native_acceptance="not_established", coverage=coverage, counts=counts, status="running")
     tasks = ((key, worker, rule, rows[i]) for i in range(max(len(rows) for _, _, _, rows in plans))
              for key, worker, rule, rows in plans if i < len(rows))
@@ -203,13 +214,14 @@ def Run(config, output):
                 path = output / (token + ".json")
                 Require(not path.exists(), "duplicate rule and source")
                 Publish(path, record)
+                receipts[path.name] = sha256(ReadBytes(path)).hexdigest()
             Publish(output / "Progress.json", summary)
     Clean(ROOT, revision)
     Clean(reader, sdk)
     Require(Load(config) == settings and Load(index) == registry == Index(settings, guard)
             and Operations(settings, guard, pins, sdk) == operations
             and Candidates(Load(guard / "Status.json"), None)[2] == pins, "evidence changed")
-    summary.update(status="drained", missing=[key for key, _, _, rows in plans if not rows])
+    summary.update(status="drained", receipts=digest(receipts), missing=[key for key, _, _, rows in plans if not rows])
     Publish(output / "Progress.json", summary)
     return 3 if unsupported or counts["held"] or summary["missing"] else 0
 
