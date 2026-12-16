@@ -36,7 +36,7 @@ KValidateSolid = CastValue(
 )
 
 
-# the authored thin-wall witness preserves measurements from the opposite-direction native run
+# the retained measurement proves the outward wall direction survives native rebuild
 def ReadThinRevolve() -> None:
     EvidencePath = KSourceRoot / "re/solidworks/authoring/ThinRevolveDirection.json"
     Evidence = loads(EvidencePath.read_bytes())
