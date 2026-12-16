@@ -8,4 +8,4 @@ the operand finding.
 Use the typed reference, owning scalar, operand index and shared stream
 provenance together. Keep the token for traceability. The separate circle
 construction mismatch still requires a profile-membership measurement.
-See the [reader evidence change](../../../../Changes/Research/Readers/SolidWorks/RadialOperandEvidence.md).
+See the [reader evidence change](../../../../Changes/Research/Readers/SolidWorks/Readback/RadialOperandEvidence.md).

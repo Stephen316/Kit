@@ -73,7 +73,7 @@ The command reads existing decoded JSON and reports every pair.
 It copies the first folder's original JSON to `NewComparison/unified/` for each pair that compares equal at zero tolerance with no unresolved issues.
 See the [comparison procedure](CompareDecodedDocuments.md) for pairing rules, reports and exit codes.
 
-The [SOLIDWORKS radial operand check](../Changes/Research/Readers/SolidWorks/RadialOperandEvidence.md)
+The [SOLIDWORKS radial operand check](../Changes/Research/Readers/SolidWorks/Readback/RadialOperandEvidence.md)
 uses the typed circle binding to distinguish an interpreted operand from
 its retained raw token in offline reader evidence.
 
