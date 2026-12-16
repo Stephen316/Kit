@@ -1,6 +1,8 @@
 # Bounded catalogue refill
 
-The SOLIDWORKS research guard can now select unused cases from the existing
+[Retained-first admission](RetainedFirst.md) supersedes the original case-only selection below.
+
+The original SOLIDWORKS research guard could select unused cases from the existing
 three-value recipe grids. It tries qualification, discovery and holdout in
 that order, keeps the P05 and cut-revolve exclusions, and round-trips each
 selection through the catalogue validator. Each cohort uses one mode and at

@@ -15,16 +15,39 @@ from InferenceGrid.Authoring.BuildAuthorPlan import BuildAuthorPlan
 from InferenceGrid.Authoring.ReadCases import MakeCase
 
 
+def Plan(entry):
+    raw = (Path(entry["run"]) / "AuthoringPlan.json").read_bytes()
+    if sha256(raw).hexdigest() != entry["hashes"]["AuthoringPlan.json"]:
+        raise ValueError("refill plan changed")
+    return json.loads(raw)
+
+
+def PendingHolds(entries):
+    prior = set()
+    held = {}
+    for entry in entries:
+        samples = Plan(entry)["samples"].values()
+        features = [sample["feature"] for sample in samples]
+        if (not entry.get("settled") and not entry.get("started") and not entry.get("historical")
+                and not entry.get("launches") and not entry.get("adopt_process")):
+            repeats = sorted(feature for feature, count in Counter(features).items()
+                             if feature in prior or count > 1)
+            if repeats:
+                held[entry["name"]] = repeats
+        prior.update(features)
+    return held
+
+
 def ReadHistory(Entries, Revision):
     seen = set()
+    features = defaultdict(Counter)
     accepted = set()
     failures = defaultdict(dict)
     for entry in Entries:
         directory = Path(entry["run"])
-        raw = (directory / "AuthoringPlan.json").read_bytes()
-        if sha256(raw).hexdigest() != entry["hashes"]["AuthoringPlan.json"]:
-            raise ValueError("refill plan changed")
-        plan = json.loads(raw)
+        plan = Plan(entry)
+        for sample in plan["samples"].values():
+            features[sample["feature"]]["planned"] += 1
         seen.update(plan["samples"])
         report = directory / "CatalogueResult.json"
         if plan["source_revision"] != Revision or not report.exists():
@@ -33,7 +56,9 @@ def ReadHistory(Entries, Revision):
         if result["plan_sha256"] != plan["inputs_sha256"]:
             raise ValueError("refill evidence refers to another plan")
         for identity, sample in result["samples"].items():
-            recipe = plan["samples"][identity]["case"]["recipe"]
+            planned = plan["samples"][identity]
+            features[planned["feature"]][sample["status"]] += 1
+            recipe = planned["case"]["recipe"]
             if sample.get("native_rejection") and sample["status"] == "failed":
                 failures[recipe][identity] = sample["native_rejection"]
             elif sample.get("native_verified") is True or sample["status"] in (
@@ -47,22 +72,23 @@ def ReadHistory(Entries, Revision):
         reason, count = Counter(reasons.values()).most_common(1)[0]
         if count >= 2:
             holds[recipe] = {"reason": reason, "distinct_cases": count}
-    return seen, holds
+    return seen, holds, dict(features)
 
 
-def NextGrid(Catalogue, Revision, Entries, Reserved, Excluded):
-    seen, holds = ReadHistory(Entries, Revision)
+def NextGrid(Catalogue, Revision, Entries, Reserved, Excluded, Prepared=()):
+    seen, holds, features = ReadHistory(Entries, Revision)
     seen.update(Reserved)
     blocked = set(Excluded).union(holds)
-    diagnostics = {"source_revision": Revision, "holds": holds, "excluded": sorted(Excluded)}
+    diagnostics = {"planned_features": features, "source_revision": Revision, "holds": holds, "excluded": sorted(Excluded)}
     for mode in ("qualification", "discovery", "holdout"):
         plan = BuildAuthorPlan(
             {"solidworks": Catalogue}, Revision, ModeValue=mode, GridValue="three-values"
         )
         groups = defaultdict(list)
+        selected_features = set(features).union(Prepared)
         for identity, sample in plan["samples"].items():
             case = sample["case"]
-            if identity in seen or case["recipe"] in blocked:
+            if sample["feature"] in selected_features or identity in seen or case["recipe"] in blocked:
                 continue
             override = {
                 "application": "solidworks",
@@ -74,6 +100,7 @@ def NextGrid(Catalogue, Revision, Entries, Reserved, Excluded):
             if rebuilt != sample:
                 raise ValueError("refill case did not round-trip through the authoring validator")
             groups[case["recipe"]].append((identity, override))
+            selected_features.add(sample["feature"])
         if groups:
             selected = []
             for index in range(max(map(len, groups.values()))):

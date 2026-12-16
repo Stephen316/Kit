@@ -1914,3 +1914,15 @@ separate open requirements.
 
 Use the [bounded selector and offline check](../../Changes/Research/Supervisor/Catalogue/Scheduling/EvidenceRefill.md)
 for this guard. Job totals cannot authorize another case after the recipe grid is exhausted.
+
+## A08b-RetainedFirst
+
+Status is active. Stephen316 / Codex owns replay and automatic capture admission
+on `codex/retained-first`, project item `PVTI_lADOFJcHKs4BtfoKzhSDbbY`
+verified In Progress. Delivery PR pending. Builds on [PR #616](https://github.com/TryUniCAD/Kit/pull/616)
+and requires original controller receipts and sealed plans. Exit requires
+coverage of all available retained families, changed-input refusal and
+a demonstrated stop before the next unstarted repeat cohort. Existing
+supervisors keep ownership of launched work. The
+[retained replay guide](../../Changes/Research/Supervisor/Catalogue/Scheduling/RetainedFirst.md)
+describes the separate investigation and qualification steps.

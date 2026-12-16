@@ -27,7 +27,7 @@ def Prepare(source, output):
     cases=selection['cases']
     mode=selection['mode']
     if not cases:
-        state['admission_wait']='bounded grids exhausted; review retained findings before further capture'
+        state['admission_wait']='no untouched executable scope; investigate retained evidence'
         return False
     cohort_root,cohort_pin,selected_host,actual_host=successor_inputs(mode,selected_host,host_receipt)
     if cohort_pin!=pin or cohort_root!=root:
@@ -43,6 +43,18 @@ def Prepare(source, output):
             or sorted(sealed['samples'])!=sorted(selection['identities'])):
         raise ValueError('prepared cohort differs from selected evidence')
     entry={'generated_host':""")
+    text = text.replace("    state['adopted_supervisors']=adopted", """    parked=PendingHolds(entries)
+    state['retained_feature_holds']=parked
+    state['held_capture_batches']=sum(entry['counts']['capture_pending'] for entry in entries if entry['name'] in parked)
+    state['adopted_supervisors']=adopted""")
+    text = text.replace("and entry['name'] not in children]", "and entry['name'] not in children and entry['name'] not in parked]")
+    text = text.replace("for entry in entries if not entry['settled'])",
+                        "for entry in entries if not entry['settled'] and entry['name'] not in parked)")
+    text = text.replace("def save():", """def save():
+    if 'parked' in globals():
+        state['pending_capture_batches']=sum(entry['counts']['capture_pending'] for entry in entries if not entry['settled'] and entry['name'] not in parked)""")
+    if "and entry['name'] not in children and entry['name'] not in parked]" not in text:
+        raise ValueError("guard admission did not match")
     compile(text, str(output), "exec")
     with output.open("x", encoding="utf-8", newline="\n") as stream:
         stream.write(text)
