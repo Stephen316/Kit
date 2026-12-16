@@ -46,7 +46,7 @@ def Infer(row, plan):
             doc = open_document(raw, source_format="solidworks.sldprt", strict=True,
                                 include_brep=False, include_tessellation=False)
             owner, = [f for f in doc.feature_timeline if f.id == item["owner"]]
-            span, = owner.provenance.spans
+            span, = [s for s in owner.provenance.spans if s.record_kind == "feature-record"]
             data = SldprtArchive.from_bytes(raw).streams[span.stream]
             scalar = item["values"][name]
             needle = struct.pack("<d", scalar["value"])

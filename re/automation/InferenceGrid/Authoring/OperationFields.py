@@ -140,9 +140,9 @@ def RecoverLength(source, step, parameter, policy):
     from convert.adapters.solidworks.Core.Native import ParseNames, ParseScalars
     if (step.attributes.get("native_type") != "Extrusion" or parameter.value.unit != "mm"
             or parameter.attributes.get("native_role") != "unresolved"
-            or parameter.name not in policy or len(step.provenance.spans) != 1):
+            or parameter.name not in policy or step.provenance is None):
         return None
-    span, = step.provenance.spans
+    span, = [s for s in step.provenance.spans if s.record_kind == "feature-record"]
     if (span.record_kind != "feature-record" or span.stream != "Contents/Config-0-ResolvedFeatures"
             or tuple(parameter.provenance.spans) != (span,)):
         return None

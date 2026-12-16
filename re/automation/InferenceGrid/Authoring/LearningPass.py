@@ -35,6 +35,11 @@ def LearnPass(ctx):
         active = {}
         index = directory / "Enabled.json"
         recipes = sorted(ctx.recipes, key=lambda key: (len(ctx.recipes[key]), key))
+        selection = ctx.config.get("recipes")
+        if selection is not None:
+            Require(isinstance(selection, list) and selection and set(selection) <= FIELDS.keys()
+                    and set(selection) <= set(recipes), "invalid learning scope")
+            recipes = [key for key in recipes if key in selection]
         for key in recipes:
             if key in operations:
                 continue

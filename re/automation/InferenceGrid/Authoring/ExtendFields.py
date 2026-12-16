@@ -21,6 +21,7 @@ from RetainedCycle import Publish
 
 # The semantic target comes from a native API operation rather than from the authored input.
 FIELDS = {
+    "hole-simple": ("diameter_m", "m", "Cut"),
     "move-body": ("translation_x_m", "m", "Body-Move/Copy"),
     "scale-body": ("factor", "1", "Scale"),
 }
@@ -28,6 +29,17 @@ FIELDS = {
 
 def Measurement(recipe, reopened):
     operation = reopened["operation"]
+    if recipe == "hole-simple":
+        Require(reopened["type"] == "SketchHole" and operation["kind"] == "simple_hole"
+                and operation["type"] in (0, 1)
+                and (operation["depth_m"] > 0 if operation["type"] == 0 else operation["depth_m"] == 0)
+                and operation["reverse_direction"] is False and operation["draft"] is False
+                and operation["feature_scope"] is True and operation["auto_select"] is False
+                and operation["scope_body_count"] == 1, "outside simple hole scope")
+        value = operation["diameter_m"]
+        Require(type(value) in (float, int) and math.isfinite(value) and value > 0,
+                "invalid measured hole diameter")
+        return float(value)
     if recipe == "move-body":
         x, y, z = operation["translation_m"]
         Require(operation["kind"] == "move_body" and operation["transform_type"] == 1
@@ -109,6 +121,34 @@ def Evidence(row):
     return measured["exact_application_build"], digest(record), results
 
 
+def HoleProfile(document, owner):
+    attrs = owner.attributes
+    profile_id = attrs.get("profile_native_id")
+    Require(attrs.get("native_type") == "Cut" and attrs.get("family_code") == 458
+            and attrs.get("operation_code") == 2 and profile_id is not None
+            and profile_id in attrs.get("native_dependencies", ()), "expected linked sketch hole")
+    profiles = [step for step in document.feature_timeline
+                if step.attributes.get("native_object_id") == profile_id]
+    Require(len(profiles) == 1 and profiles[0].attributes.get("native_type") == "Sketch",
+            "expected one owned hole profile")
+    profile, = profiles
+    drivers = [parameter for parameter in document.parameters if parameter.owner_id == profile.id
+               and parameter.attributes.get("dimension_kind") == "diameter"]
+    Require(len(drivers) == 1, "expected one hole diameter driver")
+    driver, = drivers
+    operands = driver.attributes.get("native_operands", ())
+    Require(driver.attributes.get("native_role") == "driving"
+            and driver.attributes.get("native_unit") == "m"
+            and len(operands) == 1 and operands[0].get("kind_code") == 33082
+            and operands[0].get("entity_index") == 0
+            and driver.provenance is not None and len(driver.provenance.spans) == 1,
+            "hole diameter lacks its circular owner")
+    scalar, = driver.provenance.spans
+    Require(scalar.record_kind == "dimension-scalar" and scalar.length == 8,
+            "expected typed hole diameter scalar")
+    return profile, scalar
+
+
 def Record(raw, recipe):
     from convert import open_document
     from convert.adapters.solidworks import SldprtArchive
@@ -120,13 +160,19 @@ def Record(raw, recipe):
     owner, = features
     Require(owner.attributes.get("native_type") == FIELDS[recipe][2] and owner.provenance is not None
             and len(owner.provenance.spans) == 1, "feature ownership differs")
-    span, = owner.provenance.spans
+    record, anchor = HoleProfile(document, owner) if recipe == "hole-simple" else (owner, None)
+    Require(record.provenance is not None and len(record.provenance.spans) == 1,
+            "expected one field record")
+    span, = record.provenance.spans
     Require(span.record_kind == "feature-record" and span.stream == "Contents/Config-0-ResolvedFeatures",
             "expected resolved feature record")
     stream = SldprtArchive.from_bytes(raw).streams[span.stream]
     Require(0 < span.length <= 1024 * 1024 and 0 <= span.offset <= len(stream) - span.length,
             "invalid feature span")
-    return owner.id, span, stream[span.offset:span.offset + span.length]
+    if anchor is not None:
+        Require(anchor.stream == span.stream and span.offset <= anchor.offset <= span.offset + span.length - 8,
+                "hole diameter crossed the owned profile record")
+    return owner.id, span, stream[span.offset:span.offset + span.length], anchor
 
 
 def Positions(data, value):
@@ -146,13 +192,14 @@ def Decode(rule, raw, build):
     desc = rule["bindings"][field]
     Require(desc["encoding"] == "f64le" and desc["unit"] == unit and desc["native_type"] == native_type,
             "unsupported binding")
-    owner, span, data = Record(raw, recipe)
+    owner, span, data, anchor = Record(raw, recipe)
     offsets = desc["relative_offsets"].get(str(span.length), [])
     Require(len(offsets) >= 2 and sorted(set(offsets)) == offsets
             and all(type(offset) is int and 0 <= offset <= len(data) - 8 for offset in offsets),
             "unsupported record length or scalar copies")
+    Require(anchor is None or anchor.offset - span.offset in offsets, "missing hole diameter driver copy")
     value = struct.unpack_from("<d", data, offsets[0])[0]
-    Require(math.isfinite(value) and value != 0 and (recipe != "scale-body" or value > 0)
+    Require(math.isfinite(value) and value != 0 and (recipe == "move-body" or value > 0)
             and all(data[offset:offset + 8] == data[offsets[0]:offsets[0] + 8] for offset in offsets),
             "operation scalar copies disagree")
     return {field: dict(value=value, unit=unit, owner=owner, stream=span.stream,
@@ -195,8 +242,10 @@ def Learn(key, rows, folder):
         Require(len(prior_hashes) == len(files), "duplicate training archives")
         by_length = {}
         for raw, _, value in files:
-            _, span, data = Record(raw, key)
+            _, span, data, anchor = Record(raw, key)
             offsets = Positions(data, value)
+            Require(anchor is None or anchor.offset - span.offset in offsets,
+                    "measured diameter differs from the owned driver")
             if span.length in by_length:
                 by_length[span.length] &= offsets
             else:
