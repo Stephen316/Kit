@@ -2010,7 +2010,8 @@ remain open. Delivery branch is `codex/auto-resolve` above #642.
 
 ### A08b-SwitchChallengeAuthoring
 
-Stephen316 / Codex owns `codex/sw-auto-refill`, stacked on #643,
+Stephen316 / Codex owns [PR #647](https://github.com/TryUniCAD/Kit/pull/647)
+on `codex/sw-auto-refill`, stacked on #643,
 under the same In Progress item `PVTI_lADOFJcHKs4BtfoKzhSDbbY`.
 Scope: expose the existing typed fillet tangent variant and independent signed
 offset/direction controls through ProgressCapture, with offline process planning.
@@ -2019,3 +2020,6 @@ No native resource is claimed. Native calls and supervisor changes are excluded.
 Exit: real preparation processes preserve independent controls and reject unsupported
 requests; current-head CI and configured review remain delivery gates.
 Native switch evidence, decoder promotion and production acceptance remain open.
+The [source-bound offline receipt](../../../re/automation/Acceptance/SwitchChallenge/Offline.json)
+records 16 passing process checks on Python 3.14.6: six switch cases and ten refusals.
+The pre-existing EvidenceRefill.py edit remains outside this delivery.
