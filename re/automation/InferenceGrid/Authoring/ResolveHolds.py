@@ -56,7 +56,30 @@ def Resolve(ctx, recipe, failure, report, progress):
             "unsupported hold")
     train = Trial(ctx, rows[index])
     rule = Compile(train)
-    candidate = dict(rule=rule, recipe=recipe, origin=failure, pins=ctx.config["pins"], snapshot=ctx.snapshot)
+    fit = 1
+    rejected = []
+    for row in rows[index+1:]:
+        challenge = Trial(ctx, row)
+        try:
+            for sample in challenge:
+                Apply(rule, sample["fields"], sample["build"], measured=True)
+        except ValueError as exc:
+            if str(exc) != "compiled ownership check failed":
+                raise
+            revised = Compile(train + challenge)
+            Require(set(revised["code"]) == set(rule["code"]) and revised != rule, "no distinct refinement")
+            for key, step in rule["code"].items():
+                next_step = revised["code"][key]
+                Require({**step, "copies":next_step["copies"]} == next_step
+                        and set(next_step["copies"]) <= set(step["copies"]), "inconsistent ownership")
+            rejected.append(dict(rule=rule, counterexample=SourceKey(row)))
+            rule = revised
+            train += challenge
+            fit += 1
+            continue
+        break
+    candidate = dict(rule=rule, recipe=recipe, origin=failure, pins=ctx.config["pins"], snapshot=ctx.snapshot,
+                     rejected=rejected, fit=fit)
     for key, step in rule["code"].items():
         sample = next(s for s in train if key in s["fields"])
         fields = sample["fields"]
@@ -78,7 +101,7 @@ def Resolve(ctx, recipe, failure, report, progress):
     receipts = []
     remaining = rows[index:]
     for i, row in enumerate(remaining):
-        samples = train if not i else Trial(ctx, row)
+        samples = Trial(ctx, row)
         checkpoint, = {s["checkpoint"] for s in samples}
         Require(checkpoint not in checkpoints and len(samples)>=3, "missing disjoint evidence")
         checkpoints.add(checkpoint)
@@ -94,8 +117,8 @@ def Resolve(ctx, recipe, failure, report, progress):
             files += 1
             measurements += len(sample["fields"])
         for k, observed in local.items():
-            if not i:
-                values[k] = observed
+            if i < fit:
+                values[k].update(observed)
             elif len(observed) >= 2 and observed.isdisjoint(values[k]):
                 holdouts[k].add(checkpoint)
         receipts.append(dict(identity=list(SourceKey(row)), proof=digest(samples)))
