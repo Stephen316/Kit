@@ -2047,3 +2047,7 @@ The pre-existing EvidenceRefill.py edit remains outside this delivery.
 combines #646 and #647 with the retained comparison stack through #649.
 Offset reversal remains held by the Run37 scope restriction. Do not treat
 that restriction as a successful comparison.
+
+[Registered tangent readback](../../Changes/Research/Supervisor/Catalogue/Scheduling/RegisteredTangentReadback.md)
+extends SW-AUTO-PIPELINE after #651. Use the independent native operation
+measurement for every saved variation.
