@@ -22,7 +22,7 @@ def Index(settings, guard):
     Require(not (guard / "Stop.json").exists()
             and sha256(ReadBytes(guard / "Status.json")).hexdigest() == settings["snapshot"], "owner changed")
     result = {}
-    for name in ("learning", "diameter", "precision"):
+    for name in ("learning", "diameter", "precision", "resolved", "switches"):
         if name not in settings["workers"]:
             continue
         spec = settings["workers"][name]
@@ -30,14 +30,40 @@ def Index(settings, guard):
         if not progress.exists():
             continue
         state = Load(progress)
-        if state["status"] != "drained":
+        if state["status"] != "drained" and not (name == "switches" and state["status"]=="learning"
+                                                and state.get("active")):
             continue
         folder = Path(spec["receipts"])
         enabled = Load(folder / "Enabled.json")
+        if name == "switches" and state["status"]=="learning":
+            enabled = {k:v for k,v in enabled.items() if k in state["active"]}
         Require(set(enabled) == set(state["active"]), "changed rule roster")
         for key, entry in enabled.items():
-            Require(key not in result and Path(key).name == key, "ambiguous rule")
-            if name == "precision":
+            Require(Path(key).name == key, "ambiguous rule")
+            slot = key
+            if name == "resolved":
+                parent = Load(Path(settings["workers"]["dimensions"]["progress"]))
+                if digest(parent["held"]) != state["trigger"]:
+                    continue
+                Require(Path(entry["proof"]).name == entry["proof"], "invalid resolution path")
+                path = folder / entry["proof"]
+                proof = Load(path)["proof"]
+                candidate = proof["candidate"]
+                Require(sha256(ReadBytes(path)).hexdigest()==entry["sha256"]
+                        and candidate["recipe"] == key and candidate["origin"] == parent["held"][key]
+                        and candidate["pins"]["runner"] == spec["revision"]
+                        and candidate["snapshot"] == settings["snapshot"] and candidate["rule"] == entry["rule"]
+                        and proof["holdouts"] and min(proof["holdouts"].values())>=2, "stale resolution")
+                rule = entry["rule"]
+            elif name == "switches":
+                path = folder / (key+".switches.json")
+                proof = Load(path)
+                Require(proof["status"]=="active" and proof["holdouts"]>=3
+                        and proof["rule"] == entry["rule"] and sha256(ReadBytes(path)).hexdigest()==entry["receipt"]
+                        and state["pins"]["runner"]==spec["revision"], "stale switch rule")
+                rule = entry["rule"]
+                slot = "switch/"+key
+            elif name == "precision":
                 record = Load(folder / (key + ".json"))
                 Require(record["projection"] == entry == state["active"][key] and entry["cases"] >= 6
                         and entry["recovered"] > 0 and entry["candidate"]["pins"]["runner"] == spec["revision"],
@@ -50,7 +76,8 @@ def Index(settings, guard):
                         and Load(report)["rule"] == entry["rule"] and state["active"][key]["holdouts"] >= 2
                         and state["pins"]["runner"] == spec["revision"], "missing learned proof")
                 rule = entry["rule"]
-            result[key] = dict(worker=name, revision=spec["revision"], rule=digest(rule))
+            Require(slot not in result, "duplicate projection")
+            result[slot] = dict(worker=name, revision=spec["revision"], rule=digest(rule))
     return dict(snapshot=settings["snapshot"], config=digest(settings), rules=result,
                 native_acceptance="not_established")
 
@@ -67,7 +94,7 @@ def Project(config, key, source, build):
     args = config.parent / spec["config"]
     script = root / "re/automation/InferenceGrid/Authoring" / spec["script"]
     Require(sha256(ReadBytes(args)).hexdigest() == spec["config_sha256"]
-            and script.name in ("LearningPass.py", "RecoverLengths.py"), "changed worker")
+            and script.name in ("LearningPass.py", "RecoverLengths.py", "ResolveHolds.py", "LearnSwitches.py"), "changed worker")
     Clean(root, item["revision"])
     projected = json.loads(subprocess.check_output([sys.executable, "-B", script, args, key,
                                                   source.resolve(strict=True), build], cwd=root))

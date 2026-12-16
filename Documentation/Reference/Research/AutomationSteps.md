@@ -1987,3 +1987,17 @@ independent measurements and unchanged-input suppression.
 passed 23 new native saves, 80 non-training hole reads and 580 offset-start
 file checks. Default startup preserved the capture claims. P01 through P04
 remain under measurement. Mirror and up-to target identity remain open.
+
+## A08b-AutoResolve
+
+Stephen316 / Codex owns `codex/auto-resolve` on In Progress item
+`PVTI_lADOFJcHKs4BtfoKzhSDbbY` after #642. Resolve withdrawn dimensions,
+infer operation switches, and recheck candidates against independent files.
+The earlier major-arc and display controls leave both revolve directions
+numerically distinct. Inspect retained baselines and edits first. Only if
+they lack an exactly equal pair and the previous gain revalidates, admit
+one equal pair and edit each direction independently. Require two distinct
+owned offsets, native values and rejection of swapped bindings. Stop on
+any refusal, prior admission or verified outcome. Retain all other holds.
+Exit requires independent holdouts, automatic withdrawal on contradiction,
+and an unchanged-input stop. Production qualification stays separate.

@@ -105,7 +105,15 @@ def Compare(ctx, folder, request, report, plan):
                 "minor arc explanation survived")
     if len(plan["bindings"]) == 2:
         first, second = (math.degrees(primary["observed"][key]) for key in ("angle1_rad","angle2_rad"))
-        Require(first != second and ("major" in request or round(first,2) == round(second,2)), "display control missing")
+        if request.get("paired"):
+            Require(first == second and all(any(r["observed"][changed] != primary["observed"][changed]
+                    and r["observed"][fixed] == primary["observed"][fixed] for r in rows)
+                    for changed,fixed in (("angle1_rad","angle2_rad"),("angle2_rad","angle1_rad"))),
+                    "no independent edits from identical initial angles")
+            a,b = (primary["values"][plan["bindings"][k]] for k in ("angle1_rad","angle2_rad"))
+            Require(a["offset"] != b["offset"], "shared direction scalar")
+        else:
+            Require(first != second and ("major" in request or round(first,2) == round(second,2)), "display control missing")
         try:
             Verify(dict(plan, bindings={"angle1_rad":"D2", "angle2_rad":"D1"}), rows)
         except ValueError as exc:

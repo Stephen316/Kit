@@ -16,10 +16,13 @@ import sys
 def Prepare(source, output, runner):
     raw = source.read_bytes()
     adaptive = sha256(raw).hexdigest() == "765ccebb89c85640251d95cff9e012d64c28e38686a5a9ee16c6010864698d26"
-    if not adaptive and sha256(raw).hexdigest() != "c5e8a7e72949b73ff4572dd21c5edfa08838a2174deed2496cdecf316c42914a":
+    resolving = sha256(raw).hexdigest() == "cb876231e94b6672093600bf4eb7b7f2f2473fded31e82a9dd918233383e5da7"
+    if not resolving and not adaptive and sha256(raw).hexdigest() != "c5e8a7e72949b73ff4572dd21c5edfa08838a2174deed2496cdecf316c42914a":
         raise ValueError("unexpected field cycle launcher")
     runner = runner.resolve(strict=True)
     config = source.parent / ("DefaultResearch.json" if adaptive else "ResearchSupervisor.json")
+    if resolving:
+        config = source.parent / "ResolutionSupervisor.json"
     settings = json.loads(config.read_bytes())
     revision = settings["revision"]
     relative = "re/automation/InferenceGrid/Authoring/SuperviseResearch.py"

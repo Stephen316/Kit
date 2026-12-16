@@ -79,6 +79,13 @@ def Summary(name, report):
         return f"{report.get('files',0)} files replayed, {report.get('verified_cases',0)} measured cases"
     if name == "operations":
         return f"{len(report.get('rules',{}))} recipes, {report.get('deployed_files',0)} subsequent files"
+    if name == "resolved":
+        solved = report.get("active",{})
+        return f"{len(solved)} recovered groups, {sum(x['projected'] for x in solved.values())} depth reads, {len(report.get('held',{}))} held"
+    if name == "switches":
+        return f"{len(report.get('active',{}))} rule sets, {len(report.get('held',{}))} gaps"
+    if name == "experiments":
+        return f"{report.get('planned',0)} discriminators, {report.get('attempted',0)} repeats suppressed"
     if name == "dimensions":
         return f"{report.get('files',0)} files, {report.get('measurements',0)} driving lengths, {len(report.get('held',{}))} held"
     if name == "precision":
@@ -107,9 +114,16 @@ def Work(name, spec, guard, directory, children, attempts, token, observed):
     if Busy(Path(spec["lock"])):
         observed.add(name)
         return dict(result, state="running")
-    if name in ("native", "arcs") and Busy(guard / "ProgressCapture/Owner.sqlite3"):
+    if name in ("native", "arcs", "experiments") and Busy(guard / "ProgressCapture/Owner.sqlite3"):
         return dict(result, state="waiting for native owner")
-    terminal = report.get("status") in ("drained", "active", "held")
+    trigger = None
+    if name == "resolved":
+        trigger = digest(Load(Path(spec["parent"]))["held"])
+    if name == "experiments":
+        from DispatchEvidence import Trigger
+        trigger = Trigger(Load(guard / spec["config"]))
+    terminal = (report.get("status") in ("drained", "active", "held")
+                and (trigger is None or report.get("trigger")==trigger))
     if terminal and (name in observed or report.get("snapshot") == token or spec.get("snapshot") == token):
         return dict(result, state=report["status"])
     if name in ("repair", "draft") and not report:
@@ -123,6 +137,8 @@ def Work(name, spec, guard, directory, children, attempts, token, observed):
                                 for p in Path(spec["receipts"]).glob("*/ProgressCaptureRequest.json")):
         return dict(result, state="held", detail="inspect outstanding native admission")
     marker = dict(snapshot=token, revision=spec["revision"], count=count)
+    if trigger is not None:
+        marker["trigger"] = trigger
     if attempts.get(name) == marker:
         return dict(result, state="held", detail="no progress after recovery")
     attempts[name] = marker

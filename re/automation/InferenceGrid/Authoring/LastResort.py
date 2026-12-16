@@ -10,6 +10,7 @@ import json
 import os
 import re
 import sqlite3
+import subprocess
 import time
 from contextlib import closing
 from hashlib import sha256
@@ -30,6 +31,11 @@ REASONS = {
     "refuted": "Independent measurements contradicted the candidate interpretation.",
     "insufficient_discrimination": "The captured variations do not distinguish competing field interpretations.",
     "needs-distinguishing-evidence": "Known operation effects still lack a discriminating control.",
+}
+QUESTIONS = {
+    "dimension": "Which encoding or ownership rule could explain this measured driving dimension, and which edit would falsify it?",
+    "operation": "Which single reproducible native CAD control best distinguishes explanations for this field?",
+    "reference": "Which single native CAD control distinguishes stored selection identity from geometric coincidence?",
 }
 PROBES = {"discovery_cases", "holdout_cases", "varied_fields", "candidate_count"}
 
@@ -66,6 +72,9 @@ def VerifyFinding(finding, folder):
             report.get(key) != finding[key] or type(report.get(key)) is not type(finding[key]) for key in keys
         ):
             return None
+        kind = report.get("field_kind", "operation")
+        if kind not in QUESTIONS or kind != finding.get("field_kind", "operation"):
+            return None
         counts = report.get("counts", {})
         if not isinstance(counts, dict):
             return None
@@ -81,7 +90,7 @@ def VerifyFinding(finding, folder):
             return None
         if reason == "refuted" and safe.get("holdout_cases", 0) < 1:
             return None
-        return source, safe
+        return source, safe, kind
     except (OSError, KeyError, TypeError, ValueError):
         return None
 
@@ -120,7 +129,7 @@ def Finish(ledger, key, result):
                 raise ValueError("advice reservation changed")
 
 
-def Advise(config: Path, folder: Path, finding: dict):
+def Advise(config: Path, folder: Path, finding: dict, *, current=None):
     # The long-lived config directory owns one cumulative budget across evidence epochs.
     config = config.absolute()
     folder = folder.resolve(strict=True)
@@ -132,7 +141,7 @@ def Advise(config: Path, folder: Path, finding: dict):
     verified = VerifyFinding(finding, folder)
     if verified is None:
         return Outcome("insufficient_evidence")
-    source, counts = verified
+    source, counts, kind = verified
     if not isinstance(advice, dict) or set(advice) != {"provider", "auth", "model", "max_calls"}:
         raise ValueError("advice requires explicit provider, auth, model and max_calls")
     if (
@@ -158,6 +167,8 @@ def Advise(config: Path, folder: Path, finding: dict):
 
     def Current():
         try:
+            if current is not None:
+                current()
             return (
                 not (config.parent / "Stop.json").exists()
                 and ReadBytes(config, 64 * 1024) == raw
@@ -165,7 +176,7 @@ def Advise(config: Path, folder: Path, finding: dict):
                 and source.resolve(strict=True) == source
                 and sha256(ReadBytes(source, 256 * 1024)).hexdigest() == evidence
             )
-        except (OSError, ValueError):
+        except (OSError, RuntimeError, ValueError, subprocess.CalledProcessError):
             return False
 
     if not Current():
@@ -186,8 +197,7 @@ def Advise(config: Path, folder: Path, finding: dict):
     })
     packet = {
         "model": advice["model"],
-        "question": "Which single reproducible native CAD control best distinguishes explanations for this field? "
-                    "Describe a measurement, with no executable code, external dependencies or file access.",
+        "question": QUESTIONS[kind] + " Describe a measurement. Omit executable code, external dependencies and file access.",
         "discovery_summary": f"Public SOLIDWORKS catalogue recipe: {feature}. {REASONS[reason]} "
                              f"Deterministic evidence counts: {canonical(counts)}.",
     }
@@ -196,11 +206,11 @@ def Advise(config: Path, folder: Path, finding: dict):
     suggestion = request_advice(
         str(executable), packet, attempts, 90, destination, Current, ("medium",), options,
     )
-    current = Current()
+    still_current = Current()
     result = Outcome(
-        "stale" if not current else "proposal" if suggestion else "no_proposal",
+        "stale" if not still_current else "proposal" if suggestion else "no_proposal",
         request=key, evidence=evidence, attempts=attempts,
-        proposal=suggestion if current else None,
+        proposal=suggestion if still_current else None,
     )
     write_private(destination / "Advice.json", result)
     Finish(ledger, key, result)
