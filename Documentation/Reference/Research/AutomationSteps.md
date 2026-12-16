@@ -2020,3 +2020,8 @@ cases for supported builders. Branch `codex/sw-auto-integration` adds
 [challenge readback](../../Changes/Research/Supervisor/Catalogue/Scheduling/ChallengeReadback.md).
 Keep this work in progress until fresh independent cases pass the pinned
 readers and all remaining unsupported scopes have executable coverage.
+
+[Retained registry reads](../../Changes/Research/Supervisor/Catalogue/Scheduling/RetainedRegistryReads.md)
+apply the registered rules across retained saves under SW-AUTO-PIPELINE.
+A projection is an individual field comparison. Complete semantic coverage
+and independent qualification remain open.
