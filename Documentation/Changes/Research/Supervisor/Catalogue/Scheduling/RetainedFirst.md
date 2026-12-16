@@ -18,12 +18,16 @@ following with the locked research environment.
 python -B CheckEvidenceRefill.py PINNED_ROOT SNAPSHOT QUEUE_SELECTION
 python -B ReplayRetained.py SNAPSHOT --reader-root SDK --output REPORT.json
 python -B ReplayRetained.py SNAPSHOT --reader-root SDK --previous REPORT.json --output NEXT.json
+python -B ReplayRetained.py SNAPSHOT --reader-root NEW_SDK --match REPORT.json --output COMPARISON.json
 ```
 
 The check only prepares temporary plans. Replay visits one distinct case
 per available scope by default. Set `--per-feature` to increase the limit.
 Supply all earlier trusted reports with repeated `--previous` flags to skip
 unchanged sample, capture and decoder results on the same reader revision.
+Use `--match` alone for the [same receipt roster after a drain](../../../../../Gotchas/Research/Supervisor/CaptureGuard/ReplaySelectionAfterDrain.md).
+Missing or duplicate receipts refuse the comparison. The report records the
+matched report hash and each catalogue result hash.
 A case includes every file in its original native bundle. Replay checks
 receipt, result, input hashes and the exact archive roster, then runs the
 public reader twice and compares the neutral JSON. Follow `actions` for the
@@ -63,3 +67,11 @@ blocked the initial guard restore. The next idle startup kept all 62 Run37
 cases in their original six held batches, with zero eligible batches,
 zero Run37 launches and the prior controller source pin intact. The
 temporary drain marker was retired after checking the published status.
+
+An exact replay after the drain recovered all 248 original source hashes
+using reader `74a9db798fdbefb17d1cff86b1c42355948a1252` and produced
+13,686 unresolved occurrences. All file records matched the independently
+selected replay results for those inputs. Supplying a snapshot missing
+requested receipts failed without a report. A later owner restart launched
+no new work and reported failure from the preexisting Run34 no-progress
+stop. The six held batches remained untouched.

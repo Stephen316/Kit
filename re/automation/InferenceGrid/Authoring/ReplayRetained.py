@@ -23,7 +23,7 @@ sys.path.insert(0, str(ROOT / "re/automation"))
 
 from InferenceGrid.Authoring.DecodeCapture import DecodeCapture
 from InferenceGrid.Authoring.ReadNative import ReadBundle
-from NativeAcceptance.Records import ReadBytes, ReadJson
+from NativeAcceptance.Records import ReadBytes
 from Records import digest
 from ReaderEvidence import reader_evidence
 
@@ -100,10 +100,18 @@ def Replay(run, identity, sample, history):
                 bundle=descriptor["sha256"])
 
 
-def Candidates(state):
+def SourceKey(row):
+    return row[1], *(job["result"] for job in row[3]["jobs"])
+
+
+def ReportKey(case):
+    return case["sample"], case["capture_result"], case["original_result"]
+
+
+def Candidates(state, requested):
     groups = defaultdict(list)
     counts = defaultdict(Counter)
-    seen = set()
+    seen, pinned = set(), {}
     for entry in reversed(state["cohorts"]):
         run = Path(entry["run"])
         raw = ReadBytes(run / "AuthoringPlan.json")
@@ -113,7 +121,9 @@ def Candidates(state):
         path = run / "CatalogueResult.json"
         if not path.exists():
             continue
-        result = ReadJson(path)
+        data = ReadBytes(path, 16 * 1024 * 1024)
+        pinned[run.name] = sha256(data).hexdigest()
+        result = json.loads(data)
         if result["plan_sha256"] != plan["inputs_sha256"]:
             raise ValueError("result and plan differ")
         for identity, history in sorted(result["samples"].items()):
@@ -124,9 +134,14 @@ def Candidates(state):
             counts[feature][history["status"]] += 1
             if (history["status"] in ("read","decode_unresolved") and history["native_verified"] is True
                     and identity not in seen):
-                groups[feature].append((run,identity,sample,history))
+                row = (run,identity,sample,history)
+                if requested is not None and SourceKey(row) not in requested:
+                    continue
+                groups[feature].append(row)
                 seen.add(identity)
-    return groups, counts
+    if requested is not None and {SourceKey(row) for rows in groups.values() for row in rows} != requested:
+        raise ValueError("the complete requested receipt roster is unavailable")
+    return groups, counts, pinned
 
 
 def Pin(root):
@@ -142,8 +157,13 @@ def Main():
     parser.add_argument("--reader-root",required=True,type=Path)
     parser.add_argument("--output",required=True,type=Path)
     parser.add_argument("--previous", type=Path, action="append", default=[])
-    parser.add_argument("--per-feature",type=int,default=1)
+    parser.add_argument("--match", type=Path)
+    parser.add_argument("--per-feature",type=int)
     args = parser.parse_args()
+    if args.match and (args.previous or args.per_feature is not None):
+        parser.error("exact replay cannot skip or limit the requested roster")
+    if args.per_feature is None:
+        args.per_feature = 1
     if args.per_feature < 1 or args.output.exists() or args.output.is_symlink():
         parser.error("use a positive case limit and an unused output path")
     root = args.reader_root.resolve(strict=True)
@@ -153,17 +173,30 @@ def Main():
     if not Path(convert.__file__).resolve().is_relative_to(root / "src"):
         raise ValueError("wrong SDK checkout")
     raw = ReadBytes(args.snapshot)
-    groups, counts = Candidates(json.loads(raw))
+    requested = None
+    match_pin = None
+    if args.match:
+        original = ReadBytes(args.match)
+        prior = json.loads(original)
+        if prior["errors"] or not prior["cases"]:
+            raise ValueError("exact replay requires a nonempty report without evidence errors")
+        requested = {ReportKey(case) for case in prior["cases"]}
+        if len(requested) != len(prior["cases"]):
+            raise ValueError("duplicate receipt in requested roster")
+        match_pin = sha256(original).hexdigest()
+        args.per_feature = len(requested)
+    groups, counts, pins = Candidates(json.loads(raw), requested)
     done = set()
     for previous in args.previous:
         prior = json.loads(ReadBytes(previous))
         if prior["reader_revision"] == revision:
-            done.update((case["sample"],case["capture_result"],case["original_result"]) for case in prior["cases"])
+            done.update(ReportKey(case) for case in prior["cases"])
     results, errors, actions = [], [], {}
     for feature in sorted(counts):
         candidates = groups[feature]
-        pending = [row for row in candidates
-                   if (row[1], *(job["result"] for job in row[3]["jobs"])) not in done]
+        if requested is not None and not candidates:
+            continue
+        pending = [row for row in candidates if SourceKey(row) not in done]
         start, failures = len(results), len(errors)
         for candidate in pending[:args.per_feature]:
             try:
@@ -192,7 +225,7 @@ def Main():
         raise ValueError("SDK changed during replay")
     with args.output.open("x", encoding="utf-8") as stream:
         json.dump(dict(snapshot_sha256=sha256(raw).hexdigest(),reader_revision=revision,
-                       history=counts,actions=actions,cases=results,errors=errors,native_acceptance="not_established"),
+                       result_pins=pins,matched_report_sha256=match_pin,history=counts,actions=actions,cases=results,errors=errors,native_acceptance="not_established"),
                   stream,indent=2,allow_nan=False)
     if errors:
         return 1
