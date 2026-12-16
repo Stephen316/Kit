@@ -123,7 +123,8 @@ def Fit(rows):
 
 
 def Decode(rule, row):
-    Require(row["signature"] == rule["signature"] and row["build"] == rule["build"], "outside trained scope")
+    Require(row["signature"] in rule["signatures"] and row["build"] == rule["build"], "outside trained scope")
+    Require(all(row["values"][key]["unit"] == field.rsplit("_", 1)[1] for field,key in rule["bindings"].items()), "inconsistent field units")
     return {field: row["values"][key] for field,key in rule["bindings"].items()}
 
 

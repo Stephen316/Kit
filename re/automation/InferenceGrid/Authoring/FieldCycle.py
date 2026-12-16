@@ -39,10 +39,10 @@ def Crossed(config, settings, snapshot, output, cases, rule):
     if any(row[2]["case"]["parameters"]["angle2_deg"] > row[2]["case"]["parameters"]["angle1_deg"]
            for row in cases):
         raise ValueError("use available crossed controls before requesting another capture")
-    challenge = output / "CrossedAngles"
+    challenge = output / "CrossedProfile"
     challenge.mkdir(exist_ok=True)
     target = challenge / "Report.json"
-    case = dict(recipe=CROSS, parameters=dict(angle1_deg=37.125, angle2_deg=103.375))
+    case = dict(recipe=CROSS, parameters=dict(angle1_deg=37.125, angle2_deg=103.375, height_mm=cases[0][2]["case"]["parameters"]["height_mm"]))
     if not target.exists():
         Require(settings.get("crossed_capture_budget") == 1, "fresh challenge unavailable")
         with (challenge / "Request.json").open("x") as stream:
@@ -127,7 +127,9 @@ def Run(config):
                     training = Retained(rows[0])
                     bindings = TEMPLATES[key] if key in TEMPLATES else Fit(training)
                     Require(bindings, "no unique varying scalar binding")
-                    plan = dict(recipe=key, bindings=bindings, signature=training[0]["signature"],
+                    signatures = [item["signature"] for item in training if set(bindings.values()) <= set(item["values"])]
+                    Require(len(signatures) == len(training), "missing owned dimension in discovery")
+                    plan = dict(recipe=key, bindings=bindings, signatures=list({digest(s):s for s in signatures}.values()),
                                 build=training[0]["build"], pins=pins)
                     Publish(folder / (key + ".candidate.json"), plan)
                     trials = [training, Retained(rows[1]), Retained(rows[2])]
@@ -137,7 +139,7 @@ def Run(config):
                     all_rows = [r for trial in trials for r in trial]
                     Require(len({trial[0]["checkpoint"] for trial in trials}) == len(trials)
                             and len({r["source"] for r in all_rows}) == len(all_rows), "shared evidence")
-                    verified = Verify(plan, all_rows)
+                    Verify(plan, all_rows)
                     varying = {field:name for field,name in bindings.items()
                                if len({r["observed"][field] for r in all_rows}) >= 2}
                     Require(varying, "constant operation fields")

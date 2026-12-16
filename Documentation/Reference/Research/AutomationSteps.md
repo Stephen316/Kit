@@ -1942,3 +1942,10 @@ from magnitude order. Admit at most one fresh case, stop after one result
 or refusal and keep all other capture holds. Exit requires independent
 agreement with the reopened operation on disjoint cases and a refused
 swapped mapping. No native conversion qualification is implied.
+
+The square-profile crossed-angle attempt stopped during baseline authoring
+because a profile binding was not driving. Its owner exited before any save.
+A single revised challenge reuses a retained, independently reopened non-square
+profile height and changes both angles. It tests the same positional mapping
+with the accidental equal-length constraint removed. Preserve the refusal,
+do not repeat either request and stop after this separate comparison.

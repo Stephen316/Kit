@@ -44,7 +44,7 @@ def Capture(config, directory):
     if sha256(data).hexdigest() != settings["host_sha256"] or host["verification_mode"] != "fresh_process":
         raise ValueError("native host changed")
     case = request["case"]
-    if case["recipe"] != "revolve-two-direction" or set(case["parameters"]) != {"angle1_deg", "angle2_deg"}:
+    if case["recipe"] != "revolve-two-direction" or set(case["parameters"]) != {"angle1_deg", "angle2_deg", "height_mm"}:
         raise ValueError("outside supported discriminator")
     sys.path[:0] = [str(root / "re/automation"), str(root / "src")]
     from CaptureTools.Catalogue.SolidWorks.RunSolidBatch import RunSolidBatch
