@@ -655,6 +655,16 @@ For explicitly authorized memory experiments only, a desktop host may set `"desk
 
 For desktop SOLIDWORKS catalogue runs, the host JSON can set `desktop_oracle_wait_seconds` to an integer from zero to 1800. Omission or zero preserves immediate refusal. Waiting requires `desktop_workers` and fresh-process verification. Pause and deadline cancellation preserve controller records; resume a cancelled run with its existing command and `--native-ready` after the oracle owner releases the application. See [oracle admission behavior and evidence limits](../Changes/Research/Supervisor/Catalogue/Admission/CatalogueOracleWait.md).
 
+### Group retained catalogue decode findings
+
+From the checkout, run the offline report against one or more existing authoring runs:
+
+```sh
+python -B re/automation/CatalogueDecodeFindings.py --since 2026-12-14T00:00:00Z RUN_A RUN_B > Findings.json
+```
+
+Choose an output path outside the runs. Use `--until` with an exclusive timestamp to fix a comparison window. The report groups recurring reader findings by application, feature, exact path and reason. Each group links back to a checked receipt and result at each observed decoder revision. Use the exemplars to select cases for deterministic repair and held-out verification. See [retained decode findings](../Changes/Research/Automation/CatalogueDecodeFindings.md) for what the report measures and what evidence is still required.
+
 ### Inspect catalogue native retries
 
 Read failed phase `Lifetime.json` together with each `DesktopGroup*.Recovery.json` before interpreting resource summaries.
