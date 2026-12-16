@@ -1964,3 +1964,8 @@ binding. Stop each discriminator after one attempt. A refusal cannot fund
 another capture. Keep Run37 holds, admission receipts and prior failures.
 Exit requires independent comparisons, unseen-case rule validation and an
 unchanged-input stop. Research projections alone cannot qualify conversion.
+
+[Supervised research](../../Changes/Research/Supervisor/Catalogue/Scheduling/AutonomousResearch.md)
+verified both challenges across 15 saves. Re-entry made zero captures.
+Move and scale projections matched 268 independent files. Draft repair
+uses the withdrawn case and all retained controls. Production remains open.

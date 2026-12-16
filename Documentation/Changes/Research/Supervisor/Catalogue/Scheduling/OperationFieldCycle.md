@@ -118,3 +118,6 @@ The research reader recovered 3.7536 mm from the part displaying R3.75.
 Changing one required duplicate byte caused the reader to reject the file.
 The first attempt requiring identical sets of all copies stopped after
 40 files. Its failure receipt remains separate.
+
+See [supervised research](AutonomousResearch.md) for controlled follow-up
+measurements, field learning, draft recovery and restart limits.
