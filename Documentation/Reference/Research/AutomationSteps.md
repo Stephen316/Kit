@@ -1931,3 +1931,14 @@ Stephen316 / Codex owns the [default retained cycle](../../Changes/Research/Supe
 on `codex/default-retained-cycle` under the same In Progress item. It depends
 on #636 and the strict #632 verifier. Exit requires resuming without repeats
 and measured readback under the existing capture holds. Qualification remains open.
+
+Stephen316 / Codex owns A08b-OperationFields on `codex/closed-research-cycle`
+under this same In Progress item. Depends on #639, the #630 native owner
+and the isolated integrated reader. Across 318 retained two-direction revolve
+cases only height varied at baseline. The existing edits vary one angle at
+a time. Freeze the dimension order before testing a new crossed pair where
+the second angle exceeds the first. This distinguishes positional binding
+from magnitude order. Admit at most one fresh case, stop after one result
+or refusal and keep all other capture holds. Exit requires independent
+agreement with the reopened operation on disjoint cases and a refused
+swapped mapping. No native conversion qualification is implied.
