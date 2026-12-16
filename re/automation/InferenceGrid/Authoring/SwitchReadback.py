@@ -14,7 +14,7 @@ from types import SimpleNamespace
 
 from CycleContext import Load
 from ExperimentPlan import Admission, Normalize
-from LearnSwitches import Observe, Predict, VerifyTrial
+from LearnSwitches import Decode, Features, Observe, Predict, VerifyTrial
 from OperationFields import Examples, Require, Retained
 from ProgressCapture import Admit, Capture, ValidReport
 from ReplayRetained import Candidates, SourceKey
@@ -121,14 +121,49 @@ def ReadSwitch(config, evidence, evidence_hash, output, mode):
                 Require(Predict(step, dict(feature, data=bytes(data))) is not
                         sample["truth"][gap["owner"]][gap["field"]], "mutated control accepted")
             proofs.append(dict(checkpoint=group[0]["checkpoint"], files=verified))
-        result.update(status="verified_projection", reason="retained holdouts agreed", rule=rule, holdouts=proofs)
+        comparisons = []
+        for row, proof in zip(cases[:len(fit)], fit, strict=True):
+            group = Retained(row, observer=Observe)
+            Require(sorted(s["source"] for s in group) == proof["archives"]
+                    and all(s["checkpoint"] == proof["checkpoint"] for s in group), "changed discovery case")
+            comparisons.append(dict(checkpoint=proof["checkpoint"], files=VerifyTrial(rule, group)))
+        result.update(status="verified_projection", reason="retained holdouts agreed", rule=rule,
+                      holdouts=proofs, discovery=comparisons)
     Check()
     Publish(target / "SwitchComparison.json", result)
     print(json.dumps(result))
     return 0 if result["status"] == "verified_projection" else 3
 
 
+def Project(receipt, pin, source, build, reader):
+    payload = ReadBytes(receipt)
+    Require(sha256(payload).hexdigest() == pin, "changed switch receipt")
+    proof = json.loads(payload)
+    Require(proof["revision"] == Pin(ROOT) and proof["status"] == "verified_projection"
+            and len(proof["holdouts"]) >= 3 and proof["discovery"]
+            and proof["comparison"]["survivors"] == [proof["rule"]["rules"]["tangent_propagation@RecipeFeature"]["step"]],
+            "unverified switch")
+    Clean(ROOT, proof["revision"])
+    Clean(reader, proof["reader"])
+    sys.path.insert(0, str(reader / "src"))
+    import convert
+    Require(Path(convert.__file__).resolve().is_relative_to(reader / "src"), "unexpected reader")
+    raw = ReadBytes(source)
+    def Extract():
+        return Decode(proof["rule"], Features(raw, {"RecipeFeature"}), build)
+    fields = Extract()
+    Require(fields == Extract() and ReadBytes(source) == raw and ReadBytes(receipt) == payload, "unstable switch")
+    Clean(reader, proof["reader"])
+    Clean(ROOT, proof["revision"])
+    return dict(source=sha256(raw).hexdigest(), rule=digest(proof["rule"]), fields=fields,
+                native_acceptance="not_established")
+
+
 if __name__ == "__main__":
+    if sys.argv[1] == "project":
+        receipt, pin, source, build, reader = sys.argv[2:]
+        print(json.dumps(Project(Path(receipt), pin, Path(source), build, Path(reader).resolve(strict=True))))
+        sys.exit(0)
     config, proof, pin, output, mode = sys.argv[1:]
     Require(mode in ("plan", "capture", "replay"), "unknown mode")
     sys.exit(ReadSwitch(Path(config).resolve(strict=True), Path(proof).resolve(strict=True), pin,
