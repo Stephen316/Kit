@@ -49,6 +49,44 @@ def Retained(row):
     return Examples(measurements, sources, digest(record))
 
 
+def RefineAngle(source, step, parameter):
+    import re
+    import struct
+    from convert.adapters.solidworks import SldprtArchive
+    from convert.adapters.solidworks.Core.Native import ParseNames, ParseScalars
+    if step.attributes.get("native_type") not in ("Revolve", "Draft", "Chamfer"):
+        return None
+    if parameter.value.unit != "deg" or parameter.attributes.get("native_value") is not None:
+        return None
+    label = re.fullmatch(r"([0-9]+)\.([0-9]{1,10})\s*(?:\u00b0|deg)", parameter.attributes.get("source_text", "").strip())
+    if not label or not step.provenance or len(step.provenance.spans) != 1:
+        return None
+    span, = step.provenance.spans
+    if span.record_kind != "feature-record" or span.stream != "Contents/Config-0-ResolvedFeatures":
+        return None
+    data = SldprtArchive.from_bytes(source).streams[span.stream]
+    start, end = span.offset, span.offset + span.length
+    if not 0 <= start < end <= len(data):
+        return None
+    named = [s for s in ParseScalars(data, ParseNames(data))
+             if s.name == parameter.name and start < s.name_offset < s.value_offset <= end - 8]
+    if len(named) != 1:
+        return None
+    scalar, = named
+    if scalar.role != "native" or scalar.object_id is None or not 0 < scalar.value < math.tau:
+        return None
+    degrees = math.degrees(scalar.value)
+    tolerance = 0.5 * 10 ** -len(label[2])
+    if abs(degrees - parameter.value.value) > tolerance + 4 * math.ulp(degrees):
+        return None
+    needle = struct.pack("<d", scalar.value)
+    first = data.find(needle, start, end)
+    second = data.find(needle, first + 8, end)
+    if first != scalar.value_offset or second < 0 or data.find(needle, second + 8, end) >= 0:
+        return None
+    return dict(unit="rad", value=scalar.value, offset=first, stream=span.stream, mirror_delta=second-first)
+
+
 def Inputs(source):
     from convert import open_document
     document = open_document(source, source_format="solidworks.sldprt", strict=True,
@@ -60,6 +98,27 @@ def Inputs(source):
         if p.owner_id != step.id or p.role.value != "driving" or p.provenance is None:
             continue
         spans = [s for s in p.provenance.spans if s.record_kind == "dimension-scalar" and s.length == 8]
+        typed = p.attributes.get("typed_archive_owner")
+        if not spans and typed and step.attributes.get("native_type") == "Extrusion":
+            record, = p.provenance.spans
+            value = p.attributes.get("native_value")
+            if (record.record_kind == "typed-archive-object" and typed["class"] == "moLengthParameter_c"
+                    and typed["stream"] == record.stream and typed["offset"] == record.offset
+                    and typed["end"] == record.offset + record.length and typed["value_field"] == "f58"
+                    and p.attributes.get("native_unit") == "m" and p.value.unit == "mm"
+                    and type(value) in (float, int) and math.isfinite(value) and value > 0
+                    and value == p.attributes.get("native_display_cache_m")
+                    and math.isclose(value * 1000, p.value.value, rel_tol=1e-11)):
+                Require(p.name not in values, "duplicate typed owner")
+                values[p.name] = dict(unit="m", value=value, object_offset=record.offset,
+                                      stream=record.stream, field=typed["value_field"])
+            continue
+        if not spans and p.value.kind.value == "angle":
+            value = RefineAngle(source, step, p)
+            if value is not None:
+                Require(p.name not in values, "duplicate angle owner")
+                values[p.name] = value
+            continue
         if len(spans) != 1 or p.value.kind.value not in ("angle", "length"):
             continue
         unit = p.attributes.get("native_unit")

@@ -25,7 +25,14 @@ from Records import digest
 def Publish(path, data):
     temporary = path.with_suffix(".partial")
     temporary.write_text(json.dumps(data, indent=2, allow_nan=False), encoding="utf-8")
-    temporary.replace(path)
+    for attempt in range(10):
+        try:
+            temporary.replace(path)
+            return
+        except PermissionError:
+            if os.name != "nt" or attempt == 9:
+                raise
+            time.sleep(0.05 * (attempt + 1))
 
 
 def Clean(root, revision):
