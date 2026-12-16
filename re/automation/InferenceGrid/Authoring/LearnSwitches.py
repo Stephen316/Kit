@@ -20,6 +20,7 @@ from OperationFields import Require, Retained
 from ReplayRetained import SourceKey
 from RetainedCycle import Publish, ReadBytes
 from Records import digest
+from SwitchCounterexamples import Resolve, ValidateGroups
 
 
 def Features(raw, names):
@@ -120,7 +121,8 @@ def Learn(rows):
             if len(candidates)>1 and all("attribute" in c for c in candidates):
                 candidates=[dict(consensus=candidates)]
             if len(candidates)!=1:
-                held[key]=dict(reason="ambiguous" if candidates else "unresolved", candidates=len(candidates))
+                held[key]=dict(reason="ambiguous" if candidates else "unresolved", candidates=len(candidates),
+                               alternatives=candidates, owner=name, field=field, scope=scope)
                 continue
             step, = candidates
             rules[key] = dict(step=step, owner=name, field=field, scope=scope)
@@ -152,12 +154,25 @@ def VerifyTrial(rule, samples):
 def Discover(ctx,key,rows):
     discovery=Retained(rows[0],observer=Observe)
     rule,held=Learn(discovery)
-    challenge = None
+    samples_by_case={0:discovery}
+    fit=1
+    resolution=[]
     if held and len(rows)>=5:
-        challenge=Retained(rows[1],observer=Observe)
-        rule,held=Learn(discovery+challenge)
+        fit=len(rows)-3
+        for i in range(1,fit):
+            ctx.check()
+            samples_by_case[i]=Retained(rows[i],observer=Observe)
+        ValidateGroups(list(samples_by_case.values()),rule["build"])
+        rule,held,resolution=Resolve(rule,held,[samples_by_case[i] for i in range(1,fit)],Predict)
+    discovery_proof = [dict(source=list(SourceKey(rows[i])),
+                            checkpoint=samples[0]["checkpoint"],
+                            archives=sorted(s["source"] for s in samples))
+                       for i,samples in sorted(samples_by_case.items())]
+    reserved_sources = [list(SourceKey(row)) for row in rows[fit:]]
     if not rule["rules"]:
-        return dict(status="held" if held else "constant", gaps=held)
+        return dict(status="held" if held else "constant", gaps=held, resolution=resolution,
+                    discovery_cases=fit, discovery_proof=discovery_proof,
+                    reserved_sources=reserved_sources, reserved_holdouts=len(rows)-fit)
     for binding in rule["rules"].values():
         step=binding["step"]
         if "consensus" in step:
@@ -179,7 +194,7 @@ def Discover(ctx,key,rows):
         identity=list(SourceKey(row))
         path=ctx.folder/(digest(dict(source=identity,rule=rule))+".json")
         if not path.exists():
-            samples=discovery if not i else challenge if i==1 and challenge else Retained(row,observer=Observe)
+            samples=samples_by_case[i] if i in samples_by_case else Retained(row,observer=Observe)
             checkpoint,={s["checkpoint"] for s in samples}
             proof=VerifyTrial(rule,samples)
             ctx.check()
@@ -193,8 +208,10 @@ def Discover(ctx,key,rows):
             sources.add(s["source"])
         receipts.append(record)
     Require(len(receipts)>=4,"insufficient switch holdouts")
-    fit=2 if challenge else 1
+    Require(len(receipts)-fit>=3,"insufficient independent switch holdouts")
     return dict(status="active",rule=rule,gaps=held,proof=receipts,holdouts=len(receipts)-fit,
+                discovery_cases=fit,discovery_proof=discovery_proof,
+                reserved_sources=reserved_sources,resolution=resolution,
                 files=sum(len(r["files"]) for r in receipts[fit:]))
 
 
