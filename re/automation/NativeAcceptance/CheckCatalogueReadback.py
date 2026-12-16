@@ -17,6 +17,7 @@ ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT / "re/automation"))
 
 from NativeAcceptance.CatalogueReadback.AcceptedCapture import AcceptedCapture
+from NativeAcceptance.CatalogueReadback.CompareBossFrame import BindBossFrame
 from NativeAcceptance.CatalogueReadback.CompareReadback import CompareReadback
 from NativeAcceptance.CatalogueReadback.ReadCheckpoint import ReadCheckpoint
 from NativeAcceptance.Records import ReadJson
@@ -36,11 +37,14 @@ def VerifyArchive(name, data, native, recipe):
     if decode().to_json(indent=None) != neutral:
         raise ValueError("non-deterministic public decode: " + name)
     checks = CompareReadback(document, native, recipe)
-    findings = reader_evidence(json.loads(neutral))["unresolved"]
+    neutral_document = json.loads(neutral)
+    findings = reader_evidence(neutral_document)["unresolved"]
+    unresolved = [{"path": item["path"], "reason": item["reason"]} for item in findings]
+    measured = BindBossFrame(neutral_document, checks, unresolved) if recipe == "P03" else []
     return dict(file=name, source_sha256=sha256(data).hexdigest(),
                 neutral_sha256=sha256(neutral.encode()).hexdigest(),
                 checks=checks, matched=all(c["status"] == "passed" for c in checks),
-                unresolved=[{"path": x["path"], "reason": x["reason"]} for x in findings])
+                measured_feature_fields=measured, unresolved=unresolved)
 
 
 def SourceRevision(root, scope="src"):

@@ -8,9 +8,10 @@
 
 from math import pi
 
+from NativeAcceptance.CatalogueReadback.CompareBossFrame import CompareBossFrame
 from NativeAcceptance.CompareDocument import SameValues, UnorderedEqual
 from NativeAcceptance.NeutralSemantics import ParameterNames, Scalar, Vector, World
-from NativeAcceptance.SolidWorksProjection import ExtrudeDirection, FeatureRows, NativeRows
+from NativeAcceptance.SolidWorksProjection import FeatureRows, NativeRows
 
 
 def DecodedCurves(sketch, frame):
@@ -109,19 +110,5 @@ def CompareReadback(document, observed, recipe):
         compare("volume_mm3", body.topology.volume if body else None, observed["volume_mm3"])
         compare("centroid_mm", body.attributes.get("solidworks.body_centroid_mm") if body else None,
                 observed["center_of_mass_mm"])
-        boss, = [f for f in features if f["type"] == "Extrusion"]
-        operation = boss["operation"]
-        if operation["end_condition"] != 0 or operation["both_directions"] is not False:
-            raise ValueError("only single-sided blind bosses are supported")
-        steps = [step for step in document.feature_timeline if step.name == boss["name"]]
-        step = steps[0] if len(steps) == 1 else None
-        feature = step.definition if step else None
-        typed = getattr(feature, "length", None) is not None
-        compare("depth_mm", Scalar(feature.length) if typed else None, operation["depth_m"] * 1000)
-        compare("end_condition", feature.end_condition.value if typed else None, "blind")
-        compare("reversed", feature.reversed if typed else None, operation["reverse_direction"])
-        compare("symmetric", feature.symmetric if typed else None, False)
-        sign = -1 if operation["reverse_direction"] else 1
-        compare("direction", ExtrudeDirection(step, document) if typed else None,
-                [sign * x for x in axes[2]])
+        CompareBossFrame(document, features, observed, native, axes[2], names, compare)
     return checks
