@@ -93,7 +93,7 @@ def write_private(path, payload):
 def load_reader(root):
     sys.path.insert(0, str(root / "src"))
     from convert.adapters.base import ReadOptions
-    from convert.adapters.solidworks.Core.Adapter import ReadSldprt, SldprtAdapter
+    from convert.adapters.solidworks.Core.Adapter import ReadSldprt, SldprtAdapter, SemanticShaTwo, KSourceSemanticShaTwoFive
     from convert.adapters.solidworks.Container.Container import SldprtArchive
     from convert.adapters.solidworks.Container.Format import KitDocStream
     from interchange.Core.Common import FreezeMapping
@@ -112,13 +112,9 @@ def load_reader(root):
         if (document.assembly is not None) != (Path(asset_path).suffix.casefold() == ".sldasm"):
             raise ValueError("native document type differs from the pinned asset")
 
-        document = replace(
-            document,
-            metadata=FreezeMapping({**document.metadata, "kit.research_read_status": "unqualified"}),
-        )
-        document.assert_valid()
-        encoded = document.to_json(indent=None).encode("utf-8")
         if siblings is not None:
+            encoded = document.to_json(indent=None).encode("utf-8")
+            original = encoded
             for path, logical in labels.items():
                 for ascii_only in (True, False):
                     physical = json.dumps(str(path), ensure_ascii=ascii_only)[1:-1].encode()
@@ -126,6 +122,18 @@ def load_reader(root):
                     encoded = encoded.replace(physical, canonical)
             if json.dumps(str(folder))[1:-1].encode() in encoded:
                 raise ValueError("temporary dependency location escaped assembly read")
+            if encoded != original:
+                document = CadDocument.from_json(encoded.decode("utf-8"))
+                document = replace(document, metadata=FreezeMapping({
+                    **document.metadata, KSourceSemanticShaTwoFive: SemanticShaTwo(document),
+                }))
+            del original, encoded
+        document = replace(
+            document,
+            metadata=FreezeMapping({**document.metadata, "kit.research_read_status": "unqualified"}),
+        )
+        document.assert_valid()
+        encoded = document.to_json(indent=None).encode("utf-8")
         limit = 256 if siblings is not None else 64
         if len(encoded) > limit * 1024 * 1024:
             raise ValueError(f"neutral artifact exceeds {limit} MiB")
