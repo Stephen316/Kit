@@ -16,7 +16,7 @@ from hashlib import sha256
 from pathlib import Path
 from zipfile import BadZipFile
 
-from ResearchRules import Clean, Index, Load, ReadBytes, Require, ROOT, digest
+from ResearchRules import Tangent, Clean, Index, Load, ReadBytes, Require, ROOT, digest
 from ReplayRetained import Candidates, SourceKey
 from RetainedCycle import Pin, Publish
 from OperationFields import Retained, Verify
@@ -144,6 +144,13 @@ def Run(config, output):
     readers = set()
     for key, item in sorted(registry["rules"].items()):
         worker = item["worker"]
+        if worker == "tangent":
+            spec = settings["tangent"]
+            readers.add((Path(spec["reader"]).resolve(strict=True), spec["reader_revision"]))
+            rule = Tangent(settings)
+            Require(digest(rule) == item["rule"], "changed tangent rule")
+            plans.append((key, "switches", rule, recipes["fillet-constant"]))
+            continue
         spec = settings["workers"][worker]
         path = guard / spec["config"]
         raw = ReadBytes(path)

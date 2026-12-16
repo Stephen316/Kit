@@ -18,6 +18,37 @@ from Records import digest
 from RetainedCycle import Clean, ReadBytes, ROOT
 
 
+def Tangent(settings):
+    spec = settings["tangent"]
+    raw = ReadBytes(Path(spec["receipt"]))
+    Require(sha256(raw).hexdigest() == spec["sha256"], "changed tangent comparison")
+    proof = json.loads(raw)
+    rule = proof["rule"]
+    key = "tangent_propagation@RecipeFeature"
+    binding = rule["rules"][key]
+    Require(proof["revision"] == spec["revision"] and proof["reader"] == spec["reader_revision"]
+            and proof["snapshot"] == settings["snapshot"] and proof["status"] == "verified_projection"
+            and proof["request"]["case"]["recipe"] == "fillet-constant"
+            and set(rule["rules"]) == {key} and binding["owner"] == "RecipeFeature"
+            and binding["field"] == "tangent_propagation"
+            and proof["comparison"]["survivors"] == [binding["step"]]
+            and len(proof["holdouts"]) >= 3 and proof["discovery"], "unverified tangent comparison")
+    seen = set(proof["comparison"]["sources"])
+    checkpoints = set(proof["comparison"]["checkpoints"])
+    for group in proof["discovery"] + proof["holdouts"]:
+        Require(group["checkpoint"] not in checkpoints and len(group["files"]) >= 3,
+                "repeated or incomplete switch control")
+        checkpoints.add(group["checkpoint"])
+        states = set()
+        for row in group["files"]:
+            value = row["fields"][key]
+            Require(type(value) is bool and row["source"] not in seen, "invalid switch evidence")
+            states.add(value)
+            seen.add(row["source"])
+        Require(len(states) == 2, "missing switch contrast")
+    return rule
+
+
 def Index(settings, guard):
     Require(not (guard / "Stop.json").exists()
             and sha256(ReadBytes(guard / "Status.json")).hexdigest() == settings["snapshot"], "owner changed")
@@ -92,6 +123,11 @@ def Index(settings, guard):
                 rule = entry["rule"]
             Require(slot not in result, "duplicate projection")
             result[slot] = dict(worker=name, revision=spec["revision"], rule=digest(rule))
+    if "tangent" in settings:
+        slot = "switch/fillet-constant"
+        Require(slot not in result, "duplicate tangent registration")
+        result[slot] = dict(worker="tangent", revision=settings["tangent"]["revision"],
+                            rule=digest(Tangent(settings)))
     return dict(snapshot=settings["snapshot"], config=digest(settings), rules=result,
                 native_acceptance="not_established")
 
@@ -103,15 +139,23 @@ def Project(config, key, source, build):
     registry = Load(index)
     Require(registry == Index(settings, config.parent), "changed research registry")
     item = registry["rules"][key]
-    spec = settings["workers"][item["worker"]]
-    root = Path(spec["root"])
-    args = config.parent / spec["config"]
-    script = root / "re/automation/InferenceGrid/Authoring" / spec["script"]
-    Require(sha256(ReadBytes(args)).hexdigest() == spec["config_sha256"]
-            and script.name in ("LearningPass.py", "RecoverLengths.py", "ResolveHolds.py", "LearnSwitches.py", "ReconcileExperiments.py"), "changed worker")
-    Clean(root, item["revision"])
-    projected = json.loads(subprocess.check_output([sys.executable, "-B", script, args, key,
-                                                  source.resolve(strict=True), build], cwd=root))
+    if item["worker"] == "tangent":
+        spec = settings["tangent"]
+        root = Path(spec["root"]).resolve(strict=True)
+        Clean(root, item["revision"])
+        script = root / "re/automation/InferenceGrid/Authoring/SwitchReadback.py"
+        projected = json.loads(subprocess.check_output([sys.executable, "-B", script, "project",
+            spec["receipt"], spec["sha256"], source.resolve(strict=True), build, spec["reader"]], cwd=root))
+    else:
+        spec = settings["workers"][item["worker"]]
+        root = Path(spec["root"])
+        args = config.parent / spec["config"]
+        script = root / "re/automation/InferenceGrid/Authoring" / spec["script"]
+        Require(sha256(ReadBytes(args)).hexdigest() == spec["config_sha256"]
+                and script.name in ("LearningPass.py", "RecoverLengths.py", "ResolveHolds.py", "LearnSwitches.py", "ReconcileExperiments.py"), "changed worker")
+        Clean(root, item["revision"])
+        projected = json.loads(subprocess.check_output([sys.executable, "-B", script, args, key,
+                                                      source.resolve(strict=True), build], cwd=root))
     Require(projected["rule"] == item["rule"] and registry == Load(index) == Index(settings, config.parent)
             and Load(config) == settings, "rule changed while reading")
     return projected
