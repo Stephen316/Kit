@@ -2042,3 +2042,8 @@ Native switch evidence, decoder promotion and production acceptance remain open.
 The [source-bound offline receipt](../../../re/automation/Acceptance/SwitchChallenge/Offline.json)
 records 16 passing process checks on Python 3.14.6: six switch cases and ten refusals.
 The pre-existing EvidenceRefill.py edit remains outside this delivery.
+
+[SW-AUTO-PIPELINE tangent readback](../../Changes/Research/Supervisor/Catalogue/Scheduling/TangentSwitchReadback.md)
+combines #646 and #647 with the retained comparison stack through #649.
+Offset reversal remains held by the Run37 scope restriction. Do not treat
+that restriction as a successful comparison.
