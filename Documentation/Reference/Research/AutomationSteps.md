@@ -1903,5 +1903,5 @@ Temporary-checkout repair: `A08c-CatalogueIntegration` remains checking in [PR #
 
 ### A08-CatalogueDecodeFindings
 
-Owner: Codex. Project item: `PVTI_lADOFJcHKs4BtfoKzhSB1dE`, In Progress. Scope: deterministic grouping of unresolved reader findings from retained catalogue attempts, with one traced exemplar per finding and decoder revision. Dependencies: a retained authoring plan, submission roster, SQLite ledger and content-addressed receipt and result objects. Delivery: [PR #614](https://github.com/TryUniCAD/Kit/pull/614).
+Status: active. Owner: Codex. Project item: `PVTI_lADOFJcHKs4BtfoKzhSB1dE`, In Progress. Scope: deterministic grouping of unresolved reader findings from retained catalogue attempts, with one traced exemplar per finding and decoder revision. Dependencies: a retained authoring plan, submission roster, SQLite ledger and content-addressed receipt and result objects. Delivery: [PR #614](https://github.com/TryUniCAD/Kit/pull/614).
 Exit: show exact-path groups and qualification blockers on retained runs, verify content mismatches fail at the command boundary, and pass the normal PR and queue gates. Follow the [command and verification record](../../Changes/Research/Automation/CatalogueDecodeFindings.md). Decoder-rule repair, independent native acceptance and portable qualification remain separate open work.
