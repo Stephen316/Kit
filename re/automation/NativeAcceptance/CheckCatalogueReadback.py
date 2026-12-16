@@ -16,6 +16,7 @@ import sys
 ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT / "re/automation"))
 
+from NativeAcceptance.CatalogueReadback.FeatureProgress import InventoryProgress
 from NativeAcceptance.CatalogueReadback.AcceptedCapture import AcceptedCapture
 from NativeAcceptance.CatalogueReadback.CompareReadback import CompareReadback
 from NativeAcceptance.CatalogueReadback.ReadCheckpoint import ReadCheckpoint
@@ -42,8 +43,7 @@ def VerifyArchive(name, data, native, recipe):
                 neutral_sha256=sha256(neutral.encode()).hexdigest(),
                 checks=checks, matched=all(c["status"] == "passed" for c in checks),
                 unresolved=[{"path": x["path"], "reason": x["reason"]} for x in findings])
-    if recipe == "P02":
-        result["timeline_inventory"] = TimelineInventory(document, native, data)
+    result["timeline_inventory"] = TimelineInventory(document, native, data)
     return result
 
 
@@ -113,6 +113,7 @@ def Main():
     timeline = SummarizeTimelines(cases)
     if timeline is not None:
         report["timeline_inventory_summary"] = timeline
+    report["feature_progress"] = InventoryProgress(cases)
     serialized = json.dumps(report, indent=2, allow_nan=False)
     with args.output.open("x", encoding="utf-8") as stream:
         stream.write(serialized + "\n")
