@@ -157,7 +157,9 @@ def FreezeRules(config, store):
                   supervisor=str(supervisor), runner=str(runner),
                   reader=str(reader), reader_revision=worker_config["pins"]["reader"],
                   manifests=manifests, pins=pins, held=held,
-                  exposures=exposures, native_acceptance="not_established")
+                  exposures={worker: dict(count=len(tokens), sha256=sha256(
+                      json.dumps(tokens, separators=(",", ":")).encode("utf-8")).hexdigest())
+                      for worker, tokens in exposures.items()}, native_acceptance="not_established")
     Require(Index(settings, supervisor.parent) == registry, "registry changed during freeze")
     for path, expected in (pins | gate).items():
         Require(sha256(ReadBytes(Path(path))).hexdigest() == expected, "freeze input changed")

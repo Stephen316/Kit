@@ -41,6 +41,12 @@ validation attempts persist. A new baseline does not make consumed evidence
 unseen. A later freeze records training ownership even when an earlier
 validation reserved the same input.
 
+Case identities exclude generated execution programs and normalize equivalent
+integer and decimal values. Rebuilding an execution descriptor does not create
+a new semantic case. Complete exposure identities remain in SQLite; the frozen
+record binds their counts and sorted-inventory hashes within the shared
+metadata limit.
+
 Each rule requires two disjoint native cases. Every saved state must reproduce
 the complete registered field roster on repeated decoder execution. Values,
 units, semantic owners and independent driving edits must agree with the

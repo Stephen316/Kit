@@ -26,7 +26,11 @@ def CaseToken(case):
 # repeated cohort plans share inputs but must still use the same validated normalization
 @lru_cache(maxsize=16384)
 def NormalizedToken(serialized):
-    normalized = ValidateSolid(json.loads(serialized))
+    case = json.loads(serialized)
+    if isinstance(case.get("options"), dict):
+        case["options"].pop("program", None)
+    normalized = ValidateSolid(case)
+    normalized.get("options", {}).pop("program", None)
     normalized = json.loads(json.dumps(normalized), parse_float=lambda value: (
         int(float(value)) if float(value).is_integer() else float(value)))
     return "case:" + digest(normalized)
