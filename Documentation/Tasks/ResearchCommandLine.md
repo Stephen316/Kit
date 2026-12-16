@@ -69,7 +69,9 @@ with differences or unavailable fields. Invalid evidence refuses comparison.
 Keep the original absolute run layout, controller objects and native attempts
 together. The command only reads saved measurements and does not launch CAD.
 [Supported fields](../Changes/Research/Offline/Readback/CatalogueNativeReadback.md)
-cover P02 circles, P03 blind bosses and [P01 rectangles](../Changes/Research/Offline/Readback/RectangleDrivingPairs.md). Unresolved evidence stays visible.
+cover P02 circles, P03 blind bosses, [P01 rectangles](../Changes/Research/Offline/Readback/RectangleDrivingPairs.md)
+and [midplane, offset-start and two-direction extrusions](../Changes/Research/Offline/Readback/CatalogueExtrusionReadback.md).
+Unresolved evidence stays visible.
 A match does not change board status or grant native or portable acceptance.
 
 ## Compare decoded JSON exports

@@ -9,6 +9,7 @@
 from math import pi
 
 from NativeAcceptance.CatalogueReadback.RectangleProof import RectangleProof
+from NativeAcceptance.CatalogueReadback.ExtrusionReadback import EXTRUSION_RECIPES, CompareExtrusion
 from NativeAcceptance.CompareDocument import SameValues, UnorderedEqual
 from NativeAcceptance.NeutralSemantics import ParameterNames, Scalar, Vector, World
 from NativeAcceptance.SolidWorksProjection import ExtrudeDirection, FeatureRows, NativeRows
@@ -60,6 +61,9 @@ def CompareReadback(document, observed, recipe):
     compare("configuration", [c.name for c in document.configurations if c.active],
             [observed["configuration"]])
     compare("body_count", len(document.bodies), observed["body_count"])
+    if recipe in EXTRUSION_RECIPES:
+        CompareExtrusion(compare, document, observed, features, recipe)
+        return checks
     names = ParameterNames(document, "solidworks")
     measured = {}
     for feature in features:
