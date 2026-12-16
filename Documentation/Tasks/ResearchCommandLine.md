@@ -73,6 +73,10 @@ The command reads existing decoded JSON and reports every pair.
 It copies the first folder's original JSON to `NewComparison/unified/` for each pair that compares equal at zero tolerance with no unresolved issues.
 See the [comparison procedure](CompareDecodedDocuments.md) for pairing rules, reports and exit codes.
 
+The [SOLIDWORKS radial operand check](../Changes/Research/Readers/SolidWorks/RadialOperandEvidence.md)
+uses the typed circle binding to distinguish an interpreted operand from
+its retained raw token in offline reader evidence.
+
 ## Keep a reader alive across requests
 
 The SOLIDWORKS reader supports a resident offline session. The feature inventory session uses it automatically, keeping the same reader process across its sequential chunks. Use `kit research --offline --root CHECKOUT solidworks --session` for a controlled JSON-lines request stream. It initializes once, preserves per-request source checks and exits when input closes. See [the resident reader contract and verification](../Changes/Research/Readers/Sessions/SolidworksResidentReader.md).

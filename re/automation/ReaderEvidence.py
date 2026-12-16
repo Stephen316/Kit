@@ -1,5 +1,7 @@
 from collections import Counter
 
+from ReaderRadialEvidence import resolved_radial_operands
+
 
 def root_sketch_rows(document):
     if not isinstance(document, dict) or document.get("$type") != "CadDocument":
@@ -229,6 +231,7 @@ def reader_evidence(document, *, limit=200000):
         if is_sketch_reference(value, path, sketches, steps):
             record["status"] = "typed_unverified"
             recognized.add(id(missing))
+    recognized.update(resolved_radial_operands(document, sketch_rows, steps, unresolved))
     unresolved = [issue for issue in unresolved if id(issue) not in recognized]
     unresolved.append(
         {
