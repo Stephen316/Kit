@@ -5,7 +5,7 @@
   "Branch": "codex/sw-auto-mirror",
   "Base": "codex/auto-resolve",
   "DependencyPR": "https://github.com/TryUniCAD/Kit/pull/643",
-  "DeliveryPR": null,
+  "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/652",
   "Scope": "Offline source-only retained mirror-body recipe decoding, no live vendor calls",
   "Dependencies": [
     "FieldCycle reader 4a5b2156bb94a93b696080f55a1436f877cd62a3",
@@ -17,5 +17,6 @@
   "Evidence": "Retained.json",
   "ProductionAcceptance": "not_established",
   "ProjectStatus": "In Progress per delegation; parent retains pipeline ownership",
-  "ProjectSync": "Live project refresh blocked by GraphQL API rate limit; parent notified; REST PR refresh works; retry pending"
+  "ProjectSync": "Live project refresh blocked by GraphQL API rate limit; parent notified; REST PR refresh works; retry pending",
+  "EvidenceImplementation": "c038898ade29b16cfc725f799e5017a5b6a2f877"
 }
