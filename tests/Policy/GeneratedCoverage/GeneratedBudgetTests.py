@@ -40,11 +40,11 @@ def CheckPlanBudget(TmpPath: Path) -> None:
         Source.get("target_matches_before") is True for Source in Context["files"]
     )
     assert not any("omitted" in Source for Source in Context["files"])
-    CheckReceipts(TmpPath, BeforeSha, HeadValue, EnvState, Context["files"])
+    AssertReceipts(TmpPath, BeforeSha, HeadValue, EnvState, Context["files"])
 
 
 # exact board receipts remain required when the budget also reconstructs other generated views
-def CheckReceipts(
+def AssertReceipts(
     WorkPath: Path,
     BeforeSha: str,
     HeadValue: str,
