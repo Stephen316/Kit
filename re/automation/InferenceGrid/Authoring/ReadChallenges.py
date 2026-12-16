@@ -16,6 +16,24 @@ from ResearchRules import Load, Require, Clean, ReadBytes, digest, Index, ROOT
 from RetainedCycle import Publish, Pin
 
 
+def CompareSwitch(report, archive, fields):
+    measurements = report["measurements"]
+    Require(measurements["configured_case"] == report["case"] and not measurements["errors"]
+            and measurements["authoring_process_id"] != measurements["reopen_process_id"],
+            "missing independent switch reopen")
+    name = archive["file"]
+    saved, = [s for s in measurements["saves"] if s["file"] == name]
+    reopened = measurements["observations"]["reopened_files"][name]
+    Require(saved["sha256"] == archive["sha256"] and not saved["save_errors"]
+            and not reopened["open_status"]["errors"] and fields, "invalid reopened switch archive")
+    for key, value in fields.items():
+        field, owner = key.split("@")
+        feature, = [f for f in reopened["feature_tree"] if f["name"] == owner]
+        Require(not feature["suppressed"] and not feature["warning"] and not feature["error_code"]
+                and type(value) is bool and feature["operation"][field] is value,
+                "independent switch mismatch: " + key)
+
+
 def Read(config, directory, output, runner):
     revision = Pin(ROOT)
     Clean(ROOT, revision)
@@ -50,6 +68,9 @@ def Read(config, directory, output, runner):
                         Require(value["source"]==archive["sha256"]==sha256(ReadBytes(source)).hexdigest()
                                 and value["rule"]==registry["rules"][key]["rule"] and Load(path)==report,
                                 "changed evidence")
+                        if key.startswith("switch/"):
+                            CompareSwitch(report, archive, value["fields"])
+                            row["native_compared"] = True
                         row.update(status="projected", projection=value)
                     except (OSError, KeyError, TypeError, ValueError, RuntimeError, subprocess.SubprocessError) as error:
                         row["reason"] = str(error)[:250]
