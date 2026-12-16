@@ -32,13 +32,17 @@ def Features(raw, names):
     result = {}
     for name in names:
         feature, = [f for f in doc.feature_timeline if f.name == name]
-        span, = [s for s in feature.provenance.spans if s.record_kind == "feature-record" and s.stream == stream]
-        Require(0 < span.length <= 1024*1024 and 0 <= span.offset <= len(data)-span.length, "invalid owner")
+        spans = [s for s in feature.provenance.spans if s.record_kind == "feature-record" and s.stream == stream]
+        record = b""
+        if spans:
+            span, = spans
+            Require(0 < span.length <= 1024*1024 and 0 <= span.offset <= len(data)-span.length, "invalid owner")
+            record = data[span.offset:span.offset+span.length]
         a = feature.attributes
         scope = {k:a.get(k) for k in ("native_type","family_code","operation_code")}
         values = {k:a[k] for k in ("direction_code","direction_multiplier","termination_code")
                   if type(a.get(k)) is int}
-        result[name] = dict(scope=scope, values=values, data=data[span.offset:span.offset+span.length])
+        result[name] = dict(scope=scope, values=values, data=record)
     return result
 
 
@@ -90,6 +94,10 @@ def Candidates(rows, name, field):
 
 
 def Predict(step, feat):
+    if "consensus" in step:
+        votes = {Predict(check,feat) for check in step["consensus"]}
+        Require(len(votes)==1, "typed switch disagreement")
+        return votes.pop()
     if "attribute" in step:
         v=feat["values"][step["attribute"]]
         Require(v in (step["on"],step["off"]), "unseen switch code")
@@ -109,6 +117,8 @@ def Learn(rows):
                 continue
             key = field+"@"+name
             candidates,scope = Candidates(rows,name,field)
+            if len(candidates)>1 and all("attribute" in c for c in candidates):
+                candidates=[dict(consensus=candidates)]
             if len(candidates)!=1:
                 held[key]=dict(reason="ambiguous" if candidates else "unresolved", candidates=len(candidates))
                 continue
@@ -148,6 +158,18 @@ def Discover(ctx,key,rows):
         rule,held=Learn(discovery+challenge)
     if not rule["rules"]:
         return dict(status="held" if held else "constant", gaps=held)
+    for binding in rule["rules"].values():
+        step=binding["step"]
+        if "consensus" in step:
+            first=step["consensus"][0]
+            feat=discovery[0]["inputs"][binding["owner"]]
+            flipped=first["off"] if Predict(step,feat) else first["on"]
+            try:
+                Predict(step,dict(feat,values={**feat["values"],first["attribute"]:flipped}))
+            except ValueError as exc:
+                Require(str(exc)=="typed switch disagreement","invalid switch control")
+            else:
+                raise ValueError("conflicting attributes accepted")
     Publish(ctx.folder/(key+".candidate.json"),rule)
     receipts=[]
     sources=set()
