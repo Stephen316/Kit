@@ -35,8 +35,9 @@ def pinned_asset(manifest, entries, asset_path):
     if len(matches) != 1:
         raise ValueError("asset must occur exactly once in the manifest")
     asset = matches[0]
-    if asset.get("kind") != "native" or asset.get("format") != "sldprt" or Path(asset_path).suffix.casefold() != ".sldprt":
-        raise ValueError("this reader accepts pinned SLDPRT parts only")
+    if (asset.get("kind") != "native" or asset.get("format") not in ("sldprt", "sldasm")
+            or Path(asset_path).suffix.casefold() != "." + asset["format"]):
+        raise ValueError("this reader accepts pinned SLDPRT parts and SLDASM assemblies only")
     if not re.fullmatch(r"[0-9a-f]{40}", asset["git_blob"]) or entries.get(asset_path) != asset["git_blob"]:
         raise ValueError("asset blob does not match its pinned revision/path")
     return asset
@@ -90,23 +91,40 @@ def write_private(path, payload):
 
 def load_reader(root):
     sys.path.insert(0, str(root / "src"))
-    from convert.adapters.solidworks.Core.Adapter import ReadSldprt
+    from convert.adapters.base import ReadOptions
+    from convert.adapters.solidworks.Core.Adapter import ReadSldprt, SldprtAdapter
     from convert.adapters.solidworks.Container.Container import SldprtArchive
     from convert.adapters.solidworks.Container.Format import KitDocStream
     from interchange.Core.Common import FreezeMapping
     from interchange.document.Models.DocumentModel import CadDocument
 
-    def read(content, asset_path, *, configuration):
+    def read(content, asset_path, *, configuration, siblings=None):
         archive = SldprtArchive.from_bytes(content, asset_path)
         if archive.get(KitDocStream) is not None:
             raise ValueError("embedded Kit documents are not independent native reader evidence")
-        document = ReadSldprt(content, Config=configuration)
+        if siblings is None:
+            document = ReadSldprt(content, Config=configuration)
+        else:
+            folder, labels = siblings
+            document = SldprtAdapter().read(content, ReadOptions(configuration=configuration, strict=True,
+                values={"component_search_root": str(folder), "resolve_components": False, "discover_companions": False}))
+        if (document.assembly is not None) != (Path(asset_path).suffix.casefold() == ".sldasm"):
+            raise ValueError("native document type differs from the pinned asset")
+
         document = replace(
             document,
             metadata=FreezeMapping({**document.metadata, "kit.research_read_status": "unqualified"}),
         )
         document.assert_valid()
         encoded = document.to_json(indent=None).encode("utf-8")
+        if siblings is not None:
+            for path, logical in labels.items():
+                for ascii_only in (True, False):
+                    physical = json.dumps(str(path), ensure_ascii=ascii_only)[1:-1].encode()
+                    canonical = json.dumps(logical, ensure_ascii=ascii_only)[1:-1].encode()
+                    encoded = encoded.replace(physical, canonical)
+            if json.dumps(str(folder))[1:-1].encode() in encoded:
+                raise ValueError("temporary dependency location escaped assembly read")
         if len(encoded) > 64 * 1024 * 1024:
             raise ValueError("neutral artifact exceeds 64 MiB")
         rebuilt = CadDocument.from_json(encoded.decode("utf-8"))
@@ -120,6 +138,30 @@ def load_reader(root):
 
 def prepare_reader(root, configuration):
     return partial(load_reader(root), configuration=configuration)
+
+
+def assembly_sources(manifest, entries, process, asset, folder):
+    parent = PurePosixPath(asset["path"]).parent
+    labels, names, sources = {}, set(), []
+    total = 0
+    for item in manifest["assets"]:
+        path = PurePosixPath(item["path"])
+        if path.parent != parent or path.suffix.casefold() != ".sldasm" or item == asset:
+            continue
+        sibling = pinned_asset(manifest, entries, item["path"])
+        name = path.name
+        if (not name or name.casefold() in names or any(c in name for c in ":\/")
+                or name.endswith((" ", ".")) or Path(name).is_reserved()):
+            raise ValueError("unsafe or ambiguous assembly sibling")
+        names.add(name.casefold())
+        total += sibling["size_bytes"]
+        if total > 1024**3 or len(names) > 256:
+            raise ValueError("assembly sibling set exceeds its limit")
+        target = folder / name
+        write_private(target, read_pinned_blob(process, sibling))
+        labels[target.resolve()] = sibling["path"]
+        sources.append(sibling)
+    return (folder, labels), sources
 
 
 def write_asset(asset, content, identity, directory, read):
@@ -180,7 +222,13 @@ def decode_assets(root, manifest_path, asset_paths, configuration, output, *, ba
                 if batch:
                     directory = staging / hashlib.sha256(asset["path"].encode("utf-8")).hexdigest()
                     directory.mkdir(mode=0o700)
-                result, size = write_asset(asset, content, identity, directory, read)
+                if asset["format"] == "sldasm":
+                    with tempfile.TemporaryDirectory(dir=staging) as temp:
+                        siblings, sources = assembly_sources(manifest, entries, process, asset, Path(temp).resolve())
+                        proof = dict(identity, assembly_sources=sources, component_resolution="nested_mates_only")
+                        result, size = write_asset(asset, content, proof, directory, partial(read, siblings=siblings))
+                else:
+                    result, size = write_asset(asset, content, identity, directory, read)
                 del content
                 written += size
                 if written > 4 * 1024 * 1024 * 1024:
@@ -217,7 +265,7 @@ def decode_assets(root, manifest_path, asset_paths, configuration, output, *, ba
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Decode pinned SOLIDWORKS parts into research neutral JSON and explicit evidence")
+    parser = argparse.ArgumentParser(description="Decode pinned SOLIDWORKS parts and assemblies into research neutral JSON and explicit evidence")
     parser.add_argument("--root", type=Path, default=Path(__file__).resolve().parents[2])
     parser.add_argument("--manifest", type=Path, default=Path(__file__).with_name("Corpus.json"))
     parser.add_argument("--asset", action="append")

@@ -36,14 +36,12 @@ def decode(asset, manifest, output):
     path = asset['path']
     directory = output / 'assets' / hashlib.sha256(path.encode()).hexdigest()
     results = []
-    if asset['format'] in ('sldprt', 'f3d', 'f3z'):
-        reader = 'solidworks' if asset['format'] == 'sldprt' else 'fusion'
+    if asset['format'] in ('sldprt', 'sldasm', 'f3d', 'f3z'):
+        reader = 'solidworks' if asset['format'] in ('sldprt', 'sldasm') else 'fusion'
         command = [sys.executable, '-m', 'KitCli', 'research', '--offline', '--root', str(ROOT), reader, '--manifest', str(manifest), '--asset', path, '--output', str(directory / 'deterministic')]
         if reader == 'fusion':
             command.append('--allow-partial')
         results.append(run(command, directory, 'reader'))
-    elif asset['format'] == 'sldasm':
-        results.append({'exit': 'unsupported', 'reason': 'deterministic reader supports parts and fusion archives only'})
     command = [sys.executable, '-m', 'KitCli', 'decode', path, '--partial', '-o', str(directory / 'cli.json')]
     results.append(run(command, directory, 'cli'))
     files = {str(item.relative_to(output)): {'sha256': hashlib.sha256(item.read_bytes()).hexdigest(), 'bytes': item.stat().st_size} for item in directory.rglob('*') if item.is_file()}
