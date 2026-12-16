@@ -59,8 +59,11 @@ def TimelineInventory(document, observed, data):
     for row in decoded:
         key = InventoryKey(row)
         row["native_order"] = observed_keys.index(key) if key in unique else None
+    timeline_ids = {row["native_object_id"] for row in decoded}
     return dict(
         native_rows=native,
+        unprojected_keyword_rows=[row for owner, rows in sorted(by_owner.items())
+                                  if owner not in timeline_ids for row in rows],
         decoded_rows=decoded,
         unmatched_native=[dict(name=k[0], type=k[1], suppressed=k[2], count=n)
                           for k, n in sorted(missing.items())],

@@ -70,6 +70,8 @@ Keep the original absolute run layout, controller objects and native attempts
 together. The command only reads saved measurements and does not launch CAD.
 [Supported fields](../Changes/Research/Offline/Readback/CatalogueNativeReadback.md)
 cover P02 circles and P03 blind bosses. Unresolved evidence stays visible.
+The [circle timeline inventory](../Changes/Research/Offline/Readback/CircleTimelineInventory.md)
+reports folder and display rows in addition to the modeling features.
 A match does not change board status or grant native or portable acceptance.
 
 ## Compare decoded JSON exports
