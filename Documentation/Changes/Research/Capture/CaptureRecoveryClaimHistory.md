@@ -36,3 +36,8 @@ owning records, dependencies, project items and delivery links stay in planning.
   }
 ]
 ```
+
+The full-source process check requires both board reconstructions and compares
+all generated receipts with their pinned Git objects. The stacked branch can
+reconstruct an additional task view when the context reaches its byte budget.
+The source limit, context limit and completeness checks still apply.
