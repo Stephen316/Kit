@@ -18,11 +18,11 @@ public sealed partial class SolidWorksCapture
         const int OneDirection=0;
         const int AxisMark=4;
         const int StockMark=1;
-        var Sketch=(ISketch)Profile.GetSpecificFeature2();
+        var Sketch=NativeCast<ISketch>(Profile.GetSpecificFeature2());
         var Axis=Array(Sketch.GetSketchSegments()).Cast<ISketchSegment>()
             .Single(Segment=>Segment.ConstructionGeometry && Segment is ISketchLine);
-        var Stock=Array(((IPartDoc)Document).GetBodies2(0,false)).Cast<IBody2>().Single();
-        var Manager=(ISelectionMgr)Document.SelectionManager;
+        var Stock=Array(NativeCast<IPartDoc>(Document).GetBodies2(0,false)).Cast<IBody2>().Single();
+        var Manager=NativeCast<ISelectionMgr>(Document.SelectionManager);
         var AxisSelection=Manager.CreateSelectData();
         AxisSelection.Mark=AxisMark;
         Check(Axis.Select4(true,AxisSelection),"Select typed revolution cut axis");
@@ -45,7 +45,7 @@ public sealed partial class SolidWorksCapture
         Document.ClearSelection2(true);
         Check(Profile.Select2(false,0),"Select typed revolution profile");
         bool Cut=TextValue(Operation,"effect")=="cut";
-        Check(!Cut || (Thin==null && Ending=="blind" && Radians(Operation,"angle2_deg")==0),
+        Check(!Cut || (Thin==null && Ending=="blind" && NumberValue(Operation,"angle2_deg").Equals(0.0)),
             "Typed revolution cut requires a solid one-direction sweep");
         var Feature=Cut?CutRevolveProgram(Document,Profile,Operation,Reverse):
             Document.FeatureManager.FeatureRevolve2(Ending!="two_direction",true,Thin!=null,
