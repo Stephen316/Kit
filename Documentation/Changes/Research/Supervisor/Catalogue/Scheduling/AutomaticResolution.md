@@ -21,6 +21,8 @@ Use scripts under `re/automation/InferenceGrid/Authoring`.
   measurements and rejects candidates contradicted by controls.
 - Use LearnSwitches.py for `switches`. Leave indistinguishable candidates
   held. A field without both observed states cannot establish a switch.
+  The [retained counterexample selector](SwitchCounterexamples.md) searches
+  discovery cases while reserving three independent cases for verification.
 - Use DispatchEvidence.py for `experiments`. ExperimentPlan.py checks
   retained evidence first. The native owner admits only configured cases
   under its remaining allowance. Omit advice to disable model requests.

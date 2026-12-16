@@ -127,6 +127,45 @@ def MajorArcControls(ctx, state):
     return plans
 
 
+def SwitchControls(ctx):
+    path = ctx.config.get("inputs", {}).get("switches")
+    if not path or not Path(path).exists():
+        return []
+    progress = Load(Path(path))
+    pins = progress.get("pins", {})
+    if (progress.get("status") != "drained" or pins.get("reader") != ctx.config["pins"]["reader"]
+            or progress.get("epoch") != digest(dict(pins=pins, epoch=ctx.epoch))):
+        return []
+    plans = []
+    for recipe, gaps in sorted(progress.get("held", {}).items()):
+        if not isinstance(gaps, dict):
+            continue
+        for key, gap in sorted(gaps.items()):
+            if not isinstance(gap, dict) or gap.get("reason") not in ("ambiguous", "refuted", "unresolved"):
+                continue
+            field = gap.get("field", key.split("@", 1)[0])
+            requirements = ["replay retained discovery cases while reserving three independent cases",
+                            "reject candidates contradicted by independently reopened operation values"]
+            status = "retained_counterexample_ready"
+            if gap.get("reason") in ("unresolved", "refuted"):
+                status = "needs_loader_evidence"
+                requirements = ["recover a new candidate from loader evidence before scheduling capture"]
+            elif gap.get("discovery_exhausted"):
+                status = "missing_native_capability"
+                requirements = ["extend the reviewed native owner with an explicit operation toggle",
+                                "capture both switch states with independently changed nuisance parameters",
+                                "reserve three disjoint cases for verification before publishing a projection"]
+            if field == "tangent_propagation":
+                requirements.append("use a seed with adjacent tangent edges and verify the selected edge chain")
+            if field == "offset_reverse":
+                requirements.append("cross offset reversal with direction reversal and sketch frame orientation independently")
+            plans.append(dict(recipe=recipe, field=key, status=status,
+                              discriminator="separate competing owned operation-switch predictions",
+                              evidence=dict(switch_epoch=progress["epoch"], gap=gap),
+                              requirements=requirements, native_acceptance="not_established"))
+    return plans
+
+
 def Plan(ctx):
     ctx.check()
     state = json.loads(ctx.raw)
@@ -166,5 +205,6 @@ def Plan(ctx):
                          requirements=["name an untested alternative explanation and its independent measurement"])
         plans.append(entry)
     plans.extend(MajorArcControls(ctx, state))
+    plans.extend(SwitchControls(ctx))
     ctx.check()
     return plans

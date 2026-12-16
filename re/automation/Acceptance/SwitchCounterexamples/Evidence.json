@@ -1,0 +1,126 @@
+﻿{
+    "task":  "A08b-AutoResolve-SwitchCounterexamples",
+    "base":  "f336665b163eb1f28090d6436c1aa3c98e74cbe4",
+    "snapshot":  "4a0bdd64abbba8659c31f9ebca841cb93c6e5f2c7ee7912316c593f4e1d96f8a",
+    "reader":  "4a5b2156bb94a93b696080f55a1436f877cd62a3",
+    "implementations":  {
+                            "LearnSwitches.py":  "f7fab85a191d951cd0886b22fd1859114640f6d592b2163f5da99b0e12249d3c",
+                            "SwitchCounterexamples.py":  "a51759086709ee52a8eb704ad2a05d4b1124e92183ffa6eea14cf40a210b1006",
+                            "ExperimentPlan.py":  "246b5f179160d682211af25ca2d7fbe3cc1aa238efe1cddd2d3fa78c71801e6a"
+                        },
+    "artifacts":  {
+                      "Report.json":  "a05e234e38eb39547c39b48ee662cea1c08dc34d87ecaf8727ad7f6c8e8d2696",
+                      "Plan.json":  "ab4991b71af2372a5a4db70613498d235037ebe2fbc1c246bdb6c18978dd9b41",
+                      "fillet-constant/Result.json":  "1c78f9c5f5f237c6829b59e8a83073bd90a65fe0b273c9fda3b157d121e9a5b6",
+                      "extrude-offset-start/Result.json":  "bbc35b9e8270ed3502754ed1b7e3d0d0ad849150cca857a2ca2eb41921db7ba9"
+                  },
+    "recipes":  {
+                    "fillet-constant":  {
+                                            "status":  "held",
+                                            "cases":  17,
+                                            "discovery_cases":  14,
+                                            "reserved_cases":  3,
+                                            "verified_files":  0,
+                                            "fields":  [
+
+                                                       ],
+                                            "resolution":  [
+                                                               {
+                                                                   "field":  "tangent_propagation@RecipeFeature",
+                                                                   "before":  190,
+                                                                   "after":  8,
+                                                                   "identity":  "1b17b5e7692e9e6ec804c7c02cdaf780028f0e9a038832febf5008459aeba35d",
+                                                                   "eliminated":  182,
+                                                                   "partitions":  15,
+                                                                   "sources":  [
+                                                                                   "0798fd3bd357555db397deed160376c96043a388bd734f909370064411e86987",
+                                                                                   "3cf6164d46c57a8867e89f19068352a81881a58265f83abd7a905b984646724a",
+                                                                                   "719bf5ed83bc5d333ade7f60ec2924a03c7f3da47a27876942ab617ab23af5b6",
+                                                                                   "aea25da1e81961cd1ffd7e12996c6276e3d41254aa24906ebe88f2dbcd71516b",
+                                                                                   "e5d8bf8f29a63a6d78968af35150ee9fd2f902aff040f72c71e406d08681a840"
+                                                                               ],
+                                                                   "checkpoints":  [
+                                                                                       "ed482f84293a10d70ac4dde716a7f8e7701869f332aaa2a72bf0dab396b1a67a"
+                                                                                   ]
+                                                               }
+                                                           ],
+                                            "held":  {
+                                                         "tangent_propagation@RecipeFeature":  {
+                                                                                                   "confidence":  "not found",
+                                                                                                   "candidates":  8,
+                                                                                                   "discovery_exhausted":  true,
+                                                                                                   "next_action":  "independent operation toggle and nuisance edit"
+                                                                                               }
+                                                     }
+                                        },
+                    "extrude-offset-start":  {
+                                                 "status":  "active",
+                                                 "cases":  58,
+                                                 "discovery_cases":  55,
+                                                 "reserved_cases":  3,
+                                                 "verified_files":  30,
+                                                 "fields":  [
+                                                                "reverse_direction@RecipeFeature"
+                                                            ],
+                                                 "resolution":  [
+                                                                    {
+                                                                        "field":  "offset_reverse@RecipeFeature",
+                                                                        "before":  180,
+                                                                        "after":  102,
+                                                                        "identity":  "ae00974756cbeedb14508a36f7673d5e84f63133162e2a0567811902b4b1af9e",
+                                                                        "eliminated":  78,
+                                                                        "partitions":  5,
+                                                                        "sources":  [
+                                                                                        "4892a4dd528b51d1812fe392e60a05395c88adeeccb3b7a8e65c36a09240c9a0",
+                                                                                        "4c5ca5e9f7576576e70f345feba815d14a17bf81a2441cabcfca3868e74b0b14",
+                                                                                        "5c7750e3c2d6b66849c0b25a1917a208b7b29c0b74933e37715351cd3758fc6c",
+                                                                                        "763c5e7cfb8916e2fae2bcb4b7ad11fb28d3fc69038d1bc6d836901970462b27",
+                                                                                        "a4f45fe99d0352cd046550db97b2156a92579f5eedb8accb01b123fd77a4e38b",
+                                                                                        "aea9bee9f03b2f9937bc8c48a4b3c67fcfe5e24dee62b4da7abbe3a6cc1b768d",
+                                                                                        "b02e02aa4a952c223b42892fb7d361dc9da54d56ca8370ccc02aab7a1d14e9d3",
+                                                                                        "b41579c18021a333acc8a1512e0d9f1e13ee69c6c4768718bb609ecdf0c88676",
+                                                                                        "c92a50c325a9cca35bb494ebf3662fe443b8cffcf7cdd38093ed2843d7c0e6e1",
+                                                                                        "f5db5156841547e2d9ea73514c48c2dc9e0882e3b2f7dd0fdf6057e42d853e40"
+                                                                                    ],
+                                                                        "checkpoints":  [
+                                                                                            "7d592e2b01488ac3f6de4f5b2ab1d07e62571b8dc2d7c6480085dcd0f0ae1471"
+                                                                                        ]
+                                                                    },
+                                                                    {
+                                                                        "field":  "offset_reverse@RecipeFeature",
+                                                                        "before":  102,
+                                                                        "after":  95,
+                                                                        "identity":  "98824f17be13ece57e89fa601f86bcee178bc5b92be5948e5647674357a6788c",
+                                                                        "eliminated":  7,
+                                                                        "partitions":  2,
+                                                                        "sources":  [
+                                                                                        "2822de3a9b695afe54bab6cb57a241b44d969fe444608abf0e3aa5d6a5d05402",
+                                                                                        "45ea346d56a41728dcb580b8257fad335c1de2e9c8410d0bb4de5b7383aa24d2",
+                                                                                        "6623ac1600f6f1ee02f90ab2968ad30224c08fb495a7b8c20ec051ecafed279c",
+                                                                                        "92aa3344e7636e71ec9b7c47a76b5ab747021bc7d4c115482f77bf6fd598ccbf",
+                                                                                        "b2fa5bff5000d472315c89b646451d16e28134d4e9c57401044b40d54145f16a",
+                                                                                        "b5aa618888ed885be260ea143d0a6dd9995604a29480d77dfed8a7011fa3130d",
+                                                                                        "cf9d58b1be37fbb3e1f21153852966ff51c46545af6c006833b54c4962212034",
+                                                                                        "dccb745533ec2ef89cc78ba4340c4e0bb7c5dca8619a5f39548f7f77a143d38d",
+                                                                                        "ea50cdd70b02cf785ca2bce4f6d80937cb6c7b0a14ed06f65c796dfdaced7751",
+                                                                                        "fed0651dcb2588a31e4a52c8bbed9629551198ce23efdd9ebc4631a0ba177437"
+                                                                                    ],
+                                                                        "checkpoints":  [
+                                                                                            "6409efc485a01172f335b0ebe0457adef78224b856edb8f060e6c8ee3e802465"
+                                                                                        ]
+                                                                    }
+                                                                ],
+                                                 "held":  {
+                                                              "offset_reverse@RecipeFeature":  {
+                                                                                                   "confidence":  "not found",
+                                                                                                   "candidates":  95,
+                                                                                                   "discovery_exhausted":  true,
+                                                                                                   "next_action":  "independent operation toggle and nuisance edit"
+                                                                                               }
+                                                          }
+                                             }
+                },
+    "planning_cases":  2,
+    "stale_epoch_rejected":  true,
+    "native_acceptance":  "not_established"
+}
