@@ -1,5 +1,12 @@
 # Conversion completion backlog
 
+`A08b-DisjointValidation` is active under the
+[automation register](../Reference/Research/AutomationSteps.md#a08b-disjointvalidation).
+Codex owns `codex/sw-disjoint-validation`, stacked on PR #643. Its frozen
+exposure gate validates registered decoder rules against disjoint retained
+native cases. The `SW-AUTO-PIPELINE` project remains In Progress. Missing
+disjoint evidence and all broader production qualification remain open.
+
 `A08c-SolidWorksFailureDiagnostics` is checking in [PR #478](https://github.com/TryUniCAD/Kit/pull/478).
 The [automation register](../Reference/Research/AutomationSteps.md#status-and-ownership) owns its configured capture diagnostic scope and remaining native evidence.
 The production conversion boundary is unchanged.
