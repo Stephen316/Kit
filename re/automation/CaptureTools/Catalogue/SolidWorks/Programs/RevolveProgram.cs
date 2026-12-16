@@ -8,10 +8,35 @@
 
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using SolidWorks.Interop.sldworks;
 
 public sealed partial class SolidWorksCapture
 {
+    Feature CutRevolveProgram(IModelDoc2 Document,IFeature Profile,Dictionary<string,object> Operation,bool Reverse)
+    {
+        const int OneDirection=0;
+        const int AxisMark=4;
+        const int StockMark=1;
+        var Sketch=(ISketch)Profile.GetSpecificFeature2();
+        var Axis=Array(Sketch.GetSketchSegments()).Cast<ISketchSegment>()
+            .Single(Segment=>Segment.ConstructionGeometry && Segment is ISketchLine);
+        var Stock=Array(((IPartDoc)Document).GetBodies2(0,false)).Cast<IBody2>().Single();
+        var Manager=(ISelectionMgr)Document.SelectionManager;
+        var AxisSelection=Manager.CreateSelectData();
+        AxisSelection.Mark=AxisMark;
+        Check(Axis.Select4(true,AxisSelection),"Select typed revolution cut axis");
+        var StockSelection=Manager.CreateSelectData();
+        StockSelection.Mark=StockMark;
+        Check(Stock.Select2(true,StockSelection),"Select the sole typed revolution cut stock");
+        Check(Manager.GetSelectedObjectCount2(-1)==3 &&
+            Manager.GetSelectedObjectCount2(0)==1 &&
+            Manager.GetSelectedObjectCount2(AxisMark)==1 &&
+            Manager.GetSelectedObjectCount2(StockMark)==1,"Confirm typed revolution cut selections");
+        return Document.FeatureManager.FeatureRevolveCut2(
+            Radians(Operation,"angle1_deg"),Reverse,0,OneDirection,0,true,false,false,false,false);
+    }
+
     void RevolveProgram(IModelDoc2 Document,IFeature Profile,Dictionary<string,object> Operation,bool Reverse)
     {
         var End=MapValue(Operation["end"]);
@@ -19,12 +44,16 @@ public sealed partial class SolidWorksCapture
         var Thin=Operation["thin"]==null?null:MapValue(Operation["thin"]);
         Document.ClearSelection2(true);
         Check(Profile.Select2(false,0),"Select typed revolution profile");
-        var Feature=Document.FeatureManager.FeatureRevolve2(Ending!="two_direction",true,Thin!=null,
-            TextValue(Operation,"effect")=="cut",Reverse,false,Ending=="midplane"?6:0,0,
+        bool Cut=TextValue(Operation,"effect")=="cut";
+        Check(!Cut || (Thin==null && Ending=="blind" && Radians(Operation,"angle2_deg")==0),
+            "Typed revolution cut requires a solid one-direction sweep");
+        var Feature=Cut?CutRevolveProgram(Document,Profile,Operation,Reverse):
+            Document.FeatureManager.FeatureRevolve2(Ending!="two_direction",true,Thin!=null,
+            false,Reverse,false,Ending=="midplane"?6:0,0,
             Radians(Operation,"angle1_deg"),Radians(Operation,"angle2_deg"),false,false,0,0,
             Thin!=null && TextValue(Thin,"side")=="midplane"?2:0,
             Thin==null?0:Millimetres(Thin,"thickness_mm"),0,TextValue(Operation,"effect")=="join",true,true);
-        Check(Feature!=null,"Create typed revolution");
+        Check(Feature!=null,Cut?"Create typed revolution cut with FeatureRevolveCut2":"Create typed revolution");
         Feature.Name=TextValue(Operation,"feature_name");
     }
 }
