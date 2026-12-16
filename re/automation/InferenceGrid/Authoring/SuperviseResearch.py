@@ -182,8 +182,17 @@ def Readback(config, settings, output, children, attempts):
         return dict(state="held", summary="no challenge reports")
     registry = Load(output / "Rules.json")
     Require(registry.get("config") == digest(settings), "unavailable registry")
-    token = digest(dict(registry=registry, reports=[
-        (str(path), sha256(ReadBytes(path)).hexdigest()) for path in reports]))
+    evidence = []
+    for path in reports:
+        Require(path.resolve().is_relative_to(directory), "external report")
+        report = Load(path)
+        sources = []
+        for archive in report["archives"]:
+            source = Path(archive["path"]).resolve()
+            Require(source.is_relative_to(path.parent.resolve()), "external archive")
+            sources.append(sha256(ReadBytes(source)).hexdigest() if source.is_file() else None)
+        evidence.append((str(path), digest(report), sources))
+    token = digest(dict(registry=registry, reports=evidence))
     destination = output / ("Readback-" + token)
     receipt = destination / "Readback.json"
     if receipt.exists():
@@ -191,6 +200,7 @@ def Readback(config, settings, output, children, attempts):
         Require(batch["registry"] == digest(registry) and batch["revision"] == settings["revision"],
                 "stale readback")
         rows = batch["results"]
+        Require(rows, "empty readback")
         count = sum(row["status"] == "projected" for row in rows)
         return dict(state="research" if count == len(rows) else "held",
                     summary=f"{count} projections, {len(rows)-count} held")
