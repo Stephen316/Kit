@@ -12,7 +12,7 @@ from pathlib import Path
 import subprocess
 
 
-def Prepare(source, output, runner, field_runner=None):
+def Prepare(source, output, runner, field_runner=None, repair_runner=None):
     raw = source.read_bytes()
     if sha256(raw).hexdigest() != "a281a292b30b9a0033a1142661db7e98fa911280b4b94aa0868cf011c85e741e":
         raise ValueError("unrecognized default guard launcher")
@@ -70,6 +70,23 @@ if config.exists() and not (guard/'Stop.json').exists():
         if process is not None and process.wait():
             raise RuntimeError('operation cycle failed; inspect the operation receipts')
 """
+    if repair_runner is not None:
+        if field_runner is None:
+            raise ValueError("the repair pass requires a field cycle")
+        root = repair_runner.resolve(strict=True)
+        repair = root / relative.replace("RetainedCycle.py", "RepairFields.py")
+        repair_pin = subprocess.check_output(["git", "-C", root, "rev-parse", "HEAD"], text=True).strip()
+        repair_hash = sha256(repair.read_bytes()).hexdigest()
+        text += f"""
+    if process is not None and not (guard/'Stop.json').exists():
+        root=pathlib.Path({str(root)!r})
+        child=pathlib.Path({str(repair)!r})
+        if (hashlib.sha256(child.read_bytes()).hexdigest()!={repair_hash!r}
+                or subprocess.check_output(['git','-C',root,'rev-parse','HEAD'],text=True).strip()!={repair_pin!r}
+                or subprocess.check_output(['git','-C',root,'status','--porcelain','--untracked-files=all','--','re/automation'])):
+            raise ValueError('repair worker changed')
+        subprocess.run([sys.executable,'-B',child,fields,{repair_pin!r}],check=True,stdout=sys.stdout,stderr=sys.stderr)
+"""
     compile(text, str(output), "exec")
     with output.open("x", encoding="utf-8", newline="\n") as stream:
         stream.write(text)
@@ -81,5 +98,6 @@ if __name__ == "__main__":
     parser.add_argument("output", type=Path)
     parser.add_argument("--runner", type=Path, required=True)
     parser.add_argument("--field-runner", type=Path)
+    parser.add_argument("--repair-runner", type=Path)
     args = parser.parse_args()
-    Prepare(args.source, args.output, args.runner, args.field_runner)
+    Prepare(args.source, args.output, args.runner, args.field_runner, args.repair_runner)

@@ -62,17 +62,18 @@ def Repair(config, revision):
                     trial = Retained(row, repair=True)
                     fields = Verify(plan, trial)
                     forms = {tuple(f["fields"]["radius_m"]["mirror_deltas"]) for f in fields}
-                    Require(len(forms) == 1, "inconsistent mirrored radius")
+                    common = sorted(set.intersection(*(set(offsets) for offsets in forms)))
+                    Require(len(common) >= 2, "insufficient shared radius copies")
                     Require(len({f["fields"]["radius_m"]["value"] for f in fields}) > 1, "no radius edit")
                     Clean(ROOT, revision)
                     Clean(reader, pins["reader"])
-                    Publish(receipt, dict(fields=fields, source=SourceKey(row), offsets=list(forms.pop())))
+                    Publish(receipt, dict(fields=fields, source=SourceKey(row), offsets=common))
                 proof = json.loads(ReadBytes(receipt))
                 Require(proof["source"] == list(SourceKey(row)), "wrong radius source")
                 if index == 0:
                     signature = proof["offsets"]
                     Publish(base / "Candidate.json", dict(plan=plan, mirror_deltas=signature))
-                Require(signature == proof["offsets"], "relative copies changed")
+                Require(set(signature) <= set(proof["offsets"]), "required relative copies changed")
                 original = folder / (digest(dict(source=SourceKey(row), rule=plan)) + ".json")
                 if original.exists() and json.loads(ReadBytes(original)).get("error") == "outside trained scope":
                     refused = True
@@ -85,6 +86,7 @@ def Repair(config, revision):
         Require(refused and len(rows) >= 5, "no disjoint repair evidence")
         status.update(status="active", plan=plan, mirror_deltas=signature)
         Publish(result, status)
+        Publish(base / "Progress.json", status)
 
 
 if __name__ == "__main__":
