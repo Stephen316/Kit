@@ -103,6 +103,12 @@ The CLI refuses conversion of those marked documents, including marked nested co
 Keep the marker and receipt; the CLI does not promote research results into qualified conversion inputs.
 The separate receipt binds source, SDK, tools, options, hashes, and unresolved evidence.
 
+For a pinned assembly, use the same single-asset command with an
+`.SLDASM` path and add `--offline` immediately after `research`. The reader
+uses verified assembly siblings for nested mates and records their identities
+in `assembly_sources`. It leaves component parts unresolved. See
+[pinned assembly reads](../Changes/Research/Readers/PinnedAssemblyReads.md).
+
 For several SOLIDWORKS parts, use a checkout with batch support.
 Add `--batch` and repeat `--asset` for up to 1000 distinct pinned parts.
 

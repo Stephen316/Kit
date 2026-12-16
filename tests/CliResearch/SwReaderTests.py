@@ -108,3 +108,24 @@ def CheckSwBatchPin(TmpPath: FilePath) -> None:
     assert "asset bytes differ from the pinned digest/prefix" in Result.stderr
     assert not Batch.exists()
     assert not list(TmpPath.glob(".reader-*"))
+
+
+# separate private staging roots must preserve assembly evidence across reader invocations
+def CheckPinnedAssembly(TmpPath: FilePath) -> None:
+    Asset = (
+        "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/"
+        "ENSAMBLAJE DE SEGURO DE ARBOL DE LEVAS.SLDASM"
+    )
+    First = TmpPath / "First"
+    Second = TmpPath / "Second"
+    for Target in (First, Second):
+        Result = DirectReader(
+            TmpPath, "SolidworksReader.py", "--asset", Asset, "--output", str(Target)
+        )
+        assert Result.returncode == 0, Result.stderr
+    for Name in ("document.json", "receipt.json"):
+        assert (First / Name).read_bytes() == (Second / Name).read_bytes()
+    Receipt = DecodeJson((First / "receipt.json").read_bytes())
+    assert Receipt["component_resolution"] == "nested_mates_only"
+    assert Receipt["assembly_counts"]["mates"] == 3
+    assert Receipt["portable_complete"] is False
