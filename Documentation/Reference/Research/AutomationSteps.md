@@ -1916,7 +1916,7 @@ supervisor retains the native host. General semantic acceptance remains open.
 
 Status is checking. Stephen316 / Codex owns P01 native distance and
 region comparison on `codex/rectangle-native-readback`, project item
-`PVTI_lADOFJcHKs4BtfoKzhSD3a8` verified In Progress. Delivery PR pending.
+`PVTI_lADOFJcHKs4BtfoKzhSD3a8` verified In Progress. Delivery [PR #628](https://github.com/TryUniCAD/Kit/pull/628).
 Depends on [PR #620](https://github.com/TryUniCAD/Kit/pull/620) and
 [PR #618](https://github.com/TryUniCAD/Kit/pull/618). Exit requires
 [matching native regions and distance operands](../../Changes/Research/Offline/Readback/RectangleDrivingPairs.md),
