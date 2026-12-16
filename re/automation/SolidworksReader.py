@@ -152,7 +152,7 @@ def assembly_sources(manifest, entries, process, asset, folder):
             continue
         sibling = pinned_asset(manifest, entries, item["path"])
         name = path.name
-        if (not name or name.casefold() in names or any(c in name for c in ":\/")
+        if (not name or name.casefold() in names or any(c in name for c in r":\/")
                 or name.endswith((" ", ".")) or ntpath.isreserved(name)):
             raise ValueError("unsafe or ambiguous assembly sibling")
         names.add(name.casefold())
@@ -177,7 +177,7 @@ def native_evidence(encoded, assembly):
             payload = json.dumps(array, separators=(",", ":"), sort_keys=True, allow_nan=False).encode()
             mesh_arrays.append(dict(path=f"/meshes/$tuple/{index}/{key}", sha256=hashlib.sha256(payload).hexdigest(),
                                     count=len(array["$tuple"])))
-    evidence = reader_evidence(document)
+    evidence = reader_evidence(document, limit=1_000_000)
     evidence["mesh_arrays"] = mesh_arrays
     evidence["mesh_accounting"] = "whole_array_digests_only"
     evidence["assembly_counts"] = {key: len(document["assembly"][key]["$tuple"])
@@ -196,8 +196,9 @@ def write_asset(asset, content, identity, directory, read):
         "streams": sorted(archive.streams), **native_evidence(encoded, asset["format"] == "sldasm"),
     }
     receipt_bytes = (json.dumps(receipt, sort_keys=True, ensure_ascii=False, allow_nan=False) + "\n").encode("utf-8")
-    if len(receipt_bytes) > 32 * 1024 * 1024:
-        raise ValueError("evidence receipt exceeds 32 MiB")
+    receipt_limit = 192 if asset["format"] == "sldasm" else 32
+    if len(receipt_bytes) > receipt_limit * 1024 * 1024:
+        raise ValueError(f"evidence receipt exceeds {receipt_limit} MiB")
     write_private(directory / "document.json", encoded)
     write_private(directory / "receipt.json", receipt_bytes)
     return {
