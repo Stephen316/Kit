@@ -7,6 +7,7 @@
 # to you under it immediately and permanently.
 
 from contextlib import closing
+from hashlib import sha256
 from pathlib import Path
 import re
 import sqlite3
@@ -155,7 +156,7 @@ def Project(ctx, key, source, build):
     fields = Decode(candidate["plan"], dict(row, build=build))
     ctx.check()
     Require(row == Inputs(raw, candidate["spacing"]) and Load(index)[key] == entry, "withdrawn or unstable")
-    return dict(rule=digest(candidate), fields=fields, native_acceptance="not_established")
+    return dict(source=sha256(raw).hexdigest(), rule=digest(candidate), fields=fields, native_acceptance="not_established")
 
 
 if __name__ == "__main__":
