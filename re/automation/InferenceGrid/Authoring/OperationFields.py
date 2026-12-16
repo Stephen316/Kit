@@ -133,6 +133,36 @@ def Radius(source, step, parameter):
                 mirror_deltas=offsets[1:])
 
 
+def RecoverLength(source, step, parameter, policy):
+    import re
+    import struct
+    from convert.adapters.solidworks import SldprtArchive
+    from convert.adapters.solidworks.Core.Native import ParseNames, ParseScalars
+    if (step.attributes.get("native_type") != "Extrusion" or parameter.value.unit != "mm"
+            or parameter.attributes.get("native_role") != "unresolved"
+            or parameter.name not in policy or len(step.provenance.spans) != 1):
+        return None
+    span, = step.provenance.spans
+    if (span.record_kind != "feature-record" or span.stream != "Contents/Config-0-ResolvedFeatures"
+            or tuple(parameter.provenance.spans) != (span,)):
+        return None
+    label = re.fullmatch(r"[0-9]+(?:\.([0-9]{1,10}))?", parameter.attributes.get("source_text", "").strip())
+    if not label:
+        return None
+    data = SldprtArchive.from_bytes(source).streams[span.stream]
+    start, end = span.offset, span.offset + span.length
+    Require(0 <= start < end <= len(data), "invalid length record")
+    scalar, = [s for s in ParseScalars(data, ParseNames(data))
+               if s.name == parameter.name and start < s.name_offset < s.value_offset <= end - 8]
+    Require(scalar.role == "native" and scalar.object_id is not None and 0 < scalar.value < 100
+            and abs(scalar.value * 1000 - parameter.value.value) <= 0.5 * 10 ** -len(label[1] or "00") + 1e-12,
+            "inconsistent named length")
+    encoded = struct.pack("<d", scalar.value)
+    first, second = [m.start() for m in re.compile(re.escape(encoded)).finditer(data, start, end)]
+    Require(scalar.value_offset == first and second - first == policy[parameter.name], "length copies changed")
+    return dict(unit="m", value=scalar.value, offset=first, mirror_delta=second-first, stream=span.stream)
+
+
 def Inputs(source, repair=False):
     from convert import open_document
     document = open_document(source, source_format="solidworks.sldprt", strict=True,
@@ -143,7 +173,13 @@ def Inputs(source, repair=False):
     for p in document.parameters:
         if p.owner_id != step.id or p.role.value != "driving" or p.provenance is None:
             continue
-        if repair:
+        if isinstance(repair, dict):
+            recovered = RecoverLength(source, step, p, repair)
+            if recovered is not None:
+                Require(p.name not in values, "ambiguous repaired dimension")
+                values[p.name] = recovered
+                continue
+        elif repair:
             radius = Radius(source, step, p)
             if radius is not None:
                 Require(p.name not in values, "duplicate radius")
