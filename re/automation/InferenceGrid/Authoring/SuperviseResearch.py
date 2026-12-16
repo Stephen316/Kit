@@ -1,0 +1,182 @@
+# SPDX-License-Identifier: LicenseRef-PolyForm-Strict-1.0.0
+# SPDX-FileCopyrightText: Copyright (c) 2026 Odin Glynn-Martin, Stephen Harcourt, James Harcourt
+#
+# This SPDX license identifier and copyright notice must not be
+# removed, altered, or obscured. Doing so is a material breach of
+# the PolyForm Strict License 1.0.0 and voids all licenses granted
+# to you under it immediately and permanently.
+
+from contextlib import closing
+from hashlib import sha256
+from html import escape
+import json
+import os
+from pathlib import Path
+import sqlite3
+import subprocess
+import sys
+import time
+
+from CycleContext import Load
+from OperationFields import Require
+from RetainedCycle import Clean, Publish, ReadBytes, ROOT
+from Records import digest
+
+
+def Busy(path):
+    if not path.exists():
+        return False
+    try:
+        with closing(sqlite3.connect(path.as_uri() + "?mode=rw", uri=True, timeout=0)) as db:
+            db.execute("BEGIN EXCLUSIVE")
+            return False
+    except sqlite3.OperationalError as error:
+        if error.sqlite_errorcode in (sqlite3.SQLITE_BUSY, sqlite3.SQLITE_LOCKED):
+            return True
+        raise
+
+
+def Start(name, spec, guard, output):
+    root = Path(spec["root"]).resolve(strict=True)
+    config = guard / spec["config"]
+    Require(sha256(ReadBytes(config)).hexdigest() == spec["config_sha256"], "settings changed")
+    Clean(root, spec["revision"])
+    script = root / "re/automation/InferenceGrid/Authoring" / spec["script"]
+    args = [sys.executable, "-B", script, config]
+    if name in ("repair", "draft"):
+        args.append(spec["revision"])
+        if name == "draft":
+            args.append("draft")
+    with (output / (name + ".log")).open("ab") as log:
+        return subprocess.Popen(args, cwd=root, stdout=log, stderr=subprocess.STDOUT,
+                                creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
+
+
+def Dashboard(output, state):
+    rows = []
+    for name, info in state["workers"].items():
+        rows.append("<tr>" + "".join("<td>" + escape(str(text)) + "</td>" for text in
+                    (name, info["state"], info["summary"], info.get("detail", ""))) + "</tr>")
+    page = """<!doctype html><meta charset=utf-8><meta http-equiv=refresh content=30>
+<title>SOLIDWORKS research</title><style>
+body{max-width:1060px;margin:6vh auto;padding:16px;background:#f4f7f8;color:#142633;font:16px/1.5 system-ui}
+table{width:100%;border-collapse:collapse;background:white}td,th{text-align:left;padding:14px;border-bottom:1px solid #dae5e8}
+th{background:#123851;color:white}td:first-child{font-weight:bold}p{color:#37556b}
+</style><main><h1>SOLIDWORKS research</h1><p>""" + escape(time.strftime("%Y-%m-%d %H:%M:%S %Z")) + """
+</p><table><thead><tr><th>Worker</th><th>State</th><th>Evidence</th><th>Current scope</th></tr></thead>
+<tbody>""" + "".join(rows) + """</tbody></table>
+<p>File counts overlap between workers. A measured field does not qualify an entire feature.</p></main>"""
+    tmp = output / "Dashboard.tmp"
+    tmp.write_text(page, encoding="utf-8")
+    try:
+        tmp.replace(output / "Dashboard.html")
+    except PermissionError:
+        pass
+
+
+def Summary(name, report):
+    if name == "replay":
+        return f"{report.get('files',0)} files replayed, {report.get('verified_cases',0)} measured cases"
+    if name == "operations":
+        return f"{len(report.get('rules',{}))} recipes, {report.get('deployed_files',0)} subsequent files"
+    if name == "learning":
+        active = report.get("active", {})
+        return f"{len(active)} learned rules, {sum(r['verified_files'] for r in active.values())} files checked"
+    if name == "native":
+        results = report.get("challenges", {}).values()
+        return f"{sum(x['status']=='verified' for x in results)} verified challenges, {sum(x['files'] for x in results)} saves"
+    kind = "draft" if name == "draft" else "fillet"
+    return f"{report.get('matched',0)} repaired {kind} reads"
+
+
+def Work(name, spec, guard, directory, children, attempts, token, observed):
+    path = Path(spec["progress"])
+    report = Load(path) if path.exists() else {}
+    result = dict(summary=Summary(name, report), detail=report.get("current") or "")
+    child = children.get(name)
+    if child is not None and child.poll() is None:
+        return dict(result, state="running", pid=child.pid)
+    if Busy(Path(spec["lock"])):
+        observed.add(name)
+        return dict(result, state="running")
+    if name == "native" and Busy(guard / "ProgressCapture/Owner.sqlite3"):
+        return dict(result, state="waiting for native owner")
+    terminal = report.get("status") in ("drained", "active", "held")
+    if terminal and (name in observed or report.get("snapshot") == token or spec.get("snapshot") == token):
+        return dict(result, state=report["status"])
+    if name in ("repair", "draft") and not report:
+        parent = Path(Load(guard / "FieldCycle.json")["output"]) / "Progress.json"
+        key = "draft-neutral" if name == "draft" else "fillet-constant"
+        if not parent.exists() or key not in Load(parent).get("held", {}):
+            return dict(result, state="awaiting withdrawal")
+    count = sum(1 for p in Path(spec["receipts"]).glob("*.json") if len(p.stem) == 64)
+    if name == "native" and any(p.parent.joinpath("Admission.json").exists() and
+                                not p.parent.joinpath("Report.json").exists()
+                                for p in Path(spec["receipts"]).glob("*/ProgressCaptureRequest.json")):
+        return dict(result, state="held", detail="inspect outstanding native admission")
+    marker = dict(snapshot=token, revision=spec["revision"], count=count)
+    if attempts.get(name) == marker:
+        return dict(result, state="held", detail="no progress after recovery")
+    attempts[name] = marker
+    Publish(directory / "Attempts.json", attempts)
+    children[name] = Start(name, spec, guard, directory)
+    observed.add(name)
+    return dict(result, state="starting", pid=children[name].pid)
+
+
+def Supervise(config):
+    settings = Load(config)
+    Clean(ROOT, settings["revision"])
+    guard = config.parent
+    output = Path(settings["output"]).resolve(strict=True)
+    raw = ReadBytes(guard / "Status.json")
+    snapshot = sha256(raw).hexdigest()
+    prior = json.loads(raw)
+    Require(settings["snapshot"] == snapshot, "unreviewed guard snapshot")
+    if (prior.get("status") not in ("settled","failed") or prior.get("pending_capture_batches") != 0
+            or prior.get("reason") != "no eligible progress-qualified successor cohort"):
+        return
+    with closing(sqlite3.connect(output / "Supervisor.sqlite3", timeout=0)) as owner:
+        owner.execute("BEGIN EXCLUSIVE")
+        saved = output / "Attempts.json"
+        attempts = Load(saved) if saved.exists() else {}
+        children = {}
+        observed = set()
+        prior_run = output / "Supervisor.json"
+        if prior_run.exists():
+            last = Load(prior_run)
+            if last["snapshot"] == snapshot and last["config"] == digest(settings):
+                observed.update(key for key, info in last["workers"].items()
+                                if info["state"] in ("drained", "active", "held"))
+        state = dict(pid=os.getpid(), config=digest(settings), snapshot=snapshot,
+                     workers={}, status="running", native_acceptance="not_established")
+        while True:
+            if ((guard / "Stop.json").exists() or ReadBytes(guard / "Status.json") != raw
+                    or Load(config) != settings):
+                state["status"] = "stopped"
+                Publish(prior_run, state)
+                return
+            for name, spec in settings["workers"].items():
+                try:
+                    state["workers"][name] = Work(name, spec, guard, output, children, attempts, snapshot, observed)
+                except (KeyError, ValueError, TypeError, RuntimeError, OSError, sqlite3.Error, subprocess.CalledProcessError) as error:
+                    state["workers"][name] = dict(state="held", summary="inspect evidence", detail=str(error)[:160])
+            advice = guard / "ResearchAdvice.sqlite3"
+            calls = 0
+            if advice.exists():
+                with closing(sqlite3.connect(advice.as_uri() + "?mode=ro", uri=True)) as db:
+                    calls = db.execute("SELECT COUNT(*) FROM attempts").fetchone()[0]
+            state["workers"]["advice"] = dict(state="gated", summary=f"{calls} runtime requests")
+            state["updated"] = time.time()
+            if not any(w["state"] in ("starting", "running", "waiting for native owner")
+                       for w in state["workers"].values()):
+                state["status"] = "settled"
+            Publish(prior_run, state)
+            Dashboard(output, state)
+            if state["status"] == "settled":
+                return
+            time.sleep(20)
+
+
+if __name__ == "__main__":
+    Supervise(Path(sys.argv[1]).resolve(strict=True))

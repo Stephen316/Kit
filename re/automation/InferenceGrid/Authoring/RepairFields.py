@@ -18,14 +18,15 @@ from RetainedCycle import Clean, Publish
 from Records import digest
 
 
-def Repair(config, revision):
+def Repair(config, revision, draft=False):
     settings = json.loads(ReadBytes(config))
     output = Path(settings["output"])
     reader = Path(settings["reader"])
     snapshot = config.parent / "Status.json"
     raw = ReadBytes(snapshot)
     progress = json.loads(ReadBytes(output / "Progress.json"))
-    key = "fillet-constant"
+    key = "draft-neutral" if draft else "fillet-constant"
+    field = "angle_rad" if draft else "radius_m"
     if progress["held"].get(key) != "outside trained scope":
         return
     groups, _, sources = Candidates(json.loads(raw), None)
@@ -35,9 +36,9 @@ def Repair(config, revision):
     rows = [row for group in groups.values() for row in group if row[2]["case"]["recipe"] == key]
     folder = output / epoch
     plan = json.loads(ReadBytes(folder / (key + ".json")))["plan"]
-    Require(plan["recipe"] == key and plan["pins"] == pins and plan["bindings"] == {"radius_m":"D1"},
+    Require(plan["recipe"] == key and plan["pins"] == pins and plan["bindings"] == {field:"D1"},
             "unexpected failing rule")
-    base = folder / ("Radius-" + revision)
+    base = folder / (("Draft-" if draft else "Radius-") + revision)
     base.mkdir(exist_ok=True)
     sys.path.insert(0, str(reader / "src"))
     import convert
@@ -59,19 +60,27 @@ def Repair(config, revision):
             receipt = base / (digest(SourceKey(row)) + ".json")
             try:
                 if not receipt.exists():
-                    trial = Retained(row, repair=True)
+                    trial = Retained(row, repair=not draft)
                     fields = Verify(plan, trial)
-                    forms = {tuple(f["fields"]["radius_m"]["mirror_deltas"]) for f in fields}
+                    if draft:
+                        forms = {(0, f["fields"][field]["mirror_delta"]) for f in fields
+                                 if "mirror_delta" in f["fields"][field]}
+                        Require(not forms or forms == {(0, 538)}, "unexpected draft spacing")
+                        if not forms:
+                            Require(all("offset" in f["fields"][field] for f in fields), "missing scalar")
+                            forms = {(0,)}
+                    else:
+                        forms = {tuple(f["fields"][field]["mirror_deltas"]) for f in fields}
                     common = sorted(set.intersection(*(set(offsets) for offsets in forms)))
-                    Require(len(common) >= 2, "insufficient shared radius copies")
-                    Require(len({f["fields"]["radius_m"]["value"] for f in fields}) > 1, "no radius edit")
+                    Require(len(common) >= (1 if draft else 2), "insufficient shared copies")
+                    Require(len({f["fields"][field]["value"] for f in fields}) > 1, "no field edit")
                     Clean(ROOT, revision)
                     Clean(reader, pins["reader"])
                     Publish(receipt, dict(fields=fields, source=SourceKey(row), offsets=common))
                 proof = json.loads(ReadBytes(receipt))
-                Require(proof["source"] == list(SourceKey(row)), "wrong radius source")
+                Require(proof["source"] == list(SourceKey(row)), "wrong repair source")
                 if index == 0:
-                    signature = proof["offsets"]
+                    signature = [0] if draft else proof["offsets"]
                     Publish(base / "Candidate.json", dict(plan=plan, mirror_deltas=signature))
                 Require(set(signature) <= set(proof["offsets"]), "required relative copies changed")
                 original = folder / (digest(dict(source=SourceKey(row), rule=plan)) + ".json")
@@ -90,4 +99,4 @@ def Repair(config, revision):
 
 
 if __name__ == "__main__":
-    Repair(Path(sys.argv[1]).resolve(strict=True), sys.argv[2])
+    Repair(Path(sys.argv[1]).resolve(strict=True), sys.argv[2], sys.argv[3:] == ["draft"])

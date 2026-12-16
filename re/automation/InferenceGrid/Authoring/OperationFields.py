@@ -58,7 +58,7 @@ def RefineAngle(source, step, parameter):
         return None
     if parameter.value.unit != "deg" or parameter.attributes.get("native_value") is not None:
         return None
-    label = re.fullmatch(r"([0-9]+)\.([0-9]{1,10})\s*(?:\u00b0|deg)", parameter.attributes.get("source_text", "").strip())
+    label = re.fullmatch(r"([0-9]+)(?:\.([0-9]{1,10}))?\s*(?:\u00b0|deg)", parameter.attributes.get("source_text", "").strip())
     if not label or not step.provenance or len(step.provenance.spans) != 1:
         return None
     span, = step.provenance.spans
@@ -76,13 +76,17 @@ def RefineAngle(source, step, parameter):
     if scalar.role != "native" or scalar.object_id is None or not 0 < scalar.value < math.tau:
         return None
     degrees = math.degrees(scalar.value)
-    tolerance = 0.5 * 10 ** -len(label[2])
+    if not label[2] and step.attributes.get("native_type") != "Draft":
+        return None
+    tolerance = 0.5 * 10 ** -len(label[2] or "00")
     if abs(degrees - parameter.value.value) > tolerance + 4 * math.ulp(degrees):
         return None
     needle = struct.pack("<d", scalar.value)
     first = data.find(needle, start, end)
     second = data.find(needle, first + 8, end)
     if first != scalar.value_offset or second < 0 or data.find(needle, second + 8, end) >= 0:
+        return None
+    if not label[2] and second - first != 538:
         return None
     return dict(unit="rad", value=scalar.value, offset=first, stream=span.stream, mirror_delta=second-first)
 
