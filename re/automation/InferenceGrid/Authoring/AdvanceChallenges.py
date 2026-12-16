@@ -38,6 +38,42 @@ def Discriminators(ctx):
                    discriminator=reason, examined=len(planned))
 
 
+def MajorArcs(ctx):
+    parent = Path(ctx.config["prior_challenges"]).resolve(strict=True)
+    prior = Load(parent / "Progress.json")
+    Require(prior["status"] == "drained" and prior["available"] == 1
+            and prior["reader"] == ctx.config["pins"]["reader"], "missing previous gain")
+    for recipe in ("revolve-midplane", "revolve-two-direction"):
+        entry = prior["challenges"][recipe]
+        identity = entry["outcome"]
+        Require(len(identity) == 64 and not set(identity) - set("0123456789abcdef"), "invalid control id")
+        folder = parent / identity
+        request = Load(folder / "ProgressCaptureRequest.json")
+        case = request["case"]
+        rule = ctx.rule(recipe)
+        Require(request["snapshot"] == ctx.snapshot and digest(case) == identity and case["recipe"] == recipe
+                and request["rule"] == digest(rule) and entry["status"] == "verified", "stale baseline")
+        report = Load(folder / "Report.json")
+        Require(Compare(ctx, folder, request, report, rule) == Load(folder / "Outcome.json"), "changed gain")
+        history = [r[2]["case"]["parameters"] for r in ctx.recipes[recipe]] + [case["parameters"]]
+        for previous in Path(ctx.fields["output"]).glob("Crossed*/Admission.json"):
+            admitted = Load(previous)["case"]
+            if admitted["recipe"] == recipe:
+                history.append(admitted["parameters"])
+        for field in sorted(rule["bindings"]):
+            control = "angle_deg" if recipe == "revolve-midplane" else field.replace("_rad", "_deg")
+            if any(p[control] > 180 for p in history):
+                continue
+            params = dict(case["parameters"])
+            params[control] = round(180 + params[control], 6)
+            total = sum(v for k,v in params.items() if k.endswith("_deg"))
+            if not 180 < total < 340:
+                continue
+            yield dict(snapshot=ctx.snapshot, case=dict(recipe=recipe, parameters=params),
+                       discriminator=f"{field} above pi versus folded minor arc",
+                       examined=len(history), major=field, parent=identity)
+
+
 def Compare(ctx, folder, request, report, plan):
     recipe = request["case"]["recipe"]
     m = report["measurements"]
@@ -61,9 +97,15 @@ def Compare(ctx, folder, request, report, plan):
         Require(math.isclose(measured, start, abs_tol=1e-8)
                 and abs(measured - round(measured, 2)) > 1e-5
                 and len({r["observed"][field] for r in rows}) >= 2, "uninformative angle control")
+    if "major" in request:
+        field = request["major"]
+        measured = primary["observed"][field]
+        decoded = Verify(plan, [primary])[0]["fields"][field]["value"]
+        Require(math.pi < measured < math.tau and not math.isclose(decoded, math.tau - measured),
+                "minor arc explanation survived")
     if len(plan["bindings"]) == 2:
         first, second = (math.degrees(primary["observed"][key]) for key in ("angle1_rad","angle2_rad"))
-        Require(first != second and round(first,2) == round(second,2), "display control missing")
+        Require(first != second and ("major" in request or round(first,2) == round(second,2)), "display control missing")
         try:
             Verify(dict(plan, bindings={"angle1_rad":"D2", "angle2_rad":"D1"}), rows)
         except ValueError as exc:
@@ -82,7 +124,8 @@ def Advance(ctx):
         owner.execute("BEGIN EXCLUSIVE")
         progress = directory / "Progress.json"
         state = dict(status="running", challenges={}, available=1, reader=ctx.config["pins"]["reader"])
-        for request in Discriminators(ctx):
+        generator = MajorArcs if "prior_challenges" in ctx.config else Discriminators
+        for request in generator(ctx):
             ctx.check()
             recipe = request["case"]["recipe"]
             goal = digest(request["case"])
@@ -97,6 +140,9 @@ def Advance(ctx):
             if result.exists():
                 outcome = Load(result)
                 if outcome["status"] == "verified":
+                    if "major" in request:
+                        Require(outcome == Compare(ctx, folder, request, Load(folder / "Report.json"), plan),
+                                "changed major arc control")
                     Require(outcome["rule"] == digest(plan) and outcome["report"] == digest(Load(folder / "Report.json"))
                             and outcome["gain"] == request["discriminator"], "stale capture credit")
             else:
@@ -108,7 +154,8 @@ def Advance(ctx):
                 except (KeyError, ValueError, TypeError, OSError) as exc:
                     outcome = dict(status="held", error=str(exc), rule=digest(plan))
                 Publish(result, outcome)
-            state["challenges"][recipe] = dict(outcome=goal, status=outcome["status"],
+            key = recipe + "/" + request["major"] if "major" in request else recipe
+            state["challenges"][key] = dict(outcome=goal, status=outcome["status"],
                 files=len(outcome.get("fields", [])), reason=outcome.get("error", outcome.get("gain")))
             state["available"] = int(outcome["status"] == "verified")
             state["updated"] = time.time()

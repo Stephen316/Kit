@@ -1969,3 +1969,16 @@ unchanged-input stop. Research projections alone cannot qualify conversion.
 verified both challenges across 15 saves. Re-entry made zero captures.
 Move and scale projections matched 268 independent files. Draft repair
 uses the withdrawn case and all retained controls. Production remains open.
+
+## A08b-AdaptiveControls
+
+Stephen316 / Codex owns `codex/adaptive-controls` on In Progress item
+`PVTI_lADOFJcHKs4BtfoKzhSDbbY` after #641. Retain all Run37 holds.
+Investigate lost offset-start precision and learn the circular sketch
+driver from reopened simple holes. The 314 and 318 retained revolve cases,
+crossed controls and both fractional challenges leave the major arc
+indistinguishable from a folded minor arc. Generate one greater-than-pi
+test per untested direction from the verified fractional controls.
+Require the reopened angle and its owned read to agree. Stop on refusal
+or after all three fields, with no second attempt per control. Exit needs
+independent measurements and unchanged-input suppression.
