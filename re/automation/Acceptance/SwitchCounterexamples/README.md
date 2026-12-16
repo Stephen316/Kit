@@ -3,6 +3,7 @@
 Task: `A08b-AutoResolve-SwitchCounterexamples`.
 Owner: Codex in the isolated `codex/sw-auto-counterexamples` checkout.
 Base: PR #643, `f336665b163eb1f28090d6436c1aa3c98e74cbe4`.
+Delivery: [PR #646](https://github.com/TryUniCAD/Kit/pull/646), implementation `e7556570c29efaa57bd54ffc35813ee61a8960c0`.
 Scope: switch candidate elimination and experiment planning only.
 Dependencies: retained native checkpoints, controller receipts, pinned offline SDK, and the existing research pipeline.
 Native owner: unchanged and unused by this task.
@@ -37,3 +38,6 @@ It examined 14 fillet and 55 offset-start discovery cases and reserved three cas
 Thirty independent offset-start saves passed the direction projection.
 Two missing-capability assessments were emitted and a stale source epoch was rejected.
 The source and procedure review was performed by Codex. Rendered documentation, independent reader evaluation, and full language conformance remain unverified.
+The live parent item remains In Progress. Its `Decoder evidence` field links this PR and the held-switch counts.
+The attempted append to `Verification evidence` was rejected and preserved that existing field.
+See the [project text rejection gotcha](../../../../Documentation/Gotchas/Research/Planning/ProjectEvidenceTextRejection.md).
