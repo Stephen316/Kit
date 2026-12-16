@@ -18,7 +18,7 @@ def Require(condition, reason):
         raise ValueError(reason)
 
 
-def Retained(row, repair=False):
+def Retained(row, repair=False, observer=None):
     run, identity, sample, history = row
     store = run / "Store"
     result = Result(store, history["jobs"][0], "capture.catalogue.solidworks.batch")
@@ -46,7 +46,7 @@ def Retained(row, repair=False):
     Require(sha256(raw).hexdigest() == record["files"][name], "measurement digest changed")
     measurements = json.loads(raw)
     Require(measurements["configured_case"] == proof["case"], "wrong measured case")
-    return Examples(measurements, sources, digest(record), repair)
+    return Examples(measurements, sources, digest(record), repair, observer)
 
 
 def RefineAngle(source, step, parameter):
@@ -221,7 +221,7 @@ def Inputs(source, repair=False):
     return dict(signature=signature, values=values, owner=step.id)
 
 
-def Examples(measurements, sources, checkpoint, repair=False):
+def Examples(measurements, sources, checkpoint, repair=False, observer=None):
     obs = measurements["observations"]
     before, after = (obs["healthy_control_" + k] for k in ("before", "after"))
     Require(measurements["application"] == "SOLIDWORKS 2026" and not measurements["errors"]
@@ -242,6 +242,10 @@ def Examples(measurements, sources, checkpoint, repair=False):
         reopened = obs["reopened_files"][name]
         Require(sha256(raw).hexdigest() == saved["sha256"] and not saved["save_errors"]
                 and not reopened["open_status"]["errors"], "save or reopen refused")
+        if observer is not None:
+            rows.append(dict(file=name, source=saved["sha256"], checkpoint=checkpoint,
+                             build=measurements["exact_application_build"], **observer(raw, reopened)))
+            continue
         feature, = [f for f in reopened["feature_tree"] if f["name"] == "RecipeFeature"]
         Require(not feature["suppressed"] and not feature["error_code"], "invalid operation")
         operation = feature["operation"]

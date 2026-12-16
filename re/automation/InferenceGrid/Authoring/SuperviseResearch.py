@@ -79,6 +79,8 @@ def Summary(name, report):
         return f"{report.get('files',0)} files replayed, {report.get('verified_cases',0)} measured cases"
     if name == "operations":
         return f"{len(report.get('rules',{}))} recipes, {report.get('deployed_files',0)} subsequent files"
+    if name == "dimensions":
+        return f"{report.get('files',0)} files, {report.get('measurements',0)} driving lengths, {len(report.get('held',{}))} held"
     if name == "precision":
         return f"{report.get('compared',0)} checked, {report.get('recovered',0)} missing lengths recovered"
     if name in ("learning", "diameter"):
