@@ -13,12 +13,14 @@ from hashlib import sha256
 from pathlib import Path
 
 from ResearchRules import Load, Require, Clean, ReadBytes, digest, Index, ROOT
-from RetainedCycle import Publish
+from RetainedCycle import Publish, Pin
 
 
-def Read(config, directory, output):
+def Read(config, directory, output, runner):
+    revision = Pin(ROOT)
+    Clean(ROOT, revision)
     settings = Load(config)
-    Clean(ROOT, settings["revision"])
+    Clean(runner, settings["revision"])
     registry = Index(settings, config.parent)
     index = Path(settings["output"]) / "Rules.json"
     Require(registry == Load(index), "stale registry")
@@ -42,8 +44,8 @@ def Read(config, directory, output):
                                 and not archive["save_errors"] and not archive["save_warnings"]
                                 and sha256(ReadBytes(source)).hexdigest()==archive["sha256"], "invalid archive")
                         row["source"] = archive["sha256"]
-                        raw = subprocess.check_output([sys.executable, "-B", Path(__file__).with_name("ResearchRules.py"),
-                            config, key, source, build], cwd=ROOT, timeout=180, stderr=subprocess.PIPE)
+                        raw = subprocess.check_output([sys.executable, "-B", runner / "re/automation/InferenceGrid/Authoring/ResearchRules.py",
+                            config, key, source, build], cwd=runner, timeout=180, stderr=subprocess.PIPE)
                         value = json.loads(raw)
                         Require(value["source"]==archive["sha256"]==sha256(ReadBytes(source)).hexdigest()
                                 and value["rule"]==registry["rules"][key]["rule"] and Load(path)==report,
@@ -55,13 +57,14 @@ def Read(config, directory, output):
             results.append(dict(report=str(path), status="held", reason=str(error)[:250]))
     Require(results and settings==Load(config) and registry==Load(index)==Index(settings,config.parent),
             "empty batch or changed registry")
-    Clean(ROOT, settings["revision"])
+    Clean(runner, settings["revision"])
+    Clean(ROOT, revision)
     output.mkdir(exist_ok=False)
-    Publish(output/"Readback.json", dict(registry=digest(registry), revision=settings["revision"],
+    Publish(output/"Readback.json", dict(registry=digest(registry), revision=revision, runner=settings["revision"],
             results=results, native_acceptance="not_established"))
     return 3 if any(row["status"]=="held" for row in results) else 0
 
 
 if __name__=="__main__":
-    config, directory, output = map(Path, sys.argv[1:])
-    sys.exit(Read(config.resolve(strict=True), directory.resolve(strict=True), output))
+    config, directory, output, runner = map(Path, sys.argv[1:])
+    sys.exit(Read(config.resolve(strict=True), directory.resolve(strict=True), output, runner.resolve(strict=True)))
