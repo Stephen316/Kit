@@ -1926,3 +1926,8 @@ a demonstrated stop before the next unstarted repeat cohort. Existing
 supervisors keep ownership of launched work. The
 [retained replay guide](../../Changes/Research/Supervisor/Catalogue/Scheduling/RetainedFirst.md)
 describes the separate investigation and qualification steps.
+
+Stephen316 / Codex owns the [default retained cycle](../../Changes/Research/Supervisor/Catalogue/Scheduling/DefaultRetainedCycle.md)
+on `codex/default-retained-cycle` under the same In Progress item. It depends
+on #636 and the strict #632 verifier. Exit requires resuming without repeats
+and measured readback under the existing capture holds. Qualification remains open.
