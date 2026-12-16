@@ -87,3 +87,34 @@ The launcher stop control completed without a native start. The live
 installation uses the existing replay revision and a separate pinned
 operation checkout. The single successful challenge is retained and
 the live configuration has no further native capture budget.
+
+## Applying a scoped rule
+
+Use the trusted recipe and SOLIDWORKS build supplied by the catalogue.
+The standalone research reader emits a separate JSON projection of the
+owned operation fields. It is not a general part reader.
+
+~~~text
+python -B ReadOperationFields.py GUARD/FieldCycle.json ARCHIVE --recipe revolve-two-direction --build 34.4.1
+~~~
+
+For withdrawn constant fillets, supply `--repair-runner ROOT` to the launcher
+generator. The pinned repair runs after the main cycle. It uses no native
+budget. To investigate a withdrawal while other families are still running,
+run `python -B RepairFields.py GUARD/FieldCycle.json REPAIR_COMMIT` from that
+checkout. It uses an exclusive repair owner and records Result.json separately
+under the epoch and repair revision. A held result cannot authorize a read.
+
+The repair compares named radius values to display precision and intersects
+the matching binary positions across edits. Freeze the first case's shared
+positions. Require all of them on every subsequent file, plus independent
+agreement with the reopened radius. An extra coincidental copy may disappear
+after editing. Pass `--recipe fillet-constant --build 34.4.1 --repair REPAIR_COMMIT`
+to ReadOperationFields.py for a successful repair. Keep the original refusal
+for audit. The public SDK and original active rule set are unchanged.
+
+The scoped fillet repair matched all 85 files across 17 retained cases.
+The research reader recovered 3.7536 mm from the part displaying R3.75.
+Changing one required duplicate byte caused the reader to reject the file.
+The first attempt requiring identical sets of all copies stopped after
+40 files. Its failure receipt remains separate.

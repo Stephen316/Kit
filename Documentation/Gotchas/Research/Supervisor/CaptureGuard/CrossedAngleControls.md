@@ -19,3 +19,9 @@ reader has the file open. Preserve the completed case receipt, retry
 sharing conflicts briefly and surface persistent write failures.
 
 See [the operation cycle](../../../../Changes/Research/Supervisor/Catalogue/Scheduling/OperationFieldCycle.md).
+
+A fillet may expose an unresolved native value copied from the rounded
+display. Inspect its role before comparing it with the named binary scalar.
+One baseline also contained an extra matching value that disappeared on
+the radius edit. Require the copies that persist across edits and retain
+the native check for each file.
