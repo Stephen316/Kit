@@ -19,4 +19,4 @@ on explicitly selected stock. The catalogue's cylinder and coincident-face
 profile still require a fresh controlled canary, with geometry measurements,
 a live edit, fresh reopen and healthy controls before and after the batch.
 
-See the [selection and capture failure gotcha](../../../Gotchas/Research/Workers/SolidWorks/CatalogueRevolveCutSelection.md).
+See the [selection and capture failure gotcha](../../../Gotchas/Research/Workers/SolidWorks/Revolve/CatalogueRevolveCutSelection.md).
