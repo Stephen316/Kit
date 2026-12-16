@@ -48,6 +48,10 @@ A source with renamed owners decoded correctly.
 The verification process denied process launches, socket connections, dynamic library loads, and vendor automation imports during source decoding.
 No live vendor calls occurred.
 
+The initial reviewer-process CI run detected stale planning views after the register update.
+The unchanged planning generator rebuilt four affected views, and its consistency check passed.
+The repair preserves the fixture assertions and all CI gates.
+
 [Loader findings](../../../../../../re/solidworks/records/RetainedMirrorBodyDecoder.md) explain the recovered fields and rejected hypotheses.
 [The integer-array gotcha](../../../../../Gotchas/Research/Readers/SolidWorks/Mirror/IntegerArrayGrowthWord.md) records the separate count and growth words.
 

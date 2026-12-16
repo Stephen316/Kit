@@ -1,0 +1,17 @@
+{
+  "base_register_sha256": "0ec07c49bc3824b35b8adce015956e79b45926f02c2816df85acd4705775084a",
+  "cause": "AutomationSteps register changed while generated planning Manifest retained base source hash",
+  "current_register_sha256": "7b8201f32a26fcbb03205eddaf7bf4e3e9d654603b195a868dd57fc5d0dbee06",
+  "failed_head": "32ad7d5a99724baf07f82dc620aba7fb8fe209f7",
+  "failed_job": "https://github.com/TryUniCAD/Kit/actions/runs/49934947373/job/153907932213",
+  "failure": "GeneratedBudgetTests.CheckPlanBudget input_complete false",
+  "generator_sha256": "fa0f7bb0f7de441669476cadaf51af8e9bb37df44d874fa85c8d16b7d0ef0ffd",
+  "outputs": {
+    "Documentation/Planning/Generated/BoardData.js": "ffbd58bb3e1548ae195b3beceb5709038d7ca9da2060d50419f00de981f90917",
+    "Documentation/Planning/Generated/BoardData.json": "ac6a9823184f4887145fcac90ed6f6166f24b9ad7dbf606e19e4454c025c53fd",
+    "Documentation/Planning/Generated/Claims.jsonl": "31b2a4404cdf84de0e851e32455af6d9bac171e3564fad87623aa8e853622f33",
+    "Documentation/Planning/Generated/Manifest.json": "519c372dbd273f21686ab3589f1c19a5071ed9a7b7005cc9443fa3fa2c67aa3d"
+  },
+  "remote_fixture": "pending repaired-head CI",
+  "verification": "Planning Build.py generated 19 views then Build.py --check passed; four outputs changed; generator and fixture unchanged"
+}

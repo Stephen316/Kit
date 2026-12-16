@@ -16,7 +16,8 @@
   "Status": "checking",
   "Evidence": "Retained.json",
   "ProductionAcceptance": "not_established",
-  "ProjectStatus": "In Progress per delegation; parent retains pipeline ownership",
-  "ProjectSync": "Live project refresh blocked by GraphQL API rate limit; parent notified; REST PR refresh works; retry pending",
-  "EvidenceImplementation": "c038898ade29b16cfc725f799e5017a5b6a2f877"
+  "ProjectStatus": "In Progress verified by live GraphQL readback",
+  "ProjectSync": "PR #652 is linked in the parent card body; parent retains ownership; native Agent Runner and Assignees were empty at readback",
+  "EvidenceImplementation": "c038898ade29b16cfc725f799e5017a5b6a2f877",
+  "ProjectItem": "PVTI_lADOFJcHKs4BtfoKzhSOnoE"
 }
