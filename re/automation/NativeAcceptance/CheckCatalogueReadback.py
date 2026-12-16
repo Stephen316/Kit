@@ -19,6 +19,7 @@ sys.path.insert(0, str(ROOT / "re/automation"))
 from NativeAcceptance.CatalogueReadback.AcceptedCapture import AcceptedCapture
 from NativeAcceptance.CatalogueReadback.CompareReadback import CompareReadback
 from NativeAcceptance.CatalogueReadback.ReadCheckpoint import ReadCheckpoint
+from NativeAcceptance.CatalogueReadback.TimelineInventory import TimelineInventory
 from NativeAcceptance.Records import ReadJson
 from Records import digest
 from ReaderEvidence import reader_evidence
@@ -37,10 +38,13 @@ def VerifyArchive(name, data, native, recipe):
         raise ValueError("non-deterministic public decode: " + name)
     checks = CompareReadback(document, native, recipe)
     findings = reader_evidence(json.loads(neutral))["unresolved"]
-    return dict(file=name, source_sha256=sha256(data).hexdigest(),
+    result = dict(file=name, source_sha256=sha256(data).hexdigest(),
                 neutral_sha256=sha256(neutral.encode()).hexdigest(),
                 checks=checks, matched=all(c["status"] == "passed" for c in checks),
                 unresolved=[{"path": x["path"], "reason": x["reason"]} for x in findings])
+    if recipe == "P02":
+        result["timeline_inventory"] = TimelineInventory(document, native, data)
+    return result
 
 
 def SourceRevision(root, scope="src"):
