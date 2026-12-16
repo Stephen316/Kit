@@ -53,3 +53,6 @@ independent verifier. The live snapshot contained 2,381 eligible cases and
 six held capture batches. A staged stop prevented starting work and a
 concurrent launcher was refused by the owner lock. Native capture and
 conversion acceptance were not exercised by these checks.
+
+Use the optional [operation field reader](OperationFieldCycle.md) to
+evaluate scoped bindings against independent measurements alongside replay.

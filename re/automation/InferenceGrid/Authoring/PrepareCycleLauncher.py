@@ -12,7 +12,7 @@ from pathlib import Path
 import subprocess
 
 
-def Prepare(source, output, runner):
+def Prepare(source, output, runner, field_runner=None):
     raw = source.read_bytes()
     if sha256(raw).hexdigest() != "a281a292b30b9a0033a1142661db7e98fa911280b4b94aa0868cf011c85e741e":
         raise ValueError("unrecognized default guard launcher")
@@ -44,6 +44,32 @@ if config.exists() and not (guard/'Stop.json').exists():
         raise ValueError('reviewed cycle changed')
     subprocess.run([sys.executable,'-B',script,config],check=True,stdout=sys.stdout,stderr=sys.stderr)
 """
+    if field_runner is not None:
+        field_runner = field_runner.resolve(strict=True)
+        field_script = field_runner / relative.replace("RetainedCycle.py", "FieldCycle.py")
+        field_pin = subprocess.check_output(["git", "-C", field_runner, "rev-parse", "HEAD"], text=True).strip()
+        if subprocess.check_output(["git", "-C", field_runner, "status", "--porcelain", "--untracked-files=all", "--", "re/automation"]):
+            raise ValueError("unclean operation checkout")
+        field_hash = sha256(field_script.read_bytes()).hexdigest()
+        start = text.index("    subprocess.run([sys.executable")
+        text = text[:start] + f"""
+    fields=guard/'FieldCycle.json'
+    process=None
+    if fields.exists():
+        root=pathlib.Path({str(field_runner)!r})
+        child=pathlib.Path({str(field_script)!r})
+        if (json.loads(fields.read_bytes())['pins']['runner']!={field_pin!r}
+                or hashlib.sha256(child.read_bytes()).hexdigest()!={field_hash!r}
+                or subprocess.check_output(['git','-C',root,'rev-parse','HEAD'],text=True).strip()!={field_pin!r}
+                or subprocess.check_output(['git','-C',root,'status','--porcelain','--untracked-files=all','--','re/automation'])):
+            raise ValueError('operation worker changed')
+        process=subprocess.Popen([sys.executable,'-B',child,fields],stdout=sys.stdout,stderr=sys.stderr)
+    try:
+        subprocess.run([sys.executable,'-B',script,config],check=True,stdout=sys.stdout,stderr=sys.stderr)
+    finally:
+        if process is not None and process.wait():
+            raise RuntimeError('operation cycle failed; inspect the operation receipts')
+"""
     compile(text, str(output), "exec")
     with output.open("x", encoding="utf-8", newline="\n") as stream:
         stream.write(text)
@@ -54,5 +80,6 @@ if __name__ == "__main__":
     parser.add_argument("source", type=Path)
     parser.add_argument("output", type=Path)
     parser.add_argument("--runner", type=Path, required=True)
+    parser.add_argument("--field-runner", type=Path)
     args = parser.parse_args()
-    Prepare(args.source, args.output, args.runner)
+    Prepare(args.source, args.output, args.runner, args.field_runner)
