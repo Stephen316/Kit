@@ -1920,3 +1920,12 @@ was verified In Progress. Delivery [PR #622](https://github.com/TryUniCAD/Kit/pu
 and its retained two-process witness checks. Exit requires per-archive independent
 roster and order comparisons with source ownership evidence. Feature semantics,
 native qualification and unmeasured archive coverage remain open.
+
+## A08c-MeasuredFeatureProgress
+
+Stephen316 / Codex owns this active readback change on
+`codex/measured-feature-progress`. Project item `PVTI_lADOFJcHKs4BtfoKzhSElP4`
+is In Progress. Delivery depends on [#622](https://github.com/TryUniCAD/Kit/pull/622).
+Exit requires independently checking the complete circle and blind boss
+timelines and rejecting measured-only matches with extra rows. See
+[measured feature progress](../../Changes/Research/Offline/Readback/MeasuredFeatureProgress.md).
