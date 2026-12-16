@@ -1900,3 +1900,17 @@ Written-campaign repair: `A08c-CatalogueIntegration` remains checking in [PR #53
 
 
 Temporary-checkout repair: `A08c-CatalogueIntegration` remains checking in [PR #530](https://github.com/TryUniCAD/Kit/pull/530) after candidate `d34e07793437c1545c5095890722eb6611b8f38c` encountered an accepted-base admission fixture teardown race. Clone-local automatic maintenance controls preserve all refusal and cleanup checks; [process evidence](../../../re/automation/Acceptance/CatalogueBuilderIntegration/FusionTeardownRepair.json) records seven passing cases and a forced-host Git control. Owner, selected builder scope, dependencies and fresh CI/review/native queue exit conditions remain unchanged.
+
+## A08b-EvidenceRefill
+
+Stephen316 / Codex owns the bounded SOLIDWORKS refill selector on
+`codex/catalogue-evidence-refill`, project item `PVTI_lADOFJcHKs4BtfoKzhSB0zk`
+(In Progress). Delivery PR pending. Dependencies are the pinned catalogue,
+existing controller, retained case identities and owner-controlled native host.
+Exit requires reproducible admission of unseen bounded cases, exclusion of
+repeated native rejection without successful counterevidence, and exhaustion
+without padding or relaunch. Reader semantics and native qualification remain
+separate open requirements.
+
+Use the [bounded selector and offline check](../../Changes/Research/Supervisor/Catalogue/Scheduling/EvidenceRefill.md)
+for this guard. Job totals cannot authorize another case after the recipe grid is exhausted.
