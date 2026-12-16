@@ -8,6 +8,7 @@
 
 from math import pi
 
+from NativeAcceptance.CatalogueReadback.CircleConstraints import DecodedRelations, NativeRelations
 from NativeAcceptance.CompareDocument import SameValues, UnorderedEqual
 from NativeAcceptance.NeutralSemantics import ParameterNames, Scalar, Vector, World
 from NativeAcceptance.SolidWorksProjection import ExtrudeDirection, FeatureRows, NativeRows
@@ -104,6 +105,8 @@ def CompareReadback(document, observed, recipe):
                        and diameters[0].references[0].entity_id == circle.id
                        and names.get(diameters[0].parameter_id) == "diameter_mm@" + native["name"])
         compare("circle_diameter_binding", constrained, "diameter_mm@" + native["name"] in measured)
+        compare("circle_relations", DecodedRelations(sketch, circle) if circle else None,
+                NativeRelations(native), lambda left, right: UnorderedEqual(left, right, unique=True))
     if recipe == "P03":
         body = document.bodies[0] if len(document.bodies) == 1 else None
         compare("volume_mm3", body.topology.volume if body else None, observed["volume_mm3"])
