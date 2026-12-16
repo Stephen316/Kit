@@ -25,7 +25,59 @@ import ExtendFields
 import LearnSwitches
 
 
+def Operations(settings, guard, pins, sdk):
+    spec = settings["workers"]["operations"]
+    raw = ReadBytes(guard / spec["config"])
+    Require(sha256(raw).hexdigest() == spec["config_sha256"], "field configuration changed")
+    config = json.loads(raw)
+    report = Load(Path(spec["progress"]))
+    epoch = digest(dict(pins=config["pins"], sources=pins))
+    folder = Path(config["output"]) / epoch
+    Require(report["status"] == "drained" and report["snapshot"] == settings["snapshot"]
+            and report["pins"] == config["pins"] and report["epoch"] == epoch
+            and config["pins"]["runner"] == spec["revision"] and config["pins"]["reader"] == sdk
+            and folder.resolve(strict=True) == Path(spec["receipts"]).resolve(strict=True), "stale field cycle")
+    plans = {}
+    for key, plan in Load(folder / "Active.json").items():
+        Require(Path(key).name == key and plan["pins"] == config["pins"] and plan["recipe"] == key
+                and plan == Load(folder / (key + ".json"))["plan"]
+                and key not in report["held"] and report["rules"][key]["bindings"] == plan["bindings"],
+                "withdrawn operation")
+        plans[key] = dict(plan=plan)
+    for worker, key in (("repair", "fillet-constant"), ("draft", "draft-neutral")):
+        repair = settings["workers"][worker]
+        path = Path(repair["progress"])
+        proof = Load(path)
+        if proof["status"] != "active":
+            continue
+        plan = proof["plan"]
+        Require(path.resolve(strict=True).parent.parent == folder.resolve(strict=True)
+                and proof["repair"] == repair["revision"] and proof["rule"] == digest(plan)
+                and plan["recipe"] == key and plan["pins"] == config["pins"]
+                and plan == Load(folder / (key + ".json"))["plan"] and key not in plans
+                and proof["matched"] > 0 and proof["mirror_deltas"], "invalid operation repair")
+        plans[key] = dict(plan=plan, repair=worker, copies=proof["mirror_deltas"])
+    return plans
+
+
+def Operation(rule, row):
+    repair = rule.get("repair")
+    results = Verify(rule["plan"], Retained(row, repair=repair == "repair"))
+    if repair:
+        field, = rule["plan"]["bindings"]
+        values = [sample["fields"][field] for sample in results]
+        Require(len({x["value"] for x in values}) > 1, "missing edited control")
+        for value in values:
+            if repair == "draft":
+                Require(rule["copies"] == [0] and value.get("mirror_delta", 538) == 538, "draft spacing")
+            else:
+                Require(set(rule["copies"]) <= set(value["mirror_deltas"]), "fillet copies")
+    return results
+
+
 def Decode(worker, rule, row):
+    if worker == "operation":
+        return Operation(rule, row)
     if worker == "precision":
         return Verify(rule["plan"], Retained(row, rule["spacing"]))
     if worker == "collision":
@@ -108,9 +160,14 @@ def Run(config, output):
     for recipe in ("P01", "P02"):
         if recipe in recipes:
             plans.append(("dimensions/" + recipe, "dimensions", dict(reader=sdk, revision=revision), recipes[recipe]))
+    operations = Operations(settings, guard, pins, sdk)
+    for recipe, plan in operations.items():
+        if recipe not in registry["rules"]:
+            plans.append(("operation/" + recipe, "operation", plan, recipes[recipe]))
+    unsupported = sorted(set(recipes) - {key.split("/")[-1] for key, _, _, _ in plans})
     output.mkdir(exist_ok=False)
     counts = Counter()
-    summary = dict(revision=revision, reader=sdk, registry=digest(registry), sources=pins,
+    summary = dict(revision=revision, reader=sdk, registry=digest(registry), sources=pins, operations=digest(operations), unsupported=unsupported,
                    native_acceptance="not_established", counts=counts, status="running")
     tasks = ((key, worker, rule, rows[i]) for i in range(max(len(rows) for _, _, _, rows in plans))
              for key, worker, rule, rows in plans if i < len(rows))
@@ -130,10 +187,11 @@ def Run(config, output):
     Clean(ROOT, revision)
     Clean(reader, sdk)
     Require(Load(config) == settings and Load(index) == registry == Index(settings, guard)
+            and Operations(settings, guard, pins, sdk) == operations
             and Candidates(Load(guard / "Status.json"), None)[2] == pins, "evidence changed")
     summary.update(status="drained", missing=[key for key, _, _, rows in plans if not rows])
     Publish(output / "Progress.json", summary)
-    return 3 if counts["held"] or summary["missing"] else 0
+    return 3 if unsupported or counts["held"] or summary["missing"] else 0
 
 
 if __name__ == "__main__":
