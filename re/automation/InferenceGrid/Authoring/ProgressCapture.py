@@ -22,6 +22,7 @@ SUPPORTED = {
     "extrude-two-direction": ("family:extrude:two-direction-extrude", {"depth1_mm", "depth2_mm"}),
     "extrude-midplane": ("family:extrude:midplane-extrude", {"depth_mm"}),
     "extrude-offset-start": ("family:extrude:offset-start-extrude", {"offset_mm", "depth_mm"}),
+    "fillet-constant": ("family:fillet:constant-radius-fillet", {"radius_mm"}),
 }
 
 
@@ -50,14 +51,24 @@ def ValidateRequest(request):
     if not isinstance(pin, str) or len(pin) != 64 or set(pin) - set("0123456789abcdef"):
         raise ValueError("capture guard snapshot requires a SHA-256 pin")
     case = request["case"]
-    if not isinstance(case, dict) or set(case) != {"recipe", "parameters"}:
-        raise ValueError("capture accepts only an executable recipe and numeric parameters")
+    if (not isinstance(case, dict) or not {"recipe", "parameters"} <= case.keys()
+            or case.keys() - {"recipe", "parameters", "options"}):
+        raise ValueError("capture accepts only an executable recipe, numeric parameters and reviewed options")
     recipe = case["recipe"]
     if not isinstance(recipe, str) or recipe not in SUPPORTED:
         raise ValueError("capture recipe is outside the reviewed discriminators")
     feature, controls = SUPPORTED[recipe]
     if request.get("feature", feature) != feature:
         raise ValueError("capture recipe and feature disagree")
+    options = case.get("options", {})
+    allowed = {"variant"} if recipe == "fillet-constant" else {"direction"} if recipe == "extrude-offset-start" else set()
+    if not isinstance(options, dict) or options.keys() - allowed:
+        raise ValueError("capture options are outside the reviewed discriminators")
+    if "variant" in options and (not isinstance(options["variant"], str)
+            or options["variant"] not in ("baseline", "tangent-chain-off")):
+        raise ValueError("capture fillet variant must select tangent propagation on or off")
+    if "direction" in options and (type(options["direction"]) is not int or options["direction"] not in (-1, 1)):
+        raise ValueError("capture extrusion direction must be integer one or minus one")
     params = case["parameters"]
     if not isinstance(params, dict) or any(type(v) not in (int, float) or not math.isfinite(v) for v in params.values()):
         raise ValueError("capture requires finite numeric recipe parameters")
@@ -69,6 +80,9 @@ def ValidateRequest(request):
         if any(math.isclose(params["height_mm"], length, rel_tol=1e-8, abs_tol=1e-8)
                for length in (inner, outer, outer - inner)):
             raise ValueError("revolve profile height duplicates an existing radial dimension")
+    elif recipe == "fillet-constant":
+        if params.keys() != controls:
+            raise ValueError("fillet capture requires an explicit radius only")
     elif not controls <= params.keys() or params.keys() - (controls | {"width_mm", "height_mm"}):
         raise ValueError("extrusion capture requires explicit depth or offset controls")
     return case, feature
@@ -231,6 +245,14 @@ def Capture(config: Path, folder: Path, request: dict) -> dict:
 
 
 if __name__ == "__main__":
+    if len(sys.argv) == 3 and sys.argv[1] == "--prepare-only":
+        root = Path(__file__).resolve().parents[4]
+        sys.path[:0] = [str(root / "re/automation"), str(root / "src")]
+        from CaptureTools.Catalogue.SolidWorks.ValidateSolid import ValidateSolid
+
+        case, feature = ValidateRequest(Read(Path(sys.argv[2])))
+        print(json.dumps(dict(feature=feature, case=ValidateSolid(case)), sort_keys=True, allow_nan=False))
+        sys.exit(0)
     config_path, output_path, config_sha256 = sys.argv[1:]
     directory = Path(output_path)
     Run(Path(config_path), directory, Read(directory / "ProgressCaptureRequest.json"), config_sha256)

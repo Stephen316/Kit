@@ -58,3 +58,7 @@ The 585 scopes included 325 without recipes, 238 awaiting capture, 12
 with retained evidence only and 10 partial reads. Tangent propagation
 and offset reversal remained ambiguous. No production acceptance follows
 from these counts.
+
+[Switch challenge authoring](SwitchChallengeAuthoring.md) documents the bounded
+executable requests for independent tangent and offset controls.
+Offline preparation does not establish the missing native switch evidence.
