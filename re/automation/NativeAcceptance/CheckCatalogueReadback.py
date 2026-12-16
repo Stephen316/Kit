@@ -19,7 +19,7 @@ sys.path.insert(0, str(ROOT / "re/automation"))
 from NativeAcceptance.CatalogueReadback.AcceptedCapture import AcceptedCapture
 from NativeAcceptance.CatalogueReadback.CompareReadback import CompareReadback
 from NativeAcceptance.CatalogueReadback.ReadCheckpoint import ReadCheckpoint
-from NativeAcceptance.CatalogueReadback.TimelineInventory import TimelineInventory
+from NativeAcceptance.CatalogueReadback.TimelineInventory import SummarizeTimelines, TimelineInventory
 from NativeAcceptance.Records import ReadJson
 from Records import digest
 from ReaderEvidence import reader_evidence
@@ -110,6 +110,9 @@ def Main():
                   author_revision=plan["source_revision"], cases=cases, measured_fields_match=matched,
                   scope="P02/P03 reopened geometry and driving values",
                   portable_complete=False, native_acceptance="not_established")
+    timeline = SummarizeTimelines(cases)
+    if timeline is not None:
+        report["timeline_inventory_summary"] = timeline
     serialized = json.dumps(report, indent=2, allow_nan=False)
     with args.output.open("x", encoding="utf-8") as stream:
         stream.write(serialized + "\n")

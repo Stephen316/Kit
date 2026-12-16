@@ -1916,7 +1916,7 @@ supervisor retains the native host. General semantic acceptance remains open.
 
 Status is active. Stephen316 / Codex owns the P02 feature roster comparison in
 `codex/circle-native-inventory`. Project item `PVTI_lADOFJcHKs4BtfoKzhSDcJw`
-was verified In Progress. Delivery PR pending. The child depends on [PR #620](https://github.com/TryUniCAD/Kit/pull/620)
+was verified In Progress. Delivery [PR #622](https://github.com/TryUniCAD/Kit/pull/622). The child depends on [PR #620](https://github.com/TryUniCAD/Kit/pull/620)
 and its retained two-process witness checks. Exit requires per-archive independent
 roster and order comparisons with source ownership evidence. Feature semantics,
 native qualification and unmeasured archive coverage remain open.

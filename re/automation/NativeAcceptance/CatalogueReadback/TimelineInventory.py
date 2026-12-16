@@ -79,3 +79,17 @@ def TimelineInventory(document, observed, data):
                               == [k for k in decoded_keys if k in unique]),
         semantic_qualification="unverified",
     )
+
+
+def SummarizeTimelines(cases):
+    reports = [
+        item["timeline_inventory"]
+        for case in cases for item in case["files"]
+        if "timeline_inventory" in item
+    ]
+    if not reports:
+        return None
+    return dict(compared_files=len(reports),
+                roster_passed=sum(item["roster_matches"] for item in reports),
+                order_passed=sum(item["order_matches"] for item in reports),
+                ambiguous_files=sum(bool(item["ambiguous"]) for item in reports))
