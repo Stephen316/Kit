@@ -82,6 +82,19 @@ def RefineAngle(source, step, parameter):
     if abs(degrees - parameter.value.value) > tolerance + 4 * math.ulp(degrees):
         return None
     needle = struct.pack("<d", scalar.value)
+    hits = [m.start() for m in re.compile(re.escape(needle)).finditer(data, start, end)]
+    if len(hits)>2 and step.attributes.get("native_type")=="Revolve":
+        peers = sorted((s for s in ParseScalars(data, ParseNames(data))
+                        if start < s.name_offset < s.value_offset <= end-8 and s.value == scalar.value),
+                       key=lambda s:s.value_offset)
+        if (len(peers)!=2 or len(hits)!=4 or {s.name for s in peers}!={"D1","D2"}
+                or any(s.role!="native" or s.object_id is None for s in peers)
+                or len({s.object_id for s in peers})!=2
+                or hits[::2]!=[s.value_offset for s in peers] or hits[1]>=peers[1].name_offset
+                or hits[1]-hits[0]!=hits[3]-hits[2]):
+            return None
+        return dict(unit="rad", value=scalar.value, offset=scalar.value_offset, stream=span.stream,
+                    mirror_delta=hits[1]-hits[0], paired=True)
     first = data.find(needle, start, end)
     second = data.find(needle, first + 8, end)
     if first != scalar.value_offset or second < 0 or data.find(needle, second + 8, end) >= 0:

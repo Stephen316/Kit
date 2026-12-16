@@ -82,6 +82,9 @@ def Summary(name, report):
     if name == "resolved":
         solved = report.get("active",{})
         return f"{len(solved)} recovered groups, {sum(x['projected'] for x in solved.values())} depth reads, {len(report.get('held',{}))} held"
+    if name == "collision":
+        active=report.get("active",{})
+        return f"{sum(x['files'] for x in active.values())} recovered saves, {sum(x['controls'] for x in active.values())} control saves, {len(report.get('held',{}))} held"
     if name == "switches":
         return f"{len(report.get('active',{}))} switch groups, {len(report.get('held',{}))} gaps"
     if name == "experiments":
@@ -109,8 +112,6 @@ def Work(name, spec, guard, directory, children, attempts, token, observed):
     result = dict(summary=Summary(name, report), detail=report.get("current") or "")
     if report.get("held") and name in ("precision", "diameter"):
         result["detail"] = str(report["held"])[:160]
-    if spec.get("predecessor") and Busy(Path(spec["predecessor"])):
-        return dict(result, state=report.get("status") if report.get("status") in ("drained", "active", "held") else "running")
     if (name=="experiments" and os.name=="nt" and Busy(Path(spec["lock"]))
             and Busy(guard/"ProgressCapture/Owner.sqlite3")):
         import pywintypes
@@ -121,6 +122,8 @@ def Work(name, spec, guard, directory, children, attempts, token, observed):
                     Acknowledge(admission.parent,guard)
                 except (OSError,ValueError,KeyError,RuntimeError,TypeError,pywintypes.error) as error:
                     result["detail"]=str(error)[:160]
+    if spec.get("predecessor") and Busy(Path(spec["predecessor"])):
+        return dict(result, state=report.get("status") if report.get("status") in ("drained", "active", "held") else "running")
     child = children.get(name)
     if child is not None and child.poll() is None:
         return dict(result, state="running", pid=child.pid)
@@ -128,6 +131,11 @@ def Work(name, spec, guard, directory, children, attempts, token, observed):
         observed.add(name)
         return dict(result, state="running")
     trigger = None
+    if name=="collision":
+        parent=Load(Path(spec["parent"]))
+        if parent["status"]!="drained":
+            return dict(result,state="awaiting experiment")
+        trigger=digest(parent["outcomes"])
     if name == "resolved":
         parent = Load(Path(spec["parent"]))
         if parent["status"]!="drained" and not parent["held"] and report.get("active"):
@@ -210,6 +218,10 @@ def Supervise(config):
                 try:
                     rules = Index(settings, guard)
                     Publish(output / "Rules.json", rules)
+                    if "experiments" in state["workers"] and "collision" in settings["workers"]:
+                        recovered=[k for k,v in rules["rules"].items() if v["worker"]=="collision"]
+                        if recovered:
+                            state["workers"]["experiments"]["summary"] += f" at capture, {len(recovered)} subsequently resolved"
                     state["workers"]["projections"] = dict(state="research", summary=", ".join(sorted(rules["rules"])))
                 except (KeyError, ValueError, TypeError, OSError) as exc:
                     Publish(output / "Rules.json", {})
