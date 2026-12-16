@@ -2025,3 +2025,7 @@ readers and all remaining unsupported scopes have executable coverage.
 apply the registered rules across retained saves under SW-AUTO-PIPELINE.
 A projection is an individual field comparison. Complete semantic coverage
 and independent qualification remain open.
+
+[Retained operation reads](../../Changes/Research/Supervisor/Catalogue/Scheduling/RetainedOperationReads.md)
+include active field plans and fillet and draft repairs. Check the unsupported
+recipe list alongside the held results before using any count.
