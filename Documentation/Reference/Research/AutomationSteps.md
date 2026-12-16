@@ -1911,3 +1911,12 @@ two-process SOLIDWORKS measurements. Exit requires deterministic comparisons
 for every reopened archive in the selected circle and blind boss cases,
 including edits and variants, and refusal of changed evidence. The existing
 supervisor retains the native host. General semantic acceptance remains open.
+
+## A08c-BossDirectionReadback
+
+Status is active. Stephen316 / Codex owns `codex/boss-direction-readback`.
+Project item `PVTI_lADOFJcHKs4BtfoKzhSDa7o` was verified In Progress. Delivery PR pending.
+The task depends on [PR #620](https://github.com/TryUniCAD/Kit/pull/620) and sealed Run31 P03 checkpoints.
+Exit requires exact archive and decoded output identities with a bound feature,
+profile, measured depth, reversal and frame on original, edited and variant
+archives. Full operation and document acceptance remain separate obligations.
