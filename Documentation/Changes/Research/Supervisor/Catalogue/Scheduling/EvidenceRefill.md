@@ -38,4 +38,4 @@ batches and 109 dependent decode jobs with zero attempts in the isolated
 preparation stores. The selector held thin revolve for 354 distinct native
 body measurement rejections. This proves admission behavior only.
 
-See the [refill gotcha](../../../../../Gotchas/Research/Supervisor/UnboundedRecipeOffsets.md).
+See the [refill gotcha](../../../../../Gotchas/Research/Supervisor/CaptureGuard/UnboundedRecipeOffsets.md).
