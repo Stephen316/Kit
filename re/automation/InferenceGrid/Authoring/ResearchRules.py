@@ -1,0 +1,81 @@
+# SPDX-License-Identifier: LicenseRef-PolyForm-Strict-1.0.0
+# SPDX-FileCopyrightText: Copyright (c) 2026 Odin Glynn-Martin, Stephen Harcourt, James Harcourt
+#
+# This SPDX license identifier and copyright notice must not be
+# removed, altered, or obscured. Doing so is a material breach of
+# the PolyForm Strict License 1.0.0 and voids all licenses granted
+# to you under it immediately and permanently.
+
+from hashlib import sha256
+import json
+from pathlib import Path
+import subprocess
+import sys
+
+from CycleContext import Load
+from OperationFields import Require
+from Records import digest
+from RetainedCycle import Clean, ReadBytes, ROOT
+
+
+def Index(settings, guard):
+    Require(not (guard / "Stop.json").exists()
+            and sha256(ReadBytes(guard / "Status.json")).hexdigest() == settings["snapshot"], "owner changed")
+    result = {}
+    for name in ("learning", "diameter", "precision"):
+        if name not in settings["workers"]:
+            continue
+        spec = settings["workers"][name]
+        progress = Path(spec["progress"])
+        if not progress.exists():
+            continue
+        state = Load(progress)
+        if state["status"] != "drained":
+            continue
+        folder = Path(spec["receipts"])
+        enabled = Load(folder / "Enabled.json")
+        Require(set(enabled) == set(state["active"]), "changed rule roster")
+        for key, entry in enabled.items():
+            Require(key not in result and Path(key).name == key, "ambiguous rule")
+            if name == "precision":
+                record = Load(folder / (key + ".json"))
+                Require(record["projection"] == entry == state["active"][key] and entry["cases"] >= 6
+                        and entry["recovered"] > 0 and entry["candidate"]["pins"]["runner"] == spec["revision"],
+                        "missing recovery proof")
+                rule = entry["candidate"]
+            else:
+                report = folder / (key + ".learned.json")
+                Require(not (folder / (key + ".withdrawn.json")).exists()
+                        and sha256(ReadBytes(report)).hexdigest() == entry["receipt"]
+                        and Load(report)["rule"] == entry["rule"] and state["active"][key]["holdouts"] >= 2
+                        and state["pins"]["runner"] == spec["revision"], "missing learned proof")
+                rule = entry["rule"]
+            result[key] = dict(worker=name, revision=spec["revision"], rule=digest(rule))
+    return dict(snapshot=settings["snapshot"], config=digest(settings), rules=result,
+                native_acceptance="not_established")
+
+
+def Project(config, key, source, build):
+    settings = Load(config)
+    Clean(ROOT, settings["revision"])
+    index = Path(settings["output"]) / "Rules.json"
+    registry = Load(index)
+    Require(registry == Index(settings, config.parent), "changed research registry")
+    item = registry["rules"][key]
+    spec = settings["workers"][item["worker"]]
+    root = Path(spec["root"])
+    args = config.parent / spec["config"]
+    script = root / "re/automation/InferenceGrid/Authoring" / spec["script"]
+    Require(sha256(ReadBytes(args)).hexdigest() == spec["config_sha256"]
+            and script.name in ("LearningPass.py", "RecoverLengths.py"), "changed worker")
+    Clean(root, item["revision"])
+    projected = json.loads(subprocess.check_output([sys.executable, "-B", script, args, key,
+                                                  source.resolve(strict=True), build], cwd=root))
+    Require(projected["rule"] == item["rule"] and registry == Load(index) == Index(settings, config.parent)
+            and Load(config) == settings, "rule changed while reading")
+    return projected
+
+
+if __name__ == "__main__":
+    print(json.dumps(Project(Path(sys.argv[1]).resolve(strict=True), sys.argv[2], Path(sys.argv[3]), sys.argv[4]),
+                     allow_nan=False))

@@ -15,10 +15,11 @@ import sys
 
 def Prepare(source, output, runner):
     raw = source.read_bytes()
-    if sha256(raw).hexdigest() != "c5e8a7e72949b73ff4572dd21c5edfa08838a2174deed2496cdecf316c42914a":
+    adaptive = sha256(raw).hexdigest() == "765ccebb89c85640251d95cff9e012d64c28e38686a5a9ee16c6010864698d26"
+    if not adaptive and sha256(raw).hexdigest() != "c5e8a7e72949b73ff4572dd21c5edfa08838a2174deed2496cdecf316c42914a":
         raise ValueError("unexpected field cycle launcher")
     runner = runner.resolve(strict=True)
-    config = source.parent / "ResearchSupervisor.json"
+    config = source.parent / ("AdaptiveSupervisor.json" if adaptive else "ResearchSupervisor.json")
     settings = json.loads(config.read_bytes())
     revision = settings["revision"]
     relative = "re/automation/InferenceGrid/Authoring/SuperviseResearch.py"
@@ -31,7 +32,7 @@ def Prepare(source, output, runner):
     text = prefix + f"""if config.exists() and not (guard/'Stop.json').exists():
     runner=pathlib.Path({str(runner)!r})
     script=runner/{relative!r}
-    settings=guard/'ResearchSupervisor.json'
+    settings=guard/{config.name!r}
     if (hashlib.sha256(settings.read_bytes()).hexdigest()!={pin!r}
             or hashlib.sha256(script.read_bytes()).hexdigest()!={expected!r}
             or subprocess.check_output(['git','-C',runner,'rev-parse','HEAD'],text=True).strip()!={revision!r}

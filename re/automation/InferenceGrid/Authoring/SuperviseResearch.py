@@ -79,10 +79,12 @@ def Summary(name, report):
         return f"{report.get('files',0)} files replayed, {report.get('verified_cases',0)} measured cases"
     if name == "operations":
         return f"{len(report.get('rules',{}))} recipes, {report.get('deployed_files',0)} subsequent files"
-    if name == "learning":
+    if name == "precision":
+        return f"{report.get('compared',0)} checked, {report.get('recovered',0)} missing lengths recovered"
+    if name in ("learning", "diameter"):
         active = report.get("active", {})
         return f"{len(active)} learned rules, {sum(r['verified_files'] for r in active.values())} files checked"
-    if name == "native":
+    if name in ("native", "arcs"):
         results = report.get("challenges", {}).values()
         return f"{sum(x['status']=='verified' for x in results)} verified challenges, {sum(x['files'] for x in results)} saves"
     kind = "draft" if name == "draft" else "fillet"
@@ -93,13 +95,17 @@ def Work(name, spec, guard, directory, children, attempts, token, observed):
     path = Path(spec["progress"])
     report = Load(path) if path.exists() else {}
     result = dict(summary=Summary(name, report), detail=report.get("current") or "")
+    if report.get("held") and name in ("precision", "diameter"):
+        result["detail"] = str(report["held"])[:160]
+    if spec.get("predecessor") and Busy(Path(spec["predecessor"])):
+        return dict(result, state=report.get("status") if report.get("status") in ("drained", "active", "held") else "running")
     child = children.get(name)
     if child is not None and child.poll() is None:
         return dict(result, state="running", pid=child.pid)
     if Busy(Path(spec["lock"])):
         observed.add(name)
         return dict(result, state="running")
-    if name == "native" and Busy(guard / "ProgressCapture/Owner.sqlite3"):
+    if name in ("native", "arcs") and Busy(guard / "ProgressCapture/Owner.sqlite3"):
         return dict(result, state="waiting for native owner")
     terminal = report.get("status") in ("drained", "active", "held")
     if terminal and (name in observed or report.get("snapshot") == token or spec.get("snapshot") == token):
@@ -110,7 +116,7 @@ def Work(name, spec, guard, directory, children, attempts, token, observed):
         if not parent.exists() or key not in Load(parent).get("held", {}):
             return dict(result, state="awaiting withdrawal")
     count = sum(1 for p in Path(spec["receipts"]).glob("*.json") if len(p.stem) == 64)
-    if name == "native" and any(p.parent.joinpath("Admission.json").exists() and
+    if name in ("native", "arcs") and any(p.parent.joinpath("Admission.json").exists() and
                                 not p.parent.joinpath("Report.json").exists()
                                 for p in Path(spec["receipts"]).glob("*/ProgressCaptureRequest.json")):
         return dict(result, state="held", detail="inspect outstanding native admission")
@@ -161,6 +167,15 @@ def Supervise(config):
                     state["workers"][name] = Work(name, spec, guard, output, children, attempts, snapshot, observed)
                 except (KeyError, ValueError, TypeError, RuntimeError, OSError, sqlite3.Error, subprocess.CalledProcessError) as error:
                     state["workers"][name] = dict(state="held", summary="inspect evidence", detail=str(error)[:160])
+            if settings.get("registry"):
+                from ResearchRules import Index
+                try:
+                    rules = Index(settings, guard)
+                    Publish(output / "Rules.json", rules)
+                    state["workers"]["projections"] = dict(state="research", summary=", ".join(sorted(rules["rules"])))
+                except (KeyError, ValueError, TypeError, OSError) as exc:
+                    Publish(output / "Rules.json", {})
+                    state["workers"]["projections"] = dict(state="held", summary=str(exc)[:160])
             advice = guard / "ResearchAdvice.sqlite3"
             calls = 0
             if advice.exists():
