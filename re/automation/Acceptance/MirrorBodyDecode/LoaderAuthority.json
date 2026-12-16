@@ -1,0 +1,59 @@
+{
+  "base": "moBodyFeature_c",
+  "class": "moMirrorSolid_c",
+  "constructors": {
+    "confirmed_inline_types": {
+      "matrix0x10": "suObArray",
+      "matrix0x30": "suObArray",
+      "mirror0x828": "suObArray",
+      "mirror0x848": "suObArray",
+      "mirror0x868": "suObArray",
+      "mirror0x888": "suObList"
+    },
+    "discovery": "exact RIP-relative references to pinned vtables; existing analyzed xrefs absent",
+    "matrix_helper": "0x4b75d2e0",
+    "mirror": "0x4bce3bb0"
+  },
+  "helper": {
+    "base": "su_CObject",
+    "class": "moMatrixIndexHelper_c",
+    "confirmed_order": [
+      "inline virtual serializer at member0x10",
+      "inline virtual serializer at member0x30",
+      "i32 member0x08"
+    ],
+    "serializer": "0x4c270110",
+    "status": "partial: constructor container types confirmed; child records and semantics unproven",
+    "vtable": "0x4ce84048"
+  },
+  "host": "34.4.1.1011",
+  "module": "sldmodu.dll",
+  "module_sha256": "2201734ebe0106efde5a93e306067b4b5e2fdb0ba70bf38ce9a59242b283cb99",
+  "native_recapture": false,
+  "pins": {
+    "ConstructorScript.log": "0b0eff251a3e1b0fcc43b3c09b92fafccff514839ab37931681d812df2b262cc",
+    "HelperScript.log": "fc842636c7fcad53b344ca1c1d15fc5425cac3574ccd60a72714093daad843b7",
+    "MirrorConstructorProbe.java": "7c4b8a1287cd6e61b1df6ac9c6e396770964bba29d893ef5b2e88f055600cf08",
+    "MirrorHelperProbe.java": "add578780b425ed9b2dbb6ff7f2de41ce03ff32968f1a92c72c221ed28a049b4",
+    "MirrorSerializerProbe.java": "d960bf7dea281e6a9624198c65ed574fe03d61c18cf2458b520a92778ac945c3",
+    "PrivateConstructor_4b75d2e0.c": "50f13fca84924b7f75ed8cc02e4919f549d51277a353561268b0c68a5fcfcbfb",
+    "PrivateConstructor_4bce3bb0.c": "041d5afa9e8e3a38709a6fb2514433f87fbb38ef708eac8aba89c0ca2517ad12",
+    "PrivateMatrixHelper.c": "305b99ec8dbdc4a63c71ee7c7efee098fe7b33934ac6d5f8ef9fd08b1a5c68a5",
+    "PrivateSerializer.c": "331811e22292ece2c4650861659e80663f80d5be196fdc4511a2e44935f062d0",
+    "SerializerScript.log": "40ac42fd7d323f3e55f57d8d33f06f958d2443089bd08e3299baa5c49269c7d2"
+  },
+  "private_artifact_policy": "vendor listing outside checkout; only findings and authored probe may be committed",
+  "production_mirror_rule": false,
+  "schema": 1,
+  "scope": "A08c-MirrorBodyDecode",
+  "serializer": "0x4bb17a70",
+  "serializer_slot": 5,
+  "status": "partial",
+  "unknowns": [
+    "mirror virtual callback bindings",
+    "helper child class ownership and domains",
+    "meaning and legal domains of flags",
+    "exact feature-to-body ownership and active/history kernel framing"
+  ],
+  "vtable": "0x4cfebdc0"
+}

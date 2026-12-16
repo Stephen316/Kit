@@ -668,3 +668,10 @@ A completed retry does not remove the failed attempt or qualify unresolved decod
 Parallel native workers share `open-attempts.jsonl` within their capture.
 The [serialized telemetry writer](../Changes/Research/Supervisor/Catalogue/Scheduling/CatalogueOpenAttemptTelemetry.md) retains complete records and rejects unresolved file failures.
 Keep failed logs and their checkpoint receipts. Never edit a log to qualify a capture.
+
+## Inspect retained mirror-body source fields
+
+Use the [retained mirror decoder](../Changes/Research/Readers/SolidWorks/Mirror/RetainedMirrorBodyDecoder.md) for the bounded offline body-mirror recipe.
+Its research callable follows the source body's atom ownership and the actual datum reference.
+The separate verifier compares all 18 retained cases through the existing receipt and bundle checks.
+Native conversion acceptance remains unestablished.
