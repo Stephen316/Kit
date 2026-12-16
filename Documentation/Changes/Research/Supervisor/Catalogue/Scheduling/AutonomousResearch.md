@@ -76,3 +76,6 @@ unseen signature. That read stays held pending independent evidence. A staged st
 configuration failed closed. Live advice usage was zero. Unknown feature
 semantics, other application builds, unattended changes to production code
 and new snapshot approval remain outside this cycle.
+
+[Adaptive controls](AdaptiveControls.md) extends this installation with
+measurement-driven length recovery and major-arc controls.

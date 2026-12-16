@@ -1982,3 +1982,8 @@ test per untested direction from the verified fractional controls.
 Require the reopened angle and its owned read to agree. Stop on refusal
 or after all three fields, with no second attempt per control. Exit needs
 independent measurements and unchanged-input suppression.
+
+[Adaptive controls](../../Changes/Research/Supervisor/Catalogue/Scheduling/AdaptiveControls.md)
+passed 23 new native saves, 80 non-training hole reads and 580 offset-start
+file checks. Default startup preserved the capture claims. P01 through P04
+remain under measurement. Mirror and up-to target identity remain open.

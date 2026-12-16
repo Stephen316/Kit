@@ -19,7 +19,7 @@ def Prepare(source, output, runner):
     if not adaptive and sha256(raw).hexdigest() != "c5e8a7e72949b73ff4572dd21c5edfa08838a2174deed2496cdecf316c42914a":
         raise ValueError("unexpected field cycle launcher")
     runner = runner.resolve(strict=True)
-    config = source.parent / ("AdaptiveSupervisor.json" if adaptive else "ResearchSupervisor.json")
+    config = source.parent / ("DefaultResearch.json" if adaptive else "ResearchSupervisor.json")
     settings = json.loads(config.read_bytes())
     revision = settings["revision"]
     relative = "re/automation/InferenceGrid/Authoring/SuperviseResearch.py"
