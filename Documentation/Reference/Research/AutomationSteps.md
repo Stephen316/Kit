@@ -2010,3 +2010,13 @@ saves and 24 previous controls passed. The second launch kept six claims.
 Tangent propagation and offset reversal still require discriminating
 evidence. Recipe coverage, native qualification and production deployment
 remain open. Delivery branch is `codex/auto-resolve` above #642.
+
+### SW-AUTO-PIPELINE
+
+Codex owns unattended recipe selection, capture refill, inference and
+independent qualification on top of [#643](https://github.com/TryUniCAD/Kit/pull/643).
+[Recipe discovery](https://github.com/TryUniCAD/Kit/pull/644) supplies executable
+cases for supported builders. Branch `codex/sw-auto-integration` adds
+[challenge readback](../../Changes/Research/Supervisor/Catalogue/Scheduling/ChallengeReadback.md).
+Keep this work in progress until fresh independent cases pass the pinned
+readers and all remaining unsupported scopes have executable coverage.
