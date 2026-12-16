@@ -58,17 +58,25 @@ def NativePairs(native, measured):
             continue
         if relation["entity_types"] != [2, 2] or len(relation["entities"]) != 2:
             raise ValueError("unrecognized native distance operands")
-        ends = sorted(point["point_local_mm"] for point in relation["entities"])
-        if not SameValues(ends[0], [0, 0, 0]) or len(ends[1]) != 3 or ends[1][2] != 0:
+        points = [point["point_local_mm"] for point in relation["entities"]]
+        ends = sorted(points)
+        if [0, 0, 0] not in points or not all(len(point) == 3 and point[2] == 0 for point in points):
             raise ValueError("expected principal-plane corner distances")
-        x, y, _ = ends[1]
-        if (x > 0 and y == 0):
+        x, y, _ = points[1] if points[0] == [0, 0, 0] else points[0]
+        matrix = native["model_to_sketch_transform"][:9]
+        if matrix == [1, 0, 0, 0, 1, 0, 0, 0, 1]:
+            width, height = x, y
+        elif matrix == [0, 0, 1, 0, 1, 0, -1, 0, 0]:
+            width, height = y, -x
+        else:
+            raise ValueError("unsupported rectangle plane")
+        if width > 0 and height == 0:
             key = "width_mm@" + native["name"]
-        elif y > 0 and x == 0:
+        elif height > 0 and width == 0:
             key = "height_mm@" + native["name"]
         else:
             raise ValueError("ambiguous native distance axis")
-        if not SameValues(measured.get(key), x + y):
+        if not SameValues(measured.get(key), width + height):
             raise ValueError("native driving length disagrees with distance operands")
         pairs.append(dict(dimension=key, endpoints=ends))
     if len(pairs) != 2 or len(measured) != 2 or {row["dimension"] for row in pairs} != set(measured):
