@@ -32,18 +32,30 @@ def Extract(raw):
         span, = p.provenance.spans
         value = p.attributes.get("native_value")
         role = p.attributes.get("native_role")
+        fallback = span.record_kind == "feature-record" and role == "unresolved" and span.stream == stream
+        if fallback:
+            record, = [s for s in owner.provenance.spans if s.record_kind == "feature-record" and s.stream == stream]
+            Require(span == record and 0 <= span.offset < span.offset+span.length <= len(data), "wrong record")
+            s, = [s for s in scalars if s.name == p.name
+                  and span.offset < s.name_offset < s.value_offset <= span.offset+span.length-8]
+            label = re.fullmatch(r"[0-9]+(?:\.([0-9]{1,10}))?", p.attributes.get("source_text","").strip())
+            Require(label and s.object_id is not None and s.role == "native" and p.value.unit == "mm"
+                    and abs(s.value*1000 - p.value.value) <= .5*10**-len(label[1] or "00")+1e-12,
+                    "inconsistent display control")
+            value = s.value
+        offset = s.value_offset if fallback else span.offset
         Require(key not in fields and span.stream in (stream, 'Contents/Config-0') and p.attributes.get("native_unit") == "m"
                 and type(value) in (float,int) and math.isfinite(value) and value > 0
                 and role in ("native", "driving", "unresolved")
-                and span.record_kind in ("dimension-scalar", "sketch-diameter-scalar") and span.length == 8,
+                and (fallback or span.record_kind in ("dimension-scalar", "sketch-diameter-scalar") and span.length == 8),
                 "unsupported dimension source")
-        item = dict(value=value, offset=span.offset, unresolved=role == "unresolved", kind=span.record_kind)
+        item = dict(value=value, offset=offset, unresolved=role == "unresolved", kind=span.record_kind, recovered_from_record=fallback)
         fields[key] = item
-        if span.record_kind != "dimension-scalar" or span.stream != stream:
+        if not fallback and (span.record_kind != "dimension-scalar" or span.stream != stream):
             Require(role != "unresolved", "unresolved sketch owner")
             continue
         records = [s for s in owner.provenance.spans if s.record_kind == "feature-record" and s.stream == stream
-                   and 0 <= s.offset < span.offset <= s.offset+s.length-8 <= len(data)-8]
+                   and 0 <= s.offset < offset <= s.offset+s.length-8 <= len(data)-8]
         if len(records) != 1 and role != "unresolved":
             continue
         record, = records
@@ -52,7 +64,7 @@ def Extract(raw):
         if len(named) != 1 and role != "unresolved":
             continue
         s, = named
-        if (s.role != "native" or s.object_id is None or s.value_offset != span.offset or s.value != value):
+        if (s.role != "native" or s.object_id is None or s.value_offset != offset or s.value != value):
             Require(role != "unresolved", "conflicting scalar ownership")
             continue
         needle = struct.pack("<d", value)

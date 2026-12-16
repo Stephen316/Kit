@@ -57,11 +57,24 @@ def Resolve(ctx, recipe, failure, report, progress):
     train = Trial(ctx, rows[index])
     rule = Compile(train)
     candidate = dict(rule=rule, recipe=recipe, origin=failure, pins=ctx.config["pins"], snapshot=ctx.snapshot)
+    for key, step in rule["code"].items():
+        sample = next(s for s in train if key in s["fields"])
+        fields = sample["fields"]
+        for delta in step["copies"][1:]:
+            changed = dict(fields)
+            changed[key] = dict(fields[key], copies=[x for x in fields[key]["copies"] if x != delta])
+            try:
+                Apply(rule, changed, sample["build"])
+            except ValueError as exc:
+                Require(str(exc) == "compiled ownership check failed", "invalid copy challenge")
+            else:
+                raise ValueError("lost copy went undetected")
     Publish(ctx.folder / (recipe+".candidate.json"), candidate)
     sources, checkpoints = set(), set()
     values = {k:set() for k in rule["code"]}
     holdouts = {k:set() for k in rule["code"]}
     files = measurements = projected = 0
+    record_reads = 0
     receipts = []
     remaining = rows[index:]
     for i, row in enumerate(remaining):
@@ -76,6 +89,7 @@ def Resolve(ctx, recipe, failure, report, progress):
             fields = Apply(rule, sample["fields"], sample["build"], measured=True)
             for k, item in fields.items():
                 local[k].add(item["value"])
+            record_reads += sum(sample["fields"][k]["recovered_from_record"] for k in fields)
             projected += len(fields)
             files += 1
             measurements += len(sample["fields"])
@@ -90,11 +104,14 @@ def Resolve(ctx, recipe, failure, report, progress):
     Require(all(len(h)>=2 for h in holdouts.values()), "need two independently varied holdouts")
     Require(Parent(ctx)[1]["held"].get(recipe) == failure, "withdrawal changed")
     return dict(candidate=candidate, prefix=index, cases=len(rows), files=files, measurements=measurements,
-                holdouts={k:len(v) for k,v in holdouts.items()}, projected=projected, receipts=receipts)
+                holdouts={k:len(v) for k,v in holdouts.items()}, projected=projected, record_reads=record_reads, receipts=receipts)
 
 
 def Valid(entry, ctx, recipe):
     candidate = entry["candidate"]
+    Require(len(entry["receipts"]) + entry["prefix"] == entry["cases"]
+            and [r["identity"] for r in entry["receipts"]] == [list(SourceKey(r)) for r in ctx.recipes[recipe][entry["prefix"]:]],
+            "incomplete resolution proof")
     Require(candidate["recipe"] == recipe and candidate["pins"] == ctx.config["pins"]
             and candidate["snapshot"] == ctx.snapshot and entry["cases"] == len(ctx.recipes[recipe])
             and entry["holdouts"] and min(entry["holdouts"].values()) >= 2
@@ -110,7 +127,7 @@ def Run(ctx):
     ctx.sdk()
     with closing(sqlite3.connect(ctx.output/"Owner.sqlite3", timeout=0)) as owner:
         owner.execute("BEGIN EXCLUSIVE")
-        folder, parent = Parent(ctx)
+        _, parent = Parent(ctx)
         state = dict(status="learning", held={}, active={}, pins=ctx.config["pins"], snapshot=ctx.snapshot,
                      epoch=ctx.token, trigger=digest(parent["held"]), native_acceptance="not_established")
         index = ctx.folder/"Enabled.json"
@@ -132,7 +149,7 @@ def Run(ctx):
                 entry = decision["proof"]
                 rule = Valid(entry,ctx,key)
                 registry[key] = dict(rule=rule, proof=result.name, sha256=sha256(ReadBytes(result)).hexdigest())
-                state["active"][key] = {k:entry[k] for k in ("files","measurements","projected","cases","holdouts")}
+                state["active"][key] = {k:entry[k] for k in ("files","measurements","projected","record_reads","cases","holdouts")}
             except (ValueError, KeyError, TypeError, AttributeError, BadZipFile) as exc:
                 state["held"][key] = str(exc)
                 if not result.exists():
