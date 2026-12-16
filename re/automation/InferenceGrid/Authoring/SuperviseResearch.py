@@ -83,7 +83,7 @@ def Summary(name, report):
         solved = report.get("active",{})
         return f"{len(solved)} recovered groups, {sum(x['projected'] for x in solved.values())} depth reads, {len(report.get('held',{}))} held"
     if name == "switches":
-        return f"{len(report.get('active',{}))} rule sets, {len(report.get('held',{}))} gaps"
+        return f"{len(report.get('active',{}))} switch groups, {len(report.get('held',{}))} gaps"
     if name == "experiments":
         results=report.get("outcomes",{}).values()
         verified=sum(r["files"] for r in results if r["status"]=="verified")
@@ -111,14 +111,22 @@ def Work(name, spec, guard, directory, children, attempts, token, observed):
         result["detail"] = str(report["held"])[:160]
     if spec.get("predecessor") and Busy(Path(spec["predecessor"])):
         return dict(result, state=report.get("status") if report.get("status") in ("drained", "active", "held") else "running")
+    if (name=="experiments" and os.name=="nt" and Busy(Path(spec["lock"]))
+            and Busy(guard/"ProgressCapture/Owner.sqlite3")):
+        import pywintypes
+        from FatalNotice import Acknowledge
+        for admission in Path(spec["receipts"]).glob("*/Admission.json"):
+            if not (admission.parent/"Outcome.json").exists():
+                try:
+                    Acknowledge(admission.parent,guard)
+                except (OSError,ValueError,KeyError,RuntimeError,TypeError,pywintypes.error) as error:
+                    result["detail"]=str(error)[:160]
     child = children.get(name)
     if child is not None and child.poll() is None:
         return dict(result, state="running", pid=child.pid)
     if Busy(Path(spec["lock"])):
         observed.add(name)
         return dict(result, state="running")
-    if name in ("native", "arcs", "experiments") and Busy(guard / "ProgressCapture/Owner.sqlite3"):
-        return dict(result, state="waiting for native owner")
     trigger = None
     if name == "resolved":
         parent = Load(Path(spec["parent"]))
@@ -132,6 +140,8 @@ def Work(name, spec, guard, directory, children, attempts, token, observed):
                 and (trigger is None or report.get("trigger")==trigger))
     if terminal and (name in observed or report.get("snapshot") == token or spec.get("snapshot") == token):
         return dict(result, state=report["status"])
+    if name in ("native", "arcs", "experiments") and Busy(guard / "ProgressCapture/Owner.sqlite3"):
+        return dict(result, state="waiting for native owner")
     if name in ("repair", "draft") and not report:
         parent = Path(Load(guard / "FieldCycle.json")["output"]) / "Progress.json"
         key = "draft-neutral" if name == "draft" else "fillet-constant"
@@ -165,6 +175,10 @@ def Supervise(config):
     Require(settings["snapshot"] == snapshot, "unreviewed guard snapshot")
     if (prior.get("status") not in ("settled","failed") or prior.get("pending_capture_batches") != 0
             or prior.get("reason") != "no eligible progress-qualified successor cohort"):
+        return
+    if Busy(output/"Supervisor.sqlite3"):
+        live=Load(output/"Supervisor.json")
+        Require(live["config"]==digest(settings) and live["snapshot"]==snapshot, "different active supervisor")
         return
     with closing(sqlite3.connect(output / "Supervisor.sqlite3", timeout=0)) as owner:
         owner.execute("BEGIN EXCLUSIVE")
