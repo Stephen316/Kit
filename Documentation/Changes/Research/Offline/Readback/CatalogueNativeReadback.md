@@ -32,3 +32,12 @@ were refused without publishing or replacing a report.
 Run31 reader `9db3c296b6c0f2813d1b26a0f9000dddf34cee73` matched all
 152 archives from 19 single-case P03 checkpoints, including changed
 dimensions, reversed direction and alternate units.
+
+Run32 reader `e8cfc1f6ccdf702aa1c9705a046fe631ba7e05c0` matched all
+640 archives from 128 P02 checkpoints, including six previously failing
+whole-number displays. These two runs together cover 22 capture batches
+and two feature scopes. Field matches do not establish feature completion.
+A local combination of the [circle](https://github.com/TryUniCAD/Kit/pull/617),
+[rectangle](https://github.com/TryUniCAD/Kit/pull/618) and
+[property](https://github.com/TryUniCAD/Kit/pull/619) rules also matched
+16 Run31 and 15 Run35 archives. These smoke checks overlap the earlier set.

@@ -1904,7 +1904,7 @@ Temporary-checkout repair: `A08c-CatalogueIntegration` remains checking in [PR #
 ## A08c-IndependentReadback
 
 Status is active. Stephen316 / Codex owns the independent native readback
-comparison on `codex/catalogue-independent-measurement`. Delivery PR pending.
+comparison on `codex/catalogue-independent-measurement`. Delivery [PR #620](https://github.com/TryUniCAD/Kit/pull/620).
 Project item `PVTI_lADOFJcHKs4BtfoKzhSCffk` was verified In Progress after a rate-limit retry.
 The comparison depends on sealed catalogue checkpoints and the original
 two-process SOLIDWORKS measurements. Exit requires deterministic comparisons
