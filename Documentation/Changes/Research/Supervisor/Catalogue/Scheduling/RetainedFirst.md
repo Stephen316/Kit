@@ -57,3 +57,9 @@ receipt errors. All remained unresolved. The original reports had 13,990
 unresolved occurrences, the replay had 13,748. Two additional scopes lacked
 eligible accepted cases. An isolated Run03 replay returned 3, then skipped
 the unchanged result with a prior report and returned 0 with no new cases.
+
+After Run36 settled with 30 completed jobs, a [concurrent offline replay](../../../../../Gotchas/Research/Supervisor/CaptureGuard/OfflineReaderDuringRestore.md)
+blocked the initial guard restore. The next idle startup kept all 62 Run37
+cases in their original six held batches, with zero eligible batches,
+zero Run37 launches and the prior controller source pin intact. The
+temporary drain marker was retired after checking the published status.
