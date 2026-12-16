@@ -2017,8 +2017,12 @@ disjoint retained native cases with complete field and edit coverage.
 Dependencies: #643's registry, pinned clean worker/reader checkouts and
 accepted controller captures with fresh-process native measurements.
 No vendor session or live supervisor is owned by this child.
-Delivery: separate PR pending. Exit: revision-bound process verification,
+Delivery: [PR #650](https://github.com/TryUniCAD/Kit/pull/650). Exit: revision-bound process verification,
 two disjoint native cases per qualified rule, current-head CI and actual
 configured approval. Missing independent evidence remains held; broader
 native conversion and programme completion remain open.
 See [disjoint rule validation](../../Changes/Research/Supervisor/Catalogue/Scheduling/DisjointRuleValidation.md).
+The [retained evidence](../../../re/automation/Acceptance/IndependentRules/RetainedEvidence.md)
+records 38,811 identities per worker and identical code-3 verifier outcomes.
+All 12 registered projections matched exposed native baselines; zero rules
+qualified independently. Two disjoint native cases per rule remain required.

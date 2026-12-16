@@ -60,7 +60,12 @@ comparison does not qualify a writer or an editable cross-format conversion.
 
 ## Verification
 
-Verification evidence is recorded in the accompanying retained-evidence note.
+The [retained-evidence note](../../../../../../re/automation/Acceptance/IndependentRules/RetainedEvidence.md)
+records implementation `0c82684583ad94d314fac02e926a44120f4116fa`.
+The freeze recorded 38,811 identities per worker. Two verifier processes
+returned identical held reports with exit code 3. All 12 registered projections
+matched native owners on already exposed inputs in a separate smoke run.
+Zero rules qualified independently; each still needs two disjoint native cases.
 The complete suite includes command-process coverage for empty registries,
 unknown baselines and preservation of existing reports. Native evidence remains
 external to hosted CI. Merge-group acceptance and production qualification are

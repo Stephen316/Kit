@@ -1,0 +1,617 @@
+{
+  "baseline": "45bb1e41f156d262972dc761d37b8bd7bea0671f01c5b7372670aadec123fc93",
+  "exposure_categories": {
+    "archive": 15184,
+    "case": 3681,
+    "checkpoint": 2381,
+    "resolved": 15184,
+    "source": 2381
+  },
+  "exposure_rosters": {
+    "collision": {
+      "count": 38811,
+      "sha256": "068afa46662df16b2329b58f47027b7673a9a9ba983e3e9a330ec0919a03dce3"
+    },
+    "diameter": {
+      "count": 38811,
+      "sha256": "068afa46662df16b2329b58f47027b7673a9a9ba983e3e9a330ec0919a03dce3"
+    },
+    "learning": {
+      "count": 38811,
+      "sha256": "068afa46662df16b2329b58f47027b7673a9a9ba983e3e9a330ec0919a03dce3"
+    },
+    "precision": {
+      "count": 38811,
+      "sha256": "068afa46662df16b2329b58f47027b7673a9a9ba983e3e9a330ec0919a03dce3"
+    },
+    "resolved": {
+      "count": 38811,
+      "sha256": "068afa46662df16b2329b58f47027b7673a9a9ba983e3e9a330ec0919a03dce3"
+    },
+    "switches": {
+      "count": 38811,
+      "sha256": "068afa46662df16b2329b58f47027b7673a9a9ba983e3e9a330ec0919a03dce3"
+    }
+  },
+  "exposure_rows": 232866,
+  "gate_sources": {
+    "re/automation/CaptureTools/Catalogue/Fusion/BuildFusion.py": "baffa182179c11378c5b27632932fba5f435abacc3b77f43952e135e8b26d8fc",
+    "re/automation/CaptureTools/Catalogue/Fusion/BuildRecipe.py": "9bbea78d499778cc371e98ced96e7010bbda42cfbe33bb5e6ecd0f5b4e4e958c",
+    "re/automation/CaptureTools/Catalogue/Fusion/CaptureFusion.py": "6465dd22908e824c30ec4fc30b381ef1e8422486d5bee5648d306c4edfabb89b",
+    "re/automation/CaptureTools/Catalogue/Fusion/CheckFusion.py": "bb7bbd7207ea35ef72cd5b1c82c6a0abd1b807d9d0187e46d93ef45a5b3a24e8",
+    "re/automation/CaptureTools/Catalogue/Fusion/CheckReading.py": "aaa93e37bfc375b5462ef517105b38e1379f2b566d6201de097b867a1d27f0ad",
+    "re/automation/CaptureTools/Catalogue/Fusion/CheckRecipe.py": "4736e980f3b9d470ef8816882543926a9b13c184d3c57988c171c41d2051ba66",
+    "re/automation/CaptureTools/Catalogue/Fusion/CompileFusion.py": "814e55f24d42aeaa84c72859b80466e7331660b1a637b68d5f7f24214cb2751e",
+    "re/automation/CaptureTools/Catalogue/Fusion/ExpectRecipe.py": "7e777e469015c3d8a21fafc2e6dd8e703e2f51815b75c3a6071f0a0acb8484de",
+    "re/automation/CaptureTools/Catalogue/Fusion/FusionBatch.py": "5739f1c2076bdcc38aea490ae1be4088beba0d14fc913c7ab8a18d75337c32d4",
+    "re/automation/CaptureTools/Catalogue/Fusion/FusionCalls.py": "ff772278879ab19770b99e6f97314fb080ad12d61fd93fa56ed1bae205e5736e",
+    "re/automation/CaptureTools/Catalogue/Fusion/FusionCases.py": "56635fffd54abaa40aa5da3866ccdb590f59eb61e4ecf6af70e7fa266656dcc4",
+    "re/automation/CaptureTools/Catalogue/Fusion/FusionChamfer.py": "ee6ef1f9151215507ca2db00130b94c0ac45bbe49d8b639d73c3905f8a7c0f9a",
+    "re/automation/CaptureTools/Catalogue/Fusion/FusionEdits.py": "b5d899acd97bd0a52db5b752241b18b09533e51dee2540536d9b6648f90dc24e",
+    "re/automation/CaptureTools/Catalogue/Fusion/FusionExpected.py": "3158b14c7dca066368ab9600e08d23c064545acbabade080d012d90bba2bf00d",
+    "re/automation/CaptureTools/Catalogue/Fusion/FusionHole.py": "c71c32d077f002449a92452ee7716049131f7f2267d81ee064a573ac02fe92f4",
+    "re/automation/CaptureTools/Catalogue/Fusion/FusionInputs.py": "7acb5508ae1b761df87bc31d8d3f8425720ca2af2dd8c343751a8d2428fbe872",
+    "re/automation/CaptureTools/Catalogue/Fusion/FusionParams.py": "0d78c6d4f7ace8a3b22ab49202354a895631d2363a740e95eab3aa35304d7811",
+    "re/automation/CaptureTools/Catalogue/Fusion/FusionPatterns.py": "8d3d94fcf49ff401a7fdc509a24964b37d9d94825ef4793e50c14867e6eae255",
+    "re/automation/CaptureTools/Catalogue/Fusion/FusionPhase.py": "78c4eca68e73ade20a7ebc3ddd4f9d406e41c1c2fb79e3435a269d84e9829e33",
+    "re/automation/CaptureTools/Catalogue/Fusion/FusionReadback.py": "a5fde595d22874e1106853d86925c4d95facaafeda9bd15ab75f58f6ca55e298",
+    "re/automation/CaptureTools/Catalogue/Fusion/FusionRecipes.py": "50d55b9fb8966e3bb8063a1fcb0c3f2f87cec97f93656de93aeff0ec70d3ee5b",
+    "re/automation/CaptureTools/Catalogue/Fusion/FusionSeed.py": "6ec6e7e5312886b870fbd90ecbd5caa57e3abc487e29302f60f69a8366512a9d",
+    "re/automation/CaptureTools/Catalogue/Fusion/FusionSketch.py": "74cd6018514ae49cec940e071c8f91f7db9dd43a4bbee6153ef13fb1da49852f",
+    "re/automation/CaptureTools/Catalogue/Fusion/FusionTransforms.py": "43553d4aaa0bdbfe929a870a481a67c358f960ae650e18c9428663a48b7573cb",
+    "re/automation/CaptureTools/Catalogue/Fusion/ReadFusionPlan.py": "2e91718d82ce934415a786aa45c3641c16d43d09833010386ba1a50299f94af1",
+    "re/automation/CaptureTools/Catalogue/Fusion/ReadRecipe.py": "ab179a4fef6a0b75044bef501090133b0173752c9e413b7891fcade3c2bb3024",
+    "re/automation/CaptureTools/Catalogue/Fusion/VerifyReport.py": "39965c05a906f111fcceb8b32d281a146827ebf6195077e938faa057b78886be",
+    "re/automation/CaptureTools/Catalogue/Recipes/CompileRecipe.py": "2fb603ea8e5e6b26e315f616374a6848f97dbaa09a6e17dbaa4b4fc0df17c9e7",
+    "re/automation/CaptureTools/Catalogue/Recipes/ExpectedChamfer.py": "7f23fcb496ecfc1f4c59d2afd12eb290c254e42211d62ee9853d2b1df4267773",
+    "re/automation/CaptureTools/Catalogue/Recipes/ExpectedDraft.py": "02dd4c86fb9971b9a388254050cdc942085020f0bfb8e2fcdb5d717ba6c6df3c",
+    "re/automation/CaptureTools/Catalogue/Recipes/ExpectedExtrude.py": "b88917fc0e535b3ae1e1505c855105fc7d4324bb1a7574575a1e802b5fc06d85",
+    "re/automation/CaptureTools/Catalogue/Recipes/ExpectedFillet.py": "e50b582c20926333c60758d83c3b7a59fac90e10cbf2130c1e867ff0791792bb",
+    "re/automation/CaptureTools/Catalogue/Recipes/ExpectedHole.py": "e9123c7ce6808cfb1a0eb2862220ff2fa24a6b4555fe191ef3277cf8bd1067fc",
+    "re/automation/CaptureTools/Catalogue/Recipes/ExpectedMirror.py": "3e42b17986ca007f8a8ba5d4dffe09c51c6805cb9fbec4e170a5b2664438e095",
+    "re/automation/CaptureTools/Catalogue/Recipes/ExpectedMove.py": "ce87359f5a8349de698b7139fcb85426ad6623c8a841ec7f8ac869a542978c48",
+    "re/automation/CaptureTools/Catalogue/Recipes/ExpectedRecipe.py": "7cefa2880ab4e1fe498a5b3471895d7c5faf031ad6804c0c4ac47bda803ff355",
+    "re/automation/CaptureTools/Catalogue/Recipes/ExpectedRevolve.py": "dcbfcd20c1ac98116a49362492102dc59aaf82a39f8145b02bb230b06cddff13",
+    "re/automation/CaptureTools/Catalogue/Recipes/ExpectedScale.py": "084020aa63436609010c272c880b219a16d104613373e3740c15bc57e34b1cbe",
+    "re/automation/CaptureTools/Catalogue/Recipes/ExpectedShell.py": "a656a3ebeeadaafba8cd166bac369d14876260d9bd33927b5b6f72ec464aa6c8",
+    "re/automation/CaptureTools/Catalogue/Recipes/ProgramCase.py": "c87082b59cda7c6dbad1082e43595cd1ad0385d57d0060ac7b8d0355f5df0d18",
+    "re/automation/CaptureTools/Catalogue/Recipes/RecipeEdits.py": "1864e9af8a8fbd196731d6992b8490ba4b434910ca49bc2fe54d96bc1f57b062",
+    "re/automation/CaptureTools/Catalogue/Recipes/RecipeProgram.py": "d177f865fb0320d50070f500bcefcb7e26d57e6cc4c77a9d047a47f223e53e27",
+    "re/automation/CaptureTools/Catalogue/Recipes/RecipeRegistry.py": "33975eca476e29ba31ab2da69e8ab1382c4d9b041c7a3749f4e1166678b47e09",
+    "re/automation/CaptureTools/Catalogue/Recipes/RecipeRows.py": "9889ddf441d341f0a210a2b9517442f1ff420641a2ccdb4b2e855f81dc34da08",
+    "re/automation/CaptureTools/Catalogue/Recipes/RecipeRules.py": "49d86d98a06d418b753330698e058f5efe8ef8c4edad8ee52661136c37b3b3d5",
+    "re/automation/CaptureTools/Catalogue/Recipes/RecipeVariants.py": "73e55de414222e4630347b8436870b16909969523a0371fafbebd9c8ea4ec070",
+    "re/automation/CaptureTools/Catalogue/SolidWorks/Annular/AnnularLifecycle.py": "98d3e5e0822f05ad7f0d8eddb58513870d94a44fc66e412304dd8903294d61f2",
+    "re/automation/CaptureTools/Catalogue/SolidWorks/CatalogueBackoff.py": "6fb59730b8303123a67b6929c139b40b8601c59231ed4789372f423b15117644",
+    "re/automation/CaptureTools/Catalogue/SolidWorks/CatalogueBackoffProbe.py": "dab39969d08b78216cdcbfc77773d85788bf4f281c736de77990b50bbe3cd270",
+    "re/automation/CaptureTools/Catalogue/SolidWorks/CatalogueCapacity.py": "b8890ad4d2e7b889fb87243cfc18419d08627ba9b2e372b3e09a522d282144ba",
+    "re/automation/CaptureTools/Catalogue/SolidWorks/CatalogueCommitCapacity.py": "4e7532441dbb220f65bd7808c6ef7b87118a4a3938e692dbfbc6a016d6371860",
+    "re/automation/CaptureTools/Catalogue/SolidWorks/CatalogueCommitProbe.py": "4e16e6ccd532e8a2d23deb1290be68caece222f710b2d494a3f34d6c4dac7c7d",
+    "re/automation/CaptureTools/Catalogue/SolidWorks/CatalogueOracle.py": "096a3e2e1a7fa9ee1e768729add9b75768c0c2baf16b04b7657b72b01dd1df2f",
+    "re/automation/CaptureTools/Catalogue/SolidWorks/CheckChamfer.py": "a433c15f7ad36de1b3733bd780a3af9a5621ef93f2866f245b807c969b6e7a1d",
+    "re/automation/CaptureTools/Catalogue/SolidWorks/CheckDraft.py": "5ed5eb4d6f333c6f8f291626c85064a1f926d08b914546ce6e2f49ff0b526e8b",
+    "re/automation/CaptureTools/Catalogue/SolidWorks/CheckFaceLoop.py": "2a71883edc7a0175d9e6436ba045d5dad64bb947990d8902b2a7cdae98402f78",
+    "re/automation/CaptureTools/Catalogue/SolidWorks/CheckFillet.py": "cc4e3e966825a139a9aa81cd015f101da87fabe2f8386dfd8f89b91fc1d96994",
+    "re/automation/CaptureTools/Catalogue/SolidWorks/CheckHole.py": "2cef8a39889ce4becbea3daea131188bb8e78906f37b70f389bd6295e5ec2ed9",
+    "re/automation/CaptureTools/Catalogue/SolidWorks/CheckMirror.py": "bab496ab4929411692f2adf1014e6542e7f59e91980e62c2741bb4bdc411205f",
+    "re/automation/CaptureTools/Catalogue/SolidWorks/CheckMove.py": "f9222e5e2e8ec649a7ee8870be886321395aef65c820debba24912f4ea97b93b",
+    "re/automation/CaptureTools/Catalogue/SolidWorks/CheckProfile.py": "763e906cf9470d1c1c7fadbaa4c1cc5cd2a3bb8533d1448eb07694400d150e11",
+    "re/automation/CaptureTools/Catalogue/SolidWorks/CheckProgramOps.py": "d1a84079bee588fe6ed35b4660136f9ee686b8a66388031b72361a1dd47c6445",
+    "re/automation/CaptureTools/Catalogue/SolidWorks/CheckProgramReads.py": "a71a34da24d91a72b1da1a27830e0f70656033a4bf832b19ba53a77f27c647a0",
+    "re/automation/CaptureTools/Catalogue/SolidWorks/CheckProgramShape.py": "70c60ca311a84f0c44a5ae1e05b3671d3bb351c20ec2fc36c4bde13b73e39e10",
+    "re/automation/CaptureTools/Catalogue/SolidWorks/CheckScale.py": "e7c9f45ad04567b051243142ff273f473037591f8d4f5522b5468d9e67de0790",
+    "re/automation/CaptureTools/Catalogue/SolidWorks/CheckScaleSource.py": "54cd8a17405358ad31e96cce5b31821acb54dff348c1ea3d1f5d34d313c057a0",
+    "re/automation/CaptureTools/Catalogue/SolidWorks/CheckShell.py": "5c5768bfe0f07dd53a24d5e7d38d116a79ac186713da05cc5cf01b86581ae2db",
+    "re/automation/CaptureTools/Catalogue/SolidWorks/CheckSolidReads.py": "41f528b544f5df3a5eb2f4140b16dfe89f495c6fdcded40833e3acef1648c521",
+    "re/automation/CaptureTools/Catalogue/SolidWorks/CheckSolidShape.py": "4031bf5ed93176534cf57817bb2ae5bb1fc39e77c60726ce504bf8a2db8cd614",
+    "re/automation/CaptureTools/Catalogue/SolidWorks/DesktopCatalogue.py": "e2308f88611c39bd33d38fb8b4a005f03c5eb90cff82944d517b38fc67c9f5b0",
+    "re/automation/CaptureTools/Catalogue/SolidWorks/DesktopCheckpoints.py": "c42e33c3f866aab4ad082bb285d5a6598a2fd36845dfb9ea2cec68805b5ce669",
+    "re/automation/CaptureTools/Catalogue/SolidWorks/DesktopRecovery.py": "e762a9770fb5a988396377d67b74d4c2316277f34afd2bb238edd76e97401e9c",
+    "re/automation/CaptureTools/Catalogue/SolidWorks/DesktopRetryKind.py": "61ca2c80aed03e126b456339a0adbf6c491ca542eb2e4f5657ae3a5e081066dc",
+    "re/automation/CaptureTools/Catalogue/SolidWorks/NativeSolidEnv.py": "f091cfa789abbcc28d4d92cdbfa7b13a919f1a79dd13507f05ae217b8692436a",
+    "re/automation/CaptureTools/Catalogue/SolidWorks/OracleAdmissionChecks.py": "14982bc159516f52691a0d9c2c09803e75a54b7cff74e48de73eb60c1d905d59",
+    "re/automation/CaptureTools/Catalogue/SolidWorks/OracleAdmissionProbe.py": "b6d5fd56451b5f9fd7b9edbdb7964c975e0ea34d5e6431a1729da09b5335be19",
+    "re/automation/CaptureTools/Catalogue/SolidWorks/PrepareBatch.py": "44b17e6e50dd5a75aa4c9543f0590c041dd242ba6ae2200f5ef5fedc830dd92e",
+    "re/automation/CaptureTools/Catalogue/SolidWorks/Reference/ReferenceCases.py": "3e604d7a2367327f1d432bab329b249458d19915ea7b10e11158b2cbd683a1eb",
+    "re/automation/CaptureTools/Catalogue/SolidWorks/Reference/ReferenceExpect.py": "3f0b6c018d3056de3cdc4476ff5336d7ffa90369ca047ddee5c99dd5912bad11",
+    "re/automation/CaptureTools/Catalogue/SolidWorks/Reference/ReferenceVerify.py": "c15b4a6e87e5b342b7962223357e5cf24a2f07e1e3b40d5b07fa958a64507052",
+    "re/automation/CaptureTools/Catalogue/SolidWorks/Reference/RunReference.py": "7bbe7f0b2638af14e49fc0d35ad3893747536066718cc5b539ba7b011b556bf0",
+    "re/automation/CaptureTools/Catalogue/SolidWorks/RunSolid.py": "9bfa21a3de49bf5d894ec7055d652179eec5f7e89dc53385d3158087718b8b02",
+    "re/automation/CaptureTools/Catalogue/SolidWorks/RunSolidBatch.py": "38b1eff1018005f637a15fa16b7729dad05579c89e45c06d66b7285c3d1f454a",
+    "re/automation/CaptureTools/Catalogue/SolidWorks/RunSolidPhase.py": "8394cec099458bc085b196a4af04327f564099557ccae16a7ed2039aaedb9b16",
+    "re/automation/CaptureTools/Catalogue/SolidWorks/SolidAttemptBudget.py": "39ec490e8fe4557442df4fd22cc4bbbb9b7683edf08e13c0629204a9eead9378",
+    "re/automation/CaptureTools/Catalogue/SolidWorks/SolidBatchSize.py": "7eb5d3140141ed89601265c663f7bae0c61b812151931d33d20629bc7609c69e",
+    "re/automation/CaptureTools/Catalogue/SolidWorks/SolidPhaseFault.py": "86f2e199626dceaaa0d84e08934dac1a1fbb37346686f88b8827c2ab52538d2c",
+    "re/automation/CaptureTools/Catalogue/SolidWorks/SolidRecovery.py": "9d55436cd14565302d45798d2a8d52059c2132da00c24d4665800d9c2a598bc2",
+    "re/automation/CaptureTools/Catalogue/SolidWorks/Telemetry/OpenLogProbe.py": "bfe908f261378e54a84e77715e581b07b47a395d57460f5ed6892d6100ad5587",
+    "re/automation/CaptureTools/Catalogue/SolidWorks/ValidateSolid.py": "3b7d6ab04cffae6da94ac767ea2c6aafe29de657e62ba4e829ff6319c9e53df3",
+    "re/automation/CaptureTools/Catalogue/SolidWorks/VerifyDesktopCatalogue.py": "90be49976012867858d15207bacd91088a954d0572fb0e4ed5b15abe51b61bb6",
+    "re/automation/CaptureTools/Catalogue/SolidWorks/VerifyRoutine.py": "f34a8e279b3654d00ed63125afbc5450fa968c2f3a6ebbd4375a49342e2c54d6",
+    "re/automation/CaptureTools/Catalogue/SolidWorks/VerifySolid.py": "39e77443abda3e6c957a353300936de961dc0ae0f5a6d6ad0aaee90a7d2162fe",
+    "re/automation/FeatureRecipeSpecs.json": "5d88faa6c435ee11153e815f8e4365bdb89c1db2aaeec8e74e7f88252cb19525",
+    "re/automation/InferenceGrid/Authoring/AddSolidRunners.py": "0076a71d575574d89ccb3a1a53f0b4f8da1a1231186bd38501c04da2e74b1d9a",
+    "re/automation/InferenceGrid/Authoring/AdvanceChallenges.py": "49bd9b570e7ace0e63aa90269563b8fbfbb5b45f3afd2f6a095ac3997cdc3589",
+    "re/automation/InferenceGrid/Authoring/AuthorConfig.py": "102ba29cf0c8423ffe37a72d987cb377a586d342a590218d506dca6b74ba1d9e",
+    "re/automation/InferenceGrid/Authoring/AuthorOutcome.py": "2fa1c4d867dad88d0494a97340853f494dd9c709361ea94b9faede6d60b013bd",
+    "re/automation/InferenceGrid/Authoring/BuildAuthorPlan.py": "91c406becba5092f6d2e21121334742b1d95debc4562e8a54f8a2d0f3a0a3122",
+    "re/automation/InferenceGrid/Authoring/ChallengeCapture.py": "886b590015f0a043bba1e5c44acbf3a871bbe18e3f1d58e16c54db9210fa7152",
+    "re/automation/InferenceGrid/Authoring/CheckEvidenceRefill.py": "df5dcea2de416c1dc9f26ebea3bdc1d492d6eafd4d8511b1a82cbca13d226f63",
+    "re/automation/InferenceGrid/Authoring/CheckFieldCycle.py": "bb71c066e25258affa5f72295cc085a8520095e8804f1bcf6f88b349df60a329",
+    "re/automation/InferenceGrid/Authoring/CompileLengths.py": "3380660f9e654a1c6d97d5a59a047e4c76438b42837efaef42f402f9fd20f354",
+    "re/automation/InferenceGrid/Authoring/CycleContext.py": "62947f3efb38753578f24633f11aa501441ee0642c6586a53bec666d1562f566",
+    "re/automation/InferenceGrid/Authoring/DecodeCapture.py": "c888b96276da7631a1ce7199b2bd6751ad3a0da13721461066038f23b480efa8",
+    "re/automation/InferenceGrid/Authoring/DecodeWorker.py": "35d13d9fa0a53aaabdcf6f919f3da9b18d12a88993f1045c4909dfe665eeb63b",
+    "re/automation/InferenceGrid/Authoring/DimensionPass.py": "c1ba65af41d6f81496150f74066a26df7920c73154c65b8758e3d29efc2d731a",
+    "re/automation/InferenceGrid/Authoring/DispatchEvidence.py": "0e64b5e493164a68b8d7c4733c1cf6373554af360024948da16a59ee6ca40ba4",
+    "re/automation/InferenceGrid/Authoring/EvidenceRefill.py": "dc222139bc672479dbd30679f84bd35c16052cdc8c7fd0120c51479e9c5e34b0",
+    "re/automation/InferenceGrid/Authoring/ExperimentPlan.py": "31b589648e39ba84d784e5d4ec304e574a026b62b74dc772cee131ed3e2af07c",
+    "re/automation/InferenceGrid/Authoring/ExtendFields.py": "d42de031dd2eda70d8219969d8adf6a22dfb053324008ea30a24b244a90182a2",
+    "re/automation/InferenceGrid/Authoring/FatalNotice.py": "97ecd1a1af4d28e3aa643f48dd3e527f49bc1d7d99d9185a29cb02c88608fbc0",
+    "re/automation/InferenceGrid/Authoring/FieldCycle.py": "27f4cbf64bb167311cc592b7fbe44936da05cc31f43dbfe01f45b26230a77899",
+    "re/automation/InferenceGrid/Authoring/FusionLifecycle.py": "a82c719cf5e8e4edeb5f9c3a727ef44785a0af1091b97caf349f3bb0546f046d",
+    "re/automation/InferenceGrid/Authoring/GridCandidates.py": "a0942275871f26724e53f53e1164fe0a479ca1063bc76eae23529051cff28612",
+    "re/automation/InferenceGrid/Authoring/Independent/CaseEvidence.py": "c8273e484653acd5f3046a46113e5750db857e6114580962d5c0156724b899aa",
+    "re/automation/InferenceGrid/Authoring/Independent/ExposureStore.py": "7c03925b73e8eb78020fe9c2a5cc20104acf91bfe175abb84f8b8b00f7857a86",
+    "re/automation/InferenceGrid/Authoring/Independent/FreezeRules.py": "94c22ceffe9623845466adb2c5fc6be4171f45c3d7f761e71edbd189a0b9c137",
+    "re/automation/InferenceGrid/Authoring/Independent/IndependentRules.py": "32677a8f77546be1a4d878671c4104d4df88fb8f9326b93b0a9d5c4107aaab99",
+    "re/automation/InferenceGrid/Authoring/Independent/RuleRoster.py": "12e5ba1e30389914e85c5da4ad561a68a5b334fe73af1407698086b6f3069ae2",
+    "re/automation/InferenceGrid/Authoring/Independent/TrainingTokens.py": "9e5f4664ec08ae02099a7d133d106e8fd03086afee546855eee9a4adb1326847",
+    "re/automation/InferenceGrid/Authoring/Independent/VerifyRules.py": "6f154a3f54247625f47cd2b2970b672616d95efa22e37470bd077b3c2e01a569",
+    "re/automation/InferenceGrid/Authoring/LastResort.py": "b902a1807a1c90a4b395d767a3df7147c65cc821d30212571fec05e1004c0d8e",
+    "re/automation/InferenceGrid/Authoring/LearnSwitches.py": "3229005cb70a8d997d83379f1445d52e107f5832b14dc25f888d0e7cd4a05764",
+    "re/automation/InferenceGrid/Authoring/LearningPass.py": "20409a098407eee19aa361e365c9766d1bffb06d88be3a4a4be3e74b4c6b07c9",
+    "re/automation/InferenceGrid/Authoring/NativeAttempt.py": "e4f50b401bccba86e49fb450249eaef3b779c6c916f3f06820c8b3f4b35d0778",
+    "re/automation/InferenceGrid/Authoring/NativeEnvironment.py": "87ee77c1719a6350693b74cc29ae8bfd2094b3780658d1629841c9838b3f16a4",
+    "re/automation/InferenceGrid/Authoring/NativePending.py": "892e637e8408f22246c47d74b1fd5e90180758c07aade6ac6cc7f69766582a6d",
+    "re/automation/InferenceGrid/Authoring/NativeProofs.py": "6447cb442b21bd3c4d55e8966c729dd914c2cb4d72ba6b645de5fc980b72a1ea",
+    "re/automation/InferenceGrid/Authoring/NativeSources.py": "331b82b5d99d55ec66d7885c019a7e0e8385b0e1ff08c84198a8ca4b99970013",
+    "re/automation/InferenceGrid/Authoring/OperationFields.py": "b9a26649e3172df05323c9faa2e7c7c0428406f20b36b5d851c8a2cb5f6cc45a",
+    "re/automation/InferenceGrid/Authoring/OracleSession.py": "aa223a83942dba67a8db24a40c318d16cbcfb13a0497e2710fd661df0a960fde",
+    "re/automation/InferenceGrid/Authoring/PackNative.py": "0752295af6e8f88f29509dccce48c448ae507749d4c867d07bd1a1bc0c6f6180",
+    "re/automation/InferenceGrid/Authoring/PrepareCycleLauncher.py": "d2802e392c6f786e1cb7c13385d523b0d4a89af22d411e9143c88be6406e29d6",
+    "re/automation/InferenceGrid/Authoring/PrepareRefillGuard.py": "40fe31186ec60c796ce52612177ad4b2ef97f1119b428ffcd4947a59a5b48c12",
+    "re/automation/InferenceGrid/Authoring/PrepareResearchSupervisor.py": "a0581226d623f4eabdd70414c782c3a32f12bf0324ec27bd8572f39428e2de0a",
+    "re/automation/InferenceGrid/Authoring/ProgressCapture.py": "bc70b06454361264e5f0a4a617cd4be93ff5ed94ad10af808159484cf081d7f2",
+    "re/automation/InferenceGrid/Authoring/ReadCases.py": "1323aa3a414d22a77402a8d706df8c02c28ceb82ae799a35a0ed056076c081e5",
+    "re/automation/InferenceGrid/Authoring/ReadNative.py": "000891c38ff0a7cdf61f3b9c02d9374158d0b795c0d0660ebc61ca33529ef7f0",
+    "re/automation/InferenceGrid/Authoring/ReadOperationFields.py": "134d742d23351f4545b115b6a0596e889f92c87b6f67455953e1079923618c20",
+    "re/automation/InferenceGrid/Authoring/RecipeAccess.py": "b39500e3908800bbb8312b6a7286a7457d6c18c42f1128096b2758cc3c78c6b5",
+    "re/automation/InferenceGrid/Authoring/RecipeGrid.py": "c0f7393808a2da618444f4a18b4679a970c491046634ddcf59d28a0dac359ebf",
+    "re/automation/InferenceGrid/Authoring/RecipeState.py": "59af4b9f988774368ea79d7782349fb16f2e821752666f567ad69000d730c284",
+    "re/automation/InferenceGrid/Authoring/ReconcileExperiments.py": "2457512a1415acba65f8ee524c05bf8dfdd89e587ff9d599c9730893a7f98258",
+    "re/automation/InferenceGrid/Authoring/RecoverLengths.py": "7c559324e96e616a5b6c64de50ffbb452b3e16b9db8970589a91f8235796ace5",
+    "re/automation/InferenceGrid/Authoring/RepairFields.py": "fd3a3cecd37eb2f2a44122fd107dc2f5f338e6e352ad299d6f544f5302f7a184",
+    "re/automation/InferenceGrid/Authoring/ReplayRetained.py": "4436bfaa5bbc2977778d63b55f1971b6c97fe005bd12a1cfbb8650fb233cbd34",
+    "re/automation/InferenceGrid/Authoring/ResearchRules.py": "81811e9866d9ba8be399c68136082e02b2ca8400077ea0ea75075da11eb8f6a6",
+    "re/automation/InferenceGrid/Authoring/ResolveAdvice.py": "50555c39a0ee3981278b7e5b5e8ffa5c1a8030eacb3aee3b18d8ce12f568478b",
+    "re/automation/InferenceGrid/Authoring/ResolveHolds.py": "830ed690e24ab5a44c294e197bc35bfcf6893ad56d9fca6cdeff7a0fb17055fd",
+    "re/automation/InferenceGrid/Authoring/RetainedCycle.py": "46cbd756105c9ec054d19be43976d05d96feea6e186970d32c6af28ab3644d73",
+    "re/automation/InferenceGrid/Authoring/RunAuthorBatch.py": "fb9087070ff134833b9902f23f2daaf9397549ad6a835c298c35f5e962adee91",
+    "re/automation/InferenceGrid/Authoring/ScopePipeline.py": "ce4a5ed81c8225ba6a0c8c8dd8ff6132ea34373f619c8a903aa5fc1224fe6d9d",
+    "re/automation/InferenceGrid/Authoring/SolidBatchWorker.py": "212bae0a46a94f386630122a7d70e2f651f511aa2d9173b74324ff6e2d43bb9e",
+    "re/automation/InferenceGrid/Authoring/SolidRoutine.py": "d2f8e514c62cb4e73227902c2c625bb4e1beceeaf298263eb09016a82aaf0c81",
+    "re/automation/InferenceGrid/Authoring/SolidSources.py": "8aac4f86752acba76c8985827a2c39d725205be501d25ea685bdc7870bb48902",
+    "re/automation/InferenceGrid/Authoring/SolidWorker.py": "3a93461aa1c832cd9eb03d4bd5e968c492e5d302fec4704f3c72be49d3b7fede",
+    "re/automation/InferenceGrid/Authoring/SubmitFusion.py": "2aacba6584b2d3578fa5ef9952440ce2a9fcf9cbef532c1dc3f9a44bdde02e79",
+    "re/automation/InferenceGrid/Authoring/SubmitSolid.py": "fe793ae26e911300a5a1ba59e8f7abe66a49af6f822135ba66e2cdb77de94302",
+    "re/automation/InferenceGrid/Authoring/SubmitSolidBatch.py": "62fddedf1dddd13df03361cfaaf2972fbd97ae3b9c5fbbfd3209811fffae0bdd",
+    "re/automation/InferenceGrid/Authoring/SuperviseResearch.py": "5823e80b7faeda06e99d7daf907a26d483c1958f85ac53ba008f3cf5cc7cc2a9",
+    "re/automation/InferenceGrid/Authoring/WatchSupervisor.py": "9267e6d3556816968021e351d8538610e60a1551755784e00ac9841b6b41cd0f",
+    "re/automation/NativeAcceptance/ApiCommand.py": "fa75b46ac8f12ca553edf403f2dd36d97cb642c69aa04974b12afa20e59a14dc",
+    "re/automation/NativeAcceptance/Assessment.py": "103826a11dacc02300f230a57d6a27c62a849255221fda40b85ea2b38f8338dd",
+    "re/automation/NativeAcceptance/Availability.py": "d81438e82470a9b59c0010caabfc4a3209fac6e8b31b9457b98e1b784a06aa5d",
+    "re/automation/NativeAcceptance/CatalogueBatch.py": "13c94f29487b4dc35d958331390ce1255fcb29f90cd1285b1b0298b1aecf1826",
+    "re/automation/NativeAcceptance/CompareDocument.py": "47434b45b10012dfc2438409a6ff84b251fe2556954d8b2d537fad79cd262b2e",
+    "re/automation/NativeAcceptance/CompareFile.py": "2cafc5b119b13a3b1e4f051bc0f874256b40427b9275918310c068e48df78e08",
+    "re/automation/NativeAcceptance/DesktopCaseRejected.py": "63d0cf28eda40b63e0bc532a2a9b710fda72baf55698ff6fa5dabac43c88fbcd",
+    "re/automation/NativeAcceptance/DesktopProcessIdentity.py": "bc51ad3a0b15ad99a4d8e19365cc078e866bf4529e121d2d85851c17f1bd8cad",
+    "re/automation/NativeAcceptance/FusionBrep.py": "0ea4c6a4b57a3e097124ee4e2dc456351809e3baeb097dbd7391630e7e0489dd",
+    "re/automation/NativeAcceptance/FusionMeasure.py": "ee0931a6c023025b568ca8f0b89880a5a8413d8514ad48caea3576fb2149995e",
+    "re/automation/NativeAcceptance/FusionSemantics.py": "ce721d1683163493f9594d36acf64642e449bb8f444e4df26d842c76c34e75ae",
+    "re/automation/NativeAcceptance/NeutralBrep.py": "404b1eaf729793167075ff0847ab046f5ab4e8015d81d291c8928204bb5e573c",
+    "re/automation/NativeAcceptance/NeutralSemantics.py": "2290dc1963da38f1b5b0022e77951485baebd171533a67d119643af2a855c4db",
+    "re/automation/NativeAcceptance/ProcessState.py": "722caedefdf5185a64d8a28b95c3646f7bb72c01f062ce2f793d873e7c7eaf15",
+    "re/automation/NativeAcceptance/ReaderBatch.py": "9bf893dfe3a96f9f9bc041b72ca31bdf91226e19b66534648b923b2949a453d5",
+    "re/automation/NativeAcceptance/Records.py": "3d2f815f8c4c4f89a15ae2e83ea56ce10291fe0a5879f05793186d7573ce3e0e",
+    "re/automation/NativeAcceptance/RemoteBatch.py": "b1150e9911b2ec0fbbca1b7d791d6ac5ace3d0a1ea130f39c4ef54ff0ac91207",
+    "re/automation/NativeAcceptance/RemoteRecovery.py": "0a298f2c3c4dfab01fb0f262dde953fce708d1e24e560c6a7dce39e3693c98b8",
+    "re/automation/NativeAcceptance/RemoteStore.py": "91905002b6456e275d44599208e5dec48628b15c38e12be47ad0ae7d144ce6dc",
+    "re/automation/NativeAcceptance/RemoteWorker.py": "280535ba0faa7494a85cd82d5200cc5406363b9fe9b712d0fcd488f2f1fe22d4",
+    "re/automation/NativeAcceptance/RunCase.py": "56d5818a7b4f96451b89fe157c8869f7125499d2e0a806d49bb77cd79e0a2619",
+    "re/automation/NativeAcceptance/SetupFusion.py": "b42adfd602787125643f60b98a33a9fe581fa48feeb4a28554a5e84cad31c2b4",
+    "re/automation/NativeAcceptance/SolidWorksBrep.py": "52415aa3e68af8e3d309443ea1b1be83195016290516ac7c68034509d55bef1d",
+    "re/automation/NativeAcceptance/SolidWorksCom.py": "b7741212589a1f9f5816445ad0acf1be7c1b6e6d38804097f15f2503a554780a",
+    "re/automation/NativeAcceptance/SolidWorksMeasure.py": "ff92adab58e2438622fd17580f20eadac4886532200ed6cb8a4a9b993d8d5abb",
+    "re/automation/NativeAcceptance/SolidWorksProjection.py": "4099016899aef599cbe24db0c390aefab3286e6578838172e1174dec6dc0bfee",
+    "re/automation/NativeAcceptance/SolidWorksSemantics.py": "b0ca5e6f52a0233979e183fc90efaa3d39154099744a5b6fe550fb710f0e986c",
+    "re/automation/NativeAcceptance/VerifyBatch.py": "28159543e33ffafe42aa490c3cb8da834f61b7f1e8e32c28c16786d35b643f6b",
+    "re/automation/NativeAcceptance/WindowsSnapshot.py": "5870cc2d67eb87b76f5a03f43cd81f4b70ad740f85c37dfcf7af71ec5b23f7e9",
+    "re/automation/Records.py": "aceb91509339569db6a8bf06a688def338f2590ae87e30aaabb3cb407a03c311"
+  },
+  "held_rules": {
+    "P03": {
+      "compared": [],
+      "exposed_cases": 63,
+      "failures": [],
+      "reason": "new disjoint native validation cases required",
+      "required_cases": 2
+    },
+    "P04": {
+      "compared": [],
+      "exposed_cases": 65,
+      "failures": [],
+      "reason": "new disjoint native validation cases required",
+      "required_cases": 2
+    },
+    "extrude-offset-start": {
+      "compared": [],
+      "exposed_cases": 58,
+      "failures": [],
+      "reason": "new disjoint native validation cases required",
+      "required_cases": 2
+    },
+    "hole-simple": {
+      "compared": [],
+      "exposed_cases": 17,
+      "failures": [],
+      "reason": "new disjoint native validation cases required",
+      "required_cases": 2
+    },
+    "move-body": {
+      "compared": [],
+      "exposed_cases": 31,
+      "failures": [],
+      "reason": "new disjoint native validation cases required",
+      "required_cases": 2
+    },
+    "revolve-two-direction": {
+      "compared": [],
+      "exposed_cases": 318,
+      "failures": [],
+      "reason": "new disjoint native validation cases required",
+      "required_cases": 2
+    },
+    "scale-body": {
+      "compared": [],
+      "exposed_cases": 38,
+      "failures": [],
+      "reason": "new disjoint native validation cases required",
+      "required_cases": 2
+    },
+    "switch/P03": {
+      "compared": [],
+      "exposed_cases": 63,
+      "failures": [],
+      "reason": "new disjoint native validation cases required",
+      "required_cases": 2
+    },
+    "switch/extrude-offset-start": {
+      "compared": [],
+      "exposed_cases": 58,
+      "failures": [],
+      "reason": "new disjoint native validation cases required",
+      "required_cases": 2
+    },
+    "switch/extrude-thin": {
+      "compared": [],
+      "exposed_cases": 60,
+      "failures": [],
+      "reason": "new disjoint native validation cases required",
+      "required_cases": 2
+    },
+    "switch/extrude-two-direction": {
+      "compared": [],
+      "exposed_cases": 61,
+      "failures": [],
+      "reason": "new disjoint native validation cases required",
+      "required_cases": 2
+    },
+    "switch/extrude-up-to": {
+      "compared": [],
+      "exposed_cases": 49,
+      "failures": [],
+      "reason": "new disjoint native validation cases required",
+      "required_cases": 2
+    }
+  },
+  "implementation_revision": "0c82684583ad94d314fac02e926a44120f4116fa",
+  "native_acceptance": "not_established",
+  "observed_on": "2026-12-16",
+  "process_exit_codes": [
+    3,
+    3
+  ],
+  "projection_smoke": {
+    "held": {},
+    "passed": {
+      "P03": {
+        "checkpoint": "4de4b02a42157ce85f06e8600e9e451ee05a4b12bfa07f924ab4883a54817f97",
+        "fields": {
+          "depth_mm@BlindBoss": {
+            "field": "depth_m",
+            "offset": 13864,
+            "unit": "m",
+            "value": 0.01
+          }
+        },
+        "source": "1c1f5588be53988d60fd2dc164056c0cc637abc0b702c5c01d33310ed170c87c"
+      },
+      "P04": {
+        "checkpoint": "289d8f4801737f190360a39d811f2bb686e77f1f46d397b626cd3905f5404df2",
+        "fields": {
+          "cut_depth_mm@BlindCut": {
+            "field": "depth_m",
+            "offset": 15110,
+            "unit": "m",
+            "value": 0.004
+          }
+        },
+        "source": "96440616a00779aeef386dfec2584abfa82a7d816519ca1c7ed7c5984f2a37dc"
+      },
+      "extrude-offset-start": {
+        "checkpoint": "fbcb7cebac5efbf4fcb37420fcca1884f668404ad3bba8e419e27fe1e921faa5",
+        "fields": {
+          "depth1_m": {
+            "offset": 13856,
+            "stream": "Contents/Config-0-ResolvedFeatures",
+            "unit": "m",
+            "value": 0.01
+          },
+          "offset_m": {
+            "offset": 15700,
+            "stream": "Contents/Config-0-ResolvedFeatures",
+            "unit": "m",
+            "value": 0.005
+          }
+        },
+        "source": "09196c1bfbe7b0a96af158cf5829e25c6d171240312096836d24c98d48ead869"
+      },
+      "hole-simple": {
+        "checkpoint": "7c4b4f7c20a2d7fe0a55be1ae590e18d5942275def63ee39657a52197629c7d6",
+        "fields": {
+          "diameter_m": {
+            "offsets": [
+              16237,
+              17545,
+              17803
+            ],
+            "owner": "sldprt:feature:43",
+            "stream": "Contents/Config-0-ResolvedFeatures",
+            "unit": "m",
+            "value": 0.007800000000000001
+          }
+        },
+        "source": "8081be70f97ceda22a39d93a9a974cf12c7d73ab8632fecd76e580df93cccf55"
+      },
+      "move-body": {
+        "checkpoint": "c6659358f317cb4039ca3f6029482a65514bceb4331b5ca24a0002e10b0e4a31",
+        "fields": {
+          "translation_x_m": {
+            "offsets": [
+              15816,
+              15908,
+              17010,
+              17594
+            ],
+            "owner": "sldprt:feature:39",
+            "stream": "Contents/Config-0-ResolvedFeatures",
+            "unit": "m",
+            "value": 0.007
+          }
+        },
+        "source": "7543f2f809dda1044ca18c43a622c14ef2fdc18c9532d9f8096925d3862c1698"
+      },
+      "revolve-two-direction": {
+        "checkpoint": "a4bcb96b0182b91a78382aca12e63bfcd0e8367eea54dd4d41d39d3ed38c688f",
+        "fields": {
+          "angle1_rad": {
+            "offset": 16370,
+            "stream": "Contents/Config-0-ResolvedFeatures",
+            "unit": "rad",
+            "value": 1.5707963267948966
+          },
+          "angle2_rad": {
+            "offset": 18100,
+            "stream": "Contents/Config-0-ResolvedFeatures",
+            "unit": "rad",
+            "value": 0.7853981633974483
+          }
+        },
+        "source": "af227f43c0c36803c09a1c7f22ec6fb8bca0b6588722bbbdd8c6940f197933c3"
+      },
+      "scale-body": {
+        "checkpoint": "8b6d3c7be594d65fc7fa070136d700cc999dcb69190a2f9646f4d8d53f548f17",
+        "fields": {
+          "factor": {
+            "offsets": [
+              15393,
+              15401,
+              15409
+            ],
+            "owner": "sldprt:feature:35",
+            "stream": "Contents/Config-0-ResolvedFeatures",
+            "unit": "1",
+            "value": 2.6
+          }
+        },
+        "source": "84c9de60e7d877496dfcfd2c1e451917ae2ed030ac7df534ecba368896bfa830"
+      },
+      "switch/P03": {
+        "checkpoint": "4de4b02a42157ce85f06e8600e9e451ee05a4b12bfa07f924ab4883a54817f97",
+        "fields": {
+          "reverse_direction@BlindBoss": false
+        },
+        "source": "1c1f5588be53988d60fd2dc164056c0cc637abc0b702c5c01d33310ed170c87c"
+      },
+      "switch/extrude-offset-start": {
+        "checkpoint": "fbcb7cebac5efbf4fcb37420fcca1884f668404ad3bba8e419e27fe1e921faa5",
+        "fields": {
+          "reverse_direction@RecipeFeature": false
+        },
+        "source": "09196c1bfbe7b0a96af158cf5829e25c6d171240312096836d24c98d48ead869"
+      },
+      "switch/extrude-thin": {
+        "checkpoint": "b136a12ccd97a5b993825e2a0fb82f88e58c7a6a0b8cdad2d53fa0c3578cf3c9",
+        "fields": {
+          "reverse_direction@RecipeFeature": false
+        },
+        "source": "7f75f2977ce5a529421b15e84da2020e675d0ce4e117be139dab984769e385d6"
+      },
+      "switch/extrude-two-direction": {
+        "checkpoint": "8426e42841ccb21c7f69b85fcb85c10c6205fe52711be1f4f9498c4ec79fb604",
+        "fields": {
+          "reverse_direction@RecipeFeature": false
+        },
+        "source": "f40577b130d99433b3270857e9c0564d680a82a9810d2055f0b2ecc16a924d7c"
+      },
+      "switch/extrude-up-to": {
+        "checkpoint": "b4e030a43db34e7c25433295e3aca49a879df8b9634beeb075750eea70e84e59",
+        "fields": {
+          "reverse_direction@SeedFeature": false
+        },
+        "source": "7b73030d07c91d8a13ceba04ad9669696a52f8b4a02920c49ac970425f70a3e3"
+      }
+    },
+    "purpose": "projection smoke on exposed training inputs; not independent qualification",
+    "registry": {
+      "config": "80200dd669e83cef54524073415f83524c217110d1b5fe0e13ba19ecdd311360",
+      "native_acceptance": "not_established",
+      "rules": {
+        "P03": {
+          "revision": "2a9aec488f339bbd6614251343df036d2f2bf847",
+          "rule": "1891eb86a147e6bcff32c04adab9e41a750ffc17940d912bcdaf6dae4ab4b059",
+          "worker": "resolved"
+        },
+        "P04": {
+          "revision": "2a9aec488f339bbd6614251343df036d2f2bf847",
+          "rule": "be0bb2fff543677e07ec3a95c6a5f4e1bf91f4cfa3a5ec002761a493325849dc",
+          "worker": "resolved"
+        },
+        "extrude-offset-start": {
+          "revision": "d6bd1f2b6eb8feac4579d22b4905c25f40cfde90",
+          "rule": "94c12122920e3354274f35a724d1945e309e971d4ff4928b7679294c226e455d",
+          "worker": "precision"
+        },
+        "hole-simple": {
+          "revision": "d6bd1f2b6eb8feac4579d22b4905c25f40cfde90",
+          "rule": "4563b173ed2c08d1993feba647468381cda717f5d1bed99a0f20acaddd47a183",
+          "worker": "diameter"
+        },
+        "move-body": {
+          "revision": "f075f09250cd7c93273185d7f17cd9a3f2a0d1b3",
+          "rule": "935b2cc28e5f5121abded3b3c649150671668e7fdbe1067aec550403bcf155f8",
+          "worker": "learning"
+        },
+        "revolve-two-direction": {
+          "revision": "cdbd03e0d37316f84d0339fa330cb59e69287844",
+          "rule": "534a5f1ce3eaab8f738830179b7fd4e2e989dd9270d83cf9d7638887542cce74",
+          "worker": "collision"
+        },
+        "scale-body": {
+          "revision": "f075f09250cd7c93273185d7f17cd9a3f2a0d1b3",
+          "rule": "73f66737798842c2bc5a5514e7f176ca2fb2caf3980460a9db6a4450eafa6ca5",
+          "worker": "learning"
+        },
+        "switch/P03": {
+          "revision": "6674d1ef63e314932c180d1f014c2a27da4c9e66",
+          "rule": "c8023b6242db78f41fad808abe9b17f564b9b61773e5280f6687d214ba6ed165",
+          "worker": "switches"
+        },
+        "switch/extrude-offset-start": {
+          "revision": "6674d1ef63e314932c180d1f014c2a27da4c9e66",
+          "rule": "5f1d9ff5e2cbf4b75aa4d2c8edb12c55ef1414ed3e346f25e4d2ffd6cc92bddb",
+          "worker": "switches"
+        },
+        "switch/extrude-thin": {
+          "revision": "6674d1ef63e314932c180d1f014c2a27da4c9e66",
+          "rule": "5f1d9ff5e2cbf4b75aa4d2c8edb12c55ef1414ed3e346f25e4d2ffd6cc92bddb",
+          "worker": "switches"
+        },
+        "switch/extrude-two-direction": {
+          "revision": "6674d1ef63e314932c180d1f014c2a27da4c9e66",
+          "rule": "5f1d9ff5e2cbf4b75aa4d2c8edb12c55ef1414ed3e346f25e4d2ffd6cc92bddb",
+          "worker": "switches"
+        },
+        "switch/extrude-up-to": {
+          "revision": "6674d1ef63e314932c180d1f014c2a27da4c9e66",
+          "rule": "1bfa9b5d75afa775dd4e56eda213642fa407c638fbc51f3555b93729f69df586",
+          "worker": "switches"
+        }
+      },
+      "snapshot": "4a0bdd64abbba8659c31f9ebca841cb93c6e5f2c7ee7912316c593f4e1d96f8a"
+    }
+  },
+  "qualified_rules": 0,
+  "reader_revision": "4a5b2156bb94a93b696080f55a1436f877cd62a3",
+  "repeat_identical": true,
+  "reports": {
+    "FreezeFinal.json": "09636dd3d32469844afe00ca5aaef71f6bf3a4167c25da5324d39baf67f91dcd",
+    "ProjectionSmoke.json": "8199988d65cc1c7f51dcb9e93626978edc1dd88ee403199f1e1325c00d01612a",
+    "Validation.json": "30f3c2407ddbd3bd19835b5e5cee430baae97568a1df99254f25481994029b10",
+    "ValidationRepeat.json": "30f3c2407ddbd3bd19835b5e5cee430baae97568a1df99254f25481994029b10"
+  },
+  "rules": {
+    "P03": {
+      "revision": "2a9aec488f339bbd6614251343df036d2f2bf847",
+      "rule": "1891eb86a147e6bcff32c04adab9e41a750ffc17940d912bcdaf6dae4ab4b059",
+      "worker": "resolved"
+    },
+    "P04": {
+      "revision": "2a9aec488f339bbd6614251343df036d2f2bf847",
+      "rule": "be0bb2fff543677e07ec3a95c6a5f4e1bf91f4cfa3a5ec002761a493325849dc",
+      "worker": "resolved"
+    },
+    "extrude-offset-start": {
+      "revision": "d6bd1f2b6eb8feac4579d22b4905c25f40cfde90",
+      "rule": "94c12122920e3354274f35a724d1945e309e971d4ff4928b7679294c226e455d",
+      "worker": "precision"
+    },
+    "hole-simple": {
+      "revision": "d6bd1f2b6eb8feac4579d22b4905c25f40cfde90",
+      "rule": "4563b173ed2c08d1993feba647468381cda717f5d1bed99a0f20acaddd47a183",
+      "worker": "diameter"
+    },
+    "move-body": {
+      "revision": "f075f09250cd7c93273185d7f17cd9a3f2a0d1b3",
+      "rule": "935b2cc28e5f5121abded3b3c649150671668e7fdbe1067aec550403bcf155f8",
+      "worker": "learning"
+    },
+    "revolve-two-direction": {
+      "revision": "cdbd03e0d37316f84d0339fa330cb59e69287844",
+      "rule": "534a5f1ce3eaab8f738830179b7fd4e2e989dd9270d83cf9d7638887542cce74",
+      "worker": "collision"
+    },
+    "scale-body": {
+      "revision": "f075f09250cd7c93273185d7f17cd9a3f2a0d1b3",
+      "rule": "73f66737798842c2bc5a5514e7f176ca2fb2caf3980460a9db6a4450eafa6ca5",
+      "worker": "learning"
+    },
+    "switch/P03": {
+      "revision": "6674d1ef63e314932c180d1f014c2a27da4c9e66",
+      "rule": "c8023b6242db78f41fad808abe9b17f564b9b61773e5280f6687d214ba6ed165",
+      "worker": "switches"
+    },
+    "switch/extrude-offset-start": {
+      "revision": "6674d1ef63e314932c180d1f014c2a27da4c9e66",
+      "rule": "5f1d9ff5e2cbf4b75aa4d2c8edb12c55ef1414ed3e346f25e4d2ffd6cc92bddb",
+      "worker": "switches"
+    },
+    "switch/extrude-thin": {
+      "revision": "6674d1ef63e314932c180d1f014c2a27da4c9e66",
+      "rule": "5f1d9ff5e2cbf4b75aa4d2c8edb12c55ef1414ed3e346f25e4d2ffd6cc92bddb",
+      "worker": "switches"
+    },
+    "switch/extrude-two-direction": {
+      "revision": "6674d1ef63e314932c180d1f014c2a27da4c9e66",
+      "rule": "5f1d9ff5e2cbf4b75aa4d2c8edb12c55ef1414ed3e346f25e4d2ffd6cc92bddb",
+      "worker": "switches"
+    },
+    "switch/extrude-up-to": {
+      "revision": "6674d1ef63e314932c180d1f014c2a27da4c9e66",
+      "rule": "1bfa9b5d75afa775dd4e56eda213642fa407c638fbc51f3555b93729f69df586",
+      "worker": "switches"
+    }
+  },
+  "snapshot_sha256": "4a0bdd64abbba8659c31f9ebca841cb93c6e5f2c7ee7912316c593f4e1d96f8a",
+  "validation_status": "held"
+}
