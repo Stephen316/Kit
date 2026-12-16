@@ -375,10 +375,10 @@
 <text x="16" y="4312">A08c-MoveBody · Move</text>
 <text x="16" y="4326" fill="#66615b" font-size="10">checking · Stephen316</text>
 <rect x="610.0" y="4301" width="62.0" height="22" rx="2" fill="#9b773f"><title>A08c-MoveBody: See source</title></rect>
-<text x="16" y="4348">A08-OwnedAttachRecovery · Per-group recovery for owned catalogue attachment…</text>
+<text x="16" y="4348">A08-OwnedAttachRecovery · Owned attachment recovery</text>
 <text x="16" y="4362" fill="#66615b" font-size="10">checking · Codex implementation worker</text>
-<rect x="680.0" y="4337" width="62.0" height="22" rx="2" fill="#9b773f"><title>A08-OwnedAttachRecovery: Controlled process recovery and refusal scenarios plus current-head CI and actual configured approval</title></rect>
-<text x="16" y="4384">A08-StartupRetryProfile · Successful startup retry policy and reversible ca…</text>
+<rect x="680.0" y="4337" width="62.0" height="22" rx="2" fill="#9b773f"><title>A08-OwnedAttachRecovery: Process recovery, refusal, CI and review</title></rect>
+<text x="16" y="4384">A08-StartupRetryProfile · Startup retry policy and profile</text>
 <text x="16" y="4398" fill="#66615b" font-size="10">checking · Stephen316</text>
-<rect x="680.0" y="4373" width="62.0" height="22" rx="2" fill="#9b773f"><title>A08-StartupRetryProfile: Bounded implementation preparation has process and private upgrade evidence; current-head configured review and CI remain pending; live deployment and crash prevention are separate unclaimed stages</title></rect>
+<rect x="680.0" y="4373" width="62.0" height="22" rx="2" fill="#9b773f"><title>A08-StartupRetryProfile: Process evidence, review and scheduled native acceptance</title></rect>
 </g></svg>

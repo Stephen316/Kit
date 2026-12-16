@@ -225,9 +225,9 @@ flowchart LR
   DecodingPrCodeql["DecodingPrCodeql: Selective CodeQL scanning for decoding pull requests"]
   DecodingResearchCi --> DecodingPrCodeql
   A08c-MoveBody["A08c-MoveBody: Move"]
-  A08-OwnedAttachRecovery["A08-OwnedAttachRecovery: Per-group recovery for owned catalogue attachment failures"]
+  A08-OwnedAttachRecovery["A08-OwnedAttachRecovery: Owned attachment recovery"]
   A08 --> A08-OwnedAttachRecovery
-  A08-StartupRetryProfile["A08-StartupRetryProfile: Successful startup retry policy and reversible capture profile"]
+  A08-StartupRetryProfile["A08-StartupRetryProfile: Startup retry policy and profile"]
   A08 --> A08-StartupRetryProfile
 ```
 
