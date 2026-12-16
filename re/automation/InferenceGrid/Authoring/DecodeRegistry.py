@@ -7,6 +7,10 @@
 # to you under it immediately and permanently.
 
 import sys
+import json
+from concurrent.futures import ProcessPoolExecutor
+from itertools import batched
+import DimensionPass
 from collections import Counter, defaultdict
 from hashlib import sha256
 from pathlib import Path
@@ -35,12 +39,40 @@ def Decode(worker, rule, row):
         for result, sample in zip(results, samples, strict=True):
             result["checkpoint"] = sample["checkpoint"]
         return results
+    if worker == "dimensions":
+        return Retained(row, observer=DimensionPass.Compare)
     if worker == "resolved":
-        return [dict(source=s["source"], checkpoint=s["checkpoint"],
-                     fields=CompileLengths.Apply(rule, s["fields"], s["build"], measured=True))
-                for s in Retained(row, observer=CompileLengths.Observe)]
+        results = []
+        for sample in Retained(row, observer=CompileLengths.Observe):
+            fields = sample["fields"]
+            repaired = CompileLengths.Apply(rule, fields, sample["build"], measured=True)
+            for name, scalar in fields.items():
+                if name not in repaired:
+                    Require(not scalar["unresolved"], "unresolved driving length")
+                    repaired[name] = dict(value=scalar["value"], unit="m", offset=scalar["offset"],
+                                          kind=scalar["kind"])
+            results.append(dict(source=sample["source"], checkpoint=sample["checkpoint"], fields=repaired))
+        return results
     Require(worker in ("learning", "diameter"), "unknown worker")
     return ExtendFields.Check(rule, row)
+
+
+def Start(reader):
+    sys.path.insert(0, str(reader / "src"))
+    import convert
+    Require(Path(convert.__file__).resolve().is_relative_to(reader / "src"), "unexpected reader")
+
+
+def Compare(task):
+    key, worker, rule, row = task
+    identity = dict(key=key, source=list(SourceKey(row)), rule=digest(rule))
+    try:
+        results = Decode(worker, rule, row)
+        Require(results and all(r["fields"] for r in results), "empty projection")
+        record = dict(identity, status="compared", results=results)
+    except (BadZipFile, KeyError, ValueError, TypeError, RuntimeError, OSError) as exc:
+        record = dict(identity, status="held", reason=str(exc)[:240])
+    return digest(identity), record
 
 
 def Run(config, output):
@@ -64,7 +96,6 @@ def Run(config, output):
         path = guard / spec["config"]
         raw = ReadBytes(path)
         Require(sha256(raw).hexdigest() == spec["config_sha256"], "worker configuration changed")
-        import json
         args = json.loads(raw)
         readers.add((Path(args["reader"]).resolve(strict=True), args["pins"]["reader"]))
         recipe = key.removeprefix("switch/")
@@ -74,32 +105,28 @@ def Run(config, output):
         plans.append((key, worker, rule, recipes[recipe]))
     (reader, sdk), = readers
     Clean(reader, sdk)
-    sys.path.insert(0, str(reader / "src"))
-    import convert
-    Require(Path(convert.__file__).resolve().is_relative_to(reader / "src"), "unexpected reader")
+    for recipe in ("P01", "P02"):
+        if recipe in recipes:
+            plans.append(("dimensions/" + recipe, "dimensions", dict(reader=sdk, revision=revision), recipes[recipe]))
     output.mkdir(exist_ok=False)
     counts = Counter()
     summary = dict(revision=revision, reader=sdk, registry=digest(registry), sources=pins,
                    native_acceptance="not_established", counts=counts, status="running")
-    for ordinal in range(max(len(rows) for _, _, _, rows in plans)):
-        Require(not (guard / "Stop.json").exists() and Load(config) == settings
-                and Load(index) == registry == Index(settings, guard), "guard or registry changed")
-        for key, worker, rule, rows in plans:
-            if ordinal >= len(rows):
-                continue
-            row = rows[ordinal]
-            identity = dict(key=key, source=list(SourceKey(row)), rule=digest(rule))
-            try:
-                results = Decode(worker, rule, row)
-                Require(results and all(r["fields"] for r in results), "empty projection")
-                record = dict(identity, status="compared", results=results)
-                counts["files"] += len(results)
+    tasks = ((key, worker, rule, rows[i]) for i in range(max(len(rows) for _, _, _, rows in plans))
+             for key, worker, rule, rows in plans if i < len(rows))
+    with ProcessPoolExecutor(max_workers=4, initializer=Start, initargs=(reader,)) as pool:
+        for batch in batched(tasks, 16):
+            Require(not (guard / "Stop.json").exists() and Load(config) == settings
+                    and Load(index) == registry == Index(settings, guard), "guard or registry changed")
+            for token, record in pool.map(Compare, batch):
+                results = record.get("results", [])
+                counts["projections"] += len(results)
                 counts["fields"] += sum(len(r["fields"]) for r in results)
-            except (BadZipFile, KeyError, ValueError, TypeError, RuntimeError, OSError) as exc:
-                record = dict(identity, status="held", reason=str(exc)[:240])
-            counts[record["status"]] += 1
-            Publish(output / (digest(identity) + ".json"), record)
-        Publish(output / "Progress.json", summary)
+                counts[record["status"]] += 1
+                path = output / (token + ".json")
+                Require(not path.exists(), "duplicate rule and source")
+                Publish(path, record)
+            Publish(output / "Progress.json", summary)
     Clean(ROOT, revision)
     Clean(reader, sdk)
     Require(Load(config) == settings and Load(index) == registry == Index(settings, guard)
