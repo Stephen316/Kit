@@ -115,7 +115,7 @@ def CheckProgramOps(CaseValue, Observed):
             Numbers["angle2_rad"] = radians(Operation["angle2_deg"])
     if Operation["thin"] is not None:
         Thin = Operation["thin"]
-        ThinType = int(Operation["kind"] == "extrude" and not FrameFlip)
+        ThinType = int(not FrameFlip)
         if Thin["side"] == "midplane":
             ThinType = 2
         Expected["thin_type"] = ThinType

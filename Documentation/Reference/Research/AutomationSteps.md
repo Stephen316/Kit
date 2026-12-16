@@ -65,6 +65,11 @@ Exit: local compiler/process evidence, prepared native canary, scoped publicatio
 Full repair acceptance requires fresh native controls, geometry, feature history, independent edits, restoration and saved reopen.
 Local Windows verification passed 209 process and registered-interop checks in 343.78 seconds without CAD startup.
 See the [findings](../../../re/solidworks/authoring/RevolveThinTransport.md).
+The project card was subsequently verified In Review. The follow-up on
+`codex/catalogue-thin-revolve-direction` depends on [PR #603](https://github.com/TryUniCAD/Kit/pull/603).
+It corrects the verifier's outward-wall direction using the retained native
+readback. The [change record](../../Changes/Research/Capture/ThinRevolveReadback.md)
+describes the offline replay and remaining fresh-control acceptance.
 Run10, its ledger, source pin, live guard and running processes remain unchanged.
 Production support and B02–B05 remain unfinished.
 

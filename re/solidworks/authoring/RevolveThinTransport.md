@@ -63,3 +63,19 @@ Never edit a deployed checkout or reseal an existing cohort against new source.
 New cohorts select the new pin. Keep five workers, fallback to three after startup/attachment failure, and incident-only fallback to one.
 Preserve mutex admission, fresh processes, staggered groups, memory/disk floors, supervisor ceilings and no-progress rules.
 No automatic promotion after fallback and no live Run10 intervention are authorized by this repair.
+
+## Retained outward readback
+
+Case `5d9394fd3cd976d8` was measured on SOLIDWORKS 34.4.1 using source
+`1e595671c23568966621e1e2fcc4f63b46c5d9fc`. Its baseline and fresh reopen
+measured outer radius 12 mm and volume 1679.619839678185 mm? for the requested
+10 mm inner radius, 2 mm wall and 12.1509 mm height. Both reported
+`ThinWallType=1`. The [retained baseline and rebuild](ThinRevolveDirection.json)
+are a subset of the hash-bound original measurement report.
+
+The older verifier expected 0 and refused the baseline, rebuild and fresh
+reopen. The readback repair accepts the measured type 1 for the outward recipe.
+Offline replay passed the full measurement checker, including edit and restored
+observations, variants and archive reopens. Both original control records
+identify retained read-only measurements and record no new open call.
+Fresh controls and held-out verification on the combined revision are pending.

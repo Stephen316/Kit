@@ -16,7 +16,7 @@ from tests.Research.SupervisorClient import KRepoRoot
 
 
 # fresh processes bind the new verifier to complete retained native measurement receipts
-@mark.parametrize("RecipeKey", ("P01", "P02", "P03", "P04", "P05"))
+@mark.parametrize("RecipeKey", ("P01", "P02", "P03", "P04", "P05", "revolve-thin"))
 def CheckSavedShape(RecipeKey: str) -> None:
     Process = run(
         [executable, "-B", str(Path(__file__).with_name("ReadSaved.py")), RecipeKey],
