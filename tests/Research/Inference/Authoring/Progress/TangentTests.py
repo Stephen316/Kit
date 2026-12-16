@@ -56,6 +56,6 @@ def CheckTangent(TmpPath: FilePath, Variant: str) -> None:
     PlanValue = DecodeJson((TmpPath / "Run/AuthoringPlan.json").read_bytes())
     (Sample,) = PlanValue["samples"].values()
     assert {
-        Key: Value for Key, Value in Sample["case"].items() if Key != "id"
+        Field: Value for Field, Value in Sample["case"].items() if Field != "id"
     } == Compiled
     assert not (TmpPath / "Run/Store").exists()
