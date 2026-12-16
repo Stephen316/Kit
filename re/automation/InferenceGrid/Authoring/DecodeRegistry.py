@@ -76,6 +76,10 @@ def Operation(rule, row):
 
 
 def Decode(worker, rule, row):
+    if worker == "mirror":
+        from InferenceGrid.Authoring.Mirror.VerifyRetained import Observe
+        return [dict(source=sample["source"], checkpoint=sample["checkpoint"], fields=sample["decoded"])
+                for sample in Retained(row, observer=Observe)]
     if worker == "operation":
         return Operation(rule, row)
     if worker == "precision":
@@ -110,6 +114,8 @@ def Decode(worker, rule, row):
 
 
 def Start(reader):
+    from InferenceGrid.Authoring.Mirror.VerifyRetained import Audit
+    sys.addaudithook(Audit)
     sys.path.insert(0, str(reader / "src"))
     import convert
     Require(Path(convert.__file__).resolve().is_relative_to(reader / "src"), "unexpected reader")
@@ -171,11 +177,14 @@ def Run(config, output):
     for recipe, plan in operations.items():
         if recipe not in registry["rules"]:
             plans.append(("operation/" + recipe, "operation", plan, recipes[recipe]))
+    if recipes.get("mirror-body"):
+        plans.append(("operation/mirror-body", "mirror", dict(reader=sdk, revision=revision), recipes["mirror-body"]))
     unsupported = sorted(set(recipes) - {key.split("/")[-1] for key, _, _, _ in plans})
     output.mkdir(exist_ok=False)
     counts = Counter()
+    coverage = defaultdict(Counter)
     summary = dict(revision=revision, reader=sdk, registry=digest(registry), sources=pins, operations=digest(operations), unsupported=unsupported,
-                   native_acceptance="not_established", counts=counts, status="running")
+                   native_acceptance="not_established", coverage=coverage, counts=counts, status="running")
     tasks = ((key, worker, rule, rows[i]) for i in range(max(len(rows) for _, _, _, rows in plans))
              for key, worker, rule, rows in plans if i < len(rows))
     with ProcessPoolExecutor(max_workers=4, initializer=Start, initargs=(reader,)) as pool:
@@ -187,6 +196,10 @@ def Run(config, output):
                 counts["projections"] += len(results)
                 counts["fields"] += sum(len(r["fields"]) for r in results)
                 counts[record["status"]] += 1
+                scope = coverage[record["key"]]
+                scope[record["status"]] += 1
+                scope["projections"] += len(results)
+                scope["fields"] += sum(len(r["fields"]) for r in results)
                 path = output / (token + ".json")
                 Require(not path.exists(), "duplicate rule and source")
                 Publish(path, record)
