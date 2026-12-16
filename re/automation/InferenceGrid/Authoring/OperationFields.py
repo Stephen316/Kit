@@ -18,7 +18,7 @@ def Require(condition, reason):
         raise ValueError(reason)
 
 
-def Retained(row):
+def Retained(row, repair=False):
     run, identity, sample, history = row
     store = run / "Store"
     result = Result(store, history["jobs"][0], "capture.catalogue.solidworks.batch")
@@ -46,7 +46,7 @@ def Retained(row):
     Require(sha256(raw).hexdigest() == record["files"][name], "measurement digest changed")
     measurements = json.loads(raw)
     Require(measurements["configured_case"] == proof["case"], "wrong measured case")
-    return Examples(measurements, sources, digest(record))
+    return Examples(measurements, sources, digest(record), repair)
 
 
 def RefineAngle(source, step, parameter):
@@ -87,7 +87,49 @@ def RefineAngle(source, step, parameter):
     return dict(unit="rad", value=scalar.value, offset=first, stream=span.stream, mirror_delta=second-first)
 
 
-def Inputs(source):
+def Radius(source, step, parameter):
+    import re
+    import struct
+    from convert.adapters.solidworks import SldprtArchive
+    from convert.adapters.solidworks.Core.Native import ParseNames, ParseScalars
+    if step.attributes.get("native_type") != "Fillet" or parameter.name != "D1":
+        return None
+    if parameter.value.unit != "mm" or not step.provenance or len(step.provenance.spans) != 1:
+        return None
+    span, = step.provenance.spans
+    if span.record_kind != "feature-record" or span.stream != "Contents/Config-0-ResolvedFeatures":
+        return None
+    data = SldprtArchive.from_bytes(source).streams[span.stream]
+    start, end = span.offset, span.offset + span.length
+    if not 0 <= start < end <= len(data):
+        return None
+    named = [s for s in ParseScalars(data, ParseNames(data))
+             if s.name == parameter.name and start < s.name_offset < s.value_offset <= end - 8]
+    if len(named) != 1 or named[0].role != "native" or named[0].object_id is None:
+        return None
+    scalar, = named
+    label = re.fullmatch(r"R([0-9]+)(?:\.([0-9]{1,10}))?", parameter.attributes.get("source_text", "").strip())
+    if not label or not 0 < scalar.value < 100:
+        return None
+    old = parameter.attributes.get("native_value") if parameter.attributes.get("native_role") != "unresolved" else None
+    if old is not None and scalar.value != old:
+        return None
+    if old is None:
+        if not label[2] or abs(scalar.value * 1000 - parameter.value.value) > 0.5 * 10 ** -len(label[2]) + 1e-12:
+            return None
+    needle = struct.pack("<d", scalar.value)
+    offsets = []
+    pos = data.find(needle, start, end)
+    while pos >= 0:
+        offsets.append(pos - scalar.value_offset)
+        pos = data.find(needle, pos + 8, end)
+    if len(offsets) < 3 or offsets[0] != 0:
+        return None
+    return dict(unit="m", value=scalar.value, offset=scalar.value_offset, stream=span.stream,
+                mirror_deltas=offsets[1:])
+
+
+def Inputs(source, repair=False):
     from convert import open_document
     document = open_document(source, source_format="solidworks.sldprt", strict=True,
                              include_brep=False, include_tessellation=False)
@@ -96,6 +138,12 @@ def Inputs(source):
     values = {}
     for p in document.parameters:
         if p.owner_id != step.id or p.role.value != "driving" or p.provenance is None:
+            continue
+        if repair:
+            radius = Radius(source, step, p)
+            if radius is not None:
+                Require(p.name not in values, "duplicate radius")
+                values[p.name] = radius
             continue
         spans = [s for s in p.provenance.spans if s.record_kind == "dimension-scalar" and s.length == 8]
         typed = p.attributes.get("typed_archive_owner")
@@ -133,7 +181,7 @@ def Inputs(source):
     return dict(signature=signature, values=values, owner=step.id)
 
 
-def Examples(measurements, sources, checkpoint):
+def Examples(measurements, sources, checkpoint, repair=False):
     obs = measurements["observations"]
     before, after = (obs["healthy_control_" + k] for k in ("before", "after"))
     Require(measurements["application"] == "SOLIDWORKS 2026" and not measurements["errors"]
@@ -158,8 +206,8 @@ def Examples(measurements, sources, checkpoint):
         Require(not feature["suppressed"] and not feature["error_code"], "invalid operation")
         operation = feature["operation"]
         truth = {k:v for k,v in operation.items() if k.endswith(("_rad", "_m")) and type(v) in (float,int)}
-        result = Inputs(raw)
-        Require(result == Inputs(raw), "unstable operation read")
+        result = Inputs(raw, repair)
+        Require(result == Inputs(raw, repair), "unstable operation read")
         rows.append(dict(file=name, source=saved["sha256"], checkpoint=checkpoint,
                          build=measurements["exact_application_build"], observed=truth, **result))
     return rows
