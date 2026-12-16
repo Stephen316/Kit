@@ -45,7 +45,10 @@ def Assess(files):
         elif not inventory["order_matches"]:
             blockers["timeline_order"] += 1
         elif unique:
-            ordered += 1
+            if all(row["order"] == row["native_order"] for row in rows):
+                ordered += 1
+            else:
+                blockers["timeline_ordinal"] += 1
         if not item["checks"] or not item["matched"]:
             blockers["native_field_comparison"] += 1
         else:
