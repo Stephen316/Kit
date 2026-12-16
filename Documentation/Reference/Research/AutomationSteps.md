@@ -1919,7 +1919,7 @@ for this guard. Job totals cannot authorize another case after the recipe grid i
 
 Status is active. Stephen316 / Codex owns replay and automatic capture admission
 on `codex/retained-first`, project item `PVTI_lADOFJcHKs4BtfoKzhSDbbY`
-verified In Progress. Delivery PR pending. Builds on [PR #616](https://github.com/TryUniCAD/Kit/pull/616)
+verified In Progress. Delivery [PR #624](https://github.com/TryUniCAD/Kit/pull/624). Builds on [PR #616](https://github.com/TryUniCAD/Kit/pull/616)
 and requires original controller receipts and sealed plans. Exit requires
 coverage of all available retained families, changed-input refusal and
 a demonstrated stop before the next unstarted repeat cohort. Existing
