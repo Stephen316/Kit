@@ -75,3 +75,6 @@ started the new supervisor. All five claim files and the three pairs of
 new reports and outcomes retained their timestamps. The first 251 files
 in the dimension pass yielded 865 comparisons with no holds at that point.
 The pass continues independently. No runtime advice request was recorded.
+
+See [automatic resolution](AutomaticResolution.md) for depth recovery,
+switch inference, controlled experiments and replay of paired angles.

@@ -2001,3 +2001,12 @@ owned offsets, native values and rejection of swapped bindings. Stop on
 any refusal, prior admission or verified outcome. Retain all other holds.
 Exit requires independent holdouts, automatic withdrawal on contradiction,
 and an unchanged-input stop. Production qualification stays separate.
+
+### A08b-AutoResolve evidence
+
+[Automatic resolution](../../Changes/Research/Supervisor/Catalogue/Scheduling/AutomaticResolution.md)
+ran on `cdbd03e0d`. Both dimension holds cleared. Eight equal-angle
+saves and 24 previous controls passed. The second launch kept six claims.
+Tangent propagation and offset reversal still require discriminating
+evidence. Recipe coverage, native qualification and production deployment
+remain open. Delivery branch is `codex/auto-resolve` above #642.
