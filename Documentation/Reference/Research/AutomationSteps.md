@@ -2051,3 +2051,14 @@ that restriction as a successful comparison.
 [Registered tangent readback](../../Changes/Research/Supervisor/Catalogue/Scheduling/RegisteredTangentReadback.md)
 extends SW-AUTO-PIPELINE after #651. Use the independent native operation
 measurement for every saved variation.
+
+## SW-AUTO-PIPELINE-MirrorBody
+
+Owner: Codex mirror worker on `codex/sw-auto-mirror`, above [PR #643](https://github.com/TryUniCAD/Kit/pull/643).
+Parent: `SW-AUTO-PIPELINE`, In Progress under the existing owner.
+Scope: offline source-only decoding of the 18 retained unmerged mirror-body cases selected by `ReplayRetained.Candidates`.
+Dependencies: the pinned FieldCycle SDK, immutable native receipts, prior exact-build mirror loader findings, and the isolated research grammar.
+Exit evidence: 72 deterministic archive comparisons, 17 held-out cases, source ownership checks, and altered-source refusal checks.
+[Task and delivery record](../../../re/automation/Acceptance/RetainedMirrorBody/Task.json) retains the current PR, evidence hashes, and synchronization limits.
+The [change entry](../../Changes/Research/Readers/SolidWorks/Mirror/RetainedMirrorBodyDecoder.md) describes the callable and actual verification.
+The broader mirror-family task and native conversion acceptance remain open.

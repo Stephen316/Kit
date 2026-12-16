@@ -1,0 +1,26 @@
+{
+  "base_revision": "53b2f41042de46662080b7af2e3e580a0ee4ca6e",
+  "baseline_replay": {
+    "archives": 4,
+    "elapsed_seconds": 18.501,
+    "neutral_unchanged": 4,
+    "sha256": "7dd54d81c5559dd2559da9ee6265f4b19000cab1086b5b746b146691c5f6dc3b",
+    "unresolved": 240
+  },
+  "composition": "09f31e3e1f19f4e2997ab50413e6271783e334c6",
+  "native_recapture": false,
+  "originals_modified": false,
+  "prerequisite": "5886b8f384b2c4e1d92af6c5b0d4a3c904bec51a",
+  "production_mirror_rule": false,
+  "prototype": {
+    "elapsed_seconds": 4.0043716,
+    "outcome": "strict refused alternate moAtomFeature_c f400",
+    "promotion": false,
+    "scope_hypothesis": "modern19000 ordinary archive mode874=0; not context-bound",
+    "sha256": "f4a632d6395377e84786df97610367a0244603e5628839083264636ee685694d"
+  },
+  "schema": 1,
+  "scope": "A08c-MirrorBodyDecode",
+  "typed_boundary_after": "unsupported body class moMirrorSolid_c schema1",
+  "typed_boundary_before": "unsupported sgSketch val_g2"
+}
