@@ -1949,3 +1949,18 @@ A single revised challenge reuses a retained, independently reopened non-square
 profile height and changes both angles. It tests the same positional mapping
 with the accidental equal-length constraint removed. Preserve the refusal,
 do not repeat either request and stop after this separate comparison.
+
+## A08b-AutonomousResearch
+
+Stephen316 / Codex owns `codex/autonomous-research` on In Progress item
+`PVTI_lADOFJcHKs4BtfoKzhSDbbY`. It extends #640 and the #630 native owner.
+The 314 midplane revolve cases vary height at a 90 degree baseline. Their
+single-angle edits do not distinguish full precision from two-decimal
+display recovery on a different starting angle. Test a non-square profile
+at 73.1234 degrees. Only after a confirmed gain, test the two-direction
+mapping beyond the 318 retained cases and the earlier crossed profile.
+Use distinct angles that round to the same display to falsify label-only
+binding. Stop each discriminator after one attempt. A refusal cannot fund
+another capture. Keep Run37 holds, admission receipts and prior failures.
+Exit requires independent comparisons, unseen-case rule validation and an
+unchanged-input stop. Research projections alone cannot qualify conversion.
