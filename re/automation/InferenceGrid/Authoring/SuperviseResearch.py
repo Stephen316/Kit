@@ -85,7 +85,10 @@ def Summary(name, report):
     if name == "switches":
         return f"{len(report.get('active',{}))} rule sets, {len(report.get('held',{}))} gaps"
     if name == "experiments":
-        return f"{report.get('planned',0)} discriminators, {report.get('attempted',0)} repeats suppressed"
+        results=report.get("outcomes",{}).values()
+        verified=sum(r["files"] for r in results if r["status"]=="verified")
+        held=sum(r["status"]=="held" for r in results)
+        return f"{report.get('planned',0)} assessments, {verified} verified saves, {held} held"
     if name == "dimensions":
         return f"{report.get('files',0)} files, {report.get('measurements',0)} driving lengths, {len(report.get('held',{}))} held"
     if name == "precision":
@@ -118,7 +121,10 @@ def Work(name, spec, guard, directory, children, attempts, token, observed):
         return dict(result, state="waiting for native owner")
     trigger = None
     if name == "resolved":
-        trigger = digest(Load(Path(spec["parent"]))["held"])
+        parent = Load(Path(spec["parent"]))
+        if parent["status"]!="drained" and not parent["held"] and report.get("active"):
+            return dict(result,state="awaiting parent replay")
+        trigger = digest(parent["held"])
     if name == "experiments":
         from DispatchEvidence import Trigger
         trigger = Trigger(Load(guard / spec["config"]))
@@ -194,6 +200,12 @@ def Supervise(config):
                 except (KeyError, ValueError, TypeError, OSError) as exc:
                     Publish(output / "Rules.json", {})
                     state["workers"]["projections"] = dict(state="held", summary=str(exc)[:160])
+            if settings.get("catalogue"):
+                try:
+                    from ScopePipeline import Refresh
+                    Refresh(settings,Load(output/"Rules.json"),output,state)
+                except (KeyError,ValueError,TypeError,OSError) as exc:
+                    state["workers"]["catalogue"]=dict(state="held",summary=str(exc)[:160])
             advice = guard / "ResearchAdvice.sqlite3"
             calls = 0
             if advice.exists():

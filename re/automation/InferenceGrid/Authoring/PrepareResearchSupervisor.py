@@ -22,7 +22,7 @@ def Prepare(source, output, runner):
     runner = runner.resolve(strict=True)
     config = source.parent / ("DefaultResearch.json" if adaptive else "ResearchSupervisor.json")
     if resolving:
-        config = source.parent / "ResolutionSupervisor.json"
+        config = source.parent / "CatalogueSupervisor.json"
     settings = json.loads(config.read_bytes())
     revision = settings["revision"]
     relative = "re/automation/InferenceGrid/Authoring/SuperviseResearch.py"
