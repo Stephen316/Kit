@@ -172,6 +172,40 @@ def Work(name, spec, guard, directory, children, attempts, token, observed):
     return dict(result, state="starting", pid=children[name].pid)
 
 
+def Readback(config, settings, output, children, attempts):
+    child = children.get("readback")
+    if child is not None and child.poll() is None:
+        return dict(state="running", summary="projecting challenge archives")
+    directory = Path(settings["challenge_reports"]).resolve(strict=True)
+    reports = sorted(directory.glob("*/Report.json"))
+    if not reports:
+        return dict(state="held", summary="no challenge reports")
+    registry = Load(output / "Rules.json")
+    Require(registry.get("config") == digest(settings), "unavailable registry")
+    token = digest(dict(registry=registry, reports=[
+        (str(path), sha256(ReadBytes(path)).hexdigest()) for path in reports]))
+    destination = output / ("Readback-" + token)
+    receipt = destination / "Readback.json"
+    if receipt.exists():
+        batch = Load(receipt)
+        Require(batch["registry"] == digest(registry) and batch["revision"] == settings["revision"],
+                "stale readback")
+        rows = batch["results"]
+        count = sum(row["status"] == "projected" for row in rows)
+        return dict(state="research" if count == len(rows) else "held",
+                    summary=f"{count} projections, {len(rows)-count} held")
+    if attempts.get("readback") == token:
+        return dict(state="held", summary="no progress after readback")
+    attempts["readback"] = token
+    Publish(output / "Attempts.json", attempts)
+    with (output / "Readback.log").open("ab") as log:
+        children["readback"] = subprocess.Popen(
+            [sys.executable, "-B", Path(__file__).with_name("ReadChallenges.py"),
+             config, directory, destination, ROOT], cwd=ROOT, stdout=log, stderr=subprocess.STDOUT,
+            creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
+    return dict(state="starting", summary="projecting challenge archives")
+
+
 def Supervise(config):
     settings = Load(config)
     Clean(ROOT, settings["revision"])
@@ -232,6 +266,11 @@ def Supervise(config):
                     Refresh(settings,Load(output/"Rules.json"),output,state)
                 except (KeyError,ValueError,TypeError,OSError) as exc:
                     state["workers"]["catalogue"]=dict(state="held",summary=str(exc)[:160])
+            if settings.get("challenge_reports"):
+                try:
+                    state["workers"]["readback"] = Readback(config, settings, output, children, attempts)
+                except (KeyError, ValueError, TypeError, RuntimeError, OSError) as exc:
+                    state["workers"]["readback"] = dict(state="held", summary=str(exc)[:160])
             advice = guard / "ResearchAdvice.sqlite3"
             calls = 0
             if advice.exists():
