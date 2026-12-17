@@ -1,0 +1,5 @@
+﻿# Recovery planning for parked catalogue cohorts
+
+`RecoverHeldCohort.Recover` inspects an existing sealed, unstarted cohort using its pinned supervisor snapshot, original plan, host and job definitions. It groups original case identities by capture job, inventories prior planned controls, owner claims and exposure tokens, and checks the ledger for attempts. It returns an advisory held plan only. Token overlap includes planned exposure and is not proof that a native call occurred. The function does not modify the supervisor, budget, ledger, guards or native processes; any eventual admission must preserve the original owner, batch and no-progress controls.
+
+A fresh process inspected Run37 on 2026-12-17. Six capture jobs covered 62 cases and all were waiting for the application; the run ledger had zero attempts. The supervisor parked the cohort for eight repeated feature families. Every case overlapped the combined planned/control and exposure inventory. That inventory includes planned cases, so the overlap does not establish prior native execution. Existing policy provides no evidence-based transition to release the held cohort, and no native capture ran.
