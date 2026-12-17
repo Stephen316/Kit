@@ -200,7 +200,7 @@ def Run(inputs, run, reader, learning=None):
         try:
             script = Path(__file__).parent / "Independent/CompileWorking.py"
             process = subprocess.run([sys.executable, "-I", "-B", script], capture_output=True,
-                                     input=json.dumps([dict(learning,working_reader=reader,extrusion_intents=str(run/"ExtrusionIntents"),mass_rules=str(run.parent.parent/"Rules"/"Mass")),requests]).encode(), timeout=600)
+                                     input=json.dumps([dict(learning,working_reader=reader,extrusion_intents=str(run.parent.parent/"Rules"/"ExtrusionIntents"),mass_rules=str(run.parent.parent/"Rules"/"Mass")),requests]).encode(), timeout=600)
             if process.returncode:
                 raise ValueError(process.stderr.decode(errors="replace")[-500:])
             batch = json.loads(process.stdout)

@@ -12,10 +12,10 @@ from CaseEvidence import ControlTokens
 from Records import digest
 
 
-def Freeze(path, batch, recipe, exclusion_tokens, source_pins):
+def Freeze(path, batch, recipe, exclusion_tokens, source_pins, *, resume=False):
     """Write once before capture; caller owns the exposure snapshot and native admission."""
     path = Path(path)
-    if path.exists() or path.is_symlink() or path.parent.resolve(strict=True) != path.parent.absolute():
+    if (path.exists() and not resume) or path.is_symlink() or path.parent.resolve(strict=True) != path.parent.absolute():
         raise ValueError("reservation destination already exists or is redirected")
     if not isinstance(exclusion_tokens, (set, frozenset)) or not exclusion_tokens:
         raise ValueError("complete frozen exposure tokens required")
@@ -50,6 +50,11 @@ def Freeze(path, batch, recipe, exclusion_tokens, source_pins):
                   pins=pins, source_pins=source_pins, exclusion_tokens=sorted(exclusion_tokens), cases=cases,
                   capture_authorized=False, qualification='not_established')
     raw = (json.dumps(intent, sort_keys=True, indent=2, allow_nan=False) + '\n').encode()
+    if resume and path.exists():
+        if not path.is_file() or path.read_bytes()!=raw:
+            raise ValueError("conflicting extrusion intent")
+        return dict(path=str(path), sha256=sha256(raw).hexdigest(),
+                    model_sha256=intent["model_sha256"], resumed=True)
     flags = os.O_WRONLY | os.O_CREAT | os.O_EXCL | getattr(os, 'O_BINARY', 0)
     fd = os.open(path, flags, 0o600)
     with os.fdopen(fd, 'wb') as stream:

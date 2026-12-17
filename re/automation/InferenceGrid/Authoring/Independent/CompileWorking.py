@@ -177,18 +177,21 @@ def Compile(spec, requests, db):
     if comparisons and spec.get("extrusion_intents"):
         from FreezeExtrusion import Freeze
         directory=Path(spec["extrusion_intents"])
-        directory.mkdir(exist_ok=False)
+        Require(directory.is_absolute() and directory.resolve()==directory,"redirected extrusion rules")
+        directory.mkdir(parents=True,exist_ok=True)
         intents=extrusions["intents"]={}
         pins=dict(reader=digest(record["reader"]), evidence=digest(extrusions["tests"]),
                   training=digest(training), inputs=digest(sorted(paths)),guard=snapshot,
                   reader_revision=digest(spec["working_reader"]))
+        scope=digest(dict(revision=revision,pins=pins,baseline=baseline,plans=spec["plans_sha256"],
+                          build=spec["build"],exclusions=digest(sorted(exclusions))))
         for model in models:
             if model["status"]!="retained_candidate":
                 continue
             recipe=model["recipe"]
             try:
-                path=directory/(digest(recipe)+".json")
-                receipt=Freeze(path,batch,recipe,exclusions,pins)
+                path=directory/(digest([scope,model,output[recipe]["cases"]])+".json")
+                receipt=Freeze(path,batch,recipe,exclusions,pins,resume=True)
                 Require(sha256(ReadBytes(path)).hexdigest()==receipt["sha256"],"changed extrusion intent")
                 intents[recipe]=dict(receipt,status="frozen",capture_authorized=False)
             except (ValueError,TypeError,KeyError,OSError) as exc:
