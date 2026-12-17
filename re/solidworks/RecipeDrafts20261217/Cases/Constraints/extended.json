@@ -1,0 +1,322 @@
+{
+  "_meta": {
+    "family": "family:extended",
+    "source_revision": "aeccd708818bce5b566d24926e7d8e5df073d6c1",
+    "author": "case constraints g7"
+  },
+  "family:extended:flow-simulation": {
+    "controls": {
+      "inlet_velocity": {
+        "type": "real",
+        "min": 0.001,
+        "max": 1,
+        "unit": "m/s"
+      },
+      "channel_diameter": {
+        "type": "real",
+        "min": 2,
+        "max": 8.5,
+        "unit": "mm"
+      }
+    },
+    "base": {
+      "inlet_velocity": 0.017,
+      "channel_diameter": 3.1
+    },
+    "constraints": [],
+    "fixed": {
+      "fixture_specification": "Use a 40 × 20 × 10 mm block, corner-origin axes along its edges, through-channel along x centered at y=10, z=5 mm, diameter equal to the case value. Propose water, 0 Pa gauge outlet pressure and global mesh size 1 mm; record all actual readbacks and stop as unsupported if unavailable."
+    },
+    "variation_controls": [
+      "inlet_velocity",
+      "channel_diameter"
+    ],
+    "notes": "Proposed study bounds and fixture, not measured vendor limits. Fixture ownership, dependent geometry, study settings, and application support are not expressible in the constraint grammar."
+  },
+  "family:extended:plastics": {
+    "controls": {
+      "wall_thickness": {
+        "type": "real",
+        "min": 0.5,
+        "max": 8,
+        "unit": "mm"
+      },
+      "injection_x": {
+        "type": "real",
+        "min": 3,
+        "max": 17,
+        "unit": "mm"
+      }
+    },
+    "base": {
+      "wall_thickness": 1.7,
+      "injection_x": 4
+    },
+    "constraints": [],
+    "fixed": {
+      "fixture_specification": "Create a 40 × 20 mm plate, origin at a corner, with case thickness; propose synthetic polypropylene at density 900 kg/m³, melt 220 °C, mold 40 °C, injection flow 10 cm³/s, and injection point (injection_x,10) mm on the top face. Record the exact material and settings; if unavailable, record unsupported without substituting proprietary data."
+    },
+    "variation_controls": [
+      "wall_thickness",
+      "injection_x"
+    ],
+    "notes": "Proposed study bounds and fixture, not measured vendor limits. Fixture ownership, dependent geometry, study settings, and application support are not expressible in the constraint grammar."
+  },
+  "family:extended:circuitworks": {
+    "controls": {
+      "board_thickness": {
+        "type": "real",
+        "min": 0.5,
+        "max": 3,
+        "unit": "mm"
+      },
+      "footprint_x": {
+        "type": "real",
+        "min": 3,
+        "max": 30,
+        "unit": "mm"
+      }
+    },
+    "base": {
+      "board_thickness": 0.71,
+      "footprint_x": 5
+    },
+    "constraints": [],
+    "fixed": {
+      "fixture_specification": "Propose a synthetic IDF 3.0 board input with 40 × 20 mm outline, case thickness, and one synthetic 2 × 2 × 2 mm component TEST1. In corner-origin frame position its footprint center at (footprint_x,10) mm, z equal to board thickness, rotated 30 degrees. Author input and assembly locally; if the format is unavailable, record unsupported."
+    },
+    "variation_controls": [
+      "board_thickness",
+      "footprint_x"
+    ],
+    "notes": "Proposed study bounds and fixture, not measured vendor limits. Fixture ownership, dependent geometry, study settings, and application support are not expressible in the constraint grammar."
+  },
+  "family:extended:toolbox": {
+    "controls": {
+      "nominal_diameter": {
+        "type": "enum",
+        "values": [
+          3,
+          5,
+          8,
+          12
+        ],
+        "unit": "mm"
+      }
+    },
+    "base": {
+      "nominal_diameter": 3
+    },
+    "constraints": [],
+    "fixed": {
+      "fixture_specification": "Use a 40 × 20 × 10 mm plate with central through-hole at (20,10) mm in a corner-origin assembly frame. Propose ISO 4762 socket-head screws 20 mm long at nominal diameters 3, 5, 8 and 12 mm, with clearance diameters 3.4, 5.5, 9 and 13 mm respectively. Constrain screw and hole axes concentric and underside of head coincident with top plate face. Record library and mate owners; unavailable standard or size is unsupported."
+    },
+    "variation_controls": [
+      "nominal_diameter"
+    ],
+    "notes": "Proposed study bounds and fixture, not measured vendor limits. Fixture ownership, dependent geometry, study settings, and application support are not expressible in the constraint grammar. The draft explicitly restricts the numeric diameter to 3, 5, 8 and 12 mm, represented as a numeric enum rather than a continuous interval; the diameter-to-clearance mapping remains in the fixture specification."
+  },
+  "family:extended:inspection": {
+    "controls": {
+      "nominal_width": {
+        "type": "real",
+        "min": 10,
+        "max": 70,
+        "unit": "mm"
+      },
+      "design_tolerance": {
+        "type": "real",
+        "min": 0.05,
+        "max": 0.6,
+        "unit": "mm"
+      }
+    },
+    "base": {
+      "nominal_width": 17,
+      "design_tolerance": 0.1
+    },
+    "constraints": [],
+    "fixed": {
+      "fixture_specification": "Build a 20 × 10 mm depth/thickness part with case width and a drawing view. Link one inspection characteristic C1 to its width dimension with symmetric ±design_tolerance mm; record the part, drawing, characteristic and project owners. A recreated characteristic does not prove link persistence."
+    },
+    "variation_controls": [
+      "nominal_width",
+      "design_tolerance"
+    ],
+    "notes": "Proposed study bounds and fixture, not measured vendor limits. Fixture ownership, dependent geometry, study settings, and application support are not expressible in the constraint grammar."
+  },
+  "family:extended:design-checker": {
+    "controls": {
+      "part_width": {
+        "type": "real",
+        "min": 10,
+        "max": 70,
+        "unit": "mm"
+      },
+      "rule_threshold": {
+        "type": "real",
+        "min": 30,
+        "max": 85,
+        "unit": "mm"
+      }
+    },
+    "base": {
+      "part_width": 17,
+      "rule_threshold": 35
+    },
+    "constraints": [],
+    "fixed": {
+      "fixture_specification": "Create a 20 × 10 mm depth/thickness part with case width and one synthetic rule in an identified rule-set asset: report one finding if its linked width is strictly greater than rule_threshold, else zero. Record rule-set and target ownership; if this exact rule cannot be authored or persisted, record unsupported."
+    },
+    "variation_controls": [
+      "part_width",
+      "rule_threshold"
+    ],
+    "notes": "Proposed study bounds and fixture, not measured vendor limits. Fixture ownership, dependent geometry, study settings, and application support are not expressible in the constraint grammar."
+  },
+  "family:extended:utilities": {
+    "controls": {
+      "target_width": {
+        "type": "real",
+        "min": 10,
+        "max": 70,
+        "unit": "mm"
+      },
+      "comparison_tolerance": {
+        "type": "real",
+        "min": 0.0005,
+        "max": 0.006,
+        "unit": "mm"
+      }
+    },
+    "base": {
+      "target_width": 17,
+      "comparison_tolerance": 0.001
+    },
+    "constraints": [],
+    "fixed": {
+      "fixture_specification": "Create independent reference and target rectangular parts, 20 mm deep and 10 mm thick, using common corner-origin coordinates. Fix reference width at 29 mm and set target width to the case. Propose a geometric solid-body comparison with case comparison_tolerance, no automatic alignment, one corresponding body per part and a report owned by the comparison project. Record actual supported options; unavailable report persistence is unsupported, not a recreated pass."
+    },
+    "variation_controls": [
+      "target_width",
+      "comparison_tolerance"
+    ],
+    "notes": "Proposed study bounds and fixture, not measured vendor limits. Fixture ownership, dependent geometry, study settings, and application support are not expressible in the constraint grammar."
+  },
+  "family:extended:costing": {
+    "controls": {
+      "part_width": {
+        "type": "real",
+        "min": 10,
+        "max": 70,
+        "unit": "mm"
+      },
+      "material_rate": {
+        "type": "real",
+        "min": 0.5,
+        "max": 8,
+        "unit": "USD/kg"
+      }
+    },
+    "base": {
+      "part_width": 17,
+      "material_rate": 1.7
+    },
+    "constraints": [],
+    "fixed": {
+      "fixture_specification": "Use a 20 × 10 mm depth/thickness part with case width, synthetic material density 1000 kg/m³ and independently authored local template TEST-COST-v1 in USD. Propose material price material_rate USD/kg, one fixed milling charge of 5.00 USD and no other charges. Record rates, rounding and template identity; if these independently authored settings cannot be represented, record unsupported."
+    },
+    "variation_controls": [
+      "part_width",
+      "material_rate"
+    ],
+    "notes": "Proposed study bounds and fixture, not measured vendor limits. Fixture ownership, dependent geometry, study settings, and application support are not expressible in the constraint grammar."
+  },
+  "family:extended:sustainability": {
+    "controls": {
+      "part_width": {
+        "type": "real",
+        "min": 10,
+        "max": 70,
+        "unit": "mm"
+      },
+      "transport_distance": {
+        "type": "real",
+        "min": 5,
+        "max": 70,
+        "unit": "km"
+      }
+    },
+    "base": {
+      "part_width": 17,
+      "transport_distance": 17
+    },
+    "constraints": [],
+    "fixed": {
+      "fixture_specification": "Use a 20 × 10 mm depth/thickness part with case width; propose plain carbon steel, US region, 0% recycled content and road transport distance equal to the case. Record the exact installed database identity and revision, material entry, impact method and all assumptions, using the same version for all controls. Missing database or distance setting is unsupported; do not assume external access."
+    },
+    "variation_controls": [
+      "part_width",
+      "transport_distance"
+    ],
+    "notes": "Proposed study bounds and fixture, not measured vendor limits. Fixture ownership, dependent geometry, study settings, and application support are not expressible in the constraint grammar."
+  },
+  "family:extended:pdm-integration": {
+    "controls": {
+      "part_width": {
+        "type": "real",
+        "min": 10,
+        "max": 70,
+        "unit": "mm"
+      },
+      "lot_index": {
+        "type": "integer",
+        "min": 1,
+        "max": 70,
+        "unit": "count"
+      }
+    },
+    "base": {
+      "part_width": 17,
+      "lot_index": 17
+    },
+    "constraints": [],
+    "fixed": {
+      "fixture_specification": "Build the synthetic part with case width, 20 mm depth and 10 mm thickness. Only with separate authorization use a disposable isolated vault and writable local copy; set document property TEST_LOT to decimal lot_index and map the card to it, without publishing or check-in. Record local owner, property, mapping, revision and lock state; vault-owned metadata remains external until measured."
+    },
+    "variation_controls": [
+      "part_width",
+      "lot_index"
+    ],
+    "notes": "Proposed study bounds and fixture, not measured vendor limits. Fixture ownership, dependent geometry, study settings, and application support are not expressible in the constraint grammar."
+  },
+  "family:extended:render-tooling": {
+    "controls": {
+      "part_width": {
+        "type": "real",
+        "min": 10,
+        "max": 70,
+        "unit": "mm"
+      },
+      "camera_x": {
+        "type": "real",
+        "min": 10,
+        "max": 70,
+        "unit": "mm"
+      }
+    },
+    "base": {
+      "part_width": 17,
+      "camera_x": 17
+    },
+    "constraints": [],
+    "fixed": {
+      "fixture_specification": "Use a corner-origin 20 × 10 mm depth/thickness part with case width, locally defined uniform gray RGB (128,128,128), camera at (camera_x,-100,70) mm aimed at (20,10,5) mm, white light at (30,-40,80) mm of relative intensity 1 and output 640 × 480 pixels. Hash synthetic scene assets and dependencies; if settings or persistence are unavailable, record unsupported."
+    },
+    "variation_controls": [
+      "part_width",
+      "camera_x"
+    ],
+    "notes": "Proposed study bounds and fixture, not measured vendor limits. Fixture ownership, dependent geometry, study settings, and application support are not expressible in the constraint grammar."
+  }
+}
