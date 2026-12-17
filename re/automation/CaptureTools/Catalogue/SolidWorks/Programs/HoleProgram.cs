@@ -22,15 +22,15 @@ public sealed partial class SolidWorksCapture
         var Operation=MapValue(Program["operation"]);
         var End=MapValue(Operation["end"]);
         var Selector=MapValue(Operation["selector"]);
-        double Diameter=NumberValue(Operation,"diameter_mm");
+        double Diameter=NumberValue(Operation,"diameter_mm"), Height=NumberValue(Seed,"height_mm");
         Check(TextValue(Seed,"kind")=="block" && NumberValue(Seed,"width_mm").Equals(40.0)
-            && NumberValue(Seed,"depth_mm").Equals(20.0) && NumberValue(Seed,"height_mm").Equals(10.0),"Hole requires the written semantic seed");
+            && NumberValue(Seed,"depth_mm").Equals(20.0) && Height>=6.0 && Height<=50.0,"Hole requires the written semantic seed");
         Check(TextValue(Operation,"effect")=="removes" && TextValue(Operation,"bottom")=="flat"
             && Diameter>=4 && Diameter<=8,"Unsupported bounded simple hole geometry");
         Check(TextValue(Profile,"kind")=="circle" && TextValue(Profile,"support")=="seed_top_face"
             && NumberValue(Profile,"diameter_mm").Equals(Diameter),"Hole profile differs from its driving diameter");
-        Check(Array(Profile["origin_mm"]).Select(Convert.ToDouble).SequenceEqual(new[]{10.0,10.0,10.0})
-            && Array(Operation["center_mm"]).Select(Convert.ToDouble).SequenceEqual(new[]{10.0,10.0,10.0}),"Hole position differs from its written top face point");
+        Check(Array(Profile["origin_mm"]).Select(Convert.ToDouble).SequenceEqual(new[]{10.0,10.0,Height})
+            && Array(Operation["center_mm"]).Select(Convert.ToDouble).SequenceEqual(new[]{10.0,10.0,Height}),"Hole position differs from its written top face point");
         Check(new[]{"blind","through_all"}.Contains(TextValue(End,"kind")) && NumberValue(End,"depth1_mm").Equals(5.0),"Unsupported simple hole termination");
         Check(TextValue(Selector,"kind")=="seed_top_plane" && TextValue(Selector,"seed_owner")=="SeedFeature"
             && Selector.Count==2,"Unsupported semantic hole selector");
@@ -73,7 +73,7 @@ public sealed partial class SolidWorksCapture
         var Faces=Array(Bodies[0].GetFaces()).Cast<IFace2>().ToArray();
         var Face=Faces[HoleFaceIndex(Faces.Select(HoleFacePoints).ToArray(),MapValue(Program["seed"]))];
         var Selection=(NativeCast<ISelectionMgr>(Document.SelectionManager)).CreateSelectData();
-        Selection.Mark=0; Selection.X=.01; Selection.Y=.01; Selection.Z=.01;
+        Selection.Mark=0; Selection.X=.01; Selection.Y=.01; Selection.Z=Millimetres(MapValue(Program["seed"]),"height_mm");
         Document.ClearSelection2(true);
         Check((NativeCast<IEntity>(Face)).Select4(false,Selection),"Select unique semantic top face at the written point");
         var Operation=MapValue(Program["operation"]);

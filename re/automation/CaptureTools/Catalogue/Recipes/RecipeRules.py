@@ -41,8 +41,15 @@ def RecipeRules(CaseValue):
         "direction",
         "variant",
         "program",
+        "seed_height_mm",
     }:
         raise ValueError("unknown reusable recipe option")
+    if "seed_height_mm" in Options:
+        Height = Options["seed_height_mm"]
+        if RecipeKey != "hole-support-qualification" or type(Height) not in (int, float) or not isfinite(Height) or not 6 <= Height <= 50:
+            raise ValueError("seed height qualification requires a finite hole seed height from 6 to 50 mm")
+    if RecipeKey == "hole-support-qualification" and "seed_height_mm" not in Options:
+        raise ValueError("hole support qualification requires an explicit seed height")
     Parameters = {**Descriptor["defaults"], **Overrides}
     for ParamName, ParamValue in Parameters.items():
         Lower, Upper = Descriptor["domains"][ParamName]
@@ -69,7 +76,7 @@ def RecipeRules(CaseValue):
         or Variant not in ("baseline", "units-inch", "midplane-wall", "tangent-chain-off", "through-all")
         or (Variant == "midplane-wall" and RecipeKey != "extrude-thin")
         or (Variant == "tangent-chain-off" and RecipeKey != "fillet-constant")
-        or (Variant == "through-all" and RecipeKey != "hole-simple")
+        or (Variant == "through-all" and RecipeKey not in ("hole-simple", "hole-support-qualification"))
     ):
         raise ValueError("reusable recipe does not implement the selected variant")
     if "minor_mm" in Parameters and Parameters["minor_mm"] >= Parameters["major_mm"]:
@@ -86,10 +93,13 @@ def RecipeRules(CaseValue):
         raise ValueError(
             "two direction revolution angles must sum to at most 360 degrees"
         )
+    NormalOptions = {"basis": Basis, "direction": Direction, "variant": Variant}
+    if "seed_height_mm" in Options:
+        NormalOptions["seed_height_mm"] = float(Options["seed_height_mm"])
     return {
         "recipe": RecipeKey,
         "parameters": Parameters,
-        "options": {"basis": Basis, "direction": Direction, "variant": Variant},
+        "options": NormalOptions,
     }, Descriptor
 
 

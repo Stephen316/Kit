@@ -12,3 +12,7 @@ unverified.
 The [exact-source frame route](../../../Changes/Research/ExactSourceHoleSketchFrame.md)
 can recover the native frame for a uniquely matched retained source. It does not
 correct the working reader's fallback or transfer that frame to a new source.
+
+The [qualification challenge builder](../../../Changes/Research/HoleSupportQualificationControls.md)
+can prepare disjoint controls varying seed height. These are plans, not captured
+native evidence, and they do not establish which face owns an existing sketch.

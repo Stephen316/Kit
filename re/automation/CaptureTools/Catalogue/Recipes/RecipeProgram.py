@@ -39,6 +39,7 @@ def RecipeProgram(CaseValue, Descriptor):
 
         return SketchProgram(CaseValue, Descriptor)
     Parameters, Options = CaseValue["parameters"], CaseValue["options"]
+    HoleHeight = Options.get("seed_height_mm", 10.0) if Descriptor["operation"] == "simple_hole" else 10.0
     Profile = {
         "kind": Descriptor["profile"],
         "support": "plane",
@@ -59,7 +60,7 @@ def RecipeProgram(CaseValue, Descriptor):
             height_mm=Parameters["height_mm"],
         )
     elif Descriptor["operation"] == "simple_hole":
-        Profile.update(support="seed_top_face", origin_mm=[10.0, 10.0, 10.0], diameter_mm=Parameters["diameter_mm"])
+        Profile.update(support="seed_top_face", origin_mm=[10.0, 10.0, HoleHeight], diameter_mm=Parameters["diameter_mm"])
     elif Profile["kind"] == "circle":
         Profile.update(
             support="seed_top_face",
@@ -80,6 +81,8 @@ def RecipeProgram(CaseValue, Descriptor):
         Seed = {"kind": "block", "width_mm": 40.0, "depth_mm": 20.0, "height_mm": 10.0}
     elif Descriptor["seed"] == "cylinder":
         Seed = {"kind": "cylinder", "diameter_mm": 20.0, "height_mm": 10.0}
+    if Descriptor["operation"] == "simple_hole":
+        Seed["height_mm"] = HoleHeight
     if Descriptor["operation"] == "mirror_body":
         Seed["width_mm"] = Parameters["seed_width_mm"]
     Offset = Parameters.get("offset_mm", 0.0)
@@ -158,7 +161,7 @@ def RecipeProgram(CaseValue, Descriptor):
         Operation.update(
             diameter_mm=Parameters["diameter_mm"],
             bottom="flat",
-            center_mm=[10.0, 10.0, 10.0],
+            center_mm=[10.0, 10.0, HoleHeight],
             selector={"kind": "seed_top_plane", "seed_owner": "SeedFeature"},
         )
         End.update(kind="through_all" if Options["variant"] == "through-all" else "blind", depth1_mm=5.0)

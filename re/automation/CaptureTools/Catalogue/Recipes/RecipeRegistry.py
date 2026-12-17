@@ -484,6 +484,8 @@ KRecipeBuilders = {
     },
 }
 
+KRecipeBuilders["hole-support-qualification"] = {**KRecipeBuilders["hole-simple"], "applications": ("solidworks",), "modes": ("qualification",), "written_recipe_sha256": "8bc2fc0f89626d9c7bc2ad885e6935279a632ed6380593cc64d868888cff2a07"}
+
 # These research fixtures exercise document references without adding catalogue routes.
 KDocumentBuilders = {
     "assembly-demonstrator": {

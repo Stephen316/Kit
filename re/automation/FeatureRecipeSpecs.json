@@ -6834,6 +6834,39 @@
         "check": "Record body count, volume, centre of mass and the feature tree. Also record thickness, bend radius, K-factor and every bend."
       },
       "variations": []
+    },
+    {
+      "id": "hole-support-qualification",
+      "name": "Simple hole support height qualification",
+      "entries": {
+        "solidworks": [
+          "family:holes:simple-hole"
+        ]
+      },
+      "seed": "block",
+      "build": [
+        "Build a 40 by 20 mm block with a qualification seed_height_mm between 6 and 50 mm. On its top face at (10, 10), add a simple blind flat-bottom hole of diameter_mm and depth 5 mm."
+      ],
+      "parameters": {
+        "diameter_mm": 6
+      },
+      "options": {
+        "seed_height_mm": "qualification seed height in millimetres"
+      },
+      "expect": {
+        "bodies": 1,
+        "volume_mm3": "800 * seed_height_mm - pi * (diameter_mm / 2)^2 * 5",
+        "effect": "removes",
+        "check": "Record the exact native sketch support frame, feature tree and reopened source."
+      },
+      "variations": [
+        "Through all.",
+        "Inch units."
+      ],
+      "edit": {
+        "parameter": "diameter_mm",
+        "value": 8
+      }
     }
   ]
 }
