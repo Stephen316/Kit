@@ -2072,3 +2072,13 @@ restart preserved the first 32 comparisons, reached 64 and refused altered
 evidence. The full retained roster, fresh native qualification and complete
 catalogue acceptance remain in progress. Assembly research reads are in
 [#654](https://github.com/TryUniCAD/Kit/pull/654).
+
+## SW-AUTO-PIPELINE independent native qualification
+
+In Progress under the pipeline owner on codex/sw-qualified-cohort above
+[#655](https://github.com/TryUniCAD/Kit/pull/655). Uses the frozen evidence
+gate from #650 and precision-preserving selection from #661. The
+[run record](../../Changes/Research/Supervisor/Catalogue/Scheduling/IndependentCohort.md)
+records the qualified subset. Exit requires fresh disjoint validation for
+every registered rule, automatic publication and complete source coverage.
+Held rules and assembly dependencies remain open.

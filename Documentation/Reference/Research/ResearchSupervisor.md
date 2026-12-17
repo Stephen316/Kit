@@ -356,3 +356,9 @@ For the completion supervisor, enable `registry` and `retained_replay`
 together. Follow the [checkpoint and restart procedure](../../Changes/Research/Supervisor/Catalogue/Scheduling/SupervisedRegistryReplay.md)
 to inspect interrupted runs. Keep independent qualification separate from
 the replay of previously observed samples.
+
+## Independent native qualification
+
+Use the [cohort configuration and recovery procedure](../../Changes/Research/Supervisor/Catalogue/Scheduling/IndependentCohort.md)
+for bounded fresh evidence after ordinary capture has drained. Keep the same
+exposure database across runs. Check each rule in Validation.json before use.
