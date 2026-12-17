@@ -151,6 +151,8 @@ def main():
             for d in definitions:
                 if 'cases' in d and (not isinstance(d['cases'], list) or not d['cases'] or any(not isinstance(c, str) or not c for c in d['cases']) or len(set(d['cases'])) != len(d['cases'])):
                     raise ValueError('definition cases must be a non-empty array of case IDs')
+            known_cases = {case for d in definitions for case in d.get('cases', [])}
+            if record['case_id'] not in known_cases: raise ValueError(f'unknown case_id: {record["case_id"]}')
             definitions = [d for d in definitions if 'cases' not in d or record['case_id'] in d['cases']]
             if not definitions: raise ValueError(f'no executable definitions for case {record["case_id"]}')
         references = record.get('references', {})
