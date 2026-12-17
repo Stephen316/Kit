@@ -3,7 +3,7 @@ from xml.etree.ElementTree import Element
 from convert.adapters.solidworks.Archive.Construction.Metadata.Properties.ReadPropRows import (
     ReadPropRows,
 )
-from convert.adapters.solidworks.Core.Properties.ReadLiteralProp import ReadLiteralProp
+from convert.adapters.solidworks.Core.Properties.ReadNamedMut import ReadNamedMut
 from convert.adapters.solidworks.Core.Properties.ReadPropId import ReadPropId
 from convert.adapters.solidworks.Core.Properties.ReadPropNames import ReadPropNames
 from convert.adapters.solidworks.Core.Properties.ReadReserved import ReadReserved
@@ -35,15 +35,15 @@ def ReadPropSection(
         if ItemValue.get("name") == "":
             ReservedValues[IdentValue] = ReadReserved(ItemValue)[1]
         else:
-            if not IsUser or IdentValue < 3 or len(AuthoredValues) >= 4096:
-                raise ValueError("part property has an unsupported named owner")
-            NameValue, TextValue = ReadLiteralProp(ItemValue, IsConfig)
-            FoldedName = NameValue.casefold()
-            if FoldedName in SeenNames:
-                raise ValueError("part property section repeats a value name")
-            SeenNames.add(FoldedName)
-            AuthoredValues[NameValue] = TextValue
-            ExpectedNames[NameValue] = IdentValue
+            ReadNamedMut(
+                ItemValue,
+                IdentValue,
+                IsConfig,
+                IsUser,
+                AuthoredValues,
+                ExpectedNames,
+                SeenNames,
+            )
     Dictionary = ReadPropNames(SectionValue)
     CheckPropBag(ReservedValues, Dictionary, ExpectedNames, IsConfig, IsUser)
     return dict(ReadPropRows(AuthoredValues))

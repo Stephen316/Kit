@@ -1,8 +1,9 @@
 # SOLIDWORKS property reader cleanup
 
 The property dictionary and section readers reuse each case folded name for
-their duplicate check and insertion. The section still validates the same
-values and records the same names and identifiers in the same order. Local
+their duplicate check and insertion. Named section value admission now lives
+in its own helper; it still performs the same checks and records the same
+names and identifiers in the same order. Local
 names in the summary, literal and XML readers distinguish authored fields,
 save provenance, variants and encoding matches without changing their checks.
 The display reader binds its already validated XML child once; its unit and
