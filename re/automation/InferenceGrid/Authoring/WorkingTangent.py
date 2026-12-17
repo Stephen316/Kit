@@ -54,5 +54,25 @@ def Compile(profile, store, baseline, reader, targets):
     return dict(plan, owners=owners, reader=reader)
 
 
-if __name__ == "__main__":
-    print(json.dumps(Compile(*json.load(sys.stdin)), allow_nan=False))
+def Fixture(learning,challenge,run):
+    try:
+        process=subprocess.run([sys.executable,"-I","-B",str(Path(__file__).resolve()),"fixture"],
+                               input=json.dumps([learning,challenge,str(run)]).encode(),
+                               capture_output=True)
+        if process.returncode:
+            raise ValueError(process.stderr.decode(errors="replace")[-350:])
+        return json.loads(process.stdout)
+    except (ValueError,OSError,subprocess.SubprocessError) as error:
+        return dict(status="held",reason=str(error),capture_authorized=False)
+
+
+if __name__=="__main__":
+    if sys.argv[1:]==["fixture"]:
+        here=Path(__file__).resolve().parent
+        sys.path[:0]=[str(here/"Independent"),str(here),str(here.parents[1])]
+        from WorkingTangentFixture import Attach as Prepare
+        learning,challenge,run=json.load(sys.stdin)
+        result=Prepare(learning,challenge,Path(run),dispatch=learning.get("tangent_owner",{}).get("automatic") is True)
+    else:
+        result=Compile(*json.load(sys.stdin))
+    print(json.dumps(result,allow_nan=False))

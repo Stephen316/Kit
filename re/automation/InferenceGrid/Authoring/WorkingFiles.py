@@ -319,10 +319,13 @@ def Run(inputs, run, reader, learning=None, libraries=()):
         finally:
             Save(index, report)
     if learning and learning.get("radius_owner"):
-        from WorkingTangent import Attach
+        from WorkingTangent import Attach,Fixture
         challenge=Attach(learning,reader,documents,run,Save,Hash)
         if challenge:
             report["tangent_challenge"]=challenge
+            fixture=report["tangent_fixture"]=Fixture(learning,challenge,run)
+            if fixture["status"]=="held":
+                errors["tangent fixture"]=fixture.get("reason","fixture held")
             if challenge["status"]=="held":
                 errors["tangent challenge"]=challenge.get("reason","no complete disjoint tangent control set")
             Save(index,report)

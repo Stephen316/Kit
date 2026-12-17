@@ -17,7 +17,7 @@ from tests.Research.Inference.Authoring.SolidWorks.CompileCapture import Compile
 
 
 # actual interop compilation and native preflight must accept every reviewed standalone sketch without calling cad
-@CaseMark.parametrize("BatchIndex", (0, 1))
+@CaseMark.parametrize("BatchIndex", range((len(KSketchTargets) + 11) // 12))
 def CheckSketchHost(TmpPath: FilePath, BatchIndex: int) -> None:
     Cases: list[dict[str, str]] = []
     for Recipe in tuple(KSketchTargets)[BatchIndex * 12 : (BatchIndex + 1) * 12]:
