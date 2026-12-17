@@ -572,6 +572,25 @@ public sealed partial class SolidWorksCapture
             Rebuild(doc);
             var row=Measure(doc,label,false);
             Check((int)row["body_count"]>0 && (double)row["volume_mm3"]>0,"Healthy control " + label);
+            object recipe;
+            if(configuredCase!=null && configuredCase.TryGetValue("recipe",out recipe) && (string)recipe=="fillet-constant")
+            {
+                var readings=new List<object>();
+                foreach(var feature in Features(doc))
+                {
+                    if(feature.GetTypeName2()!="Fillet" || feature.IsSuppressed()) continue;
+                    bool warning=false;
+                    int error=feature.GetErrorCode2(out warning);
+                    var definition=feature.GetDefinition() as ISimpleFilletFeatureData2;
+                    if(definition==null) continue;
+                    var dimensions=Dimensions(feature).Select(d=>Row("name",d.Name,"system_value",d.SystemValue,
+                        "driven_state",d.DrivenState)).ToArray();
+                    readings.Add(Row("name",feature.Name,"error",error,"warning",warning,
+                        "radius_m",definition.DefaultRadius,"multiple",definition.IsMultipleRadius,
+                        "asymmetric",definition.AsymmetricFillet,"dimensions",dimensions));
+                }
+                row["fillet_readings"]=readings;
+            }
             row["native_sha256"]=Hash(path);
             Check((string)row["native_sha256"]==pin,"Control bytes changed during measurement");
             row["open_status"]=status;
