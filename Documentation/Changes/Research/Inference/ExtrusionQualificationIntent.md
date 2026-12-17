@@ -5,3 +5,7 @@
 The caller must supply the complete frozen exposure registry, including all training and retained challenge evidence, bind its source pin to the actual registry, and enforce exclusive ownership and freeze-before-capture ordering. This file alone cannot prove those conditions, authorize native capture, or qualify or publish a rule. Later validation must verify the intent and capture evidence independently.
 
 A fresh Python process wrote an intent from the 2026-12-17 challenge batch with a synthetic exclusion token in a temporary directory. This smoke check did not establish independent native evidence or exercise an exposure registry.
+
+`QualifyExtrusion.Qualify(path, intent_sha256, rows, check_owner)` consumes the two reserved capture rows in order. It verifies the caller-pinned intent, checks the complete case evidence against the frozen exclusions and the other capture, reads the native reopened extrusion and owner-local dimensions, and requires field variation. `check_owner(intent_sha256, tokens)` must raise if any token has lost its reservation or has been exposed; it is called before comparison and again before return. The caller must implement this check against the live authoritative registry and enforce capture ownership. The returned field qualification is not publication or native conversion acceptance.
+
+A separate Python process replayed an existing retained midplane control through the consumer and rejected it because its case did not match the frozen reservation. No fresh native capture was available for a passing qualification.
