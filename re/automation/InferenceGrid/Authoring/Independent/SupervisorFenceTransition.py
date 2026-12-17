@@ -1,4 +1,4 @@
-﻿# SPDX-License-Identifier: MIT
+# SPDX-License-Identifier: MIT
 """Verify a proposed controller-only transition without launching the native owner."""
 import json
 import subprocess
@@ -47,7 +47,9 @@ def Verify(status_path, status_sha256, deployment_path, deployment_sha256,
         raise ValueError('no pinned original worker scripts')
     def Controller(root):
         source = root/'re/automation/Controller.py'
-        result = subprocess.run([sys.executable,'-I','-B',str(source),'--help'],capture_output=True,timeout=60,check=True)
+        result = subprocess.run([sys.executable,'-I','-B','-c',
+            'import runpy,sys;sys.path.insert(0,sys.argv[1]);sys.argv=[sys.argv[2],"--help"];runpy.run_path(sys.argv[0],run_name="__main__")',
+            str(source.parent),str(source)],capture_output=True,timeout=60,check=True)
         return dict(path=str(source),sha256=sha256(source.read_bytes()).hexdigest(),
                     fence='held-capture-fence' in result.stdout.decode(errors='replace'))
     old = Controller(native)
