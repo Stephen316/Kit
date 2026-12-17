@@ -58,15 +58,21 @@ def Compile(spec, requests, db):
             continue
         try:
             profile=spec.get("radius_owner") if recipe=="fillet-constant" else None
-            if profile and (Path(profile["directory"])/"Frozen.json").exists():
+            if recipe=="fillet-constant":
                 from WorkingRadius import RadiusTrial
                 from ProgressCapture import Read
                 sys.path.insert(0,str(Path(record["reader"])/"src"))
                 Guard(supervisor,snapshot,row[2]["feature"],recipe)
-                proof=Path(profile["directory"])/"Qualified.json"
-                entry["inference"]=RadiusTrial(groups,findings,spec["build"],Read(proof) if proof.exists() else None)
-                entry.update(status="reserved",reason="checking radius reservation")
-                continue
+                frozen=profile and (Path(profile["directory"])/"Frozen.json").exists()
+                proof=Path(profile["directory"])/"Qualified.json" if frozen else None
+                trial=RadiusTrial(groups,findings,spec["build"],Read(proof) if proof and proof.exists() else None)
+                if frozen or (profile and profile.get("automatic") is True):
+                    from RadiusReservation import Reservations
+                    pins=dict(snapshot=snapshot,baseline=baseline,rule=trial["rule"],
+                              config=profile["sha256"],plans=spec["plans_sha256"])
+                    if frozen or Reservations(Path(profile["config"]),pins) or not profile.get("capture_budget"):
+                        entry.update(status="reserved",reason="checking radius reservation",inference=trial)
+                        continue
             cases = choose(row,used)
             Require(cases,"no fresh control")
             for candidate in cases:
@@ -80,11 +86,9 @@ def Compile(spec, requests, db):
             entry["cases"]=cases
             Guard(supervisor,snapshot,row[2]["feature"],recipe)
             if recipe == "fillet-constant":
-                from WorkingRadius import RadiusTrial
-                sys.path.insert(0,str(Path(record["reader"])/"src"))
-                entry["inference"] = RadiusTrial(groups,findings,spec["build"])
+                entry["inference"]=trial
             entry.update(status="prepared",reason="native owner admission required")
-        except (ValueError, KeyError, TypeError, subprocess.SubprocessError) as error:
+        except (ValueError, KeyError, TypeError, OSError, subprocess.SubprocessError) as error:
             entry["reason"]=str(error)[:300]
     CheckFrozen(record)
     Worktree(capture,state["source_pin"])
