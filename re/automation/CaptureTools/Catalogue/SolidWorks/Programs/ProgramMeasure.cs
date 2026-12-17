@@ -15,6 +15,7 @@ public sealed partial class SolidWorksCapture
 {
     Dictionary<string,object> ProgramMeasure(IModelDoc2 Document,string Label,Dictionary<string,object> Program)
     {
+        if(IsSketchProgram(Program)) return SketchMeasure(Document,Label,Program);
         var Reading=Measure(Document,Label,false);
         var Bodies=Array(((IPartDoc)Document).GetBodies2(0,false)).Cast<IBody2>().ToArray();
         bool Mirroring=TextValue(MapValue(Program["operation"]),"kind")=="mirror_body";

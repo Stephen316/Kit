@@ -19,6 +19,11 @@ public sealed partial class SolidWorksCapture
         Check(Document!=null,"Create typed recipe part");
         try {
             Units(Document,5);
+            if(IsSketchProgram(Program)) {
+                SketchBuild(Document,Program);
+                Rebuild(Document);
+                return Document;
+            }
             var Operation=MapValue(Program["operation"]);
             bool Revolving=TextValue(Operation,"kind")=="revolve";
             if(Program["seed"]!=null) ProgramSeed(Document,MapValue(Program["seed"]),Revolving?"XY":BasisName);

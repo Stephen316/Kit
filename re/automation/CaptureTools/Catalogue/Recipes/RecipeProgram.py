@@ -9,6 +9,10 @@
 
 # native consumers receive explicit typed geometry extents owners and references instead of recipe switches
 def RecipeProgram(CaseValue, Descriptor):
+    if Descriptor["operation"] == "sketch":
+        from CaptureTools.Catalogue.Recipes.SketchProgram import SketchProgram
+
+        return SketchProgram(CaseValue, Descriptor)
     Parameters, Options = CaseValue["parameters"], CaseValue["options"]
     Profile = {
         "kind": Descriptor["profile"],

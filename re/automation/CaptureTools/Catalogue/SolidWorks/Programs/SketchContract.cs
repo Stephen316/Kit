@@ -1,0 +1,84 @@
+// SPDX-License-Identifier: LicenseRef-PolyForm-Strict-1.0.0
+// SPDX-FileCopyrightText: Copyright (c) 2026 Odin Glynn-Martin, Stephen Harcourt, James Harcourt
+//
+// This SPDX license identifier and copyright notice must not be
+// removed, altered, or obscured. Doing so is a material breach of
+// the PolyForm Strict License 1.0.0 and voids all licenses granted
+// to you under it immediately and permanently.
+
+using System;
+using System.Collections.Generic;
+using System.Linq;
+
+public sealed partial class SolidWorksCapture
+{
+    static readonly Dictionary<string,string[]> SketchParameters=new Dictionary<string,string[]> {
+        {"line",new[]{"length_mm"}},
+        {"midpoint-line",new[]{"length_mm"}},
+        {"sketch-point",new[]{"x_mm","y_mm"}},
+        {"centerpoint-arc",new[]{"radius_mm"}},
+        {"centerline",new string[0]},
+        {"sketch-open",new string[0]},
+        {"sketch-closed",new string[0]},
+        {"sketch-multi",new string[0]},
+        {"sketch-construction",new string[0]},
+        {"three-point-corner-rectangle",new string[0]},
+        {"three-point-center-rectangle",new string[0]},
+        {"parallelogram",new string[0]},
+        {"perimeter-circle",new string[0]},
+        {"three-point-arc",new string[0]},
+        {"tangent-arc",new string[0]},
+    };
+    static readonly Dictionary<string,string> SketchPins=new Dictionary<string,string> {
+        {"line","4a83e501e289c2a2e1a51cfd475bdd8a1ad57b3d6bf4e3470cf27c14adef2194"},
+        {"midpoint-line","270a043270c77a27f0e986cbad7562314809973f2c70b1d878efee77626110f7"},
+        {"sketch-point","6e819d1205072d21e68b224d8d3dd1a41b34051d8900a9f8f0e6846a05f6277d"},
+        {"centerpoint-arc","949b19b29bc19c82385f7947a4f2db11e809d6a79ae42bdaf650bf62ae3568d5"},
+        {"centerline","23f7d7cbeeda84c560db37da4bc763aa00d23785a93cefef1e9f3bd46215bd89"},
+        {"sketch-open","cee4088fc4eb12ef12037d5a3031b8c1012ff2a2a76dd58aa2955d548e4a3c53"},
+        {"sketch-closed","f245375ce57697d0c95ec9be2c4ce445dcf5fc30309aba63b623ec10b150b73b"},
+        {"sketch-multi","428bd676abe1de8e3b0d374e5f748cd6191c018c036364401632bf0e41245320"},
+        {"sketch-construction","ef4ccaf74962bcc1d1a046055191ca3c3ec7c68f6d4a5c433446ed87cd6452ca"},
+        {"three-point-corner-rectangle","bddcfde9df356ca5dde23d670291e8d355d7b7d32159a6d06e7a198355640db2"},
+        {"three-point-center-rectangle","9a5fe5b0e58165f484300edac32e53bed166b09dfb56fefc895bcb95506e0656"},
+        {"parallelogram","e9dc9421ec7c226717f45e224eb7c2482213848c64c071318228500067b7b44e"},
+        {"perimeter-circle","573fba4822cb84c2e285901695d4e108a7d573bda9100298847481779fc07c31"},
+        {"three-point-arc","8b6cd466fa524f004fd74b572e32f6b310c8765fcd71be82f66966d11624ffb0"},
+        {"tangent-arc","dca4cafd702db9ade71c39d236e13222868b7f39181b9262fdb6251489a1c893"},
+    };
+    static bool IsSketchProgram(Dictionary<string,object> Program)
+    {
+        object Value;
+        return Program.TryGetValue("operation",out Value) && TextValue(MapValue(Value),"kind")=="sketch";
+    }
+    static void CheckSketchProgram(Dictionary<string,object> Program)
+    {
+        Check(Program.Keys.OrderBy(Name=>Name).SequenceEqual(new[]{"bindings","edits","operation","profile","recipe_sha256","schema","seed","variants"}),"Invalid sketch program fields");
+        Check(Program["schema"] is int && (int)Program["schema"]==1 && Program["seed"]==null,"Invalid standalone sketch schema or seed");
+        var Profile=MapValue(Program["profile"]); var Operation=MapValue(Program["operation"]);
+        Check(Profile.Count==5 && TextValue(Profile,"kind")=="sketch_geometry" && TextValue(Profile,"support")=="plane"
+            && Array(Profile["origin_mm"]).Select(Convert.ToDouble).SequenceEqual(new[]{0.0,0.0,0.0}),"Invalid standalone sketch support");
+        string Recipe=TextValue(Profile,"recipe"); string[] Names;
+        Check(SketchParameters.TryGetValue(Recipe,out Names) && TextValue(Program,"recipe_sha256")==SketchPins[Recipe],"Unbound standalone sketch recipe source");
+        Check(Operation.Count==3 && TextValue(Operation,"kind")=="sketch" && TextValue(Operation,"effect")=="none"
+            && TextValue(Operation,"feature_name")=="RecipeProfile","Invalid standalone sketch operation");
+        var Params=MapValue(Profile["parameters"]); var Bindings=MapValue(Program["bindings"]);
+        Check(Params.Keys.OrderBy(Name=>Name).SequenceEqual(Names.OrderBy(Name=>Name)) && Bindings.Keys.OrderBy(Name=>Name).SequenceEqual(Names.OrderBy(Name=>Name)),"Invalid sketch driving control roster");
+        foreach(string Name in Names) {
+            double Value=NumberValue(Params,Name); var Binding=MapValue(Bindings[Name]);
+            Check(Value>=1 && Value<=1000 && Binding.Count==2 && TextValue(Binding,"owner")=="RecipeProfile" && TextValue(Binding,"field")=="profile."+Name,"Invalid sketch driver binding or domain");
+        }
+        Check(Array(Program["edits"]).Length==Names.Length,"Sketch program omits independent edits");
+        Check(Array(Program["variants"]).Length<=1,"Sketch program has unexpected variants");
+    }
+    static void CheckSketchCase(Dictionary<string,object> Case)
+    {
+        var Options=MapValue(Case["options"]); var Program=MapValue(Options["program"]);
+        CheckSketchProgram(Program);
+        Check(Options.Count==4 && TextValue(Options,"basis")=="XY" && Options["direction"] is int && (int)Options["direction"]==1
+            && new[]{"baseline","units-inch"}.Contains(TextValue(Options,"variant")),"Unsupported standalone sketch options");
+        var Profile=MapValue(Program["profile"]); var Params=MapValue(Case["parameters"]); var Compiled=MapValue(Profile["parameters"]);
+        Check(TextValue(Case,"recipe")==TextValue(Profile,"recipe") && Params.Count==Compiled.Count,"Sketch case identity or controls differ");
+        foreach(var Param in Compiled) Check(NumberValue(Params,Param.Key)==NumberValue(Compiled,Param.Key),"Sketch case driver differs from its program");
+    }
+}
