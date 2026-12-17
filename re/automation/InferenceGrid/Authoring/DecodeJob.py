@@ -75,6 +75,22 @@ def collect(settings,workers,output):
     for k in ("part_reads","assembly_reads"):
         for source in settings.get(k,{}).get("assets",[]):
             if source not in documents:holds.setdefault(source,"missing paired publication")
+    if "part_reads" in settings:
+        spec=settings["part_reads"]
+        selected={s:documents[s] for s in spec["assets"] if s in documents}
+        if selected:
+            request=json.dumps(dict(spec=spec,documents=selected,output=str(output))).encode()
+            script=Path(__file__).with_name("SpatialPoints.py").resolve()
+            def spatial():
+                return json.loads(subprocess.check_output([sys.executable,"-I","-B",script],
+                    cwd=spec["root"],input=request,timeout=600))
+            points=spatial()
+            Require(set(points)==set(selected) and points==spatial(),"unstable spatial point evidence")
+            for source,entry in points.items():
+                if "error" in entry:
+                    holds[source]=holds.get(source,"")+" spatial reader: "+entry["error"]
+                elif entry["sketches"]:
+                    documents[source]["spatial_points"]=entry
     Require(all(Hash(output/n)==h for n,h in reports.items()),"changed evidence during indexing")
     return dict(config=digest(settings),state="held" if holds else "research",documents=documents,
         reports=reports,holds=holds,revision=settings["revision"],snapshot=settings["snapshot"],
