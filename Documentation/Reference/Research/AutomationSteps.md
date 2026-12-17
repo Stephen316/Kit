@@ -3046,3 +3046,8 @@ Task `B13-SW-GUARD-RECOVERY-PARALLEL-20261210` is owned by the guard recovery im
 Project synchronization was attempted after the recovery. PR #568 has no directly linked project item; the broader native project inventory request failed with an API rate-limit error. Updating and reading back the existing capture task card remains pending; no remote status change is claimed.
 
 Original delivery [PR #569](https://github.com/TryUniCAD/Kit/pull/569), stacked on #568, closed unmerged as superseded by [PR #601](https://github.com/TryUniCAD/Kit/pull/601); the local focused gate passed and live capture resumed. Configured review was requested, remote checks are not yet reported, and no merge or five-process acceptance is claimed.
+
+
+### Research delivery consolidation follow-up
+
+Owner: Codex research integration worker. Scope: retain the source heads listed in the [research delivery consolidation](../../Changes/Research/Integration/ResearchDeliveryConsolidation.md) in [PR #600](https://github.com/TryUniCAD/Kit/pull/600), including capture, readback, recipe, loader and sketch research. Dependencies: the original source histories and separately owned reader and operations deliveries. Exit: verified current source-head ancestry and traceable supersession, followed by current-revision CI, configured review, and each original task's independent evidence. The research union does not complete native or production acceptance. Project GraphQL synchronization was rate limited; updating and reading back affected cards and delivery links remains pending.

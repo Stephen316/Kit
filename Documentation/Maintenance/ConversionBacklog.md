@@ -1,5 +1,7 @@
 # Conversion completion backlog
 
+Research delivery consolidation is In Progress in [PR #600](https://github.com/TryUniCAD/Kit/pull/600). The [owning register](../Reference/Research/AutomationSteps.md#research-delivery-consolidation-follow-up) and [source inventory](../Changes/Research/Integration/ResearchDeliveryConsolidation.md) retain source heads, remaining task exits, and the pending project synchronization. This integration does not change the production support boundary.
+
 Task `A08-InvestigatorLifecycle` repairs bounded progress carry-over, operator objective admission and future proposal checkout materialization.
 Codex owns the separate repair, dependent on PR #545's exact final revision.
 The [owning register](../Reference/Research/AutomationSteps.md#a08-investigatorlifecycle) retains its scope, delivery and exit requirements.
