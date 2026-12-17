@@ -6,6 +6,7 @@
 # the PolyForm Strict License 1.0.0 and voids all licenses granted
 # to you under it immediately and permanently.
 
+from hashlib import sha256
 from json import loads
 
 from Ledger import Ledger
@@ -26,9 +27,11 @@ def AuthorOutcome(Directory, PlanValue, Submissions, Failures):
             ]
             StatesValue = {JobValue["state"] for JobValue in JobsValue}
             if StatesValue == {"completed"}:
-                ResultValue = loads(
-                    StateValue.objects.path(JobsValue[-1]["result"]).read_bytes()
-                )
+                pin = JobsValue[-1]["result"]
+                raw = StateValue.objects.path(pin).read_bytes()
+                if sha256(raw).hexdigest() != pin:
+                    raise ValueError("catalogue decoder result differs from controller pin")
+                ResultValue = loads(raw)
                 comparisons.extend(DiscoveryRows(PlanValue, NativeVerified, Submission, JobsValue,
                                                  ResultValue["result"]["records"]))
                 StatusValue = ResultValue["result"]["records"]["status"]

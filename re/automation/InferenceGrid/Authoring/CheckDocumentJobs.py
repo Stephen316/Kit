@@ -198,6 +198,53 @@ def check(root,reject=None):
     print("prepared",ready)
 
 
+def check_contrasts(root, mode):
+    from InferenceGrid.Authoring.AuthorOutcome import AuthorOutcome
+    from InferenceGrid.Authoring.EditContrasts import RULE
+    samples = {}
+    for value in (1,2,3):
+        case = dict(recipe="P03", parameters={"depth_mm":value})
+        samples["solidworks:"+digest(case)[:16]] = dict(application="solidworks",case=case)
+    plan = dict(samples=samples, mode=mode, source_revision="a"*40, solidworks_batch_version=1,
+                solidworks_batch_size=3, inputs_sha256=digest([mode,samples]),
+                features={"solidworks":{"fixture":dict(status="planned",samples=list(samples))}})
+    with Ledger(root/"Store",create=True) as db:
+        db.resource("solidworks",available=True,capacity=1)
+    subs = SubmitSolid(root,plan,"solidworks")
+    with Ledger(root/"Store") as db:
+        synthetic(root,db,db.claim("fixture"),[dict(path="offline",sha256="b"*64)],None)
+        for _ in range(3):
+            claim=db.claim("fixture")
+            job=claim["job"]
+            assert (job["rule_version"]==RULE) == (mode=="discovery")
+            key=next(s["samples"][0] for s in subs if s["decode"]==job["id"])
+            index=sorted(samples).index(key)
+            session=root/claim["fingerprint"]
+            (session/"work").mkdir(parents=True)
+            probe=["depth_mm","float64le","metres"]
+            hits=[dict(timeline_index=2,offset=offset,parameter=probe[0],
+                       encoding=probe[1],transform=probe[2]) for offset in ((8,16,24),(8,16),(8,))[index]]
+            row=dict(recipe="P03",sources={role:digest([key,role]) for role in
+                     ("baseline-a","baseline-b","units-inch","edit-depth_mm-1")},
+                     status="needs_independent_counterexample",numeric_matches=hits,
+                     probes=[probe],layouts={"2":digest("fixture")})
+            records=dict(status="decode_unresolved",edit_differentials=[row],
+                         execution=dict(rule_version=job["rule_version"],tool_version=job["tool_version"],
+                                        fingerprint=claim["fingerprint"]))
+            publish(db,session,claim,records,[],{})
+    outcome=AuthorOutcome(root,plan,subs,[])
+    assert outcome["status"]=="coverage_incomplete" and not outcome["portable_complete"]
+    if mode=="discovery":
+        group,=outcome["edit_contrasts"]
+        assert group["steps"]==[dict(sample=sorted(samples)[2],excluded=[(2,16),(2,24)])]
+        assert group["remaining"]==[(2,8)] and not group["qualified"]
+        assert group["next_action"]=="independent_validation_required"
+    else:
+        assert "edit_contrasts" not in outcome
+
+
 if __name__=="__main__":
+    for mode in ("discovery","qualification","holdout"):
+        with tempfile.TemporaryDirectory() as folder:check_contrasts(Path(folder).resolve(),mode)
     for failure in (None,"extrude-thin"):
         with tempfile.TemporaryDirectory() as folder:check(Path(folder).resolve(),failure)

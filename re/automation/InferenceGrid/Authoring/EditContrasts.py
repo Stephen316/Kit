@@ -59,9 +59,17 @@ def PlanContrasts(rows):
             steps.append(dict(sample=key, excluded=sorted(remaining-keep)))
             available.remove(key)
             remaining = keep
+        contradictions = []
+        for key in sorted(available):
+            _, other, hits = cases[key]
+            if (all(other.get(str(i)) == layout[str(i)] for i,_ in remaining)
+                    and not hits.intersection(remaining)):
+                contradictions.append(key)
         evidence = {k:v[0] for k,v in sorted(cases.items())}
         yield dict(recipe=scope[0], parameter=scope[1], encoding=scope[2], transform=scope[3],
                    seed=seed, results=evidence, steps=steps, remaining=sorted(remaining),
                    evidence_sha256=digest([scope,evidence]), qualified=False,
-                   next_action="independent_validation_required" if len(remaining)==1
+                   contradictions=contradictions,
+                   next_action="investigate_conflicting_evidence" if contradictions
+                               else "independent_validation_required" if len(remaining)==1
                                else "distinct_control_or_loader_evidence_required")
