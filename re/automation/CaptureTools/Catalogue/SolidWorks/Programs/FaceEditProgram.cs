@@ -22,6 +22,15 @@ public sealed partial class SolidWorksCapture
         var Keys=new[]{"bindings","operation","profile","recipe_sha256","schema","seed"};
         if(Complete) Keys=Keys.Concat(new[]{"edits","variants"}).ToArray();
         Check(Program.Keys.OrderBy(Key=>Key).SequenceEqual(Keys.OrderBy(Key=>Key)),"Invalid face edit program fields");
+        if(Recipe=="rotate-face") {
+            var RS=MapValue(Program["seed"]); var RP=MapValue(Program["profile"]); var RO=MapValue(Program["operation"]);
+            Check(Complete && Program["schema"] is int && (int)Program["schema"]==1 && TextValue(Program,"recipe_sha256")=="5c23edd0cea753a64f92f2ba92ce6d536b9ad5c8124fa497ab7dc26b25e03fe8"
+                && RS.Count==2 && TextValue(RS,"kind")=="block" && TextValue(RS,"source_sha256")=="f08a4a1dea51c0b61ca84e11ff28d1d058eac440fcfaa4d9b27fb9dc25b546dd"
+                && RP.Count==2 && TextValue(RP,"kind")=="face_seed" && TextValue(RP,"recipe")==Recipe
+                && RO.Count==4 && TextValue(RO,"kind")=="face_edit" && TextValue(RO,"method")=="rotate" && TextValue(RO,"effect")=="adds" && TextValue(RO,"feature_name")=="RecipeFeature"
+                && MapValue(Program["bindings"]).Count==0 && Array(Program["edits"]).Length==0 && Array(Program["variants"]).Length==0,"Invalid rotate-face contract");
+            return;
+        }
         bool Move=Recipe=="move-face"; Check(Move || Recipe=="offset-face","Unsupported face edit");
         string Name=Move?"dx_mm":"distance_mm", Pin=Move?"dce1f4518c399cd0e1d24623288b99fc9a5b3253cebd261c5a3ba8b264a92caf":"89c1e8588057e031ca8309e767b52bd026f4c4fa7a5ccfc929b0dc8361d71394";
         var Seed=MapValue(Program["seed"]); var Profile=MapValue(Program["profile"]); var Op=MapValue(Program["operation"]); var Bindings=MapValue(Program["bindings"]);
@@ -41,17 +50,29 @@ public sealed partial class SolidWorksCapture
     static void CheckFaceEditCase(Dictionary<string,object> Case)
     {
         var Options=MapValue(Case["options"]); var Params=MapValue(Case["parameters"]); string Recipe=TextValue(Case,"recipe"); string Name=Recipe=="move-face"?"dx_mm":"distance_mm";
-        Check(Params.Count==1 && Options.Count==4 && TextValue(Options,"basis")=="XY" && Options["direction"] is int && (int)Options["direction"]==1 && TextValue(Options,"variant")=="baseline","Invalid face edit scope");
-        CheckFaceEditProgram(MapValue(Options["program"]),Recipe,NumberValue(Params,Name),true);
+        bool Rotate=Recipe=="rotate-face";
+        Check(Params.Count==(Rotate?0:1) && Options.Count==4 && TextValue(Options,"basis")=="XY" && Options["direction"] is int && (int)Options["direction"]==1 && TextValue(Options,"variant")=="baseline","Invalid face edit scope");
+        CheckFaceEditProgram(MapValue(Options["program"]),Recipe,Rotate?0:NumberValue(Params,Name),true);
     }
     void FaceEditBuild(IModelDoc2 Document,Dictionary<string,object> Program)
     {
         ProgramSeed(Document,Row("kind","block","width_mm",40,"depth_mm",20,"height_mm",10),"XY");
-        var Op=MapValue(Program["operation"]); bool Move=TextValue(Op,"method")=="translate"; double Value=NumberValue(Op,"value_mm")*.001;
-        var Face=ReferenceFace(Document,Move?new[]{1.0,0,0}:new[]{0.0,0,1});
+        var Op=MapValue(Program["operation"]); string Method=TextValue(Op,"method"); bool Move=Method=="translate", Rotate=Method=="rotate";
+        double Value=Rotate?0:NumberValue(Op,"value_mm")*.001;
+        var Face=ReferenceFace(Document,Move || Rotate?new[]{1.0,0,0}:new[]{0.0,0,1});
         Document.ClearSelection2(true); var Selection=NativeCast<ISelectionMgr>(Document.SelectionManager).CreateSelectData(); Selection.Mark=1;
         Check(NativeCast<IEntity>(Face).Select4(false,Selection),"Select exact seed face");
-        var Feature=Document.FeatureManager.InsertMoveFace3(Move?1:0,false,0,Move?0:Value,Move?new[]{Value,0.0,0.0}:null,null,0,0) as IFeature;
+        if(Rotate) {
+            var Body=Array(NativeCast<IPartDoc>(Document).GetBodies2(0,false)).Cast<IBody2>().Single();
+            var Edges=Array(Body.GetEdges()).Cast<IEdge>().Where(Edge=> {
+                var Ends=FilletEndpoints(Edge); return Ends!=null && ((FilletPoint(Ends[0],new[]{.040,0.0,0.0}) && FilletPoint(Ends[1],new[]{.040,.020,0.0})) ||
+                    (FilletPoint(Ends[1],new[]{.040,0.0,0.0}) && FilletPoint(Ends[0],new[]{.040,.020,0.0})));
+            }).ToArray();
+            Check(Edges.Length==1,"Select unique bottom rotation edge"); var Axis=NativeCast<ISelectionMgr>(Document.SelectionManager).CreateSelectData(); Axis.Mark=4;
+            Check(NativeCast<IEntity>(Edges[0]).Select4(true,Axis),"Select exact face rotation axis");
+        }
+        var Feature=Document.FeatureManager.InsertMoveFace3(Rotate?2:Move?1:0,false,0,Move || Rotate?0:Value,Move?new[]{Value,0.0,0.0}:null,
+            Rotate?new[]{.040,0.0,0.0,0.0,Math.PI/36,0.0}:null,0,0) as IFeature;
         Check(Feature!=null && Feature.GetTypeName2()=="MoveFace" && Feature.GetDefinition() is IMoveFaceFeatureData,"Create typed native face edit");
         Feature.Name="RecipeFeature"; Document.ClearSelection2(true); Rebuild(Document);
     }
@@ -80,7 +101,9 @@ public sealed partial class SolidWorksCapture
         var Data=Owner.GetDefinition() as IMoveFaceFeatureData; Check(Data!=null && Data.AccessSelections(NativeCast<ModelDoc2>(Document),null),"Access native face edit source");
         try {
             var Faces=Array(Data.Faces).Cast<IFace2>().ToArray(); Check(Faces.Length==Data.GetFacesCount(),"Face edit source count differs");
+            int DirectionType=0; var Axis=Data.MoveType==2?Data.GetDirectionReference(out DirectionType) as IEdge:null;
             Reading["face_edit"]=Row("move_type",Data.MoveType,"reverse",Data.ReverseDirection,"distance_m",Data.Distance,"translation_m",Data.TriadTranslationParameters,
+                "rotation",Data.MoveType==2?Data.TriadRotationParameters:null,"axis_endpoints_mm",Axis==null?null:FilletEndpoints(Axis).Select(Point=>Point.Select(Value=>Value*1000).ToArray()).ToArray(),
                 "faces",Faces.Select(Face=>Row("normal",Face.Normal,"area_mm2",Face.GetArea()*1e6,"plane_params_m",NativeCast<ISurface>(Face.GetSurface()).PlaneParams,
                     "owner_equality",app.IsSame(Face.GetFeature(),Seed))).ToArray());
         } finally { Data.ReleaseSelectionAccess(); }
