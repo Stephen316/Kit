@@ -20,3 +20,7 @@ native evidence, and they do not establish which face owns an existing sketch.
 The [qualification evidence consumer](../../../Changes/Research/HoleSupportQualificationConsumer.md)
 requires source-bound native support-owner receipts and separate unexposed
 validation controls before it can qualify a varied-height candidate.
+
+The [qualification owner preparation](../../../Changes/Research/HoleSupportQualificationOwner.md)
+uses full normalized case digests for durable claims and leaves native dispatch
+under separate authorization.
