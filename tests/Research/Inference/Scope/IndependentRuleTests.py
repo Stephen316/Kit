@@ -77,7 +77,7 @@ def CheckBaseline(TmpPath: FilePath) -> None:
 
 
 # offline preparation must preserve prior outputs before consulting any external native evidence
-def CheckRefillOutput(TmpPath: FilePath) -> None:
+def CheckRefill(TmpPath: FilePath) -> None:
     OutputPath = TmpPath / "Existing"
     OutputPath.mkdir()
     EvidencePath = OutputPath / "Selection.json"
