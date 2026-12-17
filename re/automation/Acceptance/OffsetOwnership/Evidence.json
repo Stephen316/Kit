@@ -1,0 +1,47 @@
+{
+  "cases": 58,
+  "controls": {
+    "(False, False)": 463,
+    "(False, True)": 58,
+    "(True, True)": 58
+  },
+  "counts": {
+    "unresolved": 1,
+    "verified": 579
+  },
+  "distinct_absolute_positions": 3,
+  "field_cycle": "f776fb8ec30c137003f5270a8db72ece423f3257cc2c9d1235b679827f077231",
+  "files": 580,
+  "implementations": {
+    "re\\automation\\Acceptance\\OffsetOwnership\\Replay.py": "ff2029b7ef5355e01d9c241e48e22465d2a7d73f8a8cb03599e369c2f0a19518",
+    "re\\automation\\InferenceGrid\\Authoring\\OperationFields.py": "b9a26649e3172df05323c9faa2e7c7c0428406f20b36b5d851c8a2cb5f6cc45a",
+    "re\\automation\\InferenceGrid\\Authoring\\ReadOffsetOwner.py": "ab7c68b2375be7c3e9083b112f48a859bebfac81f11812254acec952785f8860",
+    "re\\automation\\InferenceGrid\\Authoring\\ReplayRetained.py": "4436bfaa5bbc2977778d63b55f1971b6c97fe005bd12a1cfbb8650fb233cbd34"
+  },
+  "independent_cases": 57,
+  "independent_counts": {
+    "unresolved": 1,
+    "verified": 569
+  },
+  "missing_controls": [
+    {
+      "offset_reverse": true,
+      "reverse_direction": false
+    }
+  ],
+  "native_acceptance": "not_established",
+  "native_calls": 0,
+  "reader": "4a5b2156bb94a93b696080f55a1436f877cd62a3",
+  "report_sha256": "93d4019a536fbb7e1ce54b36de740829ebc621292023db9b43ca182ec1ecf647",
+  "snapshot": "4a0bdd64abbba8659c31f9ebca841cb93c6e5f2c7ee7912316c593f4e1d96f8a",
+  "summarizer_sha256": "dd4a6b46523f56bab50a52789d5a492c0cc2712a9c8aff6ded35e206c6ca8aa6",
+  "task": "A08b-AutoResolve-OffsetOwnership",
+  "unresolved": [
+    {
+      "checkpoint": "7d592e2b01488ac3f6de4f5b2ab1d07e62571b8dc2d7c6480085dcd0f0ae1471",
+      "file": "extrude-offset-start-solidworks-edit-offset_mm-8.SLDPRT",
+      "reason": "complete_typed_rectangle_boss_unavailable",
+      "source": "a4f45fe99d0352cd046550db97b2156a92579f5eedb8accb01b123fd77a4e38b"
+    }
+  ]
+}

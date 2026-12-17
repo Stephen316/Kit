@@ -30,6 +30,8 @@ The surviving candidates are indistinguishable within the discovery pool.
 The existing direction projection remains independently checked.
 No production support or native output acceptance follows from this offline experiment.
 
+The later [typed start-offset ownership task](../OffsetOwnership/README.md) uses the complete SDK grammar to distinguish the authored start direction from these observational bit candidates. Its separate replay records verified typed cases and unsupported layouts. It does not enable a general switch rule or change this learner's ambiguity result.
+
 ## Replay receipt
 
 [Evidence.json](Evidence.json) binds the implementation hashes, SDK revision, snapshot, selected counterexamples, and output hashes.
