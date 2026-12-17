@@ -15,3 +15,12 @@ KBodyOpsBuilders = {name: {
     "basis": ("XY",), "direction": (1,), "supported_variants": (), "unsupported_variants": (),
     "written_edit": None, "written_recipe_sha256": pin,
 } for name,pin in PINS.items()}
+
+KBodyOpsBuilders["split-body"] = {
+    "applications": ("solidworks",), "modes": ("qualification",), "profile": "body_seed",
+    "operation": "body_operation", "extent": "none", "effect": "keeps", "seed": "block",
+    "defaults": {"split_x_mm":20}, "units": {"split_x_mm":"mm"}, "domains": {"split_x_mm":(5.0,35.0)},
+    "native_fields": {"split_x_mm":("SplitPlane","split_x_mm")}, "basis": ("XY",), "direction": (1,),
+    "supported_variants": (), "unsupported_variants": (), "written_edit": ("split_x_mm",10),
+    "written_recipe_sha256": "0d58df03d9d0def503825963a410ea77c8d72a552a93929d6d96aded945b1fbf",
+}

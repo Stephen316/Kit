@@ -3099,3 +3099,5 @@ Qualification-only triangle, segmentation and circular sketch pattern builders a
 The editable qualification-only linear sketch pattern is described in [Editable linear sketch pattern qualification](../../Changes/Research/Inference/EditableLinearSketchPatternCatalogue.md).
 
 Qualification-only 3d polyline and spline builders are described in [3d polyline and spline qualification](../../Changes/Research/Inference/ThreeDimensionalAndSplineSketchCatalogue.md).
+
+The qualification-only editable split-body builder is described in [Editable split-body qualification](../../Changes/Research/Inference/EditableSplitBodyCatalogue.md).

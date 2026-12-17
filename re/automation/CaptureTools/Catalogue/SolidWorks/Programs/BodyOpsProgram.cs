@@ -9,6 +9,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Runtime.InteropServices;
 using SolidWorks.Interop.sldworks;
 
 public sealed partial class SolidWorksCapture
@@ -17,7 +18,21 @@ public sealed partial class SolidWorksCapture
     {
         string Method=TextValue(MapValue(Program["operation"]),"method");
         IFeature Feature;
-        if(Method=="delete") {
+        if(Method=="split") {
+            ProgramSeed(Document,Row("kind","block","width_mm",40,"depth_mm",20,"height_mm",10),"XY");
+            Document.ClearSelection2(true);
+            Check(Document.Extension.SelectByID2("Right Plane","PLANE",0,0,0,false,0,null,0),"Select split reference plane");
+            var Plane=Document.FeatureManager.InsertRefPlane(8,NumberValue(MapValue(Program["profile"]),"split_x_mm")*.001,0,0,0,0) as IFeature;
+            Check(Plane!=null && Plane.GetTypeName2()=="RefPlane","Create split plane"); Plane.Name="SplitPlane";
+            FeatureDimension(Plane,"split_x_mm",NumberValue(MapValue(Program["profile"]),"split_x_mm")*.001);
+            Document.ClearSelection2(true); Check(Plane.Select2(false,0),"Select split tool");
+            var Pieces=Array(Document.FeatureManager.PreSplitBody2()); Check(Pieces.Length==2,"Split preview must produce two bodies");
+            Document.ClearSelection2(true);
+            var Bodies=Pieces.Select(Body=>new DispatchWrapper(Body)).ToArray();
+            var Origins=new[]{new DispatchWrapper(null),new DispatchWrapper(null)};
+            Feature=Document.FeatureManager.PostSplitBody2(Bodies,true,Origins,new[]{"",""},"") as IFeature;
+            Check(Feature!=null && Feature.GetTypeName2()=="Split" && Feature.GetDefinition() is ISplitBodyFeatureData,"Create typed split feature");
+        } else if(Method=="delete") {
             var Bodies=TwoBlockSeed(Document);
             Document.ClearSelection2(true);
             Check(Bodies[1].Select2(false,null),"Select exact BodyB for deletion");
@@ -60,7 +75,18 @@ public sealed partial class SolidWorksCapture
                 "error_code",Error,"warning",Warning,"parents",Array(Feature.GetParents()).Cast<IFeature>().Select(Parent=>Parent.Name).ToArray());
         }).ToArray();
         var Owner=Tree.Single(Feature=>Feature.Name=="RecipeFeature");
-        if(Method=="delete") {
+        if(Method=="split") {
+            var Data=Owner.GetDefinition() as ISplitBodyFeatureData;
+            var Plane=Tree.Single(Feature=>Feature.Name=="SplitPlane");
+            Check(Data!=null && Data.AccessSelections(NativeCast<ModelDoc2>(Document),null),"Access split tool references");
+            try {
+                var Tools=Array(Data.TrimTools);
+                Reading["body_operation"]=Row("kind","split","consume",Data.Consume,"tool_count",Data.GetTrimToolsCount(),
+                    "tool_is_split_plane",Tools.Length==1 && (app.IsSame(Tools[0],Plane)==1 || app.IsSame(Tools[0],Plane.GetSpecificFeature2())==1),"result_count",Data.GetSplitBodiesCount());
+            } finally { Data.ReleaseSelectionAccess(); }
+            var Driver=Dimensions(Plane).Single(Dimension=>Dimension.Name=="split_x_mm");
+            Reading["parameter_bindings"]=Row("split_x_mm",Row("owner","SplitPlane","field","split_x_mm","value",Driver.SystemValue*1000,"driven_state",Driver.DrivenState));
+        } else if(Method=="delete") {
             var Data=Owner.GetDefinition() as IDeleteBodyFeatureData;
             Check(Data!=null && Data.AccessSelections(NativeCast<ModelDoc2>(Document),null),"Access delete-body source references");
             try {

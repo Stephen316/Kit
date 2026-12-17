@@ -69,6 +69,13 @@ public sealed partial class SolidWorksCapture
 
     void ProgramEdit(IModelDoc2 Document,Dictionary<string,object> Program,string Parameter,double Value)
     {
+        if(IsBodyOpsProgram(Program) && TextValue(MapValue(Program["operation"]),"method")=="split") {
+            Check(Parameter=="split_x_mm" && Value>=5 && Value<=35,"Split position outside supported domain");
+            var Plane=Features(Document).Single(Found=>Found.Name=="SplitPlane");
+            var Driver=Dimensions(Plane).Single(Found=>Found.Name=="split_x_mm");
+            Check(Driver.DrivenState==2 && Driver.SetSystemValue3(Value*.001,1,null)==0,"Set split plane offset");
+            Rebuild(Document); return;
+        }
         if(IsFeaturePatternProgram(Program)) { FeaturePatternEdit(Document,Program,Parameter,Value); return; }
         if(IsReferenceProgram(Program)) { ReferenceProgramEdit(Document,Program,Parameter,Value); return; }
         if(IsSketchProgram(Program)) {
