@@ -24,6 +24,7 @@ converted, or qualified. Every entry has `status: "unverified"`; proposed values
   classification, implementation audit, binary structure draft, and one independent review per family
   (`review-<family>.json`, or `.md` where the reviewer returned its findings as a report instead of a file).
 - `Briefs/`: the instructions given to the drafting, audit, review and revision workers.
+- `Cases/`: a partial finite-domain audit and provisional single-control case proposals; see its README for coverage and limitations.
 
 ## Coverage
 

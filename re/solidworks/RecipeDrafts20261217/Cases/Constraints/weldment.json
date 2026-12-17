@@ -1,0 +1,334 @@
+{
+  "_meta": {
+    "family": "family:weldment",
+    "source_revision": "aeccd708818bce5b566d24926e7d8e5df073d6c1",
+    "author": "Hoplite"
+  },
+  "family:weldment:weldment-feature": {
+    "controls": {
+      "run_length_mm": {
+        "type": "real",
+        "min": 100,
+        "max": 600,
+        "unit": "mm"
+      },
+      "section_width_mm": {
+        "type": "real",
+        "min": 20,
+        "max": 80,
+        "unit": "mm"
+      }
+    },
+    "base": {
+      "run_length_mm": 200,
+      "section_width_mm": 30
+    },
+    "constraints": [
+      {
+        "expr": "section_width_mm > 4",
+        "source": "/family:weldment:weldment-feature/setup/1"
+      }
+    ],
+    "fixed": {
+      "fixture_setup": [
+        "Sketch one horizontal dimensioned path from the origin of length run_length_mm. Prepare a centred square hollow profile of outside width section_width_mm and 2 mm wall.",
+        "Insert a weldment marker before adding a member if the UI permits, then apply the profile to the path; if created automatically, record that event instead of claiming an explicit-marker result."
+      ]
+    },
+    "variation_controls": [
+      "run_length_mm",
+      "section_width_mm"
+    ],
+    "notes": "Ranges and domains are proposed research inputs, not verified native limits; fixture availability and operation success require native checks. The outside width must exceed twice the 2 mm wall for a nonempty hollow profile; this follows from the stated section geometry."
+  },
+  "family:weldment:structural-member": {
+    "controls": {
+      "run_length_mm": {
+        "type": "real",
+        "min": 100,
+        "max": 600,
+        "unit": "mm"
+      },
+      "section_width_mm": {
+        "type": "real",
+        "min": 20,
+        "max": 80,
+        "unit": "mm"
+      }
+    },
+    "base": {
+      "run_length_mm": 200,
+      "section_width_mm": 30
+    },
+    "constraints": [
+      {
+        "expr": "section_width_mm > 4",
+        "source": "/family:weldment:structural-member/setup/1"
+      }
+    ],
+    "fixed": {
+      "fixture_setup": [
+        "Sketch one horizontal dimensioned line from the origin of length run_length_mm. Prepare a centred square hollow profile of outside width section_width_mm and 2 mm wall.",
+        "Select the line and the custom profile identity; insert one structural member without a corner or trim. Record profile standard, type, size, position and path, without assuming a library."
+      ]
+    },
+    "variation_controls": [
+      "run_length_mm",
+      "section_width_mm"
+    ],
+    "notes": "Ranges and domains are proposed research inputs, not verified native limits; fixture availability and operation success require native checks. The outside width must exceed twice the 2 mm wall for a nonempty hollow profile; this follows from the stated section geometry."
+  },
+  "family:weldment:structural-member-group": {
+    "controls": {
+      "run_length_mm": {
+        "type": "real",
+        "min": 100,
+        "max": 600,
+        "unit": "mm"
+      },
+      "group_count": {
+        "type": "integer",
+        "min": 1,
+        "max": 6,
+        "unit": "count"
+      }
+    },
+    "base": {
+      "run_length_mm": 200,
+      "group_count": 1
+    },
+    "constraints": [],
+    "fixed": {
+      "fixture_setup": [
+        "Create group_count parallel nonintersecting horizontal sketch lines, each run_length_mm long and 100 mm apart. Provide one fixed centred square hollow profile, 40 mm outside width and 2 mm wall.",
+        "Insert one structural-member feature and make one path group per line. Record ordered groups, membership and profile position; do not infer groups from body count."
+      ]
+    },
+    "variation_controls": [
+      "run_length_mm",
+      "group_count"
+    ],
+    "notes": "Ranges and domains are proposed research inputs, not verified native limits; fixture availability and operation success require native checks. Six groups are conditional on a healthy native fixture; the bound is not a supported-count claim."
+  },
+  "family:weldment:trim-extend": {
+    "controls": {
+      "run_length_mm": {
+        "type": "real",
+        "min": 100,
+        "max": 600,
+        "unit": "mm"
+      },
+      "gap_mm": {
+        "type": "real",
+        "min": 0,
+        "max": 8,
+        "unit": "mm"
+      },
+      "boundary_selection_count": {
+        "type": "integer",
+        "min": 1,
+        "max": 1,
+        "unit": "count"
+      }
+    },
+    "base": {
+      "run_length_mm": 200,
+      "gap_mm": 1,
+      "boundary_selection_count": 1
+    },
+    "constraints": [
+      {
+        "expr": "run_length_mm > 40 + 2 * gap_mm",
+        "source": "/family:weldment:trim-extend/setup/1"
+      }
+    ],
+    "fixed": {
+      "boundary_selection_count": 1,
+      "fixture_setup": [
+        "Create a horizontal square hollow member of run_length_mm and a perpendicular 40 mm outside-width tool member crossing at its midpoint; use 2 mm walls, coplanar centrelines and distinct target and tool.",
+        "Trim the horizontal member against the perpendicular member, keeping its origin-side half, with proposed clearance gap_mm. Record target, tool, retained side and corner treatment."
+      ]
+    },
+    "variation_controls": [
+      "run_length_mm",
+      "gap_mm"
+    ],
+    "notes": "Ranges and domains are proposed research inputs, not verified native limits; fixture availability and operation success require native checks. The midpoint tool width and two clearances leave positive retained length on the origin side; this is implied by the intended trimmed fixture."
+  },
+  "family:weldment:gusset": {
+    "controls": {
+      "run_length_mm": {
+        "type": "real",
+        "min": 100,
+        "max": 600,
+        "unit": "mm"
+      },
+      "thickness_mm": {
+        "type": "real",
+        "min": 1,
+        "max": 10,
+        "unit": "mm"
+      }
+    },
+    "base": {
+      "run_length_mm": 200,
+      "thickness_mm": 2
+    },
+    "constraints": [],
+    "fixed": {
+      "fixture_setup": [
+        "Create a perpendicular L frame of 40 mm square hollow members with 2 mm walls and a dimensioned run_length_mm horizontal leg. Identify two inside planar faces.",
+        "Add one triangular gusset on those faces with fixed nominal 25 mm legs and thickness thickness_mm. Record face identities, offsets and chosen side."
+      ]
+    },
+    "variation_controls": [
+      "run_length_mm",
+      "thickness_mm"
+    ],
+    "notes": "Ranges and domains are proposed research inputs, not verified native limits; fixture availability and operation success require native checks."
+  },
+  "family:weldment:end-cap": {
+    "controls": {
+      "run_length_mm": {
+        "type": "real",
+        "min": 100,
+        "max": 600,
+        "unit": "mm"
+      },
+      "thickness_mm": {
+        "type": "real",
+        "min": 1,
+        "max": 10,
+        "unit": "mm"
+      }
+    },
+    "base": {
+      "run_length_mm": 200,
+      "thickness_mm": 2
+    },
+    "constraints": [],
+    "fixed": {
+      "fixture_setup": [
+        "Make a straight horizontal square hollow member of run_length_mm, 40 mm outside width and 2 mm wall. Select its exposed far end and choose an outer flush cap with zero offset if offered.",
+        "Add one end cap of thickness thickness_mm; record selected end, side, offset/inset and merge setting."
+      ]
+    },
+    "variation_controls": [
+      "run_length_mm",
+      "thickness_mm"
+    ],
+    "notes": "Ranges and domains are proposed research inputs, not verified native limits; fixture availability and operation success require native checks."
+  },
+  "family:weldment:fillet-bead": {
+    "controls": {
+      "run_length_mm": {
+        "type": "real",
+        "min": 100,
+        "max": 600,
+        "unit": "mm"
+      },
+      "leg_size_mm": {
+        "type": "real",
+        "min": 1,
+        "max": 10,
+        "unit": "mm"
+      }
+    },
+    "base": {
+      "run_length_mm": 200,
+      "leg_size_mm": 2
+    },
+    "constraints": [],
+    "fixed": {
+      "fixture_setup": [
+        "Create two 12 mm thick plates forming a 90-degree T joint with a straight run_length_mm seam. Identify the adjacent faces and seam endpoints.",
+        "Add one continuous fillet bead of leg_size_mm on one specified seam side; record faces, endpoints, size, direction and solid versus cosmetic representation."
+      ]
+    },
+    "variation_controls": [
+      "run_length_mm",
+      "leg_size_mm"
+    ],
+    "notes": "Ranges and domains are proposed research inputs, not verified native limits; fixture availability and operation success require native checks."
+  },
+  "family:weldment:weld-bead": {
+    "controls": {
+      "run_length_mm": {
+        "type": "real",
+        "min": 100,
+        "max": 600,
+        "unit": "mm"
+      },
+      "bead_size_mm": {
+        "type": "real",
+        "min": 1,
+        "max": 10,
+        "unit": "mm"
+      },
+      "seam_selection_count": {
+        "type": "integer",
+        "min": 1,
+        "max": 1,
+        "unit": "count"
+      }
+    },
+    "base": {
+      "run_length_mm": 200,
+      "bead_size_mm": 2,
+      "seam_selection_count": 1
+    },
+    "constraints": [],
+    "fixed": {
+      "seam_selection_count": 1,
+      "fixture_setup": [
+        "Create two 12 mm thick plates meeting in an L joint with a straight run_length_mm seam. Identify the seam and adjacent face pair.",
+        "Use seam-selection mode only: select exactly one seam and no alternative face pair, then insert a continuous weld bead of bead_size_mm. Record process, side, symbol and representation. If this mode is unavailable, record unsupported."
+      ]
+    },
+    "variation_controls": [
+      "run_length_mm",
+      "bead_size_mm"
+    ],
+    "notes": "Ranges and domains are proposed research inputs, not verified native limits; fixture availability and operation success require native checks."
+  },
+  "family:weldment:groove-bead": {
+    "controls": {
+      "run_length_mm": {
+        "type": "real",
+        "min": 100,
+        "max": 600,
+        "unit": "mm"
+      },
+      "weld_size_mm": {
+        "type": "real",
+        "min": 1,
+        "max": 10,
+        "unit": "mm"
+      },
+      "groove_face_selection_count": {
+        "type": "integer",
+        "min": 2,
+        "max": 2,
+        "unit": "count"
+      }
+    },
+    "base": {
+      "run_length_mm": 200,
+      "weld_size_mm": 2,
+      "groove_face_selection_count": 2
+    },
+    "constraints": [],
+    "fixed": {
+      "groove_face_selection_count": 2,
+      "fixture_setup": [
+        "Create two separate 12 mm plates in a straight run_length_mm butt joint with 2 mm root opening and explicitly modelled symmetric 45-degree bevels where feasible; identify groove faces and seam.",
+        "Attempt groove-weld mode using exactly two groove faces and no alternative seam selection, recording groove type, weld_size_mm, side and representation. First create and rebuild an independent healthy control in this mode. If unavailable or the control fails, record unsupported/unresolved and do not count the negative case as refusal."
+      ]
+    },
+    "variation_controls": [
+      "run_length_mm",
+      "weld_size_mm"
+    ],
+    "notes": "Ranges and domains are proposed research inputs, not verified native limits; fixture availability and operation success require native checks."
+  }
+}
