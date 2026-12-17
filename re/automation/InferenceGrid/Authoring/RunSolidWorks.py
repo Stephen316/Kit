@@ -53,7 +53,7 @@ rows = [f"{len(data['documents'])} research documents, {len(data['holds'])} hold
 for source, item in data["documents"].items():
     rows.append(f"{source} -> {dest / item['directory'] / 'document.json'}")
     for candidate in item.get("radius_candidates",[]):
-        rows.append("  unverified fillet " + json.dumps(candidate))
+        rows.append("  fillet " + candidate["status"] + " " + json.dumps(candidate))
     if "radius" in item:
         rows.append("  independently checked radius rule " + json.dumps(item["radius"]["fields"]))
     if "projection" in item:

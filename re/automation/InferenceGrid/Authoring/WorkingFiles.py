@@ -187,7 +187,8 @@ def Run(inputs, run, reader, learning=None):
                             doc["radius"]=dict(rule=radius["rule"],proof=radius["publication"],**retry)
                         elif candidates:
                             doc["radius_candidates"]=candidates
-                            errors[doc["source"]]=", ".join(filter(None,[errors.get(doc["source"]),"fillet ownership or build unverified"]))
+                            if any(c["status"]!="native_field_match" for c in candidates):
+                                errors[doc["source"]]=", ".join(filter(None,[errors.get(doc["source"]),"fillet ownership or build unverified"]))
                         Save(output / doc["directory"] / "receipt.json", doc)
             report["experiments"] = {name:dict(status=row["status"], reason=row["reason"], cases=len(row["cases"]))
                                      for name,row in batch["experiments"].items()}

@@ -109,6 +109,9 @@ if __name__=="__main__":
             Qualify(spec["radius_owner"],batch,entry)
             from WorkingRadius import ProjectWorking
             ProjectWorking(entry)
+            if "comparison" in spec["radius_owner"]:
+                from CompareWorkingRadius import CompareWorking
+                CompareWorking(entry,spec["radius_owner"]["comparison"])
         except (ValueError,TypeError,KeyError,OSError,subprocess.SubprocessError) as exc:
             entry.update(status="held",reason=str(exc)[-500:])
     print(json.dumps(batch))
