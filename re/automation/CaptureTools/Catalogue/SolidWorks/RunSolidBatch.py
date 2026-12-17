@@ -44,6 +44,10 @@ def RunSolidBatch(Cases, OutputDirectory, HostConfig, Revision=None, WaitCheck=N
     Original = [ValidateSolid(CaseValue) for CaseValue in Cases]
     if Desktop is not None and any(CaseValue.get("prerequisites") for CaseValue in Original):
         raise ValueError("recipe input refused: desktop workers cannot order prerequisite cases")
+    if HostConfig.get("verification_mode") == "document_reopen" and any(
+        case.get("document_kind", "part") != "part" for case in Original
+    ):
+        raise ValueError("recipe input refused: document capture requires independent fresh processes")
     Prepared = PrepareBatch(Cases, OutputDirectory, PrerequisiteFiles=PrerequisiteFiles)
     Normal, CasePaths = Prepared["cases"], Prepared["outputs"]
     if "phase_seconds" not in HostConfig:

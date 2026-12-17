@@ -49,9 +49,15 @@ def VerifySolid(CaseValue, OutputDirectory, *, Routine=False):
     Receipt = loads((RecipePath / "receipt.json").read_bytes())
     Measurements = (RecipePath / "measurements.json").read_bytes()
     Report = loads(Measurements)
+    DocumentKind = CaseValue.get("document_kind", "part")
+    if DocumentKind != "part":
+        if (Routine or Report.get("document_kind") != DocumentKind
+            or Report.get("recipe_id") != RecipeKey
+            or loads((OutputPath / "ConfiguredCase.json").read_bytes()) != CaseValue):
+            raise ValueError("SOLIDWORKS document capture requires a matching fresh-process configuration")
     if "program" in CaseValue["options"] and (
-        Report["written_recipe_sha256"]
-        != CaseValue["options"]["program"]["recipe_sha256"]
+        (DocumentKind == "part" and Report["written_recipe_sha256"]
+         != CaseValue["options"]["program"]["recipe_sha256"])
         or Report["specifications_sha256"]
         != sha256(
             (
@@ -87,6 +93,8 @@ def VerifySolid(CaseValue, OutputDirectory, *, Routine=False):
         for PhaseName in ("first", "second")
     ]
     Desktop = not Routine and any(Owner.get("exit_method") == "owned_force_stop" for Owner in Owners)
+    if Desktop and DocumentKind != "part":
+        raise ValueError("document prerequisites require ordered fresh processes")
     if Desktop:
         from CaptureTools.Catalogue.SolidWorks.VerifyDesktopCatalogue import VerifyDesktopCatalogue
         VerifyDesktopCatalogue(OutputPath, Report, Owners, Lifetimes)
@@ -173,7 +181,12 @@ def VerifySolid(CaseValue, OutputDirectory, *, Routine=False):
         "native_owners": Owners,
         "native_lifetimes": Lifetimes,
     }
-    if "program" in CaseValue["options"]:
+    if DocumentKind != "part":
+        Accepted["recipe_scope"] = {
+            "document_kind": DocumentKind, "demonstrator_only": True,
+            "all_written_variations_verified": False,
+        }
+    elif "program" in CaseValue["options"]:
         Descriptor = KRecipeBuilders[RecipeKey]
         Accepted["recipe_scope"] = {
             "supported_variants": list(Descriptor["supported_variants"]),

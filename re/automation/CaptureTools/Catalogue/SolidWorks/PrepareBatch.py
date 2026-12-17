@@ -107,7 +107,10 @@ def CheckBatchPaths(CaseValue, CaseOutput):
     if "program" in CaseValue["options"]:
         Program = CaseValue["options"]["program"]
         Suffixes.extend(
-            "edit-" + Edit["parameter"] + "-" + (format(Edit["value"], ".17g") if type(Edit["value"]) in (int, float) else "0" * 128)
+            "edit-" + Edit["parameter"] + "-" + (
+                "changed" if CaseValue.get("document_kind", "part") != "part"
+                else format(Edit["value"], ".17g")
+            )
             for Edit in Program["edits"]
         )
         Suffixes.extend(Variant["name"] for Variant in Program["variants"])
