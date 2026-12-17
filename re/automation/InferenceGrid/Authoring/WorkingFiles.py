@@ -45,7 +45,19 @@ def ReadOne(source, search, target, strict, expected):
             properties=Properties(doc,source,expected)
         except (ValueError,TypeError,SyntaxError,KeyError,OSError) as exc:
             properties=dict(status="held",reason=str(exc)[:240])
-    print(json.dumps({"components":components,"property_read":properties,"diagnostics":len(findings),"findings":findings,"fillet_owners":owners,"revolve_owners":sweeps}))
+    cut=None
+    if strict and any(s.attributes.get("family_code")==458 and s.attributes.get("operation_code")==2
+                      for s in doc.feature_timeline):
+        sys.path.insert(0,str(Path(__file__).parent))
+        try:
+            from Independent.CutTermination import decode
+            raw=source.read_bytes()
+            if hashlib.sha256(raw).hexdigest()!=expected:
+                raise ValueError("working cut input changed")
+            cut=decode(raw)
+        except (ValueError,TypeError,KeyError,ImportError,OSError) as exc:
+            cut=dict(status="held",reason=str(exc)[:240])
+    print(json.dumps({"cut_read":cut,"components":components,"property_read":properties,"diagnostics":len(findings),"findings":findings,"fillet_owners":owners,"revolve_owners":sweeps}))
 
 
 def Save(path, value):
@@ -212,6 +224,11 @@ def Run(inputs, run, reader, learning=None):
             batch = json.loads(process.stdout)
             Save(run / "Challenges.json", batch)
             for doc in documents.values():
+                cut=batch["experiments"].get("P04",{})
+                if doc.get("cut_read") and cut.get("contract")=="conditional-cut":
+                    from Independent.WorkingCut import BindCut
+                    doc["cut_projection"]=BindCut(doc,cut)
+                    Save(output / doc["directory"] / "receipt.json",doc)
                 projected=batch.get("extrusions",{}).get("targets",{}).get(doc["sha256"])
                 if projected and Hash(Path(doc["source"]))==doc["sha256"]:
                     doc["extrusion_candidates"]=projected

@@ -34,7 +34,7 @@ def CutTokens(case):
     return tokens
 
 
-def conditional(args, db, baseline, record, control, missing, *, quiet=False, cache_directory=None):
+def conditional(args, db, baseline, record, control, missing, *, quiet=False, cache_directory=None, source_pins=()):
     evidence=json.loads(ReadBytes(ROOT/"re/automation/Acceptance/MeasuredSource/ConditionalCut.json"))
     original_record = LoadProof(db, evidence["baseline"], "P04")
     Require(not evidence["held"] and evidence["registry_admission"] is False
@@ -83,6 +83,14 @@ def conditional(args, db, baseline, record, control, missing, *, quiet=False, ca
         reference_baseline=evidence["baseline"],
         replay_revision=args.revision,replay_sha256=sha256(raw).hexdigest(),counts=current["counts"])
 
+    if source_pins:
+        matched={}
+        for item in current["matched"]:
+            for save in item["saves"]:
+                if save["source"] in source_pins:
+                    Require(save["source"] not in matched,"ambiguous retained cut source")
+                    matched[save["source"]]=save
+        proof["working_matches"]=matched
     if cache is not None:
         proof["replay_cache"] = cache
     return proof

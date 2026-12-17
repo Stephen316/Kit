@@ -70,6 +70,9 @@ def CutFindings(document_bytes, receipt):
             candidate = candidates.get(int(parts[3]))
             if candidate is not None:
                 candidate["evidence"].append(dict(path=issue["path"], reason=issue["reason"]))
+    for candidate in candidates.values():
+        candidate.update(working_path=receipt["source"],alternatives=["P04"],
+                         reason="conditional cut termination and depth require independent verification")
     return [candidate for candidate in candidates.values() if candidate["evidence"]]
 
 
@@ -113,7 +116,7 @@ def PlanWorkingCut(spec, findings, db, *, revision, state, groups, used, claimed
     Require(missing, "cut does not need conditional controls")
     args = SimpleNamespace(revision=revision, store=Path(spec["store"]))
     proof = conditional(args, db, baseline, record, control, missing, quiet=True,
-                        cache_directory=spec.get("p04_replay_cache"))
+                        cache_directory=spec.get("p04_replay_cache"),source_pins={f["source"] for f in findings})
 
     exclusions = set(used)
     for case in claimed:
@@ -153,3 +156,22 @@ def PlanWorkingCut(spec, findings, db, *, revision, state, groups, used, claimed
                 source=control["source"], observed=values, missing=missing, revision=revision,
                 baseline=baseline, validation=spec["validation_sha256"], snapshot=snapshot,
                 capture_revision=state["source_pin"], capture_authorized=False, native_acceptance="not_established")
+
+
+def BindCut(doc, replay):
+    value=doc["cut_read"]
+    if value.get("status")=="held":
+        return value
+    pin=doc["sha256"]
+    owners=[f for f in replay["findings"] if f["source"]==pin and f["document"]==doc["document"]
+            and f["object_id"]==value["owner"] and f["feature"]["termination_code"]==value["end_condition"]]
+    if len(owners)!=1 or sha256(Path(doc["source"]).read_bytes()).hexdigest()!=pin:
+        return dict(status="held",reason="cut source or owner not uniquely bound")
+    match=replay.get("working_matches",{}).get(pin)
+    if match and any(match.get(k)!=v for k,v in value.items()):
+        return dict(status="held",reason="working and retained cut fields differ")
+    return dict(status="retained_native_match" if match else "provisional",owner=owners[0]["owner"],
+                termination="blind" if value["end_condition"]==0 else "through_all",
+                depth_m=value["depth_m"],source=pin,replay=replay["replay_sha256"],
+                checkpoint=match["checkpoint"] if match else None,registry_admission=False,
+                native_acceptance="not_established")

@@ -66,6 +66,8 @@ for source, item in data["documents"].items():
         rows.append("  independently checked sweep rule " + json.dumps(item["sweep"]["fields"]))
     if "radius" in item:
         rows.append("  independently checked radius rule " + json.dumps(item["radius"]["fields"]))
+    if "cut_projection" in item:
+        rows.append("  cut " + json.dumps(item["cut_projection"]))
     if "projection" in item:
         rows.append("  " + item["projection"]["learning"] + " " + json.dumps(item["projection"]["fields"]))
 rows.extend(["", "Holds"])
