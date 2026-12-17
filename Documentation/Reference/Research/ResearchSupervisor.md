@@ -553,3 +553,5 @@ Omit the comparison report to enable [automatic radius evidence selection](../..
 [Automatic radius reservation](../../Changes/Research/Workers/SolidWorks/Documents/AutomaticRadiusReservation.md) removes the need to enter a learned digest in advance.
 
 [Midplane sweep learning](../../Changes/Research/Workers/SolidWorks/Documents/MidplaneSweepLearning.md) uses the guarded pair workflow for revolve angles.
+
+[Working sweep comparisons](../../Changes/Research/Workers/SolidWorks/Documents/WorkingSweepComparisons.md) identify native comparisons and validation replays in the same batch.
