@@ -13,10 +13,22 @@ using SolidWorks.Interop.sldworks;
 
 public sealed partial class SolidWorksCapture
 {
+    static T SketchInterface<T>(object Value) where T:class
+    {
+        var Result=Value as T;
+        if(Result==null) throw new InvalidOperationException("Missing native sketch interface "+typeof(T).Name);
+        return Result;
+    }
+
+    static T OptionalSketchInterface<T>(object Value) where T:class
+    {
+        return Value as T;
+    }
+
     Dictionary<string,object> SketchMeasure(IModelDoc2 Document,string Label,Dictionary<string,object> Program)
     {
         var Reading=Measure(Document,Label,false);
-        Reading["surface_body_count"]=Array(((IPartDoc)Document).GetBodies2(1,false)).Length;
+        Reading["surface_body_count"]=Array(SketchInterface<IPartDoc>(Document).GetBodies2(1,false)).Length;
         var Tree=new List<object>(); var Sketches=new List<object>();
         foreach(var Feature in Features(Document)) {
             bool Warning=false; int Error=Feature.GetErrorCode2(out Warning);
@@ -25,10 +37,10 @@ public sealed partial class SolidWorksCapture
                 "dimensions",Dimensions(Feature).Select(Dimension=>Row("name",Dimension.Name,"full_name",Dimension.FullName,
                 "driven_state",Dimension.DrivenState,"system_value",Dimension.SystemValue)).ToArray()));
             if(Feature.GetTypeName2()!="ProfileFeature") continue;
-            var Sketch=(ISketch)Feature.GetSpecificFeature2(); var Inverse=Sketch.ModelToSketchTransform.IInverse();
+            var Sketch=SketchInterface<ISketch>(Feature.GetSpecificFeature2()); var Inverse=Sketch.ModelToSketchTransform.IInverse();
             var Entities=new List<object>();
             foreach(var Segment in Array(Sketch.GetSketchSegments()).Cast<ISketchSegment>()) {
-                var Line=Segment as ISketchLine; var Arc=Segment as ISketchArc;
+                var Line=OptionalSketchInterface<ISketchLine>(Segment); var Arc=OptionalSketchInterface<ISketchArc>(Segment);
                 Check(Line!=null || Arc!=null,"Unexpected native sketch entity type");
                 var Entity=Row("kind",Line!=null?"line":Arc.IsCircle()!=0?"circle":"arc","id",Segment.GetID(),
                     "type",Segment.GetType(),"construction",Segment.ConstructionGeometry,"length_mm",Segment.GetLength()*1000);
@@ -45,12 +57,13 @@ public sealed partial class SolidWorksCapture
                 }
                 Entities.Add(Entity);
             }
-            int SupportType=0; var Support=Sketch.GetReferenceEntity(ref SupportType) as IFeature;
+            int SupportType=0; var Support=OptionalSketchInterface<IFeature>(Sketch.GetReferenceEntity(ref SupportType));
             int Regions=Sketch.GetSketchRegionCount(); object Area=null;
             if(Regions>0) {
                 Document.ClearSelection2(true); Check(Feature.Select2(false,0),"Select closed sketch for section measurement");
                 var Section=Document.Extension.GetSectionProperties2(new object[]{Feature}) as double[];
-                Check(Section!=null && Section.Length>1 && Section[0]==0,"Native closed sketch section measurement failed");
+                if(Section==null || Section.Length<2 || !Section[0].Equals(0.0))
+                    throw new InvalidOperationException("Native closed sketch section measurement failed");
                 Area=Section[1]*1e6; Document.ClearSelection2(true);
             }
             Sketches.Add(Row("name",Feature.Name,"support_type",SupportType,"support_name",Support==null?null:Support.Name,

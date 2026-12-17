@@ -79,6 +79,6 @@ public sealed partial class SolidWorksCapture
             && new[]{"baseline","units-inch"}.Contains(TextValue(Options,"variant")),"Unsupported standalone sketch options");
         var Profile=MapValue(Program["profile"]); var Params=MapValue(Case["parameters"]); var Compiled=MapValue(Profile["parameters"]);
         Check(TextValue(Case,"recipe")==TextValue(Profile,"recipe") && Params.Count==Compiled.Count,"Sketch case identity or controls differ");
-        foreach(var Param in Compiled) Check(NumberValue(Params,Param.Key)==NumberValue(Compiled,Param.Key),"Sketch case driver differs from its program");
+        foreach(var Param in Compiled) Check(NumberValue(Params,Param.Key).Equals(NumberValue(Compiled,Param.Key)),"Sketch case driver differs from its program");
     }
 }
