@@ -3,7 +3,8 @@ import sys,json
 from pathlib import Path
 root=Path.cwd()/'re/automation'
 sys.path[:0]=[str(root),str(root/'InferenceGrid/Authoring')]
-from OperationFields import Require
+def Require(ok,message):
+    if not ok: raise ValueError(message)
 from Records import digest
 from tempfile import TemporaryDirectory
 def Replay(requests):
