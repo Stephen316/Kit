@@ -1,6 +1,6 @@
 # SOLIDWORKS structure and missing-field references
 
-The [saved-file structure reference](../../Reference/Research/SolidworksSavedFileStructure.md) brings bounded existing evidence about part units, tolerances, materials, properties, configurations, equations and table defaults into maintained documentation. It distinguishes those defaults from the unknown design-table and drawing-table grammars. The [missing-field inventory](../../Reference/Research/SolidworksMissingFieldInventory.md) records scope, stage, priority and proposed evidence, including dropped candidates and the corrected principal-support timestamp classification.
+The [saved-file structure reference](../../../Reference/Research/SolidworksSavedFileStructure.md) brings bounded existing evidence about part units, tolerances, materials, properties, configurations, equations and table defaults into maintained documentation. It distinguishes those defaults from the unknown design-table and drawing-table grammars. The [missing-field inventory](../../../Reference/Research/SolidworksMissingFieldInventory.md) records scope, stage, priority and proposed evidence, including dropped candidates and the corrected principal-support timestamp classification.
 
 This is an offline documentation review of existing sources, not new binary measurement, an implementation, a native acceptance result or a complete format specification. Historical writer findings do not authorize donor-backed or production SOLIDWORKS output. The linked sources retain their original revision and profile limits.
 
