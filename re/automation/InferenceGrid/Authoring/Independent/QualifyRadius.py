@@ -36,6 +36,9 @@ def Qualify(profile, batch, entry):
         tokens.update(fresh)
         checks.append((raw,case))
     Require(tokens.isdisjoint(trial["exposure"]), "radius validation overlaps learning")
+    from convert.adapters.solidworks import SldprtArchive
+    from hashlib import sha256
+    streams=set(trial["exposure"])
     receipts, seen = [], set(trial["sources"])
     for index,(raw,case) in enumerate(checks):
         folder = root / str(index)
@@ -46,6 +49,10 @@ def Qualify(profile, batch, entry):
             discriminator="Verify frozen fillet radius binding and copies across edits and variants " + trial["rule"]))
         Require(report["case"] == case, "different native challenge")
         sources = {a["file"]:Path(a["path"]).read_bytes() for a in report["archives"]}
+        current = {"resolved:"+sha256(SldprtArchive.from_bytes(data).streams["Contents/Config-0-ResolvedFeatures"]).hexdigest()
+                   for data in sources.values()}
+        Require(streams.isdisjoint(current), "radius validation stream overlap")
+        streams.update(current)
         rows = Examples(report["measurements"],sources,digest(report),repair=True)
         values = Verify(trial["candidate"]["plan"],rows)
         Require(len({r["observed"]["radius_m"] for r in rows}) >= 2, "missing radius edit")
@@ -53,6 +60,9 @@ def Qualify(profile, batch, entry):
             Require(value["source"] not in seen and set(trial["candidate"]["mirror_deltas"]) <=
                     set(value["fields"]["radius_m"]["mirror_deltas"]), "duplicate save or radius disagreement")
             seen.add(value["source"])
+            if any(f["source"]==value["source"] for f in entry["findings"]):
+                trial["retries"][value["source"]]=dict(fields=value["fields"],checkpoint=value["checkpoint"],
+                    native=digest(report),exposure="validation_replay")
         receipts.append(dict(report=digest(report), matches=values))
     path = root / "Qualified.json"
     proof = dict(freeze=digest(frozen), candidate=trial["candidate"], receipts=receipts)

@@ -57,6 +57,16 @@ def Compile(spec, requests, db):
             entry["reason"]="no verified control"
             continue
         try:
+            profile=spec.get("radius_owner") if recipe=="fillet-constant" else None
+            if profile and (Path(profile["directory"])/"Frozen.json").exists():
+                from WorkingRadius import RadiusTrial
+                from ProgressCapture import Read
+                sys.path.insert(0,str(Path(record["reader"])/"src"))
+                Guard(supervisor,snapshot,row[2]["feature"],recipe)
+                proof=Path(profile["directory"])/"Qualified.json"
+                entry["inference"]=RadiusTrial(groups,findings,spec["build"],Read(proof) if proof.exists() else None)
+                entry.update(status="reserved",reason="checking radius reservation")
+                continue
             cases = choose(row,used)
             Require(cases,"no fresh control")
             for candidate in cases:
@@ -95,6 +105,7 @@ if __name__=="__main__":
     if "radius_owner" in spec and "inference" in entry:
         from QualifyRadius import Qualify
         try:
+            batch["capture_authorized"]="reserved radius pair only"
             Qualify(spec["radius_owner"],batch,entry)
         except (ValueError,TypeError,KeyError,OSError,subprocess.SubprocessError) as exc:
             entry.update(status="held",reason=str(exc)[-500:])
