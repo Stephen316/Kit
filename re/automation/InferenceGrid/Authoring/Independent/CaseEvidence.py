@@ -60,9 +60,11 @@ def Observe(raw, reopened):
 
 # accepted controller objects bind measurements and archives before validation
 def CaseEvidence(row):
-    from convert.adapters.solidworks import SldprtArchive
+    return BindSamples(row,Retained(row, observer=Observe))
 
-    samples = Retained(row, observer=Observe)
+
+def BindSamples(row,samples):
+    from convert.adapters.solidworks import SldprtArchive
     Require(len(samples) >= 3, "missing baseline and edited saves")
     checkpoints = {s["checkpoint"] for s in samples}
     Require(len(checkpoints) == 1 and len({s["source"] for s in samples}) == len(samples),

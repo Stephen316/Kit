@@ -6,7 +6,7 @@ import json
 from pathlib import Path
 import sys
 
-from CaseEvidence import CaseEvidence
+from SketchOnlyEvidence import TimelineCase
 from OperationFields import ReadBytes, Require
 from ReplayRetained import SourceKey
 from Records import digest
@@ -49,7 +49,7 @@ def Fit(groups,training,build):
         count=0
         for key,row in sorted(rows[recipe],key=lambda pair:pair[0])[:8]:
             try:
-                case=CaseEvidence(row)
+                case=TimelineCase(row)
                 tokens=set(case["tokens"])
                 Require(tokens<=training and used.isdisjoint(tokens),"unexposed or overlapping control")
                 baseline,=[s for s in case["samples"] if s["file"].lower().endswith("-baseline-a.sldprt")]
