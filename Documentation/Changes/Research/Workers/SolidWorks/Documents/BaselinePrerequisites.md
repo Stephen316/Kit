@@ -1,0 +1,5 @@
+# Baseline prerequisites for document capture
+
+Supply a verified earlier save through the existing PrerequisiteFiles mapping. Each source must be named [recipe]-solidworks-baseline-a or [recipe]-solidworks-baseline-b with the exact .SLDPRT or .SLDASM extension for its kind. Preparation still checks the configuration, receipt and file hash. Python rechecks the copied name and bytes before dispatch. The configured host enforces the same naming rule.
+
+Run the SolidWorks CheckDocumentContract.py process check. A synthetic edit with a matching receipt passed before this change. The updated check accepted both baseline names, refused the edit before creating output, and rejected copied edit names for both demonstrators. The assembly and drawing checks covered four and seven archives respectively and eight refusals each. The installed interop compile-only host accepted the five-case batch and refused an edit name with unchanged bytes. No native capture ran. This does not schedule dependencies or establish native acceptance.

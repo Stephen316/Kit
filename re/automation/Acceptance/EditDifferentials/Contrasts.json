@@ -1,0 +1,98 @@
+{
+  "contrasts": [
+    {
+      "contradictions": [],
+      "encoding": "float64le",
+      "evidence_sha256": "082866fe421babf72a43e9c282acd36b8409cf3673d8c8c7a62c10c6deaa9cbc",
+      "next_action": "distinct_control_or_loader_evidence_required",
+      "parameter": "angle_deg",
+      "qualified": false,
+      "recipe": "draft-neutral",
+      "remaining": [
+        [
+          26,
+          1073
+        ],
+        [
+          26,
+          1611
+        ]
+      ],
+      "results": {
+        "solidworks:0041ee77095ad0ae": "c79679b683d73685325f8359ae35c915f1ef0394e4331b6cfbec928bebf81aca",
+        "solidworks:26dbdd21ed3f1436": "919c9509c269f834d2ea38a46ed630f0893ffb6593320d44eae60efe862db099",
+        "solidworks:6fae1496e59450de": "d76245286816d1eb0277e553a78ebc317661fd845e511e473ddd548179e7425c"
+      },
+      "seed": "solidworks:0041ee77095ad0ae",
+      "steps": [],
+      "transform": "radians"
+    }
+  ],
+  "discovery": {
+    "solidworks:0041ee77095ad0ae": {
+      "candidates": 20,
+      "matches": [
+        [
+          26,
+          1073
+        ],
+        [
+          26,
+          1611
+        ]
+      ],
+      "original": "ce72594323eaaf251a2255885ef7800d49cbbce59b3a1678726c28c903cb328f",
+      "result": "c79679b683d73685325f8359ae35c915f1ef0394e4331b6cfbec928bebf81aca",
+      "sources": {
+        "baseline-a": "17218d246f7e6949bb4a00cd3d17be9226fe5fa6526eee12315b56d490db5400",
+        "baseline-b": "91224b458cee548ae0b0dfa873d5a0dfed3da365994d562586f149f0d9bcb31e",
+        "edit-angle_deg-3.675": "d2ed8aa4cbf5200d9932c372c457e7a777f32ca4ecdcd0264cedbe4b98ef38cd",
+        "units-inch": "21f5f946bdda67197bac413b6642cf09b486afc7f1c4a218d3abd37989082d00"
+      }
+    },
+    "solidworks:26dbdd21ed3f1436": {
+      "candidates": 17,
+      "matches": [
+        [
+          26,
+          1073
+        ],
+        [
+          26,
+          1611
+        ]
+      ],
+      "original": "781bb37fe9dd4672b45a81d4f543075f63c4f7ebd1c211ee5ef621589ee3d559",
+      "result": "919c9509c269f834d2ea38a46ed630f0893ffb6593320d44eae60efe862db099",
+      "sources": {
+        "baseline-a": "1c51fcdf922393ad0320fb308e8877bb5e6dcabd296269b42c431e091ff80a57",
+        "baseline-b": "8ec14c0d7d6e7448291368a670c78442af55c963e1a3c3378f77f20b86e824eb",
+        "edit-angle_deg-5.25": "20a8e81a76701c75c014ab7b2da6cb6855d56f1a9bdccbd578e80427ca848e04",
+        "units-inch": "2e63117c2c9748f3735b6a3922ef8b5eb3caeee9c8c6bc16d11aeb2e11a3ef49"
+      }
+    },
+    "solidworks:6fae1496e59450de": {
+      "candidates": 23,
+      "matches": [
+        [
+          26,
+          1073
+        ],
+        [
+          26,
+          1611
+        ]
+      ],
+      "original": "3869d559a7bf9be4c86d5ee27be9f026ba450a1fc1ba5715a38418b80922b63f",
+      "result": "d76245286816d1eb0277e553a78ebc317661fd845e511e473ddd548179e7425c",
+      "sources": {
+        "baseline-a": "f356f63c0da009e347467300587dee851ea0d5883c031d43557995d2030fd4f6",
+        "baseline-b": "ce606d156912c7380fee0d600ebecf6f996b533b22cb634688d7543ca88dc261",
+        "edit-angle_deg-6.825": "1f814c0ba7ada53bec47d2201b52f1a1f227c4e08470aeec556414dcc47454e4",
+        "units-inch": "f39a2bb7e083f665df33e29a40c33578734e8a65e534867b34cfe03c8fc97f61"
+      }
+    }
+  },
+  "revision": "d2b2892c72f56e7212d11c8782d5f2626abe2c75",
+  "saves": 12
+}

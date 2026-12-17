@@ -17,14 +17,23 @@ from CaptureTools.Catalogue.Recipes.RecipeVariants import RecipeVariants
 
 # native programs are reproducible typed consequences of exact recipes and cannot be supplied as executable overrides
 def CompileRecipe(CaseValue):
+    try:
+        return CompileValidatedRecipe(CaseValue)
+    except (ValueError, TypeError, KeyError, OverflowError) as Error:
+        if str(Error).startswith("recipe input refused:"):
+            raise
+        raise ValueError(f"recipe input refused: {Error}") from Error
+
+
+def CompileValidatedRecipe(CaseValue):
     Normal, Descriptor = RecipeRules(CaseValue)
-    if RecipeHash(Normal["recipe"]) != Descriptor["written_recipe_sha256"]:
+    if "document_kind" not in Descriptor and RecipeHash(Normal["recipe"]) != Descriptor["written_recipe_sha256"]:
         raise ValueError(
             "written recipe source changed without reviewed executable binding"
         )
     Program = RecipeProgram(Normal, Descriptor)
     Program["edits"] = RecipeEdits(Normal, Descriptor)
-    Program["variants"] = RecipeVariants(Normal, Descriptor)
+    Program["variants"] = [] if "document_kind" in Descriptor else RecipeVariants(Normal, Descriptor)
     Supplied = CaseValue.get("options", {})
     if "program" in Supplied and dumps(
         Supplied["program"],

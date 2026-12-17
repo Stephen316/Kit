@@ -13,28 +13,42 @@ from ReaderEvidence import reader_evidence
 
 
 # fresh native samples must exercise the public reader and retain every unresolved field
-def DecodeCapture(Content, Application, NameValue):
+def DecodeCapture(Content, Application, NameValue, *, parts=None, components=None):
     from convert import open_document
 
     FormatValue = {"fusion": "fusion.f3d", "solidworks": "solidworks.sldprt"}[
         Application
     ]
-    try:
-        Document = open_document(
+    if Application == "solidworks":
+        suffix = NameValue.lower().rsplit(".", 1)[-1]
+        if suffix == "slddrw":
+            return {
+                "file": NameValue,
+                "source_sha256": sha256(Content).hexdigest(),
+                "status": "unsupported",
+                "reason": "SOLIDWORKS drawing semantics are unsupported by the public reader",
+            }, None
+        if suffix == "sldasm":
+            FormatValue = "solidworks.sldasm"
+    def read():
+        if parts is not None:
+            from InferenceGrid.Authoring.AssemblyInputs import LinkedDocument
+            if FormatValue != "solidworks.sldasm":
+                raise ValueError("component dependencies require an assembly")
+            return LinkedDocument(Content, parts, components)
+        if FormatValue == "solidworks.sldasm":
+            raise ValueError("assembly capture requires authenticated component dependencies")
+        return open_document(
             Content,
             source_format=FormatValue,
             strict=Application == "solidworks",
             include_brep=False,
             include_tessellation=False,
         )
-        Neutral = Document.to_json(indent=None)
-        Repeated = open_document(
-            Content,
-            source_format=FormatValue,
-            strict=Application == "solidworks",
-            include_brep=False,
-            include_tessellation=False,
-        ).to_json(indent=None)
+
+    try:
+        Neutral = read().to_json(indent=None)
+        Repeated = read().to_json(indent=None)
         if Neutral != Repeated:
             raise ValueError("public reader produced different neutral bytes on repeat")
     except (ValueError, TypeError, RuntimeError, NotImplementedError) as ErrorValue:
@@ -54,6 +68,8 @@ def DecodeCapture(Content, Application, NameValue):
         "neutral_sha256": sha256(Neutral.encode("utf-8")).hexdigest(),
         "status": "unresolved" if Issues else "read",
         "deterministic": True,
+        **({"component_sha256": sorted(row["sha256"] for row in components),
+            "translation_matches": len(components)} if parts is not None else {}),
         "portable_complete": Evidence["portable_complete"],
         "native_acceptance": Evidence["native_acceptance"],
         "counts": Evidence["counts"],

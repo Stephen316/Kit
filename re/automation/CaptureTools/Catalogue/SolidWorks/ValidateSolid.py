@@ -38,10 +38,13 @@ def ValidateSolid(CaseValue):
         "recipe",
         "parameters",
         "options",
+        "document_kind",
+        "prerequisites",
     }:
         raise ValueError("invalid SOLIDWORKS authoring case fields")
     RecipeKey = CaseValue.get("recipe")
-    if not isinstance(RecipeKey, str) or RecipeKey not in KDefaultParams:
+    if (not isinstance(RecipeKey, str) or RecipeKey not in KDefaultParams
+        or "document_kind" in CaseValue or "prerequisites" in CaseValue):
         return CompileRecipe(CaseValue)
     Overrides = CaseValue.get("parameters", {})
     if (

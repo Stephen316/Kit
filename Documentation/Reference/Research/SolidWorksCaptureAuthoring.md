@@ -18,6 +18,12 @@ For discovery use P01, P03, and P04. Keep P02 reserved for circular-sketch quali
 
 The original capture record documents the independently authored fixtures and their measured results. The checked-in launcher received a static syntax check after its paths were made configurable. [SOLIDWORKS capture entry](../../Changes/Research/SolidWorksPairedCaptures.md)
 
+## Recipe compiler compatibility
+
+Before changing recipe compilation, capture the existing default-case outputs
+and compare them after the change. The [comparison guide](../../Changes/Research/Automation/CaptureRecipeCompilationComparison.md)
+describes the command, optional assembly and drawing demonstrators, and its limits.
+
 ## Queued circular readback
 
 Use the existing installation configuration and a dedicated licensed Windows desktop with SOLIDWORKS build `34.4.1.1011`.
@@ -42,3 +48,49 @@ Changed helper bytes fail admission before queued native work.
 These observations remain unqualified research evidence.
 P02 qualification requires independent evidence admission and the frozen-rule protocol.
 See [the A08f change](../../Changes/Research/Workers/SolidWorks/CircularReadbackQueue.md) for process verification and the native build prerequisite.
+
+## Document demonstrators
+
+Run `python re/automation/CaptureTools/Catalogue/SolidWorks/CheckDocumentContract.py`
+for an offline check of batch preparation and synthetic observations. It uses
+a temporary directory and never starts CAD. Supply a short temporary root on
+Windows if the native path limit is exceeded.
+
+The assembly and drawing demonstrators use pre-existing part saves with
+matching case identities and receipts. Pass PrerequisiteFiles to RunSolidBatch
+on an existing authorized fresh-process lane. Desktop and routine modes are
+refused. These demonstrators have no autonomous catalogue assignment.
+See [document verification](../../Changes/Research/Workers/SolidWorks/Documents/DocumentVerification.md).
+
+For assembly and drawing prerequisites, use a [verified baseline save](../../Changes/Research/Workers/SolidWorks/Documents/BaselinePrerequisites.md) from the earlier capture. Edited archives share the receipt and are ineligible.
+
+Use [document stage selection](../../Changes/Research/Workers/SolidWorks/Documents/DocumentStages.md) to plan shared prerequisites and resume dependent cases from the same verified capture history.
+
+For the two discovery demonstrators, see [controller submission and resume](../../Changes/Research/Workers/SolidWorks/Documents/DocumentCaptureJobs.md). Schema version 2 schedules shared parts and restores pinned document dependencies without using archived host paths.
+
+## Assembly replay
+
+Discovery requests containing the assembly demonstrator automatically forward
+part evidence to the decoder. Inspect component_sha256 and translation_matches
+per save alongside unresolved findings. The [two-component replay](../../Changes/Research/Workers/SolidWorks/Documents/CapturedAssemblyLinks.md)
+requires accepted fresh reopen measurements and preserves unqualified status.
+
+## Comparing part edits
+
+Inspect edit_differentials in the completed catalogue.decode records for
+stable byte ranges and exact numeric matches. A needs_independent_counterexample
+result requires more evidence. See [edit comparison and offline replay](../../Changes/Research/Workers/SolidWorks/Documents/EditDifferentials.md).
+
+## Selecting retained challenges
+
+Only discovery part batches collect edit differentials. Inspect edit_contrasts
+in CatalogueResult.json for retained exclusions, conflicting evidence and
+the next required experiment. [Selection rules](../../Changes/Research/Workers/SolidWorks/Documents/EditContrasts.md)
+describe the limits. No selection promotes a decoder rule.
+
+## Existing operation projections
+
+For tied draft angles the discovery worker consults the retained operation
+reader. Inspect operation_field and reader_location alongside remaining
+candidates in edit_contrasts. [Projection evidence](../../Changes/Research/Workers/SolidWorks/Documents/RetainedEditProjection.md)
+covers the already exposed controls only.

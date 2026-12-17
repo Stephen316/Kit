@@ -7,12 +7,18 @@
 # to you under it immediately and permanently.
 
 from math import isfinite
+from pathlib import PurePosixPath, PureWindowsPath
+import re
 
-from CaptureTools.Catalogue.Recipes.RecipeRegistry import KRecipeBuilders
+from CaptureTools.Catalogue.Recipes.RecipeRegistry import KRecipeBuilders, KDocumentBuilders
 
 
 # compilation never interprets prose or accepts controls absent from the reviewed executable descriptor
 def RecipeRules(CaseValue):
+    if isinstance(CaseValue, dict) and CaseValue.get("recipe") in KDocumentBuilders:
+        return DocumentRules(CaseValue)
+    if isinstance(CaseValue, dict) and CaseValue.get("document_kind", "part") == "part":
+        CaseValue = {Key: Value for Key, Value in CaseValue.items() if Key != "document_kind"}
     if not isinstance(CaseValue, dict) or set(CaseValue) - {
         "recipe",
         "parameters",
@@ -81,3 +87,77 @@ def RecipeRules(CaseValue):
         "parameters": Parameters,
         "options": {"basis": Basis, "direction": Direction, "variant": Variant},
     }, Descriptor
+
+
+def TypedValue(Name, Specification, Value):
+    Kind = Specification["type"]
+    if isinstance(Value, dict) and set(Value) == {"type", "value"}:
+        if Value["type"] != Kind:
+            raise ValueError(f"parameter {Name} has the wrong type")
+        Value = Value["value"]
+    if Kind in ("real", "integer"):
+        if type(Value) not in ((int, float) if Kind == "real" else (int,)) or not isfinite(Value):
+            raise ValueError(f"parameter {Name} requires a finite {Kind}")
+        Lower, Upper = Specification["domain"]
+        if not Lower <= Value <= Upper:
+            raise ValueError(f"parameter {Name} is outside its domain")
+        return float(Value) if Kind == "real" else Value
+    if Kind == "boolean":
+        Valid = type(Value) is bool
+    elif Kind == "enum":
+        Valid = isinstance(Value, str) and Value in Specification["choices"]
+    elif Kind == "text":
+        Valid = isinstance(Value, str) and bool(Value.strip()) and len(Value) <= 128 and Value.isprintable()
+    elif Kind == "document":
+        Valid = isinstance(Value, dict) and set(Value) == {"recipe", "case", "role", "kind"}
+        if Valid:
+            Valid = all(isinstance(Value[Key], str) and re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._+-]{0,127}", Value[Key]) for Key in ("recipe", "case"))
+            Valid = Valid and Value["role"] == Specification["role"] and Value["kind"] == Specification["kind"]
+    else:
+        raise ValueError(f"parameter {Name} has an unsupported type")
+    if not Valid:
+        raise ValueError(f"parameter {Name} has an invalid {Kind} value")
+    return {"type": Kind, "value": Value}
+
+
+def DocumentRules(CaseValue):
+    if set(CaseValue) - {"recipe", "document_kind", "parameters", "options", "prerequisites"}:
+        raise ValueError("unknown document recipe fields")
+    Descriptor = KDocumentBuilders[CaseValue["recipe"]]
+    Kind = Descriptor["document_kind"]
+    if CaseValue.get("document_kind", Kind) != Kind:
+        raise ValueError("document kind does not match recipe")
+    Overrides = CaseValue.get("parameters", {})
+    Specs = Descriptor["parameters"]
+    if not isinstance(Overrides, dict) or set(Overrides) - Specs.keys():
+        raise ValueError("unknown document recipe parameter")
+    Options = CaseValue.get("options", {})
+    if not isinstance(Options, dict) or set(Options) - {"program"}:
+        raise ValueError("unknown document recipe option")
+    Parameters = {Name: TypedValue(Name, Spec, Overrides.get(Name, Spec["default"])) for Name, Spec in Specs.items()}
+    Prerequisites = []
+    for Name, Spec in Specs.items():
+        if Spec["type"] == "document" and Parameters[Name]["value"] not in Prerequisites:
+            Prerequisites.append(Parameters[Name]["value"].copy())
+    for Name, Spec in Specs.items():
+        if Spec["type"] == "document" and "edit" in Spec:
+            Edited = TypedValue(Name, Spec, Spec["edit"])
+            if Edited != Parameters[Name] and Edited["value"] not in Prerequisites:
+                Prerequisites.append(Edited["value"].copy())
+    Supplied = CaseValue.get("prerequisites", Prerequisites)
+    if not isinstance(Supplied, list) or len(Supplied) != len(Prerequisites):
+        raise ValueError("document prerequisites do not match parameters")
+    for Expected, Actual in zip(Prerequisites, Supplied):
+        if not isinstance(Actual, dict) or set(Actual) not in (set(Expected), set(Expected) | {"file", "sha256"}) or any(Actual.get(Key) != Value for Key, Value in Expected.items()):
+            raise ValueError("document prerequisites do not match parameters")
+        if "file" in Actual:
+            File = Actual["file"]
+            Digest = Actual["sha256"]
+            if (not isinstance(File, str) or not File or not isinstance(Digest, str)
+                or not re.fullmatch(r"[0-9a-f]{64}", Digest)
+                or File in (".", "..")
+                or PurePosixPath(File).is_absolute() or PureWindowsPath(File).is_absolute()
+                or PureWindowsPath(File).drive or ".." in PurePosixPath(File).parts
+                or ".." in PureWindowsPath(File).parts):
+                raise ValueError("invalid resolved document prerequisite")
+    return {"recipe": CaseValue["recipe"], "document_kind": Kind, "parameters": Parameters, "prerequisites": Supplied, "options": {}}, Descriptor

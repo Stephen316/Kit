@@ -1,0 +1,136 @@
+// SPDX-License-Identifier: LicenseRef-PolyForm-Strict-1.0.0
+// SPDX-FileCopyrightText: Copyright (c) 2026 Odin Glynn-Martin, Stephen Harcourt, James Harcourt
+//
+// This SPDX license identifier and copyright notice must not be
+// removed, altered, or obscured. Doing so is a material breach of
+// the PolyForm Strict License 1.0.0 and voids all licenses granted
+// to you under it immediately and permanently.
+
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using SolidWorks.Interop.sldworks;
+
+public sealed partial class SolidWorksCapture
+{
+    string AssemblyDependency(string ConfigurationPath, Dictionary<string,object> Parameters, string Parameter)
+    {
+        CheckPrerequisites(ConfigurationPath);
+        var Configuration=Json.Deserialize<Dictionary<string,object>>(File.ReadAllText(ConfigurationPath));
+        var Value=MapValue(MapValue(Parameters[Parameter])["value"]);
+        var Entries=Array(Configuration["prerequisites"]).Cast<Dictionary<string,object>>().Where(Entry=>
+            new[]{"recipe","case","role","kind"}.All(Key=>TextValue(Entry,Key)==TextValue(Value,Key))).ToArray();
+        Check(Entries.Length==1 && TextValue(Value,"role")=="component" && TextValue(Value,"kind")=="part", "Assembly component does not resolve uniquely to a pinned part");
+        return PinnedInputPath(ConfigurationPath,TextValue(Entries[0],"file"));
+    }
+
+    void ActivateAssembly(IModelDoc2 Document)
+    {
+        int Error=0;
+        var Activated=NativeAs<IModelDoc2>(app.ActivateDoc3(Document.GetTitle(),false,0,ref Error));
+        Check(Activated!=null && Error==0 && Activated.GetTitle()==Document.GetTitle(),"Activate owned assembly");
+    }
+
+    IModelDoc2 BuildAssembly(string ConfigurationPath, Dictionary<string,object> Parameters)
+    {
+        string First=AssemblyDependency(ConfigurationPath,Parameters,"first_component"), Second=AssemblyDependency(ConfigurationPath,Parameters,"second_component");
+        Check(!String.Equals(First,Second,StringComparison.OrdinalIgnoreCase),"Assembly requires distinct component files");
+        string Template=app.GetDocumentTemplate(2,"",0,0,0);
+        Check(!String.IsNullOrEmpty(Template),"Missing assembly template");
+        var Document=NativeAs<IModelDoc2>(app.INewDocument2(Template,0,0,0));
+        Check(Document!=null && Document.GetType()==2,"Create assembly document");
+        try {
+            AddAssemblyComponent(Document,ConfigurationPath,First,0);
+            AddAssemblyComponent(Document,ConfigurationPath,Second,NumberValue(Parameters,"offset_mm"));
+            Rebuild(Document);
+            AssemblyMeasure(Document,ConfigurationPath,Parameters,"as built");
+            return Document;
+        } catch(Exception Failure) { CloseAfterFailure(Document,Failure); throw; }
+    }
+
+    void AddAssemblyComponent(IModelDoc2 Document,string ConfigurationPath,string PathValue,double Offset)
+    {
+        CheckPrerequisites(ConfigurationPath);
+        bool Opened;
+        var Part=AssemblyPart(PathValue,out Opened);
+        try {
+            ActivateAssembly(Document);
+            var Component=NativeCast<IAssemblyDoc>(Document).AddComponent5(PathValue,0,"",false,"",Offset*.001,0,0);
+            Check(Component!=null,"Insert assembly component");
+            CheckPrerequisites(ConfigurationPath);
+        } finally { if(Opened) app.CloseDoc(Part.GetTitle()); }
+    }
+
+    IModelDoc2 AssemblyPart(string PathValue,out bool Opened)
+    {
+        var Existing=NativeAs<IModelDoc2>(app.GetOpenDocumentByName(PathValue));
+        Opened=Existing==null;
+        if(Existing!=null) return Existing;
+        object Status;
+        return Open(PathValue,out Status,true);
+    }
+
+    IComponent2 AssemblyComponent(IModelDoc2 Document,string PathValue)
+    {
+        var Components=Array(NativeCast<IAssemblyDoc>(Document).GetComponents(true)).Cast<IComponent2>().Where(Component=>
+            String.Equals(Path.GetFullPath(Component.GetPathName()),Path.GetFullPath(PathValue),StringComparison.OrdinalIgnoreCase)).ToArray();
+        Check(Components.Length==1,"Assembly component path is not unique");
+        return Components[0];
+    }
+
+    Dictionary<string,object> AssemblyMeasure(IModelDoc2 Document,string ConfigurationPath,Dictionary<string,object> Parameters,string Label)
+    {
+        Check(Document.GetType()==2,"Expected assembly document");
+        CheckPrerequisites(ConfigurationPath);
+        var Components=Array(NativeCast<IAssemblyDoc>(Document).GetComponents(true)).Cast<IComponent2>().ToArray();
+        Check(Components.Length==2,"Assembly must contain exactly two components");
+        var Rows=new List<object>();
+        foreach(string Name in new[]{"first_component","second_component"}) {
+            string Expected=AssemblyDependency(ConfigurationPath,Parameters,Name);
+            var Component=AssemblyComponent(Document,Expected);
+            var Transform=Component.Transform2;
+            Check(Transform!=null,"Assembly component has no measured transform");
+            double[] Data=Array(Transform.ArrayData).Select(Convert.ToDouble).ToArray();
+            Check(Data.Length>=16 && Data.All(Value=>!Double.IsNaN(Value) && !Double.IsInfinity(Value)),"Invalid measured assembly transform");
+            double[] Position={Data[9]*1000,Data[10]*1000,Data[11]*1000};
+            double ExpectedX=Name=="first_component"?0:NumberValue(Parameters,"offset_mm");
+            Check(Math.Abs(Position[0]-ExpectedX)<1e-5 && Math.Abs(Position[1])<1e-5 && Math.Abs(Position[2])<1e-5,"Assembly component position differs");
+            Rows.Add(Row("parameter",Name,"sha256",Hash(Expected),"position_mm",Position));
+        }
+        CheckPrerequisites(ConfigurationPath);
+        return Row("label",Label,"document_kind","assembly","components",Rows);
+    }
+
+    void AssemblyOffset(IModelDoc2 Document,string ConfigurationPath,Dictionary<string,object> Parameters,double Offset)
+    {
+        var Component=AssemblyComponent(Document,AssemblyDependency(ConfigurationPath,Parameters,"second_component"));
+        var Transform=Component.Transform2;
+        Check(Transform!=null,"Missing assembly component transform");
+        double[] Data=Array(Transform.ArrayData).Select(Convert.ToDouble).ToArray();
+        Check(Data.Length>=16,"Invalid assembly component transform");
+        Data[9]=Offset*.001; Data[10]=0; Data[11]=0;
+        var Changed=NativeAs<MathTransform>(math.CreateTransform(Data));
+        Check(Changed!=null && Component.SetTransformAndSolve3(Changed,false),"Change assembly component offset");
+        Rebuild(Document);
+        CheckPrerequisites(ConfigurationPath);
+    }
+
+    void AssemblyReplace(IModelDoc2 Document,string ConfigurationPath,Dictionary<string,object> Before,Dictionary<string,object> After)
+    {
+        string Old=AssemblyDependency(ConfigurationPath,Before,"first_component"), New=AssemblyDependency(ConfigurationPath,After,"first_component");
+        Check(!String.Equals(Old,New,StringComparison.OrdinalIgnoreCase),"Assembly replacement must change the component");
+        var Component=AssemblyComponent(Document,Old);
+        bool Opened;
+        var Part=AssemblyPart(New,out Opened);
+        try {
+            ActivateAssembly(Document);
+            Document.ClearSelection2(true);
+            Check(Component.Select4(false,null,false),"Select component to replace");
+            Check(NativeCast<IAssemblyDoc>(Document).ReplaceComponents2(New,"",false,0,true),"Replace assembly component");
+            Document.ClearSelection2(true);
+            Rebuild(Document);
+            CheckPrerequisites(ConfigurationPath);
+        } finally { if(Opened) app.CloseDoc(Part.GetTitle()); }
+    }
+}

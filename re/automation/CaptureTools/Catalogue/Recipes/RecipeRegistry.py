@@ -465,3 +465,25 @@ KRecipeBuilders = {
         "written_recipe_sha256": "490c2cbed4d109944a3c9fc8b11769c5ed2ffd03ec0917e16930b5269b563410",
     },
 }
+
+# These research fixtures exercise document references without adding catalogue routes.
+KDocumentBuilders = {
+    "assembly-demonstrator": {
+        "document_kind": "assembly",
+        "parameters": {
+            "first_component": {"type": "document", "role": "component", "kind": "part", "default": {"recipe": "P03", "case": "127a95ceb3d5a43d", "role": "component", "kind": "part"}, "edit": {"recipe": "extrude-thin", "case": "29c1e59beb3cb368", "role": "component", "kind": "part"}},
+            "second_component": {"type": "document", "role": "component", "kind": "part", "default": {"recipe": "extrude-midplane", "case": "71a85157bb787e35", "role": "component", "kind": "part"}},
+            "offset_mm": {"type": "real", "default": 50, "domain": [1, 1000], "edit": 60},
+        },
+    },
+    "drawing-demonstrator": {
+        "document_kind": "drawing",
+        "parameters": {
+            "model": {"type": "document", "role": "model", "kind": "part", "default": {"recipe": "P03", "case": "127a95ceb3d5a43d", "role": "model", "kind": "part"}, "edit": {"recipe": "extrude-midplane", "case": "71a85157bb787e35", "role": "model", "kind": "part"}},
+            "sheet_name": {"type": "text", "default": "Sheet1", "edit": "Sheet2"},
+            "orientation": {"type": "enum", "choices": ["third_angle", "first_angle"], "default": "third_angle", "edit": "first_angle"},
+            "show_hidden": {"type": "boolean", "default": False, "edit": True},
+            "scale": {"type": "integer", "default": 1, "domain": [1, 10], "edit": 2},
+        },
+    },
+}
