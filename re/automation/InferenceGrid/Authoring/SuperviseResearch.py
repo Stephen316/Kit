@@ -621,6 +621,12 @@ def Supervise(config):
                         state["workers"]["component_checks"] = ComponentCheck(settings,state["workers"],output)
                     except (KeyError, ValueError, TypeError, RuntimeError, OSError) as exc:
                         state["workers"]["component_checks"] = dict(state="held",summary=str(exc)[:160])
+                if "assembly_reads" in settings:
+                    try:
+                        from AssemblyCoverage import Run
+                        state["workers"]["assembly_dependencies"]=Run(settings,state["workers"],output)
+                    except (KeyError,ValueError,TypeError,RuntimeError,OSError,subprocess.SubprocessError) as exc:
+                        state["workers"]["assembly_dependencies"]=dict(state="held",summary=str(exc)[:160])
                 state["status"] = "settled"
             Publish(prior_run, state)
             Dashboard(output, state)
