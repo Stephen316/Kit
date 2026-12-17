@@ -7,6 +7,28 @@
 # to you under it immediately and permanently.
 
 KSketchBuilders = {
+    "sk-path": {
+        "applications": ("solidworks",), "modes": ("qualification",), "profile": "sketch_geometry",
+        "operation": "sketch", "extent": "none", "effect": "none", "seed": None,
+        "defaults": {}, "units": {}, "domains": {}, "native_fields": {},
+        "basis": ("XY",), "direction": (1,), "supported_variants": ("units-inch",), "unsupported_variants": (),
+        "written_edit": None, "written_recipe_sha256": "1b0235ed9d57bd855ee7ce32ae6f8fcffb1afa294f3ee157b3431a6655df8434",
+    },
+    "sk-chamfer": {
+        "applications": ("solidworks",), "modes": ("qualification",), "profile": "sketch_geometry",
+        "operation": "sketch", "extent": "none", "effect": "none", "seed": None,
+        "defaults": {}, "units": {}, "domains": {}, "native_fields": {},
+        "basis": ("XY",), "direction": (1,), "supported_variants": ("units-inch",), "unsupported_variants": ("angle-distance",),
+        "written_edit": None, "written_recipe_sha256": "af9d02c181a0bdf23f333e8f4a93bd1d820200e96fd19f40b8351b8c74190462",
+    },
+    "sk-fillet": {
+        "applications": ("solidworks",), "modes": ("qualification",), "profile": "sketch_geometry",
+        "operation": "sketch", "extent": "none", "effect": "none", "seed": None,
+        "defaults": {"radius_mm": 5}, "units": {"radius_mm": "mm"}, "domains": {"radius_mm": (1.0,9.0)},
+        "native_fields": {"radius_mm": ("RecipeProfile", "profile.radius_mm")},
+        "basis": ("XY",), "direction": (1,), "supported_variants": ("units-inch",), "unsupported_variants": (),
+        "written_edit": ("radius_mm",8), "written_recipe_sha256": "232a5df4997756ab600419d6734cdd5d2bcff9069d8de6fbc5eebca5b54fb231",
+    },
     "sk-trim": {
         "applications": ("solidworks",), "modes": ("qualification",), "profile": "sketch_geometry",
         "operation": "sketch", "extent": "none", "effect": "none", "seed": None,

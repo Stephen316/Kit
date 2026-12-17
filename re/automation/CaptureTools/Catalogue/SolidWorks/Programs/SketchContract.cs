@@ -13,6 +13,9 @@ using System.Linq;
 public sealed partial class SolidWorksCapture
 {
     static readonly Dictionary<string,string[]> SketchParameters=new Dictionary<string,string[]> {
+        {"sk-path",new string[0]},
+        {"sk-chamfer",new string[0]},
+        {"sk-fillet",new[]{"radius_mm"}},
         {"sk-trim",new string[0]},
         {"sk-extend",new string[0]},
         {"sk-split",new string[0]},
@@ -53,6 +56,9 @@ public sealed partial class SolidWorksCapture
         {"tangent-arc",new string[0]},
     };
     static readonly Dictionary<string,string> SketchPins=new Dictionary<string,string> {
+        {"sk-path","1b0235ed9d57bd855ee7ce32ae6f8fcffb1afa294f3ee157b3431a6655df8434"},
+        {"sk-chamfer","af9d02c181a0bdf23f333e8f4a93bd1d820200e96fd19f40b8351b8c74190462"},
+        {"sk-fillet","232a5df4997756ab600419d6734cdd5d2bcff9069d8de6fbc5eebca5b54fb231"},
         {"sk-trim","637dd33c1e8d0770d6efc555dc19c21a0b5d697d7b2eed37d4ab3424e2e42055"},
         {"sk-extend","a19332a18e6c301a17491e82a1b4491a1dad592d5606b831d754c579514ba3b1"},
         {"sk-split","73e5b65829313d0212bf3a2f314173fc5c1a22031ffc8f72a43d8c0ff9f23293"},
@@ -114,6 +120,7 @@ public sealed partial class SolidWorksCapture
             double Value=NumberValue(Params,Name); var Binding=MapValue(Bindings[Name]);
             Check(Value>=1 && Value<=1000 && Binding.Count==2 && TextValue(Binding,"owner")=="RecipeProfile" && TextValue(Binding,"field")=="profile."+Name,"Invalid sketch driver binding or domain");
         }
+        if(Recipe=="sk-fillet") Check(NumberValue(Params,"radius_mm")<=9,"Sketch fillet radius exceeds supported domain");
         if(Recipe=="dim-arc-length") Check(NumberValue(Params,"arc_length_mm")<=60,"Arc-length exceeds supported sweep");
         if(Recipe=="dim-angular") Check(NumberValue(Params,"angle_deg")<=179,"Angular dimension exceeds supported range");
         if(Recipe=="ellipse") Check(NumberValue(Params,"minor_mm")<NumberValue(Params,"major_mm"),"Ellipse axes must remain strictly ordered");

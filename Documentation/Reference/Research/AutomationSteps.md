@@ -3089,3 +3089,5 @@ The [fixed solid chamfer catalogue](../../Changes/Research/Inference/FixedSolidC
 The [fixed solid fillet catalogue](../../Changes/Research/Inference/FixedSolidFilletCatalogue.md) binds three written fillets to source topology and analytic result checks; native capture remains pending.
 
 The [linear and circular feature pattern catalogue](../../Changes/Research/Inference/LinearCircularFeaturePatterns.md) binds discrete count edits, source axes and independently measured instances; native capture remains pending.
+
+Qualification-only sketch corner and path builders and their current evidence are described in [Sketch corner and path catalogue](../../Changes/Research/Inference/SketchCornerAndPathCatalogue.md).

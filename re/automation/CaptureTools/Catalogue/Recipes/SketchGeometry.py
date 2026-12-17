@@ -42,7 +42,20 @@ def SketchGeometry(Recipe, Params):
 
     Area, Regions = None, 0
     Points = []
-    if Recipe == "sk-trim":
+    if Recipe == "sk-path":
+        Chain([(0,0),(30,0),(30,20),(0,20)],True)
+        Area, Regions = 600, 1
+    elif Recipe == "sk-chamfer":
+        Chain([(0,0),(30,0),(30,15),(25,20),(0,20)],True)
+        Area, Regions = 587.5, 1
+    elif Recipe == "sk-fillet":
+        Radius=Params["radius_mm"]
+        Line((0,0),(30,0)); Line((30,0),(30,20-Radius))
+        Arc((30-Radius,20-Radius),(30,20-Radius),(30-Radius,20),Radius,pi/2)
+        Entities[-1]["midpoint_mm"]=[30-Radius+Radius/sqrt(2),20-Radius+Radius/sqrt(2),0]
+        Line((30-Radius,20),(0,20)); Line((0,20),(0,0))
+        Area, Regions = 600-Radius**2*(1-pi/4), 1
+    elif Recipe == "sk-trim":
         Line((0,0),(20,20))
         Line((0,20),(10,10))
     elif Recipe == "sk-extend":

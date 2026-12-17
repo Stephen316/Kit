@@ -112,13 +112,20 @@ public sealed partial class SolidWorksCapture
                     throw new InvalidOperationException("Native closed sketch section measurement failed");
                 Area=Section[1]*1e6; Document.ClearSelection2(true);
             }
-            Sketches.Add(Row("name",Feature.Name,"support_type",SupportType,"support_name",Support==null?null:Support.Name,
+            var SketchRow=Row("name",Feature.Name,"support_type",SupportType,"support_name",Support==null?null:Support.Name,
                 "support_face_owner",SketchFaceOwner(Sketch),"model_to_sketch_transform",Sketch.ModelToSketchTransform.ArrayData,"constraint_status",Sketch.GetConstrainedStatus(),
                 "fully_defined",Sketch.GetConstrainedStatus()==3,"region_count",Regions,"section_area_mm2",Area,"entities",Entities,
                 "points_mm",Array(Sketch.GetSketchPoints2()).Cast<ISketchPoint>().Select(Point=>Scale(Transform(V(Point),Inverse),1000)).ToArray(),
                 "point_records",Array(Sketch.GetSketchPoints2()).Cast<ISketchPoint>().Select(Point=>Row("id",Point.GetID(),"position_mm",Scale(Transform(V(Point),Inverse),1000))).ToArray(),
                 "relations",Array(Sketch.RelationManager.GetRelations(0)).Cast<ISketchRelation>().Select(Relation=>Row("type",Relation.GetRelationType(),
-                "entity_types",Relation.GetEntitiesType(),"entities",Array(Relation.GetEntities()).Select(DescribeEntity).ToArray())).ToArray()));
+                "entity_types",Relation.GetEntitiesType(),"entities",Array(Relation.GetEntities()).Select(DescribeEntity).ToArray())).ToArray());
+            if(TextValue(MapValue(Program["profile"]),"recipe")=="sk-path") {
+                var Paths=Array(Sketch.GetSketchPaths()).Cast<ISketchPath>().ToArray();
+                Check(Paths.Length==Sketch.GetSketchPathCount(),"Sketch path count differs");
+                SketchRow["paths"]=Paths.Select(PathValue=>Row("member_count",PathValue.GetSketchSegmentCount(),
+                    "member_ids",Array(PathValue.GetSketchSegments()).Cast<ISketchSegment>().Select(Segment=>Segment.GetID()).ToArray())).ToArray();
+            }
+            Sketches.Add(SketchRow);
         }
         Reading["feature_tree"]=Tree; Reading["sketches"]=Sketches;
         var Owner=Features(Document).Single(Feature=>Feature.Name=="RecipeProfile");

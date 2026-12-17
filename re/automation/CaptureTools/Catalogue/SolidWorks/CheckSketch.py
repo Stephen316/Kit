@@ -246,7 +246,14 @@ def CheckSketch(CaseValue, Observed):
         Attached = [dumps(E["id"], sort_keys=True) for E in D["attachments"] if "segment_type" in E]
         if len(Attached) != 1 or Attached[0] != dumps(Sketch["entities"][0]["id"], sort_keys=True):
             raise ValueError("toleranced dimension owns a different line")
-    DimensionRequirements = {"dim-angular": ("angle_deg", 3, "line"), "dim-radius": ("radius_mm", 5, "arc")}
+    if CaseValue["recipe"] == "sk-path":
+        Paths = Sketch.get("paths", [])
+        ExpectedIds = sorted(dumps(Entity["id"], sort_keys=True) for Entity in Sketch["entities"])
+        if (len(Paths) != 1 or Paths[0]["member_count"] != 4
+                or len(set(ExpectedIds)) != 4
+                or sorted(dumps(Id, sort_keys=True) for Id in Paths[0]["member_ids"]) != ExpectedIds):
+            raise ValueError("native sketch path membership differs")
+    DimensionRequirements = {"dim-angular": ("angle_deg", 3, "line"), "dim-radius": ("radius_mm", 5, "arc"), "sk-fillet": ("radius_mm", 5, "arc")}
     if CaseValue["recipe"] in DimensionRequirements:
         Name, Type, Kind = DimensionRequirements[CaseValue["recipe"]]
         Dimension, = [D for D in Owner["dimensions"] if D["name"] == Name]

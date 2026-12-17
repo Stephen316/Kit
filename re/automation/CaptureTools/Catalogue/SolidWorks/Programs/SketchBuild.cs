@@ -66,7 +66,31 @@ public sealed partial class SolidWorksCapture
         bool Previous=Manager.AddToDB;
         Manager.AddToDB=true;
         try {
-            if(new[]{"sk-trim","sk-extend","sk-split","sk-move","sk-copy","sk-rotate","sk-scale"}.Contains(Recipe)) {
+            if(Recipe=="sk-path" || Recipe=="sk-chamfer" || Recipe=="sk-fillet") {
+                Manager.AddToDB=false;
+                var Edges=Rectangle(Document,Sketch,"XY",0,0,.030,.020,0);
+                if(Recipe=="sk-path") {
+                    Document.ClearSelection2(true); foreach(var EdgeValue in Edges) Select(EdgeValue,true);
+                    Check(Manager.MakeSketchChain(),"Create native four-edge sketch path");
+                    foreach(var EdgeValue in Edges) SketchRelation(Document,"sgFIXED",EdgeValue);
+                } else {
+                    Document.ClearSelection2(true);
+                    Check(Document.Extension.SelectByID2("","SKETCHSEGMENT",.030,.018,0,false,0,null,0),"Select right corner edge");
+                    Check(Document.Extension.SelectByID2("","SKETCHSEGMENT",.028,.020,0,true,0,null,0),"Select top corner edge");
+                    var EditedCorner=Recipe=="sk-chamfer"?Manager.CreateChamfer(2,.005,0):Manager.CreateFillet(Millimetres(Params,"radius_mm"),1);
+                    Check(EditedCorner!=null,"Create native sketch corner edit");
+                    if(Recipe=="sk-chamfer") {
+                        foreach(var Segment in Array(Sketch.GetSketchSegments()).Cast<ISketchSegment>()) SketchRelation(Document,"sgFIXED",Segment);
+                    } else {
+                        SketchAnchor(Document,Corner(Sketch,"XY",0,0,0));
+                        var Remaining=Array(Sketch.GetSketchSegments()).Cast<ISketchSegment>().Where(Segment=>OptionalSketchInterface<ISketchLine>(Segment)!=null).ToArray();
+                        EdgeDimension(Document,Edge(Sketch,Remaining,"XY",1,0),"sketch_width_mm",.030);
+                        EdgeDimension(Document,Edge(Sketch,Remaining,"XY",0,0),"sketch_height_mm",.020);
+                        Document.ClearSelection2(true); Select(EditedCorner);
+                        SetName(Document.IAddRadialDimension2(.025,.025,0),"radius_mm",Millimetres(Params,"radius_mm"));
+                    }
+                }
+            } else if(new[]{"sk-trim","sk-extend","sk-split","sk-move","sk-copy","sk-rotate","sk-scale"}.Contains(Recipe)) {
                 if(Recipe=="sk-trim") {
                     SketchLine(Document,0,0,20,20);
                     SketchLine(Document,0,20,20,0);
