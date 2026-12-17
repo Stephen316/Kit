@@ -299,6 +299,23 @@
     },
     {
       "scope_id": "family:mbd:annotation-view",
+      "observation_id": "normalised-saved-source_membership_owner_reference_mismatch_count",
+      "phase": "saved",
+      "quantity": "source_membership_owner_reference_mismatch_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mbd.draft.json",
+        "pointer": "/family:mbd:annotation-view/saved_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mbd:annotation-view",
       "observation_id": "normalised-saved-plate_volume",
       "phase": "saved",
       "quantity": "plate_volume",
@@ -371,12 +388,46 @@
     },
     {
       "scope_id": "family:mbd:annotation-view",
+      "observation_id": "normalised-saved-source_orientation_deviation",
+      "phase": "saved",
+      "quantity": "source_orientation_deviation",
+      "unit": "degree",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mbd.draft.json",
+        "pointer": "/family:mbd:annotation-view/saved_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mbd:annotation-view",
       "observation_id": "normalised-reopened-plate_body_count",
       "phase": "reopened",
       "quantity": "plate_body_count",
       "unit": "count",
       "expected": {
         "value": 1
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mbd.draft.json",
+        "pointer": "/family:mbd:annotation-view/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mbd:annotation-view",
+      "observation_id": "normalised-reopened-source_membership_owner_reference_mismatch_count",
+      "phase": "reopened",
+      "quantity": "source_membership_owner_reference_mismatch_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
       },
       "comparison": "absolute",
       "tolerance": 0,
@@ -460,6 +511,23 @@
     },
     {
       "scope_id": "family:mbd:annotation-view",
+      "observation_id": "normalised-reopened-source_orientation_deviation",
+      "phase": "reopened",
+      "quantity": "source_orientation_deviation",
+      "unit": "degree",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mbd.draft.json",
+        "pointer": "/family:mbd:annotation-view/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mbd:annotation-view",
       "observation_id": "normalised-edited-absolute_width_change",
       "phase": "edited",
       "quantity": "absolute_width_change",
@@ -483,6 +551,23 @@
       "unit": "count",
       "expected": {
         "value": 1
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mbd.draft.json",
+        "pointer": "/family:mbd:annotation-view/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mbd:annotation-view",
+      "observation_id": "normalised-recomputed-source_membership_owner_reference_mismatch_count",
+      "phase": "recomputed",
+      "quantity": "source_membership_owner_reference_mismatch_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
       },
       "comparison": "absolute",
       "tolerance": 0,
@@ -532,12 +617,46 @@
     },
     {
       "scope_id": "family:mbd:annotation-view",
+      "observation_id": "normalised-recomputed-source_orientation_deviation",
+      "phase": "recomputed",
+      "quantity": "source_orientation_deviation",
+      "unit": "degree",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mbd.draft.json",
+        "pointer": "/family:mbd:annotation-view/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mbd:annotation-view",
       "observation_id": "normalised-restored-plate_body_count",
       "phase": "restored",
       "quantity": "plate_body_count",
       "unit": "count",
       "expected": {
         "value": 1
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mbd.draft.json",
+        "pointer": "/family:mbd:annotation-view/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mbd:annotation-view",
+      "observation_id": "normalised-restored-source_membership_owner_reference_mismatch_count",
+      "phase": "restored",
+      "quantity": "source_membership_owner_reference_mismatch_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
       },
       "comparison": "absolute",
       "tolerance": 0,
@@ -620,6 +739,23 @@
       "status": "unverified"
     },
     {
+      "scope_id": "family:mbd:annotation-view",
+      "observation_id": "normalised-restored-source_orientation_deviation",
+      "phase": "restored",
+      "quantity": "source_orientation_deviation",
+      "unit": "degree",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mbd.draft.json",
+        "pointer": "/family:mbd:annotation-view/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
       "scope_id": "family:mbd:three-dimensional-view",
       "observation_id": "normalised-saved-plate_body_count",
       "phase": "saved",
@@ -627,6 +763,23 @@
       "unit": "count",
       "expected": {
         "value": 1
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mbd.draft.json",
+        "pointer": "/family:mbd:three-dimensional-view/saved_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mbd:three-dimensional-view",
+      "observation_id": "normalised-saved-source_membership_owner_reference_mismatch_count",
+      "phase": "saved",
+      "quantity": "source_membership_owner_reference_mismatch_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
       },
       "comparison": "absolute",
       "tolerance": 0,
@@ -710,12 +863,46 @@
     },
     {
       "scope_id": "family:mbd:three-dimensional-view",
+      "observation_id": "normalised-saved-source_orientation_deviation",
+      "phase": "saved",
+      "quantity": "source_orientation_deviation",
+      "unit": "degree",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mbd.draft.json",
+        "pointer": "/family:mbd:three-dimensional-view/saved_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mbd:three-dimensional-view",
       "observation_id": "normalised-reopened-plate_body_count",
       "phase": "reopened",
       "quantity": "plate_body_count",
       "unit": "count",
       "expected": {
         "value": 1
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mbd.draft.json",
+        "pointer": "/family:mbd:three-dimensional-view/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mbd:three-dimensional-view",
+      "observation_id": "normalised-reopened-source_membership_owner_reference_mismatch_count",
+      "phase": "reopened",
+      "quantity": "source_membership_owner_reference_mismatch_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
       },
       "comparison": "absolute",
       "tolerance": 0,
@@ -799,6 +986,23 @@
     },
     {
       "scope_id": "family:mbd:three-dimensional-view",
+      "observation_id": "normalised-reopened-source_orientation_deviation",
+      "phase": "reopened",
+      "quantity": "source_orientation_deviation",
+      "unit": "degree",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mbd.draft.json",
+        "pointer": "/family:mbd:three-dimensional-view/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mbd:three-dimensional-view",
       "observation_id": "normalised-edited-absolute_width_change",
       "phase": "edited",
       "quantity": "absolute_width_change",
@@ -822,6 +1026,23 @@
       "unit": "count",
       "expected": {
         "value": 1
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mbd.draft.json",
+        "pointer": "/family:mbd:three-dimensional-view/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mbd:three-dimensional-view",
+      "observation_id": "normalised-recomputed-source_membership_owner_reference_mismatch_count",
+      "phase": "recomputed",
+      "quantity": "source_membership_owner_reference_mismatch_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
       },
       "comparison": "absolute",
       "tolerance": 0,
@@ -871,12 +1092,46 @@
     },
     {
       "scope_id": "family:mbd:three-dimensional-view",
+      "observation_id": "normalised-recomputed-source_orientation_deviation",
+      "phase": "recomputed",
+      "quantity": "source_orientation_deviation",
+      "unit": "degree",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mbd.draft.json",
+        "pointer": "/family:mbd:three-dimensional-view/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mbd:three-dimensional-view",
       "observation_id": "normalised-restored-plate_body_count",
       "phase": "restored",
       "quantity": "plate_body_count",
       "unit": "count",
       "expected": {
         "value": 1
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mbd.draft.json",
+        "pointer": "/family:mbd:three-dimensional-view/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mbd:three-dimensional-view",
+      "observation_id": "normalised-restored-source_membership_owner_reference_mismatch_count",
+      "phase": "restored",
+      "quantity": "source_membership_owner_reference_mismatch_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
       },
       "comparison": "absolute",
       "tolerance": 0,
@@ -959,6 +1214,23 @@
       "status": "unverified"
     },
     {
+      "scope_id": "family:mbd:three-dimensional-view",
+      "observation_id": "normalised-restored-source_orientation_deviation",
+      "phase": "restored",
+      "quantity": "source_orientation_deviation",
+      "unit": "degree",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mbd.draft.json",
+        "pointer": "/family:mbd:three-dimensional-view/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
       "scope_id": "family:mbd:dimxpert-feature",
       "observation_id": "normalised-saved-plate_body_count",
       "phase": "saved",
@@ -966,6 +1238,23 @@
       "unit": "count",
       "expected": {
         "value": 1
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mbd.draft.json",
+        "pointer": "/family:mbd:dimxpert-feature/saved_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mbd:dimxpert-feature",
+      "observation_id": "normalised-saved-source_membership_owner_reference_mismatch_count",
+      "phase": "saved",
+      "quantity": "source_membership_owner_reference_mismatch_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
       },
       "comparison": "absolute",
       "tolerance": 0,
@@ -1072,6 +1361,23 @@
       "unit": "count",
       "expected": {
         "value": 1
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mbd.draft.json",
+        "pointer": "/family:mbd:dimxpert-feature/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mbd:dimxpert-feature",
+      "observation_id": "normalised-reopened-source_membership_owner_reference_mismatch_count",
+      "phase": "reopened",
+      "quantity": "source_membership_owner_reference_mismatch_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
       },
       "comparison": "absolute",
       "tolerance": 0,
@@ -1206,6 +1512,23 @@
     },
     {
       "scope_id": "family:mbd:dimxpert-feature",
+      "observation_id": "normalised-recomputed-source_membership_owner_reference_mismatch_count",
+      "phase": "recomputed",
+      "quantity": "source_membership_owner_reference_mismatch_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mbd.draft.json",
+        "pointer": "/family:mbd:dimxpert-feature/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mbd:dimxpert-feature",
       "observation_id": "normalised-recomputed-width",
       "phase": "recomputed",
       "quantity": "width",
@@ -1250,6 +1573,23 @@
       "unit": "count",
       "expected": {
         "value": 1
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mbd.draft.json",
+        "pointer": "/family:mbd:dimxpert-feature/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mbd:dimxpert-feature",
+      "observation_id": "normalised-restored-source_membership_owner_reference_mismatch_count",
+      "phase": "restored",
+      "quantity": "source_membership_owner_reference_mismatch_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
       },
       "comparison": "absolute",
       "tolerance": 0,
@@ -1356,6 +1696,23 @@
       "unit": "count",
       "expected": {
         "value": 1
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mbd.draft.json",
+        "pointer": "/family:mbd:dimxpert-size-dimension/saved_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mbd:dimxpert-size-dimension",
+      "observation_id": "normalised-saved-source_membership_owner_reference_mismatch_count",
+      "phase": "saved",
+      "quantity": "source_membership_owner_reference_mismatch_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
       },
       "comparison": "absolute",
       "tolerance": 0,
@@ -1456,12 +1813,63 @@
     },
     {
       "scope_id": "family:mbd:dimxpert-size-dimension",
+      "observation_id": "normalised-saved-size_lower_limit",
+      "phase": "saved",
+      "quantity": "size_lower_limit",
+      "unit": "mm",
+      "expected": {
+        "expression": "hole_diameter-0.10"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mbd.draft.json",
+        "pointer": "/family:mbd:dimxpert-size-dimension/saved_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mbd:dimxpert-size-dimension",
+      "observation_id": "normalised-saved-size_upper_limit",
+      "phase": "saved",
+      "quantity": "size_upper_limit",
+      "unit": "mm",
+      "expected": {
+        "expression": "hole_diameter+0.10"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mbd.draft.json",
+        "pointer": "/family:mbd:dimxpert-size-dimension/saved_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mbd:dimxpert-size-dimension",
       "observation_id": "normalised-reopened-plate_body_count",
       "phase": "reopened",
       "quantity": "plate_body_count",
       "unit": "count",
       "expected": {
         "value": 1
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mbd.draft.json",
+        "pointer": "/family:mbd:dimxpert-size-dimension/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mbd:dimxpert-size-dimension",
+      "observation_id": "normalised-reopened-source_membership_owner_reference_mismatch_count",
+      "phase": "reopened",
+      "quantity": "source_membership_owner_reference_mismatch_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
       },
       "comparison": "absolute",
       "tolerance": 0,
@@ -1562,6 +1970,40 @@
     },
     {
       "scope_id": "family:mbd:dimxpert-size-dimension",
+      "observation_id": "normalised-reopened-size_lower_limit",
+      "phase": "reopened",
+      "quantity": "size_lower_limit",
+      "unit": "mm",
+      "expected": {
+        "expression": "hole_diameter-0.10"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mbd.draft.json",
+        "pointer": "/family:mbd:dimxpert-size-dimension/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mbd:dimxpert-size-dimension",
+      "observation_id": "normalised-reopened-size_upper_limit",
+      "phase": "reopened",
+      "quantity": "size_upper_limit",
+      "unit": "mm",
+      "expected": {
+        "expression": "hole_diameter+0.10"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mbd.draft.json",
+        "pointer": "/family:mbd:dimxpert-size-dimension/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mbd:dimxpert-size-dimension",
       "observation_id": "normalised-edited-absolute_diameter_change",
       "phase": "edited",
       "quantity": "absolute_diameter_change",
@@ -1585,6 +2027,23 @@
       "unit": "count",
       "expected": {
         "value": 1
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mbd.draft.json",
+        "pointer": "/family:mbd:dimxpert-size-dimension/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mbd:dimxpert-size-dimension",
+      "observation_id": "normalised-recomputed-source_membership_owner_reference_mismatch_count",
+      "phase": "recomputed",
+      "quantity": "source_membership_owner_reference_mismatch_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
       },
       "comparison": "absolute",
       "tolerance": 0,
@@ -1640,6 +2099,23 @@
       "unit": "count",
       "expected": {
         "value": 1
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mbd.draft.json",
+        "pointer": "/family:mbd:dimxpert-size-dimension/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mbd:dimxpert-size-dimension",
+      "observation_id": "normalised-restored-source_membership_owner_reference_mismatch_count",
+      "phase": "restored",
+      "quantity": "source_membership_owner_reference_mismatch_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
       },
       "comparison": "absolute",
       "tolerance": 0,
@@ -1739,6 +2215,40 @@
       "status": "unverified"
     },
     {
+      "scope_id": "family:mbd:dimxpert-size-dimension",
+      "observation_id": "normalised-restored-size_lower_limit",
+      "phase": "restored",
+      "quantity": "size_lower_limit",
+      "unit": "mm",
+      "expected": {
+        "expression": "hole_diameter-0.10"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mbd.draft.json",
+        "pointer": "/family:mbd:dimxpert-size-dimension/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mbd:dimxpert-size-dimension",
+      "observation_id": "normalised-restored-size_upper_limit",
+      "phase": "restored",
+      "quantity": "size_upper_limit",
+      "unit": "mm",
+      "expected": {
+        "expression": "hole_diameter+0.10"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mbd.draft.json",
+        "pointer": "/family:mbd:dimxpert-size-dimension/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
       "scope_id": "family:mbd:dimxpert-location-dimension",
       "observation_id": "normalised-saved-plate_body_count",
       "phase": "saved",
@@ -1746,6 +2256,23 @@
       "unit": "count",
       "expected": {
         "value": 1
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mbd.draft.json",
+        "pointer": "/family:mbd:dimxpert-location-dimension/saved_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mbd:dimxpert-location-dimension",
+      "observation_id": "normalised-saved-source_membership_owner_reference_mismatch_count",
+      "phase": "saved",
+      "quantity": "source_membership_owner_reference_mismatch_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
       },
       "comparison": "absolute",
       "tolerance": 0,
@@ -1886,6 +2413,23 @@
       "unit": "count",
       "expected": {
         "value": 1
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mbd.draft.json",
+        "pointer": "/family:mbd:dimxpert-location-dimension/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mbd:dimxpert-location-dimension",
+      "observation_id": "normalised-reopened-source_membership_owner_reference_mismatch_count",
+      "phase": "reopened",
+      "quantity": "source_membership_owner_reference_mismatch_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
       },
       "comparison": "absolute",
       "tolerance": 0,
@@ -2054,6 +2598,23 @@
     },
     {
       "scope_id": "family:mbd:dimxpert-location-dimension",
+      "observation_id": "normalised-recomputed-source_membership_owner_reference_mismatch_count",
+      "phase": "recomputed",
+      "quantity": "source_membership_owner_reference_mismatch_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mbd.draft.json",
+        "pointer": "/family:mbd:dimxpert-location-dimension/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mbd:dimxpert-location-dimension",
       "observation_id": "normalised-recomputed-plate_volume",
       "phase": "recomputed",
       "quantity": "plate_volume",
@@ -2115,6 +2676,23 @@
       "unit": "count",
       "expected": {
         "value": 1
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mbd.draft.json",
+        "pointer": "/family:mbd:dimxpert-location-dimension/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mbd:dimxpert-location-dimension",
+      "observation_id": "normalised-restored-source_membership_owner_reference_mismatch_count",
+      "phase": "restored",
+      "quantity": "source_membership_owner_reference_mismatch_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
       },
       "comparison": "absolute",
       "tolerance": 0,
@@ -2266,6 +2844,23 @@
     },
     {
       "scope_id": "family:mbd:datum-system",
+      "observation_id": "normalised-saved-source_membership_owner_reference_mismatch_count",
+      "phase": "saved",
+      "quantity": "source_membership_owner_reference_mismatch_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mbd.draft.json",
+        "pointer": "/family:mbd:datum-system/saved_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mbd:datum-system",
       "observation_id": "normalised-saved-plate_volume",
       "phase": "saved",
       "quantity": "plate_volume",
@@ -2327,6 +2922,23 @@
       "unit": "count",
       "expected": {
         "value": 1
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mbd.draft.json",
+        "pointer": "/family:mbd:datum-system/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mbd:datum-system",
+      "observation_id": "normalised-reopened-source_membership_owner_reference_mismatch_count",
+      "phase": "reopened",
+      "quantity": "source_membership_owner_reference_mismatch_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
       },
       "comparison": "absolute",
       "tolerance": 0,
@@ -2427,6 +3039,23 @@
     },
     {
       "scope_id": "family:mbd:datum-system",
+      "observation_id": "normalised-recomputed-source_membership_owner_reference_mismatch_count",
+      "phase": "recomputed",
+      "quantity": "source_membership_owner_reference_mismatch_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mbd.draft.json",
+        "pointer": "/family:mbd:datum-system/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mbd:datum-system",
       "observation_id": "normalised-recomputed-source_plate_center_of_mass_difference",
       "phase": "recomputed",
       "quantity": "source_plate_center_of_mass_difference",
@@ -2454,6 +3083,23 @@
       "unit": "count",
       "expected": {
         "value": 1
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mbd.draft.json",
+        "pointer": "/family:mbd:datum-system/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mbd:datum-system",
+      "observation_id": "normalised-restored-source_membership_owner_reference_mismatch_count",
+      "phase": "restored",
+      "quantity": "source_membership_owner_reference_mismatch_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
       },
       "comparison": "absolute",
       "tolerance": 0,
@@ -2526,6 +3172,23 @@
       "unit": "count",
       "expected": {
         "value": 1
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mbd.draft.json",
+        "pointer": "/family:mbd:geometric-tolerance/saved_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mbd:geometric-tolerance",
+      "observation_id": "normalised-saved-source_membership_owner_reference_mismatch_count",
+      "phase": "saved",
+      "quantity": "source_membership_owner_reference_mismatch_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
       },
       "comparison": "absolute",
       "tolerance": 0,
@@ -2632,6 +3295,23 @@
       "unit": "count",
       "expected": {
         "value": 1
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mbd.draft.json",
+        "pointer": "/family:mbd:geometric-tolerance/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mbd:geometric-tolerance",
+      "observation_id": "normalised-reopened-source_membership_owner_reference_mismatch_count",
+      "phase": "reopened",
+      "quantity": "source_membership_owner_reference_mismatch_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
       },
       "comparison": "absolute",
       "tolerance": 0,
@@ -2766,6 +3446,23 @@
     },
     {
       "scope_id": "family:mbd:geometric-tolerance",
+      "observation_id": "normalised-recomputed-source_membership_owner_reference_mismatch_count",
+      "phase": "recomputed",
+      "quantity": "source_membership_owner_reference_mismatch_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mbd.draft.json",
+        "pointer": "/family:mbd:geometric-tolerance/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mbd:geometric-tolerance",
       "observation_id": "normalised-recomputed-plate_volume",
       "phase": "recomputed",
       "quantity": "plate_volume",
@@ -2861,6 +3558,23 @@
       "unit": "count",
       "expected": {
         "value": 1
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mbd.draft.json",
+        "pointer": "/family:mbd:geometric-tolerance/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mbd:geometric-tolerance",
+      "observation_id": "normalised-restored-source_membership_owner_reference_mismatch_count",
+      "phase": "restored",
+      "quantity": "source_membership_owner_reference_mismatch_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
       },
       "comparison": "absolute",
       "tolerance": 0,
@@ -2978,6 +3692,23 @@
     },
     {
       "scope_id": "family:mbd:tolerance-pattern",
+      "observation_id": "normalised-saved-source_membership_owner_reference_mismatch_count",
+      "phase": "saved",
+      "quantity": "source_membership_owner_reference_mismatch_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mbd.draft.json",
+        "pointer": "/family:mbd:tolerance-pattern/saved_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mbd:tolerance-pattern",
       "observation_id": "normalised-saved-plate_volume",
       "phase": "saved",
       "quantity": "plate_volume",
@@ -3084,12 +3815,46 @@
     },
     {
       "scope_id": "family:mbd:tolerance-pattern",
+      "observation_id": "normalised-saved-position_tolerance",
+      "phase": "saved",
+      "quantity": "position_tolerance",
+      "unit": "mm",
+      "expected": {
+        "value": 0.1
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mbd.draft.json",
+        "pointer": "/family:mbd:tolerance-pattern/saved_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mbd:tolerance-pattern",
       "observation_id": "normalised-reopened-plate_body_count",
       "phase": "reopened",
       "quantity": "plate_body_count",
       "unit": "count",
       "expected": {
         "value": 1
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mbd.draft.json",
+        "pointer": "/family:mbd:tolerance-pattern/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mbd:tolerance-pattern",
+      "observation_id": "normalised-reopened-source_membership_owner_reference_mismatch_count",
+      "phase": "reopened",
+      "quantity": "source_membership_owner_reference_mismatch_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
       },
       "comparison": "absolute",
       "tolerance": 0,
@@ -3207,6 +3972,23 @@
     },
     {
       "scope_id": "family:mbd:tolerance-pattern",
+      "observation_id": "normalised-reopened-position_tolerance",
+      "phase": "reopened",
+      "quantity": "position_tolerance",
+      "unit": "mm",
+      "expected": {
+        "value": 0.1
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mbd.draft.json",
+        "pointer": "/family:mbd:tolerance-pattern/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mbd:tolerance-pattern",
       "observation_id": "normalised-edited-pattern_pitch",
       "phase": "edited",
       "quantity": "pattern_pitch",
@@ -3230,6 +4012,23 @@
       "unit": "count",
       "expected": {
         "value": 1
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mbd.draft.json",
+        "pointer": "/family:mbd:tolerance-pattern/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mbd:tolerance-pattern",
+      "observation_id": "normalised-recomputed-source_membership_owner_reference_mismatch_count",
+      "phase": "recomputed",
+      "quantity": "source_membership_owner_reference_mismatch_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
       },
       "comparison": "absolute",
       "tolerance": 0,
@@ -3347,12 +4146,46 @@
     },
     {
       "scope_id": "family:mbd:tolerance-pattern",
+      "observation_id": "normalised-recomputed-position_tolerance",
+      "phase": "recomputed",
+      "quantity": "position_tolerance",
+      "unit": "mm",
+      "expected": {
+        "value": 0.1
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mbd.draft.json",
+        "pointer": "/family:mbd:tolerance-pattern/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mbd:tolerance-pattern",
       "observation_id": "normalised-restored-plate_body_count",
       "phase": "restored",
       "quantity": "plate_body_count",
       "unit": "count",
       "expected": {
         "value": 1
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mbd.draft.json",
+        "pointer": "/family:mbd:tolerance-pattern/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mbd:tolerance-pattern",
+      "observation_id": "normalised-restored-source_membership_owner_reference_mismatch_count",
+      "phase": "restored",
+      "quantity": "source_membership_owner_reference_mismatch_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
       },
       "comparison": "absolute",
       "tolerance": 0,
@@ -3469,6 +4302,23 @@
       "status": "unverified"
     },
     {
+      "scope_id": "family:mbd:tolerance-pattern",
+      "observation_id": "normalised-restored-position_tolerance",
+      "phase": "restored",
+      "quantity": "position_tolerance",
+      "unit": "mm",
+      "expected": {
+        "value": 0.1
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mbd.draft.json",
+        "pointer": "/family:mbd:tolerance-pattern/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
       "scope_id": "family:mbd:three-dimensional-pdf-publication",
       "observation_id": "normalised-saved-plate_body_count",
       "phase": "saved",
@@ -3476,6 +4326,23 @@
       "unit": "count",
       "expected": {
         "value": 1
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mbd.draft.json",
+        "pointer": "/family:mbd:three-dimensional-pdf-publication/saved_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mbd:three-dimensional-pdf-publication",
+      "observation_id": "normalised-saved-source_membership_owner_reference_mismatch_count",
+      "phase": "saved",
+      "quantity": "source_membership_owner_reference_mismatch_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
       },
       "comparison": "absolute",
       "tolerance": 0,
@@ -3565,6 +4432,23 @@
       "unit": "count",
       "expected": {
         "value": 1
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mbd.draft.json",
+        "pointer": "/family:mbd:three-dimensional-pdf-publication/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mbd:three-dimensional-pdf-publication",
+      "observation_id": "normalised-reopened-source_membership_owner_reference_mismatch_count",
+      "phase": "reopened",
+      "quantity": "source_membership_owner_reference_mismatch_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
       },
       "comparison": "absolute",
       "tolerance": 0,
@@ -3682,6 +4566,23 @@
     },
     {
       "scope_id": "family:mbd:three-dimensional-pdf-publication",
+      "observation_id": "normalised-recomputed-source_membership_owner_reference_mismatch_count",
+      "phase": "recomputed",
+      "quantity": "source_membership_owner_reference_mismatch_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mbd.draft.json",
+        "pointer": "/family:mbd:three-dimensional-pdf-publication/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mbd:three-dimensional-pdf-publication",
       "observation_id": "normalised-recomputed-source_plate_center_of_mass_difference",
       "phase": "recomputed",
       "quantity": "source_plate_center_of_mass_difference",
@@ -3726,6 +4627,23 @@
       "unit": "count",
       "expected": {
         "value": 1
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mbd.draft.json",
+        "pointer": "/family:mbd:three-dimensional-pdf-publication/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mbd:three-dimensional-pdf-publication",
+      "observation_id": "normalised-restored-source_membership_owner_reference_mismatch_count",
+      "phase": "restored",
+      "quantity": "source_membership_owner_reference_mismatch_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
       },
       "comparison": "absolute",
       "tolerance": 0,
@@ -3804,6 +4722,23 @@
       "source": {
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/mbd.draft.json",
         "pointer": "/family:mbd:three-dimensional-pdf-publication/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mbd:tolanalyst",
+      "observation_id": "normalised-saved-source_membership_owner_reference_mismatch_count",
+      "phase": "saved",
+      "quantity": "source_membership_owner_reference_mismatch_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mbd.draft.json",
+        "pointer": "/family:mbd:tolanalyst/saved_observations/0"
       },
       "status": "unverified"
     },
@@ -3927,6 +4862,23 @@
       "source": {
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/mbd.draft.json",
         "pointer": "/family:mbd:tolanalyst/saved_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mbd:tolanalyst",
+      "observation_id": "normalised-reopened-source_membership_owner_reference_mismatch_count",
+      "phase": "reopened",
+      "quantity": "source_membership_owner_reference_mismatch_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mbd.draft.json",
+        "pointer": "/family:mbd:tolanalyst/reopened_observations/0"
       },
       "status": "unverified"
     },
@@ -4072,6 +5024,23 @@
     },
     {
       "scope_id": "family:mbd:tolanalyst",
+      "observation_id": "normalised-recomputed-source_membership_owner_reference_mismatch_count",
+      "phase": "recomputed",
+      "quantity": "source_membership_owner_reference_mismatch_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mbd.draft.json",
+        "pointer": "/family:mbd:tolanalyst/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mbd:tolanalyst",
       "observation_id": "normalised-recomputed-source_plate_center_of_mass_difference",
       "phase": "recomputed",
       "quantity": "source_plate_center_of_mass_difference",
@@ -4105,6 +5074,23 @@
       "source": {
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/mbd.draft.json",
         "pointer": "/family:mbd:tolanalyst/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mbd:tolanalyst",
+      "observation_id": "normalised-restored-source_membership_owner_reference_mismatch_count",
+      "phase": "restored",
+      "quantity": "source_membership_owner_reference_mismatch_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mbd.draft.json",
+        "pointer": "/family:mbd:tolanalyst/restore/0"
       },
       "status": "unverified"
     },
@@ -4249,10 +5235,10 @@
       "phase": "recomputed",
       "source": {
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/mbd.draft.json",
-        "pointer": "/family:mbd:annotation-view/recompute/1"
+        "pointer": "/family:mbd:annotation-view/recompute/2"
       },
       "reasons": [
-        "Separate suppression or unavailable-provider probes require observed native behavior and are not healthy-state pass criteria."
+        "The separate suppression probe requires observed native behavior and is not a healthy-state pass criterion."
       ]
     },
     {
@@ -4293,10 +5279,10 @@
       "phase": "recomputed",
       "source": {
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/mbd.draft.json",
-        "pointer": "/family:mbd:three-dimensional-view/recompute/1"
+        "pointer": "/family:mbd:three-dimensional-view/recompute/2"
       },
       "reasons": [
-        "Separate suppression or unavailable-provider probes require observed native behavior and are not healthy-state pass criteria."
+        "The separate suppression probe requires observed native behavior and is not a healthy-state pass criterion."
       ]
     },
     {
@@ -4337,10 +5323,10 @@
       "phase": "recomputed",
       "source": {
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/mbd.draft.json",
-        "pointer": "/family:mbd:dimxpert-feature/recompute/1"
+        "pointer": "/family:mbd:dimxpert-feature/recompute/2"
       },
       "reasons": [
-        "Separate suppression or unavailable-provider probes require observed native behavior and are not healthy-state pass criteria."
+        "The separate suppression probe requires observed native behavior and is not a healthy-state pass criterion."
       ]
     },
     {
@@ -4381,10 +5367,10 @@
       "phase": "recomputed",
       "source": {
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/mbd.draft.json",
-        "pointer": "/family:mbd:dimxpert-size-dimension/recompute/1"
+        "pointer": "/family:mbd:dimxpert-size-dimension/recompute/2"
       },
       "reasons": [
-        "Separate suppression or unavailable-provider probes require observed native behavior and are not healthy-state pass criteria."
+        "The separate suppression probe requires observed native behavior and is not a healthy-state pass criterion."
       ]
     },
     {
@@ -4425,10 +5411,10 @@
       "phase": "recomputed",
       "source": {
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/mbd.draft.json",
-        "pointer": "/family:mbd:dimxpert-location-dimension/recompute/1"
+        "pointer": "/family:mbd:dimxpert-location-dimension/recompute/2"
       },
       "reasons": [
-        "Separate suppression or unavailable-provider probes require observed native behavior and are not healthy-state pass criteria."
+        "The separate suppression probe requires observed native behavior and is not a healthy-state pass criterion."
       ]
     },
     {
@@ -4469,10 +5455,10 @@
       "phase": "recomputed",
       "source": {
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/mbd.draft.json",
-        "pointer": "/family:mbd:datum-system/recompute/1"
+        "pointer": "/family:mbd:datum-system/recompute/2"
       },
       "reasons": [
-        "Separate suppression or unavailable-provider probes require observed native behavior and are not healthy-state pass criteria."
+        "The separate suppression probe requires observed native behavior and is not a healthy-state pass criterion."
       ]
     },
     {
@@ -4513,10 +5499,10 @@
       "phase": "recomputed",
       "source": {
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/mbd.draft.json",
-        "pointer": "/family:mbd:geometric-tolerance/recompute/1"
+        "pointer": "/family:mbd:geometric-tolerance/recompute/2"
       },
       "reasons": [
-        "Separate suppression or unavailable-provider probes require observed native behavior and are not healthy-state pass criteria."
+        "The separate suppression probe requires observed native behavior and is not a healthy-state pass criterion."
       ]
     },
     {
@@ -4546,10 +5532,10 @@
       "phase": "recomputed",
       "source": {
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/mbd.draft.json",
-        "pointer": "/family:mbd:tolerance-pattern/recompute/1"
+        "pointer": "/family:mbd:tolerance-pattern/recompute/2"
       },
       "reasons": [
-        "Separate suppression or unavailable-provider probes require observed native behavior and are not healthy-state pass criteria."
+        "The separate suppression probe requires observed native behavior and is not a healthy-state pass criterion."
       ]
     },
     {
@@ -4579,10 +5565,10 @@
       "phase": "recomputed",
       "source": {
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/mbd.draft.json",
-        "pointer": "/family:mbd:three-dimensional-pdf-publication/recompute/1"
+        "pointer": "/family:mbd:three-dimensional-pdf-publication/recompute/2"
       },
       "reasons": [
-        "Separate suppression or unavailable-provider probes require observed native behavior and are not healthy-state pass criteria."
+        "The separate suppression probe requires observed native behavior and is not a healthy-state pass criterion."
       ]
     },
     {
@@ -4623,10 +5609,10 @@
       "phase": "recomputed",
       "source": {
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/mbd.draft.json",
-        "pointer": "/family:mbd:tolanalyst/recompute/1"
+        "pointer": "/family:mbd:tolanalyst/recompute/2"
       },
       "reasons": [
-        "Separate suppression or unavailable-provider probes require observed native behavior and are not healthy-state pass criteria."
+        "The separate suppression probe requires observed native behavior and is not a healthy-state pass criterion."
       ]
     },
     {

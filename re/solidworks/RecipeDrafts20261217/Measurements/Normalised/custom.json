@@ -495,6 +495,40 @@
     },
     {
       "scope_id": "family:custom:library-feature",
+      "observation_id": "normalised-saved-source_identity_and_owner_mismatch_count",
+      "phase": "saved",
+      "quantity": "source_identity_and_owner_mismatch_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/custom.draft.json",
+        "pointer": "/family:custom:library-feature/saved_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:custom:library-feature",
+      "observation_id": "normalised-saved-additional_load_rebuild_error_count",
+      "phase": "saved",
+      "quantity": "additional_load_rebuild_error_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/custom.draft.json",
+        "pointer": "/family:custom:library-feature/saved_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:custom:library-feature",
       "observation_id": "normalised-saved-feature_depth",
       "phase": "saved",
       "quantity": "feature_depth",
@@ -614,6 +648,40 @@
       },
       "comparison": "absolute",
       "tolerance": 0.0001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/custom.draft.json",
+        "pointer": "/family:custom:library-feature/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:custom:library-feature",
+      "observation_id": "normalised-reopened-source_identity_and_owner_mismatch_count",
+      "phase": "reopened",
+      "quantity": "source_identity_and_owner_mismatch_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/custom.draft.json",
+        "pointer": "/family:custom:library-feature/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:custom:library-feature",
+      "observation_id": "normalised-reopened-additional_load_rebuild_error_count",
+      "phase": "reopened",
+      "quantity": "additional_load_rebuild_error_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
       "source": {
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/custom.draft.json",
         "pointer": "/family:custom:library-feature/reopened_observations/0"
@@ -766,6 +834,40 @@
     },
     {
       "scope_id": "family:custom:library-feature",
+      "observation_id": "normalised-recomputed-source_identity_and_owner_mismatch_count",
+      "phase": "recomputed",
+      "quantity": "source_identity_and_owner_mismatch_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/custom.draft.json",
+        "pointer": "/family:custom:library-feature/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:custom:library-feature",
+      "observation_id": "normalised-recomputed-additional_load_rebuild_error_count",
+      "phase": "recomputed",
+      "quantity": "additional_load_rebuild_error_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/custom.draft.json",
+        "pointer": "/family:custom:library-feature/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:custom:library-feature",
       "observation_id": "normalised-recomputed-feature_depth",
       "phase": "recomputed",
       "quantity": "feature_depth",
@@ -885,6 +987,40 @@
       },
       "comparison": "absolute",
       "tolerance": 0.0001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/custom.draft.json",
+        "pointer": "/family:custom:library-feature/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:custom:library-feature",
+      "observation_id": "normalised-restored-source_identity_and_owner_mismatch_count",
+      "phase": "restored",
+      "quantity": "source_identity_and_owner_mismatch_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/custom.draft.json",
+        "pointer": "/family:custom:library-feature/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:custom:library-feature",
+      "observation_id": "normalised-restored-additional_load_rebuild_error_count",
+      "phase": "restored",
+      "quantity": "additional_load_rebuild_error_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
       "source": {
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/custom.draft.json",
         "pointer": "/family:custom:library-feature/restore/0"
@@ -1020,6 +1156,40 @@
     },
     {
       "scope_id": "family:custom:macro-feature",
+      "observation_id": "normalised-saved-source_identity_and_owner_mismatch_count",
+      "phase": "saved",
+      "quantity": "source_identity_and_owner_mismatch_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/custom.draft.json",
+        "pointer": "/family:custom:macro-feature/saved_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:custom:macro-feature",
+      "observation_id": "normalised-saved-additional_load_rebuild_error_count",
+      "phase": "saved",
+      "quantity": "additional_load_rebuild_error_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/custom.draft.json",
+        "pointer": "/family:custom:macro-feature/saved_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:custom:macro-feature",
       "observation_id": "normalised-saved-boss_height",
       "phase": "saved",
       "quantity": "boss_height",
@@ -1139,6 +1309,40 @@
       },
       "comparison": "absolute",
       "tolerance": 0.0001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/custom.draft.json",
+        "pointer": "/family:custom:macro-feature/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:custom:macro-feature",
+      "observation_id": "normalised-reopened-source_identity_and_owner_mismatch_count",
+      "phase": "reopened",
+      "quantity": "source_identity_and_owner_mismatch_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/custom.draft.json",
+        "pointer": "/family:custom:macro-feature/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:custom:macro-feature",
+      "observation_id": "normalised-reopened-additional_load_rebuild_error_count",
+      "phase": "reopened",
+      "quantity": "additional_load_rebuild_error_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
       "source": {
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/custom.draft.json",
         "pointer": "/family:custom:macro-feature/reopened_observations/0"
@@ -1291,6 +1495,40 @@
     },
     {
       "scope_id": "family:custom:macro-feature",
+      "observation_id": "normalised-recomputed-source_identity_and_owner_mismatch_count",
+      "phase": "recomputed",
+      "quantity": "source_identity_and_owner_mismatch_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/custom.draft.json",
+        "pointer": "/family:custom:macro-feature/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:custom:macro-feature",
+      "observation_id": "normalised-recomputed-additional_load_rebuild_error_count",
+      "phase": "recomputed",
+      "quantity": "additional_load_rebuild_error_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/custom.draft.json",
+        "pointer": "/family:custom:macro-feature/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:custom:macro-feature",
       "observation_id": "normalised-recomputed-boss_height",
       "phase": "recomputed",
       "quantity": "boss_height",
@@ -1410,6 +1648,40 @@
       },
       "comparison": "absolute",
       "tolerance": 0.0001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/custom.draft.json",
+        "pointer": "/family:custom:macro-feature/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:custom:macro-feature",
+      "observation_id": "normalised-restored-source_identity_and_owner_mismatch_count",
+      "phase": "restored",
+      "quantity": "source_identity_and_owner_mismatch_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/custom.draft.json",
+        "pointer": "/family:custom:macro-feature/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:custom:macro-feature",
+      "observation_id": "normalised-restored-additional_load_rebuild_error_count",
+      "phase": "restored",
+      "quantity": "additional_load_rebuild_error_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
       "source": {
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/custom.draft.json",
         "pointer": "/family:custom:macro-feature/restore/0"
@@ -1545,6 +1817,40 @@
     },
     {
       "scope_id": "family:custom:third-party-feature",
+      "observation_id": "normalised-saved-source_identity_and_owner_mismatch_count",
+      "phase": "saved",
+      "quantity": "source_identity_and_owner_mismatch_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/custom.draft.json",
+        "pointer": "/family:custom:third-party-feature/saved_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:custom:third-party-feature",
+      "observation_id": "normalised-saved-additional_load_rebuild_error_count",
+      "phase": "saved",
+      "quantity": "additional_load_rebuild_error_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/custom.draft.json",
+        "pointer": "/family:custom:third-party-feature/saved_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:custom:third-party-feature",
       "observation_id": "normalised-saved-boss_height",
       "phase": "saved",
       "quantity": "boss_height",
@@ -1664,6 +1970,40 @@
       },
       "comparison": "absolute",
       "tolerance": 0.0001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/custom.draft.json",
+        "pointer": "/family:custom:third-party-feature/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:custom:third-party-feature",
+      "observation_id": "normalised-reopened-source_identity_and_owner_mismatch_count",
+      "phase": "reopened",
+      "quantity": "source_identity_and_owner_mismatch_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/custom.draft.json",
+        "pointer": "/family:custom:third-party-feature/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:custom:third-party-feature",
+      "observation_id": "normalised-reopened-additional_load_rebuild_error_count",
+      "phase": "reopened",
+      "quantity": "additional_load_rebuild_error_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
       "source": {
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/custom.draft.json",
         "pointer": "/family:custom:third-party-feature/reopened_observations/0"
@@ -1816,6 +2156,40 @@
     },
     {
       "scope_id": "family:custom:third-party-feature",
+      "observation_id": "normalised-recomputed-source_identity_and_owner_mismatch_count",
+      "phase": "recomputed",
+      "quantity": "source_identity_and_owner_mismatch_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/custom.draft.json",
+        "pointer": "/family:custom:third-party-feature/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:custom:third-party-feature",
+      "observation_id": "normalised-recomputed-additional_load_rebuild_error_count",
+      "phase": "recomputed",
+      "quantity": "additional_load_rebuild_error_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/custom.draft.json",
+        "pointer": "/family:custom:third-party-feature/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:custom:third-party-feature",
       "observation_id": "normalised-recomputed-boss_height",
       "phase": "recomputed",
       "quantity": "boss_height",
@@ -1935,6 +2309,40 @@
       },
       "comparison": "absolute",
       "tolerance": 0.0001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/custom.draft.json",
+        "pointer": "/family:custom:third-party-feature/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:custom:third-party-feature",
+      "observation_id": "normalised-restored-source_identity_and_owner_mismatch_count",
+      "phase": "restored",
+      "quantity": "source_identity_and_owner_mismatch_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/custom.draft.json",
+        "pointer": "/family:custom:third-party-feature/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:custom:third-party-feature",
+      "observation_id": "normalised-restored-additional_load_rebuild_error_count",
+      "phase": "restored",
+      "quantity": "additional_load_rebuild_error_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
       "source": {
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/custom.draft.json",
         "pointer": "/family:custom:third-party-feature/restore/0"
@@ -2070,6 +2478,40 @@
     },
     {
       "scope_id": "family:custom:custom-property-page",
+      "observation_id": "normalised-saved-source_identity_and_owner_mismatch_count",
+      "phase": "saved",
+      "quantity": "source_identity_and_owner_mismatch_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/custom.draft.json",
+        "pointer": "/family:custom:custom-property-page/saved_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:custom:custom-property-page",
+      "observation_id": "normalised-saved-additional_load_rebuild_error_count",
+      "phase": "saved",
+      "quantity": "additional_load_rebuild_error_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/custom.draft.json",
+        "pointer": "/family:custom:custom-property-page/saved_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:custom:custom-property-page",
       "observation_id": "normalised-saved-base_width-baseline",
       "phase": "saved",
       "quantity": "base_width",
@@ -2190,6 +2632,40 @@
       "unit": "count",
       "expected": {
         "expression": "value"
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/custom.draft.json",
+        "pointer": "/family:custom:custom-property-page/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:custom:custom-property-page",
+      "observation_id": "normalised-reopened-source_identity_and_owner_mismatch_count",
+      "phase": "reopened",
+      "quantity": "source_identity_and_owner_mismatch_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/custom.draft.json",
+        "pointer": "/family:custom:custom-property-page/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:custom:custom-property-page",
+      "observation_id": "normalised-reopened-additional_load_rebuild_error_count",
+      "phase": "reopened",
+      "quantity": "additional_load_rebuild_error_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
       },
       "comparison": "absolute",
       "tolerance": 0,
@@ -2349,9 +2825,43 @@
     },
     {
       "scope_id": "family:custom:custom-property-page",
+      "observation_id": "normalised-recomputed-source_identity_and_owner_mismatch_count",
+      "phase": "recomputed",
+      "quantity": "source_identity_and_owner_mismatch_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/custom.draft.json",
+        "pointer": "/family:custom:custom-property-page/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:custom:custom-property-page",
+      "observation_id": "normalised-recomputed-additional_load_rebuild_error_count",
+      "phase": "recomputed",
+      "quantity": "additional_load_rebuild_error_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/custom.draft.json",
+        "pointer": "/family:custom:custom-property-page/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:custom:custom-property-page",
       "observation_id": "normalised-recomputed-base_width-baseline",
       "phase": "recomputed",
-      "quantity": "base_width",
+      "quantity": "base_width_after_custom_edit",
       "unit": "mm",
       "expected": {
         "value": 40
@@ -2368,7 +2878,7 @@
       "scope_id": "family:custom:custom-property-page",
       "observation_id": "normalised-recomputed-volume-baseline",
       "phase": "recomputed",
-      "quantity": "volume",
+      "quantity": "volume_after_custom_edit",
       "unit": "mm^3",
       "expected": {
         "value": 16000
@@ -2385,7 +2895,7 @@
       "scope_id": "family:custom:custom-property-page",
       "observation_id": "normalised-recomputed-surface_area-baseline",
       "phase": "recomputed",
-      "quantity": "surface_area",
+      "quantity": "surface_area_after_custom_edit",
       "unit": "mm^2",
       "expected": {
         "value": 4800
@@ -2402,7 +2912,7 @@
       "scope_id": "family:custom:custom-property-page",
       "observation_id": "normalised-recomputed-center_of_mass-baseline",
       "phase": "recomputed",
-      "quantity": "center_of_mass",
+      "quantity": "center_of_mass_after_custom_edit",
       "unit": "mm",
       "expected": {
         "value": [
@@ -2423,7 +2933,7 @@
       "scope_id": "family:custom:custom-property-page",
       "observation_id": "normalised-recomputed-bounding_box_min-baseline",
       "phase": "recomputed",
-      "quantity": "bounding_box_min",
+      "quantity": "bounding_box_min_after_custom_edit",
       "unit": "mm",
       "expected": {
         "value": [
@@ -2444,7 +2954,7 @@
       "scope_id": "family:custom:custom-property-page",
       "observation_id": "normalised-recomputed-bounding_box_max-baseline",
       "phase": "recomputed",
-      "quantity": "bounding_box_max",
+      "quantity": "bounding_box_max_after_custom_edit",
       "unit": "mm",
       "expected": {
         "value": [
@@ -2482,7 +2992,7 @@
       "scope_id": "family:custom:custom-property-page",
       "observation_id": "normalised-recomputed-base_width-dimension_edit",
       "phase": "recomputed",
-      "quantity": "base_width",
+      "quantity": "base_width_during_base_width_41",
       "unit": "mm",
       "expected": {
         "value": 41
@@ -2499,7 +3009,7 @@
       "scope_id": "family:custom:custom-property-page",
       "observation_id": "normalised-recomputed-volume-dimension_edit",
       "phase": "recomputed",
-      "quantity": "volume",
+      "quantity": "volume_during_base_width_41",
       "unit": "mm^3",
       "expected": {
         "value": 16400
@@ -2516,7 +3026,7 @@
       "scope_id": "family:custom:custom-property-page",
       "observation_id": "normalised-recomputed-surface_area-dimension_edit",
       "phase": "recomputed",
-      "quantity": "surface_area",
+      "quantity": "surface_area_during_base_width_41",
       "unit": "mm^2",
       "expected": {
         "value": 4900
@@ -2533,7 +3043,7 @@
       "scope_id": "family:custom:custom-property-page",
       "observation_id": "normalised-recomputed-center_of_mass-dimension_edit",
       "phase": "recomputed",
-      "quantity": "center_of_mass",
+      "quantity": "center_of_mass_during_base_width_41",
       "unit": "mm",
       "expected": {
         "value": [
@@ -2554,7 +3064,7 @@
       "scope_id": "family:custom:custom-property-page",
       "observation_id": "normalised-recomputed-bounding_box_min-dimension_edit",
       "phase": "recomputed",
-      "quantity": "bounding_box_min",
+      "quantity": "bounding_box_min_during_base_width_41",
       "unit": "mm",
       "expected": {
         "value": [
@@ -2575,7 +3085,7 @@
       "scope_id": "family:custom:custom-property-page",
       "observation_id": "normalised-recomputed-bounding_box_max-dimension_edit",
       "phase": "recomputed",
-      "quantity": "bounding_box_max",
+      "quantity": "bounding_box_max_during_base_width_41",
       "unit": "mm",
       "expected": {
         "value": [
@@ -2596,7 +3106,7 @@
       "scope_id": "family:custom:custom-property-page",
       "observation_id": "normalised-recomputed-base_width-dimension_restored",
       "phase": "recomputed",
-      "quantity": "base_width",
+      "quantity": "base_width_after_base_width_restore",
       "unit": "mm",
       "expected": {
         "value": 40
@@ -2613,7 +3123,7 @@
       "scope_id": "family:custom:custom-property-page",
       "observation_id": "normalised-recomputed-volume-dimension_restored",
       "phase": "recomputed",
-      "quantity": "volume",
+      "quantity": "volume_after_base_width_restore",
       "unit": "mm^3",
       "expected": {
         "value": 16000
@@ -2630,7 +3140,7 @@
       "scope_id": "family:custom:custom-property-page",
       "observation_id": "normalised-recomputed-surface_area-dimension_restored",
       "phase": "recomputed",
-      "quantity": "surface_area",
+      "quantity": "surface_area_after_base_width_restore",
       "unit": "mm^2",
       "expected": {
         "value": 4800
@@ -2647,7 +3157,7 @@
       "scope_id": "family:custom:custom-property-page",
       "observation_id": "normalised-recomputed-center_of_mass-dimension_restored",
       "phase": "recomputed",
-      "quantity": "center_of_mass",
+      "quantity": "center_of_mass_after_base_width_restore",
       "unit": "mm",
       "expected": {
         "value": [
@@ -2668,7 +3178,7 @@
       "scope_id": "family:custom:custom-property-page",
       "observation_id": "normalised-recomputed-bounding_box_min-dimension_restored",
       "phase": "recomputed",
-      "quantity": "bounding_box_min",
+      "quantity": "bounding_box_min_after_base_width_restore",
       "unit": "mm",
       "expected": {
         "value": [
@@ -2689,7 +3199,7 @@
       "scope_id": "family:custom:custom-property-page",
       "observation_id": "normalised-recomputed-bounding_box_max-dimension_restored",
       "phase": "recomputed",
-      "quantity": "bounding_box_max",
+      "quantity": "bounding_box_max_after_base_width_restore",
       "unit": "mm",
       "expected": {
         "value": [
@@ -2714,6 +3224,40 @@
       "unit": "count",
       "expected": {
         "expression": "value"
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/custom.draft.json",
+        "pointer": "/family:custom:custom-property-page/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:custom:custom-property-page",
+      "observation_id": "normalised-restored-source_identity_and_owner_mismatch_count",
+      "phase": "restored",
+      "quantity": "source_identity_and_owner_mismatch_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/custom.draft.json",
+        "pointer": "/family:custom:custom-property-page/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:custom:custom-property-page",
+      "observation_id": "normalised-restored-additional_load_rebuild_error_count",
+      "phase": "restored",
+      "quantity": "additional_load_rebuild_error_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
       },
       "comparison": "absolute",
       "tolerance": 0,
@@ -2856,6 +3400,40 @@
     },
     {
       "scope_id": "family:custom:add-in-command",
+      "observation_id": "normalised-saved-source_identity_and_owner_mismatch_count",
+      "phase": "saved",
+      "quantity": "source_identity_and_owner_mismatch_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/custom.draft.json",
+        "pointer": "/family:custom:add-in-command/saved_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:custom:add-in-command",
+      "observation_id": "normalised-saved-additional_load_rebuild_error_count",
+      "phase": "saved",
+      "quantity": "additional_load_rebuild_error_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/custom.draft.json",
+        "pointer": "/family:custom:add-in-command/saved_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:custom:add-in-command",
       "observation_id": "normalised-saved-base_width-baseline",
       "phase": "saved",
       "quantity": "base_width",
@@ -2976,6 +3554,40 @@
       "unit": "count",
       "expected": {
         "expression": "value"
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/custom.draft.json",
+        "pointer": "/family:custom:add-in-command/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:custom:add-in-command",
+      "observation_id": "normalised-reopened-source_identity_and_owner_mismatch_count",
+      "phase": "reopened",
+      "quantity": "source_identity_and_owner_mismatch_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/custom.draft.json",
+        "pointer": "/family:custom:add-in-command/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:custom:add-in-command",
+      "observation_id": "normalised-reopened-additional_load_rebuild_error_count",
+      "phase": "reopened",
+      "quantity": "additional_load_rebuild_error_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
       },
       "comparison": "absolute",
       "tolerance": 0,
@@ -3135,9 +3747,43 @@
     },
     {
       "scope_id": "family:custom:add-in-command",
+      "observation_id": "normalised-recomputed-source_identity_and_owner_mismatch_count",
+      "phase": "recomputed",
+      "quantity": "source_identity_and_owner_mismatch_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/custom.draft.json",
+        "pointer": "/family:custom:add-in-command/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:custom:add-in-command",
+      "observation_id": "normalised-recomputed-additional_load_rebuild_error_count",
+      "phase": "recomputed",
+      "quantity": "additional_load_rebuild_error_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/custom.draft.json",
+        "pointer": "/family:custom:add-in-command/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:custom:add-in-command",
       "observation_id": "normalised-recomputed-base_width-baseline",
       "phase": "recomputed",
-      "quantity": "base_width",
+      "quantity": "base_width_after_custom_edit",
       "unit": "mm",
       "expected": {
         "value": 40
@@ -3154,7 +3800,7 @@
       "scope_id": "family:custom:add-in-command",
       "observation_id": "normalised-recomputed-volume-baseline",
       "phase": "recomputed",
-      "quantity": "volume",
+      "quantity": "volume_after_custom_edit",
       "unit": "mm^3",
       "expected": {
         "value": 16000
@@ -3171,7 +3817,7 @@
       "scope_id": "family:custom:add-in-command",
       "observation_id": "normalised-recomputed-surface_area-baseline",
       "phase": "recomputed",
-      "quantity": "surface_area",
+      "quantity": "surface_area_after_custom_edit",
       "unit": "mm^2",
       "expected": {
         "value": 4800
@@ -3188,7 +3834,7 @@
       "scope_id": "family:custom:add-in-command",
       "observation_id": "normalised-recomputed-center_of_mass-baseline",
       "phase": "recomputed",
-      "quantity": "center_of_mass",
+      "quantity": "center_of_mass_after_custom_edit",
       "unit": "mm",
       "expected": {
         "value": [
@@ -3209,7 +3855,7 @@
       "scope_id": "family:custom:add-in-command",
       "observation_id": "normalised-recomputed-bounding_box_min-baseline",
       "phase": "recomputed",
-      "quantity": "bounding_box_min",
+      "quantity": "bounding_box_min_after_custom_edit",
       "unit": "mm",
       "expected": {
         "value": [
@@ -3230,7 +3876,7 @@
       "scope_id": "family:custom:add-in-command",
       "observation_id": "normalised-recomputed-bounding_box_max-baseline",
       "phase": "recomputed",
-      "quantity": "bounding_box_max",
+      "quantity": "bounding_box_max_after_custom_edit",
       "unit": "mm",
       "expected": {
         "value": [
@@ -3268,7 +3914,7 @@
       "scope_id": "family:custom:add-in-command",
       "observation_id": "normalised-recomputed-base_width-dimension_edit",
       "phase": "recomputed",
-      "quantity": "base_width",
+      "quantity": "base_width_during_base_width_41",
       "unit": "mm",
       "expected": {
         "value": 41
@@ -3285,7 +3931,7 @@
       "scope_id": "family:custom:add-in-command",
       "observation_id": "normalised-recomputed-volume-dimension_edit",
       "phase": "recomputed",
-      "quantity": "volume",
+      "quantity": "volume_during_base_width_41",
       "unit": "mm^3",
       "expected": {
         "value": 16400
@@ -3302,7 +3948,7 @@
       "scope_id": "family:custom:add-in-command",
       "observation_id": "normalised-recomputed-surface_area-dimension_edit",
       "phase": "recomputed",
-      "quantity": "surface_area",
+      "quantity": "surface_area_during_base_width_41",
       "unit": "mm^2",
       "expected": {
         "value": 4900
@@ -3319,7 +3965,7 @@
       "scope_id": "family:custom:add-in-command",
       "observation_id": "normalised-recomputed-center_of_mass-dimension_edit",
       "phase": "recomputed",
-      "quantity": "center_of_mass",
+      "quantity": "center_of_mass_during_base_width_41",
       "unit": "mm",
       "expected": {
         "value": [
@@ -3340,7 +3986,7 @@
       "scope_id": "family:custom:add-in-command",
       "observation_id": "normalised-recomputed-bounding_box_min-dimension_edit",
       "phase": "recomputed",
-      "quantity": "bounding_box_min",
+      "quantity": "bounding_box_min_during_base_width_41",
       "unit": "mm",
       "expected": {
         "value": [
@@ -3361,7 +4007,7 @@
       "scope_id": "family:custom:add-in-command",
       "observation_id": "normalised-recomputed-bounding_box_max-dimension_edit",
       "phase": "recomputed",
-      "quantity": "bounding_box_max",
+      "quantity": "bounding_box_max_during_base_width_41",
       "unit": "mm",
       "expected": {
         "value": [
@@ -3382,7 +4028,7 @@
       "scope_id": "family:custom:add-in-command",
       "observation_id": "normalised-recomputed-base_width-dimension_restored",
       "phase": "recomputed",
-      "quantity": "base_width",
+      "quantity": "base_width_after_base_width_restore",
       "unit": "mm",
       "expected": {
         "value": 40
@@ -3399,7 +4045,7 @@
       "scope_id": "family:custom:add-in-command",
       "observation_id": "normalised-recomputed-volume-dimension_restored",
       "phase": "recomputed",
-      "quantity": "volume",
+      "quantity": "volume_after_base_width_restore",
       "unit": "mm^3",
       "expected": {
         "value": 16000
@@ -3416,7 +4062,7 @@
       "scope_id": "family:custom:add-in-command",
       "observation_id": "normalised-recomputed-surface_area-dimension_restored",
       "phase": "recomputed",
-      "quantity": "surface_area",
+      "quantity": "surface_area_after_base_width_restore",
       "unit": "mm^2",
       "expected": {
         "value": 4800
@@ -3433,7 +4079,7 @@
       "scope_id": "family:custom:add-in-command",
       "observation_id": "normalised-recomputed-center_of_mass-dimension_restored",
       "phase": "recomputed",
-      "quantity": "center_of_mass",
+      "quantity": "center_of_mass_after_base_width_restore",
       "unit": "mm",
       "expected": {
         "value": [
@@ -3454,7 +4100,7 @@
       "scope_id": "family:custom:add-in-command",
       "observation_id": "normalised-recomputed-bounding_box_min-dimension_restored",
       "phase": "recomputed",
-      "quantity": "bounding_box_min",
+      "quantity": "bounding_box_min_after_base_width_restore",
       "unit": "mm",
       "expected": {
         "value": [
@@ -3475,7 +4121,7 @@
       "scope_id": "family:custom:add-in-command",
       "observation_id": "normalised-recomputed-bounding_box_max-dimension_restored",
       "phase": "recomputed",
-      "quantity": "bounding_box_max",
+      "quantity": "bounding_box_max_after_base_width_restore",
       "unit": "mm",
       "expected": {
         "value": [
@@ -3500,6 +4146,40 @@
       "unit": "count",
       "expected": {
         "expression": "value"
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/custom.draft.json",
+        "pointer": "/family:custom:add-in-command/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:custom:add-in-command",
+      "observation_id": "normalised-restored-source_identity_and_owner_mismatch_count",
+      "phase": "restored",
+      "quantity": "source_identity_and_owner_mismatch_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/custom.draft.json",
+        "pointer": "/family:custom:add-in-command/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:custom:add-in-command",
+      "observation_id": "normalised-restored-additional_load_rebuild_error_count",
+      "phase": "restored",
+      "quantity": "additional_load_rebuild_error_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
       },
       "comparison": "absolute",
       "tolerance": 0,
@@ -3642,6 +4322,40 @@
     },
     {
       "scope_id": "family:custom:custom-attribute",
+      "observation_id": "normalised-saved-source_identity_and_owner_mismatch_count",
+      "phase": "saved",
+      "quantity": "source_identity_and_owner_mismatch_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/custom.draft.json",
+        "pointer": "/family:custom:custom-attribute/saved_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:custom:custom-attribute",
+      "observation_id": "normalised-saved-additional_load_rebuild_error_count",
+      "phase": "saved",
+      "quantity": "additional_load_rebuild_error_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/custom.draft.json",
+        "pointer": "/family:custom:custom-attribute/saved_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:custom:custom-attribute",
       "observation_id": "normalised-saved-base_width-baseline",
       "phase": "saved",
       "quantity": "base_width",
@@ -3762,6 +4476,40 @@
       "unit": "count",
       "expected": {
         "expression": "value"
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/custom.draft.json",
+        "pointer": "/family:custom:custom-attribute/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:custom:custom-attribute",
+      "observation_id": "normalised-reopened-source_identity_and_owner_mismatch_count",
+      "phase": "reopened",
+      "quantity": "source_identity_and_owner_mismatch_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/custom.draft.json",
+        "pointer": "/family:custom:custom-attribute/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:custom:custom-attribute",
+      "observation_id": "normalised-reopened-additional_load_rebuild_error_count",
+      "phase": "reopened",
+      "quantity": "additional_load_rebuild_error_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
       },
       "comparison": "absolute",
       "tolerance": 0,
@@ -3921,9 +4669,43 @@
     },
     {
       "scope_id": "family:custom:custom-attribute",
+      "observation_id": "normalised-recomputed-source_identity_and_owner_mismatch_count",
+      "phase": "recomputed",
+      "quantity": "source_identity_and_owner_mismatch_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/custom.draft.json",
+        "pointer": "/family:custom:custom-attribute/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:custom:custom-attribute",
+      "observation_id": "normalised-recomputed-additional_load_rebuild_error_count",
+      "phase": "recomputed",
+      "quantity": "additional_load_rebuild_error_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/custom.draft.json",
+        "pointer": "/family:custom:custom-attribute/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:custom:custom-attribute",
       "observation_id": "normalised-recomputed-base_width-baseline",
       "phase": "recomputed",
-      "quantity": "base_width",
+      "quantity": "base_width_after_custom_edit",
       "unit": "mm",
       "expected": {
         "value": 40
@@ -3940,7 +4722,7 @@
       "scope_id": "family:custom:custom-attribute",
       "observation_id": "normalised-recomputed-volume-baseline",
       "phase": "recomputed",
-      "quantity": "volume",
+      "quantity": "volume_after_custom_edit",
       "unit": "mm^3",
       "expected": {
         "value": 16000
@@ -3957,7 +4739,7 @@
       "scope_id": "family:custom:custom-attribute",
       "observation_id": "normalised-recomputed-surface_area-baseline",
       "phase": "recomputed",
-      "quantity": "surface_area",
+      "quantity": "surface_area_after_custom_edit",
       "unit": "mm^2",
       "expected": {
         "value": 4800
@@ -3974,7 +4756,7 @@
       "scope_id": "family:custom:custom-attribute",
       "observation_id": "normalised-recomputed-center_of_mass-baseline",
       "phase": "recomputed",
-      "quantity": "center_of_mass",
+      "quantity": "center_of_mass_after_custom_edit",
       "unit": "mm",
       "expected": {
         "value": [
@@ -3995,7 +4777,7 @@
       "scope_id": "family:custom:custom-attribute",
       "observation_id": "normalised-recomputed-bounding_box_min-baseline",
       "phase": "recomputed",
-      "quantity": "bounding_box_min",
+      "quantity": "bounding_box_min_after_custom_edit",
       "unit": "mm",
       "expected": {
         "value": [
@@ -4016,7 +4798,7 @@
       "scope_id": "family:custom:custom-attribute",
       "observation_id": "normalised-recomputed-bounding_box_max-baseline",
       "phase": "recomputed",
-      "quantity": "bounding_box_max",
+      "quantity": "bounding_box_max_after_custom_edit",
       "unit": "mm",
       "expected": {
         "value": [
@@ -4054,7 +4836,7 @@
       "scope_id": "family:custom:custom-attribute",
       "observation_id": "normalised-recomputed-base_width-dimension_edit",
       "phase": "recomputed",
-      "quantity": "base_width",
+      "quantity": "base_width_during_base_width_41",
       "unit": "mm",
       "expected": {
         "value": 41
@@ -4071,7 +4853,7 @@
       "scope_id": "family:custom:custom-attribute",
       "observation_id": "normalised-recomputed-volume-dimension_edit",
       "phase": "recomputed",
-      "quantity": "volume",
+      "quantity": "volume_during_base_width_41",
       "unit": "mm^3",
       "expected": {
         "value": 16400
@@ -4088,7 +4870,7 @@
       "scope_id": "family:custom:custom-attribute",
       "observation_id": "normalised-recomputed-surface_area-dimension_edit",
       "phase": "recomputed",
-      "quantity": "surface_area",
+      "quantity": "surface_area_during_base_width_41",
       "unit": "mm^2",
       "expected": {
         "value": 4900
@@ -4105,7 +4887,7 @@
       "scope_id": "family:custom:custom-attribute",
       "observation_id": "normalised-recomputed-center_of_mass-dimension_edit",
       "phase": "recomputed",
-      "quantity": "center_of_mass",
+      "quantity": "center_of_mass_during_base_width_41",
       "unit": "mm",
       "expected": {
         "value": [
@@ -4126,7 +4908,7 @@
       "scope_id": "family:custom:custom-attribute",
       "observation_id": "normalised-recomputed-bounding_box_min-dimension_edit",
       "phase": "recomputed",
-      "quantity": "bounding_box_min",
+      "quantity": "bounding_box_min_during_base_width_41",
       "unit": "mm",
       "expected": {
         "value": [
@@ -4147,7 +4929,7 @@
       "scope_id": "family:custom:custom-attribute",
       "observation_id": "normalised-recomputed-bounding_box_max-dimension_edit",
       "phase": "recomputed",
-      "quantity": "bounding_box_max",
+      "quantity": "bounding_box_max_during_base_width_41",
       "unit": "mm",
       "expected": {
         "value": [
@@ -4168,7 +4950,7 @@
       "scope_id": "family:custom:custom-attribute",
       "observation_id": "normalised-recomputed-base_width-dimension_restored",
       "phase": "recomputed",
-      "quantity": "base_width",
+      "quantity": "base_width_after_base_width_restore",
       "unit": "mm",
       "expected": {
         "value": 40
@@ -4185,7 +4967,7 @@
       "scope_id": "family:custom:custom-attribute",
       "observation_id": "normalised-recomputed-volume-dimension_restored",
       "phase": "recomputed",
-      "quantity": "volume",
+      "quantity": "volume_after_base_width_restore",
       "unit": "mm^3",
       "expected": {
         "value": 16000
@@ -4202,7 +4984,7 @@
       "scope_id": "family:custom:custom-attribute",
       "observation_id": "normalised-recomputed-surface_area-dimension_restored",
       "phase": "recomputed",
-      "quantity": "surface_area",
+      "quantity": "surface_area_after_base_width_restore",
       "unit": "mm^2",
       "expected": {
         "value": 4800
@@ -4219,7 +5001,7 @@
       "scope_id": "family:custom:custom-attribute",
       "observation_id": "normalised-recomputed-center_of_mass-dimension_restored",
       "phase": "recomputed",
-      "quantity": "center_of_mass",
+      "quantity": "center_of_mass_after_base_width_restore",
       "unit": "mm",
       "expected": {
         "value": [
@@ -4240,7 +5022,7 @@
       "scope_id": "family:custom:custom-attribute",
       "observation_id": "normalised-recomputed-bounding_box_min-dimension_restored",
       "phase": "recomputed",
-      "quantity": "bounding_box_min",
+      "quantity": "bounding_box_min_after_base_width_restore",
       "unit": "mm",
       "expected": {
         "value": [
@@ -4261,7 +5043,7 @@
       "scope_id": "family:custom:custom-attribute",
       "observation_id": "normalised-recomputed-bounding_box_max-dimension_restored",
       "phase": "recomputed",
-      "quantity": "bounding_box_max",
+      "quantity": "bounding_box_max_after_base_width_restore",
       "unit": "mm",
       "expected": {
         "value": [
@@ -4286,6 +5068,40 @@
       "unit": "count",
       "expected": {
         "expression": "value"
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/custom.draft.json",
+        "pointer": "/family:custom:custom-attribute/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:custom:custom-attribute",
+      "observation_id": "normalised-restored-source_identity_and_owner_mismatch_count",
+      "phase": "restored",
+      "quantity": "source_identity_and_owner_mismatch_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/custom.draft.json",
+        "pointer": "/family:custom:custom-attribute/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:custom:custom-attribute",
+      "observation_id": "normalised-restored-additional_load_rebuild_error_count",
+      "phase": "restored",
+      "quantity": "additional_load_rebuild_error_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
       },
       "comparison": "absolute",
       "tolerance": 0,
@@ -4428,6 +5244,40 @@
     },
     {
       "scope_id": "family:custom:embedded-object",
+      "observation_id": "normalised-saved-source_identity_and_owner_mismatch_count",
+      "phase": "saved",
+      "quantity": "source_identity_and_owner_mismatch_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/custom.draft.json",
+        "pointer": "/family:custom:embedded-object/saved_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:custom:embedded-object",
+      "observation_id": "normalised-saved-additional_load_rebuild_error_count",
+      "phase": "saved",
+      "quantity": "additional_load_rebuild_error_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/custom.draft.json",
+        "pointer": "/family:custom:embedded-object/saved_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:custom:embedded-object",
       "observation_id": "normalised-saved-base_width-baseline",
       "phase": "saved",
       "quantity": "base_width",
@@ -4548,6 +5398,40 @@
       "unit": "bytes",
       "expected": {
         "expression": "payload_length"
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/custom.draft.json",
+        "pointer": "/family:custom:embedded-object/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:custom:embedded-object",
+      "observation_id": "normalised-reopened-source_identity_and_owner_mismatch_count",
+      "phase": "reopened",
+      "quantity": "source_identity_and_owner_mismatch_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/custom.draft.json",
+        "pointer": "/family:custom:embedded-object/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:custom:embedded-object",
+      "observation_id": "normalised-reopened-additional_load_rebuild_error_count",
+      "phase": "reopened",
+      "quantity": "additional_load_rebuild_error_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
       },
       "comparison": "absolute",
       "tolerance": 0,
@@ -4707,9 +5591,43 @@
     },
     {
       "scope_id": "family:custom:embedded-object",
+      "observation_id": "normalised-recomputed-source_identity_and_owner_mismatch_count",
+      "phase": "recomputed",
+      "quantity": "source_identity_and_owner_mismatch_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/custom.draft.json",
+        "pointer": "/family:custom:embedded-object/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:custom:embedded-object",
+      "observation_id": "normalised-recomputed-additional_load_rebuild_error_count",
+      "phase": "recomputed",
+      "quantity": "additional_load_rebuild_error_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/custom.draft.json",
+        "pointer": "/family:custom:embedded-object/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:custom:embedded-object",
       "observation_id": "normalised-recomputed-base_width-baseline",
       "phase": "recomputed",
-      "quantity": "base_width",
+      "quantity": "base_width_after_custom_edit",
       "unit": "mm",
       "expected": {
         "value": 40
@@ -4726,7 +5644,7 @@
       "scope_id": "family:custom:embedded-object",
       "observation_id": "normalised-recomputed-volume-baseline",
       "phase": "recomputed",
-      "quantity": "volume",
+      "quantity": "volume_after_custom_edit",
       "unit": "mm^3",
       "expected": {
         "value": 16000
@@ -4743,7 +5661,7 @@
       "scope_id": "family:custom:embedded-object",
       "observation_id": "normalised-recomputed-surface_area-baseline",
       "phase": "recomputed",
-      "quantity": "surface_area",
+      "quantity": "surface_area_after_custom_edit",
       "unit": "mm^2",
       "expected": {
         "value": 4800
@@ -4760,7 +5678,7 @@
       "scope_id": "family:custom:embedded-object",
       "observation_id": "normalised-recomputed-center_of_mass-baseline",
       "phase": "recomputed",
-      "quantity": "center_of_mass",
+      "quantity": "center_of_mass_after_custom_edit",
       "unit": "mm",
       "expected": {
         "value": [
@@ -4781,7 +5699,7 @@
       "scope_id": "family:custom:embedded-object",
       "observation_id": "normalised-recomputed-bounding_box_min-baseline",
       "phase": "recomputed",
-      "quantity": "bounding_box_min",
+      "quantity": "bounding_box_min_after_custom_edit",
       "unit": "mm",
       "expected": {
         "value": [
@@ -4802,7 +5720,7 @@
       "scope_id": "family:custom:embedded-object",
       "observation_id": "normalised-recomputed-bounding_box_max-baseline",
       "phase": "recomputed",
-      "quantity": "bounding_box_max",
+      "quantity": "bounding_box_max_after_custom_edit",
       "unit": "mm",
       "expected": {
         "value": [
@@ -4840,7 +5758,7 @@
       "scope_id": "family:custom:embedded-object",
       "observation_id": "normalised-recomputed-base_width-dimension_edit",
       "phase": "recomputed",
-      "quantity": "base_width",
+      "quantity": "base_width_during_base_width_41",
       "unit": "mm",
       "expected": {
         "value": 41
@@ -4857,7 +5775,7 @@
       "scope_id": "family:custom:embedded-object",
       "observation_id": "normalised-recomputed-volume-dimension_edit",
       "phase": "recomputed",
-      "quantity": "volume",
+      "quantity": "volume_during_base_width_41",
       "unit": "mm^3",
       "expected": {
         "value": 16400
@@ -4874,7 +5792,7 @@
       "scope_id": "family:custom:embedded-object",
       "observation_id": "normalised-recomputed-surface_area-dimension_edit",
       "phase": "recomputed",
-      "quantity": "surface_area",
+      "quantity": "surface_area_during_base_width_41",
       "unit": "mm^2",
       "expected": {
         "value": 4900
@@ -4891,7 +5809,7 @@
       "scope_id": "family:custom:embedded-object",
       "observation_id": "normalised-recomputed-center_of_mass-dimension_edit",
       "phase": "recomputed",
-      "quantity": "center_of_mass",
+      "quantity": "center_of_mass_during_base_width_41",
       "unit": "mm",
       "expected": {
         "value": [
@@ -4912,7 +5830,7 @@
       "scope_id": "family:custom:embedded-object",
       "observation_id": "normalised-recomputed-bounding_box_min-dimension_edit",
       "phase": "recomputed",
-      "quantity": "bounding_box_min",
+      "quantity": "bounding_box_min_during_base_width_41",
       "unit": "mm",
       "expected": {
         "value": [
@@ -4933,7 +5851,7 @@
       "scope_id": "family:custom:embedded-object",
       "observation_id": "normalised-recomputed-bounding_box_max-dimension_edit",
       "phase": "recomputed",
-      "quantity": "bounding_box_max",
+      "quantity": "bounding_box_max_during_base_width_41",
       "unit": "mm",
       "expected": {
         "value": [
@@ -4954,7 +5872,7 @@
       "scope_id": "family:custom:embedded-object",
       "observation_id": "normalised-recomputed-base_width-dimension_restored",
       "phase": "recomputed",
-      "quantity": "base_width",
+      "quantity": "base_width_after_base_width_restore",
       "unit": "mm",
       "expected": {
         "value": 40
@@ -4971,7 +5889,7 @@
       "scope_id": "family:custom:embedded-object",
       "observation_id": "normalised-recomputed-volume-dimension_restored",
       "phase": "recomputed",
-      "quantity": "volume",
+      "quantity": "volume_after_base_width_restore",
       "unit": "mm^3",
       "expected": {
         "value": 16000
@@ -4988,7 +5906,7 @@
       "scope_id": "family:custom:embedded-object",
       "observation_id": "normalised-recomputed-surface_area-dimension_restored",
       "phase": "recomputed",
-      "quantity": "surface_area",
+      "quantity": "surface_area_after_base_width_restore",
       "unit": "mm^2",
       "expected": {
         "value": 4800
@@ -5005,7 +5923,7 @@
       "scope_id": "family:custom:embedded-object",
       "observation_id": "normalised-recomputed-center_of_mass-dimension_restored",
       "phase": "recomputed",
-      "quantity": "center_of_mass",
+      "quantity": "center_of_mass_after_base_width_restore",
       "unit": "mm",
       "expected": {
         "value": [
@@ -5026,7 +5944,7 @@
       "scope_id": "family:custom:embedded-object",
       "observation_id": "normalised-recomputed-bounding_box_min-dimension_restored",
       "phase": "recomputed",
-      "quantity": "bounding_box_min",
+      "quantity": "bounding_box_min_after_base_width_restore",
       "unit": "mm",
       "expected": {
         "value": [
@@ -5047,7 +5965,7 @@
       "scope_id": "family:custom:embedded-object",
       "observation_id": "normalised-recomputed-bounding_box_max-dimension_restored",
       "phase": "recomputed",
-      "quantity": "bounding_box_max",
+      "quantity": "bounding_box_max_after_base_width_restore",
       "unit": "mm",
       "expected": {
         "value": [
@@ -5072,6 +5990,40 @@
       "unit": "bytes",
       "expected": {
         "expression": "payload_length"
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/custom.draft.json",
+        "pointer": "/family:custom:embedded-object/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:custom:embedded-object",
+      "observation_id": "normalised-restored-source_identity_and_owner_mismatch_count",
+      "phase": "restored",
+      "quantity": "source_identity_and_owner_mismatch_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/custom.draft.json",
+        "pointer": "/family:custom:embedded-object/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:custom:embedded-object",
+      "observation_id": "normalised-restored-additional_load_rebuild_error_count",
+      "phase": "restored",
+      "quantity": "additional_load_rebuild_error_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
       },
       "comparison": "absolute",
       "tolerance": 0,
@@ -5214,6 +6166,40 @@
     },
     {
       "scope_id": "family:custom:third-party-storage",
+      "observation_id": "normalised-saved-source_identity_and_owner_mismatch_count",
+      "phase": "saved",
+      "quantity": "source_identity_and_owner_mismatch_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/custom.draft.json",
+        "pointer": "/family:custom:third-party-storage/saved_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:custom:third-party-storage",
+      "observation_id": "normalised-saved-additional_load_rebuild_error_count",
+      "phase": "saved",
+      "quantity": "additional_load_rebuild_error_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/custom.draft.json",
+        "pointer": "/family:custom:third-party-storage/saved_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:custom:third-party-storage",
       "observation_id": "normalised-saved-base_width-baseline",
       "phase": "saved",
       "quantity": "base_width",
@@ -5334,6 +6320,40 @@
       "unit": "bytes",
       "expected": {
         "expression": "payload_length"
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/custom.draft.json",
+        "pointer": "/family:custom:third-party-storage/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:custom:third-party-storage",
+      "observation_id": "normalised-reopened-source_identity_and_owner_mismatch_count",
+      "phase": "reopened",
+      "quantity": "source_identity_and_owner_mismatch_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/custom.draft.json",
+        "pointer": "/family:custom:third-party-storage/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:custom:third-party-storage",
+      "observation_id": "normalised-reopened-additional_load_rebuild_error_count",
+      "phase": "reopened",
+      "quantity": "additional_load_rebuild_error_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
       },
       "comparison": "absolute",
       "tolerance": 0,
@@ -5493,9 +6513,43 @@
     },
     {
       "scope_id": "family:custom:third-party-storage",
+      "observation_id": "normalised-recomputed-source_identity_and_owner_mismatch_count",
+      "phase": "recomputed",
+      "quantity": "source_identity_and_owner_mismatch_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/custom.draft.json",
+        "pointer": "/family:custom:third-party-storage/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:custom:third-party-storage",
+      "observation_id": "normalised-recomputed-additional_load_rebuild_error_count",
+      "phase": "recomputed",
+      "quantity": "additional_load_rebuild_error_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/custom.draft.json",
+        "pointer": "/family:custom:third-party-storage/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:custom:third-party-storage",
       "observation_id": "normalised-recomputed-base_width-baseline",
       "phase": "recomputed",
-      "quantity": "base_width",
+      "quantity": "base_width_after_custom_edit",
       "unit": "mm",
       "expected": {
         "value": 40
@@ -5512,7 +6566,7 @@
       "scope_id": "family:custom:third-party-storage",
       "observation_id": "normalised-recomputed-volume-baseline",
       "phase": "recomputed",
-      "quantity": "volume",
+      "quantity": "volume_after_custom_edit",
       "unit": "mm^3",
       "expected": {
         "value": 16000
@@ -5529,7 +6583,7 @@
       "scope_id": "family:custom:third-party-storage",
       "observation_id": "normalised-recomputed-surface_area-baseline",
       "phase": "recomputed",
-      "quantity": "surface_area",
+      "quantity": "surface_area_after_custom_edit",
       "unit": "mm^2",
       "expected": {
         "value": 4800
@@ -5546,7 +6600,7 @@
       "scope_id": "family:custom:third-party-storage",
       "observation_id": "normalised-recomputed-center_of_mass-baseline",
       "phase": "recomputed",
-      "quantity": "center_of_mass",
+      "quantity": "center_of_mass_after_custom_edit",
       "unit": "mm",
       "expected": {
         "value": [
@@ -5567,7 +6621,7 @@
       "scope_id": "family:custom:third-party-storage",
       "observation_id": "normalised-recomputed-bounding_box_min-baseline",
       "phase": "recomputed",
-      "quantity": "bounding_box_min",
+      "quantity": "bounding_box_min_after_custom_edit",
       "unit": "mm",
       "expected": {
         "value": [
@@ -5588,7 +6642,7 @@
       "scope_id": "family:custom:third-party-storage",
       "observation_id": "normalised-recomputed-bounding_box_max-baseline",
       "phase": "recomputed",
-      "quantity": "bounding_box_max",
+      "quantity": "bounding_box_max_after_custom_edit",
       "unit": "mm",
       "expected": {
         "value": [
@@ -5626,7 +6680,7 @@
       "scope_id": "family:custom:third-party-storage",
       "observation_id": "normalised-recomputed-base_width-dimension_edit",
       "phase": "recomputed",
-      "quantity": "base_width",
+      "quantity": "base_width_during_base_width_41",
       "unit": "mm",
       "expected": {
         "value": 41
@@ -5643,7 +6697,7 @@
       "scope_id": "family:custom:third-party-storage",
       "observation_id": "normalised-recomputed-volume-dimension_edit",
       "phase": "recomputed",
-      "quantity": "volume",
+      "quantity": "volume_during_base_width_41",
       "unit": "mm^3",
       "expected": {
         "value": 16400
@@ -5660,7 +6714,7 @@
       "scope_id": "family:custom:third-party-storage",
       "observation_id": "normalised-recomputed-surface_area-dimension_edit",
       "phase": "recomputed",
-      "quantity": "surface_area",
+      "quantity": "surface_area_during_base_width_41",
       "unit": "mm^2",
       "expected": {
         "value": 4900
@@ -5677,7 +6731,7 @@
       "scope_id": "family:custom:third-party-storage",
       "observation_id": "normalised-recomputed-center_of_mass-dimension_edit",
       "phase": "recomputed",
-      "quantity": "center_of_mass",
+      "quantity": "center_of_mass_during_base_width_41",
       "unit": "mm",
       "expected": {
         "value": [
@@ -5698,7 +6752,7 @@
       "scope_id": "family:custom:third-party-storage",
       "observation_id": "normalised-recomputed-bounding_box_min-dimension_edit",
       "phase": "recomputed",
-      "quantity": "bounding_box_min",
+      "quantity": "bounding_box_min_during_base_width_41",
       "unit": "mm",
       "expected": {
         "value": [
@@ -5719,7 +6773,7 @@
       "scope_id": "family:custom:third-party-storage",
       "observation_id": "normalised-recomputed-bounding_box_max-dimension_edit",
       "phase": "recomputed",
-      "quantity": "bounding_box_max",
+      "quantity": "bounding_box_max_during_base_width_41",
       "unit": "mm",
       "expected": {
         "value": [
@@ -5740,7 +6794,7 @@
       "scope_id": "family:custom:third-party-storage",
       "observation_id": "normalised-recomputed-base_width-dimension_restored",
       "phase": "recomputed",
-      "quantity": "base_width",
+      "quantity": "base_width_after_base_width_restore",
       "unit": "mm",
       "expected": {
         "value": 40
@@ -5757,7 +6811,7 @@
       "scope_id": "family:custom:third-party-storage",
       "observation_id": "normalised-recomputed-volume-dimension_restored",
       "phase": "recomputed",
-      "quantity": "volume",
+      "quantity": "volume_after_base_width_restore",
       "unit": "mm^3",
       "expected": {
         "value": 16000
@@ -5774,7 +6828,7 @@
       "scope_id": "family:custom:third-party-storage",
       "observation_id": "normalised-recomputed-surface_area-dimension_restored",
       "phase": "recomputed",
-      "quantity": "surface_area",
+      "quantity": "surface_area_after_base_width_restore",
       "unit": "mm^2",
       "expected": {
         "value": 4800
@@ -5791,7 +6845,7 @@
       "scope_id": "family:custom:third-party-storage",
       "observation_id": "normalised-recomputed-center_of_mass-dimension_restored",
       "phase": "recomputed",
-      "quantity": "center_of_mass",
+      "quantity": "center_of_mass_after_base_width_restore",
       "unit": "mm",
       "expected": {
         "value": [
@@ -5812,7 +6866,7 @@
       "scope_id": "family:custom:third-party-storage",
       "observation_id": "normalised-recomputed-bounding_box_min-dimension_restored",
       "phase": "recomputed",
-      "quantity": "bounding_box_min",
+      "quantity": "bounding_box_min_after_base_width_restore",
       "unit": "mm",
       "expected": {
         "value": [
@@ -5833,7 +6887,7 @@
       "scope_id": "family:custom:third-party-storage",
       "observation_id": "normalised-recomputed-bounding_box_max-dimension_restored",
       "phase": "recomputed",
-      "quantity": "bounding_box_max",
+      "quantity": "bounding_box_max_after_base_width_restore",
       "unit": "mm",
       "expected": {
         "value": [
@@ -5858,6 +6912,40 @@
       "unit": "bytes",
       "expected": {
         "expression": "payload_length"
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/custom.draft.json",
+        "pointer": "/family:custom:third-party-storage/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:custom:third-party-storage",
+      "observation_id": "normalised-restored-source_identity_and_owner_mismatch_count",
+      "phase": "restored",
+      "quantity": "source_identity_and_owner_mismatch_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/custom.draft.json",
+        "pointer": "/family:custom:third-party-storage/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:custom:third-party-storage",
+      "observation_id": "normalised-restored-additional_load_rebuild_error_count",
+      "phase": "restored",
+      "quantity": "additional_load_rebuild_error_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
       },
       "comparison": "absolute",
       "tolerance": 0,
@@ -5999,10 +7087,10 @@
       "phase": "recomputed",
       "source": {
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/custom.draft.json",
-        "pointer": "/family:custom:library-feature/recompute/1"
+        "pointer": "/family:custom:library-feature/recompute/2"
       },
       "reasons": [
-        "Separate suppression or unavailable-provider probes require observed native behavior and are not healthy-state pass criteria."
+        "The separate suppression probe requires observed native behavior and is not a healthy-state pass criterion."
       ]
     },
     {
@@ -6032,10 +7120,10 @@
       "phase": "recomputed",
       "source": {
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/custom.draft.json",
-        "pointer": "/family:custom:macro-feature/recompute/1"
+        "pointer": "/family:custom:macro-feature/recompute/2"
       },
       "reasons": [
-        "Separate suppression or unavailable-provider probes require observed native behavior and are not healthy-state pass criteria."
+        "The separate suppression probe requires observed native behavior and is not a healthy-state pass criterion."
       ]
     },
     {
@@ -6065,10 +7153,10 @@
       "phase": "recomputed",
       "source": {
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/custom.draft.json",
-        "pointer": "/family:custom:third-party-feature/recompute/1"
+        "pointer": "/family:custom:third-party-feature/recompute/2"
       },
       "reasons": [
-        "Separate suppression or unavailable-provider probes require observed native behavior and are not healthy-state pass criteria."
+        "The separate suppression probe requires observed native behavior and is not a healthy-state pass criterion."
       ]
     },
     {
@@ -6098,10 +7186,10 @@
       "phase": "recomputed",
       "source": {
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/custom.draft.json",
-        "pointer": "/family:custom:custom-property-page/recompute/1"
+        "pointer": "/family:custom:custom-property-page/recompute/3"
       },
       "reasons": [
-        "Separate suppression or unavailable-provider probes require observed native behavior and are not healthy-state pass criteria."
+        "The separate suppression probe requires observed native behavior and is not a healthy-state pass criterion."
       ]
     },
     {
@@ -6131,10 +7219,10 @@
       "phase": "recomputed",
       "source": {
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/custom.draft.json",
-        "pointer": "/family:custom:add-in-command/recompute/1"
+        "pointer": "/family:custom:add-in-command/recompute/3"
       },
       "reasons": [
-        "Separate suppression or unavailable-provider probes require observed native behavior and are not healthy-state pass criteria."
+        "The separate suppression probe requires observed native behavior and is not a healthy-state pass criterion."
       ]
     },
     {
@@ -6164,10 +7252,10 @@
       "phase": "recomputed",
       "source": {
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/custom.draft.json",
-        "pointer": "/family:custom:custom-attribute/recompute/1"
+        "pointer": "/family:custom:custom-attribute/recompute/3"
       },
       "reasons": [
-        "Separate suppression or unavailable-provider probes require observed native behavior and are not healthy-state pass criteria."
+        "The separate suppression probe requires observed native behavior and is not a healthy-state pass criterion."
       ]
     },
     {
@@ -6197,10 +7285,10 @@
       "phase": "recomputed",
       "source": {
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/custom.draft.json",
-        "pointer": "/family:custom:embedded-object/recompute/1"
+        "pointer": "/family:custom:embedded-object/recompute/3"
       },
       "reasons": [
-        "Separate suppression or unavailable-provider probes require observed native behavior and are not healthy-state pass criteria."
+        "The separate suppression probe requires observed native behavior and is not a healthy-state pass criterion."
       ]
     },
     {
@@ -6230,10 +7318,10 @@
       "phase": "recomputed",
       "source": {
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/custom.draft.json",
-        "pointer": "/family:custom:third-party-storage/recompute/1"
+        "pointer": "/family:custom:third-party-storage/recompute/3"
       },
       "reasons": [
-        "Separate suppression or unavailable-provider probes require observed native behavior and are not healthy-state pass criteria."
+        "The separate suppression probe requires observed native behavior and is not a healthy-state pass criterion."
       ]
     },
     {

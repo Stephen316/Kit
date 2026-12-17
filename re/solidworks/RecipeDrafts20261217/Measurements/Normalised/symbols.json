@@ -248,6 +248,23 @@
     },
     {
       "scope_id": "family:symbols:geometric-tolerance",
+      "observation_id": "normalised-saved-datum_identifier",
+      "phase": "saved",
+      "quantity": "datum_identifier",
+      "unit": "text",
+      "expected": {
+        "value": "A"
+      },
+      "comparison": "exact",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:geometric-tolerance/saved_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:symbols:geometric-tolerance",
       "observation_id": "normalised-saved-hole_diameter",
       "phase": "saved",
       "quantity": "hole_diameter",
@@ -320,6 +337,23 @@
     },
     {
       "scope_id": "family:symbols:geometric-tolerance",
+      "observation_id": "normalised-saved-source_symbol_reference_mismatch_count",
+      "phase": "saved",
+      "quantity": "source_symbol_reference_mismatch_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:geometric-tolerance/saved_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:symbols:geometric-tolerance",
       "observation_id": "normalised-reopened-position_tolerance",
       "phase": "reopened",
       "quantity": "position_tolerance",
@@ -329,6 +363,23 @@
       },
       "comparison": "absolute",
       "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:geometric-tolerance/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:symbols:geometric-tolerance",
+      "observation_id": "normalised-reopened-datum_identifier",
+      "phase": "reopened",
+      "quantity": "datum_identifier",
+      "unit": "text",
+      "expected": {
+        "value": "A"
+      },
+      "comparison": "exact",
+      "tolerance": 0,
       "source": {
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
         "pointer": "/family:symbols:geometric-tolerance/reopened_observations/0"
@@ -409,6 +460,23 @@
     },
     {
       "scope_id": "family:symbols:geometric-tolerance",
+      "observation_id": "normalised-reopened-source_symbol_reference_mismatch_count",
+      "phase": "reopened",
+      "quantity": "source_symbol_reference_mismatch_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:geometric-tolerance/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:symbols:geometric-tolerance",
       "observation_id": "normalised-edited-position_tolerance",
       "phase": "edited",
       "quantity": "position_tolerance",
@@ -418,6 +486,23 @@
       },
       "comparison": "absolute",
       "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:geometric-tolerance/driving_edit/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:symbols:geometric-tolerance",
+      "observation_id": "normalised-edited-datum_identifier",
+      "phase": "edited",
+      "quantity": "datum_identifier",
+      "unit": "text",
+      "expected": {
+        "value": "A"
+      },
+      "comparison": "exact",
+      "tolerance": 0,
       "source": {
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
         "pointer": "/family:symbols:geometric-tolerance/driving_edit/1"
@@ -452,6 +537,23 @@
       },
       "comparison": "absolute",
       "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:geometric-tolerance/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:symbols:geometric-tolerance",
+      "observation_id": "normalised-recomputed-datum_identifier",
+      "phase": "recomputed",
+      "quantity": "datum_identifier",
+      "unit": "text",
+      "expected": {
+        "value": "A"
+      },
+      "comparison": "exact",
+      "tolerance": 0,
       "source": {
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
         "pointer": "/family:symbols:geometric-tolerance/recompute/0"
@@ -532,6 +634,23 @@
     },
     {
       "scope_id": "family:symbols:geometric-tolerance",
+      "observation_id": "normalised-recomputed-source_symbol_reference_mismatch_count",
+      "phase": "recomputed",
+      "quantity": "source_symbol_reference_mismatch_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:geometric-tolerance/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:symbols:geometric-tolerance",
       "observation_id": "normalised-restored-position_tolerance",
       "phase": "restored",
       "quantity": "position_tolerance",
@@ -541,6 +660,23 @@
       },
       "comparison": "absolute",
       "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:geometric-tolerance/restore/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:symbols:geometric-tolerance",
+      "observation_id": "normalised-restored-datum_identifier",
+      "phase": "restored",
+      "quantity": "datum_identifier",
+      "unit": "text",
+      "expected": {
+        "value": "A"
+      },
+      "comparison": "exact",
+      "tolerance": 0,
       "source": {
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
         "pointer": "/family:symbols:geometric-tolerance/restore/1"
@@ -613,6 +749,23 @@
       },
       "comparison": "absolute",
       "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:geometric-tolerance/restore/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:symbols:geometric-tolerance",
+      "observation_id": "normalised-restored-source_symbol_reference_mismatch_count",
+      "phase": "restored",
+      "quantity": "source_symbol_reference_mismatch_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
       "source": {
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
         "pointer": "/family:symbols:geometric-tolerance/restore/1"
@@ -693,6 +846,23 @@
     },
     {
       "scope_id": "family:symbols:datum-feature-symbol",
+      "observation_id": "normalised-saved-source_symbol_reference_mismatch_count",
+      "phase": "saved",
+      "quantity": "source_symbol_reference_mismatch_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:datum-feature-symbol/saved_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:symbols:datum-feature-symbol",
       "observation_id": "normalised-reopened-hole_diameter",
       "phase": "reopened",
       "quantity": "hole_diameter",
@@ -757,6 +927,23 @@
       },
       "comparison": "absolute",
       "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:datum-feature-symbol/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:symbols:datum-feature-symbol",
+      "observation_id": "normalised-reopened-source_symbol_reference_mismatch_count",
+      "phase": "reopened",
+      "quantity": "source_symbol_reference_mismatch_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
       "source": {
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
         "pointer": "/family:symbols:datum-feature-symbol/reopened_observations/0"
@@ -888,6 +1075,23 @@
     },
     {
       "scope_id": "family:symbols:datum-feature-symbol",
+      "observation_id": "normalised-recomputed-source_symbol_reference_mismatch_count",
+      "phase": "recomputed",
+      "quantity": "source_symbol_reference_mismatch_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:datum-feature-symbol/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:symbols:datum-feature-symbol",
       "observation_id": "normalised-restored-hole_diameter",
       "phase": "restored",
       "quantity": "hole_diameter",
@@ -959,6 +1163,23 @@
       "status": "unverified"
     },
     {
+      "scope_id": "family:symbols:datum-feature-symbol",
+      "observation_id": "normalised-restored-source_symbol_reference_mismatch_count",
+      "phase": "restored",
+      "quantity": "source_symbol_reference_mismatch_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:datum-feature-symbol/restore/1"
+      },
+      "status": "unverified"
+    },
+    {
       "scope_id": "family:symbols:datum-target",
       "observation_id": "normalised-saved-target_number",
       "phase": "saved",
@@ -968,6 +1189,23 @@
         "expression": "target_number"
       },
       "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:datum-target/saved_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:symbols:datum-target",
+      "observation_id": "normalised-saved-datum_identifier",
+      "phase": "saved",
+      "quantity": "datum_identifier",
+      "unit": "text",
+      "expected": {
+        "value": "A"
+      },
+      "comparison": "exact",
       "tolerance": 0,
       "source": {
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
@@ -1049,6 +1287,23 @@
     },
     {
       "scope_id": "family:symbols:datum-target",
+      "observation_id": "normalised-saved-source_symbol_reference_mismatch_count",
+      "phase": "saved",
+      "quantity": "source_symbol_reference_mismatch_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:datum-target/saved_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:symbols:datum-target",
       "observation_id": "normalised-reopened-target_number",
       "phase": "reopened",
       "quantity": "target_number",
@@ -1057,6 +1312,23 @@
         "expression": "target_number"
       },
       "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:datum-target/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:symbols:datum-target",
+      "observation_id": "normalised-reopened-datum_identifier",
+      "phase": "reopened",
+      "quantity": "datum_identifier",
+      "unit": "text",
+      "expected": {
+        "value": "A"
+      },
+      "comparison": "exact",
       "tolerance": 0,
       "source": {
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
@@ -1138,6 +1410,23 @@
     },
     {
       "scope_id": "family:symbols:datum-target",
+      "observation_id": "normalised-reopened-source_symbol_reference_mismatch_count",
+      "phase": "reopened",
+      "quantity": "source_symbol_reference_mismatch_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:datum-target/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:symbols:datum-target",
       "observation_id": "normalised-edited-target_number",
       "phase": "edited",
       "quantity": "target_number",
@@ -1146,6 +1435,23 @@
         "value": 17
       },
       "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:datum-target/driving_edit/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:symbols:datum-target",
+      "observation_id": "normalised-edited-datum_identifier",
+      "phase": "edited",
+      "quantity": "datum_identifier",
+      "unit": "text",
+      "expected": {
+        "value": "A"
+      },
+      "comparison": "exact",
       "tolerance": 0,
       "source": {
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
@@ -1180,6 +1486,23 @@
         "value": 17
       },
       "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:datum-target/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:symbols:datum-target",
+      "observation_id": "normalised-recomputed-datum_identifier",
+      "phase": "recomputed",
+      "quantity": "datum_identifier",
+      "unit": "text",
+      "expected": {
+        "value": "A"
+      },
+      "comparison": "exact",
       "tolerance": 0,
       "source": {
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
@@ -1261,6 +1584,23 @@
     },
     {
       "scope_id": "family:symbols:datum-target",
+      "observation_id": "normalised-recomputed-source_symbol_reference_mismatch_count",
+      "phase": "recomputed",
+      "quantity": "source_symbol_reference_mismatch_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:datum-target/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:symbols:datum-target",
       "observation_id": "normalised-restored-target_number",
       "phase": "restored",
       "quantity": "target_number",
@@ -1269,6 +1609,23 @@
         "expression": "target_number"
       },
       "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:datum-target/restore/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:symbols:datum-target",
+      "observation_id": "normalised-restored-datum_identifier",
+      "phase": "restored",
+      "quantity": "datum_identifier",
+      "unit": "text",
+      "expected": {
+        "value": "A"
+      },
+      "comparison": "exact",
       "tolerance": 0,
       "source": {
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
@@ -1342,6 +1699,23 @@
       },
       "comparison": "absolute",
       "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:datum-target/restore/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:symbols:datum-target",
+      "observation_id": "normalised-restored-source_symbol_reference_mismatch_count",
+      "phase": "restored",
+      "quantity": "source_symbol_reference_mismatch_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
       "source": {
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
         "pointer": "/family:symbols:datum-target/restore/1"
@@ -1439,6 +1813,23 @@
     },
     {
       "scope_id": "family:symbols:surface-finish",
+      "observation_id": "normalised-saved-source_symbol_reference_mismatch_count",
+      "phase": "saved",
+      "quantity": "source_symbol_reference_mismatch_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:surface-finish/saved_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:symbols:surface-finish",
       "observation_id": "normalised-reopened-roughness_ra",
       "phase": "reopened",
       "quantity": "roughness_ra",
@@ -1520,6 +1911,23 @@
       },
       "comparison": "absolute",
       "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:surface-finish/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:symbols:surface-finish",
+      "observation_id": "normalised-reopened-source_symbol_reference_mismatch_count",
+      "phase": "reopened",
+      "quantity": "source_symbol_reference_mismatch_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
       "source": {
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
         "pointer": "/family:symbols:surface-finish/reopened_observations/0"
@@ -1651,6 +2059,23 @@
     },
     {
       "scope_id": "family:symbols:surface-finish",
+      "observation_id": "normalised-recomputed-source_symbol_reference_mismatch_count",
+      "phase": "recomputed",
+      "quantity": "source_symbol_reference_mismatch_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:surface-finish/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:symbols:surface-finish",
       "observation_id": "normalised-restored-roughness_ra",
       "phase": "restored",
       "quantity": "roughness_ra",
@@ -1732,6 +2157,23 @@
       },
       "comparison": "absolute",
       "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:surface-finish/restore/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:symbols:surface-finish",
+      "observation_id": "normalised-restored-source_symbol_reference_mismatch_count",
+      "phase": "restored",
+      "quantity": "source_symbol_reference_mismatch_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
       "source": {
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
         "pointer": "/family:symbols:surface-finish/restore/1"
@@ -1829,6 +2271,23 @@
     },
     {
       "scope_id": "family:symbols:weld-symbol",
+      "observation_id": "normalised-saved-source_symbol_reference_mismatch_count",
+      "phase": "saved",
+      "quantity": "source_symbol_reference_mismatch_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:weld-symbol/saved_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:symbols:weld-symbol",
       "observation_id": "normalised-reopened-fillet_leg",
       "phase": "reopened",
       "quantity": "fillet_leg",
@@ -1910,6 +2369,23 @@
       },
       "comparison": "absolute",
       "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:weld-symbol/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:symbols:weld-symbol",
+      "observation_id": "normalised-reopened-source_symbol_reference_mismatch_count",
+      "phase": "reopened",
+      "quantity": "source_symbol_reference_mismatch_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
       "source": {
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
         "pointer": "/family:symbols:weld-symbol/reopened_observations/0"
@@ -2041,6 +2517,23 @@
     },
     {
       "scope_id": "family:symbols:weld-symbol",
+      "observation_id": "normalised-recomputed-source_symbol_reference_mismatch_count",
+      "phase": "recomputed",
+      "quantity": "source_symbol_reference_mismatch_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:weld-symbol/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:symbols:weld-symbol",
       "observation_id": "normalised-restored-fillet_leg",
       "phase": "restored",
       "quantity": "fillet_leg",
@@ -2122,6 +2615,23 @@
       },
       "comparison": "absolute",
       "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:weld-symbol/restore/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:symbols:weld-symbol",
+      "observation_id": "normalised-restored-source_symbol_reference_mismatch_count",
+      "phase": "restored",
+      "quantity": "source_symbol_reference_mismatch_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
       "source": {
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
         "pointer": "/family:symbols:weld-symbol/restore/1"
@@ -2219,6 +2729,23 @@
     },
     {
       "scope_id": "family:symbols:area-hatch",
+      "observation_id": "normalised-saved-source_symbol_reference_mismatch_count",
+      "phase": "saved",
+      "quantity": "source_symbol_reference_mismatch_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:area-hatch/saved_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:symbols:area-hatch",
       "observation_id": "normalised-reopened-hatch_angle",
       "phase": "reopened",
       "quantity": "hatch_angle",
@@ -2300,6 +2827,23 @@
       },
       "comparison": "absolute",
       "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:area-hatch/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:symbols:area-hatch",
+      "observation_id": "normalised-reopened-source_symbol_reference_mismatch_count",
+      "phase": "reopened",
+      "quantity": "source_symbol_reference_mismatch_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
       "source": {
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
         "pointer": "/family:symbols:area-hatch/reopened_observations/0"
@@ -2431,6 +2975,23 @@
     },
     {
       "scope_id": "family:symbols:area-hatch",
+      "observation_id": "normalised-recomputed-source_symbol_reference_mismatch_count",
+      "phase": "recomputed",
+      "quantity": "source_symbol_reference_mismatch_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:area-hatch/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:symbols:area-hatch",
       "observation_id": "normalised-restored-hatch_angle",
       "phase": "restored",
       "quantity": "hatch_angle",
@@ -2519,6 +3080,23 @@
       "status": "unverified"
     },
     {
+      "scope_id": "family:symbols:area-hatch",
+      "observation_id": "normalised-restored-source_symbol_reference_mismatch_count",
+      "phase": "restored",
+      "quantity": "source_symbol_reference_mismatch_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:area-hatch/restore/1"
+      },
+      "status": "unverified"
+    },
+    {
       "scope_id": "family:symbols:revision-cloud",
       "observation_id": "normalised-saved-cloud_width",
       "phase": "saved",
@@ -2526,6 +3104,60 @@
       "unit": "mm",
       "expected": {
         "expression": "cloud_width"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.05,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:revision-cloud/saved_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:symbols:revision-cloud",
+      "observation_id": "normalised-saved-cloud_rectangle_height",
+      "phase": "saved",
+      "quantity": "cloud_rectangle_height",
+      "unit": "mm",
+      "expected": {
+        "value": 30
+      },
+      "comparison": "absolute",
+      "tolerance": 0.05,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:revision-cloud/saved_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:symbols:revision-cloud",
+      "observation_id": "normalised-saved-cloud_rectangle_origin",
+      "phase": "saved",
+      "quantity": "cloud_rectangle_origin",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          30,
+          100
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.05,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:revision-cloud/saved_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:symbols:revision-cloud",
+      "observation_id": "normalised-saved-cloud_closure_gap",
+      "phase": "saved",
+      "quantity": "cloud_closure_gap",
+      "unit": "mm",
+      "expected": {
+        "value": 0
       },
       "comparison": "absolute",
       "tolerance": 0.05,
@@ -2609,12 +3241,83 @@
     },
     {
       "scope_id": "family:symbols:revision-cloud",
+      "observation_id": "normalised-saved-source_symbol_reference_mismatch_count",
+      "phase": "saved",
+      "quantity": "source_symbol_reference_mismatch_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:revision-cloud/saved_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:symbols:revision-cloud",
       "observation_id": "normalised-reopened-cloud_width",
       "phase": "reopened",
       "quantity": "cloud_width",
       "unit": "mm",
       "expected": {
         "expression": "cloud_width"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.05,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:revision-cloud/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:symbols:revision-cloud",
+      "observation_id": "normalised-reopened-cloud_rectangle_height",
+      "phase": "reopened",
+      "quantity": "cloud_rectangle_height",
+      "unit": "mm",
+      "expected": {
+        "value": 30
+      },
+      "comparison": "absolute",
+      "tolerance": 0.05,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:revision-cloud/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:symbols:revision-cloud",
+      "observation_id": "normalised-reopened-cloud_rectangle_origin",
+      "phase": "reopened",
+      "quantity": "cloud_rectangle_origin",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          30,
+          100
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.05,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:revision-cloud/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:symbols:revision-cloud",
+      "observation_id": "normalised-reopened-cloud_closure_gap",
+      "phase": "reopened",
+      "quantity": "cloud_closure_gap",
+      "unit": "mm",
+      "expected": {
+        "value": 0
       },
       "comparison": "absolute",
       "tolerance": 0.05,
@@ -2698,12 +3401,83 @@
     },
     {
       "scope_id": "family:symbols:revision-cloud",
+      "observation_id": "normalised-reopened-source_symbol_reference_mismatch_count",
+      "phase": "reopened",
+      "quantity": "source_symbol_reference_mismatch_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:revision-cloud/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:symbols:revision-cloud",
       "observation_id": "normalised-edited-cloud_width",
       "phase": "edited",
       "quantity": "cloud_width",
       "unit": "mm",
       "expected": {
         "value": 101
+      },
+      "comparison": "absolute",
+      "tolerance": 0.05,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:revision-cloud/driving_edit/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:symbols:revision-cloud",
+      "observation_id": "normalised-edited-cloud_rectangle_height",
+      "phase": "edited",
+      "quantity": "cloud_rectangle_height",
+      "unit": "mm",
+      "expected": {
+        "value": 30
+      },
+      "comparison": "absolute",
+      "tolerance": 0.05,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:revision-cloud/driving_edit/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:symbols:revision-cloud",
+      "observation_id": "normalised-edited-cloud_rectangle_origin",
+      "phase": "edited",
+      "quantity": "cloud_rectangle_origin",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          30,
+          100
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.05,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:revision-cloud/driving_edit/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:symbols:revision-cloud",
+      "observation_id": "normalised-edited-cloud_closure_gap",
+      "phase": "edited",
+      "quantity": "cloud_closure_gap",
+      "unit": "mm",
+      "expected": {
+        "value": 0
       },
       "comparison": "absolute",
       "tolerance": 0.05,
@@ -2738,6 +3512,60 @@
       "unit": "mm",
       "expected": {
         "value": 101
+      },
+      "comparison": "absolute",
+      "tolerance": 0.05,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:revision-cloud/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:symbols:revision-cloud",
+      "observation_id": "normalised-recomputed-cloud_rectangle_height",
+      "phase": "recomputed",
+      "quantity": "cloud_rectangle_height",
+      "unit": "mm",
+      "expected": {
+        "value": 30
+      },
+      "comparison": "absolute",
+      "tolerance": 0.05,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:revision-cloud/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:symbols:revision-cloud",
+      "observation_id": "normalised-recomputed-cloud_rectangle_origin",
+      "phase": "recomputed",
+      "quantity": "cloud_rectangle_origin",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          30,
+          100
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.05,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:revision-cloud/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:symbols:revision-cloud",
+      "observation_id": "normalised-recomputed-cloud_closure_gap",
+      "phase": "recomputed",
+      "quantity": "cloud_closure_gap",
+      "unit": "mm",
+      "expected": {
+        "value": 0
       },
       "comparison": "absolute",
       "tolerance": 0.05,
@@ -2821,12 +3649,83 @@
     },
     {
       "scope_id": "family:symbols:revision-cloud",
+      "observation_id": "normalised-recomputed-source_symbol_reference_mismatch_count",
+      "phase": "recomputed",
+      "quantity": "source_symbol_reference_mismatch_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:revision-cloud/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:symbols:revision-cloud",
       "observation_id": "normalised-restored-cloud_width",
       "phase": "restored",
       "quantity": "cloud_width",
       "unit": "mm",
       "expected": {
         "expression": "cloud_width"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.05,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:revision-cloud/restore/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:symbols:revision-cloud",
+      "observation_id": "normalised-restored-cloud_rectangle_height",
+      "phase": "restored",
+      "quantity": "cloud_rectangle_height",
+      "unit": "mm",
+      "expected": {
+        "value": 30
+      },
+      "comparison": "absolute",
+      "tolerance": 0.05,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:revision-cloud/restore/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:symbols:revision-cloud",
+      "observation_id": "normalised-restored-cloud_rectangle_origin",
+      "phase": "restored",
+      "quantity": "cloud_rectangle_origin",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          30,
+          100
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.05,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:revision-cloud/restore/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:symbols:revision-cloud",
+      "observation_id": "normalised-restored-cloud_closure_gap",
+      "phase": "restored",
+      "quantity": "cloud_closure_gap",
+      "unit": "mm",
+      "expected": {
+        "value": 0
       },
       "comparison": "absolute",
       "tolerance": 0.05,
@@ -2909,6 +3808,23 @@
       "status": "unverified"
     },
     {
+      "scope_id": "family:symbols:revision-cloud",
+      "observation_id": "normalised-restored-source_symbol_reference_mismatch_count",
+      "phase": "restored",
+      "quantity": "source_symbol_reference_mismatch_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:revision-cloud/restore/1"
+      },
+      "status": "unverified"
+    },
+    {
       "scope_id": "family:symbols:dowel-symbol",
       "observation_id": "normalised-saved-hole_diameter",
       "phase": "saved",
@@ -2982,6 +3898,23 @@
     },
     {
       "scope_id": "family:symbols:dowel-symbol",
+      "observation_id": "normalised-saved-source_symbol_reference_mismatch_count",
+      "phase": "saved",
+      "quantity": "source_symbol_reference_mismatch_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:dowel-symbol/saved_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:symbols:dowel-symbol",
       "observation_id": "normalised-reopened-hole_diameter",
       "phase": "reopened",
       "quantity": "hole_diameter",
@@ -3046,6 +3979,23 @@
       },
       "comparison": "absolute",
       "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:dowel-symbol/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:symbols:dowel-symbol",
+      "observation_id": "normalised-reopened-source_symbol_reference_mismatch_count",
+      "phase": "reopened",
+      "quantity": "source_symbol_reference_mismatch_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
       "source": {
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
         "pointer": "/family:symbols:dowel-symbol/reopened_observations/0"
@@ -3143,6 +4093,23 @@
     },
     {
       "scope_id": "family:symbols:dowel-symbol",
+      "observation_id": "normalised-recomputed-source_symbol_reference_mismatch_count",
+      "phase": "recomputed",
+      "quantity": "source_symbol_reference_mismatch_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:dowel-symbol/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:symbols:dowel-symbol",
       "observation_id": "normalised-restored-hole_diameter",
       "phase": "restored",
       "quantity": "hole_diameter",
@@ -3207,6 +4174,23 @@
       },
       "comparison": "absolute",
       "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:dowel-symbol/restore/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:symbols:dowel-symbol",
+      "observation_id": "normalised-restored-source_symbol_reference_mismatch_count",
+      "phase": "restored",
+      "quantity": "source_symbol_reference_mismatch_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
       "source": {
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
         "pointer": "/family:symbols:dowel-symbol/restore/1"
@@ -3304,6 +4288,23 @@
     },
     {
       "scope_id": "family:symbols:location-label",
+      "observation_id": "normalised-saved-source_symbol_reference_mismatch_count",
+      "phase": "saved",
+      "quantity": "source_symbol_reference_mismatch_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:location-label/saved_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:symbols:location-label",
       "observation_id": "normalised-reopened-target_view_center",
       "phase": "reopened",
       "quantity": "target_view_center",
@@ -3385,6 +4386,23 @@
       },
       "comparison": "absolute",
       "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:location-label/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:symbols:location-label",
+      "observation_id": "normalised-reopened-source_symbol_reference_mismatch_count",
+      "phase": "reopened",
+      "quantity": "source_symbol_reference_mismatch_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
       "source": {
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
         "pointer": "/family:symbols:location-label/reopened_observations/0"
@@ -3556,6 +4574,23 @@
     },
     {
       "scope_id": "family:symbols:location-label",
+      "observation_id": "normalised-recomputed-source_symbol_reference_mismatch_count",
+      "phase": "recomputed",
+      "quantity": "source_symbol_reference_mismatch_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:location-label/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:symbols:location-label",
       "observation_id": "normalised-restored-target_view_center",
       "phase": "restored",
       "quantity": "target_view_center",
@@ -3642,6 +4677,23 @@
         "pointer": "/family:symbols:location-label/restore/1"
       },
       "status": "unverified"
+    },
+    {
+      "scope_id": "family:symbols:location-label",
+      "observation_id": "normalised-restored-source_symbol_reference_mismatch_count",
+      "phase": "restored",
+      "quantity": "source_symbol_reference_mismatch_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:location-label/restore/1"
+      },
+      "status": "unverified"
     }
   ],
   "gaps": [
@@ -3661,10 +4713,10 @@
       "phase": "recomputed",
       "source": {
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
-        "pointer": "/family:symbols:geometric-tolerance/recompute/1"
+        "pointer": "/family:symbols:geometric-tolerance/recompute/2"
       },
       "reasons": [
-        "Separate suppression or unavailable-provider probes require observed native behavior and are not healthy-state pass criteria."
+        "The separate suppression probe requires observed native behavior and is not a healthy-state pass criterion."
       ]
     },
     {
@@ -3694,10 +4746,10 @@
       "phase": "recomputed",
       "source": {
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
-        "pointer": "/family:symbols:datum-feature-symbol/recompute/1"
+        "pointer": "/family:symbols:datum-feature-symbol/recompute/2"
       },
       "reasons": [
-        "Separate suppression or unavailable-provider probes require observed native behavior and are not healthy-state pass criteria."
+        "The separate suppression probe requires observed native behavior and is not a healthy-state pass criterion."
       ]
     },
     {
@@ -3727,10 +4779,10 @@
       "phase": "recomputed",
       "source": {
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
-        "pointer": "/family:symbols:datum-target/recompute/1"
+        "pointer": "/family:symbols:datum-target/recompute/2"
       },
       "reasons": [
-        "Separate suppression or unavailable-provider probes require observed native behavior and are not healthy-state pass criteria."
+        "The separate suppression probe requires observed native behavior and is not a healthy-state pass criterion."
       ]
     },
     {
@@ -3760,10 +4812,10 @@
       "phase": "recomputed",
       "source": {
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
-        "pointer": "/family:symbols:surface-finish/recompute/1"
+        "pointer": "/family:symbols:surface-finish/recompute/2"
       },
       "reasons": [
-        "Separate suppression or unavailable-provider probes require observed native behavior and are not healthy-state pass criteria."
+        "The separate suppression probe requires observed native behavior and is not a healthy-state pass criterion."
       ]
     },
     {
@@ -3793,10 +4845,10 @@
       "phase": "recomputed",
       "source": {
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
-        "pointer": "/family:symbols:weld-symbol/recompute/1"
+        "pointer": "/family:symbols:weld-symbol/recompute/2"
       },
       "reasons": [
-        "Separate suppression or unavailable-provider probes require observed native behavior and are not healthy-state pass criteria."
+        "The separate suppression probe requires observed native behavior and is not a healthy-state pass criterion."
       ]
     },
     {
@@ -3826,10 +4878,10 @@
       "phase": "recomputed",
       "source": {
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
-        "pointer": "/family:symbols:area-hatch/recompute/1"
+        "pointer": "/family:symbols:area-hatch/recompute/2"
       },
       "reasons": [
-        "Separate suppression or unavailable-provider probes require observed native behavior and are not healthy-state pass criteria."
+        "The separate suppression probe requires observed native behavior and is not a healthy-state pass criterion."
       ]
     },
     {
@@ -3859,10 +4911,10 @@
       "phase": "recomputed",
       "source": {
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
-        "pointer": "/family:symbols:revision-cloud/recompute/1"
+        "pointer": "/family:symbols:revision-cloud/recompute/2"
       },
       "reasons": [
-        "Separate suppression or unavailable-provider probes require observed native behavior and are not healthy-state pass criteria."
+        "The separate suppression probe requires observed native behavior and is not a healthy-state pass criterion."
       ]
     },
     {
@@ -3892,10 +4944,10 @@
       "phase": "recomputed",
       "source": {
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
-        "pointer": "/family:symbols:dowel-symbol/recompute/1"
+        "pointer": "/family:symbols:dowel-symbol/recompute/2"
       },
       "reasons": [
-        "Separate suppression or unavailable-provider probes require observed native behavior and are not healthy-state pass criteria."
+        "The separate suppression probe requires observed native behavior and is not a healthy-state pass criterion."
       ]
     },
     {
@@ -3925,10 +4977,10 @@
       "phase": "recomputed",
       "source": {
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
-        "pointer": "/family:symbols:location-label/recompute/1"
+        "pointer": "/family:symbols:location-label/recompute/2"
       },
       "reasons": [
-        "Separate suppression or unavailable-provider probes require observed native behavior and are not healthy-state pass criteria."
+        "The separate suppression probe requires observed native behavior and is not a healthy-state pass criterion."
       ]
     },
     {

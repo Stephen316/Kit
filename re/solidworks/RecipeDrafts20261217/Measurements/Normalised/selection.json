@@ -401,6 +401,23 @@
     },
     {
       "scope_id": "family:selection:vertex-references",
+      "observation_id": "normalised-saved-source_tree_and_binding_mismatch_count",
+      "phase": "saved",
+      "quantity": "source_tree_and_binding_mismatch_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/selection.draft.json",
+        "pointer": "/family:selection:vertex-references/saved_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:selection:vertex-references",
       "observation_id": "normalised-saved-correct_reference_binding_count",
       "phase": "saved",
       "quantity": "correct_reference_binding_count",
@@ -410,6 +427,28 @@
       },
       "comparison": "absolute",
       "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/selection.draft.json",
+        "pointer": "/family:selection:vertex-references/saved_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:selection:vertex-references",
+      "observation_id": "normalised-saved-witness_vertex_separations",
+      "phase": "saved",
+      "quantity": "witness_vertex_separations",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
       "source": {
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/selection.draft.json",
         "pointer": "/family:selection:vertex-references/saved_observations/0"
@@ -486,6 +525,23 @@
     },
     {
       "scope_id": "family:selection:vertex-references",
+      "observation_id": "normalised-reopened-source_tree_and_binding_mismatch_count",
+      "phase": "reopened",
+      "quantity": "source_tree_and_binding_mismatch_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/selection.draft.json",
+        "pointer": "/family:selection:vertex-references/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:selection:vertex-references",
       "observation_id": "normalised-reopened-correct_reference_binding_count",
       "phase": "reopened",
       "quantity": "correct_reference_binding_count",
@@ -495,6 +551,28 @@
       },
       "comparison": "absolute",
       "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/selection.draft.json",
+        "pointer": "/family:selection:vertex-references/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:selection:vertex-references",
+      "observation_id": "normalised-reopened-witness_vertex_separations",
+      "phase": "reopened",
+      "quantity": "witness_vertex_separations",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
       "source": {
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/selection.draft.json",
         "pointer": "/family:selection:vertex-references/reopened_observations/0"
@@ -605,6 +683,23 @@
     },
     {
       "scope_id": "family:selection:vertex-references",
+      "observation_id": "normalised-recomputed-source_tree_and_binding_mismatch_count",
+      "phase": "recomputed",
+      "quantity": "source_tree_and_binding_mismatch_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/selection.draft.json",
+        "pointer": "/family:selection:vertex-references/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:selection:vertex-references",
       "observation_id": "normalised-recomputed-correct_reference_binding_count",
       "phase": "recomputed",
       "quantity": "correct_reference_binding_count",
@@ -614,6 +709,28 @@
       },
       "comparison": "absolute",
       "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/selection.draft.json",
+        "pointer": "/family:selection:vertex-references/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:selection:vertex-references",
+      "observation_id": "normalised-recomputed-witness_vertex_separations",
+      "phase": "recomputed",
+      "quantity": "witness_vertex_separations",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
       "source": {
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/selection.draft.json",
         "pointer": "/family:selection:vertex-references/recompute/0"
@@ -690,6 +807,23 @@
     },
     {
       "scope_id": "family:selection:vertex-references",
+      "observation_id": "normalised-restored-source_tree_and_binding_mismatch_count",
+      "phase": "restored",
+      "quantity": "source_tree_and_binding_mismatch_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/selection.draft.json",
+        "pointer": "/family:selection:vertex-references/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:selection:vertex-references",
       "observation_id": "normalised-restored-correct_reference_binding_count",
       "phase": "restored",
       "quantity": "correct_reference_binding_count",
@@ -699,6 +833,28 @@
       },
       "comparison": "absolute",
       "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/selection.draft.json",
+        "pointer": "/family:selection:vertex-references/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:selection:vertex-references",
+      "observation_id": "normalised-restored-witness_vertex_separations",
+      "phase": "restored",
+      "quantity": "witness_vertex_separations",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
       "source": {
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/selection.draft.json",
         "pointer": "/family:selection:vertex-references/restore/0"
@@ -761,6 +917,23 @@
       "observation_id": "normalised-saved-healthy_rebuild_error_count",
       "phase": "saved",
       "quantity": "healthy_rebuild_error_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/selection.draft.json",
+        "pointer": "/family:selection:edge-references/saved_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:selection:edge-references",
+      "observation_id": "normalised-saved-source_tree_and_binding_mismatch_count",
+      "phase": "saved",
+      "quantity": "source_tree_and_binding_mismatch_count",
       "unit": "count",
       "expected": {
         "value": 0
@@ -846,6 +1019,23 @@
       "observation_id": "normalised-reopened-healthy_rebuild_error_count",
       "phase": "reopened",
       "quantity": "healthy_rebuild_error_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/selection.draft.json",
+        "pointer": "/family:selection:edge-references/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:selection:edge-references",
+      "observation_id": "normalised-reopened-source_tree_and_binding_mismatch_count",
+      "phase": "reopened",
+      "quantity": "source_tree_and_binding_mismatch_count",
       "unit": "count",
       "expected": {
         "value": 0
@@ -979,6 +1169,23 @@
     },
     {
       "scope_id": "family:selection:edge-references",
+      "observation_id": "normalised-recomputed-source_tree_and_binding_mismatch_count",
+      "phase": "recomputed",
+      "quantity": "source_tree_and_binding_mismatch_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/selection.draft.json",
+        "pointer": "/family:selection:edge-references/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:selection:edge-references",
       "observation_id": "normalised-recomputed-correct_reference_binding_count",
       "phase": "recomputed",
       "quantity": "correct_reference_binding_count",
@@ -1064,6 +1271,23 @@
     },
     {
       "scope_id": "family:selection:edge-references",
+      "observation_id": "normalised-restored-source_tree_and_binding_mismatch_count",
+      "phase": "restored",
+      "quantity": "source_tree_and_binding_mismatch_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/selection.draft.json",
+        "pointer": "/family:selection:edge-references/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:selection:edge-references",
       "observation_id": "normalised-restored-correct_reference_binding_count",
       "phase": "restored",
       "quantity": "correct_reference_binding_count",
@@ -1135,6 +1359,23 @@
       "observation_id": "normalised-saved-healthy_rebuild_error_count",
       "phase": "saved",
       "quantity": "healthy_rebuild_error_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/selection.draft.json",
+        "pointer": "/family:selection:face-references/saved_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:selection:face-references",
+      "observation_id": "normalised-saved-source_tree_and_binding_mismatch_count",
+      "phase": "saved",
+      "quantity": "source_tree_and_binding_mismatch_count",
       "unit": "count",
       "expected": {
         "value": 0
@@ -1242,6 +1483,23 @@
       "observation_id": "normalised-reopened-healthy_rebuild_error_count",
       "phase": "reopened",
       "quantity": "healthy_rebuild_error_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/selection.draft.json",
+        "pointer": "/family:selection:face-references/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:selection:face-references",
+      "observation_id": "normalised-reopened-source_tree_and_binding_mismatch_count",
+      "phase": "reopened",
+      "quantity": "source_tree_and_binding_mismatch_count",
       "unit": "count",
       "expected": {
         "value": 0
@@ -1397,6 +1655,23 @@
     },
     {
       "scope_id": "family:selection:face-references",
+      "observation_id": "normalised-recomputed-source_tree_and_binding_mismatch_count",
+      "phase": "recomputed",
+      "quantity": "source_tree_and_binding_mismatch_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/selection.draft.json",
+        "pointer": "/family:selection:face-references/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:selection:face-references",
       "observation_id": "normalised-recomputed-correct_reference_binding_count",
       "phase": "recomputed",
       "quantity": "correct_reference_binding_count",
@@ -1490,6 +1765,23 @@
       "observation_id": "normalised-restored-healthy_rebuild_error_count",
       "phase": "restored",
       "quantity": "healthy_rebuild_error_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/selection.draft.json",
+        "pointer": "/family:selection:face-references/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:selection:face-references",
+      "observation_id": "normalised-restored-source_tree_and_binding_mismatch_count",
+      "phase": "restored",
+      "quantity": "source_tree_and_binding_mismatch_count",
       "unit": "count",
       "expected": {
         "value": 0
@@ -1611,6 +1903,23 @@
     },
     {
       "scope_id": "family:selection:loop-and-coedge-orientation",
+      "observation_id": "normalised-saved-source_tree_and_binding_mismatch_count",
+      "phase": "saved",
+      "quantity": "source_tree_and_binding_mismatch_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/selection.draft.json",
+        "pointer": "/family:selection:loop-and-coedge-orientation/saved_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:selection:loop-and-coedge-orientation",
       "observation_id": "normalised-saved-outer_loop_count",
       "phase": "saved",
       "quantity": "outer_loop_count",
@@ -1682,6 +1991,23 @@
       "observation_id": "normalised-reopened-healthy_rebuild_error_count",
       "phase": "reopened",
       "quantity": "healthy_rebuild_error_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/selection.draft.json",
+        "pointer": "/family:selection:loop-and-coedge-orientation/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:selection:loop-and-coedge-orientation",
+      "observation_id": "normalised-reopened-source_tree_and_binding_mismatch_count",
+      "phase": "reopened",
+      "quantity": "source_tree_and_binding_mismatch_count",
       "unit": "count",
       "expected": {
         "value": 0
@@ -1815,6 +2141,23 @@
     },
     {
       "scope_id": "family:selection:loop-and-coedge-orientation",
+      "observation_id": "normalised-recomputed-source_tree_and_binding_mismatch_count",
+      "phase": "recomputed",
+      "quantity": "source_tree_and_binding_mismatch_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/selection.draft.json",
+        "pointer": "/family:selection:loop-and-coedge-orientation/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:selection:loop-and-coedge-orientation",
       "observation_id": "normalised-recomputed-outer_loop_count",
       "phase": "recomputed",
       "quantity": "outer_loop_count",
@@ -1886,6 +2229,23 @@
       "observation_id": "normalised-restored-healthy_rebuild_error_count",
       "phase": "restored",
       "quantity": "healthy_rebuild_error_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/selection.draft.json",
+        "pointer": "/family:selection:loop-and-coedge-orientation/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:selection:loop-and-coedge-orientation",
+      "observation_id": "normalised-restored-source_tree_and_binding_mismatch_count",
+      "phase": "restored",
+      "quantity": "source_tree_and_binding_mismatch_count",
       "unit": "count",
       "expected": {
         "value": 0
@@ -1985,6 +2345,23 @@
     },
     {
       "scope_id": "family:selection:body-identity",
+      "observation_id": "normalised-saved-source_tree_and_binding_mismatch_count",
+      "phase": "saved",
+      "quantity": "source_tree_and_binding_mismatch_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/selection.draft.json",
+        "pointer": "/family:selection:body-identity/saved_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:selection:body-identity",
       "observation_id": "normalised-reopened-focus_extrusion_depth",
       "phase": "reopened",
       "quantity": "focus_extrusion_depth",
@@ -2022,6 +2399,23 @@
       "observation_id": "normalised-reopened-healthy_rebuild_error_count",
       "phase": "reopened",
       "quantity": "healthy_rebuild_error_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/selection.draft.json",
+        "pointer": "/family:selection:body-identity/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:selection:body-identity",
+      "observation_id": "normalised-reopened-source_tree_and_binding_mismatch_count",
+      "phase": "reopened",
+      "quantity": "source_tree_and_binding_mismatch_count",
       "unit": "count",
       "expected": {
         "value": 0
@@ -2121,6 +2515,23 @@
     },
     {
       "scope_id": "family:selection:body-identity",
+      "observation_id": "normalised-recomputed-source_tree_and_binding_mismatch_count",
+      "phase": "recomputed",
+      "quantity": "source_tree_and_binding_mismatch_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/selection.draft.json",
+        "pointer": "/family:selection:body-identity/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:selection:body-identity",
       "observation_id": "normalised-restored-focus_extrusion_depth",
       "phase": "restored",
       "quantity": "focus_extrusion_depth",
@@ -2158,6 +2569,23 @@
       "observation_id": "normalised-restored-healthy_rebuild_error_count",
       "phase": "restored",
       "quantity": "healthy_rebuild_error_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/selection.draft.json",
+        "pointer": "/family:selection:body-identity/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:selection:body-identity",
+      "observation_id": "normalised-restored-source_tree_and_binding_mismatch_count",
+      "phase": "restored",
+      "quantity": "source_tree_and_binding_mismatch_count",
       "unit": "count",
       "expected": {
         "value": 0
@@ -2223,6 +2651,40 @@
     },
     {
       "scope_id": "family:selection:selection-marks",
+      "observation_id": "normalised-saved-source_tree_and_binding_mismatch_count",
+      "phase": "saved",
+      "quantity": "source_tree_and_binding_mismatch_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/selection.draft.json",
+        "pointer": "/family:selection:selection-marks/saved_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:selection:selection-marks",
+      "observation_id": "normalised-saved-correct_profile_binding_count",
+      "phase": "saved",
+      "quantity": "correct_profile_binding_count",
+      "unit": "count",
+      "expected": {
+        "value": 1
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/selection.draft.json",
+        "pointer": "/family:selection:selection-marks/saved_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:selection:selection-marks",
       "observation_id": "normalised-reopened-focus_extrusion_depth",
       "phase": "reopened",
       "quantity": "focus_extrusion_depth",
@@ -2263,6 +2725,40 @@
       "unit": "count",
       "expected": {
         "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/selection.draft.json",
+        "pointer": "/family:selection:selection-marks/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:selection:selection-marks",
+      "observation_id": "normalised-reopened-source_tree_and_binding_mismatch_count",
+      "phase": "reopened",
+      "quantity": "source_tree_and_binding_mismatch_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/selection.draft.json",
+        "pointer": "/family:selection:selection-marks/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:selection:selection-marks",
+      "observation_id": "normalised-reopened-correct_profile_binding_count",
+      "phase": "reopened",
+      "quantity": "correct_profile_binding_count",
+      "unit": "count",
+      "expected": {
+        "value": 1
       },
       "comparison": "absolute",
       "tolerance": 0,
@@ -2359,6 +2855,40 @@
     },
     {
       "scope_id": "family:selection:selection-marks",
+      "observation_id": "normalised-recomputed-source_tree_and_binding_mismatch_count",
+      "phase": "recomputed",
+      "quantity": "source_tree_and_binding_mismatch_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/selection.draft.json",
+        "pointer": "/family:selection:selection-marks/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:selection:selection-marks",
+      "observation_id": "normalised-recomputed-correct_profile_binding_count",
+      "phase": "recomputed",
+      "quantity": "correct_profile_binding_count",
+      "unit": "count",
+      "expected": {
+        "value": 1
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/selection.draft.json",
+        "pointer": "/family:selection:selection-marks/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:selection:selection-marks",
       "observation_id": "normalised-restored-focus_extrusion_depth",
       "phase": "restored",
       "quantity": "focus_extrusion_depth",
@@ -2409,6 +2939,40 @@
       "status": "unverified"
     },
     {
+      "scope_id": "family:selection:selection-marks",
+      "observation_id": "normalised-restored-source_tree_and_binding_mismatch_count",
+      "phase": "restored",
+      "quantity": "source_tree_and_binding_mismatch_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/selection.draft.json",
+        "pointer": "/family:selection:selection-marks/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:selection:selection-marks",
+      "observation_id": "normalised-restored-correct_profile_binding_count",
+      "phase": "restored",
+      "quantity": "correct_profile_binding_count",
+      "unit": "count",
+      "expected": {
+        "value": 1
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/selection.draft.json",
+        "pointer": "/family:selection:selection-marks/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
       "scope_id": "family:selection:persistent-reference-rebinding",
       "observation_id": "normalised-saved-focus_extrusion_depth",
       "phase": "saved",
@@ -2447,6 +3011,23 @@
       "observation_id": "normalised-saved-healthy_rebuild_error_count",
       "phase": "saved",
       "quantity": "healthy_rebuild_error_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/selection.draft.json",
+        "pointer": "/family:selection:persistent-reference-rebinding/saved_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:selection:persistent-reference-rebinding",
+      "observation_id": "normalised-saved-source_tree_and_binding_mismatch_count",
+      "phase": "saved",
+      "quantity": "source_tree_and_binding_mismatch_count",
       "unit": "count",
       "expected": {
         "value": 0
@@ -2532,6 +3113,23 @@
       "observation_id": "normalised-reopened-healthy_rebuild_error_count",
       "phase": "reopened",
       "quantity": "healthy_rebuild_error_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/selection.draft.json",
+        "pointer": "/family:selection:persistent-reference-rebinding/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:selection:persistent-reference-rebinding",
+      "observation_id": "normalised-reopened-source_tree_and_binding_mismatch_count",
+      "phase": "reopened",
+      "quantity": "source_tree_and_binding_mismatch_count",
       "unit": "count",
       "expected": {
         "value": 0
@@ -2665,6 +3263,23 @@
     },
     {
       "scope_id": "family:selection:persistent-reference-rebinding",
+      "observation_id": "normalised-recomputed-source_tree_and_binding_mismatch_count",
+      "phase": "recomputed",
+      "quantity": "source_tree_and_binding_mismatch_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/selection.draft.json",
+        "pointer": "/family:selection:persistent-reference-rebinding/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:selection:persistent-reference-rebinding",
       "observation_id": "normalised-recomputed-correct_reference_binding_count",
       "phase": "recomputed",
       "quantity": "correct_reference_binding_count",
@@ -2736,6 +3351,23 @@
       "observation_id": "normalised-restored-healthy_rebuild_error_count",
       "phase": "restored",
       "quantity": "healthy_rebuild_error_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/selection.draft.json",
+        "pointer": "/family:selection:persistent-reference-rebinding/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:selection:persistent-reference-rebinding",
+      "observation_id": "normalised-restored-source_tree_and_binding_mismatch_count",
+      "phase": "restored",
+      "quantity": "source_tree_and_binding_mismatch_count",
       "unit": "count",
       "expected": {
         "value": 0
@@ -2835,6 +3467,23 @@
     },
     {
       "scope_id": "family:selection:selection-sets",
+      "observation_id": "normalised-saved-source_tree_and_binding_mismatch_count",
+      "phase": "saved",
+      "quantity": "source_tree_and_binding_mismatch_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/selection.draft.json",
+        "pointer": "/family:selection:selection-sets/saved_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:selection:selection-sets",
       "observation_id": "normalised-saved-focus_body_volume",
       "phase": "saved",
       "quantity": "focus_body_volume",
@@ -2889,6 +3538,23 @@
       "observation_id": "normalised-reopened-healthy_rebuild_error_count",
       "phase": "reopened",
       "quantity": "healthy_rebuild_error_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/selection.draft.json",
+        "pointer": "/family:selection:selection-sets/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:selection:selection-sets",
+      "observation_id": "normalised-reopened-source_tree_and_binding_mismatch_count",
+      "phase": "reopened",
+      "quantity": "source_tree_and_binding_mismatch_count",
       "unit": "count",
       "expected": {
         "value": 0
@@ -3005,6 +3671,23 @@
     },
     {
       "scope_id": "family:selection:selection-sets",
+      "observation_id": "normalised-recomputed-source_tree_and_binding_mismatch_count",
+      "phase": "recomputed",
+      "quantity": "source_tree_and_binding_mismatch_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/selection.draft.json",
+        "pointer": "/family:selection:selection-sets/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:selection:selection-sets",
       "observation_id": "normalised-recomputed-focus_body_volume",
       "phase": "recomputed",
       "quantity": "focus_body_volume",
@@ -3073,6 +3756,23 @@
     },
     {
       "scope_id": "family:selection:selection-sets",
+      "observation_id": "normalised-restored-source_tree_and_binding_mismatch_count",
+      "phase": "restored",
+      "quantity": "source_tree_and_binding_mismatch_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/selection.draft.json",
+        "pointer": "/family:selection:selection-sets/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:selection:selection-sets",
       "observation_id": "normalised-restored-focus_body_volume",
       "phase": "restored",
       "quantity": "focus_body_volume",
@@ -3109,7 +3809,7 @@
         "pointer": "/family:selection:vertex-references/recompute/1"
       },
       "reasons": [
-        "Separate suppression or unavailable-provider probes require observed native behavior and are not healthy-state pass criteria."
+        "The separate suppression probe requires observed native behavior and is not a healthy-state pass criterion."
       ]
     },
     {
@@ -3142,7 +3842,7 @@
         "pointer": "/family:selection:edge-references/recompute/1"
       },
       "reasons": [
-        "Separate suppression or unavailable-provider probes require observed native behavior and are not healthy-state pass criteria."
+        "The separate suppression probe requires observed native behavior and is not a healthy-state pass criterion."
       ]
     },
     {
@@ -3175,7 +3875,7 @@
         "pointer": "/family:selection:face-references/recompute/1"
       },
       "reasons": [
-        "Separate suppression or unavailable-provider probes require observed native behavior and are not healthy-state pass criteria."
+        "The separate suppression probe requires observed native behavior and is not a healthy-state pass criterion."
       ]
     },
     {
@@ -3208,7 +3908,7 @@
         "pointer": "/family:selection:loop-and-coedge-orientation/recompute/1"
       },
       "reasons": [
-        "Separate suppression or unavailable-provider probes require observed native behavior and are not healthy-state pass criteria."
+        "The separate suppression probe requires observed native behavior and is not a healthy-state pass criterion."
       ]
     },
     {
@@ -3241,7 +3941,7 @@
         "pointer": "/family:selection:body-identity/recompute/1"
       },
       "reasons": [
-        "Separate suppression or unavailable-provider probes require observed native behavior and are not healthy-state pass criteria."
+        "The separate suppression probe requires observed native behavior and is not a healthy-state pass criterion."
       ]
     },
     {
@@ -3274,7 +3974,7 @@
         "pointer": "/family:selection:selection-marks/recompute/1"
       },
       "reasons": [
-        "Separate suppression or unavailable-provider probes require observed native behavior and are not healthy-state pass criteria."
+        "The separate suppression probe requires observed native behavior and is not a healthy-state pass criterion."
       ]
     },
     {
@@ -3307,7 +4007,7 @@
         "pointer": "/family:selection:persistent-reference-rebinding/recompute/1"
       },
       "reasons": [
-        "Separate suppression or unavailable-provider probes require observed native behavior and are not healthy-state pass criteria."
+        "The separate suppression probe requires observed native behavior and is not a healthy-state pass criterion."
       ]
     },
     {
@@ -3340,7 +4040,7 @@
         "pointer": "/family:selection:selection-sets/recompute/1"
       },
       "reasons": [
-        "Separate suppression or unavailable-provider probes require observed native behavior and are not healthy-state pass criteria."
+        "The separate suppression probe requires observed native behavior and is not a healthy-state pass criterion."
       ]
     },
     {
