@@ -480,3 +480,6 @@ freeze for independent checks. Preserve all prior reservations. Older field
 receipts cannot substitute for qualification on the new baseline.
 
 Assembly demonstrator jobs require fresh component configuration, rotation and scale measurements. Earlier position-only receipts fail closed. See [component parity](../../Changes/Research/Workers/SolidWorks/Documents/AssemblyComponentParity.md).
+
+Use [the SOLIDWORKS launcher and automatic field expansion](../../Changes/Research/Workers/SolidWorks/Documents/UnattendedFields.md)
+for full pinned corpus jobs and paired retained replay after qualification.

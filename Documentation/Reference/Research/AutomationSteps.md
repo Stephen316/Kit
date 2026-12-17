@@ -2149,3 +2149,7 @@ All 12 registered projections matched exposed native baselines; zero rules
 qualified independently. Two disjoint native cases per rule remain required.
 
 SW-AUTO-PIPELINE ? codex/sw-component-parity above #744 ? Assembly readback requires consistent active configurations and translation-only transforms. Native capture and independent qualification remain open.
+
+SW-AUTO-PIPELINE - codex/sw-unattended-fields above #745 - Prioritize one-command
+SOLIDWORKS automation first. The pinned corpus launcher and supervised field
+expansion keep partial results separate from completion. Eight rules remain held.
