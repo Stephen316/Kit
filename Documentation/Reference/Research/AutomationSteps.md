@@ -3059,3 +3059,5 @@ For working mirror-body sources, the [source-specific mirror comparison](../../C
 The offline [missing-component challenge](../../Changes/Research/Inference/MissingAssemblyComponentChallenge.md) compares working assembly reads with and without explicitly pinned candidate files. A linked candidate remains unqualified until its native component identity is independently established.
 
 Working assembly research can use [explicit library discovery](../../Changes/Research/Inference/ExplicitAssemblyLibraryDiscovery.md) to identify pinned candidates outside its original search root. Native component identity remains unverified until separately established.
+
+The [assembly dependency metadata cross-check](../../Changes/Research/Inference/AssemblyDependencyMetadataCrossCheck.md) can reject candidates whose saved creation or configuration fields conflict. Matching fields do not prove native component revision identity.
