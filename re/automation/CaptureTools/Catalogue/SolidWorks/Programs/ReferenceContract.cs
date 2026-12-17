@@ -45,13 +45,14 @@ public sealed partial class SolidWorksCapture
         Check(Profile.Count==5 && TextValue(Profile,"kind")=="reference_geometry" && TextValue(Profile,"support")=="plane"
             && Array(Profile["origin_mm"]).Select(Convert.ToDouble).SequenceEqual(new[]{0.0,0.0,0.0}),"Invalid reference profile");
         string Recipe=TextValue(Profile,"recipe");
-        Check(ReferencePins.ContainsKey(Recipe) && TextValue(Program,"recipe_sha256")==ReferencePins[Recipe],"Unbound reference recipe source");
+        string Pin;
+        Check(ReferencePins.TryGetValue(Recipe,out Pin) && TextValue(Program,"recipe_sha256")==Pin,"Unbound reference recipe source");
         Check(Operation.Count==3 && TextValue(Operation,"kind")=="reference" && TextValue(Operation,"effect")=="keeps"
             && TextValue(Operation,"feature_name")=="RecipeFeature","Invalid reference operation");
         var Seed=MapValue(Program["seed"]); bool Cylinder=Recipe=="plane-tangent" || Recipe=="plane-projected";
         var SeedNames=Cylinder?new[]{"seed_radius_mm","seed_height_mm"}:new[]{"seed_width_mm","seed_depth_mm","seed_height_mm"};
         Check(Seed.Keys.OrderBy(Name=>Name).SequenceEqual(SeedNames.OrderBy(Name=>Name)),"Invalid reference seed fields");
-        foreach(string Name in SeedNames) Check(NumberValue(Seed,Name)==(Name=="seed_width_mm"?40:Name=="seed_depth_mm"?20:10),"Reference seed differs from written recipe");
+        foreach(string Name in SeedNames) Check(NumberValue(Seed,Name).Equals(Name=="seed_width_mm"?40.0:Name=="seed_depth_mm"?20.0:10.0),"Reference seed differs from written recipe");
         var Params=MapValue(Profile["parameters"]); var Bindings=MapValue(Program["bindings"]);
         var Names=Recipe=="plane-offset"?new[]{"offset_mm"}:Recipe=="plane-angle"?new[]{"angle_deg"}:new string[0];
         Check(Params.Keys.OrderBy(Name=>Name).SequenceEqual(Names) && Bindings.Keys.OrderBy(Name=>Name).SequenceEqual(Names),"Invalid reference driving control roster");
@@ -67,8 +68,8 @@ public sealed partial class SolidWorksCapture
             Check(Edit.Count==4 && Names.Contains(TextValue(Edit,"parameter")),"Invalid reference edit roster");
             string Name=TextValue(Edit,"parameter"); var Child=MapValue(Edit["program"]); CheckReferenceProgram(Child,false);
             var Changed=MapValue(MapValue(Child["profile"])["parameters"]); var Declared=MapValue(Edit["parameters"]);
-            Check(TextValue(MapValue(Child["profile"]),"recipe")==Recipe && Declared.Count==1 && NumberValue(Changed,Name)==NumberValue(Edit,"value")
-                && NumberValue(Declared,Name)==NumberValue(Edit,"value") && NumberValue(Edit,"value")!=NumberValue(Params,Name),"Reference edit program differs from its driving challenge");
+            Check(TextValue(MapValue(Child["profile"]),"recipe")==Recipe && Declared.Count==1 && NumberValue(Changed,Name).Equals(NumberValue(Edit,"value"))
+                && NumberValue(Declared,Name).Equals(NumberValue(Edit,"value")) && !NumberValue(Edit,"value").Equals(NumberValue(Params,Name)),"Reference edit program differs from its driving challenge");
         }
         var Variants=Array(Program["variants"]).Select(MapValue).ToArray(); Check(Variants.Length<=1,"Invalid reference variants");
         foreach(var Variant in Variants) {
@@ -76,11 +77,11 @@ public sealed partial class SolidWorksCapture
             var Child=MapValue(Variant["program"]); CheckReferenceProgram(Child,false);
             Check(TextValue(MapValue(Child["profile"]),"recipe")==Recipe,"Reference unit variation changed recipe");
             var Changed=MapValue(MapValue(Child["profile"])["parameters"]);
-            foreach(var Param in Params) Check(NumberValue(Changed,Param.Key)==NumberValue(Params,Param.Key),"Reference unit variation changed geometry");
+            foreach(var Param in Params) Check(NumberValue(Changed,Param.Key).Equals(NumberValue(Params,Param.Key)),"Reference unit variation changed geometry");
             var Options=MapValue(Variant["options"]); Check(Options.Count==3 && TextValue(Options,"basis")=="XY" && Options["direction"] is int
                 && (int)Options["direction"]==1 && TextValue(Options,"variant")=="units-inch","Invalid reference unit options");
             var Declared=MapValue(Variant["parameters"]); Check(Declared.Count==Params.Count,"Reference unit parameters differ");
-            foreach(var Param in Params) Check(NumberValue(Declared,Param.Key)==NumberValue(Params,Param.Key),"Reference unit variation changed driver");
+            foreach(var Param in Params) Check(NumberValue(Declared,Param.Key).Equals(NumberValue(Params,Param.Key)),"Reference unit variation changed driver");
         }
     }
     static void CheckReferenceCase(Dictionary<string,object> Case)
@@ -90,7 +91,7 @@ public sealed partial class SolidWorksCapture
             && new[]{"baseline","units-inch"}.Contains(TextValue(Options,"variant")),"Unsupported reference options");
         var Profile=MapValue(Program["profile"]); var Params=MapValue(Case["parameters"]); var Compiled=MapValue(Profile["parameters"]);
         Check(TextValue(Case,"recipe")==TextValue(Profile,"recipe") && Params.Count==Compiled.Count,"Reference case identity differs");
-        foreach(var Param in Compiled) Check(NumberValue(Params,Param.Key)==NumberValue(Compiled,Param.Key),"Reference driver differs from its program");
+        foreach(var Param in Compiled) Check(NumberValue(Params,Param.Key).Equals(NumberValue(Compiled,Param.Key)),"Reference driver differs from its program");
         Check(Array(Program["variants"]).Length==(TextValue(Options,"variant")=="baseline"?1:0),"Reference unit variation roster differs");
     }
 }
