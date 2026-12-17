@@ -8,3 +8,7 @@ circle. Do not use that support plane or construction flag to place the hole in
 world space. The [local hole geometry candidate](../../../Changes/Research/SketchHoleLocalGeometry.md)
 compares local center and radius with native evidence and keeps these fields
 unverified.
+
+The [exact-source frame route](../../../Changes/Research/ExactSourceHoleSketchFrame.md)
+can recover the native frame for a uniquely matched retained source. It does not
+correct the working reader's fallback or transfer that frame to a new source.
