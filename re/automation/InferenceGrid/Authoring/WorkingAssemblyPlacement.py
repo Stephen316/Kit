@@ -62,5 +62,50 @@ def _run(entry, document_path, reader):
     return dict(audit=audit, comparison=comparison)
 
 
+def PlanStates(documents,run,revision,save,hash_file):
+    owners={}
+    for doc in documents.values():
+        placement=doc.get("assembly_placement",{})
+        if placement.get("status")!="source_consistent" or not placement.get("occurrences"):
+            continue
+        folder=run/"Output"/doc["directory"]
+        if (doc.get("strict") is not True or hash_file(Path(doc["source"]))!=doc["sha256"]
+                or hash_file(folder/"document.json")!=doc["document"]
+                or hash_file(folder/"AssemblyPlacement.json")!=placement["sha256"]):
+            raise ValueError("assembly placement evidence changed")
+        owners[doc["sha256"]]=placement["sha256"]
+    if not owners:
+        raise ValueError("no strict assembly occurrences")
+    request=run/"AssemblyStateCases.json"
+    save(request,dict(schema_version=2,document_demonstrators=["assembly-component-state"]))
+    pin=hash_file(request)
+    child=subprocess.run([sys.executable,"-I","-B",str(Path(__file__).resolve()),"states",str(request),revision],
+                         capture_output=True,timeout=120)
+    if child.returncode:
+        raise ValueError(child.stderr.decode(errors="replace")[-260:])
+    plan=json.loads(child.stdout)
+    if hash_file(request)!=pin or plan["source_revision"]!=revision or plan["document_demonstrators"] is not True:
+        raise ValueError("assembly control request changed")
+    target=run/"AssemblyStatePlan.json"
+    save(target,plan)
+    return dict(status="prepared",sources=owners,request=request.name,request_sha256=pin,
+                artifact=target.name,sha256=hash_file(target),samples=len(plan["samples"]),
+                capture_authorized=False,registry_admission=False)
+
+
+def StatePlan(request,revision):
+    root=Path(__file__).resolve().parents[4]
+    sys.path[:0]=[str(root/"re/automation"),str(root/"src")]
+    from InferenceGrid.FeatureCatalogue import ReadCatalogue
+    from InferenceGrid.Authoring.BuildAuthorPlan import BuildAuthorPlan
+    from InferenceGrid.Authoring.ProgressCapture import Worktree
+    Worktree(root,revision)
+    catalogue=ReadCatalogue(root/"re/solidworks/PlannerCatalog/Sources/FeaturePlan.json",None)
+    plan=BuildAuthorPlan({"solidworks":catalogue},revision,Path(request))
+    Worktree(root,revision)
+    return plan
+
+
 if __name__ == '__main__':
-    print(json.dumps(_run(*json.load(sys.stdin)), allow_nan=False, ensure_ascii=True))
+    result=StatePlan(*sys.argv[2:]) if sys.argv[1:2]==['states'] else _run(*json.load(sys.stdin))
+    print(json.dumps(result, allow_nan=False, ensure_ascii=True))

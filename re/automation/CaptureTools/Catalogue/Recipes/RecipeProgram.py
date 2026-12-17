@@ -183,10 +183,14 @@ def DocumentProgram(CaseValue, Descriptor):
     Parameters = CaseValue["parameters"]
     Kind = Descriptor["document_kind"]
     if Kind == "assembly":
-        return {"schema": 1, "document_kind": Kind, "components": [
+        result = {"schema": 1, "document_kind": Kind, "components": [
             {"parameter": "first_component", "position_mm": [0.0, 0.0, 0.0]},
             {"parameter": "second_component", "position_mm": [Parameters["offset_mm"], 0.0, 0.0]},
         ]}
+        if "fixed" in Parameters:
+            result["components"][0]["fixed"]=True
+            result["components"][1]["fixed"]=Parameters["fixed"]["value"]
+        return result
     FirstAngle = Parameters["orientation"]["value"] == "first_angle"
     return {"schema": 1, "document_kind": Kind, "model_parameter": "model", "sheets": [{
         "name": Parameters["sheet_name"]["value"], "width_m": 0.297, "height_m": 0.210,

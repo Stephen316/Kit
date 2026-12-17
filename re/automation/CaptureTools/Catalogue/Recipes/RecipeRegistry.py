@@ -507,3 +507,14 @@ KDocumentBuilders = {
         },
     },
 }
+
+
+KDocumentBuilders["assembly-component-state"] = {
+    "document_kind": "assembly",
+    "parameters": {
+        "first_component": {k:v for k,v in KDocumentBuilders["assembly-demonstrator"]["parameters"]["first_component"].items() if k!="edit"},
+        "second_component": KDocumentBuilders["assembly-demonstrator"]["parameters"]["second_component"].copy(),
+        "offset_mm": {"type":"real","default":50,"domain":[-80,80]},
+        "fixed": {"type":"boolean","default":False,"edit":True},
+    },
+}

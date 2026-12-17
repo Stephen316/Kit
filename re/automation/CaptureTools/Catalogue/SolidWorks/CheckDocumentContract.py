@@ -75,7 +75,15 @@ def observation(kind, pins, edit=None):
 def readback(case):
     kind = case["document_kind"]
     pins = {v["recipe"]: v["sha256"] for v in case["prerequisites"]}
-    base = observation(kind, pins)
+    def measurement(edit=None):
+        value=observation(kind,pins,edit)
+        if case["recipe"]=="assembly-component-state":
+            initial=case["parameters"]["fixed"]["value"]
+            value["components"][0]["fixed"]=True
+            value["components"][1]["fixed"]=not initial if edit=="fixed" else initial
+            value["components"][1]["position_mm"][0]=case["parameters"]["offset_mm"]
+        return value
+    base = measurement()
     clean = dict(errors=0, warnings=0)
     prefix = case["recipe"] + "-solidworks-"
     suffix = ".SLDASM" if kind == "assembly" else ".SLDDRW"
@@ -86,7 +94,7 @@ def readback(case):
     for edit in case["options"]["program"]["edits"]:
         name = edit["parameter"]
         file = prefix + "edit-" + name + "-changed" + suffix
-        changed = observation(kind, pins, name)
+        changed = measurement(name)
         edits.append(
             dict(
                 parameter=name,
@@ -220,6 +228,22 @@ if __name__ == "__main__":
                 return
             raise AssertionError("unexpected acceptance")
 
+        state_inputs=[dict(recipe="assembly-component-state",parameters=dict(fixed=flag,offset_mm=x))
+                      for flag,x in [(True,-80),(False,50)]]
+        state_sources={k:v for k,v in sources.items() if k[0]!="extrude-thin"}
+        states=PrepareBatch(state_inputs, root/"states", PrerequisiteFiles=state_sources)
+        for cfg in states["cases"]:
+            readings=readback(cfg)
+            assert len(CheckSolidReads(cfg,readings))==3
+            for point in ("baseline","edited","restored","reopened"):
+                changed=json.loads(json.dumps(readings))
+                if point=="baseline": target=changed["baseline"]
+                elif point=="reopened": target=changed["reopened_files"][changed["edits"][0]["saved_file"]]
+                else: target=changed["edits"][0][point]
+                item=target["components"][1]
+                item["fixed"]=not item["fixed"]
+                refused(lambda:CheckSolidReads(cfg,changed))
+        print("assembly state controls",len(states["cases"]))
         from CaptureTools.Catalogue.SolidWorks.DocumentStages import NextDocumentBatch
 
         stage = NextDocumentBatch(docs, [])

@@ -43,10 +43,14 @@ def ReadOverrides(CasePath, Catalogues, ModeValue):
         if (set(RecordValue) != {"schema_version", "document_demonstrators"}
                 or ModeValue != "discovery" or set(Catalogues) != {"solidworks"}
                 or not isinstance(names, list) or not 1 <= len(names) <= 2
-                or any(name not in ("assembly", "drawing") for name in names)
+                or (names != ["assembly-component-state"] and any(name not in ("assembly", "drawing") for name in names))
                 or len(set(names)) != len(names)):
             raise ValueError("invalid SOLIDWORKS discovery document request")
-        selections = DocumentSamples([{"recipe": name + "-demonstrator"} for name in sorted(names)])
+        requests=[{"recipe": name + "-demonstrator"} for name in sorted(names)]
+        if names==["assembly-component-state"]:
+            requests=[dict(recipe=names[0],parameters=dict(fixed=fixed,offset_mm=x))
+                      for fixed,x in ((True,-80),(False,50))]
+        selections = DocumentSamples(requests)
         for selection in selections.values():
             case = selection["case"]
             recipe = case["recipe"]

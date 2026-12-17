@@ -340,6 +340,13 @@ def Run(inputs, run, reader, learning=None, libraries=(), runner_revision=None):
             errors[key] = str(exc)
         finally:
             Save(index, report)
+    if learning and any(d.get("assembly_placement",{}).get("status")=="source_consistent" for d in documents.values()):
+        from WorkingAssemblyPlacement import PlanStates
+        try:
+            report["assembly_challenge"]=PlanStates(documents,run,runner_revision,Save,Hash)
+        except (ValueError,TypeError,KeyError,OSError,RuntimeError,subprocess.SubprocessError) as exc:
+            errors["assembly challenge"]=str(exc)[:280]
+        Save(index,report)
     if learning and learning.get("extrusion_owner") and any(d.get("offset_switches") for d in documents.values()):
         from Independent.WorkingOffsetChallenge import Attach as AttachOffset
         offset=AttachOffset(learning,reader,documents,run,Save,Hash)
@@ -360,6 +367,13 @@ def Run(inputs, run, reader, learning=None, libraries=(), runner_revision=None):
         challenge=Attach(learning,reader,documents,run,Save,Hash)
         if challenge:
             report["tangent_challenge"]=challenge
+            if learning.get("tangent_candidates") and challenge.get("artifact"):
+                from Independent.WorkingTangentComparison import Attach as CompareTangent
+                comparison=CompareTangent(learning,challenge,run,Save,Hash)
+                if comparison:
+                    report["tangent_comparison"]=comparison
+                    if comparison["status"]=="held":
+                        errors["tangent comparison"]=comparison["reason"]
             fixture=report["tangent_fixture"]=Fixture(learning,challenge,run)
             if fixture["status"]=="held":
                 errors["tangent fixture"]=fixture.get("reason","fixture held")

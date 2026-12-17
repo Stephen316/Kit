@@ -20,7 +20,7 @@ public sealed partial class SolidWorksCapture
     {
         Check(Case.Count==5 && new[]{"recipe","document_kind","parameters","prerequisites","options"}.All(Case.ContainsKey),"Invalid document case fields");
         string Kind=TextValue(Case,"document_kind"), Recipe=TextValue(Case,"recipe");
-        Check((Kind=="assembly" && Recipe=="assembly-demonstrator") || (Kind=="drawing" && Recipe=="drawing-demonstrator"),"Unsupported document case");
+        Check((Kind=="assembly" && (Recipe=="assembly-demonstrator" || Recipe=="assembly-component-state")) || (Kind=="drawing" && Recipe=="drawing-demonstrator"),"Unsupported document case");
         var Parameters=MapValue(Case["parameters"]); var Options=MapValue(Case["options"]);
         Check(Options.Count==1 && Options.ContainsKey("program"),"Invalid document options");
         var Program=MapValue(Options["program"]);
@@ -93,6 +93,7 @@ public sealed partial class SolidWorksCapture
             return;
         }
         if(Parameter=="offset_mm") AssemblyOffset(Document,documentConfigurationPath,Before,NumberValue(After,"offset_mm"));
+        else if(Parameter=="fixed") SetAssemblyFixed(Document,AssemblyDependency(documentConfigurationPath,After,"second_component"),AssemblyFixedValue(After));
         else if(Parameter=="first_component") AssemblyReplace(Document,documentConfigurationPath,Before,After);
         else throw new InvalidOperationException("Unsupported assembly edit " + Parameter);
     }

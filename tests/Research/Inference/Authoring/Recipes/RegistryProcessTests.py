@@ -36,7 +36,7 @@ def CheckRegistry(TmpPath: FilePath) -> None:
         | set(KSketchTargets)
         | set(KRefTargets)
         | set(KRelationTargets)
-        | {"split-body", "pattern-linear", "pattern-circular", "hole-support-qualification"}
+        | {"pattern-mirror", "split-body", "pattern-linear", "pattern-circular", "hole-support-qualification"}
         | set(KFixedOperations)
     )
     Written = DecodeJson(
@@ -66,6 +66,7 @@ def CheckRegistry(TmpPath: FilePath) -> None:
                 *KSketchTargets,
                 *KRefTargets,
                 *KRelationTargets,
+                "pattern-mirror",
                 "split-body",
                 "pattern-linear",
                 "pattern-circular",

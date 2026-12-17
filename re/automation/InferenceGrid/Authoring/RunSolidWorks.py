@@ -57,6 +57,8 @@ else:
         raise SystemExit("No settled document index")
     data = json.loads(raw)
 rows = [f"{len(data['documents'])} research documents, {len(data['holds'])} holds. Native conversion unqualified.", "", "Documents"]
+if data.get("assembly_challenge"):
+    rows.append("  assembly component state controls " + json.dumps(data["assembly_challenge"]))
 if data.get("hole_support_challenge"):
     rows.append("  hole support challenge " + json.dumps(data["hole_support_challenge"]))
 if data.get("offset_comparison"):
@@ -65,6 +67,8 @@ if data.get("offset_challenge"):
     rows.append("  offset challenge " + json.dumps(data["offset_challenge"]))
 if data.get("tangent_fixture"):
     rows.append("  tangent fixture " + json.dumps(data["tangent_fixture"]))
+if data.get("tangent_comparison"):
+    rows.append("  tangent comparison " + json.dumps(data["tangent_comparison"]))
 if data.get("tangent_challenge"):
     rows.append("  tangent challenge " + json.dumps(data["tangent_challenge"]))
 for source, item in data["documents"].items():

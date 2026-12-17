@@ -70,6 +70,7 @@ def Expected(kind, pins, parameters, program):
                     "parameter": component["parameter"],
                     "sha256": Reference(pins, parameters[component["parameter"]]),
                     "position_mm": component["position_mm"],
+                    **({"fixed": True if component["parameter"]=="first_component" else parameters["fixed"]["value"]} if "fixed" in parameters else {}),
                 }
                 for component in program["components"]
             ],

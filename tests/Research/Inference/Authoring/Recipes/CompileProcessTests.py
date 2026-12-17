@@ -126,6 +126,7 @@ def CheckDocuments(TmpPath: FilePath) -> None:
         timeout=60,
     )
     assert Result.returncode == 0, Result.stderr
+    assert "assembly state controls 2" in Result.stdout
     assert "assembly-demonstrator 4 archive checks and 8 refusals" in Result.stdout
     assert "drawing-demonstrator 7 archive checks and 8 refusals" in Result.stdout
 
