@@ -41,6 +41,7 @@ public sealed partial class SolidWorksCapture
     }
     static void CheckProgram(Dictionary<string,object> Program)
     {
+        if(IsReferenceProgram(Program)) { CheckReferenceProgram(Program); return; }
         if(IsSketchProgram(Program)) { CheckSketchProgram(Program); return; }
         Check(Convert.ToInt32(Program["schema"])==1,"Unsupported recipe program schema");
         string Pin=TextValue(Program,"recipe_sha256");

@@ -16,6 +16,9 @@ from tests.Research.SupervisorClient import KRepoRoot
 from tests.Research.Inference.Authoring.Recipes.LegacyCases import KLegacyCases
 from tests.Research.Inference.Authoring.Recipes.RecipeTargets import KRecipeTargets
 from tests.Research.Inference.Authoring.Recipes.SketchTargets import KSketchTargets
+from tests.Research.Inference.Authoring.Recipes.Reference.ReferenceTargets import (
+    KRefTargets,
+)
 from tests.Research.Inference.Authoring.Recipes.RunProbe import RunProbe
 
 
@@ -24,7 +27,7 @@ def CheckRegistry(TmpPath: FilePath) -> None:
     Process = RunProbe(TmpPath, "registry", {})
     assert Process.returncode == 0, Process.stderr
     Registry = DecodeJson(Process.stdout)
-    assert set(Registry) == set(KRecipeTargets) | set(KSketchTargets)
+    assert set(Registry) == set(KRecipeTargets) | set(KSketchTargets) | set(KRefTargets)
     Written = DecodeJson(
         (KRepoRoot / "re/automation/FeatureRecipeSpecs.json").read_bytes()
     )
@@ -44,6 +47,7 @@ def CheckRegistry(TmpPath: FilePath) -> None:
             if Recipe
             in {
                 *KSketchTargets,
+                *KRefTargets,
                 "fillet-constant",
                 "chamfer-angle-distance",
                 "hole-simple",
