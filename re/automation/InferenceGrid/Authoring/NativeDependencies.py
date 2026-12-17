@@ -60,6 +60,54 @@ def constraints(model,archive):
         result[name]=[ToData(x) for x in rows]
     return result
 
+def visual_owners(model,archive,constraints,root_name):
+    import re
+    from collections import Counter,defaultdict
+    key="ThirdPtyStore/VisualStates"
+    if key not in archive.streams:return {}
+    data=archive.require(key)
+    marker=rb"\xff\xfe\xff\x00\xff\xff\xff\xff.(.{4})\x0b\x80\xff\xfe\xff(.)"
+    rows=[]
+    for match in re.finditer(marker,data,re.S):
+        size=match[2][0]
+        i=match.end()
+        if size==0:continue
+        if not 0<size<255 or data[i+2*size:i+2*size+2]!=bytes(2):return {}
+        try:name=data[i:i+2*size].decode("utf-16le")
+        except UnicodeError:return {}
+        if not re.fullmatch(r"[^/@\x00]+-[0-9]+",name):return {}
+        rows.append((int.from_bytes(match[1],"little"),name,i))
+    by_id=defaultdict(list)
+    for x in model.occurrences:by_id[x.feature_id].append(x)
+    if not rows or Counter(f for f,n,i in rows)!=Counter(x.feature_id for x in model.occurrences):return {}
+    names=Counter(n.casefold() for f,n,i in rows)
+    current={f"{x.name}-{x.reference_number}".casefold():x for x in model.occurrences}
+    exact=0
+    aliases={}
+    families=defaultdict(set)
+    for f,n,i in rows:
+        if len(by_id[f])!=1 or names[n.casefold()]!=1:continue
+        x=by_id[f][0]
+        if n.casefold() in current:
+            if current[n.casefold()].object_id!=x.object_id:return {}
+            exact+=1
+        elif x.owner_definition_id==model.root_definition_id:
+            aliases[n]=(x,i)
+            families[n.rsplit("-",1)[0]].add(x.definition_id)
+    if exact<2:return {}
+    links={}
+    for entity in constraints["mate_entities"]:
+        if entity["instance_path"]["$tuple"]:continue
+        path=entity["attributes"]["component_path"]
+        name,sep,owner=path.partition("@")
+        if not sep or owner!=root_name or "/" in path or "@" in owner or name not in aliases:continue
+        x,i=aliases[name]
+        if len(families[name.rsplit("-",1)[0]])!=1:continue
+        links[entity["id"]]=dict(feature=x.feature_id,occurrence=x.object_id,definition=x.definition_id,
+            historical=name,offset=i)
+    return dict(stream=key,sha256=sha256(data).hexdigest(),records=len(rows),exact_names=exact,
+        ambiguous_ids=sorted(k for k,v in by_id.items() if len(v)>1),links=links)
+
 def scan():
     spec=json.load(sys.stdin)
     manifest,raw=load_manifest(root/"re/automation/Corpus.json")
@@ -90,6 +138,7 @@ def scan():
                             configuration=d.configuration_name,name=PureWindowsPath(d.source_path).name,
                             source=logical))
                 entry=dict(root=model.root_definition_id,definitions=definitions,root_constraints=constraints(model,archive))
+                entry["visual_owners"]=visual_owners(model,archive,entry["root_constraints"],Path(path).stem)
                 if path in spec.get("recover",[]):
                     entry["occurrences"]=placements(model)
                     entry["sdk"]=sha256(json.dumps(before[0],sort_keys=True,separators=(",",":")).encode()).hexdigest()

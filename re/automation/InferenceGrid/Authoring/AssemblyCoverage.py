@@ -58,7 +58,17 @@ def bind_constraints(entry):
         else:
             state="unpaired_path"
         states[entity["id"]]=state
+    for key,link in entry["visual_owners"].get("links",{}).items():
+        Require(states[key]=="no_occurrence_path","visual owner would override native path")
+        if items:
+            item=items["sldasm:instance:"+str(link["occurrence"])]
+            Require(item["owner"]==entry["root"] and item["definition"]==link["definition"],
+                "inconsistent historical occurrence")
+            states[key]="paired_visual" if item.get("paired",False) else "unpaired_visual"
     entry["entity_bindings"]=states
+    entry["visual_path_mates"]=[rule["id"] for rule in constraints["mates"]
+        if any(states[key]=="paired_visual" for key in rule["entity_ids"]["$tuple"])
+        and all(states[key] in ("paired_visual","paired_path") for key in rule["entity_ids"]["$tuple"])]
     entry["paired_path_mates"]=[rule["id"] for rule in constraints["mates"]
         if rule["entity_ids"]["$tuple"] and all(states[key]=="paired_path" for key in rule["entity_ids"]["$tuple"])]
 
