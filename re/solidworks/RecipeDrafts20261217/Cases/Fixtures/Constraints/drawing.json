@@ -1,0 +1,14 @@
+{
+  "_meta": {"family": "family:drawing", "source_revision": "synthetic", "author": "fixture"},
+  "family:drawing:projection-convention": {
+    "controls": {
+      "model_width_mm": {"type": "real", "min": 20, "max": 100, "unit": "mm"},
+      "projection_convention": {"type": "enum", "values": ["first-angle", "third-angle"]}
+    },
+    "base": {"model_width_mm": 47, "projection_convention": "first-angle"},
+    "constraints": [{"expr": "if projection_convention != \"first-angle\" then model_width_mm >= 40", "source": "/synthetic"}],
+    "fixed": {},
+    "variation_controls": ["model_width_mm", "projection_convention"],
+    "notes": "Synthetic rule for exercising the generator, not a draft claim."
+  }
+}

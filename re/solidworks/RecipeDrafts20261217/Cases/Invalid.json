@@ -79,10 +79,10 @@
       "unresolved": 6
     },
     "family:drawing": {
-      "blocked": 4,
+      "blocked": 0,
       "provisional": 3,
       "total": 10,
-      "unresolved": 3
+      "unresolved": 7
     },
     "family:extended": {
       "blocked": 0,
@@ -145,10 +145,10 @@
       "unresolved": 8
     },
     "family:simulation": {
-      "blocked": 1,
+      "blocked": 0,
       "provisional": 14,
       "total": 16,
-      "unresolved": 1
+      "unresolved": 2
     },
     "family:standardmate": {
       "blocked": 0,
@@ -163,10 +163,10 @@
       "unresolved": 8
     },
     "family:strictdata": {
-      "blocked": 1,
+      "blocked": 0,
       "provisional": 4,
       "total": 10,
-      "unresolved": 5
+      "unresolved": 6
     },
     "family:structure": {
       "blocked": 0,
@@ -254,12 +254,14 @@
       "cases": [
         {
           "bound": "below_minimum",
+          "rule": "translation_x_mm below_minimum",
           "values": {
             "translation_x_mm": -80.00016
           }
         },
         {
           "bound": "above_maximum",
+          "rule": "translation_x_mm above_maximum",
           "values": {
             "translation_x_mm": 80.00016
           }
@@ -273,12 +275,14 @@
       "cases": [
         {
           "bound": "below_minimum",
+          "rule": "initial_x_mm below_minimum",
           "values": {
             "initial_x_mm": -80.00016
           }
         },
         {
           "bound": "above_maximum",
+          "rule": "initial_x_mm above_maximum",
           "values": {
             "initial_x_mm": 80.00016
           }
@@ -292,12 +296,14 @@
       "cases": [
         {
           "bound": "below_minimum",
+          "rule": "initial_x_mm below_minimum",
           "values": {
             "initial_x_mm": -80.00016
           }
         },
         {
           "bound": "above_maximum",
+          "rule": "initial_x_mm above_maximum",
           "values": {
             "initial_x_mm": 80.00016
           }
@@ -311,12 +317,14 @@
       "cases": [
         {
           "bound": "below_minimum",
+          "rule": "slide_mm below_minimum",
           "values": {
             "slide_mm": 0.999921
           }
         },
         {
           "bound": "above_maximum",
+          "rule": "slide_mm above_maximum",
           "values": {
             "slide_mm": 80.000079
           }
@@ -330,12 +338,14 @@
       "cases": [
         {
           "bound": "below_minimum",
+          "rule": "initial_x_mm below_minimum",
           "values": {
             "initial_x_mm": -80.00016
           }
         },
         {
           "bound": "above_maximum",
+          "rule": "initial_x_mm above_maximum",
           "values": {
             "initial_x_mm": 80.00016
           }
@@ -349,12 +359,14 @@
       "cases": [
         {
           "bound": "below_minimum",
+          "rule": "alternate_boss_depth_mm below_minimum",
           "values": {
             "alternate_boss_depth_mm": 0.999921
           }
         },
         {
           "bound": "above_maximum",
+          "rule": "alternate_boss_depth_mm above_maximum",
           "values": {
             "alternate_boss_depth_mm": 80.000079
           }
@@ -368,12 +380,14 @@
       "cases": [
         {
           "bound": "below_minimum",
+          "rule": "initial_x_mm below_minimum",
           "values": {
             "initial_x_mm": -80.00016
           }
         },
         {
           "bound": "above_maximum",
+          "rule": "initial_x_mm above_maximum",
           "values": {
             "initial_x_mm": 80.00016
           }
@@ -387,12 +401,14 @@
       "cases": [
         {
           "bound": "below_minimum",
+          "rule": "distance below_minimum",
           "values": {
             "distance": 0.24999625
           }
         },
         {
           "bound": "above_maximum",
+          "rule": "distance above_maximum",
           "values": {
             "distance": 4.00000375
           }
@@ -406,12 +422,14 @@
       "cases": [
         {
           "bound": "below_minimum",
+          "rule": "width below_minimum",
           "values": {
             "width": 0.999993
           }
         },
         {
           "bound": "above_maximum",
+          "rule": "width above_maximum",
           "values": {
             "width": 8.000007
           }
@@ -425,12 +443,14 @@
       "cases": [
         {
           "bound": "below_minimum",
+          "rule": "radius below_minimum",
           "values": {
             "radius": 0.24999625
           }
         },
         {
           "bound": "above_maximum",
+          "rule": "radius above_maximum",
           "values": {
             "radius": 4.00000375
           }
@@ -444,12 +464,14 @@
       "cases": [
         {
           "bound": "below_minimum",
+          "rule": "diameter below_minimum",
           "values": {
             "diameter": 0.999993
           }
         },
         {
           "bound": "above_maximum",
+          "rule": "diameter above_maximum",
           "values": {
             "diameter": 8.000007
           }
@@ -463,12 +485,14 @@
       "cases": [
         {
           "bound": "below_minimum",
+          "rule": "nominal_diameter below_minimum",
           "values": {
             "nominal_diameter": 0.999993
           }
         },
         {
           "bound": "above_maximum",
+          "rule": "nominal_diameter above_maximum",
           "values": {
             "nominal_diameter": 8.000007
           }
@@ -482,12 +506,14 @@
       "cases": [
         {
           "bound": "below_minimum",
+          "rule": "bead_size below_minimum",
           "values": {
             "bead_size": 0.4999955
           }
         },
         {
           "bound": "above_maximum",
+          "rule": "bead_size above_maximum",
           "values": {
             "bead_size": 5.0000045
           }
@@ -501,12 +527,14 @@
       "cases": [
         {
           "bound": "below_minimum",
+          "rule": "gap below_minimum",
           "values": {
             "gap": 0.4999925
           }
         },
         {
           "bound": "above_maximum",
+          "rule": "gap above_maximum",
           "values": {
             "gap": 8.0000075
           }
@@ -520,12 +548,14 @@
       "cases": [
         {
           "bound": "below_minimum",
+          "rule": "line_length below_minimum",
           "values": {
             "line_length": 0.999961
           }
         },
         {
           "bound": "above_maximum",
+          "rule": "line_length above_maximum",
           "values": {
             "line_length": 40.000039
           }
@@ -539,12 +569,14 @@
       "cases": [
         {
           "bound": "below_minimum",
+          "rule": "distance below_minimum",
           "values": {
             "distance": 0.999961
           }
         },
         {
           "bound": "above_maximum",
+          "rule": "distance above_maximum",
           "values": {
             "distance": 40.000039
           }
@@ -558,12 +590,14 @@
       "cases": [
         {
           "bound": "below_minimum",
+          "rule": "overlap below_minimum",
           "values": {
             "overlap": 0.4999925
           }
         },
         {
           "bound": "above_maximum",
+          "rule": "overlap above_maximum",
           "values": {
             "overlap": 8.0000075
           }
@@ -577,12 +611,14 @@
       "cases": [
         {
           "bound": "below_minimum",
+          "rule": "width below_minimum",
           "values": {
             "width": 19.99992
           }
         },
         {
           "bound": "above_maximum",
+          "rule": "width above_maximum",
           "values": {
             "width": 100.00008
           }
@@ -596,12 +632,14 @@
       "cases": [
         {
           "bound": "below_minimum",
+          "rule": "width below_minimum",
           "values": {
             "width": 19.99992
           }
         },
         {
           "bound": "above_maximum",
+          "rule": "width above_maximum",
           "values": {
             "width": 100.00008
           }
@@ -615,12 +653,14 @@
       "cases": [
         {
           "bound": "below_minimum",
+          "rule": "value below_minimum",
           "values": {
             "value": 0
           }
         },
         {
           "bound": "above_maximum",
+          "rule": "value above_maximum",
           "values": {
             "value": 20
           }
@@ -634,12 +674,14 @@
       "cases": [
         {
           "bound": "below_minimum",
+          "rule": "value below_minimum",
           "values": {
             "value": 0
           }
         },
         {
           "bound": "above_maximum",
+          "rule": "value above_maximum",
           "values": {
             "value": 20
           }
@@ -653,12 +695,14 @@
       "cases": [
         {
           "bound": "below_minimum",
+          "rule": "value below_minimum",
           "values": {
             "value": 0
           }
         },
         {
           "bound": "above_maximum",
+          "rule": "value above_maximum",
           "values": {
             "value": 20
           }
@@ -672,12 +716,14 @@
       "cases": [
         {
           "bound": "below_minimum",
+          "rule": "payload_length below_minimum",
           "values": {
             "payload_length": 0
           }
         },
         {
           "bound": "above_maximum",
+          "rule": "payload_length above_maximum",
           "values": {
             "payload_length": 20
           }
@@ -691,12 +737,14 @@
       "cases": [
         {
           "bound": "below_minimum",
+          "rule": "radius_mm below_minimum",
           "values": {
             "radius_mm": 0.999982
           }
         },
         {
           "bound": "above_maximum",
+          "rule": "radius_mm above_maximum",
           "values": {
             "radius_mm": 19.000018
           }
@@ -710,12 +758,14 @@
       "cases": [
         {
           "bound": "below_minimum",
+          "rule": "radius_mm below_minimum",
           "values": {
             "radius_mm": 0.999982
           }
         },
         {
           "bound": "above_maximum",
+          "rule": "radius_mm above_maximum",
           "values": {
             "radius_mm": 19.000018
           }
@@ -729,12 +779,14 @@
       "cases": [
         {
           "bound": "below_minimum",
+          "rule": "radius_mm below_minimum",
           "values": {
             "radius_mm": 0.999982
           }
         },
         {
           "bound": "above_maximum",
+          "rule": "radius_mm above_maximum",
           "values": {
             "radius_mm": 19.000018
           }
@@ -748,12 +800,14 @@
       "cases": [
         {
           "bound": "below_minimum",
+          "rule": "payload_length below_minimum",
           "values": {
             "payload_length": 0
           }
         },
         {
           "bound": "above_maximum",
+          "rule": "payload_length above_maximum",
           "values": {
             "payload_length": 20
           }
@@ -767,12 +821,14 @@
       "cases": [
         {
           "bound": "below_minimum",
+          "rule": "offset_mm below_minimum",
           "values": {
             "offset_mm": 0.999801
           }
         },
         {
           "bound": "above_maximum",
+          "rule": "offset_mm above_maximum",
           "values": {
             "offset_mm": 200.000199
           }
@@ -786,12 +842,14 @@
       "cases": [
         {
           "bound": "below_minimum",
+          "rule": "revision_number below_minimum",
           "values": {
             "revision_number": 0
           }
         },
         {
           "bound": "above_maximum",
+          "rule": "revision_number above_maximum",
           "values": {
             "revision_number": 1000
           }
@@ -805,12 +863,14 @@
       "cases": [
         {
           "bound": "below_minimum",
+          "rule": "tolerance_mm below_minimum",
           "values": {
             "tolerance_mm": 0.000999001
           }
         },
         {
           "bound": "above_maximum",
+          "rule": "tolerance_mm above_maximum",
           "values": {
             "tolerance_mm": 1.000000999
           }
@@ -824,12 +884,14 @@
       "cases": [
         {
           "bound": "below_minimum",
+          "rule": "view_scale below_minimum",
           "values": {
             "view_scale": 0.0999981
           }
         },
         {
           "bound": "above_maximum",
+          "rule": "view_scale above_maximum",
           "values": {
             "view_scale": 2.0000019
           }
@@ -843,12 +905,14 @@
       "cases": [
         {
           "bound": "below_minimum",
+          "rule": "width_mm below_minimum",
           "values": {
             "width_mm": 0.999901
           }
         },
         {
           "bound": "above_maximum",
+          "rule": "width_mm above_maximum",
           "values": {
             "width_mm": 100.000099
           }
@@ -862,12 +926,14 @@
       "cases": [
         {
           "bound": "below_minimum",
+          "rule": "model_width_mm below_minimum",
           "values": {
             "model_width_mm": 19.99992
           }
         },
         {
           "bound": "above_maximum",
+          "rule": "model_width_mm above_maximum",
           "values": {
             "model_width_mm": 100.00008
           }
@@ -881,12 +947,14 @@
       "cases": [
         {
           "bound": "below_minimum",
+          "rule": "marker_x_mm below_minimum",
           "values": {
             "marker_x_mm": 0.999961
           }
         },
         {
           "bound": "above_maximum",
+          "rule": "marker_x_mm above_maximum",
           "values": {
             "marker_x_mm": 40.000039
           }
@@ -900,12 +968,14 @@
       "cases": [
         {
           "bound": "below_minimum",
+          "rule": "width_mm below_minimum",
           "values": {
             "width_mm": 99.9996
           }
         },
         {
           "bound": "above_maximum",
+          "rule": "width_mm above_maximum",
           "values": {
             "width_mm": 500.0004
           }
@@ -919,12 +989,14 @@
       "cases": [
         {
           "bound": "below_minimum",
+          "rule": "nominal_diameter below_minimum",
           "values": {
             "nominal_diameter": 2.999991
           }
         },
         {
           "bound": "above_maximum",
+          "rule": "nominal_diameter above_maximum",
           "values": {
             "nominal_diameter": 12.000009
           }
@@ -938,12 +1010,14 @@
       "cases": [
         {
           "bound": "below_minimum",
+          "rule": "width_mm below_minimum",
           "values": {
             "width_mm": 9.99995
           }
         },
         {
           "bound": "above_maximum",
+          "rule": "width_mm above_maximum",
           "values": {
             "width_mm": 60.00005
           }
@@ -957,12 +1031,14 @@
       "cases": [
         {
           "bound": "below_minimum",
+          "rule": "width_mm below_minimum",
           "values": {
             "width_mm": 9.99995
           }
         },
         {
           "bound": "above_maximum",
+          "rule": "width_mm above_maximum",
           "values": {
             "width_mm": 60.00005
           }
@@ -976,12 +1052,14 @@
       "cases": [
         {
           "bound": "below_minimum",
+          "rule": "width_mm below_minimum",
           "values": {
             "width_mm": 9.99995
           }
         },
         {
           "bound": "above_maximum",
+          "rule": "width_mm above_maximum",
           "values": {
             "width_mm": 60.00005
           }
@@ -995,12 +1073,14 @@
       "cases": [
         {
           "bound": "below_minimum",
+          "rule": "width_mm below_minimum",
           "values": {
             "width_mm": 9.99995
           }
         },
         {
           "bound": "above_maximum",
+          "rule": "width_mm above_maximum",
           "values": {
             "width_mm": 60.00005
           }
@@ -1014,12 +1094,14 @@
       "cases": [
         {
           "bound": "below_minimum",
+          "rule": "width_mm below_minimum",
           "values": {
             "width_mm": 9.99995
           }
         },
         {
           "bound": "above_maximum",
+          "rule": "width_mm above_maximum",
           "values": {
             "width_mm": 60.00005
           }
@@ -1033,12 +1115,14 @@
       "cases": [
         {
           "bound": "below_minimum",
+          "rule": "width_mm below_minimum",
           "values": {
             "width_mm": 9.99995
           }
         },
         {
           "bound": "above_maximum",
+          "rule": "width_mm above_maximum",
           "values": {
             "width_mm": 60.00005
           }
@@ -1052,12 +1136,14 @@
       "cases": [
         {
           "bound": "below_minimum",
+          "rule": "width_mm below_minimum",
           "values": {
             "width_mm": 9.99995
           }
         },
         {
           "bound": "above_maximum",
+          "rule": "width_mm above_maximum",
           "values": {
             "width_mm": 60.00005
           }
@@ -1071,12 +1157,14 @@
       "cases": [
         {
           "bound": "below_minimum",
+          "rule": "width_mm below_minimum",
           "values": {
             "width_mm": 9.99995
           }
         },
         {
           "bound": "above_maximum",
+          "rule": "width_mm above_maximum",
           "values": {
             "width_mm": 60.00005
           }
@@ -1090,12 +1178,14 @@
       "cases": [
         {
           "bound": "below_minimum",
+          "rule": "width_mm below_minimum",
           "values": {
             "width_mm": 9.99995
           }
         },
         {
           "bound": "above_maximum",
+          "rule": "width_mm above_maximum",
           "values": {
             "width_mm": 60.00005
           }
@@ -1109,12 +1199,14 @@
       "cases": [
         {
           "bound": "below_minimum",
+          "rule": "width_mm below_minimum",
           "values": {
             "width_mm": 9.99995
           }
         },
         {
           "bound": "above_maximum",
+          "rule": "width_mm above_maximum",
           "values": {
             "width_mm": 60.00005
           }
@@ -1128,12 +1220,14 @@
       "cases": [
         {
           "bound": "below_minimum",
+          "rule": "width_mm below_minimum",
           "values": {
             "width_mm": 9.99995
           }
         },
         {
           "bound": "above_maximum",
+          "rule": "width_mm above_maximum",
           "values": {
             "width_mm": 60.00005
           }
@@ -1147,12 +1241,14 @@
       "cases": [
         {
           "bound": "below_minimum",
+          "rule": "width_mm below_minimum",
           "values": {
             "width_mm": 9.99995
           }
         },
         {
           "bound": "above_maximum",
+          "rule": "width_mm above_maximum",
           "values": {
             "width_mm": 60.00005
           }
@@ -1166,12 +1262,14 @@
       "cases": [
         {
           "bound": "below_minimum",
+          "rule": "width_mm below_minimum",
           "values": {
             "width_mm": 9.99995
           }
         },
         {
           "bound": "above_maximum",
+          "rule": "width_mm above_maximum",
           "values": {
             "width_mm": 60.00005
           }
@@ -1185,12 +1283,14 @@
       "cases": [
         {
           "bound": "below_minimum",
+          "rule": "width_mm below_minimum",
           "values": {
             "width_mm": 9.99995
           }
         },
         {
           "bound": "above_maximum",
+          "rule": "width_mm above_maximum",
           "values": {
             "width_mm": 60.00005
           }
@@ -1204,12 +1304,14 @@
       "cases": [
         {
           "bound": "below_minimum",
+          "rule": "width_mm below_minimum",
           "values": {
             "width_mm": 9.99995
           }
         },
         {
           "bound": "above_maximum",
+          "rule": "width_mm above_maximum",
           "values": {
             "width_mm": 60.00005
           }
@@ -1223,12 +1325,14 @@
       "cases": [
         {
           "bound": "below_minimum",
+          "rule": "width_mm below_minimum",
           "values": {
             "width_mm": 9.99995
           }
         },
         {
           "bound": "above_maximum",
+          "rule": "width_mm above_maximum",
           "values": {
             "width_mm": 60.00005
           }
@@ -1242,12 +1346,14 @@
       "cases": [
         {
           "bound": "below_minimum",
+          "rule": "shrink_percent below_minimum",
           "values": {
             "shrink_percent": 0.4999925
           }
         },
         {
           "bound": "above_maximum",
+          "rule": "shrink_percent above_maximum",
           "values": {
             "shrink_percent": 8.0000075
           }
@@ -1261,12 +1367,14 @@
       "cases": [
         {
           "bound": "below_minimum",
+          "rule": "core_depth below_minimum",
           "values": {
             "core_depth": 3.999988
           }
         },
         {
           "bound": "above_maximum",
+          "rule": "core_depth above_maximum",
           "values": {
             "core_depth": 16.000012
           }
@@ -1280,12 +1388,14 @@
       "cases": [
         {
           "bound": "below_minimum",
+          "rule": "interlock_depth below_minimum",
           "values": {
             "interlock_depth": 1.99999
           }
         },
         {
           "bound": "above_maximum",
+          "rule": "interlock_depth above_maximum",
           "values": {
             "interlock_depth": 12.00001
           }
@@ -1299,12 +1409,14 @@
       "cases": [
         {
           "bound": "below_minimum",
+          "rule": "opening_diameter below_minimum",
           "values": {
             "opening_diameter": 3.99999
           }
         },
         {
           "bound": "above_maximum",
+          "rule": "opening_diameter above_maximum",
           "values": {
             "opening_diameter": 14.00001
           }
@@ -1318,12 +1430,14 @@
       "cases": [
         {
           "bound": "below_minimum",
+          "rule": "draft_angle below_minimum",
           "values": {
             "draft_angle": 0.4999925
           }
         },
         {
           "bound": "above_maximum",
+          "rule": "draft_angle above_maximum",
           "values": {
             "draft_angle": 8.0000075
           }
@@ -1337,12 +1451,14 @@
       "cases": [
         {
           "bound": "below_minimum",
+          "rule": "extension_width below_minimum",
           "values": {
             "extension_width": 1.999984
           }
         },
         {
           "bound": "above_maximum",
+          "rule": "extension_width above_maximum",
           "values": {
             "extension_width": 18.000016
           }
@@ -1356,12 +1472,14 @@
       "cases": [
         {
           "bound": "below_minimum",
+          "rule": "opening_diameter below_minimum",
           "values": {
             "opening_diameter": 3.99999
           }
         },
         {
           "bound": "above_maximum",
+          "rule": "opening_diameter above_maximum",
           "values": {
             "opening_diameter": 14.00001
           }
@@ -1375,12 +1493,14 @@
       "cases": [
         {
           "bound": "below_minimum",
+          "rule": "block_depth below_minimum",
           "values": {
             "block_depth": 11.999974
           }
         },
         {
           "bound": "above_maximum",
+          "rule": "block_depth above_maximum",
           "values": {
             "block_depth": 38.000026
           }
@@ -1394,12 +1514,14 @@
       "cases": [
         {
           "bound": "below_minimum",
+          "rule": "integer_value below_minimum",
           "values": {
             "integer_value": 0
           }
         },
         {
           "bound": "above_maximum",
+          "rule": "integer_value above_maximum",
           "values": {
             "integer_value": 10001
           }
@@ -1413,12 +1535,14 @@
       "cases": [
         {
           "bound": "below_minimum",
+          "rule": "density_kg_m3 below_minimum",
           "values": {
             "density_kg_m3": 99.9801
           }
         },
         {
           "bound": "above_maximum",
+          "rule": "density_kg_m3 above_maximum",
           "values": {
             "density_kg_m3": 20000.0199
           }
@@ -1432,12 +1556,14 @@
       "cases": [
         {
           "bound": "below_minimum",
+          "rule": "width_mm below_minimum",
           "values": {
             "width_mm": 4.999905
           }
         },
         {
           "bound": "above_maximum",
+          "rule": "width_mm above_maximum",
           "values": {
             "width_mm": 100.000095
           }
@@ -1451,12 +1577,14 @@
       "cases": [
         {
           "bound": "below_minimum",
+          "rule": "override_mass_kg below_minimum",
           "values": {
             "override_mass_kg": 0.000990001
           }
         },
         {
           "bound": "above_maximum",
+          "rule": "override_mass_kg above_maximum",
           "values": {
             "override_mass_kg": 10.000009999
           }
@@ -1470,12 +1598,14 @@
       "cases": [
         {
           "bound": "below_minimum",
+          "rule": "threshold_g below_minimum",
           "values": {
             "threshold_g": 0.999001
           }
         },
         {
           "bound": "above_maximum",
+          "rule": "threshold_g above_maximum",
           "values": {
             "threshold_g": 1000.000999
           }
@@ -1489,12 +1619,14 @@
       "cases": [
         {
           "bound": "below_minimum",
+          "rule": "compressive_force_N below_minimum",
           "values": {
             "compressive_force_N": 0.999901
           }
         },
         {
           "bound": "above_maximum",
+          "rule": "compressive_force_N above_maximum",
           "values": {
             "compressive_force_N": 100.000099
           }
@@ -1508,12 +1640,14 @@
       "cases": [
         {
           "bound": "below_minimum",
+          "rule": "bolt_diameter_mm below_minimum",
           "values": {
             "bolt_diameter_mm": 1.99999
           }
         },
         {
           "bound": "above_maximum",
+          "rule": "bolt_diameter_mm above_maximum",
           "values": {
             "bolt_diameter_mm": 12.00001
           }
@@ -1527,12 +1661,14 @@
       "cases": [
         {
           "bound": "below_minimum",
+          "rule": "friction_coefficient below_minimum",
           "values": {
             "friction_coefficient": 0.04999925
           }
         },
         {
           "bound": "above_maximum",
+          "rule": "friction_coefficient above_maximum",
           "values": {
             "friction_coefficient": 0.80000075
           }
@@ -1546,12 +1682,14 @@
       "cases": [
         {
           "bound": "below_minimum",
+          "rule": "upper_width_mm below_minimum",
           "values": {
             "upper_width_mm": 11.999967
           }
         },
         {
           "bound": "above_maximum",
+          "rule": "upper_width_mm above_maximum",
           "values": {
             "upper_width_mm": 45.000033
           }
@@ -1565,12 +1703,14 @@
       "cases": [
         {
           "bound": "below_minimum",
+          "rule": "drop_height_mm below_minimum",
           "values": {
             "drop_height_mm": 49.99905
           }
         },
         {
           "bound": "above_maximum",
+          "rule": "drop_height_mm above_maximum",
           "values": {
             "drop_height_mm": 1000.00095
           }
@@ -1584,12 +1724,14 @@
       "cases": [
         {
           "bound": "below_minimum",
+          "rule": "peak_force_N below_minimum",
           "values": {
             "peak_force_N": 0.999901
           }
         },
         {
           "bound": "above_maximum",
+          "rule": "peak_force_N above_maximum",
           "values": {
             "peak_force_N": 100.000099
           }
@@ -1603,12 +1745,14 @@
       "cases": [
         {
           "bound": "below_minimum",
+          "rule": "cycles below_minimum",
           "values": {
             "cycles": 999
           }
         },
         {
           "bound": "above_maximum",
+          "rule": "cycles above_maximum",
           "values": {
             "cycles": 100001
           }
@@ -1622,12 +1766,14 @@
       "cases": [
         {
           "bound": "below_minimum",
+          "rule": "force_N below_minimum",
           "values": {
             "force_N": 0.999901
           }
         },
         {
           "bound": "above_maximum",
+          "rule": "force_N above_maximum",
           "values": {
             "force_N": 100.000099
           }
@@ -1641,12 +1787,14 @@
       "cases": [
         {
           "bound": "below_minimum",
+          "rule": "element_size_mm below_minimum",
           "values": {
             "element_size_mm": 0.999989
           }
         },
         {
           "bound": "above_maximum",
+          "rule": "element_size_mm above_maximum",
           "values": {
             "element_size_mm": 12.000011
           }
@@ -1660,12 +1808,14 @@
       "cases": [
         {
           "bound": "below_minimum",
+          "rule": "final_displacement_mm below_minimum",
           "values": {
             "final_displacement_mm": 0.0999961
           }
         },
         {
           "bound": "above_maximum",
+          "rule": "final_displacement_mm above_maximum",
           "values": {
             "final_displacement_mm": 4.0000039
           }
@@ -1679,12 +1829,14 @@
       "cases": [
         {
           "bound": "below_minimum",
+          "rule": "legend_max_MPa below_minimum",
           "values": {
             "legend_max_MPa": 0.999901
           }
         },
         {
           "bound": "above_maximum",
+          "rule": "legend_max_MPa above_maximum",
           "values": {
             "legend_max_MPa": 100.000099
           }
@@ -1698,12 +1850,14 @@
       "cases": [
         {
           "bound": "below_minimum",
+          "rule": "force_N below_minimum",
           "values": {
             "force_N": 0.999901
           }
         },
         {
           "bound": "above_maximum",
+          "rule": "force_N above_maximum",
           "values": {
             "force_N": 100.000099
           }
@@ -1717,12 +1871,14 @@
       "cases": [
         {
           "bound": "below_minimum",
+          "rule": "hot_temperature_C below_minimum",
           "values": {
             "hot_temperature_C": 29.99991
           }
         },
         {
           "bound": "above_maximum",
+          "rule": "hot_temperature_C above_maximum",
           "values": {
             "hot_temperature_C": 120.00009
           }
@@ -1736,12 +1892,14 @@
       "cases": [
         {
           "bound": "below_minimum",
+          "rule": "target_volume_percent below_minimum",
           "values": {
             "target_volume_percent": 9.99993
           }
         },
         {
           "bound": "above_maximum",
+          "rule": "target_volume_percent above_maximum",
           "values": {
             "target_volume_percent": 80.00007
           }
@@ -1755,12 +1913,14 @@
       "cases": [
         {
           "bound": "below_minimum",
+          "rule": "alternate_width_mm below_minimum",
           "values": {
             "alternate_width_mm": 9.99993
           }
         },
         {
           "bound": "above_maximum",
+          "rule": "alternate_width_mm above_maximum",
           "values": {
             "alternate_width_mm": 80.00007
           }
@@ -1774,12 +1934,14 @@
       "cases": [
         {
           "bound": "below_minimum",
+          "rule": "offset_mm below_minimum",
           "values": {
             "offset_mm": 2.999973
           }
         },
         {
           "bound": "above_maximum",
+          "rule": "offset_mm above_maximum",
           "values": {
             "offset_mm": 30.000027
           }
@@ -1793,12 +1955,14 @@
       "cases": [
         {
           "bound": "below_minimum",
+          "rule": "width_mm below_minimum",
           "values": {
             "width_mm": 9.99993
           }
         },
         {
           "bound": "above_maximum",
+          "rule": "width_mm above_maximum",
           "values": {
             "width_mm": 80.00007
           }
@@ -1812,12 +1976,14 @@
       "cases": [
         {
           "bound": "below_minimum",
+          "rule": "width_mm below_minimum",
           "values": {
             "width_mm": 9.99993
           }
         },
         {
           "bound": "above_maximum",
+          "rule": "width_mm above_maximum",
           "values": {
             "width_mm": 80.00007
           }
@@ -1831,12 +1997,14 @@
       "cases": [
         {
           "bound": "below_minimum",
+          "rule": "hatch_angle below_minimum",
           "values": {
             "hatch_angle": -0.000179
           }
         },
         {
           "bound": "above_maximum",
+          "rule": "hatch_angle above_maximum",
           "values": {
             "hatch_angle": 179.000179
           }
@@ -1850,12 +2018,14 @@
       "cases": [
         {
           "bound": "below_minimum",
+          "rule": "target_number below_minimum",
           "values": {
             "target_number": 0
           }
         },
         {
           "bound": "above_maximum",
+          "rule": "target_number above_maximum",
           "values": {
             "target_number": 21
           }
@@ -1869,12 +2039,14 @@
       "cases": [
         {
           "bound": "below_minimum",
+          "rule": "hole_diameter below_minimum",
           "values": {
             "hole_diameter": 1.999982
           }
         },
         {
           "bound": "above_maximum",
+          "rule": "hole_diameter above_maximum",
           "values": {
             "hole_diameter": 20.000018
           }
@@ -1888,12 +2060,14 @@
       "cases": [
         {
           "bound": "below_minimum",
+          "rule": "position_tolerance below_minimum",
           "values": {
             "position_tolerance": 0.00999901
           }
         },
         {
           "bound": "above_maximum",
+          "rule": "position_tolerance above_maximum",
           "values": {
             "position_tolerance": 1.00000099
           }
@@ -1907,12 +2081,14 @@
       "cases": [
         {
           "bound": "below_minimum",
+          "rule": "target_view_x below_minimum",
           "values": {
             "target_view_x": 19.99967
           }
         },
         {
           "bound": "above_maximum",
+          "rule": "target_view_x above_maximum",
           "values": {
             "target_view_x": 350.00033
           }
@@ -1926,12 +2102,14 @@
       "cases": [
         {
           "bound": "below_minimum",
+          "rule": "cloud_width below_minimum",
           "values": {
             "cloud_width": 9.99989
           }
         },
         {
           "bound": "above_maximum",
+          "rule": "cloud_width above_maximum",
           "values": {
             "cloud_width": 120.00011
           }
@@ -1945,12 +2123,14 @@
       "cases": [
         {
           "bound": "below_minimum",
+          "rule": "roughness_ra below_minimum",
           "values": {
             "roughness_ra": 0.0999901
           }
         },
         {
           "bound": "above_maximum",
+          "rule": "roughness_ra above_maximum",
           "values": {
             "roughness_ra": 10.0000099
           }
@@ -1964,12 +2144,14 @@
       "cases": [
         {
           "bound": "below_minimum",
+          "rule": "fillet_leg below_minimum",
           "values": {
             "fillet_leg": 0.999986
           }
         },
         {
           "bound": "above_maximum",
+          "rule": "fillet_leg above_maximum",
           "values": {
             "fillet_leg": 15.000014
           }
@@ -1983,12 +2165,14 @@
       "cases": [
         {
           "bound": "below_minimum",
+          "rule": "bend_angle below_minimum",
           "values": {
             "bend_angle": 10.999968
           }
         },
         {
           "bound": "above_maximum",
+          "rule": "bend_angle above_maximum",
           "values": {
             "bend_angle": 43.000032
           }
@@ -2002,12 +2186,14 @@
       "cases": [
         {
           "bound": "below_minimum",
+          "rule": "angle below_minimum",
           "values": {
             "angle": 10.999968
           }
         },
         {
           "bound": "above_maximum",
+          "rule": "angle above_maximum",
           "values": {
             "angle": 43.000032
           }
@@ -2021,12 +2207,14 @@
       "cases": [
         {
           "bound": "below_minimum",
+          "rule": "edge_angle below_minimum",
           "values": {
             "edge_angle": 10.999968
           }
         },
         {
           "bound": "above_maximum",
+          "rule": "edge_angle above_maximum",
           "values": {
             "edge_angle": 43.000032
           }
@@ -2040,12 +2228,14 @@
       "cases": [
         {
           "bound": "below_minimum",
+          "rule": "removed_length below_minimum",
           "values": {
             "removed_length": 6.999978
           }
         },
         {
           "bound": "above_maximum",
+          "rule": "removed_length above_maximum",
           "values": {
             "removed_length": 29.000022
           }
@@ -2059,12 +2249,14 @@
       "cases": [
         {
           "bound": "below_minimum",
+          "rule": "depth below_minimum",
           "values": {
             "depth": 3.999985
           }
         },
         {
           "bound": "above_maximum",
+          "rule": "depth above_maximum",
           "values": {
             "depth": 19.000015
           }
@@ -2078,12 +2270,14 @@
       "cases": [
         {
           "bound": "below_minimum",
+          "rule": "radius below_minimum",
           "values": {
             "radius": 7.999989
           }
         },
         {
           "bound": "above_maximum",
+          "rule": "radius above_maximum",
           "values": {
             "radius": 19.000011
           }
@@ -2097,12 +2291,14 @@
       "cases": [
         {
           "bound": "below_minimum",
+          "rule": "radius below_minimum",
           "values": {
             "radius": 7.999989
           }
         },
         {
           "bound": "above_maximum",
+          "rule": "radius above_maximum",
           "values": {
             "radius": 19.000011
           }
@@ -2116,12 +2312,14 @@
       "cases": [
         {
           "bound": "below_minimum",
+          "rule": "offset below_minimum",
           "values": {
             "offset": 89.99993
           }
         },
         {
           "bound": "above_maximum",
+          "rule": "offset above_maximum",
           "values": {
             "offset": 160.00007
           }
@@ -2135,12 +2333,14 @@
       "cases": [
         {
           "bound": "below_minimum",
+          "rule": "cut_x below_minimum",
           "values": {
             "cut_x": 12.999976
           }
         },
         {
           "bound": "above_maximum",
+          "rule": "cut_x above_maximum",
           "values": {
             "cut_x": 37.000024
           }
@@ -2154,12 +2354,14 @@
       "cases": [
         {
           "bound": "below_minimum",
+          "rule": "block_length_mm below_minimum",
           "values": {
             "block_length_mm": 39.99992
           }
         },
         {
           "bound": "above_maximum",
+          "rule": "block_length_mm above_maximum",
           "values": {
             "block_length_mm": 120.00008
           }
@@ -2173,12 +2375,14 @@
       "cases": [
         {
           "bound": "below_minimum",
+          "rule": "block_length_mm below_minimum",
           "values": {
             "block_length_mm": 39.99992
           }
         },
         {
           "bound": "above_maximum",
+          "rule": "block_length_mm above_maximum",
           "values": {
             "block_length_mm": 120.00008
           }
@@ -2192,12 +2396,14 @@
       "cases": [
         {
           "bound": "below_minimum",
+          "rule": "block_length_mm below_minimum",
           "values": {
             "block_length_mm": 39.99992
           }
         },
         {
           "bound": "above_maximum",
+          "rule": "block_length_mm above_maximum",
           "values": {
             "block_length_mm": 120.00008
           }
@@ -2211,12 +2417,14 @@
       "cases": [
         {
           "bound": "below_minimum",
+          "rule": "block_length_mm below_minimum",
           "values": {
             "block_length_mm": 39.99992
           }
         },
         {
           "bound": "above_maximum",
+          "rule": "block_length_mm above_maximum",
           "values": {
             "block_length_mm": 120.00008
           }
@@ -2230,12 +2438,14 @@
       "cases": [
         {
           "bound": "below_minimum",
+          "rule": "block_length_mm below_minimum",
           "values": {
             "block_length_mm": 39.99992
           }
         },
         {
           "bound": "above_maximum",
+          "rule": "block_length_mm above_maximum",
           "values": {
             "block_length_mm": 120.00008
           }
@@ -2249,12 +2459,14 @@
       "cases": [
         {
           "bound": "below_minimum",
+          "rule": "block_length_mm below_minimum",
           "values": {
             "block_length_mm": 39.99992
           }
         },
         {
           "bound": "above_maximum",
+          "rule": "block_length_mm above_maximum",
           "values": {
             "block_length_mm": 120.00008
           }
@@ -2268,12 +2480,14 @@
       "cases": [
         {
           "bound": "below_minimum",
+          "rule": "block_length_mm below_minimum",
           "values": {
             "block_length_mm": 39.99992
           }
         },
         {
           "bound": "above_maximum",
+          "rule": "block_length_mm above_maximum",
           "values": {
             "block_length_mm": 120.00008
           }
@@ -2287,12 +2501,14 @@
       "cases": [
         {
           "bound": "below_minimum",
+          "rule": "block_length_mm below_minimum",
           "values": {
             "block_length_mm": 39.99992
           }
         },
         {
           "bound": "above_maximum",
+          "rule": "block_length_mm above_maximum",
           "values": {
             "block_length_mm": 120.00008
           }
@@ -2306,12 +2522,14 @@
       "cases": [
         {
           "bound": "below_minimum",
+          "rule": "block_length_mm below_minimum",
           "values": {
             "block_length_mm": 39.99992
           }
         },
         {
           "bound": "above_maximum",
+          "rule": "block_length_mm above_maximum",
           "values": {
             "block_length_mm": 120.00008
           }

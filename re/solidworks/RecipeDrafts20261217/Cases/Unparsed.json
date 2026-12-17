@@ -79,10 +79,10 @@
       "unresolved": 6
     },
     "family:drawing": {
-      "blocked": 4,
+      "blocked": 0,
       "provisional": 3,
       "total": 10,
-      "unresolved": 3
+      "unresolved": 7
     },
     "family:extended": {
       "blocked": 0,
@@ -145,10 +145,10 @@
       "unresolved": 8
     },
     "family:simulation": {
-      "blocked": 1,
+      "blocked": 0,
       "provisional": 14,
       "total": 16,
-      "unresolved": 1
+      "unresolved": 2
     },
     "family:standardmate": {
       "blocked": 0,
@@ -163,10 +163,10 @@
       "unresolved": 8
     },
     "family:strictdata": {
-      "blocked": 1,
+      "blocked": 0,
       "provisional": 4,
       "total": 10,
-      "unresolved": 5
+      "unresolved": 6
     },
     "family:structure": {
       "blocked": 0,
@@ -3034,6 +3034,7 @@
       ]
     },
     "family:drawing:detailing-mode": {
+      "constraint_search": "no independent integer selection found",
       "control_notes": {
         "note_count": "Proposed fixture-generator bounds only; vendor domain, precision and default are unresolved."
       },
@@ -3050,7 +3051,7 @@
         "Run two ordered cycles on the converted output: first the scope-specific driving edit, recompute and restore; then the separate model-driving edit, recompute and restore. The latter checks live associativity without confounding the scope-specific measurements.",
         "Author the corner notch as a separately suppressible feature; select an unnotched full-width edge visible in the output's front view. If the model, feature, edge or required edit cannot be resolved, record the blocker and do not claim acceptance."
       ],
-      "status": "blocked",
+      "status": "unresolved",
       "unresolved_questions": [
         "Which edits, saves, rebuilds and reference refreshes are supported in detailing mode, and how does it differ from detached mode?",
         "API member unresolved; verify authoring and readback operations against the installed vendor version.",
@@ -3060,6 +3061,7 @@
       ]
     },
     "family:drawing:drawing-blocks": {
+      "constraint_search": "no independent integer selection found",
       "control_notes": {
         "instance_count": "Proposed fixture-generator bounds only; vendor domain, precision and default are unresolved."
       },
@@ -3076,7 +3078,7 @@
         "Run two ordered cycles on the converted output: first the scope-specific driving edit, recompute and restore; then the separate model-driving edit, recompute and restore. The latter checks live associativity without confounding the scope-specific measurements.",
         "Author the corner notch as a separately suppressible feature; select an unnotched full-width edge visible in the output's front view. If the model, feature, edge or required edit cannot be resolved, record the blocker and do not claim acceptance."
       ],
-      "status": "blocked",
+      "status": "unresolved",
       "unresolved_questions": [
         "Are instances linked to an editable definition, and how are transforms, ownership, nested and external blocks stored?",
         "API member unresolved; verify authoring and readback operations against the installed vendor version.",
@@ -3086,6 +3088,7 @@
       ]
     },
     "family:drawing:drawing-sheet": {
+      "constraint_search": "no independent integer selection found",
       "control_notes": {
         "sheet_count": "Proposed fixture-generator bounds only; vendor domain, precision and default are unresolved."
       },
@@ -3102,7 +3105,7 @@
         "Run two ordered cycles on the converted output: first the scope-specific driving edit, recompute and restore; then the separate model-driving edit, recompute and restore. The latter checks live associativity without confounding the scope-specific measurements.",
         "Author the corner notch as a separately suppressible feature; select an unnotched full-width edge visible in the output's front view. If the model, feature, edge or required edit cannot be resolved, record the blocker and do not claim acceptance."
       ],
-      "status": "blocked",
+      "status": "unresolved",
       "unresolved_questions": [
         "Which sheet identity persists across rename and reorder, and how are view, format, model and configuration references owned?",
         "API member unresolved; verify authoring and readback operations against the installed vendor version.",
@@ -3112,6 +3115,7 @@
       ]
     },
     "family:drawing:layers": {
+      "constraint_search": "no independent integer selection found",
       "control_notes": {
         "layer_count": "Proposed fixture-generator bounds only; vendor domain, precision and default are unresolved."
       },
@@ -3128,7 +3132,7 @@
         "Run two ordered cycles on the converted output: first the scope-specific driving edit, recompute and restore; then the separate model-driving edit, recompute and restore. The latter checks live associativity without confounding the scope-specific measurements.",
         "Author the corner notch as a separately suppressible feature; select an unnotched full-width edge visible in the output's front view. If the model, feature, edge or required edit cannot be resolved, record the blocker and do not claim acceptance."
       ],
-      "status": "blocked",
+      "status": "unresolved",
       "unresolved_questions": [
         "Which layer attributes and item assignments persist, and is visibility scoped to document, sheet or view?",
         "API member unresolved; verify authoring and readback operations against the installed vendor version.",
@@ -6376,6 +6380,7 @@
       ]
     },
     "family:simulation:fixture": {
+      "constraint_search": "no independent integer selection found",
       "control_notes": {
         "fixed_face_count": "Proposed experiment bounds, not verified native product limits; hold other inputs fixed."
       },
@@ -6389,7 +6394,7 @@
         "Partition x=0 into six coplanar equal-width strips along y=0–20 mm, numbered in increasing y; select the first N strips. Verify native controls solve at every selection count, including the reserved six-face holdout.",
         "Record source and external dependency hashes, version, license, settings and baseline measurements. Measure a healthy native control in the target application before the candidate; start a fresh target-application process, open the converted candidate, record load and rebuild diagnostics, tree node by node, geometry and all quantities below, then measure a healthy native control after. Record output and dependency hashes; discard the batch if either control fails. Zero bodies, empty viewport or empty tree fails."
       ],
-      "status": "blocked",
+      "status": "unresolved",
       "unresolved_questions": [
         "Can one fixed fixture preserve multiple split-face references through rebuild?",
         "What exact native authoring and inspection API members exist? API member unresolved until cited in the checkout.",
@@ -7090,6 +7095,7 @@
       ]
     },
     "family:strictdata:precision-and-formatting": {
+      "constraint_search": "no independent integer selection found",
       "control_notes": {
         "decimal_places": "Proposed primary linear precision range; formatting must not change the exact dimension."
       },
@@ -7100,7 +7106,7 @@
         "Record revision, application build, source hash, explicit scope, catalogue option axes, owners, references, units, placement, constraints, suppression, geometry, diagnostics and manifest. Lock and hash the held-out source before inference.",
         "Only after source authoring, use an isolated offline candidate conversion with no CAD runtime, vendor kernel, network or donor bytes; record output hash or explicit refusal. Use the target application separately as an oracle with healthy controls before and after each fresh process."
       ],
-      "status": "blocked",
+      "status": "unresolved",
       "unresolved_questions": [
         "Which precision, fraction, rounding and inactive dual-format fields have independent owners?",
         "What are the actual native precision limits and which unit rows change for each setting?",
@@ -7109,6 +7115,7 @@
       ]
     },
     "family:strictdata:save-history": {
+      "constraint_search": "no independent integer selection found",
       "control_notes": {
         "save_count": "Count of controlled saves in this proposed experiment, not an assumed count of retained native history entries."
       },
@@ -7147,6 +7154,7 @@
       ]
     },
     "family:strictdata:unknown-record-retention": {
+      "constraint_search": "no independent integer selection found",
       "control_notes": {
         "marker_count": "Count of separately authored benign marker properties, not an asserted count of unknown records."
       },
