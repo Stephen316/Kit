@@ -19,7 +19,7 @@ from CaptureTools.Catalogue.Recipes.RecipeVariants import RecipeVariants
 def CompileRecipe(CaseValue):
     try:
         return CompileValidatedRecipe(CaseValue)
-    except (ValueError, TypeError, KeyError) as Error:
+    except (ValueError, TypeError, KeyError, OverflowError) as Error:
         if str(Error).startswith("recipe input refused:"):
             raise
         raise ValueError(f"recipe input refused: {Error}") from Error

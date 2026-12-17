@@ -83,6 +83,9 @@ def MakeCase(Application, FeatureKey, Overrides, ModeValue, *, Required=False):
             "parameters": Overrides.get("parameters", {}),
             "options": Overrides.get("options", {}),
         }
+        if Application == "fusion" and "document_kind" in Inputs:
+            if Inputs.pop("document_kind") != "part":
+                raise ValueError("recipe input refused: Fusion recipes require part document kind")
         CaseValue = (
             NormalizeCase(Application, Inputs)
             if Application == "fusion"

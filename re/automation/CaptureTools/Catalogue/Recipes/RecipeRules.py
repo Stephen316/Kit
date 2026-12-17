@@ -107,7 +107,7 @@ def TypedValue(Name, Specification, Value):
     elif Kind == "enum":
         Valid = isinstance(Value, str) and Value in Specification["choices"]
     elif Kind == "text":
-        Valid = isinstance(Value, str) and bool(Value.strip()) and len(Value) <= 128 and not any(ord(Char) < 32 for Char in Value)
+        Valid = isinstance(Value, str) and bool(Value.strip()) and len(Value) <= 128 and Value.isprintable()
     elif Kind == "document":
         Valid = isinstance(Value, dict) and set(Value) == {"recipe", "case", "role", "kind"}
         if Valid:
@@ -155,6 +155,7 @@ def DocumentRules(CaseValue):
             Digest = Actual["sha256"]
             if (not isinstance(File, str) or not File or not isinstance(Digest, str)
                 or not re.fullmatch(r"[0-9a-f]{64}", Digest)
+                or File in (".", "..")
                 or PurePosixPath(File).is_absolute() or PureWindowsPath(File).is_absolute()
                 or PureWindowsPath(File).drive or ".." in PurePosixPath(File).parts
                 or ".." in PureWindowsPath(File).parts):
