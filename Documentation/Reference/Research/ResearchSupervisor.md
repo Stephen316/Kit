@@ -602,3 +602,5 @@ For a measured constant fillet replay, follow the [working radius model](../../C
 For bosses and face-supported cuts, inspect [working sketch projections](../../Changes/Research/AutomaticFeatureRectangleProjection.md). The working command preserves typed sketch equations and links in feature_rectangles. A provisional sketch cannot authorize native publication.
 
 For missing written scopes, [compile the fork draft cases](../../Changes/Research/Inference/OfflineDraftCases.md) to obtain the proposed variation and refusal inputs. Keep these out of the native queue. For working fillet controls the [fixture bridge](../../Changes/Research/Inference/WorkingTangentFixture.md) now runs automatically after challenge planning. With no dedicated owner it records a held request.
+
+[Shared route refill](../../Changes/Research/Inference/SharedRouteRefill.md) uses distinct grid identities for compatible catalogue features. A parked primary remains excluded across its aliases.
