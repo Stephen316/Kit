@@ -8,7 +8,7 @@ This union includes retained capture, decoding, investigation, catalogue authori
 
 ## Source inventory
 
-The following heads were observed through the GitHub REST API on 2026-12-17 and were all verified as ancestors of local commit `0409d54e611995ed7130cb99814a35985a3ff3c2`. This is a revision-bound local ancestry observation; publication and any subsequent source closure require a fresh remote readback. #747 and #748 were already merged to their source base.
+The following heads were observed through the GitHub REST API on 2026-12-17 and were all verified as ancestors of local commit `1c0117658ed09233e6e26ffb218900c96dcc84e8`. This is a revision-bound local ancestry observation; publication and any subsequent source closure require a fresh remote readback. #747 and #748 were already merged to their source base.
 
 | Source PR | Observed source head | State at inventory |
 | --- | --- | --- |
@@ -92,7 +92,7 @@ The following heads were observed through the GitHub REST API on 2026-12-17 and 
 | [#743](https://github.com/TryUniCAD/Kit/pull/743) | `d28c8fc6c3e8bee8033051fe7464e61e6ca7e7ba` | Open at inventory |
 | [#744](https://github.com/TryUniCAD/Kit/pull/744) | `611d2d4a3e3333b7f29134cbccf1a9b918cd3bf2` | Open at inventory |
 | [#745](https://github.com/TryUniCAD/Kit/pull/745) | `023db176484c84883fb4c38ddc2a2d78012031a4` | Open at inventory |
-| [#746](https://github.com/TryUniCAD/Kit/pull/746) | `f52ed041d36c4b02f66b45aa59b694c548ffcc2a` | Open at inventory |
+| [#746](https://github.com/TryUniCAD/Kit/pull/746) | `d9762fc42a08000487dbd69509f74463ce7863c3` | Open at inventory |
 | [#747](https://github.com/TryUniCAD/Kit/pull/747) | `48d6103c9a446318538f8aaad1e44c8feb18ee6d` | Merged to source base |
 | [#748](https://github.com/TryUniCAD/Kit/pull/748) | `4f7fa2518e93ce41b1c2aab7862938be45042f63` | Merged to source base |
 
@@ -103,3 +103,5 @@ The [standby startup stream gotcha](../../../Gotchas/Research/Supervisor/Capture
 The local union's changed Python files passed syntax parsing on Python 3.14.6. Planning views were regenerated from the reconciled sources, and the complete outgoing diff passed Git whitespace checks. These mechanical checks do not prove integration behavior.
 
 Local integration, end-to-end, native, CI, review, and merge-queue acceptance were not run for this consolidation. The original task exits and evidence remain required. Live project synchronization could not be completed because the project GraphQL API was rate limited; the affected owning records and delivery links require a later verified project update.
+
+After publication of `aeea90a42370a2e91566143a6bca79eb215656dc`, 80 open source PRs were closed with exact-head replacement comments and verified closed-state responses. Their branches and original evidence remain. PR #746 advanced during that cleanup; its later head is integrated in the local ancestry cited above and awaits published readback and separate closure. #747 and #748 were already merged to their source base.
