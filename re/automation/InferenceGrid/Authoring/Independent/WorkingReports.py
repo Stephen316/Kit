@@ -17,6 +17,8 @@ def MatchReports(profile, snapshot, sources):
             raise ValueError("redirected source claim")
         raw=path.read_bytes()
         claim=json.loads(raw)
+        if set(claim)=={"baseline","folder","mode","normalized","revision"}:
+            continue
         if claim["request"]["snapshot"]!=snapshot:
             continue
         folder=Path(claim["folder"]).absolute()
