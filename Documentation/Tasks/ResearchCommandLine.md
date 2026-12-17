@@ -93,6 +93,31 @@ Native host configuration and feature qualification retain their existing requir
 Configure [native verification hosts](../Changes/Commands/Automation/AutomaticNativeHosts.md) for Windows, Linux, and macOS clients.
 See [automatic workflow commands](../Changes/Commands/Automation/AutomaticWorkflow.md) for checkout selection and limits.
 
+## Compare retained SOLIDWORKS reopens
+
+Run the offline comparison from a clean research checkout with its locked
+Python environment. Supply a trusted completed desktop run and the SHA-256
+stem of its original single-case checkpoint. Repeat the checkpoint option
+for additional distinct cases from that run. Use a clean committed SDK
+checkout and an unused report path.
+
+```sh
+python -B re/automation/NativeAcceptance/CheckCatalogueReadback.py RUN --checkpoint SHA256 --reader-root SDK_CHECKOUT --output REPORT.json
+```
+
+Exit 0 records agreement on all selected fields. Exit 3 publishes a report
+with differences or unavailable fields. Invalid evidence refuses comparison.
+Keep the original absolute run layout, controller objects and native attempts
+together. The command only reads saved measurements and does not launch CAD.
+[Supported fields](../Changes/Research/Offline/Readback/CatalogueNativeReadback.md)
+cover P02 circles and P03 blind bosses. Unresolved evidence stays visible.
+The [circle timeline inventory](../Changes/Research/Offline/Readback/CircleTimelineInventory.md)
+reports folder and display rows in addition to the modeling features.
+Add `--require-inventory` to require the complete ordered tree for circles and
+blind bosses. Read [measured feature progress](../Changes/Research/Offline/Readback/MeasuredFeatureProgress.md)
+for the remaining work by scope. A match does not change board status or
+grant native or portable acceptance.
+
 ## Compare decoded JSON exports
 
 Use `kit compare SolidWorks Fusion` for two folders of decoded documents.

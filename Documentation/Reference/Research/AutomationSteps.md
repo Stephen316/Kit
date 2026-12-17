@@ -2597,3 +2597,31 @@ SW-AUTO-PIPELINE ? codex/sw-component-parity above #744 ? Assembly readback requ
 SW-AUTO-PIPELINE - codex/sw-unattended-fields above #745 - Prioritize one-command
 SOLIDWORKS automation first. The pinned corpus launcher and supervised field
 expansion keep partial results separate from completion. Eight rules remain held.
+## A08c-IndependentReadback
+
+Status is active. Stephen316 / Codex owns the independent native readback
+comparison on `codex/catalogue-independent-measurement`. Delivery [PR #620](https://github.com/TryUniCAD/Kit/pull/620).
+Project item `PVTI_lADOFJcHKs4BtfoKzhSCffk` was verified In Progress after a rate-limit retry.
+The comparison depends on sealed catalogue checkpoints and the original
+two-process SOLIDWORKS measurements. Exit requires deterministic comparisons
+for every reopened archive in the selected circle and blind boss cases,
+including edits and variants, and refusal of changed evidence. The existing
+supervisor retains the native host. General semantic acceptance remains open.
+
+## A08c-CircleNativeInventory
+
+Status is active. Stephen316 / Codex owns the P02 feature roster comparison in
+`codex/circle-native-inventory`. Project item `PVTI_lADOFJcHKs4BtfoKzhSDcJw`
+was verified In Progress. Delivery [PR #622](https://github.com/TryUniCAD/Kit/pull/622). The child depends on [PR #620](https://github.com/TryUniCAD/Kit/pull/620)
+and its retained two-process witness checks. Exit requires per-archive independent
+roster and order comparisons with source ownership evidence. Feature semantics,
+native qualification and unmeasured archive coverage remain open.
+
+## A08c-MeasuredFeatureProgress
+
+Stephen316 / Codex owns this active readback change on
+`codex/measured-feature-progress`. Project item `PVTI_lADOFJcHKs4BtfoKzhSElP4`
+is In Progress. Delivery [#632](https://github.com/TryUniCAD/Kit/pull/632) depends on [#622](https://github.com/TryUniCAD/Kit/pull/622).
+Exit requires independently checking the complete circle and blind boss
+timelines and rejecting measured-only matches with extra rows. See
+[measured feature progress](../../Changes/Research/Offline/Readback/MeasuredFeatureProgress.md).
