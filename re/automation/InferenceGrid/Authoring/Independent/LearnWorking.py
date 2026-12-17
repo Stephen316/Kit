@@ -64,6 +64,12 @@ def Apply(spec, source, pin, home):
                 rule = result["rule"]
                 state = "learned"
             Require(digest(rule)==item["rule"] and rule["build"]==build, "candidate needs fresh independent evidence")
+            if not db.execute("SELECT 1 FROM exposure WHERE token=? AND owner='training' LIMIT 1",
+                              ("archive:"+pin,)).fetchone():
+                candidate = Decode(rule, raw, build)
+                Publish(folder/(pin+".proposal.json"), dict(source=pin, assumed_build=build,
+                        fields=candidate, status="held", reason="independent build identity required"))
+                raise ValueError("unverified source build, candidate retained for investigation")
             retained = FrozenSource(args,db)
             args.build = retained[-1]["build"]
             projection = Project(args,db)

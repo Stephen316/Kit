@@ -38,7 +38,21 @@ def Save(path, value):
     tmp.replace(path)
 
 
-def Run(inputs, run, reader):
+def LearnFields(spec, source, pin, home, folder):
+    script = Path(__file__).parent / "Independent/LearnWorking.py"
+    target = folder / "fields.tmp"
+    proc = subprocess.run([sys.executable, "-I", "-B", script, json.dumps(spec), source,
+                           pin, home / "Rules", target], capture_output=True, timeout=1800)
+    if proc.returncode:
+        raise ValueError(proc.stderr.decode(errors="replace").strip().splitlines()[-1] if proc.stderr else "learner failed")
+    result = json.loads(target.read_bytes())
+    if result["source"] != pin or Hash(source) != pin or result["validation_sha256"] != spec["validation_sha256"]:
+        raise ValueError("learned source or qualification changed")
+    target.replace(folder / "Fields.json")
+    return result
+
+
+def Run(inputs, run, reader, learning=None):
     sdk = Path(reader["root"]).resolve(strict=True)
     revision = subprocess.check_output(["git","rev-parse","HEAD"], cwd=sdk, text=True).strip()
     if revision != reader["revision"] or subprocess.check_output(["git","status","--porcelain","--","src"], cwd=sdk):
@@ -74,7 +88,7 @@ def Run(inputs, run, reader):
             folder.mkdir(exist_ok=True)
             receipt = folder / "receipt.json"
             target = folder / "document.json"
-            if receipt.exists() and target.exists() and path.suffix.lower() == ".sldprt":
+            if not learning and receipt.exists() and target.exists() and path.suffix.lower() == ".sldprt":
                 prior = json.loads(receipt.read_bytes())
                 if (prior["source"] == key and prior["sha256"] == pin and prior["revision"] == revision
                         and prior["document"] == Hash(target) and prior["strict"] and not prior.get("findings", True)):
@@ -96,6 +110,13 @@ def Run(inputs, run, reader):
                 entry = dict(source=key, sha256=pin, revision=revision, document=Hash(target),
                              directory=folder.name, strict=strict, errors=failures, portable_complete=False,
                              native_acceptance="not_established", **metadata)
+                if learning and strict and path.suffix.lower() == ".sldprt":
+                    try:
+                        entry["projection"] = LearnFields(learning, path, pin, run.parent.parent, folder)
+                        print(entry["projection"]["learning"], entry["projection"]["slot"], flush=True)
+                    except (ValueError, KeyError, OSError, subprocess.TimeoutExpired) as exc:
+                        entry["findings"].append(dict(code="learning_held", message=str(exc), severity="warning"))
+                        entry["diagnostics"] = len(entry["findings"])
                 Save(receipt, entry)
                 documents[key] = entry
                 if entry["findings"]:

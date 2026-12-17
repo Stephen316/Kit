@@ -31,7 +31,7 @@ reader = config["reader"]
 dest = run / "Output"
 if job.get("inputs"):
     from WorkingFiles import Run
-    data = Run(job["inputs"], run, reader)
+    data = Run(job["inputs"], run, reader, config.get("learning"))
     code = 3 if data["holds"] else 0
 else:
     command = [sys.executable, "-B", "re/automation/InferenceGrid/Authoring/DecodeJob.py",
@@ -52,6 +52,8 @@ else:
 rows = [f"{len(data['documents'])} research documents, {len(data['holds'])} holds. Native conversion unqualified.", "", "Documents"]
 for source, item in data["documents"].items():
     rows.append(f"{source} -> {dest / item['directory'] / 'document.json'}")
+    if "projection" in item:
+        rows.append("  " + item["projection"]["learning"] + " " + json.dumps(item["projection"]["fields"]))
 rows.extend(["", "Holds"])
 rows.extend(f"{k} -> {v}" for k,v in data["holds"].items())
 (run / "Results.txt").write_text("\n".join(rows), encoding="utf-8")
