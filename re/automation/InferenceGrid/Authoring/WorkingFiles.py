@@ -1,0 +1,120 @@
+# SPDX-License-Identifier: MIT
+"""Offline working-file intake. Keep individual failures separate from batch failures."""
+import hashlib
+import json
+import subprocess
+import sys
+from pathlib import Path
+
+
+def Hash(path):
+    with path.open("rb") as stream:
+        return hashlib.file_digest(stream, "sha256").hexdigest()
+
+
+def ReadOne(source, search, target, strict, expected):
+    sys.path.insert(0, str(Path.cwd() / "src"))
+    from convert.adapters.solidworks.Core.Adapter import SldprtAdapter
+    from convert.adapters.base import ReadOptions
+    options = ReadOptions(strict=strict, include_brep=False, include_tessellation=False,
+                          values={"component_search_root": str(search), "resolve_components": True,
+                                  "discover_companions": False})
+    doc = SldprtAdapter().read(source, options)
+    if doc.source.sha256 != expected or Hash(source) != expected:
+        raise ValueError("input changed during decoding")
+    raw = doc.to_json(indent=None)
+    target.write_text(raw, encoding="utf-8")
+    findings = [dict(code=d.code, message=d.message, severity=d.severity.value) for d in doc.diagnostics]
+    if doc.assembly:
+        for item in doc.assembly.definitions:
+            if item.id != doc.assembly.root_definition_id and not item.document_id:
+                findings.append(dict(code="missing_component", message=item.source_path, severity="warning"))
+    print(json.dumps({"diagnostics": len(findings), "findings": findings}))
+
+
+def Save(path, value):
+    tmp = path.with_suffix(".tmp")
+    tmp.write_text(json.dumps(value, indent=2, ensure_ascii=False), encoding="utf-8")
+    tmp.replace(path)
+
+
+def Run(inputs, run, reader):
+    sdk = Path(reader["root"]).resolve(strict=True)
+    revision = subprocess.check_output(["git","rev-parse","HEAD"], cwd=sdk, text=True).strip()
+    if revision != reader["revision"] or subprocess.check_output(["git","status","--porcelain","--","src"], cwd=sdk):
+        raise ValueError("reader checkout changed")
+    files, errors = {}, {}
+    for value in inputs:
+        path = Path(value)
+        if path.is_file():
+            files[path] = path.parent
+        elif path.is_dir():
+            for child in path.rglob("*"):
+                if child.is_file() and not child.is_symlink() and child.suffix.lower() in (".sldprt",".sldasm",".slddrw"):
+                    files[child] = path
+        else:
+            errors[str(path)] = "missing input"
+    if not files and not errors:
+        errors["input"] = "no SOLIDWORKS files found"
+    output = run / "Output"
+    output.mkdir(exist_ok=True)
+    index = output / "Documents.json"
+    documents = {}
+    report = dict(documents=documents, holds=errors, reader=reader, state="running",
+                  portable_complete=False, native_acceptance="not_established")
+    Save(index, report)
+    for number, (path, search) in enumerate(sorted(files.items(), key=lambda pair: pair[0].suffix.lower() == ".sldasm"), 1):
+        key = str(path)
+        print(f"[{number}/{len(files)}] {key}", flush=True)
+        try:
+            if path.suffix.lower() not in (".sldprt",".sldasm"):
+                raise ValueError("unsupported document type")
+            pin = Hash(path)
+            folder = output / hashlib.sha256(key.encode()).hexdigest()
+            folder.mkdir(exist_ok=True)
+            receipt = folder / "receipt.json"
+            target = folder / "document.json"
+            if receipt.exists() and target.exists() and path.suffix.lower() == ".sldprt":
+                prior = json.loads(receipt.read_bytes())
+                if (prior["source"] == key and prior["sha256"] == pin and prior["revision"] == revision
+                        and prior["document"] == Hash(target) and prior["strict"] and not prior.get("findings", True)):
+                    documents[key] = prior
+                    continue
+            failures = []
+            for strict in (True, False):
+                temp = folder / "reading.tmp"
+                try:
+                    result = subprocess.run([sys.executable,"-I","-B",Path(__file__).resolve(),path,search,temp,
+                                             str(int(strict)),pin], cwd=sdk, capture_output=True, timeout=600)
+                except subprocess.TimeoutExpired:
+                    raise ValueError("reader timeout")
+                if result.returncode:
+                    failures.append(result.stderr.decode(errors="replace").strip()[-700:] or "reader failed")
+                    continue
+                metadata = json.loads(result.stdout)
+                temp.replace(target)
+                entry = dict(source=key, sha256=pin, revision=revision, document=Hash(target),
+                             directory=folder.name, strict=strict, errors=failures, portable_complete=False,
+                             native_acceptance="not_established", **metadata)
+                Save(receipt, entry)
+                documents[key] = entry
+                if entry["findings"]:
+                    errors[key] = ", ".join(sorted({d["code"] for d in entry["findings"]}))
+                if failures:
+                    errors[key] = "partial read only: " + failures[0]
+                break
+            else:
+                errors[key] = " | ".join(failures)
+        except (ValueError, KeyError, OSError, RuntimeError) as exc:
+            errors[key] = str(exc)
+        finally:
+            Save(index, report)
+    report["state"] = "held" if errors else "research"
+    Save(index, report)
+    Save(run / "Retry.json", [{"source": key, "reason": reason, "findings": documents.get(key, {}).get("findings", [])}
+                              for key, reason in errors.items()])
+    return report
+
+
+if __name__ == "__main__":
+    ReadOne(*map(Path,sys.argv[1:4]),bool(int(sys.argv[4])),sys.argv[5])

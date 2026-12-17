@@ -6,7 +6,10 @@ parser = argparse.ArgumentParser(description="Run the pinned SOLIDWORKS part and
 parser.add_argument("--asset", action="append", help="repeat for specific corpus paths")
 parser.add_argument("--resume", type=Path, help="previous run directory")
 parser.add_argument("--config", type=Path, default=Path("Runner.json"))
+parser.add_argument("inputs", nargs="*", type=Path, help="local file or directory, recursively scanned")
 args = parser.parse_args()
+if args.inputs and args.asset:
+    parser.error("choose either local inputs or manifest assets")
 profile = args.config.resolve(strict=True)
 home = profile.parent
 config = json.loads(profile.read_bytes())
@@ -16,31 +19,36 @@ if root != Path(config["root"]).resolve(strict=True):
 if args.resume:
     run = args.resume.resolve(strict=True)
     job = json.loads((run / "Request.json").read_bytes())
-    if args.asset or job["config"] != config:
+    if args.inputs or args.asset or job["config"] != config:
         raise SystemExit("Resume requires the original configuration and no new asset arguments")
 else:
     run = home / "Runs" / datetime.datetime.now().strftime("%Y%m%d-%H%M%S-%f")
     run.mkdir(parents=True)
-    job = dict(config=config, assets=args.asset or [])
+    job = dict(config=config, assets=args.asset or [], inputs=[str(p.resolve()) for p in args.inputs])
     (run / "Request.json").write_text(json.dumps(job, indent=2))
 print("SOLIDWORKS output", run, flush=True)
 reader = config["reader"]
 dest = run / "Output"
-command = [sys.executable, "-B", "re/automation/InferenceGrid/Authoring/DecodeJob.py",
-    "--revision", config["revision"], "--reader", reader["root"], "--reader-revision", reader["revision"],
-    "--manifest-sha256", reader["manifest_sha256"], "--guard", config["guard"], "--snapshot", config["snapshot"],
-    "--output", str(dest)]
-for asset in job["assets"]:
-    command.extend(["--asset", asset])
-code = subprocess.call(command, cwd=root)
-if code not in (0,3):
-    raise SystemExit(code)
-index = dest / "Documents.json"
-raw = index.read_bytes()
-state = json.loads((dest / "Supervisor.json").read_bytes())
-if state["status"] != "settled" or hashlib.sha256(raw).hexdigest() != state["workers"]["document_index"]["sha256"]:
-    raise SystemExit("No settled document index")
-data = json.loads(raw)
+if job.get("inputs"):
+    from WorkingFiles import Run
+    data = Run(job["inputs"], run, reader)
+    code = 3 if data["holds"] else 0
+else:
+    command = [sys.executable, "-B", "re/automation/InferenceGrid/Authoring/DecodeJob.py",
+        "--revision", config["revision"], "--reader", reader["root"], "--reader-revision", reader["revision"],
+        "--manifest-sha256", reader["manifest_sha256"], "--guard", config["guard"], "--snapshot", config["snapshot"],
+        "--output", str(dest)]
+    for asset in job["assets"]:
+        command.extend(["--asset", asset])
+    code = subprocess.call(command, cwd=root)
+    if code not in (0,3):
+        raise SystemExit(code)
+    index = dest / "Documents.json"
+    raw = index.read_bytes()
+    state = json.loads((dest / "Supervisor.json").read_bytes())
+    if state["status"] != "settled" or hashlib.sha256(raw).hexdigest() != state["workers"]["document_index"]["sha256"]:
+        raise SystemExit("No settled document index")
+    data = json.loads(raw)
 rows = [f"{len(data['documents'])} research documents, {len(data['holds'])} holds. Native conversion unqualified.", "", "Documents"]
 for source, item in data["documents"].items():
     rows.append(f"{source} -> {dest / item['directory'] / 'document.json'}")
