@@ -1,0 +1,1717 @@
+{
+  "family:interchange:step-import-export": {
+    "status": "unverified",
+    "name": "STEP import export",
+    "prerequisites": [
+      "family:document",
+      "family:assembly",
+      "family:properties"
+    ],
+    "setup": [
+      "All ranges, options and outcomes below are proposed, not measured or established legal domains. Record application/build/locale, generator revision, exact options, declared scope and source/output hashes.",
+      "Create a fresh block anchored at the origin with a driving width w, height 11 mm and depth 13 mm in right-handed XYZ; for a 2D-only scope use a w by 11 mm sketch or drawing view. Save and hash the pristine source after close.",
+      "Export a native block to STEP; import it into a separate document; independently import a second authored STEP source.",
+      "Probe STEP versions, units and coordinates separately, then assembly instances and PMI on separate marked specimens.",
+      "The catalogue lists research axes format version, units, coordinate system, tolerance, assembly structure, PMI, mesh versus BREP, link update; probe each independently, record inapplicability or refusal, and do not assume all combinations are supported.",
+      "Measure a healthy control in fresh processes before and after each candidate batch; discard a batch if either fails. Record tree and suppression, owners, references, units, placement, warnings and rebuild state where exposed.",
+      "Separate offline conversion from vendor-oracle inspection: conversion must run without CAD runtime, vendor kernel, network or donor bytes. Keep bounded geometry or presentation checks separate from strict lossless qualification."
+    ],
+    "controls": [
+      {
+        "name": "width_mm",
+        "unit": "mm",
+        "min": 10,
+        "max": 60,
+        "default": 17,
+        "notes": "Proposed inclusive study interval, not an application limit; w is source block or rectangle width."
+      }
+    ],
+    "examples": [
+      {
+        "id": "lower-bound",
+        "values": {
+          "width_mm": 10
+        },
+        "why_distinctive": "Proposed lower study bound: source block volume 1430 mm^3, centroid x=5 mm, or a 10 by 11 mm rectangle."
+      },
+      {
+        "id": "interior-prime",
+        "values": {
+          "width_mm": 29
+        },
+        "why_distinctive": "Proposed interior case: source block volume 4147 mm^3, centroid x=14.5 mm, or a 29 by 11 mm rectangle."
+      },
+      {
+        "id": "upper-bound",
+        "values": {
+          "width_mm": 60
+        },
+        "why_distinctive": "Proposed upper study bound: source block volume 8580 mm^3, centroid x=30 mm, or a 60 by 11 mm rectangle."
+      }
+    ],
+    "holdout": {
+      "id": "independent-prime",
+      "values": {
+        "width_mm": 37
+      },
+      "why_independent": "37 mm differs from all examples and is not a pairwise midpoint; seal the source and manifest before inspecting outputs or deriving rules."
+    },
+    "invalid": {
+      "id": "negative-width",
+      "values": {
+        "width_mm": -3
+      },
+      "why_invalid": "Negative width lies outside the proposed inclusive 10–60 mm study interval and cannot form this block."
+    },
+    "expected_refusal": "Reject the invalid source width with a visible diagnostic before replacing a destination; preserve the source and existing destination. A healthy in-range control produces the scoped artifact and observable geometry or page. Separately examine truncated or missing input for import stages.",
+    "saved_observations": [
+      "Compare imported body count, bounds, volume, centroid, placement and tree ownership; record lost source history or annotations.",
+      "For an identity-placed closed source block compare count 1, bounds [0,0,0] to [w,11,13] mm, volume 143*w mm^3 and centroid [w/2,5.5,6.5] mm; separately record surfaces or meshes.",
+      "Save and close source and output; record hashes, nodes, suppression, units, named references and diagnostics. Missing output, an empty native model, wrong placement or unreported loss differs from the healthy control.",
+      "Record unsupported and absent dependencies. A static export or geometry-only import is not proof of editable history or strict losslessness."
+    ],
+    "reopened_observations": [
+      "Reopen source and output in fresh processes bracketed by healthy controls; record errors or repairs, tree/link state, suppression and all available semantic measurements.",
+      "Repeat comparison after reopening: Compare imported body count, bounds, volume, centroid, placement and tree ownership; record lost source history or annotations. A missing owner, wrong extent, empty result or unexpected repair differs from the healthy control."
+    ],
+    "driving_edit": [
+      "Change source width from w to w+3 mm when w is at most 57 mm, or to w-3 mm otherwise; rebuild and save a new revision without overwriting the pristine source.",
+      "Record the edited driving value, source hash, tree and rebuild state; do not treat editing a static exported artifact as preservation."
+    ],
+    "recompute": [
+      "Regenerate, import or republish the edited source using the scoped flow and reopen the result; static artifacts need not update automatically.",
+      "Compare actual width, extents, body or object count, domain-specific content and rebuild/update diagnostics with a separately prepared healthy source at the edited width.",
+      "Where supported, suppress the imported node or relevant source feature, record the visible body/node change, then unsuppress and rebuild; otherwise record the unsupported operation."
+    ],
+    "restore": [
+      "Restore source width w, rebuild and repeat the appropriate export, import or publication.",
+      "Save and reopen; compare geometry or visible content, tree and diagnostics with the original w baseline and both controls; record any mismatch."
+    ],
+    "evidence": {
+      "measured": [],
+      "proposed": [
+        "No checked-in scope-specific measurement was identified for this draft; no proposed outcome is vendor acceptance evidence.",
+        "For the source block, volume is 143*w mm^3 and centroid is [w/2,5.5,6.5] mm at identity placement. For an identity-placed closed source block compare count 1, bounds [0,0,0] to [w,11,13] mm, volume 143*w mm^3 and centroid [w/2,5.5,6.5] mm; separately record surfaces or meshes.",
+        "Propose 0.001 mm absolute length and 1e-6 relative volume tolerances for exact-solid comparisons; mesh and presentation comparisons require independently measured tolerances.",
+        "Catalogue acceptance obligations: Revision-bound source and output hashes and explicit scope. | Preserve owners, references, units, placement, constraints and live dependencies. | Three distinctive cases plus held-out and invalid cases where meaningful. | Offline conversion without CAD runtime, vendor kernel, network or donor bytes. | Target application checks with healthy controls, feature tree and geometry or domain semantics. | Driving edit, recompute and restore, including suppression and diagnostics. | Bounded alpha and strict lossless qualification remain separate."
+      ]
+    },
+    "unresolved_questions": [
+      "API member unresolved; identify version-specific authoring, import/export, measurement and link operations from cited evidence before automation.",
+      "Which catalogue axes are supported, inapplicable or mutually exclusive for this scope?",
+      "What measured tolerances, legal limits, diagnostics and strict-lossless boundaries do controlled trials establish?",
+      "Which STEP versions and unit, placement, PMI and assembly combinations persist?",
+      "Open PR 644 adds discovery tooling, not this checked-in recipe; how should the draft be registered without duplicating discovery ownership?"
+    ]
+  },
+  "family:interchange:iges-import-export": {
+    "status": "unverified",
+    "name": "IGES import export",
+    "prerequisites": [
+      "family:document",
+      "family:assembly",
+      "family:properties"
+    ],
+    "setup": [
+      "All ranges, options and outcomes below are proposed, not measured or established legal domains. Record application/build/locale, generator revision, exact options, declared scope and source/output hashes.",
+      "Create a fresh block anchored at the origin with a driving width w, height 11 mm and depth 13 mm in right-handed XYZ; for a 2D-only scope use a w by 11 mm sketch or drawing view. Save and hash the pristine source after close.",
+      "Export a native block to IGES and import it separately; independently import an authored IGES block.",
+      "Probe version, units, coordinate settings and the resulting stitch or surface behavior.",
+      "The catalogue lists research axes format version, units, coordinate system, tolerance, assembly structure, PMI, mesh versus BREP, link update; probe each independently, record inapplicability or refusal, and do not assume all combinations are supported.",
+      "Measure a healthy control in fresh processes before and after each candidate batch; discard a batch if either fails. Record tree and suppression, owners, references, units, placement, warnings and rebuild state where exposed.",
+      "Separate offline conversion from vendor-oracle inspection: conversion must run without CAD runtime, vendor kernel, network or donor bytes. Keep bounded geometry or presentation checks separate from strict lossless qualification."
+    ],
+    "controls": [
+      {
+        "name": "width_mm",
+        "unit": "mm",
+        "min": 10,
+        "max": 60,
+        "default": 17,
+        "notes": "Proposed inclusive study interval, not an application limit; w is source block or rectangle width."
+      }
+    ],
+    "examples": [
+      {
+        "id": "lower-bound",
+        "values": {
+          "width_mm": 10
+        },
+        "why_distinctive": "Proposed lower study bound: source block volume 1430 mm^3, centroid x=5 mm, or a 10 by 11 mm rectangle."
+      },
+      {
+        "id": "interior-prime",
+        "values": {
+          "width_mm": 29
+        },
+        "why_distinctive": "Proposed interior case: source block volume 4147 mm^3, centroid x=14.5 mm, or a 29 by 11 mm rectangle."
+      },
+      {
+        "id": "upper-bound",
+        "values": {
+          "width_mm": 60
+        },
+        "why_distinctive": "Proposed upper study bound: source block volume 8580 mm^3, centroid x=30 mm, or a 60 by 11 mm rectangle."
+      }
+    ],
+    "holdout": {
+      "id": "independent-prime",
+      "values": {
+        "width_mm": 37
+      },
+      "why_independent": "37 mm differs from all examples and is not a pairwise midpoint; seal the source and manifest before inspecting outputs or deriving rules."
+    },
+    "invalid": {
+      "id": "negative-width",
+      "values": {
+        "width_mm": -3
+      },
+      "why_invalid": "Negative width lies outside the proposed inclusive 10–60 mm study interval and cannot form this block."
+    },
+    "expected_refusal": "Reject the invalid source width with a visible diagnostic before replacing a destination; preserve the source and existing destination. A healthy in-range control produces the scoped artifact and observable geometry or page. Separately examine truncated or missing input for import stages.",
+    "saved_observations": [
+      "Compare entity count, closure and bounds; measure volume and centroid only for a closed solid.",
+      "For an identity-placed closed source block compare count 1, bounds [0,0,0] to [w,11,13] mm, volume 143*w mm^3 and centroid [w/2,5.5,6.5] mm; separately record surfaces or meshes.",
+      "Save and close source and output; record hashes, nodes, suppression, units, named references and diagnostics. Missing output, an empty native model, wrong placement or unreported loss differs from the healthy control.",
+      "Record unsupported and absent dependencies. A static export or geometry-only import is not proof of editable history or strict losslessness."
+    ],
+    "reopened_observations": [
+      "Reopen source and output in fresh processes bracketed by healthy controls; record errors or repairs, tree/link state, suppression and all available semantic measurements.",
+      "Repeat comparison after reopening: Compare entity count, closure and bounds; measure volume and centroid only for a closed solid. A missing owner, wrong extent, empty result or unexpected repair differs from the healthy control."
+    ],
+    "driving_edit": [
+      "Change source width from w to w+3 mm when w is at most 57 mm, or to w-3 mm otherwise; rebuild and save a new revision without overwriting the pristine source.",
+      "Record the edited driving value, source hash, tree and rebuild state; do not treat editing a static exported artifact as preservation."
+    ],
+    "recompute": [
+      "Regenerate, import or republish the edited source using the scoped flow and reopen the result; static artifacts need not update automatically.",
+      "Compare actual width, extents, body or object count, domain-specific content and rebuild/update diagnostics with a separately prepared healthy source at the edited width.",
+      "Where supported, suppress the imported node or relevant source feature, record the visible body/node change, then unsuppress and rebuild; otherwise record the unsupported operation."
+    ],
+    "restore": [
+      "Restore source width w, rebuild and repeat the appropriate export, import or publication.",
+      "Save and reopen; compare geometry or visible content, tree and diagnostics with the original w baseline and both controls; record any mismatch."
+    ],
+    "evidence": {
+      "measured": [],
+      "proposed": [
+        "No checked-in scope-specific measurement was identified for this draft; no proposed outcome is vendor acceptance evidence.",
+        "For the source block, volume is 143*w mm^3 and centroid is [w/2,5.5,6.5] mm at identity placement. For an identity-placed closed source block compare count 1, bounds [0,0,0] to [w,11,13] mm, volume 143*w mm^3 and centroid [w/2,5.5,6.5] mm; separately record surfaces or meshes.",
+        "Propose 0.001 mm absolute length and 1e-6 relative volume tolerances for exact-solid comparisons; mesh and presentation comparisons require independently measured tolerances.",
+        "Catalogue acceptance obligations: Revision-bound source and output hashes and explicit scope. | Preserve owners, references, units, placement, constraints and live dependencies. | Three distinctive cases plus held-out and invalid cases where meaningful. | Offline conversion without CAD runtime, vendor kernel, network or donor bytes. | Target application checks with healthy controls, feature tree and geometry or domain semantics. | Driving edit, recompute and restore, including suppression and diagnostics. | Bounded alpha and strict lossless qualification remain separate."
+      ]
+    },
+    "unresolved_questions": [
+      "API member unresolved; identify version-specific authoring, import/export, measurement and link operations from cited evidence before automation.",
+      "Which catalogue axes are supported, inapplicable or mutually exclusive for this scope?",
+      "What measured tolerances, legal limits, diagnostics and strict-lossless boundaries do controlled trials establish?",
+      "Which entity types, stitching and tolerances yield a closed solid, and what semantics are lost?",
+      "Open PR 644 adds discovery tooling, not this checked-in recipe; how should the draft be registered without duplicating discovery ownership?"
+    ]
+  },
+  "family:interchange:parasolid-import-export": {
+    "status": "unverified",
+    "name": "Parasolid import export",
+    "prerequisites": [
+      "family:document",
+      "family:assembly",
+      "family:properties"
+    ],
+    "setup": [
+      "All ranges, options and outcomes below are proposed, not measured or established legal domains. Record application/build/locale, generator revision, exact options, declared scope and source/output hashes.",
+      "Create a fresh block anchored at the origin with a driving width w, height 11 mm and depth 13 mm in right-handed XYZ; for a 2D-only scope use a w by 11 mm sketch or drawing view. Save and hash the pristine source after close.",
+      "Export a native block to an available Parasolid representation and import it separately; also import an independently authored file.",
+      "Probe text versus binary and version settings, as well as units and coordinates when exposed.",
+      "The catalogue lists research axes format version, units, coordinate system, tolerance, assembly structure, PMI, mesh versus BREP, link update; probe each independently, record inapplicability or refusal, and do not assume all combinations are supported.",
+      "Measure a healthy control in fresh processes before and after each candidate batch; discard a batch if either fails. Record tree and suppression, owners, references, units, placement, warnings and rebuild state where exposed.",
+      "Separate offline conversion from vendor-oracle inspection: conversion must run without CAD runtime, vendor kernel, network or donor bytes. Keep bounded geometry or presentation checks separate from strict lossless qualification."
+    ],
+    "controls": [
+      {
+        "name": "width_mm",
+        "unit": "mm",
+        "min": 10,
+        "max": 60,
+        "default": 17,
+        "notes": "Proposed inclusive study interval, not an application limit; w is source block or rectangle width."
+      }
+    ],
+    "examples": [
+      {
+        "id": "lower-bound",
+        "values": {
+          "width_mm": 10
+        },
+        "why_distinctive": "Proposed lower study bound: source block volume 1430 mm^3, centroid x=5 mm, or a 10 by 11 mm rectangle."
+      },
+      {
+        "id": "interior-prime",
+        "values": {
+          "width_mm": 29
+        },
+        "why_distinctive": "Proposed interior case: source block volume 4147 mm^3, centroid x=14.5 mm, or a 29 by 11 mm rectangle."
+      },
+      {
+        "id": "upper-bound",
+        "values": {
+          "width_mm": 60
+        },
+        "why_distinctive": "Proposed upper study bound: source block volume 8580 mm^3, centroid x=30 mm, or a 60 by 11 mm rectangle."
+      }
+    ],
+    "holdout": {
+      "id": "independent-prime",
+      "values": {
+        "width_mm": 37
+      },
+      "why_independent": "37 mm differs from all examples and is not a pairwise midpoint; seal the source and manifest before inspecting outputs or deriving rules."
+    },
+    "invalid": {
+      "id": "negative-width",
+      "values": {
+        "width_mm": -3
+      },
+      "why_invalid": "Negative width lies outside the proposed inclusive 10–60 mm study interval and cannot form this block."
+    },
+    "expected_refusal": "Reject the invalid source width with a visible diagnostic before replacing a destination; preserve the source and existing destination. A healthy in-range control produces the scoped artifact and observable geometry or page. Separately examine truncated or missing input for import stages.",
+    "saved_observations": [
+      "Compare body and face counts, bounds, volume and centroid; record missing editable history.",
+      "For an identity-placed closed source block compare count 1, bounds [0,0,0] to [w,11,13] mm, volume 143*w mm^3 and centroid [w/2,5.5,6.5] mm; separately record surfaces or meshes.",
+      "Save and close source and output; record hashes, nodes, suppression, units, named references and diagnostics. Missing output, an empty native model, wrong placement or unreported loss differs from the healthy control.",
+      "Record unsupported and absent dependencies. A static export or geometry-only import is not proof of editable history or strict losslessness."
+    ],
+    "reopened_observations": [
+      "Reopen source and output in fresh processes bracketed by healthy controls; record errors or repairs, tree/link state, suppression and all available semantic measurements.",
+      "Repeat comparison after reopening: Compare body and face counts, bounds, volume and centroid; record missing editable history. A missing owner, wrong extent, empty result or unexpected repair differs from the healthy control."
+    ],
+    "driving_edit": [
+      "Change source width from w to w+3 mm when w is at most 57 mm, or to w-3 mm otherwise; rebuild and save a new revision without overwriting the pristine source.",
+      "Record the edited driving value, source hash, tree and rebuild state; do not treat editing a static exported artifact as preservation."
+    ],
+    "recompute": [
+      "Regenerate, import or republish the edited source using the scoped flow and reopen the result; static artifacts need not update automatically.",
+      "Compare actual width, extents, body or object count, domain-specific content and rebuild/update diagnostics with a separately prepared healthy source at the edited width.",
+      "Where supported, suppress the imported node or relevant source feature, record the visible body/node change, then unsuppress and rebuild; otherwise record the unsupported operation."
+    ],
+    "restore": [
+      "Restore source width w, rebuild and repeat the appropriate export, import or publication.",
+      "Save and reopen; compare geometry or visible content, tree and diagnostics with the original w baseline and both controls; record any mismatch."
+    ],
+    "evidence": {
+      "measured": [],
+      "proposed": [
+        "No checked-in scope-specific measurement was identified for this draft; no proposed outcome is vendor acceptance evidence.",
+        "For the source block, volume is 143*w mm^3 and centroid is [w/2,5.5,6.5] mm at identity placement. For an identity-placed closed source block compare count 1, bounds [0,0,0] to [w,11,13] mm, volume 143*w mm^3 and centroid [w/2,5.5,6.5] mm; separately record surfaces or meshes.",
+        "Propose 0.001 mm absolute length and 1e-6 relative volume tolerances for exact-solid comparisons; mesh and presentation comparisons require independently measured tolerances.",
+        "Catalogue acceptance obligations: Revision-bound source and output hashes and explicit scope. | Preserve owners, references, units, placement, constraints and live dependencies. | Three distinctive cases plus held-out and invalid cases where meaningful. | Offline conversion without CAD runtime, vendor kernel, network or donor bytes. | Target application checks with healthy controls, feature tree and geometry or domain semantics. | Driving edit, recompute and restore, including suppression and diagnostics. | Bounded alpha and strict lossless qualification remain separate."
+      ]
+    },
+    "unresolved_questions": [
+      "API member unresolved; identify version-specific authoring, import/export, measurement and link operations from cited evidence before automation.",
+      "Which catalogue axes are supported, inapplicable or mutually exclusive for this scope?",
+      "What measured tolerances, legal limits, diagnostics and strict-lossless boundaries do controlled trials establish?",
+      "Which versions and variants are supported and which metadata and history survive?",
+      "Open PR 644 adds discovery tooling, not this checked-in recipe; how should the draft be registered without duplicating discovery ownership?"
+    ]
+  },
+  "family:interchange:acis-import-export": {
+    "status": "unverified",
+    "name": "ACIS import export",
+    "prerequisites": [
+      "family:document",
+      "family:assembly",
+      "family:properties"
+    ],
+    "setup": [
+      "All ranges, options and outcomes below are proposed, not measured or established legal domains. Record application/build/locale, generator revision, exact options, declared scope and source/output hashes.",
+      "Create a fresh block anchored at the origin with a driving width w, height 11 mm and depth 13 mm in right-handed XYZ; for a 2D-only scope use a w by 11 mm sketch or drawing view. Save and hash the pristine source after close.",
+      "Export a native block to an available ACIS representation and import it separately; also import an independently authored file.",
+      "Probe version, representation, unit and coordinate settings separately, without presuming they are supported.",
+      "The catalogue lists research axes format version, units, coordinate system, tolerance, assembly structure, PMI, mesh versus BREP, link update; probe each independently, record inapplicability or refusal, and do not assume all combinations are supported.",
+      "Measure a healthy control in fresh processes before and after each candidate batch; discard a batch if either fails. Record tree and suppression, owners, references, units, placement, warnings and rebuild state where exposed.",
+      "Separate offline conversion from vendor-oracle inspection: conversion must run without CAD runtime, vendor kernel, network or donor bytes. Keep bounded geometry or presentation checks separate from strict lossless qualification."
+    ],
+    "controls": [
+      {
+        "name": "width_mm",
+        "unit": "mm",
+        "min": 10,
+        "max": 60,
+        "default": 17,
+        "notes": "Proposed inclusive study interval, not an application limit; w is source block or rectangle width."
+      }
+    ],
+    "examples": [
+      {
+        "id": "lower-bound",
+        "values": {
+          "width_mm": 10
+        },
+        "why_distinctive": "Proposed lower study bound: source block volume 1430 mm^3, centroid x=5 mm, or a 10 by 11 mm rectangle."
+      },
+      {
+        "id": "interior-prime",
+        "values": {
+          "width_mm": 29
+        },
+        "why_distinctive": "Proposed interior case: source block volume 4147 mm^3, centroid x=14.5 mm, or a 29 by 11 mm rectangle."
+      },
+      {
+        "id": "upper-bound",
+        "values": {
+          "width_mm": 60
+        },
+        "why_distinctive": "Proposed upper study bound: source block volume 8580 mm^3, centroid x=30 mm, or a 60 by 11 mm rectangle."
+      }
+    ],
+    "holdout": {
+      "id": "independent-prime",
+      "values": {
+        "width_mm": 37
+      },
+      "why_independent": "37 mm differs from all examples and is not a pairwise midpoint; seal the source and manifest before inspecting outputs or deriving rules."
+    },
+    "invalid": {
+      "id": "negative-width",
+      "values": {
+        "width_mm": -3
+      },
+      "why_invalid": "Negative width lies outside the proposed inclusive 10–60 mm study interval and cannot form this block."
+    },
+    "expected_refusal": "Reject the invalid source width with a visible diagnostic before replacing a destination; preserve the source and existing destination. A healthy in-range control produces the scoped artifact and observable geometry or page. Separately examine truncated or missing input for import stages.",
+    "saved_observations": [
+      "Compare body or surface count, closure, bounds, volume and centroid; record missing history.",
+      "For an identity-placed closed source block compare count 1, bounds [0,0,0] to [w,11,13] mm, volume 143*w mm^3 and centroid [w/2,5.5,6.5] mm; separately record surfaces or meshes.",
+      "Save and close source and output; record hashes, nodes, suppression, units, named references and diagnostics. Missing output, an empty native model, wrong placement or unreported loss differs from the healthy control.",
+      "Record unsupported and absent dependencies. A static export or geometry-only import is not proof of editable history or strict losslessness."
+    ],
+    "reopened_observations": [
+      "Reopen source and output in fresh processes bracketed by healthy controls; record errors or repairs, tree/link state, suppression and all available semantic measurements.",
+      "Repeat comparison after reopening: Compare body or surface count, closure, bounds, volume and centroid; record missing history. A missing owner, wrong extent, empty result or unexpected repair differs from the healthy control."
+    ],
+    "driving_edit": [
+      "Change source width from w to w+3 mm when w is at most 57 mm, or to w-3 mm otherwise; rebuild and save a new revision without overwriting the pristine source.",
+      "Record the edited driving value, source hash, tree and rebuild state; do not treat editing a static exported artifact as preservation."
+    ],
+    "recompute": [
+      "Regenerate, import or republish the edited source using the scoped flow and reopen the result; static artifacts need not update automatically.",
+      "Compare actual width, extents, body or object count, domain-specific content and rebuild/update diagnostics with a separately prepared healthy source at the edited width.",
+      "Where supported, suppress the imported node or relevant source feature, record the visible body/node change, then unsuppress and rebuild; otherwise record the unsupported operation."
+    ],
+    "restore": [
+      "Restore source width w, rebuild and repeat the appropriate export, import or publication.",
+      "Save and reopen; compare geometry or visible content, tree and diagnostics with the original w baseline and both controls; record any mismatch."
+    ],
+    "evidence": {
+      "measured": [],
+      "proposed": [
+        "No checked-in scope-specific measurement was identified for this draft; no proposed outcome is vendor acceptance evidence.",
+        "For the source block, volume is 143*w mm^3 and centroid is [w/2,5.5,6.5] mm at identity placement. For an identity-placed closed source block compare count 1, bounds [0,0,0] to [w,11,13] mm, volume 143*w mm^3 and centroid [w/2,5.5,6.5] mm; separately record surfaces or meshes.",
+        "Propose 0.001 mm absolute length and 1e-6 relative volume tolerances for exact-solid comparisons; mesh and presentation comparisons require independently measured tolerances.",
+        "Catalogue acceptance obligations: Revision-bound source and output hashes and explicit scope. | Preserve owners, references, units, placement, constraints and live dependencies. | Three distinctive cases plus held-out and invalid cases where meaningful. | Offline conversion without CAD runtime, vendor kernel, network or donor bytes. | Target application checks with healthy controls, feature tree and geometry or domain semantics. | Driving edit, recompute and restore, including suppression and diagnostics. | Bounded alpha and strict lossless qualification remain separate."
+      ]
+    },
+    "unresolved_questions": [
+      "API member unresolved; identify version-specific authoring, import/export, measurement and link operations from cited evidence before automation.",
+      "Which catalogue axes are supported, inapplicable or mutually exclusive for this scope?",
+      "What measured tolerances, legal limits, diagnostics and strict-lossless boundaries do controlled trials establish?",
+      "Which ACIS versions, encodings and topology or metadata survive in each direction?",
+      "Open PR 644 adds discovery tooling, not this checked-in recipe; how should the draft be registered without duplicating discovery ownership?"
+    ]
+  },
+  "family:interchange:three-dimensional-interconnect": {
+    "status": "unverified",
+    "name": "Three dimensional Interconnect",
+    "prerequisites": [
+      "family:document",
+      "family:assembly",
+      "family:properties"
+    ],
+    "setup": [
+      "All ranges, options and outcomes below are proposed, not measured or established legal domains. Record application/build/locale, generator revision, exact options, declared scope and source/output hashes.",
+      "Create a fresh block anchored at the origin with a driving width w, height 11 mm and depth 13 mm in right-handed XYZ; for a 2D-only scope use a w by 11 mm sketch or drawing view. Save and hash the pristine source after close.",
+      "Insert an independently authored foreign block with the linked interconnect workflow, if available.",
+      "Retain source and target separately; compare explicit source updates with a separately prepared unlinked import.",
+      "The catalogue lists research axes format version, units, coordinate system, tolerance, assembly structure, PMI, mesh versus BREP, link update; probe each independently, record inapplicability or refusal, and do not assume all combinations are supported.",
+      "Measure a healthy control in fresh processes before and after each candidate batch; discard a batch if either fails. Record tree and suppression, owners, references, units, placement, warnings and rebuild state where exposed.",
+      "Separate offline conversion from vendor-oracle inspection: conversion must run without CAD runtime, vendor kernel, network or donor bytes. Keep bounded geometry or presentation checks separate from strict lossless qualification."
+    ],
+    "controls": [
+      {
+        "name": "width_mm",
+        "unit": "mm",
+        "min": 10,
+        "max": 60,
+        "default": 17,
+        "notes": "Proposed inclusive study interval, not an application limit; w is source block or rectangle width."
+      }
+    ],
+    "examples": [
+      {
+        "id": "lower-bound",
+        "values": {
+          "width_mm": 10
+        },
+        "why_distinctive": "Proposed lower study bound: source block volume 1430 mm^3, centroid x=5 mm, or a 10 by 11 mm rectangle."
+      },
+      {
+        "id": "interior-prime",
+        "values": {
+          "width_mm": 29
+        },
+        "why_distinctive": "Proposed interior case: source block volume 4147 mm^3, centroid x=14.5 mm, or a 29 by 11 mm rectangle."
+      },
+      {
+        "id": "upper-bound",
+        "values": {
+          "width_mm": 60
+        },
+        "why_distinctive": "Proposed upper study bound: source block volume 8580 mm^3, centroid x=30 mm, or a 60 by 11 mm rectangle."
+      }
+    ],
+    "holdout": {
+      "id": "independent-prime",
+      "values": {
+        "width_mm": 37
+      },
+      "why_independent": "37 mm differs from all examples and is not a pairwise midpoint; seal the source and manifest before inspecting outputs or deriving rules."
+    },
+    "invalid": {
+      "id": "negative-width",
+      "values": {
+        "width_mm": -3
+      },
+      "why_invalid": "Negative width lies outside the proposed inclusive 10–60 mm study interval and cannot form this block."
+    },
+    "expected_refusal": "Reject the invalid source width with a visible diagnostic before replacing a destination; preserve the source and existing destination. A healthy in-range control produces the scoped artifact and observable geometry or page. Separately examine truncated or missing input for import stages.",
+    "saved_observations": [
+      "Record tree link indicator, resolved source identity, body bounds, volume and any stale or broken-link diagnostic.",
+      "For an identity-placed closed source block compare count 1, bounds [0,0,0] to [w,11,13] mm, volume 143*w mm^3 and centroid [w/2,5.5,6.5] mm; separately record surfaces or meshes.",
+      "Save and close source and output; record hashes, nodes, suppression, units, named references and diagnostics. Missing output, an empty native model, wrong placement or unreported loss differs from the healthy control.",
+      "Record unsupported and absent dependencies. A static export or geometry-only import is not proof of editable history or strict losslessness."
+    ],
+    "reopened_observations": [
+      "Reopen source and output in fresh processes bracketed by healthy controls; record errors or repairs, tree/link state, suppression and all available semantic measurements.",
+      "Repeat comparison after reopening: Record tree link indicator, resolved source identity, body bounds, volume and any stale or broken-link diagnostic. A missing owner, wrong extent, empty result or unexpected repair differs from the healthy control."
+    ],
+    "driving_edit": [
+      "Change source width from w to w+3 mm when w is at most 57 mm, or to w-3 mm otherwise; rebuild and save a new revision without overwriting the pristine source.",
+      "Record the edited driving value, source hash, tree and rebuild state; do not treat editing a static exported artifact as preservation."
+    ],
+    "recompute": [
+      "Explicitly update the source link if offered and rebuild the target. Record stale or missing links rather than silently replacing them by an unlinked import.",
+      "Compare actual width, extents, body or object count, domain-specific content and rebuild/update diagnostics with a separately prepared healthy source at the edited width.",
+      "Where supported, suppress the imported node or relevant source feature, record the visible body/node change, then unsuppress and rebuild; otherwise record the unsupported operation."
+    ],
+    "restore": [
+      "Restore source width w, save it, explicitly update and rebuild the linked target.",
+      "Save and reopen; compare geometry or visible content, tree and diagnostics with the original w baseline and both controls; record any mismatch."
+    ],
+    "evidence": {
+      "measured": [],
+      "proposed": [
+        "No checked-in scope-specific measurement was identified for this draft; no proposed outcome is vendor acceptance evidence.",
+        "For the source block, volume is 143*w mm^3 and centroid is [w/2,5.5,6.5] mm at identity placement. For an identity-placed closed source block compare count 1, bounds [0,0,0] to [w,11,13] mm, volume 143*w mm^3 and centroid [w/2,5.5,6.5] mm; separately record surfaces or meshes.",
+        "Propose 0.001 mm absolute length and 1e-6 relative volume tolerances for exact-solid comparisons; mesh and presentation comparisons require independently measured tolerances.",
+        "Catalogue acceptance obligations: Revision-bound source and output hashes and explicit scope. | Preserve owners, references, units, placement, constraints and live dependencies. | Three distinctive cases plus held-out and invalid cases where meaningful. | Offline conversion without CAD runtime, vendor kernel, network or donor bytes. | Target application checks with healthy controls, feature tree and geometry or domain semantics. | Driving edit, recompute and restore, including suppression and diagnostics. | Bounded alpha and strict lossless qualification remain separate."
+      ]
+    },
+    "unresolved_questions": [
+      "API member unresolved; identify version-specific authoring, import/export, measurement and link operations from cited evidence before automation.",
+      "Which catalogue axes are supported, inapplicable or mutually exclusive for this scope?",
+      "What measured tolerances, legal limits, diagnostics and strict-lossless boundaries do controlled trials establish?",
+      "Which foreign formats and versions support the link, and what triggers update, stale state or relink?",
+      "Open PR 644 adds discovery tooling, not this checked-in recipe; how should the draft be registered without duplicating discovery ownership?"
+    ]
+  },
+  "family:interchange:dxf-dwg-import-export": {
+    "status": "unverified",
+    "name": "DXF DWG import export",
+    "prerequisites": [
+      "family:document",
+      "family:assembly",
+      "family:properties"
+    ],
+    "setup": [
+      "All ranges, options and outcomes below are proposed, not measured or established legal domains. Record application/build/locale, generator revision, exact options, declared scope and source/output hashes.",
+      "Create a fresh block anchored at the origin with a driving width w, height 11 mm and depth 13 mm in right-handed XYZ; for a 2D-only scope use a w by 11 mm sketch or drawing view. Save and hash the pristine source after close.",
+      "Create a dimensioned w by 11 mm rectangular sketch; export and separately import DXF and DWG when each direction is available.",
+      "Probe the two formats and available versions, sheet/sketch mode, units, layers and origin separately.",
+      "The catalogue lists research axes format version, units, coordinate system, tolerance, assembly structure, PMI, mesh versus BREP, link update; probe each independently, record inapplicability or refusal, and do not assume all combinations are supported.",
+      "Measure a healthy control in fresh processes before and after each candidate batch; discard a batch if either fails. Record tree and suppression, owners, references, units, placement, warnings and rebuild state where exposed.",
+      "Separate offline conversion from vendor-oracle inspection: conversion must run without CAD runtime, vendor kernel, network or donor bytes. Keep bounded geometry or presentation checks separate from strict lossless qualification."
+    ],
+    "controls": [
+      {
+        "name": "width_mm",
+        "unit": "mm",
+        "min": 10,
+        "max": 60,
+        "default": 17,
+        "notes": "Proposed inclusive study interval, not an application limit; w is source block or rectangle width."
+      }
+    ],
+    "examples": [
+      {
+        "id": "lower-bound",
+        "values": {
+          "width_mm": 10
+        },
+        "why_distinctive": "Proposed lower study bound: source block volume 1430 mm^3, centroid x=5 mm, or a 10 by 11 mm rectangle."
+      },
+      {
+        "id": "interior-prime",
+        "values": {
+          "width_mm": 29
+        },
+        "why_distinctive": "Proposed interior case: source block volume 4147 mm^3, centroid x=14.5 mm, or a 29 by 11 mm rectangle."
+      },
+      {
+        "id": "upper-bound",
+        "values": {
+          "width_mm": 60
+        },
+        "why_distinctive": "Proposed upper study bound: source block volume 8580 mm^3, centroid x=30 mm, or a 60 by 11 mm rectangle."
+      }
+    ],
+    "holdout": {
+      "id": "independent-prime",
+      "values": {
+        "width_mm": 37
+      },
+      "why_independent": "37 mm differs from all examples and is not a pairwise midpoint; seal the source and manifest before inspecting outputs or deriving rules."
+    },
+    "invalid": {
+      "id": "negative-width",
+      "values": {
+        "width_mm": -3
+      },
+      "why_invalid": "Negative width lies outside the proposed inclusive 10–60 mm study interval and cannot form this block."
+    },
+    "expected_refusal": "Reject the invalid source width with a visible diagnostic before replacing a destination; preserve the source and existing destination. A healthy in-range control produces the scoped artifact and observable geometry or page. Separately examine truncated or missing input for import stages.",
+    "saved_observations": [
+      "Compare endpoint coordinates, loop closure, extent, layers and displayed dimensions, not 3D volume.",
+      "For 2D compare rectangle bounds or the drawing view, dimension text and page; do not use 3D volume for the exported drawing.",
+      "Save and close source and output; record hashes, nodes, suppression, units, named references and diagnostics. Missing output, an empty native model, wrong placement or unreported loss differs from the healthy control.",
+      "Record unsupported and absent dependencies. A static export or geometry-only import is not proof of editable history or strict losslessness."
+    ],
+    "reopened_observations": [
+      "Reopen source and output in fresh processes bracketed by healthy controls; record errors or repairs, tree/link state, suppression and all available semantic measurements.",
+      "Repeat comparison after reopening: Compare endpoint coordinates, loop closure, extent, layers and displayed dimensions, not 3D volume. A missing owner, wrong extent, empty result or unexpected repair differs from the healthy control."
+    ],
+    "driving_edit": [
+      "Change source width from w to w+3 mm when w is at most 57 mm, or to w-3 mm otherwise; rebuild and save a new revision without overwriting the pristine source.",
+      "Record the edited driving value, source hash, tree and rebuild state; do not treat editing a static exported artifact as preservation."
+    ],
+    "recompute": [
+      "Regenerate, import or republish the edited source using the scoped flow and reopen the result; static artifacts need not update automatically.",
+      "Compare actual width, extents, body or object count, domain-specific content and rebuild/update diagnostics with a separately prepared healthy source at the edited width.",
+      "Where supported, suppress the imported node or relevant source feature, record the visible body/node change, then unsuppress and rebuild; otherwise record the unsupported operation."
+    ],
+    "restore": [
+      "Restore source width w, rebuild and repeat the appropriate export, import or publication.",
+      "Save and reopen; compare geometry or visible content, tree and diagnostics with the original w baseline and both controls; record any mismatch."
+    ],
+    "evidence": {
+      "measured": [],
+      "proposed": [
+        "No checked-in scope-specific measurement was identified for this draft; no proposed outcome is vendor acceptance evidence.",
+        "For the source block, volume is 143*w mm^3 and centroid is [w/2,5.5,6.5] mm at identity placement. For 2D compare rectangle bounds or the drawing view, dimension text and page; do not use 3D volume for the exported drawing.",
+        "Propose 0.001 mm absolute length and 1e-6 relative volume tolerances for exact-solid comparisons; mesh and presentation comparisons require independently measured tolerances.",
+        "Catalogue acceptance obligations: Revision-bound source and output hashes and explicit scope. | Preserve owners, references, units, placement, constraints and live dependencies. | Three distinctive cases plus held-out and invalid cases where meaningful. | Offline conversion without CAD runtime, vendor kernel, network or donor bytes. | Target application checks with healthy controls, feature tree and geometry or domain semantics. | Driving edit, recompute and restore, including suppression and diagnostics. | Bounded alpha and strict lossless qualification remain separate."
+      ]
+    },
+    "unresolved_questions": [
+      "API member unresolved; identify version-specific authoring, import/export, measurement and link operations from cited evidence before automation.",
+      "Which catalogue axes are supported, inapplicable or mutually exclusive for this scope?",
+      "What measured tolerances, legal limits, diagnostics and strict-lossless boundaries do controlled trials establish?",
+      "Which format versions, layers and dimension entities survive and are dimensions still driving?",
+      "Open PR 644 adds discovery tooling, not this checked-in recipe; how should the draft be registered without duplicating discovery ownership?"
+    ]
+  },
+  "family:interchange:stl-import-export": {
+    "status": "unverified",
+    "name": "STL import export",
+    "prerequisites": [
+      "family:document",
+      "family:assembly",
+      "family:properties"
+    ],
+    "setup": [
+      "All ranges, options and outcomes below are proposed, not measured or established legal domains. Record application/build/locale, generator revision, exact options, declared scope and source/output hashes.",
+      "Create a fresh block anchored at the origin with a driving width w, height 11 mm and depth 13 mm in right-handed XYZ; for a 2D-only scope use a w by 11 mm sketch or drawing view. Save and hash the pristine source after close.",
+      "Export a triangulated block as STL and import it separately; also import an independently authored mesh.",
+      "Probe available encodings and tessellation settings; record how the unit scale is explicitly selected or inferred.",
+      "The catalogue lists research axes format version, units, coordinate system, tolerance, assembly structure, PMI, mesh versus BREP, link update; probe each independently, record inapplicability or refusal, and do not assume all combinations are supported.",
+      "Measure a healthy control in fresh processes before and after each candidate batch; discard a batch if either fails. Record tree and suppression, owners, references, units, placement, warnings and rebuild state where exposed.",
+      "Separate offline conversion from vendor-oracle inspection: conversion must run without CAD runtime, vendor kernel, network or donor bytes. Keep bounded geometry or presentation checks separate from strict lossless qualification."
+    ],
+    "controls": [
+      {
+        "name": "width_mm",
+        "unit": "mm",
+        "min": 10,
+        "max": 60,
+        "default": 17,
+        "notes": "Proposed inclusive study interval, not an application limit; w is source block or rectangle width."
+      }
+    ],
+    "examples": [
+      {
+        "id": "lower-bound",
+        "values": {
+          "width_mm": 10
+        },
+        "why_distinctive": "Proposed lower study bound: source block volume 1430 mm^3, centroid x=5 mm, or a 10 by 11 mm rectangle."
+      },
+      {
+        "id": "interior-prime",
+        "values": {
+          "width_mm": 29
+        },
+        "why_distinctive": "Proposed interior case: source block volume 4147 mm^3, centroid x=14.5 mm, or a 29 by 11 mm rectangle."
+      },
+      {
+        "id": "upper-bound",
+        "values": {
+          "width_mm": 60
+        },
+        "why_distinctive": "Proposed upper study bound: source block volume 8580 mm^3, centroid x=30 mm, or a 60 by 11 mm rectangle."
+      }
+    ],
+    "holdout": {
+      "id": "independent-prime",
+      "values": {
+        "width_mm": 37
+      },
+      "why_independent": "37 mm differs from all examples and is not a pairwise midpoint; seal the source and manifest before inspecting outputs or deriving rules."
+    },
+    "invalid": {
+      "id": "negative-width",
+      "values": {
+        "width_mm": -3
+      },
+      "why_invalid": "Negative width lies outside the proposed inclusive 10–60 mm study interval and cannot form this block."
+    },
+    "expected_refusal": "Reject the invalid source width with a visible diagnostic before replacing a destination; preserve the source and existing destination. A healthy in-range control produces the scoped artifact and observable geometry or page. Separately examine truncated or missing input for import stages.",
+    "saved_observations": [
+      "Compare mesh bounds, triangle count, closure and enclosed signed volume when computable; record mesh versus solid and lost history.",
+      "For mesh compare bounds and topology; compare signed enclosed volume only if closed and consistently oriented. Report missing unit and history semantics.",
+      "Save and close source and output; record hashes, nodes, suppression, units, named references and diagnostics. Missing output, an empty native model, wrong placement or unreported loss differs from the healthy control.",
+      "Record unsupported and absent dependencies. A static export or geometry-only import is not proof of editable history or strict losslessness."
+    ],
+    "reopened_observations": [
+      "Reopen source and output in fresh processes bracketed by healthy controls; record errors or repairs, tree/link state, suppression and all available semantic measurements.",
+      "Repeat comparison after reopening: Compare mesh bounds, triangle count, closure and enclosed signed volume when computable; record mesh versus solid and lost history. A missing owner, wrong extent, empty result or unexpected repair differs from the healthy control."
+    ],
+    "driving_edit": [
+      "Change source width from w to w+3 mm when w is at most 57 mm, or to w-3 mm otherwise; rebuild and save a new revision without overwriting the pristine source.",
+      "Record the edited driving value, source hash, tree and rebuild state; do not treat editing a static exported artifact as preservation."
+    ],
+    "recompute": [
+      "Regenerate, import or republish the edited source using the scoped flow and reopen the result; static artifacts need not update automatically.",
+      "Compare actual width, extents, body or object count, domain-specific content and rebuild/update diagnostics with a separately prepared healthy source at the edited width.",
+      "Where supported, suppress the imported node or relevant source feature, record the visible body/node change, then unsuppress and rebuild; otherwise record the unsupported operation."
+    ],
+    "restore": [
+      "Restore source width w, rebuild and repeat the appropriate export, import or publication.",
+      "Save and reopen; compare geometry or visible content, tree and diagnostics with the original w baseline and both controls; record any mismatch."
+    ],
+    "evidence": {
+      "measured": [],
+      "proposed": [
+        "No checked-in scope-specific measurement was identified for this draft; no proposed outcome is vendor acceptance evidence.",
+        "For the source block, volume is 143*w mm^3 and centroid is [w/2,5.5,6.5] mm at identity placement. For mesh compare bounds and topology; compare signed enclosed volume only if closed and consistently oriented. Report missing unit and history semantics.",
+        "Propose 0.001 mm absolute length and 1e-6 relative volume tolerances for exact-solid comparisons; mesh and presentation comparisons require independently measured tolerances.",
+        "Catalogue acceptance obligations: Revision-bound source and output hashes and explicit scope. | Preserve owners, references, units, placement, constraints and live dependencies. | Three distinctive cases plus held-out and invalid cases where meaningful. | Offline conversion without CAD runtime, vendor kernel, network or donor bytes. | Target application checks with healthy controls, feature tree and geometry or domain semantics. | Driving edit, recompute and restore, including suppression and diagnostics. | Bounded alpha and strict lossless qualification remain separate."
+      ]
+    },
+    "unresolved_questions": [
+      "API member unresolved; identify version-specific authoring, import/export, measurement and link operations from cited evidence before automation.",
+      "Which catalogue axes are supported, inapplicable or mutually exclusive for this scope?",
+      "What measured tolerances, legal limits, diagnostics and strict-lossless boundaries do controlled trials establish?",
+      "How are units inferred and which import modes and tessellation settings are available?",
+      "Open PR 644 adds discovery tooling, not this checked-in recipe; how should the draft be registered without duplicating discovery ownership?"
+    ]
+  },
+  "family:interchange:obj-import": {
+    "status": "unverified",
+    "name": "OBJ import",
+    "prerequisites": [
+      "family:document",
+      "family:assembly",
+      "family:properties"
+    ],
+    "setup": [
+      "All ranges, options and outcomes below are proposed, not measured or established legal domains. Record application/build/locale, generator revision, exact options, declared scope and source/output hashes.",
+      "Create a fresh block anchored at the origin with a driving width w, height 11 mm and depth 13 mm in right-handed XYZ; for a 2D-only scope use a w by 11 mm sketch or drawing view. Save and hash the pristine source after close.",
+      "Import an independently authored triangulated OBJ block into a new native document; do not assume OBJ export.",
+      "Record source mesh vertices and faces, chosen scale and optional material references; separately examine missing companion material data.",
+      "The catalogue lists research axes format version, units, coordinate system, tolerance, assembly structure, PMI, mesh versus BREP, link update; probe each independently, record inapplicability or refusal, and do not assume all combinations are supported.",
+      "Measure a healthy control in fresh processes before and after each candidate batch; discard a batch if either fails. Record tree and suppression, owners, references, units, placement, warnings and rebuild state where exposed.",
+      "Separate offline conversion from vendor-oracle inspection: conversion must run without CAD runtime, vendor kernel, network or donor bytes. Keep bounded geometry or presentation checks separate from strict lossless qualification."
+    ],
+    "controls": [
+      {
+        "name": "width_mm",
+        "unit": "mm",
+        "min": 10,
+        "max": 60,
+        "default": 17,
+        "notes": "Proposed inclusive study interval, not an application limit; w is source block or rectangle width."
+      }
+    ],
+    "examples": [
+      {
+        "id": "lower-bound",
+        "values": {
+          "width_mm": 10
+        },
+        "why_distinctive": "Proposed lower study bound: source block volume 1430 mm^3, centroid x=5 mm, or a 10 by 11 mm rectangle."
+      },
+      {
+        "id": "interior-prime",
+        "values": {
+          "width_mm": 29
+        },
+        "why_distinctive": "Proposed interior case: source block volume 4147 mm^3, centroid x=14.5 mm, or a 29 by 11 mm rectangle."
+      },
+      {
+        "id": "upper-bound",
+        "values": {
+          "width_mm": 60
+        },
+        "why_distinctive": "Proposed upper study bound: source block volume 8580 mm^3, centroid x=30 mm, or a 60 by 11 mm rectangle."
+      }
+    ],
+    "holdout": {
+      "id": "independent-prime",
+      "values": {
+        "width_mm": 37
+      },
+      "why_independent": "37 mm differs from all examples and is not a pairwise midpoint; seal the source and manifest before inspecting outputs or deriving rules."
+    },
+    "invalid": {
+      "id": "negative-width",
+      "values": {
+        "width_mm": -3
+      },
+      "why_invalid": "Negative width lies outside the proposed inclusive 10–60 mm study interval and cannot form this block."
+    },
+    "expected_refusal": "Reject the invalid source width with a visible diagnostic before replacing a destination; preserve the source and existing destination. A healthy in-range control produces the scoped artifact and observable geometry or page. Separately examine truncated or missing input for import stages.",
+    "saved_observations": [
+      "Compare imported bounds, triangle count and closure, plus material assignment or missing-resource diagnostics.",
+      "For mesh compare bounds and topology; compare signed enclosed volume only if closed and consistently oriented. Report missing unit and history semantics.",
+      "Save and close source and output; record hashes, nodes, suppression, units, named references and diagnostics. Missing output, an empty native model, wrong placement or unreported loss differs from the healthy control.",
+      "Record unsupported and absent dependencies. A static export or geometry-only import is not proof of editable history or strict losslessness."
+    ],
+    "reopened_observations": [
+      "Reopen source and output in fresh processes bracketed by healthy controls; record errors or repairs, tree/link state, suppression and all available semantic measurements.",
+      "Repeat comparison after reopening: Compare imported bounds, triangle count and closure, plus material assignment or missing-resource diagnostics. A missing owner, wrong extent, empty result or unexpected repair differs from the healthy control."
+    ],
+    "driving_edit": [
+      "Change source width from w to w+3 mm when w is at most 57 mm, or to w-3 mm otherwise; rebuild and save a new revision without overwriting the pristine source.",
+      "Record the edited driving value, source hash, tree and rebuild state; do not treat editing a static exported artifact as preservation."
+    ],
+    "recompute": [
+      "Regenerate, import or republish the edited source using the scoped flow and reopen the result; static artifacts need not update automatically.",
+      "Compare actual width, extents, body or object count, domain-specific content and rebuild/update diagnostics with a separately prepared healthy source at the edited width.",
+      "Where supported, suppress the imported node or relevant source feature, record the visible body/node change, then unsuppress and rebuild; otherwise record the unsupported operation."
+    ],
+    "restore": [
+      "Restore source width w, rebuild and repeat the appropriate export, import or publication.",
+      "Save and reopen; compare geometry or visible content, tree and diagnostics with the original w baseline and both controls; record any mismatch."
+    ],
+    "evidence": {
+      "measured": [],
+      "proposed": [
+        "No checked-in scope-specific measurement was identified for this draft; no proposed outcome is vendor acceptance evidence.",
+        "For the source block, volume is 143*w mm^3 and centroid is [w/2,5.5,6.5] mm at identity placement. For mesh compare bounds and topology; compare signed enclosed volume only if closed and consistently oriented. Report missing unit and history semantics.",
+        "Propose 0.001 mm absolute length and 1e-6 relative volume tolerances for exact-solid comparisons; mesh and presentation comparisons require independently measured tolerances.",
+        "Catalogue acceptance obligations: Revision-bound source and output hashes and explicit scope. | Preserve owners, references, units, placement, constraints and live dependencies. | Three distinctive cases plus held-out and invalid cases where meaningful. | Offline conversion without CAD runtime, vendor kernel, network or donor bytes. | Target application checks with healthy controls, feature tree and geometry or domain semantics. | Driving edit, recompute and restore, including suppression and diagnostics. | Bounded alpha and strict lossless qualification remain separate."
+      ]
+    },
+    "unresolved_questions": [
+      "API member unresolved; identify version-specific authoring, import/export, measurement and link operations from cited evidence before automation.",
+      "Which catalogue axes are supported, inapplicable or mutually exclusive for this scope?",
+      "What measured tolerances, legal limits, diagnostics and strict-lossless boundaries do controlled trials establish?",
+      "Which groups, material sidecars, coordinate conventions and unit scales are preserved?",
+      "Open PR 644 adds discovery tooling, not this checked-in recipe; how should the draft be registered without duplicating discovery ownership?"
+    ]
+  },
+  "family:interchange:ply-import-export": {
+    "status": "unverified",
+    "name": "PLY import export",
+    "prerequisites": [
+      "family:document",
+      "family:assembly",
+      "family:properties"
+    ],
+    "setup": [
+      "All ranges, options and outcomes below are proposed, not measured or established legal domains. Record application/build/locale, generator revision, exact options, declared scope and source/output hashes.",
+      "Create a fresh block anchored at the origin with a driving width w, height 11 mm and depth 13 mm in right-handed XYZ; for a 2D-only scope use a w by 11 mm sketch or drawing view. Save and hash the pristine source after close.",
+      "Import an independently authored PLY block; only if offered, export a separate native block to PLY and reimport it.",
+      "Probe encodings and per-vertex or per-face attributes; record unavailability rather than assuming either direction.",
+      "The catalogue lists research axes format version, units, coordinate system, tolerance, assembly structure, PMI, mesh versus BREP, link update; probe each independently, record inapplicability or refusal, and do not assume all combinations are supported.",
+      "Measure a healthy control in fresh processes before and after each candidate batch; discard a batch if either fails. Record tree and suppression, owners, references, units, placement, warnings and rebuild state where exposed.",
+      "Separate offline conversion from vendor-oracle inspection: conversion must run without CAD runtime, vendor kernel, network or donor bytes. Keep bounded geometry or presentation checks separate from strict lossless qualification."
+    ],
+    "controls": [
+      {
+        "name": "width_mm",
+        "unit": "mm",
+        "min": 10,
+        "max": 60,
+        "default": 17,
+        "notes": "Proposed inclusive study interval, not an application limit; w is source block or rectangle width."
+      }
+    ],
+    "examples": [
+      {
+        "id": "lower-bound",
+        "values": {
+          "width_mm": 10
+        },
+        "why_distinctive": "Proposed lower study bound: source block volume 1430 mm^3, centroid x=5 mm, or a 10 by 11 mm rectangle."
+      },
+      {
+        "id": "interior-prime",
+        "values": {
+          "width_mm": 29
+        },
+        "why_distinctive": "Proposed interior case: source block volume 4147 mm^3, centroid x=14.5 mm, or a 29 by 11 mm rectangle."
+      },
+      {
+        "id": "upper-bound",
+        "values": {
+          "width_mm": 60
+        },
+        "why_distinctive": "Proposed upper study bound: source block volume 8580 mm^3, centroid x=30 mm, or a 60 by 11 mm rectangle."
+      }
+    ],
+    "holdout": {
+      "id": "independent-prime",
+      "values": {
+        "width_mm": 37
+      },
+      "why_independent": "37 mm differs from all examples and is not a pairwise midpoint; seal the source and manifest before inspecting outputs or deriving rules."
+    },
+    "invalid": {
+      "id": "negative-width",
+      "values": {
+        "width_mm": -3
+      },
+      "why_invalid": "Negative width lies outside the proposed inclusive 10–60 mm study interval and cannot form this block."
+    },
+    "expected_refusal": "Reject the invalid source width with a visible diagnostic before replacing a destination; preserve the source and existing destination. A healthy in-range control produces the scoped artifact and observable geometry or page. Separately examine truncated or missing input for import stages.",
+    "saved_observations": [
+      "Compare mesh bounds, vertex and face counts, closure and any exposed colors.",
+      "For mesh compare bounds and topology; compare signed enclosed volume only if closed and consistently oriented. Report missing unit and history semantics.",
+      "Save and close source and output; record hashes, nodes, suppression, units, named references and diagnostics. Missing output, an empty native model, wrong placement or unreported loss differs from the healthy control.",
+      "Record unsupported and absent dependencies. A static export or geometry-only import is not proof of editable history or strict losslessness."
+    ],
+    "reopened_observations": [
+      "Reopen source and output in fresh processes bracketed by healthy controls; record errors or repairs, tree/link state, suppression and all available semantic measurements.",
+      "Repeat comparison after reopening: Compare mesh bounds, vertex and face counts, closure and any exposed colors. A missing owner, wrong extent, empty result or unexpected repair differs from the healthy control."
+    ],
+    "driving_edit": [
+      "Change source width from w to w+3 mm when w is at most 57 mm, or to w-3 mm otherwise; rebuild and save a new revision without overwriting the pristine source.",
+      "Record the edited driving value, source hash, tree and rebuild state; do not treat editing a static exported artifact as preservation."
+    ],
+    "recompute": [
+      "Regenerate, import or republish the edited source using the scoped flow and reopen the result; static artifacts need not update automatically.",
+      "Compare actual width, extents, body or object count, domain-specific content and rebuild/update diagnostics with a separately prepared healthy source at the edited width.",
+      "Where supported, suppress the imported node or relevant source feature, record the visible body/node change, then unsuppress and rebuild; otherwise record the unsupported operation."
+    ],
+    "restore": [
+      "Restore source width w, rebuild and repeat the appropriate export, import or publication.",
+      "Save and reopen; compare geometry or visible content, tree and diagnostics with the original w baseline and both controls; record any mismatch."
+    ],
+    "evidence": {
+      "measured": [],
+      "proposed": [
+        "No checked-in scope-specific measurement was identified for this draft; no proposed outcome is vendor acceptance evidence.",
+        "For the source block, volume is 143*w mm^3 and centroid is [w/2,5.5,6.5] mm at identity placement. For mesh compare bounds and topology; compare signed enclosed volume only if closed and consistently oriented. Report missing unit and history semantics.",
+        "Propose 0.001 mm absolute length and 1e-6 relative volume tolerances for exact-solid comparisons; mesh and presentation comparisons require independently measured tolerances.",
+        "Catalogue acceptance obligations: Revision-bound source and output hashes and explicit scope. | Preserve owners, references, units, placement, constraints and live dependencies. | Three distinctive cases plus held-out and invalid cases where meaningful. | Offline conversion without CAD runtime, vendor kernel, network or donor bytes. | Target application checks with healthy controls, feature tree and geometry or domain semantics. | Driving edit, recompute and restore, including suppression and diagnostics. | Bounded alpha and strict lossless qualification remain separate."
+      ]
+    },
+    "unresolved_questions": [
+      "API member unresolved; identify version-specific authoring, import/export, measurement and link operations from cited evidence before automation.",
+      "Which catalogue axes are supported, inapplicable or mutually exclusive for this scope?",
+      "What measured tolerances, legal limits, diagnostics and strict-lossless boundaries do controlled trials establish?",
+      "Are both directions offered and which encodings, unit scales and attributes survive?",
+      "Open PR 644 adds discovery tooling, not this checked-in recipe; how should the draft be registered without duplicating discovery ownership?"
+    ]
+  },
+  "family:interchange:three-mf-import-export": {
+    "status": "unverified",
+    "name": "Three MF import export",
+    "prerequisites": [
+      "family:document",
+      "family:assembly",
+      "family:properties"
+    ],
+    "setup": [
+      "All ranges, options and outcomes below are proposed, not measured or established legal domains. Record application/build/locale, generator revision, exact options, declared scope and source/output hashes.",
+      "Create a fresh block anchored at the origin with a driving width w, height 11 mm and depth 13 mm in right-handed XYZ; for a 2D-only scope use a w by 11 mm sketch or drawing view. Save and hash the pristine source after close.",
+      "Export the block to 3MF and import it separately if both actions are offered; also import an independently authored package.",
+      "Probe package units, instances, transforms and materials on separate marked specimens.",
+      "The catalogue lists research axes format version, units, coordinate system, tolerance, assembly structure, PMI, mesh versus BREP, link update; probe each independently, record inapplicability or refusal, and do not assume all combinations are supported.",
+      "Measure a healthy control in fresh processes before and after each candidate batch; discard a batch if either fails. Record tree and suppression, owners, references, units, placement, warnings and rebuild state where exposed.",
+      "Separate offline conversion from vendor-oracle inspection: conversion must run without CAD runtime, vendor kernel, network or donor bytes. Keep bounded geometry or presentation checks separate from strict lossless qualification."
+    ],
+    "controls": [
+      {
+        "name": "width_mm",
+        "unit": "mm",
+        "min": 10,
+        "max": 60,
+        "default": 17,
+        "notes": "Proposed inclusive study interval, not an application limit; w is source block or rectangle width."
+      }
+    ],
+    "examples": [
+      {
+        "id": "lower-bound",
+        "values": {
+          "width_mm": 10
+        },
+        "why_distinctive": "Proposed lower study bound: source block volume 1430 mm^3, centroid x=5 mm, or a 10 by 11 mm rectangle."
+      },
+      {
+        "id": "interior-prime",
+        "values": {
+          "width_mm": 29
+        },
+        "why_distinctive": "Proposed interior case: source block volume 4147 mm^3, centroid x=14.5 mm, or a 29 by 11 mm rectangle."
+      },
+      {
+        "id": "upper-bound",
+        "values": {
+          "width_mm": 60
+        },
+        "why_distinctive": "Proposed upper study bound: source block volume 8580 mm^3, centroid x=30 mm, or a 60 by 11 mm rectangle."
+      }
+    ],
+    "holdout": {
+      "id": "independent-prime",
+      "values": {
+        "width_mm": 37
+      },
+      "why_independent": "37 mm differs from all examples and is not a pairwise midpoint; seal the source and manifest before inspecting outputs or deriving rules."
+    },
+    "invalid": {
+      "id": "negative-width",
+      "values": {
+        "width_mm": -3
+      },
+      "why_invalid": "Negative width lies outside the proposed inclusive 10–60 mm study interval and cannot form this block."
+    },
+    "expected_refusal": "Reject the invalid source width with a visible diagnostic before replacing a destination; preserve the source and existing destination. A healthy in-range control produces the scoped artifact and observable geometry or page. Separately examine truncated or missing input for import stages.",
+    "saved_observations": [
+      "Compare object or body count, package units, transform, bounds and exposed material assignments.",
+      "For mesh compare bounds and topology; compare signed enclosed volume only if closed and consistently oriented. Report missing unit and history semantics.",
+      "Save and close source and output; record hashes, nodes, suppression, units, named references and diagnostics. Missing output, an empty native model, wrong placement or unreported loss differs from the healthy control.",
+      "Record unsupported and absent dependencies. A static export or geometry-only import is not proof of editable history or strict losslessness."
+    ],
+    "reopened_observations": [
+      "Reopen source and output in fresh processes bracketed by healthy controls; record errors or repairs, tree/link state, suppression and all available semantic measurements.",
+      "Repeat comparison after reopening: Compare object or body count, package units, transform, bounds and exposed material assignments. A missing owner, wrong extent, empty result or unexpected repair differs from the healthy control."
+    ],
+    "driving_edit": [
+      "Change source width from w to w+3 mm when w is at most 57 mm, or to w-3 mm otherwise; rebuild and save a new revision without overwriting the pristine source.",
+      "Record the edited driving value, source hash, tree and rebuild state; do not treat editing a static exported artifact as preservation."
+    ],
+    "recompute": [
+      "Regenerate, import or republish the edited source using the scoped flow and reopen the result; static artifacts need not update automatically.",
+      "Compare actual width, extents, body or object count, domain-specific content and rebuild/update diagnostics with a separately prepared healthy source at the edited width.",
+      "Where supported, suppress the imported node or relevant source feature, record the visible body/node change, then unsuppress and rebuild; otherwise record the unsupported operation."
+    ],
+    "restore": [
+      "Restore source width w, rebuild and repeat the appropriate export, import or publication.",
+      "Save and reopen; compare geometry or visible content, tree and diagnostics with the original w baseline and both controls; record any mismatch."
+    ],
+    "evidence": {
+      "measured": [],
+      "proposed": [
+        "No checked-in scope-specific measurement was identified for this draft; no proposed outcome is vendor acceptance evidence.",
+        "For the source block, volume is 143*w mm^3 and centroid is [w/2,5.5,6.5] mm at identity placement. For mesh compare bounds and topology; compare signed enclosed volume only if closed and consistently oriented. Report missing unit and history semantics.",
+        "Propose 0.001 mm absolute length and 1e-6 relative volume tolerances for exact-solid comparisons; mesh and presentation comparisons require independently measured tolerances.",
+        "Catalogue acceptance obligations: Revision-bound source and output hashes and explicit scope. | Preserve owners, references, units, placement, constraints and live dependencies. | Three distinctive cases plus held-out and invalid cases where meaningful. | Offline conversion without CAD runtime, vendor kernel, network or donor bytes. | Target application checks with healthy controls, feature tree and geometry or domain semantics. | Driving edit, recompute and restore, including suppression and diagnostics. | Bounded alpha and strict lossless qualification remain separate."
+      ]
+    },
+    "unresolved_questions": [
+      "API member unresolved; identify version-specific authoring, import/export, measurement and link operations from cited evidence before automation.",
+      "Which catalogue axes are supported, inapplicable or mutually exclusive for this scope?",
+      "What measured tolerances, legal limits, diagnostics and strict-lossless boundaries do controlled trials establish?",
+      "Which units, instances, transforms and materials survive and which target modes exist?",
+      "Open PR 644 adds discovery tooling, not this checked-in recipe; how should the draft be registered without duplicating discovery ownership?"
+    ]
+  },
+  "family:interchange:ifc-export": {
+    "status": "unverified",
+    "name": "IFC export",
+    "prerequisites": [
+      "family:document",
+      "family:assembly",
+      "family:properties"
+    ],
+    "setup": [
+      "All ranges, options and outcomes below are proposed, not measured or established legal domains. Record application/build/locale, generator revision, exact options, declared scope and source/output hashes.",
+      "Create a fresh block anchored at the origin with a driving width w, height 11 mm and depth 13 mm in right-handed XYZ; for a 2D-only scope use a w by 11 mm sketch or drawing view. Save and hash the pristine source after close.",
+      "Export a native block to IFC when offered, then inspect it in a separate IFC-capable target.",
+      "Probe available schema versions, units, classification and placement on separate marked specimens.",
+      "The catalogue lists research axes format version, units, coordinate system, tolerance, assembly structure, PMI, mesh versus BREP, link update; probe each independently, record inapplicability or refusal, and do not assume all combinations are supported.",
+      "Measure a healthy control in fresh processes before and after each candidate batch; discard a batch if either fails. Record tree and suppression, owners, references, units, placement, warnings and rebuild state where exposed.",
+      "Separate offline conversion from vendor-oracle inspection: conversion must run without CAD runtime, vendor kernel, network or donor bytes. Keep bounded geometry or presentation checks separate from strict lossless qualification."
+    ],
+    "controls": [
+      {
+        "name": "width_mm",
+        "unit": "mm",
+        "min": 10,
+        "max": 60,
+        "default": 17,
+        "notes": "Proposed inclusive study interval, not an application limit; w is source block or rectangle width."
+      }
+    ],
+    "examples": [
+      {
+        "id": "lower-bound",
+        "values": {
+          "width_mm": 10
+        },
+        "why_distinctive": "Proposed lower study bound: source block volume 1430 mm^3, centroid x=5 mm, or a 10 by 11 mm rectangle."
+      },
+      {
+        "id": "interior-prime",
+        "values": {
+          "width_mm": 29
+        },
+        "why_distinctive": "Proposed interior case: source block volume 4147 mm^3, centroid x=14.5 mm, or a 29 by 11 mm rectangle."
+      },
+      {
+        "id": "upper-bound",
+        "values": {
+          "width_mm": 60
+        },
+        "why_distinctive": "Proposed upper study bound: source block volume 8580 mm^3, centroid x=30 mm, or a 60 by 11 mm rectangle."
+      }
+    ],
+    "holdout": {
+      "id": "independent-prime",
+      "values": {
+        "width_mm": 37
+      },
+      "why_independent": "37 mm differs from all examples and is not a pairwise midpoint; seal the source and manifest before inspecting outputs or deriving rules."
+    },
+    "invalid": {
+      "id": "negative-width",
+      "values": {
+        "width_mm": -3
+      },
+      "why_invalid": "Negative width lies outside the proposed inclusive 10–60 mm study interval and cannot form this block."
+    },
+    "expected_refusal": "Reject the invalid source width with a visible diagnostic before replacing a destination; preserve the source and existing destination. A healthy in-range control produces the scoped artifact and observable geometry or page. Separately examine truncated or missing input for import stages.",
+    "saved_observations": [
+      "Compare exported object count, placement, bounds and classification/property values in the receiving application.",
+      "Compare the target's exposed geometry, properties and visible dimensions; do not infer editable native features.",
+      "Save and close source and output; record hashes, nodes, suppression, units, named references and diagnostics. Missing output, an empty native model, wrong placement or unreported loss differs from the healthy control.",
+      "Record unsupported and absent dependencies. A static export or geometry-only import is not proof of editable history or strict losslessness."
+    ],
+    "reopened_observations": [
+      "Reopen source and output in fresh processes bracketed by healthy controls; record errors or repairs, tree/link state, suppression and all available semantic measurements.",
+      "Repeat comparison after reopening: Compare exported object count, placement, bounds and classification/property values in the receiving application. A missing owner, wrong extent, empty result or unexpected repair differs from the healthy control."
+    ],
+    "driving_edit": [
+      "Change source width from w to w+3 mm when w is at most 57 mm, or to w-3 mm otherwise; rebuild and save a new revision without overwriting the pristine source.",
+      "Record the edited driving value, source hash, tree and rebuild state; do not treat editing a static exported artifact as preservation."
+    ],
+    "recompute": [
+      "Regenerate, import or republish the edited source using the scoped flow and reopen the result; static artifacts need not update automatically.",
+      "Compare actual width, extents, body or object count, domain-specific content and rebuild/update diagnostics with a separately prepared healthy source at the edited width.",
+      "Where supported, suppress the imported node or relevant source feature, record the visible body/node change, then unsuppress and rebuild; otherwise record the unsupported operation."
+    ],
+    "restore": [
+      "Restore source width w, rebuild and repeat the appropriate export, import or publication.",
+      "Save and reopen; compare geometry or visible content, tree and diagnostics with the original w baseline and both controls; record any mismatch."
+    ],
+    "evidence": {
+      "measured": [],
+      "proposed": [
+        "No checked-in scope-specific measurement was identified for this draft; no proposed outcome is vendor acceptance evidence.",
+        "For the source block, volume is 143*w mm^3 and centroid is [w/2,5.5,6.5] mm at identity placement. Compare the target's exposed geometry, properties and visible dimensions; do not infer editable native features.",
+        "Propose 0.001 mm absolute length and 1e-6 relative volume tolerances for exact-solid comparisons; mesh and presentation comparisons require independently measured tolerances.",
+        "Catalogue acceptance obligations: Revision-bound source and output hashes and explicit scope. | Preserve owners, references, units, placement, constraints and live dependencies. | Three distinctive cases plus held-out and invalid cases where meaningful. | Offline conversion without CAD runtime, vendor kernel, network or donor bytes. | Target application checks with healthy controls, feature tree and geometry or domain semantics. | Driving edit, recompute and restore, including suppression and diagnostics. | Bounded alpha and strict lossless qualification remain separate."
+      ]
+    },
+    "unresolved_questions": [
+      "API member unresolved; identify version-specific authoring, import/export, measurement and link operations from cited evidence before automation.",
+      "Which catalogue axes are supported, inapplicable or mutually exclusive for this scope?",
+      "What measured tolerances, legal limits, diagnostics and strict-lossless boundaries do controlled trials establish?",
+      "Which schemas, classification mappings, units and representations are available?",
+      "Open PR 644 adds discovery tooling, not this checked-in recipe; how should the draft be registered without duplicating discovery ownership?"
+    ]
+  },
+  "family:interchange:pdf-export": {
+    "status": "unverified",
+    "name": "PDF export",
+    "prerequisites": [
+      "family:document",
+      "family:assembly",
+      "family:properties"
+    ],
+    "setup": [
+      "All ranges, options and outcomes below are proposed, not measured or established legal domains. Record application/build/locale, generator revision, exact options, declared scope and source/output hashes.",
+      "Create a fresh block anchored at the origin with a driving width w, height 11 mm and depth 13 mm in right-handed XYZ; for a 2D-only scope use a w by 11 mm sketch or drawing view. Save and hash the pristine source after close.",
+      "Create a drawing view and width dimension of the block, export to PDF and inspect it in an independent PDF viewer.",
+      "Probe sheet size, scale, selection, text and visible geometry; investigate 3D publication only as a separately supported mode.",
+      "The catalogue lists research axes format version, units, coordinate system, tolerance, assembly structure, PMI, mesh versus BREP, link update; probe each independently, record inapplicability or refusal, and do not assume all combinations are supported.",
+      "Measure a healthy control in fresh processes before and after each candidate batch; discard a batch if either fails. Record tree and suppression, owners, references, units, placement, warnings and rebuild state where exposed.",
+      "Separate offline conversion from vendor-oracle inspection: conversion must run without CAD runtime, vendor kernel, network or donor bytes. Keep bounded geometry or presentation checks separate from strict lossless qualification."
+    ],
+    "controls": [
+      {
+        "name": "width_mm",
+        "unit": "mm",
+        "min": 10,
+        "max": 60,
+        "default": 17,
+        "notes": "Proposed inclusive study interval, not an application limit; w is source block or rectangle width."
+      }
+    ],
+    "examples": [
+      {
+        "id": "lower-bound",
+        "values": {
+          "width_mm": 10
+        },
+        "why_distinctive": "Proposed lower study bound: source block volume 1430 mm^3, centroid x=5 mm, or a 10 by 11 mm rectangle."
+      },
+      {
+        "id": "interior-prime",
+        "values": {
+          "width_mm": 29
+        },
+        "why_distinctive": "Proposed interior case: source block volume 4147 mm^3, centroid x=14.5 mm, or a 29 by 11 mm rectangle."
+      },
+      {
+        "id": "upper-bound",
+        "values": {
+          "width_mm": 60
+        },
+        "why_distinctive": "Proposed upper study bound: source block volume 8580 mm^3, centroid x=30 mm, or a 60 by 11 mm rectangle."
+      }
+    ],
+    "holdout": {
+      "id": "independent-prime",
+      "values": {
+        "width_mm": 37
+      },
+      "why_independent": "37 mm differs from all examples and is not a pairwise midpoint; seal the source and manifest before inspecting outputs or deriving rules."
+    },
+    "invalid": {
+      "id": "negative-width",
+      "values": {
+        "width_mm": -3
+      },
+      "why_invalid": "Negative width lies outside the proposed inclusive 10–60 mm study interval and cannot form this block."
+    },
+    "expected_refusal": "Reject the invalid source width with a visible diagnostic before replacing a destination; preserve the source and existing destination. A healthy in-range control produces the scoped artifact and observable geometry or page. Separately examine truncated or missing input for import stages.",
+    "saved_observations": [
+      "Compare page count, view outline, dimension text and sheet scale; do not claim editable CAD features from the PDF.",
+      "For 2D compare rectangle bounds or the drawing view, dimension text and page; do not use 3D volume for the exported drawing.",
+      "Save and close source and output; record hashes, nodes, suppression, units, named references and diagnostics. Missing output, an empty native model, wrong placement or unreported loss differs from the healthy control.",
+      "Record unsupported and absent dependencies. A static export or geometry-only import is not proof of editable history or strict losslessness."
+    ],
+    "reopened_observations": [
+      "Reopen source and output in fresh processes bracketed by healthy controls; record errors or repairs, tree/link state, suppression and all available semantic measurements.",
+      "Repeat comparison after reopening: Compare page count, view outline, dimension text and sheet scale; do not claim editable CAD features from the PDF. A missing owner, wrong extent, empty result or unexpected repair differs from the healthy control."
+    ],
+    "driving_edit": [
+      "Change source width from w to w+3 mm when w is at most 57 mm, or to w-3 mm otherwise; rebuild and save a new revision without overwriting the pristine source.",
+      "Record the edited driving value, source hash, tree and rebuild state; do not treat editing a static exported artifact as preservation."
+    ],
+    "recompute": [
+      "Regenerate, import or republish the edited source using the scoped flow and reopen the result; static artifacts need not update automatically.",
+      "Compare actual width, extents, body or object count, domain-specific content and rebuild/update diagnostics with a separately prepared healthy source at the edited width.",
+      "Where supported, suppress the imported node or relevant source feature, record the visible body/node change, then unsuppress and rebuild; otherwise record the unsupported operation."
+    ],
+    "restore": [
+      "Restore source width w, rebuild and repeat the appropriate export, import or publication.",
+      "Save and reopen; compare geometry or visible content, tree and diagnostics with the original w baseline and both controls; record any mismatch."
+    ],
+    "evidence": {
+      "measured": [],
+      "proposed": [
+        "No checked-in scope-specific measurement was identified for this draft; no proposed outcome is vendor acceptance evidence.",
+        "For the source block, volume is 143*w mm^3 and centroid is [w/2,5.5,6.5] mm at identity placement. For 2D compare rectangle bounds or the drawing view, dimension text and page; do not use 3D volume for the exported drawing.",
+        "Propose 0.001 mm absolute length and 1e-6 relative volume tolerances for exact-solid comparisons; mesh and presentation comparisons require independently measured tolerances.",
+        "Catalogue acceptance obligations: Revision-bound source and output hashes and explicit scope. | Preserve owners, references, units, placement, constraints and live dependencies. | Three distinctive cases plus held-out and invalid cases where meaningful. | Offline conversion without CAD runtime, vendor kernel, network or donor bytes. | Target application checks with healthy controls, feature tree and geometry or domain semantics. | Driving edit, recompute and restore, including suppression and diagnostics. | Bounded alpha and strict lossless qualification remain separate."
+      ]
+    },
+    "unresolved_questions": [
+      "API member unresolved; identify version-specific authoring, import/export, measurement and link operations from cited evidence before automation.",
+      "Which catalogue axes are supported, inapplicable or mutually exclusive for this scope?",
+      "What measured tolerances, legal limits, diagnostics and strict-lossless boundaries do controlled trials establish?",
+      "Which sheet, scale, font and annotation options survive, and is a 3D mode available?",
+      "Open PR 644 adds discovery tooling, not this checked-in recipe; how should the draft be registered without duplicating discovery ownership?"
+    ]
+  },
+  "family:interchange:edrawings-publication": {
+    "status": "unverified",
+    "name": "eDrawings publication",
+    "prerequisites": [
+      "family:document",
+      "family:assembly",
+      "family:properties"
+    ],
+    "setup": [
+      "All ranges, options and outcomes below are proposed, not measured or established legal domains. Record application/build/locale, generator revision, exact options, declared scope and source/output hashes.",
+      "Create a fresh block anchored at the origin with a driving width w, height 11 mm and depth 13 mm in right-handed XYZ; for a 2D-only scope use a w by 11 mm sketch or drawing view. Save and hash the pristine source after close.",
+      "Publish the native part to an eDrawings artifact if offered and open it in an independent viewer.",
+      "Probe configuration, review settings and visibility on a separate assembly without presuming editable history.",
+      "The catalogue lists research axes format version, units, coordinate system, tolerance, assembly structure, PMI, mesh versus BREP, link update; probe each independently, record inapplicability or refusal, and do not assume all combinations are supported.",
+      "Measure a healthy control in fresh processes before and after each candidate batch; discard a batch if either fails. Record tree and suppression, owners, references, units, placement, warnings and rebuild state where exposed.",
+      "Separate offline conversion from vendor-oracle inspection: conversion must run without CAD runtime, vendor kernel, network or donor bytes. Keep bounded geometry or presentation checks separate from strict lossless qualification."
+    ],
+    "controls": [
+      {
+        "name": "width_mm",
+        "unit": "mm",
+        "min": 10,
+        "max": 60,
+        "default": 17,
+        "notes": "Proposed inclusive study interval, not an application limit; w is source block or rectangle width."
+      }
+    ],
+    "examples": [
+      {
+        "id": "lower-bound",
+        "values": {
+          "width_mm": 10
+        },
+        "why_distinctive": "Proposed lower study bound: source block volume 1430 mm^3, centroid x=5 mm, or a 10 by 11 mm rectangle."
+      },
+      {
+        "id": "interior-prime",
+        "values": {
+          "width_mm": 29
+        },
+        "why_distinctive": "Proposed interior case: source block volume 4147 mm^3, centroid x=14.5 mm, or a 29 by 11 mm rectangle."
+      },
+      {
+        "id": "upper-bound",
+        "values": {
+          "width_mm": 60
+        },
+        "why_distinctive": "Proposed upper study bound: source block volume 8580 mm^3, centroid x=30 mm, or a 60 by 11 mm rectangle."
+      }
+    ],
+    "holdout": {
+      "id": "independent-prime",
+      "values": {
+        "width_mm": 37
+      },
+      "why_independent": "37 mm differs from all examples and is not a pairwise midpoint; seal the source and manifest before inspecting outputs or deriving rules."
+    },
+    "invalid": {
+      "id": "negative-width",
+      "values": {
+        "width_mm": -3
+      },
+      "why_invalid": "Negative width lies outside the proposed inclusive 10–60 mm study interval and cannot form this block."
+    },
+    "expected_refusal": "Reject the invalid source width with a visible diagnostic before replacing a destination; preserve the source and existing destination. A healthy in-range control produces the scoped artifact and observable geometry or page. Separately examine truncated or missing input for import stages.",
+    "saved_observations": [
+      "Compare visible model or configuration, view orientation, exposed named components and viewer measurements.",
+      "Compare the target's exposed geometry, properties and visible dimensions; do not infer editable native features.",
+      "Save and close source and output; record hashes, nodes, suppression, units, named references and diagnostics. Missing output, an empty native model, wrong placement or unreported loss differs from the healthy control.",
+      "Record unsupported and absent dependencies. A static export or geometry-only import is not proof of editable history or strict losslessness."
+    ],
+    "reopened_observations": [
+      "Reopen source and output in fresh processes bracketed by healthy controls; record errors or repairs, tree/link state, suppression and all available semantic measurements.",
+      "Repeat comparison after reopening: Compare visible model or configuration, view orientation, exposed named components and viewer measurements. A missing owner, wrong extent, empty result or unexpected repair differs from the healthy control."
+    ],
+    "driving_edit": [
+      "Change source width from w to w+3 mm when w is at most 57 mm, or to w-3 mm otherwise; rebuild and save a new revision without overwriting the pristine source.",
+      "Record the edited driving value, source hash, tree and rebuild state; do not treat editing a static exported artifact as preservation."
+    ],
+    "recompute": [
+      "Regenerate, import or republish the edited source using the scoped flow and reopen the result; static artifacts need not update automatically.",
+      "Compare actual width, extents, body or object count, domain-specific content and rebuild/update diagnostics with a separately prepared healthy source at the edited width.",
+      "Where supported, suppress the imported node or relevant source feature, record the visible body/node change, then unsuppress and rebuild; otherwise record the unsupported operation."
+    ],
+    "restore": [
+      "Restore source width w, rebuild and repeat the appropriate export, import or publication.",
+      "Save and reopen; compare geometry or visible content, tree and diagnostics with the original w baseline and both controls; record any mismatch."
+    ],
+    "evidence": {
+      "measured": [],
+      "proposed": [
+        "No checked-in scope-specific measurement was identified for this draft; no proposed outcome is vendor acceptance evidence.",
+        "For the source block, volume is 143*w mm^3 and centroid is [w/2,5.5,6.5] mm at identity placement. Compare the target's exposed geometry, properties and visible dimensions; do not infer editable native features.",
+        "Propose 0.001 mm absolute length and 1e-6 relative volume tolerances for exact-solid comparisons; mesh and presentation comparisons require independently measured tolerances.",
+        "Catalogue acceptance obligations: Revision-bound source and output hashes and explicit scope. | Preserve owners, references, units, placement, constraints and live dependencies. | Three distinctive cases plus held-out and invalid cases where meaningful. | Offline conversion without CAD runtime, vendor kernel, network or donor bytes. | Target application checks with healthy controls, feature tree and geometry or domain semantics. | Driving edit, recompute and restore, including suppression and diagnostics. | Bounded alpha and strict lossless qualification remain separate."
+      ]
+    },
+    "unresolved_questions": [
+      "API member unresolved; identify version-specific authoring, import/export, measurement and link operations from cited evidence before automation.",
+      "Which catalogue axes are supported, inapplicable or mutually exclusive for this scope?",
+      "What measured tolerances, legal limits, diagnostics and strict-lossless boundaries do controlled trials establish?",
+      "Which output versions, configuration visibility and measurement settings are available and retained?",
+      "Open PR 644 adds discovery tooling, not this checked-in recipe; how should the draft be registered without duplicating discovery ownership?"
+    ]
+  },
+  "family:interchange:foreign-cad-import": {
+    "status": "unverified",
+    "name": "Foreign CAD import",
+    "prerequisites": [
+      "family:document",
+      "family:assembly",
+      "family:properties"
+    ],
+    "setup": [
+      "All ranges, options and outcomes below are proposed, not measured or established legal domains. Record application/build/locale, generator revision, exact options, declared scope and source/output hashes.",
+      "Create a fresh block anchored at the origin with a driving width w, height 11 mm and depth 13 mm in right-handed XYZ; for a 2D-only scope use a w by 11 mm sketch or drawing view. Save and hash the pristine source after close.",
+      "Author the same block in an independent foreign CAD application and import its native file into a new target document.",
+      "Probe foreign format, source application version and unit conventions one at a time; distinguish linked interconnect from plain import.",
+      "The catalogue lists research axes format version, units, coordinate system, tolerance, assembly structure, PMI, mesh versus BREP, link update; probe each independently, record inapplicability or refusal, and do not assume all combinations are supported.",
+      "Measure a healthy control in fresh processes before and after each candidate batch; discard a batch if either fails. Record tree and suppression, owners, references, units, placement, warnings and rebuild state where exposed.",
+      "Separate offline conversion from vendor-oracle inspection: conversion must run without CAD runtime, vendor kernel, network or donor bytes. Keep bounded geometry or presentation checks separate from strict lossless qualification."
+    ],
+    "controls": [
+      {
+        "name": "width_mm",
+        "unit": "mm",
+        "min": 10,
+        "max": 60,
+        "default": 17,
+        "notes": "Proposed inclusive study interval, not an application limit; w is source block or rectangle width."
+      }
+    ],
+    "examples": [
+      {
+        "id": "lower-bound",
+        "values": {
+          "width_mm": 10
+        },
+        "why_distinctive": "Proposed lower study bound: source block volume 1430 mm^3, centroid x=5 mm, or a 10 by 11 mm rectangle."
+      },
+      {
+        "id": "interior-prime",
+        "values": {
+          "width_mm": 29
+        },
+        "why_distinctive": "Proposed interior case: source block volume 4147 mm^3, centroid x=14.5 mm, or a 29 by 11 mm rectangle."
+      },
+      {
+        "id": "upper-bound",
+        "values": {
+          "width_mm": 60
+        },
+        "why_distinctive": "Proposed upper study bound: source block volume 8580 mm^3, centroid x=30 mm, or a 60 by 11 mm rectangle."
+      }
+    ],
+    "holdout": {
+      "id": "independent-prime",
+      "values": {
+        "width_mm": 37
+      },
+      "why_independent": "37 mm differs from all examples and is not a pairwise midpoint; seal the source and manifest before inspecting outputs or deriving rules."
+    },
+    "invalid": {
+      "id": "negative-width",
+      "values": {
+        "width_mm": -3
+      },
+      "why_invalid": "Negative width lies outside the proposed inclusive 10–60 mm study interval and cannot form this block."
+    },
+    "expected_refusal": "Reject the invalid source width with a visible diagnostic before replacing a destination; preserve the source and existing destination. A healthy in-range control produces the scoped artifact and observable geometry or page. Separately examine truncated or missing input for import stages.",
+    "saved_observations": [
+      "Record import status, source identity, tree, body count, bounds, volume, centroid and reported losses.",
+      "For an identity-placed closed source block compare count 1, bounds [0,0,0] to [w,11,13] mm, volume 143*w mm^3 and centroid [w/2,5.5,6.5] mm; separately record surfaces or meshes.",
+      "Save and close source and output; record hashes, nodes, suppression, units, named references and diagnostics. Missing output, an empty native model, wrong placement or unreported loss differs from the healthy control.",
+      "Record unsupported and absent dependencies. A static export or geometry-only import is not proof of editable history or strict losslessness."
+    ],
+    "reopened_observations": [
+      "Reopen source and output in fresh processes bracketed by healthy controls; record errors or repairs, tree/link state, suppression and all available semantic measurements.",
+      "Repeat comparison after reopening: Record import status, source identity, tree, body count, bounds, volume, centroid and reported losses. A missing owner, wrong extent, empty result or unexpected repair differs from the healthy control."
+    ],
+    "driving_edit": [
+      "Change source width from w to w+3 mm when w is at most 57 mm, or to w-3 mm otherwise; rebuild and save a new revision without overwriting the pristine source.",
+      "Record the edited driving value, source hash, tree and rebuild state; do not treat editing a static exported artifact as preservation."
+    ],
+    "recompute": [
+      "Regenerate, import or republish the edited source using the scoped flow and reopen the result; static artifacts need not update automatically.",
+      "Compare actual width, extents, body or object count, domain-specific content and rebuild/update diagnostics with a separately prepared healthy source at the edited width.",
+      "Where supported, suppress the imported node or relevant source feature, record the visible body/node change, then unsuppress and rebuild; otherwise record the unsupported operation."
+    ],
+    "restore": [
+      "Restore source width w, rebuild and repeat the appropriate export, import or publication.",
+      "Save and reopen; compare geometry or visible content, tree and diagnostics with the original w baseline and both controls; record any mismatch."
+    ],
+    "evidence": {
+      "measured": [],
+      "proposed": [
+        "No checked-in scope-specific measurement was identified for this draft; no proposed outcome is vendor acceptance evidence.",
+        "For the source block, volume is 143*w mm^3 and centroid is [w/2,5.5,6.5] mm at identity placement. For an identity-placed closed source block compare count 1, bounds [0,0,0] to [w,11,13] mm, volume 143*w mm^3 and centroid [w/2,5.5,6.5] mm; separately record surfaces or meshes.",
+        "Propose 0.001 mm absolute length and 1e-6 relative volume tolerances for exact-solid comparisons; mesh and presentation comparisons require independently measured tolerances.",
+        "Catalogue acceptance obligations: Revision-bound source and output hashes and explicit scope. | Preserve owners, references, units, placement, constraints and live dependencies. | Three distinctive cases plus held-out and invalid cases where meaningful. | Offline conversion without CAD runtime, vendor kernel, network or donor bytes. | Target application checks with healthy controls, feature tree and geometry or domain semantics. | Driving edit, recompute and restore, including suppression and diagnostics. | Bounded alpha and strict lossless qualification remain separate."
+      ]
+    },
+    "unresolved_questions": [
+      "API member unresolved; identify version-specific authoring, import/export, measurement and link operations from cited evidence before automation.",
+      "Which catalogue axes are supported, inapplicable or mutually exclusive for this scope?",
+      "What measured tolerances, legal limits, diagnostics and strict-lossless boundaries do controlled trials establish?",
+      "Which foreign-native formats and versions are eligible and which feature, placement and property owners survive?",
+      "Open PR 246 is a bounded FreeCAD-to-SOLIDWORKS editable-box conversion, not this vendor-import recipe. How should its bounded evidence interact with this independently authored scope?",
+      "Open PR 644 adds discovery tooling, not this checked-in recipe; how should the draft be registered without duplicating discovery ownership?"
+    ]
+  },
+  "family:interchange:imported-feature": {
+    "status": "unverified",
+    "name": "Imported feature",
+    "prerequisites": [
+      "family:document",
+      "family:assembly",
+      "family:properties"
+    ],
+    "setup": [
+      "All ranges, options and outcomes below are proposed, not measured or established legal domains. Record application/build/locale, generator revision, exact options, declared scope and source/output hashes.",
+      "Create a fresh block anchored at the origin with a driving width w, height 11 mm and depth 13 mm in right-handed XYZ; for a 2D-only scope use a w by 11 mm sketch or drawing view. Save and hash the pristine source after close.",
+      "Import an independently authored neutral block into a new native part; identify the resulting imported feature and body owner.",
+      "Probe a clean single-body specimen and a separate multi-body source; keep the neutral source and target distinct and record link settings.",
+      "The catalogue lists research axes format version, units, coordinate system, tolerance, assembly structure, PMI, mesh versus BREP, link update; probe each independently, record inapplicability or refusal, and do not assume all combinations are supported.",
+      "Measure a healthy control in fresh processes before and after each candidate batch; discard a batch if either fails. Record tree and suppression, owners, references, units, placement, warnings and rebuild state where exposed.",
+      "Separate offline conversion from vendor-oracle inspection: conversion must run without CAD runtime, vendor kernel, network or donor bytes. Keep bounded geometry or presentation checks separate from strict lossless qualification."
+    ],
+    "controls": [
+      {
+        "name": "width_mm",
+        "unit": "mm",
+        "min": 10,
+        "max": 60,
+        "default": 17,
+        "notes": "Proposed inclusive study interval, not an application limit; w is source block or rectangle width."
+      }
+    ],
+    "examples": [
+      {
+        "id": "lower-bound",
+        "values": {
+          "width_mm": 10
+        },
+        "why_distinctive": "Proposed lower study bound: source block volume 1430 mm^3, centroid x=5 mm, or a 10 by 11 mm rectangle."
+      },
+      {
+        "id": "interior-prime",
+        "values": {
+          "width_mm": 29
+        },
+        "why_distinctive": "Proposed interior case: source block volume 4147 mm^3, centroid x=14.5 mm, or a 29 by 11 mm rectangle."
+      },
+      {
+        "id": "upper-bound",
+        "values": {
+          "width_mm": 60
+        },
+        "why_distinctive": "Proposed upper study bound: source block volume 8580 mm^3, centroid x=30 mm, or a 60 by 11 mm rectangle."
+      }
+    ],
+    "holdout": {
+      "id": "independent-prime",
+      "values": {
+        "width_mm": 37
+      },
+      "why_independent": "37 mm differs from all examples and is not a pairwise midpoint; seal the source and manifest before inspecting outputs or deriving rules."
+    },
+    "invalid": {
+      "id": "negative-width",
+      "values": {
+        "width_mm": -3
+      },
+      "why_invalid": "Negative width lies outside the proposed inclusive 10–60 mm study interval and cannot form this block."
+    },
+    "expected_refusal": "Reject the invalid source width with a visible diagnostic before replacing a destination; preserve the source and existing destination. A healthy in-range control produces the scoped artifact and observable geometry or page. Separately examine truncated or missing input for import stages.",
+    "saved_observations": [
+      "Record the imported tree node, position, suppression, owned body count, bounds, volume and source or reference indicator.",
+      "For an identity-placed closed source block compare count 1, bounds [0,0,0] to [w,11,13] mm, volume 143*w mm^3 and centroid [w/2,5.5,6.5] mm; separately record surfaces or meshes.",
+      "Save and close source and output; record hashes, nodes, suppression, units, named references and diagnostics. Missing output, an empty native model, wrong placement or unreported loss differs from the healthy control.",
+      "Record unsupported and absent dependencies. A static export or geometry-only import is not proof of editable history or strict losslessness."
+    ],
+    "reopened_observations": [
+      "Reopen source and output in fresh processes bracketed by healthy controls; record errors or repairs, tree/link state, suppression and all available semantic measurements.",
+      "Repeat comparison after reopening: Record the imported tree node, position, suppression, owned body count, bounds, volume and source or reference indicator. A missing owner, wrong extent, empty result or unexpected repair differs from the healthy control."
+    ],
+    "driving_edit": [
+      "Change source width from w to w+3 mm when w is at most 57 mm, or to w-3 mm otherwise; rebuild and save a new revision without overwriting the pristine source.",
+      "Record the edited driving value, source hash, tree and rebuild state; do not treat editing a static exported artifact as preservation."
+    ],
+    "recompute": [
+      "Regenerate, import or republish the edited source using the scoped flow and reopen the result; static artifacts need not update automatically.",
+      "Compare actual width, extents, body or object count, domain-specific content and rebuild/update diagnostics with a separately prepared healthy source at the edited width.",
+      "Where supported, suppress the imported node or relevant source feature, record the visible body/node change, then unsuppress and rebuild; otherwise record the unsupported operation."
+    ],
+    "restore": [
+      "Restore source width w, rebuild and repeat the appropriate export, import or publication.",
+      "Save and reopen; compare geometry or visible content, tree and diagnostics with the original w baseline and both controls; record any mismatch."
+    ],
+    "evidence": {
+      "measured": [],
+      "proposed": [
+        "No checked-in scope-specific measurement was identified for this draft; no proposed outcome is vendor acceptance evidence.",
+        "For the source block, volume is 143*w mm^3 and centroid is [w/2,5.5,6.5] mm at identity placement. For an identity-placed closed source block compare count 1, bounds [0,0,0] to [w,11,13] mm, volume 143*w mm^3 and centroid [w/2,5.5,6.5] mm; separately record surfaces or meshes.",
+        "Propose 0.001 mm absolute length and 1e-6 relative volume tolerances for exact-solid comparisons; mesh and presentation comparisons require independently measured tolerances.",
+        "Catalogue acceptance obligations: Revision-bound source and output hashes and explicit scope. | Preserve owners, references, units, placement, constraints and live dependencies. | Three distinctive cases plus held-out and invalid cases where meaningful. | Offline conversion without CAD runtime, vendor kernel, network or donor bytes. | Target application checks with healthy controls, feature tree and geometry or domain semantics. | Driving edit, recompute and restore, including suppression and diagnostics. | Bounded alpha and strict lossless qualification remain separate."
+      ]
+    },
+    "unresolved_questions": [
+      "API member unresolved; identify version-specific authoring, import/export, measurement and link operations from cited evidence before automation.",
+      "Which catalogue axes are supported, inapplicable or mutually exclusive for this scope?",
+      "What measured tolerances, legal limits, diagnostics and strict-lossless boundaries do controlled trials establish?",
+      "What tree, body, reference and suppression owners exist, and which source edits propagate?",
+      "Open PRs 254 and 259 cover bounded neutral-geometry native body fallbacks with explicitly unavailable history, not this complete imported-feature recipe. How should its bounded evidence interact with this independently authored scope?",
+      "Open PR 644 adds discovery tooling, not this checked-in recipe; how should the draft be registered without duplicating discovery ownership?"
+    ]
+  },
+  "family:interchange:external-import-link": {
+    "status": "unverified",
+    "name": "External import link",
+    "prerequisites": [
+      "family:document",
+      "family:assembly",
+      "family:properties"
+    ],
+    "setup": [
+      "All ranges, options and outcomes below are proposed, not measured or established legal domains. Record application/build/locale, generator revision, exact options, declared scope and source/output hashes.",
+      "Create a fresh block anchored at the origin with a driving width w, height 11 mm and depth 13 mm in right-handed XYZ; for a 2D-only scope use a w by 11 mm sketch or drawing view. Save and hash the pristine source after close.",
+      "Import a separately authored external block with a link, if offered; retain source and target under revision-bound control.",
+      "Modify and save the source, explicitly update the target, then isolate a copy with the source unavailable and observe the diagnostic and recovery.",
+      "The catalogue lists research axes format version, units, coordinate system, tolerance, assembly structure, PMI, mesh versus BREP, link update; probe each independently, record inapplicability or refusal, and do not assume all combinations are supported.",
+      "Measure a healthy control in fresh processes before and after each candidate batch; discard a batch if either fails. Record tree and suppression, owners, references, units, placement, warnings and rebuild state where exposed.",
+      "Separate offline conversion from vendor-oracle inspection: conversion must run without CAD runtime, vendor kernel, network or donor bytes. Keep bounded geometry or presentation checks separate from strict lossless qualification."
+    ],
+    "controls": [
+      {
+        "name": "width_mm",
+        "unit": "mm",
+        "min": 10,
+        "max": 60,
+        "default": 17,
+        "notes": "Proposed inclusive study interval, not an application limit; w is source block or rectangle width."
+      }
+    ],
+    "examples": [
+      {
+        "id": "lower-bound",
+        "values": {
+          "width_mm": 10
+        },
+        "why_distinctive": "Proposed lower study bound: source block volume 1430 mm^3, centroid x=5 mm, or a 10 by 11 mm rectangle."
+      },
+      {
+        "id": "interior-prime",
+        "values": {
+          "width_mm": 29
+        },
+        "why_distinctive": "Proposed interior case: source block volume 4147 mm^3, centroid x=14.5 mm, or a 29 by 11 mm rectangle."
+      },
+      {
+        "id": "upper-bound",
+        "values": {
+          "width_mm": 60
+        },
+        "why_distinctive": "Proposed upper study bound: source block volume 8580 mm^3, centroid x=30 mm, or a 60 by 11 mm rectangle."
+      }
+    ],
+    "holdout": {
+      "id": "independent-prime",
+      "values": {
+        "width_mm": 37
+      },
+      "why_independent": "37 mm differs from all examples and is not a pairwise midpoint; seal the source and manifest before inspecting outputs or deriving rules."
+    },
+    "invalid": {
+      "id": "negative-width",
+      "values": {
+        "width_mm": -3
+      },
+      "why_invalid": "Negative width lies outside the proposed inclusive 10–60 mm study interval and cannot form this block."
+    },
+    "expected_refusal": "Reject the invalid source width with a visible diagnostic before replacing a destination; preserve the source and existing destination. A healthy in-range control produces the scoped artifact and observable geometry or page. Separately examine truncated or missing input for import stages.",
+    "saved_observations": [
+      "Record target link state, referenced source identity, bounds and source revision before and after update, and a missing-source diagnostic.",
+      "For an identity-placed closed source block compare count 1, bounds [0,0,0] to [w,11,13] mm, volume 143*w mm^3 and centroid [w/2,5.5,6.5] mm; separately record surfaces or meshes.",
+      "Save and close source and output; record hashes, nodes, suppression, units, named references and diagnostics. Missing output, an empty native model, wrong placement or unreported loss differs from the healthy control.",
+      "Record unsupported and absent dependencies. A static export or geometry-only import is not proof of editable history or strict losslessness."
+    ],
+    "reopened_observations": [
+      "Reopen source and output in fresh processes bracketed by healthy controls; record errors or repairs, tree/link state, suppression and all available semantic measurements.",
+      "Repeat comparison after reopening: Record target link state, referenced source identity, bounds and source revision before and after update, and a missing-source diagnostic. A missing owner, wrong extent, empty result or unexpected repair differs from the healthy control."
+    ],
+    "driving_edit": [
+      "Change source width from w to w+3 mm when w is at most 57 mm, or to w-3 mm otherwise; rebuild and save a new revision without overwriting the pristine source.",
+      "Record the edited driving value, source hash, tree and rebuild state; do not treat editing a static exported artifact as preservation."
+    ],
+    "recompute": [
+      "Explicitly update the source link if offered and rebuild the target. Record stale or missing links rather than silently replacing them by an unlinked import.",
+      "Compare actual width, extents, body or object count, domain-specific content and rebuild/update diagnostics with a separately prepared healthy source at the edited width.",
+      "Where supported, suppress the imported node or relevant source feature, record the visible body/node change, then unsuppress and rebuild; otherwise record the unsupported operation."
+    ],
+    "restore": [
+      "Restore source width w, save it, explicitly update and rebuild the linked target.",
+      "Save and reopen; compare geometry or visible content, tree and diagnostics with the original w baseline and both controls; record any mismatch."
+    ],
+    "evidence": {
+      "measured": [],
+      "proposed": [
+        "No checked-in scope-specific measurement was identified for this draft; no proposed outcome is vendor acceptance evidence.",
+        "For the source block, volume is 143*w mm^3 and centroid is [w/2,5.5,6.5] mm at identity placement. For an identity-placed closed source block compare count 1, bounds [0,0,0] to [w,11,13] mm, volume 143*w mm^3 and centroid [w/2,5.5,6.5] mm; separately record surfaces or meshes.",
+        "Propose 0.001 mm absolute length and 1e-6 relative volume tolerances for exact-solid comparisons; mesh and presentation comparisons require independently measured tolerances.",
+        "Catalogue acceptance obligations: Revision-bound source and output hashes and explicit scope. | Preserve owners, references, units, placement, constraints and live dependencies. | Three distinctive cases plus held-out and invalid cases where meaningful. | Offline conversion without CAD runtime, vendor kernel, network or donor bytes. | Target application checks with healthy controls, feature tree and geometry or domain semantics. | Driving edit, recompute and restore, including suppression and diagnostics. | Bounded alpha and strict lossless qualification remain separate."
+      ]
+    },
+    "unresolved_questions": [
+      "API member unresolved; identify version-specific authoring, import/export, measurement and link operations from cited evidence before automation.",
+      "Which catalogue axes are supported, inapplicable or mutually exclusive for this scope?",
+      "What measured tolerances, legal limits, diagnostics and strict-lossless boundaries do controlled trials establish?",
+      "Which source identities and revisions bind the link, and what happens after change, relocation, absence and restore?",
+      "Open PR 644 adds discovery tooling, not this checked-in recipe; how should the draft be registered without duplicating discovery ownership?"
+    ]
+  },
+  "_meta": {
+    "family": "family:interchange",
+    "scope_ids": [
+      "family:interchange:step-import-export",
+      "family:interchange:iges-import-export",
+      "family:interchange:parasolid-import-export",
+      "family:interchange:acis-import-export",
+      "family:interchange:three-dimensional-interconnect",
+      "family:interchange:dxf-dwg-import-export",
+      "family:interchange:stl-import-export",
+      "family:interchange:obj-import",
+      "family:interchange:ply-import-export",
+      "family:interchange:three-mf-import-export",
+      "family:interchange:ifc-export",
+      "family:interchange:pdf-export",
+      "family:interchange:edrawings-publication",
+      "family:interchange:foreign-cad-import",
+      "family:interchange:imported-feature",
+      "family:interchange:external-import-link"
+    ],
+    "inspected_revision": "218701b09e38ac8832d59273a0183dc17b3a5c55",
+    "assignment_revision": "24c199271b374723ea1ac8c442b90b725a9340ca",
+    "catalogue_sha256_live": "4df47bdadbf583e8507d2746b4ffdc9e248d43116b1a74cb9c2fd74aae1448b1",
+    "catalogue_sha256_assignment": "05dec6e1... (only a prefix was supplied)",
+    "generated_by": "Hoplite interchange recipe drafter",
+    "notes": [
+      "Offline research proposals only: no live CAD, execution, measured results or strict-lossless claim.",
+      "Catalogue family and subfeature prerequisites repeat; they are deduplicated.",
+      "Live PR inventory and planning links were inspected: PR 644 covers discovery and PRs 254, 259 and 246 are bounded adjacent implementations, not exact recipes.",
+      "The option labels are research axes, not proven legal combinations.",
+      "The existing recipe registry explicitly excludes interchange and contains no exact scope recipe."
+    ]
+  }
+}

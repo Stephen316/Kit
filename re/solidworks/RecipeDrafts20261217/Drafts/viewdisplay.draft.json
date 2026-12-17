@@ -1,0 +1,1031 @@
+{
+  "_meta": {
+    "family": "family:viewdisplay",
+    "scope_ids": [
+      "family:viewdisplay:hidden-lines-removed-view",
+      "family:viewdisplay:hidden-lines-visible-view",
+      "family:viewdisplay:shaded-view",
+      "family:viewdisplay:tangent-edges",
+      "family:viewdisplay:view-alignment",
+      "family:viewdisplay:view-focus",
+      "family:viewdisplay:view-lock",
+      "family:viewdisplay:view-labels",
+      "family:viewdisplay:model-break-view"
+    ],
+    "inspected_revision": "218701b09e38ac8832d59273a0183dc17b3a5c55",
+    "assignment_revision": "24c199271b374723ea1ac8c442b90b725a9340ca",
+    "catalogue_sha256_live": "4df47bdadbf583e8507d2746b4ffdc9e248d43116b1a74cb9c2fd74aae1448b1",
+    "catalogue_sha256_assignment": "05dec6e1bb0fd57097ed8fb051831a7989c2b5d891ea833e212cbdf85dadf83a",
+    "generated_by": "Hoplite delegated recipe drafter",
+    "notes": [
+      "All nine entries are unverified proposals, not CAD captures, tested builders, proven native behavior or production support.",
+      "The catalogue file is byte-identical at assignment revision 24c199271b374723ea1ac8c442b90b725a9340ca and inspected revision 218701b09e38ac8832d59273a0183dc17b3a5c55, sha256 4df47bdadbf583e8507d2746b4ffdc9e248d43116b1a74cb9c2fd74aae1448b1; the assignment quoted digest 05dec6e1bb0fd57097ed8fb051831a7989c2b5d891ea833e212cbdf85dadf83a does not match the file bytes (unresolved).",
+      "No exact-scope planning link or checked-in recipe matched the inspected revision; PR 644 was open when inspected and covers discovery tooling, not native qualification.",
+      "Family and subfeature prerequisites both name family:baseview; duplicates were removed."
+    ],
+    "revision_log": {
+      "family:viewdisplay:hidden-lines-removed-view": {
+        "addressed": [
+          "Added offline conversion, fresh target-process output verification, healthy controls and explicit unsupported-input refusal.",
+          "Replaced extrapolated holdout with a distinct independently reserved value; specified invalid fixture and observable rejection.",
+          "Recorded observations before close and after reopen with numeric geometry, volume and center-of-mass tolerances and exact categorical/count comparisons.",
+          "Made converted-output driving edit, rebuild, comparison and restoration ordered and checkable.",
+          "Corrected centered bore: no unsupported edge translation is expected."
+        ],
+        "rejected": []
+      },
+      "family:viewdisplay:hidden-lines-visible-view": {
+        "addressed": [
+          "Added offline conversion, fresh target-process output verification, healthy controls and explicit unsupported-input refusal.",
+          "Replaced extrapolated holdout with a distinct independently reserved value; specified invalid fixture and observable rejection.",
+          "Recorded observations before close and after reopen with numeric geometry, volume and center-of-mass tolerances and exact categorical/count comparisons.",
+          "Made converted-output driving edit, rebuild, comparison and restoration ordered and checkable.",
+          "Corrected centered bore: no unsupported edge translation is expected."
+        ],
+        "rejected": []
+      },
+      "family:viewdisplay:shaded-view": {
+        "addressed": [
+          "Added offline conversion, fresh target-process output verification, healthy controls and explicit unsupported-input refusal.",
+          "Replaced extrapolated holdout with a distinct independently reserved value; specified invalid fixture and observable rejection.",
+          "Recorded observations before close and after reopen with numeric geometry, volume and center-of-mass tolerances and exact categorical/count comparisons.",
+          "Made converted-output driving edit, rebuild, comparison and restoration ordered and checkable.",
+          "Scoped observations to the selected display behavior and recorded unresolved native semantics."
+        ],
+        "rejected": []
+      },
+      "family:viewdisplay:tangent-edges": {
+        "addressed": [
+          "Added offline conversion, fresh target-process output verification, healthy controls and explicit unsupported-input refusal.",
+          "Replaced extrapolated holdout with a distinct independently reserved value; specified invalid fixture and observable rejection.",
+          "Recorded observations before close and after reopen with numeric geometry, volume and center-of-mass tolerances and exact categorical/count comparisons.",
+          "Made converted-output driving edit, rebuild, comparison and restoration ordered and checkable.",
+          "Changed to isometric paired views and removed unsupported fixed projected displacement."
+        ],
+        "rejected": []
+      },
+      "family:viewdisplay:view-alignment": {
+        "addressed": [
+          "Added offline conversion, fresh target-process output verification, healthy controls and explicit unsupported-input refusal.",
+          "Replaced extrapolated holdout with a distinct independently reserved value; specified invalid fixture and observable rejection.",
+          "Recorded observations before close and after reopen with numeric geometry, volume and center-of-mass tolerances and exact categorical/count comparisons.",
+          "Made converted-output driving edit, rebuild, comparison and restoration ordered and checkable.",
+          "Edited child along allowed alignment direction and moved parent with explicit centers."
+        ],
+        "rejected": []
+      },
+      "family:viewdisplay:view-focus": {
+        "addressed": [
+          "Added offline conversion, fresh target-process output verification, healthy controls and explicit unsupported-input refusal.",
+          "Replaced extrapolated holdout with a distinct independently reserved value; specified invalid fixture and observable rejection.",
+          "Recorded observations before close and after reopen with numeric geometry, volume and center-of-mass tolerances and exact categorical/count comparisons.",
+          "Made converted-output driving edit, rebuild, comparison and restoration ordered and checkable.",
+          "Scoped observations to the selected display behavior and recorded unresolved native semantics."
+        ],
+        "rejected": []
+      },
+      "family:viewdisplay:view-lock": {
+        "addressed": [
+          "Added offline conversion, fresh target-process output verification, healthy controls and explicit unsupported-input refusal.",
+          "Replaced extrapolated holdout with a distinct independently reserved value; specified invalid fixture and observable rejection.",
+          "Recorded observations before close and after reopen with numeric geometry, volume and center-of-mass tolerances and exact categorical/count comparisons.",
+          "Made converted-output driving edit, rebuild, comparison and restoration ordered and checkable.",
+          "Scoped observations to the selected display behavior and recorded unresolved native semantics."
+        ],
+        "rejected": []
+      },
+      "family:viewdisplay:view-labels": {
+        "addressed": [
+          "Added offline conversion, fresh target-process output verification, healthy controls and explicit unsupported-input refusal.",
+          "Replaced extrapolated holdout with a distinct independently reserved value; specified invalid fixture and observable rejection.",
+          "Recorded observations before close and after reopen with numeric geometry, volume and center-of-mass tolerances and exact categorical/count comparisons.",
+          "Made converted-output driving edit, rebuild, comparison and restoration ordered and checkable.",
+          "Changed label on converted output, captured anchor and separately edited the model driving length."
+        ],
+        "rejected": []
+      },
+      "family:viewdisplay:model-break-view": {
+        "addressed": [
+          "Added offline conversion, fresh target-process output verification, healthy controls and explicit unsupported-input refusal.",
+          "Replaced extrapolated holdout with a distinct independently reserved value; specified invalid fixture and observable rejection.",
+          "Recorded observations before close and after reopen with numeric geometry, volume and center-of-mass tolerances and exact categorical/count comparisons.",
+          "Made converted-output driving edit, rebuild, comparison and restoration ordered and checkable.",
+          "Separated configuration-based 3D model break from drawing break and marked ownership and behavior unverified."
+        ],
+        "rejected": []
+      }
+    }
+  },
+  "family:viewdisplay:hidden-lines-removed-view": {
+    "status": "unverified",
+    "name": "Hidden lines removed view",
+    "prerequisites": [
+      "family:baseview"
+    ],
+    "setup": [
+      "All bounds, UI behavior, comparisons and tolerances here are proposed and unverified. Independently author a native source fixture and matching native healthy controls; reserve the holdout before examining candidate or derived format behavior, and retain application version, units, revision, manifest and hashes. A healthy native control is a separately authored, known-good part and drawing with the same settings and cases; the paired target/control views within each drawing are distinct from that document-level oracle control.",
+      "Use millimetres. Construct one block spanning X=0..L, Y=0..20, Z=0..30; cut an 8 mm diameter through bore along Z at X=L/2, Y=10. Fillet the X-parallel outer edge at Y=0, Z=30 by 3 mm. Retain named driving length, bore placement, fillet and feature history.",
+      "Create a drawing with an orthographic X-Z projection looking along +Y from -Y, at 1:2. Put target and matching control centers at (90,120) and (170,120) sheet mm. Keep the selected view center fixed during length edits, and record actual centers, scale and model references.",
+      "Use the orthographic X-Z view, looking along +Y from -Y. Set the target to hidden lines removed and the matching healthy native control to hidden lines visible. Verify that the bore is behind the near face and identify its two projected side boundaries in the native control.",
+      "Save the native source part and drawing; measure the native healthy control in the target application, then close the application. Convert the source part and drawing offline to target-native files on a clean machine with no CAD runtime, SDK, network or donor bytes, retaining source/output hashes and the conversion diagnostic. If either required scope is unsupported, require an explicit refusal with no partial output and stop that case; do not call this acceptance. The conversion source and target formats and tool version must be captured in the manifest; no converter for these scopes is claimed here.",
+      "In a fresh target-application process open the converted part and its converted drawing, verify that the drawing refers to the converted part rather than the source, rebuild both and record load/rebuild diagnostics. Measure the same healthy native control immediately before and after each candidate; discard the batch if either control fails."
+    ],
+    "controls": [
+      {
+        "name": "block_length_mm",
+        "unit": "mm",
+        "min": 40,
+        "max": 120,
+        "default": 67,
+        "notes": "Proposed inclusive research range, not an established vendor limit. Bore center follows half the block length; all other model dimensions and scale are fixed."
+      }
+    ],
+    "examples": [
+      {
+        "id": "short",
+        "values": {
+          "block_length_mm": 41
+        },
+        "why_distinctive": "Near the lower proposed bound; expected envelope 20.5 by 15 mm at 1:2."
+      },
+      {
+        "id": "middle",
+        "values": {
+          "block_length_mm": 67
+        },
+        "why_distinctive": "Distinctive prime length; expected envelope 33.5 by 15 mm at 1:2."
+      },
+      {
+        "id": "long",
+        "values": {
+          "block_length_mm": 89
+        },
+        "why_distinctive": "Longer non-round length; expected envelope 44.5 by 15 mm at 1:2."
+      }
+    ],
+    "holdout": {
+      "id": "reserved-47",
+      "values": {
+        "block_length_mm": 47
+      },
+      "why_independent": "The 47 mm value is independently reserved for this scope before capture or inference; it is within the proposed bounds, distinct from 41, 67 and 89 mm, and neither a pairwise midpoint nor a one-step linear extrapolation of those examples. Use it only for held-out evaluation, not rule fitting."
+    },
+    "invalid": {
+      "id": "negative-length",
+      "values": {
+        "block_length_mm": -1
+      },
+      "why_invalid": "The request sets L=-1 mm, outside the proposed 40–120 mm interval and incompatible with a positive-length solid."
+    },
+    "expected_refusal": "Submit the proposed fixture override object {\"block_length_mm\":-1} to the recipe admission/conversion entry point; submit {\"block_length_mm\":67} as the healthy control with all other setup identical. Use distinct pre-created parent directories, each containing a known sentinel, with the requested part and drawing paths initially absent. The invalid request must return a non-success status and a field-specific range diagnostic, leave the sentinel hash unchanged and create neither requested output. The healthy request must be admitted; distinguish any later unsupported-feature refusal from the input-range rejection. The entry point and refusal remain proposed, not implemented or measured.",
+    "saved_observations": [
+      "Before closing, record converted part solid-body count and full feature tree versus source (unit: count/identity, tolerance: exact); compare volume in mm³ to source within max(0.01 mm³, 1e-6 × |source volume|) and each center-of-mass coordinate in mm within ±0.01 mm, in a common origin and coordinate system. Count 1 solid and 0 load/rebuild errors; missing references, empty geometry or errors differ from the healthy control. Record view scale as a ratio (1:2, exact), centers and the unbroken orthographic reference width L/2 and height 15 mm (±0.01 mm); these geometric tolerances are proposed, not measured.",
+      "At baseline count the two bore side boundaries as 0 visible in the target and 2 dashed in the control (unit: edges, tolerance: 0); compare line-font category exactly. Record their sheet X positions relative to the view center (proposed -2 and +2 mm at 1:2, tolerance ±0.01 mm) on the visible control; the side boundaries can be occluded or split by geometry, so verify against the native control and record uncertainty instead of inventing topology.",
+      "Save the converted part and drawing after recording all above observations and any scope-specific nonpersistent interactions; hash both files, retain the source/output mapping, controls and diagnostics, then close them."
+    ],
+    "reopened_observations": [
+      "After saving and recording the measurements before close, close the converted part and drawing and reopen both in a fresh target process. Repeat source-versus-output body count (exact), feature identities (exact), volume (mm³, max(0.01, 1e-6 × |source volume|)), center-of-mass coordinates (mm, ±0.01), view centers/extent (mm, ±0.01), scale (exact), scope-specific observations and load/rebuild diagnostic counts (exact). Check references resolve to the converted part. Record transient focus separately; no assumption of persistence. Compare with the two healthy control measurements.",
+      "At baseline count the two bore side boundaries as 0 visible in the target and 2 dashed in the control (unit: edges, tolerance: 0); compare line-font category exactly. Record their sheet X positions relative to the view center (proposed -2 and +2 mm at 1:2, tolerance ±0.01 mm) on the visible control; the side boundaries can be occluded or split by geometry, so verify against the native control and record uncertainty instead of inventing topology."
+    ],
+    "driving_edit": [
+      "On the opened converted output in the target application, record baseline L, scope setting, centers, references and the corresponding healthy native control before changing anything.",
+      "In the converted part set driving length from L to L+7 mm (default 67 to 74 mm), with the bore constrained at L/2; save and rebuild the converted part. Capture before/after dimensions and view centers in mm."
+    ],
+    "recompute": [
+      "Rebuild the converted drawing. The unbroken projection width changes from L/2 to (L+7)/2 mm (default 33.5 to 37 mm, tolerance ±0.01 mm); with a fixed view center the bore remains centered, so its relative side positions stay at -2 and +2 mm, not a presumed translation. Compare 0 versus 2 hidden boundaries with the native control.",
+      "Measure the converted edited solid in the target application against the identically edited native control: record body count (unit: solids, tolerance: exact), volume (mm³, tolerance max(0.01 mm³, 1e-6 × |native-control volume|)) and each center-of-mass coordinate (mm, tolerance ±0.01 mm); compare the before, after and restored values in a common coordinate frame. Record node identities, broken references and diagnostic counts exactly.",
+      "In a separate trial on the converted part suppress the bore or fillet, rebuild the converted part and drawing, record exact tree/suppression and diagnostic counts and compare measured mm dimensions and volume (same tolerances) with the identically suppressed healthy native control; unsuppress and rebuild before restore. Do not assume suppression preserves topology."
+    ],
+    "restore": [
+      "In the converted part restore length L (default 74 to 67 mm), rebuild part and drawing and verify width L/2, the baseline center, bore positions and the hidden-line contrast; save and reopen the converted output.",
+      "After restore, save both converted documents, record hashes and baseline observations before closing, then reopen in a fresh target process and repeat scope observations and measurements; measure the healthy native control after the candidate. A failed control invalidates the batch."
+    ],
+    "evidence": {
+      "measured": [],
+      "proposed": [
+        "No checked-in measured evidence was found for this exact view-display scope; inputs and expectations are proposed and unverified.",
+        "Catalogue: re/solidworks/PlannerCatalog/Sources/FeaturePlan.json, family:viewdisplay / family:viewdisplay:hidden-lines-removed-view; option axes: line font, visibility, display state, edge identity, graphics cache, position, model association.",
+        "Catalogue acceptance: Revision-bound source and output hashes and explicit scope. | Preserve owners, references, units, placement, constraints and live dependencies. | Three distinctive cases plus held-out and invalid cases where meaningful. | Offline conversion without CAD runtime, vendor kernel, network or donor bytes. | Target application checks with healthy controls, feature tree and geometry or domain semantics. | Driving edit, recompute and restore, including suppression and diagnostics. | Bounded alpha and strict lossless qualification remain separate..",
+        "Open PR 644 covers discovery tooling over existing recipes; it neither authors these scopes nor establishes a builder or native qualification."
+      ]
+    },
+    "unresolved_questions": [
+      "Which owners encode removed edges versus graphics cache, and which edge identities survive rebuild?",
+      "Does view mode persist independently of the referenced model display state?",
+      "Which UI sequence or API member authors and reads this exact scope? API member unresolved; record native readback and version before automation.",
+      "How will open PR 644 classify and consume this proposed recipe without conflating discovery with an executable builder or native acceptance?",
+      "Which fields and legal option combinations survive independent save/reopen, suppression, regeneration and held-out cases? Loader ownership and lossless offline generation remain unverified."
+    ]
+  },
+  "family:viewdisplay:hidden-lines-visible-view": {
+    "status": "unverified",
+    "name": "Hidden lines visible view",
+    "prerequisites": [
+      "family:baseview"
+    ],
+    "setup": [
+      "All bounds, UI behavior, comparisons and tolerances here are proposed and unverified. Independently author a native source fixture and matching native healthy controls; reserve the holdout before examining candidate or derived format behavior, and retain application version, units, revision, manifest and hashes. A healthy native control is a separately authored, known-good part and drawing with the same settings and cases; the paired target/control views within each drawing are distinct from that document-level oracle control.",
+      "Use millimetres. Construct one block spanning X=0..L, Y=0..20, Z=0..30; cut an 8 mm diameter through bore along Z at X=L/2, Y=10. Fillet the X-parallel outer edge at Y=0, Z=30 by 3 mm. Retain named driving length, bore placement, fillet and feature history.",
+      "Create a drawing with an orthographic X-Z projection looking along +Y from -Y, at 1:2. Put target and matching control centers at (90,120) and (170,120) sheet mm. Keep the selected view center fixed during length edits, and record actual centers, scale and model references.",
+      "Use the orthographic X-Z view, looking along +Y from -Y. Set the target to hidden lines visible and the matching healthy native control to hidden lines removed. Verify that the bore is behind the near face and identify its two projected side boundaries.",
+      "Save the native source part and drawing; measure the native healthy control in the target application, then close the application. Convert the source part and drawing offline to target-native files on a clean machine with no CAD runtime, SDK, network or donor bytes, retaining source/output hashes and the conversion diagnostic. If either required scope is unsupported, require an explicit refusal with no partial output and stop that case; do not call this acceptance. The conversion source and target formats and tool version must be captured in the manifest; no converter for these scopes is claimed here.",
+      "In a fresh target-application process open the converted part and its converted drawing, verify that the drawing refers to the converted part rather than the source, rebuild both and record load/rebuild diagnostics. Measure the same healthy native control immediately before and after each candidate; discard the batch if either control fails."
+    ],
+    "controls": [
+      {
+        "name": "block_length_mm",
+        "unit": "mm",
+        "min": 40,
+        "max": 120,
+        "default": 67,
+        "notes": "Proposed inclusive research range, not an established vendor limit. Bore center follows half the block length; all other model dimensions and scale are fixed."
+      }
+    ],
+    "examples": [
+      {
+        "id": "short",
+        "values": {
+          "block_length_mm": 41
+        },
+        "why_distinctive": "Near the lower proposed bound; expected envelope 20.5 by 15 mm at 1:2."
+      },
+      {
+        "id": "middle",
+        "values": {
+          "block_length_mm": 67
+        },
+        "why_distinctive": "Distinctive prime length; expected envelope 33.5 by 15 mm at 1:2."
+      },
+      {
+        "id": "long",
+        "values": {
+          "block_length_mm": 89
+        },
+        "why_distinctive": "Longer non-round length; expected envelope 44.5 by 15 mm at 1:2."
+      }
+    ],
+    "holdout": {
+      "id": "reserved-53",
+      "values": {
+        "block_length_mm": 53
+      },
+      "why_independent": "The 53 mm value is independently reserved for this scope before capture or inference; it is within the proposed bounds, distinct from 41, 67 and 89 mm, and neither a pairwise midpoint nor a one-step linear extrapolation of those examples. Use it only for held-out evaluation, not rule fitting."
+    },
+    "invalid": {
+      "id": "negative-length",
+      "values": {
+        "block_length_mm": -1
+      },
+      "why_invalid": "The request sets L=-1 mm, outside the proposed 40–120 mm interval and incompatible with a positive-length solid."
+    },
+    "expected_refusal": "Submit the proposed fixture override object {\"block_length_mm\":-1} to the recipe admission/conversion entry point; submit {\"block_length_mm\":67} as the healthy control with all other setup identical. Use distinct pre-created parent directories, each containing a known sentinel, with the requested part and drawing paths initially absent. The invalid request must return a non-success status and a field-specific range diagnostic, leave the sentinel hash unchanged and create neither requested output. The healthy request must be admitted; distinguish any later unsupported-feature refusal from the input-range rejection. The entry point and refusal remain proposed, not implemented or measured.",
+    "saved_observations": [
+      "Before closing, record converted part solid-body count and full feature tree versus source (unit: count/identity, tolerance: exact); compare volume in mm³ to source within max(0.01 mm³, 1e-6 × |source volume|) and each center-of-mass coordinate in mm within ±0.01 mm, in a common origin and coordinate system. Count 1 solid and 0 load/rebuild errors; missing references, empty geometry or errors differ from the healthy control. Record view scale as a ratio (1:2, exact), centers and the unbroken orthographic reference width L/2 and height 15 mm (±0.01 mm); these geometric tolerances are proposed, not measured.",
+      "At baseline count the two bore side boundaries as 2 dashed in the target and 0 visible in the control (unit: edges, tolerance: 0); compare the line-font category exactly. Measure sheet X positions relative to the view center (proposed -2 and +2 mm at 1:2, tolerance ±0.01 mm); compare segmentation with the native control rather than assuming the rendered topology.",
+      "Save the converted part and drawing after recording all above observations and any scope-specific nonpersistent interactions; hash both files, retain the source/output mapping, controls and diagnostics, then close them."
+    ],
+    "reopened_observations": [
+      "After saving and recording the measurements before close, close the converted part and drawing and reopen both in a fresh target process. Repeat source-versus-output body count (exact), feature identities (exact), volume (mm³, max(0.01, 1e-6 × |source volume|)), center-of-mass coordinates (mm, ±0.01), view centers/extent (mm, ±0.01), scale (exact), scope-specific observations and load/rebuild diagnostic counts (exact). Check references resolve to the converted part. Record transient focus separately; no assumption of persistence. Compare with the two healthy control measurements.",
+      "At baseline count the two bore side boundaries as 2 dashed in the target and 0 visible in the control (unit: edges, tolerance: 0); compare the line-font category exactly. Measure sheet X positions relative to the view center (proposed -2 and +2 mm at 1:2, tolerance ±0.01 mm); compare segmentation with the native control rather than assuming the rendered topology."
+    ],
+    "driving_edit": [
+      "On the opened converted output in the target application, record baseline L, scope setting, centers, references and the corresponding healthy native control before changing anything.",
+      "In the converted part set driving length from L to L+7 mm (default 67 to 74 mm), with the bore constrained at L/2; save and rebuild the converted part. Capture before/after dimensions and view centers in mm."
+    ],
+    "recompute": [
+      "Rebuild the converted drawing. Width changes from L/2 to (L+7)/2 mm (default 33.5 to 37 mm, tolerance ±0.01 mm); with a fixed view center the bore remains centered, so its relative side positions stay at -2 and +2 mm, not a presumed translation. Compare 2 versus 0 hidden boundaries with the native control.",
+      "Measure the converted edited solid in the target application against the identically edited native control: record body count (unit: solids, tolerance: exact), volume (mm³, tolerance max(0.01 mm³, 1e-6 × |native-control volume|)) and each center-of-mass coordinate (mm, tolerance ±0.01 mm); compare the before, after and restored values in a common coordinate frame. Record node identities, broken references and diagnostic counts exactly.",
+      "In a separate trial on the converted part suppress the bore or fillet, rebuild the converted part and drawing, record exact tree/suppression and diagnostic counts and compare measured mm dimensions and volume (same tolerances) with the identically suppressed healthy native control; unsuppress and rebuild before restore. Do not assume suppression preserves topology."
+    ],
+    "restore": [
+      "In the converted part restore length L (default 74 to 67 mm), rebuild part and drawing and verify width L/2, the baseline center, bore positions, font and hidden-line contrast; save and reopen the converted output.",
+      "After restore, save both converted documents, record hashes and baseline observations before closing, then reopen in a fresh target process and repeat scope observations and measurements; measure the healthy native control after the candidate. A failed control invalidates the batch."
+    ],
+    "evidence": {
+      "measured": [],
+      "proposed": [
+        "No checked-in measured evidence was found for this exact view-display scope; inputs and expectations are proposed and unverified.",
+        "Catalogue: re/solidworks/PlannerCatalog/Sources/FeaturePlan.json, family:viewdisplay / family:viewdisplay:hidden-lines-visible-view; option axes: line font, visibility, display state, edge identity, graphics cache, position, model association.",
+        "Catalogue acceptance: Revision-bound source and output hashes and explicit scope. | Preserve owners, references, units, placement, constraints and live dependencies. | Three distinctive cases plus held-out and invalid cases where meaningful. | Offline conversion without CAD runtime, vendor kernel, network or donor bytes. | Target application checks with healthy controls, feature tree and geometry or domain semantics. | Driving edit, recompute and restore, including suppression and diagnostics. | Bounded alpha and strict lossless qualification remain separate..",
+        "Open PR 644 covers discovery tooling over existing recipes; it neither authors these scopes nor establishes a builder or native qualification."
+      ]
+    },
+    "unresolved_questions": [
+      "How are hidden-edge identity and font associated with a view rather than inherited sheet settings?",
+      "Are cached hidden lines regenerated after topology or display-state changes?",
+      "Which UI sequence or API member authors and reads this exact scope? API member unresolved; record native readback and version before automation.",
+      "How will open PR 644 classify and consume this proposed recipe without conflating discovery with an executable builder or native acceptance?",
+      "Which fields and legal option combinations survive independent save/reopen, suppression, regeneration and held-out cases? Loader ownership and lossless offline generation remain unverified."
+    ]
+  },
+  "family:viewdisplay:shaded-view": {
+    "status": "unverified",
+    "name": "Shaded view",
+    "prerequisites": [
+      "family:baseview"
+    ],
+    "setup": [
+      "All bounds, UI behavior, comparisons and tolerances here are proposed and unverified. Independently author a native source fixture and matching native healthy controls; reserve the holdout before examining candidate or derived format behavior, and retain application version, units, revision, manifest and hashes. A healthy native control is a separately authored, known-good part and drawing with the same settings and cases; the paired target/control views within each drawing are distinct from that document-level oracle control.",
+      "Use millimetres. Construct one block spanning X=0..L, Y=0..20, Z=0..30; cut an 8 mm diameter through bore along Z at X=L/2, Y=10. Fillet the X-parallel outer edge at Y=0, Z=30 by 3 mm. Retain named driving length, bore placement, fillet and feature history.",
+      "Create a drawing with an orthographic X-Z projection looking along +Y from -Y, at 1:2. Put target and matching control centers at (90,120) and (170,120) sheet mm. Keep the selected view center fixed during length edits, and record actual centers, scale and model references.",
+      "Use the orthographic X-Z view looking along +Y from -Y. Set the target to shaded without edges if available; record the actual variant and use a matching hidden-lines-removed view as control.",
+      "Save the native source part and drawing; measure the native healthy control in the target application, then close the application. Convert the source part and drawing offline to target-native files on a clean machine with no CAD runtime, SDK, network or donor bytes, retaining source/output hashes and the conversion diagnostic. If either required scope is unsupported, require an explicit refusal with no partial output and stop that case; do not call this acceptance. The conversion source and target formats and tool version must be captured in the manifest; no converter for these scopes is claimed here.",
+      "In a fresh target-application process open the converted part and its converted drawing, verify that the drawing refers to the converted part rather than the source, rebuild both and record load/rebuild diagnostics. Measure the same healthy native control immediately before and after each candidate; discard the batch if either control fails."
+    ],
+    "controls": [
+      {
+        "name": "block_length_mm",
+        "unit": "mm",
+        "min": 40,
+        "max": 120,
+        "default": 67,
+        "notes": "Proposed inclusive research range, not an established vendor limit. Bore center follows half the block length; all other model dimensions and scale are fixed."
+      }
+    ],
+    "examples": [
+      {
+        "id": "short",
+        "values": {
+          "block_length_mm": 41
+        },
+        "why_distinctive": "Near the lower proposed bound; expected envelope 20.5 by 15 mm at 1:2."
+      },
+      {
+        "id": "middle",
+        "values": {
+          "block_length_mm": 67
+        },
+        "why_distinctive": "Distinctive prime length; expected envelope 33.5 by 15 mm at 1:2."
+      },
+      {
+        "id": "long",
+        "values": {
+          "block_length_mm": 89
+        },
+        "why_distinctive": "Longer non-round length; expected envelope 44.5 by 15 mm at 1:2."
+      }
+    ],
+    "holdout": {
+      "id": "reserved-59",
+      "values": {
+        "block_length_mm": 59
+      },
+      "why_independent": "The 59 mm value is independently reserved for this scope before capture or inference; it is within the proposed bounds, distinct from 41, 67 and 89 mm, and neither a pairwise midpoint nor a one-step linear extrapolation of those examples. Use it only for held-out evaluation, not rule fitting."
+    },
+    "invalid": {
+      "id": "negative-length",
+      "values": {
+        "block_length_mm": -1
+      },
+      "why_invalid": "The request sets L=-1 mm, outside the proposed 40–120 mm interval and incompatible with a positive-length solid."
+    },
+    "expected_refusal": "Submit the proposed fixture override object {\"block_length_mm\":-1} to the recipe admission/conversion entry point; submit {\"block_length_mm\":67} as the healthy control with all other setup identical. Use distinct pre-created parent directories, each containing a known sentinel, with the requested part and drawing paths initially absent. The invalid request must return a non-success status and a field-specific range diagnostic, leave the sentinel hash unchanged and create neither requested output. The healthy request must be admitted; distinguish any later unsupported-feature refusal from the input-range rejection. The entry point and refusal remain proposed, not implemented or measured.",
+    "saved_observations": [
+      "Before closing, record converted part solid-body count and full feature tree versus source (unit: count/identity, tolerance: exact); compare volume in mm³ to source within max(0.01 mm³, 1e-6 × |source volume|) and each center-of-mass coordinate in mm within ±0.01 mm, in a common origin and coordinate system. Count 1 solid and 0 load/rebuild errors; missing references, empty geometry or errors differ from the healthy control. Record view scale as a ratio (1:2, exact), centers and the unbroken orthographic reference width L/2 and height 15 mm (±0.01 mm); these geometric tolerances are proposed, not measured.",
+      "Record fill present versus line-only control as categorical values (unit: state, tolerance: exact); record both view widths L/2 mm and heights 15 mm (tolerance ±0.01 mm) and compare to the same-orientation native control.",
+      "Save the converted part and drawing after recording all above observations and any scope-specific nonpersistent interactions; hash both files, retain the source/output mapping, controls and diagnostics, then close them."
+    ],
+    "reopened_observations": [
+      "After saving and recording the measurements before close, close the converted part and drawing and reopen both in a fresh target process. Repeat source-versus-output body count (exact), feature identities (exact), volume (mm³, max(0.01, 1e-6 × |source volume|)), center-of-mass coordinates (mm, ±0.01), view centers/extent (mm, ±0.01), scale (exact), scope-specific observations and load/rebuild diagnostic counts (exact). Check references resolve to the converted part. Record transient focus separately; no assumption of persistence. Compare with the two healthy control measurements.",
+      "Record fill present versus line-only control as categorical values (unit: state, tolerance: exact); record both view widths L/2 mm and heights 15 mm (tolerance ±0.01 mm) and compare to the same-orientation native control."
+    ],
+    "driving_edit": [
+      "On the opened converted output in the target application, record baseline L, scope setting, centers, references and the corresponding healthy native control before changing anything.",
+      "In the converted part change driving length L to L+7 mm (default 67 to 74 mm), keeping the bore centered; save and rebuild the converted part."
+    ],
+    "recompute": [
+      "Rebuild the converted drawing and measure width L/2 to (L+7)/2 mm (default 33.5 to 37 mm, tolerance ±0.01 mm); compare fill present against line-only control and check for stale fill.",
+      "Measure the converted edited solid in the target application against the identically edited native control: record body count (unit: solids, tolerance: exact), volume (mm³, tolerance max(0.01 mm³, 1e-6 × |native-control volume|)) and each center-of-mass coordinate (mm, tolerance ±0.01 mm); compare the before, after and restored values in a common coordinate frame. Record node identities, broken references and diagnostic counts exactly.",
+      "In a separate trial on the converted part suppress the bore or fillet, rebuild the converted part and drawing, record exact tree/suppression and diagnostic counts and compare measured mm dimensions and volume (same tolerances) with the identically suppressed healthy native control; unsuppress and rebuild before restore. Do not assume suppression preserves topology."
+    ],
+    "restore": [
+      "Restore the converted part length L (default 74 to 67 mm), rebuild part and drawing and check baseline width and fill categories against the native control; save and reopen the output.",
+      "After restore, save both converted documents, record hashes and baseline observations before closing, then reopen in a fresh target process and repeat scope observations and measurements; measure the healthy native control after the candidate. A failed control invalidates the batch."
+    ],
+    "evidence": {
+      "measured": [],
+      "proposed": [
+        "No checked-in measured evidence was found for this exact view-display scope; inputs and expectations are proposed and unverified.",
+        "Catalogue: re/solidworks/PlannerCatalog/Sources/FeaturePlan.json, family:viewdisplay / family:viewdisplay:shaded-view; option axes: line font, visibility, display state, edge identity, graphics cache, position, model association.",
+        "Catalogue acceptance: Revision-bound source and output hashes and explicit scope. | Preserve owners, references, units, placement, constraints and live dependencies. | Three distinctive cases plus held-out and invalid cases where meaningful. | Offline conversion without CAD runtime, vendor kernel, network or donor bytes. | Target application checks with healthy controls, feature tree and geometry or domain semantics. | Driving edit, recompute and restore, including suppression and diagnostics. | Bounded alpha and strict lossless qualification remain separate..",
+        "Open PR 644 covers discovery tooling over existing recipes; it neither authors these scopes nor establishes a builder or native qualification."
+      ]
+    },
+    "unresolved_questions": [
+      "Are shading mode, appearance, source display state and optional edge overlay independently saved?",
+      "Is shading regenerated after fresh open or dependent on a saved graphics cache?",
+      "Which UI sequence or API member authors and reads this exact scope? API member unresolved; record native readback and version before automation.",
+      "How will open PR 644 classify and consume this proposed recipe without conflating discovery with an executable builder or native acceptance?",
+      "Which fields and legal option combinations survive independent save/reopen, suppression, regeneration and held-out cases? Loader ownership and lossless offline generation remain unverified."
+    ]
+  },
+  "family:viewdisplay:tangent-edges": {
+    "status": "unverified",
+    "name": "Tangent edges",
+    "prerequisites": [
+      "family:baseview"
+    ],
+    "setup": [
+      "All bounds, UI behavior, comparisons and tolerances here are proposed and unverified. Independently author a native source fixture and matching native healthy controls; reserve the holdout before examining candidate or derived format behavior, and retain application version, units, revision, manifest and hashes. A healthy native control is a separately authored, known-good part and drawing with the same settings and cases; the paired target/control views within each drawing are distinct from that document-level oracle control.",
+      "Use millimetres. Construct one block spanning X=0..L, Y=0..20, Z=0..30; cut an 8 mm diameter through bore along Z at X=L/2, Y=10. Fillet the X-parallel outer edge at Y=0, Z=30 by 3 mm. Retain named driving length, bore placement, fillet and feature history.",
+      "Create a drawing with an orthographic X-Z projection looking along +Y from -Y, at 1:2. Put target and matching control centers at (90,120) and (170,120) sheet mm. Keep the selected view center fixed during length edits, and record actual centers, scale and model references.",
+      "Create two same-orientation isometric drawing views of the part, in hidden-lines-removed mode, in addition to the orthographic reference: select tangent edges visible in the target and removed in the control. Select an exposed boundary of the X-parallel fillet in the native reference; confirm it projects to a line before comparing the two views.",
+      "Save the native source part and drawing; measure the native healthy control in the target application, then close the application. Convert the source part and drawing offline to target-native files on a clean machine with no CAD runtime, SDK, network or donor bytes, retaining source/output hashes and the conversion diagnostic. If either required scope is unsupported, require an explicit refusal with no partial output and stop that case; do not call this acceptance. The conversion source and target formats and tool version must be captured in the manifest; no converter for these scopes is claimed here.",
+      "In a fresh target-application process open the converted part and its converted drawing, verify that the drawing refers to the converted part rather than the source, rebuild both and record load/rebuild diagnostics. Measure the same healthy native control immediately before and after each candidate; discard the batch if either control fails."
+    ],
+    "controls": [
+      {
+        "name": "block_length_mm",
+        "unit": "mm",
+        "min": 40,
+        "max": 120,
+        "default": 67,
+        "notes": "Proposed inclusive research range, not an established vendor limit. Bore center follows half the block length; all other model dimensions and scale are fixed."
+      }
+    ],
+    "examples": [
+      {
+        "id": "short",
+        "values": {
+          "block_length_mm": 41
+        },
+        "why_distinctive": "Near the lower proposed bound; expected envelope 20.5 by 15 mm at 1:2."
+      },
+      {
+        "id": "middle",
+        "values": {
+          "block_length_mm": 67
+        },
+        "why_distinctive": "Distinctive prime length; expected envelope 33.5 by 15 mm at 1:2."
+      },
+      {
+        "id": "long",
+        "values": {
+          "block_length_mm": 89
+        },
+        "why_distinctive": "Longer non-round length; expected envelope 44.5 by 15 mm at 1:2."
+      }
+    ],
+    "holdout": {
+      "id": "reserved-71",
+      "values": {
+        "block_length_mm": 71
+      },
+      "why_independent": "The 71 mm value is independently reserved for this scope before capture or inference; it is within the proposed bounds, distinct from 41, 67 and 89 mm, and neither a pairwise midpoint nor a one-step linear extrapolation of those examples. Use it only for held-out evaluation, not rule fitting."
+    },
+    "invalid": {
+      "id": "negative-length",
+      "values": {
+        "block_length_mm": -1
+      },
+      "why_invalid": "The request sets L=-1 mm, outside the proposed 40–120 mm interval and incompatible with a positive-length solid."
+    },
+    "expected_refusal": "Submit the proposed fixture override object {\"block_length_mm\":-1} to the recipe admission/conversion entry point; submit {\"block_length_mm\":67} as the healthy control with all other setup identical. Use distinct pre-created parent directories, each containing a known sentinel, with the requested part and drawing paths initially absent. The invalid request must return a non-success status and a field-specific range diagnostic, leave the sentinel hash unchanged and create neither requested output. The healthy request must be admitted; distinguish any later unsupported-feature refusal from the input-range rejection. The entry point and refusal remain proposed, not implemented or measured.",
+    "saved_observations": [
+      "Before closing, record converted part solid-body count and full feature tree versus source (unit: count/identity, tolerance: exact); compare volume in mm³ to source within max(0.01 mm³, 1e-6 × |source volume|) and each center-of-mass coordinate in mm within ±0.01 mm, in a common origin and coordinate system. Count 1 solid and 0 load/rebuild errors; missing references, empty geometry or errors differ from the healthy control. Record view scale as a ratio (1:2, exact), centers and the unbroken orthographic reference width L/2 and height 15 mm (±0.01 mm); these geometric tolerances are proposed, not measured.",
+      "Count the selected exposed tangent boundary in each view (proposed target 1, removed control 0; unit: edges, tolerance: 0); record line-font category exactly and its two sheet endpoint coordinates in mm (tolerance ±0.01 mm). If the native view does not expose it, record the case as unresolved rather than asserting the geometry.",
+      "Save the converted part and drawing after recording all above observations and any scope-specific nonpersistent interactions; hash both files, retain the source/output mapping, controls and diagnostics, then close them."
+    ],
+    "reopened_observations": [
+      "After saving and recording the measurements before close, close the converted part and drawing and reopen both in a fresh target process. Repeat source-versus-output body count (exact), feature identities (exact), volume (mm³, max(0.01, 1e-6 × |source volume|)), center-of-mass coordinates (mm, ±0.01), view centers/extent (mm, ±0.01), scale (exact), scope-specific observations and load/rebuild diagnostic counts (exact). Check references resolve to the converted part. Record transient focus separately; no assumption of persistence. Compare with the two healthy control measurements.",
+      "Count the selected exposed tangent boundary in each view (proposed target 1, removed control 0; unit: edges, tolerance: 0); record line-font category exactly and its two sheet endpoint coordinates in mm (tolerance ±0.01 mm). If the native view does not expose it, record the case as unresolved rather than asserting the geometry."
+    ],
+    "driving_edit": [
+      "On the opened converted output in the target application, record baseline L, scope setting, centers, references and the corresponding healthy native control before changing anything.",
+      "In the converted part change the driving fillet radius from 3 to 4 mm at fixed L (default 67 mm); save and rebuild. Record radius and the same exposed boundary endpoints before/after against the separately edited native control."
+    ],
+    "recompute": [
+      "Rebuild the converted drawing and compare the changed 4 mm fillet and the tangent boundary's endpoint coordinates with the edited native control (radius and sheet positions in mm, tolerance ±0.01 mm; category and edge counts exact). Do not assume a fixed 0.5 mm projected displacement in an isometric view.",
+      "Measure the converted edited solid in the target application against the identically edited native control: record body count (unit: solids, tolerance: exact), volume (mm³, tolerance max(0.01 mm³, 1e-6 × |native-control volume|)) and each center-of-mass coordinate (mm, tolerance ±0.01 mm); compare the before, after and restored values in a common coordinate frame. Record node identities, broken references and diagnostic counts exactly.",
+      "In a separate trial on the converted part suppress the bore or fillet, rebuild the converted part and drawing, record exact tree/suppression and diagnostic counts and compare measured mm dimensions and volume (same tolerances) with the identically suppressed healthy native control; unsuppress and rebuild before restore. Do not assume suppression preserves topology."
+    ],
+    "restore": [
+      "Restore the converted fillet radius from 4 to 3 mm, rebuild part and drawing, and compare endpoint positions and target/control edge visibility to baseline (±0.01 mm; counts exact); save and reopen.",
+      "After restore, save both converted documents, record hashes and baseline observations before closing, then reopen in a fresh target process and repeat scope observations and measurements; measure the healthy native control after the candidate. A failed control invalidates the batch."
+    ],
+    "evidence": {
+      "measured": [],
+      "proposed": [
+        "No checked-in measured evidence was found for this exact view-display scope; inputs and expectations are proposed and unverified.",
+        "Catalogue: re/solidworks/PlannerCatalog/Sources/FeaturePlan.json, family:viewdisplay / family:viewdisplay:tangent-edges; option axes: line font, visibility, display state, edge identity, graphics cache, position, model association.",
+        "Catalogue acceptance: Revision-bound source and output hashes and explicit scope. | Preserve owners, references, units, placement, constraints and live dependencies. | Three distinctive cases plus held-out and invalid cases where meaningful. | Offline conversion without CAD runtime, vendor kernel, network or donor bytes. | Target application checks with healthy controls, feature tree and geometry or domain semantics. | Driving edit, recompute and restore, including suppression and diagnostics. | Bounded alpha and strict lossless qualification remain separate..",
+        "Open PR 644 covers discovery tooling over existing recipes; it neither authors these scopes nor establishes a builder or native qualification.",
+        "Vendor documentation describes tangent edges as commonly visible in pictorial views: https://help.solidworks.com/2026/English/SolidWorks/sldworks/c_tangent_edge_display_overview.htm. The selected edge and numeric measurements remain proposed."
+      ]
+    },
+    "unresolved_questions": [
+      "Which tangent-edge modes and line styles are legal, and does this orientation expose the intended boundary?",
+      "Is the boundary tied to stable edge identity or regenerated tessellation?",
+      "Which UI sequence or API member authors and reads this exact scope? API member unresolved; record native readback and version before automation.",
+      "How will open PR 644 classify and consume this proposed recipe without conflating discovery with an executable builder or native acceptance?",
+      "Which fields and legal option combinations survive independent save/reopen, suppression, regeneration and held-out cases? Loader ownership and lossless offline generation remain unverified."
+    ]
+  },
+  "family:viewdisplay:view-alignment": {
+    "status": "unverified",
+    "name": "View alignment",
+    "prerequisites": [
+      "family:baseview"
+    ],
+    "setup": [
+      "All bounds, UI behavior, comparisons and tolerances here are proposed and unverified. Independently author a native source fixture and matching native healthy controls; reserve the holdout before examining candidate or derived format behavior, and retain application version, units, revision, manifest and hashes. A healthy native control is a separately authored, known-good part and drawing with the same settings and cases; the paired target/control views within each drawing are distinct from that document-level oracle control.",
+      "Use millimetres. Construct one block spanning X=0..L, Y=0..20, Z=0..30; cut an 8 mm diameter through bore along Z at X=L/2, Y=10. Fillet the X-parallel outer edge at Y=0, Z=30 by 3 mm. Retain named driving length, bore placement, fillet and feature history.",
+      "Create a drawing with an orthographic X-Z projection looking along +Y from -Y, at 1:2. Put target and matching control centers at (90,120) and (170,120) sheet mm. Keep the selected view center fixed during length edits, and record actual centers, scale and model references.",
+      "Place the orthographic parent at (90,120) mm; create its right projected child with horizontal alignment at (170,120) mm, plus a separately placed unaligned front control at (90,65) mm. Record actual center and alignment values in mm and constrain the comparison to a native control with the same setup.",
+      "Save the native source part and drawing; measure the native healthy control in the target application, then close the application. Convert the source part and drawing offline to target-native files on a clean machine with no CAD runtime, SDK, network or donor bytes, retaining source/output hashes and the conversion diagnostic. If either required scope is unsupported, require an explicit refusal with no partial output and stop that case; do not call this acceptance. The conversion source and target formats and tool version must be captured in the manifest; no converter for these scopes is claimed here.",
+      "In a fresh target-application process open the converted part and its converted drawing, verify that the drawing refers to the converted part rather than the source, rebuild both and record load/rebuild diagnostics. Measure the same healthy native control immediately before and after each candidate; discard the batch if either control fails."
+    ],
+    "controls": [
+      {
+        "name": "block_length_mm",
+        "unit": "mm",
+        "min": 40,
+        "max": 120,
+        "default": 67,
+        "notes": "Proposed inclusive research range, not an established vendor limit. Bore center follows half the block length; all other model dimensions and scale are fixed."
+      }
+    ],
+    "examples": [
+      {
+        "id": "short",
+        "values": {
+          "block_length_mm": 41
+        },
+        "why_distinctive": "Near the lower proposed bound; expected envelope 20.5 by 15 mm at 1:2."
+      },
+      {
+        "id": "middle",
+        "values": {
+          "block_length_mm": 67
+        },
+        "why_distinctive": "Distinctive prime length; expected envelope 33.5 by 15 mm at 1:2."
+      },
+      {
+        "id": "long",
+        "values": {
+          "block_length_mm": 89
+        },
+        "why_distinctive": "Longer non-round length; expected envelope 44.5 by 15 mm at 1:2."
+      }
+    ],
+    "holdout": {
+      "id": "reserved-73",
+      "values": {
+        "block_length_mm": 73
+      },
+      "why_independent": "The 73 mm value is independently reserved for this scope before capture or inference; it is within the proposed bounds, distinct from 41, 67 and 89 mm, and neither a pairwise midpoint nor a one-step linear extrapolation of those examples. Use it only for held-out evaluation, not rule fitting."
+    },
+    "invalid": {
+      "id": "negative-length",
+      "values": {
+        "block_length_mm": -1
+      },
+      "why_invalid": "The request sets L=-1 mm, outside the proposed 40–120 mm interval and incompatible with a positive-length solid."
+    },
+    "expected_refusal": "Submit the proposed fixture override object {\"block_length_mm\":-1} to the recipe admission/conversion entry point; submit {\"block_length_mm\":67} as the healthy control with all other setup identical. Use distinct pre-created parent directories, each containing a known sentinel, with the requested part and drawing paths initially absent. The invalid request must return a non-success status and a field-specific range diagnostic, leave the sentinel hash unchanged and create neither requested output. The healthy request must be admitted; distinguish any later unsupported-feature refusal from the input-range rejection. The entry point and refusal remain proposed, not implemented or measured.",
+    "saved_observations": [
+      "Before closing, record converted part solid-body count and full feature tree versus source (unit: count/identity, tolerance: exact); compare volume in mm³ to source within max(0.01 mm³, 1e-6 × |source volume|) and each center-of-mass coordinate in mm within ±0.01 mm, in a common origin and coordinate system. Count 1 solid and 0 load/rebuild errors; missing references, empty geometry or errors differ from the healthy control. Record view scale as a ratio (1:2, exact), centers and the unbroken orthographic reference width L/2 and height 15 mm (±0.01 mm); these geometric tolerances are proposed, not measured.",
+      "Record parent, child and independent view centers in sheet mm (tolerance ±0.01 mm); parent and child Y coordinates both 120 mm, independent center (90,65) mm, alignment category and reference exact. If the native application places them differently, use the actual baseline and record the delta.",
+      "Save the converted part and drawing after recording all above observations and any scope-specific nonpersistent interactions; hash both files, retain the source/output mapping, controls and diagnostics, then close them."
+    ],
+    "reopened_observations": [
+      "After saving and recording the measurements before close, close the converted part and drawing and reopen both in a fresh target process. Repeat source-versus-output body count (exact), feature identities (exact), volume (mm³, max(0.01, 1e-6 × |source volume|)), center-of-mass coordinates (mm, ±0.01), view centers/extent (mm, ±0.01), scale (exact), scope-specific observations and load/rebuild diagnostic counts (exact). Check references resolve to the converted part. Record transient focus separately; no assumption of persistence. Compare with the two healthy control measurements.",
+      "Record parent, child and independent view centers in sheet mm (tolerance ±0.01 mm); parent and child Y coordinates both 120 mm, independent center (90,65) mm, alignment category and reference exact. If the native application places them differently, use the actual baseline and record the delta."
+    ],
+    "driving_edit": [
+      "On the opened converted output in the target application, record baseline L, scope setting, centers, references and the corresponding healthy native control before changing anything.",
+      "In the converted drawing move the aligned child along its permitted X axis from (170,120) to (181,120) mm, then move its parent Y from 120 to 131 mm without dragging the child or independent view; record all three before/after centers. Separately edit the converted model length 67 to 74 mm (or L to L+7) to exercise parametric geometry."
+    ],
+    "recompute": [
+      "Rebuild converted part and drawing; proposed aligned coordinates are parent (90,131), child (181,131), control (90,65) mm, each ±0.01 mm, and model width 33.5 to 37 mm at default; compare with the identically edited native control.",
+      "Measure the converted edited solid in the target application against the identically edited native control: record body count (unit: solids, tolerance: exact), volume (mm³, tolerance max(0.01 mm³, 1e-6 × |native-control volume|)) and each center-of-mass coordinate (mm, tolerance ±0.01 mm); compare the before, after and restored values in a common coordinate frame. Record node identities, broken references and diagnostic counts exactly.",
+      "In a separate trial on the converted part suppress the bore or fillet, rebuild the converted part and drawing, record exact tree/suppression and diagnostic counts and compare measured mm dimensions and volume (same tolerances) with the identically suppressed healthy native control; unsuppress and rebuild before restore. Do not assume suppression preserves topology."
+    ],
+    "restore": [
+      "Restore converted length L and child X=170 and parent Y=120 mm, rebuild and verify parent (90,120), child (170,120) and independent (90,65) mm (±0.01 mm), alignment reference and geometry baseline; save and reopen.",
+      "After restore, save both converted documents, record hashes and baseline observations before closing, then reopen in a fresh target process and repeat scope observations and measurements; measure the healthy native control after the candidate. A failed control invalidates the batch."
+    ],
+    "evidence": {
+      "measured": [],
+      "proposed": [
+        "No checked-in measured evidence was found for this exact view-display scope; inputs and expectations are proposed and unverified.",
+        "Catalogue: re/solidworks/PlannerCatalog/Sources/FeaturePlan.json, family:viewdisplay / family:viewdisplay:view-alignment; option axes: line font, visibility, display state, edge identity, graphics cache, position, model association.",
+        "Catalogue acceptance: Revision-bound source and output hashes and explicit scope. | Preserve owners, references, units, placement, constraints and live dependencies. | Three distinctive cases plus held-out and invalid cases where meaningful. | Offline conversion without CAD runtime, vendor kernel, network or donor bytes. | Target application checks with healthy controls, feature tree and geometry or domain semantics. | Driving edit, recompute and restore, including suppression and diagnostics. | Bounded alpha and strict lossless qualification remain separate..",
+        "Open PR 644 covers discovery tooling over existing recipes; it neither authors these scopes nor establishes a builder or native qualification."
+      ]
+    },
+    "unresolved_questions": [
+      "Which alignment types exist and what happens when alignment is broken or the parent is suppressed?",
+      "Are positions measured at centers, origins or outlines, and how is the alignment constraint stored?",
+      "Which UI sequence or API member authors and reads this exact scope? API member unresolved; record native readback and version before automation.",
+      "How will open PR 644 classify and consume this proposed recipe without conflating discovery with an executable builder or native acceptance?",
+      "Which fields and legal option combinations survive independent save/reopen, suppression, regeneration and held-out cases? Loader ownership and lossless offline generation remain unverified."
+    ]
+  },
+  "family:viewdisplay:view-focus": {
+    "status": "unverified",
+    "name": "View focus",
+    "prerequisites": [
+      "family:baseview"
+    ],
+    "setup": [
+      "All bounds, UI behavior, comparisons and tolerances here are proposed and unverified. Independently author a native source fixture and matching native healthy controls; reserve the holdout before examining candidate or derived format behavior, and retain application version, units, revision, manifest and hashes. A healthy native control is a separately authored, known-good part and drawing with the same settings and cases; the paired target/control views within each drawing are distinct from that document-level oracle control.",
+      "Use millimetres. Construct one block spanning X=0..L, Y=0..20, Z=0..30; cut an 8 mm diameter through bore along Z at X=L/2, Y=10. Fillet the X-parallel outer edge at Y=0, Z=30 by 3 mm. Retain named driving length, bore placement, fillet and feature history.",
+      "Create a drawing with an orthographic X-Z projection looking along +Y from -Y, at 1:2. Put target and matching control centers at (90,120) and (170,120) sheet mm. Keep the selected view center fixed during length edits, and record actual centers, scale and model references.",
+      "Activate or focus the orthographic target view and select a known edge; keep the other view as a focus-transfer control. Record the actual UI cue, selection and whether focus survives save; persistence versus transient state is unresolved.",
+      "Save the native source part and drawing; measure the native healthy control in the target application, then close the application. Convert the source part and drawing offline to target-native files on a clean machine with no CAD runtime, SDK, network or donor bytes, retaining source/output hashes and the conversion diagnostic. If either required scope is unsupported, require an explicit refusal with no partial output and stop that case; do not call this acceptance. The conversion source and target formats and tool version must be captured in the manifest; no converter for these scopes is claimed here.",
+      "In a fresh target-application process open the converted part and its converted drawing, verify that the drawing refers to the converted part rather than the source, rebuild both and record load/rebuild diagnostics. Measure the same healthy native control immediately before and after each candidate; discard the batch if either control fails."
+    ],
+    "controls": [
+      {
+        "name": "block_length_mm",
+        "unit": "mm",
+        "min": 40,
+        "max": 120,
+        "default": 67,
+        "notes": "Proposed inclusive research range, not an established vendor limit. Bore center follows half the block length; all other model dimensions and scale are fixed."
+      }
+    ],
+    "examples": [
+      {
+        "id": "short",
+        "values": {
+          "block_length_mm": 41
+        },
+        "why_distinctive": "Near the lower proposed bound; expected envelope 20.5 by 15 mm at 1:2."
+      },
+      {
+        "id": "middle",
+        "values": {
+          "block_length_mm": 67
+        },
+        "why_distinctive": "Distinctive prime length; expected envelope 33.5 by 15 mm at 1:2."
+      },
+      {
+        "id": "long",
+        "values": {
+          "block_length_mm": 89
+        },
+        "why_distinctive": "Longer non-round length; expected envelope 44.5 by 15 mm at 1:2."
+      }
+    ],
+    "holdout": {
+      "id": "reserved-79",
+      "values": {
+        "block_length_mm": 79
+      },
+      "why_independent": "The 79 mm value is independently reserved for this scope before capture or inference; it is within the proposed bounds, distinct from 41, 67 and 89 mm, and neither a pairwise midpoint nor a one-step linear extrapolation of those examples. Use it only for held-out evaluation, not rule fitting."
+    },
+    "invalid": {
+      "id": "negative-length",
+      "values": {
+        "block_length_mm": -1
+      },
+      "why_invalid": "The request sets L=-1 mm, outside the proposed 40–120 mm interval and incompatible with a positive-length solid."
+    },
+    "expected_refusal": "Submit the proposed fixture override object {\"block_length_mm\":-1} to the recipe admission/conversion entry point; submit {\"block_length_mm\":67} as the healthy control with all other setup identical. Use distinct pre-created parent directories, each containing a known sentinel, with the requested part and drawing paths initially absent. The invalid request must return a non-success status and a field-specific range diagnostic, leave the sentinel hash unchanged and create neither requested output. The healthy request must be admitted; distinguish any later unsupported-feature refusal from the input-range rejection. The entry point and refusal remain proposed, not implemented or measured.",
+    "saved_observations": [
+      "Before closing, record converted part solid-body count and full feature tree versus source (unit: count/identity, tolerance: exact); compare volume in mm³ to source within max(0.01 mm³, 1e-6 × |source volume|) and each center-of-mass coordinate in mm within ±0.01 mm, in a common origin and coordinate system. Count 1 solid and 0 load/rebuild errors; missing references, empty geometry or errors differ from the healthy control. Record view scale as a ratio (1:2, exact), centers and the unbroken orthographic reference width L/2 and height 15 mm (±0.01 mm); these geometric tolerances are proposed, not measured.",
+      "Before close, record target and control active cues and selected edge identity (unit: categorical state, tolerance: exact); record 1 selected edge versus 0 after clearing (unit: count, tolerance: 0), view centers and reference geometry (mm, tolerance ±0.01 mm). Do not assume focus must persist.",
+      "Save the converted part and drawing after recording all above observations and any scope-specific nonpersistent interactions; hash both files, retain the source/output mapping, controls and diagnostics, then close them."
+    ],
+    "reopened_observations": [
+      "After saving and recording the measurements before close, close the converted part and drawing and reopen both in a fresh target process. Repeat source-versus-output body count (exact), feature identities (exact), volume (mm³, max(0.01, 1e-6 × |source volume|)), center-of-mass coordinates (mm, ±0.01), view centers/extent (mm, ±0.01), scale (exact), scope-specific observations and load/rebuild diagnostic counts (exact). Check references resolve to the converted part. Record transient focus separately; no assumption of persistence. Compare with the two healthy control measurements.",
+      "Before close, record target and control active cues and selected edge identity (unit: categorical state, tolerance: exact); record 1 selected edge versus 0 after clearing (unit: count, tolerance: 0), view centers and reference geometry (mm, tolerance ±0.01 mm). Do not assume focus must persist."
+    ],
+    "driving_edit": [
+      "On the opened converted output in the target application, record baseline L, scope setting, centers, references and the corresponding healthy native control before changing anything.",
+      "In the converted drawing record baseline target focus/selected edge then transfer focus to the control and back, recording each cue; in the converted part change driving length L to L+7 mm (default 67 to 74 mm), save and rebuild."
+    ],
+    "recompute": [
+      "Rebuild the converted drawing; measure width L/2 to (L+7)/2 mm (default 33.5 to 37 mm, tolerance ±0.01 mm), and record whether focus and the same edge selection persist as exact categories against the identically operated native control; no persistence claim is assumed.",
+      "Measure the converted edited solid in the target application against the identically edited native control: record body count (unit: solids, tolerance: exact), volume (mm³, tolerance max(0.01 mm³, 1e-6 × |native-control volume|)) and each center-of-mass coordinate (mm, tolerance ±0.01 mm); compare the before, after and restored values in a common coordinate frame. Record node identities, broken references and diagnostic counts exactly.",
+      "In a separate trial on the converted part suppress the bore or fillet, rebuild the converted part and drawing, record exact tree/suppression and diagnostic counts and compare measured mm dimensions and volume (same tolerances) with the identically suppressed healthy native control; unsuppress and rebuild before restore. Do not assume suppression preserves topology."
+    ],
+    "restore": [
+      "Restore converted length L, rebuild part and drawing, refocus the original view and select the same edge; compare width, cue and selected-edge count with the baseline, then save and reopen and record whether focus resets.",
+      "After restore, save both converted documents, record hashes and baseline observations before closing, then reopen in a fresh target process and repeat scope observations and measurements; measure the healthy native control after the candidate. A failed control invalidates the batch."
+    ],
+    "evidence": {
+      "measured": [],
+      "proposed": [
+        "No checked-in measured evidence was found for this exact view-display scope; inputs and expectations are proposed and unverified.",
+        "Catalogue: re/solidworks/PlannerCatalog/Sources/FeaturePlan.json, family:viewdisplay / family:viewdisplay:view-focus; option axes: line font, visibility, display state, edge identity, graphics cache, position, model association.",
+        "Catalogue acceptance: Revision-bound source and output hashes and explicit scope. | Preserve owners, references, units, placement, constraints and live dependencies. | Three distinctive cases plus held-out and invalid cases where meaningful. | Offline conversion without CAD runtime, vendor kernel, network or donor bytes. | Target application checks with healthy controls, feature tree and geometry or domain semantics. | Driving edit, recompute and restore, including suppression and diagnostics. | Bounded alpha and strict lossless qualification remain separate..",
+        "Open PR 644 covers discovery tooling over existing recipes; it neither authors these scopes nor establishes a builder or native qualification."
+      ]
+    },
+    "unresolved_questions": [
+      "Is view focus persistent document state, transient session state, or specifically focus-lock behavior?",
+      "Which visible cue and selection behavior distinguish focused from merely selected views?",
+      "Which UI sequence or API member authors and reads this exact scope? API member unresolved; record native readback and version before automation.",
+      "How will open PR 644 classify and consume this proposed recipe without conflating discovery with an executable builder or native acceptance?",
+      "Which fields and legal option combinations survive independent save/reopen, suppression, regeneration and held-out cases? Loader ownership and lossless offline generation remain unverified."
+    ]
+  },
+  "family:viewdisplay:view-lock": {
+    "status": "unverified",
+    "name": "View lock",
+    "prerequisites": [
+      "family:baseview"
+    ],
+    "setup": [
+      "All bounds, UI behavior, comparisons and tolerances here are proposed and unverified. Independently author a native source fixture and matching native healthy controls; reserve the holdout before examining candidate or derived format behavior, and retain application version, units, revision, manifest and hashes. A healthy native control is a separately authored, known-good part and drawing with the same settings and cases; the paired target/control views within each drawing are distinct from that document-level oracle control.",
+      "Use millimetres. Construct one block spanning X=0..L, Y=0..20, Z=0..30; cut an 8 mm diameter through bore along Z at X=L/2, Y=10. Fillet the X-parallel outer edge at Y=0, Z=30 by 3 mm. Retain named driving length, bore placement, fillet and feature history.",
+      "Create a drawing with an orthographic X-Z projection looking along +Y from -Y, at 1:2. Put target and matching control centers at (90,120) and (170,120) sheet mm. Keep the selected view center fixed during length edits, and record actual centers, scale and model references.",
+      "Attempt to lock the orthographic target view position; keep the second view unlocked. Record the exact lock mode and both actual centers; its relation to focus/update locks remains unresolved.",
+      "Save the native source part and drawing; measure the native healthy control in the target application, then close the application. Convert the source part and drawing offline to target-native files on a clean machine with no CAD runtime, SDK, network or donor bytes, retaining source/output hashes and the conversion diagnostic. If either required scope is unsupported, require an explicit refusal with no partial output and stop that case; do not call this acceptance. The conversion source and target formats and tool version must be captured in the manifest; no converter for these scopes is claimed here.",
+      "In a fresh target-application process open the converted part and its converted drawing, verify that the drawing refers to the converted part rather than the source, rebuild both and record load/rebuild diagnostics. Measure the same healthy native control immediately before and after each candidate; discard the batch if either control fails."
+    ],
+    "controls": [
+      {
+        "name": "block_length_mm",
+        "unit": "mm",
+        "min": 40,
+        "max": 120,
+        "default": 67,
+        "notes": "Proposed inclusive research range, not an established vendor limit. Bore center follows half the block length; all other model dimensions and scale are fixed."
+      }
+    ],
+    "examples": [
+      {
+        "id": "short",
+        "values": {
+          "block_length_mm": 41
+        },
+        "why_distinctive": "Near the lower proposed bound; expected envelope 20.5 by 15 mm at 1:2."
+      },
+      {
+        "id": "middle",
+        "values": {
+          "block_length_mm": 67
+        },
+        "why_distinctive": "Distinctive prime length; expected envelope 33.5 by 15 mm at 1:2."
+      },
+      {
+        "id": "long",
+        "values": {
+          "block_length_mm": 89
+        },
+        "why_distinctive": "Longer non-round length; expected envelope 44.5 by 15 mm at 1:2."
+      }
+    ],
+    "holdout": {
+      "id": "reserved-83",
+      "values": {
+        "block_length_mm": 83
+      },
+      "why_independent": "The 83 mm value is independently reserved for this scope before capture or inference; it is within the proposed bounds, distinct from 41, 67 and 89 mm, and neither a pairwise midpoint nor a one-step linear extrapolation of those examples. Use it only for held-out evaluation, not rule fitting."
+    },
+    "invalid": {
+      "id": "negative-length",
+      "values": {
+        "block_length_mm": -1
+      },
+      "why_invalid": "The request sets L=-1 mm, outside the proposed 40–120 mm interval and incompatible with a positive-length solid."
+    },
+    "expected_refusal": "Submit the proposed fixture override object {\"block_length_mm\":-1} to the recipe admission/conversion entry point; submit {\"block_length_mm\":67} as the healthy control with all other setup identical. Use distinct pre-created parent directories, each containing a known sentinel, with the requested part and drawing paths initially absent. The invalid request must return a non-success status and a field-specific range diagnostic, leave the sentinel hash unchanged and create neither requested output. The healthy request must be admitted; distinguish any later unsupported-feature refusal from the input-range rejection. The entry point and refusal remain proposed, not implemented or measured.",
+    "saved_observations": [
+      "Before closing, record converted part solid-body count and full feature tree versus source (unit: count/identity, tolerance: exact); compare volume in mm³ to source within max(0.01 mm³, 1e-6 × |source volume|) and each center-of-mass coordinate in mm within ±0.01 mm, in a common origin and coordinate system. Count 1 solid and 0 load/rebuild errors; missing references, empty geometry or errors differ from the healthy control. Record view scale as a ratio (1:2, exact), centers and the unbroken orthographic reference width L/2 and height 15 mm (±0.01 mm); these geometric tolerances are proposed, not measured.",
+      "Record target and control centers (90,120) and (170,120) mm, lock indicator as an exact category, and attempted 11 mm drag: the proposed locked target remains (90,120) while the unlocked control moves to (181,120) mm (tolerance ±0.01 mm). Restore the control to (170,120) before saving; compare with an identically exercised native control.",
+      "Save the converted part and drawing after recording all above observations and any scope-specific nonpersistent interactions; hash both files, retain the source/output mapping, controls and diagnostics, then close them."
+    ],
+    "reopened_observations": [
+      "After saving and recording the measurements before close, close the converted part and drawing and reopen both in a fresh target process. Repeat source-versus-output body count (exact), feature identities (exact), volume (mm³, max(0.01, 1e-6 × |source volume|)), center-of-mass coordinates (mm, ±0.01), view centers/extent (mm, ±0.01), scale (exact), scope-specific observations and load/rebuild diagnostic counts (exact). Check references resolve to the converted part. Record transient focus separately; no assumption of persistence. Compare with the two healthy control measurements.",
+      "Record target and control centers (90,120) and (170,120) mm, lock indicator as an exact category, and attempted 11 mm drag: the proposed locked target remains (90,120) while the unlocked control moves to (181,120) mm (tolerance ±0.01 mm). Restore the control to (170,120) before saving; compare with an identically exercised native control."
+    ],
+    "driving_edit": [
+      "On the opened converted output in the target application, record baseline L, scope setting, centers, references and the corresponding healthy native control before changing anything.",
+      "On the converted drawing attempt an 11 mm +X drag on locked target and unlocked control, recording both centers before/after; restore the control position. In the converted part change length L to L+7 mm (default 67 to 74 mm), retaining target lock, then save and rebuild."
+    ],
+    "recompute": [
+      "Rebuild converted drawing; compare target center (90,120) mm and expected width 33.5 to 37 mm at default with the native control (±0.01 mm); record lock state and whether model updates are blocked rather than assuming they are not.",
+      "Measure the converted edited solid in the target application against the identically edited native control: record body count (unit: solids, tolerance: exact), volume (mm³, tolerance max(0.01 mm³, 1e-6 × |native-control volume|)) and each center-of-mass coordinate (mm, tolerance ±0.01 mm); compare the before, after and restored values in a common coordinate frame. Record node identities, broken references and diagnostic counts exactly.",
+      "In a separate trial on the converted part suppress the bore or fillet, rebuild the converted part and drawing, record exact tree/suppression and diagnostic counts and compare measured mm dimensions and volume (same tolerances) with the identically suppressed healthy native control; unsuppress and rebuild before restore. Do not assume suppression preserves topology."
+    ],
+    "restore": [
+      "Restore converted part length L and both baseline centers; reapply the original lock mode if necessary, rebuild and repeat the 11 mm target/control drag with positions in mm, then return control to baseline, save and reopen.",
+      "After restore, save both converted documents, record hashes and baseline observations before closing, then reopen in a fresh target process and repeat scope observations and measurements; measure the healthy native control after the candidate. A failed control invalidates the batch."
+    ],
+    "evidence": {
+      "measured": [],
+      "proposed": [
+        "No checked-in measured evidence was found for this exact view-display scope; inputs and expectations are proposed and unverified.",
+        "Catalogue: re/solidworks/PlannerCatalog/Sources/FeaturePlan.json, family:viewdisplay / family:viewdisplay:view-lock; option axes: line font, visibility, display state, edge identity, graphics cache, position, model association.",
+        "Catalogue acceptance: Revision-bound source and output hashes and explicit scope. | Preserve owners, references, units, placement, constraints and live dependencies. | Three distinctive cases plus held-out and invalid cases where meaningful. | Offline conversion without CAD runtime, vendor kernel, network or donor bytes. | Target application checks with healthy controls, feature tree and geometry or domain semantics. | Driving edit, recompute and restore, including suppression and diagnostics. | Bounded alpha and strict lossless qualification remain separate..",
+        "Open PR 644 covers discovery tooling over existing recipes; it neither authors these scopes nor establishes a builder or native qualification."
+      ]
+    },
+    "unresolved_questions": [
+      "Does this scope mean position lock, focus lock, view-update lock, or a combination; which commands and persistence apply?",
+      "Does locking affect model updates or only placement, and how does it interact with alignment?",
+      "Which UI sequence or API member authors and reads this exact scope? API member unresolved; record native readback and version before automation.",
+      "How will open PR 644 classify and consume this proposed recipe without conflating discovery with an executable builder or native acceptance?",
+      "Which fields and legal option combinations survive independent save/reopen, suppression, regeneration and held-out cases? Loader ownership and lossless offline generation remain unverified."
+    ]
+  },
+  "family:viewdisplay:view-labels": {
+    "status": "unverified",
+    "name": "View labels",
+    "prerequisites": [
+      "family:baseview"
+    ],
+    "setup": [
+      "All bounds, UI behavior, comparisons and tolerances here are proposed and unverified. Independently author a native source fixture and matching native healthy controls; reserve the holdout before examining candidate or derived format behavior, and retain application version, units, revision, manifest and hashes. A healthy native control is a separately authored, known-good part and drawing with the same settings and cases; the paired target/control views within each drawing are distinct from that document-level oracle control.",
+      "Use millimetres. Construct one block spanning X=0..L, Y=0..20, Z=0..30; cut an 8 mm diameter through bore along Z at X=L/2, Y=10. Fillet the X-parallel outer edge at Y=0, Z=30 by 3 mm. Retain named driving length, bore placement, fillet and feature history.",
+      "Create a drawing with an orthographic X-Z projection looking along +Y from -Y, at 1:2. Put target and matching control centers at (90,120) and (170,120) sheet mm. Keep the selected view center fixed during length edits, and record actual centers, scale and model references.",
+      "In the orthographic target view create a literal label VIEW A if supported, recording label type, actual anchor and position; retain an unlabeled matching control. If the application only permits automatic label text for this view, mark this variant unresolved, not passed.",
+      "Save the native source part and drawing; measure the native healthy control in the target application, then close the application. Convert the source part and drawing offline to target-native files on a clean machine with no CAD runtime, SDK, network or donor bytes, retaining source/output hashes and the conversion diagnostic. If either required scope is unsupported, require an explicit refusal with no partial output and stop that case; do not call this acceptance. The conversion source and target formats and tool version must be captured in the manifest; no converter for these scopes is claimed here.",
+      "In a fresh target-application process open the converted part and its converted drawing, verify that the drawing refers to the converted part rather than the source, rebuild both and record load/rebuild diagnostics. Measure the same healthy native control immediately before and after each candidate; discard the batch if either control fails."
+    ],
+    "controls": [
+      {
+        "name": "block_length_mm",
+        "unit": "mm",
+        "min": 40,
+        "max": 120,
+        "default": 67,
+        "notes": "Proposed inclusive research range, not an established vendor limit. Bore center follows half the block length; all other model dimensions and scale are fixed."
+      }
+    ],
+    "examples": [
+      {
+        "id": "short",
+        "values": {
+          "block_length_mm": 41
+        },
+        "why_distinctive": "Near the lower proposed bound; expected envelope 20.5 by 15 mm at 1:2."
+      },
+      {
+        "id": "middle",
+        "values": {
+          "block_length_mm": 67
+        },
+        "why_distinctive": "Distinctive prime length; expected envelope 33.5 by 15 mm at 1:2."
+      },
+      {
+        "id": "long",
+        "values": {
+          "block_length_mm": 89
+        },
+        "why_distinctive": "Longer non-round length; expected envelope 44.5 by 15 mm at 1:2."
+      }
+    ],
+    "holdout": {
+      "id": "reserved-97",
+      "values": {
+        "block_length_mm": 97
+      },
+      "why_independent": "The 97 mm value is independently reserved for this scope before capture or inference; it is within the proposed bounds, distinct from 41, 67 and 89 mm, and neither a pairwise midpoint nor a one-step linear extrapolation of those examples. Use it only for held-out evaluation, not rule fitting."
+    },
+    "invalid": {
+      "id": "negative-length",
+      "values": {
+        "block_length_mm": -1
+      },
+      "why_invalid": "The request sets L=-1 mm, outside the proposed 40–120 mm interval and incompatible with a positive-length solid."
+    },
+    "expected_refusal": "Submit the proposed fixture override object {\"block_length_mm\":-1} to the recipe admission/conversion entry point; submit {\"block_length_mm\":67} as the healthy control with all other setup identical. Use distinct pre-created parent directories, each containing a known sentinel, with the requested part and drawing paths initially absent. The invalid request must return a non-success status and a field-specific range diagnostic, leave the sentinel hash unchanged and create neither requested output. The healthy request must be admitted; distinguish any later unsupported-feature refusal from the input-range rejection. The entry point and refusal remain proposed, not implemented or measured.",
+    "saved_observations": [
+      "Before closing, record converted part solid-body count and full feature tree versus source (unit: count/identity, tolerance: exact); compare volume in mm³ to source within max(0.01 mm³, 1e-6 × |source volume|) and each center-of-mass coordinate in mm within ±0.01 mm, in a common origin and coordinate system. Count 1 solid and 0 load/rebuild errors; missing references, empty geometry or errors differ from the healthy control. Record view scale as a ratio (1:2, exact), centers and the unbroken orthographic reference width L/2 and height 15 mm (±0.01 mm); these geometric tolerances are proposed, not measured.",
+      "Record text VIEW A (exact categorical comparison), target label count 1 versus control 0 (unit: labels, tolerance: 0), label anchor and parent center in sheet mm and their offset (tolerance ±0.01 mm), plus visible scale if applicable.",
+      "Save the converted part and drawing after recording all above observations and any scope-specific nonpersistent interactions; hash both files, retain the source/output mapping, controls and diagnostics, then close them."
+    ],
+    "reopened_observations": [
+      "After saving and recording the measurements before close, close the converted part and drawing and reopen both in a fresh target process. Repeat source-versus-output body count (exact), feature identities (exact), volume (mm³, max(0.01, 1e-6 × |source volume|)), center-of-mass coordinates (mm, ±0.01), view centers/extent (mm, ±0.01), scale (exact), scope-specific observations and load/rebuild diagnostic counts (exact). Check references resolve to the converted part. Record transient focus separately; no assumption of persistence. Compare with the two healthy control measurements.",
+      "Record text VIEW A (exact categorical comparison), target label count 1 versus control 0 (unit: labels, tolerance: 0), label anchor and parent center in sheet mm and their offset (tolerance ±0.01 mm), plus visible scale if applicable."
+    ],
+    "driving_edit": [
+      "On the opened converted output in the target application, record baseline L, scope setting, centers, references and the corresponding healthy native control before changing anything.",
+      "In the converted drawing change literal label VIEW A to VIEW B and record text and anchor before/after; move the parent center Y from 120 to 131 mm and record both parent and label position. In the converted part independently change driving length L to L+7 mm (default 67 to 74 mm), then save and rebuild."
+    ],
+    "recompute": [
+      "Rebuild converted drawing; compare label text VIEW B and label counts 1/0 exactly with the native control, record the anchor and label-to-parent offset in mm (±0.01 mm) without assuming it tracks the parent, and verify the default model width 33.5 to 37 mm (±0.01 mm).",
+      "Measure the converted edited solid in the target application against the identically edited native control: record body count (unit: solids, tolerance: exact), volume (mm³, tolerance max(0.01 mm³, 1e-6 × |native-control volume|)) and each center-of-mass coordinate (mm, tolerance ±0.01 mm); compare the before, after and restored values in a common coordinate frame. Record node identities, broken references and diagnostic counts exactly.",
+      "In a separate trial on the converted part suppress the bore or fillet, rebuild the converted part and drawing, record exact tree/suppression and diagnostic counts and compare measured mm dimensions and volume (same tolerances) with the identically suppressed healthy native control; unsuppress and rebuild before restore. Do not assume suppression preserves topology."
+    ],
+    "restore": [
+      "Restore converted label VIEW B to VIEW A, parent Y to 120 mm and part length to L, rebuild and compare text, anchor and offset to baseline (±0.01 mm; counts exact); save and reopen.",
+      "After restore, save both converted documents, record hashes and baseline observations before closing, then reopen in a fresh target process and repeat scope observations and measurements; measure the healthy native control after the candidate. A failed control invalidates the batch."
+    ],
+    "evidence": {
+      "measured": [],
+      "proposed": [
+        "No checked-in measured evidence was found for this exact view-display scope; inputs and expectations are proposed and unverified.",
+        "Catalogue: re/solidworks/PlannerCatalog/Sources/FeaturePlan.json, family:viewdisplay / family:viewdisplay:view-labels; option axes: line font, visibility, display state, edge identity, graphics cache, position, model association.",
+        "Catalogue acceptance: Revision-bound source and output hashes and explicit scope. | Preserve owners, references, units, placement, constraints and live dependencies. | Three distinctive cases plus held-out and invalid cases where meaningful. | Offline conversion without CAD runtime, vendor kernel, network or donor bytes. | Target application checks with healthy controls, feature tree and geometry or domain semantics. | Driving edit, recompute and restore, including suppression and diagnostics. | Bounded alpha and strict lossless qualification remain separate..",
+        "Open PR 644 covers discovery tooling over existing recipes; it neither authors these scopes nor establishes a builder or native qualification.",
+        "Related context only: Documentation/Gotchas/Conversion/Solidworks/Archive/Configuration/LineFontWidthUsesRestoreType.md, Line font width uses restore type two, distinguishes view-label and line-font width callers; it is not a measured view-label recipe."
+      ]
+    },
+    "unresolved_questions": [
+      "Which label types are available for a base view and is the label anchored to the parent or sheet?",
+      "Which width serialization and caller ownership apply to view labels versus document line-font widths?",
+      "Which UI sequence or API member authors and reads this exact scope? API member unresolved; record native readback and version before automation.",
+      "How will open PR 644 classify and consume this proposed recipe without conflating discovery with an executable builder or native acceptance?",
+      "Which fields and legal option combinations survive independent save/reopen, suppression, regeneration and held-out cases? Loader ownership and lossless offline generation remain unverified."
+    ]
+  },
+  "family:viewdisplay:model-break-view": {
+    "status": "unverified",
+    "name": "Model break view",
+    "prerequisites": [
+      "family:baseview"
+    ],
+    "setup": [
+      "All bounds, UI behavior, comparisons and tolerances here are proposed and unverified. Independently author a native source fixture and matching native healthy controls; reserve the holdout before examining candidate or derived format behavior, and retain application version, units, revision, manifest and hashes. A healthy native control is a separately authored, known-good part and drawing with the same settings and cases; the paired target/control views within each drawing are distinct from that document-level oracle control.",
+      "Use millimetres. Construct one block spanning X=0..L, Y=0..20, Z=0..30; cut an 8 mm diameter through bore along Z at X=L/2, Y=10. Fillet the X-parallel outer edge at Y=0, Z=30 by 3 mm. Retain named driving length, bore placement, fillet and feature history.",
+      "Create a drawing with an orthographic X-Z projection looking along +Y from -Y, at 1:2. Put target and matching control centers at (90,120) and (170,120) sheet mm. Keep the selected view center fixed during length edits, and record actual centers, scale and model references.",
+      "In the native part, attempt the 3D model-break-view workflow on its configuration, not the separate drawing break-view command: select an X-normal alignment, place break planes at X=0.25L and X=0.40L and request a 2 mm gap, recording actual values and break-step/configuration ownership. Keep the underlying unbroken configuration and make an optional drawing view that explicitly references the broken model configuration. If unavailable, refuse this variant and record the reason.",
+      "Save the native source part and drawing; measure the native healthy control in the target application, then close the application. Convert the source part and drawing offline to target-native files on a clean machine with no CAD runtime, SDK, network or donor bytes, retaining source/output hashes and the conversion diagnostic. If either required scope is unsupported, require an explicit refusal with no partial output and stop that case; do not call this acceptance. The conversion source and target formats and tool version must be captured in the manifest; no converter for these scopes is claimed here.",
+      "In a fresh target-application process open the converted part and its converted drawing, verify that the drawing refers to the converted part rather than the source, rebuild both and record load/rebuild diagnostics. Measure the same healthy native control immediately before and after each candidate; discard the batch if either control fails."
+    ],
+    "controls": [
+      {
+        "name": "block_length_mm",
+        "unit": "mm",
+        "min": 40,
+        "max": 120,
+        "default": 67,
+        "notes": "Proposed inclusive research range, not an established vendor limit. Bore center follows half the block length; all other model dimensions and scale are fixed."
+      }
+    ],
+    "examples": [
+      {
+        "id": "short",
+        "values": {
+          "block_length_mm": 41
+        },
+        "why_distinctive": "Near the lower proposed bound; expected envelope 20.5 by 15 mm at 1:2."
+      },
+      {
+        "id": "middle",
+        "values": {
+          "block_length_mm": 67
+        },
+        "why_distinctive": "Distinctive prime length; expected envelope 33.5 by 15 mm at 1:2."
+      },
+      {
+        "id": "long",
+        "values": {
+          "block_length_mm": 89
+        },
+        "why_distinctive": "Longer non-round length; expected envelope 44.5 by 15 mm at 1:2."
+      }
+    ],
+    "holdout": {
+      "id": "reserved-107",
+      "values": {
+        "block_length_mm": 107
+      },
+      "why_independent": "The 107 mm value is independently reserved for this scope before capture or inference; it is within the proposed bounds, distinct from 41, 67 and 89 mm, and neither a pairwise midpoint nor a one-step linear extrapolation of those examples. Use it only for held-out evaluation, not rule fitting."
+    },
+    "invalid": {
+      "id": "negative-length",
+      "values": {
+        "block_length_mm": -1
+      },
+      "why_invalid": "The request sets L=-1 mm, outside the proposed 40–120 mm interval and incompatible with a positive-length solid."
+    },
+    "expected_refusal": "Submit the proposed fixture override object {\"block_length_mm\":-1} to the recipe admission/conversion entry point; submit {\"block_length_mm\":67} as the healthy control with all other setup identical. Use distinct pre-created parent directories, each containing a known sentinel, with the requested part and drawing paths initially absent. The invalid request must return a non-success status and a field-specific range diagnostic, leave the sentinel hash unchanged and create neither requested output. The healthy request must be admitted; distinguish any later unsupported-feature refusal from the input-range rejection. The entry point and refusal remain proposed, not implemented or measured.",
+    "saved_observations": [
+      "Before closing, record converted part solid-body count and full feature tree versus source (unit: count/identity, tolerance: exact); compare volume in mm³ to source within max(0.01 mm³, 1e-6 × |source volume|) and each center-of-mass coordinate in mm within ±0.01 mm, in a common origin and coordinate system. Count 1 solid and 0 load/rebuild errors; missing references, empty geometry or errors differ from the healthy control. Record view scale as a ratio (1:2, exact), centers and the unbroken orthographic reference width L/2 and height 15 mm (±0.01 mm); these geometric tolerances are proposed, not measured.",
+      "For the converted part record the model-break configuration and step count, visibility state and unbroken/broken reference identity (unit: count or category, tolerance: exact); measure break-plane positions, gap and displayed extent in mm (±0.01 mm) against the healthy native model break. Measure the true part length separately in the unbroken configuration; do not infer physical material removal from the display.",
+      "Save the converted part and drawing after recording all above observations and any scope-specific nonpersistent interactions; hash both files, retain the source/output mapping, controls and diagnostics, then close them."
+    ],
+    "reopened_observations": [
+      "After saving and recording the measurements before close, close the converted part and drawing and reopen both in a fresh target process. Repeat source-versus-output body count (exact), feature identities (exact), volume (mm³, max(0.01, 1e-6 × |source volume|)), center-of-mass coordinates (mm, ±0.01), view centers/extent (mm, ±0.01), scale (exact), scope-specific observations and load/rebuild diagnostic counts (exact). Check references resolve to the converted part. Record transient focus separately; no assumption of persistence. Compare with the two healthy control measurements.",
+      "For the converted part record the model-break configuration and step count, visibility state and unbroken/broken reference identity (unit: count or category, tolerance: exact); measure break-plane positions, gap and displayed extent in mm (±0.01 mm) against the healthy native model break. Measure the true part length separately in the unbroken configuration; do not infer physical material removal from the display."
+    ],
+    "driving_edit": [
+      "On the opened converted output in the target application, record baseline L, scope setting, centers, references and the corresponding healthy native control before changing anything.",
+      "In the converted part record length L and break-plane positions, then change the driving length to L+7 mm (default 67 to 74 mm) and save; if the application exposes plane positions, record their actual post-edit values instead of assuming they remain attached. Preserve the configuration and break step."
+    ],
+    "recompute": [
+      "Rebuild the converted part and any drawing referencing its broken configuration. Compare true length L+7 mm (default 74 mm), break plane positions, gap and displayed extent in mm (±0.01 mm) and configuration/step identities exactly with an identically edited native control; separately record the unbroken extent. Do not assume any particular break endpoint motion.",
+      "Measure the converted edited solid in the target application against the identically edited native control: record body count (unit: solids, tolerance: exact), volume (mm³, tolerance max(0.01 mm³, 1e-6 × |native-control volume|)) and each center-of-mass coordinate (mm, tolerance ±0.01 mm); compare the before, after and restored values in a common coordinate frame. Record node identities, broken references and diagnostic counts exactly.",
+      "In a separate trial on the converted part suppress the bore or fillet, rebuild the converted part and drawing, record exact tree/suppression and diagnostic counts and compare measured mm dimensions and volume (same tolerances) with the identically suppressed healthy native control; unsuppress and rebuild before restore. Do not assume suppression preserves topology."
+    ],
+    "restore": [
+      "Restore the converted length L and original break settings and rebuild. Verify the original configuration/step identities and plane positions, gap, true length and displayed extent against baseline (mm ±0.01; counts exact), then save and reopen the converted part and dependent drawing.",
+      "After restore, save both converted documents, record hashes and baseline observations before closing, then reopen in a fresh target process and repeat scope observations and measurements; measure the healthy native control after the candidate. A failed control invalidates the batch."
+    ],
+    "evidence": {
+      "measured": [],
+      "proposed": [
+        "No checked-in measured evidence was found for this exact view-display scope; inputs and expectations are proposed and unverified.",
+        "Catalogue: re/solidworks/PlannerCatalog/Sources/FeaturePlan.json, family:viewdisplay / family:viewdisplay:model-break-view; option axes: line font, visibility, display state, edge identity, graphics cache, position, model association.",
+        "Catalogue acceptance: Revision-bound source and output hashes and explicit scope. | Preserve owners, references, units, placement, constraints and live dependencies. | Three distinctive cases plus held-out and invalid cases where meaningful. | Offline conversion without CAD runtime, vendor kernel, network or donor bytes. | Target application checks with healthy controls, feature tree and geometry or domain semantics. | Driving edit, recompute and restore, including suppression and diagnostics. | Bounded alpha and strict lossless qualification remain separate..",
+        "Open PR 644 covers discovery tooling over existing recipes; it neither authors these scopes nor establishes a builder or native qualification.",
+        "Vendor documentation describes model breaks as model configurations, distinct from drawing break views: https://help.solidworks.com/2026/English/SolidWorks/Sldworks/c_model_break_views.htm and https://help.solidworks.com/2023/english/solidworks/sldworks/t_creating_model_break_views_in_parts_help.htm. This recipe and its version-specific implementation remain unverified."
+      ]
+    },
+    "unresolved_questions": [
+      "What distinguishes model-break view from the separate drawing break-view scope, and which source types support it?",
+      "Are break boundaries, shortened geometry, gap and references persisted or derived, and do edits preserve them?",
+      "Which UI sequence or API member authors and reads this exact scope? API member unresolved; record native readback and version before automation.",
+      "How will open PR 644 classify and consume this proposed recipe without conflating discovery with an executable builder or native acceptance?",
+      "Which fields and legal option combinations survive independent save/reopen, suppression, regeneration and held-out cases? Loader ownership and lossless offline generation remain unverified."
+    ]
+  }
+}

@@ -1,0 +1,463 @@
+{
+  "_meta": {
+    "family": "family:weldment",
+    "reviewed_file": "/tmp/recipe-drafts/weldment.draft.json",
+    "inspected_revision": "218701b09e38ac8832d59273a0183dc17b3a5c55",
+    "reviewer": "Hoplite independent weldment reviewer"
+  },
+  "family:weldment:weldment-feature": {
+    "verdict": "needs_fix",
+    "findings": [
+      {
+        "field": "setup / reopened_observations / driving_edit / recompute / restore",
+        "severity": "P1",
+        "issue": "The recipe saves a native source but never specifies conversion or opening the converted output; the fresh-process reopen and subsequent edits could all exercise only the native source, so they cannot establish editable conversion behavior.",
+        "suggested_fix": "After authoring, run the converter offline without CAD runtime or donor bytes, retain source/output identities and hashes, open the converted output in a fresh target-application process between healthy-control measurements, then explicitly perform every edit, rebuild, suppression and restore on that output; preserve the original source and record failures without claiming success."
+      },
+      {
+        "field": "recompute / restore",
+        "severity": "P1",
+        "issue": "The recipe suppresses the feature before recording the actual edited response, so geometry or annotation may be absent when its before/after behavior is checked. Unsuppress is also unconditional even when suppression was unavailable or failed.",
+        "suggested_fix": "After editing the converted output, rebuild while the feature is active and record before/after measurements: length changes by +17 mm while marker and profile remain stable; then separately suppress and observe, unsuppress only if suppression succeeded, restore the initial driving value, rebuild, save and reopen, and record restored measurements against the original and control."
+      },
+      {
+        "field": "saved_observations / reopened_observations / driving_edit / restore",
+        "severity": "P2",
+        "issue": "These ask to set tolerances later and compare generic measurements, but do not specify numeric comparison tolerances, exact per-feature quantities, or explicit before/after/restored pass criteria.",
+        "suggested_fix": "Declare proposed numeric tolerances before capture for each applicable observable, including both dimensional and physical measurements and exact counts; record baseline, edited and restored values on the converted output and independently edited healthy control. See measurement_definitions; validate the proposed thresholds against the oracle and fixture rather than treating them as measured capability."
+      }
+    ],
+    "measurement_definitions": [
+      {
+        "quantity": "path length, dependent member length and section width",
+        "unit": "mm",
+        "tolerance": "±0.01 mm absolute, proposed; apply to baseline, active edit and restored measurements"
+      },
+      {
+        "quantity": "body count and applicable feature, group, reference and topology counts",
+        "unit": "count",
+        "tolerance": "0 (exact), proposed"
+      },
+      {
+        "quantity": "solid volume, total and per affected body where independently accessible",
+        "unit": "mm^3",
+        "tolerance": "±0.1 mm^3 absolute, proposed"
+      },
+      {
+        "quantity": "centre-of-mass coordinates and bounding-box extrema of physical solids",
+        "unit": "mm",
+        "tolerance": "±0.01 mm per coordinate, proposed"
+      }
+    ]
+  },
+  "family:weldment:structural-member": {
+    "verdict": "needs_fix",
+    "findings": [
+      {
+        "field": "setup / reopened_observations / driving_edit / recompute / restore",
+        "severity": "P1",
+        "issue": "The recipe saves a native source but never specifies conversion or opening the converted output; the fresh-process reopen and subsequent edits could all exercise only the native source, so they cannot establish editable conversion behavior.",
+        "suggested_fix": "After authoring, run the converter offline without CAD runtime or donor bytes, retain source/output identities and hashes, open the converted output in a fresh target-application process between healthy-control measurements, then explicitly perform every edit, rebuild, suppression and restore on that output; preserve the original source and record failures without claiming success."
+      },
+      {
+        "field": "recompute / restore",
+        "severity": "P1",
+        "issue": "The recipe suppresses the feature before recording the actual edited response, so geometry or annotation may be absent when its before/after behavior is checked. Unsuppress is also unconditional even when suppression was unavailable or failed.",
+        "suggested_fix": "After editing the converted output, rebuild while the feature is active and record before/after measurements: member length changes by +17 mm; then separately suppress and observe, unsuppress only if suppression succeeded, restore the initial driving value, rebuild, save and reopen, and record restored measurements against the original and control."
+      },
+      {
+        "field": "saved_observations / reopened_observations / driving_edit / restore",
+        "severity": "P2",
+        "issue": "These ask to set tolerances later and compare generic measurements, but do not specify numeric comparison tolerances, exact per-feature quantities, or explicit before/after/restored pass criteria.",
+        "suggested_fix": "Declare proposed numeric tolerances before capture for each applicable observable, including both dimensional and physical measurements and exact counts; record baseline, edited and restored values on the converted output and independently edited healthy control. See measurement_definitions; validate the proposed thresholds against the oracle and fixture rather than treating them as measured capability."
+      }
+    ],
+    "measurement_definitions": [
+      {
+        "quantity": "path and member lengths, section width and member extents",
+        "unit": "mm",
+        "tolerance": "±0.01 mm absolute, proposed; apply to baseline, active edit and restored measurements"
+      },
+      {
+        "quantity": "body count and applicable feature, group, reference and topology counts",
+        "unit": "count",
+        "tolerance": "0 (exact), proposed"
+      },
+      {
+        "quantity": "solid volume, total and per affected body where independently accessible",
+        "unit": "mm^3",
+        "tolerance": "±0.1 mm^3 absolute, proposed"
+      },
+      {
+        "quantity": "centre-of-mass coordinates and bounding-box extrema of physical solids",
+        "unit": "mm",
+        "tolerance": "±0.01 mm per coordinate, proposed"
+      }
+    ]
+  },
+  "family:weldment:structural-member-group": {
+    "verdict": "needs_fix",
+    "findings": [
+      {
+        "field": "setup / reopened_observations / driving_edit / recompute / restore",
+        "severity": "P1",
+        "issue": "The recipe saves a native source but never specifies conversion or opening the converted output; the fresh-process reopen and subsequent edits could all exercise only the native source, so they cannot establish editable conversion behavior.",
+        "suggested_fix": "After authoring, run the converter offline without CAD runtime or donor bytes, retain source/output identities and hashes, open the converted output in a fresh target-application process between healthy-control measurements, then explicitly perform every edit, rebuild, suppression and restore on that output; preserve the original source and record failures without claiming success."
+      },
+      {
+        "field": "recompute / restore",
+        "severity": "P1",
+        "issue": "The recipe suppresses the feature before recording the actual edited response, so geometry or annotation may be absent when its before/after behavior is checked. Unsuppress is also unconditional even when suppression was unavailable or failed.",
+        "suggested_fix": "After editing the converted output, rebuild while the feature is active and record before/after measurements: only first member length changes by +17 mm; then separately suppress and observe, unsuppress only if suppression succeeded, restore the initial driving value, rebuild, save and reopen, and record restored measurements against the original and control."
+      },
+      {
+        "field": "saved_observations / reopened_observations / driving_edit / restore",
+        "severity": "P2",
+        "issue": "These ask to set tolerances later and compare generic measurements, but do not specify numeric comparison tolerances, exact per-feature quantities, or explicit before/after/restored pass criteria.",
+        "suggested_fix": "Declare proposed numeric tolerances before capture for each applicable observable, including both dimensional and physical measurements and exact counts; record baseline, edited and restored values on the converted output and independently edited healthy control. See measurement_definitions; validate the proposed thresholds against the oracle and fixture rather than treating them as measured capability."
+      },
+      {
+        "field": "holdout",
+        "severity": "P2",
+        "issue": "The held-out group_count of 4 is the linear extrapolation 2 × 3 − 2 from example counts 2 and 3, contrary to the independent-holdout review rule.",
+        "suggested_fix": "For example, propose example counts 1, 3 and 6 with held-out count 4, expanding the proposed maximum to 6 only after verifying that six groups are feasible. The held-out count is neither an example, a pairwise midpoint, nor a one-step linear extrapolation of these examples; keep its independently authored fixture excluded from discovery."
+      },
+      {
+        "field": "invalid / expected_refusal",
+        "severity": "P2",
+        "issue": "group_count = 0 means no groups were requested, while the explanation and refusal describe an empty requested group; those are different inputs and may yield different observations.",
+        "suggested_fix": "Define a group-count lower-bound violation and its exact observable rejection, or separately specify a requested group with zero selected paths, including a path-count bound and a healthy populated comparison."
+      }
+    ],
+    "measurement_definitions": [
+      {
+        "quantity": "each group path and member length",
+        "unit": "mm",
+        "tolerance": "±0.01 mm absolute, proposed; apply to baseline, active edit and restored measurements"
+      },
+      {
+        "quantity": "body count and applicable feature, group, reference and topology counts",
+        "unit": "count",
+        "tolerance": "0 (exact), proposed"
+      },
+      {
+        "quantity": "solid volume, total and per affected body where independently accessible",
+        "unit": "mm^3",
+        "tolerance": "±0.1 mm^3 absolute, proposed"
+      },
+      {
+        "quantity": "centre-of-mass coordinates and bounding-box extrema of physical solids",
+        "unit": "mm",
+        "tolerance": "±0.01 mm per coordinate, proposed"
+      }
+    ]
+  },
+  "family:weldment:trim-extend": {
+    "verdict": "needs_fix",
+    "findings": [
+      {
+        "field": "setup / reopened_observations / driving_edit / recompute / restore",
+        "severity": "P1",
+        "issue": "The recipe saves a native source but never specifies conversion or opening the converted output; the fresh-process reopen and subsequent edits could all exercise only the native source, so they cannot establish editable conversion behavior.",
+        "suggested_fix": "After authoring, run the converter offline without CAD runtime or donor bytes, retain source/output identities and hashes, open the converted output in a fresh target-application process between healthy-control measurements, then explicitly perform every edit, rebuild, suppression and restore on that output; preserve the original source and record failures without claiming success."
+      },
+      {
+        "field": "recompute / restore",
+        "severity": "P1",
+        "issue": "The recipe suppresses the feature before recording the actual edited response, so geometry or annotation may be absent when its before/after behavior is checked. Unsuppress is also unconditional even when suppression was unavailable or failed.",
+        "suggested_fix": "After editing the converted output, rebuild while the feature is active and record before/after measurements: gap increases +0.5 mm and target-end position changes according to the observed gap convention; then separately suppress and observe, unsuppress only if suppression succeeded, restore the initial driving value, rebuild, save and reopen, and record restored measurements against the original and control."
+      },
+      {
+        "field": "saved_observations / reopened_observations / driving_edit / restore",
+        "severity": "P2",
+        "issue": "These ask to set tolerances later and compare generic measurements, but do not specify numeric comparison tolerances, exact per-feature quantities, or explicit before/after/restored pass criteria.",
+        "suggested_fix": "Declare proposed numeric tolerances before capture for each applicable observable, including both dimensional and physical measurements and exact counts; record baseline, edited and restored values on the converted output and independently edited healthy control. See measurement_definitions; validate the proposed thresholds against the oracle and fixture rather than treating them as measured capability."
+      },
+      {
+        "field": "controls / invalid / expected_refusal",
+        "severity": "P2",
+        "issue": "The invalid example uses an empty boundary selection but boundary cardinality has no stated control or bound, and the recipe does not say whether any alternative tool operand remains selected.",
+        "suggested_fix": "Declare a boundary-selection count control with count units and a positive lower bound; ensure all alternative boundary operands are absent and state the failed create/rebuild diagnostic and absence of an accepted trim versus a healthy selected-boundary control."
+      }
+    ],
+    "measurement_definitions": [
+      {
+        "quantity": "gap and trimmed target-end coordinate in the documented frame",
+        "unit": "mm",
+        "tolerance": "±0.01 mm absolute, proposed; apply to baseline, active edit and restored measurements"
+      },
+      {
+        "quantity": "body count and applicable feature, group, reference and topology counts",
+        "unit": "count",
+        "tolerance": "0 (exact), proposed"
+      },
+      {
+        "quantity": "solid volume, total and per affected body where independently accessible",
+        "unit": "mm^3",
+        "tolerance": "±0.1 mm^3 absolute, proposed"
+      },
+      {
+        "quantity": "centre-of-mass coordinates and bounding-box extrema of physical solids",
+        "unit": "mm",
+        "tolerance": "±0.01 mm per coordinate, proposed"
+      },
+      {
+        "quantity": "target-end displacement after +0.5 mm gap edit",
+        "unit": "mm",
+        "tolerance": "±0.01 mm against the independently edited control, proposed; do not assume an unverified direction or convention"
+      }
+    ]
+  },
+  "family:weldment:gusset": {
+    "verdict": "needs_fix",
+    "findings": [
+      {
+        "field": "setup / reopened_observations / driving_edit / recompute / restore",
+        "severity": "P1",
+        "issue": "The recipe saves a native source but never specifies conversion or opening the converted output; the fresh-process reopen and subsequent edits could all exercise only the native source, so they cannot establish editable conversion behavior.",
+        "suggested_fix": "After authoring, run the converter offline without CAD runtime or donor bytes, retain source/output identities and hashes, open the converted output in a fresh target-application process between healthy-control measurements, then explicitly perform every edit, rebuild, suppression and restore on that output; preserve the original source and record failures without claiming success."
+      },
+      {
+        "field": "recompute / restore",
+        "severity": "P1",
+        "issue": "The recipe suppresses the feature before recording the actual edited response, so geometry or annotation may be absent when its before/after behavior is checked. Unsuppress is also unconditional even when suppression was unavailable or failed.",
+        "suggested_fix": "After editing the converted output, rebuild while the feature is active and record before/after measurements: gusset thickness increases +0.5 mm; then separately suppress and observe, unsuppress only if suppression succeeded, restore the initial driving value, rebuild, save and reopen, and record restored measurements against the original and control."
+      },
+      {
+        "field": "saved_observations / reopened_observations / driving_edit / restore",
+        "severity": "P2",
+        "issue": "These ask to set tolerances later and compare generic measurements, but do not specify numeric comparison tolerances, exact per-feature quantities, or explicit before/after/restored pass criteria.",
+        "suggested_fix": "Declare proposed numeric tolerances before capture for each applicable observable, including both dimensional and physical measurements and exact counts; record baseline, edited and restored values on the converted output and independently edited healthy control. See measurement_definitions; validate the proposed thresholds against the oracle and fixture rather than treating them as measured capability."
+      }
+    ],
+    "measurement_definitions": [
+      {
+        "quantity": "gusset thickness, both plate leg lengths and extents",
+        "unit": "mm",
+        "tolerance": "±0.01 mm absolute, proposed; apply to baseline, active edit and restored measurements"
+      },
+      {
+        "quantity": "body count and applicable feature, group, reference and topology counts",
+        "unit": "count",
+        "tolerance": "0 (exact), proposed"
+      },
+      {
+        "quantity": "solid volume, total and per affected body where independently accessible",
+        "unit": "mm^3",
+        "tolerance": "±0.1 mm^3 absolute, proposed"
+      },
+      {
+        "quantity": "centre-of-mass coordinates and bounding-box extrema of physical solids",
+        "unit": "mm",
+        "tolerance": "±0.01 mm per coordinate, proposed"
+      }
+    ]
+  },
+  "family:weldment:end-cap": {
+    "verdict": "needs_fix",
+    "findings": [
+      {
+        "field": "setup / reopened_observations / driving_edit / recompute / restore",
+        "severity": "P1",
+        "issue": "The recipe saves a native source but never specifies conversion or opening the converted output; the fresh-process reopen and subsequent edits could all exercise only the native source, so they cannot establish editable conversion behavior.",
+        "suggested_fix": "After authoring, run the converter offline without CAD runtime or donor bytes, retain source/output identities and hashes, open the converted output in a fresh target-application process between healthy-control measurements, then explicitly perform every edit, rebuild, suppression and restore on that output; preserve the original source and record failures without claiming success."
+      },
+      {
+        "field": "recompute / restore",
+        "severity": "P1",
+        "issue": "The recipe suppresses the feature before recording the actual edited response, so geometry or annotation may be absent when its before/after behavior is checked. Unsuppress is also unconditional even when suppression was unavailable or failed.",
+        "suggested_fix": "After editing the converted output, rebuild while the feature is active and record before/after measurements: cap thickness increases +0.5 mm; then separately suppress and observe, unsuppress only if suppression succeeded, restore the initial driving value, rebuild, save and reopen, and record restored measurements against the original and control."
+      },
+      {
+        "field": "saved_observations / reopened_observations / driving_edit / restore",
+        "severity": "P2",
+        "issue": "These ask to set tolerances later and compare generic measurements, but do not specify numeric comparison tolerances, exact per-feature quantities, or explicit before/after/restored pass criteria.",
+        "suggested_fix": "Declare proposed numeric tolerances before capture for each applicable observable, including both dimensional and physical measurements and exact counts; record baseline, edited and restored values on the converted output and independently edited healthy control. See measurement_definitions; validate the proposed thresholds against the oracle and fixture rather than treating them as measured capability."
+      }
+    ],
+    "measurement_definitions": [
+      {
+        "quantity": "cap thickness and near/far end positions",
+        "unit": "mm",
+        "tolerance": "±0.01 mm absolute, proposed; apply to baseline, active edit and restored measurements"
+      },
+      {
+        "quantity": "body count and applicable feature, group, reference and topology counts",
+        "unit": "count",
+        "tolerance": "0 (exact), proposed"
+      },
+      {
+        "quantity": "solid volume, total and per affected body where independently accessible",
+        "unit": "mm^3",
+        "tolerance": "±0.1 mm^3 absolute, proposed"
+      },
+      {
+        "quantity": "centre-of-mass coordinates and bounding-box extrema of physical solids",
+        "unit": "mm",
+        "tolerance": "±0.01 mm per coordinate, proposed"
+      }
+    ]
+  },
+  "family:weldment:fillet-bead": {
+    "verdict": "needs_fix",
+    "findings": [
+      {
+        "field": "setup / reopened_observations / driving_edit / recompute / restore",
+        "severity": "P1",
+        "issue": "The recipe saves a native source but never specifies conversion or opening the converted output; the fresh-process reopen and subsequent edits could all exercise only the native source, so they cannot establish editable conversion behavior.",
+        "suggested_fix": "After authoring, run the converter offline without CAD runtime or donor bytes, retain source/output identities and hashes, open the converted output in a fresh target-application process between healthy-control measurements, then explicitly perform every edit, rebuild, suppression and restore on that output; preserve the original source and record failures without claiming success."
+      },
+      {
+        "field": "recompute / restore",
+        "severity": "P1",
+        "issue": "The recipe suppresses the feature before recording the actual edited response, so geometry or annotation may be absent when its before/after behavior is checked. Unsuppress is also unconditional even when suppression was unavailable or failed.",
+        "suggested_fix": "After editing the converted output, rebuild while the feature is active and record before/after measurements: fillet size increases +0.5 mm; then separately suppress and observe, unsuppress only if suppression succeeded, restore the initial driving value, rebuild, save and reopen, and record restored measurements against the original and control."
+      },
+      {
+        "field": "saved_observations / reopened_observations / driving_edit / restore",
+        "severity": "P2",
+        "issue": "These ask to set tolerances later and compare generic measurements, but do not specify numeric comparison tolerances, exact per-feature quantities, or explicit before/after/restored pass criteria.",
+        "suggested_fix": "Declare proposed numeric tolerances before capture for each applicable observable, including both dimensional and physical measurements and exact counts; record baseline, edited and restored values on the converted output and independently edited healthy control. See measurement_definitions; validate the proposed thresholds against the oracle and fixture rather than treating them as measured capability."
+      }
+    ],
+    "measurement_definitions": [
+      {
+        "quantity": "fillet size and reported seam length",
+        "unit": "mm",
+        "tolerance": "±0.01 mm absolute, proposed; apply to baseline, active edit and restored measurements"
+      },
+      {
+        "quantity": "body count and applicable feature, group, reference and topology counts",
+        "unit": "count",
+        "tolerance": "0 (exact), proposed"
+      },
+      {
+        "quantity": "solid volume, total and per affected body where independently accessible",
+        "unit": "mm^3",
+        "tolerance": "±0.1 mm^3 absolute, proposed"
+      },
+      {
+        "quantity": "centre-of-mass coordinates and bounding-box extrema of physical solids",
+        "unit": "mm",
+        "tolerance": "±0.01 mm per coordinate, proposed"
+      },
+      {
+        "quantity": "bead or symbol type, side, ordered references and diagnostic state",
+        "unit": "categorical",
+        "tolerance": "0 differences (exact), proposed; a cosmetic bead need not produce solid volume"
+      }
+    ]
+  },
+  "family:weldment:weld-bead": {
+    "verdict": "needs_fix",
+    "findings": [
+      {
+        "field": "setup / reopened_observations / driving_edit / recompute / restore",
+        "severity": "P1",
+        "issue": "The recipe saves a native source but never specifies conversion or opening the converted output; the fresh-process reopen and subsequent edits could all exercise only the native source, so they cannot establish editable conversion behavior.",
+        "suggested_fix": "After authoring, run the converter offline without CAD runtime or donor bytes, retain source/output identities and hashes, open the converted output in a fresh target-application process between healthy-control measurements, then explicitly perform every edit, rebuild, suppression and restore on that output; preserve the original source and record failures without claiming success."
+      },
+      {
+        "field": "recompute / restore",
+        "severity": "P1",
+        "issue": "The recipe suppresses the feature before recording the actual edited response, so geometry or annotation may be absent when its before/after behavior is checked. Unsuppress is also unconditional even when suppression was unavailable or failed.",
+        "suggested_fix": "After editing the converted output, rebuild while the feature is active and record before/after measurements: bead size increases +0.5 mm; then separately suppress and observe, unsuppress only if suppression succeeded, restore the initial driving value, rebuild, save and reopen, and record restored measurements against the original and control."
+      },
+      {
+        "field": "saved_observations / reopened_observations / driving_edit / restore",
+        "severity": "P2",
+        "issue": "These ask to set tolerances later and compare generic measurements, but do not specify numeric comparison tolerances, exact per-feature quantities, or explicit before/after/restored pass criteria.",
+        "suggested_fix": "Declare proposed numeric tolerances before capture for each applicable observable, including both dimensional and physical measurements and exact counts; record baseline, edited and restored values on the converted output and independently edited healthy control. See measurement_definitions; validate the proposed thresholds against the oracle and fixture rather than treating them as measured capability."
+      },
+      {
+        "field": "controls / invalid / expected_refusal",
+        "severity": "P1",
+        "issue": "Setup permits either a seam or a face pair, but the invalid case clears only seam_selection and does not clear the face pair; it may remain a valid bead. No selection cardinality bound is declared.",
+        "suggested_fix": "Fix the mode and declare selection-count bounds; for the invalid fixture clear both the seam and any alternative face selections, record the failed create/rebuild or diagnostic and no associated bead, and compare against the valid selected control."
+      }
+    ],
+    "measurement_definitions": [
+      {
+        "quantity": "bead size and reported seam length",
+        "unit": "mm",
+        "tolerance": "±0.01 mm absolute, proposed; apply to baseline, active edit and restored measurements"
+      },
+      {
+        "quantity": "body count and applicable feature, group, reference and topology counts",
+        "unit": "count",
+        "tolerance": "0 (exact), proposed"
+      },
+      {
+        "quantity": "solid volume, total and per affected body where independently accessible",
+        "unit": "mm^3",
+        "tolerance": "±0.1 mm^3 absolute, proposed"
+      },
+      {
+        "quantity": "centre-of-mass coordinates and bounding-box extrema of physical solids",
+        "unit": "mm",
+        "tolerance": "±0.01 mm per coordinate, proposed"
+      },
+      {
+        "quantity": "bead or symbol type, side, ordered references and diagnostic state",
+        "unit": "categorical",
+        "tolerance": "0 differences (exact), proposed; a cosmetic bead need not produce solid volume"
+      }
+    ]
+  },
+  "family:weldment:groove-bead": {
+    "verdict": "needs_fix",
+    "findings": [
+      {
+        "field": "setup / reopened_observations / driving_edit / recompute / restore",
+        "severity": "P1",
+        "issue": "The recipe saves a native source but never specifies conversion or opening the converted output; the fresh-process reopen and subsequent edits could all exercise only the native source, so they cannot establish editable conversion behavior.",
+        "suggested_fix": "After authoring, run the converter offline without CAD runtime or donor bytes, retain source/output identities and hashes, open the converted output in a fresh target-application process between healthy-control measurements, then explicitly perform every edit, rebuild, suppression and restore on that output; preserve the original source and record failures without claiming success."
+      },
+      {
+        "field": "recompute / restore",
+        "severity": "P1",
+        "issue": "The recipe suppresses the feature before recording the actual edited response, so geometry or annotation may be absent when its before/after behavior is checked. Unsuppress is also unconditional even when suppression was unavailable or failed.",
+        "suggested_fix": "After editing the converted output, rebuild while the feature is active and record before/after measurements: groove weld size increases +0.5 mm; then separately suppress and observe, unsuppress only if suppression succeeded, restore the initial driving value, rebuild, save and reopen, and record restored measurements against the original and control."
+      },
+      {
+        "field": "saved_observations / reopened_observations / driving_edit / restore",
+        "severity": "P2",
+        "issue": "These ask to set tolerances later and compare generic measurements, but do not specify numeric comparison tolerances, exact per-feature quantities, or explicit before/after/restored pass criteria.",
+        "suggested_fix": "Declare proposed numeric tolerances before capture for each applicable observable, including both dimensional and physical measurements and exact counts; record baseline, edited and restored values on the converted output and independently edited healthy control. See measurement_definitions; validate the proposed thresholds against the oracle and fixture rather than treating them as measured capability."
+      },
+      {
+        "field": "controls / invalid / expected_refusal",
+        "severity": "P2",
+        "issue": "The invalid case empties groove-face and seam selections, but neither selection count is a bounded control; refusal cannot be distinguished from an unsupported groove mode until that mode has a healthy control.",
+        "suggested_fix": "Declare bounded selection counts for the chosen supported mode, require a healthy control proving that mode is available before the negative case, and record missing-input rejection separately from unsupported-mode status."
+      }
+    ],
+    "measurement_definitions": [
+      {
+        "quantity": "groove weld size and reported seam length",
+        "unit": "mm",
+        "tolerance": "±0.01 mm absolute, proposed; apply to baseline, active edit and restored measurements"
+      },
+      {
+        "quantity": "body count and applicable feature, group, reference and topology counts",
+        "unit": "count",
+        "tolerance": "0 (exact), proposed"
+      },
+      {
+        "quantity": "solid volume, total and per affected body where independently accessible",
+        "unit": "mm^3",
+        "tolerance": "±0.1 mm^3 absolute, proposed"
+      },
+      {
+        "quantity": "centre-of-mass coordinates and bounding-box extrema of physical solids",
+        "unit": "mm",
+        "tolerance": "±0.01 mm per coordinate, proposed"
+      },
+      {
+        "quantity": "bead or symbol type, side, ordered references and diagnostic state",
+        "unit": "categorical",
+        "tolerance": "0 differences (exact), proposed; a cosmetic bead need not produce solid volume"
+      }
+    ]
+  }
+}

@@ -1,0 +1,383 @@
+{
+  "_meta": {
+    "family": "family:symbols",
+    "reviewed_file": "/tmp/recipe-drafts/symbols.draft.json",
+    "inspected_revision": "218701b09e38ac8832d59273a0183dc17b3a5c55",
+    "reviewer": "Hoplite independent symbols reviewer"
+  },
+  "family:symbols:geometric-tolerance": {
+    "verdict": "needs_fix",
+    "findings": [
+      {
+        "field": "driving_edit/recompute/restore",
+        "severity": "P1",
+        "issue": "The tolerance value edit does not explicitly target the converted output in the target application and does not prove a model driving dimension rebuilds geometry.",
+        "suggested_fix": "Edit, rebuild, restore, save and reopen the converted drawing and referenced converted part in the target application; retain the tolerance value edit and add a change to a model driving dimension, recording before/after/restored geometry and frame and hole-edge attachment."
+      },
+      {
+        "field": "saved_observations/reopened_observations",
+        "severity": "P1",
+        "issue": "The observations lack numerical tolerances, body count, volume and center of mass, and omit known healthy controls before and after a fresh-process candidate.",
+        "suggested_fix": "Declare source/output measurements and proposed tolerances for save, reopen, edit and restore; measure a known control on both sides of the fresh-process candidate and discard the batch if either control fails."
+      },
+      {
+        "field": "evidence.measured[0].section",
+        "severity": "P2",
+        "issue": "The cited Verification and boundary section supports bounded replay and unsupported populated branches, but the statement about unqualified datum owners is in Physical owners.",
+        "suggested_fix": "Cite both Physical owners and Verification and boundary, or split the measured claim by section."
+      }
+    ],
+    "measurement_definitions": [
+      {
+        "quantity": "frame tolerance value",
+        "unit": "mm",
+        "tolerance": "±0.001 mm, proposed"
+      },
+      {
+        "quantity": "frame and leader endpoint positions on sheet",
+        "unit": "mm",
+        "tolerance": "±0.05 mm, proposed"
+      },
+      {
+        "quantity": "datum identifier, referenced edge and frame count",
+        "unit": "identifier / count",
+        "tolerance": "0 differences, proposed"
+      },
+      {
+        "quantity": "part body count, volume and center of mass",
+        "unit": "count / mm³ / mm per axis",
+        "tolerance": "0 / ±0.1 mm³ / ±0.01 mm, respectively, proposed"
+      }
+    ]
+  },
+  "family:symbols:datum-feature-symbol": {
+    "verdict": "needs_fix",
+    "findings": [
+      {
+        "field": "driving_edit/recompute/restore",
+        "severity": "P1",
+        "issue": "The datum identifier edit does not explicitly target the converted output in the target application and does not prove a model driving dimension rebuilds geometry.",
+        "suggested_fix": "Edit, rebuild, restore, save and reopen the converted drawing and referenced converted part in the target application; retain the datum identifier edit and add a change to a model driving dimension, recording before/after/restored geometry and symbol and edge attachment."
+      },
+      {
+        "field": "saved_observations/reopened_observations",
+        "severity": "P1",
+        "issue": "The observations lack numerical tolerances, body count, volume and center of mass, and omit known healthy controls before and after a fresh-process candidate.",
+        "suggested_fix": "Declare source/output measurements and proposed tolerances for save, reopen, edit and restore; measure a known control on both sides of the fresh-process candidate and discard the batch if either control fails."
+      },
+      {
+        "field": "controls.datum_identifier",
+        "severity": "P2",
+        "issue": "The min and max are string-length bounds while the unit says uppercase letter; the control does not clearly separate length from the permitted identifier domain.",
+        "suggested_fix": "Specify length in characters with bounds 1–1 and separately state the proposed allowed uppercase-letter domain; retain the empty-string invalid case."
+      }
+    ],
+    "measurement_definitions": [
+      {
+        "quantity": "identifier and referenced edge",
+        "unit": "identifier",
+        "tolerance": "0 differences, proposed"
+      },
+      {
+        "quantity": "symbol and leader endpoint positions on sheet",
+        "unit": "mm",
+        "tolerance": "±0.05 mm, proposed"
+      },
+      {
+        "quantity": "symbol and leader count",
+        "unit": "count",
+        "tolerance": "0 differences, proposed"
+      },
+      {
+        "quantity": "part body count, volume and center of mass",
+        "unit": "count / mm³ / mm per axis",
+        "tolerance": "0 / ±0.1 mm³ / ±0.01 mm, respectively, proposed"
+      }
+    ]
+  },
+  "family:symbols:datum-target": {
+    "verdict": "needs_fix",
+    "findings": [
+      {
+        "field": "driving_edit/recompute/restore",
+        "severity": "P1",
+        "issue": "The target number edit does not explicitly target the converted output in the target application and does not prove a model driving dimension rebuilds geometry.",
+        "suggested_fix": "Edit, rebuild, restore, save and reopen the converted drawing and referenced converted part in the target application; retain the target number edit and add a change to a model driving dimension, recording before/after/restored geometry and point and face attachment."
+      },
+      {
+        "field": "saved_observations/reopened_observations",
+        "severity": "P1",
+        "issue": "The observations lack numerical tolerances, body count, volume and center of mass, and omit known healthy controls before and after a fresh-process candidate.",
+        "suggested_fix": "Declare source/output measurements and proposed tolerances for save, reopen, edit and restore; measure a known control on both sides of the fresh-process candidate and discard the batch if either control fails."
+      }
+    ],
+    "measurement_definitions": [
+      {
+        "quantity": "datum letter, target number and referenced face",
+        "unit": "identifier / integer",
+        "tolerance": "0 differences, proposed"
+      },
+      {
+        "quantity": "target point and leader endpoint on sheet",
+        "unit": "mm",
+        "tolerance": "±0.05 mm, proposed"
+      },
+      {
+        "quantity": "target and leader count",
+        "unit": "count",
+        "tolerance": "0 differences, proposed"
+      },
+      {
+        "quantity": "part body count, volume and center of mass",
+        "unit": "count / mm³ / mm per axis",
+        "tolerance": "0 / ±0.1 mm³ / ±0.01 mm, respectively, proposed"
+      }
+    ]
+  },
+  "family:symbols:surface-finish": {
+    "verdict": "needs_fix",
+    "findings": [
+      {
+        "field": "driving_edit/recompute/restore",
+        "severity": "P1",
+        "issue": "The Ra edit does not explicitly target the converted output in the target application and does not prove a model driving dimension rebuilds geometry.",
+        "suggested_fix": "Edit, rebuild, restore, save and reopen the converted drawing and referenced converted part in the target application; retain the Ra edit and add a change to a model driving dimension, recording before/after/restored geometry and finish symbol and edge attachment."
+      },
+      {
+        "field": "saved_observations/reopened_observations",
+        "severity": "P1",
+        "issue": "The observations lack numerical tolerances, body count, volume and center of mass, and omit known healthy controls before and after a fresh-process candidate.",
+        "suggested_fix": "Declare source/output measurements and proposed tolerances for save, reopen, edit and restore; measure a known control on both sides of the fresh-process candidate and discard the batch if either control fails."
+      }
+    ],
+    "measurement_definitions": [
+      {
+        "quantity": "displayed Ra",
+        "unit": "µm",
+        "tolerance": "±0.01 µm, proposed"
+      },
+      {
+        "quantity": "symbol and leader endpoint positions on sheet",
+        "unit": "mm",
+        "tolerance": "±0.05 mm, proposed"
+      },
+      {
+        "quantity": "reference identity, symbol and leader count",
+        "unit": "identifier / count",
+        "tolerance": "0 differences, proposed"
+      },
+      {
+        "quantity": "part body count, volume and center of mass",
+        "unit": "count / mm³ / mm per axis",
+        "tolerance": "0 / ±0.1 mm³ / ±0.01 mm, respectively, proposed"
+      }
+    ]
+  },
+  "family:symbols:weld-symbol": {
+    "verdict": "needs_fix",
+    "findings": [
+      {
+        "field": "driving_edit/recompute/restore",
+        "severity": "P1",
+        "issue": "The weld size edit does not explicitly target the converted output in the target application and does not prove a model driving dimension rebuilds geometry.",
+        "suggested_fix": "Edit, rebuild, restore, save and reopen the converted drawing and referenced converted part in the target application; retain the weld size edit and add a change to a plate driving dimension, recording before/after/restored geometry and weld symbol and joint-edge attachment."
+      },
+      {
+        "field": "saved_observations/reopened_observations",
+        "severity": "P1",
+        "issue": "The observations lack numerical tolerances, body count, volume and center of mass, and omit known healthy controls before and after a fresh-process candidate.",
+        "suggested_fix": "Declare source/output measurements and proposed tolerances for save, reopen, edit and restore; measure a known control on both sides of the fresh-process candidate and discard the batch if either control fails."
+      }
+    ],
+    "measurement_definitions": [
+      {
+        "quantity": "displayed fillet leg size",
+        "unit": "mm",
+        "tolerance": "±0.01 mm, proposed"
+      },
+      {
+        "quantity": "symbol and leader endpoint positions on sheet",
+        "unit": "mm",
+        "tolerance": "±0.05 mm, proposed"
+      },
+      {
+        "quantity": "arrow side, referenced joint edge and symbol count",
+        "unit": "identifier / count",
+        "tolerance": "0 differences, proposed"
+      },
+      {
+        "quantity": "joint body count, volume and center of mass",
+        "unit": "count / mm³ / mm per axis",
+        "tolerance": "0 / ±0.1 mm³ / ±0.01 mm, respectively, proposed"
+      }
+    ]
+  },
+  "family:symbols:area-hatch": {
+    "verdict": "needs_fix",
+    "findings": [
+      {
+        "field": "driving_edit/recompute/restore",
+        "severity": "P1",
+        "issue": "The hatch angle edit does not explicitly target the converted output in the target application and does not prove a model driving dimension rebuilds geometry.",
+        "suggested_fix": "Edit, rebuild, restore, save and reopen the converted drawing and referenced converted part in the target application; retain the hatch angle edit and add a change to a model driving dimension, recording before/after/restored geometry and section region and clipping."
+      },
+      {
+        "field": "saved_observations/reopened_observations",
+        "severity": "P1",
+        "issue": "The observations lack numerical tolerances, body count, volume and center of mass, and omit known healthy controls before and after a fresh-process candidate.",
+        "suggested_fix": "Declare source/output measurements and proposed tolerances for save, reopen, edit and restore; measure a known control on both sides of the fresh-process candidate and discard the batch if either control fails."
+      }
+    ],
+    "measurement_definitions": [
+      {
+        "quantity": "hatch angle and line spacing",
+        "unit": "degree / mm on sheet",
+        "tolerance": "±0.1 degree / ±0.05 mm, proposed"
+      },
+      {
+        "quantity": "section boundary and hole clipping displacement on sheet",
+        "unit": "mm",
+        "tolerance": "±0.05 mm, proposed"
+      },
+      {
+        "quantity": "region identity and unhatched-hole count",
+        "unit": "identifier / count",
+        "tolerance": "0 differences, proposed"
+      },
+      {
+        "quantity": "part body count, volume and center of mass",
+        "unit": "count / mm³ / mm per axis",
+        "tolerance": "0 / ±0.1 mm³ / ±0.01 mm, respectively, proposed"
+      }
+    ]
+  },
+  "family:symbols:revision-cloud": {
+    "verdict": "needs_fix",
+    "findings": [
+      {
+        "field": "driving_edit/recompute/restore",
+        "severity": "P1",
+        "issue": "The cloud rectangle width edit does not explicitly target the converted output in the target application and does not prove a model driving dimension rebuilds geometry.",
+        "suggested_fix": "Edit, rebuild, restore, save and reopen the converted drawing and referenced converted part in the target application; retain the cloud rectangle width edit and add a change to a model driving dimension, recording before/after/restored geometry and cloud shape and position."
+      },
+      {
+        "field": "saved_observations/reopened_observations",
+        "severity": "P1",
+        "issue": "The observations lack numerical tolerances, body count, volume and center of mass, and omit known healthy controls before and after a fresh-process candidate.",
+        "suggested_fix": "Declare source/output measurements and proposed tolerances for save, reopen, edit and restore; measure a known control on both sides of the fresh-process candidate and discard the batch if either control fails."
+      },
+      {
+        "field": "setup/driving_edit",
+        "severity": "P2",
+        "issue": "The defining rectangle and its edit are conditional on sketch-based and editable behavior, leaving no checkable edit when that proposed representation is unavailable.",
+        "suggested_fix": "Resolve the version-specific editable control during authorized capture, define a concrete observable alternative or mark this recipe blocked, and do not count a skipped edit as acceptance."
+      }
+    ],
+    "measurement_definitions": [
+      {
+        "quantity": "defining rectangle width, height and lower-left origin on sheet",
+        "unit": "mm",
+        "tolerance": "±0.05 mm, proposed"
+      },
+      {
+        "quantity": "arc protrusion and closure gap on sheet",
+        "unit": "mm",
+        "tolerance": "source/output difference ≤0.05 mm and closure gap ≤0.05 mm, proposed"
+      },
+      {
+        "quantity": "cloud segment count and style",
+        "unit": "count / identifier",
+        "tolerance": "0 differences, proposed"
+      },
+      {
+        "quantity": "part body count, volume and center of mass",
+        "unit": "count / mm³ / mm per axis",
+        "tolerance": "0 / ±0.1 mm³ / ±0.01 mm, respectively, proposed"
+      }
+    ]
+  },
+  "family:symbols:dowel-symbol": {
+    "verdict": "needs_fix",
+    "findings": [
+      {
+        "field": "driving_edit/recompute/restore",
+        "severity": "P1",
+        "issue": "A model diameter edit is proposed, but the steps do not explicitly identify the converted drawing and its converted referenced part as the target, or define numerical geometry changes and restoration.",
+        "suggested_fix": "In the target application edit the converted part's hole diameter to 18 mm, rebuild the converted part and drawing, measure the geometry and symbol association, restore the case diameter, save and freshly reopen both with before/after/restored values."
+      },
+      {
+        "field": "saved_observations/reopened_observations",
+        "severity": "P1",
+        "issue": "The observations lack numerical tolerances, body count, volume and center of mass, and omit known healthy controls before and after a fresh-process candidate.",
+        "suggested_fix": "Declare source/output measurements and proposed tolerances for save, reopen, edit and restore; measure a known control on both sides of the fresh-process candidate and discard the batch if either control fails."
+      }
+    ],
+    "measurement_definitions": [
+      {
+        "quantity": "hole diameter and center in model coordinates",
+        "unit": "mm",
+        "tolerance": "±0.01 mm, proposed"
+      },
+      {
+        "quantity": "symbol center relative to projected hole center on sheet",
+        "unit": "mm",
+        "tolerance": "±0.05 mm, proposed"
+      },
+      {
+        "quantity": "referenced edge, orientation and symbol count",
+        "unit": "identifier / count",
+        "tolerance": "0 differences, proposed"
+      },
+      {
+        "quantity": "part body count, volume and center of mass",
+        "unit": "count / mm³ / mm per axis",
+        "tolerance": "0 / ±0.1 mm³ / ±0.01 mm, respectively, proposed"
+      }
+    ]
+  },
+  "family:symbols:location-label": {
+    "verdict": "needs_fix",
+    "findings": [
+      {
+        "field": "driving_edit/recompute/restore",
+        "severity": "P1",
+        "issue": "The target-view position edit does not explicitly target the converted output in the target application and does not prove a model driving dimension rebuilds geometry.",
+        "suggested_fix": "Edit, rebuild, restore, save and reopen the converted drawing and referenced converted part in the target application; retain the target-view position edit and add a change to a model driving dimension, recording before/after/restored geometry and label and target-view association."
+      },
+      {
+        "field": "saved_observations/reopened_observations",
+        "severity": "P1",
+        "issue": "The observations lack numerical tolerances, body count, volume and center of mass, and omit known healthy controls before and after a fresh-process candidate.",
+        "suggested_fix": "Declare source/output measurements and proposed tolerances for save, reopen, edit and restore; measure a known control on both sides of the fresh-process candidate and discard the batch if either control fails."
+      },
+      {
+        "field": "setup/driving_edit",
+        "severity": "P2",
+        "issue": "The zone grid, sheet orientation and view extents are not fixed; x=245 mm is not shown to cross a zone boundary or fit without clipping, so the proposed zone-update probe may not exercise a label change.",
+        "suggested_fix": "Specify an explicit zone grid, orientation, view scale and bounded extents; choose recorded before/after centers in different zones and name the expected labels after verifying the target application's association behavior."
+      }
+    ],
+    "measurement_definitions": [
+      {
+        "quantity": "target-view center on sheet",
+        "unit": "mm",
+        "tolerance": "±0.05 mm per axis, proposed"
+      },
+      {
+        "quantity": "label text, target-view identity and derived zone",
+        "unit": "identifier",
+        "tolerance": "0 differences, proposed"
+      },
+      {
+        "quantity": "label position on sheet and label count",
+        "unit": "mm / count",
+        "tolerance": "±0.05 mm / 0 count differences, proposed"
+      },
+      {
+        "quantity": "part body count, volume and center of mass",
+        "unit": "count / mm³ / mm per axis",
+        "tolerance": "0 / ±0.1 mm³ / ±0.01 mm, respectively, proposed"
+      }
+    ]
+  }
+}

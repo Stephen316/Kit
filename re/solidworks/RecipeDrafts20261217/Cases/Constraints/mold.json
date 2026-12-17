@@ -1,0 +1,205 @@
+{
+  "_meta": {
+    "family": "family:mold",
+    "source_revision": "aeccd708818bce5b566d24926e7d8e5df073d6c1",
+    "author": "Hoplite"
+  },
+  "family:mold:parting-line": {
+    "controls": {
+      "draft_angle": {
+        "type": "real",
+        "min": 0.5,
+        "max": 8,
+        "unit": "degrees"
+      }
+    },
+    "base": {
+      "draft_angle": 2.3
+    },
+    "constraints": [],
+    "fixed": {
+      "fixture_setup": [
+        "In a new millimetre part, sketch a centered 40 by 30 rectangle and create a 20 mm tall solid with an outward draft driven by draft_angle; fix the pull reference to the +Z axis. Identify the perimeter edges as named boundary references.",
+        "Run the mold parting-line operation on the drafted solid, select the +Z pull reference, and accept the perimeter selection only if the application reports a closed boundary; otherwise retain the diagnostic and refine the fixture rather than asserting success."
+      ]
+    },
+    "variation_controls": [
+      "draft_angle"
+    ],
+    "notes": "Ranges and domains are proposed research inputs, not verified native limits; fixture availability and operation success require native checks. Topology, closed boundaries, stock placement and feature availability are not captured by numeric expressions; check them on each native fixture."
+  },
+  "family:mold:shut-off-surface": {
+    "controls": {
+      "opening_diameter": {
+        "type": "real",
+        "min": 4,
+        "max": 14,
+        "unit": "mm"
+      }
+    },
+    "base": {
+      "opening_diameter": 5.3
+    },
+    "constraints": [],
+    "fixed": {
+      "fixture_setup": [
+        "Make a centered 40 by 30 by 20 mm drafted solid with an independently dimensioned vertical through-hole of opening_diameter; construct the +Z pull reference and an upstream closed parting line, if available.",
+        "Select the hole's closed edge loop and use the mold shut-off-surface operation to patch it, with a separate resulting surface owner; record the selected loop and any tangency or contact options shown."
+      ]
+    },
+    "variation_controls": [
+      "opening_diameter"
+    ],
+    "notes": "Ranges and domains are proposed research inputs, not verified native limits; fixture availability and operation success require native checks. Topology, closed boundaries, stock placement and feature availability are not captured by numeric expressions; check them on each native fixture."
+  },
+  "family:mold:parting-surface": {
+    "controls": {
+      "extension_width": {
+        "type": "real",
+        "min": 2,
+        "max": 18,
+        "unit": "mm"
+      }
+    },
+    "base": {
+      "extension_width": 3.3
+    },
+    "constraints": [],
+    "fixed": {
+      "fixture_setup": [
+        "Create a 40 by 30 by 20 mm drafted solid with a closed perimeter parting line and +Z pull reference; leave ample surrounding space for an external extension.",
+        "Use the mold parting-surface operation on that perimeter, set its outward extension to extension_width and use a perpendicular-to-pull direction if offered; record actual direction and boundary selections."
+      ]
+    },
+    "variation_controls": [
+      "extension_width"
+    ],
+    "notes": "Ranges and domains are proposed research inputs, not verified native limits; fixture availability and operation success require native checks. Topology, closed boundaries, stock placement and feature availability are not captured by numeric expressions; check them on each native fixture."
+  },
+  "family:mold:tooling-split": {
+    "controls": {
+      "block_depth": {
+        "type": "real",
+        "min": 12,
+        "max": 38,
+        "unit": "mm"
+      }
+    },
+    "base": {
+      "block_depth": 15.3
+    },
+    "constraints": [
+      {
+        "expr": "block_depth >= 12",
+        "source": "/family:mold:tooling-split/setup/3"
+      }
+    ],
+    "fixed": {
+      "fixture_setup": [
+        "Prepare a 40 by 30 by 12 mm drafted solid, a closed parting line, required shut-off surfaces and a parting sheet extending beyond a 70 by 60 mm rectangular tooling boundary; fix pull along +Z.",
+        "Sketch the tooling boundary and invoke tooling split using the completed surfaces; set a symmetric total block depth of block_depth if the dialog supports it, otherwise record the actual two-sided interpretation before capture. Confirm the stock encloses the solid."
+      ]
+    },
+    "variation_controls": [
+      "block_depth"
+    ],
+    "notes": "Ranges and domains are proposed research inputs, not verified native limits; fixture availability and operation success require native checks. Topology, closed boundaries, stock placement and feature availability are not captured by numeric expressions; check them on each native fixture. The depth comparison assumes the proposed total-depth interpretation; confirm stock placement and enclosure and record a different native interpretation if presented."
+  },
+  "family:mold:core": {
+    "controls": {
+      "core_depth": {
+        "type": "real",
+        "min": 4,
+        "max": 16,
+        "unit": "mm"
+      }
+    },
+    "base": {
+      "core_depth": 5.3
+    },
+    "constraints": [],
+    "fixed": {
+      "fixture_setup": [
+        "Build a 60 by 50 by 30 mm mold stock and a recessed, non-through cylindrical pocket of 8 mm diameter on its top face; provide an axial pull reference and surrounding parting surface.",
+        "Use the mold core feature on the pocket opening, selecting the pull reference and a closed 10 mm circular core boundary; set core_depth and record selected region and support faces. If the installed release instead treats core only as a tooling-split body, retain that distinction and do not substitute a generic extrusion."
+      ],
+      "pocket_setup": "Proposed reproducible core fixture: set the 8 mm diameter pocket depth to 8 mm below the stock top face, place the top at Z=30 mm and pocket floor at Z=22 mm, with the core direction along -Z into the pocket. For every depth candidate check whether the installed native operation can use this selection and direction; log any refusal and stop that case rather than substituting another feature or asserting success."
+    },
+    "variation_controls": [
+      "core_depth"
+    ],
+    "notes": "Ranges and domains are proposed research inputs, not verified native limits; fixture availability and operation success require native checks. Topology, closed boundaries, stock placement and feature availability are not captured by numeric expressions; check them on each native fixture. The pocket is 8 mm deep; whether candidate core depths and the selected direction are accepted remains unresolved. Do not infer successful feature creation from bounds."
+  },
+  "family:mold:cavity": {
+    "controls": {
+      "shrink_percent": {
+        "type": "real",
+        "min": 0.5,
+        "max": 8,
+        "unit": "percent"
+      }
+    },
+    "base": {
+      "shrink_percent": 1.3
+    },
+    "constraints": [],
+    "fixed": {
+      "fixture_setup": [
+        "Create and save separate 60 by 50 by 30 mm mold-stock and centered 20 by 14 by 10 mm design-component parts. Place both in an assembly with the design component fully intersecting the stock and with fixed, recorded transforms.",
+        "Edit the stock component in assembly context, invoke the mold cavity operation, select the design component and apply uniform shrink_percent if the dialog exposes it; record the actual scale convention and referenced component before closing the edit."
+      ]
+    },
+    "variation_controls": [
+      "shrink_percent"
+    ],
+    "notes": "Ranges and domains are proposed research inputs, not verified native limits; fixture availability and operation success require native checks. Topology, closed boundaries, stock placement and feature availability are not captured by numeric expressions; check them on each native fixture."
+  },
+  "family:mold:interlock-surface": {
+    "controls": {
+      "interlock_depth": {
+        "type": "real",
+        "min": 2,
+        "max": 12,
+        "unit": "mm"
+      }
+    },
+    "base": {
+      "interlock_depth": 3.3
+    },
+    "constraints": [],
+    "fixed": {
+      "fixture_setup": [
+        "Create a drafted 40 by 30 by 12 mm part, closed parting line and planar parting sheet extending to a 70 by 60 mm tool boundary, with +Z pull; sketch a 12 by 8 mm closed rectangle across the sheet away from the modeled solid.",
+        "Create an interlock surface using the closed sketch and parting sheet, with interlock_depth along the selected pull if the installed command supports a depth input; capture its actual support and adjoining surfaces without replacing it with a generic extrude."
+      ]
+    },
+    "variation_controls": [
+      "interlock_depth"
+    ],
+    "notes": "Ranges and domains are proposed research inputs, not verified native limits; fixture availability and operation success require native checks. Topology, closed boundaries, stock placement and feature availability are not captured by numeric expressions; check them on each native fixture."
+  },
+  "family:mold:mold-folders": {
+    "controls": {
+      "opening_diameter": {
+        "type": "real",
+        "min": 4,
+        "max": 14,
+        "unit": "mm"
+      }
+    },
+    "base": {
+      "opening_diameter": 5.3
+    },
+    "constraints": [],
+    "fixed": {
+      "fixture_setup": [
+        "Create a 40 by 30 by 20 mm drafted solid with a vertical through-hole of opening_diameter, a +Z pull reference, a parting line, an exterior parting sheet and a hole shut-off sheet; construct named surface owners separately.",
+        "Expand the mold-related folders in the feature tree; where supported, assign parting and shut-off sheets to their appropriate mold surface folders and record exact membership and order, including empty and auto-created folders. Do not infer folders from visual color."
+      ]
+    },
+    "variation_controls": [
+      "opening_diameter"
+    ],
+    "notes": "Ranges and domains are proposed research inputs, not verified native limits; fixture availability and operation success require native checks. Topology, closed boundaries, stock placement and feature availability are not captured by numeric expressions; check them on each native fixture."
+  }
+}

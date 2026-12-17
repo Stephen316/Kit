@@ -1,0 +1,1615 @@
+{
+  "_meta": {
+    "family": "family:simulation",
+    "scope_ids": [
+      "family:simulation:static-study",
+      "family:simulation:frequency-study",
+      "family:simulation:buckling-study",
+      "family:simulation:thermal-study",
+      "family:simulation:nonlinear-study",
+      "family:simulation:dynamic-study",
+      "family:simulation:fatigue-study",
+      "family:simulation:drop-test-study",
+      "family:simulation:design-study",
+      "family:simulation:topology-study",
+      "family:simulation:mesh-definition",
+      "family:simulation:fixture",
+      "family:simulation:load",
+      "family:simulation:contact-set",
+      "family:simulation:connector",
+      "family:simulation:result-plot"
+    ],
+    "inspected_revision": "218701b09e38ac8832d59273a0183dc17b3a5c55",
+    "assignment_revision": "24c199271b374723ea1ac8c442b90b725a9340ca",
+    "catalogue_sha256_live": "4df47bdadbf583e8507d2746b4ffdc9e248d43116b1a74cb9c2fd74aae1448b1",
+    "catalogue_sha256_assignment": "05dec6e1... (only prefix supplied in brief)",
+    "generated_by": "Hoplite simulation recipe drafter",
+    "notes": [
+      "These are unverified proposals, not measurements; no live CAD was run. Bounds are experimental and may not be product limits.",
+      "All catalogue options are research axes, not a verified compatibility matrix; record not applicable for irrelevant axes.",
+      "Pinned recipe specs, planning links and the live open PR titles/bodies showed no exact simulation recipe or scope claim. PR 644 concerns generic recipe discovery. PRs 662 and 660 concern sketches and reference planes, and audit fixture mentions refer to non-simulation test fixtures.",
+      "The supplied evidence index covers other families; an empty measured list does not prove evidence absence.",
+      "Repeated family-level dependencies in the catalogue are deduplicated."
+    ]
+  },
+  "family:simulation:static-study": {
+    "status": "unverified",
+    "name": "Static study",
+    "prerequisites": [
+      "family:assembly",
+      "family:properties",
+      "family:selection",
+      "Access later to a suitable licensed native authoring and verification environment; this draft does not run CAD."
+    ],
+    "setup": [
+      "For future capture independently author a 100 × 20 × 10 mm bar with long axis X and named faces at x=0 and x=100 unless the case specifies another model.",
+      "Assign explicit material properties and law; record product version and license, document and study units, owner/configuration, placement, mesh element type, solver, boundary conditions and load time history. Record not applicable when an axis does not apply.",
+      "Create a linear static study; fix the x=0 face and apply a normal tensile force at x=100; generate a 5 mm solid mesh.",
+      "For each case enter its control value, generate or solve as applicable, save and hash the source and record exact scope, selected references, dependencies, external files and native diagnostics. Pair every later output with a healthy native source control."
+    ],
+    "controls": [
+      {
+        "name": "force_N",
+        "unit": "N",
+        "min": 1,
+        "max": 100,
+        "default": 10,
+        "notes": "Proposed experiment bounds, not verified native product limits; hold other inputs fixed."
+      }
+    ],
+    "examples": [
+      {
+        "id": "static-study-low",
+        "values": {
+          "force_N": 10
+        },
+        "why_distinctive": "Low proposed setting 10 N, isolating force_N with all other inputs fixed."
+      },
+      {
+        "id": "static-study-middle",
+        "values": {
+          "force_N": 25
+        },
+        "why_distinctive": "Intermediate proposed setting 25 N, isolating force_N with all other inputs fixed."
+      },
+      {
+        "id": "static-study-high",
+        "values": {
+          "force_N": 40
+        },
+        "why_distinctive": "High proposed setting 40 N, isolating force_N with all other inputs fixed."
+      }
+    ],
+    "holdout": {
+      "id": "static-study-holdout",
+      "values": {
+        "force_N": 53
+      },
+      "why_independent": "Reserve 53 N before implementation; it differs from each example and is not an example-pair midpoint."
+    },
+    "invalid": {
+      "id": "static-study-invalid",
+      "values": {
+        "force_N": 10,
+        "invalid_structure": "empty loaded-face selection"
+      },
+      "why_invalid": "Structurally impossible intended case: empty loaded-face selection."
+    },
+    "expected_refusal": "Proposed: an explicit refusal or diagnostic for empty loaded-face selection prevents a healthy solved target; unlike the valid control there must be no silent default or equivalent successful result. If the native application accepts the input, record it and revisit this assumption.",
+    "saved_observations": [
+      "Record force, direction, selected face, displacement and stress extrema; compare node presence, references, value, result state and diagnostics against the healthy source control.",
+      "Record source hash, version/license, option axes, owners, units, placements and external dependencies; distinguish solved, unsolved and suppressed states."
+    ],
+    "reopened_observations": [
+      "Close and freshly reopen the saved source and later generated output; compare force, direction, selected face, displacement and stress extrema against the independently saved source and healthy control.",
+      "Missing references, stale or absent results, and solver/license warnings differ from a healthy control and must be recorded."
+    ],
+    "driving_edit": [
+      "In the reopened target: Change the force magnitude to 25 N.",
+      "Record the changed force_N and target identity. The force and solved displacement and stress should change while the fixed face remains the same."
+    ],
+    "recompute": [
+      "Rebuild and regenerate the mesh or rerun the study when applicable. The force and solved displacement and stress should change while the fixed face remains the same.",
+      "Suppress the target if supported and record the tree state and downstream diagnostic or unavailable result; unsuppress and recompute. If suppression is unavailable, record that fact."
+    ],
+    "restore": [
+      "Change the force magnitude to 10 N. Restore any suppressed target and regenerate or rerun.",
+      "Save, hash, close and freshly reopen; compare force, direction, selected face, displacement and stress extrema with the original baseline and healthy control, recording deviations."
+    ],
+    "evidence": {
+      "measured": [],
+      "proposed": [
+        "Catalogue research axes: type, units, material law, mesh elements, load time history, boundary condition, solver, license dependency. All bounds, setup, actions, results and refusals here are proposals, not measured outcomes.",
+        "Acceptance separately requires revision-bound source and output hashes and explicit scope; preservation of owners, references, units, placement, constraints and live dependencies; three cases plus held-out and invalid cases; offline conversion without CAD runtime, vendor kernel, network or donor bytes; healthy native controls, feature tree and domain semantics; driving edit, recompute and restore including suppression and diagnostics; bounded alpha is separate from strict lossless qualification."
+      ]
+    },
+    "unresolved_questions": [
+      "Do the solver, load direction and fixed-face reference persist?",
+      "What exact native authoring and inspection API members exist? API member unresolved until cited in the checkout.",
+      "Which material properties, solver, mesh, units, time history, boundary conditions, license and external files are applicable and legal for this case?",
+      "Can offline conversion preserve the exact owners and selections through native edit, recompute, restore, suppression and invalid diagnostics?",
+      "How should the draft be integrated with open PR 644's generic discovery without claiming its classifier is an authored recipe?"
+    ]
+  },
+  "family:simulation:frequency-study": {
+    "status": "unverified",
+    "name": "Frequency study",
+    "prerequisites": [
+      "family:assembly",
+      "family:properties",
+      "family:selection",
+      "Access later to a suitable licensed native authoring and verification environment; this draft does not run CAD."
+    ],
+    "setup": [
+      "For future capture independently author a 100 × 20 × 10 mm bar with long axis X and named faces at x=0 and x=100 unless the case specifies another model.",
+      "Assign explicit material properties and law; record product version and license, document and study units, owner/configuration, placement, mesh element type, solver, boundary conditions and load time history. Record not applicable when an axis does not apply.",
+      "Create a frequency study, fix x=0, omit external loads, generate a 5 mm solid mesh and request natural modes.",
+      "For each case enter its control value, generate or solve as applicable, save and hash the source and record exact scope, selected references, dependencies, external files and native diagnostics. Pair every later output with a healthy native source control."
+    ],
+    "controls": [
+      {
+        "name": "mode_count",
+        "unit": "modes",
+        "min": 1,
+        "max": 8,
+        "default": 1,
+        "notes": "Proposed experiment bounds, not verified native product limits; hold other inputs fixed."
+      }
+    ],
+    "examples": [
+      {
+        "id": "frequency-study-low",
+        "values": {
+          "mode_count": 1
+        },
+        "why_distinctive": "Low proposed setting 1 modes, isolating mode_count with all other inputs fixed."
+      },
+      {
+        "id": "frequency-study-middle",
+        "values": {
+          "mode_count": 3
+        },
+        "why_distinctive": "Intermediate proposed setting 3 modes, isolating mode_count with all other inputs fixed."
+      },
+      {
+        "id": "frequency-study-high",
+        "values": {
+          "mode_count": 5
+        },
+        "why_distinctive": "High proposed setting 5 modes, isolating mode_count with all other inputs fixed."
+      }
+    ],
+    "holdout": {
+      "id": "frequency-study-holdout",
+      "values": {
+        "mode_count": 7
+      },
+      "why_independent": "Reserve 7 modes before implementation; it differs from each example and is not an example-pair midpoint."
+    },
+    "invalid": {
+      "id": "frequency-study-invalid",
+      "values": {
+        "mode_count": 0
+      },
+      "why_invalid": "0 modes lies outside proposed bounds."
+    },
+    "expected_refusal": "Proposed: an explicit refusal or diagnostic for the out-of-range mode_count prevents a healthy solved target; unlike the valid control there must be no silent default or equivalent successful result. If the native application accepts the input, record it and revisit this assumption.",
+    "saved_observations": [
+      "Record requested mode count, fixture face and ordered natural frequency table; compare node presence, references, value, result state and diagnostics against the healthy source control.",
+      "Record source hash, version/license, option axes, owners, units, placements and external dependencies; distinguish solved, unsolved and suppressed states."
+    ],
+    "reopened_observations": [
+      "Close and freshly reopen the saved source and later generated output; compare requested mode count, fixture face and ordered natural frequency table against the independently saved source and healthy control.",
+      "Missing references, stale or absent results, and solver/license warnings differ from a healthy control and must be recorded."
+    ],
+    "driving_edit": [
+      "In the reopened target: Change the requested mode count to 3.",
+      "Record the changed mode_count and target identity. The requested mode count and available mode table should reflect the change."
+    ],
+    "recompute": [
+      "Rebuild and regenerate the mesh or rerun the study when applicable. The requested mode count and available mode table should reflect the change.",
+      "Suppress the target if supported and record the tree state and downstream diagnostic or unavailable result; unsuppress and recompute. If suppression is unavailable, record that fact."
+    ],
+    "restore": [
+      "Change the requested mode count to 1. Restore any suppressed target and regenerate or rerun.",
+      "Save, hash, close and freshly reopen; compare requested mode count, fixture face and ordered natural frequency table with the original baseline and healthy control, recording deviations."
+    ],
+    "evidence": {
+      "measured": [],
+      "proposed": [
+        "Catalogue research axes: type, units, material law, mesh elements, load time history, boundary condition, solver, license dependency. All bounds, setup, actions, results and refusals here are proposals, not measured outcomes.",
+        "Acceptance separately requires revision-bound source and output hashes and explicit scope; preservation of owners, references, units, placement, constraints and live dependencies; three cases plus held-out and invalid cases; offline conversion without CAD runtime, vendor kernel, network or donor bytes; healthy native controls, feature tree and domain semantics; driving edit, recompute and restore including suppression and diagnostics; bounded alpha is separate from strict lossless qualification."
+      ]
+    },
+    "unresolved_questions": [
+      "Which eigensolver and requested mode counts are supported and saved?",
+      "What exact native authoring and inspection API members exist? API member unresolved until cited in the checkout.",
+      "Which material properties, solver, mesh, units, time history, boundary conditions, license and external files are applicable and legal for this case?",
+      "Can offline conversion preserve the exact owners and selections through native edit, recompute, restore, suppression and invalid diagnostics?",
+      "How should the draft be integrated with open PR 644's generic discovery without claiming its classifier is an authored recipe?"
+    ]
+  },
+  "family:simulation:buckling-study": {
+    "status": "unverified",
+    "name": "Buckling study",
+    "prerequisites": [
+      "family:assembly",
+      "family:properties",
+      "family:selection",
+      "Access later to a suitable licensed native authoring and verification environment; this draft does not run CAD."
+    ],
+    "setup": [
+      "For future capture independently author a 100 × 20 × 10 mm bar with long axis X and named faces at x=0 and x=100 unless the case specifies another model.",
+      "Assign explicit material properties and law; record product version and license, document and study units, owner/configuration, placement, mesh element type, solver, boundary conditions and load time history. Record not applicable when an axis does not apply.",
+      "Create a buckling study; fix x=0 and apply an axial force at x=100 pointing toward x=0; request the first buckling factor and generate a 5 mm solid mesh.",
+      "For each case enter its control value, generate or solve as applicable, save and hash the source and record exact scope, selected references, dependencies, external files and native diagnostics. Pair every later output with a healthy native source control."
+    ],
+    "controls": [
+      {
+        "name": "compressive_force_N",
+        "unit": "N",
+        "min": 1,
+        "max": 100,
+        "default": 10,
+        "notes": "Proposed experiment bounds, not verified native product limits; hold other inputs fixed."
+      }
+    ],
+    "examples": [
+      {
+        "id": "buckling-study-low",
+        "values": {
+          "compressive_force_N": 10
+        },
+        "why_distinctive": "Low proposed setting 10 N, isolating compressive_force_N with all other inputs fixed."
+      },
+      {
+        "id": "buckling-study-middle",
+        "values": {
+          "compressive_force_N": 25
+        },
+        "why_distinctive": "Intermediate proposed setting 25 N, isolating compressive_force_N with all other inputs fixed."
+      },
+      {
+        "id": "buckling-study-high",
+        "values": {
+          "compressive_force_N": 40
+        },
+        "why_distinctive": "High proposed setting 40 N, isolating compressive_force_N with all other inputs fixed."
+      }
+    ],
+    "holdout": {
+      "id": "buckling-study-holdout",
+      "values": {
+        "compressive_force_N": 53
+      },
+      "why_independent": "Reserve 53 N before implementation; it differs from each example and is not an example-pair midpoint."
+    },
+    "invalid": {
+      "id": "buckling-study-invalid",
+      "values": {
+        "compressive_force_N": 10,
+        "invalid_structure": "empty loaded-face selection"
+      },
+      "why_invalid": "Structurally impossible intended case: empty loaded-face selection."
+    },
+    "expected_refusal": "Proposed: an explicit refusal or diagnostic for empty loaded-face selection prevents a healthy solved target; unlike the valid control there must be no silent default or equivalent successful result. If the native application accepts the input, record it and revisit this assumption.",
+    "saved_observations": [
+      "Record compressive load, fixture, solver state and first buckling load factor; compare node presence, references, value, result state and diagnostics against the healthy source control.",
+      "Record source hash, version/license, option axes, owners, units, placements and external dependencies; distinguish solved, unsolved and suppressed states."
+    ],
+    "reopened_observations": [
+      "Close and freshly reopen the saved source and later generated output; compare compressive load, fixture, solver state and first buckling load factor against the independently saved source and healthy control.",
+      "Missing references, stale or absent results, and solver/license warnings differ from a healthy control and must be recorded."
+    ],
+    "driving_edit": [
+      "In the reopened target: Change the compressive force to 25 N.",
+      "Record the changed compressive_force_N and target identity. The load value and buckling factor should reflect the changed reference load."
+    ],
+    "recompute": [
+      "Rebuild and regenerate the mesh or rerun the study when applicable. The load value and buckling factor should reflect the changed reference load.",
+      "Suppress the target if supported and record the tree state and downstream diagnostic or unavailable result; unsuppress and recompute. If suppression is unavailable, record that fact."
+    ],
+    "restore": [
+      "Change the compressive force to 10 N. Restore any suppressed target and regenerate or rerun.",
+      "Save, hash, close and freshly reopen; compare compressive load, fixture, solver state and first buckling load factor with the original baseline and healthy control, recording deviations."
+    ],
+    "evidence": {
+      "measured": [],
+      "proposed": [
+        "Catalogue research axes: type, units, material law, mesh elements, load time history, boundary condition, solver, license dependency. All bounds, setup, actions, results and refusals here are proposals, not measured outcomes.",
+        "Acceptance separately requires revision-bound source and output hashes and explicit scope; preservation of owners, references, units, placement, constraints and live dependencies; three cases plus held-out and invalid cases; offline conversion without CAD runtime, vendor kernel, network or donor bytes; healthy native controls, feature tree and domain semantics; driving edit, recompute and restore including suppression and diagnostics; bounded alpha is separate from strict lossless qualification."
+      ]
+    },
+    "unresolved_questions": [
+      "Which buckling formulation, force direction and load-factor conventions are supported?",
+      "What exact native authoring and inspection API members exist? API member unresolved until cited in the checkout.",
+      "Which material properties, solver, mesh, units, time history, boundary conditions, license and external files are applicable and legal for this case?",
+      "Can offline conversion preserve the exact owners and selections through native edit, recompute, restore, suppression and invalid diagnostics?",
+      "How should the draft be integrated with open PR 644's generic discovery without claiming its classifier is an authored recipe?"
+    ]
+  },
+  "family:simulation:thermal-study": {
+    "status": "unverified",
+    "name": "Thermal study",
+    "prerequisites": [
+      "family:assembly",
+      "family:properties",
+      "family:selection",
+      "Access later to a suitable licensed native authoring and verification environment; this draft does not run CAD."
+    ],
+    "setup": [
+      "For future capture independently author a 100 × 20 × 10 mm bar with long axis X and named faces at x=0 and x=100 unless the case specifies another model.",
+      "Assign explicit material properties and law; record product version and license, document and study units, owner/configuration, placement, mesh element type, solver, boundary conditions and load time history. Record not applicable when an axis does not apply.",
+      "Create a steady thermal study with explicit isotropic thermal conductivity, prescribed 20 °C at x=0 and the case temperature at x=100; generate a 5 mm solid mesh.",
+      "For each case enter its control value, generate or solve as applicable, save and hash the source and record exact scope, selected references, dependencies, external files and native diagnostics. Pair every later output with a healthy native source control."
+    ],
+    "controls": [
+      {
+        "name": "hot_temperature_C",
+        "unit": "°C",
+        "min": 30,
+        "max": 120,
+        "default": 40,
+        "notes": "Proposed experiment bounds, not verified native product limits; hold other inputs fixed."
+      }
+    ],
+    "examples": [
+      {
+        "id": "thermal-study-low",
+        "values": {
+          "hot_temperature_C": 40
+        },
+        "why_distinctive": "Low proposed setting 40 °C, isolating hot_temperature_C with all other inputs fixed."
+      },
+      {
+        "id": "thermal-study-middle",
+        "values": {
+          "hot_temperature_C": 60
+        },
+        "why_distinctive": "Intermediate proposed setting 60 °C, isolating hot_temperature_C with all other inputs fixed."
+      },
+      {
+        "id": "thermal-study-high",
+        "values": {
+          "hot_temperature_C": 85
+        },
+        "why_distinctive": "High proposed setting 85 °C, isolating hot_temperature_C with all other inputs fixed."
+      }
+    ],
+    "holdout": {
+      "id": "thermal-study-holdout",
+      "values": {
+        "hot_temperature_C": 107
+      },
+      "why_independent": "Reserve 107 °C before implementation; it differs from each example and is not an example-pair midpoint."
+    },
+    "invalid": {
+      "id": "thermal-study-invalid",
+      "values": {
+        "hot_temperature_C": 40,
+        "invalid_structure": "empty hot-face selection"
+      },
+      "why_invalid": "Structurally impossible intended case: empty hot-face selection."
+    },
+    "expected_refusal": "Proposed: an explicit refusal or diagnostic for empty hot-face selection prevents a healthy solved target; unlike the valid control there must be no silent default or equivalent successful result. If the native application accepts the input, record it and revisit this assumption.",
+    "saved_observations": [
+      "Record temperature boundaries, selected faces, result units and temperature extrema; compare node presence, references, value, result state and diagnostics against the healthy source control.",
+      "Record source hash, version/license, option axes, owners, units, placements and external dependencies; distinguish solved, unsolved and suppressed states."
+    ],
+    "reopened_observations": [
+      "Close and freshly reopen the saved source and later generated output; compare temperature boundaries, selected faces, result units and temperature extrema against the independently saved source and healthy control.",
+      "Missing references, stale or absent results, and solver/license warnings differ from a healthy control and must be recorded."
+    ],
+    "driving_edit": [
+      "In the reopened target: Change the x=100 prescribed temperature to 60 °C.",
+      "Record the changed hot_temperature_C and target identity. The hot boundary and temperature field should change while the cold boundary remains at 20 °C."
+    ],
+    "recompute": [
+      "Rebuild and regenerate the mesh or rerun the study when applicable. The hot boundary and temperature field should change while the cold boundary remains at 20 °C.",
+      "Suppress the target if supported and record the tree state and downstream diagnostic or unavailable result; unsuppress and recompute. If suppression is unavailable, record that fact."
+    ],
+    "restore": [
+      "Change the x=100 prescribed temperature to 40 °C. Restore any suppressed target and regenerate or rerun.",
+      "Save, hash, close and freshly reopen; compare temperature boundaries, selected faces, result units and temperature extrema with the original baseline and healthy control, recording deviations."
+    ],
+    "evidence": {
+      "measured": [],
+      "proposed": [
+        "Catalogue research axes: type, units, material law, mesh elements, load time history, boundary condition, solver, license dependency. All bounds, setup, actions, results and refusals here are proposals, not measured outcomes.",
+        "Acceptance separately requires revision-bound source and output hashes and explicit scope; preservation of owners, references, units, placement, constraints and live dependencies; three cases plus held-out and invalid cases; offline conversion without CAD runtime, vendor kernel, network or donor bytes; healthy native controls, feature tree and domain semantics; driving edit, recompute and restore including suppression and diagnostics; bounded alpha is separate from strict lossless qualification."
+      ]
+    },
+    "unresolved_questions": [
+      "Which thermal material properties and temperature boundary settings persist?",
+      "What exact native authoring and inspection API members exist? API member unresolved until cited in the checkout.",
+      "Which material properties, solver, mesh, units, time history, boundary conditions, license and external files are applicable and legal for this case?",
+      "Can offline conversion preserve the exact owners and selections through native edit, recompute, restore, suppression and invalid diagnostics?",
+      "How should the draft be integrated with open PR 644's generic discovery without claiming its classifier is an authored recipe?"
+    ]
+  },
+  "family:simulation:nonlinear-study": {
+    "status": "unverified",
+    "name": "Nonlinear study",
+    "prerequisites": [
+      "family:assembly",
+      "family:properties",
+      "family:selection",
+      "Access later to a suitable licensed native authoring and verification environment; this draft does not run CAD."
+    ],
+    "setup": [
+      "For future capture independently author a 100 × 20 × 10 mm bar with long axis X and named faces at x=0 and x=100 unless the case specifies another model.",
+      "Assign explicit material properties and law; record product version and license, document and study units, owner/configuration, placement, mesh element type, solver, boundary conditions and load time history. Record not applicable when an axis does not apply.",
+      "Create a nonlinear static study, fix x=0, prescribe axial displacement at x=100 with a linear ramp from zero at 0 s to the case value at 1 s, specify the material law and generate a 5 mm solid mesh.",
+      "For each case enter its control value, generate or solve as applicable, save and hash the source and record exact scope, selected references, dependencies, external files and native diagnostics. Pair every later output with a healthy native source control."
+    ],
+    "controls": [
+      {
+        "name": "final_displacement_mm",
+        "unit": "mm",
+        "min": 0.1,
+        "max": 4,
+        "default": 0.5,
+        "notes": "Proposed experiment bounds, not verified native product limits; hold other inputs fixed."
+      }
+    ],
+    "examples": [
+      {
+        "id": "nonlinear-study-low",
+        "values": {
+          "final_displacement_mm": 0.5
+        },
+        "why_distinctive": "Low proposed setting 0.5 mm, isolating final_displacement_mm with all other inputs fixed."
+      },
+      {
+        "id": "nonlinear-study-middle",
+        "values": {
+          "final_displacement_mm": 1
+        },
+        "why_distinctive": "Intermediate proposed setting 1 mm, isolating final_displacement_mm with all other inputs fixed."
+      },
+      {
+        "id": "nonlinear-study-high",
+        "values": {
+          "final_displacement_mm": 2
+        },
+        "why_distinctive": "High proposed setting 2 mm, isolating final_displacement_mm with all other inputs fixed."
+      }
+    ],
+    "holdout": {
+      "id": "nonlinear-study-holdout",
+      "values": {
+        "final_displacement_mm": 3.1
+      },
+      "why_independent": "Reserve 3.1 mm before implementation; it differs from each example and is not an example-pair midpoint."
+    },
+    "invalid": {
+      "id": "nonlinear-study-invalid",
+      "values": {
+        "final_displacement_mm": 0.5,
+        "invalid_structure": "empty displacement-face selection"
+      },
+      "why_invalid": "Structurally impossible intended case: empty displacement-face selection."
+    },
+    "expected_refusal": "Proposed: an explicit refusal or diagnostic for empty displacement-face selection prevents a healthy solved target; unlike the valid control there must be no silent default or equivalent successful result. If the native application accepts the input, record it and revisit this assumption.",
+    "saved_observations": [
+      "Record nonlinear study type, material law, ramp endpoints, fixture and final displacement; compare node presence, references, value, result state and diagnostics against the healthy source control.",
+      "Record source hash, version/license, option axes, owners, units, placements and external dependencies; distinguish solved, unsolved and suppressed states."
+    ],
+    "reopened_observations": [
+      "Close and freshly reopen the saved source and later generated output; compare nonlinear study type, material law, ramp endpoints, fixture and final displacement against the independently saved source and healthy control.",
+      "Missing references, stale or absent results, and solver/license warnings differ from a healthy control and must be recorded."
+    ],
+    "driving_edit": [
+      "In the reopened target: Change the ramp endpoint to 1 mm without changing the time points.",
+      "Record the changed final_displacement_mm and target identity. The final imposed displacement and final-time result should reflect the edited ramp endpoint."
+    ],
+    "recompute": [
+      "Rebuild and regenerate the mesh or rerun the study when applicable. The final imposed displacement and final-time result should reflect the edited ramp endpoint.",
+      "Suppress the target if supported and record the tree state and downstream diagnostic or unavailable result; unsuppress and recompute. If suppression is unavailable, record that fact."
+    ],
+    "restore": [
+      "Change the ramp endpoint to 0.5 mm without changing the time points. Restore any suppressed target and regenerate or rerun.",
+      "Save, hash, close and freshly reopen; compare nonlinear study type, material law, ramp endpoints, fixture and final displacement with the original baseline and healthy control, recording deviations."
+    ],
+    "evidence": {
+      "measured": [],
+      "proposed": [
+        "Catalogue research axes: type, units, material law, mesh elements, load time history, boundary condition, solver, license dependency. All bounds, setup, actions, results and refusals here are proposals, not measured outcomes.",
+        "Acceptance separately requires revision-bound source and output hashes and explicit scope; preservation of owners, references, units, placement, constraints and live dependencies; three cases plus held-out and invalid cases; offline conversion without CAD runtime, vendor kernel, network or donor bytes; healthy native controls, feature tree and domain semantics; driving edit, recompute and restore including suppression and diagnostics; bounded alpha is separate from strict lossless qualification."
+      ]
+    },
+    "unresolved_questions": [
+      "Which nonlinear law, ramp and solver are available with the selected license?",
+      "What exact native authoring and inspection API members exist? API member unresolved until cited in the checkout.",
+      "Which material properties, solver, mesh, units, time history, boundary conditions, license and external files are applicable and legal for this case?",
+      "Can offline conversion preserve the exact owners and selections through native edit, recompute, restore, suppression and invalid diagnostics?",
+      "How should the draft be integrated with open PR 644's generic discovery without claiming its classifier is an authored recipe?"
+    ]
+  },
+  "family:simulation:dynamic-study": {
+    "status": "unverified",
+    "name": "Dynamic study",
+    "prerequisites": [
+      "family:assembly",
+      "family:properties",
+      "family:selection",
+      "Access later to a suitable licensed native authoring and verification environment; this draft does not run CAD."
+    ],
+    "setup": [
+      "For future capture independently author a 100 × 20 × 10 mm bar with long axis X and named faces at x=0 and x=100 unless the case specifies another model.",
+      "Assign explicit material properties and law; record product version and license, document and study units, owner/configuration, placement, mesh element type, solver, boundary conditions and load time history. Record not applicable when an axis does not apply.",
+      "Create a linear transient dynamic study, fix x=0 and apply a triangular axial force at x=100: 0 N at 0 s, the case peak at 0.1 s, and 0 N at 0.2 s. Record damping, time step and the 5 mm solid mesh.",
+      "For each case enter its control value, generate or solve as applicable, save and hash the source and record exact scope, selected references, dependencies, external files and native diagnostics. Pair every later output with a healthy native source control."
+    ],
+    "controls": [
+      {
+        "name": "peak_force_N",
+        "unit": "N",
+        "min": 1,
+        "max": 100,
+        "default": 10,
+        "notes": "Proposed experiment bounds, not verified native product limits; hold other inputs fixed."
+      }
+    ],
+    "examples": [
+      {
+        "id": "dynamic-study-low",
+        "values": {
+          "peak_force_N": 10
+        },
+        "why_distinctive": "Low proposed setting 10 N, isolating peak_force_N with all other inputs fixed."
+      },
+      {
+        "id": "dynamic-study-middle",
+        "values": {
+          "peak_force_N": 25
+        },
+        "why_distinctive": "Intermediate proposed setting 25 N, isolating peak_force_N with all other inputs fixed."
+      },
+      {
+        "id": "dynamic-study-high",
+        "values": {
+          "peak_force_N": 40
+        },
+        "why_distinctive": "High proposed setting 40 N, isolating peak_force_N with all other inputs fixed."
+      }
+    ],
+    "holdout": {
+      "id": "dynamic-study-holdout",
+      "values": {
+        "peak_force_N": 53
+      },
+      "why_independent": "Reserve 53 N before implementation; it differs from each example and is not an example-pair midpoint."
+    },
+    "invalid": {
+      "id": "dynamic-study-invalid",
+      "values": {
+        "peak_force_N": 10,
+        "invalid_structure": "empty loaded-face selection"
+      },
+      "why_invalid": "Structurally impossible intended case: empty loaded-face selection."
+    },
+    "expected_refusal": "Proposed: an explicit refusal or diagnostic for empty loaded-face selection prevents a healthy solved target; unlike the valid control there must be no silent default or equivalent successful result. If the native application accepts the input, record it and revisit this assumption.",
+    "saved_observations": [
+      "Record time-history points, face, time step and loaded-end displacement versus time; compare node presence, references, value, result state and diagnostics against the healthy source control.",
+      "Record source hash, version/license, option axes, owners, units, placements and external dependencies; distinguish solved, unsolved and suppressed states."
+    ],
+    "reopened_observations": [
+      "Close and freshly reopen the saved source and later generated output; compare time-history points, face, time step and loaded-end displacement versus time against the independently saved source and healthy control.",
+      "Missing references, stale or absent results, and solver/license warnings differ from a healthy control and must be recorded."
+    ],
+    "driving_edit": [
+      "In the reopened target: Change the 0.1 s force peak to 25 N without changing the time points.",
+      "Record the changed peak_force_N and target identity. The applied history and the sampled response should change."
+    ],
+    "recompute": [
+      "Rebuild and regenerate the mesh or rerun the study when applicable. The applied history and the sampled response should change.",
+      "Suppress the target if supported and record the tree state and downstream diagnostic or unavailable result; unsuppress and recompute. If suppression is unavailable, record that fact."
+    ],
+    "restore": [
+      "Change the 0.1 s force peak to 10 N without changing the time points. Restore any suppressed target and regenerate or rerun.",
+      "Save, hash, close and freshly reopen; compare time-history points, face, time step and loaded-end displacement versus time with the original baseline and healthy control, recording deviations."
+    ],
+    "evidence": {
+      "measured": [],
+      "proposed": [
+        "Catalogue research axes: type, units, material law, mesh elements, load time history, boundary condition, solver, license dependency. All bounds, setup, actions, results and refusals here are proposals, not measured outcomes.",
+        "Acceptance separately requires revision-bound source and output hashes and explicit scope; preservation of owners, references, units, placement, constraints and live dependencies; three cases plus held-out and invalid cases; offline conversion without CAD runtime, vendor kernel, network or donor bytes; healthy native controls, feature tree and domain semantics; driving edit, recompute and restore including suppression and diagnostics; bounded alpha is separate from strict lossless qualification."
+      ]
+    },
+    "unresolved_questions": [
+      "Which dynamic formulation, damping and sampled time-history representation are supported and saved?",
+      "What exact native authoring and inspection API members exist? API member unresolved until cited in the checkout.",
+      "Which material properties, solver, mesh, units, time history, boundary conditions, license and external files are applicable and legal for this case?",
+      "Can offline conversion preserve the exact owners and selections through native edit, recompute, restore, suppression and invalid diagnostics?",
+      "How should the draft be integrated with open PR 644's generic discovery without claiming its classifier is an authored recipe?"
+    ]
+  },
+  "family:simulation:fatigue-study": {
+    "status": "unverified",
+    "name": "Fatigue study",
+    "prerequisites": [
+      "family:assembly",
+      "family:properties",
+      "family:selection",
+      "Access later to a suitable licensed native authoring and verification environment; this draft does not run CAD.",
+      "An independently authored solved parent static study with any required data and external result files is available and hash-locked."
+    ],
+    "setup": [
+      "For future capture independently author a 100 × 20 × 10 mm bar with long axis X and named faces at x=0 and x=100 unless the case specifies another model.",
+      "Assign explicit material properties and law; record product version and license, document and study units, owner/configuration, placement, mesh element type, solver, boundary conditions and load time history. Record not applicable when an axis does not apply.",
+      "Solve a parent static study of the fixed bar under a 100 N axial end force with explicit material fatigue data. Create a fatigue study with one constant-amplitude event linked to this parent and set its cycle count.",
+      "For each case enter its control value, generate or solve as applicable, save and hash the source and record exact scope, selected references, dependencies, external files and native diagnostics. Pair every later output with a healthy native source control."
+    ],
+    "controls": [
+      {
+        "name": "cycles",
+        "unit": "cycles",
+        "min": 1000,
+        "max": 100000,
+        "default": 1000,
+        "notes": "Proposed experiment bounds, not verified native product limits; hold other inputs fixed."
+      }
+    ],
+    "examples": [
+      {
+        "id": "fatigue-study-low",
+        "values": {
+          "cycles": 1000
+        },
+        "why_distinctive": "Low proposed setting 1000 cycles, isolating cycles with all other inputs fixed."
+      },
+      {
+        "id": "fatigue-study-middle",
+        "values": {
+          "cycles": 10000
+        },
+        "why_distinctive": "Intermediate proposed setting 10000 cycles, isolating cycles with all other inputs fixed."
+      },
+      {
+        "id": "fatigue-study-high",
+        "values": {
+          "cycles": 40000
+        },
+        "why_distinctive": "High proposed setting 40000 cycles, isolating cycles with all other inputs fixed."
+      }
+    ],
+    "holdout": {
+      "id": "fatigue-study-holdout",
+      "values": {
+        "cycles": 73000
+      },
+      "why_independent": "Reserve 73000 cycles before implementation; it differs from each example and is not an example-pair midpoint."
+    },
+    "invalid": {
+      "id": "fatigue-study-invalid",
+      "values": {
+        "cycles": 1000,
+        "invalid_structure": "missing referenced parent static study"
+      },
+      "why_invalid": "Structurally impossible intended case: missing referenced parent static study."
+    },
+    "expected_refusal": "Proposed: an explicit refusal or diagnostic for missing referenced parent static study prevents a healthy solved target; unlike the valid control there must be no silent default or equivalent successful result. If the native application accepts the input, record it and revisit this assumption.",
+    "saved_observations": [
+      "Record parent-study reference, cycle count, fatigue-data identity and damage or life result; compare node presence, references, value, result state and diagnostics against the healthy source control.",
+      "Record source hash, version/license, option axes, owners, units, placements and external dependencies; distinguish solved, unsolved and suppressed states."
+    ],
+    "reopened_observations": [
+      "Close and freshly reopen the saved source and later generated output; compare parent-study reference, cycle count, fatigue-data identity and damage or life result against the independently saved source and healthy control.",
+      "Missing references, stale or absent results, and solver/license warnings differ from a healthy control and must be recorded."
+    ],
+    "driving_edit": [
+      "In the reopened target: Change the event cycle count to 10000 while keeping its parent and fatigue curve.",
+      "Record the changed cycles and target identity. The cycle count should change; compare damage and life to the matched native control."
+    ],
+    "recompute": [
+      "Rebuild and regenerate the mesh or rerun the study when applicable. The cycle count should change; compare damage and life to the matched native control.",
+      "Suppress the target if supported and record the tree state and downstream diagnostic or unavailable result; unsuppress and recompute. If suppression is unavailable, record that fact."
+    ],
+    "restore": [
+      "Change the event cycle count to 1000 while keeping its parent and fatigue curve. Restore any suppressed target and regenerate or rerun.",
+      "Save, hash, close and freshly reopen; compare parent-study reference, cycle count, fatigue-data identity and damage or life result with the original baseline and healthy control, recording deviations."
+    ],
+    "evidence": {
+      "measured": [],
+      "proposed": [
+        "Catalogue research axes: type, units, material law, mesh elements, load time history, boundary condition, solver, license dependency. All bounds, setup, actions, results and refusals here are proposals, not measured outcomes.",
+        "Acceptance separately requires revision-bound source and output hashes and explicit scope; preservation of owners, references, units, placement, constraints and live dependencies; three cases plus held-out and invalid cases; offline conversion without CAD runtime, vendor kernel, network or donor bytes; healthy native controls, feature tree and domain semantics; driving edit, recompute and restore including suppression and diagnostics; bounded alpha is separate from strict lossless qualification."
+      ]
+    },
+    "unresolved_questions": [
+      "Which parent-result state and material fatigue data are required, and which result files are external?",
+      "What exact native authoring and inspection API members exist? API member unresolved until cited in the checkout.",
+      "Which material properties, solver, mesh, units, time history, boundary conditions, license and external files are applicable and legal for this case?",
+      "Can offline conversion preserve the exact owners and selections through native edit, recompute, restore, suppression and invalid diagnostics?",
+      "How should the draft be integrated with open PR 644's generic discovery without claiming its classifier is an authored recipe?"
+    ]
+  },
+  "family:simulation:drop-test-study": {
+    "status": "unverified",
+    "name": "Drop test study",
+    "prerequisites": [
+      "family:assembly",
+      "family:properties",
+      "family:selection",
+      "Access later to a suitable licensed native authoring and verification environment; this draft does not run CAD."
+    ],
+    "setup": [
+      "For future capture independently author a 100 × 20 × 10 mm bar with long axis X and named faces at x=0 and x=100 unless the case specifies another model.",
+      "Assign explicit material properties and law; record product version and license, document and study units, owner/configuration, placement, mesh element type, solver, boundary conditions and load time history. Record not applicable when an axis does not apply.",
+      "Create a drop test study of a free bar with explicit density and gravity, a horizontal rigid target, and a specified face facing the target. Measure height from the lowest point to the target and hold orientation fixed.",
+      "For each case enter its control value, generate or solve as applicable, save and hash the source and record exact scope, selected references, dependencies, external files and native diagnostics. Pair every later output with a healthy native source control."
+    ],
+    "controls": [
+      {
+        "name": "drop_height_mm",
+        "unit": "mm",
+        "min": 50,
+        "max": 1000,
+        "default": 100,
+        "notes": "Proposed experiment bounds, not verified native product limits; hold other inputs fixed."
+      }
+    ],
+    "examples": [
+      {
+        "id": "drop-test-study-low",
+        "values": {
+          "drop_height_mm": 100
+        },
+        "why_distinctive": "Low proposed setting 100 mm, isolating drop_height_mm with all other inputs fixed."
+      },
+      {
+        "id": "drop-test-study-middle",
+        "values": {
+          "drop_height_mm": 250
+        },
+        "why_distinctive": "Intermediate proposed setting 250 mm, isolating drop_height_mm with all other inputs fixed."
+      },
+      {
+        "id": "drop-test-study-high",
+        "values": {
+          "drop_height_mm": 500
+        },
+        "why_distinctive": "High proposed setting 500 mm, isolating drop_height_mm with all other inputs fixed."
+      }
+    ],
+    "holdout": {
+      "id": "drop-test-study-holdout",
+      "values": {
+        "drop_height_mm": 730
+      },
+      "why_independent": "Reserve 730 mm before implementation; it differs from each example and is not an example-pair midpoint."
+    },
+    "invalid": {
+      "id": "drop-test-study-invalid",
+      "values": {
+        "drop_height_mm": 0
+      },
+      "why_invalid": "0 mm lies outside proposed bounds."
+    },
+    "expected_refusal": "Proposed: an explicit refusal or diagnostic for the out-of-range drop_height_mm prevents a healthy solved target; unlike the valid control there must be no silent default or equivalent successful result. If the native application accepts the input, record it and revisit this assumption.",
+    "saved_observations": [
+      "Record height, gravity direction, target, impact state and displacement or velocity time history; compare node presence, references, value, result state and diagnostics against the healthy source control.",
+      "Record source hash, version/license, option axes, owners, units, placements and external dependencies; distinguish solved, unsolved and suppressed states."
+    ],
+    "reopened_observations": [
+      "Close and freshly reopen the saved source and later generated output; compare height, gravity direction, target, impact state and displacement or velocity time history against the independently saved source and healthy control.",
+      "Missing references, stale or absent results, and solver/license warnings differ from a healthy control and must be recorded."
+    ],
+    "driving_edit": [
+      "In the reopened target: Change the drop height to 250 mm.",
+      "Record the changed drop_height_mm and target identity. The height and impact response should change subject to sampling and solver settings."
+    ],
+    "recompute": [
+      "Rebuild and regenerate the mesh or rerun the study when applicable. The height and impact response should change subject to sampling and solver settings.",
+      "Suppress the target if supported and record the tree state and downstream diagnostic or unavailable result; unsuppress and recompute. If suppression is unavailable, record that fact."
+    ],
+    "restore": [
+      "Change the drop height to 100 mm. Restore any suppressed target and regenerate or rerun.",
+      "Save, hash, close and freshly reopen; compare height, gravity direction, target, impact state and displacement or velocity time history with the original baseline and healthy control, recording deviations."
+    ],
+    "evidence": {
+      "measured": [],
+      "proposed": [
+        "Catalogue research axes: type, units, material law, mesh elements, load time history, boundary condition, solver, license dependency. All bounds, setup, actions, results and refusals here are proposals, not measured outcomes.",
+        "Acceptance separately requires revision-bound source and output hashes and explicit scope; preservation of owners, references, units, placement, constraints and live dependencies; three cases plus held-out and invalid cases; offline conversion without CAD runtime, vendor kernel, network or donor bytes; healthy native controls, feature tree and domain semantics; driving edit, recompute and restore including suppression and diagnostics; bounded alpha is separate from strict lossless qualification."
+      ]
+    },
+    "unresolved_questions": [
+      "What height convention, impact settings and licensing are supported?",
+      "What exact native authoring and inspection API members exist? API member unresolved until cited in the checkout.",
+      "Which material properties, solver, mesh, units, time history, boundary conditions, license and external files are applicable and legal for this case?",
+      "Can offline conversion preserve the exact owners and selections through native edit, recompute, restore, suppression and invalid diagnostics?",
+      "How should the draft be integrated with open PR 644's generic discovery without claiming its classifier is an authored recipe?"
+    ]
+  },
+  "family:simulation:design-study": {
+    "status": "unverified",
+    "name": "Design study",
+    "prerequisites": [
+      "family:assembly",
+      "family:properties",
+      "family:selection",
+      "Access later to a suitable licensed native authoring and verification environment; this draft does not run CAD."
+    ],
+    "setup": [
+      "For future capture independently author a 100 × 20 × 10 mm bar with long axis X and named faces at x=0 and x=100 unless the case specifies another model.",
+      "Assign explicit material properties and law; record product version and license, document and study units, owner/configuration, placement, mesh element type, solver, boundary conditions and load time history. Record not applicable when an axis does not apply.",
+      "Create a design study of the bar's width, using a 10 mm lower bound and the case upper bound, with three proposed evaluated samples. Use an explicit mass sensor as output and hold length and material fixed.",
+      "For each case enter its control value, generate or solve as applicable, save and hash the source and record exact scope, selected references, dependencies, external files and native diagnostics. Pair every later output with a healthy native source control."
+    ],
+    "controls": [
+      {
+        "name": "upper_width_mm",
+        "unit": "mm",
+        "min": 12,
+        "max": 45,
+        "default": 18,
+        "notes": "Proposed experiment bounds, not verified native product limits; hold other inputs fixed."
+      }
+    ],
+    "examples": [
+      {
+        "id": "design-study-low",
+        "values": {
+          "upper_width_mm": 18
+        },
+        "why_distinctive": "Low proposed setting 18 mm, isolating upper_width_mm with all other inputs fixed."
+      },
+      {
+        "id": "design-study-middle",
+        "values": {
+          "upper_width_mm": 24
+        },
+        "why_distinctive": "Intermediate proposed setting 24 mm, isolating upper_width_mm with all other inputs fixed."
+      },
+      {
+        "id": "design-study-high",
+        "values": {
+          "upper_width_mm": 32
+        },
+        "why_distinctive": "High proposed setting 32 mm, isolating upper_width_mm with all other inputs fixed."
+      }
+    ],
+    "holdout": {
+      "id": "design-study-holdout",
+      "values": {
+        "upper_width_mm": 41
+      },
+      "why_independent": "Reserve 41 mm before implementation; it differs from each example and is not an example-pair midpoint."
+    },
+    "invalid": {
+      "id": "design-study-invalid",
+      "values": {
+        "upper_width_mm": 8
+      },
+      "why_invalid": "8 mm lies outside proposed bounds and below the 10 mm lower range bound."
+    },
+    "expected_refusal": "Proposed: an explicit refusal or diagnostic for the out-of-range upper_width_mm prevents a healthy solved target; unlike the valid control there must be no silent default or equivalent successful result. If the native application accepts the input, record it and revisit this assumption.",
+    "saved_observations": [
+      "Record driving dimension identity, range, sensor, evaluated widths and mass values; compare node presence, references, value, result state and diagnostics against the healthy source control.",
+      "Record source hash, version/license, option axes, owners, units, placements and external dependencies; distinguish solved, unsolved and suppressed states."
+    ],
+    "reopened_observations": [
+      "Close and freshly reopen the saved source and later generated output; compare driving dimension identity, range, sensor, evaluated widths and mass values against the independently saved source and healthy control.",
+      "Missing references, stale or absent results, and solver/license warnings differ from a healthy control and must be recorded."
+    ],
+    "driving_edit": [
+      "In the reopened target: Change the width range upper bound to 24 mm, retaining its 10 mm lower bound.",
+      "Record the changed upper_width_mm and target identity. The range and evaluated rows should reflect the edited upper bound."
+    ],
+    "recompute": [
+      "Rebuild and regenerate the mesh or rerun the study when applicable. The range and evaluated rows should reflect the edited upper bound.",
+      "Suppress the target if supported and record the tree state and downstream diagnostic or unavailable result; unsuppress and recompute. If suppression is unavailable, record that fact."
+    ],
+    "restore": [
+      "Change the width range upper bound to 18 mm, retaining its 10 mm lower bound. Restore any suppressed target and regenerate or rerun.",
+      "Save, hash, close and freshly reopen; compare driving dimension identity, range, sensor, evaluated widths and mass values with the original baseline and healthy control, recording deviations."
+    ],
+    "evidence": {
+      "measured": [],
+      "proposed": [
+        "Catalogue research axes: type, units, material law, mesh elements, load time history, boundary condition, solver, license dependency. All bounds, setup, actions, results and refusals here are proposals, not measured outcomes.",
+        "Acceptance separately requires revision-bound source and output hashes and explicit scope; preservation of owners, references, units, placement, constraints and live dependencies; three cases plus held-out and invalid cases; offline conversion without CAD runtime, vendor kernel, network or donor bytes; healthy native controls, feature tree and domain semantics; driving edit, recompute and restore including suppression and diagnostics; bounded alpha is separate from strict lossless qualification."
+      ]
+    },
+    "unresolved_questions": [
+      "Does this version support the proposed range, sample count and mass sensor without an additional license?",
+      "What exact native authoring and inspection API members exist? API member unresolved until cited in the checkout.",
+      "Which material properties, solver, mesh, units, time history, boundary conditions, license and external files are applicable and legal for this case?",
+      "Can offline conversion preserve the exact owners and selections through native edit, recompute, restore, suppression and invalid diagnostics?",
+      "How should the draft be integrated with open PR 644's generic discovery without claiming its classifier is an authored recipe?"
+    ]
+  },
+  "family:simulation:topology-study": {
+    "status": "unverified",
+    "name": "Topology study",
+    "prerequisites": [
+      "family:assembly",
+      "family:properties",
+      "family:selection",
+      "Access later to a suitable licensed native authoring and verification environment; this draft does not run CAD."
+    ],
+    "setup": [
+      "For future capture independently author a 100 × 20 × 10 mm bar with long axis X and named faces at x=0 and x=100 unless the case specifies another model.",
+      "Assign explicit material properties and law; record product version and license, document and study units, owner/configuration, placement, mesh element type, solver, boundary conditions and load time history. Record not applicable when an axis does not apply.",
+      "Create a topology study, fix x=0, apply a 100 N axial load at x=100, preserve both end-face regions and minimize compliance subject to the retained-volume target; use explicit material and a 5 mm mesh.",
+      "For each case enter its control value, generate or solve as applicable, save and hash the source and record exact scope, selected references, dependencies, external files and native diagnostics. Pair every later output with a healthy native source control."
+    ],
+    "controls": [
+      {
+        "name": "target_volume_percent",
+        "unit": "%",
+        "min": 10,
+        "max": 80,
+        "default": 25,
+        "notes": "Proposed experiment bounds, not verified native product limits; hold other inputs fixed."
+      }
+    ],
+    "examples": [
+      {
+        "id": "topology-study-low",
+        "values": {
+          "target_volume_percent": 25
+        },
+        "why_distinctive": "Low proposed setting 25 %, isolating target_volume_percent with all other inputs fixed."
+      },
+      {
+        "id": "topology-study-middle",
+        "values": {
+          "target_volume_percent": 40
+        },
+        "why_distinctive": "Intermediate proposed setting 40 %, isolating target_volume_percent with all other inputs fixed."
+      },
+      {
+        "id": "topology-study-high",
+        "values": {
+          "target_volume_percent": 60
+        },
+        "why_distinctive": "High proposed setting 60 %, isolating target_volume_percent with all other inputs fixed."
+      }
+    ],
+    "holdout": {
+      "id": "topology-study-holdout",
+      "values": {
+        "target_volume_percent": 73
+      },
+      "why_independent": "Reserve 73 % before implementation; it differs from each example and is not an example-pair midpoint."
+    },
+    "invalid": {
+      "id": "topology-study-invalid",
+      "values": {
+        "target_volume_percent": 0
+      },
+      "why_invalid": "0 % lies outside proposed bounds."
+    },
+    "expected_refusal": "Proposed: an explicit refusal or diagnostic for the out-of-range target_volume_percent prevents a healthy solved target; unlike the valid control there must be no silent default or equivalent successful result. If the native application accepts the input, record it and revisit this assumption.",
+    "saved_observations": [
+      "Record objective, volume target, protected region references, solver state and retained-material representation; compare node presence, references, value, result state and diagnostics against the healthy source control.",
+      "Record source hash, version/license, option axes, owners, units, placements and external dependencies; distinguish solved, unsolved and suppressed states."
+    ],
+    "reopened_observations": [
+      "Close and freshly reopen the saved source and later generated output; compare objective, volume target, protected region references, solver state and retained-material representation against the independently saved source and healthy control.",
+      "Missing references, stale or absent results, and solver/license warnings differ from a healthy control and must be recorded."
+    ],
+    "driving_edit": [
+      "In the reopened target: Change the retained-volume target to 40 percent.",
+      "Record the changed target_volume_percent and target identity. The target and optimized result should be compared against a matching healthy native control."
+    ],
+    "recompute": [
+      "Rebuild and regenerate the mesh or rerun the study when applicable. The target and optimized result should be compared against a matching healthy native control.",
+      "Suppress the target if supported and record the tree state and downstream diagnostic or unavailable result; unsuppress and recompute. If suppression is unavailable, record that fact."
+    ],
+    "restore": [
+      "Change the retained-volume target to 25 percent. Restore any suppressed target and regenerate or rerun.",
+      "Save, hash, close and freshly reopen; compare objective, volume target, protected region references, solver state and retained-material representation with the original baseline and healthy control, recording deviations."
+    ],
+    "evidence": {
+      "measured": [],
+      "proposed": [
+        "Catalogue research axes: type, units, material law, mesh elements, load time history, boundary condition, solver, license dependency. All bounds, setup, actions, results and refusals here are proposals, not measured outcomes.",
+        "Acceptance separately requires revision-bound source and output hashes and explicit scope; preservation of owners, references, units, placement, constraints and live dependencies; three cases plus held-out and invalid cases; offline conversion without CAD runtime, vendor kernel, network or donor bytes; healthy native controls, feature tree and domain semantics; driving edit, recompute and restore including suppression and diagnostics; bounded alpha is separate from strict lossless qualification."
+      ]
+    },
+    "unresolved_questions": [
+      "Are this objective, volume convention and preserved-region selections supported together?",
+      "What exact native authoring and inspection API members exist? API member unresolved until cited in the checkout.",
+      "Which material properties, solver, mesh, units, time history, boundary conditions, license and external files are applicable and legal for this case?",
+      "Can offline conversion preserve the exact owners and selections through native edit, recompute, restore, suppression and invalid diagnostics?",
+      "How should the draft be integrated with open PR 644's generic discovery without claiming its classifier is an authored recipe?"
+    ]
+  },
+  "family:simulation:mesh-definition": {
+    "status": "unverified",
+    "name": "Mesh definition",
+    "prerequisites": [
+      "family:assembly",
+      "family:properties",
+      "family:selection",
+      "Access later to a suitable licensed native authoring and verification environment; this draft does not run CAD."
+    ],
+    "setup": [
+      "For future capture independently author a 100 × 20 × 10 mm bar with long axis X and named faces at x=0 and x=100 unless the case specifies another model.",
+      "Assign explicit material properties and law; record product version and license, document and study units, owner/configuration, placement, mesh element type, solver, boundary conditions and load time history. Record not applicable when an axis does not apply.",
+      "Create a static study with x=0 fixed and a 100 N load at x=100. Define and generate a global solid mesh with the case element size; record order, quality and tolerance.",
+      "For each case enter its control value, generate or solve as applicable, save and hash the source and record exact scope, selected references, dependencies, external files and native diagnostics. Pair every later output with a healthy native source control."
+    ],
+    "controls": [
+      {
+        "name": "element_size_mm",
+        "unit": "mm",
+        "min": 1,
+        "max": 12,
+        "default": 2,
+        "notes": "Proposed experiment bounds, not verified native product limits; hold other inputs fixed."
+      }
+    ],
+    "examples": [
+      {
+        "id": "mesh-definition-low",
+        "values": {
+          "element_size_mm": 2
+        },
+        "why_distinctive": "Low proposed setting 2 mm, isolating element_size_mm with all other inputs fixed."
+      },
+      {
+        "id": "mesh-definition-middle",
+        "values": {
+          "element_size_mm": 4
+        },
+        "why_distinctive": "Intermediate proposed setting 4 mm, isolating element_size_mm with all other inputs fixed."
+      },
+      {
+        "id": "mesh-definition-high",
+        "values": {
+          "element_size_mm": 7
+        },
+        "why_distinctive": "High proposed setting 7 mm, isolating element_size_mm with all other inputs fixed."
+      }
+    ],
+    "holdout": {
+      "id": "mesh-definition-holdout",
+      "values": {
+        "element_size_mm": 9
+      },
+      "why_independent": "Reserve 9 mm before implementation; it differs from each example and is not an example-pair midpoint."
+    },
+    "invalid": {
+      "id": "mesh-definition-invalid",
+      "values": {
+        "element_size_mm": 0
+      },
+      "why_invalid": "0 mm lies outside proposed bounds."
+    },
+    "expected_refusal": "Proposed: an explicit refusal or diagnostic for the out-of-range element_size_mm prevents a healthy solved target; unlike the valid control there must be no silent default or equivalent successful result. If the native application accepts the input, record it and revisit this assumption.",
+    "saved_observations": [
+      "Record size, element type and order, node and element counts and mesh state; compare node presence, references, value, result state and diagnostics against the healthy source control.",
+      "Record source hash, version/license, option axes, owners, units, placements and external dependencies; distinguish solved, unsolved and suppressed states."
+    ],
+    "reopened_observations": [
+      "Close and freshly reopen the saved source and later generated output; compare size, element type and order, node and element counts and mesh state against the independently saved source and healthy control.",
+      "Missing references, stale or absent results, and solver/license warnings differ from a healthy control and must be recorded."
+    ],
+    "driving_edit": [
+      "In the reopened target: Change the global element size to 4 mm and generate the mesh.",
+      "Record the changed element_size_mm and target identity. The saved size and mesh counts should change when the discretization changes."
+    ],
+    "recompute": [
+      "Rebuild and regenerate the mesh or rerun the study when applicable. The saved size and mesh counts should change when the discretization changes.",
+      "Suppress the target if supported and record the tree state and downstream diagnostic or unavailable result; unsuppress and recompute. If suppression is unavailable, record that fact."
+    ],
+    "restore": [
+      "Change the global element size to 2 mm and generate the mesh. Restore any suppressed target and regenerate or rerun.",
+      "Save, hash, close and freshly reopen; compare size, element type and order, node and element counts and mesh state with the original baseline and healthy control, recording deviations."
+    ],
+    "evidence": {
+      "measured": [],
+      "proposed": [
+        "Catalogue research axes: type, units, material law, mesh elements, load time history, boundary condition, solver, license dependency. All bounds, setup, actions, results and refusals here are proposals, not measured outcomes.",
+        "Acceptance separately requires revision-bound source and output hashes and explicit scope; preservation of owners, references, units, placement, constraints and live dependencies; three cases plus held-out and invalid cases; offline conversion without CAD runtime, vendor kernel, network or donor bytes; healthy native controls, feature tree and domain semantics; driving edit, recompute and restore including suppression and diagnostics; bounded alpha is separate from strict lossless qualification."
+      ]
+    },
+    "unresolved_questions": [
+      "Which size, tolerance and element-order fields persist independently of the mesh cache?",
+      "What exact native authoring and inspection API members exist? API member unresolved until cited in the checkout.",
+      "Which material properties, solver, mesh, units, time history, boundary conditions, license and external files are applicable and legal for this case?",
+      "Can offline conversion preserve the exact owners and selections through native edit, recompute, restore, suppression and invalid diagnostics?",
+      "How should the draft be integrated with open PR 644's generic discovery without claiming its classifier is an authored recipe?"
+    ]
+  },
+  "family:simulation:fixture": {
+    "status": "unverified",
+    "name": "Fixture",
+    "prerequisites": [
+      "family:assembly",
+      "family:properties",
+      "family:selection",
+      "Access later to a suitable licensed native authoring and verification environment; this draft does not run CAD."
+    ],
+    "setup": [
+      "For future capture independently author a 100 × 20 × 10 mm bar with long axis X and named faces at x=0 and x=100 unless the case specifies another model.",
+      "Assign explicit material properties and law; record product version and license, document and study units, owner/configuration, placement, mesh element type, solver, boundary conditions and load time history. Record not applicable when an axis does not apply.",
+      "Partition the x=0 end into four coplanar named regions; create a static study with a 100 N x=100 load. Use one fixed fixture selecting the first N regions in a stable documented order; generate a 5 mm mesh.",
+      "For each case enter its control value, generate or solve as applicable, save and hash the source and record exact scope, selected references, dependencies, external files and native diagnostics. Pair every later output with a healthy native source control."
+    ],
+    "controls": [
+      {
+        "name": "fixed_face_count",
+        "unit": "faces",
+        "min": 1,
+        "max": 4,
+        "default": 1,
+        "notes": "Proposed experiment bounds, not verified native product limits; hold other inputs fixed."
+      }
+    ],
+    "examples": [
+      {
+        "id": "fixture-low",
+        "values": {
+          "fixed_face_count": 1
+        },
+        "why_distinctive": "Low proposed setting 1 faces, isolating fixed_face_count with all other inputs fixed."
+      },
+      {
+        "id": "fixture-middle",
+        "values": {
+          "fixed_face_count": 2
+        },
+        "why_distinctive": "Intermediate proposed setting 2 faces, isolating fixed_face_count with all other inputs fixed."
+      },
+      {
+        "id": "fixture-high",
+        "values": {
+          "fixed_face_count": 3
+        },
+        "why_distinctive": "High proposed setting 3 faces, isolating fixed_face_count with all other inputs fixed."
+      }
+    ],
+    "holdout": {
+      "id": "fixture-holdout",
+      "values": {
+        "fixed_face_count": 4
+      },
+      "why_independent": "Reserve 4 faces before implementation; it differs from each example and is not an example-pair midpoint."
+    },
+    "invalid": {
+      "id": "fixture-invalid",
+      "values": {
+        "fixed_face_count": 0
+      },
+      "why_invalid": "0 faces lies outside proposed bounds."
+    },
+    "expected_refusal": "Proposed: an explicit refusal or diagnostic for the out-of-range fixed_face_count prevents a healthy solved target; unlike the valid control there must be no silent default or equivalent successful result. If the native application accepts the input, record it and revisit this assumption.",
+    "saved_observations": [
+      "Record fixture node, exact face identities and count, suppression and displacement result; compare node presence, references, value, result state and diagnostics against the healthy source control.",
+      "Record source hash, version/license, option axes, owners, units, placements and external dependencies; distinguish solved, unsolved and suppressed states."
+    ],
+    "reopened_observations": [
+      "Close and freshly reopen the saved source and later generated output; compare fixture node, exact face identities and count, suppression and displacement result against the independently saved source and healthy control.",
+      "Missing references, stale or absent results, and solver/license warnings differ from a healthy control and must be recorded."
+    ],
+    "driving_edit": [
+      "In the reopened target: Select the first 2 named regions for the fixed fixture.",
+      "Record the changed fixed_face_count and target identity. The selected-face count and references should change without silently migrating to other faces."
+    ],
+    "recompute": [
+      "Rebuild and regenerate the mesh or rerun the study when applicable. The selected-face count and references should change without silently migrating to other faces.",
+      "Suppress the target if supported and record the tree state and downstream diagnostic or unavailable result; unsuppress and recompute. If suppression is unavailable, record that fact."
+    ],
+    "restore": [
+      "Select the first 1 named regions for the fixed fixture. Restore any suppressed target and regenerate or rerun.",
+      "Save, hash, close and freshly reopen; compare fixture node, exact face identities and count, suppression and displacement result with the original baseline and healthy control, recording deviations."
+    ],
+    "evidence": {
+      "measured": [],
+      "proposed": [
+        "Catalogue research axes: type, units, material law, mesh elements, load time history, boundary condition, solver, license dependency. All bounds, setup, actions, results and refusals here are proposals, not measured outcomes.",
+        "Acceptance separately requires revision-bound source and output hashes and explicit scope; preservation of owners, references, units, placement, constraints and live dependencies; three cases plus held-out and invalid cases; offline conversion without CAD runtime, vendor kernel, network or donor bytes; healthy native controls, feature tree and domain semantics; driving edit, recompute and restore including suppression and diagnostics; bounded alpha is separate from strict lossless qualification."
+      ]
+    },
+    "unresolved_questions": [
+      "Can one fixed fixture preserve multiple split-face references through rebuild?",
+      "What exact native authoring and inspection API members exist? API member unresolved until cited in the checkout.",
+      "Which material properties, solver, mesh, units, time history, boundary conditions, license and external files are applicable and legal for this case?",
+      "Can offline conversion preserve the exact owners and selections through native edit, recompute, restore, suppression and invalid diagnostics?",
+      "How should the draft be integrated with open PR 644's generic discovery without claiming its classifier is an authored recipe?"
+    ]
+  },
+  "family:simulation:load": {
+    "status": "unverified",
+    "name": "Load",
+    "prerequisites": [
+      "family:assembly",
+      "family:properties",
+      "family:selection",
+      "Access later to a suitable licensed native authoring and verification environment; this draft does not run CAD."
+    ],
+    "setup": [
+      "For future capture independently author a 100 × 20 × 10 mm bar with long axis X and named faces at x=0 and x=100 unless the case specifies another model.",
+      "Assign explicit material properties and law; record product version and license, document and study units, owner/configuration, placement, mesh element type, solver, boundary conditions and load time history. Record not applicable when an axis does not apply.",
+      "Create a static study, fix x=0 and apply one normal force on x=100; make the force direction and units explicit and generate a 5 mm mesh.",
+      "For each case enter its control value, generate or solve as applicable, save and hash the source and record exact scope, selected references, dependencies, external files and native diagnostics. Pair every later output with a healthy native source control."
+    ],
+    "controls": [
+      {
+        "name": "force_N",
+        "unit": "N",
+        "min": 1,
+        "max": 100,
+        "default": 10,
+        "notes": "Proposed experiment bounds, not verified native product limits; hold other inputs fixed."
+      }
+    ],
+    "examples": [
+      {
+        "id": "load-low",
+        "values": {
+          "force_N": 10
+        },
+        "why_distinctive": "Low proposed setting 10 N, isolating force_N with all other inputs fixed."
+      },
+      {
+        "id": "load-middle",
+        "values": {
+          "force_N": 25
+        },
+        "why_distinctive": "Intermediate proposed setting 25 N, isolating force_N with all other inputs fixed."
+      },
+      {
+        "id": "load-high",
+        "values": {
+          "force_N": 40
+        },
+        "why_distinctive": "High proposed setting 40 N, isolating force_N with all other inputs fixed."
+      }
+    ],
+    "holdout": {
+      "id": "load-holdout",
+      "values": {
+        "force_N": 53
+      },
+      "why_independent": "Reserve 53 N before implementation; it differs from each example and is not an example-pair midpoint."
+    },
+    "invalid": {
+      "id": "load-invalid",
+      "values": {
+        "force_N": 10,
+        "invalid_structure": "empty loaded-face selection"
+      },
+      "why_invalid": "Structurally impossible intended case: empty loaded-face selection."
+    },
+    "expected_refusal": "Proposed: an explicit refusal or diagnostic for empty loaded-face selection prevents a healthy solved target; unlike the valid control there must be no silent default or equivalent successful result. If the native application accepts the input, record it and revisit this assumption.",
+    "saved_observations": [
+      "Record load node, magnitude, units, direction, selected face and displacement/stress extrema; compare node presence, references, value, result state and diagnostics against the healthy source control.",
+      "Record source hash, version/license, option axes, owners, units, placements and external dependencies; distinguish solved, unsolved and suppressed states."
+    ],
+    "reopened_observations": [
+      "Close and freshly reopen the saved source and later generated output; compare load node, magnitude, units, direction, selected face and displacement/stress extrema against the independently saved source and healthy control.",
+      "Missing references, stale or absent results, and solver/license warnings differ from a healthy control and must be recorded."
+    ],
+    "driving_edit": [
+      "In the reopened target: Change the force magnitude to 25 N while preserving its face and direction.",
+      "Record the changed force_N and target identity. The load value and solved response should change without changing the fixture or selected face."
+    ],
+    "recompute": [
+      "Rebuild and regenerate the mesh or rerun the study when applicable. The load value and solved response should change without changing the fixture or selected face.",
+      "Suppress the target if supported and record the tree state and downstream diagnostic or unavailable result; unsuppress and recompute. If suppression is unavailable, record that fact."
+    ],
+    "restore": [
+      "Change the force magnitude to 10 N while preserving its face and direction. Restore any suppressed target and regenerate or rerun.",
+      "Save, hash, close and freshly reopen; compare load node, magnitude, units, direction, selected face and displacement/stress extrema with the original baseline and healthy control, recording deviations."
+    ],
+    "evidence": {
+      "measured": [],
+      "proposed": [
+        "Catalogue research axes: type, units, material law, mesh elements, load time history, boundary condition, solver, license dependency. All bounds, setup, actions, results and refusals here are proposals, not measured outcomes.",
+        "Acceptance separately requires revision-bound source and output hashes and explicit scope; preservation of owners, references, units, placement, constraints and live dependencies; three cases plus held-out and invalid cases; offline conversion without CAD runtime, vendor kernel, network or donor bytes; healthy native controls, feature tree and domain semantics; driving edit, recompute and restore including suppression and diagnostics; bounded alpha is separate from strict lossless qualification."
+      ]
+    },
+    "unresolved_questions": [
+      "Are direction, total-versus-distributed meaning and face owner references stored distinctly?",
+      "What exact native authoring and inspection API members exist? API member unresolved until cited in the checkout.",
+      "Which material properties, solver, mesh, units, time history, boundary conditions, license and external files are applicable and legal for this case?",
+      "Can offline conversion preserve the exact owners and selections through native edit, recompute, restore, suppression and invalid diagnostics?",
+      "How should the draft be integrated with open PR 644's generic discovery without claiming its classifier is an authored recipe?"
+    ]
+  },
+  "family:simulation:contact-set": {
+    "status": "unverified",
+    "name": "Contact set",
+    "prerequisites": [
+      "family:assembly",
+      "family:properties",
+      "family:selection",
+      "Access later to a suitable licensed native authoring and verification environment; this draft does not run CAD.",
+      "Two separately named assembly components and stable individually identifiable faces are available."
+    ],
+    "setup": [
+      "For future capture independently author a 100 × 20 × 10 mm bar with long axis X and named faces at x=0 and x=100 unless the case specifies another model.",
+      "Assign explicit material properties and law; record product version and license, document and study units, owner/configuration, placement, mesh element type, solver, boundary conditions and load time history. Record not applicable when an axis does not apply.",
+      "Create an assembly with two 50 × 20 × 10 mm blocks touching at 20 × 10 mm end faces. Fix the outer x=0 face; apply 100 N compression and 10 N tangential force to the other outer face; define one no-penetration frictional contact pair on the interface faces.",
+      "For each case enter its control value, generate or solve as applicable, save and hash the source and record exact scope, selected references, dependencies, external files and native diagnostics. Pair every later output with a healthy native source control."
+    ],
+    "controls": [
+      {
+        "name": "friction_coefficient",
+        "unit": "dimensionless",
+        "min": 0.05,
+        "max": 0.8,
+        "default": 0.1,
+        "notes": "Proposed experiment bounds, not verified native product limits; hold other inputs fixed."
+      }
+    ],
+    "examples": [
+      {
+        "id": "contact-set-low",
+        "values": {
+          "friction_coefficient": 0.1
+        },
+        "why_distinctive": "Low proposed setting 0.1 dimensionless, isolating friction_coefficient with all other inputs fixed."
+      },
+      {
+        "id": "contact-set-middle",
+        "values": {
+          "friction_coefficient": 0.25
+        },
+        "why_distinctive": "Intermediate proposed setting 0.25 dimensionless, isolating friction_coefficient with all other inputs fixed."
+      },
+      {
+        "id": "contact-set-high",
+        "values": {
+          "friction_coefficient": 0.5
+        },
+        "why_distinctive": "High proposed setting 0.5 dimensionless, isolating friction_coefficient with all other inputs fixed."
+      }
+    ],
+    "holdout": {
+      "id": "contact-set-holdout",
+      "values": {
+        "friction_coefficient": 0.73
+      },
+      "why_independent": "Reserve 0.73 dimensionless before implementation; it differs from each example and is not an example-pair midpoint."
+    },
+    "invalid": {
+      "id": "contact-set-invalid",
+      "values": {
+        "friction_coefficient": 0.1,
+        "invalid_structure": "empty second contact face set"
+      },
+      "why_invalid": "Structurally impossible intended case: empty second contact face set."
+    },
+    "expected_refusal": "Proposed: an explicit refusal or diagnostic for empty second contact face set prevents a healthy solved target; unlike the valid control there must be no silent default or equivalent successful result. If the native application accepts the input, record it and revisit this assumption.",
+    "saved_observations": [
+      "Record contact type, coefficient, component and face references, solver state and contact response; compare node presence, references, value, result state and diagnostics against the healthy source control.",
+      "Record source hash, version/license, option axes, owners, units, placements and external dependencies; distinguish solved, unsolved and suppressed states."
+    ],
+    "reopened_observations": [
+      "Close and freshly reopen the saved source and later generated output; compare contact type, coefficient, component and face references, solver state and contact response against the independently saved source and healthy control.",
+      "Missing references, stale or absent results, and solver/license warnings differ from a healthy control and must be recorded."
+    ],
+    "driving_edit": [
+      "In the reopened target: Change the pair friction coefficient to 0.25, retaining both face sets and load directions.",
+      "Record the changed friction_coefficient and target identity. Compare the changed coefficient and response against the native control; slip need not change in every case."
+    ],
+    "recompute": [
+      "Rebuild and regenerate the mesh or rerun the study when applicable. Compare the changed coefficient and response against the native control; slip need not change in every case.",
+      "Suppress the target if supported and record the tree state and downstream diagnostic or unavailable result; unsuppress and recompute. If suppression is unavailable, record that fact."
+    ],
+    "restore": [
+      "Change the pair friction coefficient to 0.1, retaining both face sets and load directions. Restore any suppressed target and regenerate or rerun.",
+      "Save, hash, close and freshly reopen; compare contact type, coefficient, component and face references, solver state and contact response with the original baseline and healthy control, recording deviations."
+    ],
+    "evidence": {
+      "measured": [],
+      "proposed": [
+        "Catalogue research axes: type, units, material law, mesh elements, load time history, boundary condition, solver, license dependency. All bounds, setup, actions, results and refusals here are proposals, not measured outcomes.",
+        "Acceptance separately requires revision-bound source and output hashes and explicit scope; preservation of owners, references, units, placement, constraints and live dependencies; three cases plus held-out and invalid cases; offline conversion without CAD runtime, vendor kernel, network or donor bytes; healthy native controls, feature tree and domain semantics; driving edit, recompute and restore including suppression and diagnostics; bounded alpha is separate from strict lossless qualification."
+      ]
+    },
+    "unresolved_questions": [
+      "Which frictional contact formulation and paired component-face references persist?",
+      "What exact native authoring and inspection API members exist? API member unresolved until cited in the checkout.",
+      "Which material properties, solver, mesh, units, time history, boundary conditions, license and external files are applicable and legal for this case?",
+      "Can offline conversion preserve the exact owners and selections through native edit, recompute, restore, suppression and invalid diagnostics?",
+      "How should the draft be integrated with open PR 644's generic discovery without claiming its classifier is an authored recipe?"
+    ]
+  },
+  "family:simulation:connector": {
+    "status": "unverified",
+    "name": "Connector",
+    "prerequisites": [
+      "family:assembly",
+      "family:properties",
+      "family:selection",
+      "Access later to a suitable licensed native authoring and verification environment; this draft does not run CAD.",
+      "Two separately named assembly components and stable individually identifiable faces are available."
+    ],
+    "setup": [
+      "For future capture independently author a 100 × 20 × 10 mm bar with long axis X and named faces at x=0 and x=100 unless the case specifies another model.",
+      "Assign explicit material properties and law; record product version and license, document and study units, owner/configuration, placement, mesh element type, solver, boundary conditions and load time history. Record not applicable when an axis does not apply.",
+      "Create two overlapping 50 × 20 × 5 mm plates with aligned 14 mm through holes. In a static assembly study fix one plate, load the other at 100 N, and add a bolt connector between the circular hole faces; record bolt material and preload.",
+      "For each case enter its control value, generate or solve as applicable, save and hash the source and record exact scope, selected references, dependencies, external files and native diagnostics. Pair every later output with a healthy native source control."
+    ],
+    "controls": [
+      {
+        "name": "bolt_diameter_mm",
+        "unit": "mm",
+        "min": 2,
+        "max": 12,
+        "default": 3,
+        "notes": "Proposed experiment bounds, not verified native product limits; hold other inputs fixed."
+      }
+    ],
+    "examples": [
+      {
+        "id": "connector-low",
+        "values": {
+          "bolt_diameter_mm": 3
+        },
+        "why_distinctive": "Low proposed setting 3 mm, isolating bolt_diameter_mm with all other inputs fixed."
+      },
+      {
+        "id": "connector-middle",
+        "values": {
+          "bolt_diameter_mm": 5
+        },
+        "why_distinctive": "Intermediate proposed setting 5 mm, isolating bolt_diameter_mm with all other inputs fixed."
+      },
+      {
+        "id": "connector-high",
+        "values": {
+          "bolt_diameter_mm": 8
+        },
+        "why_distinctive": "High proposed setting 8 mm, isolating bolt_diameter_mm with all other inputs fixed."
+      }
+    ],
+    "holdout": {
+      "id": "connector-holdout",
+      "values": {
+        "bolt_diameter_mm": 11
+      },
+      "why_independent": "Reserve 11 mm before implementation; it differs from each example and is not an example-pair midpoint."
+    },
+    "invalid": {
+      "id": "connector-invalid",
+      "values": {
+        "bolt_diameter_mm": 0
+      },
+      "why_invalid": "0 mm lies outside proposed bounds."
+    },
+    "expected_refusal": "Proposed: an explicit refusal or diagnostic for the out-of-range bolt_diameter_mm prevents a healthy solved target; unlike the valid control there must be no silent default or equivalent successful result. If the native application accepts the input, record it and revisit this assumption.",
+    "saved_observations": [
+      "Record connector node, diameter, component and face references, preload and connector force or diagnostic; compare node presence, references, value, result state and diagnostics against the healthy source control.",
+      "Record source hash, version/license, option axes, owners, units, placements and external dependencies; distinguish solved, unsolved and suppressed states."
+    ],
+    "reopened_observations": [
+      "Close and freshly reopen the saved source and later generated output; compare connector node, diameter, component and face references, preload and connector force or diagnostic against the independently saved source and healthy control.",
+      "Missing references, stale or absent results, and solver/license warnings differ from a healthy control and must be recorded."
+    ],
+    "driving_edit": [
+      "In the reopened target: Change bolt connector diameter to 5 mm, keeping the same faces, material and preload.",
+      "Record the changed bolt_diameter_mm and target identity. Compare the connector property and supported connector-force response against the native control."
+    ],
+    "recompute": [
+      "Rebuild and regenerate the mesh or rerun the study when applicable. Compare the connector property and supported connector-force response against the native control.",
+      "Suppress the target if supported and record the tree state and downstream diagnostic or unavailable result; unsuppress and recompute. If suppression is unavailable, record that fact."
+    ],
+    "restore": [
+      "Change bolt connector diameter to 3 mm, keeping the same faces, material and preload. Restore any suppressed target and regenerate or rerun.",
+      "Save, hash, close and freshly reopen; compare connector node, diameter, component and face references, preload and connector force or diagnostic with the original baseline and healthy control, recording deviations."
+    ],
+    "evidence": {
+      "measured": [],
+      "proposed": [
+        "Catalogue research axes: type, units, material law, mesh elements, load time history, boundary condition, solver, license dependency. All bounds, setup, actions, results and refusals here are proposals, not measured outcomes.",
+        "Acceptance separately requires revision-bound source and output hashes and explicit scope; preservation of owners, references, units, placement, constraints and live dependencies; three cases plus held-out and invalid cases; offline conversion without CAD runtime, vendor kernel, network or donor bytes; healthy native controls, feature tree and domain semantics; driving edit, recompute and restore including suppression and diagnostics; bounded alpha is separate from strict lossless qualification."
+      ]
+    },
+    "unresolved_questions": [
+      "Are these hole/bolt diameter combinations legal and are connector ownership, material and preload preserved?",
+      "What exact native authoring and inspection API members exist? API member unresolved until cited in the checkout.",
+      "Which material properties, solver, mesh, units, time history, boundary conditions, license and external files are applicable and legal for this case?",
+      "Can offline conversion preserve the exact owners and selections through native edit, recompute, restore, suppression and invalid diagnostics?",
+      "How should the draft be integrated with open PR 644's generic discovery without claiming its classifier is an authored recipe?"
+    ]
+  },
+  "family:simulation:result-plot": {
+    "status": "unverified",
+    "name": "Result plot",
+    "prerequisites": [
+      "family:assembly",
+      "family:properties",
+      "family:selection",
+      "Access later to a suitable licensed native authoring and verification environment; this draft does not run CAD.",
+      "An independently authored solved parent static study with any required data and external result files is available and hash-locked."
+    ],
+    "setup": [
+      "For future capture independently author a 100 × 20 × 10 mm bar with long axis X and named faces at x=0 and x=100 unless the case specifies another model.",
+      "Assign explicit material properties and law; record product version and license, document and study units, owner/configuration, placement, mesh element type, solver, boundary conditions and load time history. Record not applicable when an axis does not apply.",
+      "Solve a static study on the fixed bar with a 100 N axial end force. Add a von Mises stress plot with an explicit manual legend from 0 MPa to the case maximum; record configuration and mesh.",
+      "For each case enter its control value, generate or solve as applicable, save and hash the source and record exact scope, selected references, dependencies, external files and native diagnostics. Pair every later output with a healthy native source control."
+    ],
+    "controls": [
+      {
+        "name": "legend_max_MPa",
+        "unit": "MPa",
+        "min": 1,
+        "max": 100,
+        "default": 10,
+        "notes": "Proposed experiment bounds, not verified native product limits; hold other inputs fixed."
+      }
+    ],
+    "examples": [
+      {
+        "id": "result-plot-low",
+        "values": {
+          "legend_max_MPa": 10
+        },
+        "why_distinctive": "Low proposed setting 10 MPa, isolating legend_max_MPa with all other inputs fixed."
+      },
+      {
+        "id": "result-plot-middle",
+        "values": {
+          "legend_max_MPa": 25
+        },
+        "why_distinctive": "Intermediate proposed setting 25 MPa, isolating legend_max_MPa with all other inputs fixed."
+      },
+      {
+        "id": "result-plot-high",
+        "values": {
+          "legend_max_MPa": 40
+        },
+        "why_distinctive": "High proposed setting 40 MPa, isolating legend_max_MPa with all other inputs fixed."
+      }
+    ],
+    "holdout": {
+      "id": "result-plot-holdout",
+      "values": {
+        "legend_max_MPa": 53
+      },
+      "why_independent": "Reserve 53 MPa before implementation; it differs from each example and is not an example-pair midpoint."
+    },
+    "invalid": {
+      "id": "result-plot-invalid",
+      "values": {
+        "legend_max_MPa": 0
+      },
+      "why_invalid": "0 MPa lies outside proposed bounds."
+    },
+    "expected_refusal": "Proposed: an explicit refusal or diagnostic for the out-of-range legend_max_MPa prevents a healthy solved target; unlike the valid control there must be no silent default or equivalent successful result. If the native application accepts the input, record it and revisit this assumption.",
+    "saved_observations": [
+      "Record plot node, quantity, units, legend limits, result step, displayed colors and stress extrema; compare node presence, references, value, result state and diagnostics against the healthy source control.",
+      "Record source hash, version/license, option axes, owners, units, placements and external dependencies; distinguish solved, unsolved and suppressed states."
+    ],
+    "reopened_observations": [
+      "Close and freshly reopen the saved source and later generated output; compare plot node, quantity, units, legend limits, result step, displayed colors and stress extrema against the independently saved source and healthy control.",
+      "Missing references, stale or absent results, and solver/license warnings differ from a healthy control and must be recorded."
+    ],
+    "driving_edit": [
+      "In the reopened target: Change the legend maximum to 25 MPa, keeping the minimum at 0 MPa.",
+      "Record the changed legend_max_MPa and target identity. The legend and color mapping should change, but stress extrema should not change solely because of the legend edit."
+    ],
+    "recompute": [
+      "Rebuild and regenerate the mesh or rerun the study when applicable. The legend and color mapping should change, but stress extrema should not change solely because of the legend edit.",
+      "Suppress the target if supported and record the tree state and downstream diagnostic or unavailable result; unsuppress and recompute. If suppression is unavailable, record that fact."
+    ],
+    "restore": [
+      "Change the legend maximum to 10 MPa, keeping the minimum at 0 MPa. Restore any suppressed target and regenerate or rerun.",
+      "Save, hash, close and freshly reopen; compare plot node, quantity, units, legend limits, result step, displayed colors and stress extrema with the original baseline and healthy control, recording deviations."
+    ],
+    "evidence": {
+      "measured": [],
+      "proposed": [
+        "Catalogue research axes: type, units, material law, mesh elements, load time history, boundary condition, solver, license dependency. All bounds, setup, actions, results and refusals here are proposals, not measured outcomes.",
+        "Acceptance separately requires revision-bound source and output hashes and explicit scope; preservation of owners, references, units, placement, constraints and live dependencies; three cases plus held-out and invalid cases; offline conversion without CAD runtime, vendor kernel, network or donor bytes; healthy native controls, feature tree and domain semantics; driving edit, recompute and restore including suppression and diagnostics; bounded alpha is separate from strict lossless qualification."
+      ]
+    },
+    "unresolved_questions": [
+      "Are plot limits, quantity and result-step references saved in the document or an external cache?",
+      "What exact native authoring and inspection API members exist? API member unresolved until cited in the checkout.",
+      "Which material properties, solver, mesh, units, time history, boundary conditions, license and external files are applicable and legal for this case?",
+      "Can offline conversion preserve the exact owners and selections through native edit, recompute, restore, suppression and invalid diagnostics?",
+      "How should the draft be integrated with open PR 644's generic discovery without claiming its classifier is an authored recipe?"
+    ]
+  }
+}

@@ -1,0 +1,272 @@
+{
+  "_meta": {
+    "family": "family:assemblypattern",
+    "source_revision": "ddce20e475d8ab5e8ac26a227211acb5f09fd1c5",
+    "author": "Hoplite"
+  },
+  "family:assemblypattern:linear-component-pattern": {
+    "controls": {
+      "count": {
+        "type": "integer",
+        "min": 2,
+        "max": 10,
+        "unit": "occurrences"
+      },
+      "spacing": {
+        "type": "real",
+        "min": 5,
+        "max": 50,
+        "unit": "mm"
+      }
+    },
+    "base": {
+      "count": 4,
+      "spacing": 23
+    },
+    "constraints": [],
+    "fixed": {
+      "axis": "+X through origin",
+      "seed_origin_mm": [
+        0,
+        0,
+        0
+      ],
+      "skips": 0,
+      "orientation": "unchanged"
+    },
+    "variation_controls": [
+      "count",
+      "spacing"
+    ],
+    "notes": "Proposed research-domain bounds, not verified vendor limits. Fixture settings and additional authoring requirements are in the draft setup."
+  },
+  "family:assemblypattern:circular-component-pattern": {
+    "controls": {
+      "count": {
+        "type": "integer",
+        "min": 2,
+        "max": 10,
+        "unit": "occurrences"
+      },
+      "spacing": {
+        "type": "real",
+        "min": 5,
+        "max": 45,
+        "unit": "degrees"
+      }
+    },
+    "base": {
+      "count": 4,
+      "spacing": 23
+    },
+    "constraints": [
+      {
+        "expr": "if count == 9 then 8 * spacing < 360",
+        "source": "/family:assemblypattern:circular-component-pattern/controls/1/notes"
+      },
+      {
+        "expr": "if count == 10 then 9 * spacing < 360",
+        "source": "/family:assemblypattern:circular-component-pattern/controls/1/notes"
+      }
+    ],
+    "fixed": {
+      "axis": "+Z through origin",
+      "seed_origin_mm": [
+        100,
+        0,
+        0
+      ],
+      "mode": "per-instance angular increment",
+      "skips": 0,
+      "orientation": "rotating"
+    },
+    "variation_controls": [
+      "count",
+      "spacing"
+    ],
+    "notes": "Proposed research-domain bounds, not verified vendor limits. Fixture settings and additional authoring requirements are in the draft setup. The product constraint is encoded by count-specific implications; counts 2 through 8 satisfy it throughout the stated spacing range."
+  },
+  "family:assemblypattern:curve-component-pattern": {
+    "controls": {
+      "count": {
+        "type": "integer",
+        "min": 2,
+        "max": 10,
+        "unit": "occurrences"
+      },
+      "spacing": {
+        "type": "real",
+        "min": 5,
+        "max": 50,
+        "unit": "mm"
+      }
+    },
+    "base": {
+      "count": 4,
+      "spacing": 23
+    },
+    "constraints": [],
+    "fixed": {
+      "segment_start_mm": [
+        0,
+        0,
+        0
+      ],
+      "segment_end_mm": [
+        500,
+        0,
+        0
+      ],
+      "skips": 0,
+      "orientation": "constant"
+    },
+    "variation_controls": [
+      "count",
+      "spacing"
+    ],
+    "notes": "Proposed research-domain bounds, not verified vendor limits. Fixture settings and additional authoring requirements are in the draft setup."
+  },
+  "family:assemblypattern:sketch-component-pattern": {
+    "controls": {
+      "count": {
+        "type": "integer",
+        "min": 2,
+        "max": 10,
+        "unit": "occurrences"
+      },
+      "spacing": {
+        "type": "real",
+        "min": 5,
+        "max": 50,
+        "unit": "mm"
+      }
+    },
+    "base": {
+      "count": 4,
+      "spacing": 23
+    },
+    "constraints": [],
+    "fixed": {
+      "sketch_plane": "XY",
+      "points": "on positive X construction line, first point at origin",
+      "skips": 0,
+      "orientation": "constant"
+    },
+    "variation_controls": [
+      "count",
+      "spacing"
+    ],
+    "notes": "Proposed research-domain bounds, not verified vendor limits. Fixture settings and additional authoring requirements are in the draft setup."
+  },
+  "family:assemblypattern:pattern-driven-component-pattern": {
+    "controls": {
+      "count": {
+        "type": "integer",
+        "min": 2,
+        "max": 10,
+        "unit": "occurrences"
+      },
+      "spacing": {
+        "type": "real",
+        "min": 5,
+        "max": 50,
+        "unit": "mm"
+      }
+    },
+    "base": {
+      "count": 4,
+      "spacing": 23
+    },
+    "constraints": [],
+    "fixed": {
+      "carrier_mm": [
+        500,
+        40,
+        6
+      ],
+      "seed_hole_diameter_mm": 6,
+      "seed_hole_center_mm": [
+        20,
+        20
+      ],
+      "fastener_diameter_mm": 4,
+      "direction": "+X",
+      "skips": 0
+    },
+    "variation_controls": [
+      "count",
+      "spacing"
+    ],
+    "notes": "Proposed research-domain bounds, not verified vendor limits. Fixture settings and additional authoring requirements are in the draft setup. The stated bounds place even the far edge of the last 6 mm hole within the 500 mm carrier; verify native selections and hole identities separately."
+  },
+  "family:assemblypattern:chain-component-pattern": {
+    "controls": {
+      "link_pitch": {
+        "type": "real",
+        "min": 5,
+        "max": 50,
+        "unit": "mm"
+      },
+      "straight_run": {
+        "type": "real",
+        "min": 100,
+        "max": 400,
+        "unit": "mm"
+      }
+    },
+    "base": {
+      "link_pitch": 23,
+      "straight_run": 239
+    },
+    "constraints": [],
+    "fixed": {
+      "end_radius_mm": 37,
+      "link_width_mm": 4,
+      "link_thickness_mm": 2,
+      "hole_diameter_mm": 1,
+      "mode": "closed path, tangent alignment, one repeated seed if supported",
+      "skips": 0
+    },
+    "variation_controls": [
+      "link_pitch",
+      "straight_run"
+    ],
+    "notes": "Proposed research-domain bounds, not verified vendor limits. Fixture settings and additional authoring requirements are in the draft setup. Exact chain closure and link count depend on path curvature, rigid connector geometry and native mode; these cannot be expressed by this grammar and require native observation."
+  },
+  "family:assemblypattern:mirror-components": {
+    "controls": {
+      "plane_x": {
+        "type": "real",
+        "min": 5,
+        "max": 50,
+        "unit": "mm"
+      },
+      "seed_x": {
+        "type": "real",
+        "min": 60,
+        "max": 120,
+        "unit": "mm"
+      }
+    },
+    "base": {
+      "plane_x": 23,
+      "seed_x": 79
+    },
+    "constraints": [
+      {
+        "expr": "seed_x > plane_x",
+        "source": "/family:assemblypattern:mirror-components/controls/1/notes"
+      }
+    ],
+    "fixed": {
+      "plane": "parallel to YZ",
+      "seed_count": 1,
+      "mode": "opposite-hand if offered"
+    },
+    "variation_controls": [
+      "plane_x",
+      "seed_x"
+    ],
+    "notes": "Proposed research-domain bounds, not verified vendor limits. Fixture settings and additional authoring requirements are in the draft setup."
+  }
+}

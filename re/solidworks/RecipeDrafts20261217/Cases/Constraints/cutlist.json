@@ -1,0 +1,258 @@
+{
+  "_meta": {
+    "family": "family:cutlist",
+    "source_revision": "aeccd708818bce5b566d24926e7d8e5df073d6c1",
+    "author": "Hoplite"
+  },
+  "family:cutlist:cut-list-folder": {
+    "controls": {
+      "member_count": {
+        "type": "integer",
+        "min": 3,
+        "max": 8,
+        "unit": "count"
+      },
+      "member_length_mm": {
+        "type": "real",
+        "min": 73,
+        "max": 193,
+        "unit": "mm"
+      }
+    },
+    "base": {
+      "member_count": 3,
+      "member_length_mm": 73
+    },
+    "constraints": [],
+    "fixed": {
+      "fixture_setup": [
+        "Independently author a weldment part in millimetres with N=member_count separate nonintersecting structural members. Use individually driven, fully constrained parallel paths along world X starting at X=0, with Y=25i mm for i=0..N-1, and rectangular profiles 10 mm wide along Y and 6 mm high along Z. Body i occupies y=[25i,25i+10], z=[0,6]. L=member_length_mm is the nominal length. Verify actual orientation, paths and separate body identities.",
+        "Assign the same available material to all members before grouping; record actual identity and assignment level.",
+        "Set members i=0..N-2 to length L and member i=N-1 to L+11 mm; request automatic grouping and update. Record actual group membership rather than assuming the request succeeded.",
+        "Before assigning or reading properties, verify a native common-length group contains exactly members i=0 through N-2, excludes i=N-1, and exposes the intended group/property owner. If grouping or ownership is absent or unsupported, record the diagnostic and mark this fixture unsupported/failed, not a valid scope case."
+      ]
+    },
+    "variation_controls": [
+      "member_count",
+      "member_length_mm"
+    ],
+    "notes": "Ranges and domains are proposed research inputs, not verified native limits; fixture availability and operation success require native checks. Derived member lengths, native grouping, ownership and configuration relationships are fixture operations and observations, not independent control constraints; validate them in the native fixture."
+  },
+  "family:cutlist:cut-list-item": {
+    "controls": {
+      "member_count": {
+        "type": "integer",
+        "min": 3,
+        "max": 8,
+        "unit": "count"
+      },
+      "member_length_mm": {
+        "type": "real",
+        "min": 73,
+        "max": 193,
+        "unit": "mm"
+      }
+    },
+    "base": {
+      "member_count": 3,
+      "member_length_mm": 73
+    },
+    "constraints": [],
+    "fixed": {
+      "fixture_setup": [
+        "Independently author a weldment part in millimetres with N=member_count separate nonintersecting structural members. Use individually driven, fully constrained parallel paths along world X starting at X=0, with Y=25i mm for i=0..N-1, and rectangular profiles 10 mm wide along Y and 6 mm high along Z. Body i occupies y=[25i,25i+10], z=[0,6]. L=member_length_mm is the nominal length. Verify actual orientation, paths and separate body identities.",
+        "Assign the same available material to all members before grouping; record actual identity and assignment level.",
+        "Set members i=0..N-2 to length L and member i=N-1 to L+11 mm; update and select the common-length cut-list item. Record its native identity and all referenced bodies.",
+        "Before assigning or reading properties, verify a native common-length group contains exactly members i=0 through N-2, excludes i=N-1, and exposes the intended group/property owner. If grouping or ownership is absent or unsupported, record the diagnostic and mark this fixture unsupported/failed, not a valid scope case."
+      ]
+    },
+    "variation_controls": [
+      "member_count",
+      "member_length_mm"
+    ],
+    "notes": "Ranges and domains are proposed research inputs, not verified native limits; fixture availability and operation success require native checks. Derived member lengths, native grouping, ownership and configuration relationships are fixture operations and observations, not independent control constraints; validate them in the native fixture."
+  },
+  "family:cutlist:cut-list-sorting": {
+    "controls": {
+      "member_count": {
+        "type": "integer",
+        "min": 3,
+        "max": 8,
+        "unit": "count"
+      },
+      "member_length_mm": {
+        "type": "real",
+        "min": 73,
+        "max": 193,
+        "unit": "mm"
+      }
+    },
+    "base": {
+      "member_count": 3,
+      "member_length_mm": 73
+    },
+    "constraints": [],
+    "fixed": {
+      "fixture_setup": [
+        "Independently author a weldment part in millimetres with N=member_count separate nonintersecting structural members. Use individually driven, fully constrained parallel paths along world X starting at X=0, with Y=25i mm for i=0..N-1, and rectangular profiles 10 mm wide along Y and 6 mm high along Z. Body i occupies y=[25i,25i+10], z=[0,6]. L=member_length_mm is the nominal length. Verify actual orientation, paths and separate body identities.",
+        "Assign the same available material to all members before grouping; record actual identity and assignment level.",
+        "Set member i length to L+3i mm and update the cut list. Before assigning keys, verify N distinct native groups, each associated with exactly its intended member; otherwise record the diagnostic and fail the fixture as unsupported. Assign each group a unique literal SortKey with fixed-width two-digit suffix N-i; ascending key and ascending length yield opposite body orders.",
+        "Request ascending then descending SortKey in the part cut-list tree and capture each direction and exact group-to-body/key associations separately. If the property sort operation is unavailable, record the diagnostic and fail the fixture as unsupported; do not create a drawing table."
+      ]
+    },
+    "variation_controls": [
+      "member_count",
+      "member_length_mm"
+    ],
+    "notes": "Ranges and domains are proposed research inputs, not verified native limits; fixture availability and operation success require native checks. Derived member lengths, native grouping, ownership and configuration relationships are fixture operations and observations, not independent control constraints; validate them in the native fixture."
+  },
+  "family:cutlist:bounding-box-properties": {
+    "controls": {
+      "member_count": {
+        "type": "integer",
+        "min": 3,
+        "max": 8,
+        "unit": "count"
+      },
+      "member_length_mm": {
+        "type": "real",
+        "min": 73,
+        "max": 193,
+        "unit": "mm"
+      },
+      "profile_width_mm": {
+        "type": "real",
+        "min": 7,
+        "max": 13,
+        "unit": "mm"
+      }
+    },
+    "base": {
+      "member_count": 3,
+      "member_length_mm": 73,
+      "profile_width_mm": 7
+    },
+    "constraints": [
+      {
+        "expr": "profile_width_mm < 25",
+        "source": "/family:cutlist:bounding-box-properties/setup/0"
+      }
+    ],
+    "fixed": {
+      "fixture_setup": [
+        "Independently author a weldment part in millimetres with N=member_count separate nonintersecting structural members. Use individually driven, fully constrained parallel paths along world X starting at X=0, with Y=25i mm for i=0..N-1, and rectangular profiles W=profile_width_mm mm wide along Y and 6 mm high along Z. Body i occupies y=[25i,25i+W], z=[0,6]. L=member_length_mm is the nominal length. Verify actual orientation, paths and separate body identities.",
+        "Assign the same available material to all members before grouping; record actual identity and assignment level.",
+        "Use W=profile_width_mm as the Y cross-section dimension in place of 10 mm. Give members i=0..N-2 length L and member i=N-1 length L+11 mm.",
+        "Request automatic grouping and update the cut list. Before assigning or reading properties, verify a native common-length group contains exactly members i=0 through N-2, excludes i=N-1, and exposes the intended group/property owner. If grouping or ownership is absent or unsupported, record the diagnostic and mark this fixture unsupported/failed, not a valid scope case."
+      ]
+    },
+    "variation_controls": [
+      "member_count",
+      "member_length_mm",
+      "profile_width_mm"
+    ],
+    "notes": "Ranges and domains are proposed research inputs, not verified native limits; fixture availability and operation success require native checks. Derived member lengths, native grouping, ownership and configuration relationships are fixture operations and observations, not independent control constraints; validate them in the native fixture. Nonintersecting parallel members at 25 mm spacing imply profile width below 25 mm."
+  },
+  "family:cutlist:as-welded-configuration": {
+    "controls": {
+      "member_count": {
+        "type": "integer",
+        "min": 3,
+        "max": 8,
+        "unit": "count"
+      },
+      "member_length_mm": {
+        "type": "real",
+        "min": 73,
+        "max": 193,
+        "unit": "mm"
+      },
+      "pocket_width_mm": {
+        "type": "real",
+        "min": 2,
+        "max": 5,
+        "unit": "mm"
+      }
+    },
+    "base": {
+      "member_count": 3,
+      "member_length_mm": 73,
+      "pocket_width_mm": 2
+    },
+    "constraints": [
+      {
+        "expr": "pocket_width_mm + 2 < 10",
+        "source": "/family:cutlist:as-welded-configuration/setup/3"
+      },
+      {
+        "expr": "pocket_width_mm + 15 < member_length_mm",
+        "source": "/family:cutlist:as-welded-configuration/setup/3"
+      }
+    ],
+    "fixed": {
+      "fixture_setup": [
+        "Independently author a weldment part in millimetres with N=member_count separate nonintersecting structural members. Use individually driven, fully constrained parallel paths along world X starting at X=0, with Y=25i mm for i=0..N-1, and rectangular profiles 10 mm wide along Y and 6 mm high along Z. Body i occupies y=[25i,25i+10], z=[0,6]. L=member_length_mm is the nominal length. Verify actual orientation, paths and separate body identities.",
+        "Assign the same available material to all members before grouping; record actual identity and assignment level.",
+        "Give all N separate members length L. Determine and record the version-specific native as-welded/as-machined configuration relationship and create that actual native relationship, not merely two similarly named ordinary configurations. If the native relationship cannot be established or its required semantics cannot be inspected, record the diagnostic and fail the fixture as unsupported.",
+        "On member i=0 create a square through-cut of side P=pocket_width_mm, lower XY corner (15,2) mm, spanning z=[0,6]. Suppress it in as-welded and unsuppress it in as-machined; record actual affected body and suppression ownership."
+      ]
+    },
+    "variation_controls": [
+      "member_count",
+      "member_length_mm",
+      "pocket_width_mm"
+    ],
+    "notes": "Ranges and domains are proposed research inputs, not verified native limits; fixture availability and operation success require native checks. Derived member lengths, native grouping, ownership and configuration relationships are fixture operations and observations, not independent control constraints; validate them in the native fixture. A strictly interior through-cut follows from the proposed lower corner (15,2) and 10 mm profile width; the selected ranges already satisfy it."
+  },
+  "family:cutlist:as-machined-configuration": {
+    "controls": {
+      "member_count": {
+        "type": "integer",
+        "min": 3,
+        "max": 8,
+        "unit": "count"
+      },
+      "member_length_mm": {
+        "type": "real",
+        "min": 73,
+        "max": 193,
+        "unit": "mm"
+      },
+      "pocket_width_mm": {
+        "type": "real",
+        "min": 2,
+        "max": 5,
+        "unit": "mm"
+      }
+    },
+    "base": {
+      "member_count": 3,
+      "member_length_mm": 73,
+      "pocket_width_mm": 2
+    },
+    "constraints": [
+      {
+        "expr": "pocket_width_mm + 2 < 10",
+        "source": "/family:cutlist:as-machined-configuration/setup/3"
+      },
+      {
+        "expr": "pocket_width_mm + 15 < member_length_mm",
+        "source": "/family:cutlist:as-machined-configuration/setup/3"
+      }
+    ],
+    "fixed": {
+      "fixture_setup": [
+        "Independently author a weldment part in millimetres with N=member_count separate nonintersecting structural members. Use individually driven, fully constrained parallel paths along world X starting at X=0, with Y=25i mm for i=0..N-1, and rectangular profiles 10 mm wide along Y and 6 mm high along Z. Body i occupies y=[25i,25i+10], z=[0,6]. L=member_length_mm is the nominal length. Verify actual orientation, paths and separate body identities.",
+        "Assign the same available material to all members before grouping; record actual identity and assignment level.",
+        "Give all N separate members length L. Determine and record the version-specific native as-welded/as-machined configuration relationship and create that actual native relationship, not merely two similarly named ordinary configurations. If the native relationship cannot be established or its required semantics cannot be inspected, record the diagnostic and fail the fixture as unsupported.",
+        "On member i=0 create a square through-cut of side P=pocket_width_mm, lower XY corner (15,2) mm, spanning z=[0,6]. Suppress it in as-welded and unsuppress it in as-machined; record actual affected body, cut scope and suppression ownership."
+      ]
+    },
+    "variation_controls": [
+      "member_count",
+      "member_length_mm",
+      "pocket_width_mm"
+    ],
+    "notes": "Ranges and domains are proposed research inputs, not verified native limits; fixture availability and operation success require native checks. Derived member lengths, native grouping, ownership and configuration relationships are fixture operations and observations, not independent control constraints; validate them in the native fixture. A strictly interior through-cut follows from the proposed lower corner (15,2) and 10 mm profile width; the selected ranges already satisfy it."
+  }
+}

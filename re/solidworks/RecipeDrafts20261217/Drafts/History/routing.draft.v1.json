@@ -1,0 +1,2096 @@
+{
+  "_meta": {
+    "family": "family:routing",
+    "scope_ids": [
+      "family:routing:piping-route",
+      "family:routing:flexible-tubing-route",
+      "family:routing:electrical-wire-route",
+      "family:routing:cable-route",
+      "family:routing:cable-tray-route",
+      "family:routing:ducting-route",
+      "family:routing:trunking-route",
+      "family:routing:conduit-route",
+      "family:routing:ribbon-cable-route",
+      "family:routing:flex-cable-route",
+      "family:routing:user-defined-route",
+      "family:routing:connection-point",
+      "family:routing:route-point",
+      "family:routing:route-fitting",
+      "family:routing:route-flattening"
+    ],
+    "inspected_revision": "218701b09e38ac8832d59273a0183dc17b3a5c55",
+    "assignment_revision": "24c199271b374723ea1ac8c442b90b725a9340ca",
+    "catalogue_sha256_live": "4df47bdadbf583e8507d2746b4ffdc9e248d43116b1a74cb9c2fd74aae1448b1",
+    "catalogue_sha256_assignment": "05dec6e1... (only prefix supplied)",
+    "generated_by": "routing recipe drafter",
+    "notes": [
+      "All values, bounds and expectations are unverified proposals; no live CAD or capture was performed.",
+      "Family-level prerequisites duplicated at subfeature level in the catalogue are included only once per draft.",
+      "No exact scope links in inspected planning links; no exact scope ID or full scope name in live open PR title/body search. This is not ownership clearance, and all PR diffs were not searched.",
+      "Open PR 644 supplies shared discovery/generation, not a written recipe for these scopes; its aggregate result does not establish per-ID classifications. Reconcile inputs and claims before scheduling.",
+      "Catalogue research axes, not necessarily intrinsic fields: type, cross section, bend radius, fitting, connection identity, from to data, length, license dependency",
+      "Catalogue acceptance, identical for every scope: Revision-bound source and output hashes and explicit scope. | Preserve owners, references, units, placement, constraints and live dependencies. | Three distinctive cases plus held-out and invalid cases where meaningful. | Offline conversion without CAD runtime, vendor kernel, network or donor bytes. | Target application checks with healthy controls, feature tree and geometry or domain semantics. | Driving edit, recompute and restore, including suppression and diagnostics. | Bounded alpha and strict lossless qualification remain separate."
+    ]
+  },
+  "family:routing:piping-route": {
+    "status": "unverified",
+    "name": "Piping route",
+    "prerequisites": [
+      "family:assembly",
+      "family:sketch",
+      "family:configuration",
+      "Authorized exclusive research oracle session with compatible routing capabilities and license, and independently authored fixture components; no native access has been used."
+    ],
+    "setup": [
+      "Create a clean assembly and named active configuration; independently author component parts and sketches. Record application build, units, names, constraints and references.",
+      "Catalogue options are research axes, not necessarily intrinsic properties: type, cross section, bend radius, fitting, connection identity, from to data, length, license dependency.",
+      "Use an XY centreline from (0,0,0), first +X tangent L, quarter-circle about (L,R,0) from (L,0,0) to (L+R,R,0), then +Y tangent L ending at (L+R,L+R,0). L=tangent_length_mm and R=bend_radius_mm. Predict length 2L+πR/2 mm; measure whether real fittings change it.",
+      "Use hollow pipe: outside diameter size, wall size/10, where size=section_size_mm. Author two pipe end fittings and an elbow. Construct compatible parts and references independently, not from vendor-saved files or donor blocks.",
+      "Label endpoints A and B; record connection IDs and from/to data where applicable, not just apparent coincidence.",
+      "For each example and separately frozen holdout, use a fresh oracle process and healthy controls before and after; capture complete tree, bodies, volume and centre of mass when meaningful, diagnostics, route-specific metrics and revision-bound source/output hashes. A failed control invalidates the batch.",
+      "The oracle may require a license; separately record missing-license diagnostics. Conversion must be offline without CAD runtime, network, vendor kernel or donor data."
+    ],
+    "controls": [
+      {
+        "name": "tangent_length_mm",
+        "unit": "mm",
+        "min": 100,
+        "max": 600,
+        "default": 137,
+        "notes": "Proposed length L of each straight centreline tangent, not a native limit."
+      },
+      {
+        "name": "bend_radius_mm",
+        "unit": "mm",
+        "min": 20,
+        "max": 80,
+        "default": 29,
+        "notes": "Proposed bend centreline radius R, not a native limit."
+      },
+      {
+        "name": "section_size_mm",
+        "unit": "mm",
+        "min": 5,
+        "max": 30,
+        "default": 7,
+        "notes": "Proposed outside diameter or width as defined in setup; not a native limit."
+      }
+    ],
+    "examples": [
+      {
+        "id": "piping-route-a",
+        "values": {
+          "tangent_length_mm": 137,
+          "bend_radius_mm": 29,
+          "section_size_mm": 7
+        },
+        "why_distinctive": "Small section and short run/offset, using non-round values."
+      },
+      {
+        "id": "piping-route-b",
+        "values": {
+          "tangent_length_mm": 233,
+          "bend_radius_mm": 43,
+          "section_size_mm": 13
+        },
+        "why_distinctive": "Different middle-scale section, radius and run/offset."
+      },
+      {
+        "id": "piping-route-c",
+        "values": {
+          "tangent_length_mm": 389,
+          "bend_radius_mm": 61,
+          "section_size_mm": 23
+        },
+        "why_distinctive": "Larger section, radius and run/offset at the same nominal topology."
+      }
+    ],
+    "holdout": {
+      "id": "piping-route-heldout",
+      "values": {
+        "tangent_length_mm": 317,
+        "bend_radius_mm": 47,
+        "section_size_mm": 17
+      },
+      "why_independent": "Freeze and author independently before inference. Each numeric value differs from all examples and every pairwise midpoint."
+    },
+    "invalid": {
+      "id": "piping-route-invalid",
+      "values": {
+        "tangent_length_mm": 137,
+        "bend_radius_mm": 29,
+        "section_size_mm": -1
+      },
+      "why_invalid": "Negative section_size_mm is outside the proposed 5–30 mm envelope and cannot specify a positive section."
+    },
+    "expected_refusal": "The proposed recipe validator must reject the negative dimension with an invalid-section diagnostic before mutating or writing output, unlike a healthy positive control. Record actual vendor refusal, clamp, acceptance, warning or crash; behavior is not known.",
+    "saved_observations": [
+      "Proposed: identify the Piping route node or actual native equivalent, active configuration, unsuppressed state and rebuild diagnostics. A missing node, bad reference or error differs from a healthy control.",
+      "Proposed: record pipe size, wall, cut length and port identities; compare with fixture identities and report missing, reversed or disconnected references.",
+      "Proposed: measure endpoints and length against (0,0,0), (L+R,L+R,0) and 2L+πR/2. Any fitting offsets or behavior changing this require measurement.",
+      "Proposed: record tree, geometry, body count, volume and centre of mass where applicable, references, configuration and warnings. An empty or repaired document is not a healthy result."
+    ],
+    "reopened_observations": [
+      "Proposed: after save, close and fresh-process reopen, compare tree, configuration, suppression, diagnostics and referenced components against saved state and both healthy controls; missing links or repair prompts fail.",
+      "Proposed: remeasure pipe size, wall, cut length and port identities, coordinates and applicable body count, volume and centre of mass; differences beyond a justified tolerance fail.",
+      "Proposed: independently record source/output hashes and revision-bound manifests; do not claim equality without measurement."
+    ],
+    "driving_edit": [
+      "Change only the first tangent to L+11 mm, leaving the second at L and keeping R and section fixed; record original values.",
+      "Rebuild and inspect pipe size, wall, cut length and port identities, placement, reference owners, suppression and diagnostics."
+    ],
+    "recompute": [
+      "Proposed: after rebuild endpoint is (L+R+11,L+R,0) and length is 2L+11+πR/2 mm, subject to native fitting and constraint behavior.",
+      "Suppress then unsuppress the feature or owning component, rebuild and record diagnostics, references and tree; missing links or unexpected errors differ from healthy controls.",
+      "Save, close and reopen in a fresh process, then remeasure edited state; disconnected route or missing edited feature fails."
+    ],
+    "restore": [
+      "Restore the first tangent to L and rebuild; propose that endpoint and length return to (L+R,L+R,0) and 2L+πR/2 mm.",
+      "Save and reopen, and compare geometry, properties, connections, configuration, tree, suppression and diagnostics to original saved observations and healthy controls; restoration remains unverified until measured."
+    ],
+    "evidence": {
+      "measured": [],
+      "proposed": [
+        "No checked-in scope-specific measured evidence was found in the searched research, documentation and recipe-spec sources; all results here are unverified proposals.",
+        "Planner catalogue marks all four stages unverified and its options research axes, not legal combinations.",
+        "Open PR 644 supplies generic discovery/generation; its retained aggregate inventory does not establish per-scope status.",
+        "Bounded alpha and strict lossless acceptance are separate; conversion must not use vendor runtime, network, vendor kernel or donor data.",
+        "Scope and acceptance source: re/solidworks/PlannerCatalog/Sources/FeaturePlan.json, families[id=family:routing], relevant subfeature; it states research axes, not measurements.",
+        "Existing recipe boundary: re/automation/FeatureRecipeSpecs.json, scope.solidworks and recipes; routing is excluded from that file’s stated scope."
+      ]
+    },
+    "unresolved_questions": [
+      "API member unresolved: which UI workflow, document type, product version and routing license author this scope and expose each proposed axis?",
+      "Which proposed ranges and cross-section/bend/fitting combinations are valid; does the vendor reject, clamp or accept a negative section?",
+      "Which actual objects own type, cross section, bend radius, fitting, connection identity, from/to data and length; which axes do not apply?",
+      "Which owner references, frames, units and orientations survive save/reopen, suppression and edit/restore; what tolerances are justified?",
+      "How will revision-bound hashes, healthy controls, fresh-process measurements, donor-free offline conversion, independent holdout and strict lossless qualification be established?",
+      "Open PR 644 provides shared discovery/generation, not this written recipe; how should its pinned inputs and builder classification incorporate this scope without duplicate ownership?",
+      "For Piping route, which native objects and observations correspond to pipe size, wall, cut length and port identities?"
+    ]
+  },
+  "family:routing:flexible-tubing-route": {
+    "status": "unverified",
+    "name": "Flexible tubing route",
+    "prerequisites": [
+      "family:assembly",
+      "family:sketch",
+      "family:configuration",
+      "Authorized exclusive research oracle session with compatible routing capabilities and license, and independently authored fixture components; no native access has been used."
+    ],
+    "setup": [
+      "Create a clean assembly and named active configuration; independently author component parts and sketches. Record application build, units, names, constraints and references.",
+      "Catalogue options are research axes, not necessarily intrinsic properties: type, cross section, bend radius, fitting, connection identity, from to data, length, license dependency.",
+      "Use an XY centreline from (0,0,0), first +X tangent L, quarter-circle about (L,R,0) from (L,0,0) to (L+R,R,0), then +Y tangent L ending at (L+R,L+R,0). L=tangent_length_mm and R=bend_radius_mm. Predict length 2L+πR/2 mm; measure whether real fittings change it.",
+      "Use hollow tube: outside diameter size, wall size/10, where size=section_size_mm. Author two tube fittings and a smooth quarter bend. Construct compatible parts and references independently, not from vendor-saved files or donor blocks.",
+      "Label endpoints A and B; record connection IDs and from/to data where applicable, not just apparent coincidence.",
+      "For each example and separately frozen holdout, use a fresh oracle process and healthy controls before and after; capture complete tree, bodies, volume and centre of mass when meaningful, diagnostics, route-specific metrics and revision-bound source/output hashes. A failed control invalidates the batch.",
+      "The oracle may require a license; separately record missing-license diagnostics. Conversion must be offline without CAD runtime, network, vendor kernel or donor data."
+    ],
+    "controls": [
+      {
+        "name": "tangent_length_mm",
+        "unit": "mm",
+        "min": 100,
+        "max": 600,
+        "default": 137,
+        "notes": "Proposed length L of each straight centreline tangent, not a native limit."
+      },
+      {
+        "name": "bend_radius_mm",
+        "unit": "mm",
+        "min": 20,
+        "max": 80,
+        "default": 29,
+        "notes": "Proposed bend centreline radius R, not a native limit."
+      },
+      {
+        "name": "section_size_mm",
+        "unit": "mm",
+        "min": 5,
+        "max": 30,
+        "default": 7,
+        "notes": "Proposed outside diameter or width as defined in setup; not a native limit."
+      }
+    ],
+    "examples": [
+      {
+        "id": "flexible-tubing-route-a",
+        "values": {
+          "tangent_length_mm": 137,
+          "bend_radius_mm": 29,
+          "section_size_mm": 7
+        },
+        "why_distinctive": "Small section and short run/offset, using non-round values."
+      },
+      {
+        "id": "flexible-tubing-route-b",
+        "values": {
+          "tangent_length_mm": 233,
+          "bend_radius_mm": 43,
+          "section_size_mm": 13
+        },
+        "why_distinctive": "Different middle-scale section, radius and run/offset."
+      },
+      {
+        "id": "flexible-tubing-route-c",
+        "values": {
+          "tangent_length_mm": 389,
+          "bend_radius_mm": 61,
+          "section_size_mm": 23
+        },
+        "why_distinctive": "Larger section, radius and run/offset at the same nominal topology."
+      }
+    ],
+    "holdout": {
+      "id": "flexible-tubing-route-heldout",
+      "values": {
+        "tangent_length_mm": 317,
+        "bend_radius_mm": 47,
+        "section_size_mm": 17
+      },
+      "why_independent": "Freeze and author independently before inference. Each numeric value differs from all examples and every pairwise midpoint."
+    },
+    "invalid": {
+      "id": "flexible-tubing-route-invalid",
+      "values": {
+        "tangent_length_mm": 137,
+        "bend_radius_mm": 29,
+        "section_size_mm": -1
+      },
+      "why_invalid": "Negative section_size_mm is outside the proposed 5–30 mm envelope and cannot specify a positive section."
+    },
+    "expected_refusal": "The proposed recipe validator must reject the negative dimension with an invalid-section diagnostic before mutating or writing output, unlike a healthy positive control. Record actual vendor refusal, clamp, acceptance, warning or crash; behavior is not known.",
+    "saved_observations": [
+      "Proposed: identify the Flexible tubing route node or actual native equivalent, active configuration, unsuppressed state and rebuild diagnostics. A missing node, bad reference or error differs from a healthy control.",
+      "Proposed: record tube cut length, bend radius and end connectors; compare with fixture identities and report missing, reversed or disconnected references.",
+      "Proposed: measure endpoints and length against (0,0,0), (L+R,L+R,0) and 2L+πR/2. Any fitting offsets or behavior changing this require measurement.",
+      "Proposed: record tree, geometry, body count, volume and centre of mass where applicable, references, configuration and warnings. An empty or repaired document is not a healthy result."
+    ],
+    "reopened_observations": [
+      "Proposed: after save, close and fresh-process reopen, compare tree, configuration, suppression, diagnostics and referenced components against saved state and both healthy controls; missing links or repair prompts fail.",
+      "Proposed: remeasure tube cut length, bend radius and end connectors, coordinates and applicable body count, volume and centre of mass; differences beyond a justified tolerance fail.",
+      "Proposed: independently record source/output hashes and revision-bound manifests; do not claim equality without measurement."
+    ],
+    "driving_edit": [
+      "Change only the first tangent to L+11 mm, leaving the second at L and keeping R and section fixed; record original values.",
+      "Rebuild and inspect tube cut length, bend radius and end connectors, placement, reference owners, suppression and diagnostics."
+    ],
+    "recompute": [
+      "Proposed: after rebuild endpoint is (L+R+11,L+R,0) and length is 2L+11+πR/2 mm, subject to native fitting and constraint behavior.",
+      "Suppress then unsuppress the feature or owning component, rebuild and record diagnostics, references and tree; missing links or unexpected errors differ from healthy controls.",
+      "Save, close and reopen in a fresh process, then remeasure edited state; disconnected route or missing edited feature fails."
+    ],
+    "restore": [
+      "Restore the first tangent to L and rebuild; propose that endpoint and length return to (L+R,L+R,0) and 2L+πR/2 mm.",
+      "Save and reopen, and compare geometry, properties, connections, configuration, tree, suppression and diagnostics to original saved observations and healthy controls; restoration remains unverified until measured."
+    ],
+    "evidence": {
+      "measured": [],
+      "proposed": [
+        "No checked-in scope-specific measured evidence was found in the searched research, documentation and recipe-spec sources; all results here are unverified proposals.",
+        "Planner catalogue marks all four stages unverified and its options research axes, not legal combinations.",
+        "Open PR 644 supplies generic discovery/generation; its retained aggregate inventory does not establish per-scope status.",
+        "Bounded alpha and strict lossless acceptance are separate; conversion must not use vendor runtime, network, vendor kernel or donor data.",
+        "Scope and acceptance source: re/solidworks/PlannerCatalog/Sources/FeaturePlan.json, families[id=family:routing], relevant subfeature; it states research axes, not measurements.",
+        "Existing recipe boundary: re/automation/FeatureRecipeSpecs.json, scope.solidworks and recipes; routing is excluded from that file’s stated scope."
+      ]
+    },
+    "unresolved_questions": [
+      "API member unresolved: which UI workflow, document type, product version and routing license author this scope and expose each proposed axis?",
+      "Which proposed ranges and cross-section/bend/fitting combinations are valid; does the vendor reject, clamp or accept a negative section?",
+      "Which actual objects own type, cross section, bend radius, fitting, connection identity, from/to data and length; which axes do not apply?",
+      "Which owner references, frames, units and orientations survive save/reopen, suppression and edit/restore; what tolerances are justified?",
+      "How will revision-bound hashes, healthy controls, fresh-process measurements, donor-free offline conversion, independent holdout and strict lossless qualification be established?",
+      "Open PR 644 provides shared discovery/generation, not this written recipe; how should its pinned inputs and builder classification incorporate this scope without duplicate ownership?",
+      "For Flexible tubing route, which native objects and observations correspond to tube cut length, bend radius and end connectors?"
+    ]
+  },
+  "family:routing:electrical-wire-route": {
+    "status": "unverified",
+    "name": "Electrical wire route",
+    "prerequisites": [
+      "family:assembly",
+      "family:sketch",
+      "family:configuration",
+      "Authorized exclusive research oracle session with compatible routing capabilities and license, and independently authored fixture components; no native access has been used."
+    ],
+    "setup": [
+      "Create a clean assembly and named active configuration; independently author component parts and sketches. Record application build, units, names, constraints and references.",
+      "Catalogue options are research axes, not necessarily intrinsic properties: type, cross section, bend radius, fitting, connection identity, from to data, length, license dependency.",
+      "Use an XY centreline from (0,0,0), first +X tangent L, quarter-circle about (L,R,0) from (L,0,0) to (L+R,R,0), then +Y tangent L ending at (L+R,L+R,0). L=tangent_length_mm and R=bend_radius_mm. Predict length 2L+πR/2 mm; measure whether real fittings change it.",
+      "Use circular wire insulation: diameter size, where size=section_size_mm. Author two connectors, one wire from A:1 to B:1. Construct compatible parts and references independently, not from vendor-saved files or donor blocks.",
+      "Label endpoints A and B; record connection IDs and from/to data where applicable, not just apparent coincidence.",
+      "For each example and separately frozen holdout, use a fresh oracle process and healthy controls before and after; capture complete tree, bodies, volume and centre of mass when meaningful, diagnostics, route-specific metrics and revision-bound source/output hashes. A failed control invalidates the batch.",
+      "The oracle may require a license; separately record missing-license diagnostics. Conversion must be offline without CAD runtime, network, vendor kernel or donor data."
+    ],
+    "controls": [
+      {
+        "name": "tangent_length_mm",
+        "unit": "mm",
+        "min": 100,
+        "max": 600,
+        "default": 137,
+        "notes": "Proposed length L of each straight centreline tangent, not a native limit."
+      },
+      {
+        "name": "bend_radius_mm",
+        "unit": "mm",
+        "min": 20,
+        "max": 80,
+        "default": 29,
+        "notes": "Proposed bend centreline radius R, not a native limit."
+      },
+      {
+        "name": "section_size_mm",
+        "unit": "mm",
+        "min": 5,
+        "max": 30,
+        "default": 7,
+        "notes": "Proposed outside diameter or width as defined in setup; not a native limit."
+      }
+    ],
+    "examples": [
+      {
+        "id": "electrical-wire-route-a",
+        "values": {
+          "tangent_length_mm": 137,
+          "bend_radius_mm": 29,
+          "section_size_mm": 7
+        },
+        "why_distinctive": "Small section and short run/offset, using non-round values."
+      },
+      {
+        "id": "electrical-wire-route-b",
+        "values": {
+          "tangent_length_mm": 233,
+          "bend_radius_mm": 43,
+          "section_size_mm": 13
+        },
+        "why_distinctive": "Different middle-scale section, radius and run/offset."
+      },
+      {
+        "id": "electrical-wire-route-c",
+        "values": {
+          "tangent_length_mm": 389,
+          "bend_radius_mm": 61,
+          "section_size_mm": 23
+        },
+        "why_distinctive": "Larger section, radius and run/offset at the same nominal topology."
+      }
+    ],
+    "holdout": {
+      "id": "electrical-wire-route-heldout",
+      "values": {
+        "tangent_length_mm": 317,
+        "bend_radius_mm": 47,
+        "section_size_mm": 17
+      },
+      "why_independent": "Freeze and author independently before inference. Each numeric value differs from all examples and every pairwise midpoint."
+    },
+    "invalid": {
+      "id": "electrical-wire-route-invalid",
+      "values": {
+        "tangent_length_mm": 137,
+        "bend_radius_mm": 29,
+        "section_size_mm": -1
+      },
+      "why_invalid": "Negative section_size_mm is outside the proposed 5–30 mm envelope and cannot specify a positive section."
+    },
+    "expected_refusal": "The proposed recipe validator must reject the negative dimension with an invalid-section diagnostic before mutating or writing output, unlike a healthy positive control. Record actual vendor refusal, clamp, acceptance, warning or crash; behavior is not known.",
+    "saved_observations": [
+      "Proposed: identify the Electrical wire route node or actual native equivalent, active configuration, unsuppressed state and rebuild diagnostics. A missing node, bad reference or error differs from a healthy control.",
+      "Proposed: record wire identifier, endpoint pins, from/to association and cut length; compare with fixture identities and report missing, reversed or disconnected references.",
+      "Proposed: measure endpoints and length against (0,0,0), (L+R,L+R,0) and 2L+πR/2. Any fitting offsets or behavior changing this require measurement.",
+      "Proposed: record tree, geometry, body count, volume and centre of mass where applicable, references, configuration and warnings. An empty or repaired document is not a healthy result."
+    ],
+    "reopened_observations": [
+      "Proposed: after save, close and fresh-process reopen, compare tree, configuration, suppression, diagnostics and referenced components against saved state and both healthy controls; missing links or repair prompts fail.",
+      "Proposed: remeasure wire identifier, endpoint pins, from/to association and cut length, coordinates and applicable body count, volume and centre of mass; differences beyond a justified tolerance fail.",
+      "Proposed: independently record source/output hashes and revision-bound manifests; do not claim equality without measurement."
+    ],
+    "driving_edit": [
+      "Change only the first tangent to L+11 mm, leaving the second at L and keeping R and section fixed; record original values.",
+      "Rebuild and inspect wire identifier, endpoint pins, from/to association and cut length, placement, reference owners, suppression and diagnostics."
+    ],
+    "recompute": [
+      "Proposed: after rebuild endpoint is (L+R+11,L+R,0) and length is 2L+11+πR/2 mm, subject to native fitting and constraint behavior.",
+      "Suppress then unsuppress the feature or owning component, rebuild and record diagnostics, references and tree; missing links or unexpected errors differ from healthy controls.",
+      "Save, close and reopen in a fresh process, then remeasure edited state; disconnected route or missing edited feature fails."
+    ],
+    "restore": [
+      "Restore the first tangent to L and rebuild; propose that endpoint and length return to (L+R,L+R,0) and 2L+πR/2 mm.",
+      "Save and reopen, and compare geometry, properties, connections, configuration, tree, suppression and diagnostics to original saved observations and healthy controls; restoration remains unverified until measured."
+    ],
+    "evidence": {
+      "measured": [],
+      "proposed": [
+        "No checked-in scope-specific measured evidence was found in the searched research, documentation and recipe-spec sources; all results here are unverified proposals.",
+        "Planner catalogue marks all four stages unverified and its options research axes, not legal combinations.",
+        "Open PR 644 supplies generic discovery/generation; its retained aggregate inventory does not establish per-scope status.",
+        "Bounded alpha and strict lossless acceptance are separate; conversion must not use vendor runtime, network, vendor kernel or donor data.",
+        "Scope and acceptance source: re/solidworks/PlannerCatalog/Sources/FeaturePlan.json, families[id=family:routing], relevant subfeature; it states research axes, not measurements.",
+        "Existing recipe boundary: re/automation/FeatureRecipeSpecs.json, scope.solidworks and recipes; routing is excluded from that file’s stated scope."
+      ]
+    },
+    "unresolved_questions": [
+      "API member unresolved: which UI workflow, document type, product version and routing license author this scope and expose each proposed axis?",
+      "Which proposed ranges and cross-section/bend/fitting combinations are valid; does the vendor reject, clamp or accept a negative section?",
+      "Which actual objects own type, cross section, bend radius, fitting, connection identity, from/to data and length; which axes do not apply?",
+      "Which owner references, frames, units and orientations survive save/reopen, suppression and edit/restore; what tolerances are justified?",
+      "How will revision-bound hashes, healthy controls, fresh-process measurements, donor-free offline conversion, independent holdout and strict lossless qualification be established?",
+      "Open PR 644 provides shared discovery/generation, not this written recipe; how should its pinned inputs and builder classification incorporate this scope without duplicate ownership?",
+      "For Electrical wire route, which native objects and observations correspond to wire identifier, endpoint pins, from/to association and cut length?"
+    ]
+  },
+  "family:routing:cable-route": {
+    "status": "unverified",
+    "name": "Cable route",
+    "prerequisites": [
+      "family:assembly",
+      "family:sketch",
+      "family:configuration",
+      "Authorized exclusive research oracle session with compatible routing capabilities and license, and independently authored fixture components; no native access has been used."
+    ],
+    "setup": [
+      "Create a clean assembly and named active configuration; independently author component parts and sketches. Record application build, units, names, constraints and references.",
+      "Catalogue options are research axes, not necessarily intrinsic properties: type, cross section, bend radius, fitting, connection identity, from to data, length, license dependency.",
+      "Use an XY centreline from (0,0,0), first +X tangent L, quarter-circle about (L,R,0) from (L,0,0) to (L+R,R,0), then +Y tangent L ending at (L+R,L+R,0). L=tangent_length_mm and R=bend_radius_mm. Predict length 2L+πR/2 mm; measure whether real fittings change it.",
+      "Use circular cable jacket: diameter size, where size=section_size_mm. Author two connectors and two conductors, A:1 to B:1 and A:2 to B:2. Construct compatible parts and references independently, not from vendor-saved files or donor blocks.",
+      "Label endpoints A and B; record connection IDs and from/to data where applicable, not just apparent coincidence.",
+      "For each example and separately frozen holdout, use a fresh oracle process and healthy controls before and after; capture complete tree, bodies, volume and centre of mass when meaningful, diagnostics, route-specific metrics and revision-bound source/output hashes. A failed control invalidates the batch.",
+      "The oracle may require a license; separately record missing-license diagnostics. Conversion must be offline without CAD runtime, network, vendor kernel or donor data."
+    ],
+    "controls": [
+      {
+        "name": "tangent_length_mm",
+        "unit": "mm",
+        "min": 100,
+        "max": 600,
+        "default": 137,
+        "notes": "Proposed length L of each straight centreline tangent, not a native limit."
+      },
+      {
+        "name": "bend_radius_mm",
+        "unit": "mm",
+        "min": 20,
+        "max": 80,
+        "default": 29,
+        "notes": "Proposed bend centreline radius R, not a native limit."
+      },
+      {
+        "name": "section_size_mm",
+        "unit": "mm",
+        "min": 5,
+        "max": 30,
+        "default": 7,
+        "notes": "Proposed outside diameter or width as defined in setup; not a native limit."
+      }
+    ],
+    "examples": [
+      {
+        "id": "cable-route-a",
+        "values": {
+          "tangent_length_mm": 137,
+          "bend_radius_mm": 29,
+          "section_size_mm": 7
+        },
+        "why_distinctive": "Small section and short run/offset, using non-round values."
+      },
+      {
+        "id": "cable-route-b",
+        "values": {
+          "tangent_length_mm": 233,
+          "bend_radius_mm": 43,
+          "section_size_mm": 13
+        },
+        "why_distinctive": "Different middle-scale section, radius and run/offset."
+      },
+      {
+        "id": "cable-route-c",
+        "values": {
+          "tangent_length_mm": 389,
+          "bend_radius_mm": 61,
+          "section_size_mm": 23
+        },
+        "why_distinctive": "Larger section, radius and run/offset at the same nominal topology."
+      }
+    ],
+    "holdout": {
+      "id": "cable-route-heldout",
+      "values": {
+        "tangent_length_mm": 317,
+        "bend_radius_mm": 47,
+        "section_size_mm": 17
+      },
+      "why_independent": "Freeze and author independently before inference. Each numeric value differs from all examples and every pairwise midpoint."
+    },
+    "invalid": {
+      "id": "cable-route-invalid",
+      "values": {
+        "tangent_length_mm": 137,
+        "bend_radius_mm": 29,
+        "section_size_mm": -1
+      },
+      "why_invalid": "Negative section_size_mm is outside the proposed 5–30 mm envelope and cannot specify a positive section."
+    },
+    "expected_refusal": "The proposed recipe validator must reject the negative dimension with an invalid-section diagnostic before mutating or writing output, unlike a healthy positive control. Record actual vendor refusal, clamp, acceptance, warning or crash; behavior is not known.",
+    "saved_observations": [
+      "Proposed: identify the Cable route node or actual native equivalent, active configuration, unsuppressed state and rebuild diagnostics. A missing node, bad reference or error differs from a healthy control.",
+      "Proposed: record cable identity, both pin associations and cut length; compare with fixture identities and report missing, reversed or disconnected references.",
+      "Proposed: measure endpoints and length against (0,0,0), (L+R,L+R,0) and 2L+πR/2. Any fitting offsets or behavior changing this require measurement.",
+      "Proposed: record tree, geometry, body count, volume and centre of mass where applicable, references, configuration and warnings. An empty or repaired document is not a healthy result."
+    ],
+    "reopened_observations": [
+      "Proposed: after save, close and fresh-process reopen, compare tree, configuration, suppression, diagnostics and referenced components against saved state and both healthy controls; missing links or repair prompts fail.",
+      "Proposed: remeasure cable identity, both pin associations and cut length, coordinates and applicable body count, volume and centre of mass; differences beyond a justified tolerance fail.",
+      "Proposed: independently record source/output hashes and revision-bound manifests; do not claim equality without measurement."
+    ],
+    "driving_edit": [
+      "Change only the first tangent to L+11 mm, leaving the second at L and keeping R and section fixed; record original values.",
+      "Rebuild and inspect cable identity, both pin associations and cut length, placement, reference owners, suppression and diagnostics."
+    ],
+    "recompute": [
+      "Proposed: after rebuild endpoint is (L+R+11,L+R,0) and length is 2L+11+πR/2 mm, subject to native fitting and constraint behavior.",
+      "Suppress then unsuppress the feature or owning component, rebuild and record diagnostics, references and tree; missing links or unexpected errors differ from healthy controls.",
+      "Save, close and reopen in a fresh process, then remeasure edited state; disconnected route or missing edited feature fails."
+    ],
+    "restore": [
+      "Restore the first tangent to L and rebuild; propose that endpoint and length return to (L+R,L+R,0) and 2L+πR/2 mm.",
+      "Save and reopen, and compare geometry, properties, connections, configuration, tree, suppression and diagnostics to original saved observations and healthy controls; restoration remains unverified until measured."
+    ],
+    "evidence": {
+      "measured": [],
+      "proposed": [
+        "No checked-in scope-specific measured evidence was found in the searched research, documentation and recipe-spec sources; all results here are unverified proposals.",
+        "Planner catalogue marks all four stages unverified and its options research axes, not legal combinations.",
+        "Open PR 644 supplies generic discovery/generation; its retained aggregate inventory does not establish per-scope status.",
+        "Bounded alpha and strict lossless acceptance are separate; conversion must not use vendor runtime, network, vendor kernel or donor data.",
+        "Scope and acceptance source: re/solidworks/PlannerCatalog/Sources/FeaturePlan.json, families[id=family:routing], relevant subfeature; it states research axes, not measurements.",
+        "Existing recipe boundary: re/automation/FeatureRecipeSpecs.json, scope.solidworks and recipes; routing is excluded from that file’s stated scope."
+      ]
+    },
+    "unresolved_questions": [
+      "API member unresolved: which UI workflow, document type, product version and routing license author this scope and expose each proposed axis?",
+      "Which proposed ranges and cross-section/bend/fitting combinations are valid; does the vendor reject, clamp or accept a negative section?",
+      "Which actual objects own type, cross section, bend radius, fitting, connection identity, from/to data and length; which axes do not apply?",
+      "Which owner references, frames, units and orientations survive save/reopen, suppression and edit/restore; what tolerances are justified?",
+      "How will revision-bound hashes, healthy controls, fresh-process measurements, donor-free offline conversion, independent holdout and strict lossless qualification be established?",
+      "Open PR 644 provides shared discovery/generation, not this written recipe; how should its pinned inputs and builder classification incorporate this scope without duplicate ownership?",
+      "For Cable route, which native objects and observations correspond to cable identity, both pin associations and cut length?"
+    ]
+  },
+  "family:routing:cable-tray-route": {
+    "status": "unverified",
+    "name": "Cable tray route",
+    "prerequisites": [
+      "family:assembly",
+      "family:sketch",
+      "family:configuration",
+      "Authorized exclusive research oracle session with compatible routing capabilities and license, and independently authored fixture components; no native access has been used."
+    ],
+    "setup": [
+      "Create a clean assembly and named active configuration; independently author component parts and sketches. Record application build, units, names, constraints and references.",
+      "Catalogue options are research axes, not necessarily intrinsic properties: type, cross section, bend radius, fitting, connection identity, from to data, length, license dependency.",
+      "Use an XY centreline from (0,0,0), first +X tangent L, quarter-circle about (L,R,0) from (L,0,0) to (L+R,R,0), then +Y tangent L ending at (L+R,L+R,0). L=tangent_length_mm and R=bend_radius_mm. Predict length 2L+πR/2 mm; measure whether real fittings change it.",
+      "Use open U-section: width size, height size/2, wall size/20, where size=section_size_mm. Author two ends and a right-angle corner, open side +Z. Construct compatible parts and references independently, not from vendor-saved files or donor blocks.",
+      "Label endpoints A and B; record connection IDs and from/to data where applicable, not just apparent coincidence.",
+      "For each example and separately frozen holdout, use a fresh oracle process and healthy controls before and after; capture complete tree, bodies, volume and centre of mass when meaningful, diagnostics, route-specific metrics and revision-bound source/output hashes. A failed control invalidates the batch.",
+      "The oracle may require a license; separately record missing-license diagnostics. Conversion must be offline without CAD runtime, network, vendor kernel or donor data."
+    ],
+    "controls": [
+      {
+        "name": "tangent_length_mm",
+        "unit": "mm",
+        "min": 100,
+        "max": 600,
+        "default": 137,
+        "notes": "Proposed length L of each straight centreline tangent, not a native limit."
+      },
+      {
+        "name": "bend_radius_mm",
+        "unit": "mm",
+        "min": 20,
+        "max": 80,
+        "default": 29,
+        "notes": "Proposed bend centreline radius R, not a native limit."
+      },
+      {
+        "name": "section_size_mm",
+        "unit": "mm",
+        "min": 5,
+        "max": 30,
+        "default": 7,
+        "notes": "Proposed outside diameter or width as defined in setup; not a native limit."
+      }
+    ],
+    "examples": [
+      {
+        "id": "cable-tray-route-a",
+        "values": {
+          "tangent_length_mm": 137,
+          "bend_radius_mm": 29,
+          "section_size_mm": 7
+        },
+        "why_distinctive": "Small section and short run/offset, using non-round values."
+      },
+      {
+        "id": "cable-tray-route-b",
+        "values": {
+          "tangent_length_mm": 233,
+          "bend_radius_mm": 43,
+          "section_size_mm": 13
+        },
+        "why_distinctive": "Different middle-scale section, radius and run/offset."
+      },
+      {
+        "id": "cable-tray-route-c",
+        "values": {
+          "tangent_length_mm": 389,
+          "bend_radius_mm": 61,
+          "section_size_mm": 23
+        },
+        "why_distinctive": "Larger section, radius and run/offset at the same nominal topology."
+      }
+    ],
+    "holdout": {
+      "id": "cable-tray-route-heldout",
+      "values": {
+        "tangent_length_mm": 317,
+        "bend_radius_mm": 47,
+        "section_size_mm": 17
+      },
+      "why_independent": "Freeze and author independently before inference. Each numeric value differs from all examples and every pairwise midpoint."
+    },
+    "invalid": {
+      "id": "cable-tray-route-invalid",
+      "values": {
+        "tangent_length_mm": 137,
+        "bend_radius_mm": 29,
+        "section_size_mm": -1
+      },
+      "why_invalid": "Negative section_size_mm is outside the proposed 5–30 mm envelope and cannot specify a positive section."
+    },
+    "expected_refusal": "The proposed recipe validator must reject the negative dimension with an invalid-section diagnostic before mutating or writing output, unlike a healthy positive control. Record actual vendor refusal, clamp, acceptance, warning or crash; behavior is not known.",
+    "saved_observations": [
+      "Proposed: identify the Cable tray route node or actual native equivalent, active configuration, unsuppressed state and rebuild diagnostics. A missing node, bad reference or error differs from a healthy control.",
+      "Proposed: record open-side orientation, section, corner and length; compare with fixture identities and report missing, reversed or disconnected references.",
+      "Proposed: measure endpoints and length against (0,0,0), (L+R,L+R,0) and 2L+πR/2. Any fitting offsets or behavior changing this require measurement.",
+      "Proposed: record tree, geometry, body count, volume and centre of mass where applicable, references, configuration and warnings. An empty or repaired document is not a healthy result."
+    ],
+    "reopened_observations": [
+      "Proposed: after save, close and fresh-process reopen, compare tree, configuration, suppression, diagnostics and referenced components against saved state and both healthy controls; missing links or repair prompts fail.",
+      "Proposed: remeasure open-side orientation, section, corner and length, coordinates and applicable body count, volume and centre of mass; differences beyond a justified tolerance fail.",
+      "Proposed: independently record source/output hashes and revision-bound manifests; do not claim equality without measurement."
+    ],
+    "driving_edit": [
+      "Change only the first tangent to L+11 mm, leaving the second at L and keeping R and section fixed; record original values.",
+      "Rebuild and inspect open-side orientation, section, corner and length, placement, reference owners, suppression and diagnostics."
+    ],
+    "recompute": [
+      "Proposed: after rebuild endpoint is (L+R+11,L+R,0) and length is 2L+11+πR/2 mm, subject to native fitting and constraint behavior.",
+      "Suppress then unsuppress the feature or owning component, rebuild and record diagnostics, references and tree; missing links or unexpected errors differ from healthy controls.",
+      "Save, close and reopen in a fresh process, then remeasure edited state; disconnected route or missing edited feature fails."
+    ],
+    "restore": [
+      "Restore the first tangent to L and rebuild; propose that endpoint and length return to (L+R,L+R,0) and 2L+πR/2 mm.",
+      "Save and reopen, and compare geometry, properties, connections, configuration, tree, suppression and diagnostics to original saved observations and healthy controls; restoration remains unverified until measured."
+    ],
+    "evidence": {
+      "measured": [],
+      "proposed": [
+        "No checked-in scope-specific measured evidence was found in the searched research, documentation and recipe-spec sources; all results here are unverified proposals.",
+        "Planner catalogue marks all four stages unverified and its options research axes, not legal combinations.",
+        "Open PR 644 supplies generic discovery/generation; its retained aggregate inventory does not establish per-scope status.",
+        "Bounded alpha and strict lossless acceptance are separate; conversion must not use vendor runtime, network, vendor kernel or donor data.",
+        "Scope and acceptance source: re/solidworks/PlannerCatalog/Sources/FeaturePlan.json, families[id=family:routing], relevant subfeature; it states research axes, not measurements.",
+        "Existing recipe boundary: re/automation/FeatureRecipeSpecs.json, scope.solidworks and recipes; routing is excluded from that file’s stated scope."
+      ]
+    },
+    "unresolved_questions": [
+      "API member unresolved: which UI workflow, document type, product version and routing license author this scope and expose each proposed axis?",
+      "Which proposed ranges and cross-section/bend/fitting combinations are valid; does the vendor reject, clamp or accept a negative section?",
+      "Which actual objects own type, cross section, bend radius, fitting, connection identity, from/to data and length; which axes do not apply?",
+      "Which owner references, frames, units and orientations survive save/reopen, suppression and edit/restore; what tolerances are justified?",
+      "How will revision-bound hashes, healthy controls, fresh-process measurements, donor-free offline conversion, independent holdout and strict lossless qualification be established?",
+      "Open PR 644 provides shared discovery/generation, not this written recipe; how should its pinned inputs and builder classification incorporate this scope without duplicate ownership?",
+      "For Cable tray route, which native objects and observations correspond to open-side orientation, section, corner and length?"
+    ]
+  },
+  "family:routing:ducting-route": {
+    "status": "unverified",
+    "name": "Ducting route",
+    "prerequisites": [
+      "family:assembly",
+      "family:sketch",
+      "family:configuration",
+      "Authorized exclusive research oracle session with compatible routing capabilities and license, and independently authored fixture components; no native access has been used."
+    ],
+    "setup": [
+      "Create a clean assembly and named active configuration; independently author component parts and sketches. Record application build, units, names, constraints and references.",
+      "Catalogue options are research axes, not necessarily intrinsic properties: type, cross section, bend radius, fitting, connection identity, from to data, length, license dependency.",
+      "Use an XY centreline from (0,0,0), first +X tangent L, quarter-circle about (L,R,0) from (L,0,0) to (L+R,R,0), then +Y tangent L ending at (L+R,L+R,0). L=tangent_length_mm and R=bend_radius_mm. Predict length 2L+πR/2 mm; measure whether real fittings change it.",
+      "Use closed rectangular duct: width size, height size/2, wall size/20, where size=section_size_mm. Author two ends and rectangular elbow, wide face in XY. Construct compatible parts and references independently, not from vendor-saved files or donor blocks.",
+      "Label endpoints A and B; record connection IDs and from/to data where applicable, not just apparent coincidence.",
+      "For each example and separately frozen holdout, use a fresh oracle process and healthy controls before and after; capture complete tree, bodies, volume and centre of mass when meaningful, diagnostics, route-specific metrics and revision-bound source/output hashes. A failed control invalidates the batch.",
+      "The oracle may require a license; separately record missing-license diagnostics. Conversion must be offline without CAD runtime, network, vendor kernel or donor data."
+    ],
+    "controls": [
+      {
+        "name": "tangent_length_mm",
+        "unit": "mm",
+        "min": 100,
+        "max": 600,
+        "default": 137,
+        "notes": "Proposed length L of each straight centreline tangent, not a native limit."
+      },
+      {
+        "name": "bend_radius_mm",
+        "unit": "mm",
+        "min": 20,
+        "max": 80,
+        "default": 29,
+        "notes": "Proposed bend centreline radius R, not a native limit."
+      },
+      {
+        "name": "section_size_mm",
+        "unit": "mm",
+        "min": 5,
+        "max": 30,
+        "default": 7,
+        "notes": "Proposed outside diameter or width as defined in setup; not a native limit."
+      }
+    ],
+    "examples": [
+      {
+        "id": "ducting-route-a",
+        "values": {
+          "tangent_length_mm": 137,
+          "bend_radius_mm": 29,
+          "section_size_mm": 7
+        },
+        "why_distinctive": "Small section and short run/offset, using non-round values."
+      },
+      {
+        "id": "ducting-route-b",
+        "values": {
+          "tangent_length_mm": 233,
+          "bend_radius_mm": 43,
+          "section_size_mm": 13
+        },
+        "why_distinctive": "Different middle-scale section, radius and run/offset."
+      },
+      {
+        "id": "ducting-route-c",
+        "values": {
+          "tangent_length_mm": 389,
+          "bend_radius_mm": 61,
+          "section_size_mm": 23
+        },
+        "why_distinctive": "Larger section, radius and run/offset at the same nominal topology."
+      }
+    ],
+    "holdout": {
+      "id": "ducting-route-heldout",
+      "values": {
+        "tangent_length_mm": 317,
+        "bend_radius_mm": 47,
+        "section_size_mm": 17
+      },
+      "why_independent": "Freeze and author independently before inference. Each numeric value differs from all examples and every pairwise midpoint."
+    },
+    "invalid": {
+      "id": "ducting-route-invalid",
+      "values": {
+        "tangent_length_mm": 137,
+        "bend_radius_mm": 29,
+        "section_size_mm": -1
+      },
+      "why_invalid": "Negative section_size_mm is outside the proposed 5–30 mm envelope and cannot specify a positive section."
+    },
+    "expected_refusal": "The proposed recipe validator must reject the negative dimension with an invalid-section diagnostic before mutating or writing output, unlike a healthy positive control. Record actual vendor refusal, clamp, acceptance, warning or crash; behavior is not known.",
+    "saved_observations": [
+      "Proposed: identify the Ducting route node or actual native equivalent, active configuration, unsuppressed state and rebuild diagnostics. A missing node, bad reference or error differs from a healthy control.",
+      "Proposed: record section, elbow, orientation, connections and length; compare with fixture identities and report missing, reversed or disconnected references.",
+      "Proposed: measure endpoints and length against (0,0,0), (L+R,L+R,0) and 2L+πR/2. Any fitting offsets or behavior changing this require measurement.",
+      "Proposed: record tree, geometry, body count, volume and centre of mass where applicable, references, configuration and warnings. An empty or repaired document is not a healthy result."
+    ],
+    "reopened_observations": [
+      "Proposed: after save, close and fresh-process reopen, compare tree, configuration, suppression, diagnostics and referenced components against saved state and both healthy controls; missing links or repair prompts fail.",
+      "Proposed: remeasure section, elbow, orientation, connections and length, coordinates and applicable body count, volume and centre of mass; differences beyond a justified tolerance fail.",
+      "Proposed: independently record source/output hashes and revision-bound manifests; do not claim equality without measurement."
+    ],
+    "driving_edit": [
+      "Change only the first tangent to L+11 mm, leaving the second at L and keeping R and section fixed; record original values.",
+      "Rebuild and inspect section, elbow, orientation, connections and length, placement, reference owners, suppression and diagnostics."
+    ],
+    "recompute": [
+      "Proposed: after rebuild endpoint is (L+R+11,L+R,0) and length is 2L+11+πR/2 mm, subject to native fitting and constraint behavior.",
+      "Suppress then unsuppress the feature or owning component, rebuild and record diagnostics, references and tree; missing links or unexpected errors differ from healthy controls.",
+      "Save, close and reopen in a fresh process, then remeasure edited state; disconnected route or missing edited feature fails."
+    ],
+    "restore": [
+      "Restore the first tangent to L and rebuild; propose that endpoint and length return to (L+R,L+R,0) and 2L+πR/2 mm.",
+      "Save and reopen, and compare geometry, properties, connections, configuration, tree, suppression and diagnostics to original saved observations and healthy controls; restoration remains unverified until measured."
+    ],
+    "evidence": {
+      "measured": [],
+      "proposed": [
+        "No checked-in scope-specific measured evidence was found in the searched research, documentation and recipe-spec sources; all results here are unverified proposals.",
+        "Planner catalogue marks all four stages unverified and its options research axes, not legal combinations.",
+        "Open PR 644 supplies generic discovery/generation; its retained aggregate inventory does not establish per-scope status.",
+        "Bounded alpha and strict lossless acceptance are separate; conversion must not use vendor runtime, network, vendor kernel or donor data.",
+        "Scope and acceptance source: re/solidworks/PlannerCatalog/Sources/FeaturePlan.json, families[id=family:routing], relevant subfeature; it states research axes, not measurements.",
+        "Existing recipe boundary: re/automation/FeatureRecipeSpecs.json, scope.solidworks and recipes; routing is excluded from that file’s stated scope."
+      ]
+    },
+    "unresolved_questions": [
+      "API member unresolved: which UI workflow, document type, product version and routing license author this scope and expose each proposed axis?",
+      "Which proposed ranges and cross-section/bend/fitting combinations are valid; does the vendor reject, clamp or accept a negative section?",
+      "Which actual objects own type, cross section, bend radius, fitting, connection identity, from/to data and length; which axes do not apply?",
+      "Which owner references, frames, units and orientations survive save/reopen, suppression and edit/restore; what tolerances are justified?",
+      "How will revision-bound hashes, healthy controls, fresh-process measurements, donor-free offline conversion, independent holdout and strict lossless qualification be established?",
+      "Open PR 644 provides shared discovery/generation, not this written recipe; how should its pinned inputs and builder classification incorporate this scope without duplicate ownership?",
+      "For Ducting route, which native objects and observations correspond to section, elbow, orientation, connections and length?"
+    ]
+  },
+  "family:routing:trunking-route": {
+    "status": "unverified",
+    "name": "Trunking route",
+    "prerequisites": [
+      "family:assembly",
+      "family:sketch",
+      "family:configuration",
+      "Authorized exclusive research oracle session with compatible routing capabilities and license, and independently authored fixture components; no native access has been used."
+    ],
+    "setup": [
+      "Create a clean assembly and named active configuration; independently author component parts and sketches. Record application build, units, names, constraints and references.",
+      "Catalogue options are research axes, not necessarily intrinsic properties: type, cross section, bend radius, fitting, connection identity, from to data, length, license dependency.",
+      "Use an XY centreline from (0,0,0), first +X tangent L, quarter-circle about (L,R,0) from (L,0,0) to (L+R,R,0), then +Y tangent L ending at (L+R,L+R,0). L=tangent_length_mm and R=bend_radius_mm. Predict length 2L+πR/2 mm; measure whether real fittings change it.",
+      "Use closed rectangular trunking: width size, height size/2, wall size/20, where size=section_size_mm. Author two ends and right-angle corner, lid +Z. Construct compatible parts and references independently, not from vendor-saved files or donor blocks.",
+      "Label endpoints A and B; record connection IDs and from/to data where applicable, not just apparent coincidence.",
+      "For each example and separately frozen holdout, use a fresh oracle process and healthy controls before and after; capture complete tree, bodies, volume and centre of mass when meaningful, diagnostics, route-specific metrics and revision-bound source/output hashes. A failed control invalidates the batch.",
+      "The oracle may require a license; separately record missing-license diagnostics. Conversion must be offline without CAD runtime, network, vendor kernel or donor data."
+    ],
+    "controls": [
+      {
+        "name": "tangent_length_mm",
+        "unit": "mm",
+        "min": 100,
+        "max": 600,
+        "default": 137,
+        "notes": "Proposed length L of each straight centreline tangent, not a native limit."
+      },
+      {
+        "name": "bend_radius_mm",
+        "unit": "mm",
+        "min": 20,
+        "max": 80,
+        "default": 29,
+        "notes": "Proposed bend centreline radius R, not a native limit."
+      },
+      {
+        "name": "section_size_mm",
+        "unit": "mm",
+        "min": 5,
+        "max": 30,
+        "default": 7,
+        "notes": "Proposed outside diameter or width as defined in setup; not a native limit."
+      }
+    ],
+    "examples": [
+      {
+        "id": "trunking-route-a",
+        "values": {
+          "tangent_length_mm": 137,
+          "bend_radius_mm": 29,
+          "section_size_mm": 7
+        },
+        "why_distinctive": "Small section and short run/offset, using non-round values."
+      },
+      {
+        "id": "trunking-route-b",
+        "values": {
+          "tangent_length_mm": 233,
+          "bend_radius_mm": 43,
+          "section_size_mm": 13
+        },
+        "why_distinctive": "Different middle-scale section, radius and run/offset."
+      },
+      {
+        "id": "trunking-route-c",
+        "values": {
+          "tangent_length_mm": 389,
+          "bend_radius_mm": 61,
+          "section_size_mm": 23
+        },
+        "why_distinctive": "Larger section, radius and run/offset at the same nominal topology."
+      }
+    ],
+    "holdout": {
+      "id": "trunking-route-heldout",
+      "values": {
+        "tangent_length_mm": 317,
+        "bend_radius_mm": 47,
+        "section_size_mm": 17
+      },
+      "why_independent": "Freeze and author independently before inference. Each numeric value differs from all examples and every pairwise midpoint."
+    },
+    "invalid": {
+      "id": "trunking-route-invalid",
+      "values": {
+        "tangent_length_mm": 137,
+        "bend_radius_mm": 29,
+        "section_size_mm": -1
+      },
+      "why_invalid": "Negative section_size_mm is outside the proposed 5–30 mm envelope and cannot specify a positive section."
+    },
+    "expected_refusal": "The proposed recipe validator must reject the negative dimension with an invalid-section diagnostic before mutating or writing output, unlike a healthy positive control. Record actual vendor refusal, clamp, acceptance, warning or crash; behavior is not known.",
+    "saved_observations": [
+      "Proposed: identify the Trunking route node or actual native equivalent, active configuration, unsuppressed state and rebuild diagnostics. A missing node, bad reference or error differs from a healthy control.",
+      "Proposed: record section, lid orientation, corner and length; compare with fixture identities and report missing, reversed or disconnected references.",
+      "Proposed: measure endpoints and length against (0,0,0), (L+R,L+R,0) and 2L+πR/2. Any fitting offsets or behavior changing this require measurement.",
+      "Proposed: record tree, geometry, body count, volume and centre of mass where applicable, references, configuration and warnings. An empty or repaired document is not a healthy result."
+    ],
+    "reopened_observations": [
+      "Proposed: after save, close and fresh-process reopen, compare tree, configuration, suppression, diagnostics and referenced components against saved state and both healthy controls; missing links or repair prompts fail.",
+      "Proposed: remeasure section, lid orientation, corner and length, coordinates and applicable body count, volume and centre of mass; differences beyond a justified tolerance fail.",
+      "Proposed: independently record source/output hashes and revision-bound manifests; do not claim equality without measurement."
+    ],
+    "driving_edit": [
+      "Change only the first tangent to L+11 mm, leaving the second at L and keeping R and section fixed; record original values.",
+      "Rebuild and inspect section, lid orientation, corner and length, placement, reference owners, suppression and diagnostics."
+    ],
+    "recompute": [
+      "Proposed: after rebuild endpoint is (L+R+11,L+R,0) and length is 2L+11+πR/2 mm, subject to native fitting and constraint behavior.",
+      "Suppress then unsuppress the feature or owning component, rebuild and record diagnostics, references and tree; missing links or unexpected errors differ from healthy controls.",
+      "Save, close and reopen in a fresh process, then remeasure edited state; disconnected route or missing edited feature fails."
+    ],
+    "restore": [
+      "Restore the first tangent to L and rebuild; propose that endpoint and length return to (L+R,L+R,0) and 2L+πR/2 mm.",
+      "Save and reopen, and compare geometry, properties, connections, configuration, tree, suppression and diagnostics to original saved observations and healthy controls; restoration remains unverified until measured."
+    ],
+    "evidence": {
+      "measured": [],
+      "proposed": [
+        "No checked-in scope-specific measured evidence was found in the searched research, documentation and recipe-spec sources; all results here are unverified proposals.",
+        "Planner catalogue marks all four stages unverified and its options research axes, not legal combinations.",
+        "Open PR 644 supplies generic discovery/generation; its retained aggregate inventory does not establish per-scope status.",
+        "Bounded alpha and strict lossless acceptance are separate; conversion must not use vendor runtime, network, vendor kernel or donor data.",
+        "Scope and acceptance source: re/solidworks/PlannerCatalog/Sources/FeaturePlan.json, families[id=family:routing], relevant subfeature; it states research axes, not measurements.",
+        "Existing recipe boundary: re/automation/FeatureRecipeSpecs.json, scope.solidworks and recipes; routing is excluded from that file’s stated scope."
+      ]
+    },
+    "unresolved_questions": [
+      "API member unresolved: which UI workflow, document type, product version and routing license author this scope and expose each proposed axis?",
+      "Which proposed ranges and cross-section/bend/fitting combinations are valid; does the vendor reject, clamp or accept a negative section?",
+      "Which actual objects own type, cross section, bend radius, fitting, connection identity, from/to data and length; which axes do not apply?",
+      "Which owner references, frames, units and orientations survive save/reopen, suppression and edit/restore; what tolerances are justified?",
+      "How will revision-bound hashes, healthy controls, fresh-process measurements, donor-free offline conversion, independent holdout and strict lossless qualification be established?",
+      "Open PR 644 provides shared discovery/generation, not this written recipe; how should its pinned inputs and builder classification incorporate this scope without duplicate ownership?",
+      "For Trunking route, which native objects and observations correspond to section, lid orientation, corner and length?"
+    ]
+  },
+  "family:routing:conduit-route": {
+    "status": "unverified",
+    "name": "Conduit route",
+    "prerequisites": [
+      "family:assembly",
+      "family:sketch",
+      "family:configuration",
+      "Authorized exclusive research oracle session with compatible routing capabilities and license, and independently authored fixture components; no native access has been used."
+    ],
+    "setup": [
+      "Create a clean assembly and named active configuration; independently author component parts and sketches. Record application build, units, names, constraints and references.",
+      "Catalogue options are research axes, not necessarily intrinsic properties: type, cross section, bend radius, fitting, connection identity, from to data, length, license dependency.",
+      "Use an XY centreline from (0,0,0), first +X tangent L, quarter-circle about (L,R,0) from (L,0,0) to (L+R,R,0), then +Y tangent L ending at (L+R,L+R,0). L=tangent_length_mm and R=bend_radius_mm. Predict length 2L+πR/2 mm; measure whether real fittings change it.",
+      "Use hollow round conduit: diameter size, wall size/10, where size=section_size_mm. Author two conduit connectors and right-angle bend. Construct compatible parts and references independently, not from vendor-saved files or donor blocks.",
+      "Label endpoints A and B; record connection IDs and from/to data where applicable, not just apparent coincidence.",
+      "For each example and separately frozen holdout, use a fresh oracle process and healthy controls before and after; capture complete tree, bodies, volume and centre of mass when meaningful, diagnostics, route-specific metrics and revision-bound source/output hashes. A failed control invalidates the batch.",
+      "The oracle may require a license; separately record missing-license diagnostics. Conversion must be offline without CAD runtime, network, vendor kernel or donor data."
+    ],
+    "controls": [
+      {
+        "name": "tangent_length_mm",
+        "unit": "mm",
+        "min": 100,
+        "max": 600,
+        "default": 137,
+        "notes": "Proposed length L of each straight centreline tangent, not a native limit."
+      },
+      {
+        "name": "bend_radius_mm",
+        "unit": "mm",
+        "min": 20,
+        "max": 80,
+        "default": 29,
+        "notes": "Proposed bend centreline radius R, not a native limit."
+      },
+      {
+        "name": "section_size_mm",
+        "unit": "mm",
+        "min": 5,
+        "max": 30,
+        "default": 7,
+        "notes": "Proposed outside diameter or width as defined in setup; not a native limit."
+      }
+    ],
+    "examples": [
+      {
+        "id": "conduit-route-a",
+        "values": {
+          "tangent_length_mm": 137,
+          "bend_radius_mm": 29,
+          "section_size_mm": 7
+        },
+        "why_distinctive": "Small section and short run/offset, using non-round values."
+      },
+      {
+        "id": "conduit-route-b",
+        "values": {
+          "tangent_length_mm": 233,
+          "bend_radius_mm": 43,
+          "section_size_mm": 13
+        },
+        "why_distinctive": "Different middle-scale section, radius and run/offset."
+      },
+      {
+        "id": "conduit-route-c",
+        "values": {
+          "tangent_length_mm": 389,
+          "bend_radius_mm": 61,
+          "section_size_mm": 23
+        },
+        "why_distinctive": "Larger section, radius and run/offset at the same nominal topology."
+      }
+    ],
+    "holdout": {
+      "id": "conduit-route-heldout",
+      "values": {
+        "tangent_length_mm": 317,
+        "bend_radius_mm": 47,
+        "section_size_mm": 17
+      },
+      "why_independent": "Freeze and author independently before inference. Each numeric value differs from all examples and every pairwise midpoint."
+    },
+    "invalid": {
+      "id": "conduit-route-invalid",
+      "values": {
+        "tangent_length_mm": 137,
+        "bend_radius_mm": 29,
+        "section_size_mm": -1
+      },
+      "why_invalid": "Negative section_size_mm is outside the proposed 5–30 mm envelope and cannot specify a positive section."
+    },
+    "expected_refusal": "The proposed recipe validator must reject the negative dimension with an invalid-section diagnostic before mutating or writing output, unlike a healthy positive control. Record actual vendor refusal, clamp, acceptance, warning or crash; behavior is not known.",
+    "saved_observations": [
+      "Proposed: identify the Conduit route node or actual native equivalent, active configuration, unsuppressed state and rebuild diagnostics. A missing node, bad reference or error differs from a healthy control.",
+      "Proposed: record conduit specification, connections, bend and length; compare with fixture identities and report missing, reversed or disconnected references.",
+      "Proposed: measure endpoints and length against (0,0,0), (L+R,L+R,0) and 2L+πR/2. Any fitting offsets or behavior changing this require measurement.",
+      "Proposed: record tree, geometry, body count, volume and centre of mass where applicable, references, configuration and warnings. An empty or repaired document is not a healthy result."
+    ],
+    "reopened_observations": [
+      "Proposed: after save, close and fresh-process reopen, compare tree, configuration, suppression, diagnostics and referenced components against saved state and both healthy controls; missing links or repair prompts fail.",
+      "Proposed: remeasure conduit specification, connections, bend and length, coordinates and applicable body count, volume and centre of mass; differences beyond a justified tolerance fail.",
+      "Proposed: independently record source/output hashes and revision-bound manifests; do not claim equality without measurement."
+    ],
+    "driving_edit": [
+      "Change only the first tangent to L+11 mm, leaving the second at L and keeping R and section fixed; record original values.",
+      "Rebuild and inspect conduit specification, connections, bend and length, placement, reference owners, suppression and diagnostics."
+    ],
+    "recompute": [
+      "Proposed: after rebuild endpoint is (L+R+11,L+R,0) and length is 2L+11+πR/2 mm, subject to native fitting and constraint behavior.",
+      "Suppress then unsuppress the feature or owning component, rebuild and record diagnostics, references and tree; missing links or unexpected errors differ from healthy controls.",
+      "Save, close and reopen in a fresh process, then remeasure edited state; disconnected route or missing edited feature fails."
+    ],
+    "restore": [
+      "Restore the first tangent to L and rebuild; propose that endpoint and length return to (L+R,L+R,0) and 2L+πR/2 mm.",
+      "Save and reopen, and compare geometry, properties, connections, configuration, tree, suppression and diagnostics to original saved observations and healthy controls; restoration remains unverified until measured."
+    ],
+    "evidence": {
+      "measured": [],
+      "proposed": [
+        "No checked-in scope-specific measured evidence was found in the searched research, documentation and recipe-spec sources; all results here are unverified proposals.",
+        "Planner catalogue marks all four stages unverified and its options research axes, not legal combinations.",
+        "Open PR 644 supplies generic discovery/generation; its retained aggregate inventory does not establish per-scope status.",
+        "Bounded alpha and strict lossless acceptance are separate; conversion must not use vendor runtime, network, vendor kernel or donor data.",
+        "Scope and acceptance source: re/solidworks/PlannerCatalog/Sources/FeaturePlan.json, families[id=family:routing], relevant subfeature; it states research axes, not measurements.",
+        "Existing recipe boundary: re/automation/FeatureRecipeSpecs.json, scope.solidworks and recipes; routing is excluded from that file’s stated scope."
+      ]
+    },
+    "unresolved_questions": [
+      "API member unresolved: which UI workflow, document type, product version and routing license author this scope and expose each proposed axis?",
+      "Which proposed ranges and cross-section/bend/fitting combinations are valid; does the vendor reject, clamp or accept a negative section?",
+      "Which actual objects own type, cross section, bend radius, fitting, connection identity, from/to data and length; which axes do not apply?",
+      "Which owner references, frames, units and orientations survive save/reopen, suppression and edit/restore; what tolerances are justified?",
+      "How will revision-bound hashes, healthy controls, fresh-process measurements, donor-free offline conversion, independent holdout and strict lossless qualification be established?",
+      "Open PR 644 provides shared discovery/generation, not this written recipe; how should its pinned inputs and builder classification incorporate this scope without duplicate ownership?",
+      "For Conduit route, which native objects and observations correspond to conduit specification, connections, bend and length?"
+    ]
+  },
+  "family:routing:ribbon-cable-route": {
+    "status": "unverified",
+    "name": "Ribbon cable route",
+    "prerequisites": [
+      "family:assembly",
+      "family:sketch",
+      "family:configuration",
+      "Authorized exclusive research oracle session with compatible routing capabilities and license, and independently authored fixture components; no native access has been used."
+    ],
+    "setup": [
+      "Create a clean assembly and named active configuration; independently author component parts and sketches. Record application build, units, names, constraints and references.",
+      "Catalogue options are research axes, not necessarily intrinsic properties: type, cross section, bend radius, fitting, connection identity, from to data, length, license dependency.",
+      "Use an XY centreline from (0,0,0), first +X tangent L, quarter-circle about (L,R,0) from (L,0,0) to (L+R,R,0), then +Y tangent L ending at (L+R,L+R,0). L=tangent_length_mm and R=bend_radius_mm. Predict length 2L+πR/2 mm; measure whether real fittings change it.",
+      "Use flat ribbon: width size, thickness size/10, where size=section_size_mm. Author keyed connectors, marked edge and two conductors; preserve edge orientation. Construct compatible parts and references independently, not from vendor-saved files or donor blocks.",
+      "Label endpoints A and B; record connection IDs and from/to data where applicable, not just apparent coincidence.",
+      "For each example and separately frozen holdout, use a fresh oracle process and healthy controls before and after; capture complete tree, bodies, volume and centre of mass when meaningful, diagnostics, route-specific metrics and revision-bound source/output hashes. A failed control invalidates the batch.",
+      "The oracle may require a license; separately record missing-license diagnostics. Conversion must be offline without CAD runtime, network, vendor kernel or donor data."
+    ],
+    "controls": [
+      {
+        "name": "tangent_length_mm",
+        "unit": "mm",
+        "min": 100,
+        "max": 600,
+        "default": 137,
+        "notes": "Proposed length L of each straight centreline tangent, not a native limit."
+      },
+      {
+        "name": "bend_radius_mm",
+        "unit": "mm",
+        "min": 20,
+        "max": 80,
+        "default": 29,
+        "notes": "Proposed bend centreline radius R, not a native limit."
+      },
+      {
+        "name": "section_size_mm",
+        "unit": "mm",
+        "min": 5,
+        "max": 30,
+        "default": 7,
+        "notes": "Proposed outside diameter or width as defined in setup; not a native limit."
+      }
+    ],
+    "examples": [
+      {
+        "id": "ribbon-cable-route-a",
+        "values": {
+          "tangent_length_mm": 137,
+          "bend_radius_mm": 29,
+          "section_size_mm": 7
+        },
+        "why_distinctive": "Small section and short run/offset, using non-round values."
+      },
+      {
+        "id": "ribbon-cable-route-b",
+        "values": {
+          "tangent_length_mm": 233,
+          "bend_radius_mm": 43,
+          "section_size_mm": 13
+        },
+        "why_distinctive": "Different middle-scale section, radius and run/offset."
+      },
+      {
+        "id": "ribbon-cable-route-c",
+        "values": {
+          "tangent_length_mm": 389,
+          "bend_radius_mm": 61,
+          "section_size_mm": 23
+        },
+        "why_distinctive": "Larger section, radius and run/offset at the same nominal topology."
+      }
+    ],
+    "holdout": {
+      "id": "ribbon-cable-route-heldout",
+      "values": {
+        "tangent_length_mm": 317,
+        "bend_radius_mm": 47,
+        "section_size_mm": 17
+      },
+      "why_independent": "Freeze and author independently before inference. Each numeric value differs from all examples and every pairwise midpoint."
+    },
+    "invalid": {
+      "id": "ribbon-cable-route-invalid",
+      "values": {
+        "tangent_length_mm": 137,
+        "bend_radius_mm": 29,
+        "section_size_mm": -1
+      },
+      "why_invalid": "Negative section_size_mm is outside the proposed 5–30 mm envelope and cannot specify a positive section."
+    },
+    "expected_refusal": "The proposed recipe validator must reject the negative dimension with an invalid-section diagnostic before mutating or writing output, unlike a healthy positive control. Record actual vendor refusal, clamp, acceptance, warning or crash; behavior is not known.",
+    "saved_observations": [
+      "Proposed: identify the Ribbon cable route node or actual native equivalent, active configuration, unsuppressed state and rebuild diagnostics. A missing node, bad reference or error differs from a healthy control.",
+      "Proposed: record ribbon width, marked edge, conductor order and pin associations; compare with fixture identities and report missing, reversed or disconnected references.",
+      "Proposed: measure endpoints and length against (0,0,0), (L+R,L+R,0) and 2L+πR/2. Any fitting offsets or behavior changing this require measurement.",
+      "Proposed: record tree, geometry, body count, volume and centre of mass where applicable, references, configuration and warnings. An empty or repaired document is not a healthy result."
+    ],
+    "reopened_observations": [
+      "Proposed: after save, close and fresh-process reopen, compare tree, configuration, suppression, diagnostics and referenced components against saved state and both healthy controls; missing links or repair prompts fail.",
+      "Proposed: remeasure ribbon width, marked edge, conductor order and pin associations, coordinates and applicable body count, volume and centre of mass; differences beyond a justified tolerance fail.",
+      "Proposed: independently record source/output hashes and revision-bound manifests; do not claim equality without measurement."
+    ],
+    "driving_edit": [
+      "Change only the first tangent to L+11 mm, leaving the second at L and keeping R and section fixed; record original values.",
+      "Rebuild and inspect ribbon width, marked edge, conductor order and pin associations, placement, reference owners, suppression and diagnostics."
+    ],
+    "recompute": [
+      "Proposed: after rebuild endpoint is (L+R+11,L+R,0) and length is 2L+11+πR/2 mm, subject to native fitting and constraint behavior.",
+      "Suppress then unsuppress the feature or owning component, rebuild and record diagnostics, references and tree; missing links or unexpected errors differ from healthy controls.",
+      "Save, close and reopen in a fresh process, then remeasure edited state; disconnected route or missing edited feature fails."
+    ],
+    "restore": [
+      "Restore the first tangent to L and rebuild; propose that endpoint and length return to (L+R,L+R,0) and 2L+πR/2 mm.",
+      "Save and reopen, and compare geometry, properties, connections, configuration, tree, suppression and diagnostics to original saved observations and healthy controls; restoration remains unverified until measured."
+    ],
+    "evidence": {
+      "measured": [],
+      "proposed": [
+        "No checked-in scope-specific measured evidence was found in the searched research, documentation and recipe-spec sources; all results here are unverified proposals.",
+        "Planner catalogue marks all four stages unverified and its options research axes, not legal combinations.",
+        "Open PR 644 supplies generic discovery/generation; its retained aggregate inventory does not establish per-scope status.",
+        "Bounded alpha and strict lossless acceptance are separate; conversion must not use vendor runtime, network, vendor kernel or donor data.",
+        "Scope and acceptance source: re/solidworks/PlannerCatalog/Sources/FeaturePlan.json, families[id=family:routing], relevant subfeature; it states research axes, not measurements.",
+        "Existing recipe boundary: re/automation/FeatureRecipeSpecs.json, scope.solidworks and recipes; routing is excluded from that file’s stated scope."
+      ]
+    },
+    "unresolved_questions": [
+      "API member unresolved: which UI workflow, document type, product version and routing license author this scope and expose each proposed axis?",
+      "Which proposed ranges and cross-section/bend/fitting combinations are valid; does the vendor reject, clamp or accept a negative section?",
+      "Which actual objects own type, cross section, bend radius, fitting, connection identity, from/to data and length; which axes do not apply?",
+      "Which owner references, frames, units and orientations survive save/reopen, suppression and edit/restore; what tolerances are justified?",
+      "How will revision-bound hashes, healthy controls, fresh-process measurements, donor-free offline conversion, independent holdout and strict lossless qualification be established?",
+      "Open PR 644 provides shared discovery/generation, not this written recipe; how should its pinned inputs and builder classification incorporate this scope without duplicate ownership?",
+      "For Ribbon cable route, which native objects and observations correspond to ribbon width, marked edge, conductor order and pin associations?",
+      "Is this planar bend legal for the flat cable and how are twist and conductor order represented?"
+    ]
+  },
+  "family:routing:flex-cable-route": {
+    "status": "unverified",
+    "name": "Flex cable route",
+    "prerequisites": [
+      "family:assembly",
+      "family:sketch",
+      "family:configuration",
+      "Authorized exclusive research oracle session with compatible routing capabilities and license, and independently authored fixture components; no native access has been used."
+    ],
+    "setup": [
+      "Create a clean assembly and named active configuration; independently author component parts and sketches. Record application build, units, names, constraints and references.",
+      "Catalogue options are research axes, not necessarily intrinsic properties: type, cross section, bend radius, fitting, connection identity, from to data, length, license dependency.",
+      "Use an XY centreline from (0,0,0), first +X tangent L, quarter-circle about (L,R,0) from (L,0,0) to (L+R,R,0), then +Y tangent L ending at (L+R,L+R,0). L=tangent_length_mm and R=bend_radius_mm. Predict length 2L+πR/2 mm; measure whether real fittings change it.",
+      "Use flexible flat cable: width size, thickness size/10, where size=section_size_mm. Author keyed connectors, two conductors, contact face +Z and smooth planar bend if supported. Construct compatible parts and references independently, not from vendor-saved files or donor blocks.",
+      "Label endpoints A and B; record connection IDs and from/to data where applicable, not just apparent coincidence.",
+      "For each example and separately frozen holdout, use a fresh oracle process and healthy controls before and after; capture complete tree, bodies, volume and centre of mass when meaningful, diagnostics, route-specific metrics and revision-bound source/output hashes. A failed control invalidates the batch.",
+      "The oracle may require a license; separately record missing-license diagnostics. Conversion must be offline without CAD runtime, network, vendor kernel or donor data."
+    ],
+    "controls": [
+      {
+        "name": "tangent_length_mm",
+        "unit": "mm",
+        "min": 100,
+        "max": 600,
+        "default": 137,
+        "notes": "Proposed length L of each straight centreline tangent, not a native limit."
+      },
+      {
+        "name": "bend_radius_mm",
+        "unit": "mm",
+        "min": 20,
+        "max": 80,
+        "default": 29,
+        "notes": "Proposed bend centreline radius R, not a native limit."
+      },
+      {
+        "name": "section_size_mm",
+        "unit": "mm",
+        "min": 5,
+        "max": 30,
+        "default": 7,
+        "notes": "Proposed outside diameter or width as defined in setup; not a native limit."
+      }
+    ],
+    "examples": [
+      {
+        "id": "flex-cable-route-a",
+        "values": {
+          "tangent_length_mm": 137,
+          "bend_radius_mm": 29,
+          "section_size_mm": 7
+        },
+        "why_distinctive": "Small section and short run/offset, using non-round values."
+      },
+      {
+        "id": "flex-cable-route-b",
+        "values": {
+          "tangent_length_mm": 233,
+          "bend_radius_mm": 43,
+          "section_size_mm": 13
+        },
+        "why_distinctive": "Different middle-scale section, radius and run/offset."
+      },
+      {
+        "id": "flex-cable-route-c",
+        "values": {
+          "tangent_length_mm": 389,
+          "bend_radius_mm": 61,
+          "section_size_mm": 23
+        },
+        "why_distinctive": "Larger section, radius and run/offset at the same nominal topology."
+      }
+    ],
+    "holdout": {
+      "id": "flex-cable-route-heldout",
+      "values": {
+        "tangent_length_mm": 317,
+        "bend_radius_mm": 47,
+        "section_size_mm": 17
+      },
+      "why_independent": "Freeze and author independently before inference. Each numeric value differs from all examples and every pairwise midpoint."
+    },
+    "invalid": {
+      "id": "flex-cable-route-invalid",
+      "values": {
+        "tangent_length_mm": 137,
+        "bend_radius_mm": 29,
+        "section_size_mm": -1
+      },
+      "why_invalid": "Negative section_size_mm is outside the proposed 5–30 mm envelope and cannot specify a positive section."
+    },
+    "expected_refusal": "The proposed recipe validator must reject the negative dimension with an invalid-section diagnostic before mutating or writing output, unlike a healthy positive control. Record actual vendor refusal, clamp, acceptance, warning or crash; behavior is not known.",
+    "saved_observations": [
+      "Proposed: identify the Flex cable route node or actual native equivalent, active configuration, unsuppressed state and rebuild diagnostics. A missing node, bad reference or error differs from a healthy control.",
+      "Proposed: record flex cable width, contact orientation, bend and pin associations; compare with fixture identities and report missing, reversed or disconnected references.",
+      "Proposed: measure endpoints and length against (0,0,0), (L+R,L+R,0) and 2L+πR/2. Any fitting offsets or behavior changing this require measurement.",
+      "Proposed: record tree, geometry, body count, volume and centre of mass where applicable, references, configuration and warnings. An empty or repaired document is not a healthy result."
+    ],
+    "reopened_observations": [
+      "Proposed: after save, close and fresh-process reopen, compare tree, configuration, suppression, diagnostics and referenced components against saved state and both healthy controls; missing links or repair prompts fail.",
+      "Proposed: remeasure flex cable width, contact orientation, bend and pin associations, coordinates and applicable body count, volume and centre of mass; differences beyond a justified tolerance fail.",
+      "Proposed: independently record source/output hashes and revision-bound manifests; do not claim equality without measurement."
+    ],
+    "driving_edit": [
+      "Change only the first tangent to L+11 mm, leaving the second at L and keeping R and section fixed; record original values.",
+      "Rebuild and inspect flex cable width, contact orientation, bend and pin associations, placement, reference owners, suppression and diagnostics."
+    ],
+    "recompute": [
+      "Proposed: after rebuild endpoint is (L+R+11,L+R,0) and length is 2L+11+πR/2 mm, subject to native fitting and constraint behavior.",
+      "Suppress then unsuppress the feature or owning component, rebuild and record diagnostics, references and tree; missing links or unexpected errors differ from healthy controls.",
+      "Save, close and reopen in a fresh process, then remeasure edited state; disconnected route or missing edited feature fails."
+    ],
+    "restore": [
+      "Restore the first tangent to L and rebuild; propose that endpoint and length return to (L+R,L+R,0) and 2L+πR/2 mm.",
+      "Save and reopen, and compare geometry, properties, connections, configuration, tree, suppression and diagnostics to original saved observations and healthy controls; restoration remains unverified until measured."
+    ],
+    "evidence": {
+      "measured": [],
+      "proposed": [
+        "No checked-in scope-specific measured evidence was found in the searched research, documentation and recipe-spec sources; all results here are unverified proposals.",
+        "Planner catalogue marks all four stages unverified and its options research axes, not legal combinations.",
+        "Open PR 644 supplies generic discovery/generation; its retained aggregate inventory does not establish per-scope status.",
+        "Bounded alpha and strict lossless acceptance are separate; conversion must not use vendor runtime, network, vendor kernel or donor data.",
+        "Scope and acceptance source: re/solidworks/PlannerCatalog/Sources/FeaturePlan.json, families[id=family:routing], relevant subfeature; it states research axes, not measurements.",
+        "Existing recipe boundary: re/automation/FeatureRecipeSpecs.json, scope.solidworks and recipes; routing is excluded from that file’s stated scope."
+      ]
+    },
+    "unresolved_questions": [
+      "API member unresolved: which UI workflow, document type, product version and routing license author this scope and expose each proposed axis?",
+      "Which proposed ranges and cross-section/bend/fitting combinations are valid; does the vendor reject, clamp or accept a negative section?",
+      "Which actual objects own type, cross section, bend radius, fitting, connection identity, from/to data and length; which axes do not apply?",
+      "Which owner references, frames, units and orientations survive save/reopen, suppression and edit/restore; what tolerances are justified?",
+      "How will revision-bound hashes, healthy controls, fresh-process measurements, donor-free offline conversion, independent holdout and strict lossless qualification be established?",
+      "Open PR 644 provides shared discovery/generation, not this written recipe; how should its pinned inputs and builder classification incorporate this scope without duplicate ownership?",
+      "For Flex cable route, which native objects and observations correspond to flex cable width, contact orientation, bend and pin associations?",
+      "Is this planar bend legal for the flat cable and how are twist and conductor order represented?"
+    ]
+  },
+  "family:routing:user-defined-route": {
+    "status": "unverified",
+    "name": "User defined route",
+    "prerequisites": [
+      "family:assembly",
+      "family:sketch",
+      "family:configuration",
+      "Authorized exclusive research oracle session with compatible routing capabilities and license, and independently authored fixture components; no native access has been used."
+    ],
+    "setup": [
+      "Create a clean assembly and named active configuration; independently author component parts and sketches. Record application build, units, names, constraints and references.",
+      "Catalogue options are research axes, not necessarily intrinsic properties: type, cross section, bend radius, fitting, connection identity, from to data, length, license dependency.",
+      "Use an XY centreline from (0,0,0), first +X tangent L, quarter-circle about (L,R,0) from (L,0,0) to (L+R,R,0), then +Y tangent L ending at (L+R,L+R,0). L=tangent_length_mm and R=bend_radius_mm. Predict length 2L+πR/2 mm; measure whether real fittings change it.",
+      "Use custom circular section: diameter size, where size=section_size_mm. Author independently authored end components and named custom route class with custom property. Construct compatible parts and references independently, not from vendor-saved files or donor blocks.",
+      "Label endpoints A and B; record connection IDs and from/to data where applicable, not just apparent coincidence.",
+      "For each example and separately frozen holdout, use a fresh oracle process and healthy controls before and after; capture complete tree, bodies, volume and centre of mass when meaningful, diagnostics, route-specific metrics and revision-bound source/output hashes. A failed control invalidates the batch.",
+      "The oracle may require a license; separately record missing-license diagnostics. Conversion must be offline without CAD runtime, network, vendor kernel or donor data."
+    ],
+    "controls": [
+      {
+        "name": "tangent_length_mm",
+        "unit": "mm",
+        "min": 100,
+        "max": 600,
+        "default": 137,
+        "notes": "Proposed length L of each straight centreline tangent, not a native limit."
+      },
+      {
+        "name": "bend_radius_mm",
+        "unit": "mm",
+        "min": 20,
+        "max": 80,
+        "default": 29,
+        "notes": "Proposed bend centreline radius R, not a native limit."
+      },
+      {
+        "name": "section_size_mm",
+        "unit": "mm",
+        "min": 5,
+        "max": 30,
+        "default": 7,
+        "notes": "Proposed outside diameter or width as defined in setup; not a native limit."
+      }
+    ],
+    "examples": [
+      {
+        "id": "user-defined-route-a",
+        "values": {
+          "tangent_length_mm": 137,
+          "bend_radius_mm": 29,
+          "section_size_mm": 7
+        },
+        "why_distinctive": "Small section and short run/offset, using non-round values."
+      },
+      {
+        "id": "user-defined-route-b",
+        "values": {
+          "tangent_length_mm": 233,
+          "bend_radius_mm": 43,
+          "section_size_mm": 13
+        },
+        "why_distinctive": "Different middle-scale section, radius and run/offset."
+      },
+      {
+        "id": "user-defined-route-c",
+        "values": {
+          "tangent_length_mm": 389,
+          "bend_radius_mm": 61,
+          "section_size_mm": 23
+        },
+        "why_distinctive": "Larger section, radius and run/offset at the same nominal topology."
+      }
+    ],
+    "holdout": {
+      "id": "user-defined-route-heldout",
+      "values": {
+        "tangent_length_mm": 317,
+        "bend_radius_mm": 47,
+        "section_size_mm": 17
+      },
+      "why_independent": "Freeze and author independently before inference. Each numeric value differs from all examples and every pairwise midpoint."
+    },
+    "invalid": {
+      "id": "user-defined-route-invalid",
+      "values": {
+        "tangent_length_mm": 137,
+        "bend_radius_mm": 29,
+        "section_size_mm": -1
+      },
+      "why_invalid": "Negative section_size_mm is outside the proposed 5–30 mm envelope and cannot specify a positive section."
+    },
+    "expected_refusal": "The proposed recipe validator must reject the negative dimension with an invalid-section diagnostic before mutating or writing output, unlike a healthy positive control. Record actual vendor refusal, clamp, acceptance, warning or crash; behavior is not known.",
+    "saved_observations": [
+      "Proposed: identify the User defined route node or actual native equivalent, active configuration, unsuppressed state and rebuild diagnostics. A missing node, bad reference or error differs from a healthy control.",
+      "Proposed: record class identity, custom section, component references and property; compare with fixture identities and report missing, reversed or disconnected references.",
+      "Proposed: measure endpoints and length against (0,0,0), (L+R,L+R,0) and 2L+πR/2. Any fitting offsets or behavior changing this require measurement.",
+      "Proposed: record tree, geometry, body count, volume and centre of mass where applicable, references, configuration and warnings. An empty or repaired document is not a healthy result."
+    ],
+    "reopened_observations": [
+      "Proposed: after save, close and fresh-process reopen, compare tree, configuration, suppression, diagnostics and referenced components against saved state and both healthy controls; missing links or repair prompts fail.",
+      "Proposed: remeasure class identity, custom section, component references and property, coordinates and applicable body count, volume and centre of mass; differences beyond a justified tolerance fail.",
+      "Proposed: independently record source/output hashes and revision-bound manifests; do not claim equality without measurement."
+    ],
+    "driving_edit": [
+      "Change only the first tangent to L+11 mm, leaving the second at L and keeping R and section fixed; record original values.",
+      "Rebuild and inspect class identity, custom section, component references and property, placement, reference owners, suppression and diagnostics."
+    ],
+    "recompute": [
+      "Proposed: after rebuild endpoint is (L+R+11,L+R,0) and length is 2L+11+πR/2 mm, subject to native fitting and constraint behavior.",
+      "Suppress then unsuppress the feature or owning component, rebuild and record diagnostics, references and tree; missing links or unexpected errors differ from healthy controls.",
+      "Save, close and reopen in a fresh process, then remeasure edited state; disconnected route or missing edited feature fails."
+    ],
+    "restore": [
+      "Restore the first tangent to L and rebuild; propose that endpoint and length return to (L+R,L+R,0) and 2L+πR/2 mm.",
+      "Save and reopen, and compare geometry, properties, connections, configuration, tree, suppression and diagnostics to original saved observations and healthy controls; restoration remains unverified until measured."
+    ],
+    "evidence": {
+      "measured": [],
+      "proposed": [
+        "No checked-in scope-specific measured evidence was found in the searched research, documentation and recipe-spec sources; all results here are unverified proposals.",
+        "Planner catalogue marks all four stages unverified and its options research axes, not legal combinations.",
+        "Open PR 644 supplies generic discovery/generation; its retained aggregate inventory does not establish per-scope status.",
+        "Bounded alpha and strict lossless acceptance are separate; conversion must not use vendor runtime, network, vendor kernel or donor data.",
+        "Scope and acceptance source: re/solidworks/PlannerCatalog/Sources/FeaturePlan.json, families[id=family:routing], relevant subfeature; it states research axes, not measurements.",
+        "Existing recipe boundary: re/automation/FeatureRecipeSpecs.json, scope.solidworks and recipes; routing is excluded from that file’s stated scope."
+      ]
+    },
+    "unresolved_questions": [
+      "API member unresolved: which UI workflow, document type, product version and routing license author this scope and expose each proposed axis?",
+      "Which proposed ranges and cross-section/bend/fitting combinations are valid; does the vendor reject, clamp or accept a negative section?",
+      "Which actual objects own type, cross section, bend radius, fitting, connection identity, from/to data and length; which axes do not apply?",
+      "Which owner references, frames, units and orientations survive save/reopen, suppression and edit/restore; what tolerances are justified?",
+      "How will revision-bound hashes, healthy controls, fresh-process measurements, donor-free offline conversion, independent holdout and strict lossless qualification be established?",
+      "Open PR 644 provides shared discovery/generation, not this written recipe; how should its pinned inputs and builder classification incorporate this scope without duplicate ownership?",
+      "For User defined route, which native objects and observations correspond to class identity, custom section, component references and property?",
+      "Can the custom class be created without a supplied library, and how are custom properties serialized?"
+    ]
+  },
+  "family:routing:connection-point": {
+    "status": "unverified",
+    "name": "Connection point",
+    "prerequisites": [
+      "family:assembly",
+      "family:sketch",
+      "family:configuration",
+      "Authorized exclusive research oracle session with compatible routing capabilities and license, and independently authored fixture components; no native access has been used."
+    ],
+    "setup": [
+      "Create a clean assembly and named active configuration; independently author component parts and sketches. Record application build, units, names, constraints and references.",
+      "Catalogue options are research axes, not necessarily intrinsic properties: type, cross section, bend radius, fitting, connection identity, from to data, length, license dependency.",
+      "On an independently authored part extending beyond X=600 mm, place a reference face at X=offset_mm and the point at (offset_mm,0,0); use +X direction if supported. Context bend radius and port size are not assumed point-owned.",
+      "Author point on part's reference face, outward direction +X and tag PORT-A on the carrier, then connect an independent context route where supported. Do not assign context-only fields to the point without evidence.",
+      "Label endpoints A and B; record connection IDs and from/to data where applicable, not just apparent coincidence.",
+      "For each example and separately frozen holdout, use a fresh oracle process and healthy controls before and after; capture complete tree, bodies, volume and centre of mass when meaningful, diagnostics, route-specific metrics and revision-bound source/output hashes. A failed control invalidates the batch.",
+      "The oracle may require a license; separately record missing-license diagnostics. Conversion must be offline without CAD runtime, network, vendor kernel or donor data."
+    ],
+    "controls": [
+      {
+        "name": "offset_mm",
+        "unit": "mm",
+        "min": 100,
+        "max": 600,
+        "default": 137,
+        "notes": "Proposed carrier face X offset, not a native limit."
+      },
+      {
+        "name": "context_bend_radius_mm",
+        "unit": "mm",
+        "min": 20,
+        "max": 80,
+        "default": 29,
+        "notes": "Proposed context-route radius, not presumed point-owned."
+      },
+      {
+        "name": "port_diameter_mm",
+        "unit": "mm",
+        "min": 5,
+        "max": 30,
+        "default": 7,
+        "notes": "Proposed context port diameter; ownership unresolved."
+      }
+    ],
+    "examples": [
+      {
+        "id": "connection-point-a",
+        "values": {
+          "offset_mm": 137,
+          "context_bend_radius_mm": 29,
+          "port_diameter_mm": 7
+        },
+        "why_distinctive": "Small section and short run/offset, using non-round values."
+      },
+      {
+        "id": "connection-point-b",
+        "values": {
+          "offset_mm": 233,
+          "context_bend_radius_mm": 43,
+          "port_diameter_mm": 13
+        },
+        "why_distinctive": "Different middle-scale section, radius and run/offset."
+      },
+      {
+        "id": "connection-point-c",
+        "values": {
+          "offset_mm": 389,
+          "context_bend_radius_mm": 61,
+          "port_diameter_mm": 23
+        },
+        "why_distinctive": "Larger section, radius and run/offset at the same nominal topology."
+      }
+    ],
+    "holdout": {
+      "id": "connection-point-heldout",
+      "values": {
+        "offset_mm": 317,
+        "context_bend_radius_mm": 47,
+        "port_diameter_mm": 17
+      },
+      "why_independent": "Freeze and author independently before inference. Each numeric value differs from all examples and every pairwise midpoint."
+    },
+    "invalid": {
+      "id": "connection-point-invalid",
+      "values": {
+        "offset_mm": 137,
+        "context_bend_radius_mm": 29,
+        "port_diameter_mm": -1
+      },
+      "why_invalid": "Negative port_diameter_mm is outside the proposed 5–30 mm envelope and cannot specify a positive section."
+    },
+    "expected_refusal": "The proposed recipe validator must reject the negative dimension with an invalid-section diagnostic before mutating or writing output, unlike a healthy positive control. Record actual vendor refusal, clamp, acceptance, warning or crash; behavior is not known.",
+    "saved_observations": [
+      "Proposed: identify the Connection point node or actual native equivalent, active configuration, unsuppressed state and rebuild diagnostics. A missing node, bad reference or error differs from a healthy control.",
+      "Proposed: record owner, face, position, direction, nominal port size and tag; compare with fixture identities and report missing, reversed or disconnected references.",
+      "Proposed: measure point XYZ and direction relative to owner face and any connection to context route; missing owner or wrong position fails.",
+      "Proposed: record tree, geometry, body count, volume and centre of mass where applicable, references, configuration and warnings. An empty or repaired document is not a healthy result."
+    ],
+    "reopened_observations": [
+      "Proposed: after save, close and fresh-process reopen, compare tree, configuration, suppression, diagnostics and referenced components against saved state and both healthy controls; missing links or repair prompts fail.",
+      "Proposed: remeasure owner, face, position, direction, nominal port size and tag, coordinates and applicable body count, volume and centre of mass; differences beyond a justified tolerance fail.",
+      "Proposed: independently record source/output hashes and revision-bound manifests; do not claim equality without measurement."
+    ],
+    "driving_edit": [
+      "Change carrier face offset by +11 mm, leaving context radius and size fixed; record original offset.",
+      "Rebuild and inspect owner, face, position, direction, nominal port size and tag, placement, reference owners, suppression and diagnostics."
+    ],
+    "recompute": [
+      "Proposed: after rebuild the point X coordinate increases by 11 mm while Y/Z and owner reference remain unchanged, subject to native point semantics.",
+      "Suppress then unsuppress the feature or owning component, rebuild and record diagnostics, references and tree; missing links or unexpected errors differ from healthy controls.",
+      "Save, close and reopen in a fresh process, then remeasure edited state; disconnected route or missing edited feature fails."
+    ],
+    "restore": [
+      "Restore the face offset and rebuild; propose that the point returns to (offset_mm,0,0).",
+      "Save and reopen, and compare geometry, properties, connections, configuration, tree, suppression and diagnostics to original saved observations and healthy controls; restoration remains unverified until measured."
+    ],
+    "evidence": {
+      "measured": [],
+      "proposed": [
+        "No checked-in scope-specific measured evidence was found in the searched research, documentation and recipe-spec sources; all results here are unverified proposals.",
+        "Planner catalogue marks all four stages unverified and its options research axes, not legal combinations.",
+        "Open PR 644 supplies generic discovery/generation; its retained aggregate inventory does not establish per-scope status.",
+        "Bounded alpha and strict lossless acceptance are separate; conversion must not use vendor runtime, network, vendor kernel or donor data.",
+        "Scope and acceptance source: re/solidworks/PlannerCatalog/Sources/FeaturePlan.json, families[id=family:routing], relevant subfeature; it states research axes, not measurements.",
+        "Existing recipe boundary: re/automation/FeatureRecipeSpecs.json, scope.solidworks and recipes; routing is excluded from that file’s stated scope."
+      ]
+    },
+    "unresolved_questions": [
+      "API member unresolved: which UI workflow, document type, product version and routing license author this scope and expose each proposed axis?",
+      "Which proposed ranges and cross-section/bend/fitting combinations are valid; does the vendor reject, clamp or accept a negative section?",
+      "Which actual objects own type, cross section, bend radius, fitting, connection identity, from/to data and length; which axes do not apply?",
+      "Which owner references, frames, units and orientations survive save/reopen, suppression and edit/restore; what tolerances are justified?",
+      "How will revision-bound hashes, healthy controls, fresh-process measurements, donor-free offline conversion, independent holdout and strict lossless qualification be established?",
+      "Open PR 644 provides shared discovery/generation, not this written recipe; how should its pinned inputs and builder classification incorporate this scope without duplicate ownership?",
+      "For Connection point, which native objects and observations correspond to owner, face, position, direction, nominal port size and tag?",
+      "Can this point be authored on the proposed datum independently, and which context fields are actually point-owned?"
+    ]
+  },
+  "family:routing:route-point": {
+    "status": "unverified",
+    "name": "Route point",
+    "prerequisites": [
+      "family:assembly",
+      "family:sketch",
+      "family:configuration",
+      "Authorized exclusive research oracle session with compatible routing capabilities and license, and independently authored fixture components; no native access has been used."
+    ],
+    "setup": [
+      "Create a clean assembly and named active configuration; independently author component parts and sketches. Record application build, units, names, constraints and references.",
+      "Catalogue options are research axes, not necessarily intrinsic properties: type, cross section, bend radius, fitting, connection identity, from to data, length, license dependency.",
+      "On an independently authored part extending beyond X=600 mm, place a reference face at X=offset_mm and the point at (offset_mm,0,0); use +X direction if supported. Context bend radius and port size are not assumed point-owned.",
+      "Author point on a fitting centreline referencing an independently authored route sketch on the carrier, then connect an independent context route where supported. Do not assign context-only fields to the point without evidence.",
+      "Label endpoints A and B; record connection IDs and from/to data where applicable, not just apparent coincidence.",
+      "For each example and separately frozen holdout, use a fresh oracle process and healthy controls before and after; capture complete tree, bodies, volume and centre of mass when meaningful, diagnostics, route-specific metrics and revision-bound source/output hashes. A failed control invalidates the batch.",
+      "The oracle may require a license; separately record missing-license diagnostics. Conversion must be offline without CAD runtime, network, vendor kernel or donor data."
+    ],
+    "controls": [
+      {
+        "name": "offset_mm",
+        "unit": "mm",
+        "min": 100,
+        "max": 600,
+        "default": 137,
+        "notes": "Proposed carrier face X offset, not a native limit."
+      },
+      {
+        "name": "context_bend_radius_mm",
+        "unit": "mm",
+        "min": 20,
+        "max": 80,
+        "default": 29,
+        "notes": "Proposed context-route radius, not presumed point-owned."
+      },
+      {
+        "name": "port_diameter_mm",
+        "unit": "mm",
+        "min": 5,
+        "max": 30,
+        "default": 7,
+        "notes": "Proposed context port diameter; ownership unresolved."
+      }
+    ],
+    "examples": [
+      {
+        "id": "route-point-a",
+        "values": {
+          "offset_mm": 137,
+          "context_bend_radius_mm": 29,
+          "port_diameter_mm": 7
+        },
+        "why_distinctive": "Small section and short run/offset, using non-round values."
+      },
+      {
+        "id": "route-point-b",
+        "values": {
+          "offset_mm": 233,
+          "context_bend_radius_mm": 43,
+          "port_diameter_mm": 13
+        },
+        "why_distinctive": "Different middle-scale section, radius and run/offset."
+      },
+      {
+        "id": "route-point-c",
+        "values": {
+          "offset_mm": 389,
+          "context_bend_radius_mm": 61,
+          "port_diameter_mm": 23
+        },
+        "why_distinctive": "Larger section, radius and run/offset at the same nominal topology."
+      }
+    ],
+    "holdout": {
+      "id": "route-point-heldout",
+      "values": {
+        "offset_mm": 317,
+        "context_bend_radius_mm": 47,
+        "port_diameter_mm": 17
+      },
+      "why_independent": "Freeze and author independently before inference. Each numeric value differs from all examples and every pairwise midpoint."
+    },
+    "invalid": {
+      "id": "route-point-invalid",
+      "values": {
+        "offset_mm": 137,
+        "context_bend_radius_mm": 29,
+        "port_diameter_mm": -1
+      },
+      "why_invalid": "Negative port_diameter_mm is outside the proposed 5–30 mm envelope and cannot specify a positive section."
+    },
+    "expected_refusal": "The proposed recipe validator must reject the negative dimension with an invalid-section diagnostic before mutating or writing output, unlike a healthy positive control. Record actual vendor refusal, clamp, acceptance, warning or crash; behavior is not known.",
+    "saved_observations": [
+      "Proposed: identify the Route point node or actual native equivalent, active configuration, unsuppressed state and rebuild diagnostics. A missing node, bad reference or error differs from a healthy control.",
+      "Proposed: record point owner, coordinates, route sketch reference and segment topology; compare with fixture identities and report missing, reversed or disconnected references.",
+      "Proposed: measure point XYZ and direction relative to owner face and any connection to context route; missing owner or wrong position fails.",
+      "Proposed: record tree, geometry, body count, volume and centre of mass where applicable, references, configuration and warnings. An empty or repaired document is not a healthy result."
+    ],
+    "reopened_observations": [
+      "Proposed: after save, close and fresh-process reopen, compare tree, configuration, suppression, diagnostics and referenced components against saved state and both healthy controls; missing links or repair prompts fail.",
+      "Proposed: remeasure point owner, coordinates, route sketch reference and segment topology, coordinates and applicable body count, volume and centre of mass; differences beyond a justified tolerance fail.",
+      "Proposed: independently record source/output hashes and revision-bound manifests; do not claim equality without measurement."
+    ],
+    "driving_edit": [
+      "Change carrier face offset by +11 mm, leaving context radius and size fixed; record original offset.",
+      "Rebuild and inspect point owner, coordinates, route sketch reference and segment topology, placement, reference owners, suppression and diagnostics."
+    ],
+    "recompute": [
+      "Proposed: after rebuild the point X coordinate increases by 11 mm while Y/Z and owner reference remain unchanged, subject to native point semantics.",
+      "Suppress then unsuppress the feature or owning component, rebuild and record diagnostics, references and tree; missing links or unexpected errors differ from healthy controls.",
+      "Save, close and reopen in a fresh process, then remeasure edited state; disconnected route or missing edited feature fails."
+    ],
+    "restore": [
+      "Restore the face offset and rebuild; propose that the point returns to (offset_mm,0,0).",
+      "Save and reopen, and compare geometry, properties, connections, configuration, tree, suppression and diagnostics to original saved observations and healthy controls; restoration remains unverified until measured."
+    ],
+    "evidence": {
+      "measured": [],
+      "proposed": [
+        "No checked-in scope-specific measured evidence was found in the searched research, documentation and recipe-spec sources; all results here are unverified proposals.",
+        "Planner catalogue marks all four stages unverified and its options research axes, not legal combinations.",
+        "Open PR 644 supplies generic discovery/generation; its retained aggregate inventory does not establish per-scope status.",
+        "Bounded alpha and strict lossless acceptance are separate; conversion must not use vendor runtime, network, vendor kernel or donor data.",
+        "Scope and acceptance source: re/solidworks/PlannerCatalog/Sources/FeaturePlan.json, families[id=family:routing], relevant subfeature; it states research axes, not measurements.",
+        "Existing recipe boundary: re/automation/FeatureRecipeSpecs.json, scope.solidworks and recipes; routing is excluded from that file’s stated scope."
+      ]
+    },
+    "unresolved_questions": [
+      "API member unresolved: which UI workflow, document type, product version and routing license author this scope and expose each proposed axis?",
+      "Which proposed ranges and cross-section/bend/fitting combinations are valid; does the vendor reject, clamp or accept a negative section?",
+      "Which actual objects own type, cross section, bend radius, fitting, connection identity, from/to data and length; which axes do not apply?",
+      "Which owner references, frames, units and orientations survive save/reopen, suppression and edit/restore; what tolerances are justified?",
+      "How will revision-bound hashes, healthy controls, fresh-process measurements, donor-free offline conversion, independent holdout and strict lossless qualification be established?",
+      "Open PR 644 provides shared discovery/generation, not this written recipe; how should its pinned inputs and builder classification incorporate this scope without duplicate ownership?",
+      "For Route point, which native objects and observations correspond to point owner, coordinates, route sketch reference and segment topology?",
+      "Can this point be authored on the proposed datum independently, and which context fields are actually point-owned?"
+    ]
+  },
+  "family:routing:route-fitting": {
+    "status": "unverified",
+    "name": "Route fitting",
+    "prerequisites": [
+      "family:assembly",
+      "family:sketch",
+      "family:configuration",
+      "Authorized exclusive research oracle session with compatible routing capabilities and license, and independently authored fixture components; no native access has been used."
+    ],
+    "setup": [
+      "Create a clean assembly and named active configuration; independently author component parts and sketches. Record application build, units, names, constraints and references.",
+      "Catalogue options are research axes, not necessarily intrinsic properties: type, cross section, bend radius, fitting, connection identity, from to data, length, license dependency.",
+      "Use an XY centreline from (0,0,0), first +X tangent L, quarter-circle about (L,R,0) from (L,0,0) to (L+R,R,0), then +Y tangent L ending at (L+R,L+R,0). L=tangent_length_mm and R=bend_radius_mm. Predict length 2L+πR/2 mm; measure whether real fittings change it.",
+      "Use circular section: diameter size, where size=section_size_mm. Author separate 90-degree two-port fitting with port centres at the arc ends and adjacent route segments. Construct compatible parts and references independently, not from vendor-saved files or donor blocks.",
+      "Place the fitting port centres at (L,0,0) and (L+R,R,0), with centreline radius R; observe whether native authoring permits this placement.",
+      "For each example and separately frozen holdout, use a fresh oracle process and healthy controls before and after; capture complete tree, bodies, volume and centre of mass when meaningful, diagnostics, route-specific metrics and revision-bound source/output hashes. A failed control invalidates the batch.",
+      "The oracle may require a license; separately record missing-license diagnostics. Conversion must be offline without CAD runtime, network, vendor kernel or donor data."
+    ],
+    "controls": [
+      {
+        "name": "tangent_length_mm",
+        "unit": "mm",
+        "min": 100,
+        "max": 600,
+        "default": 137,
+        "notes": "Proposed length L of each straight centreline tangent, not a native limit."
+      },
+      {
+        "name": "bend_radius_mm",
+        "unit": "mm",
+        "min": 20,
+        "max": 80,
+        "default": 29,
+        "notes": "Proposed bend centreline radius R, not a native limit."
+      },
+      {
+        "name": "section_size_mm",
+        "unit": "mm",
+        "min": 5,
+        "max": 30,
+        "default": 7,
+        "notes": "Proposed outside diameter or width as defined in setup; not a native limit."
+      }
+    ],
+    "examples": [
+      {
+        "id": "route-fitting-a",
+        "values": {
+          "tangent_length_mm": 137,
+          "bend_radius_mm": 29,
+          "section_size_mm": 7
+        },
+        "why_distinctive": "Small section and short run/offset, using non-round values."
+      },
+      {
+        "id": "route-fitting-b",
+        "values": {
+          "tangent_length_mm": 233,
+          "bend_radius_mm": 43,
+          "section_size_mm": 13
+        },
+        "why_distinctive": "Different middle-scale section, radius and run/offset."
+      },
+      {
+        "id": "route-fitting-c",
+        "values": {
+          "tangent_length_mm": 389,
+          "bend_radius_mm": 61,
+          "section_size_mm": 23
+        },
+        "why_distinctive": "Larger section, radius and run/offset at the same nominal topology."
+      }
+    ],
+    "holdout": {
+      "id": "route-fitting-heldout",
+      "values": {
+        "tangent_length_mm": 317,
+        "bend_radius_mm": 47,
+        "section_size_mm": 17
+      },
+      "why_independent": "Freeze and author independently before inference. Each numeric value differs from all examples and every pairwise midpoint."
+    },
+    "invalid": {
+      "id": "route-fitting-invalid",
+      "values": {
+        "tangent_length_mm": 137,
+        "bend_radius_mm": 29,
+        "section_size_mm": -1
+      },
+      "why_invalid": "Negative section_size_mm is outside the proposed 5–30 mm envelope and cannot specify a positive section."
+    },
+    "expected_refusal": "The proposed recipe validator must reject the negative dimension with an invalid-section diagnostic before mutating or writing output, unlike a healthy positive control. Record actual vendor refusal, clamp, acceptance, warning or crash; behavior is not known.",
+    "saved_observations": [
+      "Proposed: identify the Route fitting node or actual native equivalent, active configuration, unsuppressed state and rebuild diagnostics. A missing node, bad reference or error differs from a healthy control.",
+      "Proposed: record component identity, placement, orientation, port references and connectivity; compare with fixture identities and report missing, reversed or disconnected references.",
+      "Proposed: measure endpoints and length against (0,0,0), (L+R,L+R,0) and 2L+πR/2. Any fitting offsets or behavior changing this require measurement.",
+      "Proposed: record tree, geometry, body count, volume and centre of mass where applicable, references, configuration and warnings. An empty or repaired document is not a healthy result."
+    ],
+    "reopened_observations": [
+      "Proposed: after save, close and fresh-process reopen, compare tree, configuration, suppression, diagnostics and referenced components against saved state and both healthy controls; missing links or repair prompts fail.",
+      "Proposed: remeasure component identity, placement, orientation, port references and connectivity, coordinates and applicable body count, volume and centre of mass; differences beyond a justified tolerance fail.",
+      "Proposed: independently record source/output hashes and revision-bound manifests; do not claim equality without measurement."
+    ],
+    "driving_edit": [
+      "Change only the first tangent to L+11 mm, leaving the second at L and keeping R and section fixed; record original values.",
+      "Rebuild and inspect component identity, placement, orientation, port references and connectivity, placement, reference owners, suppression and diagnostics."
+    ],
+    "recompute": [
+      "Proposed: after rebuild endpoint is (L+R+11,L+R,0) and length is 2L+11+πR/2 mm, subject to native fitting and constraint behavior.",
+      "Suppress then unsuppress the feature or owning component, rebuild and record diagnostics, references and tree; missing links or unexpected errors differ from healthy controls.",
+      "Save, close and reopen in a fresh process, then remeasure edited state; disconnected route or missing edited feature fails."
+    ],
+    "restore": [
+      "Restore the first tangent to L and rebuild; propose that endpoint and length return to (L+R,L+R,0) and 2L+πR/2 mm.",
+      "Save and reopen, and compare geometry, properties, connections, configuration, tree, suppression and diagnostics to original saved observations and healthy controls; restoration remains unverified until measured."
+    ],
+    "evidence": {
+      "measured": [],
+      "proposed": [
+        "No checked-in scope-specific measured evidence was found in the searched research, documentation and recipe-spec sources; all results here are unverified proposals.",
+        "Planner catalogue marks all four stages unverified and its options research axes, not legal combinations.",
+        "Open PR 644 supplies generic discovery/generation; its retained aggregate inventory does not establish per-scope status.",
+        "Bounded alpha and strict lossless acceptance are separate; conversion must not use vendor runtime, network, vendor kernel or donor data.",
+        "Scope and acceptance source: re/solidworks/PlannerCatalog/Sources/FeaturePlan.json, families[id=family:routing], relevant subfeature; it states research axes, not measurements.",
+        "Existing recipe boundary: re/automation/FeatureRecipeSpecs.json, scope.solidworks and recipes; routing is excluded from that file’s stated scope."
+      ]
+    },
+    "unresolved_questions": [
+      "API member unresolved: which UI workflow, document type, product version and routing license author this scope and expose each proposed axis?",
+      "Which proposed ranges and cross-section/bend/fitting combinations are valid; does the vendor reject, clamp or accept a negative section?",
+      "Which actual objects own type, cross section, bend radius, fitting, connection identity, from/to data and length; which axes do not apply?",
+      "Which owner references, frames, units and orientations survive save/reopen, suppression and edit/restore; what tolerances are justified?",
+      "How will revision-bound hashes, healthy controls, fresh-process measurements, donor-free offline conversion, independent holdout and strict lossless qualification be established?",
+      "Open PR 644 provides shared discovery/generation, not this written recipe; how should its pinned inputs and builder classification incorporate this scope without duplicate ownership?",
+      "For Route fitting, which native objects and observations correspond to component identity, placement, orientation, port references and connectivity?"
+    ]
+  },
+  "family:routing:route-flattening": {
+    "status": "unverified",
+    "name": "Route flattening",
+    "prerequisites": [
+      "family:assembly",
+      "family:sketch",
+      "family:configuration",
+      "Authorized exclusive research oracle session with compatible routing capabilities and license, and independently authored fixture components; no native access has been used."
+    ],
+    "setup": [
+      "Create a clean assembly and named active configuration; independently author component parts and sketches. Record application build, units, names, constraints and references.",
+      "Catalogue options are research axes, not necessarily intrinsic properties: type, cross section, bend radius, fitting, connection identity, from to data, length, license dependency.",
+      "Use an XY centreline from (0,0,0), first +X tangent L, quarter-circle about (L,R,0) from (L,0,0) to (L+R,R,0), then +Y tangent L ending at (L+R,L+R,0). L=tangent_length_mm and R=bend_radius_mm. Predict length 2L+πR/2 mm; measure whether real fittings change it.",
+      "Use circular cable jacket: diameter size, where size=section_size_mm. Author two-conductor cable with keyed connectors, followed by a supported flattening operation. Construct compatible parts and references independently, not from vendor-saved files or donor blocks.",
+      "Save the 3D route before flattening; record whether the flat result changes length, connector references, bend representation or slack.",
+      "For each example and separately frozen holdout, use a fresh oracle process and healthy controls before and after; capture complete tree, bodies, volume and centre of mass when meaningful, diagnostics, route-specific metrics and revision-bound source/output hashes. A failed control invalidates the batch.",
+      "The oracle may require a license; separately record missing-license diagnostics. Conversion must be offline without CAD runtime, network, vendor kernel or donor data."
+    ],
+    "controls": [
+      {
+        "name": "tangent_length_mm",
+        "unit": "mm",
+        "min": 100,
+        "max": 600,
+        "default": 137,
+        "notes": "Proposed length L of each straight centreline tangent, not a native limit."
+      },
+      {
+        "name": "bend_radius_mm",
+        "unit": "mm",
+        "min": 20,
+        "max": 80,
+        "default": 29,
+        "notes": "Proposed bend centreline radius R, not a native limit."
+      },
+      {
+        "name": "section_size_mm",
+        "unit": "mm",
+        "min": 5,
+        "max": 30,
+        "default": 7,
+        "notes": "Proposed outside diameter or width as defined in setup; not a native limit."
+      }
+    ],
+    "examples": [
+      {
+        "id": "route-flattening-a",
+        "values": {
+          "tangent_length_mm": 137,
+          "bend_radius_mm": 29,
+          "section_size_mm": 7
+        },
+        "why_distinctive": "Small section and short run/offset, using non-round values."
+      },
+      {
+        "id": "route-flattening-b",
+        "values": {
+          "tangent_length_mm": 233,
+          "bend_radius_mm": 43,
+          "section_size_mm": 13
+        },
+        "why_distinctive": "Different middle-scale section, radius and run/offset."
+      },
+      {
+        "id": "route-flattening-c",
+        "values": {
+          "tangent_length_mm": 389,
+          "bend_radius_mm": 61,
+          "section_size_mm": 23
+        },
+        "why_distinctive": "Larger section, radius and run/offset at the same nominal topology."
+      }
+    ],
+    "holdout": {
+      "id": "route-flattening-heldout",
+      "values": {
+        "tangent_length_mm": 317,
+        "bend_radius_mm": 47,
+        "section_size_mm": 17
+      },
+      "why_independent": "Freeze and author independently before inference. Each numeric value differs from all examples and every pairwise midpoint."
+    },
+    "invalid": {
+      "id": "route-flattening-invalid",
+      "values": {
+        "tangent_length_mm": 137,
+        "bend_radius_mm": 29,
+        "section_size_mm": -1
+      },
+      "why_invalid": "Negative section_size_mm is outside the proposed 5–30 mm envelope and cannot specify a positive section."
+    },
+    "expected_refusal": "The proposed recipe validator must reject the negative dimension with an invalid-section diagnostic before mutating or writing output, unlike a healthy positive control. Record actual vendor refusal, clamp, acceptance, warning or crash; behavior is not known.",
+    "saved_observations": [
+      "Proposed: identify the Route flattening node or actual native equivalent, active configuration, unsuppressed state and rebuild diagnostics. A missing node, bad reference or error differs from a healthy control.",
+      "Proposed: record link to 3D route, flattened node, conductor identities, orientation and length; compare with fixture identities and report missing, reversed or disconnected references.",
+      "Proposed: measure original 3D centreline endpoints and length against (0,0,0), (L+R,L+R,0) and 2L+πR/2, and separately measure flattened length and end identities. Do not assume flattening preserves 3D endpoint coordinates or length.",
+      "Proposed: record tree, geometry, body count, volume and centre of mass where applicable, references, configuration and warnings. An empty or repaired document is not a healthy result."
+    ],
+    "reopened_observations": [
+      "Proposed: after save, close and fresh-process reopen, compare tree, configuration, suppression, diagnostics and referenced components against saved state and both healthy controls; missing links or repair prompts fail.",
+      "Proposed: remeasure link to 3D route, flattened node, conductor identities, orientation and length, coordinates and applicable body count, volume and centre of mass; differences beyond a justified tolerance fail.",
+      "Proposed: independently record source/output hashes and revision-bound manifests; do not claim equality without measurement."
+    ],
+    "driving_edit": [
+      "Change only the first tangent to L+11 mm, leaving the second at L and keeping R and section fixed; record original values.",
+      "Rebuild and inspect link to 3D route, flattened node, conductor identities, orientation and length, placement, reference owners, suppression and diagnostics."
+    ],
+    "recompute": [
+      "Proposed: after rebuild endpoint is (L+R+11,L+R,0) and length is 2L+11+πR/2 mm, subject to native fitting and constraint behavior.",
+      "Suppress then unsuppress the feature or owning component, rebuild and record diagnostics, references and tree; missing links or unexpected errors differ from healthy controls.",
+      "Save, close and reopen in a fresh process, then remeasure edited state; disconnected route or missing edited feature fails."
+    ],
+    "restore": [
+      "Restore the first tangent to L and rebuild; propose that endpoint and length return to (L+R,L+R,0) and 2L+πR/2 mm.",
+      "Save and reopen, and compare geometry, properties, connections, configuration, tree, suppression and diagnostics to original saved observations and healthy controls; restoration remains unverified until measured."
+    ],
+    "evidence": {
+      "measured": [],
+      "proposed": [
+        "No checked-in scope-specific measured evidence was found in the searched research, documentation and recipe-spec sources; all results here are unverified proposals.",
+        "Planner catalogue marks all four stages unverified and its options research axes, not legal combinations.",
+        "Open PR 644 supplies generic discovery/generation; its retained aggregate inventory does not establish per-scope status.",
+        "Bounded alpha and strict lossless acceptance are separate; conversion must not use vendor runtime, network, vendor kernel or donor data.",
+        "Scope and acceptance source: re/solidworks/PlannerCatalog/Sources/FeaturePlan.json, families[id=family:routing], relevant subfeature; it states research axes, not measurements.",
+        "Existing recipe boundary: re/automation/FeatureRecipeSpecs.json, scope.solidworks and recipes; routing is excluded from that file’s stated scope."
+      ]
+    },
+    "unresolved_questions": [
+      "API member unresolved: which UI workflow, document type, product version and routing license author this scope and expose each proposed axis?",
+      "Which proposed ranges and cross-section/bend/fitting combinations are valid; does the vendor reject, clamp or accept a negative section?",
+      "Which actual objects own type, cross section, bend radius, fitting, connection identity, from/to data and length; which axes do not apply?",
+      "Which owner references, frames, units and orientations survive save/reopen, suppression and edit/restore; what tolerances are justified?",
+      "How will revision-bound hashes, healthy controls, fresh-process measurements, donor-free offline conversion, independent holdout and strict lossless qualification be established?",
+      "Open PR 644 provides shared discovery/generation, not this written recipe; how should its pinned inputs and builder classification incorporate this scope without duplicate ownership?",
+      "For Route flattening, which native objects and observations correspond to link to 3D route, flattened node, conductor identities, orientation and length?",
+      "Does flattening preserve or change length, slack, orientation and links back to the 3D route?"
+    ]
+  }
+}

@@ -1,0 +1,424 @@
+{
+  "_meta": {
+    "family": "family:state",
+    "reviewed_file": "/tmp/recipe-drafts/state.draft.json",
+    "inspected_revision": "218701b09e38ac8832d59273a0183dc17b3a5c55",
+    "reviewer": "Hoplite independent state reviewer"
+  },
+  "family:state:feature-order": {
+    "verdict": "needs_fix",
+    "findings": [
+      {
+        "field": "setup; driving_edit; recompute; restore",
+        "severity": "P1",
+        "issue": "The source is authored and saved but conversion and output reopening are not explicit; the ordered edit, rebuild and restore are not required to target the converted output in the target application.",
+        "suggested_fix": "Convert the saved source offline, record source/output identities, reopen the output in a fresh target-application process between matching healthy controls, and perform all stated state, geometry, edit, rebuild and restore checks on that output. Record unsupported input or conversion as an explicit refusal, not a pass."
+      },
+      {
+        "field": "saved_observations; reopened_observations; recompute; restore",
+        "severity": "P2",
+        "issue": "Geometry and state comparisons do not define quantitative tolerances or complete phase-specific measurements.",
+        "suggested_fix": "Adopt the proposed measurement definitions at saved, reopened, edited and restored checkpoints, comparing the converted output against independent matching controls."
+      },
+      {
+        "field": "examples; holdout; setup",
+        "severity": "P2",
+        "issue": "CD and CD-return share a final ordered tree, as do DC and DC-return; prior UI histories alone are not proven to survive as distinct saved states.",
+        "suggested_fix": "Treat return histories as transition probes, and use three examples and an independent holdout with genuinely distinct observable saved model states or demonstrate what persisted information distinguishes each history."
+      }
+    ],
+    "measurement_definitions": [
+      {
+        "quantity": "body count and state/graph mismatches",
+        "unit": "count",
+        "tolerance": 0,
+        "expected": "one body; exact recorded order and support edges"
+      },
+      {
+        "quantity": "volume",
+        "unit": "mm^3",
+        "tolerance": 0.001,
+        "expected": "300*w-60 saved/restored; 300*(w+2)-60 after rebuild"
+      },
+      {
+        "quantity": "bounding box coordinates and center-of-mass components",
+        "unit": "mm",
+        "tolerance": 0.00001,
+        "expected": "box [0,0,0] to [w,30,13], or [w+2,30,13] after edit; COM versus matching independent control"
+      },
+      {
+        "quantity": "width",
+        "unit": "mm",
+        "tolerance": 0.00001,
+        "expected": "w before edit, w+2 after rebuild, w after restore"
+      }
+    ]
+  },
+  "family:state:suppression": {
+    "verdict": "needs_fix",
+    "findings": [
+      {
+        "field": "setup; driving_edit; recompute; restore",
+        "severity": "P1",
+        "issue": "The source is authored and saved but conversion and output reopening are not explicit; the ordered edit, rebuild and restore are not required to target the converted output in the target application.",
+        "suggested_fix": "Convert the saved source offline, record source/output identities, reopen the output in a fresh target-application process between matching healthy controls, and perform all stated state, geometry, edit, rebuild and restore checks on that output. Record unsupported input or conversion as an explicit refusal, not a pass."
+      },
+      {
+        "field": "saved_observations; reopened_observations; recompute; restore",
+        "severity": "P2",
+        "issue": "Geometry and state comparisons do not define quantitative tolerances or complete phase-specific measurements.",
+        "suggested_fix": "Adopt the proposed measurement definitions at saved, reopened, edited and restored checkpoints, comparing the converted output against independent matching controls."
+      },
+      {
+        "field": "restore",
+        "severity": "P2",
+        "issue": "The unsuppress/resuppress check has no intermediate or final rebuild or state and geometry readback, so it cannot establish live suppression or restoration.",
+        "suggested_fix": "Unsuppress each originally suppressed operation, rebuild and measure its state and corresponding volume, then restore the original states, rebuild and compare against baseline."
+      }
+    ],
+    "measurement_definitions": [
+      {
+        "quantity": "body count and state/graph mismatches",
+        "unit": "count",
+        "tolerance": 0,
+        "expected": "one body; exact named configuration and C/D suppression bits"
+      },
+      {
+        "quantity": "volume",
+        "unit": "mm^3",
+        "tolerance": 0.001,
+        "expected": "none 300*w-60, C-only 300*w+60, D-only 300*w-120, both 300*w; replace w by w+2 after edit"
+      },
+      {
+        "quantity": "bounding box coordinates and center-of-mass components",
+        "unit": "mm",
+        "tolerance": 0.00001,
+        "expected": "box [0,0,0] to [w,30,13] if D active, otherwise [w,30,10]; use w+2 after edit; COM versus same-state control"
+      },
+      {
+        "quantity": "width",
+        "unit": "mm",
+        "tolerance": 0.00001,
+        "expected": "w before edit, w+2 after rebuild, w after restore"
+      }
+    ]
+  },
+  "family:state:rollback": {
+    "verdict": "needs_fix",
+    "findings": [
+      {
+        "field": "setup; driving_edit; recompute; restore",
+        "severity": "P1",
+        "issue": "The source is authored and saved but conversion and output reopening are not explicit; the ordered edit, rebuild and restore are not required to target the converted output in the target application.",
+        "suggested_fix": "Convert the saved source offline, record source/output identities, reopen the output in a fresh target-application process between matching healthy controls, and perform all stated state, geometry, edit, rebuild and restore checks on that output. Record unsupported input or conversion as an explicit refusal, not a pass."
+      },
+      {
+        "field": "saved_observations; reopened_observations; recompute; restore",
+        "severity": "P2",
+        "issue": "Geometry and state comparisons do not define quantitative tolerances or complete phase-specific measurements.",
+        "suggested_fix": "Adopt the proposed measurement definitions at saved, reopened, edited and restored checkpoints, comparing the converted output against independent matching controls."
+      },
+      {
+        "field": "saved_observations; reopened_observations; recompute",
+        "severity": "P2",
+        "issue": "Center of mass and bounds are undefined with no body before B, and a zero-body rollback case cannot establish application-usable output.",
+        "suggested_fix": "Mark mass properties and bounds not applicable for zero bodies; use it as a negative or unsupported probe, not application-usable acceptance."
+      },
+      {
+        "field": "setup; reopened_observations",
+        "severity": "P2",
+        "issue": "Save or reopen may normalize the bar but the recipe does not require the requested rollback state to survive before scoring the case.",
+        "suggested_fix": "Compare requested, saved and reopened bar positions and active nodes exactly; classify rejected or normalized state as unsupported/unverified."
+      }
+    ],
+    "measurement_definitions": [
+      {
+        "quantity": "body count and state/graph mismatches",
+        "unit": "count",
+        "tolerance": 0,
+        "expected": "0 bodies before B, otherwise 1; exact requested and observed bar positions"
+      },
+      {
+        "quantity": "volume",
+        "unit": "mm^3",
+        "tolerance": 0.001,
+        "expected": "after B 300*w, after C 300*w-120, end 300*w-60; use w+2 after edit; before B not applicable"
+      },
+      {
+        "quantity": "bounding box coordinates and center-of-mass components",
+        "unit": "mm",
+        "tolerance": 0.00001,
+        "expected": "before B not applicable; otherwise [0,0,0] to [w,30,10] after B/C or [w,30,13] at end, using w+2 after edit; COM versus matching control"
+      },
+      {
+        "quantity": "width",
+        "unit": "mm",
+        "tolerance": 0.00001,
+        "expected": "w, w+2, w when B is accessible"
+      }
+    ]
+  },
+  "family:state:frozen-features": {
+    "verdict": "needs_fix",
+    "findings": [
+      {
+        "field": "setup; driving_edit; recompute; restore",
+        "severity": "P1",
+        "issue": "The source is authored and saved but conversion and output reopening are not explicit; the ordered edit, rebuild and restore are not required to target the converted output in the target application.",
+        "suggested_fix": "Convert the saved source offline, record source/output identities, reopen the output in a fresh target-application process between matching healthy controls, and perform all stated state, geometry, edit, rebuild and restore checks on that output. Record unsupported input or conversion as an explicit refusal, not a pass."
+      },
+      {
+        "field": "saved_observations; reopened_observations; recompute; restore",
+        "severity": "P2",
+        "issue": "Geometry and state comparisons do not define quantitative tolerances or complete phase-specific measurements.",
+        "suggested_fix": "Adopt the proposed measurement definitions at saved, reopened, edited and restored checkpoints, comparing the converted output against independent matching controls."
+      },
+      {
+        "field": "driving_edit; recompute",
+        "severity": "P2",
+        "issue": "The none control does not freeze B; an accepted or deferred frozen edit may already set the target width, but the recipe does not guarantee and check exactly one +2 mm edit.",
+        "suggested_fix": "Read back width and freeze indicators before and after the attempt; edit directly for none, otherwise record refusal/defer/accept, unfreeze as needed, set absolute width w+2 once and rebuild."
+      }
+    ],
+    "measurement_definitions": [
+      {
+        "quantity": "body count and state/graph mismatches",
+        "unit": "count",
+        "tolerance": 0,
+        "expected": "one body; exact boundary and per-feature frozen indicators"
+      },
+      {
+        "quantity": "volume",
+        "unit": "mm^3",
+        "tolerance": 0.001,
+        "expected": "300*w-60 saved/restored; 300*(w+2)-60 after unfreeze and successful rebuild"
+      },
+      {
+        "quantity": "bounding box coordinates and center-of-mass components",
+        "unit": "mm",
+        "tolerance": 0.00001,
+        "expected": "box [0,0,0] to [w,30,13], or [w+2,30,13] after successful edit; COM versus matching control"
+      },
+      {
+        "quantity": "width",
+        "unit": "mm",
+        "tolerance": 0.00001,
+        "expected": "capture actual attempted edit outcome; w+2 after unfreeze, w after restore"
+      }
+    ]
+  },
+  "family:state:rebuild-state": {
+    "verdict": "needs_fix",
+    "findings": [
+      {
+        "field": "setup; driving_edit; recompute; restore",
+        "severity": "P1",
+        "issue": "The source is authored and saved but conversion and output reopening are not explicit; the ordered edit, rebuild and restore are not required to target the converted output in the target application.",
+        "suggested_fix": "Convert the saved source offline, record source/output identities, reopen the output in a fresh target-application process between matching healthy controls, and perform all stated state, geometry, edit, rebuild and restore checks on that output. Record unsupported input or conversion as an explicit refusal, not a pass."
+      },
+      {
+        "field": "saved_observations; reopened_observations; recompute; restore",
+        "severity": "P2",
+        "issue": "Geometry and state comparisons do not define quantitative tolerances or complete phase-specific measurements.",
+        "suggested_fix": "Adopt the proposed measurement definitions at saved, reopened, edited and restored checkpoints, comparing the converted output against independent matching controls."
+      },
+      {
+        "field": "setup",
+        "severity": "P2",
+        "issue": "After establishing pending by the width-2 to width edit without rebuild, the next step says to set the intended width, risking another edit or rebuild.",
+        "suggested_fix": "Set all other dimensions first, capture width-2 and clean geometry, perform the single final edit to width without another set/rebuild, then observe and save; classify automatic rebuild or normalization separately."
+      },
+      {
+        "field": "saved_observations; reopened_observations",
+        "severity": "P2",
+        "issue": "Pending or failed geometry is not guaranteed to correspond to the requested width and may be absent.",
+        "suggested_fix": "Record actual pre/post-save dimension, body availability, geometry and diagnostics; compare only present quantities to corresponding controls and classify unsupported conversions explicitly."
+      }
+    ],
+    "measurement_definitions": [
+      {
+        "quantity": "body count and state/graph mismatches",
+        "unit": "count",
+        "tolerance": 0,
+        "expected": "record actual body count, dirty/suppression/diagnostic states before and after save; one body for clean or suppressed C"
+      },
+      {
+        "quantity": "volume",
+        "unit": "mm^3",
+        "tolerance": 0.001,
+        "expected": "clean 300*w-60, suppressed C 300*w+60; repaired edited 300*(w+2)-60; pending/failed compare observed body if present without assuming a formula"
+      },
+      {
+        "quantity": "bounding box coordinates and center-of-mass components",
+        "unit": "mm",
+        "tolerance": 0.00001,
+        "expected": "compare each present body against a matching independent control; when no body exists, bounds and COM are not applicable"
+      },
+      {
+        "quantity": "width",
+        "unit": "mm",
+        "tolerance": 0.00001,
+        "expected": "pending starts at w-2 and requests w; after repair/edit w+2; restore actual original scenario"
+      }
+    ]
+  },
+  "family:state:feature-errors-and-warnings": {
+    "verdict": "needs_fix",
+    "findings": [
+      {
+        "field": "setup; driving_edit; recompute; restore",
+        "severity": "P1",
+        "issue": "The source is authored and saved but conversion and output reopening are not explicit; the ordered edit, rebuild and restore are not required to target the converted output in the target application.",
+        "suggested_fix": "Convert the saved source offline, record source/output identities, reopen the output in a fresh target-application process between matching healthy controls, and perform all stated state, geometry, edit, rebuild and restore checks on that output. Record unsupported input or conversion as an explicit refusal, not a pass."
+      },
+      {
+        "field": "saved_observations; reopened_observations; recompute; restore",
+        "severity": "P2",
+        "issue": "Geometry and state comparisons do not define quantitative tolerances or complete phase-specific measurements.",
+        "suggested_fix": "Adopt the proposed measurement definitions at saved, reopened, edited and restored checkpoints, comparing the converted output against independent matching controls."
+      },
+      {
+        "field": "setup; holdout; restore",
+        "severity": "P2",
+        "issue": "The missing-support holdout deletes a disposable plane supporting C, but the shared setup only creates one common support plane and never creates or assigns the disposable C-only plane. Setup also sets width before a condition only after already instructing it to be induced.",
+        "suggested_fix": "Create and name a separate C-only plane, bind C to it while preserving a repair plane, set width before any fault, then delete the disposable plane; record cascade/refusal and recreate the fault on restore."
+      },
+      {
+        "field": "saved_observations; reopened_observations",
+        "severity": "P2",
+        "issue": "Diagnostic counts and absent geometry lack criteria; a reproducible warning-generating case is not established.",
+        "suggested_fix": "Capture actual errors and warnings and absent geometry distinctly against a healthy control; keep warning coverage unverified until a reproducible warning is observed."
+      }
+    ],
+    "measurement_definitions": [
+      {
+        "quantity": "body count and state/graph mismatches",
+        "unit": "count",
+        "tolerance": 0,
+        "expected": "record actual body count, errors, warnings, nodes and references; repaired state one body and no feature error"
+      },
+      {
+        "quantity": "volume",
+        "unit": "mm^3",
+        "tolerance": 0.001,
+        "expected": "repaired edited 300*(w+2)-60; in failure states compare available measurements to saved state and healthy control without assuming a shape"
+      },
+      {
+        "quantity": "bounding box coordinates and center-of-mass components",
+        "unit": "mm",
+        "tolerance": 0.00001,
+        "expected": "repaired box [0,0,0] to [w+2,30,13] and COM versus repaired control; if no body, not applicable"
+      },
+      {
+        "quantity": "width",
+        "unit": "mm",
+        "tolerance": 0.00001,
+        "expected": "w before fault, w+2 after repair/edit, w before recreating original fault"
+      }
+    ]
+  },
+  "family:state:parent-child-dependencies": {
+    "verdict": "needs_fix",
+    "findings": [
+      {
+        "field": "setup; driving_edit; recompute; restore",
+        "severity": "P1",
+        "issue": "The source is authored and saved but conversion and output reopening are not explicit; the ordered edit, rebuild and restore are not required to target the converted output in the target application.",
+        "suggested_fix": "Convert the saved source offline, record source/output identities, reopen the output in a fresh target-application process between matching healthy controls, and perform all stated state, geometry, edit, rebuild and restore checks on that output. Record unsupported input or conversion as an explicit refusal, not a pass."
+      },
+      {
+        "field": "saved_observations; reopened_observations; recompute; restore",
+        "severity": "P2",
+        "issue": "Geometry and state comparisons do not define quantitative tolerances or complete phase-specific measurements.",
+        "suggested_fix": "Adopt the proposed measurement definitions at saved, reopened, edited and restored checkpoints, comparing the converted output against independent matching controls."
+      },
+      {
+        "field": "setup",
+        "severity": "P2",
+        "issue": "The setup builds B, C and D before selecting supports and does not explicitly save; it is unclear whether supports are assigned during construction or reattachment, and no saved artifact is specified for conversion.",
+        "suggested_fix": "Create B and datum planes first, then create C and D directly on the selected plane or face in order, record exact face identities and edges, rebuild and save before conversion; record blocked selection without substitution."
+      },
+      {
+        "field": "saved_observations; reopened_observations",
+        "severity": "P2",
+        "issue": "Reference comparison has no explicit stable matching rule.",
+        "suggested_fix": "Compare semantic owner, support and body edges to source/control and capture persistent-identity remapping rather than relying on display names alone."
+      }
+    ],
+    "measurement_definitions": [
+      {
+        "quantity": "body count and state/graph mismatches",
+        "unit": "count",
+        "tolerance": 0,
+        "expected": "one body; exact semantic support and producer edges and order"
+      },
+      {
+        "quantity": "volume",
+        "unit": "mm^3",
+        "tolerance": 0.001,
+        "expected": "300*w-60 saved/restored; 300*(w+2)-60 after edit"
+      },
+      {
+        "quantity": "bounding box coordinates and center-of-mass components",
+        "unit": "mm",
+        "tolerance": 0.00001,
+        "expected": "box [0,0,0] to [w,30,13] or [w+2,30,13] after edit; COM versus matching control"
+      },
+      {
+        "quantity": "width",
+        "unit": "mm",
+        "tolerance": 0.00001,
+        "expected": "w before edit, w+2 after rebuild, w after restore"
+      }
+    ]
+  },
+  "family:state:feature-folders": {
+    "verdict": "needs_fix",
+    "findings": [
+      {
+        "field": "setup; driving_edit; recompute; restore",
+        "severity": "P1",
+        "issue": "The source is authored and saved but conversion and output reopening are not explicit; the ordered edit, rebuild and restore are not required to target the converted output in the target application.",
+        "suggested_fix": "Convert the saved source offline, record source/output identities, reopen the output in a fresh target-application process between matching healthy controls, and perform all stated state, geometry, edit, rebuild and restore checks on that output. Record unsupported input or conversion as an explicit refusal, not a pass."
+      },
+      {
+        "field": "saved_observations; reopened_observations; recompute; restore",
+        "severity": "P2",
+        "issue": "Geometry and state comparisons do not define quantitative tolerances or complete phase-specific measurements.",
+        "suggested_fix": "Adopt the proposed measurement definitions at saved, reopened, edited and restored checkpoints, comparing the converted output against independent matching controls."
+      },
+      {
+        "field": "examples; setup",
+        "severity": "P2",
+        "issue": "The empty-folder example may be unavailable or normalized; refusal is recorded but it is still counted among the three distinctive cases.",
+        "suggested_fix": "If the target cannot save and reopen an empty folder, mark the probe unsupported and add another genuinely distinct observable supported folder configuration, keeping an independent holdout."
+      }
+    ],
+    "measurement_definitions": [
+      {
+        "quantity": "body count and state/graph mismatches",
+        "unit": "count",
+        "tolerance": 0,
+        "expected": "one body; exact ordered folder members, folder identity and operation references"
+      },
+      {
+        "quantity": "volume",
+        "unit": "mm^3",
+        "tolerance": 0.001,
+        "expected": "300*w-60 saved/restored; 300*(w+2)-60 after edit"
+      },
+      {
+        "quantity": "bounding box coordinates and center-of-mass components",
+        "unit": "mm",
+        "tolerance": 0.00001,
+        "expected": "box [0,0,0] to [w,30,13] or [w+2,30,13] after edit; COM versus matching control"
+      },
+      {
+        "quantity": "width",
+        "unit": "mm",
+        "tolerance": 0.00001,
+        "expected": "w before edit, w+2 after rebuild, w after restore"
+      }
+    ]
+  }
+}

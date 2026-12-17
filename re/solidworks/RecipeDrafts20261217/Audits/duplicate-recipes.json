@@ -1,0 +1,876 @@
+{
+  "_meta": {
+    "task": "duplicate recipe detection",
+    "inspected_revision": "218701b09e38ac8832d59273a0183dc17b3a5c55",
+    "catalogue_sha256": "4df47bdadbf583e8507d2746b4ffdc9e248d43116b1a74cb9c2fd74aae1448b1",
+    "method": "Read-only rg -l -i recipe inventory over JSON/Python in the requested trees; compared written IDs and entry strings, exact build arrays, equal non-empty parameter maps within SOLIDWORKS families, campaign plan copies and all catalogue names case-insensitively; investigated selected alias and split candidates. JSON paths are zero-indexed; Python sources use symbol/line references.",
+    "limitations": [
+      "Inventory is a text search, not deep semantic review of every matching file; detailed sources are listed separately.",
+      "Near-duplicate and alias detection is heuristic, not exhaustive semantic equivalence; catalogue option domains are unverified.",
+      "Matching scalar values or prose does not prove leakage: capture hashes, execution, authorship, derivation and cross-vendor independence remain unverified.",
+      "Only specified trees and selected documentation were searched; other sources, live CAD and private captures were not audited.",
+      "Written recipes do not establish CAD acceptance or product support."
+    ]
+  },
+  "coverage": {
+    "searched_directories": [
+      "re/automation",
+      "re/solidworks",
+      "re/CadCampaign20261204",
+      "re/CadCampaignFusionBuilders",
+      "re/CadCampaignReferenceBuilders"
+    ],
+    "matched_file_count": 454,
+    "matched_files": [
+      "re/CadCampaign20261204/CapturePlan.json",
+      "re/CadCampaign20261204/DeliveryPlanning/ArtifactIndex.json",
+      "re/CadCampaign20261204/FusionActTail/Admission/Evidence/SourcePins.json",
+      "re/CadCampaign20261204/FusionActTail/Evidence/SourcePins.json",
+      "re/CadCampaign20261204/FusionActTail/NativeContrast/Evidence/SourcePins.json",
+      "re/CadCampaign20261204/FusionActTail/OwnerBoundary/Evidence/ScaleProposalProbe.json",
+      "re/CadCampaign20261204/FusionActTail/OwnerBoundary/Evidence/SourcePins.json",
+      "re/CadCampaign20261204/FusionCurvedSemantics/Evidence/AxialReport.json",
+      "re/CadCampaign20261204/FusionCurvedSemantics/InputScope.json",
+      "re/CadCampaign20261204/FusionHoleSemantics/CheckContradictions.py",
+      "re/CadCampaign20261204/FusionHoleSemantics/Evidence/Report.json",
+      "re/CadCampaign20261204/FusionHoleSemantics/Evidence/SourcePins.json",
+      "re/CadCampaign20261204/FusionHoleSemantics/IntentProposal/AuditIntent.py",
+      "re/CadCampaign20261204/FusionHoleSemantics/IntentProposal/Implementation/Evidence/ProcessChecks.json",
+      "re/CadCampaign20261204/FusionHoleSemantics/IntentProposal/Implementation/IntentReport.json",
+      "re/CadCampaign20261204/FusionHoleSemantics/IntentProposal/Implementation/OwnedFiles.json",
+      "re/CadCampaign20261204/FusionHoleSemantics/IntentProposal/Implementation/SemanticSummary.json",
+      "re/CadCampaign20261204/FusionHoleSemantics/IntentProposal/Implementation/SourcePins.json",
+      "re/CadCampaign20261204/FusionHoleSemantics/IntentProposal/Implementation/VerifyIntent.py",
+      "re/CadCampaign20261204/FusionHoleSemantics/IntentProposal/ModelFields.json",
+      "re/CadCampaign20261204/FusionHoleSemantics/IntentProposal/Native/GetterCorrelation.json",
+      "re/CadCampaign20261204/FusionHoleSemantics/IntentProposal/Native/HoleGetterReport.json",
+      "re/CadCampaign20261204/FusionHoleSemantics/IntentProposal/Native/OriginalGetterCorrelation.json",
+      "re/CadCampaign20261204/FusionHoleSemantics/IntentProposal/Native/VerifyGetters.py",
+      "re/CadCampaign20261204/FusionHoleSemantics/IntentProposal/ProposedPaths.json",
+      "re/CadCampaign20261204/FusionHoleSemantics/IntentProposal/Register.json",
+      "re/CadCampaign20261204/FusionHoleSemantics/NativeTruth.json",
+      "re/CadCampaign20261204/FusionHoleSemantics/ResolveHoleSupport.py",
+      "re/CadCampaign20261204/FusionHoleSemantics/Verify.py",
+      "re/CadCampaign20261204/FusionMoveSemantics/EnumRepair/SemanticReport.json",
+      "re/CadCampaign20261204/FusionMoveSemantics/EnumRepair/SourcePins.json",
+      "re/CadCampaign20261204/FusionMoveSemantics/Evidence/MoveBodyBaseline.Document.json",
+      "re/CadCampaign20261204/FusionMoveSemantics/Evidence/MoveBodyEditDxMm.Document.json",
+      "re/CadCampaign20261204/FusionMoveSemantics/Evidence/NativeTruth.json",
+      "re/CadCampaign20261204/FusionMoveSemantics/Evidence/SemanticReport.json",
+      "re/CadCampaign20261204/FusionMoveSemantics/Evidence/SourcePins.json",
+      "re/CadCampaign20261204/FusionMoveSemantics/StrictGate/MoveBodyBaseline.StrictDocument.json",
+      "re/CadCampaign20261204/FusionMoveSemantics/StrictGate/SourcePins.json",
+      "re/CadCampaign20261204/FusionMoveSemantics/StrictGate/StrictSemanticReport.json",
+      "re/CadCampaign20261204/FusionMoveSemantics/StrictGate/VerifyStrict.py",
+      "re/CadCampaign20261204/FusionMoveSemantics/VerifyMove.py",
+      "re/CadCampaign20261204/FusionNative/CircularScaleVerification.json",
+      "re/CadCampaign20261204/FusionNative/CurrentResearch/ExecutedHoldoutProbe.py",
+      "re/CadCampaign20261204/FusionNative/CurrentResearch/HoldoutModeProbe.json",
+      "re/CadCampaign20261204/FusionNative/HoldoutWorkflowProposal/InspectedSourcePins.json",
+      "re/CadCampaign20261204/FusionNative/HoldoutWorkflowProposal/KnownResearchCases.json",
+      "re/CadCampaign20261204/FusionNative/HoldoutWorkflowProposal/OwnedFiles.json",
+      "re/CadCampaign20261204/FusionNative/HoldoutWorkflowProposal/Proposal.json",
+      "re/CadCampaign20261204/FusionNative/HoldoutWorkflowProposal/ProposedPaths.json",
+      "re/CadCampaign20261204/FusionNative/MirrorVerification.json",
+      "re/CadCampaign20261204/FusionNative/OffsetVerification.json",
+      "re/CadCampaign20261204/FusionNative/PatternMoveVerification.json",
+      "re/CadCampaign20261204/FusionNative/PhaseVerification.json",
+      "re/CadCampaign20261204/FusionOperations/DecodeOperations.py",
+      "re/CadCampaign20261204/FusionOperations/Evidence/MirrorBodyBaseline.Semantics.json",
+      "re/CadCampaign20261204/FusionOperations/Evidence/MirrorBodyEditSeedWidthMm.Semantics.json",
+      "re/CadCampaign20261204/FusionOperations/Evidence/MoveBodyBaseline.Semantics.json",
+      "re/CadCampaign20261204/FusionOperations/Evidence/MoveBodyEditDxMm.Semantics.json",
+      "re/CadCampaign20261204/FusionOperations/Evidence/OffsetFaceBaseline.Semantics.json",
+      "re/CadCampaign20261204/FusionOperations/Evidence/OffsetFaceEditDistanceMm.Semantics.json",
+      "re/CadCampaign20261204/FusionOperations/Evidence/PatternCircularBaseline.Semantics.json",
+      "re/CadCampaign20261204/FusionOperations/Evidence/PatternCircularEditCount.Semantics.json",
+      "re/CadCampaign20261204/FusionOperations/Evidence/PatternLinearBaseline.Semantics.json",
+      "re/CadCampaign20261204/FusionOperations/Evidence/PatternLinearEditCount.Semantics.json",
+      "re/CadCampaign20261204/FusionOperations/Evidence/SemanticReport.json",
+      "re/CadCampaign20261204/FusionOperations/GroundTruth.json",
+      "re/CadCampaign20261204/FusionScaleSemantics/Decode.py",
+      "re/CadCampaign20261204/FusionScaleSemantics/Evidence/ScaleBodyBaseline.json",
+      "re/CadCampaign20261204/FusionScaleSemantics/Evidence/ScaleBodyEditScaleFactor.json",
+      "re/CadCampaign20261204/FusionScaleSemantics/NativeTruth.json",
+      "re/CadCampaign20261204/FusionScaleSemantics/SchemaNativeTruth.json",
+      "re/CadCampaign20261204/FusionScaleSemantics/StrictGate/SourcePins.json",
+      "re/CadCampaign20261204/FusionScaleSemantics/StrictGate/StrictSemanticReport.json",
+      "re/CadCampaign20261204/FusionScaleSemantics/StrictGate/VerifyStrict.py",
+      "re/CadCampaign20261204/FusionSeedSemantics/Evidence/Inspection.json",
+      "re/CadCampaign20261204/FusionSeedSemantics/Evidence/SourcePins.json",
+      "re/CadCampaign20261204/FusionSeedSemantics/InputScope.json",
+      "re/CadCampaign20261204/FusionSeedSemantics/InspectSeeds.py",
+      "re/CadCampaign20261204/FusionSelectionSemantics/ArtifactIndex.json",
+      "re/CadCampaign20261204/FusionSelectionSemantics/Evidence/Report.json",
+      "re/CadCampaign20261204/FusionSelectionSemantics/Evidence/SourcePins.json",
+      "re/CadCampaign20261204/FusionSelectionSemantics/ResolveSelection.py",
+      "re/CadCampaign20261204/FusionSelectionSemantics/Verify.py",
+      "re/CadCampaign20261204/FusionSemantics/Correlate.py",
+      "re/CadCampaign20261204/FusionSemantics/Evidence/CorrelationReport.json",
+      "re/CadCampaign20261204/FusionSemantics/GroundTruth.json",
+      "re/CadCampaign20261204/LatestScopeProgress.json",
+      "re/CadCampaign20261204/ProfileRegions/InspectMeasurements.py",
+      "re/CadCampaign20261204/ProfileRegions/MeasuredProfileStates.json",
+      "re/CadCampaign20261204/ProjectProgress.json",
+      "re/CadCampaign20261204/ReferenceNative/LifetimeDiagnostics/A56Negative.json",
+      "re/CadCampaign20261204/ReferenceNative/Window1919/CaseSummary.json",
+      "re/CadCampaign20261204/ReferenceNative/Window1919/CenterOfMassFailure.json",
+      "re/CadCampaign20261204/ReferenceNative/Window1919/CenterOfMassSavedType.json",
+      "re/CadCampaign20261204/ReferenceNative/Window1919/MatrixVerification.json",
+      "re/CadCampaign20261204/ScopeMatrix.json",
+      "re/CadCampaign20261204/SelectedRecipePlan.json",
+      "re/CadCampaign20261204/SemanticDelivery/Evidence/InitialAssembly/PrecommitChecks.json",
+      "re/CadCampaign20261204/SemanticDelivery/Evidence/PrecommitChecks.json",
+      "re/CadCampaign20261204/SemanticDelivery/Evidence/SourceRepair/PrecommitChecks.json",
+      "re/CadCampaign20261204/SemanticDelivery/SourceAssembly.json",
+      "re/CadCampaign20261204/SolidWorksBidirectionalSemantics/Evidence/Report.json",
+      "re/CadCampaign20261204/SolidWorksBidirectionalSemantics/InputScope.json",
+      "re/CadCampaign20261204/SolidWorksBidirectionalSemantics/NativeTruth.json",
+      "re/CadCampaign20261204/SolidWorksBidirectionalSemantics/SourcePins.json",
+      "re/CadCampaign20261204/SolidWorksBidirectionalSemantics/Verify.py",
+      "re/CadCampaign20261204/SolidWorksBossGeometry/Evidence/Report.json",
+      "re/CadCampaign20261204/SolidWorksBossGeometry/Evidence/Summary.json",
+      "re/CadCampaign20261204/SolidWorksBossGeometry/InputScope.json",
+      "re/CadCampaign20261204/SolidWorksBossGeometry/ReaderPins.json",
+      "re/CadCampaign20261204/SolidWorksBossGeometry/VerifyGeometry.py",
+      "re/CadCampaign20261204/SolidWorksCutSemantics/Evidence/BaselineReport.json",
+      "re/CadCampaign20261204/SolidWorksCutSemantics/Evidence/RepairedReport.json",
+      "re/CadCampaign20261204/SolidWorksCutSemantics/Evidence/SourcePins.json",
+      "re/CadCampaign20261204/SolidWorksCutSemantics/InputScope.json",
+      "re/CadCampaign20261204/SolidWorksCutSemantics/NativeTruth.json",
+      "re/CadCampaign20261204/SolidWorksOffsetPlaneSemantics/BoundIntent/ReaderPinsFinal.json",
+      "re/CadCampaign20261204/SolidWorksOffsetPlaneSemantics/BoundIntent/Source3TestPins.json",
+      "re/CadCampaign20261204/SolidWorksOffsetPlaneSemantics/Evidence/ExistingDiscoveryInventory.json",
+      "re/CadCampaign20261204/SolidWorksOffsetPlaneSemantics/Production/Candidate5/PriorReaderPins.json",
+      "re/CadCampaign20261204/SolidWorksOffsetPlaneSemantics/Production/Candidate5/ReaderPins.json",
+      "re/CadCampaign20261204/SolidWorksOffsetPlaneSemantics/Production/ReaderPins.json",
+      "re/CadCampaign20261204/SolidWorksRectangleSemantics/Evidence/BaselineReport.json",
+      "re/CadCampaign20261204/SolidWorksRectangleSemantics/Evidence/RepairedReport.json",
+      "re/CadCampaign20261204/SolidWorksRectangleSemantics/Evidence/SourcePins.json",
+      "re/CadCampaign20261204/SolidWorksRectangleSemantics/InputScope.json",
+      "re/CadCampaign20261204/SolidWorksRectangleSemantics/NativeTruth.json",
+      "re/CadCampaign20261204/SolidWorksResume/Batch1Verification.json",
+      "re/CadCampaign20261204/SolidWorksResume/Batch2Verification.json",
+      "re/CadCampaign20261204/SolidWorksResume/Batch3Verification.json",
+      "re/CadCampaign20261204/SolidWorksResume/HistoricalFailures.json",
+      "re/CadCampaign20261204/SolidWorksResume/TerminalState.json",
+      "re/CadCampaign20261204/SolidWorksResume/UpToProfileRefusal.json",
+      "re/CadCampaign20261204/SolidWorksSemantics/Correlate.py",
+      "re/CadCampaign20261204/SolidWorksSemantics/Evidence/RepairedIntent.json",
+      "re/CadCampaign20261204/SolidWorksSemantics/Evidence/RepairedSummary.json",
+      "re/CadCampaign20261204/SolidWorksSemantics/InputScope.json",
+      "re/CadCampaign20261204/SolidWorksSemantics/NativeTruth.json",
+      "re/CadCampaign20261204/SolidWorksSemantics/SourcePins.json",
+      "re/CadCampaign20261204/SolidWorksThinSemantics/InputScope.json",
+      "re/CadCampaign20261204/SolidWorksThinSemantics/InspectProfileOwners.py",
+      "re/CadCampaign20261204/SolidWorksThinSemantics/InspectThin.py",
+      "re/CadCampaign20261204/SolidWorksThinSemantics/Loader/Evidence/Closure.json",
+      "re/CadCampaign20261204/SolidWorksThinSemantics/Loader/InspectControlRoster.py",
+      "re/CadCampaign20261204/SolidWorksThinSemantics/Loader/ProbeClosedGraph.py",
+      "re/CadCampaign20261204/SolidWorksThinSemantics/Loader/Production/AuditPrivateStreams.py",
+      "re/CadCampaign20261204/SolidWorksThinSemantics/Loader/Production/ClassifyPrivatePaths.py",
+      "re/CadCampaign20261204/SolidWorksThinSemantics/Loader/Production/InitialReaderPins.json",
+      "re/CadCampaign20261204/SolidWorksThinSemantics/Loader/Production/ReaderPins.json",
+      "re/CadCampaign20261204/SolidWorksThinSemantics/Loader/Production/RootVerification/IntegratedReport.json",
+      "re/CadCampaign20261204/SolidWorksThinSemantics/Loader/Production/RootVerification/VerifyIntegrated365.py",
+      "re/CadCampaign20261204/SolidWorksThinSemantics/Loader/Production/VerifyPublic.py",
+      "re/CadCampaign20261204/SolidWorksThinSemantics/Loader/Production/VerifySource.py",
+      "re/CadCampaign20261204/SolidWorksThinSemantics/Loader/ThinIntent/Implementation/CheckContradictions.py",
+      "re/CadCampaign20261204/SolidWorksThinSemantics/Loader/ThinIntent/Implementation/CompareOrdinary.py",
+      "re/CadCampaign20261204/SolidWorksThinSemantics/Loader/ThinIntent/Implementation/ExportIntent.py",
+      "re/CadCampaign20261204/SolidWorksThinSemantics/Loader/ThinIntent/Implementation/PriorReaderPins.json",
+      "re/CadCampaign20261204/SolidWorksThinSemantics/Loader/ThinIntent/Implementation/ReaderPins.json",
+      "re/CadCampaign20261204/SolidWorksThinSemantics/Loader/ThinIntent/Implementation/VerifyIntent.py",
+      "re/CadCampaign20261204/SolidWorksThinSemantics/Loader/ThinIntent/InspectDriven.py",
+      "re/CadCampaign20261204/SolidWorksThinSemantics/Loader/VerifyThinClosure.py",
+      "re/CadCampaign20261204/SolidWorksThinSemantics/RosterRepair/ReaderPins.json",
+      "re/CadCampaign20261204/SolidWorksThinSemantics/RosterRepair/VerifyRosterRepair.py",
+      "re/CadCampaign20261204/Task.json",
+      "re/CadCampaignFusionBuilders/Evidence/CommittedSmoke.json",
+      "re/CadCampaignFusionBuilders/Evidence/LegacyPreparation.json",
+      "re/CadCampaignFusionBuilders/Register.json",
+      "re/CadCampaignFusionBuilders/SourcePins.json",
+      "re/CadCampaignReferenceBuilders/Register.json",
+      "re/automation/Acceptance/CatalogueBuilderIntegration/CampaignCoverageRepair.json",
+      "re/automation/Acceptance/CatalogueBuilderIntegration/DisabledModeFailedReports.json",
+      "re/automation/Acceptance/CatalogueBuilderIntegration/DisabledModeRepair.json",
+      "re/automation/Acceptance/CatalogueBuilderIntegration/Verification.json",
+      "re/automation/Acceptance/CatalogueChamfer/CompilerProof.json",
+      "re/automation/Acceptance/CatalogueChamfer/IntegrationProof.json",
+      "re/automation/Acceptance/CatalogueChamfer/NativeAudit.json",
+      "re/automation/Acceptance/CatalogueFillet/CombinedProof.json",
+      "re/automation/Acceptance/CatalogueFillet/EnumRepairProof.json",
+      "re/automation/Acceptance/CatalogueFillet/NativeAudit.json",
+      "re/automation/Acceptance/CatalogueFillet/ProcessProof.json",
+      "re/automation/Acceptance/CatalogueFillet/SeedContractProof.json",
+      "re/automation/Acceptance/CatalogueInwardShell/ProcessProof.json",
+      "re/automation/Acceptance/CatalogueLifecycleIntegration20261205/SourceUnion.json",
+      "re/automation/Acceptance/CatalogueMirrorBody/CompatibilityProof.json",
+      "re/automation/Acceptance/CatalogueMirrorBody/DeliveryInteropProof.json",
+      "re/automation/Acceptance/CatalogueMirrorBody/DeliverySourceMap.json",
+      "re/automation/Acceptance/CatalogueMirrorBody/MeasuredCaseAudit.json",
+      "re/automation/Acceptance/CatalogueMirrorBody/RemainingCaseAudit.json",
+      "re/automation/Acceptance/CatalogueMirrorBody/Task.json",
+      "re/automation/Acceptance/CatalogueMoveBody/ProcessProof.json",
+      "re/automation/Acceptance/CatalogueNeutralDraft/DeliveryProof.json",
+      "re/automation/Acceptance/CatalogueNeutralDraft/DeliveryTask.json",
+      "re/automation/Acceptance/CatalogueNeutralDraft/InitialProcessProof.json",
+      "re/automation/Acceptance/CatalogueNeutralDraft/Provenance.json",
+      "re/automation/Acceptance/CatalogueNeutralDraft/QualificationLineage.json",
+      "re/automation/Acceptance/CatalogueNeutralDraft/Recovery/RunProof.py",
+      "re/automation/Acceptance/CatalogueResident20261203/ConflictRepairs.json",
+      "re/automation/Acceptance/CatalogueResident20261203/NativeAcceptance.json",
+      "re/automation/Acceptance/CatalogueResident20261203/Verify.py",
+      "re/automation/Acceptance/CatalogueScaleBody/DeliveryProof.json",
+      "re/automation/Acceptance/CatalogueScaleBody/DeliveryRuntimeComparison.json",
+      "re/automation/Acceptance/CatalogueScaleBody/DeliveryTask.json",
+      "re/automation/Acceptance/CatalogueScaleBody/NativeAudit.json",
+      "re/automation/Acceptance/CatalogueScaleBody/ProcessProof.json",
+      "re/automation/Acceptance/CatalogueScaleBody/Scope/Inputs.json",
+      "re/automation/Acceptance/CatalogueScaleBody/Scope/NativeInputs.json",
+      "re/automation/Acceptance/CatalogueScaleBody/Scope/Replay.py",
+      "re/automation/Acceptance/CatalogueScaleBody/Scope/ReplayVerified.py",
+      "re/automation/Acceptance/CatalogueSemanticClusters/Classify.py",
+      "re/automation/Acceptance/CatalogueSemanticClusters/InputSources.json",
+      "re/automation/Acceptance/CatalogueSemanticClusters/IntegrationProof.json",
+      "re/automation/Acceptance/CatalogueSemanticClusters/PlanProof.json",
+      "re/automation/Acceptance/CatalogueSemanticClusters/PlanSources.json",
+      "re/automation/Acceptance/CatalogueSemanticClusters/RecipePrerequisites.json",
+      "re/automation/Acceptance/CatalogueSemanticClusters/Summary.json",
+      "re/automation/Acceptance/CatalogueSimpleHole/CompilerSelectorProof.json",
+      "re/automation/Acceptance/CatalogueSimpleHole/IntegrationProof.json",
+      "re/automation/Acceptance/CatalogueSimpleHole/NativeAudit.json",
+      "re/automation/Acceptance/CatalogueSimpleHole/ProfileInputs.json",
+      "re/automation/Acceptance/CatalogueSimpleHole/ReplayProfiles.py",
+      "re/automation/ApplicationWorkers/ApplicationProtocol.py",
+      "re/automation/ApplicationWorkers/AuditFusionPhases.py",
+      "re/automation/ApplicationWorkers/FusionApplicationWorker.py",
+      "re/automation/ApplicationWorkers/FusionCounterpart.py",
+      "re/automation/ApplicationWorkers/FusionPhaseHealthFixture.py",
+      "re/automation/ApplicationWorkers/FusionPhasePlan.py",
+      "re/automation/ApplicationWorkers/ProtocolFixture.py",
+      "re/automation/ApplicationWorkers/SolidWorksReadbackWorker.py",
+      "re/automation/BatchEvidence/ContinuousSessionObservation.json",
+      "re/automation/BatchEvidence/OpenRetryTimingObservation.json",
+      "re/automation/BatchEvidence/PairedCaptureAcceptance.json",
+      "re/automation/BatchEvidence/ProbeRoutine.py",
+      "re/automation/CaptureTools/Catalogue/Fusion/BuildFusion.py",
+      "re/automation/CaptureTools/Catalogue/Fusion/BuildRecipe.py",
+      "re/automation/CaptureTools/Catalogue/Fusion/CaptureFusion.py",
+      "re/automation/CaptureTools/Catalogue/Fusion/CheckFusion.py",
+      "re/automation/CaptureTools/Catalogue/Fusion/CheckReading.py",
+      "re/automation/CaptureTools/Catalogue/Fusion/CheckRecipe.py",
+      "re/automation/CaptureTools/Catalogue/Fusion/CompileFusion.py",
+      "re/automation/CaptureTools/Catalogue/Fusion/ExpectRecipe.py",
+      "re/automation/CaptureTools/Catalogue/Fusion/FusionBatch.py",
+      "re/automation/CaptureTools/Catalogue/Fusion/FusionChamfer.py",
+      "re/automation/CaptureTools/Catalogue/Fusion/FusionEdits.py",
+      "re/automation/CaptureTools/Catalogue/Fusion/FusionExpected.py",
+      "re/automation/CaptureTools/Catalogue/Fusion/FusionHole.py",
+      "re/automation/CaptureTools/Catalogue/Fusion/FusionInputs.py",
+      "re/automation/CaptureTools/Catalogue/Fusion/FusionParams.py",
+      "re/automation/CaptureTools/Catalogue/Fusion/FusionPatterns.py",
+      "re/automation/CaptureTools/Catalogue/Fusion/FusionReadback.py",
+      "re/automation/CaptureTools/Catalogue/Fusion/FusionRecipes.py",
+      "re/automation/CaptureTools/Catalogue/Fusion/FusionSeed.py",
+      "re/automation/CaptureTools/Catalogue/Fusion/FusionSketch.py",
+      "re/automation/CaptureTools/Catalogue/Fusion/FusionTransforms.py",
+      "re/automation/CaptureTools/Catalogue/Fusion/ReadRecipe.py",
+      "re/automation/CaptureTools/Catalogue/Recipes/CompileRecipe.py",
+      "re/automation/CaptureTools/Catalogue/Recipes/ExpectedRecipe.py",
+      "re/automation/CaptureTools/Catalogue/Recipes/ProgramCase.py",
+      "re/automation/CaptureTools/Catalogue/Recipes/RecipeEdits.py",
+      "re/automation/CaptureTools/Catalogue/Recipes/RecipeProgram.py",
+      "re/automation/CaptureTools/Catalogue/Recipes/RecipeRegistry.py",
+      "re/automation/CaptureTools/Catalogue/Recipes/RecipeRows.py",
+      "re/automation/CaptureTools/Catalogue/Recipes/RecipeRules.py",
+      "re/automation/CaptureTools/Catalogue/Recipes/RecipeVariants.py",
+      "re/automation/CaptureTools/Catalogue/SolidWorks/Annular/AnnularLifecycle.py",
+      "re/automation/CaptureTools/Catalogue/SolidWorks/CheckHole.py",
+      "re/automation/CaptureTools/Catalogue/SolidWorks/CheckProfile.py",
+      "re/automation/CaptureTools/Catalogue/SolidWorks/CheckProgramOps.py",
+      "re/automation/CaptureTools/Catalogue/SolidWorks/CheckProgramReads.py",
+      "re/automation/CaptureTools/Catalogue/SolidWorks/CheckProgramShape.py",
+      "re/automation/CaptureTools/Catalogue/SolidWorks/CheckSolidReads.py",
+      "re/automation/CaptureTools/Catalogue/SolidWorks/CheckSolidShape.py",
+      "re/automation/CaptureTools/Catalogue/SolidWorks/DesktopCatalogue.py",
+      "re/automation/CaptureTools/Catalogue/SolidWorks/DesktopCheckpoints.py",
+      "re/automation/CaptureTools/Catalogue/SolidWorks/DesktopRecovery.py",
+      "re/automation/CaptureTools/Catalogue/SolidWorks/OracleAdmissionProbe.py",
+      "re/automation/CaptureTools/Catalogue/SolidWorks/PrepareBatch.py",
+      "re/automation/CaptureTools/Catalogue/SolidWorks/Reference/ReferenceCases.py",
+      "re/automation/CaptureTools/Catalogue/SolidWorks/Reference/ReferenceExpect.py",
+      "re/automation/CaptureTools/Catalogue/SolidWorks/Reference/ReferenceVerify.py",
+      "re/automation/CaptureTools/Catalogue/SolidWorks/Reference/RunReference.py",
+      "re/automation/CaptureTools/Catalogue/SolidWorks/ValidateSolid.py",
+      "re/automation/CaptureTools/Catalogue/SolidWorks/VerifyDesktopCatalogue.py",
+      "re/automation/CaptureTools/Catalogue/SolidWorks/VerifyRoutine.py",
+      "re/automation/CaptureTools/Catalogue/SolidWorks/VerifySolid.py",
+      "re/automation/CaptureTools/PairedCaptures/FusionRunEvidence.py",
+      "re/automation/CaptureTools/PairedCaptures/FusionRunReadbacks.py",
+      "re/automation/CaptureTools/PairedCaptures/FusionSupplement.py",
+      "re/automation/CiPairedArchiveGate.py",
+      "re/automation/CircleReadbackEvidence.py",
+      "re/automation/CutHistoryEvidence.py",
+      "re/automation/CutHistoryGraph.py",
+      "re/automation/FeatureRecipeSpecs.json",
+      "re/automation/FusionBossDirectionEvidence.py",
+      "re/automation/FusionBossProfileEvidence.py",
+      "re/automation/FusionConstrainedPrismEvidence.py",
+      "re/automation/FusionCutCenterEvidence.py",
+      "re/automation/FusionCutExtentEvidence.py",
+      "re/automation/FusionCutFaceEvidence.py",
+      "re/automation/FusionCutJournalEvidence.py",
+      "re/automation/FusionCutProfileEvidence.py",
+      "re/automation/FusionCutProjectionEvidence.py",
+      "re/automation/FusionCutSketchEvidence.py",
+      "re/automation/FusionCutState/VerifyCutState.py",
+      "re/automation/FusionDatumPrism/VerifyDatumPrism.py",
+      "re/automation/FusionNeutralRectanglePlan.py",
+      "re/automation/FusionP04RelationEvidence.py",
+      "re/automation/FusionRectangleSketchEvidence.py",
+      "re/automation/FusionSignedPrism/VerifySignedPrism.py",
+      "re/automation/InferenceArchives.py",
+      "re/automation/InferenceGrid/Authoring/BuildAuthorPlan.py",
+      "re/automation/InferenceGrid/Authoring/GridCandidates.py",
+      "re/automation/InferenceGrid/Authoring/NativeSources.py",
+      "re/automation/InferenceGrid/Authoring/ReadCases.py",
+      "re/automation/InferenceGrid/Authoring/RecipeAccess.py",
+      "re/automation/InferenceGrid/Authoring/RecipeGrid.py",
+      "re/automation/InferenceGrid/Authoring/RecipeState.py",
+      "re/automation/InferenceGrid/Authoring/SolidSources.py",
+      "re/automation/InferenceGrid/Authoring/SubmitSolid.py",
+      "re/automation/InferenceGrid/Authoring/SubmitSolidBatch.py",
+      "re/automation/InferenceGrid/BuilderDevelopment/Generation/GenerationPacket.py",
+      "re/automation/InferenceGrid/BuilderDevelopment/Generation/Transport/CodexPolicy.py",
+      "re/automation/InferenceGrid/BuilderDevelopment/JobSpec.py",
+      "re/automation/InferenceGrid/BuilderDevelopment/PrepareRun.py",
+      "re/automation/InferenceGrid/BuilderDevelopment/Registry.py",
+      "re/automation/InferenceGrid/BuilderDevelopment/RunDevelopment.py",
+      "re/automation/InferenceGrid/BuilderDevelopment/StageState.py",
+      "re/automation/InferenceGrid/BuilderDevelopment/Verification/CheckObservation.py",
+      "re/automation/InferenceGrid/BuilderDevelopment/Verification/FreezeExpectations.py",
+      "re/automation/InferenceGrid/CatalogueBatch.py",
+      "re/automation/InferenceGrid/CatalogueHandoffs.py",
+      "re/automation/InferenceGrid/CatalogueRunPlan.py",
+      "re/automation/InferenceGrid/CountedText.py",
+      "re/automation/InferenceGrid/DepthControlReplay.py",
+      "re/automation/InferenceGrid/Evidence.py",
+      "re/automation/InferenceGrid/FeatureCatalogue.py",
+      "re/automation/InferenceGrid/FeatureDispatch.py",
+      "re/automation/InferenceGrid/FeatureFusionCatalogue.py",
+      "re/automation/InferenceGrid/FeatureRectangle.py",
+      "re/automation/InferenceGrid/FeatureRoutes.py",
+      "re/automation/InferenceGrid/FeatureSpecs.py",
+      "re/automation/InferenceGrid/FileScope.py",
+      "re/automation/InferenceGrid/Provision.py",
+      "re/automation/InferenceGrid/RawScalarRule.py",
+      "re/automation/InferenceGrid/RecipeCampaign/ApplyRecipe.py",
+      "re/automation/InferenceGrid/RecipeCampaign/AssistPacket.py",
+      "re/automation/InferenceGrid/RecipeCampaign/CampaignState.py",
+      "re/automation/InferenceGrid/RecipeCampaign/RecipePlan.py",
+      "re/automation/InferenceGrid/RepeatSave.py",
+      "re/automation/InferenceGrid/RunFeatureCatalogue.py",
+      "re/automation/InferenceGrid/RunRecipeCampaign.py",
+      "re/automation/InferenceGrid/ScopeOrder.py",
+      "re/automation/InferenceGrid/SolidWorksDimensionEvidence.py",
+      "re/automation/InferenceGrid/SolidWorksFieldDiscovery.py",
+      "re/automation/P03ConstraintIntent.py",
+      "re/automation/P03DepthReplay.py",
+      "re/automation/P03DepthSearch.py",
+      "re/automation/P04FinalBodyEvidence.py",
+      "re/automation/PairSpecs.json",
+      "re/automation/PairedCaptureIntake.py",
+      "re/automation/PairedCaptures/FusionCapture.py",
+      "re/automation/PairedCaptures/FusionFreshProcess.py",
+      "re/automation/PairedCaptures/P01/GenerateFusion.py",
+      "re/automation/PairedCaptures/P01/fusion-5dc3245eb59c/measurements.json",
+      "re/automation/PairedCaptures/P01/fusion-5dc3245eb59c/receipt.json",
+      "re/automation/PairedCaptures/P01/solidworks-75b9308cf13e/measurements.json",
+      "re/automation/PairedCaptures/P01/solidworks-75b9308cf13e/receipt.json",
+      "re/automation/PairedCaptures/P02/GenerateFusion.py",
+      "re/automation/PairedCaptures/P02/fusion-5f51e2cceed1/measurements.json",
+      "re/automation/PairedCaptures/P02/fusion-5f51e2cceed1/receipt.json",
+      "re/automation/PairedCaptures/P02/solidworks-4a9e35f34a39/measurements.json",
+      "re/automation/PairedCaptures/P02/solidworks-4a9e35f34a39/receipt.json",
+      "re/automation/PairedCaptures/P03/GenerateFusion.py",
+      "re/automation/PairedCaptures/P03/fusion-8d53584027ff/measurements.json",
+      "re/automation/PairedCaptures/P03/fusion-8d53584027ff/receipt.json",
+      "re/automation/PairedCaptures/P03/solidworks-db1390476325/measurements.json",
+      "re/automation/PairedCaptures/P03/solidworks-db1390476325/receipt.json",
+      "re/automation/PairedCaptures/P04/GenerateFusion.py",
+      "re/automation/PairedCaptures/P04/fusion-9cf53a55ea8b/measurements.json",
+      "re/automation/PairedCaptures/P04/fusion-9cf53a55ea8b/receipt.json",
+      "re/automation/PairedCaptures/P04/solidworks-c1986308375a/measurements.json",
+      "re/automation/PairedCaptures/P04/solidworks-c1986308375a/receipt.json",
+      "re/automation/PairedCaptures/P05/GenerateFusion.py",
+      "re/automation/PairedCaptures/P05/fusion-108829955958/measurements.json",
+      "re/automation/PairedCaptures/P05/fusion-108829955958/receipt.json",
+      "re/automation/PairedCaptures/P05/solidworks-c3d4361662e0/measurements.json",
+      "re/automation/PairedCaptures/P05/solidworks-c3d4361662e0/receipt.json",
+      "re/automation/PairedEvidenceManifest.py",
+      "re/automation/PrincipalReadbackEvidence.py",
+      "re/automation/RectanglePairEvidence.py",
+      "re/automation/RectanglePairSketch.py",
+      "re/automation/SolidWorksRadialEvidence.py",
+      "re/automation/SolidWorksScopeArchive.py",
+      "re/automation/SolidWorksScopeCut.py",
+      "re/automation/SolidWorksScopePartition.py",
+      "re/automation/SolidWorksScopePrefix.py",
+      "re/automation/SolidWorksScopeSecondBoss.py",
+      "re/automation/SolidworksCensus.py",
+      "re/automation/SolidworksCensusCompare.py",
+      "re/automation/SolidworksCensusInputs.py",
+      "re/automation/SolidworksCensusLengths.py",
+      "re/automation/SolidworksSupportEvidence.py",
+      "re/automation/StageEleven.py",
+      "re/solidworks/CatalogueEvidence/NativeInventoryObservation.json",
+      "re/solidworks/DecodedPromotion20261127/ReversePrototype.py",
+      "re/solidworks/EncoderBoundary/ComposeExactSketchPresentation.py",
+      "re/solidworks/EncoderBoundary/ExactSketchIntent.py",
+      "re/solidworks/FeatureLadderRecovery/CheckPlacement.py",
+      "re/solidworks/FeatureLadderRecovery/SdkSourceComparison.json",
+      "re/solidworks/Fixtures/PartitionVertices/Manifest.json",
+      "re/solidworks/PlaneVisibility/ComposePlaneIntent.py",
+      "re/solidworks/RendererBoundary/ComposeEmptyOwnersPart.py",
+      "re/solidworks/WriterResearch/AnnularBoss/VerifySketchGeometry.py",
+      "re/solidworks/WriterResearch/AnnularBoss/VerifyTerminalSequence.py",
+      "re/solidworks/WriterResearch/AnnularLifecycleWitness/AcceptanceObligations.json",
+      "re/solidworks/WriterResearch/AnnularLifecycleWitness/ConcentricCollector.py",
+      "re/solidworks/WriterResearch/AnnularLifecycleWitness/PreparedPlanPins.json",
+      "re/solidworks/WriterResearch/AnnularLifecycleWitness/SignedSweepCollector.py",
+      "re/solidworks/WriterResearch/ComposeTopAnnotation.py",
+      "re/solidworks/WriterResearch/FusionBossInputEvidence.py",
+      "re/solidworks/WriterResearch/P03CandidateIntent/VerifySourceCoreHistory.py",
+      "re/solidworks/WriterResearch/SavedLineBoss/SavedLinePartition.py",
+      "re/solidworks/WriterResearch/SavedLineBoss/VerifySavedLinePartition.py",
+      "re/solidworks/WriterResearch/SavedLineBoss/VerifySavedUnitState.py",
+      "re/solidworks/WriterResearch/SavedPartHeader/SavedPartHeader.py",
+      "re/solidworks/WriterResearch/SavedPartHeader/SavedPartState.py",
+      "re/solidworks/WriterResearch/VerifyBossInput.py",
+      "re/solidworks/WriterResearch/VerifyCmgrColor.py",
+      "re/solidworks/WriterResearch/VerifyCmgrPart.py",
+      "re/solidworks/WriterResearch/VerifyConfigAnnotViews.py",
+      "re/solidworks/WriterResearch/VerifyConfigHeaderDb.py",
+      "re/solidworks/WriterResearch/VerifyConfigRoot.py",
+      "re/solidworks/WriterResearch/VerifyConfigView.py",
+      "re/solidworks/WriterResearch/VerifyContentManager.py",
+      "re/solidworks/WriterResearch/VerifyEModelLicense.py",
+      "re/solidworks/WriterResearch/VerifyInverseP03Boss.py",
+      "re/solidworks/WriterResearch/VerifyObjectExchangeDb.py",
+      "re/solidworks/WriterResearch/VerifyPartFeatureIndex.py",
+      "re/solidworks/WriterResearch/VerifyPartInformation.py",
+      "re/solidworks/WriterResearch/VerifyPartManifests.py",
+      "re/solidworks/WriterResearch/VerifyPartPreview.py",
+      "re/solidworks/WriterResearch/VerifyPartPreviews.py",
+      "re/solidworks/WriterResearch/VerifyPartSidecars.py",
+      "re/solidworks/WriterResearch/VerifyPmiDatabase.py",
+      "re/solidworks/WriterResearch/VerifyResolvedFolders.py",
+      "re/solidworks/WriterResearch/VerifySectionProperties.py",
+      "re/solidworks/WriterResearch/VerifySimpleProperties.py",
+      "re/solidworks/archive/RectangularPlaneEvidence.py",
+      "re/solidworks/archive/SketchEvidence.py",
+      "re/solidworks/authoring/RectangleFields.py",
+      "re/solidworks/measurements/2026/AnnularAddToDbRectangleNativeObservation.json",
+      "re/solidworks/measurements/2026/AnnularInnerCornerNativeDiagnostic.json",
+      "re/solidworks/measurements/2026/AnnularPartialSourceAuthoring.json",
+      "re/solidworks/measurements/2026/AutomationSemantics/SavedPolygonBinding.json",
+      "re/solidworks/measurements/2026/VendorBlindBossBodyOwnership.json"
+    ],
+    "detailed_sources": [
+      "re/automation/FeatureRecipeSpecs.json",
+      "re/automation/PairSpecs.json",
+      "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json",
+      "re/CadCampaign20261204/SelectedRecipePlan.json",
+      "re/automation/CaptureTools/Catalogue/Recipes/RecipeRegistry.py",
+      "re/automation/CaptureTools/Catalogue/Fusion/FusionRecipes.py",
+      "re/automation/CaptureTools/Catalogue/Recipes/RecipeRows.py",
+      "re/automation/CaptureTools/Catalogue/Recipes/RecipeVariants.py",
+      "re/automation/CaptureTools/Catalogue/Recipes/RecipeRules.py",
+      "re/automation/CaptureTools/Catalogue/Fusion/FusionParams.py",
+      "re/automation/CaptureTools/Catalogue/Fusion/FusionSeed.py",
+      "re/automation/InferenceGrid/Authoring/ReadCases.py",
+      "re/automation/InferenceGrid/RecipeCampaign/RecipePlan.py",
+      "re/CadCampaign20261204/HoldoutCases.json",
+      "re/CadCampaignFusionBuilders/Cases/Holdout.json",
+      "re/CadCampaignFusionBuilders/README.md",
+      "re/CadCampaignFusionBuilders/Evidence/NativePreparation.json",
+      "re/solidworks/WriterResearch/P03LifecycleWitness/HoldoutIntents.json",
+      "Documentation/Changes/Research/Controller/FeatureRecipeSpecs.md"
+    ],
+    "written_recipe_count": 289,
+    "catalogue_subfeatures": 585,
+    "exact_duplicate_written_ids": 0,
+    "exact_duplicate_pair_ids": 0,
+    "exact_scope_overlaps_within_written_recipes": 0,
+    "identical_written_build_arrays": 0,
+    "plan_recipe_copies": 312,
+    "plan_distinct_recipe_ids": 270,
+    "plan_copies_equal_written_source": 312,
+    "exact_catalogue_same_name_groups": 8,
+    "confirmed_cross_split_sample_leakage": "unverified"
+  },
+  "findings": [
+    {
+      "id": "campaign-snapshots",
+      "category": "same_scope_copies",
+      "disposition": "keep distinct",
+      "summary": "All 312 campaign plan embedded recipe objects match the written source; they represent 270 distinct IDs and per-application plan entries, not separate authoritative recipes.",
+      "evidence": [
+        {
+          "file": "re/CadCampaign20261204/SelectedRecipePlan.json",
+          "path": "$.entries[*].recipe"
+        },
+        {
+          "file": "re/CadCampaign20261204/SelectedRecipePlan.json",
+          "path": "$.input_pins"
+        },
+        {
+          "file": "re/automation/FeatureRecipeSpecs.json",
+          "path": "$.recipes[*]"
+        }
+      ],
+      "action": "Regenerate the pinned plan from the source instead of merging or hand-editing snapshots."
+    },
+    {
+      "id": "sweeps",
+      "category": "similar_recipe_controls",
+      "disposition": "keep distinct",
+      "summary": "sweep-boss and sweep-circular-profile both use diameter 4 mm, edited to 6 mm, but use different path geometry and sketched versus profile-less circles.",
+      "evidence": [
+        {
+          "file": "re/automation/FeatureRecipeSpecs.json",
+          "path": "$.recipes[118]"
+        },
+        {
+          "file": "re/automation/FeatureRecipeSpecs.json",
+          "path": "$.recipes[122]"
+        },
+        {
+          "file": "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json",
+          "path": "$.families[16].subfeatures[0]"
+        },
+        {
+          "file": "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json",
+          "path": "$.families[16].subfeatures[4]"
+        }
+      ],
+      "action": "Preserve both catalogue scopes and controls."
+    },
+    {
+      "id": "sheet-parameters",
+      "category": "similar_recipe_controls",
+      "disposition": "keep distinct",
+      "summary": "sm-base-flange and sm-parameters both start thickness at 1 mm and edit it to 2 mm, but create a flange versus editing a sheet seed and have different bend-radius and K-factor settings.",
+      "evidence": [
+        {
+          "file": "re/automation/FeatureRecipeSpecs.json",
+          "path": "$.recipes[223]"
+        },
+        {
+          "file": "re/automation/FeatureRecipeSpecs.json",
+          "path": "$.recipes[228]"
+        },
+        {
+          "file": "re/automation/FeatureRecipeSpecs.json",
+          "path": "$.seeds.sheet"
+        },
+        {
+          "file": "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json",
+          "path": "$.families[32].subfeatures[0]"
+        },
+        {
+          "file": "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json",
+          "path": "$.families[32].subfeatures[5]"
+        }
+      ],
+      "action": "Keep flange creation and parameter editing separate."
+    },
+    {
+      "id": "design-configuration-table",
+      "category": "catalogue_alias_candidate",
+      "disposition": "needs owner decision",
+      "summary": "Design table and configuration table have identical options, dependencies, source IDs and empty API anchors in the same family; generic planning records do not establish vendor-level synonymy.",
+      "evidence": [
+        {
+          "file": "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json",
+          "path": "$.families[51].subfeatures[2]"
+        },
+        {
+          "file": "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json",
+          "path": "$.families[51].subfeatures[3]"
+        }
+      ],
+      "action": "Verify native semantics and ownership before choosing a canonical ID and alias."
+    },
+    {
+      "id": "design-table-display",
+      "category": "catalogue_alias_candidate",
+      "disposition": "keep distinct",
+      "summary": "Design table display has drawing/table placement and model-association options and different dependencies from the configuration design table.",
+      "evidence": [
+        {
+          "file": "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json",
+          "path": "$.families[51].subfeatures[2]"
+        },
+        {
+          "file": "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json",
+          "path": "$.families[60].subfeatures[9]"
+        }
+      ],
+      "action": "Keep definition and display coverage distinct and record their relationship."
+    },
+    {
+      "id": "same-name-centerline",
+      "category": "catalogue_same_name",
+      "disposition": "keep distinct",
+      "summary": "Sketch linear geometry and drawing annotation have different contexts and dependencies.",
+      "evidence": [
+        {
+          "file": "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json",
+          "path": "$.families[6].subfeatures[1]"
+        },
+        {
+          "file": "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json",
+          "path": "$.families[58].subfeatures[10]"
+        }
+      ],
+      "action": "Retain separate coverage for the distinct contexts."
+    },
+    {
+      "id": "same-name-design-study",
+      "category": "catalogue_same_name",
+      "disposition": "needs owner decision",
+      "summary": "Configuration and simulation records have different options; a shared native identity is unverified.",
+      "evidence": [
+        {
+          "file": "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json",
+          "path": "$.families[51].subfeatures[9]"
+        },
+        {
+          "file": "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json",
+          "path": "$.families[63].subfeatures[8]"
+        }
+      ],
+      "action": "Verify native identity and retain both sets of contextual obligations before deciding whether to alias."
+    },
+    {
+      "id": "same-name-geometric-tolerance",
+      "category": "catalogue_same_name",
+      "disposition": "needs owner decision",
+      "summary": "Manufacturing symbol and model-based definition records have overlapping tolerance semantics but different options.",
+      "evidence": [
+        {
+          "file": "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json",
+          "path": "$.families[59].subfeatures[0]"
+        },
+        {
+          "file": "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json",
+          "path": "$.families[61].subfeatures[6]"
+        }
+      ],
+      "action": "Verify native identity and retain both sets of contextual obligations before deciding whether to alias."
+    },
+    {
+      "id": "same-name-intersection-curve",
+      "category": "catalogue_same_name",
+      "disposition": "needs owner decision",
+      "summary": "Sketch transformation and reference curve records have different dependencies; shared naming is insufficient to establish identity.",
+      "evidence": [
+        {
+          "file": "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json",
+          "path": "$.families[12].subfeatures[9]"
+        },
+        {
+          "file": "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json",
+          "path": "$.families[31].subfeatures[7]"
+        }
+      ],
+      "action": "Verify native identity and retain both sets of contextual obligations before deciding whether to alias."
+    },
+    {
+      "id": "same-name-mate-reference",
+      "category": "catalogue_same_name",
+      "disposition": "needs owner decision",
+      "summary": "Reference geometry and assembly context have different options and source IDs.",
+      "evidence": [
+        {
+          "file": "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json",
+          "path": "$.families[3].subfeatures[6]"
+        },
+        {
+          "file": "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json",
+          "path": "$.families[43].subfeatures[5]"
+        }
+      ],
+      "action": "Verify native identity and retain both sets of contextual obligations before deciding whether to alias."
+    },
+    {
+      "id": "same-name-ordinate-dimension",
+      "category": "catalogue_same_name",
+      "disposition": "keep distinct",
+      "summary": "Sketch dimension and drawing annotation have different dependencies and option sets.",
+      "evidence": [
+        {
+          "file": "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json",
+          "path": "$.families[11].subfeatures[5]"
+        },
+        {
+          "file": "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json",
+          "path": "$.families[58].subfeatures[3]"
+        }
+      ],
+      "action": "Retain separate coverage for the distinct contexts."
+    },
+    {
+      "id": "same-name-parting-surface",
+      "category": "catalogue_same_name",
+      "disposition": "needs owner decision",
+      "summary": "Surface modification and mold tooling may describe the same surface with different contextual obligations.",
+      "evidence": [
+        {
+          "file": "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json",
+          "path": "$.families[29].subfeatures[6]"
+        },
+        {
+          "file": "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json",
+          "path": "$.families[39].subfeatures[2]"
+        }
+      ],
+      "action": "Verify native identity and retain both sets of contextual obligations before deciding whether to alias."
+    },
+    {
+      "id": "same-name-surface-from-mesh",
+      "category": "catalogue_same_name",
+      "disposition": "needs owner decision",
+      "summary": "Surface creation and mesh/scan records have different options and dependencies.",
+      "evidence": [
+        {
+          "file": "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json",
+          "path": "$.families[28].subfeatures[6]"
+        },
+        {
+          "file": "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json",
+          "path": "$.families[40].subfeatures[8]"
+        }
+      ],
+      "action": "Verify native identity and retain both sets of contextual obligations before deciding whether to alias."
+    },
+    {
+      "id": "mirror-cross-vendor",
+      "category": "holdout_collision_candidate",
+      "disposition": "needs owner decision",
+      "summary": "The same mirror-body written recipe and 40 mm width default are assigned to SOLIDWORKS qualification and Fusion holdout. Both specify the same block seed, YZ mirror and independent bodies. This is a cross-vendor example collision, not proof of native lineage or fitted-rule leakage.",
+      "evidence": [
+        {
+          "file": "re/automation/FeatureRecipeSpecs.json",
+          "path": "$.recipes[171]"
+        },
+        {
+          "file": "re/automation/FeatureRecipeSpecs.json",
+          "path": "$.seeds.block"
+        },
+        {
+          "file": "re/CadCampaign20261204/SelectedRecipePlan.json",
+          "path": "$.entries['257848ebd1058142']"
+        },
+        {
+          "file": "re/CadCampaign20261204/SelectedRecipePlan.json",
+          "path": "$.entries['28569d188ff2c6dc']"
+        },
+        {
+          "file": "re/CadCampaignFusionBuilders/Cases/Holdout.json",
+          "path": "$.cases[0]"
+        },
+        {
+          "file": "re/automation/CaptureTools/Catalogue/Fusion/FusionRecipes.py",
+          "path": "KFusionRecipes['mirror-body'] lines 56-64"
+        },
+        {
+          "file": "re/automation/CaptureTools/Catalogue/Recipes/RecipeRegistry.py",
+          "path": "KRecipeBuilders['mirror-body'] line 11"
+        }
+      ],
+      "action": "Determine the evaluation's cross-vendor independence boundary and capture lineage; if necessary reserve distinct full tuples and recapture."
+    },
+    {
+      "id": "thin-extrude-revolve",
+      "category": "holdout_collision_candidate",
+      "disposition": "keep distinct",
+      "summary": "Discovery extrude-thin and holdout revolve-thin both use thickness 2 mm and edit to 3 mm, but the extrusion and revolution have different profile geometry and operations. A shared scalar and edit do not prove a matching case.",
+      "evidence": [
+        {
+          "file": "re/automation/FeatureRecipeSpecs.json",
+          "path": "$.recipes[107]"
+        },
+        {
+          "file": "re/automation/FeatureRecipeSpecs.json",
+          "path": "$.recipes[114]"
+        },
+        {
+          "file": "re/automation/CaptureTools/Catalogue/Recipes/RecipeRegistry.py",
+          "path": "KRecipeBuilders['extrude-thin'] lines 252-283"
+        },
+        {
+          "file": "re/automation/CaptureTools/Catalogue/Recipes/RecipeRegistry.py",
+          "path": "KRecipeBuilders['revolve-thin'] lines 389-426"
+        }
+      ],
+      "action": "Keep operations distinct; reserve different values if evaluation targets a shared thickness encoding."
+    },
+    {
+      "id": "thin-surface-revolve",
+      "category": "holdout_collision_candidate",
+      "disposition": "needs owner decision",
+      "summary": "revolve-thin is marked holdout and revolve-surface uses the same XZ line from (10,0) to (10,10), Z axis and 360-degree revolution; one makes a thick solid and one a surface. The surface example's split and capture lineage are unverified.",
+      "evidence": [
+        {
+          "file": "re/automation/FeatureRecipeSpecs.json",
+          "path": "$.recipes[114]"
+        },
+        {
+          "file": "re/automation/FeatureRecipeSpecs.json",
+          "path": "$.recipes[115]"
+        },
+        {
+          "file": "re/automation/CaptureTools/Catalogue/Recipes/RecipeRegistry.py",
+          "path": "KRecipeBuilders['revolve-thin'] lines 389-426"
+        }
+      ],
+      "action": "If the surface is used for discovery, reserve an independent profile or shared lineage; verify actual captures and affected rule before calling it leakage."
+    },
+    {
+      "id": "revolve-holdout-overlap",
+      "category": "holdout_collision_candidate",
+      "disposition": "keep distinct",
+      "summary": "Two-direction and midplane holdout revolutions use the same radial rectangle (10,0)-(20,10) and a 90-degree control, but different sweep semantics; both are holdout. P05 also lists a separately scoped 90-degree edit with different profile dimensions. These partial overlaps do not establish cross-split leakage.",
+      "evidence": [
+        {
+          "file": "re/automation/FeatureRecipeSpecs.json",
+          "path": "$.recipes[116]"
+        },
+        {
+          "file": "re/automation/FeatureRecipeSpecs.json",
+          "path": "$.recipes[117]"
+        },
+        {
+          "file": "re/automation/CaptureTools/Catalogue/Recipes/RecipeRegistry.py",
+          "path": "KRecipeBuilders['revolve-two-direction'] lines 307-348"
+        },
+        {
+          "file": "re/automation/CaptureTools/Catalogue/Recipes/RecipeRegistry.py",
+          "path": "KRecipeBuilders['revolve-midplane'] lines 350-387"
+        },
+        {
+          "file": "re/automation/PairSpecs.json",
+          "path": "$.recipes[4].independent_edits[3]"
+        },
+        {
+          "file": "re/automation/PairSpecs.json",
+          "path": "$.recipes[4].driving_parameters"
+        }
+      ],
+      "action": "Retain distinct operations and verify lineage; select different whole tuples when independent validation requires it."
+    }
+  ]
+}

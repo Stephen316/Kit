@@ -1,0 +1,16 @@
+{
+  "_meta": {"family": "family:assemblyrefs", "source_revision": "synthetic", "author": "fixture"},
+  "family:assemblyrefs:in-context-feature": {
+    "controls": {
+      "source_edge_width": {"type": "real", "min": 5, "max": 50, "unit": "mm"},
+      "owner_context": {"type": "enum", "values": [0, 1]},
+      "storage_mode": {"type": "enum", "values": [0, 1]},
+      "reference_lock": {"type": "boolean"}
+    },
+    "base": {"source_edge_width": 29, "owner_context": 0, "storage_mode": 0, "reference_lock": false},
+    "constraints": [{"expr": "if reference_lock == true then source_edge_width >= 20", "source": "/synthetic"}],
+    "fixed": {},
+    "variation_controls": ["source_edge_width", "owner_context", "storage_mode", "reference_lock"],
+    "notes": "Synthetic typing and rule for exercising the generator, not a draft claim."
+  }
+}

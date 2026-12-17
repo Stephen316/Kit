@@ -1,0 +1,1104 @@
+{
+  "_meta": {
+    "family": "family:state",
+    "scope_ids": [
+      "family:state:feature-order",
+      "family:state:suppression",
+      "family:state:rollback",
+      "family:state:frozen-features",
+      "family:state:rebuild-state",
+      "family:state:feature-errors-and-warnings",
+      "family:state:parent-child-dependencies",
+      "family:state:feature-folders"
+    ],
+    "inspected_revision": "218701b09e38ac8832d59273a0183dc17b3a5c55",
+    "assignment_revision": "24c199271b374723ea1ac8c442b90b725a9340ca",
+    "catalogue_sha256_live": "4df47bdadbf583e8507d2746b4ffdc9e248d43116b1a74cb9c2fd74aae1448b1",
+    "catalogue_sha256_assignment": "05dec6e1bb0fd57097ed8fb051831a7989c2b5d891ea833e212cbdf85dadf83a",
+    "generated_by": "Hoplite delegated state recipe drafter",
+    "notes": [
+      "The catalogue file is byte-identical at assignment revision 24c199271b374723ea1ac8c442b90b725a9340ca and inspected revision 218701b09e38ac8832d59273a0183dc17b3a5c55, sha256 4df47bdadbf583e8507d2746b4ffdc9e248d43116b1a74cb9c2fd74aae1448b1; the assignment's quoted digest 05dec6e1bb0fd57097ed8fb051831a7989c2b5d891ea833e212cbdf85dadf83a does not match the file bytes (unresolved). All recipes and expectations are unverified proposals.",
+      "Shared baseline: in a new metric part create a fully dimensioned rectangular base B spanning x=0..width, y=0..30 mm, extruded upward z=0..10 mm. On a datum plane at z=10 mm draw cut C over x=5..10, y=5..11 mm, cut downward 4 mm. On the same plane draw boss D over x=15..19, y=5..10 mm, extrude upward 3 mm and merge with B. Give operations and sketches distinct names. Proposed fully active one-body volume is 300*width-60 mm^3 and bounds are [0,0,0] to [width,30,13] mm; proposed B-only volume is 300*width, B+C is 300*width-120 and B+D is 300*width+60 mm^3. Record centre of mass and compare to a separately measured healthy control; volume alone is insufficient.",
+      "For each case use independent healthy controls before and after each batch. Record version, locale, units, requested and read-back definitions, source and output hashes, exact ordered tree including sketches and folders, configuration, references, suppression, diagnostics, body count, volume, centre of mass and bounds. Save, close and reopen in a fresh process. Record normalized, blocked or unpersisted states as observations, not passes. Qualify conversion separately with no CAD runtime, vendor kernel, network or donor bytes; then test native reopen and live editability. Bounded alpha and strict lossless qualification are separate.",
+      "The catalogue's options for every scope are configuration, executing flags, failed references and history order; these are unverified research axes, not established legal combinations. Start in one named configuration, vary history as specified, and investigate other configurations, execution flags and failing references independently. Every scope depends on family:document. The common acceptance requirements are source/output hashes, preservation of owners, references, units, placement, constraints and dependencies, three cases plus holdout and invalid, offline conversion, healthy-control native tree and geometry checks, edit/recompute/restore including suppression and diagnostics, and separate alpha versus strict lossless qualification.",
+      "Check the planning links and recipe registry again before execution. The supplied PR 644 snapshot describes generic offline discovery, not native state qualification. PR states and scope relationships require fresh confirmation.",
+      "Proposed protocol: independently author a same-state reference and measure it in the target application. Save and close the source; record paths, version, configuration, requested and actual states and hashes. Convert offline without CAD runtime, vendor kernel, network, donor data or fallback; record exit, diagnostics, dropped features and output hash. Unsupported conversion or partial output is a refusal/failure, never a pass.",
+      "Measure an independent healthy reference before the candidate in a fresh target-application process, open the converted output without repair in another fresh process, then measure the reference again in a fresh process; discard the batch if either control fails. At saved, reopened, edited and restored checkpoints record exact configuration, nodes, order, support and producer edges, state indicators, error and warning counts and texts, and body count.",
+      "At every checkpoint compare actual readings with independently authored same-state controls: width, each bounding-box coordinate and centre-of-mass component in mm, absolute tolerance 0.00001 mm; volume in mm^3, absolute tolerance 0.001 mm^3; body count and state/graph mismatches in count, tolerance 0. Capture actual values and deltas; use proposed formulas only where appropriate. If no body exists, volume, bounds and centre of mass are not applicable, and no application-usable acceptance is possible. All tolerances and expectations are proposed, not measured.",
+      "Invalid fixtures: start with an independently authored same-width healthy control; apply the specified invalid operation or submit the specified request to the prospective builder. Record the exact target, request, diagnostic, result and unchanged tree/body; unavailable builder or UI operation means unavailable, not a fabricated refusal. A rejected invalid request differs from the healthy control's successful clean rebuild; unrelated converter failure is not the expected refusal."
+    ],
+    "revision_log": {
+      "family:state:feature-order": {
+        "addressed": [
+          {
+            "field": "setup; driving_edit; recompute; restore",
+            "severity": "P1",
+            "issue": "The source is authored and saved but conversion and output reopening are not explicit; the ordered edit, rebuild and restore are not required to target the converted output in the target application."
+          },
+          {
+            "field": "saved_observations; reopened_observations; recompute; restore",
+            "severity": "P2",
+            "issue": "Geometry and state comparisons do not define quantitative tolerances or complete phase-specific measurements."
+          },
+          {
+            "field": "examples; holdout; setup",
+            "severity": "P2",
+            "issue": "CD and CD-return share a final ordered tree, as do DC and DC-return; prior UI histories alone are not proven to survive as distinct saved states."
+          }
+        ],
+        "rejected": [],
+        "resolution_summary": "Converted output protocol and quantitative checkpoints added; added independent cut E and four distinct saved orders, retaining return histories only as transition probes."
+      },
+      "family:state:suppression": {
+        "addressed": [
+          {
+            "field": "setup; driving_edit; recompute; restore",
+            "severity": "P1",
+            "issue": "The source is authored and saved but conversion and output reopening are not explicit; the ordered edit, rebuild and restore are not required to target the converted output in the target application."
+          },
+          {
+            "field": "saved_observations; reopened_observations; recompute; restore",
+            "severity": "P2",
+            "issue": "Geometry and state comparisons do not define quantitative tolerances or complete phase-specific measurements."
+          },
+          {
+            "field": "restore",
+            "severity": "P2",
+            "issue": "The unsuppress/resuppress check has no intermediate or final rebuild or state and geometry readback, so it cannot establish live suppression or restoration."
+          }
+        ],
+        "rejected": [],
+        "resolution_summary": "Converted output protocol and quantitative checkpoints added; each originally suppressed feature is unsuppressed, rebuilt, measured, restored and remeasured."
+      },
+      "family:state:rollback": {
+        "addressed": [
+          {
+            "field": "setup; driving_edit; recompute; restore",
+            "severity": "P1",
+            "issue": "The source is authored and saved but conversion and output reopening are not explicit; the ordered edit, rebuild and restore are not required to target the converted output in the target application."
+          },
+          {
+            "field": "saved_observations; reopened_observations; recompute; restore",
+            "severity": "P2",
+            "issue": "Geometry and state comparisons do not define quantitative tolerances or complete phase-specific measurements."
+          },
+          {
+            "field": "saved_observations; reopened_observations; recompute",
+            "severity": "P2",
+            "issue": "Center of mass and bounds are undefined with no body before B, and a zero-body rollback case cannot establish application-usable output."
+          },
+          {
+            "field": "setup; reopened_observations",
+            "severity": "P2",
+            "issue": "Save or reopen may normalize the bar but the recipe does not require the requested rollback state to survive before scoring the case."
+          }
+        ],
+        "rejected": [],
+        "resolution_summary": "Converted output protocol and quantitative checkpoints added; zero-body rollback is a negative-only probe, with nonapplicable mass properties and strict requested/saved/reopened bar comparison."
+      },
+      "family:state:frozen-features": {
+        "addressed": [
+          {
+            "field": "setup; driving_edit; recompute; restore",
+            "severity": "P1",
+            "issue": "The source is authored and saved but conversion and output reopening are not explicit; the ordered edit, rebuild and restore are not required to target the converted output in the target application."
+          },
+          {
+            "field": "saved_observations; reopened_observations; recompute; restore",
+            "severity": "P2",
+            "issue": "Geometry and state comparisons do not define quantitative tolerances or complete phase-specific measurements."
+          },
+          {
+            "field": "driving_edit; recompute",
+            "severity": "P2",
+            "issue": "The none control does not freeze B; an accepted or deferred frozen edit may already set the target width, but the recipe does not guarantee and check exactly one +2 mm edit."
+          }
+        ],
+        "rejected": [],
+        "resolution_summary": "Converted output protocol and quantitative checkpoints added; distinguish unfrozen and frozen edits, record actual outcomes and set absolute w+2 after unfreezing."
+      },
+      "family:state:rebuild-state": {
+        "addressed": [
+          {
+            "field": "setup; driving_edit; recompute; restore",
+            "severity": "P1",
+            "issue": "The source is authored and saved but conversion and output reopening are not explicit; the ordered edit, rebuild and restore are not required to target the converted output in the target application."
+          },
+          {
+            "field": "saved_observations; reopened_observations; recompute; restore",
+            "severity": "P2",
+            "issue": "Geometry and state comparisons do not define quantitative tolerances or complete phase-specific measurements."
+          },
+          {
+            "field": "setup",
+            "severity": "P2",
+            "issue": "After establishing pending by the width-2 to width edit without rebuild, the next step says to set the intended width, risking another edit or rebuild."
+          },
+          {
+            "field": "saved_observations; reopened_observations",
+            "severity": "P2",
+            "issue": "Pending or failed geometry is not guaranteed to correspond to the requested width and may be absent."
+          }
+        ],
+        "rejected": [],
+        "resolution_summary": "Converted output protocol and quantitative checkpoints added; establish pending via a single last edit from w-2, record actual geometry and classify normalization and absent bodies."
+      },
+      "family:state:feature-errors-and-warnings": {
+        "addressed": [
+          {
+            "field": "setup; driving_edit; recompute; restore",
+            "severity": "P1",
+            "issue": "The source is authored and saved but conversion and output reopening are not explicit; the ordered edit, rebuild and restore are not required to target the converted output in the target application."
+          },
+          {
+            "field": "saved_observations; reopened_observations; recompute; restore",
+            "severity": "P2",
+            "issue": "Geometry and state comparisons do not define quantitative tolerances or complete phase-specific measurements."
+          },
+          {
+            "field": "setup; holdout; restore",
+            "severity": "P2",
+            "issue": "The missing-support holdout deletes a disposable plane supporting C, but the shared setup only creates one common support plane and never creates or assigns the disposable C-only plane. Setup also sets width before a condition only after already instructing it to be induced."
+          },
+          {
+            "field": "saved_observations; reopened_observations",
+            "severity": "P2",
+            "issue": "Diagnostic counts and absent geometry lack criteria; a reproducible warning-generating case is not established."
+          }
+        ],
+        "rejected": [],
+        "resolution_summary": "Converted output protocol and quantitative checkpoints added; explicitly create and bind disposable C-only and retained repair planes, order width before faults, recreate fault, record actual diagnostics and leave warnings unverified."
+      },
+      "family:state:parent-child-dependencies": {
+        "addressed": [
+          {
+            "field": "setup; driving_edit; recompute; restore",
+            "severity": "P1",
+            "issue": "The source is authored and saved but conversion and output reopening are not explicit; the ordered edit, rebuild and restore are not required to target the converted output in the target application."
+          },
+          {
+            "field": "saved_observations; reopened_observations; recompute; restore",
+            "severity": "P2",
+            "issue": "Geometry and state comparisons do not define quantitative tolerances or complete phase-specific measurements."
+          },
+          {
+            "field": "setup",
+            "severity": "P2",
+            "issue": "The setup builds B, C and D before selecting supports and does not explicitly save; it is unclear whether supports are assigned during construction or reattachment, and no saved artifact is specified for conversion."
+          },
+          {
+            "field": "saved_observations; reopened_observations",
+            "severity": "P2",
+            "issue": "Reference comparison has no explicit stable matching rule."
+          }
+        ],
+        "rejected": [],
+        "resolution_summary": "Converted output protocol and quantitative checkpoints added; create B and planes before C/D on selected supports, save, and match references by semantic owner and geometry rather than name alone."
+      },
+      "family:state:feature-folders": {
+        "addressed": [
+          {
+            "field": "setup; driving_edit; recompute; restore",
+            "severity": "P1",
+            "issue": "The source is authored and saved but conversion and output reopening are not explicit; the ordered edit, rebuild and restore are not required to target the converted output in the target application."
+          },
+          {
+            "field": "saved_observations; reopened_observations; recompute; restore",
+            "severity": "P2",
+            "issue": "Geometry and state comparisons do not define quantitative tolerances or complete phase-specific measurements."
+          },
+          {
+            "field": "examples; setup",
+            "severity": "P2",
+            "issue": "The empty-folder example may be unavailable or normalized; refusal is recorded but it is still counted among the three distinctive cases."
+          }
+        ],
+        "rejected": [],
+        "resolution_summary": "Converted output protocol and quantitative checkpoints added; use C-only, D-only, C-and-D examples and an independent B-only holdout; empty-folder persistence is a separate unsupported-capable probe."
+      }
+    }
+  },
+  "family:state:feature-order": {
+    "status": "unverified",
+    "name": "Feature order",
+    "prerequisites": [
+      "family:document",
+      "Shared baseline and evidence protocol in _meta.notes."
+    ],
+    "setup": [
+      "Create shared B-C-D baseline with both sketches on the datum plane, plus independent cut E: on that plane sketch rectangle x=11..13, y=15..17 mm and cut down 2 mm. Name its sketch and operation; E is disjoint from C and D and fits the minimum width.",
+      "Arrange the four saved orders CDE, DCE, CED and EDC by moving each operation with its sketch while preserving datum supports. Confirm actual order and references; blocked or normalized cases are unsupported, not substituted. Exercise reorder-and-return separately as a transition probe, not as a distinct saved state.",
+      "Set case width, rebuild, record the tree and measurements, then save.",
+      "Save and close the source and execute the offline conversion and fresh-process healthy-control protocol in _meta.notes. Record requested, pre-save, saved/reopened source and converted-output states separately; normalized, unsavable or unsupported cases are unverified/refused, never successful conversion."
+    ],
+    "controls": [
+      {
+        "name": "width",
+        "unit": "mm",
+        "min": 20,
+        "max": 80,
+        "default": 31,
+        "notes": "Proposed inclusive specimen range, not a vendor limit."
+      },
+      {
+        "name": "order_history",
+        "unit": "category",
+        "min": null,
+        "max": null,
+        "default": "CDE",
+        "notes": "Proposed distinct saved orders CDE, DCE, CED and EDC; unsupported permutations are observations, not accepted cases."
+      }
+    ],
+    "examples": [
+      {
+        "id": "order-01",
+        "values": {
+          "width": 31,
+          "order_history": "CDE"
+        },
+        "why_distinctive": "Distinct saved operation order CDE."
+      },
+      {
+        "id": "order-02",
+        "values": {
+          "width": 47,
+          "order_history": "DCE"
+        },
+        "why_distinctive": "Distinct saved operation order DCE."
+      },
+      {
+        "id": "order-03",
+        "values": {
+          "width": 62,
+          "order_history": "CED"
+        },
+        "why_distinctive": "Distinct saved operation order CED."
+      }
+    ],
+    "holdout": {
+      "id": "order-holdout",
+      "values": {
+        "width": 73,
+        "order_history": "EDC"
+      },
+      "why_independent": "Width 73 is neither an example, midpoint nor linear extrapolation of two example widths; EDC is an independently reserved fourth saved order."
+    },
+    "invalid": {
+      "id": "order-invalid",
+      "values": {
+        "width": 31,
+        "order_history": "move-B-after-C"
+      },
+      "why_invalid": "C consumes B's solid, so a requested producer-after-consumer order is structurally impossible. Fixture: create the width-31 CDE baseline and attempt to drag B and its sketch after consuming C; record whether the move is rejected and CDE preserved."
+    },
+    "expected_refusal": "Proposed: reject the move or expose a dependency/rebuild diagnostic; do not silently report a successful invalid history. A same-width CD control should rebuild with one body and no error. Follow the invalid fixture protocol in _meta.notes and record diagnostic and unchanged model against the successful same-width healthy control.",
+    "saved_observations": [
+      "Record operation/sketch order, supports and diagnostics. Proposed one-body volume is 300*width-68 mm^3; bounds [0,0,0] to [width,30,13] mm and centre of mass are compared to same-order controls.",
+      "At source pre-save and saved/reopened checkpoints record quantities, units, numeric tolerances and actual readings in _meta.notes; compare same-state independent reference and record absent quantities, exact states and diagnostics."
+    ],
+    "reopened_observations": [
+      "Compare order, references, errors and measurements to the saved record; a reset order or stale geometry is not a pass.",
+      "On the converted output in the target application, record the same phase-specific quantities, units and numeric tolerances in _meta.notes against saved source and independent same-state reference. Normalized, absent or unsupported states are failure/refusal, not equality."
+    ],
+    "driving_edit": [
+      "On the reopened converted output in the target application: Increase B width by 2 mm without intentionally changing the chosen order or supports."
+    ],
+    "recompute": [
+      "On converted output rebuild and compare exact C/D/E order and references, one body, volume 300*(width+2)-68 mm^3, bounds, centre of mass and diagnostics.",
+      "On converted output record before/after width, body count, state/graph, diagnostics and applicable geometry using _meta.notes numeric tolerances against an independently authored matching edited control."
+    ],
+    "restore": [
+      "Restore width, rebuild, and compare order, references, measurements and diagnostics to the saved baseline.",
+      "On converted output record restored width, body count, state/graph, diagnostics and applicable geometry using _meta.notes tolerances against the original same-state baseline. Measure the healthy reference again in a fresh process and discard the batch if either reference fails."
+    ],
+    "evidence": {
+      "measured": [
+        {
+          "file": "re/solidworks/corpus/CorpusTwo.md",
+          "section": "9. Round-trip proof (PROVE IT)",
+          "claim": "Historical donor-patched case D reports an ordered three-feature tree and measured volume 20243.999999999996 mm^3; it does not establish generative writing or reorder acceptance."
+        }
+      ],
+      "proposed": [
+        "Disjoint datum-plane-supported operations may be reordered while retaining geometry and references; unmeasured.",
+        "The supplied PR 644 snapshot describes generic discovery tooling; current state and overlap require fresh verification."
+      ]
+    },
+    "unresolved_questions": [
+      "Which UI action or API member establishes and reads order?",
+      "Do moves include sketches and do reorder histories persist?",
+      "How do configuration-specific execution flags and failed references affect order?",
+      "How should PR 644 classify this unverified, non-executable recipe?",
+      "Can this exact case be authored, persisted and converted without silent omission? Unsupported or normalized states remain unverified."
+    ]
+  },
+  "family:state:suppression": {
+    "status": "unverified",
+    "name": "Suppression",
+    "prerequisites": [
+      "family:document",
+      "Shared baseline and evidence protocol in _meta.notes."
+    ],
+    "setup": [
+      "Build the shared B-C-D baseline with the later sketches on the datum plane.",
+      "In the named configuration apply none, C-only, D-only, or both C and D suppression; leave B and support sketches available. Record any automatic sketch suppression separately; hidden is not suppressed.",
+      "Set width, rebuild, inspect the tree and save.",
+      "Save and close the source and execute the offline conversion and fresh-process healthy-control protocol in _meta.notes. Record requested, pre-save, saved/reopened source and converted-output states separately; normalized, unsavable or unsupported cases are unverified/refused, never successful conversion."
+    ],
+    "controls": [
+      {
+        "name": "width",
+        "unit": "mm",
+        "min": 20,
+        "max": 80,
+        "default": 31,
+        "notes": "Proposed inclusive specimen range."
+      },
+      {
+        "name": "suppression",
+        "unit": "category",
+        "min": null,
+        "max": null,
+        "default": "none",
+        "notes": "Proposed values none, C-only, D-only, both."
+      }
+    ],
+    "examples": [
+      {
+        "id": "suppression-01",
+        "values": {
+          "width": 31,
+          "suppression": "none"
+        },
+        "why_distinctive": "Both operations active."
+      },
+      {
+        "id": "suppression-02",
+        "values": {
+          "width": 47,
+          "suppression": "C-only"
+        },
+        "why_distinctive": "Cut suppressed, boss active."
+      },
+      {
+        "id": "suppression-03",
+        "values": {
+          "width": 62,
+          "suppression": "D-only"
+        },
+        "why_distinctive": "Boss suppressed, cut active."
+      }
+    ],
+    "holdout": {
+      "id": "suppression-holdout",
+      "values": {
+        "width": 73,
+        "suppression": "both"
+      },
+      "why_independent": "73 is neither an example nor a midpoint or linear extrapolation of two example widths; the combined suppression state is not an example."
+    },
+    "invalid": {
+      "id": "suppression-invalid",
+      "values": {
+        "width": 31,
+        "suppression": "missing-feature"
+      },
+      "why_invalid": "The requested suppression target does not exist. Fixture: Build width-31 healthy baseline and request suppression of absent node MissingFeature."
+    },
+    "expected_refusal": "Proposed: reject the absent target with a diagnostic and leave the model unchanged; the same-width none control rebuilds cleanly. Follow the invalid fixture protocol in _meta.notes and record diagnostic and unchanged model against the successful same-width healthy control.",
+    "saved_observations": [
+      "Record C and D suppression indicators, sketches and configuration. Proposed one-body volumes for none, C-only, D-only, both are respectively 300*width-60, 300*width+60, 300*width-120 and 300*width mm^3; compare bounds, centre of mass and errors against same-state controls.",
+      "At source pre-save and saved/reopened checkpoints record quantities, units, numeric tolerances and actual readings in _meta.notes; compare same-state independent reference and record absent quantities, exact states and diagnostics."
+    ],
+    "reopened_observations": [
+      "Check states, order and geometry against the saved record; unexpected unsuppression, missing nodes or errors differ from the healthy control.",
+      "On the converted output in the target application, record the same phase-specific quantities, units and numeric tolerances in _meta.notes against saved source and independent same-state reference. Normalized, absent or unsupported states are failure/refusal, not equality."
+    ],
+    "driving_edit": [
+      "On the reopened converted output in the target application: Increase B width by 2 mm, preserving C and D suppression."
+    ],
+    "recompute": [
+      "Rebuild and compare states and the appropriate volume formula with width+2, one body, bounds, centre of mass and diagnostics.",
+      "On converted output record before/after width, body count, state/graph, diagnostics and applicable geometry using _meta.notes numeric tolerances against an independently authored matching edited control."
+    ],
+    "restore": [
+      "On converted output set width back to w, rebuild and measure original suppression and geometry. For each originally suppressed C or D, unsuppress it, rebuild and measure actual bits, body count and corresponding geometry against a matching control; restore that bit, rebuild and measure again. If none was suppressed, record no unsuppress transition applies. Finish with original bits and baseline measurements.",
+      "On converted output record restored width, body count, state/graph, diagnostics and applicable geometry using _meta.notes tolerances against the original same-state baseline. Measure the healthy reference again in a fresh process and discard the batch if either reference fails."
+    ],
+    "evidence": {
+      "measured": [],
+      "proposed": [
+        "Independent suppression and persistence of C and D are unmeasured.",
+        "A potential related PR boundary requires fresh verification; no coverage or current state is established here.",
+        "A potential related PR boundary requires fresh verification; no coverage or current state is established here."
+      ]
+    },
+    "unresolved_questions": [
+      "Which UI action or API member sets and reads suppression?",
+      "Does feature suppression also change its sketch or body ownership?",
+      "How do configuration overrides, execution flags and failed parents interact, including bounded PRs 200 and 225?",
+      "How should PR 644 classify this recipe until a builder exists?",
+      "Can this exact case be authored, persisted and converted without silent omission? Unsupported or normalized states remain unverified."
+    ]
+  },
+  "family:state:rollback": {
+    "status": "unverified",
+    "name": "Rollback",
+    "prerequisites": [
+      "family:document",
+      "Shared baseline and evidence protocol in _meta.notes."
+    ],
+    "setup": [
+      "Create B, C and D in that order and confirm a clean full rebuild.",
+      "Set width before placing the rollback bar after B, after C, at end after D, or before B. Record the positions of support sketches and the datum plane relative to the bar.",
+      "Attempt to save and record whether the application permits or normalizes the requested state.",
+      "Save and close the source and execute the offline conversion and fresh-process healthy-control protocol in _meta.notes. Record requested, pre-save, saved/reopened source and converted-output states separately; normalized, unsavable or unsupported cases are unverified/refused, never successful conversion.",
+      "Compare requested bar position with actual pre-save, saved/reopened source and converted-output positions and active nodes exactly. Rejected or normalized bars are unsupported/unverified, not persistence passes."
+    ],
+    "controls": [
+      {
+        "name": "width",
+        "unit": "mm",
+        "min": 20,
+        "max": 80,
+        "default": 31,
+        "notes": "Proposed inclusive specimen range."
+      },
+      {
+        "name": "position",
+        "unit": "category",
+        "min": null,
+        "max": null,
+        "default": "after-B",
+        "notes": "Proposed values after-B, after-C, end, before-B."
+      }
+    ],
+    "examples": [
+      {
+        "id": "rollback-01",
+        "values": {
+          "width": 31,
+          "position": "after-B"
+        },
+        "why_distinctive": "Only the base operation is active."
+      },
+      {
+        "id": "rollback-02",
+        "values": {
+          "width": 47,
+          "position": "after-C"
+        },
+        "why_distinctive": "Base and cut active; boss rolled back."
+      },
+      {
+        "id": "rollback-03",
+        "values": {
+          "width": 62,
+          "position": "end"
+        },
+        "why_distinctive": "Complete history control."
+      }
+    ],
+    "holdout": {
+      "id": "rollback-holdout",
+      "values": {
+        "width": 73,
+        "position": "before-B"
+      },
+      "why_independent": "73 is neither an example nor a midpoint or linear extrapolation of two example widths; the held-out bar precedes every body-producing operation."
+    },
+    "invalid": {
+      "id": "rollback-invalid",
+      "values": {
+        "width": 31,
+        "position": "after-missing-feature"
+      },
+      "why_invalid": "An absent feature cannot anchor a bar position. Fixture: Build width-31 baseline and request the bar after absent node MissingFeature."
+    },
+    "expected_refusal": "Proposed: reject the nonexistent anchor, retain the prior bar position, and report a diagnostic; the valid end control has one body and no error. Follow the invalid fixture protocol in _meta.notes and record diagnostic and unchanged model against the successful same-width healthy control.",
+    "saved_observations": [
+      "Record bar position, tree, rolled-back versus suppressed states and diagnostics. Proposed volumes after B, after C and end are 300*width, 300*width-120 and 300*width-60 mm^3, with one body. Before B expect no body, not a full-part success.",
+      "At source pre-save and saved/reopened checkpoints record quantities, units, numeric tolerances and actual readings in _meta.notes; compare same-state independent reference and record absent quantities, exact states and diagnostics."
+    ],
+    "reopened_observations": [
+      "Record whether the bar survives or save/reopen normalizes it; compare the active tree, geometry and diagnostics to the actual saved record.",
+      "On the converted output in the target application, record the same phase-specific quantities, units and numeric tolerances in _meta.notes against saved source and independent same-state reference. Normalized, absent or unsupported states are failure/refusal, not equality.",
+      "Before B is a zero-body negative/unsupported probe only: volume, bounds and centre of mass are not applicable and application-usable acceptance is impossible."
+    ],
+    "driving_edit": [
+      "On reopened converted output in the target application record width w and actual bar position; move the bar to end if needed, set B width to absolute w+2 mm, rebuild, then return the bar to the requested position. If unavailable or normalized, classify unsupported."
+    ],
+    "recompute": [
+      "Compare active tree and the corresponding geometry formula with width+2, or zero bodies before B; report inability to rebuild in the rolled-back state.",
+      "On converted output record before/after width, body count, state/graph, diagnostics and applicable geometry using _meta.notes numeric tolerances against an independently authored matching edited control."
+    ],
+    "restore": [
+      "Move bar to end, restore width, rebuild and return to the requested bar position; compare tree and measurements with baseline.",
+      "On converted output record restored width, body count, state/graph, diagnostics and applicable geometry using _meta.notes tolerances against the original same-state baseline. Measure the healthy reference again in a fresh process and discard the batch if either reference fails."
+    ],
+    "evidence": {
+      "measured": [],
+      "proposed": [
+        "Save and persistence of a rollback position remain unresolved.",
+        "A potential related PR boundary requires fresh verification; no coverage or current state is established here."
+      ]
+    },
+    "unresolved_questions": [
+      "Which UI action or API member positions and reads the bar?",
+      "Can each bar position survive save and reopen, and be distinguished from suppression?",
+      "How do configuration, execution flags and failed references interact with rollback?",
+      "How can PR 257's saved-history evidence inform independent generated cases without substituting for them?",
+      "Can this exact case be authored, persisted and converted without silent omission? Unsupported or normalized states remain unverified."
+    ]
+  },
+  "family:state:frozen-features": {
+    "status": "unverified",
+    "name": "Frozen features",
+    "prerequisites": [
+      "family:document",
+      "Shared baseline and evidence protocol in _meta.notes.",
+      "A release exposing a feature freeze control."
+    ],
+    "setup": [
+      "Create the shared B-C-D baseline at the case width, rebuild fully, and enable the feature freeze control if available.",
+      "Place the freeze boundary before B, after B, after C or after D for none, B, BC or BCD respectively; record the actual frozen operations and support features.",
+      "Record boundary and diagnostics, and save. If unavailable, record the case as unavailable.",
+      "Save and close the source and execute the offline conversion and fresh-process healthy-control protocol in _meta.notes. Record requested, pre-save, saved/reopened source and converted-output states separately; normalized, unsavable or unsupported cases are unverified/refused, never successful conversion."
+    ],
+    "controls": [
+      {
+        "name": "width",
+        "unit": "mm",
+        "min": 20,
+        "max": 80,
+        "default": 31,
+        "notes": "Proposed inclusive specimen range."
+      },
+      {
+        "name": "frozen_prefix",
+        "unit": "category",
+        "min": null,
+        "max": null,
+        "default": "none",
+        "notes": "Proposed ordered prefixes none, B, BC, BCD; eligibility unresolved."
+      }
+    ],
+    "examples": [
+      {
+        "id": "freeze-01",
+        "values": {
+          "width": 31,
+          "frozen_prefix": "none"
+        },
+        "why_distinctive": "Unfrozen control."
+      },
+      {
+        "id": "freeze-02",
+        "values": {
+          "width": 47,
+          "frozen_prefix": "B"
+        },
+        "why_distinctive": "Only base prefix frozen."
+      },
+      {
+        "id": "freeze-03",
+        "values": {
+          "width": 62,
+          "frozen_prefix": "BC"
+        },
+        "why_distinctive": "Base and cut frozen with later boss active."
+      }
+    ],
+    "holdout": {
+      "id": "freeze-holdout",
+      "values": {
+        "width": 73,
+        "frozen_prefix": "BCD"
+      },
+      "why_independent": "73 is neither an example nor a midpoint or linear extrapolation of two example widths; the whole operation prefix is frozen."
+    },
+    "invalid": {
+      "id": "freeze-invalid",
+      "values": {
+        "width": 31,
+        "frozen_prefix": "after-missing-feature"
+      },
+      "why_invalid": "The boundary references a nonexistent feature. Fixture: Build width-31 baseline with freeze enabled and request boundary after absent node MissingFeature."
+    },
+    "expected_refusal": "Proposed: reject the absent boundary target and retain the previous prefix; the same-width unfrozen control rebuilds cleanly. Follow the invalid fixture protocol in _meta.notes and record diagnostic and unchanged model against the successful same-width healthy control.",
+    "saved_observations": [
+      "Record boundary, frozen indicators, tree, diagnostics, one body, volume 300*width-60 mm^3, bounds and centre of mass against an unfrozen same-width control.",
+      "At source pre-save and saved/reopened checkpoints record quantities, units, numeric tolerances and actual readings in _meta.notes; compare same-state independent reference and record absent quantities, exact states and diagnostics."
+    ],
+    "reopened_observations": [
+      "Record whether boundary and indicators persist and whether geometry or errors change; do not equate a missing boundary with a frozen state.",
+      "On the converted output in the target application, record the same phase-specific quantities, units and numeric tolerances in _meta.notes against saved source and independent same-state reference. Normalized, absent or unsupported states are failure/refusal, not equality."
+    ],
+    "driving_edit": [
+      "On reopened converted output in the target application read width w and freeze indicators. For none, directly set absolute width w+2 mm once. Otherwise attempt that absolute edit while frozen, record refusal, deferment or acceptance and actual width/indicators, unfreeze B as needed, then set absolute width w+2 mm, not another increment."
+    ],
+    "recompute": [
+      "On converted output record attempted width, indicators and geometry before and after rebuild. Once B is unfrozen and absolute width w+2 confirmed, rebuild and compare one body, volume 300*(w+2)-60 mm^3, bounds and centre of mass with matching edited control.",
+      "On converted output record before/after width, body count, state/graph, diagnostics and applicable geometry using _meta.notes numeric tolerances against an independently authored matching edited control."
+    ],
+    "restore": [
+      "Restore width with B unfrozen, rebuild, restore the requested boundary and compare state and measurements to baseline.",
+      "On converted output record restored width, body count, state/graph, diagnostics and applicable geometry using _meta.notes tolerances against the original same-state baseline. Measure the healthy reference again in a fresh process and discard the batch if either reference fails."
+    ],
+    "evidence": {
+      "measured": [],
+      "proposed": [
+        "Freeze availability, edit behavior and persistence are unmeasured.",
+        "The supplied PR 644 snapshot describes generic discovery tooling; current state and overlap require fresh verification."
+      ]
+    },
+    "unresolved_questions": [
+      "Which UI action or API member enables, positions and reads the freeze boundary?",
+      "Which operations and support sketches are eligible, and are frozen edits refused or deferred?",
+      "Is freeze document-wide or configuration-specific and how does it interact with execution flags and failed references?",
+      "How will PR 644 classify this case without an executable builder?",
+      "Can this exact case be authored, persisted and converted without silent omission? Unsupported or normalized states remain unverified."
+    ]
+  },
+  "family:state:rebuild-state": {
+    "status": "unverified",
+    "name": "Rebuild state",
+    "prerequisites": [
+      "family:document",
+      "Shared baseline and evidence protocol in _meta.notes."
+    ],
+    "setup": [
+      "Create shared B-C-D baseline. Set all non-width dimensions and supports first; for pending set width w-2, otherwise w; rebuild cleanly and record dimensions, indicators and geometry.",
+      "For clean retain clean rebuild at w; for pending make exactly one final edit w-2 to w with no subsequent set or deliberate rebuild and capture immediately; for suppressed suppress C and rebuild at w; for failed reassign C to a plane at z=20 mm and rebuild its 4 mm downward cut at w. Record automatic rebuild or refusal separately.",
+      "Record actual dimension, indicators, body availability, geometry and diagnostics before and after save without assuming pending or failed geometry represents w; record whether save/reopen normalizes the condition.",
+      "Save and close the source and execute the offline conversion and fresh-process healthy-control protocol in _meta.notes. Record requested, pre-save, saved/reopened source and converted-output states separately; normalized, unsavable or unsupported cases are unverified/refused, never successful conversion."
+    ],
+    "controls": [
+      {
+        "name": "width",
+        "unit": "mm",
+        "min": 20,
+        "max": 80,
+        "default": 31,
+        "notes": "Proposed inclusive specimen range; pending starts at width-2."
+      },
+      {
+        "name": "rebuild_scenario",
+        "unit": "category",
+        "min": null,
+        "max": null,
+        "default": "clean",
+        "notes": "Proposed values clean, pending, suppressed, failed."
+      }
+    ],
+    "examples": [
+      {
+        "id": "rebuild-01",
+        "values": {
+          "width": 31,
+          "rebuild_scenario": "clean"
+        },
+        "why_distinctive": "Clean full rebuild."
+      },
+      {
+        "id": "rebuild-02",
+        "values": {
+          "width": 47,
+          "rebuild_scenario": "pending"
+        },
+        "why_distinctive": "Committed edit awaiting recompute, if maintainable."
+      },
+      {
+        "id": "rebuild-03",
+        "values": {
+          "width": 62,
+          "rebuild_scenario": "suppressed"
+        },
+        "why_distinctive": "Rebuilt model with deliberately nonexecuting cut."
+      }
+    ],
+    "holdout": {
+      "id": "rebuild-holdout",
+      "values": {
+        "width": 73,
+        "rebuild_scenario": "failed"
+      },
+      "why_independent": "73 is neither an example nor a midpoint or linear extrapolation of two example widths; a proposed failed or empty-intersection rebuild differs qualitatively from the examples."
+    },
+    "invalid": {
+      "id": "rebuild-invalid",
+      "values": {
+        "width": 31,
+        "rebuild_scenario": "rebuild-missing-document"
+      },
+      "why_invalid": "A nonexistent document cannot be a rebuild target. Fixture: Close the baseline and request rebuild of a nonexistent document identifier; separately rebuild an open matching control."
+    },
+    "expected_refusal": "Proposed: reject absent-document rebuild with a diagnostic; the clean control reports successful rebuild and one body. Follow the invalid fixture protocol in _meta.notes and record diagnostic and unchanged model against the successful same-width healthy control.",
+    "saved_observations": [
+      "Record dirty/rebuild indicators, actual dimension, feature and reference states, messages, save result and geometry. Proposed clean volume is 300*width-60 and suppressed-C volume 300*width+60 mm^3; do not apply clean formulas to pending or failed cases.",
+      "At source pre-save and saved/reopened checkpoints record quantities, units, numeric tolerances and actual readings in _meta.notes; compare same-state independent reference and record absent quantities, exact states and diagnostics."
+    ],
+    "reopened_observations": [
+      "Record whether dirty state survives or save/reopen recomputes, and whether C and diagnostics persist; compare geometry and centre of mass to the saved record and clean control.",
+      "On the converted output in the target application, record the same phase-specific quantities, units and numeric tolerances in _meta.notes against saved source and independent same-state reference. Normalized, absent or unsupported states are failure/refusal, not equality."
+    ],
+    "driving_edit": [
+      "On the reopened converted output in the target application: Repair C's original support if failed, unsuppress C if needed, and increase B width by 2 mm; record indicators before rebuild."
+    ],
+    "recompute": [
+      "Rebuild after repair; compare the tree, successful diagnostic state, one-body volume 300*(width+2)-60 mm^3, bounds and centre of mass to a healthy control.",
+      "On converted output record before/after width, body count, state/graph, diagnostics and applicable geometry using _meta.notes numeric tolerances against an independently authored matching edited control."
+    ],
+    "restore": [
+      "On converted output restore the original case: repair and rebuild clean geometry at w, then recreate suppressed or failed conditions if applicable. For pending rebuild cleanly at w-2, then make exactly one final edit to w without deliberate rebuild. Record automatic rebuild or normalization and compare actual state and available measurements to baseline.",
+      "On converted output record restored width, body count, state/graph, diagnostics and applicable geometry using _meta.notes tolerances against the original same-state baseline. Measure the healthy reference again in a fresh process and discard the batch if either reference fails."
+    ],
+    "evidence": {
+      "measured": [
+        {
+          "file": "re/solidworks/corpus/CorpusTwo.md",
+          "section": "9. Round-trip proof (PROVE IT)",
+          "claim": "Four historical donor-patched cases report successful rebuild and one body; case D reports volume 20243.999999999996 mm^3. This does not establish dirty-state persistence or generative writing."
+        }
+      ],
+      "proposed": [
+        "Clean, pending, suppressed and failed transitions and persistence are unmeasured."
+      ]
+    },
+    "unresolved_questions": [
+      "Which UI action or API member reads dirty and rebuild execution state separately from save?",
+      "Can pending persist without automatic rebuild and how does configuration affect it?",
+      "Does the z=20 mm support cause a failed reference or an empty-intersection diagnostic?",
+      "How do execution flags and history affect rebuild results?",
+      "Can this exact case be authored, persisted and converted without silent omission? Unsupported or normalized states remain unverified."
+    ]
+  },
+  "family:state:feature-errors-and-warnings": {
+    "status": "unverified",
+    "name": "Feature errors and warnings",
+    "prerequisites": [
+      "family:document",
+      "Shared baseline and evidence protocol in _meta.notes."
+    ],
+    "setup": [
+      "Create B at width w and separately named datum planes at z=10 mm: a disposable C-only support and a retained repair plane. Create C on its disposable plane and D on its own retained support, complete shared footprints and rebuild; record references and healthy measurements before inducing fault.",
+      "At the already-set width, leave healthy C unchanged; for empty-cut reassign C to a parallel plane at z=20 mm and cut down 4 mm; for suppressed-parent suppress B while requesting C active; for missing-support delete the disposable C-only plane. Rebuild if permitted and distinguish refusal, dependent deletion/cascade, errors, warnings, absent bodies and silent repair.",
+      "Attempt save without hiding diagnostics; capture actual width, errors and warnings as counts and exact messages, graph, and geometry only when a body exists. A reproducible warning case is not yet established.",
+      "Save and close the source and execute the offline conversion and fresh-process healthy-control protocol in _meta.notes. Record requested, pre-save, saved/reopened source and converted-output states separately; normalized, unsavable or unsupported cases are unverified/refused, never successful conversion."
+    ],
+    "controls": [
+      {
+        "name": "width",
+        "unit": "mm",
+        "min": 20,
+        "max": 80,
+        "default": 31,
+        "notes": "Proposed inclusive specimen range."
+      },
+      {
+        "name": "diagnostic_scenario",
+        "unit": "category",
+        "min": null,
+        "max": null,
+        "default": "healthy",
+        "notes": "Proposed values healthy, empty-cut, suppressed-parent, missing-support; actual severities unresolved."
+      }
+    ],
+    "examples": [
+      {
+        "id": "diagnostic-01",
+        "values": {
+          "width": 31,
+          "diagnostic_scenario": "healthy"
+        },
+        "why_distinctive": "Healthy comparison."
+      },
+      {
+        "id": "diagnostic-02",
+        "values": {
+          "width": 47,
+          "diagnostic_scenario": "empty-cut"
+        },
+        "why_distinctive": "Proposed nonintersecting cut."
+      },
+      {
+        "id": "diagnostic-03",
+        "values": {
+          "width": 62,
+          "diagnostic_scenario": "suppressed-parent"
+        },
+        "why_distinctive": "Suppressed producer exercises dependency diagnostics."
+      }
+    ],
+    "holdout": {
+      "id": "diagnostic-holdout",
+      "values": {
+        "width": 73,
+        "diagnostic_scenario": "missing-support"
+      },
+      "why_independent": "73 is neither an example nor a midpoint or linear extrapolation of two example widths; a deleted support is a distinct broken-reference mechanism."
+    },
+    "invalid": {
+      "id": "diagnostic-invalid",
+      "values": {
+        "width": 31,
+        "diagnostic_scenario": "diagnose-missing-feature"
+      },
+      "why_invalid": "The requested diagnostic target is absent. Fixture: Build width-31 healthy baseline and request diagnostics for absent node MissingFeature."
+    },
+    "expected_refusal": "Proposed: report an absent target rather than manufacturing an error-free result; the healthy control has no feature error and a measurable body. Follow the invalid fixture protocol in _meta.notes and record diagnostic and unchanged model against the successful same-width healthy control.",
+    "saved_observations": [
+      "Record indicators, full available diagnostic text, reference graph, operation and save result and body measurements. A blocked edit differs from a saved failing feature; do not assume a particular error or warning severity.",
+      "At source pre-save and saved/reopened checkpoints record quantities, units, numeric tolerances and actual readings in _meta.notes; compare same-state independent reference and record absent quantities, exact states and diagnostics."
+    ],
+    "reopened_observations": [
+      "Compare persisted failing nodes and diagnostics with the saved state and healthy control; report cleared messages, deleted nodes, missing references and changed geometry distinctly.",
+      "On the converted output in the target application, record the same phase-specific quantities, units and numeric tolerances in _meta.notes against saved source and independent same-state reference. Normalized, absent or unsupported states are failure/refusal, not equality."
+    ],
+    "driving_edit": [
+      "On the reopened converted output in the target application: Repair the parent or rebind C to the original plane, then increase B width by 2 mm. If a cascade deleted C or its sketch, record the output as unsupported rather than silently replacing the missing feature."
+    ],
+    "recompute": [
+      "Rebuild and verify resolved references, cleared diagnostics, one body and volume 300*(width+2)-60 mm^3 with corresponding bounds and centre of mass.",
+      "On converted output record before/after width, body count, state/graph, diagnostics and applicable geometry using _meta.notes numeric tolerances against an independently authored matching edited control."
+    ],
+    "restore": [
+      "On converted output restore width w and rebuild healthy with C on the repair plane, then recreate the scenario: for missing support create and bind a new C-only disposable plane and delete it; for other faults repeat their specified operation. Record refused or cascaded deletion and compare actual diagnostics and available geometry to the saved fault baseline.",
+      "On converted output record restored width, body count, state/graph, diagnostics and applicable geometry using _meta.notes tolerances against the original same-state baseline. Measure the healthy reference again in a fresh process and discard the batch if either reference fails."
+    ],
+    "evidence": {
+      "measured": [],
+      "proposed": [
+        "The suggested faults are probes, not demonstrated error or warning generators.",
+        "The supplied PR 644 snapshot describes generic discovery tooling; current state and overlap require fresh verification."
+      ]
+    },
+    "unresolved_questions": [
+      "Which UI action or API member reads feature errors and warnings?",
+      "Which reproducible supported scenario produces a warning rather than an error in each target version?",
+      "Can missing support be saved without deleting dependents, and are diagnostics recomputed or serialized?",
+      "How do configuration, execution flags and order affect propagation?",
+      "How should PR 644 classify unsupported diagnostic builders?",
+      "Can this exact case be authored, persisted and converted without silent omission? Unsupported or normalized states remain unverified."
+    ]
+  },
+  "family:state:parent-child-dependencies": {
+    "status": "unverified",
+    "name": "Parent child dependencies",
+    "prerequisites": [
+      "family:document",
+      "Shared baseline and evidence protocol in _meta.notes."
+    ],
+    "setup": [
+      "Create B and distinct C/D datum planes at z=10 mm first. Set case width before creating the later features, then create C and D in order directly on their chosen supports, retaining the shared footprints.",
+      "For plane-plane choose both respective planes; face-plane choose B top face for C and D's plane; plane-face choose C's plane and surviving B top face for D; face-face choose the appropriate surviving B top face for each. Record support type, owning feature, geometric face signature and support/producer edges; record blocked or differently resolved face without substitution.",
+      "Rebuild, record parent-child view, graph and body measurements, then save and close before conversion. Match references semantically by owner, support type, geometry and producer edge, recording persistent-identity remaps; display names alone are insufficient.",
+      "Save and close the source and execute the offline conversion and fresh-process healthy-control protocol in _meta.notes. Record requested, pre-save, saved/reopened source and converted-output states separately; normalized, unsavable or unsupported cases are unverified/refused, never successful conversion."
+    ],
+    "controls": [
+      {
+        "name": "width",
+        "unit": "mm",
+        "min": 20,
+        "max": 80,
+        "default": 31,
+        "notes": "Proposed inclusive specimen range."
+      },
+      {
+        "name": "supports",
+        "unit": "category",
+        "min": null,
+        "max": null,
+        "default": "plane-plane",
+        "notes": "Proposed C-D support choices plane-plane, face-plane, plane-face, face-face; body dependencies are recorded separately."
+      }
+    ],
+    "examples": [
+      {
+        "id": "dependency-01",
+        "values": {
+          "width": 31,
+          "supports": "plane-plane"
+        },
+        "why_distinctive": "Both supports are planes."
+      },
+      {
+        "id": "dependency-02",
+        "values": {
+          "width": 47,
+          "supports": "face-plane"
+        },
+        "why_distinctive": "Cut support is the base face."
+      },
+      {
+        "id": "dependency-03",
+        "values": {
+          "width": 62,
+          "supports": "plane-face"
+        },
+        "why_distinctive": "Boss support is the surviving base face."
+      }
+    ],
+    "holdout": {
+      "id": "dependency-holdout",
+      "values": {
+        "width": 73,
+        "supports": "face-face"
+      },
+      "why_independent": "73 is neither an example nor a midpoint or linear extrapolation of two example widths; both children use face supports, a new combination."
+    },
+    "invalid": {
+      "id": "dependency-invalid",
+      "values": {
+        "width": 31,
+        "supports": "B-depends-on-D"
+      },
+      "why_invalid": "Making the base depend on the later boss it produces creates a dependency cycle. Fixture: Build width-31 plane-plane baseline and attempt to reassign B's sketch support to the top face produced by downstream D, creating a cycle."
+    },
+    "expected_refusal": "Proposed: reject the cycle or expose an unresolved-reference diagnostic, never claim an acyclic graph; a same-width plane-plane control has resolvable supports and clean rebuild. Follow the invalid fixture protocol in _meta.notes and record diagnostic and unchanged model against the successful same-width healthy control.",
+    "saved_observations": [
+      "Record sketch-to-plane or sketch-to-face edges, body dependencies, tree order, configuration and diagnostics. Compare one-body volume 300*width-60 mm^3, bounds and centre of mass with a healthy control.",
+      "At source pre-save and saved/reopened checkpoints record quantities, units, numeric tolerances and actual readings in _meta.notes; compare same-state independent reference and record absent quantities, exact states and diagnostics."
+    ],
+    "reopened_observations": [
+      "Compare each support and body reference with the saved graph and check tree and geometry; changed references fail even when shape appears unchanged.",
+      "On the converted output in the target application, record the same phase-specific quantities, units and numeric tolerances in _meta.notes against saved source and independent same-state reference. Normalized, absent or unsupported states are failure/refusal, not equality.",
+      "Match each support and producer edge to source/control by semantic owner, type and geometric signature, recording persistent-identity remapping; missing or ambiguous matches count as graph mismatches even when names or volume agree."
+    ],
+    "driving_edit": [
+      "On the reopened converted output in the target application: Increase B width by 2 mm and record whether any chosen face reference is remapped."
+    ],
+    "recompute": [
+      "Rebuild; compare graph, diagnostics, one-body volume 300*(width+2)-60 mm^3, bounds and centre of mass; report missing or changed parents.",
+      "On converted output record before/after width, body count, state/graph, diagnostics and applicable geometry using _meta.notes numeric tolerances against an independently authored matching edited control."
+    ],
+    "restore": [
+      "Restore width and rebuild; compare supports, body edges, order and measurements with baseline.",
+      "On converted output record restored width, body count, state/graph, diagnostics and applicable geometry using _meta.notes tolerances against the original same-state baseline. Measure the healthy reference again in a fresh process and discard the batch if either reference fails."
+    ],
+    "evidence": {
+      "measured": [],
+      "proposed": [
+        "Equivalent geometry may retain different plane and face support edges; stability and equivalence are unmeasured.",
+        "The semantic graph comparison documentation discusses observable dependency references but does not establish native completeness."
+      ]
+    },
+    "unresolved_questions": [
+      "Which UI action or API member enumerates complete parent-child and support references?",
+      "Does the selected face retain identity through edits and save/reopen?",
+      "What exact body-consumption edges exist beyond sketch-support edges?",
+      "How do configuration, execution flags, failure propagation and history reorder affect the graph?",
+      "Can this exact case be authored, persisted and converted without silent omission? Unsupported or normalized states remain unverified."
+    ]
+  },
+  "family:state:feature-folders": {
+    "status": "unverified",
+    "name": "Feature folders",
+    "prerequisites": [
+      "family:document",
+      "Shared baseline and evidence protocol in _meta.notes."
+    ],
+    "setup": [
+      "Create and cleanly rebuild the shared B-C-D baseline with distinct operation and sketch names.",
+      "Create a user feature folder and request C-only, D-only, C-and-D or B-only membership as specified. Record actual members, sketch moves and order; blocked or normalized membership is unsupported. Probe empty-folder creation/persistence separately, recording refusal or normalization rather than counting it among the required examples.",
+      "Set width, record ordered tree and folder boundaries, references and body measurements, and save.",
+      "Save and close the source and execute the offline conversion and fresh-process healthy-control protocol in _meta.notes. Record requested, pre-save, saved/reopened source and converted-output states separately; normalized, unsavable or unsupported cases are unverified/refused, never successful conversion."
+    ],
+    "controls": [
+      {
+        "name": "width",
+        "unit": "mm",
+        "min": 20,
+        "max": 80,
+        "default": 31,
+        "notes": "Proposed inclusive specimen range."
+      },
+      {
+        "name": "folder_members",
+        "unit": "category",
+        "min": null,
+        "max": null,
+        "default": "C-only",
+        "notes": "Proposed values C-only, D-only, C-and-D and B-only. Empty is a separate optional probe; eligibility and sketch movement remain unresolved."
+      }
+    ],
+    "examples": [
+      {
+        "id": "folder-01",
+        "values": {
+          "width": 31,
+          "folder_members": "C-only"
+        },
+        "why_distinctive": "Distinct proposed folder membership C-only."
+      },
+      {
+        "id": "folder-02",
+        "values": {
+          "width": 47,
+          "folder_members": "D-only"
+        },
+        "why_distinctive": "Distinct proposed folder membership D-only."
+      },
+      {
+        "id": "folder-03",
+        "values": {
+          "width": 62,
+          "folder_members": "C-and-D"
+        },
+        "why_distinctive": "Distinct proposed folder membership C-and-D."
+      }
+    ],
+    "holdout": {
+      "id": "folder-holdout",
+      "values": {
+        "width": 73,
+        "folder_members": "B-only"
+      },
+      "why_independent": "Width 73 is neither an example, midpoint nor linear extrapolation of two example widths; the independently reserved base-only folder differs from all three later-feature memberships."
+    },
+    "invalid": {
+      "id": "folder-invalid",
+      "values": {
+        "width": 31,
+        "folder_members": "missing-feature"
+      },
+      "why_invalid": "A nonexistent node cannot be a folder member. Fixture: Build width-31 C-only folder baseline and request adding absent node MissingFeature."
+    },
+    "expected_refusal": "Proposed: reject a missing member without substituting a different feature; a same-width C-only control retains its observed members and clean geometry. Follow the invalid fixture protocol in _meta.notes and record diagnostic and unchanged model against the successful same-width healthy control.",
+    "saved_observations": [
+      "Record folder name, ordered members, boundaries, sketch placement and operation order, plus one body, volume 300*width-60 mm^3, bounds, centre of mass and errors. Folder omission is not a geometry-only pass.",
+      "At source pre-save and saved/reopened checkpoints record quantities, units, numeric tolerances and actual readings in _meta.notes; compare same-state independent reference and record absent quantities, exact states and diagnostics."
+    ],
+    "reopened_observations": [
+      "Check existence, membership, order, references and diagnostics against the saved record and control; report empty-folder normalization separately.",
+      "On the converted output in the target application, record the same phase-specific quantities, units and numeric tolerances in _meta.notes against saved source and independent same-state reference. Normalized, absent or unsupported states are failure/refusal, not equality."
+    ],
+    "driving_edit": [
+      "On the reopened converted output in the target application: Increase B width by 2 mm without intentionally changing folder membership."
+    ],
+    "recompute": [
+      "Rebuild and verify observed membership and tree, no error, one-body volume 300*(width+2)-60 mm^3, bounds and centre of mass.",
+      "On converted output record before/after width, body count, state/graph, diagnostics and applicable geometry using _meta.notes numeric tolerances against an independently authored matching edited control."
+    ],
+    "restore": [
+      "Restore width, rebuild and compare membership, order, references and geometry to baseline.",
+      "On converted output record restored width, body count, state/graph, diagnostics and applicable geometry using _meta.notes tolerances against the original same-state baseline. Measure the healthy reference again in a fresh process and discard the batch if either reference fails."
+    ],
+    "evidence": {
+      "measured": [],
+      "proposed": [
+        "Folder legality, persistence and geometry independence are unmeasured.",
+        "The supplied PR 644 snapshot describes generic discovery tooling; current state and overlap require fresh verification.",
+        "A potential related PR boundary requires fresh verification; no coverage or current state is established here."
+      ]
+    },
+    "unresolved_questions": [
+      "Which UI action or API member creates a folder and enumerates members?",
+      "Are empty folders persisted and does grouping operations move sketches or history?",
+      "Are membership and execution state configuration-specific, and what happens with suppressed or failing members?",
+      "How will PR 644 classify this recipe before a builder exists?",
+      "How do generic folders differ from the specialized fold-folder observations in PR 225?",
+      "Can this exact case be authored, persisted and converted without silent omission? Unsupported or normalized states remain unverified."
+    ]
+  }
+}

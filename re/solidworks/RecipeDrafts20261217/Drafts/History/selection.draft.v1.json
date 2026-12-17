@@ -1,0 +1,1519 @@
+{
+  "_meta": {
+    "family": "family:selection",
+    "inspected_revision": "218701b09e38ac8832d59273a0183dc17b3a5c55",
+    "assignment_revision": "24c199271b374723ea1ac8c442b90b725a9340ca",
+    "catalogue_sha256_live": "4df47bdadbf583e8507d2746b4ffdc9e248d43116b1a74cb9c2fd74aae1448b1",
+    "catalogue_sha256_assignment": "4df47bdadbf583e8507d2746b4ffdc9e248d43116b1a74cb9c2fd74aae1448b1",
+    "generated_by": "selection recipe drafter",
+    "scope_ids": [
+      "family:selection:vertex-references",
+      "family:selection:edge-references",
+      "family:selection:face-references",
+      "family:selection:loop-and-coedge-orientation",
+      "family:selection:body-identity",
+      "family:selection:selection-marks",
+      "family:selection:persistent-reference-rebinding",
+      "family:selection:selection-sets"
+    ],
+    "notes": [
+      "All options, case domains, actions and expectations are proposed and unverified; catalogue options are research axes, not known legal combinations.",
+      "Every scope depends once on family:document; duplicated family/subfeature prerequisite entries have been deduplicated.",
+      "Links.json contains no selection scope links; checked-in FeatureRecipeSpecs.json excludes the family. Current open PR 644 is recipe-discovery tooling, not a recipe for these scopes. PR 513 mentions body identity for a bounded Fusion reader, not a SOLIDWORKS selection recipe.",
+      "Planning links and open PRs were checked live; no CAD was run. Measured evidence is narrowly scoped checked-in prior research, not results of these proposed cases.",
+      "Use offline conversion without CAD runtime, network, vendor kernel or donor bytes; target-application research is a separate oracle. Bounded alpha and strict lossless qualification remain distinct; unsupported input must fail explicitly.",
+      "The brief reported assignment digest prefix 05dec6e1..., but live GitHub content at the assignment revision hashes to 4df47bda... and its Git blob matches the inspected checkout; preserve this discrepancy for reconciliation."
+    ]
+  },
+  "family:selection:vertex-references": {
+    "status": "unverified",
+    "name": "Vertex references",
+    "prerequisites": [
+      "family:document"
+    ],
+    "setup": [
+      "In an isolated licensed research environment, record application build, checkout revision, units and a healthy control's complete tree, body count, geometry and rebuild diagnostics. Conversion itself must remain offline and use no vendor runtime, kernel, network or donor bytes.",
+      "For each independently authored part create one active configuration named C1, C2, C3 or C4 as specified. In a single part create four separate, unmerged rectangular extrusions A–D, each 40 × 30 × 10 mm, with profile centers at x = 0, 80, 160, 240 mm and y = 0; rotate every profile about its center around +Z by orientation_deg. Record local frames and producer features.",
+      "Choose the focus owner specified by the case and verify its body producer, bounds and local frame. Define target labels 1–4 within the selected owner as described below.",
+      "On the chosen body's upper cap identify its four corners by local coordinates and label them 1–4 clockwise. In a separate 3D witness sketch create four points and constrain each point coincident to its corresponding existing vertex in the case's specified order; record each relation's actual target and owner.",
+      "Record case plan and source revision, hash the saved native source and separately record output hashes, observation provenance and explicit scope. Reserve the independent holdout before investigating serialization."
+    ],
+    "controls": [
+      {
+        "name": "orientation_deg",
+        "unit": "degree",
+        "min": 0,
+        "max": 270,
+        "default": 0,
+        "notes": "Proposed corpus axis: rotate each rectangular profile about its own Z axis by the case angle; physical orientation is not a claim about an entity's native direction parameter."
+      },
+      {
+        "name": "owner",
+        "unit": "body label",
+        "min": "A",
+        "max": "D",
+        "default": "A",
+        "notes": "Proposed focus body among four separately produced, unmerged solids; its actual producer and topology must be observed."
+      },
+      {
+        "name": "selection_order",
+        "unit": "ordered target labels",
+        "min": 1,
+        "max": 4,
+        "default": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "notes": "Proposed permutation of all four labelled eligible targets; input order is separate from any normalized saved order."
+      },
+      {
+        "name": "reference_scope",
+        "unit": "document:configuration",
+        "min": "part:C1",
+        "max": "part:C4",
+        "default": "part:C1",
+        "notes": "Proposed separately authored local part/configuration cases; no cross-document scope is assumed."
+      },
+      {
+        "name": "tolerance_mm",
+        "unit": "mm",
+        "min": 0,
+        "max": 0.01,
+        "default": 0.001,
+        "notes": "Proposed nonnegative comparison tolerance for coordinates and distances, not an asserted SOLIDWORKS setting; declare separate angular, area and volume tolerances before execution."
+      }
+    ],
+    "examples": [
+      {
+        "id": "case-a",
+        "values": {
+          "orientation_deg": 0,
+          "owner": "A",
+          "selection_order": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "reference_scope": "part:C1",
+          "tolerance_mm": 0.001
+        },
+        "why_distinctive": "Unrotated A in C1 establishes the first owner and ascending target order."
+      },
+      {
+        "id": "case-b",
+        "values": {
+          "orientation_deg": 60,
+          "owner": "B",
+          "selection_order": [
+            2,
+            1,
+            4,
+            3
+          ],
+          "reference_scope": "part:C2",
+          "tolerance_mm": 0.002
+        },
+        "why_distinctive": "Rotated B and swapped pairs check a different owner, scope and order."
+      },
+      {
+        "id": "case-c",
+        "values": {
+          "orientation_deg": 150,
+          "owner": "C",
+          "selection_order": [
+            3,
+            4,
+            1,
+            2
+          ],
+          "reference_scope": "part:C3",
+          "tolerance_mm": 0.004
+        },
+        "why_distinctive": "A further rotation with C and shifted order checks independent ownership."
+      }
+    ],
+    "holdout": {
+      "id": "held-out-d",
+      "values": {
+        "orientation_deg": 270,
+        "owner": "D",
+        "selection_order": [
+          4,
+          3,
+          2,
+          1
+        ],
+        "reference_scope": "part:C4",
+        "tolerance_mm": 0.007
+      },
+      "why_independent": "A separately authored D/C4 case with reverse ordering, 270 degree rotation and 0.007 mm tolerance; both numeric values are outside the example ranges, not interpolated midpoints, and all categorical values differ. Seal its source hash before deriving any rules."
+    },
+    "invalid": {
+      "id": "invalid-negative-tolerance",
+      "values": {
+        "orientation_deg": 0,
+        "owner": "A",
+        "selection_order": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "reference_scope": "part:C1",
+        "tolerance_mm": -0.01
+      },
+      "why_invalid": "A negative comparison tolerance is outside the proposed nonnegative measurement bounds; it is a malformed harness request, not a claim that the native application has a tolerance setting."
+    },
+    "expected_refusal": "The research harness or converter must reject the negative comparison tolerance with an explicit invalid-input diagnostic before publishing output; the otherwise identical nonnegative healthy control proceeds. Do not infer that the native application itself rejects this measurement-only parameter.",
+    "saved_observations": [
+      "Record four vertex coordinates, their producing body and point-to-vertex relations in the authored source; capture units, object types, owner/producer links, geometry and selection diagnostics, not just visible names.",
+      "Record complete feature tree, active configuration, suppression and rebuild state, body count, per-body volume and center of mass, and source hash; compare with the healthy control and report missing, misbound or wrong-owner references explicitly."
+    ],
+    "reopened_observations": [
+      "Open the exact saved part in a fresh application process between healthy controls. Re-observe four vertex coordinates, their producing body and point-to-vertex relations, tree, geometry, body count and diagnostics; a missing or changed binding, or a wrong owner even at coincident geometry, is a failure rather than a successful reopen.",
+      "If a source value is not inspectable after reopen, report the observation as unavailable rather than inventing its value or assuming transient selection order or marks persisted."
+    ],
+    "driving_edit": [
+      "Change the focus body's extrusion depth from 10 mm to 14 mm, retaining rectangular topology and existing hole locations if applicable.",
+      "Rebuild and record resulting geometry, reference owners, feature tree, selection diagnostics and per-body physical measurements against the original and a healthy control."
+    ],
+    "recompute": [
+      "Measure the expected 4 mm change in focus-body depth; check associated references and witness geometry against the independently inspected source. Record mismatches and rebuild errors rather than silently remapping.",
+      "Suppress the focus body's producer, rebuild and record whether dependents and selected references show a suppressed, dangling or unresolved diagnostic; do not require a particular native refusal before it has been measured.",
+      "Separately run conversion without CAD runtime, vendor kernel, network or donor data; refuse unsupported semantics without emitting partial success. Compare output in a fresh target process between healthy controls, including complete tree, geometry, owners, dependencies and scoped reference semantics."
+    ],
+    "restore": [
+      "Unsuppress the producer, restore its depth to 10 mm and rebuild. Record whether original geometry and bindings return; a stale or wrong-owner reference is a failure.",
+      "Save, hash and reopen in a fresh process; compare original and restored tree, configuration, reference owners, geometry, body count, volume and center of mass, plus before/after healthy controls. Record unresolved or unavailable native observations."
+    ],
+    "evidence": {
+      "measured": [],
+      "proposed": [
+        "All controls, numeric bounds, case validity, native authoring interactions and lifecycle expectations are proposed, not measured.",
+        "Catalogue acceptance includes revision-bound hashes, reference/owner/constraint preservation, distinctive examples and an independent holdout, offline conversion, target checks, edit/recompute/restore including suppression, and separate bounded-alpha and strict-lossless claims.",
+        "Open PR 644 supplies offline recipe discovery/generation tooling and does not itself author these selection recipes; integration and executable-builder availability remain unverified."
+      ]
+    },
+    "unresolved_questions": [
+      "Can the installed version create and inspect four external point-to-vertex relations without substituting sketch points for solid vertices?",
+      "Which persisted vertex owner and occurrence fields distinguish the intended corner from coincident or reordered vertices?",
+      "API member unresolved: which version-bound methods capture and resolve vertex identities and relation targets?",
+      "Have case combinations and proposed comparison tolerances been validated for the exact application build, and can each case be captured with fresh-process healthy controls?",
+      "Can each supported reference be generated from proven format knowledge without donor data, preserving full source intent and strict lossless conversion?"
+    ]
+  },
+  "family:selection:edge-references": {
+    "status": "unverified",
+    "name": "Edge references",
+    "prerequisites": [
+      "family:document"
+    ],
+    "setup": [
+      "In an isolated licensed research environment, record application build, checkout revision, units and a healthy control's complete tree, body count, geometry and rebuild diagnostics. Conversion itself must remain offline and use no vendor runtime, kernel, network or donor bytes.",
+      "For each independently authored part create one active configuration named C1, C2, C3 or C4 as specified. In a single part create four separate, unmerged rectangular extrusions A–D, each 40 × 30 × 10 mm, with profile centers at x = 0, 80, 160, 240 mm and y = 0; rotate every profile about its center around +Z by orientation_deg. Record local frames and producer features.",
+      "Choose the focus owner specified by the case and verify its body producer, bounds and local frame. Define target labels 1–4 within the selected owner as described below.",
+      "On the chosen body's upper cap label its four straight boundary edges 1–4 clockwise in the local frame. Start a sketch on that cap, convert those existing edges in the specified order, and record each resulting segment's source edge and direction.",
+      "Record case plan and source revision, hash the saved native source and separately record output hashes, observation provenance and explicit scope. Reserve the independent holdout before investigating serialization."
+    ],
+    "controls": [
+      {
+        "name": "orientation_deg",
+        "unit": "degree",
+        "min": 0,
+        "max": 270,
+        "default": 0,
+        "notes": "Proposed corpus axis: rotate each rectangular profile about its own Z axis by the case angle; physical orientation is not a claim about an entity's native direction parameter."
+      },
+      {
+        "name": "owner",
+        "unit": "body label",
+        "min": "A",
+        "max": "D",
+        "default": "A",
+        "notes": "Proposed focus body among four separately produced, unmerged solids; its actual producer and topology must be observed."
+      },
+      {
+        "name": "selection_order",
+        "unit": "ordered target labels",
+        "min": 1,
+        "max": 4,
+        "default": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "notes": "Proposed permutation of all four labelled eligible targets; input order is separate from any normalized saved order."
+      },
+      {
+        "name": "reference_scope",
+        "unit": "document:configuration",
+        "min": "part:C1",
+        "max": "part:C4",
+        "default": "part:C1",
+        "notes": "Proposed separately authored local part/configuration cases; no cross-document scope is assumed."
+      },
+      {
+        "name": "tolerance_mm",
+        "unit": "mm",
+        "min": 0,
+        "max": 0.01,
+        "default": 0.001,
+        "notes": "Proposed nonnegative comparison tolerance for coordinates and distances, not an asserted SOLIDWORKS setting; declare separate angular, area and volume tolerances before execution."
+      }
+    ],
+    "examples": [
+      {
+        "id": "case-a",
+        "values": {
+          "orientation_deg": 0,
+          "owner": "A",
+          "selection_order": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "reference_scope": "part:C1",
+          "tolerance_mm": 0.001
+        },
+        "why_distinctive": "Unrotated A in C1 establishes the first owner and ascending target order."
+      },
+      {
+        "id": "case-b",
+        "values": {
+          "orientation_deg": 60,
+          "owner": "B",
+          "selection_order": [
+            2,
+            1,
+            4,
+            3
+          ],
+          "reference_scope": "part:C2",
+          "tolerance_mm": 0.002
+        },
+        "why_distinctive": "Rotated B and swapped pairs check a different owner, scope and order."
+      },
+      {
+        "id": "case-c",
+        "values": {
+          "orientation_deg": 150,
+          "owner": "C",
+          "selection_order": [
+            3,
+            4,
+            1,
+            2
+          ],
+          "reference_scope": "part:C3",
+          "tolerance_mm": 0.004
+        },
+        "why_distinctive": "A further rotation with C and shifted order checks independent ownership."
+      }
+    ],
+    "holdout": {
+      "id": "held-out-d",
+      "values": {
+        "orientation_deg": 270,
+        "owner": "D",
+        "selection_order": [
+          4,
+          3,
+          2,
+          1
+        ],
+        "reference_scope": "part:C4",
+        "tolerance_mm": 0.007
+      },
+      "why_independent": "A separately authored D/C4 case with reverse ordering, 270 degree rotation and 0.007 mm tolerance; both numeric values are outside the example ranges, not interpolated midpoints, and all categorical values differ. Seal its source hash before deriving any rules."
+    },
+    "invalid": {
+      "id": "invalid-negative-tolerance",
+      "values": {
+        "orientation_deg": 0,
+        "owner": "A",
+        "selection_order": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "reference_scope": "part:C1",
+        "tolerance_mm": -0.01
+      },
+      "why_invalid": "A negative comparison tolerance is outside the proposed nonnegative measurement bounds; it is a malformed harness request, not a claim that the native application has a tolerance setting."
+    },
+    "expected_refusal": "The research harness or converter must reject the negative comparison tolerance with an explicit invalid-input diagnostic before publishing output; the otherwise identical nonnegative healthy control proceeds. Do not infer that the native application itself rejects this measurement-only parameter.",
+    "saved_observations": [
+      "Record four source edge owners, endpoint pairs, converted segments and relations in the authored source; capture units, object types, owner/producer links, geometry and selection diagnostics, not just visible names.",
+      "Record complete feature tree, active configuration, suppression and rebuild state, body count, per-body volume and center of mass, and source hash; compare with the healthy control and report missing, misbound or wrong-owner references explicitly."
+    ],
+    "reopened_observations": [
+      "Open the exact saved part in a fresh application process between healthy controls. Re-observe four source edge owners, endpoint pairs, converted segments and relations, tree, geometry, body count and diagnostics; a missing or changed binding, or a wrong owner even at coincident geometry, is a failure rather than a successful reopen.",
+      "If a source value is not inspectable after reopen, report the observation as unavailable rather than inventing its value or assuming transient selection order or marks persisted."
+    ],
+    "driving_edit": [
+      "Change the focus body's extrusion depth from 10 mm to 14 mm, retaining rectangular topology and existing hole locations if applicable.",
+      "Rebuild and record resulting geometry, reference owners, feature tree, selection diagnostics and per-body physical measurements against the original and a healthy control."
+    ],
+    "recompute": [
+      "Measure the expected 4 mm change in focus-body depth; check associated references and witness geometry against the independently inspected source. Record mismatches and rebuild errors rather than silently remapping.",
+      "Suppress the focus body's producer, rebuild and record whether dependents and selected references show a suppressed, dangling or unresolved diagnostic; do not require a particular native refusal before it has been measured.",
+      "Separately run conversion without CAD runtime, vendor kernel, network or donor data; refuse unsupported semantics without emitting partial success. Compare output in a fresh target process between healthy controls, including complete tree, geometry, owners, dependencies and scoped reference semantics."
+    ],
+    "restore": [
+      "Unsuppress the producer, restore its depth to 10 mm and rebuild. Record whether original geometry and bindings return; a stale or wrong-owner reference is a failure.",
+      "Save, hash and reopen in a fresh process; compare original and restored tree, configuration, reference owners, geometry, body count, volume and center of mass, plus before/after healthy controls. Record unresolved or unavailable native observations."
+    ],
+    "evidence": {
+      "measured": [
+        {
+          "file": "Documentation/Changes/Research/Readers/SolidWorksFaceOccurrence.md",
+          "section": "From the sketch to its support",
+          "claim": "A bounded P04 support walk reaches four edge references associated with the supporting cap and ordered boundary occurrences; this does not establish arbitrary edge selection or coedge orientation."
+        }
+      ],
+      "proposed": [
+        "All controls, numeric bounds, case validity, native authoring interactions and lifecycle expectations are proposed, not measured.",
+        "Catalogue acceptance includes revision-bound hashes, reference/owner/constraint preservation, distinctive examples and an independent holdout, offline conversion, target checks, edit/recompute/restore including suppression, and separate bounded-alpha and strict-lossless claims.",
+        "Open PR 644 supplies offline recipe discovery/generation tooling and does not itself author these selection recipes; integration and executable-builder availability remain unverified."
+      ]
+    },
+    "unresolved_questions": [
+      "Does the installed version expose the source edge and direction for each converted segment after save and reopen?",
+      "How are edge occurrence and direction distinguished when geometry is coincident or reference order changes?",
+      "API member unresolved: which version-bound methods inspect edge ownership and direction?",
+      "Have case combinations and proposed comparison tolerances been validated for the exact application build, and can each case be captured with fresh-process healthy controls?",
+      "Can each supported reference be generated from proven format knowledge without donor data, preserving full source intent and strict lossless conversion?"
+    ]
+  },
+  "family:selection:face-references": {
+    "status": "unverified",
+    "name": "Face references",
+    "prerequisites": [
+      "family:document"
+    ],
+    "setup": [
+      "In an isolated licensed research environment, record application build, checkout revision, units and a healthy control's complete tree, body count, geometry and rebuild diagnostics. Conversion itself must remain offline and use no vendor runtime, kernel, network or donor bytes.",
+      "For each independently authored part create one active configuration named C1, C2, C3 or C4 as specified. In a single part create four separate, unmerged rectangular extrusions A–D, each 40 × 30 × 10 mm, with profile centers at x = 0, 80, 160, 240 mm and y = 0; rotate every profile about its center around +Z by orientation_deg. Record local frames and producer features.",
+      "Choose the focus owner specified by the case and verify its body producer, bounds and local frame. Define target labels 1–4 within the selected owner as described below.",
+      "Label the four side faces of the chosen body 1–4 around its local rectangular section. Create four offset reference planes, each 2 mm from one labelled side face, in the specified order; record the referenced face, plane origin and oriented normal.",
+      "Record case plan and source revision, hash the saved native source and separately record output hashes, observation provenance and explicit scope. Reserve the independent holdout before investigating serialization."
+    ],
+    "controls": [
+      {
+        "name": "orientation_deg",
+        "unit": "degree",
+        "min": 0,
+        "max": 270,
+        "default": 0,
+        "notes": "Proposed corpus axis: rotate each rectangular profile about its own Z axis by the case angle; physical orientation is not a claim about an entity's native direction parameter."
+      },
+      {
+        "name": "owner",
+        "unit": "body label",
+        "min": "A",
+        "max": "D",
+        "default": "A",
+        "notes": "Proposed focus body among four separately produced, unmerged solids; its actual producer and topology must be observed."
+      },
+      {
+        "name": "selection_order",
+        "unit": "ordered target labels",
+        "min": 1,
+        "max": 4,
+        "default": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "notes": "Proposed permutation of all four labelled eligible targets; input order is separate from any normalized saved order."
+      },
+      {
+        "name": "reference_scope",
+        "unit": "document:configuration",
+        "min": "part:C1",
+        "max": "part:C4",
+        "default": "part:C1",
+        "notes": "Proposed separately authored local part/configuration cases; no cross-document scope is assumed."
+      },
+      {
+        "name": "tolerance_mm",
+        "unit": "mm",
+        "min": 0,
+        "max": 0.01,
+        "default": 0.001,
+        "notes": "Proposed nonnegative comparison tolerance for coordinates and distances, not an asserted SOLIDWORKS setting; declare separate angular, area and volume tolerances before execution."
+      }
+    ],
+    "examples": [
+      {
+        "id": "case-a",
+        "values": {
+          "orientation_deg": 0,
+          "owner": "A",
+          "selection_order": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "reference_scope": "part:C1",
+          "tolerance_mm": 0.001
+        },
+        "why_distinctive": "Unrotated A in C1 establishes the first owner and ascending target order."
+      },
+      {
+        "id": "case-b",
+        "values": {
+          "orientation_deg": 60,
+          "owner": "B",
+          "selection_order": [
+            2,
+            1,
+            4,
+            3
+          ],
+          "reference_scope": "part:C2",
+          "tolerance_mm": 0.002
+        },
+        "why_distinctive": "Rotated B and swapped pairs check a different owner, scope and order."
+      },
+      {
+        "id": "case-c",
+        "values": {
+          "orientation_deg": 150,
+          "owner": "C",
+          "selection_order": [
+            3,
+            4,
+            1,
+            2
+          ],
+          "reference_scope": "part:C3",
+          "tolerance_mm": 0.004
+        },
+        "why_distinctive": "A further rotation with C and shifted order checks independent ownership."
+      }
+    ],
+    "holdout": {
+      "id": "held-out-d",
+      "values": {
+        "orientation_deg": 270,
+        "owner": "D",
+        "selection_order": [
+          4,
+          3,
+          2,
+          1
+        ],
+        "reference_scope": "part:C4",
+        "tolerance_mm": 0.007
+      },
+      "why_independent": "A separately authored D/C4 case with reverse ordering, 270 degree rotation and 0.007 mm tolerance; both numeric values are outside the example ranges, not interpolated midpoints, and all categorical values differ. Seal its source hash before deriving any rules."
+    },
+    "invalid": {
+      "id": "invalid-negative-tolerance",
+      "values": {
+        "orientation_deg": 0,
+        "owner": "A",
+        "selection_order": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "reference_scope": "part:C1",
+        "tolerance_mm": -0.01
+      },
+      "why_invalid": "A negative comparison tolerance is outside the proposed nonnegative measurement bounds; it is a malformed harness request, not a claim that the native application has a tolerance setting."
+    },
+    "expected_refusal": "The research harness or converter must reject the negative comparison tolerance with an explicit invalid-input diagnostic before publishing output; the otherwise identical nonnegative healthy control proceeds. Do not infer that the native application itself rejects this measurement-only parameter.",
+    "saved_observations": [
+      "Record four distinct planar face owners and each dependent plane's origin and normal in the authored source; capture units, object types, owner/producer links, geometry and selection diagnostics, not just visible names.",
+      "Record complete feature tree, active configuration, suppression and rebuild state, body count, per-body volume and center of mass, and source hash; compare with the healthy control and report missing, misbound or wrong-owner references explicitly."
+    ],
+    "reopened_observations": [
+      "Open the exact saved part in a fresh application process between healthy controls. Re-observe four distinct planar face owners and each dependent plane's origin and normal, tree, geometry, body count and diagnostics; a missing or changed binding, or a wrong owner even at coincident geometry, is a failure rather than a successful reopen.",
+      "If a source value is not inspectable after reopen, report the observation as unavailable rather than inventing its value or assuming transient selection order or marks persisted."
+    ],
+    "driving_edit": [
+      "Change the focus body's extrusion depth from 10 mm to 14 mm, retaining rectangular topology and existing hole locations if applicable.",
+      "Rebuild and record resulting geometry, reference owners, feature tree, selection diagnostics and per-body physical measurements against the original and a healthy control."
+    ],
+    "recompute": [
+      "Measure the expected 4 mm change in focus-body depth; check associated references and witness geometry against the independently inspected source. Record mismatches and rebuild errors rather than silently remapping.",
+      "Suppress the focus body's producer, rebuild and record whether dependents and selected references show a suppressed, dangling or unresolved diagnostic; do not require a particular native refusal before it has been measured.",
+      "Separately run conversion without CAD runtime, vendor kernel, network or donor data; refuse unsupported semantics without emitting partial success. Compare output in a fresh target process between healthy controls, including complete tree, geometry, owners, dependencies and scoped reference semantics."
+    ],
+    "restore": [
+      "Unsuppress the producer, restore its depth to 10 mm and rebuild. Record whether original geometry and bindings return; a stale or wrong-owner reference is a failure.",
+      "Save, hash and reopen in a fresh process; compare original and restored tree, configuration, reference owners, geometry, body count, volume and center of mass, plus before/after healthy controls. Record unresolved or unavailable native observations."
+    ],
+    "evidence": {
+      "measured": [
+        {
+          "file": "Documentation/Changes/Research/Workers/SolidWorksCutFaceReadback.md",
+          "section": "Limits and verification",
+          "claim": "For eleven P04 parts on one recorded build, the cut sketch's boss-face support and its persistent reference resolved to the same face before and after rebuild, with healthy before/after controls; this is not general rebinding qualification."
+        }
+      ],
+      "proposed": [
+        "All controls, numeric bounds, case validity, native authoring interactions and lifecycle expectations are proposed, not measured.",
+        "Catalogue acceptance includes revision-bound hashes, reference/owner/constraint preservation, distinctive examples and an independent holdout, offline conversion, target checks, edit/recompute/restore including suppression, and separate bounded-alpha and strict-lossless claims.",
+        "Open PR 644 supplies offline recipe discovery/generation tooling and does not itself author these selection recipes; integration and executable-builder availability remain unverified."
+      ]
+    },
+    "unresolved_questions": [
+      "Which face occurrence and sense fields identify each intended side without relying on wrapper identity?",
+      "Does each 2 mm offset plane remain associated with its face across this edit and reopen on the target version?",
+      "API member unresolved: which version-bound methods report plane-to-face support and orientation?",
+      "Have case combinations and proposed comparison tolerances been validated for the exact application build, and can each case be captured with fresh-process healthy controls?",
+      "Can each supported reference be generated from proven format knowledge without donor data, preserving full source intent and strict lossless conversion?"
+    ]
+  },
+  "family:selection:loop-and-coedge-orientation": {
+    "status": "unverified",
+    "name": "Loop and coedge orientation",
+    "prerequisites": [
+      "family:document"
+    ],
+    "setup": [
+      "In an isolated licensed research environment, record application build, checkout revision, units and a healthy control's complete tree, body count, geometry and rebuild diagnostics. Conversion itself must remain offline and use no vendor runtime, kernel, network or donor bytes.",
+      "For each independently authored part create one active configuration named C1, C2, C3 or C4 as specified. In a single part create four separate, unmerged rectangular extrusions A–D, each 40 × 30 × 10 mm, with profile centers at x = 0, 80, 160, 240 mm and y = 0; rotate every profile about its center around +Z by orientation_deg. Record local frames and producer features.",
+      "Choose the focus owner specified by the case and verify its body producer, bounds and local frame. Define target labels 1–4 within the selected owner as described below.",
+      "On the chosen body's upper cap cut four separate 2 mm diameter through-holes at local offsets (±10, ±6) mm. Label the four circular inner boundaries 1–4; select them in the specified order and inspect the upper face's outer boundary and each inner loop, recording each directed edge use, endpoints or periodic seam, adjacent face and local normal. Use an independently checked traversal observer, not selection order as a proxy for native coedge sense.",
+      "Record case plan and source revision, hash the saved native source and separately record output hashes, observation provenance and explicit scope. Reserve the independent holdout before investigating serialization."
+    ],
+    "controls": [
+      {
+        "name": "orientation_deg",
+        "unit": "degree",
+        "min": 0,
+        "max": 270,
+        "default": 0,
+        "notes": "Proposed corpus axis: rotate each rectangular profile about its own Z axis by the case angle; physical orientation is not a claim about an entity's native direction parameter."
+      },
+      {
+        "name": "owner",
+        "unit": "body label",
+        "min": "A",
+        "max": "D",
+        "default": "A",
+        "notes": "Proposed focus body among four separately produced, unmerged solids; its actual producer and topology must be observed."
+      },
+      {
+        "name": "selection_order",
+        "unit": "ordered target labels",
+        "min": 1,
+        "max": 4,
+        "default": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "notes": "Proposed permutation of all four labelled eligible targets; input order is separate from any normalized saved order."
+      },
+      {
+        "name": "reference_scope",
+        "unit": "document:configuration",
+        "min": "part:C1",
+        "max": "part:C4",
+        "default": "part:C1",
+        "notes": "Proposed separately authored local part/configuration cases; no cross-document scope is assumed."
+      },
+      {
+        "name": "tolerance_mm",
+        "unit": "mm",
+        "min": 0,
+        "max": 0.01,
+        "default": 0.001,
+        "notes": "Proposed nonnegative comparison tolerance for coordinates and distances, not an asserted SOLIDWORKS setting; declare separate angular, area and volume tolerances before execution."
+      }
+    ],
+    "examples": [
+      {
+        "id": "case-a",
+        "values": {
+          "orientation_deg": 0,
+          "owner": "A",
+          "selection_order": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "reference_scope": "part:C1",
+          "tolerance_mm": 0.001
+        },
+        "why_distinctive": "Unrotated A in C1 establishes the first owner and ascending target order."
+      },
+      {
+        "id": "case-b",
+        "values": {
+          "orientation_deg": 60,
+          "owner": "B",
+          "selection_order": [
+            2,
+            1,
+            4,
+            3
+          ],
+          "reference_scope": "part:C2",
+          "tolerance_mm": 0.002
+        },
+        "why_distinctive": "Rotated B and swapped pairs check a different owner, scope and order."
+      },
+      {
+        "id": "case-c",
+        "values": {
+          "orientation_deg": 150,
+          "owner": "C",
+          "selection_order": [
+            3,
+            4,
+            1,
+            2
+          ],
+          "reference_scope": "part:C3",
+          "tolerance_mm": 0.004
+        },
+        "why_distinctive": "A further rotation with C and shifted order checks independent ownership."
+      }
+    ],
+    "holdout": {
+      "id": "held-out-d",
+      "values": {
+        "orientation_deg": 270,
+        "owner": "D",
+        "selection_order": [
+          4,
+          3,
+          2,
+          1
+        ],
+        "reference_scope": "part:C4",
+        "tolerance_mm": 0.007
+      },
+      "why_independent": "A separately authored D/C4 case with reverse ordering, 270 degree rotation and 0.007 mm tolerance; both numeric values are outside the example ranges, not interpolated midpoints, and all categorical values differ. Seal its source hash before deriving any rules."
+    },
+    "invalid": {
+      "id": "invalid-negative-tolerance",
+      "values": {
+        "orientation_deg": 0,
+        "owner": "A",
+        "selection_order": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "reference_scope": "part:C1",
+        "tolerance_mm": -0.01
+      },
+      "why_invalid": "A negative comparison tolerance is outside the proposed nonnegative measurement bounds; it is a malformed harness request, not a claim that the native application has a tolerance setting."
+    },
+    "expected_refusal": "The research harness or converter must reject the negative comparison tolerance with an explicit invalid-input diagnostic before publishing output; the otherwise identical nonnegative healthy control proceeds. Do not infer that the native application itself rejects this measurement-only parameter.",
+    "saved_observations": [
+      "Record outer and four inner loop memberships, oriented edge uses, face ownership and local face normal in the authored source; capture units, object types, owner/producer links, geometry and selection diagnostics, not just visible names.",
+      "Record complete feature tree, active configuration, suppression and rebuild state, body count, per-body volume and center of mass, and source hash; compare with the healthy control and report missing, misbound or wrong-owner references explicitly."
+    ],
+    "reopened_observations": [
+      "Open the exact saved part in a fresh application process between healthy controls. Re-observe outer and four inner loop memberships, oriented edge uses, face ownership and local face normal, tree, geometry, body count and diagnostics; a missing or changed binding, or a wrong owner even at coincident geometry, is a failure rather than a successful reopen.",
+      "If a source value is not inspectable after reopen, report the observation as unavailable rather than inventing its value or assuming transient selection order or marks persisted."
+    ],
+    "driving_edit": [
+      "Change the focus body's extrusion depth from 10 mm to 14 mm, retaining rectangular topology and existing hole locations if applicable.",
+      "Rebuild and record resulting geometry, reference owners, feature tree, selection diagnostics and per-body physical measurements against the original and a healthy control."
+    ],
+    "recompute": [
+      "Measure the expected 4 mm change in focus-body depth; check associated references and witness geometry against the independently inspected source. Record mismatches and rebuild errors rather than silently remapping.",
+      "Suppress the focus body's producer, rebuild and record whether dependents and selected references show a suppressed, dangling or unresolved diagnostic; do not require a particular native refusal before it has been measured.",
+      "Separately run conversion without CAD runtime, vendor kernel, network or donor data; refuse unsupported semantics without emitting partial success. Compare output in a fresh target process between healthy controls, including complete tree, geometry, owners, dependencies and scoped reference semantics."
+    ],
+    "restore": [
+      "Unsuppress the producer, restore its depth to 10 mm and rebuild. Record whether original geometry and bindings return; a stale or wrong-owner reference is a failure.",
+      "Save, hash and reopen in a fresh process; compare original and restored tree, configuration, reference owners, geometry, body count, volume and center of mass, plus before/after healthy controls. Record unresolved or unavailable native observations."
+    ],
+    "evidence": {
+      "measured": [
+        {
+          "file": "Documentation/Changes/Research/Readers/SolidWorksFaceOccurrence.md",
+          "section": "From the sketch to its support",
+          "claim": "A bounded P04 support walk reaches four edge references associated with the supporting cap and ordered boundary occurrences; this does not establish arbitrary edge selection or coedge orientation."
+        }
+      ],
+      "proposed": [
+        "All controls, numeric bounds, case validity, native authoring interactions and lifecycle expectations are proposed, not measured.",
+        "Catalogue acceptance includes revision-bound hashes, reference/owner/constraint preservation, distinctive examples and an independent holdout, offline conversion, target checks, edit/recompute/restore including suppression, and separate bounded-alpha and strict-lossless claims.",
+        "Open PR 644 supplies offline recipe discovery/generation tooling and does not itself author these selection recipes; integration and executable-builder availability remain unverified."
+      ]
+    },
+    "unresolved_questions": [
+      "Which supported observer exposes complete loop membership and directed coedge use, including periodic-edge seams?",
+      "Are native loop traversal direction and sense invariant or merely equivalent under this edit, rotation and reopen?",
+      "API member unresolved: which version-bound methods expose loops and oriented edge uses?",
+      "Have case combinations and proposed comparison tolerances been validated for the exact application build, and can each case be captured with fresh-process healthy controls?",
+      "Can each supported reference be generated from proven format knowledge without donor data, preserving full source intent and strict lossless conversion?"
+    ]
+  },
+  "family:selection:body-identity": {
+    "status": "unverified",
+    "name": "Body identity",
+    "prerequisites": [
+      "family:document"
+    ],
+    "setup": [
+      "In an isolated licensed research environment, record application build, checkout revision, units and a healthy control's complete tree, body count, geometry and rebuild diagnostics. Conversion itself must remain offline and use no vendor runtime, kernel, network or donor bytes.",
+      "For each independently authored part create one active configuration named C1, C2, C3 or C4 as specified. In a single part create four separate, unmerged rectangular extrusions A–D, each 40 × 30 × 10 mm, with profile centers at x = 0, 80, 160, 240 mm and y = 0; rotate every profile about its center around +Z by orientation_deg. Record local frames and producer features.",
+      "Choose the focus owner specified by the case and verify its body producer, bounds and local frame. Label bodies A–D as targets 1–4.",
+      "Create a through-all cut from a top-plane sketch containing one 2 mm circle centered inside each of the four bodies. Enable explicit feature scope and select bodies 1–4 in the specified order; record producer, bounding box and individual pre/post-cut volume, identifying the case's owner as the focus body.",
+      "Record case plan and source revision, hash the saved native source and separately record output hashes, observation provenance and explicit scope. Reserve the independent holdout before investigating serialization."
+    ],
+    "controls": [
+      {
+        "name": "orientation_deg",
+        "unit": "degree",
+        "min": 0,
+        "max": 270,
+        "default": 0,
+        "notes": "Proposed corpus axis: rotate each rectangular profile about its own Z axis by the case angle; physical orientation is not a claim about an entity's native direction parameter."
+      },
+      {
+        "name": "owner",
+        "unit": "body label",
+        "min": "A",
+        "max": "D",
+        "default": "A",
+        "notes": "Proposed focus body among four separately produced, unmerged solids; its actual producer and topology must be observed."
+      },
+      {
+        "name": "selection_order",
+        "unit": "ordered target labels",
+        "min": 1,
+        "max": 4,
+        "default": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "notes": "Proposed permutation of all four labelled eligible targets; input order is separate from any normalized saved order."
+      },
+      {
+        "name": "reference_scope",
+        "unit": "document:configuration",
+        "min": "part:C1",
+        "max": "part:C4",
+        "default": "part:C1",
+        "notes": "Proposed separately authored local part/configuration cases; no cross-document scope is assumed."
+      },
+      {
+        "name": "tolerance_mm",
+        "unit": "mm",
+        "min": 0,
+        "max": 0.01,
+        "default": 0.001,
+        "notes": "Proposed nonnegative comparison tolerance for coordinates and distances, not an asserted SOLIDWORKS setting; declare separate angular, area and volume tolerances before execution."
+      }
+    ],
+    "examples": [
+      {
+        "id": "case-a",
+        "values": {
+          "orientation_deg": 0,
+          "owner": "A",
+          "selection_order": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "reference_scope": "part:C1",
+          "tolerance_mm": 0.001
+        },
+        "why_distinctive": "Unrotated A in C1 establishes the first owner and ascending target order."
+      },
+      {
+        "id": "case-b",
+        "values": {
+          "orientation_deg": 60,
+          "owner": "B",
+          "selection_order": [
+            2,
+            1,
+            4,
+            3
+          ],
+          "reference_scope": "part:C2",
+          "tolerance_mm": 0.002
+        },
+        "why_distinctive": "Rotated B and swapped pairs check a different owner, scope and order."
+      },
+      {
+        "id": "case-c",
+        "values": {
+          "orientation_deg": 150,
+          "owner": "C",
+          "selection_order": [
+            3,
+            4,
+            1,
+            2
+          ],
+          "reference_scope": "part:C3",
+          "tolerance_mm": 0.004
+        },
+        "why_distinctive": "A further rotation with C and shifted order checks independent ownership."
+      }
+    ],
+    "holdout": {
+      "id": "held-out-d",
+      "values": {
+        "orientation_deg": 270,
+        "owner": "D",
+        "selection_order": [
+          4,
+          3,
+          2,
+          1
+        ],
+        "reference_scope": "part:C4",
+        "tolerance_mm": 0.007
+      },
+      "why_independent": "A separately authored D/C4 case with reverse ordering, 270 degree rotation and 0.007 mm tolerance; both numeric values are outside the example ranges, not interpolated midpoints, and all categorical values differ. Seal its source hash before deriving any rules."
+    },
+    "invalid": {
+      "id": "invalid-negative-tolerance",
+      "values": {
+        "orientation_deg": 0,
+        "owner": "A",
+        "selection_order": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "reference_scope": "part:C1",
+        "tolerance_mm": -0.01
+      },
+      "why_invalid": "A negative comparison tolerance is outside the proposed nonnegative measurement bounds; it is a malformed harness request, not a claim that the native application has a tolerance setting."
+    },
+    "expected_refusal": "The research harness or converter must reject the negative comparison tolerance with an explicit invalid-input diagnostic before publishing output; the otherwise identical nonnegative healthy control proceeds. Do not infer that the native application itself rejects this measurement-only parameter.",
+    "saved_observations": [
+      "Record four distinct solid body identities and producer links, exact scope membership and per-body volumes in the authored source; capture units, object types, owner/producer links, geometry and selection diagnostics, not just visible names.",
+      "Record complete feature tree, active configuration, suppression and rebuild state, body count, per-body volume and center of mass, and source hash; compare with the healthy control and report missing, misbound or wrong-owner references explicitly."
+    ],
+    "reopened_observations": [
+      "Open the exact saved part in a fresh application process between healthy controls. Re-observe four distinct solid body identities and producer links, exact scope membership and per-body volumes, tree, geometry, body count and diagnostics; a missing or changed binding, or a wrong owner even at coincident geometry, is a failure rather than a successful reopen.",
+      "If a source value is not inspectable after reopen, report the observation as unavailable rather than inventing its value or assuming transient selection order or marks persisted."
+    ],
+    "driving_edit": [
+      "Change the focus body's extrusion depth from 10 mm to 14 mm, retaining rectangular topology and existing hole locations if applicable.",
+      "Rebuild and record resulting geometry, reference owners, feature tree, selection diagnostics and per-body physical measurements against the original and a healthy control."
+    ],
+    "recompute": [
+      "Measure the expected 4 mm change in focus-body depth; check associated references and witness geometry against the independently inspected source. Record mismatches and rebuild errors rather than silently remapping.",
+      "Suppress the focus body's producer, rebuild and record whether dependents and selected references show a suppressed, dangling or unresolved diagnostic; do not require a particular native refusal before it has been measured.",
+      "Separately run conversion without CAD runtime, vendor kernel, network or donor data; refuse unsupported semantics without emitting partial success. Compare output in a fresh target process between healthy controls, including complete tree, geometry, owners, dependencies and scoped reference semantics."
+    ],
+    "restore": [
+      "Unsuppress the producer, restore its depth to 10 mm and rebuild. Record whether original geometry and bindings return; a stale or wrong-owner reference is a failure.",
+      "Save, hash and reopen in a fresh process; compare original and restored tree, configuration, reference owners, geometry, body count, volume and center of mass, plus before/after healthy controls. Record unresolved or unavailable native observations."
+    ],
+    "evidence": {
+      "measured": [
+        {
+          "file": "Documentation/Changes/Research/Workers/SolidWorks/AutomaticScopeBodyIdentity.md",
+          "section": "Bind both saved automatic-scope solids to resolved body IDs",
+          "claim": "Two retained automatic-scope saves tie distinct saved region and shell owners to distinct atom and producer identities; the finding is limited to those saves and schema."
+        },
+        {
+          "file": "Documentation/Changes/Research/Workers/SolidWorks/ThroughAllScopeControl.md",
+          "section": "Licensed through-all body scope control",
+          "claim": "The documented bounded through-all author selects a sketch and appends explicit bodies at a scope selection mark, then records scope and resolved body references before and after save; this is not proof that transient mark numbers persist."
+        }
+      ],
+      "proposed": [
+        "All controls, numeric bounds, case validity, native authoring interactions and lifecycle expectations are proposed, not measured.",
+        "Catalogue acceptance includes revision-bound hashes, reference/owner/constraint preservation, distinctive examples and an independent holdout, offline conversion, target checks, edit/recompute/restore including suppression, and separate bounded-alpha and strict-lossless claims.",
+        "Open PR 513 describes Fusion hole body-identity checking; its text is a cross-format overlap, not measured evidence for this SOLIDWORKS scope.",
+        "Open PR 644 supplies offline recipe discovery/generation tooling and does not itself author these selection recipes; integration and executable-builder availability remain unverified."
+      ]
+    },
+    "unresolved_questions": [
+      "How are body identities mapped across save, reopen, depth edit and reordering without assuming native traversal order?",
+      "Does explicit selection order persist or normalize while the correct scoped body set remains unchanged?",
+      "API member unresolved: which version-bound methods recover body producer and scope membership?",
+      "PR 513 mentions body identity for a bounded Fusion hole reader, not this SOLIDWORKS recipe; can future shared neutral identity work be coordinated without conflating the formats?",
+      "Have case combinations and proposed comparison tolerances been validated for the exact application build, and can each case be captured with fresh-process healthy controls?",
+      "Can each supported reference be generated from proven format knowledge without donor data, preserving full source intent and strict lossless conversion?"
+    ]
+  },
+  "family:selection:selection-marks": {
+    "status": "unverified",
+    "name": "Selection marks",
+    "prerequisites": [
+      "family:document"
+    ],
+    "setup": [
+      "In an isolated licensed research environment, record application build, checkout revision, units and a healthy control's complete tree, body count, geometry and rebuild diagnostics. Conversion itself must remain offline and use no vendor runtime, kernel, network or donor bytes.",
+      "For each independently authored part create one active configuration named C1, C2, C3 or C4 as specified. In a single part create four separate, unmerged rectangular extrusions A–D, each 40 × 30 × 10 mm, with profile centers at x = 0, 80, 160, 240 mm and y = 0; rotate every profile about its center around +Z by orientation_deg. Record local frames and producer features.",
+      "Choose the focus owner specified by the case and verify its body producer, bounds and local frame. Label bodies A–D as targets 1–4.",
+      "Create a four-circle through-all cut with explicit scope: select its sketch as the profile input and select bodies 1–4 in the specified order in the body-scope input. Before accepting the feature, use a version-verified research observer to record each actual selection's role, order and mark; after accepting, record the feature's profile and scoped body references. Never assume numeric marks or that transient selection marks are saved.",
+      "Record case plan and source revision, hash the saved native source and separately record output hashes, observation provenance and explicit scope. Reserve the independent holdout before investigating serialization."
+    ],
+    "controls": [
+      {
+        "name": "orientation_deg",
+        "unit": "degree",
+        "min": 0,
+        "max": 270,
+        "default": 0,
+        "notes": "Proposed corpus axis: rotate each rectangular profile about its own Z axis by the case angle; physical orientation is not a claim about an entity's native direction parameter."
+      },
+      {
+        "name": "owner",
+        "unit": "body label",
+        "min": "A",
+        "max": "D",
+        "default": "A",
+        "notes": "Proposed focus body among four separately produced, unmerged solids; its actual producer and topology must be observed."
+      },
+      {
+        "name": "selection_order",
+        "unit": "ordered target labels",
+        "min": 1,
+        "max": 4,
+        "default": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "notes": "Proposed permutation of all four labelled eligible targets; input order is separate from any normalized saved order."
+      },
+      {
+        "name": "reference_scope",
+        "unit": "document:configuration",
+        "min": "part:C1",
+        "max": "part:C4",
+        "default": "part:C1",
+        "notes": "Proposed separately authored local part/configuration cases; no cross-document scope is assumed."
+      },
+      {
+        "name": "tolerance_mm",
+        "unit": "mm",
+        "min": 0,
+        "max": 0.01,
+        "default": 0.001,
+        "notes": "Proposed nonnegative comparison tolerance for coordinates and distances, not an asserted SOLIDWORKS setting; declare separate angular, area and volume tolerances before execution."
+      }
+    ],
+    "examples": [
+      {
+        "id": "case-a",
+        "values": {
+          "orientation_deg": 0,
+          "owner": "A",
+          "selection_order": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "reference_scope": "part:C1",
+          "tolerance_mm": 0.001
+        },
+        "why_distinctive": "Unrotated A in C1 establishes the first owner and ascending target order."
+      },
+      {
+        "id": "case-b",
+        "values": {
+          "orientation_deg": 60,
+          "owner": "B",
+          "selection_order": [
+            2,
+            1,
+            4,
+            3
+          ],
+          "reference_scope": "part:C2",
+          "tolerance_mm": 0.002
+        },
+        "why_distinctive": "Rotated B and swapped pairs check a different owner, scope and order."
+      },
+      {
+        "id": "case-c",
+        "values": {
+          "orientation_deg": 150,
+          "owner": "C",
+          "selection_order": [
+            3,
+            4,
+            1,
+            2
+          ],
+          "reference_scope": "part:C3",
+          "tolerance_mm": 0.004
+        },
+        "why_distinctive": "A further rotation with C and shifted order checks independent ownership."
+      }
+    ],
+    "holdout": {
+      "id": "held-out-d",
+      "values": {
+        "orientation_deg": 270,
+        "owner": "D",
+        "selection_order": [
+          4,
+          3,
+          2,
+          1
+        ],
+        "reference_scope": "part:C4",
+        "tolerance_mm": 0.007
+      },
+      "why_independent": "A separately authored D/C4 case with reverse ordering, 270 degree rotation and 0.007 mm tolerance; both numeric values are outside the example ranges, not interpolated midpoints, and all categorical values differ. Seal its source hash before deriving any rules."
+    },
+    "invalid": {
+      "id": "invalid-negative-tolerance",
+      "values": {
+        "orientation_deg": 0,
+        "owner": "A",
+        "selection_order": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "reference_scope": "part:C1",
+        "tolerance_mm": -0.01
+      },
+      "why_invalid": "A negative comparison tolerance is outside the proposed nonnegative measurement bounds; it is a malformed harness request, not a claim that the native application has a tolerance setting."
+    },
+    "expected_refusal": "The research harness or converter must reject the negative comparison tolerance with an explicit invalid-input diagnostic before publishing output; the otherwise identical nonnegative healthy control proceeds. Do not infer that the native application itself rejects this measurement-only parameter.",
+    "saved_observations": [
+      "Record profile-versus-scope selection roles, observed marks and order at creation, plus the committed feature's references in the authored source; capture units, object types, owner/producer links, geometry and selection diagnostics, not just visible names.",
+      "Record complete feature tree, active configuration, suppression and rebuild state, body count, per-body volume and center of mass, and source hash; compare with the healthy control and report missing, misbound or wrong-owner references explicitly."
+    ],
+    "reopened_observations": [
+      "Open the exact saved part in a fresh application process between healthy controls. Re-observe profile-versus-scope selection roles, observed marks and order at creation, plus the committed feature's references, tree, geometry, body count and diagnostics; a missing or changed binding, or a wrong owner even at coincident geometry, is a failure rather than a successful reopen.",
+      "If a source value is not inspectable after reopen, report the observation as unavailable rather than inventing its value or assuming transient selection order or marks persisted."
+    ],
+    "driving_edit": [
+      "Change the focus body's extrusion depth from 10 mm to 14 mm, retaining rectangular topology and existing hole locations if applicable.",
+      "Rebuild and record resulting geometry, reference owners, feature tree, selection diagnostics and per-body physical measurements against the original and a healthy control."
+    ],
+    "recompute": [
+      "Measure the expected 4 mm change in focus-body depth; check associated references and witness geometry against the independently inspected source. Record mismatches and rebuild errors rather than silently remapping.",
+      "Suppress the focus body's producer, rebuild and record whether dependents and selected references show a suppressed, dangling or unresolved diagnostic; do not require a particular native refusal before it has been measured.",
+      "Separately run conversion without CAD runtime, vendor kernel, network or donor data; refuse unsupported semantics without emitting partial success. Compare output in a fresh target process between healthy controls, including complete tree, geometry, owners, dependencies and scoped reference semantics."
+    ],
+    "restore": [
+      "Unsuppress the producer, restore its depth to 10 mm and rebuild. Record whether original geometry and bindings return; a stale or wrong-owner reference is a failure.",
+      "Save, hash and reopen in a fresh process; compare original and restored tree, configuration, reference owners, geometry, body count, volume and center of mass, plus before/after healthy controls. Record unresolved or unavailable native observations."
+    ],
+    "evidence": {
+      "measured": [
+        {
+          "file": "Documentation/Changes/Research/Workers/SolidWorks/ThroughAllScopeControl.md",
+          "section": "Licensed through-all body scope control",
+          "claim": "The documented bounded through-all author selects a sketch and appends explicit bodies at a scope selection mark, then records scope and resolved body references before and after save; this is not proof that transient mark numbers persist."
+        }
+      ],
+      "proposed": [
+        "All controls, numeric bounds, case validity, native authoring interactions and lifecycle expectations are proposed, not measured.",
+        "Catalogue acceptance includes revision-bound hashes, reference/owner/constraint preservation, distinctive examples and an independent holdout, offline conversion, target checks, edit/recompute/restore including suppression, and separate bounded-alpha and strict-lossless claims.",
+        "Open PR 644 supplies offline recipe discovery/generation tooling and does not itself author these selection recipes; integration and executable-builder availability remain unverified."
+      ]
+    },
+    "unresolved_questions": [
+      "Which version-bound observer can capture each mark and ordered selection before feature creation?",
+      "Which mark values and assignments are actually accepted for this operation and build?",
+      "Are marks transient UI input tags or persisted semantics; which role bindings can be inspected after reopen?",
+      "API member unresolved: which version-bound methods report marks and committed feature role bindings?",
+      "Have case combinations and proposed comparison tolerances been validated for the exact application build, and can each case be captured with fresh-process healthy controls?",
+      "Can each supported reference be generated from proven format knowledge without donor data, preserving full source intent and strict lossless conversion?"
+    ]
+  },
+  "family:selection:persistent-reference-rebinding": {
+    "status": "unverified",
+    "name": "Persistent reference rebinding",
+    "prerequisites": [
+      "family:document"
+    ],
+    "setup": [
+      "In an isolated licensed research environment, record application build, checkout revision, units and a healthy control's complete tree, body count, geometry and rebuild diagnostics. Conversion itself must remain offline and use no vendor runtime, kernel, network or donor bytes.",
+      "For each independently authored part create one active configuration named C1, C2, C3 or C4 as specified. In a single part create four separate, unmerged rectangular extrusions A–D, each 40 × 30 × 10 mm, with profile centers at x = 0, 80, 160, 240 mm and y = 0; rotate every profile about its center around +Z by orientation_deg. Record local frames and producer features.",
+      "Choose the focus owner specified by the case and verify its body producer, bounds and local frame. Define target labels 1–4 within the selected owner as described below.",
+      "On the focus body's upper cap label its four boundary edges 1–4 in local-frame order. Convert them into a witness sketch in the case order and, using an independently version-verified observer, capture each native reference and its owner, endpoints and associated sketch segment before save; retain sensitive raw reference material only in private evidence storage.",
+      "Record case plan and source revision, hash the saved native source and separately record output hashes, observation provenance and explicit scope. Reserve the independent holdout before investigating serialization."
+    ],
+    "controls": [
+      {
+        "name": "orientation_deg",
+        "unit": "degree",
+        "min": 0,
+        "max": 270,
+        "default": 0,
+        "notes": "Proposed corpus axis: rotate each rectangular profile about its own Z axis by the case angle; physical orientation is not a claim about an entity's native direction parameter."
+      },
+      {
+        "name": "owner",
+        "unit": "body label",
+        "min": "A",
+        "max": "D",
+        "default": "A",
+        "notes": "Proposed focus body among four separately produced, unmerged solids; its actual producer and topology must be observed."
+      },
+      {
+        "name": "selection_order",
+        "unit": "ordered target labels",
+        "min": 1,
+        "max": 4,
+        "default": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "notes": "Proposed permutation of all four labelled eligible targets; input order is separate from any normalized saved order."
+      },
+      {
+        "name": "reference_scope",
+        "unit": "document:configuration",
+        "min": "part:C1",
+        "max": "part:C4",
+        "default": "part:C1",
+        "notes": "Proposed separately authored local part/configuration cases; no cross-document scope is assumed."
+      },
+      {
+        "name": "tolerance_mm",
+        "unit": "mm",
+        "min": 0,
+        "max": 0.01,
+        "default": 0.001,
+        "notes": "Proposed nonnegative comparison tolerance for coordinates and distances, not an asserted SOLIDWORKS setting; declare separate angular, area and volume tolerances before execution."
+      }
+    ],
+    "examples": [
+      {
+        "id": "case-a",
+        "values": {
+          "orientation_deg": 0,
+          "owner": "A",
+          "selection_order": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "reference_scope": "part:C1",
+          "tolerance_mm": 0.001
+        },
+        "why_distinctive": "Unrotated A in C1 establishes the first owner and ascending target order."
+      },
+      {
+        "id": "case-b",
+        "values": {
+          "orientation_deg": 60,
+          "owner": "B",
+          "selection_order": [
+            2,
+            1,
+            4,
+            3
+          ],
+          "reference_scope": "part:C2",
+          "tolerance_mm": 0.002
+        },
+        "why_distinctive": "Rotated B and swapped pairs check a different owner, scope and order."
+      },
+      {
+        "id": "case-c",
+        "values": {
+          "orientation_deg": 150,
+          "owner": "C",
+          "selection_order": [
+            3,
+            4,
+            1,
+            2
+          ],
+          "reference_scope": "part:C3",
+          "tolerance_mm": 0.004
+        },
+        "why_distinctive": "A further rotation with C and shifted order checks independent ownership."
+      }
+    ],
+    "holdout": {
+      "id": "held-out-d",
+      "values": {
+        "orientation_deg": 270,
+        "owner": "D",
+        "selection_order": [
+          4,
+          3,
+          2,
+          1
+        ],
+        "reference_scope": "part:C4",
+        "tolerance_mm": 0.007
+      },
+      "why_independent": "A separately authored D/C4 case with reverse ordering, 270 degree rotation and 0.007 mm tolerance; both numeric values are outside the example ranges, not interpolated midpoints, and all categorical values differ. Seal its source hash before deriving any rules."
+    },
+    "invalid": {
+      "id": "invalid-negative-tolerance",
+      "values": {
+        "orientation_deg": 0,
+        "owner": "A",
+        "selection_order": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "reference_scope": "part:C1",
+        "tolerance_mm": -0.01
+      },
+      "why_invalid": "A negative comparison tolerance is outside the proposed nonnegative measurement bounds; it is a malformed harness request, not a claim that the native application has a tolerance setting."
+    },
+    "expected_refusal": "The research harness or converter must reject the negative comparison tolerance with an explicit invalid-input diagnostic before publishing output; the otherwise identical nonnegative healthy control proceeds. Do not infer that the native application itself rejects this measurement-only parameter.",
+    "saved_observations": [
+      "Record each reference resolution status, owner and corresponding edge endpoints before and after the topology-preserving edit in the authored source; capture units, object types, owner/producer links, geometry and selection diagnostics, not just visible names.",
+      "Record complete feature tree, active configuration, suppression and rebuild state, body count, per-body volume and center of mass, and source hash; compare with the healthy control and report missing, misbound or wrong-owner references explicitly."
+    ],
+    "reopened_observations": [
+      "Open the exact saved part in a fresh application process between healthy controls. Re-observe each reference resolution status, owner and corresponding edge endpoints before and after the topology-preserving edit, tree, geometry, body count and diagnostics; a missing or changed binding, or a wrong owner even at coincident geometry, is a failure rather than a successful reopen.",
+      "If a source value is not inspectable after reopen, report the observation as unavailable rather than inventing its value or assuming transient selection order or marks persisted."
+    ],
+    "driving_edit": [
+      "Change the focus body's extrusion depth from 10 mm to 14 mm, retaining rectangular topology and existing hole locations if applicable.",
+      "Rebuild and record resulting geometry, reference owners, feature tree, selection diagnostics and per-body physical measurements against the original and a healthy control."
+    ],
+    "recompute": [
+      "Measure the expected 4 mm change in focus-body depth; check associated references and witness geometry against the independently inspected source. Record mismatches and rebuild errors rather than silently remapping.",
+      "Suppress the focus body's producer, rebuild and record whether dependents and selected references show a suppressed, dangling or unresolved diagnostic; do not require a particular native refusal before it has been measured.",
+      "Separately run conversion without CAD runtime, vendor kernel, network or donor data; refuse unsupported semantics without emitting partial success. Compare output in a fresh target process between healthy controls, including complete tree, geometry, owners, dependencies and scoped reference semantics."
+    ],
+    "restore": [
+      "Unsuppress the producer, restore its depth to 10 mm and rebuild. Record whether original geometry and bindings return; a stale or wrong-owner reference is a failure.",
+      "Save, hash and reopen in a fresh process; compare original and restored tree, configuration, reference owners, geometry, body count, volume and center of mass, plus before/after healthy controls. Record unresolved or unavailable native observations."
+    ],
+    "evidence": {
+      "measured": [
+        {
+          "file": "Documentation/Changes/Research/Workers/SolidWorksCutFaceReadback.md",
+          "section": "Limits and verification",
+          "claim": "For eleven P04 parts on one recorded build, the cut sketch's boss-face support and its persistent reference resolved to the same face before and after rebuild, with healthy before/after controls; this is not general rebinding qualification."
+        }
+      ],
+      "proposed": [
+        "All controls, numeric bounds, case validity, native authoring interactions and lifecycle expectations are proposed, not measured.",
+        "Catalogue acceptance includes revision-bound hashes, reference/owner/constraint preservation, distinctive examples and an independent holdout, offline conversion, target checks, edit/recompute/restore including suppression, and separate bounded-alpha and strict-lossless claims.",
+        "Open PR 644 supplies offline recipe discovery/generation tooling and does not itself author these selection recipes; integration and executable-builder availability remain unverified."
+      ]
+    },
+    "unresolved_questions": [
+      "Which recorded identities remain resolvable for these edge references after the depth edit and fresh reopen, and under what file/document scope?",
+      "What diagnostic results from a suppressed or deleted owner, and can stale references ever resolve to an incorrect edge?",
+      "API member unresolved: which version-bound methods obtain, resolve and compare these persistent edge references?",
+      "Have case combinations and proposed comparison tolerances been validated for the exact application build, and can each case be captured with fresh-process healthy controls?",
+      "Can each supported reference be generated from proven format knowledge without donor data, preserving full source intent and strict lossless conversion?"
+    ]
+  },
+  "family:selection:selection-sets": {
+    "status": "unverified",
+    "name": "Selection sets",
+    "prerequisites": [
+      "family:document"
+    ],
+    "setup": [
+      "In an isolated licensed research environment, record application build, checkout revision, units and a healthy control's complete tree, body count, geometry and rebuild diagnostics. Conversion itself must remain offline and use no vendor runtime, kernel, network or donor bytes.",
+      "For each independently authored part create one active configuration named C1, C2, C3 or C4 as specified. In a single part create four separate, unmerged rectangular extrusions A–D, each 40 × 30 × 10 mm, with profile centers at x = 0, 80, 160, 240 mm and y = 0; rotate every profile about its center around +Z by orientation_deg. Record local frames and producer features.",
+      "Choose the focus owner specified by the case and verify its body producer, bounds and local frame. Define target labels 1–4 within the selected owner as described below.",
+      "On the focus body's upper cap label its four boundary edges 1–4 in local-frame order. Select them in the case's order and save a named selection set witness-set; create a separate cap sketch converting the same edges so an independently inspectable dependency witnesses geometry. Record membership, owners, entity types and observed order; do not assume order is retained.",
+      "Record case plan and source revision, hash the saved native source and separately record output hashes, observation provenance and explicit scope. Reserve the independent holdout before investigating serialization."
+    ],
+    "controls": [
+      {
+        "name": "orientation_deg",
+        "unit": "degree",
+        "min": 0,
+        "max": 270,
+        "default": 0,
+        "notes": "Proposed corpus axis: rotate each rectangular profile about its own Z axis by the case angle; physical orientation is not a claim about an entity's native direction parameter."
+      },
+      {
+        "name": "owner",
+        "unit": "body label",
+        "min": "A",
+        "max": "D",
+        "default": "A",
+        "notes": "Proposed focus body among four separately produced, unmerged solids; its actual producer and topology must be observed."
+      },
+      {
+        "name": "selection_order",
+        "unit": "ordered target labels",
+        "min": 1,
+        "max": 4,
+        "default": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "notes": "Proposed permutation of all four labelled eligible targets; input order is separate from any normalized saved order."
+      },
+      {
+        "name": "reference_scope",
+        "unit": "document:configuration",
+        "min": "part:C1",
+        "max": "part:C4",
+        "default": "part:C1",
+        "notes": "Proposed separately authored local part/configuration cases; no cross-document scope is assumed."
+      },
+      {
+        "name": "tolerance_mm",
+        "unit": "mm",
+        "min": 0,
+        "max": 0.01,
+        "default": 0.001,
+        "notes": "Proposed nonnegative comparison tolerance for coordinates and distances, not an asserted SOLIDWORKS setting; declare separate angular, area and volume tolerances before execution."
+      }
+    ],
+    "examples": [
+      {
+        "id": "case-a",
+        "values": {
+          "orientation_deg": 0,
+          "owner": "A",
+          "selection_order": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "reference_scope": "part:C1",
+          "tolerance_mm": 0.001
+        },
+        "why_distinctive": "Unrotated A in C1 establishes the first owner and ascending target order."
+      },
+      {
+        "id": "case-b",
+        "values": {
+          "orientation_deg": 60,
+          "owner": "B",
+          "selection_order": [
+            2,
+            1,
+            4,
+            3
+          ],
+          "reference_scope": "part:C2",
+          "tolerance_mm": 0.002
+        },
+        "why_distinctive": "Rotated B and swapped pairs check a different owner, scope and order."
+      },
+      {
+        "id": "case-c",
+        "values": {
+          "orientation_deg": 150,
+          "owner": "C",
+          "selection_order": [
+            3,
+            4,
+            1,
+            2
+          ],
+          "reference_scope": "part:C3",
+          "tolerance_mm": 0.004
+        },
+        "why_distinctive": "A further rotation with C and shifted order checks independent ownership."
+      }
+    ],
+    "holdout": {
+      "id": "held-out-d",
+      "values": {
+        "orientation_deg": 270,
+        "owner": "D",
+        "selection_order": [
+          4,
+          3,
+          2,
+          1
+        ],
+        "reference_scope": "part:C4",
+        "tolerance_mm": 0.007
+      },
+      "why_independent": "A separately authored D/C4 case with reverse ordering, 270 degree rotation and 0.007 mm tolerance; both numeric values are outside the example ranges, not interpolated midpoints, and all categorical values differ. Seal its source hash before deriving any rules."
+    },
+    "invalid": {
+      "id": "invalid-negative-tolerance",
+      "values": {
+        "orientation_deg": 0,
+        "owner": "A",
+        "selection_order": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "reference_scope": "part:C1",
+        "tolerance_mm": -0.01
+      },
+      "why_invalid": "A negative comparison tolerance is outside the proposed nonnegative measurement bounds; it is a malformed harness request, not a claim that the native application has a tolerance setting."
+    },
+    "expected_refusal": "The research harness or converter must reject the negative comparison tolerance with an explicit invalid-input diagnostic before publishing output; the otherwise identical nonnegative healthy control proceeds. Do not infer that the native application itself rejects this measurement-only parameter.",
+    "saved_observations": [
+      "Record the named selection set's exact member identities and owners, observed ordering, and dependent witness sketch in the authored source; capture units, object types, owner/producer links, geometry and selection diagnostics, not just visible names.",
+      "Record complete feature tree, active configuration, suppression and rebuild state, body count, per-body volume and center of mass, and source hash; compare with the healthy control and report missing, misbound or wrong-owner references explicitly."
+    ],
+    "reopened_observations": [
+      "Open the exact saved part in a fresh application process between healthy controls. Re-observe the named selection set's exact member identities and owners, observed ordering, and dependent witness sketch, tree, geometry, body count and diagnostics; a missing or changed binding, or a wrong owner even at coincident geometry, is a failure rather than a successful reopen.",
+      "If a source value is not inspectable after reopen, report the observation as unavailable rather than inventing its value or assuming transient selection order or marks persisted."
+    ],
+    "driving_edit": [
+      "Change the focus body's extrusion depth from 10 mm to 14 mm, retaining rectangular topology and existing hole locations if applicable.",
+      "Rebuild and record resulting geometry, reference owners, feature tree, selection diagnostics and per-body physical measurements against the original and a healthy control."
+    ],
+    "recompute": [
+      "Measure the expected 4 mm change in focus-body depth; check associated references and witness geometry against the independently inspected source. Record mismatches and rebuild errors rather than silently remapping.",
+      "Suppress the focus body's producer, rebuild and record whether dependents and selected references show a suppressed, dangling or unresolved diagnostic; do not require a particular native refusal before it has been measured.",
+      "Separately run conversion without CAD runtime, vendor kernel, network or donor data; refuse unsupported semantics without emitting partial success. Compare output in a fresh target process between healthy controls, including complete tree, geometry, owners, dependencies and scoped reference semantics."
+    ],
+    "restore": [
+      "Unsuppress the producer, restore its depth to 10 mm and rebuild. Record whether original geometry and bindings return; a stale or wrong-owner reference is a failure.",
+      "Save, hash and reopen in a fresh process; compare original and restored tree, configuration, reference owners, geometry, body count, volume and center of mass, plus before/after healthy controls. Record unresolved or unavailable native observations."
+    ],
+    "evidence": {
+      "measured": [
+        {
+          "file": "Documentation/Changes/Research/Readers/SolidWorksResolvedEntry.md",
+          "section": "P04 SOLIDWORKS resolved entry and profile linkage",
+          "claim": "The bounded P04 resolved-entry walk reaches a Selection Sets folder; this does not establish nonempty set membership or ordering persistence."
+        }
+      ],
+      "proposed": [
+        "All controls, numeric bounds, case validity, native authoring interactions and lifecycle expectations are proposed, not measured.",
+        "Catalogue acceptance includes revision-bound hashes, reference/owner/constraint preservation, distinctive examples and an independent holdout, offline conversion, target checks, edit/recompute/restore including suppression, and separate bounded-alpha and strict-lossless claims.",
+        "Open PR 644 supplies offline recipe discovery/generation tooling and does not itself author these selection recipes; integration and executable-builder availability remain unverified."
+      ]
+    },
+    "unresolved_questions": [
+      "Can the installed version create and reopen a nonempty selection set with these four solid edges?",
+      "Is selection-set membership and order stored, normalized or discarded after an edit and reopen?",
+      "What diagnostic and membership state result from a suppressed member owner?",
+      "API member unresolved: which version-bound methods enumerate and identify selection-set members?",
+      "Have case combinations and proposed comparison tolerances been validated for the exact application build, and can each case be captured with fresh-process healthy controls?",
+      "Can each supported reference be generated from proven format knowledge without donor data, preserving full source intent and strict lossless conversion?"
+    ]
+  }
+}

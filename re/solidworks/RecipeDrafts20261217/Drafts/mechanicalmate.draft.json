@@ -1,0 +1,1357 @@
+{
+  "_meta": {
+    "family": "family:mechanicalmate",
+    "inspected_revision": "218701b09e38ac8832d59273a0183dc17b3a5c55",
+    "assignment_revision": "24c199271b374723ea1ac8c442b90b725a9340ca",
+    "catalogue_sha256_live": "4df47bdadbf583e8507d2746b4ffdc9e248d43116b1a74cb9c2fd74aae1448b1",
+    "catalogue_sha256_assignment": "05dec6e1bb0fd57097ed8fb051831a7989c2b5d891ea833e212cbdf85dadf83a",
+    "generated_by": "Hoplite mechanicalmate recipe drafter",
+    "scope_ids": [
+      "family:mechanicalmate:cam-mate",
+      "family:mechanicalmate:slot-mate",
+      "family:mechanicalmate:gear-mate",
+      "family:mechanicalmate:rack-and-pinion-mate",
+      "family:mechanicalmate:screw-mate",
+      "family:mechanicalmate:universal-joint-mate",
+      "family:mechanicalmate:hinge-mate",
+      "family:mechanicalmate:belt-chain-feature"
+    ],
+    "notes": [
+      "The catalogue file is byte-identical at assignment revision 24c199271b374723ea1ac8c442b90b725a9340ca and inspected revision 218701b09e38ac8832d59273a0183dc17b3a5c55, sha256 4df47bdadbf583e8507d2746b4ffdc9e248d43116b1a74cb9c2fd74aae1448b1; the assignment quoted digest 05dec6e1bb0fd57097ed8fb051831a7989c2b5d891ea833e212cbdf85dadf83a does not match the file bytes (unresolved).",
+      "Draft only: ranges, formulas, modes, refusal behavior and tolerances are proposed rather than vendor limits or acceptance evidence. No native CAD run, capture or conversion was performed.",
+      "Reserve each holdout before rule derivation and keep its capture independent. The historical part-file census does not establish assembly-mate acceptance.",
+      "Prior PR descriptions are historical context only; recheck current state and scope before coordination."
+    ],
+    "revision_log": {
+      "family:mechanicalmate:cam-mate": {
+        "addressed": [
+          {
+            "severity": "P1",
+            "field": "driving_edit/recompute/restore",
+            "issue": "The ordered edit and restore do not identify the converted output as the target: the explicit reopen names the original, and offline conversion is conditional. Candidate measurement is not explicitly bracketed by healthy controls.",
+            "disposition": "Required offline conversion, fresh-process output measurements bracketed by healthy controls and ordered output edit/rebuild/reopen/restore with actual and predicted values; unavailable prerequisites block acceptance."
+          },
+          {
+            "severity": "P2",
+            "field": "saved_observations/reopened_observations",
+            "issue": "The feature-specific motion and geometry observations lack numeric tolerances, and body count, volume and centre of mass are not explicitly measured.",
+            "disposition": "Added proposed quantity, unit and tolerance for feature measurements, body counts, volume, centres of mass and exact states, to be calibrated with healthy controls."
+          },
+          {
+            "severity": "P2",
+            "field": "invalid/expected_refusal",
+            "issue": "The invalid example's numeric values satisfy every declared control bound; its invalid reference selection or count is not a stated bound and native rejection has not been established.",
+            "disposition": "Added out-of-range fixture with explicit preflight refusal, unchanged destination and healthy comparison; retained structural native probe without asserting rejection."
+          },
+          {
+            "severity": "P2",
+            "field": "setup/driving_edit/saved_observations",
+            "issue": "The follower formula assumes the external +Y branch and a pivot at the world origin, but neither is explicitly fixed or checked.",
+            "disposition": "Specified scope-specific frame, measurement and native mode or reversible driver, with capture blocked until unresolved conventions are established."
+          }
+        ],
+        "rejected": []
+      },
+      "family:mechanicalmate:slot-mate": {
+        "addressed": [
+          {
+            "severity": "P1",
+            "field": "driving_edit/recompute/restore",
+            "issue": "The ordered edit and restore do not identify the converted output as the target: the explicit reopen names the original, and offline conversion is conditional. Candidate measurement is not explicitly bracketed by healthy controls.",
+            "disposition": "Required offline conversion, fresh-process output measurements bracketed by healthy controls and ordered output edit/rebuild/reopen/restore with actual and predicted values; unavailable prerequisites block acceptance."
+          },
+          {
+            "severity": "P2",
+            "field": "saved_observations/reopened_observations",
+            "issue": "The feature-specific motion and geometry observations lack numeric tolerances, and body count, volume and centre of mass are not explicitly measured.",
+            "disposition": "Added proposed quantity, unit and tolerance for feature measurements, body counts, volume, centres of mass and exact states, to be calibrated with healthy controls."
+          },
+          {
+            "severity": "P2",
+            "field": "invalid/expected_refusal",
+            "issue": "The invalid example's numeric values satisfy every declared control bound; its invalid reference selection or count is not a stated bound and native rejection has not been established.",
+            "disposition": "Added out-of-range fixture with explicit preflight refusal, unchanged destination and healthy comparison; retained structural native probe without asserting rejection."
+          },
+          {
+            "severity": "P2",
+            "field": "setup/driving_edit/saved_observations",
+            "issue": "The draft assumes an absolute-distance slot mode from the left arc centre but neither identifies a supported native mode nor the parameter to edit.",
+            "disposition": "Specified scope-specific frame, measurement and native mode or reversible driver, with capture blocked until unresolved conventions are established."
+          }
+        ],
+        "rejected": []
+      },
+      "family:mechanicalmate:gear-mate": {
+        "addressed": [
+          {
+            "severity": "P1",
+            "field": "driving_edit/recompute/restore",
+            "issue": "The ordered edit and restore do not identify the converted output as the target: the explicit reopen names the original, and offline conversion is conditional. Candidate measurement is not explicitly bracketed by healthy controls.",
+            "disposition": "Required offline conversion, fresh-process output measurements bracketed by healthy controls and ordered output edit/rebuild/reopen/restore with actual and predicted values; unavailable prerequisites block acceptance."
+          },
+          {
+            "severity": "P2",
+            "field": "saved_observations/reopened_observations",
+            "issue": "The feature-specific motion and geometry observations lack numeric tolerances, and body count, volume and centre of mass are not explicitly measured.",
+            "disposition": "Added proposed quantity, unit and tolerance for feature measurements, body counts, volume, centres of mass and exact states, to be calibrated with healthy controls."
+          },
+          {
+            "severity": "P2",
+            "field": "invalid/expected_refusal",
+            "issue": "The invalid example's numeric values satisfy every declared control bound; its invalid reference selection or count is not a stated bound and native rejection has not been established.",
+            "disposition": "Added out-of-range fixture with explicit preflight refusal, unchanged destination and healthy comparison; retained structural native probe without asserting rejection."
+          },
+          {
+            "severity": "P2",
+            "field": "setup/driving_edit/saved_observations",
+            "issue": "The predicted sign and ratio depend on unresolved native ratio orientation and reversal; the indexed baseline and world-axis direction are insufficiently explicit.",
+            "disposition": "Specified scope-specific frame, measurement and native mode or reversible driver, with capture blocked until unresolved conventions are established."
+          }
+        ],
+        "rejected": []
+      },
+      "family:mechanicalmate:rack-and-pinion-mate": {
+        "addressed": [
+          {
+            "severity": "P1",
+            "field": "driving_edit/recompute/restore",
+            "issue": "The ordered edit and restore do not identify the converted output as the target: the explicit reopen names the original, and offline conversion is conditional. Candidate measurement is not explicitly bracketed by healthy controls.",
+            "disposition": "Required offline conversion, fresh-process output measurements bracketed by healthy controls and ordered output edit/rebuild/reopen/restore with actual and predicted values; unavailable prerequisites block acceptance."
+          },
+          {
+            "severity": "P2",
+            "field": "saved_observations/reopened_observations",
+            "issue": "The feature-specific motion and geometry observations lack numeric tolerances, and body count, volume and centre of mass are not explicitly measured.",
+            "disposition": "Added proposed quantity, unit and tolerance for feature measurements, body counts, volume, centres of mass and exact states, to be calibrated with healthy controls."
+          },
+          {
+            "severity": "P2",
+            "field": "invalid/expected_refusal",
+            "issue": "The invalid example's numeric values satisfy every declared control bound; its invalid reference selection or count is not a stated bound and native rejection has not been established.",
+            "disposition": "Added out-of-range fixture with explicit preflight refusal, unchanged destination and healthy comparison; retained structural native probe without asserting rejection."
+          },
+          {
+            "severity": "P2",
+            "field": "setup/driving_edit/saved_observations",
+            "issue": "Initial zero and signed direction of rack travel and pinion rotation are not fixed in one frame, and the native radius/travel convention is unresolved.",
+            "disposition": "Specified scope-specific frame, measurement and native mode or reversible driver, with capture blocked until unresolved conventions are established."
+          }
+        ],
+        "rejected": []
+      },
+      "family:mechanicalmate:screw-mate": {
+        "addressed": [
+          {
+            "severity": "P1",
+            "field": "driving_edit/recompute/restore",
+            "issue": "The ordered edit and restore do not identify the converted output as the target: the explicit reopen names the original, and offline conversion is conditional. Candidate measurement is not explicitly bracketed by healthy controls.",
+            "disposition": "Required offline conversion, fresh-process output measurements bracketed by healthy controls and ordered output edit/rebuild/reopen/restore with actual and predicted values; unavailable prerequisites block acceptance."
+          },
+          {
+            "severity": "P2",
+            "field": "saved_observations/reopened_observations",
+            "issue": "The feature-specific motion and geometry observations lack numeric tolerances, and body count, volume and centre of mass are not explicitly measured.",
+            "disposition": "Added proposed quantity, unit and tolerance for feature measurements, body counts, volume, centres of mass and exact states, to be calibrated with healthy controls."
+          },
+          {
+            "severity": "P2",
+            "field": "invalid/expected_refusal",
+            "issue": "The invalid example's numeric values satisfy every declared control bound; its invalid reference selection or count is not a stated bound and native rejection has not been established.",
+            "disposition": "Added out-of-range fixture with explicit preflight refusal, unchanged destination and healthy comparison; retained structural native probe without asserting rejection."
+          },
+          {
+            "severity": "P2",
+            "field": "setup/driving_edit/saved_observations",
+            "issue": "The proposed lead relation requires a fixed axial sign, indexed zero, and confirmed native lead and handedness convention, which remain unresolved.",
+            "disposition": "Specified scope-specific frame, measurement and native mode or reversible driver, with capture blocked until unresolved conventions are established."
+          }
+        ],
+        "rejected": []
+      },
+      "family:mechanicalmate:universal-joint-mate": {
+        "addressed": [
+          {
+            "severity": "P1",
+            "field": "driving_edit/recompute/restore",
+            "issue": "The ordered edit and restore do not identify the converted output as the target: the explicit reopen names the original, and offline conversion is conditional. Candidate measurement is not explicitly bracketed by healthy controls.",
+            "disposition": "Required offline conversion, fresh-process output measurements bracketed by healthy controls and ordered output edit/rebuild/reopen/restore with actual and predicted values; unavailable prerequisites block acceptance."
+          },
+          {
+            "severity": "P2",
+            "field": "saved_observations/reopened_observations",
+            "issue": "The feature-specific motion and geometry observations lack numeric tolerances, and body count, volume and centre of mass are not explicitly measured.",
+            "disposition": "Added proposed quantity, unit and tolerance for feature measurements, body counts, volume, centres of mass and exact states, to be calibrated with healthy controls."
+          },
+          {
+            "severity": "P2",
+            "field": "invalid/expected_refusal",
+            "issue": "The invalid example's numeric values satisfy every declared control bound; its invalid reference selection or count is not a stated bound and native rejection has not been established.",
+            "disposition": "Added out-of-range fixture with explicit preflight refusal, unchanged destination and healthy comparison; retained structural native probe without asserting rejection."
+          },
+          {
+            "severity": "P2",
+            "field": "setup/driving_edit/saved_observations",
+            "issue": "The formula depends on yoke phase and angular orientation not geometrically established by the markers; the draft acknowledges that the reciprocal relation might apply.",
+            "disposition": "Specified scope-specific frame, measurement and native mode or reversible driver, with capture blocked until unresolved conventions are established."
+          }
+        ],
+        "rejected": []
+      },
+      "family:mechanicalmate:hinge-mate": {
+        "addressed": [
+          {
+            "severity": "P1",
+            "field": "driving_edit/recompute/restore",
+            "issue": "The ordered edit and restore do not identify the converted output as the target: the explicit reopen names the original, and offline conversion is conditional. Candidate measurement is not explicitly bracketed by healthy controls.",
+            "disposition": "Required offline conversion, fresh-process output measurements bracketed by healthy controls and ordered output edit/rebuild/reopen/restore with actual and predicted values; unavailable prerequisites block acceptance."
+          },
+          {
+            "severity": "P2",
+            "field": "saved_observations/reopened_observations",
+            "issue": "The feature-specific motion and geometry observations lack numeric tolerances, and body count, volume and centre of mass are not explicitly measured.",
+            "disposition": "Added proposed quantity, unit and tolerance for feature measurements, body counts, volume, centres of mass and exact states, to be calibrated with healthy controls."
+          },
+          {
+            "severity": "P2",
+            "field": "invalid/expected_refusal",
+            "issue": "The invalid example's numeric values satisfy every declared control bound; its invalid reference selection or count is not a stated bound and native rejection has not been established.",
+            "disposition": "Added out-of-range fixture with explicit preflight refusal, unchanged destination and healthy comparison; retained structural native probe without asserting rejection."
+          },
+          {
+            "severity": "P2",
+            "field": "setup/driving_edit/saved_observations",
+            "issue": "Leaf rotation is a free component degree of freedom, but the recipe does not identify a repeatable driver or placement action that avoids permanent overconstraint.",
+            "disposition": "Specified scope-specific frame, measurement and native mode or reversible driver, with capture blocked until unresolved conventions are established."
+          }
+        ],
+        "rejected": []
+      },
+      "family:mechanicalmate:belt-chain-feature": {
+        "addressed": [
+          {
+            "severity": "P1",
+            "field": "driving_edit/recompute/restore",
+            "issue": "The ordered edit and restore do not identify the converted output as the target: the explicit reopen names the original, and offline conversion is conditional. Candidate measurement is not explicitly bracketed by healthy controls.",
+            "disposition": "Required offline conversion, fresh-process output measurements bracketed by healthy controls and ordered output edit/rebuild/reopen/restore with actual and predicted values; unavailable prerequisites block acceptance."
+          },
+          {
+            "severity": "P2",
+            "field": "saved_observations/reopened_observations",
+            "issue": "The feature-specific motion and geometry observations lack numeric tolerances, and body count, volume and centre of mass are not explicitly measured.",
+            "disposition": "Added proposed quantity, unit and tolerance for feature measurements, body counts, volume, centres of mass and exact states, to be calibrated with healthy controls."
+          },
+          {
+            "severity": "P2",
+            "field": "invalid/expected_refusal",
+            "issue": "The invalid example's numeric values satisfy every declared control bound; its invalid reference selection or count is not a stated bound and native rejection has not been established.",
+            "disposition": "Added out-of-range fixture with explicit preflight refusal, unchanged destination and healthy comparison; retained structural native probe without asserting rejection."
+          },
+          {
+            "severity": "P2",
+            "field": "setup/driving_edit/saved_observations",
+            "issue": "The setup says enable coupling only if available, but the expected motion and driving edit require enabled no-slip coupling without verifying that it exists.",
+            "disposition": "Specified scope-specific frame, measurement and native mode or reversible driver, with capture blocked until unresolved conventions are established."
+          }
+        ],
+        "rejected": []
+      }
+    }
+  },
+  "family:mechanicalmate:cam-mate": {
+    "status": "unverified",
+    "name": "Cam mate",
+    "prerequisites": [
+      "family:standardmate"
+    ],
+    "setup": [
+      "Future proposed authoring: create separate source components and a fresh assembly; record application version, units, revision and component ownership. Fix the frame; use standard mates only as needed to leave intended motion free.",
+      "Use an 8 mm thick circular cam of radius 20 mm rotating about a fixed offset pivot and a roller of radius 5 mm whose center slides on the assembly Y axis. The cam center is (e sin θ, e cos θ).",
+      "Fix the pivot at world (0,0,0), both cam and roller axes along +Z, roller centre on X=0, and the external +Y contact branch. Cam centre is (e sin θ,e cos θ,0). Independently measure centre and contact gap; native acceptance and branch stability are unverified.",
+      "Select the cam outer cylindrical face and follower roller face for contact; constrain the pivot and roller slide with standard mates without removing their intended motion.",
+      "Record source files and immutable hashes, feature tree order, selected entity identities, units, directions, placements and solver state. Do not use captured archives as writer input.",
+      "Reserve the holdout before deriving a rule. Author independent healthy native controls and use them to calibrate the proposed numeric tolerances before candidate measurement."
+    ],
+    "controls": [
+      {
+        "name": "eccentricity",
+        "unit": "mm",
+        "min": 1,
+        "max": 12,
+        "default": 3,
+        "notes": "Proposed circular cam center offset from pivot; cam radius fixed at 20 mm."
+      },
+      {
+        "name": "input_angle",
+        "unit": "deg",
+        "min": 0,
+        "max": 90,
+        "default": 15,
+        "notes": "Proposed angle from +Y, positive toward +X."
+      }
+    ],
+    "examples": [
+      {
+        "id": "cam-mate-case-1",
+        "values": {
+          "eccentricity": 3,
+          "input_angle": 15
+        },
+        "why_distinctive": "Small nonzero baseline for the setup and sign."
+      },
+      {
+        "id": "cam-mate-case-2",
+        "values": {
+          "eccentricity": 7,
+          "input_angle": 40
+        },
+        "why_distinctive": "Intermediate geometry and motion contrast."
+      },
+      {
+        "id": "cam-mate-case-3",
+        "values": {
+          "eccentricity": 11,
+          "input_angle": 70
+        },
+        "why_distinctive": "Larger geometry and motion contrast for reference stability."
+      }
+    ],
+    "holdout": {
+      "id": "cam-mate-holdout",
+      "values": {
+        "eccentricity": 10,
+        "input_angle": 53
+      },
+      "why_independent": "Both values differ from every example and neither is a midpoint of any two example values. Reserve before authoring and capture in a fresh independent process."
+    },
+    "invalid": {
+      "id": "cam-mate-invalid-out-of-range",
+      "values": {
+        "eccentricity": 13,
+        "input_angle": 15
+      },
+      "why_invalid": "The proposed recipe bound for eccentricity is 1 to 12 mm; this fixture uses 13. This is a preflight boundary, not a vendor limit.",
+      "native_structural_probe": {
+        "id": "cam-mate-invalid-reference",
+        "values": {
+          "eccentricity": 3,
+          "input_angle": 15,
+          "cam_reference": "datum plane",
+          "follower_reference": "datum plane"
+        },
+        "why_invalid": "Two datum planes supply neither a cam surface nor follower contact geometry."
+      }
+    },
+    "expected_refusal": "Proposed executable fixture: submit the out-of-range values to recipe preflight with otherwise the first valid example and valid references. Require an explicit out-of-range diagnostic and refusal before conversion or output creation; compare hashes to prove a pre-existing sentinel destination is byte-for-byte unchanged. The identical healthy first example must pass preflight. If unavailable, refusal remains unverified. Separately try the retained structural-reference probe in the native authoring UI, record actual diagnostics and tree state alongside a healthy control, and do not assume vendor rejection.",
+    "saved_observations": [
+      "Measure signed input angle in degrees (absolute tolerance 0.01°), roller Y versus e cos(θ)+sqrt(25²−(e sin(θ))²) and contact gap in mm (absolute tolerance 0.01 mm each).",
+      "For source and converted output at baseline, edited and restored states, measure each component body count (count, tolerance 0), each body volume (mm³, proposed tolerance max(0.001 mm³, 1e-6 relative)) and each centre-of-mass coordinate (mm, proposed absolute tolerance 0.01 mm) against corresponding independently measured source/control states. Compare tree node identity/type/order, reference owners, settings, suppression and load/rebuild diagnostics exactly (zero differences). No bodies, missing nodes, changed reference or new diagnostics fail.",
+      "Record source and output hashes, component transforms and units. Calibrate these proposed thresholds with independently measured healthy controls; observations and acceptance are not yet measured."
+    ],
+    "reopened_observations": [
+      "Reopen the vendor-authored source in a fresh target-application process. Measure all baseline observations, then perform the same driver edit, rebuild, save/reopen and restoration on the source and record independent actual baseline, edited and restored measurements against the predictions and controls. Preserve the original source for conversion. Convert that identified unedited source offline without CAD runtime, vendor kernel, network or donor bytes; preserve source and output hashes. Refusal or an unavailable converter blocks acceptance rather than skipping output.",
+      "Measure a known healthy vendor-authored control immediately before the candidate. Open the identified converted output in a fresh target-application process without repair; record load/rebuild diagnostics and independently repeat all numeric and exact-state saved observations against the corresponding source. No bodies, empty tree, mismatch or diagnostics fail.",
+      "After all output edit, rebuild, reopen and restore measurements, measure the healthy control again. If either control is unhealthy or drifts beyond independently calibrated thresholds or exact-state tolerance, discard the entire batch."
+    ],
+    "driving_edit": [
+      "Use the first default example for this sequence. On the freshly reopened converted output in the target application, record actual original driver and dependent values, references and ownership; independently compute predictions before measuring dependent geometry.",
+      "Use a reversible input-angle driver or supported placement on the output, recording ownership and readback. At e=3 mm, request 15° → 23° → 15° relative to +Y toward +X.",
+      "Predict roller Y = 27.8857 → 27.7340 → 27.8857 mm and contact gap = 0 mm throughout; measure actual values independently.",
+      "Record actual changed driver readback and independently measured dependent values, units and deltas; compare to predictions and source/healthy measurements using the proposed tolerances. An unsupported native mode, driver or convention blocks the case.",
+      "Repeat the ordered output sequence for every remaining example and the reserved holdout. Proposed per-case step: Advance input angle +8° with eccentricity unchanged. If that step would exceed a stated recipe bound, reverse its sign while staying in bounds. Before measuring, compute and record that case’s baseline, edited and restored predictions from its own values and the stated scope relation; independently measure all three states."
+    ],
+    "recompute": [
+      "On the converted output rebuild after the edit and record actual driver, dependent measurements, tree/references/body and mass properties and diagnostics against the independently predicted edited state and healthy control.",
+      "Save the converted output, close it and reopen that same output in a fresh target-application process. Remeasure the edited state against the saved-observation tolerances.",
+      "Separately suppress and unsuppress the mate or feature on the output, rebuilding and recording references and diagnostics in each state; intentional suppression alone is not a failure. Return to unsuppressed state before restoration."
+    ],
+    "restore": [
+      "On the reopened converted output restore the recorded original driver or placement and unsuppressed state, remove any temporary driver, then rebuild and compare actual restored driver and dependent values to predicted restored values and the original source within the stated tolerances.",
+      "Save the restored converted output, close and reopen that same output in a fresh target-application process. Repeat all saved observations and require original tree, references, bodies, geometry and diagnostics with no temporary driver or permanent overconstraint.",
+      "Measure the independent healthy control after the candidate; discard the batch if it or the control immediately before is unhealthy. A stale dependency, wrong direction, changed reference or new diagnostic fails."
+    ],
+    "evidence": {
+      "measured": [
+        {
+          "file": "re/solidworks/CorpusCoverage.md",
+          "section": "Feature family x SOLIDWORKS version coverage / Table",
+          "claim": "The historical committed part-file census lists mechanical mates as tree only, write no, 0 samples; this aggregate is not assembly-mate qualification."
+        }
+      ],
+      "proposed": [
+        "For external contact on +Y, proposed roller-center Y = e cos(θ) + sqrt(25² − (e sin(θ))²) mm. Measure contact, rotation, position and chosen side.",
+        "All geometry, units, bounds, selection behavior, case distinctions, diagnostics and analytic relations in this draft require native confirmation; no new capture or test was performed.",
+        "The catalogue supplies the scope, repeated research axes, standard-mate dependency and acceptance requirements; it does not prove any option combination.",
+        "Historical snapshot /tmp/recipe-context/pr644.json describes offline recipe discovery and says native acceptance is not established; current PR state and exact overlap require rechecking. Other PR references are not treated as verified evidence."
+      ]
+    },
+    "unresolved_questions": [
+      "Does the native mate accept a circular eccentric cam and cylindrical follower, or require a closed tangent face chain or another selection?",
+      "How is the selected contact side retained, including over a full revolution?",
+      "API member unresolved; establish a supported authoring and measurement route before capture.",
+      "Which of the catalogue's repeated axes (ratio, pitch, rotation sign, slot position, path contact, axis references and limits) actually apply to this scope, and which combinations are legal?",
+      "Confirm native limits, solver tolerances, selection types, invalid behavior, suppression, reference identity and measurements against independent healthy controls.",
+      "Recheck the current state and exact overlap of recipe-discovery and assembly work before coordination; the retained PR 644 snapshot is historical and does not establish native acceptance.",
+      "Establish a revision-bound offline no-runtime, no-donor lossless route with source/output hashes; bounded alpha and strict lossless qualification remain separate."
+    ]
+  },
+  "family:mechanicalmate:slot-mate": {
+    "status": "unverified",
+    "name": "Slot mate",
+    "prerequisites": [
+      "family:standardmate"
+    ],
+    "setup": [
+      "Future proposed authoring: create separate source components and a fresh assembly; record application version, units, revision and component ownership. Fix the frame; use standard mates only as needed to leave intended motion free.",
+      "Create a fixed plate 60 × 20 × 5 mm with a 50 mm long, 10 mm wide through slot; end radii are 5 mm and arc centers 40 mm apart. Use a cylindrical pin longer than plate thickness.",
+      "Set world +X from the left arc centre to the right, +Z normal to the plate, zero distance at the left arc centre and Y=0 on the slot centreline. First resolve and read back a native absolute-distance slot mode and editable parameter; if unavailable block capture rather than assume the mode.",
+      "Select an accepted slot reference and the pin cylindrical face; choose a mode locating its axis at the given distance from the left arc center. Leave pin rotation free.",
+      "Record source files and immutable hashes, feature tree order, selected entity identities, units, directions, placements and solver state. Do not use captured archives as writer input.",
+      "Reserve the holdout before deriving a rule. Author independent healthy native controls and use them to calibrate the proposed numeric tolerances before candidate measurement."
+    ],
+    "controls": [
+      {
+        "name": "pin_diameter",
+        "unit": "mm",
+        "min": 2,
+        "max": 8,
+        "default": 3,
+        "notes": "Proposed pin diameter within the 10 mm slot."
+      },
+      {
+        "name": "slot_position",
+        "unit": "mm",
+        "min": 0,
+        "max": 40,
+        "default": 5,
+        "notes": "Proposed distance along straight centerline from left arc center."
+      }
+    ],
+    "examples": [
+      {
+        "id": "slot-mate-case-1",
+        "values": {
+          "pin_diameter": 3,
+          "slot_position": 5
+        },
+        "why_distinctive": "Small nonzero baseline for the setup and sign."
+      },
+      {
+        "id": "slot-mate-case-2",
+        "values": {
+          "pin_diameter": 4,
+          "slot_position": 16
+        },
+        "why_distinctive": "Intermediate geometry and motion contrast."
+      },
+      {
+        "id": "slot-mate-case-3",
+        "values": {
+          "pin_diameter": 6,
+          "slot_position": 32
+        },
+        "why_distinctive": "Larger geometry and motion contrast for reference stability."
+      }
+    ],
+    "holdout": {
+      "id": "slot-mate-holdout",
+      "values": {
+        "pin_diameter": 7,
+        "slot_position": 37
+      },
+      "why_independent": "Both values differ from every example and neither is a midpoint of any two example values. Reserve before authoring and capture in a fresh independent process."
+    },
+    "invalid": {
+      "id": "slot-mate-invalid-out-of-range",
+      "values": {
+        "pin_diameter": 9,
+        "slot_position": 5
+      },
+      "why_invalid": "The proposed recipe bound for pin_diameter is 2 to 8 mm; this fixture uses 9. This is a preflight boundary, not a vendor limit.",
+      "native_structural_probe": {
+        "id": "slot-mate-invalid-reference",
+        "values": {
+          "pin_diameter": 3,
+          "slot_position": 5,
+          "slot_reference": "datum plane",
+          "pin_reference": "datum plane"
+        },
+        "why_invalid": "Two planes provide neither a slot nor a cylindrical pin."
+      }
+    },
+    "expected_refusal": "Proposed executable fixture: submit the out-of-range values to recipe preflight with otherwise the first valid example and valid references. Require an explicit out-of-range diagnostic and refusal before conversion or output creation; compare hashes to prove a pre-existing sentinel destination is byte-for-byte unchanged. The identical healthy first example must pass preflight. If unavailable, refusal remains unverified. Separately try the retained structural-reference probe in the native authoring UI, record actual diagnostics and tree state alongside a healthy control, and do not assume vendor rejection.",
+    "saved_observations": [
+      "Measure pin-axis signed X distance and Y offset in mm (absolute tolerance 0.01 mm each) and axis-to-plate-normal angle in degrees (absolute tolerance 0.01°).",
+      "For source and converted output at baseline, edited and restored states, measure each component body count (count, tolerance 0), each body volume (mm³, proposed tolerance max(0.001 mm³, 1e-6 relative)) and each centre-of-mass coordinate (mm, proposed absolute tolerance 0.01 mm) against corresponding independently measured source/control states. Compare tree node identity/type/order, reference owners, settings, suppression and load/rebuild diagnostics exactly (zero differences). No bodies, missing nodes, changed reference or new diagnostics fail.",
+      "Record source and output hashes, component transforms and units. Calibrate these proposed thresholds with independently measured healthy controls; observations and acceptance are not yet measured."
+    ],
+    "reopened_observations": [
+      "Reopen the vendor-authored source in a fresh target-application process. Measure all baseline observations, then perform the same driver edit, rebuild, save/reopen and restoration on the source and record independent actual baseline, edited and restored measurements against the predictions and controls. Preserve the original source for conversion. Convert that identified unedited source offline without CAD runtime, vendor kernel, network or donor bytes; preserve source and output hashes. Refusal or an unavailable converter blocks acceptance rather than skipping output.",
+      "Measure a known healthy vendor-authored control immediately before the candidate. Open the identified converted output in a fresh target-application process without repair; record load/rebuild diagnostics and independently repeat all numeric and exact-state saved observations against the corresponding source. No bodies, empty tree, mismatch or diagnostics fail.",
+      "After all output edit, rebuild, reopen and restore measurements, measure the healthy control again. If either control is unhealthy or drifts beyond independently calibrated thresholds or exact-state tolerance, discard the entire batch."
+    ],
+    "driving_edit": [
+      "Use the first default example for this sequence. On the freshly reopened converted output in the target application, record actual original driver and dependent values, references and ownership; independently compute predictions before measuring dependent geometry.",
+      "On the output, edit the resolved native position parameter and record its owner/readback. With pin diameter 3 mm request 5 → 7 → 5 mm; block if this editable mode is unavailable.",
+      "Predict pin X = 5 → 7 → 5 mm, Y = 0 mm and axis-to-normal angle = 0° throughout; measure actual values independently.",
+      "Record actual changed driver readback and independently measured dependent values, units and deltas; compare to predictions and source/healthy measurements using the proposed tolerances. An unsupported native mode, driver or convention blocks the case.",
+      "Repeat the ordered output sequence for every remaining example and the reserved holdout. Proposed per-case step: Increase slot position by 2 mm within the straight portion. If that step would exceed a stated recipe bound, reverse its sign while staying in bounds. Before measuring, compute and record that case’s baseline, edited and restored predictions from its own values and the stated scope relation; independently measure all three states."
+    ],
+    "recompute": [
+      "On the converted output rebuild after the edit and record actual driver, dependent measurements, tree/references/body and mass properties and diagnostics against the independently predicted edited state and healthy control.",
+      "Save the converted output, close it and reopen that same output in a fresh target-application process. Remeasure the edited state against the saved-observation tolerances.",
+      "Separately suppress and unsuppress the mate or feature on the output, rebuilding and recording references and diagnostics in each state; intentional suppression alone is not a failure. Return to unsuppressed state before restoration."
+    ],
+    "restore": [
+      "On the reopened converted output restore the recorded original driver or placement and unsuppressed state, remove any temporary driver, then rebuild and compare actual restored driver and dependent values to predicted restored values and the original source within the stated tolerances.",
+      "Save the restored converted output, close and reopen that same output in a fresh target-application process. Repeat all saved observations and require original tree, references, bodies, geometry and diagnostics with no temporary driver or permanent overconstraint.",
+      "Measure the independent healthy control after the candidate; discard the batch if it or the control immediately before is unhealthy. A stale dependency, wrong direction, changed reference or new diagnostic fails."
+    ],
+    "evidence": {
+      "measured": [
+        {
+          "file": "re/solidworks/CorpusCoverage.md",
+          "section": "Feature family x SOLIDWORKS version coverage / Table",
+          "claim": "The historical committed part-file census lists mechanical mates as tree only, write no, 0 samples; this aggregate is not assembly-mate qualification."
+        }
+      ],
+      "proposed": [
+        "The proposed pin axis is normal to the plate, on the slot centerline, at the selected distance from the left arc center; measure that distance and check allowed motion.",
+        "All geometry, units, bounds, selection behavior, case distinctions, diagnostics and analytic relations in this draft require native confirmation; no new capture or test was performed.",
+        "The catalogue supplies the scope, repeated research axes, standard-mate dependency and acceptance requirements; it does not prove any option combination.",
+        "Historical snapshot /tmp/recipe-context/pr644.json describes offline recipe discovery and says native acceptance is not established; current PR state and exact overlap require rechecking. Other PR references are not treated as verified evidence."
+      ]
+    },
+    "unresolved_questions": [
+      "Which native slot mode expresses absolute distance from the left arc center and which selection identifies the slot?",
+      "How do free, centered, distance, percent, end-arc, direction and limit modes map to saved fields?",
+      "API member unresolved; establish a supported authoring and measurement route before capture.",
+      "Which of the catalogue's repeated axes (ratio, pitch, rotation sign, slot position, path contact, axis references and limits) actually apply to this scope, and which combinations are legal?",
+      "Confirm native limits, solver tolerances, selection types, invalid behavior, suppression, reference identity and measurements against independent healthy controls.",
+      "Recheck the current state and exact overlap of recipe-discovery and assembly work before coordination; the retained PR 644 snapshot is historical and does not establish native acceptance.",
+      "Establish a revision-bound offline no-runtime, no-donor lossless route with source/output hashes; bounded alpha and strict lossless qualification remain separate."
+    ]
+  },
+  "family:mechanicalmate:gear-mate": {
+    "status": "unverified",
+    "name": "Gear mate",
+    "prerequisites": [
+      "family:standardmate"
+    ],
+    "setup": [
+      "Future proposed authoring: create separate source components and a fresh assembly; record application version, units, revision and component ownership. Fix the frame; use standard mates only as needed to leave intended motion free.",
+      "Use two independently rotatable cylinders on fixed parallel axes separated by the sum of their pitch radii. Input radius is 10 mm; index a radial marker on each.",
+      "Fix both shaft axes along world +Z at centre separation 10+driven radius mm, mark both +X radial zeros, and use right-hand positive angles. Establish native ratio orientation and reversal with independent controls before selecting the proposed opposite-rotation branch; block if unresolved.",
+      "Select both rotational references and set the 10:driven-radius ratio with external-contact direction. Use standard mates to support each axle without locking rotation.",
+      "Record source files and immutable hashes, feature tree order, selected entity identities, units, directions, placements and solver state. Do not use captured archives as writer input.",
+      "Reserve the holdout before deriving a rule. Author independent healthy native controls and use them to calibrate the proposed numeric tolerances before candidate measurement."
+    ],
+    "controls": [
+      {
+        "name": "driven_pitch_radius",
+        "unit": "mm",
+        "min": 12,
+        "max": 45,
+        "default": 20,
+        "notes": "Proposed output pitch radius; input radius fixed at 10 mm."
+      },
+      {
+        "name": "input_angle",
+        "unit": "deg",
+        "min": 0,
+        "max": 100,
+        "default": 12,
+        "notes": "Proposed rotation from indexed zero."
+      }
+    ],
+    "examples": [
+      {
+        "id": "gear-mate-case-1",
+        "values": {
+          "driven_pitch_radius": 20,
+          "input_angle": 12
+        },
+        "why_distinctive": "Small nonzero baseline for the setup and sign."
+      },
+      {
+        "id": "gear-mate-case-2",
+        "values": {
+          "driven_pitch_radius": 25,
+          "input_angle": 35
+        },
+        "why_distinctive": "Intermediate geometry and motion contrast."
+      },
+      {
+        "id": "gear-mate-case-3",
+        "values": {
+          "driven_pitch_radius": 40,
+          "input_angle": 80
+        },
+        "why_distinctive": "Larger geometry and motion contrast for reference stability."
+      }
+    ],
+    "holdout": {
+      "id": "gear-mate-holdout",
+      "values": {
+        "driven_pitch_radius": 17,
+        "input_angle": 57
+      },
+      "why_independent": "Both values differ from every example and neither is a midpoint of any two example values. Reserve before authoring and capture in a fresh independent process."
+    },
+    "invalid": {
+      "id": "gear-mate-invalid-out-of-range",
+      "values": {
+        "driven_pitch_radius": 46,
+        "input_angle": 12
+      },
+      "why_invalid": "The proposed recipe bound for driven_pitch_radius is 12 to 45 mm; this fixture uses 46. This is a preflight boundary, not a vendor limit.",
+      "native_structural_probe": {
+        "id": "gear-mate-invalid-reference",
+        "values": {
+          "driven_pitch_radius": 20,
+          "input_angle": 12,
+          "input_reference": "datum plane",
+          "output_reference": "datum plane"
+        },
+        "why_invalid": "Two planar references do not identify the two proposed rotating cylinders."
+      }
+    },
+    "expected_refusal": "Proposed executable fixture: submit the out-of-range values to recipe preflight with otherwise the first valid example and valid references. Require an explicit out-of-range diagnostic and refusal before conversion or output creation; compare hashes to prove a pre-existing sentinel destination is byte-for-byte unchanged. The identical healthy first example must pass preflight. If unavailable, refusal remains unverified. Separately try the retained structural-reference probe in the native authoring UI, record actual diagnostics and tree state alongside a healthy control, and do not assume vendor rejection.",
+    "saved_observations": [
+      "Measure signed input and output angles and output residual versus −(10/driven radius)×input in degrees (absolute tolerance 0.01° each), and shaft separation in mm (absolute tolerance 0.01 mm).",
+      "For source and converted output at baseline, edited and restored states, measure each component body count (count, tolerance 0), each body volume (mm³, proposed tolerance max(0.001 mm³, 1e-6 relative)) and each centre-of-mass coordinate (mm, proposed absolute tolerance 0.01 mm) against corresponding independently measured source/control states. Compare tree node identity/type/order, reference owners, settings, suppression and load/rebuild diagnostics exactly (zero differences). No bodies, missing nodes, changed reference or new diagnostics fail.",
+      "Record source and output hashes, component transforms and units. Calibrate these proposed thresholds with independently measured healthy controls; observations and acceptance are not yet measured."
+    ],
+    "reopened_observations": [
+      "Reopen the vendor-authored source in a fresh target-application process. Measure all baseline observations, then perform the same driver edit, rebuild, save/reopen and restoration on the source and record independent actual baseline, edited and restored measurements against the predictions and controls. Preserve the original source for conversion. Convert that identified unedited source offline without CAD runtime, vendor kernel, network or donor bytes; preserve source and output hashes. Refusal or an unavailable converter blocks acceptance rather than skipping output.",
+      "Measure a known healthy vendor-authored control immediately before the candidate. Open the identified converted output in a fresh target-application process without repair; record load/rebuild diagnostics and independently repeat all numeric and exact-state saved observations against the corresponding source. No bodies, empty tree, mismatch or diagnostics fail.",
+      "After all output edit, rebuild, reopen and restore measurements, measure the healthy control again. If either control is unhealthy or drifts beyond independently calibrated thresholds or exact-state tolerance, discard the entire batch."
+    ],
+    "driving_edit": [
+      "Use the first default example for this sequence. On the freshly reopened converted output in the target application, record actual original driver and dependent values, references and ownership; independently compute predictions before measuring dependent geometry.",
+      "Use a reversible input-shaft angle driver or supported placement on the output, recording owner/readback. With driven radius 20 mm request 12° → 21° → 12°.",
+      "Predict output marker angle −6° → −10.5° → −6° and shaft separation 30 mm; measure output marker independently.",
+      "Record actual changed driver readback and independently measured dependent values, units and deltas; compare to predictions and source/healthy measurements using the proposed tolerances. An unsupported native mode, driver or convention blocks the case.",
+      "Repeat the ordered output sequence for every remaining example and the reserved holdout. Proposed per-case step: Advance input rotation by 9°; proposed output change is −90/driven_pitch_radius degrees. If that step would exceed a stated recipe bound, reverse its sign while staying in bounds. Before measuring, compute and record that case’s baseline, edited and restored predictions from its own values and the stated scope relation; independently measure all three states."
+    ],
+    "recompute": [
+      "On the converted output rebuild after the edit and record actual driver, dependent measurements, tree/references/body and mass properties and diagnostics against the independently predicted edited state and healthy control.",
+      "Save the converted output, close it and reopen that same output in a fresh target-application process. Remeasure the edited state against the saved-observation tolerances.",
+      "Separately suppress and unsuppress the mate or feature on the output, rebuilding and recording references and diagnostics in each state; intentional suppression alone is not a failure. Return to unsuppressed state before restoration."
+    ],
+    "restore": [
+      "On the reopened converted output restore the recorded original driver or placement and unsuppressed state, remove any temporary driver, then rebuild and compare actual restored driver and dependent values to predicted restored values and the original source within the stated tolerances.",
+      "Save the restored converted output, close and reopen that same output in a fresh target-application process. Repeat all saved observations and require original tree, references, bodies, geometry and diagnostics with no temporary driver or permanent overconstraint.",
+      "Measure the independent healthy control after the candidate; discard the batch if it or the control immediately before is unhealthy. A stale dependency, wrong direction, changed reference or new diagnostic fails."
+    ],
+    "evidence": {
+      "measured": [
+        {
+          "file": "re/solidworks/CorpusCoverage.md",
+          "section": "Feature family x SOLIDWORKS version coverage / Table",
+          "claim": "The historical committed part-file census lists mechanical mates as tree only, write no, 0 samples; this aggregate is not assembly-mate qualification."
+        }
+      ],
+      "proposed": [
+        "With angles measured in the same world-axis convention, proposed output change is −(10/driven_pitch_radius) × input_angle. Measure signed rotations; do not infer tooth contact.",
+        "All geometry, units, bounds, selection behavior, case distinctions, diagnostics and analytic relations in this draft require native confirmation; no new capture or test was performed.",
+        "The catalogue supplies the scope, repeated research axes, standard-mate dependency and acceptance requirements; it does not prove any option combination.",
+        "Historical snapshot /tmp/recipe-context/pr644.json describes offline recipe discovery and says native acceptance is not established; current PR state and exact overlap require rechecking. Other PR references are not treated as verified evidence."
+      ]
+    },
+    "unresolved_questions": [
+      "Does the native ratio use diameters, tooth counts or another convention and which reversal corresponds to the specified world-axis sign?",
+      "What happens for axis reversal, nonparallel axes and zero or negative ratios?",
+      "API member unresolved; establish a supported authoring and measurement route before capture.",
+      "Which of the catalogue's repeated axes (ratio, pitch, rotation sign, slot position, path contact, axis references and limits) actually apply to this scope, and which combinations are legal?",
+      "Confirm native limits, solver tolerances, selection types, invalid behavior, suppression, reference identity and measurements against independent healthy controls.",
+      "Recheck the current state and exact overlap of recipe-discovery and assembly work before coordination; the retained PR 644 snapshot is historical and does not establish native acceptance.",
+      "Establish a revision-bound offline no-runtime, no-donor lossless route with source/output hashes; bounded alpha and strict lossless qualification remain separate."
+    ]
+  },
+  "family:mechanicalmate:rack-and-pinion-mate": {
+    "status": "unverified",
+    "name": "Rack and pinion mate",
+    "prerequisites": [
+      "family:standardmate"
+    ],
+    "setup": [
+      "Future proposed authoring: create separate source components and a fresh assembly; record application version, units, revision and component ownership. Fix the frame; use standard mates only as needed to leave intended motion free.",
+      "Constrain a pinion cylinder about a fixed axis and a rectangular rack block to translate along a line tangent to its pitch circle. Index the initial rack position; no tooth geometry is proposed.",
+      "Fix the pinion axis along world +Z, index its +X radial marker at zero and use right-hand positive rotation. Constrain the rack along world +X and mark its X=0 at pinion angle 0°. Establish native radius/travel convention and direction with independent controls; block if unresolved.",
+      "Choose the pinion rotational and rack translation references, set radius or equivalent travel per turn, and select the direction giving positive rack motion for positive pinion rotation.",
+      "Record source files and immutable hashes, feature tree order, selected entity identities, units, directions, placements and solver state. Do not use captured archives as writer input.",
+      "Reserve the holdout before deriving a rule. Author independent healthy native controls and use them to calibrate the proposed numeric tolerances before candidate measurement."
+    ],
+    "controls": [
+      {
+        "name": "pinion_pitch_radius",
+        "unit": "mm",
+        "min": 5,
+        "max": 35,
+        "default": 10,
+        "notes": "Proposed pitch radius."
+      },
+      {
+        "name": "input_angle",
+        "unit": "deg",
+        "min": 0,
+        "max": 100,
+        "default": 12,
+        "notes": "Proposed pinion angle from indexed zero."
+      }
+    ],
+    "examples": [
+      {
+        "id": "rack-and-pinion-mate-case-1",
+        "values": {
+          "pinion_pitch_radius": 10,
+          "input_angle": 12
+        },
+        "why_distinctive": "Small nonzero baseline for the setup and sign."
+      },
+      {
+        "id": "rack-and-pinion-mate-case-2",
+        "values": {
+          "pinion_pitch_radius": 15,
+          "input_angle": 30
+        },
+        "why_distinctive": "Intermediate geometry and motion contrast."
+      },
+      {
+        "id": "rack-and-pinion-mate-case-3",
+        "values": {
+          "pinion_pitch_radius": 25,
+          "input_angle": 60
+        },
+        "why_distinctive": "Larger geometry and motion contrast for reference stability."
+      }
+    ],
+    "holdout": {
+      "id": "rack-and-pinion-mate-holdout",
+      "values": {
+        "pinion_pitch_radius": 32,
+        "input_angle": 47
+      },
+      "why_independent": "Both values differ from every example and neither is a midpoint of any two example values. Reserve before authoring and capture in a fresh independent process."
+    },
+    "invalid": {
+      "id": "rack-and-pinion-mate-invalid-out-of-range",
+      "values": {
+        "pinion_pitch_radius": 36,
+        "input_angle": 12
+      },
+      "why_invalid": "The proposed recipe bound for pinion_pitch_radius is 5 to 35 mm; this fixture uses 36. This is a preflight boundary, not a vendor limit.",
+      "native_structural_probe": {
+        "id": "rack-and-pinion-mate-invalid-reference",
+        "values": {
+          "pinion_pitch_radius": 10,
+          "input_angle": 12,
+          "pinion_reference": "datum plane",
+          "rack_reference": "datum plane"
+        },
+        "why_invalid": "Two datum planes do not provide the proposed rotational and translation references."
+      }
+    },
+    "expected_refusal": "Proposed executable fixture: submit the out-of-range values to recipe preflight with otherwise the first valid example and valid references. Require an explicit out-of-range diagnostic and refusal before conversion or output creation; compare hashes to prove a pre-existing sentinel destination is byte-for-byte unchanged. The identical healthy first example must pass preflight. If unavailable, refusal remains unverified. Separately try the retained structural-reference probe in the native authoring UI, record actual diagnostics and tree state alongside a healthy control, and do not assume vendor rejection.",
+    "saved_observations": [
+      "Measure signed rack travel and residual versus radius×angle×π/180 in mm (absolute tolerance 0.01 mm each), and pinion angle in degrees (absolute tolerance 0.01°).",
+      "For source and converted output at baseline, edited and restored states, measure each component body count (count, tolerance 0), each body volume (mm³, proposed tolerance max(0.001 mm³, 1e-6 relative)) and each centre-of-mass coordinate (mm, proposed absolute tolerance 0.01 mm) against corresponding independently measured source/control states. Compare tree node identity/type/order, reference owners, settings, suppression and load/rebuild diagnostics exactly (zero differences). No bodies, missing nodes, changed reference or new diagnostics fail.",
+      "Record source and output hashes, component transforms and units. Calibrate these proposed thresholds with independently measured healthy controls; observations and acceptance are not yet measured."
+    ],
+    "reopened_observations": [
+      "Reopen the vendor-authored source in a fresh target-application process. Measure all baseline observations, then perform the same driver edit, rebuild, save/reopen and restoration on the source and record independent actual baseline, edited and restored measurements against the predictions and controls. Preserve the original source for conversion. Convert that identified unedited source offline without CAD runtime, vendor kernel, network or donor bytes; preserve source and output hashes. Refusal or an unavailable converter blocks acceptance rather than skipping output.",
+      "Measure a known healthy vendor-authored control immediately before the candidate. Open the identified converted output in a fresh target-application process without repair; record load/rebuild diagnostics and independently repeat all numeric and exact-state saved observations against the corresponding source. No bodies, empty tree, mismatch or diagnostics fail.",
+      "After all output edit, rebuild, reopen and restore measurements, measure the healthy control again. If either control is unhealthy or drifts beyond independently calibrated thresholds or exact-state tolerance, discard the entire batch."
+    ],
+    "driving_edit": [
+      "Use the first default example for this sequence. On the freshly reopened converted output in the target application, record actual original driver and dependent values, references and ownership; independently compute predictions before measuring dependent geometry.",
+      "Use a reversible pinion angle driver or supported placement on the output, recording owner/readback. With radius 10 mm request 12° → 22° → 12°.",
+      "Predict rack travel 2.0944 → 3.8397 → 2.0944 mm; measure rack and pinion markers independently.",
+      "Record actual changed driver readback and independently measured dependent values, units and deltas; compare to predictions and source/healthy measurements using the proposed tolerances. An unsupported native mode, driver or convention blocks the case.",
+      "Repeat the ordered output sequence for every remaining example and the reserved holdout. Proposed per-case step: Advance pinion rotation by 10°; proposed extra travel is radius × π/18 mm. If that step would exceed a stated recipe bound, reverse its sign while staying in bounds. Before measuring, compute and record that case’s baseline, edited and restored predictions from its own values and the stated scope relation; independently measure all three states."
+    ],
+    "recompute": [
+      "On the converted output rebuild after the edit and record actual driver, dependent measurements, tree/references/body and mass properties and diagnostics against the independently predicted edited state and healthy control.",
+      "Save the converted output, close it and reopen that same output in a fresh target-application process. Remeasure the edited state against the saved-observation tolerances.",
+      "Separately suppress and unsuppress the mate or feature on the output, rebuilding and recording references and diagnostics in each state; intentional suppression alone is not a failure. Return to unsuppressed state before restoration."
+    ],
+    "restore": [
+      "On the reopened converted output restore the recorded original driver or placement and unsuppressed state, remove any temporary driver, then rebuild and compare actual restored driver and dependent values to predicted restored values and the original source within the stated tolerances.",
+      "Save the restored converted output, close and reopen that same output in a fresh target-application process. Repeat all saved observations and require original tree, references, bodies, geometry and diagnostics with no temporary driver or permanent overconstraint.",
+      "Measure the independent healthy control after the candidate; discard the batch if it or the control immediately before is unhealthy. A stale dependency, wrong direction, changed reference or new diagnostic fails."
+    ],
+    "evidence": {
+      "measured": [
+        {
+          "file": "re/solidworks/CorpusCoverage.md",
+          "section": "Feature family x SOLIDWORKS version coverage / Table",
+          "claim": "The historical committed part-file census lists mechanical mates as tree only, write no, 0 samples; this aggregate is not assembly-mate qualification."
+        }
+      ],
+      "proposed": [
+        "Proposed rack displacement is pitch_radius × input_angle × π/180 mm, with sign set by the selected direction; independently measure rack center travel and input angle.",
+        "All geometry, units, bounds, selection behavior, case distinctions, diagnostics and analytic relations in this draft require native confirmation; no new capture or test was performed.",
+        "The catalogue supplies the scope, repeated research axes, standard-mate dependency and acceptance requirements; it does not prove any option combination.",
+        "Historical snapshot /tmp/recipe-context/pr644.json describes offline recipe discovery and says native acceptance is not established; current PR state and exact overlap require rechecking. Other PR references are not treated as verified evidence."
+      ]
+    },
+    "unresolved_questions": [
+      "Does the native definition use pitch diameter, travel-per-turn, or another ratio and which selection establishes direction?",
+      "Does the mate accept smooth cylinders and plain rack geometry, and how are reversal and travel limits represented?",
+      "API member unresolved; establish a supported authoring and measurement route before capture.",
+      "Which of the catalogue's repeated axes (ratio, pitch, rotation sign, slot position, path contact, axis references and limits) actually apply to this scope, and which combinations are legal?",
+      "Confirm native limits, solver tolerances, selection types, invalid behavior, suppression, reference identity and measurements against independent healthy controls.",
+      "Recheck the current state and exact overlap of recipe-discovery and assembly work before coordination; the retained PR 644 snapshot is historical and does not establish native acceptance.",
+      "Establish a revision-bound offline no-runtime, no-donor lossless route with source/output hashes; bounded alpha and strict lossless qualification remain separate."
+    ]
+  },
+  "family:mechanicalmate:screw-mate": {
+    "status": "unverified",
+    "name": "Screw mate",
+    "prerequisites": [
+      "family:standardmate"
+    ],
+    "setup": [
+      "Future proposed authoring: create separate source components and a fresh assembly; record application version, units, revision and component ownership. Fix the frame; use standard mates only as needed to leave intended motion free.",
+      "Constrain a cylindrical shaft and matching guide coaxially while leaving translation and rotation free. Add axial and angular markers; use smooth analytic cylinders, not a modeled helix.",
+      "Fix shaft and guide axes along world +Z, index shaft rotation at a +X marker and mark axial displacement zero at angle 0°. Positive rotation is right-hand about +Z and positive travel is +Z. Establish native length-per-turn versus turns-per-length and handedness with independent controls; block if unresolved.",
+      "Select the shaft and guide cylindrical references and define axial travel per revolution so positive rotation gives positive axial travel.",
+      "Record source files and immutable hashes, feature tree order, selected entity identities, units, directions, placements and solver state. Do not use captured archives as writer input.",
+      "Reserve the holdout before deriving a rule. Author independent healthy native controls and use them to calibrate the proposed numeric tolerances before candidate measurement."
+    ],
+    "controls": [
+      {
+        "name": "lead",
+        "unit": "mm/revolution",
+        "min": 1,
+        "max": 10,
+        "default": 2,
+        "notes": "Proposed travel per full turn, not necessarily the native field convention."
+      },
+      {
+        "name": "input_angle",
+        "unit": "deg",
+        "min": 0,
+        "max": 240,
+        "default": 36,
+        "notes": "Proposed rotation from indexed zero."
+      }
+    ],
+    "examples": [
+      {
+        "id": "screw-mate-case-1",
+        "values": {
+          "lead": 2,
+          "input_angle": 36
+        },
+        "why_distinctive": "Small nonzero baseline for the setup and sign."
+      },
+      {
+        "id": "screw-mate-case-2",
+        "values": {
+          "lead": 4,
+          "input_angle": 90
+        },
+        "why_distinctive": "Intermediate geometry and motion contrast."
+      },
+      {
+        "id": "screw-mate-case-3",
+        "values": {
+          "lead": 8,
+          "input_angle": 180
+        },
+        "why_distinctive": "Larger geometry and motion contrast for reference stability."
+      }
+    ],
+    "holdout": {
+      "id": "screw-mate-holdout",
+      "values": {
+        "lead": 7,
+        "input_angle": 117
+      },
+      "why_independent": "Both values differ from every example and neither is a midpoint of any two example values. Reserve before authoring and capture in a fresh independent process."
+    },
+    "invalid": {
+      "id": "screw-mate-invalid-out-of-range",
+      "values": {
+        "lead": 11,
+        "input_angle": 36
+      },
+      "why_invalid": "The proposed recipe bound for lead is 1 to 10 mm/revolution; this fixture uses 11. This is a preflight boundary, not a vendor limit.",
+      "native_structural_probe": {
+        "id": "screw-mate-invalid-reference",
+        "values": {
+          "lead": 2,
+          "input_angle": 36,
+          "shaft_reference": "datum plane",
+          "guide_reference": "datum plane"
+        },
+        "why_invalid": "Two datum planes do not supply the proposed coaxial cylindrical references."
+      }
+    },
+    "expected_refusal": "Proposed executable fixture: submit the out-of-range values to recipe preflight with otherwise the first valid example and valid references. Require an explicit out-of-range diagnostic and refusal before conversion or output creation; compare hashes to prove a pre-existing sentinel destination is byte-for-byte unchanged. The identical healthy first example must pass preflight. If unavailable, refusal remains unverified. Separately try the retained structural-reference probe in the native authoring UI, record actual diagnostics and tree state alongside a healthy control, and do not assume vendor rejection.",
+    "saved_observations": [
+      "Measure signed axial travel and residual versus lead×angle/360 in mm (absolute tolerance 0.01 mm each), and shaft angle in degrees (absolute tolerance 0.01°).",
+      "For source and converted output at baseline, edited and restored states, measure each component body count (count, tolerance 0), each body volume (mm³, proposed tolerance max(0.001 mm³, 1e-6 relative)) and each centre-of-mass coordinate (mm, proposed absolute tolerance 0.01 mm) against corresponding independently measured source/control states. Compare tree node identity/type/order, reference owners, settings, suppression and load/rebuild diagnostics exactly (zero differences). No bodies, missing nodes, changed reference or new diagnostics fail.",
+      "Record source and output hashes, component transforms and units. Calibrate these proposed thresholds with independently measured healthy controls; observations and acceptance are not yet measured."
+    ],
+    "reopened_observations": [
+      "Reopen the vendor-authored source in a fresh target-application process. Measure all baseline observations, then perform the same driver edit, rebuild, save/reopen and restoration on the source and record independent actual baseline, edited and restored measurements against the predictions and controls. Preserve the original source for conversion. Convert that identified unedited source offline without CAD runtime, vendor kernel, network or donor bytes; preserve source and output hashes. Refusal or an unavailable converter blocks acceptance rather than skipping output.",
+      "Measure a known healthy vendor-authored control immediately before the candidate. Open the identified converted output in a fresh target-application process without repair; record load/rebuild diagnostics and independently repeat all numeric and exact-state saved observations against the corresponding source. No bodies, empty tree, mismatch or diagnostics fail.",
+      "After all output edit, rebuild, reopen and restore measurements, measure the healthy control again. If either control is unhealthy or drifts beyond independently calibrated thresholds or exact-state tolerance, discard the entire batch."
+    ],
+    "driving_edit": [
+      "Use the first default example for this sequence. On the freshly reopened converted output in the target application, record actual original driver and dependent values, references and ownership; independently compute predictions before measuring dependent geometry.",
+      "Use a reversible shaft angle driver or supported placement on the output, recording owner/readback. With lead 2 mm/revolution request 36° → 72° → 36°.",
+      "Predict axial travel 0.2 → 0.4 → 0.2 mm; independently measure translation and rotation markers.",
+      "Record actual changed driver readback and independently measured dependent values, units and deltas; compare to predictions and source/healthy measurements using the proposed tolerances. An unsupported native mode, driver or convention blocks the case.",
+      "Repeat the ordered output sequence for every remaining example and the reserved holdout. Proposed per-case step: Advance rotation by 36°; proposed extra travel is lead/10 mm. If that step would exceed a stated recipe bound, reverse its sign while staying in bounds. Before measuring, compute and record that case’s baseline, edited and restored predictions from its own values and the stated scope relation; independently measure all three states."
+    ],
+    "recompute": [
+      "On the converted output rebuild after the edit and record actual driver, dependent measurements, tree/references/body and mass properties and diagnostics against the independently predicted edited state and healthy control.",
+      "Save the converted output, close it and reopen that same output in a fresh target-application process. Remeasure the edited state against the saved-observation tolerances.",
+      "Separately suppress and unsuppress the mate or feature on the output, rebuilding and recording references and diagnostics in each state; intentional suppression alone is not a failure. Return to unsuppressed state before restoration."
+    ],
+    "restore": [
+      "On the reopened converted output restore the recorded original driver or placement and unsuppressed state, remove any temporary driver, then rebuild and compare actual restored driver and dependent values to predicted restored values and the original source within the stated tolerances.",
+      "Save the restored converted output, close and reopen that same output in a fresh target-application process. Repeat all saved observations and require original tree, references, bodies, geometry and diagnostics with no temporary driver or permanent overconstraint.",
+      "Measure the independent healthy control after the candidate; discard the batch if it or the control immediately before is unhealthy. A stale dependency, wrong direction, changed reference or new diagnostic fails."
+    ],
+    "evidence": {
+      "measured": [
+        {
+          "file": "re/solidworks/CorpusCoverage.md",
+          "section": "Feature family x SOLIDWORKS version coverage / Table",
+          "claim": "The historical committed part-file census lists mechanical mates as tree only, write no, 0 samples; this aggregate is not assembly-mate qualification."
+        }
+      ],
+      "proposed": [
+        "Proposed axial displacement is lead × input_angle/360 mm from indexed zero. Measure translation and signed rotation independently.",
+        "All geometry, units, bounds, selection behavior, case distinctions, diagnostics and analytic relations in this draft require native confirmation; no new capture or test was performed.",
+        "The catalogue supplies the scope, repeated research axes, standard-mate dependency and acceptance requirements; it does not prove any option combination.",
+        "Historical snapshot /tmp/recipe-context/pr644.json describes offline recipe discovery and says native acceptance is not established; current PR state and exact overlap require rechecking. Other PR references are not treated as verified evidence."
+      ]
+    },
+    "unresolved_questions": [
+      "Does the native UI use travel per turn or turns per length, and how does handedness map to world-axis direction?",
+      "Are smooth cylinders accepted without threads, and which bounds and limits are supported?",
+      "API member unresolved; establish a supported authoring and measurement route before capture.",
+      "Which of the catalogue's repeated axes (ratio, pitch, rotation sign, slot position, path contact, axis references and limits) actually apply to this scope, and which combinations are legal?",
+      "Confirm native limits, solver tolerances, selection types, invalid behavior, suppression, reference identity and measurements against independent healthy controls.",
+      "Recheck the current state and exact overlap of recipe-discovery and assembly work before coordination; the retained PR 644 snapshot is historical and does not establish native acceptance.",
+      "Establish a revision-bound offline no-runtime, no-donor lossless route with source/output hashes; bounded alpha and strict lossless qualification remain separate."
+    ]
+  },
+  "family:mechanicalmate:universal-joint-mate": {
+    "status": "unverified",
+    "name": "Universal joint mate",
+    "prerequisites": [
+      "family:standardmate"
+    ],
+    "setup": [
+      "Future proposed authoring: create separate source components and a fresh assembly; record application version, units, revision and component ownership. Fix the frame; use standard mates only as needed to leave intended motion free.",
+      "Use two separately rotatable shafts with intersecting axes at a common pivot and a fixed frame. Mark an indexed radial direction on each shaft and define the initial yoke phase.",
+      "Place pivot at world origin, input axis +Z and output axis (sin β,0,cos β), where β is shaft angle. Right-hand rotation is positive about each axis. Set both zero yoke reference vectors to +Y, perpendicular to the shaft plane, and measure phase and quadrant. Establish with independent controls whether this phase uses the proposed tangent relation or its reciprocal; block the specific prediction until confirmed.",
+      "Select both shaft rotation references for a universal joint and retain the common pivot and phase. Do not model a cross unless selection requires it.",
+      "Record source files and immutable hashes, feature tree order, selected entity identities, units, directions, placements and solver state. Do not use captured archives as writer input.",
+      "Reserve the holdout before deriving a rule. Author independent healthy native controls and use them to calibrate the proposed numeric tolerances before candidate measurement."
+    ],
+    "controls": [
+      {
+        "name": "shaft_angle",
+        "unit": "deg",
+        "min": 5,
+        "max": 55,
+        "default": 10,
+        "notes": "Proposed acute bend between shaft axes."
+      },
+      {
+        "name": "input_angle",
+        "unit": "deg",
+        "min": 0,
+        "max": 80,
+        "default": 15,
+        "notes": "Proposed first-quadrant input angle from matched yoke phase."
+      }
+    ],
+    "examples": [
+      {
+        "id": "universal-joint-mate-case-1",
+        "values": {
+          "shaft_angle": 10,
+          "input_angle": 15
+        },
+        "why_distinctive": "Small nonzero baseline for the setup and sign."
+      },
+      {
+        "id": "universal-joint-mate-case-2",
+        "values": {
+          "shaft_angle": 25,
+          "input_angle": 40
+        },
+        "why_distinctive": "Intermediate geometry and motion contrast."
+      },
+      {
+        "id": "universal-joint-mate-case-3",
+        "values": {
+          "shaft_angle": 45,
+          "input_angle": 70
+        },
+        "why_distinctive": "Larger geometry and motion contrast for reference stability."
+      }
+    ],
+    "holdout": {
+      "id": "universal-joint-mate-holdout",
+      "values": {
+        "shaft_angle": 33,
+        "input_angle": 53
+      },
+      "why_independent": "Both values differ from every example and neither is a midpoint of any two example values. Reserve before authoring and capture in a fresh independent process."
+    },
+    "invalid": {
+      "id": "universal-joint-mate-invalid-out-of-range",
+      "values": {
+        "shaft_angle": 56,
+        "input_angle": 15
+      },
+      "why_invalid": "The proposed recipe bound for shaft_angle is 5 to 55 deg; this fixture uses 56. This is a preflight boundary, not a vendor limit.",
+      "native_structural_probe": {
+        "id": "universal-joint-mate-invalid-reference",
+        "values": {
+          "shaft_angle": 10,
+          "input_angle": 15,
+          "input_reference": "datum plane",
+          "output_reference": "datum plane"
+        },
+        "why_invalid": "Two datum planes do not identify the two rotating shaft axes in this setup."
+      }
+    },
+    "expected_refusal": "Proposed executable fixture: submit the out-of-range values to recipe preflight with otherwise the first valid example and valid references. Require an explicit out-of-range diagnostic and refusal before conversion or output creation; compare hashes to prove a pre-existing sentinel destination is byte-for-byte unchanged. The identical healthy first example must pass preflight. If unavailable, refusal remains unverified. Separately try the retained structural-reference probe in the native authoring UI, record actual diagnostics and tree state alongside a healthy control, and do not assume vendor rejection.",
+    "saved_observations": [
+      "Measure input, output and shaft-bend angles and residual versus the independently confirmed phase relation in degrees (absolute tolerance 0.01° each); measure shaft-axis intersection error in mm (absolute tolerance 0.01 mm).",
+      "For source and converted output at baseline, edited and restored states, measure each component body count (count, tolerance 0), each body volume (mm³, proposed tolerance max(0.001 mm³, 1e-6 relative)) and each centre-of-mass coordinate (mm, proposed absolute tolerance 0.01 mm) against corresponding independently measured source/control states. Compare tree node identity/type/order, reference owners, settings, suppression and load/rebuild diagnostics exactly (zero differences). No bodies, missing nodes, changed reference or new diagnostics fail.",
+      "Record source and output hashes, component transforms and units. Calibrate these proposed thresholds with independently measured healthy controls; observations and acceptance are not yet measured."
+    ],
+    "reopened_observations": [
+      "Reopen the vendor-authored source in a fresh target-application process. Measure all baseline observations, then perform the same driver edit, rebuild, save/reopen and restoration on the source and record independent actual baseline, edited and restored measurements against the predictions and controls. Preserve the original source for conversion. Convert that identified unedited source offline without CAD runtime, vendor kernel, network or donor bytes; preserve source and output hashes. Refusal or an unavailable converter blocks acceptance rather than skipping output.",
+      "Measure a known healthy vendor-authored control immediately before the candidate. Open the identified converted output in a fresh target-application process without repair; record load/rebuild diagnostics and independently repeat all numeric and exact-state saved observations against the corresponding source. No bodies, empty tree, mismatch or diagnostics fail.",
+      "After all output edit, rebuild, reopen and restore measurements, measure the healthy control again. If either control is unhealthy or drifts beyond independently calibrated thresholds or exact-state tolerance, discard the entire batch."
+    ],
+    "driving_edit": [
+      "Use the first default example for this sequence. On the freshly reopened converted output in the target application, record actual original driver and dependent values, references and ownership; independently compute predictions before measuring dependent geometry.",
+      "Use a reversible input angle driver or supported placement on the output, recording owner/readback. At bend 10° request 15° → 20° → 15°.",
+      "If independent controls confirm tan(output)=cos(10°)×tan(input), predict output 14.7822° → 19.7197° → 14.7822°. If controls establish the reciprocal, compute and record that relation and its three predictions before opening the output; neither relation is verified here.",
+      "Record actual changed driver readback and independently measured dependent values, units and deltas; compare to predictions and source/healthy measurements using the proposed tolerances. An unsupported native mode, driver or convention blocks the case.",
+      "Repeat the ordered output sequence for every remaining example and the reserved holdout. Proposed per-case step: Advance input rotation by 5° with bend and initial yoke phase unchanged; independently recompute output angle. If that step would exceed a stated recipe bound, reverse its sign while staying in bounds. Before measuring, compute and record that case’s baseline, edited and restored predictions from its own values and the stated scope relation; independently measure all three states."
+    ],
+    "recompute": [
+      "On the converted output rebuild after the edit and record actual driver, dependent measurements, tree/references/body and mass properties and diagnostics against the independently predicted edited state and healthy control.",
+      "Save the converted output, close it and reopen that same output in a fresh target-application process. Remeasure the edited state against the saved-observation tolerances.",
+      "Separately suppress and unsuppress the mate or feature on the output, rebuilding and recording references and diagnostics in each state; intentional suppression alone is not a failure. Return to unsuppressed state before restoration."
+    ],
+    "restore": [
+      "On the reopened converted output restore the recorded original driver or placement and unsuppressed state, remove any temporary driver, then rebuild and compare actual restored driver and dependent values to predicted restored values and the original source within the stated tolerances.",
+      "Save the restored converted output, close and reopen that same output in a fresh target-application process. Repeat all saved observations and require original tree, references, bodies, geometry and diagnostics with no temporary driver or permanent overconstraint.",
+      "Measure the independent healthy control after the candidate; discard the batch if it or the control immediately before is unhealthy. A stale dependency, wrong direction, changed reference or new diagnostic fails."
+    ],
+    "evidence": {
+      "measured": [
+        {
+          "file": "re/solidworks/CorpusCoverage.md",
+          "section": "Feature family x SOLIDWORKS version coverage / Table",
+          "claim": "The historical committed part-file census lists mechanical mates as tree only, write no, 0 samples; this aggregate is not assembly-mate qualification."
+        }
+      ],
+      "proposed": [
+        "For the declared proposed phase in the first quadrant, the ideal single-joint relation is tan(output_angle) = cos(shaft_angle) × tan(input_angle). Determine native phase convention first and compare angles in the fixed frame.",
+        "All geometry, units, bounds, selection behavior, case distinctions, diagnostics and analytic relations in this draft require native confirmation; no new capture or test was performed.",
+        "The catalogue supplies the scope, repeated research axes, standard-mate dependency and acceptance requirements; it does not prove any option combination.",
+        "Historical snapshot /tmp/recipe-context/pr644.json describes offline recipe discovery and says native acceptance is not established; current PR state and exact overlap require rechecking. Other PR references are not treated as verified evidence."
+      ]
+    },
+    "unresolved_questions": [
+      "What shaft and yoke references establish zero phase, and is the proposed tangent relation or reciprocal the native convention?",
+      "Must shaft axes intersect exactly and what bend angles, phase reversals or intermediate yoke geometry are accepted?",
+      "API member unresolved; establish a supported authoring and measurement route before capture.",
+      "Which of the catalogue's repeated axes (ratio, pitch, rotation sign, slot position, path contact, axis references and limits) actually apply to this scope, and which combinations are legal?",
+      "Confirm native limits, solver tolerances, selection types, invalid behavior, suppression, reference identity and measurements against independent healthy controls.",
+      "Recheck the current state and exact overlap of recipe-discovery and assembly work before coordination; the retained PR 644 snapshot is historical and does not establish native acceptance.",
+      "Establish a revision-bound offline no-runtime, no-donor lossless route with source/output hashes; bounded alpha and strict lossless qualification remain separate."
+    ]
+  },
+  "family:mechanicalmate:hinge-mate": {
+    "status": "unverified",
+    "name": "Hinge mate",
+    "prerequisites": [
+      "family:standardmate"
+    ],
+    "setup": [
+      "Future proposed authoring: create separate source components and a fresh assembly; record application version, units, revision and component ownership. Fix the frame; use standard mates only as needed to leave intended motion free.",
+      "Make a fixed leaf with an analytic cylindrical pin and moving leaf with matching bore, flat axial locating faces, and radial angle markers; start coaxial with faces touching.",
+      "Ground the fixed leaf, set pin axis along world +Z and both radial zero markers along +X. Use a reversible temporary angular driver or supported repeatable component placement, recording owner/value. Verify intended rotation and no permanent overconstraint; remove any temporary driver after restoring.",
+      "Select the pin and bore cylinders and axial locating faces using the hinge selection flow; retain only the intended rotation.",
+      "Record source files and immutable hashes, feature tree order, selected entity identities, units, directions, placements and solver state. Do not use captured archives as writer input.",
+      "Reserve the holdout before deriving a rule. Author independent healthy native controls and use them to calibrate the proposed numeric tolerances before candidate measurement."
+    ],
+    "controls": [
+      {
+        "name": "pin_diameter",
+        "unit": "mm",
+        "min": 4,
+        "max": 16,
+        "default": 6,
+        "notes": "Proposed matching pin and bore diameters."
+      },
+      {
+        "name": "input_angle",
+        "unit": "deg",
+        "min": 0,
+        "max": 100,
+        "default": 10,
+        "notes": "Proposed moving leaf rotation from aligned markers."
+      }
+    ],
+    "examples": [
+      {
+        "id": "hinge-mate-case-1",
+        "values": {
+          "pin_diameter": 6,
+          "input_angle": 10
+        },
+        "why_distinctive": "Small nonzero baseline for the setup and sign."
+      },
+      {
+        "id": "hinge-mate-case-2",
+        "values": {
+          "pin_diameter": 10,
+          "input_angle": 35
+        },
+        "why_distinctive": "Intermediate geometry and motion contrast."
+      },
+      {
+        "id": "hinge-mate-case-3",
+        "values": {
+          "pin_diameter": 14,
+          "input_angle": 80
+        },
+        "why_distinctive": "Larger geometry and motion contrast for reference stability."
+      }
+    ],
+    "holdout": {
+      "id": "hinge-mate-holdout",
+      "values": {
+        "pin_diameter": 11,
+        "input_angle": 63
+      },
+      "why_independent": "Both values differ from every example and neither is a midpoint of any two example values. Reserve before authoring and capture in a fresh independent process."
+    },
+    "invalid": {
+      "id": "hinge-mate-invalid-out-of-range",
+      "values": {
+        "pin_diameter": 17,
+        "input_angle": 10
+      },
+      "why_invalid": "The proposed recipe bound for pin_diameter is 4 to 16 mm; this fixture uses 17. This is a preflight boundary, not a vendor limit.",
+      "native_structural_probe": {
+        "id": "hinge-mate-invalid-reference",
+        "values": {
+          "pin_diameter": 6,
+          "input_angle": 10,
+          "cylinder_reference": "datum plane",
+          "bore_reference": "datum plane"
+        },
+        "why_invalid": "Two planar references do not supply the proposed coaxial pin and bore pair."
+      }
+    },
+    "expected_refusal": "Proposed executable fixture: submit the out-of-range values to recipe preflight with otherwise the first valid example and valid references. Require an explicit out-of-range diagnostic and refusal before conversion or output creation; compare hashes to prove a pre-existing sentinel destination is byte-for-byte unchanged. The identical healthy first example must pass preflight. If unavailable, refusal remains unverified. Separately try the retained structural-reference probe in the native authoring UI, record actual diagnostics and tree state alongside a healthy control, and do not assume vendor rejection.",
+    "saved_observations": [
+      "Measure coaxial lateral separation and axial locating-face gap in mm (absolute tolerance 0.01 mm each), and axis alignment and signed moving-leaf angle in degrees (absolute tolerance 0.01° each).",
+      "For source and converted output at baseline, edited and restored states, measure each component body count (count, tolerance 0), each body volume (mm³, proposed tolerance max(0.001 mm³, 1e-6 relative)) and each centre-of-mass coordinate (mm, proposed absolute tolerance 0.01 mm) against corresponding independently measured source/control states. Compare tree node identity/type/order, reference owners, settings, suppression and load/rebuild diagnostics exactly (zero differences). No bodies, missing nodes, changed reference or new diagnostics fail.",
+      "Record source and output hashes, component transforms and units. Calibrate these proposed thresholds with independently measured healthy controls; observations and acceptance are not yet measured."
+    ],
+    "reopened_observations": [
+      "Reopen the vendor-authored source in a fresh target-application process. Measure all baseline observations, then perform the same driver edit, rebuild, save/reopen and restoration on the source and record independent actual baseline, edited and restored measurements against the predictions and controls. Preserve the original source for conversion. Convert that identified unedited source offline without CAD runtime, vendor kernel, network or donor bytes; preserve source and output hashes. Refusal or an unavailable converter blocks acceptance rather than skipping output.",
+      "Measure a known healthy vendor-authored control immediately before the candidate. Open the identified converted output in a fresh target-application process without repair; record load/rebuild diagnostics and independently repeat all numeric and exact-state saved observations against the corresponding source. No bodies, empty tree, mismatch or diagnostics fail.",
+      "After all output edit, rebuild, reopen and restore measurements, measure the healthy control again. If either control is unhealthy or drifts beyond independently calibrated thresholds or exact-state tolerance, discard the entire batch."
+    ],
+    "driving_edit": [
+      "Use the first default example for this sequence. On the freshly reopened converted output in the target application, record actual original driver and dependent values, references and ownership; independently compute predictions before measuring dependent geometry.",
+      "Move the recorded reversible angular driver or supported placement on the output 10° → 17° → 10° for the 6 mm pin, checking solver state for overconstraint.",
+      "Predict moving-leaf angle 10° → 17° → 10°, lateral separation and axial gap 0 mm and axis misalignment 0° throughout; measure each independently.",
+      "Record actual changed driver readback and independently measured dependent values, units and deltas; compare to predictions and source/healthy measurements using the proposed tolerances. An unsupported native mode, driver or convention blocks the case.",
+      "Repeat the ordered output sequence for every remaining example and the reserved holdout. Proposed per-case step: Rotate the moving leaf by 7° with axis and face references unchanged. If that step would exceed a stated recipe bound, reverse its sign while staying in bounds. Before measuring, compute and record that case’s baseline, edited and restored predictions from its own values and the stated scope relation; independently measure all three states."
+    ],
+    "recompute": [
+      "On the converted output rebuild after the edit and record actual driver, dependent measurements, tree/references/body and mass properties and diagnostics against the independently predicted edited state and healthy control.",
+      "Save the converted output, close it and reopen that same output in a fresh target-application process. Remeasure the edited state against the saved-observation tolerances.",
+      "Separately suppress and unsuppress the mate or feature on the output, rebuilding and recording references and diagnostics in each state; intentional suppression alone is not a failure. Return to unsuppressed state before restoration."
+    ],
+    "restore": [
+      "On the reopened converted output restore the recorded original driver or placement and unsuppressed state, remove any temporary driver, then rebuild and compare actual restored driver and dependent values to predicted restored values and the original source within the stated tolerances.",
+      "Save the restored converted output, close and reopen that same output in a fresh target-application process. Repeat all saved observations and require original tree, references, bodies, geometry and diagnostics with no temporary driver or permanent overconstraint.",
+      "Measure the independent healthy control after the candidate; discard the batch if it or the control immediately before is unhealthy. A stale dependency, wrong direction, changed reference or new diagnostic fails."
+    ],
+    "evidence": {
+      "measured": [
+        {
+          "file": "re/solidworks/CorpusCoverage.md",
+          "section": "Feature family x SOLIDWORKS version coverage / Table",
+          "claim": "The historical committed part-file census lists mechanical mates as tree only, write no, 0 samples; this aggregate is not assembly-mate qualification."
+        }
+      ],
+      "proposed": [
+        "Proposed centerlines coincide, locating faces remain coincident, and the moving marker rotates through the specified angle without unintended translation. Check both owned references.",
+        "All geometry, units, bounds, selection behavior, case distinctions, diagnostics and analytic relations in this draft require native confirmation; no new capture or test was performed.",
+        "The catalogue supplies the scope, repeated research axes, standard-mate dependency and acceptance requirements; it does not prove any option combination.",
+        "Historical snapshot /tmp/recipe-context/pr644.json describes offline recipe discovery and says native acceptance is not established; current PR state and exact overlap require rechecking. Other PR references are not treated as verified evidence."
+      ]
+    },
+    "unresolved_questions": [
+      "Which cylindrical and planar reference pairs does the hinge require, and does its solver check pin/bore interference?",
+      "Are angular limits intrinsic to the hinge or separate mates, and how are they suppressed and restored?",
+      "API member unresolved; establish a supported authoring and measurement route before capture.",
+      "Which of the catalogue's repeated axes (ratio, pitch, rotation sign, slot position, path contact, axis references and limits) actually apply to this scope, and which combinations are legal?",
+      "Confirm native limits, solver tolerances, selection types, invalid behavior, suppression, reference identity and measurements against independent healthy controls.",
+      "Recheck the current state and exact overlap of recipe-discovery and assembly work before coordination; the retained PR 644 snapshot is historical and does not establish native acceptance.",
+      "Establish a revision-bound offline no-runtime, no-donor lossless route with source/output hashes; bounded alpha and strict lossless qualification remain separate."
+    ]
+  },
+  "family:mechanicalmate:belt-chain-feature": {
+    "status": "unverified",
+    "name": "Belt chain feature",
+    "prerequisites": [
+      "family:standardmate"
+    ],
+    "setup": [
+      "Future proposed authoring: create separate source components and a fresh assembly; record application version, units, revision and component ownership. Fix the frame; use standard mates only as needed to leave intended motion free.",
+      "Place two coplanar circular pulleys on parallel axes separated by 120 mm; input pitch radius is 10 mm and output radius is the control. Keep both free to rotate and use an open, uncrossed belt path.",
+      "Fix pulley axes parallel to world +Z with centres 120 mm apart, both radial zero markers along +X, and right-hand positive angles. Independently observed enabled no-slip coupling is a prerequisite; if unavailable block coupled-motion acceptance and examine path-only behavior separately.",
+      "Select both pulley references in a consistent order and create the open belt/chain feature; independently establish and read back enabled no-slip coupling before testing motion.",
+      "Record source files and immutable hashes, feature tree order, selected entity identities, units, directions, placements and solver state. Do not use captured archives as writer input.",
+      "Reserve the holdout before deriving a rule. Author independent healthy native controls and use them to calibrate the proposed numeric tolerances before candidate measurement."
+    ],
+    "controls": [
+      {
+        "name": "driven_pitch_radius",
+        "unit": "mm",
+        "min": 12,
+        "max": 45,
+        "default": 15,
+        "notes": "Proposed output pulley radius; input radius 10 mm and center separation 120 mm."
+      },
+      {
+        "name": "input_angle",
+        "unit": "deg",
+        "min": 0,
+        "max": 100,
+        "default": 12,
+        "notes": "Proposed angle from input pulley index."
+      }
+    ],
+    "examples": [
+      {
+        "id": "belt-chain-feature-case-1",
+        "values": {
+          "driven_pitch_radius": 15,
+          "input_angle": 12
+        },
+        "why_distinctive": "Small nonzero baseline for the setup and sign."
+      },
+      {
+        "id": "belt-chain-feature-case-2",
+        "values": {
+          "driven_pitch_radius": 22,
+          "input_angle": 40
+        },
+        "why_distinctive": "Intermediate geometry and motion contrast."
+      },
+      {
+        "id": "belt-chain-feature-case-3",
+        "values": {
+          "driven_pitch_radius": 40,
+          "input_angle": 90
+        },
+        "why_distinctive": "Larger geometry and motion contrast for reference stability."
+      }
+    ],
+    "holdout": {
+      "id": "belt-chain-feature-holdout",
+      "values": {
+        "driven_pitch_radius": 33,
+        "input_angle": 67
+      },
+      "why_independent": "Both values differ from every example and neither is a midpoint of any two example values. Reserve before authoring and capture in a fresh independent process."
+    },
+    "invalid": {
+      "id": "belt-chain-feature-invalid-out-of-range",
+      "values": {
+        "driven_pitch_radius": 46,
+        "input_angle": 12
+      },
+      "why_invalid": "The proposed recipe bound for driven_pitch_radius is 12 to 45 mm; this fixture uses 46. This is a preflight boundary, not a vendor limit.",
+      "native_structural_probe": {
+        "id": "belt-chain-feature-invalid-reference",
+        "values": {
+          "driven_pitch_radius": 15,
+          "input_angle": 12,
+          "pulley_references": [
+            "single circular edge"
+          ]
+        },
+        "why_invalid": "A single pulley reference cannot define the proposed path between two distinct pulleys."
+      }
+    },
+    "expected_refusal": "Proposed executable fixture: submit the out-of-range values to recipe preflight with otherwise the first valid example and valid references. Require an explicit out-of-range diagnostic and refusal before conversion or output creation; compare hashes to prove a pre-existing sentinel destination is byte-for-byte unchanged. The identical healthy first example must pass preflight. If unavailable, refusal remains unverified. Separately try the retained structural-reference probe in the native authoring UI, record actual diagnostics and tree state alongside a healthy control, and do not assume vendor rejection.",
+    "saved_observations": [
+      "Measure signed input/output angles and residual versus (10/driven radius)×input in degrees (absolute tolerance 0.01° each), plus open-belt path length and centre separation in mm (absolute tolerance 0.01 mm each).",
+      "For source and converted output at baseline, edited and restored states, measure each component body count (count, tolerance 0), each body volume (mm³, proposed tolerance max(0.001 mm³, 1e-6 relative)) and each centre-of-mass coordinate (mm, proposed absolute tolerance 0.01 mm) against corresponding independently measured source/control states. Compare tree node identity/type/order, reference owners, settings, suppression and load/rebuild diagnostics exactly (zero differences). No bodies, missing nodes, changed reference or new diagnostics fail.",
+      "Record source and output hashes, component transforms and units. Calibrate these proposed thresholds with independently measured healthy controls; observations and acceptance are not yet measured."
+    ],
+    "reopened_observations": [
+      "Reopen the vendor-authored source in a fresh target-application process. Measure all baseline observations, then perform the same driver edit, rebuild, save/reopen and restoration on the source and record independent actual baseline, edited and restored measurements against the predictions and controls. Preserve the original source for conversion. Convert that identified unedited source offline without CAD runtime, vendor kernel, network or donor bytes; preserve source and output hashes. Refusal or an unavailable converter blocks acceptance rather than skipping output.",
+      "Measure a known healthy vendor-authored control immediately before the candidate. Open the identified converted output in a fresh target-application process without repair; record load/rebuild diagnostics and independently repeat all numeric and exact-state saved observations against the corresponding source. No bodies, empty tree, mismatch or diagnostics fail.",
+      "After all output edit, rebuild, reopen and restore measurements, measure the healthy control again. If either control is unhealthy or drifts beyond independently calibrated thresholds or exact-state tolerance, discard the entire batch."
+    ],
+    "driving_edit": [
+      "Use the first default example for this sequence. On the freshly reopened converted output in the target application, record actual original driver and dependent values, references and ownership; independently compute predictions before measuring dependent geometry.",
+      "Use a reversible input-pulley angle driver or supported placement on the output, recording owner/readback. With driven radius 15 mm request 12° → 23° → 12°, retaining verified coupling.",
+      "Predict output angle 8° → 15.3333° → 8°, path length 318.7482 mm and centre separation 120 mm; independently measure markers and tangent-arc path.",
+      "Record actual changed driver readback and independently measured dependent values, units and deltas; compare to predictions and source/healthy measurements using the proposed tolerances. An unsupported native mode, driver or convention blocks the case.",
+      "Repeat the ordered output sequence for every remaining example and the reserved holdout. Proposed per-case step: Advance input pulley by 11°; proposed output change is 110/driven_pitch_radius degrees and path remains tangent. If that step would exceed a stated recipe bound, reverse its sign while staying in bounds. Before measuring, compute and record that case’s baseline, edited and restored predictions from its own values and the stated scope relation; independently measure all three states."
+    ],
+    "recompute": [
+      "On the converted output rebuild after the edit and record actual driver, dependent measurements, tree/references/body and mass properties and diagnostics against the independently predicted edited state and healthy control.",
+      "Save the converted output, close it and reopen that same output in a fresh target-application process. Remeasure the edited state against the saved-observation tolerances.",
+      "Separately suppress and unsuppress the mate or feature on the output, rebuilding and recording references and diagnostics in each state; intentional suppression alone is not a failure. Return to unsuppressed state before restoration."
+    ],
+    "restore": [
+      "On the reopened converted output restore the recorded original driver or placement and unsuppressed state, remove any temporary driver, then rebuild and compare actual restored driver and dependent values to predicted restored values and the original source within the stated tolerances.",
+      "Save the restored converted output, close and reopen that same output in a fresh target-application process. Repeat all saved observations and require original tree, references, bodies, geometry and diagnostics with no temporary driver or permanent overconstraint.",
+      "Measure the independent healthy control after the candidate; discard the batch if it or the control immediately before is unhealthy. A stale dependency, wrong direction, changed reference or new diagnostic fails."
+    ],
+    "evidence": {
+      "measured": [
+        {
+          "file": "re/solidworks/CorpusCoverage.md",
+          "section": "Feature family x SOLIDWORKS version coverage / Table",
+          "claim": "The historical committed part-file census lists mechanical mates as tree only, write no, 0 samples; this aggregate is not assembly-mate qualification."
+        }
+      ],
+      "proposed": [
+        "For proposed open no-slip motion both pulleys rotate in the same world-axis sense and output_angle = 10/driven_pitch_radius × input_angle. Proposed pitch path length is 2 sqrt(C²−(R−r)²) + π(R+r) + 2(R−r) asin((R−r)/C), C=120 mm, R=driven radius, r=10 mm; use radians.",
+        "All geometry, units, bounds, selection behavior, case distinctions, diagnostics and analytic relations in this draft require native confirmation; no new capture or test was performed.",
+        "The catalogue supplies the scope, repeated research axes, standard-mate dependency and acceptance requirements; it does not prove any option combination.",
+        "Historical snapshot /tmp/recipe-context/pr644.json describes offline recipe discovery and says native acceptance is not established; current PR state and exact overlap require rechecking. Other PR references are not treated as verified evidence."
+      ]
+    },
+    "unresolved_questions": [
+      "Does the feature create a motion relation automatically or only optionally, and which selections determine pitch radii and path?",
+      "How do open versus crossed, belt versus chain, length, wrap order and contact-side options persist?",
+      "API member unresolved; establish a supported authoring and measurement route before capture.",
+      "Which of the catalogue's repeated axes (ratio, pitch, rotation sign, slot position, path contact, axis references and limits) actually apply to this scope, and which combinations are legal?",
+      "Confirm native limits, solver tolerances, selection types, invalid behavior, suppression, reference identity and measurements against independent healthy controls.",
+      "Recheck the current state and exact overlap of recipe-discovery and assembly work before coordination; the retained PR 644 snapshot is historical and does not establish native acceptance.",
+      "Establish a revision-bound offline no-runtime, no-donor lossless route with source/output hashes; bounded alpha and strict lossless qualification remain separate."
+    ]
+  }
+}

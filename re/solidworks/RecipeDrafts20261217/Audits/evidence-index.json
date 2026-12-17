@@ -1,0 +1,579 @@
+{
+  "_meta": {
+    "task": "evidence indexing and unresolved field inventory: document, properties, configuration, tables, state, drawing",
+    "inspected_revision": "218701b09e38ac8832d59273a0183dc17b3a5c55",
+    "catalogue_sha256": "4df47bdadbf583e8507d2746b4ffdc9e248d43116b1a74cb9c2fd74aae1448b1",
+    "method": "Read the pinned SOLIDWORKS catalogue, targeted research, changes, gotchas and adapter source; index direct citations and scan related research/documentation text for explicit uncertainty.",
+    "limitations": "Offline source audit only. Not a complete semantic census: lexical discovery misses implicit gaps, tables, wrapped or differently worded uncertainty; candidates require source review. No live CAD or independent native acceptance; historical replay and research writers are not portable production-writing proof. Empty evidence arrays mean no indexed item, not proof of absence."
+  },
+  "subfeatures": {
+    "family:document:part-document": [
+      {
+        "file": "re/solidworks/LaterPhaseCoverage.md",
+        "section": "Inventory and coverage",
+        "kind": "measured capture",
+        "claim": "The literal-text part exposes separate document and configuration text scopes in its single active configuration; this is not general property or switching qualification."
+      }
+    ],
+    "family:document:assembly-document": [
+      {
+        "file": "re/solidworks/LaterPhaseCoverage.md",
+        "section": "Inventory and coverage",
+        "kind": "hypothesis",
+        "claim": "Assembly comparisons in the audit retain a structural-limit refusal; this is not native assembly acceptance."
+      }
+    ],
+    "family:document:drawing-document": [
+      {
+        "file": "re/solidworks/LaterPhaseCoverage.md",
+        "section": "Inventory and coverage",
+        "kind": "hypothesis",
+        "claim": "The cited audit found no drawing fixture or SOLIDWORKS drawing reader and no sheet/view interchange model; it did not establish a drawing route."
+      }
+    ],
+    "family:document:document-units": [
+      {
+        "file": "Documentation/Gotchas/Conversion/Solidworks/Archive/Presentation/LengthUnitAndDisplayPrecisionAreSeparate.md",
+        "section": "Length unit and display precision are separate",
+        "kind": "gotcha",
+        "claim": "Measured length-unit and display-precision fields differ independently; compare the complete applicable display record."
+      },
+      {
+        "file": "re/solidworks/WriterResearch/ConfigUnits.md",
+        "section": "Native field authority",
+        "kind": "decoder field",
+        "claim": "The bounded configuration archive stores a units table with sixteen direct members and a nested length unit; this does not establish every unit mode."
+      }
+    ],
+    "family:document:origin-and-primary-planes": [
+      {
+        "file": "Documentation/Gotchas/Conversion/Solidworks/Archive/Presentation/PlaneToggleReturnCanDifferFromDocumentState.md",
+        "section": "The plane toggle return can differ from the document state",
+        "kind": "gotcha",
+        "claim": "A measured plane-visibility setter return disagreed with two getters; reopen and read the saved state."
+      },
+      {
+        "file": "re/solidworks/WriterResearch/OriginProxy.md",
+        "section": "Store and lookup ownership",
+        "kind": "decoder field",
+        "claim": "The recorded generation-19000 origin proxy has bounded store and lookup ownership, not proof for all origin and plane variants."
+      },
+      {
+        "file": "re/solidworks/records/PrincipalSupportCandidates.md",
+        "section": "Implementation and unresolved proof",
+        "kind": "measured capture",
+        "claim": "A 25-file discovery report requires measured principal-plane candidates; scanner class-reference ownership remains unresolved and does not change the production reader."
+      }
+    ],
+    "family:document:document-tolerances": [
+      {
+        "file": "Documentation/Changes/Research/Readers/SolidWorksConfigPresentation.md",
+        "section": "Annotation helpers and geometric tolerance frames",
+        "kind": "change entry",
+        "claim": "The configuration tolerance helper reads counted frames; discovery scope requires null tolerance pointers and empty datum and indicator collections."
+      }
+    ],
+    "family:document:persistent-identity": [
+      {
+        "file": "re/solidworks/records/Equations.md",
+        "section": "The two reference chains",
+        "kind": "decoder field",
+        "claim": "Dimension equation sides include a persistent dimension handle, but the selector for the specific dimension is not decoded."
+      }
+    ],
+    "family:document:document-properties": [
+      {
+        "file": "re/solidworks/LaterPhaseCoverage.md",
+        "section": "Inventory and coverage",
+        "kind": "measured capture",
+        "claim": "The literal-text part exposes separate document and configuration text scopes in its single active configuration; this is not general property or switching qualification."
+      },
+      {
+        "file": "Documentation/Gotchas/Conversion/Solidworks/Archive/Properties/PropertyManagerCanStandAlone.md",
+        "section": "A native part can carry a binary-only property manager",
+        "kind": "gotcha",
+        "claim": "Contents/CusProps can be present without XML scopes; an unsupported binary manager blocks publication."
+      }
+    ],
+    "family:state:feature-order": [
+      {
+        "file": "Documentation/Changes/Research/Readers/SolidWorks/SolidWorksDiscoveryTimeline.md",
+        "section": "Compare the SOLIDWORKS discovery timeline and active configuration",
+        "kind": "measured capture",
+        "claim": "A 25-file census matched active configurations and 66 authored feature order, kind and suppression observations, only for single active configurations and unsuppressed features."
+      }
+    ],
+    "family:state:suppression": [
+      {
+        "file": "Documentation/Changes/Research/Readers/SolidWorks/SolidWorksDiscoveryTimeline.md",
+        "section": "Compare the SOLIDWORKS discovery timeline and active configuration",
+        "kind": "measured capture",
+        "claim": "A 25-file census matched active configurations and 66 authored feature order, kind and suppression observations, only for single active configurations and unsuppressed features."
+      },
+      {
+        "file": "re/solidworks/CaptureBacklog.md",
+        "section": "Then: document state, assemblies and drawings",
+        "kind": "hypothesis",
+        "claim": "Paired native captures are proposed for active selection, per-configuration suppression and parameter overrides, with a derived-configuration holdout."
+      }
+    ],
+    "family:state:rollback": [],
+    "family:state:frozen-features": [],
+    "family:state:rebuild-state": [],
+    "family:state:feature-errors-and-warnings": [],
+    "family:state:parent-child-dependencies": [
+      {
+        "file": "re/solidworks/CaptureBacklog.md",
+        "section": "Next: dependent features and compound parts",
+        "kind": "hypothesis",
+        "claim": "The backlog calls for independent timeline payload and folder-membership captures rather than treating built-in or placeholder nodes as proven state."
+      }
+    ],
+    "family:state:feature-folders": [
+      {
+        "file": "re/solidworks/CaptureBacklog.md",
+        "section": "Next: dependent features and compound parts",
+        "kind": "hypothesis",
+        "claim": "The backlog calls for independent timeline payload and folder-membership captures rather than treating built-in or placeholder nodes as proven state."
+      }
+    ],
+    "family:configuration:configuration": [
+      {
+        "file": "Documentation/Changes/Research/Readers/SolidWorks/SolidWorksDiscoveryTimeline.md",
+        "section": "Compare the SOLIDWORKS discovery timeline and active configuration",
+        "kind": "measured capture",
+        "claim": "A 25-file census matched active configurations and 66 authored feature order, kind and suppression observations, only for single active configurations and unsuppressed features."
+      },
+      {
+        "file": "re/solidworks/CaptureBacklog.md",
+        "section": "Then: document state, assemblies and drawings",
+        "kind": "hypothesis",
+        "claim": "Paired native captures are proposed for active selection, per-configuration suppression and parameter overrides, with a derived-configuration holdout."
+      },
+      {
+        "file": "Documentation/Gotchas/Conversion/Solidworks/ActiveConfigurationControl.md",
+        "section": "Selecting an already active configuration does not verify switching",
+        "kind": "gotcha",
+        "claim": "A one-configuration native control cannot prove inactive-to-active switching; the latter is demonstrated only by a separate neutral control."
+      },
+      {
+        "file": "Documentation/Gotchas/Conversion/Solidworks/ConfigurationObjectFraming.md",
+        "section": "Empty SOLIDWORKS configuration object streams contain a pointer",
+        "kind": "gotcha",
+        "claim": "The empty configuration-object stream includes a short count and configured-relation pointer; nonempty lists and non-null pointers need separate authority."
+      }
+    ],
+    "family:configuration:derived-configuration": [
+      {
+        "file": "re/solidworks/CaptureBacklog.md",
+        "section": "Then: document state, assemblies and drawings",
+        "kind": "hypothesis",
+        "claim": "Paired native captures are proposed for active selection, per-configuration suppression and parameter overrides, with a derived-configuration holdout."
+      }
+    ],
+    "family:configuration:design-table": [],
+    "family:configuration:configuration-table": [],
+    "family:configuration:global-variable": [
+      {
+        "file": "re/solidworks/records/Equations.md",
+        "section": "1. Where the list lives",
+        "kind": "measured capture",
+        "claim": "The 108-part census locates the relation manager in Config-0 and reports agreement between its count and the reader-recovered count."
+      },
+      {
+        "file": "Documentation/Changes/Research/SolidWorksEquationBindings.md",
+        "section": "SOLIDWORKS dimension references in equations",
+        "kind": "change entry",
+        "claim": "The part reader preserves formula text and binds unique dimension references and global variables; unresolved references block public writes and conversion."
+      },
+      {
+        "file": "src/convert/adapters/solidworks/Core/Native.py",
+        "section": "ParseNative",
+        "kind": "decoder field",
+        "claim": "The implementation scans native relation strings for a bounded equation grammar and records right-hand quoted references."
+      }
+    ],
+    "family:configuration:equation": [
+      {
+        "file": "re/solidworks/records/Equations.md",
+        "section": "1. Where the list lives",
+        "kind": "measured capture",
+        "claim": "The 108-part census locates the relation manager in Config-0 and reports agreement between its count and the reader-recovered count."
+      },
+      {
+        "file": "Documentation/Changes/Research/SolidWorksEquationBindings.md",
+        "section": "SOLIDWORKS dimension references in equations",
+        "kind": "change entry",
+        "claim": "The part reader preserves formula text and binds unique dimension references and global variables; unresolved references block public writes and conversion."
+      },
+      {
+        "file": "src/convert/adapters/solidworks/Core/Native.py",
+        "section": "ParseNative",
+        "kind": "decoder field",
+        "claim": "The implementation scans native relation strings for a bounded equation grammar and records right-hand quoted references."
+      }
+    ],
+    "family:configuration:dimension-link": [
+      {
+        "file": "re/solidworks/records/Equations.md",
+        "section": "The two reference chains",
+        "kind": "decoder field",
+        "claim": "Dimension equation sides include a persistent dimension handle, but the selector for the specific dimension is not decoded."
+      },
+      {
+        "file": "re/solidworks/records/Equations.md",
+        "section": "1. Where the list lives",
+        "kind": "measured capture",
+        "claim": "The 108-part census locates the relation manager in Config-0 and reports agreement between its count and the reader-recovered count."
+      },
+      {
+        "file": "Documentation/Changes/Research/SolidWorksEquationBindings.md",
+        "section": "SOLIDWORKS dimension references in equations",
+        "kind": "change entry",
+        "claim": "The part reader preserves formula text and binds unique dimension references and global variables; unresolved references block public writes and conversion."
+      }
+    ],
+    "family:configuration:configuration-specific-parameter": [
+      {
+        "file": "re/solidworks/CaptureBacklog.md",
+        "section": "Then: document state, assemblies and drawings",
+        "kind": "hypothesis",
+        "claim": "Paired native captures are proposed for active selection, per-configuration suppression and parameter overrides, with a derived-configuration holdout."
+      }
+    ],
+    "family:configuration:configuration-specific-suppression": [
+      {
+        "file": "re/solidworks/CaptureBacklog.md",
+        "section": "Then: document state, assemblies and drawings",
+        "kind": "hypothesis",
+        "claim": "Paired native captures are proposed for active selection, per-configuration suppression and parameter overrides, with a derived-configuration holdout."
+      }
+    ],
+    "family:configuration:design-study": [],
+    "family:properties:part-material": [
+      {
+        "file": "re/solidworks/WriterResearch/ConfigMaterial.md",
+        "section": "Replay",
+        "kind": "measured capture",
+        "claim": "Fourteen pinned P01/P03 parts have an unnamed material density node matching separate Definition density; only that bounded branch was replayed."
+      },
+      {
+        "file": "re/solidworks/CaptureBacklog.md",
+        "section": "Then: document state, assemblies and drawings",
+        "kind": "hypothesis",
+        "claim": "The backlog calls for varying part, configuration and body material assignment independently and measuring density, mass and appearance."
+      }
+    ],
+    "family:properties:body-material": [
+      {
+        "file": "re/solidworks/CaptureBacklog.md",
+        "section": "Then: document state, assemblies and drawings",
+        "kind": "hypothesis",
+        "claim": "The backlog calls for varying part, configuration and body material assignment independently and measuring density, mass and appearance."
+      }
+    ],
+    "family:properties:density": [
+      {
+        "file": "re/solidworks/WriterResearch/ConfigMaterial.md",
+        "section": "Replay",
+        "kind": "measured capture",
+        "claim": "Fourteen pinned P01/P03 parts have an unnamed material density node matching separate Definition density; only that bounded branch was replayed."
+      },
+      {
+        "file": "re/solidworks/CaptureBacklog.md",
+        "section": "Then: document state, assemblies and drawings",
+        "kind": "hypothesis",
+        "claim": "The backlog calls for varying part, configuration and body material assignment independently and measuring density, mass and appearance."
+      }
+    ],
+    "family:properties:mass-override": [
+      {
+        "file": "Documentation/Changes/Research/Writers/SolidWorks/Metadata/SolidWorksConfigurationProperties.md",
+        "section": "Remaining SOLIDWORKS information metadata",
+        "kind": "change entry",
+        "claim": "Saved configuration mass information varies with geometry; its producer requires a typed mass source and numeric formatting, with acceptance open."
+      }
+    ],
+    "family:properties:custom-property": [
+      {
+        "file": "re/solidworks/LaterPhaseCoverage.md",
+        "section": "Inventory and coverage",
+        "kind": "measured capture",
+        "claim": "The literal-text part exposes separate document and configuration text scopes in its single active configuration; this is not general property or switching qualification."
+      },
+      {
+        "file": "src/convert/adapters/solidworks/Core/Properties/ReadLiteralProp.py",
+        "section": "ReadLiteralProp",
+        "kind": "decoder field",
+        "claim": "The narrow literal-property reader requires ordinary unlinked text and rejects an evaluated value differing from its literal."
+      },
+      {
+        "file": "Documentation/Gotchas/Conversion/Solidworks/Archive/Properties/PropertyManagerCanStandAlone.md",
+        "section": "A native part can carry a binary-only property manager",
+        "kind": "gotcha",
+        "claim": "Contents/CusProps can be present without XML scopes; an unsupported binary manager blocks publication."
+      },
+      {
+        "file": "re/solidworks/CaptureBacklog.md",
+        "section": "Then: document state, assemblies and drawings",
+        "kind": "hypothesis",
+        "claim": "The backlog requests separate linked, evaluated, typed and scoped property contrasts and unequal same-name scoped holdouts."
+      }
+    ],
+    "family:properties:configuration-property": [
+      {
+        "file": "re/solidworks/LaterPhaseCoverage.md",
+        "section": "Inventory and coverage",
+        "kind": "measured capture",
+        "claim": "The literal-text part exposes separate document and configuration text scopes in its single active configuration; this is not general property or switching qualification."
+      },
+      {
+        "file": "src/convert/adapters/solidworks/Core/Properties/ReadLiteralProp.py",
+        "section": "ReadLiteralProp",
+        "kind": "decoder field",
+        "claim": "The narrow literal-property reader requires ordinary unlinked text and rejects an evaluated value differing from its literal."
+      },
+      {
+        "file": "Documentation/Gotchas/Conversion/Solidworks/Archive/Properties/EmptyConfigurationSidecarNeedsOwner.md",
+        "section": "Empty configuration sidecars still require a saved owner",
+        "kind": "gotcha",
+        "claim": "An empty configuration property bag must bind to the saved native configuration ID and name; a sidecar path alone is insufficient."
+      },
+      {
+        "file": "re/solidworks/CaptureBacklog.md",
+        "section": "Then: document state, assemblies and drawings",
+        "kind": "hypothesis",
+        "claim": "The backlog requests separate linked, evaluated, typed and scoped property contrasts and unequal same-name scoped holdouts."
+      }
+    ],
+    "family:properties:linked-property": [
+      {
+        "file": "src/convert/adapters/solidworks/Core/Properties/ReadLiteralProp.py",
+        "section": "ReadLiteralProp",
+        "kind": "decoder field",
+        "claim": "The narrow literal-property reader requires ordinary unlinked text and rejects an evaluated value differing from its literal."
+      },
+      {
+        "file": "re/solidworks/CaptureBacklog.md",
+        "section": "Then: document state, assemblies and drawings",
+        "kind": "hypothesis",
+        "claim": "The backlog requests separate linked, evaluated, typed and scoped property contrasts and unequal same-name scoped holdouts."
+      }
+    ],
+    "family:properties:attribute": [
+      {
+        "file": "re/solidworks/WriterResearch/VisualStateWire.md",
+        "section": "Component owner and reference fields",
+        "kind": "decoder field",
+        "claim": "Observed standalone visual-state component rows reference representation attributes; selected representation and state-attribute policy remain incomplete, and this does not prove general custom attributes."
+      }
+    ],
+    "family:properties:sensor": [],
+    "family:drawing:drawing-sheet": [
+      {
+        "file": "re/solidworks/LaterPhaseCoverage.md",
+        "section": "Inventory and coverage",
+        "kind": "hypothesis",
+        "claim": "The cited audit found no drawing fixture or SOLIDWORKS drawing reader and no sheet/view interchange model; it did not establish a drawing route."
+      },
+      {
+        "file": "re/solidworks/CaptureBacklog.md",
+        "section": "Then: document state, assemblies and drawings",
+        "kind": "hypothesis",
+        "claim": "A linked drawing capture and independent orientation or scale changes are proposed to study saved sheets and view projection."
+      }
+    ],
+    "family:drawing:sheet-format": [
+      {
+        "file": "re/solidworks/LaterPhaseCoverage.md",
+        "section": "Inventory and coverage",
+        "kind": "hypothesis",
+        "claim": "The cited audit found no drawing fixture or SOLIDWORKS drawing reader and no sheet/view interchange model; it did not establish a drawing route."
+      }
+    ],
+    "family:drawing:sheet-size": [
+      {
+        "file": "re/solidworks/LaterPhaseCoverage.md",
+        "section": "Inventory and coverage",
+        "kind": "hypothesis",
+        "claim": "The cited audit found no drawing fixture or SOLIDWORKS drawing reader and no sheet/view interchange model; it did not establish a drawing route."
+      }
+    ],
+    "family:drawing:sheet-scale": [
+      {
+        "file": "re/solidworks/LaterPhaseCoverage.md",
+        "section": "Inventory and coverage",
+        "kind": "hypothesis",
+        "claim": "The cited audit found no drawing fixture or SOLIDWORKS drawing reader and no sheet/view interchange model; it did not establish a drawing route."
+      },
+      {
+        "file": "re/solidworks/CaptureBacklog.md",
+        "section": "Then: document state, assemblies and drawings",
+        "kind": "hypothesis",
+        "claim": "A linked drawing capture and independent orientation or scale changes are proposed to study saved sheets and view projection."
+      }
+    ],
+    "family:drawing:projection-convention": [
+      {
+        "file": "re/solidworks/LaterPhaseCoverage.md",
+        "section": "Inventory and coverage",
+        "kind": "hypothesis",
+        "claim": "The cited audit found no drawing fixture or SOLIDWORKS drawing reader and no sheet/view interchange model; it did not establish a drawing route."
+      }
+    ],
+    "family:drawing:sheet-properties": [
+      {
+        "file": "re/solidworks/LaterPhaseCoverage.md",
+        "section": "Inventory and coverage",
+        "kind": "hypothesis",
+        "claim": "The cited audit found no drawing fixture or SOLIDWORKS drawing reader and no sheet/view interchange model; it did not establish a drawing route."
+      }
+    ],
+    "family:drawing:layers": [
+      {
+        "file": "re/solidworks/LaterPhaseCoverage.md",
+        "section": "Inventory and coverage",
+        "kind": "hypothesis",
+        "claim": "The cited audit found no drawing fixture or SOLIDWORKS drawing reader and no sheet/view interchange model; it did not establish a drawing route."
+      }
+    ],
+    "family:drawing:drawing-blocks": [
+      {
+        "file": "re/solidworks/LaterPhaseCoverage.md",
+        "section": "Inventory and coverage",
+        "kind": "hypothesis",
+        "claim": "The cited audit found no drawing fixture or SOLIDWORKS drawing reader and no sheet/view interchange model; it did not establish a drawing route."
+      }
+    ],
+    "family:drawing:detached-drawing": [
+      {
+        "file": "re/solidworks/LaterPhaseCoverage.md",
+        "section": "Inventory and coverage",
+        "kind": "hypothesis",
+        "claim": "The cited audit found no drawing fixture or SOLIDWORKS drawing reader and no sheet/view interchange model; it did not establish a drawing route."
+      }
+    ],
+    "family:drawing:detailing-mode": [
+      {
+        "file": "re/solidworks/LaterPhaseCoverage.md",
+        "section": "Inventory and coverage",
+        "kind": "hypothesis",
+        "claim": "The cited audit found no drawing fixture or SOLIDWORKS drawing reader and no sheet/view interchange model; it did not establish a drawing route."
+      }
+    ],
+    "family:tables:bill-of-materials": [
+      {
+        "file": "re/solidworks/WriterResearch/ConfigTables.md",
+        "section": "Native field owners",
+        "kind": "decoder field",
+        "claim": "The bounded part configuration stores inline table definition settings, including these types; settings are not evidence of populated drawing tables."
+      },
+      {
+        "file": "src/convert/adapters/solidworks/Config/Tables.py",
+        "section": "ReadTableDefs",
+        "kind": "decoder field",
+        "claim": "The configuration decoder consumes table-definition bases and variant fields in a bounded order and requires the observed no-layer branch."
+      }
+    ],
+    "family:tables:hole-table": [
+      {
+        "file": "re/solidworks/WriterResearch/ConfigTables.md",
+        "section": "Native field owners",
+        "kind": "decoder field",
+        "claim": "The bounded part configuration stores inline table definition settings, including these types; settings are not evidence of populated drawing tables."
+      },
+      {
+        "file": "src/convert/adapters/solidworks/Config/Tables.py",
+        "section": "ReadTableDefs",
+        "kind": "decoder field",
+        "claim": "The configuration decoder consumes table-definition bases and variant fields in a bounded order and requires the observed no-layer branch."
+      }
+    ],
+    "family:tables:revision-table": [
+      {
+        "file": "re/solidworks/WriterResearch/ConfigTables.md",
+        "section": "Native field owners",
+        "kind": "decoder field",
+        "claim": "The bounded part configuration stores inline table definition settings, including these types; settings are not evidence of populated drawing tables."
+      },
+      {
+        "file": "src/convert/adapters/solidworks/Config/Tables.py",
+        "section": "ReadTableDefs",
+        "kind": "decoder field",
+        "claim": "The configuration decoder consumes table-definition bases and variant fields in a bounded order and requires the observed no-layer branch."
+      }
+    ],
+    "family:tables:general-table": [
+      {
+        "file": "re/solidworks/WriterResearch/ConfigTables.md",
+        "section": "Native field owners",
+        "kind": "decoder field",
+        "claim": "The bounded part configuration stores inline table definition settings, including these types; settings are not evidence of populated drawing tables."
+      },
+      {
+        "file": "src/convert/adapters/solidworks/Config/Tables.py",
+        "section": "ReadTableDefs",
+        "kind": "decoder field",
+        "claim": "The configuration decoder consumes table-definition bases and variant fields in a bounded order and requires the observed no-layer branch."
+      }
+    ],
+    "family:tables:weldment-cut-list-table": [],
+    "family:tables:bend-table": [
+      {
+        "file": "re/solidworks/WriterResearch/ConfigTables.md",
+        "section": "Native field owners",
+        "kind": "decoder field",
+        "claim": "The bounded part configuration stores inline table definition settings, including these types; settings are not evidence of populated drawing tables."
+      },
+      {
+        "file": "src/convert/adapters/solidworks/Config/Tables.py",
+        "section": "ReadTableDefs",
+        "kind": "decoder field",
+        "claim": "The configuration decoder consumes table-definition bases and variant fields in a bounded order and requires the observed no-layer branch."
+      }
+    ],
+    "family:tables:punch-table": [
+      {
+        "file": "re/solidworks/WriterResearch/ConfigTables.md",
+        "section": "Native field owners",
+        "kind": "decoder field",
+        "claim": "The bounded part configuration stores inline table definition settings, including these types; settings are not evidence of populated drawing tables."
+      },
+      {
+        "file": "src/convert/adapters/solidworks/Config/Tables.py",
+        "section": "ReadTableDefs",
+        "kind": "decoder field",
+        "claim": "The configuration decoder consumes table-definition bases and variant fields in a bounded order and requires the observed no-layer branch."
+      }
+    ],
+    "family:tables:weld-table": [
+      {
+        "file": "re/solidworks/WriterResearch/ConfigTables.md",
+        "section": "Native field owners",
+        "kind": "decoder field",
+        "claim": "The bounded part configuration stores inline table definition settings, including these types; settings are not evidence of populated drawing tables."
+      },
+      {
+        "file": "src/convert/adapters/solidworks/Config/Tables.py",
+        "section": "ReadTableDefs",
+        "kind": "decoder field",
+        "claim": "The configuration decoder consumes table-definition bases and variant fields in a bounded order and requires the observed no-layer branch."
+      }
+    ],
+    "family:tables:title-block-table": [
+      {
+        "file": "re/solidworks/WriterResearch/ConfigTables.md",
+        "section": "Native field owners",
+        "kind": "decoder field",
+        "claim": "The bounded part configuration stores inline table definition settings, including these types; settings are not evidence of populated drawing tables."
+      },
+      {
+        "file": "src/convert/adapters/solidworks/Config/Tables.py",
+        "section": "ReadTableDefs",
+        "kind": "decoder field",
+        "claim": "The configuration decoder consumes table-definition bases and variant fields in a bounded order and requires the observed no-layer branch."
+      }
+    ],
+    "family:tables:design-table-display": []
+  }
+}

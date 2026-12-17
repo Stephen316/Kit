@@ -1,0 +1,1041 @@
+{
+  "_meta": {
+    "family": "family:advancedmate",
+    "inspected_revision": "218701b09e38ac8832d59273a0183dc17b3a5c55",
+    "assignment_revision": "24c199271b374723ea1ac8c442b90b725a9340ca",
+    "catalogue_sha256_live": "4df47bdadbf583e8507d2746b4ffdc9e248d43116b1a74cb9c2fd74aae1448b1",
+    "catalogue_sha256_assignment": "05dec6e1bb0fd57097ed8fb051831a7989c2b5d891ea833e212cbdf85dadf83a",
+    "generated_by": "Hoplite delegated recipe drafter",
+    "scope_ids": [
+      "family:advancedmate:profile-center-mate",
+      "family:advancedmate:symmetric-mate",
+      "family:advancedmate:width-mate",
+      "family:advancedmate:limit-distance-mate",
+      "family:advancedmate:limit-angle-mate",
+      "family:advancedmate:path-mate",
+      "family:advancedmate:linear-coupler-mate"
+    ],
+    "notes": [
+      "The catalogue file is byte-identical at assignment revision 24c199271b374723ea1ac8c442b90b725a9340ca and inspected revision 218701b09e38ac8832d59273a0183dc17b3a5c55, sha256 4df47bdadbf583e8507d2746b4ffdc9e248d43116b1a74cb9c2fd74aae1448b1; the assignment's quoted digest 05dec6e1bb0fd57097ed8fb051831a7989c2b5d891ea833e212cbdf85dadf83a does not match the file bytes (unresolved).",
+      "Unverified research proposals, not executable builders, native measurements or product support. All bounds and tolerances are proposals, not SOLIDWORKS legal limits.",
+      "Earlier ownership and PR-state claims require fresh verification; no live project-board verification was performed in this revision.",
+      "Family and subfeature repeat the same standard-mate dependency; list it once. Its catalogue dependencies include assembly and selection. Preserve evidence and failed probes; do not fill gaps with donor data."
+    ],
+    "revision_log": {
+      "family:advancedmate:profile-center-mate": {
+        "addressed": [
+          "P1: target converted output and order before/edit/rebuild/measure/save/reopen/restore with checkable values.",
+          "P2: define proposed numeric fixture and per-component count, volume and center-of-mass tolerances for saved and reopened states with healthy controls.",
+          "P2: specify mutated semantic input and distinguish offline diagnostic and no partial publication from separate native behavior."
+        ],
+        "rejected": []
+      },
+      "family:advancedmate:symmetric-mate": {
+        "addressed": [
+          "P1: target converted output and order before/edit/rebuild/measure/save/reopen/restore with checkable values.",
+          "P2: define proposed numeric fixture and per-component count, volume and center-of-mass tolerances for saved and reopened states with healthy controls.",
+          "P2: specify mutated semantic input and distinguish offline diagnostic and no partial publication from separate native behavior."
+        ],
+        "rejected": []
+      },
+      "family:advancedmate:width-mate": {
+        "addressed": [
+          "P1: target converted output and order before/edit/rebuild/measure/save/reopen/restore with checkable values.",
+          "P2: define proposed numeric fixture and per-component count, volume and center-of-mass tolerances for saved and reopened states with healthy controls.",
+          "P2: specify mutated semantic input and distinguish offline diagnostic and no partial publication from separate native behavior."
+        ],
+        "rejected": []
+      },
+      "family:advancedmate:limit-distance-mate": {
+        "addressed": [
+          "P1: target converted output and order before/edit/rebuild/measure/save/reopen/restore with checkable values.",
+          "P2: define proposed numeric fixture and per-component count, volume and center-of-mass tolerances for saved and reopened states with healthy controls.",
+          "P2: specify mutated semantic input and distinguish offline diagnostic and no partial publication from separate native behavior."
+        ],
+        "rejected": []
+      },
+      "family:advancedmate:limit-angle-mate": {
+        "addressed": [
+          "P1: target converted output and order before/edit/rebuild/measure/save/reopen/restore with checkable values.",
+          "P2: define proposed numeric fixture and per-component count, volume and center-of-mass tolerances for saved and reopened states with healthy controls.",
+          "P2: specify mutated semantic input and distinguish offline diagnostic and no partial publication from separate native behavior.",
+          "P2: define oriented vectors, positive hinge axis and directed angular range; native convention remains a probe."
+        ],
+        "rejected": []
+      },
+      "family:advancedmate:path-mate": {
+        "addressed": [
+          "P1: target converted output and order before/edit/rebuild/measure/save/reopen/restore with checkable values.",
+          "P2: define proposed numeric fixture and per-component count, volume and center-of-mass tolerances for saved and reopened states with healthy controls.",
+          "P2: specify mutated semantic input and distinguish offline diagnostic and no partial publication from separate native behavior."
+        ],
+        "rejected": []
+      },
+      "family:advancedmate:linear-coupler-mate": {
+        "addressed": [
+          "P1: target converted output and order before/edit/rebuild/measure/save/reopen/restore with checkable values.",
+          "P2: define proposed numeric fixture and per-component count, volume and center-of-mass tolerances for saved and reopened states with healthy controls.",
+          "P2: specify mutated semantic input and distinguish offline diagnostic and no partial publication from separate native behavior.",
+          "P2: replace extrapolated ratio 3 with independently reserved ratio 1.3 and update independence explanation."
+        ],
+        "rejected": []
+      }
+    }
+  },
+  "family:advancedmate:profile-center-mate": {
+    "status": "unverified",
+    "name": "Profile center mate",
+    "prerequisites": [
+      "family:standardmate"
+    ],
+    "setup": [
+      "Create a fixed block with a planar 20 mm-high rectangular face in z=0, centered at (fixed_center_x,0,0); retain a sketch dimension controlling its center x.",
+      "Create a separate moving block with a parallel 8 mm-high rectangular face of moving_width. Use standard mates to keep its face coplanar and parallel to z=0 while leaving x/y translation free.",
+      "Select the two distinct rectangular faces in fixed-then-moving order and propose a profile center mate; record alignment, owners and any rotation-lock choice.",
+      "Run a known healthy control before and after each fresh-process candidate. Save and hash the source assembly and every referenced component; retain version, units, owners, references, placement and source revision.",
+      "Exercise an offline conversion candidate without CAD runtime, vendor kernel, network or donor bytes; record source/output hashes and exact scope. Unsupported semantics must refuse without silent omissions. Use the target application only as a separate oracle."
+    ],
+    "controls": [
+      {
+        "name": "fixed_width",
+        "unit": "mm",
+        "min": 20,
+        "max": 120,
+        "default": 30,
+        "notes": "Proposed, unverified bounds. Width of fixed rectangular face."
+      },
+      {
+        "name": "moving_width",
+        "unit": "mm",
+        "min": 5,
+        "max": 40,
+        "default": 8,
+        "notes": "Proposed, unverified bounds. Width of moving rectangular face."
+      },
+      {
+        "name": "fixed_center_x",
+        "unit": "mm",
+        "min": 1,
+        "max": 30,
+        "default": 3,
+        "notes": "Proposed, unverified bounds. Initial fixed center x."
+      },
+      {
+        "name": "edited_center_x",
+        "unit": "mm",
+        "min": 2,
+        "max": 40,
+        "default": 5,
+        "notes": "Proposed, unverified bounds. Edited fixed center x."
+      }
+    ],
+    "examples": [
+      {
+        "id": "example-1",
+        "values": {
+          "fixed_width": 30,
+          "moving_width": 8,
+          "fixed_center_x": 3,
+          "edited_center_x": 5
+        },
+        "why_distinctive": "Small proposed baseline for selection and lifecycle."
+      },
+      {
+        "id": "example-2",
+        "values": {
+          "fixed_width": 50,
+          "moving_width": 14,
+          "fixed_center_x": 7,
+          "edited_center_x": 10
+        },
+        "why_distinctive": "Different intermediate dimensions or ratio expose parameter dependence."
+      },
+      {
+        "id": "example-3",
+        "values": {
+          "fixed_width": 70,
+          "moving_width": 22,
+          "fixed_center_x": 12,
+          "edited_center_x": 17
+        },
+        "why_distinctive": "Larger unequal values exercise a distinct state and dependency response."
+      }
+    ],
+    "holdout": {
+      "id": "independent-holdout",
+      "values": {
+        "fixed_width": 93,
+        "moving_width": 31,
+        "fixed_center_x": 19,
+        "edited_center_x": 27
+      },
+      "why_independent": "Every control is outside the sampled example range and not a midpoint; seal the case and its source hash before deriving rules."
+    },
+    "invalid": {
+      "id": "missing-profile",
+      "values": {
+        "fixed_profile": "missing"
+      },
+      "why_invalid": "Only one of two required profile references remains.",
+      "fixture": {
+        "base": "Copy the complete semantic converter input for example-1; retain the original unchanged as a healthy control, preserving component references and hashes.",
+        "mutation": "Set the advanced mate's fixed profile reference to null while retaining its moving profile reference and all other healthy fields.",
+        "execution": "Feed the unmodified and mutated inputs separately through the same offline validation/conversion boundary; capture result, diagnostic and output publication state. This is a proposed test-harness seam, not a claim that a public semantic input or saved malformed native file exists. If the seam cannot be built, mark the case blocked, not passed.",
+        "native_probe": "Independently attempt the same edit in the authoring application and record rejection, normalization, swapping or acceptance; do not depend on saving a malformed native file or infer a vendor-wide legal limit."
+      }
+    },
+    "expected_refusal": "Proposed offline behavior: refuse the mutated input with a diagnostic identifying missing fixed profile reference; publish neither a successful result nor a partial model. The unchanged example-1 control must pass the same validation boundary and proceed to conversion without this diagnostic. Native rejection or normalization is separate evidence; proposed bounds are not vendor legal limits.",
+    "saved_observations": [
+      "Proposed: record source and converted output hashes, ordered references and owners, mate type, unit-bearing parameters, suppression state, rebuilt tree and load/rebuild/save diagnostics. Zero missing nodes or references is required; empty trees or rebuild errors fail.",
+      "Proposed fixture measurements: Measure fixed sketch center and moving face center x/y/z in mm against (fixed_center_x,0,0), (edited_center_x,0,0), and the initial value after restore; tolerance 0.01 mm per coordinate. Example-1: (3,0,0) → (5,0,0) → (3,0,0) mm.",
+      "Proposed, uncalibrated thresholds: for each corresponding component compare source and converted output at the same lifecycle state and in the same declared assembly frame: solid-body count difference 0 count, total solid-body volume difference at most max(0.01 mm^3, 1e-6 times source volume), and center-of-mass difference at most 0.01 mm per coordinate. Apply after save and fresh-process reopening; use the matching edited source state when geometry or pose changes. Calibrate against healthy before/after controls; discard the batch if either fails."
+    ],
+    "reopened_observations": [
+      "Proposed: open the converted assembly and referenced converted components in a fresh target-application process, rebuild and compare saved lifecycle state, owners, references, suppression and tree. Zero missing nodes or references and zero load or rebuild errors are required. Set vendor-loadable and usability attestations only from measurements.",
+      "Proposed fixture measurements: Measure fixed sketch center and moving face center x/y/z in mm against (fixed_center_x,0,0), (edited_center_x,0,0), and the initial value after restore; tolerance 0.01 mm per coordinate. Example-1: (3,0,0) → (5,0,0) → (3,0,0) mm.",
+      "Proposed, uncalibrated thresholds: for each corresponding component compare source and converted output at the same lifecycle state and in the same declared assembly frame: solid-body count difference 0 count, total solid-body volume difference at most max(0.01 mm^3, 1e-6 times source volume), and center-of-mass difference at most 0.01 mm per coordinate. Apply after save and fresh-process reopening; use the matching edited source state when geometry or pose changes. Calibrate against healthy before/after controls; discard the batch if either fails."
+    ],
+    "driving_edit": [
+      "Measure a known healthy control, then open the offline-converted assembly and its converted components in a fresh target-application process without repair. Rebuild and record initial driver, fixture, tree and source-versus-target component measurements using stated tolerances.",
+      "Read the converted fixed sketch center x = fixed_center_x and moving face center = (fixed_center_x,0,0) mm; edit that sketch center to edited_center_x.",
+      "Do not save the edit until after the explicit rebuild and measurements in recompute."
+    ],
+    "recompute": [
+      "Rebuild the converted component and assembly; read sketch center = edited_center_x and moving face center = (edited_center_x,0,0) mm within 0.01 mm per coordinate. Example-1 changes 3 to 5 mm.",
+      "Record fixture values, source-versus-target component measurements for the corresponding edited source state, tree and diagnostics. Save the edited converted assembly and components, close them, start a fresh target-application process, reopen and rebuild, and repeat edited measurements within the saved/reopened tolerances.",
+      "On the reopened converted assembly suppress the advanced mate and record tree state and any released constraint; unsuppress and rebuild, then remeasure edited fixture state and record errors. No suppression success is assumed."
+    ],
+    "restore": [
+      "In the reopened converted output: Restore the converted sketch center to fixed_center_x and rebuild component and assembly; read driver and moving face center = (fixed_center_x,0,0) mm within 0.01 mm per coordinate. Example-1 restores 3 mm.",
+      "Save the restored converted assembly and components, close, reopen in a fresh target-application process, rebuild and repeat restored fixture and matching source-versus-target component measurements with the stated tolerances.",
+      "Measure the known healthy control again; discard the batch if either control fails. Retain all diagnostics, load/rebuild errors and source/output hashes."
+    ],
+    "evidence": {
+      "measured": [],
+      "proposed": [
+        "For the proposed centered coplanar rectangular-face fixture, the moving face center should project to (fixed_center_x,0,0) within 0.01 mm; after editing use edited_center_x. Compare centers, not edge coincidence.",
+        "Reference order and alignment are selected here; range, dimension, percent, path position and ratio applicability remains unverified.",
+        "Catalogue options, verbatim from re/solidworks/PlannerCatalog/Sources/FeaturePlan.json#families/family:advancedmate:profile-center-mate: reference order, alignment, range, dimension, percent, path position, ratio. Their legal combinations are unverified.",
+        "Catalogue acceptance, verbatim from re/solidworks/PlannerCatalog/Sources/FeaturePlan.json#families/family:advancedmate:profile-center-mate: Revision-bound source and output hashes and explicit scope. | Preserve owners, references, units, placement, constraints and live dependencies. | Three distinctive cases plus held-out and invalid cases where meaningful. | Offline conversion without CAD runtime, vendor kernel, network or donor bytes. | Target application checks with healthy controls, feature tree and geometry or domain semantics. | Driving edit, recompute and restore, including suppression and diagnostics. | Bounded alpha and strict lossless qualification remain separate.",
+        "No checked-in measurement for this specific advanced mate was found in the inspected evidence search; planning entries are not native measurements."
+      ]
+    },
+    "unresolved_questions": [
+      "Are planar rectangular faces accepted as the two profiles, and what alignment and rotation-lock options apply?",
+      "Will an upstream sketch-center edit preserve the face identities and move the dependent center?",
+      "API member unresolved; identify a checkout-cited authoring and measurement route before automation.",
+      "Which catalogue axes are actually supported together, in which reference orders and alignment modes? The catalogue axes are not established legal combinations.",
+      "How will standard-mate prerequisites, component source resolution, reference identity, version-specific diagnostics, tolerances and independent offline strict-lossless qualification be proven?",
+      "Earlier draft reported related PRs 644, 236, 242, 261, 654 and 665; their current state and exact boundaries are not verified here. Recheck ownership and overlap before integration.",
+      "Can a test harness reach the same semantic validation/conversion boundary with the specified mutated input, and how can it construct that representation without assuming a malformed native file can be saved?"
+    ]
+  },
+  "family:advancedmate:symmetric-mate": {
+    "status": "unverified",
+    "name": "Symmetric mate",
+    "prerequisites": [
+      "family:standardmate"
+    ],
+    "setup": [
+      "Fix an assembly plane at x=0; create two separate moving components, each with a selectable vertex at y=z=0.",
+      "Use standard guide mates to permit only translation along x for each component; start the points on opposite sides.",
+      "Select the two vertices and the x=0 plane and propose a symmetric mate. Add a standard distance mate driving the right vertex to offset; do not independently constrain the left offset.",
+      "Run a known healthy control before and after each fresh-process candidate. Save and hash the source assembly and every referenced component; retain version, units, owners, references, placement and source revision.",
+      "Exercise an offline conversion candidate without CAD runtime, vendor kernel, network or donor bytes; record source/output hashes and exact scope. Unsupported semantics must refuse without silent omissions. Use the target application only as a separate oracle."
+    ],
+    "controls": [
+      {
+        "name": "offset",
+        "unit": "mm",
+        "min": 5,
+        "max": 70,
+        "default": 12,
+        "notes": "Proposed, unverified bounds. Initial distance from symmetry plane."
+      },
+      {
+        "name": "edited_offset",
+        "unit": "mm",
+        "min": 6,
+        "max": 85,
+        "default": 18,
+        "notes": "Proposed, unverified bounds. Edited distance."
+      }
+    ],
+    "examples": [
+      {
+        "id": "example-1",
+        "values": {
+          "offset": 12,
+          "edited_offset": 18
+        },
+        "why_distinctive": "Small proposed baseline for selection and lifecycle."
+      },
+      {
+        "id": "example-2",
+        "values": {
+          "offset": 25,
+          "edited_offset": 33
+        },
+        "why_distinctive": "Different intermediate dimensions or ratio expose parameter dependence."
+      },
+      {
+        "id": "example-3",
+        "values": {
+          "offset": 39,
+          "edited_offset": 48
+        },
+        "why_distinctive": "Larger unequal values exercise a distinct state and dependency response."
+      }
+    ],
+    "holdout": {
+      "id": "independent-holdout",
+      "values": {
+        "offset": 57,
+        "edited_offset": 69
+      },
+      "why_independent": "Every control is outside the sampled example range and not a midpoint; seal the case and its source hash before deriving rules."
+    },
+    "invalid": {
+      "id": "missing-plane",
+      "values": {
+        "symmetry_plane": "missing"
+      },
+      "why_invalid": "The symmetry-plane reference is absent.",
+      "fixture": {
+        "base": "Copy the complete semantic converter input for example-1; retain the original unchanged as a healthy control, preserving component references and hashes.",
+        "mutation": "Set the advanced mate's symmetry-plane reference to null while retaining both vertex references and all other healthy fields.",
+        "execution": "Feed the unmodified and mutated inputs separately through the same offline validation/conversion boundary; capture result, diagnostic and output publication state. This is a proposed test-harness seam, not a claim that a public semantic input or saved malformed native file exists. If the seam cannot be built, mark the case blocked, not passed.",
+        "native_probe": "Independently attempt the same edit in the authoring application and record rejection, normalization, swapping or acceptance; do not depend on saving a malformed native file or infer a vendor-wide legal limit."
+      }
+    },
+    "expected_refusal": "Proposed offline behavior: refuse the mutated input with a diagnostic identifying missing symmetry-plane reference; publish neither a successful result nor a partial model. The unchanged example-1 control must pass the same validation boundary and proceed to conversion without this diagnostic. Native rejection or normalization is separate evidence; proposed bounds are not vendor legal limits.",
+    "saved_observations": [
+      "Proposed: record source and converted output hashes, ordered references and owners, mate type, unit-bearing parameters, suppression state, rebuilt tree and load/rebuild/save diagnostics. Zero missing nodes or references is required; empty trees or rebuild errors fail.",
+      "Proposed fixture measurements: Measure vertex x/y/z in the common assembly frame: left (-offset,0,0), right (+offset,0,0), then substitute edited_offset and restore offset. Tolerance 0.01 mm per coordinate and x_left+x_right residual. Example-1 x: (-12,+12) → (-18,+18) → (-12,+12) mm.",
+      "Proposed, uncalibrated thresholds: for each corresponding component compare source and converted output at the same lifecycle state and in the same declared assembly frame: solid-body count difference 0 count, total solid-body volume difference at most max(0.01 mm^3, 1e-6 times source volume), and center-of-mass difference at most 0.01 mm per coordinate. Apply after save and fresh-process reopening; use the matching edited source state when geometry or pose changes. Calibrate against healthy before/after controls; discard the batch if either fails."
+    ],
+    "reopened_observations": [
+      "Proposed: open the converted assembly and referenced converted components in a fresh target-application process, rebuild and compare saved lifecycle state, owners, references, suppression and tree. Zero missing nodes or references and zero load or rebuild errors are required. Set vendor-loadable and usability attestations only from measurements.",
+      "Proposed fixture measurements: Measure vertex x/y/z in the common assembly frame: left (-offset,0,0), right (+offset,0,0), then substitute edited_offset and restore offset. Tolerance 0.01 mm per coordinate and x_left+x_right residual. Example-1 x: (-12,+12) → (-18,+18) → (-12,+12) mm.",
+      "Proposed, uncalibrated thresholds: for each corresponding component compare source and converted output at the same lifecycle state and in the same declared assembly frame: solid-body count difference 0 count, total solid-body volume difference at most max(0.01 mm^3, 1e-6 times source volume), and center-of-mass difference at most 0.01 mm per coordinate. Apply after save and fresh-process reopening; use the matching edited source state when geometry or pose changes. Calibrate against healthy before/after controls; discard the batch if either fails."
+    ],
+    "driving_edit": [
+      "Measure a known healthy control, then open the offline-converted assembly and its converted components in a fresh target-application process without repair. Rebuild and record initial driver, fixture, tree and source-versus-target component measurements using stated tolerances.",
+      "Read converted right-hand distance mate = offset and vertex x positions = (-offset,+offset) mm; change the distance to edited_offset.",
+      "Do not save the edit until after the explicit rebuild and measurements in recompute."
+    ],
+    "recompute": [
+      "Rebuild the converted assembly; read driver = edited_offset, x positions = (-edited_offset,+edited_offset) mm, y=z=0 and x_left+x_right=0 within 0.01 mm. Example-1 changes ±12 to ±18 mm.",
+      "Record fixture values, source-versus-target component measurements for the corresponding edited source state, tree and diagnostics. Save the edited converted assembly and components, close them, start a fresh target-application process, reopen and rebuild, and repeat edited measurements within the saved/reopened tolerances.",
+      "On the reopened converted assembly suppress the advanced mate and record tree state and any released constraint; unsuppress and rebuild, then remeasure edited fixture state and record errors. No suppression success is assumed."
+    ],
+    "restore": [
+      "In the reopened converted output: Restore the converted distance mate to offset and rebuild; read driver and vertices = (-offset,+offset) mm, y=z=0 and zero symmetry residual within 0.01 mm. Example-1 restores ±12 mm.",
+      "Save the restored converted assembly and components, close, reopen in a fresh target-application process, rebuild and repeat restored fixture and matching source-versus-target component measurements with the stated tolerances.",
+      "Measure the known healthy control again; discard the batch if either control fails. Retain all diagnostics, load/rebuild errors and source/output hashes."
+    ],
+    "evidence": {
+      "measured": [],
+      "proposed": [
+        "The proposed vertex fixture should place the right and left points at x=+offset and x=-offset, with equal y/z coordinates and symmetry residual at most 0.01 mm; repeat at edited_offset.",
+        "Reference order and alignment are research axes; no range, percent, path position, ratio or symmetry-specific dimension is assumed.",
+        "Catalogue options, verbatim from re/solidworks/PlannerCatalog/Sources/FeaturePlan.json#families/family:advancedmate:symmetric-mate: reference order, alignment, range, dimension, percent, path position, ratio. Their legal combinations are unverified.",
+        "Catalogue acceptance, verbatim from re/solidworks/PlannerCatalog/Sources/FeaturePlan.json#families/family:advancedmate:symmetric-mate: Revision-bound source and output hashes and explicit scope. | Preserve owners, references, units, placement, constraints and live dependencies. | Three distinctive cases plus held-out and invalid cases where meaningful. | Offline conversion without CAD runtime, vendor kernel, network or donor bytes. | Target application checks with healthy controls, feature tree and geometry or domain semantics. | Driving edit, recompute and restore, including suppression and diagnostics. | Bounded alpha and strict lossless qualification remain separate.",
+        "No checked-in measurement for this specific advanced mate was found in the inspected evidence search; planning entries are not native measurements."
+      ]
+    },
+    "unresolved_questions": [
+      "Are the vertex/plane roles and guide-plus-distance constraints accepted without overconstraint?",
+      "Which reference-order and alignment variations preserve or reverse observed symmetry?",
+      "API member unresolved; identify a checkout-cited authoring and measurement route before automation.",
+      "Which catalogue axes are actually supported together, in which reference orders and alignment modes? The catalogue axes are not established legal combinations.",
+      "How will standard-mate prerequisites, component source resolution, reference identity, version-specific diagnostics, tolerances and independent offline strict-lossless qualification be proven?",
+      "Earlier draft reported related PRs 644, 236, 242, 261, 654 and 665; their current state and exact boundaries are not verified here. Recheck ownership and overlap before integration.",
+      "Can a test harness reach the same semantic validation/conversion boundary with the specified mutated input, and how can it construct that representation without assuming a malformed native file can be saved?"
+    ]
+  },
+  "family:advancedmate:width-mate": {
+    "status": "unverified",
+    "name": "Width mate",
+    "prerequisites": [
+      "family:standardmate"
+    ],
+    "setup": [
+      "Fix a slot component with parallel inward faces x=0 and x=slot_width; drive the second face by the slot sketch width.",
+      "Create a separate rigid tab with parallel faces separated by tab_width; use standard mates to constrain orientation and other translations while leaving x translation free.",
+      "Select the two slot faces as the width pair and the two tab faces as the tab pair; propose the centered width-mate mode.",
+      "Run a known healthy control before and after each fresh-process candidate. Save and hash the source assembly and every referenced component; retain version, units, owners, references, placement and source revision.",
+      "Exercise an offline conversion candidate without CAD runtime, vendor kernel, network or donor bytes; record source/output hashes and exact scope. Unsupported semantics must refuse without silent omissions. Use the target application only as a separate oracle."
+    ],
+    "controls": [
+      {
+        "name": "slot_width",
+        "unit": "mm",
+        "min": 25,
+        "max": 140,
+        "default": 30,
+        "notes": "Proposed, unverified bounds. Distance between fixed slot faces."
+      },
+      {
+        "name": "tab_width",
+        "unit": "mm",
+        "min": 5,
+        "max": 40,
+        "default": 8,
+        "notes": "Proposed, unverified bounds. Distance between moving tab faces; less than slot width."
+      },
+      {
+        "name": "edited_slot_width",
+        "unit": "mm",
+        "min": 30,
+        "max": 160,
+        "default": 38,
+        "notes": "Proposed, unverified bounds. Edited slot width."
+      }
+    ],
+    "examples": [
+      {
+        "id": "example-1",
+        "values": {
+          "slot_width": 30,
+          "tab_width": 8,
+          "edited_slot_width": 38
+        },
+        "why_distinctive": "Small proposed baseline for selection and lifecycle."
+      },
+      {
+        "id": "example-2",
+        "values": {
+          "slot_width": 55,
+          "tab_width": 13,
+          "edited_slot_width": 67
+        },
+        "why_distinctive": "Different intermediate dimensions or ratio expose parameter dependence."
+      },
+      {
+        "id": "example-3",
+        "values": {
+          "slot_width": 80,
+          "tab_width": 19,
+          "edited_slot_width": 94
+        },
+        "why_distinctive": "Larger unequal values exercise a distinct state and dependency response."
+      }
+    ],
+    "holdout": {
+      "id": "independent-holdout",
+      "values": {
+        "slot_width": 109,
+        "tab_width": 27,
+        "edited_slot_width": 128
+      },
+      "why_independent": "Every control is outside the sampled example range and not a midpoint; seal the case and its source hash before deriving rules."
+    },
+    "invalid": {
+      "id": "missing-tab-face",
+      "values": {
+        "tab_face_2": "missing"
+      },
+      "why_invalid": "One of the two distinct tab faces is missing.",
+      "fixture": {
+        "base": "Copy the complete semantic converter input for example-1; retain the original unchanged as a healthy control, preserving component references and hashes.",
+        "mutation": "Set the second tab-face reference of the advanced mate to null, retaining both slot-face references and the first tab-face reference.",
+        "execution": "Feed the unmodified and mutated inputs separately through the same offline validation/conversion boundary; capture result, diagnostic and output publication state. This is a proposed test-harness seam, not a claim that a public semantic input or saved malformed native file exists. If the seam cannot be built, mark the case blocked, not passed.",
+        "native_probe": "Independently attempt the same edit in the authoring application and record rejection, normalization, swapping or acceptance; do not depend on saving a malformed native file or infer a vendor-wide legal limit."
+      }
+    },
+    "expected_refusal": "Proposed offline behavior: refuse the mutated input with a diagnostic identifying missing second tab-face reference; publish neither a successful result nor a partial model. The unchanged example-1 control must pass the same validation boundary and proceed to conversion without this diagnostic. Native rejection or normalization is separate evidence; proposed bounds are not vendor legal limits.",
+    "saved_observations": [
+      "Proposed: record source and converted output hashes, ordered references and owners, mate type, unit-bearing parameters, suppression state, rebuilt tree and load/rebuild/save diagnostics. Zero missing nodes or references is required; empty trees or rebuild errors fail.",
+      "Proposed fixture measurements: Measure tab face x coordinates and clearances in mm: (slot_width-tab_width)/2 and (slot_width+tab_width)/2, with both clearances (slot_width-tab_width)/2; substitute edited_slot_width after edit and slot_width after restore. Tolerance 0.01 mm each. Example-1 faces (11,19), clearances (11,11) → (15,23), (15,15) → initial values.",
+      "Proposed, uncalibrated thresholds: for each corresponding component compare source and converted output at the same lifecycle state and in the same declared assembly frame: solid-body count difference 0 count, total solid-body volume difference at most max(0.01 mm^3, 1e-6 times source volume), and center-of-mass difference at most 0.01 mm per coordinate. Apply after save and fresh-process reopening; use the matching edited source state when geometry or pose changes. Calibrate against healthy before/after controls; discard the batch if either fails."
+    ],
+    "reopened_observations": [
+      "Proposed: open the converted assembly and referenced converted components in a fresh target-application process, rebuild and compare saved lifecycle state, owners, references, suppression and tree. Zero missing nodes or references and zero load or rebuild errors are required. Set vendor-loadable and usability attestations only from measurements.",
+      "Proposed fixture measurements: Measure tab face x coordinates and clearances in mm: (slot_width-tab_width)/2 and (slot_width+tab_width)/2, with both clearances (slot_width-tab_width)/2; substitute edited_slot_width after edit and slot_width after restore. Tolerance 0.01 mm each. Example-1 faces (11,19), clearances (11,11) → (15,23), (15,15) → initial values.",
+      "Proposed, uncalibrated thresholds: for each corresponding component compare source and converted output at the same lifecycle state and in the same declared assembly frame: solid-body count difference 0 count, total solid-body volume difference at most max(0.01 mm^3, 1e-6 times source volume), and center-of-mass difference at most 0.01 mm per coordinate. Apply after save and fresh-process reopening; use the matching edited source state when geometry or pose changes. Calibrate against healthy before/after controls; discard the batch if either fails."
+    ],
+    "driving_edit": [
+      "Measure a known healthy control, then open the offline-converted assembly and its converted components in a fresh target-application process without repair. Rebuild and record initial driver, fixture, tree and source-versus-target component measurements using stated tolerances.",
+      "Read the converted slot sketch width = slot_width and tab faces and clearances; change that sketch width to edited_slot_width.",
+      "Do not save the edit until after the explicit rebuild and measurements in recompute."
+    ],
+    "recompute": [
+      "Rebuild the converted component and assembly; read width = edited_slot_width, faces (edited_slot_width-tab_width)/2 and (edited_slot_width+tab_width)/2 mm, clearances (edited_slot_width-tab_width)/2 mm within 0.01 mm each. Example-1 width 30 → 38, faces (11,19) → (15,23), clearances 11 → 15 mm.",
+      "Record fixture values, source-versus-target component measurements for the corresponding edited source state, tree and diagnostics. Save the edited converted assembly and components, close them, start a fresh target-application process, reopen and rebuild, and repeat edited measurements within the saved/reopened tolerances.",
+      "On the reopened converted assembly suppress the advanced mate and record tree state and any released constraint; unsuppress and rebuild, then remeasure edited fixture state and record errors. No suppression success is assumed."
+    ],
+    "restore": [
+      "In the reopened converted output: Restore converted slot width = slot_width and rebuild component and assembly; read driver, tab faces and clearances against the original formulas within 0.01 mm. Example-1 returns to width 30, faces (11,19), clearances 11 mm.",
+      "Save the restored converted assembly and components, close, reopen in a fresh target-application process, rebuild and repeat restored fixture and matching source-versus-target component measurements with the stated tolerances.",
+      "Measure the known healthy control again; discard the batch if either control fails. Retain all diagnostics, load/rebuild errors and source/output hashes."
+    ],
+    "evidence": {
+      "measured": [],
+      "proposed": [
+        "In the proposed centered mode, tab face coordinates should be (slot_width-tab_width)/2 and (slot_width+tab_width)/2, and both clearances should equal (slot_width-tab_width)/2 within 0.01 mm; recompute with edited_slot_width.",
+        "Centered reference grouping and order are exercised; dimension, percent, range, alignment, path position and ratio applicability needs discovery.",
+        "Catalogue options, verbatim from re/solidworks/PlannerCatalog/Sources/FeaturePlan.json#families/family:advancedmate:width-mate: reference order, alignment, range, dimension, percent, path position, ratio. Their legal combinations are unverified.",
+        "Catalogue acceptance, verbatim from re/solidworks/PlannerCatalog/Sources/FeaturePlan.json#families/family:advancedmate:width-mate: Revision-bound source and output hashes and explicit scope. | Preserve owners, references, units, placement, constraints and live dependencies. | Three distinctive cases plus held-out and invalid cases where meaningful. | Offline conversion without CAD runtime, vendor kernel, network or donor bytes. | Target application checks with healthy controls, feature tree and geometry or domain semantics. | Driving edit, recompute and restore, including suppression and diagnostics. | Bounded alpha and strict lossless qualification remain separate.",
+        "No checked-in measurement for this specific advanced mate was found in the inspected evidence search; planning entries are not native measurements."
+      ]
+    },
+    "unresolved_questions": [
+      "Does the centered selection and guide set resolve cleanly for all proposed dimensions?",
+      "Which width modes, percent/dimension conventions, reference reversals and overlap cases are actually supported?",
+      "API member unresolved; identify a checkout-cited authoring and measurement route before automation.",
+      "Which catalogue axes are actually supported together, in which reference orders and alignment modes? The catalogue axes are not established legal combinations.",
+      "How will standard-mate prerequisites, component source resolution, reference identity, version-specific diagnostics, tolerances and independent offline strict-lossless qualification be proven?",
+      "Earlier draft reported related PRs 644, 236, 242, 261, 654 and 665; their current state and exact boundaries are not verified here. Recheck ownership and overlap before integration.",
+      "Can a test harness reach the same semantic validation/conversion boundary with the specified mutated input, and how can it construct that representation without assuming a malformed native file can be saved?"
+    ]
+  },
+  "family:advancedmate:limit-distance-mate": {
+    "status": "unverified",
+    "name": "Limit distance mate",
+    "prerequisites": [
+      "family:standardmate"
+    ],
+    "setup": [
+      "Fix a base with a planar reference at x=0 and create a separate slider with a parallel face normal to x.",
+      "Use standard guide mates to permit only slider translation along x; start at minimum + 0.4*(maximum-minimum) separation.",
+      "Select the two planar faces and propose a limit-distance mate with the stated bounds; record minimum and maximum.",
+      "Run a known healthy control before and after each fresh-process candidate. Save and hash the source assembly and every referenced component; retain version, units, owners, references, placement and source revision.",
+      "Exercise an offline conversion candidate without CAD runtime, vendor kernel, network or donor bytes; record source/output hashes and exact scope. Unsupported semantics must refuse without silent omissions. Use the target application only as a separate oracle."
+    ],
+    "controls": [
+      {
+        "name": "minimum",
+        "unit": "mm",
+        "min": 1,
+        "max": 40,
+        "default": 5,
+        "notes": "Proposed, unverified bounds. Proposed lower stop."
+      },
+      {
+        "name": "maximum",
+        "unit": "mm",
+        "min": 10,
+        "max": 100,
+        "default": 25,
+        "notes": "Proposed, unverified bounds. Upper stop, greater than minimum."
+      },
+      {
+        "name": "edited_maximum",
+        "unit": "mm",
+        "min": 15,
+        "max": 120,
+        "default": 32,
+        "notes": "Proposed, unverified bounds. Edited upper stop, greater than maximum."
+      }
+    ],
+    "examples": [
+      {
+        "id": "example-1",
+        "values": {
+          "minimum": 5,
+          "maximum": 25,
+          "edited_maximum": 32
+        },
+        "why_distinctive": "Small proposed baseline for selection and lifecycle."
+      },
+      {
+        "id": "example-2",
+        "values": {
+          "minimum": 10,
+          "maximum": 38,
+          "edited_maximum": 48
+        },
+        "why_distinctive": "Different intermediate dimensions or ratio expose parameter dependence."
+      },
+      {
+        "id": "example-3",
+        "values": {
+          "minimum": 17,
+          "maximum": 57,
+          "edited_maximum": 69
+        },
+        "why_distinctive": "Larger unequal values exercise a distinct state and dependency response."
+      }
+    ],
+    "holdout": {
+      "id": "independent-holdout",
+      "values": {
+        "minimum": 26,
+        "maximum": 82,
+        "edited_maximum": 97
+      },
+      "why_independent": "Every control is outside the sampled example range and not a midpoint; seal the case and its source hash before deriving rules."
+    },
+    "invalid": {
+      "id": "reversed-limits",
+      "values": {
+        "minimum": 40,
+        "maximum": 10
+      },
+      "why_invalid": "The specified lower bound exceeds the upper bound.",
+      "fixture": {
+        "base": "Copy the complete semantic converter input for example-1; retain the original unchanged as a healthy control, preserving component references and hashes.",
+        "mutation": "Set the advanced mate minimum to 40 mm and maximum to 10 mm, preserving references and other healthy fields.",
+        "execution": "Feed the unmodified and mutated inputs separately through the same offline validation/conversion boundary; capture result, diagnostic and output publication state. This is a proposed test-harness seam, not a claim that a public semantic input or saved malformed native file exists. If the seam cannot be built, mark the case blocked, not passed.",
+        "native_probe": "Independently attempt the same edit in the authoring application and record rejection, normalization, swapping or acceptance; do not depend on saving a malformed native file or infer a vendor-wide legal limit."
+      }
+    },
+    "expected_refusal": "Proposed offline behavior: refuse the mutated input with a diagnostic identifying minimum 40 mm exceeds maximum 10 mm; publish neither a successful result nor a partial model. The unchanged example-1 control must pass the same validation boundary and proceed to conversion without this diagnostic. Native rejection or normalization is separate evidence; proposed bounds are not vendor legal limits.",
+    "saved_observations": [
+      "Proposed: record source and converted output hashes, ordered references and owners, mate type, unit-bearing parameters, suppression state, rebuilt tree and load/rebuild/save diagnostics. Zero missing nodes or references is required; empty trees or rebuild errors fail.",
+      "Proposed fixture measurements: Drag the converted slider to each stop and measure signed x separation in mm: (minimum,maximum), (minimum,edited_maximum), then (minimum,maximum). Tolerance 0.01 mm each. Example-1: (5,25) → (5,32) → (5,25) mm.",
+      "Proposed, uncalibrated thresholds: for each corresponding component compare source and converted output at the same lifecycle state and in the same declared assembly frame: solid-body count difference 0 count, total solid-body volume difference at most max(0.01 mm^3, 1e-6 times source volume), and center-of-mass difference at most 0.01 mm per coordinate. Apply after save and fresh-process reopening; use the matching edited source state when geometry or pose changes. Calibrate against healthy before/after controls; discard the batch if either fails."
+    ],
+    "reopened_observations": [
+      "Proposed: open the converted assembly and referenced converted components in a fresh target-application process, rebuild and compare saved lifecycle state, owners, references, suppression and tree. Zero missing nodes or references and zero load or rebuild errors are required. Set vendor-loadable and usability attestations only from measurements.",
+      "Proposed fixture measurements: Drag the converted slider to each stop and measure signed x separation in mm: (minimum,maximum), (minimum,edited_maximum), then (minimum,maximum). Tolerance 0.01 mm each. Example-1: (5,25) → (5,32) → (5,25) mm.",
+      "Proposed, uncalibrated thresholds: for each corresponding component compare source and converted output at the same lifecycle state and in the same declared assembly frame: solid-body count difference 0 count, total solid-body volume difference at most max(0.01 mm^3, 1e-6 times source volume), and center-of-mass difference at most 0.01 mm per coordinate. Apply after save and fresh-process reopening; use the matching edited source state when geometry or pose changes. Calibrate against healthy before/after controls; discard the batch if either fails."
+    ],
+    "driving_edit": [
+      "Measure a known healthy control, then open the offline-converted assembly and its converted components in a fresh target-application process without repair. Rebuild and record initial driver, fixture, tree and source-versus-target component measurements using stated tolerances.",
+      "Read the converted mate minimum and maximum and measure slider stops (minimum,maximum) mm; change only maximum to edited_maximum.",
+      "Do not save the edit until after the explicit rebuild and measurements in recompute."
+    ],
+    "recompute": [
+      "Rebuild converted assembly, read both limits and drag to measure stops (minimum,edited_maximum) mm within 0.01 mm each. Example-1 changes (5,25) to (5,32) mm.",
+      "Record fixture values, source-versus-target component measurements for the corresponding edited source state, tree and diagnostics. Save the edited converted assembly and components, close them, start a fresh target-application process, reopen and rebuild, and repeat edited measurements within the saved/reopened tolerances.",
+      "On the reopened converted assembly suppress the advanced mate and record tree state and any released constraint; unsuppress and rebuild, then remeasure edited fixture state and record errors. No suppression success is assumed."
+    ],
+    "restore": [
+      "In the reopened converted output: Restore converted maximum, preserve minimum and rebuild; read limits and drag to measure (minimum,maximum) mm within 0.01 mm. Example-1 returns to (5,25) mm.",
+      "Save the restored converted assembly and components, close, reopen in a fresh target-application process, rebuild and repeat restored fixture and matching source-versus-target component measurements with the stated tolerances.",
+      "Measure the known healthy control again; discard the batch if either control fails. Retain all diagnostics, load/rebuild errors and source/output hashes."
+    ],
+    "evidence": {
+      "measured": [],
+      "proposed": [
+        "With collision-free guides and the proposed positive distance convention, dragging should stop at minimum and maximum within 0.01 mm; after the edit the upper stop should be edited_maximum.",
+        "Reference order, alignment, range and distance dimension are investigated; percent, path position and ratio remain unverified axes.",
+        "Catalogue options, verbatim from re/solidworks/PlannerCatalog/Sources/FeaturePlan.json#families/family:advancedmate:limit-distance-mate: reference order, alignment, range, dimension, percent, path position, ratio. Their legal combinations are unverified.",
+        "Catalogue acceptance, verbatim from re/solidworks/PlannerCatalog/Sources/FeaturePlan.json#families/family:advancedmate:limit-distance-mate: Revision-bound source and output hashes and explicit scope. | Preserve owners, references, units, placement, constraints and live dependencies. | Three distinctive cases plus held-out and invalid cases where meaningful. | Offline conversion without CAD runtime, vendor kernel, network or donor bytes. | Target application checks with healthy controls, feature tree and geometry or domain semantics. | Driving edit, recompute and restore, including suppression and diagnostics. | Bounded alpha and strict lossless qualification remain separate.",
+        "No checked-in measurement for this specific advanced mate was found in the inspected evidence search; planning entries are not native measurements."
+      ]
+    },
+    "unresolved_questions": [
+      "Are reversed bounds rejected, reordered or clamped, and with what diagnostic?",
+      "Which signed distance, alignment and endpoint behaviors apply at each stop?",
+      "API member unresolved; identify a checkout-cited authoring and measurement route before automation.",
+      "Which catalogue axes are actually supported together, in which reference orders and alignment modes? The catalogue axes are not established legal combinations.",
+      "How will standard-mate prerequisites, component source resolution, reference identity, version-specific diagnostics, tolerances and independent offline strict-lossless qualification be proven?",
+      "Earlier draft reported related PRs 644, 236, 242, 261, 654 and 665; their current state and exact boundaries are not verified here. Recheck ownership and overlap before integration.",
+      "Can a test harness reach the same semantic validation/conversion boundary with the specified mutated input, and how can it construct that representation without assuming a malformed native file can be saved?"
+    ]
+  },
+  "family:advancedmate:limit-angle-mate": {
+    "status": "unverified",
+    "name": "Limit angle mate",
+    "prerequisites": [
+      "family:standardmate"
+    ],
+    "setup": [
+      "Fix a base plane through a hinge axis and create a moving plate with a reference plane containing the same axis.",
+      "Mark a positive hinge-axis direction and fixed and moving in-plane vectors perpendicular to it. Define directed rotation from fixed to moving vector about that axis in [0,360) degrees; probe how the native mate maps its direction and supplementary-angle convention before interpreting stops.",
+      "Use standard mates to leave one rotational degree of freedom about the axis; start at minimum + 0.4*(maximum-minimum) degrees.",
+      "Select the fixed and moving reference planes and propose a limit-angle mate with minimum and maximum in degrees; record direction and reference order.",
+      "Run a known healthy control before and after each fresh-process candidate. Save and hash the source assembly and every referenced component; retain version, units, owners, references, placement and source revision.",
+      "Exercise an offline conversion candidate without CAD runtime, vendor kernel, network or donor bytes; record source/output hashes and exact scope. Unsupported semantics must refuse without silent omissions. Use the target application only as a separate oracle."
+    ],
+    "controls": [
+      {
+        "name": "minimum",
+        "unit": "degree",
+        "min": 0,
+        "max": 50,
+        "default": 5,
+        "notes": "Proposed, unverified bounds. Proposed lower angular stop."
+      },
+      {
+        "name": "maximum",
+        "unit": "degree",
+        "min": 10,
+        "max": 160,
+        "default": 45,
+        "notes": "Proposed, unverified bounds. Upper stop, greater than minimum."
+      },
+      {
+        "name": "edited_maximum",
+        "unit": "degree",
+        "min": 15,
+        "max": 175,
+        "default": 57,
+        "notes": "Proposed, unverified bounds. Edited upper stop, greater than maximum."
+      }
+    ],
+    "examples": [
+      {
+        "id": "example-1",
+        "values": {
+          "minimum": 5,
+          "maximum": 45,
+          "edited_maximum": 57
+        },
+        "why_distinctive": "Small proposed baseline for selection and lifecycle."
+      },
+      {
+        "id": "example-2",
+        "values": {
+          "minimum": 15,
+          "maximum": 75,
+          "edited_maximum": 88
+        },
+        "why_distinctive": "Different intermediate dimensions or ratio expose parameter dependence."
+      },
+      {
+        "id": "example-3",
+        "values": {
+          "minimum": 26,
+          "maximum": 115,
+          "edited_maximum": 130
+        },
+        "why_distinctive": "Larger unequal values exercise a distinct state and dependency response."
+      }
+    ],
+    "holdout": {
+      "id": "independent-holdout",
+      "values": {
+        "minimum": 38,
+        "maximum": 148,
+        "edited_maximum": 164
+      },
+      "why_independent": "Every control is outside the sampled example range and not a midpoint; seal the case and its source hash before deriving rules."
+    },
+    "invalid": {
+      "id": "reversed-limits",
+      "values": {
+        "minimum": 50,
+        "maximum": 10
+      },
+      "why_invalid": "The lower angular limit exceeds the upper angular limit.",
+      "fixture": {
+        "base": "Copy the complete semantic converter input for example-1; retain the original unchanged as a healthy control, preserving component references and hashes.",
+        "mutation": "Set the advanced mate minimum to 50 degrees and maximum to 10 degrees, preserving references and other healthy fields.",
+        "execution": "Feed the unmodified and mutated inputs separately through the same offline validation/conversion boundary; capture result, diagnostic and output publication state. This is a proposed test-harness seam, not a claim that a public semantic input or saved malformed native file exists. If the seam cannot be built, mark the case blocked, not passed.",
+        "native_probe": "Independently attempt the same edit in the authoring application and record rejection, normalization, swapping or acceptance; do not depend on saving a malformed native file or infer a vendor-wide legal limit."
+      }
+    },
+    "expected_refusal": "Proposed offline behavior: refuse the mutated input with a diagnostic identifying minimum 50 degrees exceeds maximum 10 degrees; publish neither a successful result nor a partial model. The unchanged example-1 control must pass the same validation boundary and proceed to conversion without this diagnostic. Native rejection or normalization is separate evidence; proposed bounds are not vendor legal limits.",
+    "saved_observations": [
+      "Proposed: record source and converted output hashes, ordered references and owners, mate type, unit-bearing parameters, suppression state, rebuilt tree and load/rebuild/save diagnostics. Zero missing nodes or references is required; empty trees or rebuild errors fail.",
+      "Proposed fixture measurements: Measure directed rotation in degrees about the marked positive hinge axis from the fixed in-plane vector to the moving in-plane vector, in [0,360), not the acute angle between undirected planes. Measure stops (minimum,maximum), (minimum,edited_maximum), then initial pair, within 0.01 degree. Example-1: (5,45) → (5,57) → (5,45) degrees. Probe native convention before comparison.",
+      "Proposed, uncalibrated thresholds: for each corresponding component compare source and converted output at the same lifecycle state and in the same declared assembly frame: solid-body count difference 0 count, total solid-body volume difference at most max(0.01 mm^3, 1e-6 times source volume), and center-of-mass difference at most 0.01 mm per coordinate. Apply after save and fresh-process reopening; use the matching edited source state when geometry or pose changes. Calibrate against healthy before/after controls; discard the batch if either fails."
+    ],
+    "reopened_observations": [
+      "Proposed: open the converted assembly and referenced converted components in a fresh target-application process, rebuild and compare saved lifecycle state, owners, references, suppression and tree. Zero missing nodes or references and zero load or rebuild errors are required. Set vendor-loadable and usability attestations only from measurements.",
+      "Proposed fixture measurements: Measure directed rotation in degrees about the marked positive hinge axis from the fixed in-plane vector to the moving in-plane vector, in [0,360), not the acute angle between undirected planes. Measure stops (minimum,maximum), (minimum,edited_maximum), then initial pair, within 0.01 degree. Example-1: (5,45) → (5,57) → (5,45) degrees. Probe native convention before comparison.",
+      "Proposed, uncalibrated thresholds: for each corresponding component compare source and converted output at the same lifecycle state and in the same declared assembly frame: solid-body count difference 0 count, total solid-body volume difference at most max(0.01 mm^3, 1e-6 times source volume), and center-of-mass difference at most 0.01 mm per coordinate. Apply after save and fresh-process reopening; use the matching edited source state when geometry or pose changes. Calibrate against healthy before/after controls; discard the batch if either fails."
+    ],
+    "driving_edit": [
+      "Measure a known healthy control, then open the offline-converted assembly and its converted components in a fresh target-application process without repair. Rebuild and record initial driver, fixture, tree and source-versus-target component measurements using stated tolerances.",
+      "Read converted mate minimum and maximum and measure directed stops (minimum,maximum) degrees about the marked axis; change only maximum to edited_maximum.",
+      "Do not save the edit until after the explicit rebuild and measurements in recompute."
+    ],
+    "recompute": [
+      "Rebuild converted assembly, read limits and drag to measure directed stops (minimum,edited_maximum) degrees within 0.01 degree each. Example-1 changes (5,45) to (5,57) degrees.",
+      "Record fixture values, source-versus-target component measurements for the corresponding edited source state, tree and diagnostics. Save the edited converted assembly and components, close them, start a fresh target-application process, reopen and rebuild, and repeat edited measurements within the saved/reopened tolerances.",
+      "On the reopened converted assembly suppress the advanced mate and record tree state and any released constraint; unsuppress and rebuild, then remeasure edited fixture state and record errors. No suppression success is assumed."
+    ],
+    "restore": [
+      "In the reopened converted output: Restore converted maximum, preserve minimum and rebuild; read and measure directed stops (minimum,maximum) degrees within 0.01 degree each. Example-1 returns to (5,45) degrees.",
+      "Save the restored converted assembly and components, close, reopen in a fresh target-application process, rebuild and repeat restored fixture and matching source-versus-target component measurements with the stated tolerances.",
+      "Measure the known healthy control again; discard the batch if either control fails. Retain all diagnostics, load/rebuild errors and source/output hashes."
+    ],
+    "evidence": {
+      "measured": [],
+      "proposed": [
+        "Proposed: measure directed rotation about the oriented hinge axis from fixed to moving marked in-plane vectors in [0,360) degrees; stops should be minimum and maximum within 0.01 degree, and edited_maximum after edit, subject to an independently established native convention.",
+        "Reference order, alignment, range and angular dimension are research axes; percent, path position and ratio are not assumed applicable.",
+        "Catalogue options, verbatim from re/solidworks/PlannerCatalog/Sources/FeaturePlan.json#families/family:advancedmate:limit-angle-mate: reference order, alignment, range, dimension, percent, path position, ratio. Their legal combinations are unverified.",
+        "Catalogue acceptance, verbatim from re/solidworks/PlannerCatalog/Sources/FeaturePlan.json#families/family:advancedmate:limit-angle-mate: Revision-bound source and output hashes and explicit scope. | Preserve owners, references, units, placement, constraints and live dependencies. | Three distinctive cases plus held-out and invalid cases where meaningful. | Offline conversion without CAD runtime, vendor kernel, network or donor bytes. | Target application checks with healthy controls, feature tree and geometry or domain semantics. | Driving edit, recompute and restore, including suppression and diagnostics. | Bounded alpha and strict lossless qualification remain separate.",
+        "No checked-in measurement for this specific advanced mate was found in the inspected evidence search; planning entries are not native measurements."
+      ]
+    },
+    "unresolved_questions": [
+      "Are reversed bounds rejected, swapped or clamped?",
+      "How are signed angles, supplementary angles, direction flips and angular wrap represented and measured?",
+      "API member unresolved; identify a checkout-cited authoring and measurement route before automation.",
+      "Which catalogue axes are actually supported together, in which reference orders and alignment modes? The catalogue axes are not established legal combinations.",
+      "How will standard-mate prerequisites, component source resolution, reference identity, version-specific diagnostics, tolerances and independent offline strict-lossless qualification be proven?",
+      "Earlier draft reported related PRs 644, 236, 242, 261, 654 and 665; their current state and exact boundaries are not verified here. Recheck ownership and overlap before integration.",
+      "Can a test harness reach the same semantic validation/conversion boundary with the specified mutated input, and how can it construct that representation without assuming a malformed native file can be saved?"
+    ]
+  },
+  "family:advancedmate:path-mate": {
+    "status": "unverified",
+    "name": "Path mate",
+    "prerequisites": [
+      "family:standardmate"
+    ],
+    "setup": [
+      "Fix a base carrying a straight sketch segment from (0,0,0) to (path_length,0,0).",
+      "Create a moving component with an identifiable point; use orientation guides that do not lock its x translation or conflict with the path mate.",
+      "Select the moving point and segment, propose a path mate and its distance-along-path position mode, and record the selected start endpoint and orientation.",
+      "Run a known healthy control before and after each fresh-process candidate. Save and hash the source assembly and every referenced component; retain version, units, owners, references, placement and source revision.",
+      "Exercise an offline conversion candidate without CAD runtime, vendor kernel, network or donor bytes; record source/output hashes and exact scope. Unsupported semantics must refuse without silent omissions. Use the target application only as a separate oracle."
+    ],
+    "controls": [
+      {
+        "name": "path_length",
+        "unit": "mm",
+        "min": 50,
+        "max": 200,
+        "default": 60,
+        "notes": "Proposed, unverified bounds. Length of a straight nonzero path."
+      },
+      {
+        "name": "position",
+        "unit": "mm",
+        "min": 5,
+        "max": 100,
+        "default": 12,
+        "notes": "Proposed, unverified bounds. Proposed position along path, less than path length."
+      },
+      {
+        "name": "edited_position",
+        "unit": "mm",
+        "min": 10,
+        "max": 120,
+        "default": 22,
+        "notes": "Proposed, unverified bounds. Edited position, less than path length."
+      }
+    ],
+    "examples": [
+      {
+        "id": "example-1",
+        "values": {
+          "path_length": 60,
+          "position": 12,
+          "edited_position": 22
+        },
+        "why_distinctive": "Small proposed baseline for selection and lifecycle."
+      },
+      {
+        "id": "example-2",
+        "values": {
+          "path_length": 90,
+          "position": 24,
+          "edited_position": 41
+        },
+        "why_distinctive": "Different intermediate dimensions or ratio expose parameter dependence."
+      },
+      {
+        "id": "example-3",
+        "values": {
+          "path_length": 130,
+          "position": 38,
+          "edited_position": 59
+        },
+        "why_distinctive": "Larger unequal values exercise a distinct state and dependency response."
+      }
+    ],
+    "holdout": {
+      "id": "independent-holdout",
+      "values": {
+        "path_length": 175,
+        "position": 61,
+        "edited_position": 87
+      },
+      "why_independent": "Every control is outside the sampled example range and not a midpoint; seal the case and its source hash before deriving rules."
+    },
+    "invalid": {
+      "id": "zero-length-path",
+      "values": {
+        "path_length": 0
+      },
+      "why_invalid": "A zero-length path is outside the proposed bounds and has no usable segment.",
+      "fixture": {
+        "base": "Copy the complete semantic converter input for example-1; retain the original unchanged as a healthy control, preserving component references and hashes.",
+        "mutation": "Set the selected straight path segment start and end coordinates both to (0,0,0) mm, giving path_length=0, retaining the moving point reference.",
+        "execution": "Feed the unmodified and mutated inputs separately through the same offline validation/conversion boundary; capture result, diagnostic and output publication state. This is a proposed test-harness seam, not a claim that a public semantic input or saved malformed native file exists. If the seam cannot be built, mark the case blocked, not passed.",
+        "native_probe": "Independently attempt the same edit in the authoring application and record rejection, normalization, swapping or acceptance; do not depend on saving a malformed native file or infer a vendor-wide legal limit."
+      }
+    },
+    "expected_refusal": "Proposed offline behavior: refuse the mutated input with a diagnostic identifying zero-length selected path segment; publish neither a successful result nor a partial model. The unchanged example-1 control must pass the same validation boundary and proceed to conversion without this diagnostic. Native rejection or normalization is separate evidence; proposed bounds are not vendor legal limits.",
+    "saved_observations": [
+      "Proposed: record source and converted output hashes, ordered references and owners, mate type, unit-bearing parameters, suppression state, rebuilt tree and load/rebuild/save diagnostics. Zero missing nodes or references is required; empty trees or rebuild errors fail.",
+      "Proposed fixture measurements: Measure selected point x/y/z relative to the marked start in mm: (position,0,0), (edited_position,0,0), then initial value. Tolerance 0.01 mm per coordinate. Example-1: (12,0,0) → (22,0,0) → (12,0,0) mm. Verify native start convention.",
+      "Proposed, uncalibrated thresholds: for each corresponding component compare source and converted output at the same lifecycle state and in the same declared assembly frame: solid-body count difference 0 count, total solid-body volume difference at most max(0.01 mm^3, 1e-6 times source volume), and center-of-mass difference at most 0.01 mm per coordinate. Apply after save and fresh-process reopening; use the matching edited source state when geometry or pose changes. Calibrate against healthy before/after controls; discard the batch if either fails."
+    ],
+    "reopened_observations": [
+      "Proposed: open the converted assembly and referenced converted components in a fresh target-application process, rebuild and compare saved lifecycle state, owners, references, suppression and tree. Zero missing nodes or references and zero load or rebuild errors are required. Set vendor-loadable and usability attestations only from measurements.",
+      "Proposed fixture measurements: Measure selected point x/y/z relative to the marked start in mm: (position,0,0), (edited_position,0,0), then initial value. Tolerance 0.01 mm per coordinate. Example-1: (12,0,0) → (22,0,0) → (12,0,0) mm. Verify native start convention.",
+      "Proposed, uncalibrated thresholds: for each corresponding component compare source and converted output at the same lifecycle state and in the same declared assembly frame: solid-body count difference 0 count, total solid-body volume difference at most max(0.01 mm^3, 1e-6 times source volume), and center-of-mass difference at most 0.01 mm per coordinate. Apply after save and fresh-process reopening; use the matching edited source state when geometry or pose changes. Calibrate against healthy before/after controls; discard the batch if either fails."
+    ],
+    "driving_edit": [
+      "Measure a known healthy control, then open the offline-converted assembly and its converted components in a fresh target-application process without repair. Rebuild and record initial driver, fixture, tree and source-versus-target component measurements using stated tolerances.",
+      "Read converted path-position driver = position and point = (position,0,0) mm relative to the marked start; change driver to edited_position.",
+      "Do not save the edit until after the explicit rebuild and measurements in recompute."
+    ],
+    "recompute": [
+      "Rebuild converted assembly; read driver = edited_position and point = (edited_position,0,0) mm within 0.01 mm per coordinate. Example-1 x changes 12 → 22 mm.",
+      "Record fixture values, source-versus-target component measurements for the corresponding edited source state, tree and diagnostics. Save the edited converted assembly and components, close them, start a fresh target-application process, reopen and rebuild, and repeat edited measurements within the saved/reopened tolerances.",
+      "On the reopened converted assembly suppress the advanced mate and record tree state and any released constraint; unsuppress and rebuild, then remeasure edited fixture state and record errors. No suppression success is assumed."
+    ],
+    "restore": [
+      "In the reopened converted output: Restore converted position and rebuild; read driver = position and point = (position,0,0) mm within 0.01 mm per coordinate. Example-1 restores x=12 mm.",
+      "Save the restored converted assembly and components, close, reopen in a fresh target-application process, rebuild and repeat restored fixture and matching source-versus-target component measurements with the stated tolerances.",
+      "Measure the known healthy control again; discard the batch if either control fails. Retain all diagnostics, load/rebuild errors and source/output hashes."
+    ],
+    "evidence": {
+      "measured": [],
+      "proposed": [
+        "If the proposed distance-along-path mode and start endpoint are accepted, the point should be at (position,0,0), then (edited_position,0,0), within 0.01 mm. Verify rather than assume the endpoint convention.",
+        "Path position and dimension are proposed; reference order, alignment and percent are separate probes. Range and ratio applicability is unknown.",
+        "Catalogue options, verbatim from re/solidworks/PlannerCatalog/Sources/FeaturePlan.json#families/family:advancedmate:path-mate: reference order, alignment, range, dimension, percent, path position, ratio. Their legal combinations are unverified.",
+        "Catalogue acceptance, verbatim from re/solidworks/PlannerCatalog/Sources/FeaturePlan.json#families/family:advancedmate:path-mate: Revision-bound source and output hashes and explicit scope. | Preserve owners, references, units, placement, constraints and live dependencies. | Three distinctive cases plus held-out and invalid cases where meaningful. | Offline conversion without CAD runtime, vendor kernel, network or donor bytes. | Target application checks with healthy controls, feature tree and geometry or domain semantics. | Driving edit, recompute and restore, including suppression and diagnostics. | Bounded alpha and strict lossless qualification remain separate.",
+        "No checked-in measurement for this specific advanced mate was found in the inspected evidence search; planning entries are not native measurements."
+      ]
+    },
+    "unresolved_questions": [
+      "Is a single sketch segment a valid path, and is distance-along-path an editable mate dimension?",
+      "What are path start, direction, percent, endpoint, open/closed path and orientation conventions?",
+      "API member unresolved; identify a checkout-cited authoring and measurement route before automation.",
+      "Which catalogue axes are actually supported together, in which reference orders and alignment modes? The catalogue axes are not established legal combinations.",
+      "How will standard-mate prerequisites, component source resolution, reference identity, version-specific diagnostics, tolerances and independent offline strict-lossless qualification be proven?",
+      "Earlier draft reported related PRs 644, 236, 242, 261, 654 and 665; their current state and exact boundaries are not verified here. Recheck ownership and overlap before integration.",
+      "Can a test harness reach the same semantic validation/conversion boundary with the specified mutated input, and how can it construct that representation without assuming a malformed native file can be saved?"
+    ]
+  },
+  "family:advancedmate:linear-coupler-mate": {
+    "status": "unverified",
+    "name": "Linear coupler mate",
+    "prerequisites": [
+      "family:standardmate"
+    ],
+    "setup": [
+      "Fix a base with two parallel straight rails, each at least 150 mm long, and insert two separate sliders with marked initial zero positions.",
+      "Use standard guide mates to leave each slider one linear degree of freedom, without a distance lock on the output slider.",
+      "Select the two linear motion references and propose a linear coupler mate. Define ratio as absolute output/input displacement; record the actual user-interface numerator, denominator and reverse option before setting it.",
+      "Before adding the input driver, mark both slider positions at zero; then drive the input using a separate editable distance mate while leaving the output free.",
+      "Run a known healthy control before and after each fresh-process candidate. Save and hash the source assembly and every referenced component; retain version, units, owners, references, placement and source revision.",
+      "Exercise an offline conversion candidate without CAD runtime, vendor kernel, network or donor bytes; record source/output hashes and exact scope. Unsupported semantics must refuse without silent omissions. Use the target application only as a separate oracle."
+    ],
+    "controls": [
+      {
+        "name": "ratio",
+        "unit": "dimensionless",
+        "min": 0.25,
+        "max": 4,
+        "default": 0.5,
+        "notes": "Proposed, unverified bounds. Proposed positive output/input displacement magnitude."
+      },
+      {
+        "name": "input_displacement",
+        "unit": "mm",
+        "min": 1,
+        "max": 25,
+        "default": 4,
+        "notes": "Proposed, unverified bounds. Initial motion from marked zero."
+      },
+      {
+        "name": "edited_input_displacement",
+        "unit": "mm",
+        "min": 2,
+        "max": 35,
+        "default": 8,
+        "notes": "Proposed, unverified bounds. Edited motion from the same zero."
+      }
+    ],
+    "examples": [
+      {
+        "id": "example-1",
+        "values": {
+          "ratio": 0.5,
+          "input_displacement": 4,
+          "edited_input_displacement": 8
+        },
+        "why_distinctive": "Small proposed baseline for selection and lifecycle."
+      },
+      {
+        "id": "example-2",
+        "values": {
+          "ratio": 1,
+          "input_displacement": 7,
+          "edited_input_displacement": 13
+        },
+        "why_distinctive": "Different intermediate dimensions or ratio expose parameter dependence."
+      },
+      {
+        "id": "example-3",
+        "values": {
+          "ratio": 2,
+          "input_displacement": 11,
+          "edited_input_displacement": 19
+        },
+        "why_distinctive": "Larger unequal values exercise a distinct state and dependency response."
+      }
+    ],
+    "holdout": {
+      "id": "independent-holdout",
+      "values": {
+        "ratio": 1.3,
+        "input_displacement": 16,
+        "edited_input_displacement": 27
+      },
+      "why_independent": "Ratio 1.3 is in bounds, unseen, neither a midpoint nor a linear extrapolation of ratios 0.5, 1 and 2; both displacement values are also unseen and neither midpoints nor linear extrapolations. Seal this case and its source hash before deriving rules."
+    },
+    "invalid": {
+      "id": "zero-ratio",
+      "values": {
+        "ratio": 0
+      },
+      "why_invalid": "Zero is outside proposed positive ratio bounds and makes the proposed nonzero coupling degenerate.",
+      "fixture": {
+        "base": "Copy the complete semantic converter input for example-1; retain the original unchanged as a healthy control, preserving component references and hashes.",
+        "mutation": "Set the advanced mate's output/input coupling ratio to zero while retaining the two motion references and all other healthy fields.",
+        "execution": "Feed the unmodified and mutated inputs separately through the same offline validation/conversion boundary; capture result, diagnostic and output publication state. This is a proposed test-harness seam, not a claim that a public semantic input or saved malformed native file exists. If the seam cannot be built, mark the case blocked, not passed.",
+        "native_probe": "Independently attempt the same edit in the authoring application and record rejection, normalization, swapping or acceptance; do not depend on saving a malformed native file or infer a vendor-wide legal limit."
+      }
+    },
+    "expected_refusal": "Proposed offline behavior: refuse the mutated input with a diagnostic identifying zero ratio outside this proposed positive-ratio recipe; publish neither a successful result nor a partial model. The unchanged example-1 control must pass the same validation boundary and proceed to conversion without this diagnostic. Native rejection or normalization is separate evidence; proposed bounds are not vendor legal limits.",
+    "saved_observations": [
+      "Proposed: record source and converted output hashes, ordered references and owners, mate type, unit-bearing parameters, suppression state, rebuilt tree and load/rebuild/save diagnostics. Zero missing nodes or references is required; empty trees or rebuild errors fail.",
+      "Proposed fixture measurements: Measure signed input displacement and absolute output displacement from marked zeros in mm: (input_displacement,ratio*input_displacement), (edited_input_displacement,ratio*edited_input_displacement), then initial pair; tolerance 0.01 mm each. Record output sign and verify native ratio mapping. Example-1: (4,2) → (8,4) → (4,2) mm.",
+      "Proposed, uncalibrated thresholds: for each corresponding component compare source and converted output at the same lifecycle state and in the same declared assembly frame: solid-body count difference 0 count, total solid-body volume difference at most max(0.01 mm^3, 1e-6 times source volume), and center-of-mass difference at most 0.01 mm per coordinate. Apply after save and fresh-process reopening; use the matching edited source state when geometry or pose changes. Calibrate against healthy before/after controls; discard the batch if either fails."
+    ],
+    "reopened_observations": [
+      "Proposed: open the converted assembly and referenced converted components in a fresh target-application process, rebuild and compare saved lifecycle state, owners, references, suppression and tree. Zero missing nodes or references and zero load or rebuild errors are required. Set vendor-loadable and usability attestations only from measurements.",
+      "Proposed fixture measurements: Measure signed input displacement and absolute output displacement from marked zeros in mm: (input_displacement,ratio*input_displacement), (edited_input_displacement,ratio*edited_input_displacement), then initial pair; tolerance 0.01 mm each. Record output sign and verify native ratio mapping. Example-1: (4,2) → (8,4) → (4,2) mm.",
+      "Proposed, uncalibrated thresholds: for each corresponding component compare source and converted output at the same lifecycle state and in the same declared assembly frame: solid-body count difference 0 count, total solid-body volume difference at most max(0.01 mm^3, 1e-6 times source volume), and center-of-mass difference at most 0.01 mm per coordinate. Apply after save and fresh-process reopening; use the matching edited source state when geometry or pose changes. Calibrate against healthy before/after controls; discard the batch if either fails."
+    ],
+    "driving_edit": [
+      "Measure a known healthy control, then open the offline-converted assembly and its converted components in a fresh target-application process without repair. Rebuild and record initial driver, fixture, tree and source-versus-target component measurements using stated tolerances.",
+      "Read converted ratio, input driver = input_displacement, and signed input and output displacements from marked zeros; change only input distance to edited_input_displacement, keeping ratio fixed.",
+      "Do not save the edit until after the explicit rebuild and measurements in recompute."
+    ],
+    "recompute": [
+      "Rebuild converted assembly; read input = edited_input_displacement and absolute output = ratio*edited_input_displacement mm within 0.01 mm each; record output sign. Example-1 input 4 → 8 mm, output magnitude 2 → 4 mm.",
+      "Record fixture values, source-versus-target component measurements for the corresponding edited source state, tree and diagnostics. Save the edited converted assembly and components, close them, start a fresh target-application process, reopen and rebuild, and repeat edited measurements within the saved/reopened tolerances.",
+      "On the reopened converted assembly suppress the advanced mate and record tree state and any released constraint; unsuppress and rebuild, then remeasure edited fixture state and record errors. No suppression success is assumed."
+    ],
+    "restore": [
+      "In the reopened converted output: Restore converted input_displacement, keep ratio fixed and rebuild; read input = input_displacement and absolute output = ratio*input_displacement mm within 0.01 mm each. Example-1 returns to input 4 and output magnitude 2 mm.",
+      "Save the restored converted assembly and components, close, reopen in a fresh target-application process, rebuild and repeat restored fixture and matching source-versus-target component measurements with the stated tolerances.",
+      "Measure the known healthy control again; discard the batch if either control fails. Retain all diagnostics, load/rebuild errors and source/output hashes."
+    ],
+    "evidence": {
+      "measured": [],
+      "proposed": [
+        "If the interface mapping is calibrated as specified, absolute output displacement from zero should be ratio*input_displacement, then ratio*edited_input_displacement, within 0.01 mm. Record sign independently; do not assume direction.",
+        "Reference order, alignment/direction, dimension and ratio are proposed axes; range, percent and path position applicability is not assumed.",
+        "Catalogue options, verbatim from re/solidworks/PlannerCatalog/Sources/FeaturePlan.json#families/family:advancedmate:linear-coupler-mate: reference order, alignment, range, dimension, percent, path position, ratio. Their legal combinations are unverified.",
+        "Catalogue acceptance, verbatim from re/solidworks/PlannerCatalog/Sources/FeaturePlan.json#families/family:advancedmate:linear-coupler-mate: Revision-bound source and output hashes and explicit scope. | Preserve owners, references, units, placement, constraints and live dependencies. | Three distinctive cases plus held-out and invalid cases where meaningful. | Offline conversion without CAD runtime, vendor kernel, network or donor bytes. | Target application checks with healthy controls, feature tree and geometry or domain semantics. | Driving edit, recompute and restore, including suppression and diagnostics. | Bounded alpha and strict lossless qualification remain separate.",
+        "No checked-in measurement for this specific advanced mate was found in the inspected evidence search; planning entries are not native measurements."
+      ]
+    },
+    "unresolved_questions": [
+      "Which entities define the two linear motions, and does the proposed guide and input driver avoid overconstraint?",
+      "What numerator/denominator and direction conventions apply, and is zero rejected, clamped or accepted?",
+      "API member unresolved; identify a checkout-cited authoring and measurement route before automation.",
+      "Which catalogue axes are actually supported together, in which reference orders and alignment modes? The catalogue axes are not established legal combinations.",
+      "How will standard-mate prerequisites, component source resolution, reference identity, version-specific diagnostics, tolerances and independent offline strict-lossless qualification be proven?",
+      "Earlier draft reported related PRs 644, 236, 242, 261, 654 and 665; their current state and exact boundaries are not verified here. Recheck ownership and overlap before integration.",
+      "Can a test harness reach the same semantic validation/conversion boundary with the specified mutated input, and how can it construct that representation without assuming a malformed native file can be saved?"
+    ]
+  }
+}

@@ -1,0 +1,432 @@
+{
+  "_meta": {
+    "family": "structure",
+    "reviewed_file": "/tmp/recipe-drafts/structure.draft.json",
+    "inspected_revision": "218701b09e38ac8832d59273a0183dc17b3a5c55",
+    "reviewer": "Hoplite independent structure reviewer"
+  },
+  "family:structure:primary-member": {
+    "verdict": "needs_fix",
+    "findings": [
+      {
+        "field": "holdout.values",
+        "severity": "P1",
+        "issue": "270° extrapolates the examples' 0°, 90° and 180°.",
+        "suggested_fix": "Reserve a non-extrapolated angle, e.g. 237° within proposed bounds."
+      },
+      {
+        "field": "saved_observations, reopened_observations",
+        "severity": "P1",
+        "issue": "guide length, volume, placement and bounding box lack numeric tolerances. The converted output is not explicitly measured between two healthy native control measurements.",
+        "suggested_fix": "Declare quantitative tolerances, compare source and converted output in a fresh target-application process, measure native controls before and after the candidate and discard the batch if either control fails."
+      },
+      {
+        "field": "driving_edit, recompute, restore",
+        "severity": "P1",
+        "issue": "The edit is not explicitly targeted at the converted output, comparison is requested before rebuild, and numerical before/after/restored acceptance is unspecified.",
+        "suggested_fix": "On the converted output record length and volume, edit the guide by +20 mm, rebuild and compare length and volume to baseline and an independently edited native control, then restore and rebuild to baseline."
+      },
+      {
+        "field": "invalid, expected_refusal",
+        "severity": "P2",
+        "issue": "The first guide is missing, but why_invalid says the second. A selection refusal before feature creation does not exercise a persisted broken reference or conversion refusal.",
+        "suggested_fix": "Correct the reference identity; distinguish observable authoring rejection from a persisted broken scoped reference that conversion refuses without partial success, comparing an otherwise healthy control."
+      },
+      {
+        "field": "controls, setup",
+        "severity": "P2",
+        "issue": "Reference pairs and trim order have null bounds without fully enumerated finite allowed domains. Only one member is created, yet corner order and connection selection are varied; those axes may not exist in this fixture.",
+        "suggested_fix": "Enumerate valid fixture reference/priority combinations and joint consistency. Separate the two-member corner fixture from the untrimmed primary fixture, or mark unavailable axes inapplicable."
+      }
+    ],
+    "measurement_definitions": [
+      {
+        "quantity": "untrimmed axis length, guide endpoints and bounding box coordinates",
+        "unit": "mm",
+        "tolerance": "absolute 0.01 mm"
+      },
+      {
+        "quantity": "volume versus section area times axis length",
+        "unit": "mm^3",
+        "tolerance": "max(1 mm^3, 0.01% of control volume)"
+      },
+      {
+        "quantity": "center-of-mass coordinates",
+        "unit": "mm",
+        "tolerance": "absolute 0.01 mm per coordinate"
+      },
+      {
+        "quantity": "body count and rebuild errors",
+        "unit": "count",
+        "tolerance": "0; compare body count with healthy control and require zero rebuild errors"
+      }
+    ]
+  },
+  "family:structure:secondary-member": {
+    "verdict": "needs_fix",
+    "findings": [
+      {
+        "field": "holdout.values",
+        "severity": "P1",
+        "issue": "270° extrapolates the examples' 0°, 90° and 180°.",
+        "suggested_fix": "Reserve a non-extrapolated angle, e.g. 237° within proposed bounds."
+      },
+      {
+        "field": "saved_observations, reopened_observations",
+        "severity": "P1",
+        "issue": "station, endpoints, axis length and body geometry lack numeric tolerances. The converted output is not explicitly measured between two healthy native control measurements.",
+        "suggested_fix": "Declare quantitative tolerances, compare source and converted output in a fresh target-application process, measure native controls before and after the candidate and discard the batch if either control fails."
+      },
+      {
+        "field": "driving_edit, recompute, restore",
+        "severity": "P1",
+        "issue": "The edit is not explicitly targeted at the converted output, comparison is requested before rebuild, and numerical before/after/restored acceptance is unspecified.",
+        "suggested_fix": "On the converted output record support spacing and secondary endpoints; increase spacing 20 mm, rebuild and compare the untrimmed length and endpoints to the independently edited native control, then restore and rebuild to baseline."
+      },
+      {
+        "field": "invalid, expected_refusal",
+        "severity": "P2",
+        "issue": "The first guide is missing, but why_invalid says the second. A selection refusal before feature creation does not exercise a persisted broken reference or conversion refusal.",
+        "suggested_fix": "Correct the reference identity; distinguish observable authoring rejection from a persisted broken scoped reference that conversion refuses without partial success, comparing an otherwise healthy control."
+      },
+      {
+        "field": "controls, setup",
+        "severity": "P2",
+        "issue": "Reference pairs and trim order have null bounds without fully enumerated finite allowed domains. Station fraction has no defined origin or direction for reversed guides.",
+        "suggested_fix": "Enumerate valid fixture reference/priority combinations and joint consistency. Define station from the first selected guide's named start to end and specify the supporting guides and endpoints for each orientation."
+      }
+    ],
+    "measurement_definitions": [
+      {
+        "quantity": "support-axis separation, secondary length and endpoint coordinates",
+        "unit": "mm",
+        "tolerance": "absolute 0.01 mm"
+      },
+      {
+        "quantity": "station fraction",
+        "unit": "dimensionless",
+        "tolerance": "absolute 0.0001"
+      },
+      {
+        "quantity": "volume",
+        "unit": "mm^3",
+        "tolerance": "max(1 mm^3, 0.01% of control volume)"
+      },
+      {
+        "quantity": "center-of-mass coordinates",
+        "unit": "mm",
+        "tolerance": "absolute 0.01 mm per coordinate"
+      },
+      {
+        "quantity": "body count and rebuild errors",
+        "unit": "count",
+        "tolerance": "0; compare body count with healthy control and require zero rebuild errors"
+      }
+    ]
+  },
+  "family:structure:corner-management": {
+    "verdict": "needs_fix",
+    "findings": [
+      {
+        "field": "holdout.values",
+        "severity": "P1",
+        "issue": "270° extrapolates the examples' 0°, 90° and 180°.",
+        "suggested_fix": "Reserve a non-extrapolated angle, e.g. 237° within proposed bounds."
+      },
+      {
+        "field": "saved_observations, reopened_observations",
+        "severity": "P1",
+        "issue": "gap, overlap and end-face geometry lack numeric tolerances. The converted output is not explicitly measured between two healthy native control measurements.",
+        "suggested_fix": "Declare quantitative tolerances, compare source and converted output in a fresh target-application process, measure native controls before and after the candidate and discard the batch if either control fails."
+      },
+      {
+        "field": "driving_edit, recompute, restore",
+        "severity": "P1",
+        "issue": "The edit is not explicitly targeted at the converted output, comparison is requested before rebuild, and numerical before/after/restored acceptance is unspecified.",
+        "suggested_fix": "Measure the converted corner baseline, edit its gap by +1 mm, rebuild and measure, restore the original value and rebuild to baseline, comparing a separately edited native control."
+      },
+      {
+        "field": "invalid, expected_refusal",
+        "severity": "P2",
+        "issue": "The first guide is missing, but why_invalid says the second. A selection refusal before feature creation does not exercise a persisted broken reference or conversion refusal.",
+        "suggested_fix": "Correct the reference identity; distinguish observable authoring rejection from a persisted broken scoped reference that conversion refuses without partial success, comparing an otherwise healthy control."
+      },
+      {
+        "field": "controls, setup",
+        "severity": "P2",
+        "issue": "Reference pairs and trim order have null bounds without fully enumerated finite allowed domains. Minimum end-face separation need not equal nominal gap for every trim type or intersecting geometry.",
+        "suggested_fix": "Enumerate valid fixture reference/priority combinations and joint consistency. Define the specific trim configuration and face pair used for the gap measurement; leave unsupported trim modes unverified."
+      }
+    ],
+    "measurement_definitions": [
+      {
+        "quantity": "defined face-pair separation and member endpoints",
+        "unit": "mm",
+        "tolerance": "absolute 0.01 mm"
+      },
+      {
+        "quantity": "interference volume in the proposed non-overlap control",
+        "unit": "mm^3",
+        "tolerance": "at most 1 mm^3"
+      },
+      {
+        "quantity": "total volume",
+        "unit": "mm^3",
+        "tolerance": "max(1 mm^3, 0.01% of control volume)"
+      },
+      {
+        "quantity": "center-of-mass coordinates",
+        "unit": "mm",
+        "tolerance": "absolute 0.01 mm per coordinate"
+      },
+      {
+        "quantity": "body count and rebuild errors",
+        "unit": "count",
+        "tolerance": "0; compare body count with healthy control and require zero rebuild errors"
+      }
+    ]
+  },
+  "family:structure:member-split": {
+    "verdict": "needs_fix",
+    "findings": [
+      {
+        "field": "holdout.values",
+        "severity": "P1",
+        "issue": "270° extrapolates the examples' 0°, 90° and 180°.",
+        "suggested_fix": "Reserve a non-extrapolated angle, e.g. 237° within proposed bounds."
+      },
+      {
+        "field": "saved_observations, reopened_observations",
+        "severity": "P1",
+        "issue": "split position, segment lengths and areas lack numeric tolerances. The converted output is not explicitly measured between two healthy native control measurements.",
+        "suggested_fix": "Declare quantitative tolerances, compare source and converted output in a fresh target-application process, measure native controls before and after the candidate and discard the batch if either control fails."
+      },
+      {
+        "field": "driving_edit, recompute, restore",
+        "severity": "P1",
+        "issue": "The edit is not explicitly targeted at the converted output, comparison is requested before rebuild, and numerical before/after/restored acceptance is unspecified.",
+        "suggested_fix": "On the converted output move the split reference 10 mm toward its named end, rebuild and verify one segment grows and the other shrinks by 10 mm while their total is fixed; restore and rebuild to baseline, comparing an independently edited native control."
+      },
+      {
+        "field": "invalid, expected_refusal",
+        "severity": "P2",
+        "issue": "The first guide is missing, but why_invalid says the second. A selection refusal before feature creation does not exercise a persisted broken reference or conversion refusal.",
+        "suggested_fix": "Correct the reference identity; distinguish observable authoring rejection from a persisted broken scoped reference that conversion refuses without partial success, comparing an otherwise healthy control."
+      },
+      {
+        "field": "controls, setup",
+        "severity": "P2",
+        "issue": "Reference pairs and trim order have null bounds without fully enumerated finite allowed domains. The direction of split fraction and the direction of the 10 mm split-reference move are unspecified for reversed guides.",
+        "suggested_fix": "Enumerate valid fixture reference/priority combinations and joint consistency. Define the fraction from the first guide's named start to end and identify the reference and direction of the edit."
+      }
+    ],
+    "measurement_definitions": [
+      {
+        "quantity": "split location, segment lengths and their sum",
+        "unit": "mm",
+        "tolerance": "absolute 0.01 mm"
+      },
+      {
+        "quantity": "section area",
+        "unit": "mm^2",
+        "tolerance": "absolute 0.1 mm^2"
+      },
+      {
+        "quantity": "total volume",
+        "unit": "mm^3",
+        "tolerance": "max(1 mm^3, 0.01% of control volume)"
+      },
+      {
+        "quantity": "center-of-mass coordinates",
+        "unit": "mm",
+        "tolerance": "absolute 0.01 mm per coordinate"
+      },
+      {
+        "quantity": "body count and rebuild errors",
+        "unit": "count",
+        "tolerance": "0; compare body count with healthy control and require zero rebuild errors"
+      }
+    ]
+  },
+  "family:structure:member-pattern": {
+    "verdict": "needs_fix",
+    "findings": [
+      {
+        "field": "holdout.values",
+        "severity": "P1",
+        "issue": "270° extrapolates 0°, 90° and 180°; instance count 5 extrapolates the 2, 3, 4 example ladder.",
+        "suggested_fix": "Reserve a non-extrapolated angle, e.g. 237° within proposed bounds. Redesign the example counts and proposed domain to reserve a count that is not an extrapolation."
+      },
+      {
+        "field": "saved_observations, reopened_observations",
+        "severity": "P1",
+        "issue": "pitch, instance offsets, sections and seed length lack numeric tolerances. The converted output is not explicitly measured between two healthy native control measurements.",
+        "suggested_fix": "Declare quantitative tolerances, compare source and converted output in a fresh target-application process, measure native controls before and after the candidate and discard the batch if either control fails."
+      },
+      {
+        "field": "driving_edit, recompute, restore",
+        "severity": "P1",
+        "issue": "The edit is not explicitly targeted at the converted output, comparison is requested before rebuild, and numerical before/after/restored acceptance is unspecified.",
+        "suggested_fix": "On the converted output record pitch and instance coordinates, increase the perpendicular edge by 20 mm, rebuild and verify +4 mm pitch and k×4 mm instance offset changes; restore and rebuild to baseline, comparing an independently edited native control."
+      },
+      {
+        "field": "invalid, expected_refusal",
+        "severity": "P2",
+        "issue": "The first guide is missing, but why_invalid says the second. A selection refusal before feature creation does not exercise a persisted broken reference or conversion refusal.",
+        "suggested_fix": "Correct the reference identity; distinguish observable authoring rejection from a persisted broken scoped reference that conversion refuses without partial success, comparing an otherwise healthy control."
+      },
+      {
+        "field": "controls, setup",
+        "severity": "P2",
+        "issue": "Reference pairs and trim order have null bounds without fully enumerated finite allowed domains. Pattern direction is only specified as normal to the seed, not toward the opposite edge, and an initial pitch of one fifth does not establish a persistent expression.",
+        "suggested_fix": "Enumerate valid fixture reference/priority combinations and joint consistency. Define direction toward the opposite edge for every seed and explicitly retain the pitch expression during edits."
+      }
+    ],
+    "measurement_definitions": [
+      {
+        "quantity": "pitch, instance offsets and seed length",
+        "unit": "mm",
+        "tolerance": "absolute 0.01 mm"
+      },
+      {
+        "quantity": "instance count",
+        "unit": "count",
+        "tolerance": "0; exact"
+      },
+      {
+        "quantity": "total volume",
+        "unit": "mm^3",
+        "tolerance": "max(1 mm^3, 0.01% of control volume)"
+      },
+      {
+        "quantity": "center-of-mass coordinates",
+        "unit": "mm",
+        "tolerance": "absolute 0.01 mm per coordinate"
+      },
+      {
+        "quantity": "body count and rebuild errors",
+        "unit": "count",
+        "tolerance": "0; compare body count with healthy control and require zero rebuild errors"
+      }
+    ]
+  },
+  "family:structure:connection-element": {
+    "verdict": "needs_fix",
+    "findings": [
+      {
+        "field": "holdout.values",
+        "severity": "P1",
+        "issue": "270° extrapolates the examples' 0°, 90° and 180°.",
+        "suggested_fix": "Reserve a non-extrapolated angle, e.g. 237° within proposed bounds."
+      },
+      {
+        "field": "saved_observations, reopened_observations",
+        "severity": "P1",
+        "issue": "plate dimensions, position, volume and attachment lack numeric tolerances. The converted output is not explicitly measured between two healthy native control measurements.",
+        "suggested_fix": "Declare quantitative tolerances, compare source and converted output in a fresh target-application process, measure native controls before and after the candidate and discard the batch if either control fails."
+      },
+      {
+        "field": "driving_edit, recompute, restore",
+        "severity": "P1",
+        "issue": "The edit is not explicitly targeted at the converted output, comparison is requested before rebuild, and numerical before/after/restored acceptance is unspecified.",
+        "suggested_fix": "On the converted output record thickness and isolated plate volume, add 1 mm and rebuild; an uncut 30×30 mm plate should gain 900 mm³. Restore and rebuild to baseline and compare an independently edited native control."
+      },
+      {
+        "field": "invalid, expected_refusal",
+        "severity": "P2",
+        "issue": "The first guide is missing, but why_invalid says the second. A selection refusal before feature creation does not exercise a persisted broken reference or conversion refusal.",
+        "suggested_fix": "Correct the reference identity; distinguish observable authoring rejection from a persisted broken scoped reference that conversion refuses without partial success, comparing an otherwise healthy control."
+      },
+      {
+        "field": "controls, setup",
+        "severity": "P2",
+        "issue": "Reference pairs and trim order have null bounds without fully enumerated finite allowed domains. The proposed square plate is not established as a native connection element preserving both member references; a generic solid would not demonstrate this scope.",
+        "suggested_fix": "Enumerate valid fixture reference/priority combinations and joint consistency. Keep plate and feature type hypothetical, specify how native connection identity and references will be established, and do not count a generic unrelated solid as the scoped feature."
+      }
+    ],
+    "measurement_definitions": [
+      {
+        "quantity": "plate dimensions, position and joint offsets",
+        "unit": "mm",
+        "tolerance": "absolute 0.01 mm"
+      },
+      {
+        "quantity": "isolated plate and total volume",
+        "unit": "mm^3",
+        "tolerance": "max(1 mm^3, 0.01% of control volume)"
+      },
+      {
+        "quantity": "center-of-mass coordinates",
+        "unit": "mm",
+        "tolerance": "absolute 0.01 mm per coordinate"
+      },
+      {
+        "quantity": "body count and rebuild errors",
+        "unit": "count",
+        "tolerance": "0; compare body count with healthy control and require zero rebuild errors"
+      }
+    ]
+  },
+  "family:structure:structure-system-folder": {
+    "verdict": "needs_fix",
+    "findings": [
+      {
+        "field": "holdout.values",
+        "severity": "P1",
+        "issue": "270° extrapolates 0°, 90° and 180°; member count 4 extrapolates the 1, 2, 3 example ladder.",
+        "suggested_fix": "Reserve a non-extrapolated angle, e.g. 237° within proposed bounds. Redesign the example counts and proposed domain to reserve a count that is not an extrapolation."
+      },
+      {
+        "field": "saved_observations, reopened_observations",
+        "severity": "P1",
+        "issue": "ordered membership, child geometry and body count lack numeric tolerances. The converted output is not explicitly measured between two healthy native control measurements.",
+        "suggested_fix": "Declare quantitative tolerances, compare source and converted output in a fresh target-application process, measure native controls before and after the candidate and discard the batch if either control fails."
+      },
+      {
+        "field": "driving_edit, recompute, restore",
+        "severity": "P1",
+        "issue": "The edit is not explicitly targeted at the converted output, comparison is requested before rebuild, and numerical before/after/restored acceptance is unspecified.",
+        "suggested_fix": "On the converted output record folder membership and selected child length, edit its guide +20 mm, rebuild and compare the child and independent children; restore and rebuild to baseline, comparing an independently edited native control."
+      },
+      {
+        "field": "invalid, expected_refusal",
+        "severity": "P2",
+        "issue": "The first guide is missing, but why_invalid says the second. A selection refusal before feature creation does not exercise a persisted broken reference or conversion refusal.",
+        "suggested_fix": "Correct the reference identity; distinguish observable authoring rejection from a persisted broken scoped reference that conversion refuses without partial success, comparing an otherwise healthy control."
+      },
+      {
+        "field": "controls, setup",
+        "severity": "P2",
+        "issue": "Reference pairs and trim order have null bounds without fully enumerated finite allowed domains. The parallel-member fixture assigns a corner priority and two-member connection even to its one-member baseline.",
+        "suggested_fix": "Enumerate valid fixture reference/priority combinations and joint consistency. Separate applicable folder axes from child/corner fixtures, and do not assert a corner or connection when no such fixture exists."
+      }
+    ],
+    "measurement_definitions": [
+      {
+        "quantity": "ordered folder child identities and count",
+        "unit": "identity and count",
+        "tolerance": "0; exact sequence and membership"
+      },
+      {
+        "quantity": "selected and independent child axis lengths and endpoints",
+        "unit": "mm",
+        "tolerance": "absolute 0.01 mm"
+      },
+      {
+        "quantity": "total volume",
+        "unit": "mm^3",
+        "tolerance": "max(1 mm^3, 0.01% of control volume)"
+      },
+      {
+        "quantity": "center-of-mass coordinates",
+        "unit": "mm",
+        "tolerance": "absolute 0.01 mm per coordinate"
+      },
+      {
+        "quantity": "body count and rebuild errors",
+        "unit": "count",
+        "tolerance": "0; compare body count with healthy control and require zero rebuild errors"
+      }
+    ]
+  }
+}

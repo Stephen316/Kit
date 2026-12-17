@@ -1,0 +1,417 @@
+{
+  "_meta": {
+    "family": "family:configuration",
+    "source_revision": "aeccd708818bce5b566d24926e7d8e5df073d6c1",
+    "author": "hoplite"
+  },
+  "family:configuration:configuration": {
+    "controls": {
+      "base_width": {
+        "type": "real",
+        "min": 20,
+        "max": 100,
+        "unit": "mm"
+      },
+      "variant_width": {
+        "type": "real",
+        "min": 25,
+        "max": 120,
+        "unit": "mm"
+      }
+    },
+    "base": {
+      "base_width": 31,
+      "variant_width": 71
+    },
+    "constraints": [
+      {
+        "expr": "base_width != variant_width",
+        "source": "/family:configuration:configuration/setup/6"
+      },
+      {
+        "expr": "variant_width <= 115",
+        "source": "/family:configuration:configuration/setup/6"
+      },
+      {
+        "expr": "variant_width + 5 != base_width",
+        "source": "/family:configuration:configuration/setup/6"
+      }
+    ],
+    "fixed": {
+      "rectangle_height_mm": 19,
+      "cut_radius_mm": 2,
+      "boss_depth_mm": 11,
+      "cut_suppressed": true
+    },
+    "variation_controls": [
+      "base_width",
+      "variant_width"
+    ],
+    "notes": "Bounds and capabilities are proposed research inputs, not verified vendor limits; fixture and observations remain subject to the draft protocol. Reference ownership, dependencies and native capability cannot be expressed in the linear constraint grammar; see setup and invalid fixture."
+  },
+  "family:configuration:derived-configuration": {
+    "controls": {
+      "base_width": {
+        "type": "real",
+        "min": 20,
+        "max": 100,
+        "unit": "mm"
+      },
+      "variant_width": {
+        "type": "real",
+        "min": 25,
+        "max": 120,
+        "unit": "mm"
+      }
+    },
+    "base": {
+      "base_width": 31,
+      "variant_width": 71
+    },
+    "constraints": [
+      {
+        "expr": "base_width != variant_width",
+        "source": "/family:configuration:derived-configuration/setup/6"
+      },
+      {
+        "expr": "base_width <= 95",
+        "source": "/family:configuration:derived-configuration/setup/6"
+      },
+      {
+        "expr": "base_width + 5 != variant_width",
+        "source": "/family:configuration:derived-configuration/setup/6"
+      },
+      {
+        "expr": "variant_width <= 115",
+        "source": "/family:configuration:derived-configuration/setup/6"
+      },
+      {
+        "expr": "variant_width + 5 != base_width + 5",
+        "source": "/family:configuration:derived-configuration/setup/6"
+      }
+    ],
+    "fixed": {
+      "rectangle_height_mm": 19,
+      "cut_radius_mm": 2,
+      "boss_depth_mm": 11,
+      "cut_suppressed": true
+    },
+    "variation_controls": [
+      "base_width",
+      "variant_width"
+    ],
+    "notes": "Bounds and capabilities are proposed research inputs, not verified vendor limits; fixture and observations remain subject to the draft protocol. Reference ownership, dependencies and native capability cannot be expressed in the linear constraint grammar; see setup and invalid fixture."
+  },
+  "family:configuration:design-table": {
+    "controls": {
+      "base_width": {
+        "type": "real",
+        "min": 20,
+        "max": 100,
+        "unit": "mm"
+      },
+      "variant_width": {
+        "type": "real",
+        "min": 25,
+        "max": 120,
+        "unit": "mm"
+      }
+    },
+    "base": {
+      "base_width": 31,
+      "variant_width": 71
+    },
+    "constraints": [
+      {
+        "expr": "base_width != variant_width",
+        "source": "/family:configuration:design-table/setup/7"
+      },
+      {
+        "expr": "variant_width <= 115",
+        "source": "/family:configuration:design-table/setup/7"
+      },
+      {
+        "expr": "variant_width + 5 != base_width",
+        "source": "/family:configuration:design-table/setup/7"
+      }
+    ],
+    "fixed": {
+      "rectangle_height_mm": 19,
+      "cut_radius_mm": 2,
+      "boss_depth_mm": 11,
+      "cut_suppressed": true
+    },
+    "variation_controls": [
+      "base_width",
+      "variant_width"
+    ],
+    "notes": "Bounds and capabilities are proposed research inputs, not verified vendor limits; fixture and observations remain subject to the draft protocol. Reference ownership, dependencies and native capability cannot be expressed in the linear constraint grammar; see setup and invalid fixture."
+  },
+  "family:configuration:configuration-table": {
+    "controls": {
+      "base_width": {
+        "type": "real",
+        "min": 20,
+        "max": 100,
+        "unit": "mm"
+      },
+      "variant_width": {
+        "type": "real",
+        "min": 25,
+        "max": 120,
+        "unit": "mm"
+      }
+    },
+    "base": {
+      "base_width": 31,
+      "variant_width": 71
+    },
+    "constraints": [
+      {
+        "expr": "base_width != variant_width",
+        "source": "/family:configuration:configuration-table/setup/6"
+      },
+      {
+        "expr": "variant_width <= 115",
+        "source": "/family:configuration:configuration-table/setup/6"
+      },
+      {
+        "expr": "variant_width + 5 != base_width",
+        "source": "/family:configuration:configuration-table/setup/6"
+      }
+    ],
+    "fixed": {
+      "rectangle_height_mm": 19,
+      "cut_radius_mm": 2,
+      "boss_depth_mm": 11,
+      "cut_suppressed": true
+    },
+    "variation_controls": [
+      "base_width",
+      "variant_width"
+    ],
+    "notes": "Bounds and capabilities are proposed research inputs, not verified vendor limits; fixture and observations remain subject to the draft protocol. Reference ownership, dependencies and native capability cannot be expressed in the linear constraint grammar; see setup and invalid fixture."
+  },
+  "family:configuration:global-variable": {
+    "controls": {
+      "width": {
+        "type": "real",
+        "min": 20,
+        "max": 100,
+        "unit": "mm"
+      }
+    },
+    "base": {
+      "width": 31
+    },
+    "constraints": [
+      {
+        "expr": "width <= 95",
+        "source": "/family:configuration:global-variable/setup/6"
+      }
+    ],
+    "fixed": {
+      "rectangle_height_mm": 19,
+      "cut_radius_mm": 2,
+      "boss_depth_mm": 11,
+      "cut_suppressed": true
+    },
+    "variation_controls": [
+      "width"
+    ],
+    "notes": "Bounds and capabilities are proposed research inputs, not verified vendor limits; fixture and observations remain subject to the draft protocol. Reference ownership, dependencies and native capability cannot be expressed in the linear constraint grammar; see setup and invalid fixture."
+  },
+  "family:configuration:equation": {
+    "controls": {
+      "width": {
+        "type": "real",
+        "min": 20,
+        "max": 100,
+        "unit": "mm"
+      },
+      "divisor": {
+        "type": "integer",
+        "min": 2,
+        "max": 8,
+        "unit": "dimensionless"
+      }
+    },
+    "base": {
+      "width": 31,
+      "divisor": 4
+    },
+    "constraints": [
+      {
+        "expr": "width <= 95",
+        "source": "/family:configuration:equation/setup/6"
+      }
+    ],
+    "fixed": {
+      "rectangle_height_mm": 19,
+      "cut_radius_mm": 2,
+      "cut_suppressed": true
+    },
+    "variation_controls": [
+      "width",
+      "divisor"
+    ],
+    "notes": "Bounds and capabilities are proposed research inputs, not verified vendor limits; fixture and observations remain subject to the draft protocol. Reference ownership, dependencies and native capability cannot be expressed in the linear constraint grammar; see setup and invalid fixture. Boss depth equals width divided by divisor; division by a control is outside the constraint grammar."
+  },
+  "family:configuration:dimension-link": {
+    "controls": {
+      "width": {
+        "type": "real",
+        "min": 20,
+        "max": 100,
+        "unit": "mm"
+      }
+    },
+    "base": {
+      "width": 31
+    },
+    "constraints": [
+      {
+        "expr": "width <= 95",
+        "source": "/family:configuration:dimension-link/setup/6"
+      }
+    ],
+    "fixed": {
+      "rectangle_height_mm": 19,
+      "cut_radius_mm": 2,
+      "cut_suppressed": true
+    },
+    "variation_controls": [
+      "width"
+    ],
+    "notes": "Bounds and capabilities are proposed research inputs, not verified vendor limits; fixture and observations remain subject to the draft protocol. Reference ownership, dependencies and native capability cannot be expressed in the linear constraint grammar; see setup and invalid fixture. Boss depth is linked to width; the linked owner is not a separate control."
+  },
+  "family:configuration:configuration-specific-parameter": {
+    "controls": {
+      "base_width": {
+        "type": "real",
+        "min": 20,
+        "max": 100,
+        "unit": "mm"
+      },
+      "variant_width": {
+        "type": "real",
+        "min": 25,
+        "max": 120,
+        "unit": "mm"
+      }
+    },
+    "base": {
+      "base_width": 31,
+      "variant_width": 71
+    },
+    "constraints": [
+      {
+        "expr": "base_width != variant_width",
+        "source": "/family:configuration:configuration-specific-parameter/setup/6"
+      },
+      {
+        "expr": "variant_width <= 115",
+        "source": "/family:configuration:configuration-specific-parameter/setup/6"
+      },
+      {
+        "expr": "variant_width + 5 != base_width",
+        "source": "/family:configuration:configuration-specific-parameter/setup/6"
+      }
+    ],
+    "fixed": {
+      "rectangle_height_mm": 19,
+      "cut_radius_mm": 2,
+      "boss_depth_mm": 11,
+      "cut_suppressed": true
+    },
+    "variation_controls": [
+      "base_width",
+      "variant_width"
+    ],
+    "notes": "Bounds and capabilities are proposed research inputs, not verified vendor limits; fixture and observations remain subject to the draft protocol. Reference ownership, dependencies and native capability cannot be expressed in the linear constraint grammar; see setup and invalid fixture."
+  },
+  "family:configuration:configuration-specific-suppression": {
+    "controls": {
+      "width": {
+        "type": "real",
+        "min": 20,
+        "max": 100,
+        "unit": "mm"
+      },
+      "suppression_mask": {
+        "type": "integer",
+        "min": 0,
+        "max": 3,
+        "unit": "bitmask"
+      }
+    },
+    "base": {
+      "width": 31,
+      "suppression_mask": 1
+    },
+    "constraints": [],
+    "fixed": {
+      "rectangle_height_mm": 19,
+      "cut_radius_mm": 2,
+      "boss_depth_mm": 11
+    },
+    "variation_controls": [
+      "width",
+      "suppression_mask"
+    ],
+    "notes": "Bounds and capabilities are proposed research inputs, not verified vendor limits; fixture and observations remain subject to the draft protocol. Reference ownership, dependencies and native capability cannot be expressed in the linear constraint grammar; see setup and invalid fixture."
+  },
+  "family:configuration:design-study": {
+    "controls": {
+      "lower_width": {
+        "type": "real",
+        "min": 20,
+        "max": 60,
+        "unit": "mm"
+      },
+      "upper_width": {
+        "type": "real",
+        "min": 20,
+        "max": 110,
+        "unit": "mm"
+      },
+      "sample_count": {
+        "type": "integer",
+        "min": 2,
+        "max": 10,
+        "unit": "count"
+      }
+    },
+    "base": {
+      "lower_width": 31,
+      "upper_width": 79,
+      "sample_count": 3
+    },
+    "constraints": [
+      {
+        "expr": "lower_width < upper_width",
+        "source": "/family:configuration:design-study/setup/7"
+      },
+      {
+        "expr": "lower_width + 2 <= 60",
+        "source": "/family:configuration:design-study/setup/7"
+      },
+      {
+        "expr": "lower_width + 2 < upper_width",
+        "source": "/family:configuration:design-study/setup/7"
+      }
+    ],
+    "fixed": {
+      "rectangle_height_mm": 19,
+      "cut_radius_mm": 2,
+      "boss_depth_mm": 11,
+      "cut_suppressed": true
+    },
+    "variation_controls": [
+      "lower_width",
+      "upper_width",
+      "sample_count"
+    ],
+    "notes": "Bounds and capabilities are proposed research inputs, not verified vendor limits; fixture and observations remain subject to the draft protocol. Reference ownership, dependencies and native capability cannot be expressed in the linear constraint grammar; see setup and invalid fixture."
+  }
+}

@@ -1,0 +1,137 @@
+{
+  "_meta":{"family":"family:custom","reviewed_file":"/tmp/recipe-drafts/custom.draft.json","inspected_revision":"218701b09e38ac8832d59273a0183dc17b3a5c55","reviewer":"Hoplite independent custom-family reviewer"},
+  "family:custom:library-feature":{
+    "verdict":"needs_fix",
+    "findings":[
+      {"field":"driving_edit / recompute / restore","severity":"P1","issue":"The edit starts on an unspecified healthy saved case, so source-only success could be mistaken for converted-output acceptance.","suggested_fix":"Open the offline-converted output in the target application, record radius x, edit to x+1 mm, rebuild and measure, restore x, rebuild, save and reopen that same output; compare with source and controls."},
+      {"field":"saved_observations / reopened_observations / recompute / restore","severity":"P1","issue":"Body count, volume and dimensions lack numeric tolerances; centre of mass, surface area and bounding box are not measured.","suggested_fix":"Apply the proposed definitions at original, reopened, edited and restored states in a declared coordinate frame. Predict 16000-4πx² mm³ initially and 16000-4π(x+1)² mm³ after the edit, and compare against native source measurements."},
+      {"field":"setup / reopened_observations","severity":"P1","issue":"A separately reopened healthy control is mentioned, but control-before, fresh-process candidate, control-after order and batch invalidation are absent.","suggested_fix":"Measure a known-good vendor control immediately before and after each candidate batch, open the converted candidate in a fresh target-app process, and discard the batch if either control fails. Retain both results and load/rebuild diagnostics."}
+    ],
+    "measurement_definitions":[
+      {"quantity":"solid bodies","unit":"count","tolerance":0,"expected":1},
+      {"quantity":"cut radius and depth","unit":"mm","tolerance":0.0001,"expected":"radius x then x+1 then x; depth 4"},
+      {"quantity":"solid volume","unit":"mm³","tolerance":0.01,"expected":"16000-4πr² for measured radius r"},
+      {"quantity":"centre of mass and each bounding-box coordinate in the same declared model frame","unit":"mm","tolerance":0.0001,"expected":"match corresponding native source or independently predicted edited state"},
+      {"quantity":"surface area","unit":"mm²","tolerance":0.01,"expected":"match corresponding native source or independently predicted edited state"},
+      {"quantity":"owner/reference identity and rebuild/error state","unit":"exact semantic match","tolerance":0,"expected":"same resolved owner; no new load or rebuild error"}
+    ]
+  },
+  "family:custom:macro-feature":{
+    "verdict":"needs_fix",
+    "findings":[
+      {"field":"driving_edit / recompute / restore","severity":"P1","issue":"The edit is specified for a healthy saved case rather than the reopened converted output, allowing source-only editing to masquerade as conversion acceptance.","suggested_fix":"Open the converted output in the target app; record radius x and node/provider/face, edit to x+1 mm, rebuild and measure, restore x, rebuild, save and reopen that same output."},
+      {"field":"saved_observations / reopened_observations / recompute / restore","severity":"P1","issue":"Volume and radius have no numeric tolerances, and centre of mass, surface area and bounding box are missing.","suggested_fix":"Apply the definitions below in all states against the native source. Predict 16000+2πx² mm³ before and 16000+2π(x+1)² mm³ after edit, and verify restoration."},
+      {"field":"setup / reopened_observations","severity":"P1","issue":"The recipe does not bracket a fresh-process converted candidate with a known-good vendor control before and after, or discard a failed-control batch.","suggested_fix":"Record both target-app control measurements around each candidate batch, open the converted candidate in a fresh process, and invalidate the batch if either control fails."}
+    ],
+    "measurement_definitions":[
+      {"quantity":"solid bodies","unit":"count","tolerance":0,"expected":1},
+      {"quantity":"boss radius and height","unit":"mm","tolerance":0.0001,"expected":"radius x then x+1 then x; height 2"},
+      {"quantity":"solid volume","unit":"mm³","tolerance":0.01,"expected":"16000+2πr² for measured radius r"},
+      {"quantity":"centre of mass and each bounding-box coordinate in the same declared model frame","unit":"mm","tolerance":0.0001,"expected":"match corresponding native source or independently predicted edited state"},
+      {"quantity":"surface area","unit":"mm²","tolerance":0.01,"expected":"match corresponding native source or independently predicted edited state"},
+      {"quantity":"node, provider, face reference and diagnostics","unit":"exact semantic match","tolerance":0,"expected":"same resolved identities; no new load or rebuild error"}
+    ]
+  },
+  "family:custom:third-party-feature":{
+    "verdict":"needs_fix",
+    "findings":[
+      {"field":"driving_edit / recompute / restore","severity":"P1","issue":"Editing a healthy saved case is not explicitly editing the converted file; source-only success cannot establish a live converted provider feature.","suggested_fix":"Open the converted output in the target app, record radius x and the resolved feature/provider/face, change to x+1 mm, rebuild and measure, restore x, rebuild and reopen the saved converted output."},
+      {"field":"saved_observations / reopened_observations / recompute / restore","severity":"P1","issue":"Volume and radius lack quantitative tolerances, while centre of mass, surface area and bounding box are not requested.","suggested_fix":"Apply the proposed definitions to original, edited and restored states. Compare to native source and predict 16000+2πx² and 16000+2π(x+1)² mm³ for original and edited radius."},
+      {"field":"setup / reopened_observations","severity":"P1","issue":"The healthy-control mention does not establish the before/after control sequence around the fresh-process converted candidate.","suggested_fix":"Measure a known-good vendor control before and after the batch, open the converted output in a fresh target-app process, and discard the batch if either control fails."}
+    ],
+    "measurement_definitions":[
+      {"quantity":"solid bodies","unit":"count","tolerance":0,"expected":1},
+      {"quantity":"boss radius and height","unit":"mm","tolerance":0.0001,"expected":"radius x then x+1 then x; height 2"},
+      {"quantity":"solid volume","unit":"mm³","tolerance":0.01,"expected":"16000+2πr² for measured radius r"},
+      {"quantity":"centre of mass and each bounding-box coordinate in the same declared model frame","unit":"mm","tolerance":0.0001,"expected":"match corresponding native source or independently predicted edited state"},
+      {"quantity":"surface area","unit":"mm²","tolerance":0.01,"expected":"match corresponding native source or independently predicted edited state"},
+      {"quantity":"node, provider, face reference and diagnostics","unit":"exact semantic match","tolerance":0,"expected":"same resolved identities; no new load or rebuild error"}
+    ]
+  },
+  "family:custom:custom-property-page":{
+    "verdict":"needs_fix",
+    "findings":[
+      {"field":"driving_edit / recompute / restore","severity":"P1","issue":"The page edit is directed at an unspecified healthy saved case, not the converted output; a property-only edit does not establish a live geometric driving dimension.","suggested_fix":"Open the converted output in the target app, submit x+1 through the page, rebuild and read back, restore x, rebuild, save and reopen. Separately edit a known base driving dimension 40→41 mm and back on that output; measure geometry and verify the property survives both rebuilds."},
+      {"field":"saved_observations / reopened_observations / recompute / restore","severity":"P1","issue":"No numeric tolerances are given for body count, volume or property, and centre of mass, surface area and bounding box are omitted.","suggested_fix":"Use the proposed definitions at source, saved/reopened, changed and restored states, including geometry after the separate driving edit; state the coordinate frame and compare with matching source/control."},
+      {"field":"setup / reopened_observations","severity":"P1","issue":"The healthy control is not measured before and after the fresh-process converted candidate and no failed-control batch rule is defined.","suggested_fix":"Measure a known-good vendor control before and after the candidate batch, open the converted candidate in a fresh target-app process and discard the batch if either control fails."},
+      {"field":"saved_observations / reopened_observations","severity":"P2","issue":"A missing or mismatched reopened page field is treated as failure even though setup says page state may be transient; document ownership and transient selection are also not distinguished.","suggested_fix":"Require the document property's value and actual document owner to persist; record page reconstruction, field initialization and current selection separately as unverified provider behavior, failing only an applicable persistence requirement."}
+    ],
+    "measurement_definitions":[
+      {"quantity":"document property value","unit":"integer","tolerance":0,"expected":"x, x+1, then x on the same document owner"},
+      {"quantity":"solid bodies","unit":"count","tolerance":0,"expected":1},
+      {"quantity":"base driving dimension","unit":"mm","tolerance":0.0001,"expected":"40, 41, then 40"},
+      {"quantity":"solid volume","unit":"mm³","tolerance":0.01,"expected":"16000 initially and restored; 16400 with one 40 mm base dimension increased to 41 mm"},
+      {"quantity":"centre of mass and each bounding-box coordinate in the same declared model frame","unit":"mm","tolerance":0.0001,"expected":"match source or independently predicted edited state"},
+      {"quantity":"surface area","unit":"mm²","tolerance":0.01,"expected":"match source or independently predicted edited state"},
+      {"quantity":"property name, owner, provider response and diagnostics","unit":"exact semantic match","tolerance":0,"expected":"same property and owner; no new load or rebuild error"}
+    ]
+  },
+  "family:custom:add-in-command":{
+    "verdict":"needs_fix",
+    "findings":[
+      {"field":"driving_edit / recompute / restore","severity":"P1","issue":"The command is run on an unspecified healthy saved case rather than the converted output; a document-property edit does not prove a parametric geometry edit.","suggested_fix":"Open the converted output in the target app, read property x, run the command for x+1, rebuild and read back, run it for x, rebuild, save and reopen. Separately change a base driving dimension 40→41 mm and back on that output, measuring geometry and preserving the property."},
+      {"field":"saved_observations / reopened_observations / recompute / restore","severity":"P1","issue":"Property and geometry observations lack numeric tolerances; centre of mass, bounding box and surface area are omitted.","suggested_fix":"Measure the definitions below in original, edited and restored states, using a common declared coordinate frame and comparison with matching native source/control."},
+      {"field":"setup / reopened_observations","severity":"P1","issue":"Healthy target-app controls are not specified on both sides of a converted candidate, nor is batch invalidation required after a control fails.","suggested_fix":"Measure one known-good vendor control before and after the batch, open the converted candidate in a fresh target-app process, and discard the batch on either control failure."}
+    ],
+    "measurement_definitions":[
+      {"quantity":"document property value","unit":"integer","tolerance":0,"expected":"x, x+1, then x on the same document owner"},
+      {"quantity":"solid bodies","unit":"count","tolerance":0,"expected":1},
+      {"quantity":"base driving dimension","unit":"mm","tolerance":0.0001,"expected":"40, 41, then 40"},
+      {"quantity":"solid volume","unit":"mm³","tolerance":0.01,"expected":"16000 initially and restored; 16400 with one 40 mm base dimension increased to 41 mm"},
+      {"quantity":"centre of mass and each bounding-box coordinate in the same declared model frame","unit":"mm","tolerance":0.0001,"expected":"match source or independently predicted edited state"},
+      {"quantity":"surface area","unit":"mm²","tolerance":0.01,"expected":"match source or independently predicted edited state"},
+      {"quantity":"property name, owner, command result and diagnostics","unit":"exact semantic match","tolerance":0,"expected":"same property and owner; no new load or rebuild error"}
+    ]
+  },
+  "family:custom:custom-attribute":{
+    "verdict":"needs_fix",
+    "findings":[
+      {"field":"driving_edit / recompute / restore","severity":"P1","issue":"The attribute edit may occur on the source rather than the converted output, and changing an integer attribute does not exercise driving geometry.","suggested_fix":"Open the converted output in the target app, edit face attribute x→x+1, rebuild and read back, restore x and rebuild, save and reopen. Also edit a known base dimension 40→41 mm and restore it on that output, checking geometry and that the attribute resolves to its intended face after each rebuild."},
+      {"field":"saved_observations / reopened_observations / recompute / restore","severity":"P1","issue":"Attribute and geometry comparisons lack numeric tolerances, and centre of mass, bounding box and surface area are omitted.","suggested_fix":"Apply the proposed quantitative definitions to source, converted, edited and restored states in a common coordinate frame; compare the resolved attribute owner separately."},
+      {"field":"setup / reopened_observations","severity":"P1","issue":"The control is only described as separately reopened, not measured before and after the fresh-process candidate with batch invalidation on failure.","suggested_fix":"Measure a known-good vendor control immediately before and after the batch, open the converted candidate in a fresh target-app process, and discard the batch if either control fails."}
+    ],
+    "measurement_definitions":[
+      {"quantity":"attribute instances and integer value","unit":"count / integer","tolerance":0,"expected":"one instance on the resolved top face; x, x+1, then x"},
+      {"quantity":"solid bodies","unit":"count","tolerance":0,"expected":1},
+      {"quantity":"base driving dimension","unit":"mm","tolerance":0.0001,"expected":"40, 41, then 40"},
+      {"quantity":"solid volume","unit":"mm³","tolerance":0.01,"expected":"16000 initially and restored; 16400 with one 40 mm base dimension increased to 41 mm"},
+      {"quantity":"centre of mass and each bounding-box coordinate in the same declared model frame","unit":"mm","tolerance":0.0001,"expected":"match source or independently predicted edited state"},
+      {"quantity":"surface area","unit":"mm²","tolerance":0.01,"expected":"match source or independently predicted edited state"},
+      {"quantity":"schema, resolved face owner and diagnostics","unit":"exact semantic match","tolerance":0,"expected":"same schema and intended face; no new load or rebuild error"}
+    ]
+  },
+  "family:custom:embedded-object":{
+    "verdict":"needs_fix",
+    "findings":[
+      {"field":"driving_edit / recompute / restore","severity":"P1","issue":"The object edit targets an unspecified healthy saved case, not the converted output, and changing a payload does not prove live parametric geometry.","suggested_fix":"Open the converted output in the target app, record object identity and payload, replace x ASCII A bytes with x+1, rebuild and read back, restore x, rebuild, save and reopen without executing untrusted content. Separately edit a base dimension 40→41 mm and restore it, measuring geometry and checking object bytes survive both rebuilds."},
+      {"field":"saved_observations / reopened_observations / recompute / restore","severity":"P1","issue":"Payload has an exact-hash concept but geometry observations lack numeric tolerances and omit centre of mass, surface area and bounding box.","suggested_fix":"Apply the definitions below to saved, reopened, edited and restored source/output states in a common coordinate frame; compare actual payload bytes and hash, not just length."},
+      {"field":"setup / reopened_observations","severity":"P1","issue":"The candidate is not bracketed by measured healthy controls, and no requirement invalidates the batch on control failure.","suggested_fix":"Measure a known-good vendor control before and after the batch, open the converted output in a fresh target-app process, and discard the batch if either control fails."}
+    ],
+    "measurement_definitions":[
+      {"quantity":"synthetic object payload length and content","unit":"bytes","tolerance":0,"expected":"exactly x, x+1, then x ASCII A bytes; matching SHA-256 at each state"},
+      {"quantity":"solid bodies","unit":"count","tolerance":0,"expected":1},
+      {"quantity":"base driving dimension","unit":"mm","tolerance":0.0001,"expected":"40, 41, then 40"},
+      {"quantity":"solid volume","unit":"mm³","tolerance":0.01,"expected":"16000 initially and restored; 16400 with one 40 mm base dimension increased to 41 mm"},
+      {"quantity":"centre of mass and each bounding-box coordinate in the same declared model frame","unit":"mm","tolerance":0.0001,"expected":"match source or independently predicted edited state"},
+      {"quantity":"surface area","unit":"mm²","tolerance":0.01,"expected":"match source or independently predicted edited state"},
+      {"quantity":"object identity, embedded-not-linked mode and diagnostics","unit":"exact semantic match","tolerance":0,"expected":"same embedded object; no new load or rebuild error"}
+    ]
+  },
+  "family:custom:third-party-storage":{
+    "verdict":"needs_fix",
+    "findings":[
+      {"field":"driving_edit / recompute / restore","severity":"P1","issue":"The storage edit is defined on an unspecified saved case, not the converted target document; editing storage bytes does not demonstrate a live geometry-driving parameter.","suggested_fix":"Open the converted output in the target app with the independent test provider, read its x-byte payload, replace with x+1 ASCII A bytes, rebuild and read back, restore x, rebuild, save and reopen. Separately change a base dimension 40→41 mm and back on that output, measuring geometry and confirming storage survives both rebuilds."},
+      {"field":"saved_observations / reopened_observations / recompute / restore","severity":"P1","issue":"Storage length/hash are identifiable, but geometry and count comparisons have no numeric tolerances and omit centre of mass, bounding box and surface area.","suggested_fix":"Apply the proposed definitions to source and output at saved, reopened, edited and restored states in the same coordinate frame; require exact bytes and provider/item identities."},
+      {"field":"setup / reopened_observations","severity":"P1","issue":"A healthy comparison is mentioned, but not measured before and after the converted-candidate batch with invalidation on failed control.","suggested_fix":"Measure a known-good vendor control before and after the batch, open the converted candidate in a fresh target-app process, and discard the batch if either control fails."}
+    ],
+    "measurement_definitions":[
+      {"quantity":"storage payload length and content","unit":"bytes","tolerance":0,"expected":"exactly x, x+1, then x ASCII A bytes; matching SHA-256 at each state"},
+      {"quantity":"solid bodies","unit":"count","tolerance":0,"expected":1},
+      {"quantity":"base driving dimension","unit":"mm","tolerance":0.0001,"expected":"40, 41, then 40"},
+      {"quantity":"solid volume","unit":"mm³","tolerance":0.01,"expected":"16000 initially and restored; 16400 with one 40 mm base dimension increased to 41 mm"},
+      {"quantity":"centre of mass and each bounding-box coordinate in the same declared model frame","unit":"mm","tolerance":0.0001,"expected":"match source or independently predicted edited state"},
+      {"quantity":"surface area","unit":"mm²","tolerance":0.01,"expected":"match source or independently predicted edited state"},
+      {"quantity":"provider, storage item, owner and diagnostics","unit":"exact semantic match","tolerance":0,"expected":"same provider and item; no new load or rebuild error"}
+    ]
+  }
+}

@@ -1,0 +1,345 @@
+{
+  "_meta": {
+    "family": "family:symbols",
+    "source_revision": "aeccd708818bce5b566d24926e7d8e5df073d6c1",
+    "author": "case constraint group 3"
+  },
+  "family:symbols:geometric-tolerance": {
+    "controls": {
+      "position_tolerance": {
+        "type": "real",
+        "min": 0.01,
+        "max": 1,
+        "unit": "mm"
+      }
+    },
+    "base": {
+      "position_tolerance": 0.12
+    },
+    "constraints": [],
+    "fixed": {
+      "block_mm": [
+        60,
+        40,
+        12
+      ],
+      "hole_center_mm": [
+        20,
+        20
+      ],
+      "sheet": "A3",
+      "hole_diameter_mm": 8,
+      "datum": "A"
+    },
+    "variation_controls": [
+      "position_tolerance"
+    ],
+    "notes": "Domains and fixtures are proposed research inputs, not measured vendor limits or evidence of native support."
+  },
+  "family:symbols:datum-feature-symbol": {
+    "controls": {
+      "datum_identifier": {
+        "type": "enum",
+        "values": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "E",
+          "F",
+          "G",
+          "H",
+          "I",
+          "J",
+          "K",
+          "L",
+          "M",
+          "N",
+          "O",
+          "P",
+          "Q",
+          "R",
+          "S",
+          "T",
+          "U",
+          "V",
+          "W",
+          "X",
+          "Y",
+          "Z"
+        ]
+      }
+    },
+    "base": {
+      "datum_identifier": "B"
+    },
+    "constraints": [],
+    "fixed": {
+      "block_mm": [
+        60,
+        40,
+        12
+      ],
+      "hole_center_mm": [
+        20,
+        20
+      ],
+      "sheet": "A3",
+      "hole_diameter_mm": 8,
+      "attachment": "top edge of front view"
+    },
+    "variation_controls": [
+      "datum_identifier"
+    ],
+    "notes": "Domains and fixtures are proposed research inputs, not measured vendor limits or evidence of native support. Identifier bounds 1–1 denote one uppercase character, not numeric bounds; the complete proposed A–Z domain is an enum."
+  },
+  "family:symbols:datum-target": {
+    "controls": {
+      "target_number": {
+        "type": "integer",
+        "min": 1,
+        "max": 20,
+        "unit": "integer"
+      }
+    },
+    "base": {
+      "target_number": 3
+    },
+    "constraints": [],
+    "fixed": {
+      "block_mm": [
+        60,
+        40,
+        12
+      ],
+      "hole_center_mm": [
+        20,
+        20
+      ],
+      "sheet": "A3",
+      "hole_diameter_mm": 8,
+      "datum": "A",
+      "target_type": "point"
+    },
+    "variation_controls": [
+      "target_number"
+    ],
+    "notes": "Domains and fixtures are proposed research inputs, not measured vendor limits or evidence of native support."
+  },
+  "family:symbols:surface-finish": {
+    "controls": {
+      "roughness_ra": {
+        "type": "real",
+        "min": 0.1,
+        "max": 10,
+        "unit": "µm"
+      }
+    },
+    "base": {
+      "roughness_ra": 0.8
+    },
+    "constraints": [],
+    "fixed": {
+      "block_mm": [
+        60,
+        40,
+        12
+      ],
+      "hole_center_mm": [
+        20,
+        20
+      ],
+      "sheet": "A3",
+      "hole_diameter_mm": 8,
+      "roughness_field": "Ra",
+      "attachment": "top block edge"
+    },
+    "variation_controls": [
+      "roughness_ra"
+    ],
+    "notes": "Domains and fixtures are proposed research inputs, not measured vendor limits or evidence of native support."
+  },
+  "family:symbols:weld-symbol": {
+    "controls": {
+      "fillet_leg": {
+        "type": "real",
+        "min": 1,
+        "max": 15,
+        "unit": "mm"
+      }
+    },
+    "base": {
+      "fillet_leg": 4
+    },
+    "constraints": [],
+    "fixed": {
+      "block_mm": [
+        60,
+        40,
+        12
+      ],
+      "hole_center_mm": [
+        20,
+        20
+      ],
+      "sheet": "A3",
+      "plate_mm": [
+        50,
+        25,
+        6
+      ],
+      "weld": "arrow-side fillet",
+      "joint": "T-joint"
+    },
+    "variation_controls": [
+      "fillet_leg"
+    ],
+    "notes": "Domains and fixtures are proposed research inputs, not measured vendor limits or evidence of native support."
+  },
+  "family:symbols:area-hatch": {
+    "controls": {
+      "hatch_angle": {
+        "type": "real",
+        "min": 0,
+        "max": 179,
+        "unit": "degree"
+      }
+    },
+    "base": {
+      "hatch_angle": 30
+    },
+    "constraints": [],
+    "fixed": {
+      "block_mm": [
+        60,
+        40,
+        12
+      ],
+      "hole_center_mm": [
+        20,
+        20
+      ],
+      "sheet": "A3",
+      "hole_diameter_mm": 8,
+      "spacing_mm": 3,
+      "region": "one closed material region in section view"
+    },
+    "variation_controls": [
+      "hatch_angle"
+    ],
+    "notes": "Domains and fixtures are proposed research inputs, not measured vendor limits or evidence of native support."
+  },
+  "family:symbols:revision-cloud": {
+    "controls": {
+      "cloud_width": {
+        "type": "real",
+        "min": 10,
+        "max": 120,
+        "unit": "mm on sheet"
+      }
+    },
+    "base": {
+      "cloud_width": 42
+    },
+    "constraints": [],
+    "fixed": {
+      "block_mm": [
+        60,
+        40,
+        12
+      ],
+      "hole_center_mm": [
+        20,
+        20
+      ],
+      "sheet": "A3",
+      "hole_diameter_mm": 8,
+      "cloud_origin_mm": [
+        30,
+        100
+      ],
+      "cloud_height_mm": 30,
+      "cloud_shape": "rectangle"
+    },
+    "variation_controls": [
+      "cloud_width"
+    ],
+    "notes": "Domains and fixtures are proposed research inputs, not measured vendor limits or evidence of native support."
+  },
+  "family:symbols:dowel-symbol": {
+    "controls": {
+      "hole_diameter": {
+        "type": "real",
+        "min": 2,
+        "max": 20,
+        "unit": "mm"
+      }
+    },
+    "base": {
+      "hole_diameter": 8
+    },
+    "constraints": [],
+    "fixed": {
+      "block_mm": [
+        60,
+        40,
+        12
+      ],
+      "hole_center_mm": [
+        20,
+        20
+      ],
+      "sheet": "A3",
+      "attachment": "circular hole edge"
+    },
+    "variation_controls": [
+      "hole_diameter"
+    ],
+    "notes": "Domains and fixtures are proposed research inputs, not measured vendor limits or evidence of native support."
+  },
+  "family:symbols:location-label": {
+    "controls": {
+      "target_view_x": {
+        "type": "real",
+        "min": 20,
+        "max": 350,
+        "unit": "mm on sheet"
+      }
+    },
+    "base": {
+      "target_view_x": 55
+    },
+    "constraints": [],
+    "fixed": {
+      "block_mm": [
+        60,
+        40,
+        12
+      ],
+      "hole_center_mm": [
+        20,
+        20
+      ],
+      "sheet": "A3",
+      "hole_diameter_mm": 8,
+      "sheet_mm": [
+        420,
+        297
+      ],
+      "view_scale": "1:4",
+      "target_view_y_mm": 180,
+      "grid_columns": 6,
+      "grid_rows": 3,
+      "grid_column_width_mm": 70,
+      "grid_row_height_mm": 99,
+      "view_footprint_max_mm": [
+        40,
+        30
+      ]
+    },
+    "variation_controls": [
+      "target_view_x"
+    ],
+    "notes": "Domains and fixtures are proposed research inputs, not measured vendor limits or evidence of native support. The view footprint must remain on the sheet and its association must be supported; an unknown measured footprint and application-dependent association cannot be encoded in this grammar."
+  }
+}

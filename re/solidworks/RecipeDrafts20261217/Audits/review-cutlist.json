@@ -1,0 +1,428 @@
+{
+  "_meta": {
+    "family": "cutlist",
+    "reviewed_file": "/tmp/recipe-drafts/cutlist.draft.json",
+    "inspected_revision": "218701b09e38ac8832d59273a0183dc17b3a5c55",
+    "reviewer": "Hoplite independent cutlist reviewer"
+  },
+  "family:cutlist:cut-list-folder": {
+    "verdict": "needs_fix",
+    "findings": [
+      {
+        "field": "holdout",
+        "severity": "P1",
+        "issue": "The held-out member count 8 is a linear extrapolation: 8 = 2×6−4. Being above the examples and not a midpoint does not meet the review's independence rule.",
+        "suggested_fix": "For example use N=7 with L=193 mm; verify each control against all example pairs and reserve the case independently before deriving rules."
+      },
+      {
+        "field": "saved_observations / reopened_observations / recompute / restore",
+        "severity": "P1",
+        "issue": "The recipe requests length, bounds, volume and centre-of-mass comparisons with 'declared tolerances' but never provides numeric tolerances or precise pass/fail thresholds. Acceptance and restored-value checks are not reproducible.",
+        "suggested_fix": "Add explicit units and proposed numeric tolerances for each measured quantity, exact count and categorical comparisons, and baseline/edit/restored reference values. Establish the control noise floor before treating proposed tolerances as acceptance limits; see measurement_definitions."
+      },
+      {
+        "field": "driving_edit / recompute / restore",
+        "severity": "P1",
+        "issue": "The edit sequence never identifies the converted output in the target application as the document being edited, nor defines an equivalent independently edited source reference. It could be performed only on the original and cannot establish a live converted feature tree.",
+        "suggested_fix": "After baseline fresh-process reopen and healthy controls, edit the converted output in the target application; capture baseline, rebuild/update and measure the edited output, save/reopen it, restore and rebuild/save/reopen it, and compare each state with an equivalently edited source and healthy controls."
+      },
+      {
+        "field": "examples / corpus design",
+        "severity": "P2",
+        "issue": "All example controls change together, so the effects of count, length are confounded; the three distinct cases alone cannot isolate a variable or support field correlation.",
+        "suggested_fix": "Retain three distinct examples but add independently authored one-factor control pairs/ladders or a suitable pairwise design, separately from the held-out sample, and record every requested and actual value."
+      },
+      {
+        "field": "setup / saved_observations",
+        "severity": "P2",
+        "issue": "The steps select a common-length group and assign or read its properties before specifying what happens if the requested native grouping or property owner is absent; simply recording actual membership can leave the scope unexercised.",
+        "suggested_fix": "Explicitly verify the selected group contains the intended bodies and has the requested owner/property; if not, record an unsupported/failed fixture rather than treating it as a valid scope case."
+      }
+    ],
+    "measurement_definitions": [
+      {
+        "quantity": "Body count and group membership",
+        "unit": "count",
+        "tolerance": "0; exact semantic body/group membership, suppression and property ownership",
+        "reference": "Proposed baseline N bodies; aggregate 60(NL+11); edited N−1 bodies; aggregate 60((N−1)L+7). Restore baseline count and membership, comparing target with the independently authored source. Volume formulas in this reference are mm³ and assume the requested geometry and scope."
+      },
+      {
+        "quantity": "Member path lengths and each world-axis bounding-box minimum/maximum",
+        "unit": "mm",
+        "tolerance": "proposed absolute 0.001 mm per component",
+        "reference": "For the designated edited member use L before, L+7 after, and L restored; compare every axis against the equivalently edited source and baseline. Convert internal API units explicitly."
+      },
+      {
+        "quantity": "Aggregate and per-body volume",
+        "unit": "mm³",
+        "tolerance": "proposed max(0.001 mm³, 0.000001 × absolute source reference volume)",
+        "reference": "Use the proposed baseline and edited formulas in the body-count definition as sanity checks; compare measured target to independently measured source for baseline, edited and restored states."
+      },
+      {
+        "quantity": "Centre of mass x, y and z",
+        "unit": "mm",
+        "tolerance": "proposed absolute 0.001 mm per coordinate",
+        "reference": "Use the same coordinate frame and material assignment for source and target; compare baseline, edited and restored values to corresponding measured source values."
+      },
+      {
+        "quantity": "Tree, configuration, material, group/body links, sort/property values and diagnostics",
+        "unit": "discrete state",
+        "tolerance": "0 unexplained differences; exact raw expressions and semantic associations, no new repair or rebuild errors",
+        "reference": "Capture source and output at each phase; compare semantic mappings rather than assuming internal IDs or ownership remain unchanged when native source regrouping itself changes them."
+      }
+    ]
+  },
+  "family:cutlist:cut-list-item": {
+    "verdict": "needs_fix",
+    "findings": [
+      {
+        "field": "holdout",
+        "severity": "P1",
+        "issue": "The held-out member count 8 is a linear extrapolation: 8 = 2×6−4. Being above the examples and not a midpoint does not meet the review's independence rule.",
+        "suggested_fix": "For example use N=7 with L=193 mm; verify each control against all example pairs and reserve the case independently before deriving rules."
+      },
+      {
+        "field": "saved_observations / reopened_observations / recompute / restore",
+        "severity": "P1",
+        "issue": "The recipe requests length, bounds, volume and centre-of-mass comparisons with 'declared tolerances' but never provides numeric tolerances or precise pass/fail thresholds. Acceptance and restored-value checks are not reproducible.",
+        "suggested_fix": "Add explicit units and proposed numeric tolerances for each measured quantity, exact count and categorical comparisons, and baseline/edit/restored reference values. Establish the control noise floor before treating proposed tolerances as acceptance limits; see measurement_definitions."
+      },
+      {
+        "field": "driving_edit / recompute / restore",
+        "severity": "P1",
+        "issue": "The edit sequence never identifies the converted output in the target application as the document being edited, nor defines an equivalent independently edited source reference. It could be performed only on the original and cannot establish a live converted feature tree.",
+        "suggested_fix": "After baseline fresh-process reopen and healthy controls, edit the converted output in the target application; capture baseline, rebuild/update and measure the edited output, save/reopen it, restore and rebuild/save/reopen it, and compare each state with an equivalently edited source and healthy controls."
+      },
+      {
+        "field": "examples / corpus design",
+        "severity": "P2",
+        "issue": "All example controls change together, so the effects of count, length are confounded; the three distinct cases alone cannot isolate a variable or support field correlation.",
+        "suggested_fix": "Retain three distinct examples but add independently authored one-factor control pairs/ladders or a suitable pairwise design, separately from the held-out sample, and record every requested and actual value."
+      },
+      {
+        "field": "setup / saved_observations",
+        "severity": "P2",
+        "issue": "The steps select a common-length group and assign or read its properties before specifying what happens if the requested native grouping or property owner is absent; simply recording actual membership can leave the scope unexercised.",
+        "suggested_fix": "Explicitly verify the selected group contains the intended bodies and has the requested owner/property; if not, record an unsupported/failed fixture rather than treating it as a valid scope case."
+      }
+    ],
+    "measurement_definitions": [
+      {
+        "quantity": "Body count and group membership",
+        "unit": "count",
+        "tolerance": "0; exact semantic body/group membership, suppression and property ownership",
+        "reference": "Proposed baseline N bodies; aggregate 60(NL+11); edited N−1 bodies; aggregate 60((N−1)L+7). Restore baseline count and membership, comparing target with the independently authored source. Volume formulas in this reference are mm³ and assume the requested geometry and scope."
+      },
+      {
+        "quantity": "Member path lengths and each world-axis bounding-box minimum/maximum",
+        "unit": "mm",
+        "tolerance": "proposed absolute 0.001 mm per component",
+        "reference": "For the designated edited member use L before, L+7 after, and L restored; compare every axis against the equivalently edited source and baseline. Convert internal API units explicitly."
+      },
+      {
+        "quantity": "Aggregate and per-body volume",
+        "unit": "mm³",
+        "tolerance": "proposed max(0.001 mm³, 0.000001 × absolute source reference volume)",
+        "reference": "Use the proposed baseline and edited formulas in the body-count definition as sanity checks; compare measured target to independently measured source for baseline, edited and restored states."
+      },
+      {
+        "quantity": "Centre of mass x, y and z",
+        "unit": "mm",
+        "tolerance": "proposed absolute 0.001 mm per coordinate",
+        "reference": "Use the same coordinate frame and material assignment for source and target; compare baseline, edited and restored values to corresponding measured source values."
+      },
+      {
+        "quantity": "Tree, configuration, material, group/body links, sort/property values and diagnostics",
+        "unit": "discrete state",
+        "tolerance": "0 unexplained differences; exact raw expressions and semantic associations, no new repair or rebuild errors",
+        "reference": "Capture source and output at each phase; compare semantic mappings rather than assuming internal IDs or ownership remain unchanged when native source regrouping itself changes them."
+      }
+    ]
+  },
+  "family:cutlist:cut-list-sorting": {
+    "verdict": "needs_fix",
+    "findings": [
+      {
+        "field": "holdout",
+        "severity": "P1",
+        "issue": "The held-out member count 8 is a linear extrapolation: 8 = 2×6−4. Being above the examples and not a midpoint does not meet the review's independence rule.",
+        "suggested_fix": "For example use N=7 with L=193 mm; verify each control against all example pairs and reserve the case independently before deriving rules."
+      },
+      {
+        "field": "saved_observations / reopened_observations / recompute / restore",
+        "severity": "P1",
+        "issue": "The recipe requests length, bounds, volume and centre-of-mass comparisons with 'declared tolerances' but never provides numeric tolerances or precise pass/fail thresholds. Acceptance and restored-value checks are not reproducible.",
+        "suggested_fix": "Add explicit units and proposed numeric tolerances for each measured quantity, exact count and categorical comparisons, and baseline/edit/restored reference values. Establish the control noise floor before treating proposed tolerances as acceptance limits; see measurement_definitions."
+      },
+      {
+        "field": "driving_edit / recompute / restore",
+        "severity": "P1",
+        "issue": "The edit sequence never identifies the converted output in the target application as the document being edited, nor defines an equivalent independently edited source reference. It could be performed only on the original and cannot establish a live converted feature tree.",
+        "suggested_fix": "After baseline fresh-process reopen and healthy controls, edit the converted output in the target application; capture baseline, rebuild/update and measure the edited output, save/reopen it, restore and rebuild/save/reopen it, and compare each state with an equivalently edited source and healthy controls."
+      },
+      {
+        "field": "examples / corpus design",
+        "severity": "P2",
+        "issue": "All example controls change together, so the effects of count, length are confounded; the three distinct cases alone cannot isolate a variable or support field correlation.",
+        "suggested_fix": "Retain three distinct examples but add independently authored one-factor control pairs/ladders or a suitable pairwise design, separately from the held-out sample, and record every requested and actual value."
+      },
+      {
+        "field": "setup / saved_observations / recompute",
+        "severity": "P2",
+        "issue": "Setup requests ascending and then descending SortKey order without reapplying a defined baseline. Saved observations instead discuss ascending order; a later update can also change it. The saved and edited expected order is ambiguous.",
+        "suggested_fix": "Capture each direction separately, explicitly reapply and verify ascending before saving the baseline, and specify the requested direction and exact body-key order after update and restoration; refuse or record unsupported if persistent tree sorting is unavailable."
+      },
+      {
+        "field": "setup",
+        "severity": "P2",
+        "issue": "Unique SortKey values are assigned per group, but the recipe never gates on obtaining one distinct native group per member; missing grouping or unsupported property sorting could leave the scope unexercised.",
+        "suggested_fix": "Verify N distinct groups with their intended member associations and the supported sort operation before acceptance; otherwise record the native diagnostic and fail the fixture as unsupported."
+      }
+    ],
+    "measurement_definitions": [
+      {
+        "quantity": "Body count and group membership",
+        "unit": "count",
+        "tolerance": "0; exact semantic body/group membership, suppression and property ownership",
+        "reference": "Proposed baseline N bodies; aggregate 60(NL+3N(N−1)/2); edited N−1 bodies; aggregate 60((N−1)L+3(N−2)(N−1)/2+7). Restore baseline count and membership, comparing target with the independently authored source. Volume formulas in this reference are mm³ and assume the requested geometry and scope."
+      },
+      {
+        "quantity": "Member path lengths and each world-axis bounding-box minimum/maximum",
+        "unit": "mm",
+        "tolerance": "proposed absolute 0.001 mm per component",
+        "reference": "For the designated edited member use L before, L+7 after, and L restored; compare every axis against the equivalently edited source and baseline. Convert internal API units explicitly."
+      },
+      {
+        "quantity": "Aggregate and per-body volume",
+        "unit": "mm³",
+        "tolerance": "proposed max(0.001 mm³, 0.000001 × absolute source reference volume)",
+        "reference": "Use the proposed baseline and edited formulas in the body-count definition as sanity checks; compare measured target to independently measured source for baseline, edited and restored states."
+      },
+      {
+        "quantity": "Centre of mass x, y and z",
+        "unit": "mm",
+        "tolerance": "proposed absolute 0.001 mm per coordinate",
+        "reference": "Use the same coordinate frame and material assignment for source and target; compare baseline, edited and restored values to corresponding measured source values."
+      },
+      {
+        "quantity": "Tree, configuration, material, group/body links, sort/property values and diagnostics",
+        "unit": "discrete state",
+        "tolerance": "0 unexplained differences; exact raw expressions and semantic associations, no new repair or rebuild errors",
+        "reference": "Capture source and output at each phase; compare semantic mappings rather than assuming internal IDs or ownership remain unchanged when native source regrouping itself changes them."
+      },
+      {
+        "quantity": "Ordered body-to-SortKey associations",
+        "unit": "ordered index",
+        "tolerance": "0 ordering or association differences",
+        "reference": "When verified ascending lexical sort is supported, baseline body indices N−1,...,0; after suppressing N−1 they are N−2,...,0; after restoration compare with the captured baseline."
+      }
+    ]
+  },
+  "family:cutlist:bounding-box-properties": {
+    "verdict": "needs_fix",
+    "findings": [
+      {
+        "field": "holdout",
+        "severity": "P1",
+        "issue": "The held-out member count 8 is a linear extrapolation: 8 = 2×6−4. Also, width 13 = 2×11−9. Being above the examples and not a midpoint does not meet the review's independence rule.",
+        "suggested_fix": "For example use N=7 and W=12 mm with L=193 mm; verify each control against all example pairs and reserve the case independently before deriving rules."
+      },
+      {
+        "field": "saved_observations / reopened_observations / recompute / restore",
+        "severity": "P1",
+        "issue": "The recipe requests length, bounds, volume and centre-of-mass comparisons with 'declared tolerances' but never provides numeric tolerances or precise pass/fail thresholds. Acceptance and restored-value checks are not reproducible.",
+        "suggested_fix": "Add explicit units and proposed numeric tolerances for each measured quantity, exact count and categorical comparisons, and baseline/edit/restored reference values. Establish the control noise floor before treating proposed tolerances as acceptance limits; see measurement_definitions."
+      },
+      {
+        "field": "driving_edit / recompute / restore",
+        "severity": "P1",
+        "issue": "The edit sequence never identifies the converted output in the target application as the document being edited, nor defines an equivalent independently edited source reference. It could be performed only on the original and cannot establish a live converted feature tree.",
+        "suggested_fix": "After baseline fresh-process reopen and healthy controls, edit the converted output in the target application; capture baseline, rebuild/update and measure the edited output, save/reopen it, restore and rebuild/save/reopen it, and compare each state with an equivalently edited source and healthy controls."
+      },
+      {
+        "field": "examples / corpus design",
+        "severity": "P2",
+        "issue": "All example controls change together, so the effects of count, length, and width are confounded; the three distinct cases alone cannot isolate a variable or support field correlation.",
+        "suggested_fix": "Retain three distinct examples but add independently authored one-factor control pairs/ladders or a suitable pairwise design, separately from the held-out sample, and record every requested and actual value."
+      },
+      {
+        "field": "setup / saved_observations",
+        "severity": "P2",
+        "issue": "The steps select a common-length group and assign or read its properties before specifying what happens if the requested native grouping or property owner is absent; simply recording actual membership can leave the scope unexercised.",
+        "suggested_fix": "Explicitly verify the selected group contains the intended bodies and has the requested owner/property; if not, record an unsupported/failed fixture rather than treating it as a valid scope case."
+      }
+    ],
+    "measurement_definitions": [
+      {
+        "quantity": "Body count and group membership",
+        "unit": "count",
+        "tolerance": "0; exact semantic body/group membership, suppression and property ownership",
+        "reference": "Proposed baseline N bodies; aggregate 6W(NL+11); edited N−1 bodies; aggregate 6W((N−1)L+7). Restore baseline count and membership, comparing target with the independently authored source. Volume formulas in this reference are mm³ and assume the requested geometry and scope."
+      },
+      {
+        "quantity": "Member path lengths and each world-axis bounding-box minimum/maximum",
+        "unit": "mm",
+        "tolerance": "proposed absolute 0.001 mm per component",
+        "reference": "For the designated edited member use L before, L+7 after, and L restored; compare every axis against the equivalently edited source and baseline. Convert internal API units explicitly."
+      },
+      {
+        "quantity": "Aggregate and per-body volume",
+        "unit": "mm³",
+        "tolerance": "proposed max(0.001 mm³, 0.000001 × absolute source reference volume)",
+        "reference": "Use the proposed baseline and edited formulas in the body-count definition as sanity checks; compare measured target to independently measured source for baseline, edited and restored states."
+      },
+      {
+        "quantity": "Centre of mass x, y and z",
+        "unit": "mm",
+        "tolerance": "proposed absolute 0.001 mm per coordinate",
+        "reference": "Use the same coordinate frame and material assignment for source and target; compare baseline, edited and restored values to corresponding measured source values."
+      },
+      {
+        "quantity": "Tree, configuration, material, group/body links, sort/property values and diagnostics",
+        "unit": "discrete state",
+        "tolerance": "0 unexplained differences; exact raw expressions and semantic associations, no new repair or rebuild errors",
+        "reference": "Capture source and output at each phase; compare semantic mappings rather than assuming internal IDs or ownership remain unchanged when native source regrouping itself changes them."
+      },
+      {
+        "quantity": "Native bounding-box dimensions and orientation",
+        "unit": "mm; degrees",
+        "tolerance": "proposed 0.001 mm per dimension and 0.001 degrees per resolvable axis; use equivalent-axis comparison for symmetric cases",
+        "reference": "Record actual source orientation and axis mapping before comparing output; separately compare world bounds and the edited member's proposed +7 mm X extent and +42W mm³ volume."
+      }
+    ]
+  },
+  "family:cutlist:as-welded-configuration": {
+    "verdict": "needs_fix",
+    "findings": [
+      {
+        "field": "holdout",
+        "severity": "P1",
+        "issue": "The held-out member count 8 is a linear extrapolation: 8 = 2×6−4. Also, pocket width 5 = 2×4−3. Being above the examples and not a midpoint does not meet the review's independence rule.",
+        "suggested_fix": "For example use N=7 and P=4.5 mm with L=193 mm; verify each control against all example pairs and reserve the case independently before deriving rules."
+      },
+      {
+        "field": "saved_observations / reopened_observations / recompute / restore",
+        "severity": "P1",
+        "issue": "The recipe requests length, bounds, volume and centre-of-mass comparisons with 'declared tolerances' but never provides numeric tolerances or precise pass/fail thresholds. Acceptance and restored-value checks are not reproducible.",
+        "suggested_fix": "Add explicit units and proposed numeric tolerances for each measured quantity, exact count and categorical comparisons, and baseline/edit/restored reference values. Establish the control noise floor before treating proposed tolerances as acceptance limits; see measurement_definitions."
+      },
+      {
+        "field": "driving_edit / recompute / restore",
+        "severity": "P1",
+        "issue": "The edit sequence never identifies the converted output in the target application as the document being edited, nor defines an equivalent independently edited source reference. It could be performed only on the original and cannot establish a live converted feature tree.",
+        "suggested_fix": "After baseline fresh-process reopen and healthy controls, edit the converted output in the target application; capture baseline, rebuild/update and measure the edited output, save/reopen it, restore and rebuild/save/reopen it, and compare each state with an equivalently edited source and healthy controls."
+      },
+      {
+        "field": "examples / corpus design",
+        "severity": "P2",
+        "issue": "All example controls change together, so the effects of count, length, and pocket width are confounded; the three distinct cases alone cannot isolate a variable or support field correlation.",
+        "suggested_fix": "Retain three distinct examples but add independently authored one-factor control pairs/ladders or a suitable pairwise design, separately from the held-out sample, and record every requested and actual value."
+      },
+      {
+        "field": "setup / saved_observations",
+        "severity": "P1",
+        "issue": "The scope is a native as-welded configuration, but the recipe permits two merely named ordinary configurations and records whether a weldment-specific relationship exists without making that relationship a prerequisite for a successful scope case.",
+        "suggested_fix": "Determine and record the version-specific native as-welded/as-machined relationship and validate it on both source and converted output; if absent or unavailable, report an unsupported fixture rather than claiming this scope is exercised. Do not equate names with native semantics."
+      }
+    ],
+    "measurement_definitions": [
+      {
+        "quantity": "Body count and group membership",
+        "unit": "count",
+        "tolerance": "0; exact semantic body/group membership, suppression and property ownership",
+        "reference": "Proposed baseline as-welded N bodies, 60NL; as-machined N bodies, 60NL−6P²; edited as-welded N−1 bodies, 60((N−1)L+7); independently observe as-machined propagation. Restore baseline count and membership, comparing target with the independently authored source. Volume formulas in this reference are mm³ and assume the requested geometry and scope."
+      },
+      {
+        "quantity": "Member path lengths and each world-axis bounding-box minimum/maximum",
+        "unit": "mm",
+        "tolerance": "proposed absolute 0.001 mm per component",
+        "reference": "For the designated edited member use L before, L+7 after, and L restored; compare every axis against the equivalently edited source and baseline. Convert internal API units explicitly."
+      },
+      {
+        "quantity": "Aggregate and per-body volume",
+        "unit": "mm³",
+        "tolerance": "proposed max(0.001 mm³, 0.000001 × absolute source reference volume)",
+        "reference": "Use the proposed baseline and edited formulas in the body-count definition as sanity checks; compare measured target to independently measured source for baseline, edited and restored states."
+      },
+      {
+        "quantity": "Centre of mass x, y and z",
+        "unit": "mm",
+        "tolerance": "proposed absolute 0.001 mm per coordinate",
+        "reference": "Use the same coordinate frame and material assignment for source and target; compare baseline, edited and restored values to corresponding measured source values."
+      },
+      {
+        "quantity": "Tree, configuration, material, group/body links, sort/property values and diagnostics",
+        "unit": "discrete state",
+        "tolerance": "0 unexplained differences; exact raw expressions and semantic associations, no new repair or rebuild errors",
+        "reference": "Capture source and output at each phase; compare semantic mappings rather than assuming internal IDs or ownership remain unchanged when native source regrouping itself changes them."
+      }
+    ]
+  },
+  "family:cutlist:as-machined-configuration": {
+    "verdict": "needs_fix",
+    "findings": [
+      {
+        "field": "holdout",
+        "severity": "P1",
+        "issue": "The held-out member count 8 is a linear extrapolation: 8 = 2×6−4. Also, pocket width 5 = 2×4−3. Being above the examples and not a midpoint does not meet the review's independence rule.",
+        "suggested_fix": "For example use N=7 and P=4.5 mm with L=193 mm; verify each control against all example pairs and reserve the case independently before deriving rules."
+      },
+      {
+        "field": "saved_observations / reopened_observations / recompute / restore",
+        "severity": "P1",
+        "issue": "The recipe requests length, bounds, volume and centre-of-mass comparisons with 'declared tolerances' but never provides numeric tolerances or precise pass/fail thresholds. Acceptance and restored-value checks are not reproducible.",
+        "suggested_fix": "Add explicit units and proposed numeric tolerances for each measured quantity, exact count and categorical comparisons, and baseline/edit/restored reference values. Establish the control noise floor before treating proposed tolerances as acceptance limits; see measurement_definitions."
+      },
+      {
+        "field": "driving_edit / recompute / restore",
+        "severity": "P1",
+        "issue": "The edit sequence never identifies the converted output in the target application as the document being edited, nor defines an equivalent independently edited source reference. It could be performed only on the original and cannot establish a live converted feature tree.",
+        "suggested_fix": "After baseline fresh-process reopen and healthy controls, edit the converted output in the target application; capture baseline, rebuild/update and measure the edited output, save/reopen it, restore and rebuild/save/reopen it, and compare each state with an equivalently edited source and healthy controls."
+      },
+      {
+        "field": "examples / corpus design",
+        "severity": "P2",
+        "issue": "All example controls change together, so the effects of count, length, and pocket width are confounded; the three distinct cases alone cannot isolate a variable or support field correlation.",
+        "suggested_fix": "Retain three distinct examples but add independently authored one-factor control pairs/ladders or a suitable pairwise design, separately from the held-out sample, and record every requested and actual value."
+      },
+      {
+        "field": "setup / saved_observations",
+        "severity": "P1",
+        "issue": "The scope is a native as-machined configuration, but the recipe permits two merely named ordinary configurations and records whether a weldment-specific relationship exists without making that relationship a prerequisite for a successful scope case.",
+        "suggested_fix": "Determine and record the version-specific native as-welded/as-machined relationship and validate it on both source and converted output; if absent or unavailable, report an unsupported fixture rather than claiming this scope is exercised. Do not equate names with native semantics."
+      }
+    ],
+    "measurement_definitions": [
+      {
+        "quantity": "Body count and group membership",
+        "unit": "count",
+        "tolerance": "0; exact semantic body/group membership, suppression and property ownership",
+        "reference": "Proposed baseline as-machined N bodies, 60NL−6P²; as-welded N bodies, 60NL; edited as-machined N−1 bodies, 60((N−1)L+7)−6P²; independently observe as-welded propagation. Restore baseline count and membership, comparing target with the independently authored source. Volume formulas in this reference are mm³ and assume the requested geometry and scope."
+      },
+      {
+        "quantity": "Member path lengths and each world-axis bounding-box minimum/maximum",
+        "unit": "mm",
+        "tolerance": "proposed absolute 0.001 mm per component",
+        "reference": "For the designated edited member use L before, L+7 after, and L restored; compare every axis against the equivalently edited source and baseline. Convert internal API units explicitly."
+      },
+      {
+        "quantity": "Aggregate and per-body volume",
+        "unit": "mm³",
+        "tolerance": "proposed max(0.001 mm³, 0.000001 × absolute source reference volume)",
+        "reference": "Use the proposed baseline and edited formulas in the body-count definition as sanity checks; compare measured target to independently measured source for baseline, edited and restored states."
+      },
+      {
+        "quantity": "Centre of mass x, y and z",
+        "unit": "mm",
+        "tolerance": "proposed absolute 0.001 mm per coordinate",
+        "reference": "Use the same coordinate frame and material assignment for source and target; compare baseline, edited and restored values to corresponding measured source values."
+      },
+      {
+        "quantity": "Tree, configuration, material, group/body links, sort/property values and diagnostics",
+        "unit": "discrete state",
+        "tolerance": "0 unexplained differences; exact raw expressions and semantic associations, no new repair or rebuild errors",
+        "reference": "Capture source and output at each phase; compare semantic mappings rather than assuming internal IDs or ownership remain unchanged when native source regrouping itself changes them."
+      }
+    ]
+  }
+}

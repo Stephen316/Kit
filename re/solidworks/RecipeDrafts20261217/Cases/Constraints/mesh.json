@@ -1,0 +1,371 @@
+{
+  "_meta": {
+    "family": "family:mesh",
+    "source_revision": "aeccd708818bce5b566d24926e7d8e5df073d6c1",
+    "author": "Hoplite"
+  },
+  "family:mesh:imported-mesh-body": {
+    "controls": {
+      "width": {
+        "type": "real",
+        "min": 10,
+        "max": 60,
+        "unit": "mm"
+      },
+      "divisions": {
+        "type": "integer",
+        "min": 1,
+        "max": 12,
+        "unit": "integer per edge"
+      }
+    },
+    "base": {
+      "width": 12,
+      "divisions": 3
+    },
+    "constraints": [],
+    "fixed": {
+      "fixture_setup": [
+        "Independently generate a closed cuboid at the origin, width w, depth 3w/4 and height w/2. Subdivide each face into an n by n grid, split every square along one local diagonal, weld shared vertices, and orient all triangles outward. Verify the source has 12n² triangles, 18n² edges and 6n²+2 vertices and record its hash.",
+        "Import the generated cuboid as a mesh body, selecting millimetres and recording all repair and import options.",
+        "Catalogue axes: facets, units, connectivity, normals, segmentation, tolerance and texture mapping. Isolate untested axes later. Generated mesh seed uses mm, one welded shell and outward normals; the analytic seed has no mesh shell or normals until tessellated.",
+        "Reserve the holdout before inference; author mixed-factor examples and common-baseline one-factor ladders separately."
+      ]
+    },
+    "variation_controls": [
+      "width",
+      "divisions"
+    ],
+    "notes": "Ranges and domains are proposed research inputs, not verified native limits; fixture availability and operation success require native checks. Face, edge and vertex counts depend quadratically on divisions and cannot be represented by linear constraint expressions; connectivity, normals, source hash, native import and command support must be verified separately."
+  },
+  "family:mesh:graphics-body": {
+    "controls": {
+      "width": {
+        "type": "real",
+        "min": 10,
+        "max": 60,
+        "unit": "mm"
+      },
+      "divisions": {
+        "type": "integer",
+        "min": 1,
+        "max": 12,
+        "unit": "integer per edge"
+      }
+    },
+    "base": {
+      "width": 12,
+      "divisions": 3
+    },
+    "constraints": [],
+    "fixed": {
+      "fixture_setup": [
+        "Independently generate a closed cuboid at the origin, width w, depth 3w/4 and height w/2. Subdivide each face into an n by n grid, split every square along one local diagonal, weld shared vertices, and orient all triangles outward. Verify the source has 12n² triangles, 18n² edges and 6n²+2 vertices and record its hash.",
+        "Import the generated cuboid as a graphics body and record the import mode.",
+        "Catalogue axes: facets, units, connectivity, normals, segmentation, tolerance and texture mapping. Isolate untested axes later. Generated mesh seed uses mm, one welded shell and outward normals; the analytic seed has no mesh shell or normals until tessellated.",
+        "Reserve the holdout before inference; author mixed-factor examples and common-baseline one-factor ladders separately."
+      ]
+    },
+    "variation_controls": [
+      "width",
+      "divisions"
+    ],
+    "notes": "Ranges and domains are proposed research inputs, not verified native limits; fixture availability and operation success require native checks. Face, edge and vertex counts depend quadratically on divisions and cannot be represented by linear constraint expressions; connectivity, normals, source hash, native import and command support must be verified separately."
+  },
+  "family:mesh:mesh-brep-body": {
+    "controls": {
+      "width": {
+        "type": "real",
+        "min": 10,
+        "max": 60,
+        "unit": "mm"
+      },
+      "divisions": {
+        "type": "integer",
+        "min": 1,
+        "max": 12,
+        "unit": "integer per edge"
+      }
+    },
+    "base": {
+      "width": 12,
+      "divisions": 3
+    },
+    "constraints": [],
+    "fixed": {
+      "fixture_setup": [
+        "Independently generate a closed cuboid at the origin, width w, depth 3w/4 and height w/2. Subdivide each face into an n by n grid, split every square along one local diagonal, weld shared vertices, and orient all triangles outward. Verify the source has 12n² triangles, 18n² edges and 6n²+2 vertices and record its hash.",
+        "Import the generated cuboid using the mesh BREP body option and record import choices.",
+        "Catalogue axes: facets, units, connectivity, normals, segmentation, tolerance and texture mapping. Isolate untested axes later. Generated mesh seed uses mm, one welded shell and outward normals; the analytic seed has no mesh shell or normals until tessellated.",
+        "Reserve the holdout before inference; author mixed-factor examples and common-baseline one-factor ladders separately."
+      ]
+    },
+    "variation_controls": [
+      "width",
+      "divisions"
+    ],
+    "notes": "Ranges and domains are proposed research inputs, not verified native limits; fixture availability and operation success require native checks. Face, edge and vertex counts depend quadratically on divisions and cannot be represented by linear constraint expressions; connectivity, normals, source hash, native import and command support must be verified separately."
+  },
+  "family:mesh:hybrid-body": {
+    "controls": {
+      "width": {
+        "type": "real",
+        "min": 10,
+        "max": 60,
+        "unit": "mm"
+      },
+      "divisions": {
+        "type": "integer",
+        "min": 1,
+        "max": 12,
+        "unit": "integer per edge"
+      }
+    },
+    "base": {
+      "width": 12,
+      "divisions": 3
+    },
+    "constraints": [],
+    "fixed": {
+      "fixture_setup": [
+        "Independently generate a closed cuboid at the origin, width w, depth 3w/4 and height w/2. Subdivide each face into an n by n grid, split every square along one local diagonal, weld shared vertices, and orient all triangles outward. Verify the source has 12n² triangles, 18n² edges and 6n²+2 vertices and record its hash.",
+        "Create the generated cuboid as a mesh BREP; add an analytic cylindrical boss on its top face, centred at (w/2, 3w/8), with diameter w/4 and height w/8. Record the operation and body classification.",
+        "Catalogue axes: facets, units, connectivity, normals, segmentation, tolerance and texture mapping. Isolate untested axes later. Generated mesh seed uses mm, one welded shell and outward normals; the analytic seed has no mesh shell or normals until tessellated.",
+        "Reserve the holdout before inference; author mixed-factor examples and common-baseline one-factor ladders separately."
+      ]
+    },
+    "variation_controls": [
+      "width",
+      "divisions"
+    ],
+    "notes": "Ranges and domains are proposed research inputs, not verified native limits; fixture availability and operation success require native checks. Face, edge and vertex counts depend quadratically on divisions and cannot be represented by linear constraint expressions; connectivity, normals, source hash, native import and command support must be verified separately."
+  },
+  "family:mesh:convert-to-mesh-body": {
+    "controls": {
+      "width": {
+        "type": "real",
+        "min": 10,
+        "max": 60,
+        "unit": "mm"
+      },
+      "tolerance": {
+        "type": "real",
+        "min": 0.05,
+        "max": 0.5,
+        "unit": "mm"
+      }
+    },
+    "base": {
+      "width": 12,
+      "tolerance": 0.1
+    },
+    "constraints": [],
+    "fixed": {
+      "fixture_setup": [
+        "Create a dimensioned analytic cuboid at the origin, width w, depth 3w/4 and height w/2.",
+        "Select the already-created analytic cuboid and convert it to a mesh body using the proposed tolerance control; record the resulting mesh shell and normals when available.",
+        "Catalogue axes: facets, units, connectivity, normals, segmentation, tolerance and texture mapping. Isolate untested axes later. Generated mesh seed uses mm, one welded shell and outward normals; the analytic seed has no mesh shell or normals until tessellated.",
+        "Reserve the holdout before inference; author mixed-factor examples and common-baseline one-factor ladders separately."
+      ]
+    },
+    "variation_controls": [
+      "width",
+      "tolerance"
+    ],
+    "notes": "Ranges and domains are proposed research inputs, not verified native limits; fixture availability and operation success require native checks. Face, edge and vertex counts depend quadratically on divisions and cannot be represented by linear constraint expressions; connectivity, normals, source hash, native import and command support must be verified separately."
+  },
+  "family:mesh:segment-mesh": {
+    "controls": {
+      "width": {
+        "type": "real",
+        "min": 10,
+        "max": 60,
+        "unit": "mm"
+      },
+      "divisions": {
+        "type": "integer",
+        "min": 1,
+        "max": 12,
+        "unit": "integer per edge"
+      },
+      "threshold": {
+        "type": "real",
+        "min": 5,
+        "max": 120,
+        "unit": "degree"
+      }
+    },
+    "base": {
+      "width": 12,
+      "divisions": 3,
+      "threshold": 15
+    },
+    "constraints": [],
+    "fixed": {
+      "fixture_setup": [
+        "Independently generate a closed cuboid at the origin, width w, depth 3w/4 and height w/2. Subdivide each face into an n by n grid, split every square along one local diagonal, weld shared vertices, and orient all triangles outward. Verify the source has 12n² triangles, 18n² edges and 6n²+2 vertices and record its hash.",
+        "Import the cuboid as a suitable mesh body; select its connected top and side facets and use mesh segmentation with the proposed threshold.",
+        "Catalogue axes: facets, units, connectivity, normals, segmentation, tolerance and texture mapping. Isolate untested axes later. Generated mesh seed uses mm, one welded shell and outward normals; the analytic seed has no mesh shell or normals until tessellated.",
+        "Select all top and adjacent side triangles (18 per face for n=3) sharing the 90° seam. Establish threshold availability and semantics before treating 15° and 105° as executable."
+      ]
+    },
+    "variation_controls": [
+      "width",
+      "divisions",
+      "threshold"
+    ],
+    "notes": "Ranges and domains are proposed research inputs, not verified native limits; fixture availability and operation success require native checks. Face, edge and vertex counts depend quadratically on divisions and cannot be represented by linear constraint expressions; connectivity, normals, source hash, native import and command support must be verified separately."
+  },
+  "family:mesh:decimate-mesh": {
+    "controls": {
+      "width": {
+        "type": "real",
+        "min": 10,
+        "max": 60,
+        "unit": "mm"
+      },
+      "divisions": {
+        "type": "integer",
+        "min": 1,
+        "max": 12,
+        "unit": "integer per edge"
+      },
+      "reduction": {
+        "type": "real",
+        "min": 5,
+        "max": 75,
+        "unit": "percent"
+      }
+    },
+    "base": {
+      "width": 12,
+      "divisions": 3,
+      "reduction": 15
+    },
+    "constraints": [],
+    "fixed": {
+      "fixture_setup": [
+        "Independently generate a closed cuboid at the origin, width w, depth 3w/4 and height w/2. Subdivide each face into an n by n grid, split every square along one local diagonal, weld shared vertices, and orient all triangles outward. Verify the source has 12n² triangles, 18n² edges and 6n²+2 vertices and record its hash.",
+        "Import the cuboid as a suitable mesh body; select it and request the stated percentage reduction in facet count.",
+        "Catalogue axes: facets, units, connectivity, normals, segmentation, tolerance and texture mapping. Isolate untested axes later. Generated mesh seed uses mm, one welded shell and outward normals; the analytic seed has no mesh shell or normals until tessellated.",
+        "Reserve the holdout before inference; author mixed-factor examples and common-baseline one-factor ladders separately."
+      ]
+    },
+    "variation_controls": [
+      "width",
+      "divisions",
+      "reduction"
+    ],
+    "notes": "Ranges and domains are proposed research inputs, not verified native limits; fixture availability and operation success require native checks. Face, edge and vertex counts depend quadratically on divisions and cannot be represented by linear constraint expressions; connectivity, normals, source hash, native import and command support must be verified separately."
+  },
+  "family:mesh:convert-mesh-to-standard-brep": {
+    "controls": {
+      "width": {
+        "type": "real",
+        "min": 10,
+        "max": 60,
+        "unit": "mm"
+      },
+      "divisions": {
+        "type": "integer",
+        "min": 1,
+        "max": 12,
+        "unit": "integer per edge"
+      }
+    },
+    "base": {
+      "width": 12,
+      "divisions": 3
+    },
+    "constraints": [],
+    "fixed": {
+      "fixture_setup": [
+        "Independently generate a closed cuboid at the origin, width w, depth 3w/4 and height w/2. Subdivide each face into an n by n grid, split every square along one local diagonal, weld shared vertices, and orient all triangles outward. Verify the source has 12n² triangles, 18n² edges and 6n²+2 vertices and record its hash.",
+        "Import the cuboid as mesh BREP; select the closed mesh and invoke conversion to standard BREP, recording fitting and tolerance options.",
+        "Catalogue axes: facets, units, connectivity, normals, segmentation, tolerance and texture mapping. Isolate untested axes later. Generated mesh seed uses mm, one welded shell and outward normals; the analytic seed has no mesh shell or normals until tessellated.",
+        "Reserve the holdout before inference; author mixed-factor examples and common-baseline one-factor ladders separately."
+      ]
+    },
+    "variation_controls": [
+      "width",
+      "divisions"
+    ],
+    "notes": "Ranges and domains are proposed research inputs, not verified native limits; fixture availability and operation success require native checks. Face, edge and vertex counts depend quadratically on divisions and cannot be represented by linear constraint expressions; connectivity, normals, source hash, native import and command support must be verified separately."
+  },
+  "family:mesh:surface-from-mesh": {
+    "controls": {
+      "width": {
+        "type": "real",
+        "min": 10,
+        "max": 60,
+        "unit": "mm"
+      },
+      "divisions": {
+        "type": "integer",
+        "min": 1,
+        "max": 12,
+        "unit": "integer per edge"
+      }
+    },
+    "base": {
+      "width": 12,
+      "divisions": 3
+    },
+    "constraints": [],
+    "fixed": {
+      "fixture_setup": [
+        "Independently generate a closed cuboid at the origin, width w, depth 3w/4 and height w/2. Subdivide each face into an n by n grid, split every square along one local diagonal, weld shared vertices, and orient all triangles outward. Verify the source has 12n² triangles, 18n² edges and 6n²+2 vertices and record its hash.",
+        "Import the cuboid as mesh BREP; select only all top-plane facets and create a planar surface from that patch.",
+        "Catalogue axes: facets, units, connectivity, normals, segmentation, tolerance and texture mapping. Isolate untested axes later. Generated mesh seed uses mm, one welded shell and outward normals; the analytic seed has no mesh shell or normals until tessellated.",
+        "Reserve the holdout before inference; author mixed-factor examples and common-baseline one-factor ladders separately."
+      ]
+    },
+    "variation_controls": [
+      "width",
+      "divisions"
+    ],
+    "notes": "Ranges and domains are proposed research inputs, not verified native limits; fixture availability and operation success require native checks. Face, edge and vertex counts depend quadratically on divisions and cannot be represented by linear constraint expressions; connectivity, normals, source hash, native import and command support must be verified separately."
+  },
+  "family:mesh:three-dimensional-texture": {
+    "controls": {
+      "width": {
+        "type": "real",
+        "min": 10,
+        "max": 60,
+        "unit": "mm"
+      },
+      "divisions": {
+        "type": "integer",
+        "min": 1,
+        "max": 12,
+        "unit": "integer per edge"
+      },
+      "relief_depth": {
+        "type": "real",
+        "min": 0.05,
+        "max": 0.8,
+        "unit": "mm"
+      }
+    },
+    "base": {
+      "width": 12,
+      "divisions": 3,
+      "relief_depth": 0.1
+    },
+    "constraints": [],
+    "fixed": {
+      "fixture_setup": [
+        "Independently generate a closed cuboid at the origin, width w, depth 3w/4 and height w/2. Subdivide each face into an n by n grid, split every square along one local diagonal, weld shared vertices, and orient all triangles outward. Verify the source has 12n² triangles, 18n² edges and 6n²+2 vertices and record its hash.",
+        "Import the cuboid as a suitable mesh body; map a generated 4×4 black-and-white checker image to the top face in one repeat, and apply three-dimensional texture using the proposed relief depth.",
+        "Catalogue axes: facets, units, connectivity, normals, segmentation, tolerance and texture mapping. Isolate untested axes later. Generated mesh seed uses mm, one welded shell and outward normals; the analytic seed has no mesh shell or normals until tessellated.",
+        "Independently generate and hash a 256×256 grayscale image with 4×4 cells, each 64×64 pixels, cell (i,j) 0 when i+j is even and 255 otherwise. Map UV (0,0) to (x=0,y=0), (1,0) to (w,0), (0,1) to (0,3w/4), one repeat. Cell centres Cij have u=(i+0.5)/4,v=(j+0.5)/4, i,j=0..3; measure geometry z in mm at each centre and record UV flips, polarity and failures."
+      ]
+    },
+    "variation_controls": [
+      "width",
+      "divisions",
+      "relief_depth"
+    ],
+    "notes": "Ranges and domains are proposed research inputs, not verified native limits; fixture availability and operation success require native checks. Face, edge and vertex counts depend quadratically on divisions and cannot be represented by linear constraint expressions; connectivity, normals, source hash, native import and command support must be verified separately."
+  }
+}

@@ -1,0 +1,112 @@
+{
+  "_meta": {"family":"standardmate","reviewed_file":"/tmp/recipe-drafts/standardmate.draft.json","inspected_revision":"218701b09e38ac8832d59273a0183dc17b3a5c55","reviewer":"Hoplite independent standardmate reviewer"},
+  "family:standardmate:coincident-mate": {
+    "verdict":"needs_fix",
+    "findings":[
+      {"field":"driving_edit / recompute / restore","severity":"P1","issue":"The edit starts from an unspecified healthy baseline, so the cycle can run only on the vendor-authored control rather than the converted output; there are no explicit numerical before, after and restored results.","suggested_fix":"Run the complete sequence on the converted assembly and companion parts in the target application; record before/after/restored driver, references and relation, comparing with an independently edited source control. Never qualify an unsupported conversion."},
+      {"field":"saved_observations / reopened_observations","severity":"P1","issue":"Measured tolerance, mobility and pose have no numerical limits; target/source body count, volume and center of mass are not compared.","suggested_fix":"Use the proposed measurement definitions for saved, reopened, edited and restored output in a fresh target process between healthy controls; calibrate proposed tolerances against control noise."},
+      {"field":"controls / invalid","severity":"P2","issue":"The categorical entities control has no declared domain or cardinality bound, so missing B violates no stated bound. The visible refusal is otherwise distinguishable from the healthy control.","suggested_fix":"Define the proposed candidate set and require exactly two references, one from each distinct occurrence; explicitly identify the missing-B selection as outside that recipe bound, not a proven vendor limit."}
+    ],
+    "measurement_definitions":[
+      {"quantity":"signed plane separation","unit":"mm","tolerance":"absolute 0.001; proposed"},
+      {"quantity":"angle between plane normals modulo 180","unit":"degree","tolerance":"absolute 0.01; proposed"},
+      {"quantity":"relative translation and orientation including drag deltas","unit":"mm and degree","tolerance":"0.001 mm and 0.01 degree; proposed"},
+      {"quantity":"body count, volume and center of mass relative to source","unit":"count, mm^3 and mm","tolerance":"0 count, max(0.0001 mm^3, 0.0001% of source volume), and 0.001 mm per coordinate; proposed"}
+    ]
+  },
+  "family:standardmate:parallel-mate": {
+    "verdict":"needs_fix",
+    "findings":[
+      {"field":"driving_edit / recompute / restore","severity":"P1","issue":"The sequence edits an unspecified baseline, not explicitly the converted output, and has no numerical before/after/restored results. The A front datum and planar faces are not explicitly constructed as editable rotating references, so the +7 degree edit is not reproducible for the examples.","suggested_fix":"Run edit, rebuild and restore on converted output and companions against a source control; construct each selected A reference with an explicit angle driver, record its values and reference identity in all states, and leave rejected combinations unqualified."},
+      {"field":"saved_observations / reopened_observations","severity":"P1","issue":"Dot product near one, separation, pose and movement lack quantitative tolerance; body count, volume and center-of-mass comparisons are omitted.","suggested_fix":"Apply the proposed definitions across source/output saved, reopened, edited and restored states; measure the target output in a fresh process between healthy controls and calibrate tolerances against noise."},
+      {"field":"controls / invalid","severity":"P2","issue":"The entities choice has no allowed set or reference-cardinality bound, so missing B does not violate a stated bound.","suggested_fix":"Define a proposed selection domain requiring exactly two references owned by distinct A/B occurrences, explain that the invalid case violates it, and retain the observable refusal versus healthy control."}
+    ],
+    "measurement_definitions":[
+      {"quantity":"angle between plane normals modulo 180","unit":"degree","tolerance":"absolute 0.01; proposed"},
+      {"quantity":"plane separation and relative pose / drag displacement","unit":"mm and degree","tolerance":"0.001 mm and 0.01 degree; proposed"},
+      {"quantity":"body count, volume and center of mass relative to source","unit":"count, mm^3 and mm","tolerance":"0 count, max(0.0001 mm^3, 0.0001% of source volume), and 0.001 mm per coordinate; proposed"}
+    ]
+  },
+  "family:standardmate:perpendicular-mate": {
+    "verdict":"needs_fix",
+    "findings":[
+      {"field":"driving_edit / recompute / restore","severity":"P1","issue":"The edit is not explicitly on converted output, and no before/after/restored numerical result is specified. The baseline selected face and A front datum have no reproducible +7 degree driver in the setup.","suggested_fix":"Run the complete cycle on converted assembly and parts against an independently edited source control; make each selected A plane or face explicitly angle-driven and record its driver and reference identity before, after and restored."},
+      {"field":"saved_observations / reopened_observations","severity":"P1","issue":"Near-zero dot product, placement and mobility lack numeric tolerances, and output body count, volume and center of mass are omitted.","suggested_fix":"Use the proposed quantitative definitions after save, fresh-process target reopen, edit and restore; bracket target measurement with healthy controls and calibrate against noise."},
+      {"field":"controls / invalid","severity":"P2","issue":"Missing B does not violate a declared categorical-domain or selection-cardinality bound.","suggested_fix":"Define the proposed selection domain as exactly two references from distinct A/B occurrences, record that missing B violates it, and retain the observable refusal and healthy comparison."}
+    ],
+    "measurement_definitions":[
+      {"quantity":"absolute deviation of plane-normal angle from 90","unit":"degree","tolerance":"absolute 0.01; proposed"},
+      {"quantity":"relative translation and orientation / drag deltas","unit":"mm and degree","tolerance":"0.001 mm and 0.01 degree; proposed"},
+      {"quantity":"body count, volume and center of mass relative to source","unit":"count, mm^3 and mm","tolerance":"0 count, max(0.0001 mm^3, 0.0001% of source volume), and 0.001 mm per coordinate; proposed"}
+    ]
+  },
+  "family:standardmate:tangent-mate": {
+    "verdict":"needs_fix",
+    "findings":[
+      {"field":"driving_edit / recompute / restore","severity":"P1","issue":"The sequence opens an unspecified baseline and does not require editing converted output; it lacks numeric before/after/restored radius or plane position and tangent-relation checks.","suggested_fix":"Edit and restore converted output and companions in the target app against an independently edited source control; record driver, references, contact side, distance and normals in each state."},
+      {"field":"saved_observations / reopened_observations","severity":"P1","issue":"Touch without penetration and agreeing normals lack a measurement method and numerical tolerances; body count, volume and center of mass are not compared.","suggested_fix":"Define signed closest-surface gap and normal angle at contact with proposed tolerances; measure body properties and pose after save, fresh-process reopen, edit and restore between healthy controls; calibrate tolerances."},
+      {"field":"controls / invalid","severity":"P2","issue":"Incomplete selection violates no stated bound because categorical domain and required owner count are undefined.","suggested_fix":"Declare the proposed candidate set and exactly two references from distinct A/B occurrences as the recipe domain; identify missing B as outside it and keep the observable refusal."}
+    ],
+    "measurement_definitions":[
+      {"quantity":"signed closest-surface gap at intended contact, penetration negative","unit":"mm","tolerance":"absolute 0.001; proposed"},
+      {"quantity":"contact normal angular mismatch modulo 180","unit":"degree","tolerance":"absolute 0.01; proposed"},
+      {"quantity":"radius, relative translation and orientation / drag displacement","unit":"mm and degree","tolerance":"0.001 mm and 0.01 degree; proposed"},
+      {"quantity":"body count, volume and center of mass relative to source","unit":"count, mm^3 and mm","tolerance":"0 count, max(0.0001 mm^3, 0.0001% of source volume), and 0.001 mm per coordinate; proposed"}
+    ]
+  },
+  "family:standardmate:concentric-mate": {
+    "verdict":"needs_fix",
+    "findings":[
+      {"field":"setup","severity":"P1","issue":"The through-bore diameter equals the cuboid dimension, so a centered bore reaches all four side walls and may split or invalidate the intended solid; the same diameter is assigned to the shaft. The fixture does not specify clearances or web thickness.","suggested_fix":"Define a reproducible solid with positive bore wall thickness and, where physical clearance is intended, shaft diameter smaller than bore diameter; dimension feature positions and axis drivers independently of outer size and inspect body counts."},
+      {"field":"driving_edit / recompute / restore","severity":"P1","issue":"The edit runs on an unspecified baseline rather than explicitly the converted output; the axis center has no stated editable position driver and before/after/restored numerical values are not prescribed.","suggested_fix":"Create an explicit transverse axis-position driver; edit, rebuild and restore converted output and companions in the target app, comparing driver and axis measurements against an independently edited source control."},
+      {"field":"saved_observations / reopened_observations","severity":"P1","issue":"Axis cross product and offset are only near zero, mobility lacks numerical limits, and target/source body count, volume and center of mass are omitted.","suggested_fix":"Use proposed axis, pose and body-property definitions across saved, fresh-process reopened, edited and restored output; bracket measurements with healthy controls and calibrate tolerances."},
+      {"field":"controls / invalid","severity":"P2","issue":"No categorical selection set or two-owner cardinality bound is defined, so missing B does not violate a stated bound.","suggested_fix":"Declare candidate entity pairs and exactly two references from distinct A/B owners as proposed recipe bounds; identify missing B as outside them."}
+    ],
+    "measurement_definitions":[
+      {"quantity":"shortest distance between selected axes","unit":"mm","tolerance":"absolute 0.001; proposed"},
+      {"quantity":"angle between selected axes modulo 180","unit":"degree","tolerance":"absolute 0.01; proposed"},
+      {"quantity":"axis-position driver, relative translation and orientation / drag deltas","unit":"mm and degree","tolerance":"0.001 mm and 0.01 degree; proposed"},
+      {"quantity":"body count, volume and center of mass relative to source","unit":"count, mm^3 and mm","tolerance":"0 count, max(0.0001 mm^3, 0.0001% of source volume), and 0.001 mm per coordinate; proposed"}
+    ]
+  },
+  "family:standardmate:distance-mate": {
+    "verdict":"needs_fix",
+    "findings":[
+      {"field":"driving_edit / recompute / restore","severity":"P1","issue":"The edit begins with an unspecified baseline and may test only the source instead of the converted assembly; measurements have no numeric acceptance criteria.","suggested_fix":"Perform edit/rebuild/save/reopen/restore on converted assembly and companion parts in the target app. Record driver and signed plane separation before, at baseline + 3.7 mm, and restored; compare with an independently edited source control."},
+      {"field":"saved_observations / reopened_observations","severity":"P1","issue":"Separation, parallelism, transforms and mobility lack numeric tolerances, and output body count, volume and center of mass are not compared to source.","suggested_fix":"Measure proposed quantities after save, fresh-process target reopen, edit and restore; bracket target measurement with healthy controls and calibrate provisional tolerances against noise."},
+      {"field":"controls / invalid","severity":"P2","issue":"The invalid case omits distance_mm and violates no stated selection bound, leaving no valid distance to isolate missing B.","suggested_fix":"Declare exactly two distinct-owner references as a proposed selection bound and include valid distance_mm. Retain the observable refusal versus healthy control; do not claim the proposed bound is a verified vendor limit."}
+    ],
+    "measurement_definitions":[
+      {"quantity":"signed plane separation versus displayed mate distance","unit":"mm","tolerance":"absolute 0.001 with recorded side/branch; proposed"},
+      {"quantity":"plane-normal angular mismatch modulo 180","unit":"degree","tolerance":"absolute 0.01; proposed"},
+      {"quantity":"relative translation and orientation / drag displacement","unit":"mm and degree","tolerance":"0.001 mm and 0.01 degree; proposed"},
+      {"quantity":"body count, volume and center of mass relative to source","unit":"count, mm^3 and mm","tolerance":"0 count, max(0.0001 mm^3, 0.0001% of source volume), and 0.001 mm per coordinate; proposed"}
+    ]
+  },
+  "family:standardmate:angle-mate": {
+    "verdict":"needs_fix",
+    "findings":[
+      {"field":"driving_edit / recompute / restore","severity":"P1","issue":"The edit cycle is not explicitly performed on the converted assembly and companions; it lacks numeric before/after/restored observations for the driver and solution branch.","suggested_fix":"Run the edit in the target app on converted output; record original angle, +7 degree result, restored angle and plane angle/branch; compare with an independently edited source control."},
+      {"field":"saved_observations / reopened_observations","severity":"P1","issue":"Measured angle and relative transform have no numeric tolerance, and target/source body count, volume and center of mass are omitted.","suggested_fix":"Use proposed definitions on saved, fresh-process reopened, edited and restored output between healthy controls; explicitly account for signed or supplementary branch normalization and calibrate tolerances."},
+      {"field":"controls / invalid","severity":"P2","issue":"The invalid case omits angle_deg and violates no stated selection bound, leaving the intended single failure ambiguous.","suggested_fix":"Declare exactly two distinct-owner references as a proposed selection bound and give the missing-B case a valid angle_deg; retain the visible refusal and do not present the bound as proven."}
+    ],
+    "measurement_definitions":[
+      {"quantity":"oriented plane-normal angle compared to mate value after recorded branch mapping","unit":"degree","tolerance":"absolute 0.01; proposed"},
+      {"quantity":"relative translation and orientation / drag displacement","unit":"mm and degree","tolerance":"0.001 mm and 0.01 degree; proposed"},
+      {"quantity":"body count, volume and center of mass relative to source","unit":"count, mm^3 and mm","tolerance":"0 count, max(0.0001 mm^3, 0.0001% of source volume), and 0.001 mm per coordinate; proposed"}
+    ]
+  },
+  "family:standardmate:lock-mate": {
+    "verdict":"needs_fix",
+    "findings":[
+      {"field":"driving_edit / recompute / restore","severity":"P1","issue":"The sequence opens an unspecified baseline rather than explicitly testing converted output. The nonzero rigid transform and restore are unspecified, with no before/after/restored acceptance values; moving A while B remains constrained does not by itself prove a retained parametric driver.","suggested_fix":"Use converted assembly and companions in the target app and an independently edited source control. Prescribe translation and rotation and before/after/restored component and relative poses; establish if moving temporarily unfixed A is feasible and test a live driver or mark parametric qualification unresolved."},
+      {"field":"saved_observations / reopened_observations","severity":"P1","issue":"Six transform components and drag checks have no numeric tolerances or prescribed probe displacement; body count, volume and center of mass are absent.","suggested_fix":"Record relative transform and defined attempted displacements with numerical thresholds, plus source/output body properties, after save, fresh-process reopen, edit and restore. Bracket measurement with healthy controls and calibrate tolerances."},
+      {"field":"controls / invalid","severity":"P2","issue":"The entities choice has no declared valid set or cardinality bound, so missing B violates no stated bound.","suggested_fix":"Define the proposed candidate set and require exactly two references from distinct A/B occurrences; specify missing B violates the recipe bound, retaining visible rejection against healthy control."}
+    ],
+    "measurement_definitions":[
+      {"quantity":"relative transform translation and orientation before, after attempted motion, and after restore","unit":"mm and degree","tolerance":"0.001 mm per translation component and 0.01 degree orientation difference; proposed"},
+      {"quantity":"commanded drag probe translation and rotation","unit":"mm and degree","tolerance":"attempt 1 mm and 1 degree in each independent direction; observed locked relative change at most 0.001 mm / 0.01 degree; proposed"},
+      {"quantity":"body count, volume and center of mass relative to source","unit":"count, mm^3 and mm","tolerance":"0 count, max(0.0001 mm^3, 0.0001% of source volume), and 0.001 mm per coordinate; proposed"}
+    ]
+  }
+}

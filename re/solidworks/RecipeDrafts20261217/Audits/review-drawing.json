@@ -1,0 +1,396 @@
+{
+  "_meta": {
+    "family": "family:drawing",
+    "reviewed_file": "/tmp/recipe-drafts/drawing.draft.json",
+    "inspected_revision": "218701b09e38ac8832d59273a0183dc17b3a5c55",
+    "reviewer": "Hoplite independent drawing reviewer"
+  },
+  "family:drawing:drawing-sheet": {
+    "verdict": "needs_fix",
+    "findings": [
+      {
+        "field": "setup / driving_edit / recompute / restore",
+        "severity": "P1",
+        "issue": "No offline conversion creates or identifies the output under review; the edit can run on the authored source. The generic suppression uses a separate model copy without establishing a link to the output.",
+        "suggested_fix": "Convert the saved source offline, identify and open the output in the target application, and measure its baseline, edited and restored states. Rename the last sheet on that output, save and rebuild/reopen it, then restore its original name and ownership. Define the actual referenced model, edit and restore a driving dimension, and verify its dependent output view after rebuild; tie any suppression experiment to the same output."
+      },
+      {
+        "field": "holdout",
+        "severity": "P2",
+        "issue": "The holdout sheet count of 7 is the one-step linear extrapolation 4 + (4 - 1) of the example values 1, 2 and 4.",
+        "suggested_fix": "Independently author and pre-seal a holdout value of 5, which is neither an example, pairwise midpoint nor one-step extrapolation; update its description."
+      },
+      {
+        "field": "saved_observations / reopened_observations",
+        "severity": "P2",
+        "issue": "Saved and reopened observations lack sufficient numeric tolerances. Sheet and view placement comparisons are not quantified, and the conditional detached/detailing steps lack corresponding fixture setup.",
+        "suggested_fix": "Declare quantities, units and tolerances for baseline, edit and restore; compare categorical values and ownership exactly. Remove the copied detached/detailing procedure unless that fixture actually creates the relevant mode."
+      }
+    ],
+    "measurement_definitions": [
+      {
+        "quantity": "ordered sheet and owned-view counts",
+        "unit": "sheets or views",
+        "tolerance": 0,
+        "note": "Proposed exact names, order, owners and reference identities."
+      },
+      {
+        "quantity": "view origin coordinates",
+        "unit": "mm",
+        "tolerance": 0.01,
+        "note": "Proposed absolute tolerance per coordinate against source and healthy controls; establish the oracle noise floor first."
+      },
+      {
+        "quantity": "rebuild error count",
+        "unit": "errors",
+        "tolerance": 0,
+        "note": "Proposed: separately record repair and missing-reference diagnostics; compare healthy controls."
+      }
+    ]
+  },
+  "family:drawing:sheet-format": {
+    "verdict": "needs_fix",
+    "findings": [
+      {
+        "field": "setup / driving_edit / recompute / restore",
+        "severity": "P1",
+        "issue": "No offline conversion creates or identifies the output under review; the edit can run on the authored source. The generic suppression uses a separate model copy without establishing a link to the output.",
+        "suggested_fix": "Convert the saved source offline, identify and open the output in the target application, and measure its baseline, edited and restored states. Measure both format endpoints, move the line on the output by 5 mm, save before reopen, rebuild and restore the original geometry. Define the actual referenced model, edit and restore a driving dimension, and verify its dependent output view after rebuild; tie any suppression experiment to the same output."
+      },
+      {
+        "field": "saved_observations / reopened_observations",
+        "severity": "P2",
+        "issue": "Saved and reopened observations lack sufficient numeric tolerances. Format endpoints and view placement have no numeric tolerances, and the fixture does not create the two extra reopen modes.",
+        "suggested_fix": "Declare quantities, units and tolerances for baseline, edit and restore; compare categorical values and ownership exactly. Remove the copied detached/detailing procedure unless that fixture actually creates the relevant mode."
+      }
+    ],
+    "measurement_definitions": [
+      {
+        "quantity": "format endpoints and view-origin coordinates",
+        "unit": "mm",
+        "tolerance": 0.01,
+        "note": "Proposed absolute tolerance per coordinate; line shifts +5 mm in x and 0 mm in y, view remains fixed, then restore."
+      },
+      {
+        "quantity": "marker count and owner mismatches",
+        "unit": "items",
+        "tolerance": 0,
+        "note": "Exact label, format identity, ownership and view identity."
+      }
+    ]
+  },
+  "family:drawing:sheet-size": {
+    "verdict": "needs_fix",
+    "findings": [
+      {
+        "field": "setup / driving_edit / recompute / restore",
+        "severity": "P1",
+        "issue": "No offline conversion creates or identifies the output under review; the edit can run on the authored source. The generic suppression uses a separate model copy without establishing a link to the output.",
+        "suggested_fix": "Convert the saved source offline, identify and open the output in the target application, and measure its baseline, edited and restored states. Change and save the output sheet width before rebuilding and reopening, then restore and verify the original width and view placement. Define the actual referenced model, edit and restore a driving dimension, and verify its dependent output view after rebuild; tie any suppression experiment to the same output."
+      },
+      {
+        "field": "saved_observations / reopened_observations",
+        "severity": "P2",
+        "issue": "Saved and reopened observations lack sufficient numeric tolerances. Dimensions, view placement and clipping have no quantitative pass criteria; unrelated mode-specific steps have no fixture.",
+        "suggested_fix": "Declare quantities, units and tolerances for baseline, edit and restore; compare categorical values and ownership exactly. Remove the copied detached/detailing procedure unless that fixture actually creates the relevant mode."
+      }
+    ],
+    "measurement_definitions": [
+      {
+        "quantity": "sheet width and height",
+        "unit": "mm",
+        "tolerance": 0.01,
+        "note": "Proposed absolute tolerance: baseline width_mm by 150, edited width_mm+10 by 150, then baseline."
+      },
+      {
+        "quantity": "view origin and boundary coordinates",
+        "unit": "mm",
+        "tolerance": 0.01,
+        "note": "Proposed per coordinate; compare fixed origin and confirm the complete view remains within sheet boundaries."
+      },
+      {
+        "quantity": "missing view count",
+        "unit": "views",
+        "tolerance": 0,
+        "note": "Compare against separately authored healthy control."
+      }
+    ]
+  },
+  "family:drawing:sheet-scale": {
+    "verdict": "needs_fix",
+    "findings": [
+      {
+        "field": "setup / driving_edit / recompute / restore",
+        "severity": "P1",
+        "issue": "No offline conversion creates or identifies the output under review; the edit can run on the authored source. The generic suppression uses a separate model copy without establishing a link to the output.",
+        "suggested_fix": "Convert the saved source offline, identify and open the output in the target application, and measure its baseline, edited and restored states. Change the output sheet-scale numerator, save and rebuild/reopen; measure the inherited view, then restore the original ratio and reopen. Define the actual referenced model, edit and restore a driving dimension, and verify its dependent output view after rebuild; tie any suppression experiment to the same output."
+      },
+      {
+        "field": "holdout",
+        "severity": "P2",
+        "issue": "The holdout numerator of 7 is the one-step linear extrapolation 4 + (4 - 1) of the example values 1, 2 and 4.",
+        "suggested_fix": "Independently author and pre-seal a holdout value of 5, which is neither an example, pairwise midpoint nor one-step extrapolation; update its description."
+      },
+      {
+        "field": "saved_observations / reopened_observations",
+        "severity": "P2",
+        "issue": "Saved and reopened observations lack sufficient numeric tolerances. The proposed 0.2 mm paper-edge tolerance is not explicitly applied to the reopened and restored measurements, and the extra mode-specific reopen instructions lack fixture setup.",
+        "suggested_fix": "Declare quantities, units and tolerances for baseline, edit and restore; compare categorical values and ownership exactly. Remove the copied detached/detailing procedure unless that fixture actually creates the relevant mode."
+      }
+    ],
+    "measurement_definitions": [
+      {
+        "quantity": "selected paper-edge length",
+        "unit": "mm",
+        "tolerance": 0.2,
+        "note": "Existing proposed absolute tolerance: 40*n/5 initially and restored, 40*(n+1)/5 after edit, including fresh reopen."
+      },
+      {
+        "quantity": "ratio and inheritance mismatches",
+        "unit": "properties",
+        "tolerance": 0,
+        "note": "Compare numerator, denominator and inherited setting exactly."
+      }
+    ]
+  },
+  "family:drawing:projection-convention": {
+    "verdict": "needs_fix",
+    "findings": [
+      {
+        "field": "setup / driving_edit / recompute / restore",
+        "severity": "P1",
+        "issue": "No offline conversion creates or identifies the output under review; the edit can run on the authored source. The generic suppression uses a separate model copy without establishing a link to the output.",
+        "suggested_fix": "Convert the saved source offline, identify and open the output in the target application, and measure its baseline, edited and restored states. Switch convention on the output, create the new projected view, record convention, old/new view and notch geometry, save and rebuild; remove the new view and restore the original convention. Define the actual referenced model, edit and restore a driving dimension, and verify its dependent output view after rebuild; tie any suppression experiment to the same output."
+      },
+      {
+        "field": "controls / examples / holdout",
+        "severity": "P2",
+        "issue": "Projection convention is the scope under test but only model width is a declared control; convention appears only in prose and is confounded with width in case values.",
+        "suggested_fix": "Declare a bounded first-angle/third-angle enum control and include it in each case and its paired control. Repetition is unavoidable for a two-value enum, so retain the unseen holdout width."
+      },
+      {
+        "field": "saved_observations / reopened_observations",
+        "severity": "P2",
+        "issue": "Saved and reopened observations lack sufficient numeric tolerances. View centres and notch positions have no numeric tolerance or reproducible alignment rule, and the fixture does not create the detached/detailing variants.",
+        "suggested_fix": "Declare quantities, units and tolerances for baseline, edit and restore; compare categorical values and ownership exactly. Remove the copied detached/detailing procedure unless that fixture actually creates the relevant mode."
+      }
+    ],
+    "measurement_definitions": [
+      {
+        "quantity": "view centre and notch coordinates",
+        "unit": "mm",
+        "tolerance": 0.01,
+        "note": "Proposed per-coordinate absolute tolerance against paired healthy controls at the same width and convention; fix origin and alignment."
+      },
+      {
+        "quantity": "convention, view type and notch-side mismatches",
+        "unit": "properties",
+        "tolerance": 0,
+        "note": "Exact categorical comparisons before, after and restored."
+      }
+    ]
+  },
+  "family:drawing:sheet-properties": {
+    "verdict": "needs_fix",
+    "findings": [
+      {
+        "field": "setup / driving_edit / recompute / restore",
+        "severity": "P1",
+        "issue": "No offline conversion creates or identifies the output under review; the edit can run on the authored source. The generic suppression uses a separate model copy without establishing a link to the output.",
+        "suggested_fix": "Convert the saved source offline, identify and open the output in the target application, and measure its baseline, edited and restored states. Rename and rescale the first output sheet, save before reopening, compare both sheets and then restore its original name and ratio. Define the actual referenced model, edit and restore a driving dimension, and verify its dependent output view after rebuild; tie any suppression experiment to the same output."
+      },
+      {
+        "field": "controls / examples",
+        "severity": "P2",
+        "issue": "Only a name suffix varies; sheet size, scale and projection tuples are fixed across all cases, so the substantive properties are not independently varied.",
+        "suggested_fix": "Add bounded and unit-bearing sheet-dimension and scale controls plus projection enum, and vary per-sheet property tuples with paired controls and a pre-sealed holdout."
+      },
+      {
+        "field": "saved_observations / reopened_observations",
+        "severity": "P2",
+        "issue": "Saved and reopened observations lack sufficient numeric tolerances. Per-sheet dimensions and placement lack quantitative tolerances, while the extra mode-specific procedures lack fixture setup.",
+        "suggested_fix": "Declare quantities, units and tolerances for baseline, edit and restore; compare categorical values and ownership exactly. Remove the copied detached/detailing procedure unless that fixture actually creates the relevant mode."
+      }
+    ],
+    "measurement_definitions": [
+      {
+        "quantity": "sheet dimensions and view-origin coordinates",
+        "unit": "mm",
+        "tolerance": 0.01,
+        "note": "Proposed per-coordinate absolute tolerance against independently authored per-sheet baselines."
+      },
+      {
+        "quantity": "name, ratio, projection and owner mismatches",
+        "unit": "properties",
+        "tolerance": 0,
+        "note": "Compare exact tuples: first sheet 2:5, then 3:5, then 2:5; Reference remains unchanged."
+      }
+    ]
+  },
+  "family:drawing:layers": {
+    "verdict": "needs_fix",
+    "findings": [
+      {
+        "field": "setup / driving_edit / recompute / restore",
+        "severity": "P1",
+        "issue": "No offline conversion creates or identifies the output under review; the edit can run on the authored source. The generic suppression uses a separate model copy without establishing a link to the output.",
+        "suggested_fix": "Convert the saved source offline, identify and open the output in the target application, and measure its baseline, edited and restored states. Hide and save the last layer on the output, rebuild and reopen, then show and save it and verify the original inventory and visibility. Define the actual referenced model, edit and restore a driving dimension, and verify its dependent output view after rebuild; tie any suppression experiment to the same output."
+      },
+      {
+        "field": "holdout",
+        "severity": "P2",
+        "issue": "The holdout layer count of 7 is the one-step linear extrapolation 4 + (4 - 1) of the example values 1, 2 and 4.",
+        "suggested_fix": "Independently author and pre-seal a holdout value of 5, which is neither an example, pairwise midpoint nor one-step extrapolation; update its description."
+      },
+      {
+        "field": "saved_observations / reopened_observations",
+        "severity": "P2",
+        "issue": "Saved and reopened observations lack sufficient numeric tolerances. Note positions and visible/owned counts have no quantified comparisons, and the fixture creates no detached/detailing modes.",
+        "suggested_fix": "Declare quantities, units and tolerances for baseline, edit and restore; compare categorical values and ownership exactly. Remove the copied detached/detailing procedure unless that fixture actually creates the relevant mode."
+      }
+    ],
+    "measurement_definitions": [
+      {
+        "quantity": "layer, owned-note and visible-note counts",
+        "unit": "items",
+        "tolerance": 0,
+        "note": "Expected visible notes: n initially, n-1 after hide and n after restore; compare owners and colors exactly."
+      },
+      {
+        "quantity": "note position coordinates",
+        "unit": "mm",
+        "tolerance": 0.01,
+        "note": "Proposed per-coordinate absolute tolerance; hidden notes remain in the owner inventory."
+      }
+    ]
+  },
+  "family:drawing:drawing-blocks": {
+    "verdict": "needs_fix",
+    "findings": [
+      {
+        "field": "setup / driving_edit / recompute / restore",
+        "severity": "P1",
+        "issue": "No offline conversion creates or identifies the output under review; the edit can run on the authored source. The generic suppression uses a separate model copy without establishing a link to the output.",
+        "suggested_fix": "Convert the saved source offline, identify and open the output in the target application, and measure its baseline, edited and restored states. Parameterize the horizontal-arm baseline L, edit it on the output to L+2 mm, save and rebuild, then restore L and reopen. The current holdout baseline is 12 mm, so its hard-coded 10-to-12 edit would do nothing and the 10 mm restore would corrupt it. Define the actual referenced model, edit and restore a driving dimension, and verify its dependent output view after rebuild; tie any suppression experiment to the same output."
+      },
+      {
+        "field": "holdout",
+        "severity": "P2",
+        "issue": "The holdout instance count of 7 is the one-step linear extrapolation 4 + (4 - 1) of the example values 1, 2 and 4.",
+        "suggested_fix": "Independently author and pre-seal a holdout value of 5, which is neither an example, pairwise midpoint nor one-step extrapolation; update its description."
+      },
+      {
+        "field": "saved_observations / reopened_observations",
+        "severity": "P2",
+        "issue": "Saved and reopened observations lack sufficient numeric tolerances. Instance geometry, position, rotation and scale lack tolerances, while the extra mode-specific reopen steps are not supported by the block fixture.",
+        "suggested_fix": "Declare quantities, units and tolerances for baseline, edit and restore; compare categorical values and ownership exactly. Remove the copied detached/detailing procedure unless that fixture actually creates the relevant mode."
+      }
+    ],
+    "measurement_definitions": [
+      {
+        "quantity": "arm lengths and instance positions",
+        "unit": "mm",
+        "tolerance": 0.01,
+        "note": "Proposed absolute tolerance per measurement: horizontal arm L, L+2, then L; insertion points unchanged."
+      },
+      {
+        "quantity": "instance rotation",
+        "unit": "degrees",
+        "tolerance": 0.01,
+        "note": "Proposed absolute tolerance against authored transform."
+      },
+      {
+        "quantity": "instance scale factor",
+        "unit": "ratio",
+        "tolerance": 0.000001,
+        "note": "Proposed absolute tolerance against authored transform."
+      },
+      {
+        "quantity": "instance and definition-owner mismatches",
+        "unit": "items",
+        "tolerance": 0,
+        "note": "Compare shared definition and non-exploded instance identity exactly."
+      }
+    ]
+  },
+  "family:drawing:detached-drawing": {
+    "verdict": "needs_fix",
+    "findings": [
+      {
+        "field": "setup / driving_edit / recompute / restore",
+        "severity": "P1",
+        "issue": "No offline conversion creates or identifies the output under review; the edit can run on the authored source. The generic suppression uses a separate model copy without establishing a link to the output.",
+        "suggested_fix": "Convert the saved source offline, identify and open the output in the target application, and measure its baseline, edited and restored states. Identify the detached output and its isolated referenced model; record cache while that model is unavailable, restore that exact reference, edit width, reopen/rebuild the output, restore width and re-detach. Compare each stage with healthy controls. Define the actual referenced model, edit and restore a driving dimension, and verify its dependent output view after rebuild; tie any suppression experiment to the same output."
+      },
+      {
+        "field": "saved_observations / reopened_observations",
+        "severity": "P2",
+        "issue": "Saved and reopened observations lack sufficient numeric tolerances. Cached and refreshed view widths have no tolerance, view scale is unspecified, and no detailing-mode fixture is created.",
+        "suggested_fix": "Declare quantities, units and tolerances for baseline, edit and restore; compare categorical values and ownership exactly. Remove the copied detached/detailing procedure unless that fixture actually creates the relevant mode."
+      }
+    ],
+    "measurement_definitions": [
+      {
+        "quantity": "model width",
+        "unit": "mm",
+        "tolerance": 0.01,
+        "note": "Proposed absolute tolerance: w, w+5 and restored w."
+      },
+      {
+        "quantity": "cached or resolved view width",
+        "unit": "mm",
+        "tolerance": 0.2,
+        "note": "Proposed absolute tolerance at specified 1:1 view scale; record cache before reconnection, refresh after rebuild and restored width."
+      },
+      {
+        "quantity": "mode, reference and missing-view mismatches",
+        "unit": "items",
+        "tolerance": 0,
+        "note": "Compare exact mode indicator and reference resolution against paired controls."
+      }
+    ]
+  },
+  "family:drawing:detailing-mode": {
+    "verdict": "needs_fix",
+    "findings": [
+      {
+        "field": "setup / driving_edit / recompute / restore",
+        "severity": "P1",
+        "issue": "No offline conversion creates or identifies the output under review; the edit can run on the authored source. The generic suppression uses a separate model copy without establishing a link to the output.",
+        "suggested_fix": "Convert the saved source offline, identify and open the output in the target application, and measure its baseline, edited and restored states. Open a copy of the converted output in detailing mode, append and save the note, reopen in detailing and resolved modes, restore the note, then edit and restore a referenced model driver in a supported resolved mode. Record unsupported actions as limitations, not passes. Define the actual referenced model, edit and restore a driving dimension, and verify its dependent output view after rebuild; tie any suppression experiment to the same output."
+      },
+      {
+        "field": "holdout",
+        "severity": "P2",
+        "issue": "The holdout note count of 7 is the one-step linear extrapolation 4 + (4 - 1) of the example values 1, 2 and 4.",
+        "suggested_fix": "Independently author and pre-seal a holdout value of 5, which is neither an example, pairwise midpoint nor one-step extrapolation; update its description."
+      },
+      {
+        "field": "saved_observations / reopened_observations",
+        "severity": "P2",
+        "issue": "Saved and reopened observations lack sufficient numeric tolerances. Note positions and view extent lack quantities and tolerances, and no detached drawing is created.",
+        "suggested_fix": "Declare quantities, units and tolerances for baseline, edit and restore; compare categorical values and ownership exactly. Remove the copied detached/detailing procedure unless that fixture actually creates the relevant mode."
+      }
+    ],
+    "measurement_definitions": [
+      {
+        "quantity": "note count and text/owner mismatches",
+        "unit": "notes",
+        "tolerance": 0,
+        "note": "Exactly n notes; the last gains -EDIT then returns to baseline; other text and ownership are unchanged."
+      },
+      {
+        "quantity": "note positions and view extent",
+        "unit": "mm",
+        "tolerance": 0.01,
+        "note": "Proposed absolute tolerance per coordinate against the resolved healthy control, including both reopen modes."
+      },
+      {
+        "quantity": "mode-indicator mismatches",
+        "unit": "states",
+        "tolerance": 0,
+        "note": "Compare actual detailing and resolved indicators exactly."
+      }
+    ]
+  }
+}

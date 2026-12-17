@@ -1,0 +1,1085 @@
+{
+  "_meta": {
+    "family": "family:cutlist",
+    "scope_ids": [
+      "family:cutlist:cut-list-folder",
+      "family:cutlist:cut-list-item",
+      "family:cutlist:cut-list-sorting",
+      "family:cutlist:bounding-box-properties",
+      "family:cutlist:as-welded-configuration",
+      "family:cutlist:as-machined-configuration"
+    ],
+    "inspected_revision": "218701b09e38ac8832d59273a0183dc17b3a5c55",
+    "assignment_revision": "24c199271b374723ea1ac8c442b90b725a9340ca",
+    "catalogue_sha256_live": "4df47bdadbf583e8507d2746b4ffdc9e248d43116b1a74cb9c2fd74aae1448b1",
+    "catalogue_sha256_assignment": "05dec6e1bb0fd57097ed8fb051831a7989c2b5d891ea833e212cbdf85dadf83a",
+    "generated_by": "Hoplite cut-list recipe drafter",
+    "notes": [
+      "Offline proposals only; no CAD capture, conversion, native verification or acceptance was performed.",
+      "The catalogue file is byte-identical at assignment revision 24c199271b374723ea1ac8c442b90b725a9340ca and inspected revision 218701b09e38ac8832d59273a0183dc17b3a5c55, sha256 4df47bdadbf583e8507d2746b4ffdc9e248d43116b1a74cb9c2fd74aae1448b1; the assignment quoted digest 05dec6e1bb0fd57097ed8fb051831a7989c2b5d891ea833e212cbdf85dadf83a does not match the file bytes (unresolved).",
+      "Catalogue axes and acceptance requirements are research targets, not proven legal combinations or measured acceptance.",
+      "Supplied coordinator context describes PR 644 as recipe discovery tooling, PR 619 as a bounded null cut-list pointer manager, and PR 200 as a bounded configuration bridge; current PR state and overlap must be independently rechecked.",
+      "The model-native cut-list scopes do not cover drawing-table cells or placement."
+    ],
+    "revision_log": {
+      "family:cutlist:as-machined-configuration": {
+        "addressed": [
+          {
+            "severity": "P1",
+            "field": "holdout",
+            "issue": "The held-out member count 8 is a linear extrapolation: 8 = 2×6−4. Also, pocket width 5 = 2×4−3. Being above the examples and not a midpoint does not meet the review's independence rule."
+          },
+          {
+            "severity": "P1",
+            "field": "saved_observations / reopened_observations / recompute / restore",
+            "issue": "The recipe requests length, bounds, volume and centre-of-mass comparisons with 'declared tolerances' but never provides numeric tolerances or precise pass/fail thresholds. Acceptance and restored-value checks are not reproducible."
+          },
+          {
+            "severity": "P1",
+            "field": "driving_edit / recompute / restore",
+            "issue": "The edit sequence never identifies the converted output in the target application as the document being edited, nor defines an equivalent independently edited source reference. It could be performed only on the original and cannot establish a live converted feature tree."
+          },
+          {
+            "severity": "P2",
+            "field": "examples / corpus design",
+            "issue": "All example controls change together, so the effects of count, length, and pocket width are confounded; the three distinct cases alone cannot isolate a variable or support field correlation."
+          },
+          {
+            "severity": "P1",
+            "field": "setup / saved_observations",
+            "issue": "The scope is a native as-machined configuration, but the recipe permits two merely named ordinary configurations and records whether a weldment-specific relationship exists without making that relationship a prerequisite for a successful scope case."
+          }
+        ],
+        "rejected": []
+      },
+      "family:cutlist:as-welded-configuration": {
+        "addressed": [
+          {
+            "severity": "P1",
+            "field": "holdout",
+            "issue": "The held-out member count 8 is a linear extrapolation: 8 = 2×6−4. Also, pocket width 5 = 2×4−3. Being above the examples and not a midpoint does not meet the review's independence rule."
+          },
+          {
+            "severity": "P1",
+            "field": "saved_observations / reopened_observations / recompute / restore",
+            "issue": "The recipe requests length, bounds, volume and centre-of-mass comparisons with 'declared tolerances' but never provides numeric tolerances or precise pass/fail thresholds. Acceptance and restored-value checks are not reproducible."
+          },
+          {
+            "severity": "P1",
+            "field": "driving_edit / recompute / restore",
+            "issue": "The edit sequence never identifies the converted output in the target application as the document being edited, nor defines an equivalent independently edited source reference. It could be performed only on the original and cannot establish a live converted feature tree."
+          },
+          {
+            "severity": "P2",
+            "field": "examples / corpus design",
+            "issue": "All example controls change together, so the effects of count, length, and pocket width are confounded; the three distinct cases alone cannot isolate a variable or support field correlation."
+          },
+          {
+            "severity": "P1",
+            "field": "setup / saved_observations",
+            "issue": "The scope is a native as-welded configuration, but the recipe permits two merely named ordinary configurations and records whether a weldment-specific relationship exists without making that relationship a prerequisite for a successful scope case."
+          }
+        ],
+        "rejected": []
+      },
+      "family:cutlist:bounding-box-properties": {
+        "addressed": [
+          {
+            "severity": "P1",
+            "field": "holdout",
+            "issue": "The held-out member count 8 is a linear extrapolation: 8 = 2×6−4. Also, width 13 = 2×11−9. Being above the examples and not a midpoint does not meet the review's independence rule."
+          },
+          {
+            "severity": "P1",
+            "field": "saved_observations / reopened_observations / recompute / restore",
+            "issue": "The recipe requests length, bounds, volume and centre-of-mass comparisons with 'declared tolerances' but never provides numeric tolerances or precise pass/fail thresholds. Acceptance and restored-value checks are not reproducible."
+          },
+          {
+            "severity": "P1",
+            "field": "driving_edit / recompute / restore",
+            "issue": "The edit sequence never identifies the converted output in the target application as the document being edited, nor defines an equivalent independently edited source reference. It could be performed only on the original and cannot establish a live converted feature tree."
+          },
+          {
+            "severity": "P2",
+            "field": "examples / corpus design",
+            "issue": "All example controls change together, so the effects of count, length, and width are confounded; the three distinct cases alone cannot isolate a variable or support field correlation."
+          },
+          {
+            "severity": "P2",
+            "field": "setup / saved_observations",
+            "issue": "The steps select a common-length group and assign or read its properties before specifying what happens if the requested native grouping or property owner is absent; simply recording actual membership can leave the scope unexercised."
+          }
+        ],
+        "rejected": []
+      },
+      "family:cutlist:cut-list-folder": {
+        "addressed": [
+          {
+            "severity": "P1",
+            "field": "holdout",
+            "issue": "The held-out member count 8 is a linear extrapolation: 8 = 2×6−4. Being above the examples and not a midpoint does not meet the review's independence rule."
+          },
+          {
+            "severity": "P1",
+            "field": "saved_observations / reopened_observations / recompute / restore",
+            "issue": "The recipe requests length, bounds, volume and centre-of-mass comparisons with 'declared tolerances' but never provides numeric tolerances or precise pass/fail thresholds. Acceptance and restored-value checks are not reproducible."
+          },
+          {
+            "severity": "P1",
+            "field": "driving_edit / recompute / restore",
+            "issue": "The edit sequence never identifies the converted output in the target application as the document being edited, nor defines an equivalent independently edited source reference. It could be performed only on the original and cannot establish a live converted feature tree."
+          },
+          {
+            "severity": "P2",
+            "field": "examples / corpus design",
+            "issue": "All example controls change together, so the effects of count, length are confounded; the three distinct cases alone cannot isolate a variable or support field correlation."
+          },
+          {
+            "severity": "P2",
+            "field": "setup / saved_observations",
+            "issue": "The steps select a common-length group and assign or read its properties before specifying what happens if the requested native grouping or property owner is absent; simply recording actual membership can leave the scope unexercised."
+          }
+        ],
+        "rejected": []
+      },
+      "family:cutlist:cut-list-item": {
+        "addressed": [
+          {
+            "severity": "P1",
+            "field": "holdout",
+            "issue": "The held-out member count 8 is a linear extrapolation: 8 = 2×6−4. Being above the examples and not a midpoint does not meet the review's independence rule."
+          },
+          {
+            "severity": "P1",
+            "field": "saved_observations / reopened_observations / recompute / restore",
+            "issue": "The recipe requests length, bounds, volume and centre-of-mass comparisons with 'declared tolerances' but never provides numeric tolerances or precise pass/fail thresholds. Acceptance and restored-value checks are not reproducible."
+          },
+          {
+            "severity": "P1",
+            "field": "driving_edit / recompute / restore",
+            "issue": "The edit sequence never identifies the converted output in the target application as the document being edited, nor defines an equivalent independently edited source reference. It could be performed only on the original and cannot establish a live converted feature tree."
+          },
+          {
+            "severity": "P2",
+            "field": "examples / corpus design",
+            "issue": "All example controls change together, so the effects of count, length are confounded; the three distinct cases alone cannot isolate a variable or support field correlation."
+          },
+          {
+            "severity": "P2",
+            "field": "setup / saved_observations",
+            "issue": "The steps select a common-length group and assign or read its properties before specifying what happens if the requested native grouping or property owner is absent; simply recording actual membership can leave the scope unexercised."
+          }
+        ],
+        "rejected": []
+      },
+      "family:cutlist:cut-list-sorting": {
+        "addressed": [
+          {
+            "severity": "P1",
+            "field": "holdout",
+            "issue": "The held-out member count 8 is a linear extrapolation: 8 = 2×6−4. Being above the examples and not a midpoint does not meet the review's independence rule."
+          },
+          {
+            "severity": "P1",
+            "field": "saved_observations / reopened_observations / recompute / restore",
+            "issue": "The recipe requests length, bounds, volume and centre-of-mass comparisons with 'declared tolerances' but never provides numeric tolerances or precise pass/fail thresholds. Acceptance and restored-value checks are not reproducible."
+          },
+          {
+            "severity": "P1",
+            "field": "driving_edit / recompute / restore",
+            "issue": "The edit sequence never identifies the converted output in the target application as the document being edited, nor defines an equivalent independently edited source reference. It could be performed only on the original and cannot establish a live converted feature tree."
+          },
+          {
+            "severity": "P2",
+            "field": "examples / corpus design",
+            "issue": "All example controls change together, so the effects of count, length are confounded; the three distinct cases alone cannot isolate a variable or support field correlation."
+          },
+          {
+            "severity": "P2",
+            "field": "setup / saved_observations / recompute",
+            "issue": "Setup requests ascending and then descending SortKey order without reapplying a defined baseline. Saved observations instead discuss ascending order; a later update can also change it. The saved and edited expected order is ambiguous."
+          },
+          {
+            "severity": "P2",
+            "field": "setup",
+            "issue": "Unique SortKey values are assigned per group, but the recipe never gates on obtaining one distinct native group per member; missing grouping or unsupported property sorting could leave the scope unexercised."
+          }
+        ],
+        "rejected": []
+      }
+    }
+  },
+  "family:cutlist:cut-list-folder": {
+    "status": "unverified",
+    "name": "Cut list folder",
+    "prerequisites": [
+      "family:weldment",
+      "family:configuration"
+    ],
+    "setup": [
+      "Independently author a weldment part in millimetres with N=member_count separate nonintersecting structural members. Use individually driven, fully constrained parallel paths along world X starting at X=0, with Y=25i mm for i=0..N-1, and rectangular profiles 10 mm wide along Y and 6 mm high along Z. Body i occupies y=[25i,25i+10], z=[0,6]. L=member_length_mm is the nominal length. Verify actual orientation, paths and separate body identities.",
+      "Assign the same available material to all members before grouping; record actual identity and assignment level.",
+      "Set members i=0..N-2 to length L and member i=N-1 to L+11 mm; request automatic grouping and update. Record actual group membership rather than assuming the request succeeded.",
+      "Before assigning or reading properties, verify a native common-length group contains exactly members i=0 through N-2, excludes i=N-1, and exposes the intended group/property owner. If grouping or ownership is absent or unsupported, record the diagnostic and mark this fixture unsupported/failed, not a valid scope case.",
+      "Select the common-length group, assign literal custom property Batch=CL-A, and record the folder identity, member references, actual material and configuration owner.",
+      "Create a secondary configuration; suppress the last member only there, rebuild and record its cut-list membership, then return to the primary configuration with all members unsuppressed before taking the baseline. Record whether group properties or owners are shared.",
+      "Update the cut list; on the actual group containing member i=0 set literal custom property Batch=CL-A and record its raw and evaluated values and owning configuration. Record actual grouping and material; do not assume property sharing across configurations.",
+      "Inventory active configuration, parent/derived links, suppression, material, raw/evaluated properties, group and body identities, quantity, lengths and units.",
+      "For correlation, independently author a one-factor ladder separate from the holdout: start with example a, then create one case per control by changing only that control to its example b value while keeping every other control at example a. Record requested and actual values, memberships and hashes; do not use held-out values in derivation.",
+      "Measure repeated healthy source controls before and after each candidate batch to establish the measurement noise floor. If control drift exceeds any proposed tolerance, discard the batch and resolve precision before making an acceptance claim.",
+      "Save and close; record source SHA-256, dependency hashes, source revision, requested and actual inputs, application build, locale and units. Reserve the holdout independently before deriving rules. When implemented, conversion must run offline without CAD runtime, vendor kernel, network or donor bytes; record output hashes and scope."
+    ],
+    "controls": [
+      {
+        "name": "member_count",
+        "unit": "count",
+        "min": 3,
+        "max": 8,
+        "default": 3,
+        "notes": "Proposed fixture count N, not a proven native limit."
+      },
+      {
+        "name": "member_length_mm",
+        "unit": "mm",
+        "min": 73,
+        "max": 193,
+        "default": 73,
+        "notes": "Proposed nominal path length L, not a proven native limit; measure actual lengths."
+      }
+    ],
+    "examples": [
+      {
+        "id": "cut-list-folder-a",
+        "values": {
+          "member_count": 3,
+          "member_length_mm": 73
+        },
+        "why_distinctive": "Three-member baseline."
+      },
+      {
+        "id": "cut-list-folder-b",
+        "values": {
+          "member_count": 4,
+          "member_length_mm": 107
+        },
+        "why_distinctive": "Four-member contrast with a different nominal length."
+      },
+      {
+        "id": "cut-list-folder-c",
+        "values": {
+          "member_count": 6,
+          "member_length_mm": 149
+        },
+        "why_distinctive": "Six-member contrast with different count and length."
+      }
+    ],
+    "holdout": {
+      "id": "cut-list-folder-held-out",
+      "values": {
+        "member_count": 7,
+        "member_length_mm": 193
+      },
+      "why_independent": "Independently author and reserve this case before deriving rules; freeze rules before inspection. Each numerical control is unseen and is neither a midpoint nor a 2a-b linear extrapolation of any pair of example values."
+    },
+    "invalid": {
+      "id": "cut-list-folder-invalid",
+      "values": {
+        "member_count": 0,
+        "member_length_mm": 73
+      },
+      "why_invalid": "Zero bodies cannot make the specified populated cut list and is outside proposed [3,8].",
+      "fixture": "Executable proposed input fixture: start from the complete example a request, substitute the invalid values in this object, and submit the request to the future fixture input validator before authoring or conversion. Submit unchanged example a as the healthy control; record input, exit status, diagnostic and output directory inventory. The validator is not yet implemented."
+    },
+    "expected_refusal": "The proposed fixture input validator must exit nonzero with a diagnostic identifying the specific out-of-range control before any authoring or output is created; its output directory must be absent or empty. The unchanged example a request must pass validation and proceed to authoring. Native application behavior and any later conversion refusal remain unverified, and an unimplemented validator is not a passing result.",
+    "saved_observations": [
+      "Compare each folder's actual body membership, measured lengths, quantity, material and raw/evaluated Batch property with independently enumerated bodies. A missing folder or property owner is not a match.",
+      "Record full tree and suppression, active configuration, body/group references, material, lengths and units, quantity, raw/evaluated custom properties, body count, volume, centre of mass and rebuild diagnostics. Missing or stale values differ from a healthy control.",
+      "Proposed measurement definitions for all saved, reopened, edited and restored states: Body count and group membership: 0; exact semantic body/group membership, suppression and property ownership [count]; Proposed baseline N bodies; aggregate 60(NL+11); edited N−1 bodies; aggregate 60((N−1)L+7). Restore baseline count and membership, comparing target with the independently authored source. Volume formulas in this reference are mm³ and assume the requested geometry and scope. | Member path lengths and each world-axis bounding-box minimum/maximum: proposed absolute 0.001 mm per component [mm]; For the designated edited member use L before, L+7 after, and L restored; compare every axis against the equivalently edited source and baseline. Convert internal API units explicitly. | Aggregate and per-body volume: proposed max(0.001 mm³, 0.000001 × absolute source reference volume) [mm³]; Use the proposed baseline and edited formulas in the body-count definition as sanity checks; compare measured target to independently measured source for baseline, edited and restored states. | Centre of mass x, y and z: proposed absolute 0.001 mm per coordinate [mm]; Use the same coordinate frame and material assignment for source and target; compare baseline, edited and restored values to corresponding measured source values. | Tree, configuration, material, group/body links, sort/property values and diagnostics: 0 unexplained differences; exact raw expressions and semantic associations, no new repair or rebuild errors [discrete state]; Capture source and output at each phase; compare semantic mappings rather than assuming internal IDs or ownership remain unchanged when native source regrouping itself changes them.",
+      "Compare each numeric result to the independently measured corresponding source state and its specified tolerance; use the stated geometry formulas as proposed independent sanity checks, not observed results. Count and discrete associations must match exactly; no unexplained warning or repair is allowed.",
+      "Verify the intended common-length group and property owner exist at baseline, contain exactly i=0 through N-2 and exclude i=N-1; require the requested raw and evaluated Batch property and, for box scope, the requested box properties. Absence is an unsupported/failed fixture."
+    ],
+    "reopened_observations": [
+      "Open saved source and converted output in fresh target processes, bracketed by healthy control measurements; discard the batch if either control fails. Compare tree, owners, references, geometry, configurations, material, group membership, lengths, quantity and properties.",
+      "Record all load/rebuild diagnostics. A repair prompt, missing body or node, lost ownership, stale values or quantitative mismatch fails even if the document opens.",
+      "In fresh target-application processes reopen the independently authored source and the converted output; retain separately measured baseline references and compare each measurement and semantic association using the saved-observation tolerances. Establish healthy controls immediately before and after the batch; discard on control failure or excessive drift."
+    ],
+    "driving_edit": [
+      "In the target application open the converted output in a fresh process after baseline capture; verify its live feature tree and record L mm, N bodies, per-body bounds, volume, centre of mass, group membership, properties and diagnostics. Retain a separately saved copy of the independently authored source as the reference.",
+      "Increase only member i=0's path length by 7 mm and suppress member i=N-1 in the active configuration.",
+      "Capture before/after dimensions, identity, suppression and diagnostics; distinguish requested from observed behavior.",
+      "On the converted output record the requested before L mm, after L+7 mm and restored L mm, with last-member suppression before false, after true and restored false in the edited configuration. Independently apply the same edit to a separate source reference in the target application; capture actual values and state in both documents without assuming cross-configuration propagation."
+    ],
+    "recompute": [
+      "Rebuild the model, explicitly update the cut list and any scope-specific derived properties, then save, close and reopen.",
+      "Proposed: if length participates in grouping, the edited body splits from its siblings and the suppressed last body is absent; check that remaining body and property owners are not exchanged.",
+      "Measure body count, volume, centre of mass and per-body bounds with declared tolerances; compare against source and healthy controls. Record actual behavior rather than promoting a prediction to fact.",
+      "Rebuild, update, save, close and reopen the equivalently edited source as well as the converted output in fresh target processes. Compare edited source and output body count, per-body bounds, volumes, centre of mass, live tree, semantic owners, properties and diagnostics with the saved-observation tolerances and healthy controls; record actual measured before/after values. The proposed edited count is N-1; the edited length is L+7 mm."
+    ],
+    "restore": [
+      "Restore member i=0 length to L and unsuppress member i=N-1; update, save and reopen. Compare baseline body-to-folder links, grouping, quantity and property ownership.",
+      "Missing features, changed ownership, stale derived values, unexplained geometry differences or new warnings fail restoration.",
+      "In the converted output restore L mm and unsuppress the last member in the edited configuration, rebuild and update; do the same independently on the edited source reference. Save, close and reopen both in fresh target processes, bracketed by healthy controls. Require N bodies, restored L mm, baseline semantic associations and measurements within the saved-observation tolerances against both restored source and baseline; record any native regrouping rather than equating internal IDs."
+    ],
+    "evidence": {
+      "measured": [
+        {
+          "file": "re/solidworks/records/EmptyCutPropertyOwner.md",
+          "section": "Actual evidence and limits",
+          "claim": "A bounded empty cut-list property owner was distinguished from a null cut pointer and the property substream reproduced; populated cut-list items, native preservation and full-source conversion were not established."
+        },
+        {
+          "file": "Documentation/Gotchas/Research/Writers/SolidworksEmptyPropertyGuardDoesNotProveCutOwnerPresence.md",
+          "section": "Empty property policy does not prove cut-owner presence",
+          "claim": "An empty-property policy result does not by itself establish that a concrete cut-list owner exists."
+        }
+      ],
+      "proposed": [
+        "All bounds, legal combinations, geometry and predicted responses are unverified hypotheses; no native capture, conversion, independent holdout or application measurement has been performed.",
+        "Record source/output hashes, scope, tool revisions, application build, units, independent holdout lineage and healthy-control measurements. Refuse unsupported semantics; bounded alpha does not establish strict lossless qualification.",
+        "Supplied coordinator context describes PR 619, PR 200 and PR 644 as bounded related work; recheck their current state and overlap before relying on it. These proposed recipes do not establish populated cut-list support."
+      ]
+    },
+    "unresolved_questions": [
+      "Do body shape, length, material and configuration control folder merging, and how do properties move during split or merge?",
+      "How are folder, property and body identities retained across update, suppression and configuration changes?",
+      "API member unresolved: which version-specific authoring, update and read-back operations apply, and how does an unavailable operation report failure?",
+      "What persisted fields, references, units, precision, supported versions and update semantics are required for lossless conversion?",
+      "How should this populated scope interact with PR 619's null-pointer manager, PR 200's bounded configuration bridge and PR 644's discovery tooling without expanding their claims?",
+      "Can the proposed geometry, material assignment, independent holdout and edit/suppression/restore outcomes be reproduced with healthy controls?"
+    ]
+  },
+  "family:cutlist:cut-list-item": {
+    "status": "unverified",
+    "name": "Cut list item",
+    "prerequisites": [
+      "family:weldment",
+      "family:configuration"
+    ],
+    "setup": [
+      "Independently author a weldment part in millimetres with N=member_count separate nonintersecting structural members. Use individually driven, fully constrained parallel paths along world X starting at X=0, with Y=25i mm for i=0..N-1, and rectangular profiles 10 mm wide along Y and 6 mm high along Z. Body i occupies y=[25i,25i+10], z=[0,6]. L=member_length_mm is the nominal length. Verify actual orientation, paths and separate body identities.",
+      "Assign the same available material to all members before grouping; record actual identity and assignment level.",
+      "Set members i=0..N-2 to length L and member i=N-1 to L+11 mm; update and select the common-length cut-list item. Record its native identity and all referenced bodies.",
+      "Before assigning or reading properties, verify a native common-length group contains exactly members i=0 through N-2, excludes i=N-1, and exposes the intended group/property owner. If grouping or ownership is absent or unsupported, record the diagnostic and mark this fixture unsupported/failed, not a valid scope case.",
+      "Assign Batch=CL-A to the selected item; record raw/evaluated value, material, length, quantity and configuration ownership. Keep native item identity distinct from any drawing-table item number.",
+      "Create a secondary configuration; suppress the last member only there, rebuild and record its cut-list membership, then return to the primary configuration with all members unsuppressed before taking the baseline. Record whether group properties or owners are shared.",
+      "Update the cut list; on the actual group containing member i=0 set literal custom property Batch=CL-A and record its raw and evaluated values and owning configuration. Record actual grouping and material; do not assume property sharing across configurations.",
+      "Inventory active configuration, parent/derived links, suppression, material, raw/evaluated properties, group and body identities, quantity, lengths and units.",
+      "For correlation, independently author a one-factor ladder separate from the holdout: start with example a, then create one case per control by changing only that control to its example b value while keeping every other control at example a. Record requested and actual values, memberships and hashes; do not use held-out values in derivation.",
+      "Measure repeated healthy source controls before and after each candidate batch to establish the measurement noise floor. If control drift exceeds any proposed tolerance, discard the batch and resolve precision before making an acceptance claim.",
+      "Save and close; record source SHA-256, dependency hashes, source revision, requested and actual inputs, application build, locale and units. Reserve the holdout independently before deriving rules. When implemented, conversion must run offline without CAD runtime, vendor kernel, network or donor bytes; record output hashes and scope."
+    ],
+    "controls": [
+      {
+        "name": "member_count",
+        "unit": "count",
+        "min": 3,
+        "max": 8,
+        "default": 3,
+        "notes": "Proposed fixture count N, not a proven native limit."
+      },
+      {
+        "name": "member_length_mm",
+        "unit": "mm",
+        "min": 73,
+        "max": 193,
+        "default": 73,
+        "notes": "Proposed nominal path length L, not a proven native limit; measure actual lengths."
+      }
+    ],
+    "examples": [
+      {
+        "id": "cut-list-item-a",
+        "values": {
+          "member_count": 3,
+          "member_length_mm": 73
+        },
+        "why_distinctive": "Three-member baseline."
+      },
+      {
+        "id": "cut-list-item-b",
+        "values": {
+          "member_count": 4,
+          "member_length_mm": 107
+        },
+        "why_distinctive": "Four-member contrast with a different nominal length."
+      },
+      {
+        "id": "cut-list-item-c",
+        "values": {
+          "member_count": 6,
+          "member_length_mm": 149
+        },
+        "why_distinctive": "Six-member contrast with different count and length."
+      }
+    ],
+    "holdout": {
+      "id": "cut-list-item-held-out",
+      "values": {
+        "member_count": 7,
+        "member_length_mm": 193
+      },
+      "why_independent": "Independently author and reserve this case before deriving rules; freeze rules before inspection. Each numerical control is unseen and is neither a midpoint nor a 2a-b linear extrapolation of any pair of example values."
+    },
+    "invalid": {
+      "id": "cut-list-item-invalid",
+      "values": {
+        "member_count": 0,
+        "member_length_mm": 73
+      },
+      "why_invalid": "Zero bodies cannot make the specified populated cut list and is outside proposed [3,8].",
+      "fixture": "Executable proposed input fixture: start from the complete example a request, substitute the invalid values in this object, and submit the request to the future fixture input validator before authoring or conversion. Submit unchanged example a as the healthy control; record input, exit status, diagnostic and output directory inventory. The validator is not yet implemented."
+    },
+    "expected_refusal": "The proposed fixture input validator must exit nonzero with a diagnostic identifying the specific out-of-range control before any authoring or output is created; its output directory must be absent or empty. The unchanged example a request must pass validation and proceed to authoring. Native application behavior and any later conversion refusal remain unverified, and an unimplemented validator is not a passing result.",
+    "saved_observations": [
+      "Compare item identity, body references, material, length, quantity and Batch property against the actual source bodies; record whether the item is a folder or a distinct native object.",
+      "Record full tree and suppression, active configuration, body/group references, material, lengths and units, quantity, raw/evaluated custom properties, body count, volume, centre of mass and rebuild diagnostics. Missing or stale values differ from a healthy control.",
+      "Proposed measurement definitions for all saved, reopened, edited and restored states: Body count and group membership: 0; exact semantic body/group membership, suppression and property ownership [count]; Proposed baseline N bodies; aggregate 60(NL+11); edited N−1 bodies; aggregate 60((N−1)L+7). Restore baseline count and membership, comparing target with the independently authored source. Volume formulas in this reference are mm³ and assume the requested geometry and scope. | Member path lengths and each world-axis bounding-box minimum/maximum: proposed absolute 0.001 mm per component [mm]; For the designated edited member use L before, L+7 after, and L restored; compare every axis against the equivalently edited source and baseline. Convert internal API units explicitly. | Aggregate and per-body volume: proposed max(0.001 mm³, 0.000001 × absolute source reference volume) [mm³]; Use the proposed baseline and edited formulas in the body-count definition as sanity checks; compare measured target to independently measured source for baseline, edited and restored states. | Centre of mass x, y and z: proposed absolute 0.001 mm per coordinate [mm]; Use the same coordinate frame and material assignment for source and target; compare baseline, edited and restored values to corresponding measured source values. | Tree, configuration, material, group/body links, sort/property values and diagnostics: 0 unexplained differences; exact raw expressions and semantic associations, no new repair or rebuild errors [discrete state]; Capture source and output at each phase; compare semantic mappings rather than assuming internal IDs or ownership remain unchanged when native source regrouping itself changes them.",
+      "Compare each numeric result to the independently measured corresponding source state and its specified tolerance; use the stated geometry formulas as proposed independent sanity checks, not observed results. Count and discrete associations must match exactly; no unexplained warning or repair is allowed.",
+      "Verify the intended common-length group and property owner exist at baseline, contain exactly i=0 through N-2 and exclude i=N-1; require the requested raw and evaluated Batch property and, for box scope, the requested box properties. Absence is an unsupported/failed fixture."
+    ],
+    "reopened_observations": [
+      "Open saved source and converted output in fresh target processes, bracketed by healthy control measurements; discard the batch if either control fails. Compare tree, owners, references, geometry, configurations, material, group membership, lengths, quantity and properties.",
+      "Record all load/rebuild diagnostics. A repair prompt, missing body or node, lost ownership, stale values or quantitative mismatch fails even if the document opens.",
+      "In fresh target-application processes reopen the independently authored source and the converted output; retain separately measured baseline references and compare each measurement and semantic association using the saved-observation tolerances. Establish healthy controls immediately before and after the batch; discard on control failure or excessive drift."
+    ],
+    "driving_edit": [
+      "In the target application open the converted output in a fresh process after baseline capture; verify its live feature tree and record L mm, N bodies, per-body bounds, volume, centre of mass, group membership, properties and diagnostics. Retain a separately saved copy of the independently authored source as the reference.",
+      "Increase only member i=0's path length by 7 mm and suppress member i=N-1 in the active configuration.",
+      "Capture before/after dimensions, identity, suppression and diagnostics; distinguish requested from observed behavior.",
+      "On the converted output record the requested before L mm, after L+7 mm and restored L mm, with last-member suppression before false, after true and restored false in the edited configuration. Independently apply the same edit to a separate source reference in the target application; capture actual values and state in both documents without assuming cross-configuration propagation."
+    ],
+    "recompute": [
+      "Rebuild the model, explicitly update the cut list and any scope-specific derived properties, then save, close and reopen.",
+      "Proposed: if length participates in grouping, the edited body leaves the equal-length item; each surviving quantity matches actual body membership and no item's property silently moves to another body.",
+      "Measure body count, volume, centre of mass and per-body bounds with declared tolerances; compare against source and healthy controls. Record actual behavior rather than promoting a prediction to fact.",
+      "Rebuild, update, save, close and reopen the equivalently edited source as well as the converted output in fresh target processes. Compare edited source and output body count, per-body bounds, volumes, centre of mass, live tree, semantic owners, properties and diagnostics with the saved-observation tolerances and healthy controls; record actual measured before/after values. The proposed edited count is N-1; the edited length is L+7 mm."
+    ],
+    "restore": [
+      "Restore member i=0 length to L and unsuppress member i=N-1; update, save and reopen. Compare item identity, membership and properties, reporting any renumbering separately.",
+      "Missing features, changed ownership, stale derived values, unexplained geometry differences or new warnings fail restoration.",
+      "In the converted output restore L mm and unsuppress the last member in the edited configuration, rebuild and update; do the same independently on the edited source reference. Save, close and reopen both in fresh target processes, bracketed by healthy controls. Require N bodies, restored L mm, baseline semantic associations and measurements within the saved-observation tolerances against both restored source and baseline; record any native regrouping rather than equating internal IDs."
+    ],
+    "evidence": {
+      "measured": [
+        {
+          "file": "re/solidworks/records/EmptyCutPropertyOwner.md",
+          "section": "Actual evidence and limits",
+          "claim": "A bounded empty cut-list property owner was distinguished from a null cut pointer and the property substream reproduced; populated cut-list items, native preservation and full-source conversion were not established."
+        },
+        {
+          "file": "Documentation/Gotchas/Research/Writers/SolidworksEmptyPropertyGuardDoesNotProveCutOwnerPresence.md",
+          "section": "Empty property policy does not prove cut-owner presence",
+          "claim": "An empty-property policy result does not by itself establish that a concrete cut-list owner exists."
+        }
+      ],
+      "proposed": [
+        "All bounds, legal combinations, geometry and predicted responses are unverified hypotheses; no native capture, conversion, independent holdout or application measurement has been performed.",
+        "Record source/output hashes, scope, tool revisions, application build, units, independent holdout lineage and healthy-control measurements. Refuse unsupported semantics; bounded alpha does not establish strict lossless qualification.",
+        "Supplied coordinator context describes PR 619, PR 200 and PR 644 as bounded related work; recheck their current state and overlap before relying on it. These proposed recipes do not establish populated cut-list support."
+      ]
+    },
+    "unresolved_questions": [
+      "Is an item a distinct native object or the same node as a cut-list folder?",
+      "Which item identities, bodies, materials and custom properties survive splitting, merging and renumbering?",
+      "API member unresolved: which version-specific authoring, update and read-back operations apply, and how does an unavailable operation report failure?",
+      "What persisted fields, references, units, precision, supported versions and update semantics are required for lossless conversion?",
+      "How should this populated scope interact with PR 619's null-pointer manager, PR 200's bounded configuration bridge and PR 644's discovery tooling without expanding their claims?",
+      "Can the proposed geometry, material assignment, independent holdout and edit/suppression/restore outcomes be reproduced with healthy controls?"
+    ]
+  },
+  "family:cutlist:cut-list-sorting": {
+    "status": "unverified",
+    "name": "Cut list sorting",
+    "prerequisites": [
+      "family:weldment",
+      "family:configuration"
+    ],
+    "setup": [
+      "Independently author a weldment part in millimetres with N=member_count separate nonintersecting structural members. Use individually driven, fully constrained parallel paths along world X starting at X=0, with Y=25i mm for i=0..N-1, and rectangular profiles 10 mm wide along Y and 6 mm high along Z. Body i occupies y=[25i,25i+10], z=[0,6]. L=member_length_mm is the nominal length. Verify actual orientation, paths and separate body identities.",
+      "Assign the same available material to all members before grouping; record actual identity and assignment level.",
+      "Set member i length to L+3i mm and update the cut list. Before assigning keys, verify N distinct native groups, each associated with exactly its intended member; otherwise record the diagnostic and fail the fixture as unsupported. Assign each group a unique literal SortKey with fixed-width two-digit suffix N-i; ascending key and ascending length yield opposite body orders.",
+      "Request ascending then descending SortKey in the part cut-list tree and capture each direction and exact group-to-body/key associations separately. If the property sort operation is unavailable, record the diagnostic and fail the fixture as unsupported; do not create a drawing table.",
+      "Create a secondary configuration; suppress the last member only there, rebuild and record its cut-list membership, then return to the primary configuration with all members unsuppressed before taking the baseline. Record whether group properties or owners are shared.",
+      "Update the cut list; on the actual group containing member i=0 set literal custom property Batch=CL-A and record its raw and evaluated values and owning configuration. Record actual grouping and material; do not assume property sharing across configurations.",
+      "Inventory active configuration, parent/derived links, suppression, material, raw/evaluated properties, group and body identities, quantity, lengths and units.",
+      "For correlation, independently author a one-factor ladder separate from the holdout: start with example a, then create one case per control by changing only that control to its example b value while keeping every other control at example a. Record requested and actual values, memberships and hashes; do not use held-out values in derivation.",
+      "Measure repeated healthy source controls before and after each candidate batch to establish the measurement noise floor. If control drift exceeds any proposed tolerance, discard the batch and resolve precision before making an acceptance claim.",
+      "After all configuration changes, property assignment and cut-list updates, explicitly reapply ascending SortKey, verify body indices N-1 down to 0 and capture the ordered body-to-key mapping before saving the baseline. If the native tree cannot persist this operation, fail the fixture as unsupported.",
+      "Save and close; record source SHA-256, dependency hashes, source revision, requested and actual inputs, application build, locale and units. Reserve the holdout independently before deriving rules. When implemented, conversion must run offline without CAD runtime, vendor kernel, network or donor bytes; record output hashes and scope."
+    ],
+    "controls": [
+      {
+        "name": "member_count",
+        "unit": "count",
+        "min": 3,
+        "max": 8,
+        "default": 3,
+        "notes": "Proposed fixture count N, not a proven native limit."
+      },
+      {
+        "name": "member_length_mm",
+        "unit": "mm",
+        "min": 73,
+        "max": 193,
+        "default": 73,
+        "notes": "Proposed nominal path length L, not a proven native limit; measure actual lengths."
+      }
+    ],
+    "examples": [
+      {
+        "id": "cut-list-sorting-a",
+        "values": {
+          "member_count": 3,
+          "member_length_mm": 73
+        },
+        "why_distinctive": "Three-member baseline."
+      },
+      {
+        "id": "cut-list-sorting-b",
+        "values": {
+          "member_count": 4,
+          "member_length_mm": 107
+        },
+        "why_distinctive": "Four-member contrast with a different nominal length."
+      },
+      {
+        "id": "cut-list-sorting-c",
+        "values": {
+          "member_count": 6,
+          "member_length_mm": 149
+        },
+        "why_distinctive": "Six-member contrast with different count and length."
+      }
+    ],
+    "holdout": {
+      "id": "cut-list-sorting-held-out",
+      "values": {
+        "member_count": 7,
+        "member_length_mm": 193
+      },
+      "why_independent": "Independently author and reserve this case before deriving rules; freeze rules before inspection. Each numerical control is unseen and is neither a midpoint nor a 2a-b linear extrapolation of any pair of example values."
+    },
+    "invalid": {
+      "id": "cut-list-sorting-invalid",
+      "values": {
+        "member_count": 0,
+        "member_length_mm": 73
+      },
+      "why_invalid": "Zero bodies cannot make the specified populated cut list and is outside proposed [3,8].",
+      "fixture": "Executable proposed input fixture: start from the complete example a request, substitute the invalid values in this object, and submit the request to the future fixture input validator before authoring or conversion. Submit unchanged example a as the healthy control; record input, exit status, diagnostic and output directory inventory. The validator is not yet implemented."
+    },
+    "expected_refusal": "The proposed fixture input validator must exit nonzero with a diagnostic identifying the specific out-of-range control before any authoring or output is created; its output directory must be absent or empty. The unchanged example a request must pass validation and proceed to authoring. Native application behavior and any later conversion refusal remain unverified, and an unimplemented validator is not a passing result.",
+    "saved_observations": [
+      "Record the ordered group IDs, body associations, SortKey literals and lengths. If native ascending fixed-width lexical ordering is supported, expected body indices are N-1 down to 0; otherwise record its diagnostic or actual collation.",
+      "Record full tree and suppression, active configuration, body/group references, material, lengths and units, quantity, raw/evaluated custom properties, body count, volume, centre of mass and rebuild diagnostics. Missing or stale values differ from a healthy control.",
+      "Proposed measurement definitions for all saved, reopened, edited and restored states: Body count and group membership: 0; exact semantic body/group membership, suppression and property ownership [count]; Proposed baseline N bodies; aggregate 60(NL+3N(N−1)/2); edited N−1 bodies; aggregate 60((N−1)L+3(N−2)(N−1)/2+7). Restore baseline count and membership, comparing target with the independently authored source. Volume formulas in this reference are mm³ and assume the requested geometry and scope. | Member path lengths and each world-axis bounding-box minimum/maximum: proposed absolute 0.001 mm per component [mm]; For the designated edited member use L before, L+7 after, and L restored; compare every axis against the equivalently edited source and baseline. Convert internal API units explicitly. | Aggregate and per-body volume: proposed max(0.001 mm³, 0.000001 × absolute source reference volume) [mm³]; Use the proposed baseline and edited formulas in the body-count definition as sanity checks; compare measured target to independently measured source for baseline, edited and restored states. | Centre of mass x, y and z: proposed absolute 0.001 mm per coordinate [mm]; Use the same coordinate frame and material assignment for source and target; compare baseline, edited and restored values to corresponding measured source values. | Tree, configuration, material, group/body links, sort/property values and diagnostics: 0 unexplained differences; exact raw expressions and semantic associations, no new repair or rebuild errors [discrete state]; Capture source and output at each phase; compare semantic mappings rather than assuming internal IDs or ownership remain unchanged when native source regrouping itself changes them. | Ordered body-to-SortKey associations: 0 ordering or association differences [ordered index]; When verified ascending lexical sort is supported, baseline body indices N−1,...,0; after suppressing N−1 they are N−2,...,0; after restoration compare with the captured baseline.",
+      "Compare each numeric result to the independently measured corresponding source state and its specified tolerance; use the stated geometry formulas as proposed independent sanity checks, not observed results. Count and discrete associations must match exactly; no unexplained warning or repair is allowed.",
+      "Baseline saved and reopened order must be ascending fixed-width SortKey, with body indices N-1 through 0 and exact body-to-key associations. A missing group, different persisted order or unavailable sort is unsupported or a failure, never a successful fixture."
+    ],
+    "reopened_observations": [
+      "Open saved source and converted output in fresh target processes, bracketed by healthy control measurements; discard the batch if either control fails. Compare tree, owners, references, geometry, configurations, material, group membership, lengths, quantity and properties.",
+      "Record all load/rebuild diagnostics. A repair prompt, missing body or node, lost ownership, stale values or quantitative mismatch fails even if the document opens.",
+      "In fresh target-application processes reopen the independently authored source and the converted output; retain separately measured baseline references and compare each measurement and semantic association using the saved-observation tolerances. Establish healthy controls immediately before and after the batch; discard on control failure or excessive drift."
+    ],
+    "driving_edit": [
+      "In the target application open the converted output in a fresh process after baseline capture; verify its live feature tree and record L mm, N bodies, per-body bounds, volume, centre of mass, group membership, properties and diagnostics. Retain a separately saved copy of the independently authored source as the reference.",
+      "Increase member i=0's path length by 7 mm and suppress member i=N-1; record body identity and sort keys without assuming automatic update.",
+      "Capture before/after dimensions, identity, suppression and diagnostics; distinguish requested from observed behavior.",
+      "On the converted output record the requested before L mm, after L+7 mm and restored L mm, with last-member suppression before false, after true and restored false in the edited configuration. Independently apply the same edit to a separate source reference in the target application; capture actual values and state in both documents without assuming cross-configuration propagation."
+    ],
+    "recompute": [
+      "Rebuild, update the cut list and derived properties, then explicitly reapply ascending SortKey. Verify remaining ordered body indices N-2 through 0 and their original key associations; save, close and reopen and verify persistence.",
+      "Proposed: explicit update yields the requested key order for all remaining groups, with current lengths and original body-to-key links; stale order or swapped associations fail.",
+      "Measure body count, volume, centre of mass and per-body bounds with declared tolerances; compare against source and healthy controls. Record actual behavior rather than promoting a prediction to fact.",
+      "Rebuild and update the equivalently edited source as well as the converted output; after every update reapply ascending SortKey on both, then save, close and reopen in fresh target processes. Verify edited order N-2 through 0 and compare body-to-key associations, count, per-body bounds, volumes, centre of mass, live tree, properties and diagnostics with the saved-observation tolerances and healthy controls; record actual measured before/after values. The proposed edited count is N-1; the edited length is L+7 mm."
+    ],
+    "restore": [
+      "Restore the original length and unsuppress the last member; rebuild and update first, then reapply ascending SortKey. Verify body indices N-1 through 0 and their baseline key associations; save, close and reopen and compare ordered identities, keys, numbering and body references.",
+      "Missing features, changed ownership, stale derived values, unexplained geometry differences or new warnings fail restoration.",
+      "In the converted output restore L mm and unsuppress the last member in the edited configuration, rebuild and update; do the same independently on the edited source reference. After each update reapply ascending SortKey on both; save, close and reopen in fresh target processes, bracketed by healthy controls. Require N bodies, restored L mm, order N-1 through 0, baseline associations and measurements within the saved-observation tolerances against both restored source and baseline; record native regrouping rather than equating internal IDs."
+    ],
+    "evidence": {
+      "measured": [
+        {
+          "file": "re/solidworks/records/EmptyCutPropertyOwner.md",
+          "section": "Actual evidence and limits",
+          "claim": "A bounded empty cut-list property owner was distinguished from a null cut pointer and the property substream reproduced; populated cut-list items, native preservation and full-source conversion were not established."
+        },
+        {
+          "file": "Documentation/Gotchas/Research/Writers/SolidworksEmptyPropertyGuardDoesNotProveCutOwnerPresence.md",
+          "section": "Empty property policy does not prove cut-owner presence",
+          "claim": "An empty-property policy result does not by itself establish that a concrete cut-list owner exists."
+        }
+      ],
+      "proposed": [
+        "All bounds, legal combinations, geometry and predicted responses are unverified hypotheses; no native capture, conversion, independent holdout or application measurement has been performed.",
+        "Record source/output hashes, scope, tool revisions, application build, units, independent holdout lineage and healthy-control measurements. Refuse unsupported semantics; bounded alpha does not establish strict lossless qualification.",
+        "Supplied coordinator context describes PR 619, PR 200 and PR 644 as bounded related work; recheck their current state and overlap before relying on it. These proposed recipes do not establish populated cut-list support."
+      ]
+    },
+    "unresolved_questions": [
+      "Does the part cut-list tree support persistent property sorting and direction, or is sorting only exposed in a drawing table?",
+      "What are the actual collation, tie-break, numbering, update and per-configuration order rules?",
+      "API member unresolved: which version-specific authoring, update and read-back operations apply, and how does an unavailable operation report failure?",
+      "What persisted fields, references, units, precision, supported versions and update semantics are required for lossless conversion?",
+      "How should this populated scope interact with PR 619's null-pointer manager, PR 200's bounded configuration bridge and PR 644's discovery tooling without expanding their claims?",
+      "Can the proposed geometry, material assignment, independent holdout and edit/suppression/restore outcomes be reproduced with healthy controls?"
+    ]
+  },
+  "family:cutlist:bounding-box-properties": {
+    "status": "unverified",
+    "name": "Bounding box properties",
+    "prerequisites": [
+      "family:weldment",
+      "family:configuration"
+    ],
+    "setup": [
+      "Independently author a weldment part in millimetres with N=member_count separate nonintersecting structural members. Use individually driven, fully constrained parallel paths along world X starting at X=0, with Y=25i mm for i=0..N-1, and rectangular profiles W=profile_width_mm mm wide along Y and 6 mm high along Z. Body i occupies y=[25i,25i+W], z=[0,6]. L=member_length_mm is the nominal length. Verify actual orientation, paths and separate body identities.",
+      "Assign the same available material to all members before grouping; record actual identity and assignment level.",
+      "Use W=profile_width_mm as the Y cross-section dimension in place of 10 mm. Give members i=0..N-2 length L and member i=N-1 length L+11 mm.",
+      "Request automatic grouping and update the cut list. Before assigning or reading properties, verify a native common-length group contains exactly members i=0 through N-2, excludes i=N-1, and exposes the intended group/property owner. If grouping or ownership is absent or unsupported, record the diagnostic and mark this fixture unsupported/failed, not a valid scope case.",
+      "Request bounding-box properties for a common-length group; record native orientation, min/max coordinates, units, raw expressions, evaluated values and owner. A world-axis body has independent extents L by W by 6 mm and volume 6LW mm^3; the native box might use another orientation.",
+      "Create a secondary configuration; suppress the last member only there, rebuild and record its cut-list membership, then return to the primary configuration with all members unsuppressed before taking the baseline. Record whether group properties or owners are shared.",
+      "Update the cut list; on the actual group containing member i=0 set literal custom property Batch=CL-A and record its raw and evaluated values and owning configuration. Record actual grouping and material; do not assume property sharing across configurations.",
+      "Inventory active configuration, parent/derived links, suppression, material, raw/evaluated properties, group and body identities, quantity, lengths and units.",
+      "For correlation, independently author a one-factor ladder separate from the holdout: start with example a, then create one case per control by changing only that control to its example b value while keeping every other control at example a. Record requested and actual values, memberships and hashes; do not use held-out values in derivation.",
+      "Measure repeated healthy source controls before and after each candidate batch to establish the measurement noise floor. If control drift exceeds any proposed tolerance, discard the batch and resolve precision before making an acceptance claim.",
+      "Save and close; record source SHA-256, dependency hashes, source revision, requested and actual inputs, application build, locale and units. Reserve the holdout independently before deriving rules. When implemented, conversion must run offline without CAD runtime, vendor kernel, network or donor bytes; record output hashes and scope."
+    ],
+    "controls": [
+      {
+        "name": "member_count",
+        "unit": "count",
+        "min": 3,
+        "max": 8,
+        "default": 3,
+        "notes": "Proposed fixture count N, not a proven native limit."
+      },
+      {
+        "name": "member_length_mm",
+        "unit": "mm",
+        "min": 73,
+        "max": 193,
+        "default": 73,
+        "notes": "Proposed nominal path length L, not a proven native limit; measure actual lengths."
+      },
+      {
+        "name": "profile_width_mm",
+        "unit": "mm",
+        "min": 7,
+        "max": 13,
+        "default": 7,
+        "notes": "Proposed Y-axis profile width W; Z height is 6 mm. Confirm actual orientation and bounds."
+      }
+    ],
+    "examples": [
+      {
+        "id": "bounding-box-properties-a",
+        "values": {
+          "member_count": 3,
+          "member_length_mm": 73,
+          "profile_width_mm": 7
+        },
+        "why_distinctive": "Three-member baseline. Profile width also varies."
+      },
+      {
+        "id": "bounding-box-properties-b",
+        "values": {
+          "member_count": 4,
+          "member_length_mm": 107,
+          "profile_width_mm": 9
+        },
+        "why_distinctive": "Four-member contrast with a different nominal length. Profile width also varies."
+      },
+      {
+        "id": "bounding-box-properties-c",
+        "values": {
+          "member_count": 6,
+          "member_length_mm": 149,
+          "profile_width_mm": 11
+        },
+        "why_distinctive": "Six-member contrast with different count and length. Profile width also varies."
+      }
+    ],
+    "holdout": {
+      "id": "bounding-box-properties-held-out",
+      "values": {
+        "member_count": 7,
+        "member_length_mm": 193,
+        "profile_width_mm": 12
+      },
+      "why_independent": "Independently author and reserve this case before deriving rules; freeze rules before inspection. Each numerical control is unseen and is neither a midpoint nor a 2a-b linear extrapolation of any pair of example values."
+    },
+    "invalid": {
+      "id": "bounding-box-properties-invalid",
+      "values": {
+        "member_count": 3,
+        "member_length_mm": 73,
+        "profile_width_mm": 0
+      },
+      "why_invalid": "Zero width is a degenerate cross-section and outside proposed [7,13] mm.",
+      "fixture": "Executable proposed input fixture: start from the complete example a request, substitute the invalid values in this object, and submit the request to the future fixture input validator before authoring or conversion. Submit unchanged example a as the healthy control; record input, exit status, diagnostic and output directory inventory. The validator is not yet implemented."
+    },
+    "expected_refusal": "The proposed fixture input validator must exit nonzero with a diagnostic identifying the specific out-of-range control before any authoring or output is created; its output directory must be absent or empty. The unchanged example a request must pass validation and proceed to authoring. Native application behavior and any later conversion refusal remain unverified, and an unimplemented validator is not a passing result.",
+    "saved_observations": [
+      "Compare selected body world-axis bounds and volume with L, W, 6 and 6LW; separately record the native box orientation and displayed property values. Missing, misowned or stale fields fail.",
+      "Record full tree and suppression, active configuration, body/group references, material, lengths and units, quantity, raw/evaluated custom properties, body count, volume, centre of mass and rebuild diagnostics. Missing or stale values differ from a healthy control.",
+      "Proposed measurement definitions for all saved, reopened, edited and restored states: Body count and group membership: 0; exact semantic body/group membership, suppression and property ownership [count]; Proposed baseline N bodies; aggregate 6W(NL+11); edited N−1 bodies; aggregate 6W((N−1)L+7). Restore baseline count and membership, comparing target with the independently authored source. Volume formulas in this reference are mm³ and assume the requested geometry and scope. | Member path lengths and each world-axis bounding-box minimum/maximum: proposed absolute 0.001 mm per component [mm]; For the designated edited member use L before, L+7 after, and L restored; compare every axis against the equivalently edited source and baseline. Convert internal API units explicitly. | Aggregate and per-body volume: proposed max(0.001 mm³, 0.000001 × absolute source reference volume) [mm³]; Use the proposed baseline and edited formulas in the body-count definition as sanity checks; compare measured target to independently measured source for baseline, edited and restored states. | Centre of mass x, y and z: proposed absolute 0.001 mm per coordinate [mm]; Use the same coordinate frame and material assignment for source and target; compare baseline, edited and restored values to corresponding measured source values. | Tree, configuration, material, group/body links, sort/property values and diagnostics: 0 unexplained differences; exact raw expressions and semantic associations, no new repair or rebuild errors [discrete state]; Capture source and output at each phase; compare semantic mappings rather than assuming internal IDs or ownership remain unchanged when native source regrouping itself changes them. | Native bounding-box dimensions and orientation: proposed 0.001 mm per dimension and 0.001 degrees per resolvable axis; use equivalent-axis comparison for symmetric cases [mm; degrees]; Record actual source orientation and axis mapping before comparing output; separately compare world bounds and the edited member's proposed +7 mm X extent and +42W mm³ volume.",
+      "Compare each numeric result to the independently measured corresponding source state and its specified tolerance; use the stated geometry formulas as proposed independent sanity checks, not observed results. Count and discrete associations must match exactly; no unexplained warning or repair is allowed.",
+      "Verify the intended common-length group and property owner exist at baseline, contain exactly i=0 through N-2 and exclude i=N-1; require the requested raw and evaluated Batch property and, for box scope, the requested box properties. Absence is an unsupported/failed fixture."
+    ],
+    "reopened_observations": [
+      "Open saved source and converted output in fresh target processes, bracketed by healthy control measurements; discard the batch if either control fails. Compare tree, owners, references, geometry, configurations, material, group membership, lengths, quantity and properties.",
+      "Record all load/rebuild diagnostics. A repair prompt, missing body or node, lost ownership, stale values or quantitative mismatch fails even if the document opens.",
+      "In fresh target-application processes reopen the independently authored source and the converted output; retain separately measured baseline references and compare each measurement and semantic association using the saved-observation tolerances. Establish healthy controls immediately before and after the batch; discard on control failure or excessive drift."
+    ],
+    "driving_edit": [
+      "In the target application open the converted output in a fresh process after baseline capture; verify its live feature tree and record L mm, N bodies, per-body bounds, volume, centre of mass, group membership, properties and diagnostics. Retain a separately saved copy of the independently authored source as the reference.",
+      "Increase member i=0's path length by 7 mm and suppress member i=N-1; record whether regrouping moves its box property owner.",
+      "Capture before/after dimensions, identity, suppression and diagnostics; distinguish requested from observed behavior.",
+      "On the converted output record the requested before L mm, after L+7 mm and restored L mm, with last-member suppression before false, after true and restored false in the edited configuration. Independently apply the same edit to a separate source reference in the target application; capture actual values and state in both documents without assuming cross-configuration propagation."
+    ],
+    "recompute": [
+      "Rebuild the model, explicitly update the cut list and any scope-specific derived properties, then save, close and reopen.",
+      "Proposed: the edited body's world-X extent increases by 7 mm and its volume by 42W mm^3; its world-Y/Z extents remain W and 6 mm. Check native properties against their observed orientation.",
+      "Measure body count, volume, centre of mass and per-body bounds with declared tolerances; compare against source and healthy controls. Record actual behavior rather than promoting a prediction to fact.",
+      "Rebuild, update, save, close and reopen the equivalently edited source as well as the converted output in fresh target processes. Compare edited source and output body count, per-body bounds, volumes, centre of mass, live tree, semantic owners, properties and diagnostics with the saved-observation tolerances and healthy controls; record actual measured before/after values. The proposed edited count is N-1; the edited length is L+7 mm."
+    ],
+    "restore": [
+      "Restore the original length, unsuppress the last member and update box properties; save and reopen. Compare per-body bounds, native orientation, raw/evaluated values and property ownership.",
+      "Missing features, changed ownership, stale derived values, unexplained geometry differences or new warnings fail restoration.",
+      "In the converted output restore L mm and unsuppress the last member in the edited configuration, rebuild and update; do the same independently on the edited source reference. Save, close and reopen both in fresh target processes, bracketed by healthy controls. Require N bodies, restored L mm, baseline semantic associations and measurements within the saved-observation tolerances against both restored source and baseline; record any native regrouping rather than equating internal IDs."
+    ],
+    "evidence": {
+      "measured": [
+        {
+          "file": "re/solidworks/records/EmptyCutPropertyOwner.md",
+          "section": "Actual evidence and limits",
+          "claim": "A bounded empty cut-list property owner was distinguished from a null cut pointer and the property substream reproduced; populated cut-list items, native preservation and full-source conversion were not established."
+        },
+        {
+          "file": "Documentation/Gotchas/Research/Writers/SolidworksEmptyPropertyGuardDoesNotProveCutOwnerPresence.md",
+          "section": "Empty property policy does not prove cut-owner presence",
+          "claim": "An empty-property policy result does not by itself establish that a concrete cut-list owner exists."
+        }
+      ],
+      "proposed": [
+        "All bounds, legal combinations, geometry and predicted responses are unverified hypotheses; no native capture, conversion, independent holdout or application measurement has been performed.",
+        "Record source/output hashes, scope, tool revisions, application build, units, independent holdout lineage and healthy-control measurements. Refuse unsupported semantics; bounded alpha does not establish strict lossless qualification.",
+        "Supplied coordinator context describes PR 619, PR 200 and PR 644 as bounded related work; recheck their current state and overlap before relying on it. These proposed recipes do not establish populated cut-list support."
+      ]
+    },
+    "unresolved_questions": [
+      "Does the native box use world-aligned, profile-aligned or optimized axes, including equal-dimension cases?",
+      "Which box values are authored or derived, and what update trigger, units, precision and configuration owner apply?",
+      "API member unresolved: which version-specific authoring, update and read-back operations apply, and how does an unavailable operation report failure?",
+      "What persisted fields, references, units, precision, supported versions and update semantics are required for lossless conversion?",
+      "How should this populated scope interact with PR 619's null-pointer manager, PR 200's bounded configuration bridge and PR 644's discovery tooling without expanding their claims?",
+      "Can the proposed geometry, material assignment, independent holdout and edit/suppression/restore outcomes be reproduced with healthy controls?"
+    ]
+  },
+  "family:cutlist:as-welded-configuration": {
+    "status": "unverified",
+    "name": "As welded configuration",
+    "prerequisites": [
+      "family:weldment",
+      "family:configuration"
+    ],
+    "setup": [
+      "Independently author a weldment part in millimetres with N=member_count separate nonintersecting structural members. Use individually driven, fully constrained parallel paths along world X starting at X=0, with Y=25i mm for i=0..N-1, and rectangular profiles 10 mm wide along Y and 6 mm high along Z. Body i occupies y=[25i,25i+10], z=[0,6]. L=member_length_mm is the nominal length. Verify actual orientation, paths and separate body identities.",
+      "Assign the same available material to all members before grouping; record actual identity and assignment level.",
+      "Give all N separate members length L. Determine and record the version-specific native as-welded/as-machined configuration relationship and create that actual native relationship, not merely two similarly named ordinary configurations. If the native relationship cannot be established or its required semantics cannot be inspected, record the diagnostic and fail the fixture as unsupported.",
+      "On member i=0 create a square through-cut of side P=pocket_width_mm, lower XY corner (15,2) mm, spanning z=[0,6]. Suppress it in as-welded and unsuppress it in as-machined; record actual affected body and suppression ownership.",
+      "Activate the as-welded configuration for the baseline; inspect the as-machined configuration separately and retain both suppression maps.",
+      "Update the cut list; on the actual group containing member i=0 set literal custom property Batch=CL-A and record its raw and evaluated values and owning configuration. Record actual grouping and material; do not assume property sharing across configurations.",
+      "Inventory active configuration, parent/derived links, suppression, material, raw/evaluated properties, group and body identities, quantity, lengths and units.",
+      "For correlation, independently author a one-factor ladder separate from the holdout: start with example a, then create one case per control by changing only that control to its example b value while keeping every other control at example a. Record requested and actual values, memberships and hashes; do not use held-out values in derivation.",
+      "Measure repeated healthy source controls before and after each candidate batch to establish the measurement noise floor. If control drift exceeds any proposed tolerance, discard the batch and resolve precision before making an acceptance claim.",
+      "Save and close; record source SHA-256, dependency hashes, source revision, requested and actual inputs, application build, locale and units. Reserve the holdout independently before deriving rules. When implemented, conversion must run offline without CAD runtime, vendor kernel, network or donor bytes; record output hashes and scope."
+    ],
+    "controls": [
+      {
+        "name": "member_count",
+        "unit": "count",
+        "min": 3,
+        "max": 8,
+        "default": 3,
+        "notes": "Proposed fixture count N, not a proven native limit."
+      },
+      {
+        "name": "member_length_mm",
+        "unit": "mm",
+        "min": 73,
+        "max": 193,
+        "default": 73,
+        "notes": "Proposed nominal path length L, not a proven native limit; measure actual lengths."
+      },
+      {
+        "name": "pocket_width_mm",
+        "unit": "mm",
+        "min": 2,
+        "max": 5,
+        "default": 2,
+        "notes": "Proposed side P of a square through-cut, not a proven native limit."
+      }
+    ],
+    "examples": [
+      {
+        "id": "as-welded-configuration-a",
+        "values": {
+          "member_count": 3,
+          "member_length_mm": 73,
+          "pocket_width_mm": 2
+        },
+        "why_distinctive": "Three-member baseline. Cut size also varies."
+      },
+      {
+        "id": "as-welded-configuration-b",
+        "values": {
+          "member_count": 4,
+          "member_length_mm": 107,
+          "pocket_width_mm": 3
+        },
+        "why_distinctive": "Four-member contrast with a different nominal length. Cut size also varies."
+      },
+      {
+        "id": "as-welded-configuration-c",
+        "values": {
+          "member_count": 6,
+          "member_length_mm": 149,
+          "pocket_width_mm": 4
+        },
+        "why_distinctive": "Six-member contrast with different count and length. Cut size also varies."
+      }
+    ],
+    "holdout": {
+      "id": "as-welded-configuration-held-out",
+      "values": {
+        "member_count": 7,
+        "member_length_mm": 193,
+        "pocket_width_mm": 4.5
+      },
+      "why_independent": "Independently author and reserve this case before deriving rules; freeze rules before inspection. Each numerical control is unseen and is neither a midpoint nor a 2a-b linear extrapolation of any pair of example values."
+    },
+    "invalid": {
+      "id": "as-welded-configuration-invalid",
+      "values": {
+        "member_count": 3,
+        "member_length_mm": 73,
+        "pocket_width_mm": 0
+      },
+      "why_invalid": "Zero width is a degenerate square cut and outside proposed [2,5] mm.",
+      "fixture": "Executable proposed input fixture: start from the complete example a request, substitute the invalid values in this object, and submit the request to the future fixture input validator before authoring or conversion. Submit unchanged example a as the healthy control; record input, exit status, diagnostic and output directory inventory. The validator is not yet implemented."
+    },
+    "expected_refusal": "The proposed fixture input validator must exit nonzero with a diagnostic identifying the specific out-of-range control before any authoring or output is created; its output directory must be absent or empty. The unchanged example a request must pass validation and proceed to authoring. Native application behavior and any later conversion refusal remain unverified, and an unimplemented validator is not a passing result.",
+    "saved_observations": [
+      "Record both configurations' parent links, feature suppression, body IDs, grouping, material, quantity and properties. Proposed aggregate as-welded volume is 60NL mm^3 if all N rectangular members remain intact; compare measured values.",
+      "Record full tree and suppression, active configuration, body/group references, material, lengths and units, quantity, raw/evaluated custom properties, body count, volume, centre of mass and rebuild diagnostics. Missing or stale values differ from a healthy control.",
+      "Proposed measurement definitions for all saved, reopened, edited and restored states: Body count and group membership: 0; exact semantic body/group membership, suppression and property ownership [count]; Proposed baseline as-welded N bodies, 60NL; as-machined N bodies, 60NL−6P²; edited as-welded N−1 bodies, 60((N−1)L+7); independently observe as-machined propagation. Restore baseline count and membership, comparing target with the independently authored source. Volume formulas in this reference are mm³ and assume the requested geometry and scope. | Member path lengths and each world-axis bounding-box minimum/maximum: proposed absolute 0.001 mm per component [mm]; For the designated edited member use L before, L+7 after, and L restored; compare every axis against the equivalently edited source and baseline. Convert internal API units explicitly. | Aggregate and per-body volume: proposed max(0.001 mm³, 0.000001 × absolute source reference volume) [mm³]; Use the proposed baseline and edited formulas in the body-count definition as sanity checks; compare measured target to independently measured source for baseline, edited and restored states. | Centre of mass x, y and z: proposed absolute 0.001 mm per coordinate [mm]; Use the same coordinate frame and material assignment for source and target; compare baseline, edited and restored values to corresponding measured source values. | Tree, configuration, material, group/body links, sort/property values and diagnostics: 0 unexplained differences; exact raw expressions and semantic associations, no new repair or rebuild errors [discrete state]; Capture source and output at each phase; compare semantic mappings rather than assuming internal IDs or ownership remain unchanged when native source regrouping itself changes them.",
+      "Compare each numeric result to the independently measured corresponding source state and its specified tolerance; use the stated geometry formulas as proposed independent sanity checks, not observed results. Count and discrete associations must match exactly; no unexplained warning or repair is allowed.",
+      "Validate and record the version-specific native as-welded/as-machined relationship and both configuration suppression maps in the source and converted output; names alone do not establish semantics. A missing or uninspectable native relationship is unsupported/failed."
+    ],
+    "reopened_observations": [
+      "Open saved source and converted output in fresh target processes, bracketed by healthy control measurements; discard the batch if either control fails. Compare tree, owners, references, geometry, configurations, material, group membership, lengths, quantity and properties.",
+      "Record all load/rebuild diagnostics. A repair prompt, missing body or node, lost ownership, stale values or quantitative mismatch fails even if the document opens.",
+      "In fresh target-application processes reopen the independently authored source and the converted output; retain separately measured baseline references and compare each measurement and semantic association using the saved-observation tolerances. Establish healthy controls immediately before and after the batch; discard on control failure or excessive drift.",
+      "Recheck the native configuration relationship and both suppression maps on the reopened converted output against the independently authored source, requiring exact semantic agreement and treating missing native relationship as failure."
+    ],
+    "driving_edit": [
+      "In the target application open the converted output in a fresh process after baseline capture; verify its live feature tree and record L mm, N bodies, per-body bounds, volume, centre of mass, group membership, properties and diagnostics. Retain a separately saved copy of the independently authored source as the reference.",
+      "In as-welded, increase member i=0's path length by 7 mm and suppress member i=N-1 only in that configuration; record both configurations' feature and body suppression states.",
+      "Capture before/after dimensions, identity, suppression and diagnostics; distinguish requested from observed behavior.",
+      "On the converted output record the requested before L mm, after L+7 mm and restored L mm, with last-member suppression before false, after true and restored false in the edited configuration. Independently apply the same edit to a separate source reference in the target application; capture actual values and state in both documents without assuming cross-configuration propagation."
+    ],
+    "recompute": [
+      "Rebuild the model, explicitly update the cut list and any scope-specific derived properties, then save, close and reopen.",
+      "Proposed: as-welded has N-1 bodies and volume 60((N-1)L+7) mm^3 with machining suppressed. Switch to as-machined and measure actual dimension propagation and cut-list state rather than assuming they are shared.",
+      "Measure body count, volume, centre of mass and per-body bounds with declared tolerances; compare against source and healthy controls. Record actual behavior rather than promoting a prediction to fact.",
+      "Rebuild, update, save, close and reopen the equivalently edited source as well as the converted output in fresh target processes. Compare edited source and output body count, per-body bounds, volumes, centre of mass, live tree, semantic owners, properties and diagnostics with the saved-observation tolerances and healthy controls; record actual measured before/after values. The proposed edited count is N-1; the edited length is L+7 mm."
+    ],
+    "restore": [
+      "Restore first length and unsuppress the last member in as-welded; rebuild both configurations, save and reopen each. Compare suppression maps, configuration links, grouping, properties and baseline geometry.",
+      "Missing features, changed ownership, stale derived values, unexplained geometry differences or new warnings fail restoration.",
+      "In the converted output restore L mm and unsuppress the last member in the edited configuration, rebuild and update; do the same independently on the edited source reference. Save, close and reopen both in fresh target processes, bracketed by healthy controls. Require N bodies, restored L mm, baseline semantic associations and measurements within the saved-observation tolerances against both restored source and baseline; record any native regrouping rather than equating internal IDs."
+    ],
+    "evidence": {
+      "measured": [
+        {
+          "file": "re/solidworks/records/EmptyCutPropertyOwner.md",
+          "section": "Actual evidence and limits",
+          "claim": "A bounded empty cut-list property owner was distinguished from a null cut pointer and the property substream reproduced; populated cut-list items, native preservation and full-source conversion were not established."
+        },
+        {
+          "file": "Documentation/Gotchas/Research/Writers/SolidworksEmptyPropertyGuardDoesNotProveCutOwnerPresence.md",
+          "section": "Empty property policy does not prove cut-owner presence",
+          "claim": "An empty-property policy result does not by itself establish that a concrete cut-list owner exists."
+        }
+      ],
+      "proposed": [
+        "All bounds, legal combinations, geometry and predicted responses are unverified hypotheses; no native capture, conversion, independent holdout or application measurement has been performed.",
+        "Record source/output hashes, scope, tool revisions, application build, units, independent holdout lineage and healthy-control measurements. Refuse unsupported semantics; bounded alpha does not establish strict lossless qualification.",
+        "Supplied coordinator context describes PR 619, PR 200 and PR 644 as bounded related work; recheck their current state and overlap before relying on it. These proposed recipes do not establish populated cut-list support."
+      ]
+    },
+    "unresolved_questions": [
+      "Is an as-welded configuration automatic or explicitly created, and what native relationship binds it to as-machined?",
+      "Are cut-list groups, material, custom properties and dimensions shared or configuration-specific after edits and suppression?",
+      "API member unresolved: which version-specific authoring, update and read-back operations apply, and how does an unavailable operation report failure?",
+      "What persisted fields, references, units, precision, supported versions and update semantics are required for lossless conversion?",
+      "How should this populated scope interact with PR 619's null-pointer manager, PR 200's bounded configuration bridge and PR 644's discovery tooling without expanding their claims?",
+      "Can the proposed geometry, material assignment, independent holdout and edit/suppression/restore outcomes be reproduced with healthy controls?"
+    ]
+  },
+  "family:cutlist:as-machined-configuration": {
+    "status": "unverified",
+    "name": "As machined configuration",
+    "prerequisites": [
+      "family:weldment",
+      "family:configuration"
+    ],
+    "setup": [
+      "Independently author a weldment part in millimetres with N=member_count separate nonintersecting structural members. Use individually driven, fully constrained parallel paths along world X starting at X=0, with Y=25i mm for i=0..N-1, and rectangular profiles 10 mm wide along Y and 6 mm high along Z. Body i occupies y=[25i,25i+10], z=[0,6]. L=member_length_mm is the nominal length. Verify actual orientation, paths and separate body identities.",
+      "Assign the same available material to all members before grouping; record actual identity and assignment level.",
+      "Give all N separate members length L. Determine and record the version-specific native as-welded/as-machined configuration relationship and create that actual native relationship, not merely two similarly named ordinary configurations. If the native relationship cannot be established or its required semantics cannot be inspected, record the diagnostic and fail the fixture as unsupported.",
+      "On member i=0 create a square through-cut of side P=pocket_width_mm, lower XY corner (15,2) mm, spanning z=[0,6]. Suppress it in as-welded and unsuppress it in as-machined; record actual affected body, cut scope and suppression ownership.",
+      "Activate the as-machined configuration for the baseline; inspect the as-welded configuration separately and retain both suppression maps.",
+      "Update the cut list; on the actual group containing member i=0 set literal custom property Batch=CL-A and record its raw and evaluated values and owning configuration. Record actual grouping and material; do not assume property sharing across configurations.",
+      "Inventory active configuration, parent/derived links, suppression, material, raw/evaluated properties, group and body identities, quantity, lengths and units.",
+      "For correlation, independently author a one-factor ladder separate from the holdout: start with example a, then create one case per control by changing only that control to its example b value while keeping every other control at example a. Record requested and actual values, memberships and hashes; do not use held-out values in derivation.",
+      "Measure repeated healthy source controls before and after each candidate batch to establish the measurement noise floor. If control drift exceeds any proposed tolerance, discard the batch and resolve precision before making an acceptance claim.",
+      "Save and close; record source SHA-256, dependency hashes, source revision, requested and actual inputs, application build, locale and units. Reserve the holdout independently before deriving rules. When implemented, conversion must run offline without CAD runtime, vendor kernel, network or donor bytes; record output hashes and scope."
+    ],
+    "controls": [
+      {
+        "name": "member_count",
+        "unit": "count",
+        "min": 3,
+        "max": 8,
+        "default": 3,
+        "notes": "Proposed fixture count N, not a proven native limit."
+      },
+      {
+        "name": "member_length_mm",
+        "unit": "mm",
+        "min": 73,
+        "max": 193,
+        "default": 73,
+        "notes": "Proposed nominal path length L, not a proven native limit; measure actual lengths."
+      },
+      {
+        "name": "pocket_width_mm",
+        "unit": "mm",
+        "min": 2,
+        "max": 5,
+        "default": 2,
+        "notes": "Proposed side P of a square through-cut, not a proven native limit."
+      }
+    ],
+    "examples": [
+      {
+        "id": "as-machined-configuration-a",
+        "values": {
+          "member_count": 3,
+          "member_length_mm": 73,
+          "pocket_width_mm": 2
+        },
+        "why_distinctive": "Three-member baseline. Cut size also varies."
+      },
+      {
+        "id": "as-machined-configuration-b",
+        "values": {
+          "member_count": 4,
+          "member_length_mm": 107,
+          "pocket_width_mm": 3
+        },
+        "why_distinctive": "Four-member contrast with a different nominal length. Cut size also varies."
+      },
+      {
+        "id": "as-machined-configuration-c",
+        "values": {
+          "member_count": 6,
+          "member_length_mm": 149,
+          "pocket_width_mm": 4
+        },
+        "why_distinctive": "Six-member contrast with different count and length. Cut size also varies."
+      }
+    ],
+    "holdout": {
+      "id": "as-machined-configuration-held-out",
+      "values": {
+        "member_count": 7,
+        "member_length_mm": 193,
+        "pocket_width_mm": 4.5
+      },
+      "why_independent": "Independently author and reserve this case before deriving rules; freeze rules before inspection. Each numerical control is unseen and is neither a midpoint nor a 2a-b linear extrapolation of any pair of example values."
+    },
+    "invalid": {
+      "id": "as-machined-configuration-invalid",
+      "values": {
+        "member_count": 3,
+        "member_length_mm": 73,
+        "pocket_width_mm": 0
+      },
+      "why_invalid": "Zero width is a degenerate square cut and outside proposed [2,5] mm.",
+      "fixture": "Executable proposed input fixture: start from the complete example a request, substitute the invalid values in this object, and submit the request to the future fixture input validator before authoring or conversion. Submit unchanged example a as the healthy control; record input, exit status, diagnostic and output directory inventory. The validator is not yet implemented."
+    },
+    "expected_refusal": "The proposed fixture input validator must exit nonzero with a diagnostic identifying the specific out-of-range control before any authoring or output is created; its output directory must be absent or empty. The unchanged example a request must pass validation and proceed to authoring. Native application behavior and any later conversion refusal remain unverified, and an unimplemented validator is not a passing result.",
+    "saved_observations": [
+      "Record both configurations' parent links, feature suppression, body IDs, grouping and properties. Proposed as-machined count is N with volume 60NL-6P^2 mm^3; the as-welded counterpart is 60NL. Measure and compare affected-body identity.",
+      "Record full tree and suppression, active configuration, body/group references, material, lengths and units, quantity, raw/evaluated custom properties, body count, volume, centre of mass and rebuild diagnostics. Missing or stale values differ from a healthy control.",
+      "Proposed measurement definitions for all saved, reopened, edited and restored states: Body count and group membership: 0; exact semantic body/group membership, suppression and property ownership [count]; Proposed baseline as-machined N bodies, 60NL−6P²; as-welded N bodies, 60NL; edited as-machined N−1 bodies, 60((N−1)L+7)−6P²; independently observe as-welded propagation. Restore baseline count and membership, comparing target with the independently authored source. Volume formulas in this reference are mm³ and assume the requested geometry and scope. | Member path lengths and each world-axis bounding-box minimum/maximum: proposed absolute 0.001 mm per component [mm]; For the designated edited member use L before, L+7 after, and L restored; compare every axis against the equivalently edited source and baseline. Convert internal API units explicitly. | Aggregate and per-body volume: proposed max(0.001 mm³, 0.000001 × absolute source reference volume) [mm³]; Use the proposed baseline and edited formulas in the body-count definition as sanity checks; compare measured target to independently measured source for baseline, edited and restored states. | Centre of mass x, y and z: proposed absolute 0.001 mm per coordinate [mm]; Use the same coordinate frame and material assignment for source and target; compare baseline, edited and restored values to corresponding measured source values. | Tree, configuration, material, group/body links, sort/property values and diagnostics: 0 unexplained differences; exact raw expressions and semantic associations, no new repair or rebuild errors [discrete state]; Capture source and output at each phase; compare semantic mappings rather than assuming internal IDs or ownership remain unchanged when native source regrouping itself changes them.",
+      "Compare each numeric result to the independently measured corresponding source state and its specified tolerance; use the stated geometry formulas as proposed independent sanity checks, not observed results. Count and discrete associations must match exactly; no unexplained warning or repair is allowed.",
+      "Validate and record the version-specific native as-welded/as-machined relationship and both configuration suppression maps in the source and converted output; names alone do not establish semantics. A missing or uninspectable native relationship is unsupported/failed."
+    ],
+    "reopened_observations": [
+      "Open saved source and converted output in fresh target processes, bracketed by healthy control measurements; discard the batch if either control fails. Compare tree, owners, references, geometry, configurations, material, group membership, lengths, quantity and properties.",
+      "Record all load/rebuild diagnostics. A repair prompt, missing body or node, lost ownership, stale values or quantitative mismatch fails even if the document opens.",
+      "In fresh target-application processes reopen the independently authored source and the converted output; retain separately measured baseline references and compare each measurement and semantic association using the saved-observation tolerances. Establish healthy controls immediately before and after the batch; discard on control failure or excessive drift.",
+      "Recheck the native configuration relationship and both suppression maps on the reopened converted output against the independently authored source, requiring exact semantic agreement and treating missing native relationship as failure."
+    ],
+    "driving_edit": [
+      "In the target application open the converted output in a fresh process after baseline capture; verify its live feature tree and record L mm, N bodies, per-body bounds, volume, centre of mass, group membership, properties and diagnostics. Retain a separately saved copy of the independently authored source as the reference.",
+      "In as-machined, increase member i=0's path length by 7 mm and suppress member i=N-1 only in that configuration while retaining the cut; record suppression in both configurations.",
+      "Capture before/after dimensions, identity, suppression and diagnostics; distinguish requested from observed behavior.",
+      "On the converted output record the requested before L mm, after L+7 mm and restored L mm, with last-member suppression before false, after true and restored false in the edited configuration. Independently apply the same edit to a separate source reference in the target application; capture actual values and state in both documents without assuming cross-configuration propagation."
+    ],
+    "recompute": [
+      "Rebuild the model, explicitly update the cut list and any scope-specific derived properties, then save, close and reopen.",
+      "Proposed: as-machined has N-1 bodies and aggregate volume 60((N-1)L+7)-6P^2 mm^3, with the cut still on member i=0. Switch to as-welded and independently record edit propagation and cut-list state.",
+      "Measure body count, volume, centre of mass and per-body bounds with declared tolerances; compare against source and healthy controls. Record actual behavior rather than promoting a prediction to fact.",
+      "Rebuild, update, save, close and reopen the equivalently edited source as well as the converted output in fresh target processes. Compare edited source and output body count, per-body bounds, volumes, centre of mass, live tree, semantic owners, properties and diagnostics with the saved-observation tolerances and healthy controls; record actual measured before/after values. The proposed edited count is N-1; the edited length is L+7 mm."
+    ],
+    "restore": [
+      "Restore first length and unsuppress the last member in as-machined; rebuild both configurations, save and reopen each. Compare cut scope, suppression, links, grouping, properties and baseline geometry.",
+      "Missing features, changed ownership, stale derived values, unexplained geometry differences or new warnings fail restoration.",
+      "In the converted output restore L mm and unsuppress the last member in the edited configuration, rebuild and update; do the same independently on the edited source reference. Save, close and reopen both in fresh target processes, bracketed by healthy controls. Require N bodies, restored L mm, baseline semantic associations and measurements within the saved-observation tolerances against both restored source and baseline; record any native regrouping rather than equating internal IDs."
+    ],
+    "evidence": {
+      "measured": [
+        {
+          "file": "re/solidworks/records/EmptyCutPropertyOwner.md",
+          "section": "Actual evidence and limits",
+          "claim": "A bounded empty cut-list property owner was distinguished from a null cut pointer and the property substream reproduced; populated cut-list items, native preservation and full-source conversion were not established."
+        },
+        {
+          "file": "Documentation/Gotchas/Research/Writers/SolidworksEmptyPropertyGuardDoesNotProveCutOwnerPresence.md",
+          "section": "Empty property policy does not prove cut-owner presence",
+          "claim": "An empty-property policy result does not by itself establish that a concrete cut-list owner exists."
+        }
+      ],
+      "proposed": [
+        "All bounds, legal combinations, geometry and predicted responses are unverified hypotheses; no native capture, conversion, independent holdout or application measurement has been performed.",
+        "Record source/output hashes, scope, tool revisions, application build, units, independent holdout lineage and healthy-control measurements. Refuse unsupported semantics; bounded alpha does not establish strict lossless qualification.",
+        "Supplied coordinator context describes PR 619, PR 200 and PR 644 as bounded related work; recheck their current state and overlap before relying on it. These proposed recipes do not establish populated cut-list support."
+      ]
+    },
+    "unresolved_questions": [
+      "Does as-machined inherit or share native cut-list groups and custom properties with as-welded, and what determines ownership?",
+      "Do machining feature scope, suppression, derived lengths and volume survive update, save and reopen?",
+      "API member unresolved: which version-specific authoring, update and read-back operations apply, and how does an unavailable operation report failure?",
+      "What persisted fields, references, units, precision, supported versions and update semantics are required for lossless conversion?",
+      "How should this populated scope interact with PR 619's null-pointer manager, PR 200's bounded configuration bridge and PR 644's discovery tooling without expanding their claims?",
+      "Can the proposed geometry, material assignment, independent holdout and edit/suppression/restore outcomes be reproduced with healthy controls?"
+    ]
+  }
+}

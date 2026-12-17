@@ -1,0 +1,1702 @@
+{
+  "_meta": {
+    "family": "family:appearance",
+    "scope_ids": [
+      "family:appearance:appearance",
+      "family:appearance:decal",
+      "family:appearance:texture",
+      "family:appearance:scene",
+      "family:appearance:light",
+      "family:appearance:camera",
+      "family:appearance:display-mode",
+      "family:appearance:color",
+      "family:appearance:transparency",
+      "family:appearance:named-view"
+    ],
+    "inspected_revision": "218701b09e38ac8832d59273a0183dc17b3a5c55",
+    "assignment_revision": "24c199271b374723ea1ac8c442b90b725a9340ca",
+    "catalogue_sha256_live": "4df47bdadbf583e8507d2746b4ffdc9e248d43116b1a74cb9c2fd74aae1448b1",
+    "catalogue_sha256_assignment": "05dec6e1bb0fd57097ed8fb051831a7989c2b5d891ea833e212cbdf85dadf83a",
+    "generated_by": "appearance recipe drafting subagent",
+    "notes": [
+      "Proposals only; no CAD session, capture, conversion or product qualification was performed. All stages remain unverified.",
+      "The catalogue file is byte-identical at assignment revision 24c199271b374723ea1ac8c442b90b725a9340ca and inspected revision 218701b09e38ac8832d59273a0183dc17b3a5c55, sha256 4df47bdadbf583e8507d2746b4ffdc9e248d43116b1a74cb9c2fd74aae1448b1; the assignment quoted digest 05dec6e1bb0fd57097ed8fb051831a7989c2b5d891ea833e212cbdf85dadf83a does not match the file bytes (unresolved).",
+      "FeatureRecipeSpecs.json was searched for appearance and no exact recipe was identified in the examined snapshots; this does not establish current live ownership clearance. PR #644 was reported as generic discovery; other mentioned PR state, head and overlap require rechecking.",
+      "All bounds, controls, tolerances, refusal expectations, fixture operations and analytical measurements are proposed, not evidence of vendor support or successful acceptance."
+    ],
+    "revision_log": {
+      "family:appearance:appearance": {
+        "addressed": [
+          {
+            "severity": "P2",
+            "field": "examples, holdout, setup",
+            "issue": "Every example changes configuration together with the principal presentation variable, so differences cannot be attributed to either factor even though the listed holdout values are distinct.",
+            "disposition": "Kept all three examples in independent Case_A documents, added a Case_B-only contrast and reserved the independently authored holdout."
+          },
+          {
+            "severity": "P2",
+            "field": "saved_observations, reopened_observations, driving_edit, recompute, restore",
+            "issue": "Saved/reopened presentation and geometry comparisons have no numeric tolerances. Area and bounding box are absent, and the edit target is not explicitly identified as the converted output in the target application.",
+            "disposition": "Added declared per-scope measurement tolerances and area/bounding-box checks; ordered the converted-output edit, rebuild, restore and fresh reopen with before/after values."
+          },
+          {
+            "severity": "P2",
+            "field": "setup, examples",
+            "issue": "Each owner change is coupled to a different configuration and unspecified distinct appearance, so the cases do not isolate ownership.",
+            "disposition": "Specified the scope-specific fixed setup and measurement frame in the recipe; setup is a proposal pending oracle calibration."
+          },
+          {
+            "severity": "P2",
+            "field": "_meta.notes, evidence.proposed",
+            "issue": "The supplied PR #232 snapshot contains its title, body and branch but not its state or the claimed head SHA. The available snapshots do not establish current state for the other listed PRs.",
+            "disposition": "Marked historical PR overlaps and states as unverified; no ownership clearance is claimed."
+          }
+        ],
+        "partially_addressed": [
+          {
+            "severity": "P1",
+            "field": "invalid, controls, expected_refusal",
+            "issue": "Missing_Configuration does not violate an explicitly stated allowed-name bound, and the converter input that would expose the dangling binding is unspecified.",
+            "disposition": "Identified the documented CLI and added a zero-byte source mutation with an overwrite-enabled sentinel and healthy control; this checks general malformed input only. Scope-specific malformed owner binding and a qualifying healthy conversion remain unresolved."
+          }
+        ],
+        "rejected": []
+      },
+      "family:appearance:decal": {
+        "addressed": [
+          {
+            "severity": "P2",
+            "field": "examples, holdout, setup",
+            "issue": "Every example changes configuration together with the principal presentation variable, so differences cannot be attributed to either factor even though the listed holdout values are distinct.",
+            "disposition": "Kept all three examples in independent Case_A documents, added a Case_B-only contrast and reserved the independently authored holdout."
+          },
+          {
+            "severity": "P2",
+            "field": "saved_observations, reopened_observations, driving_edit, recompute, restore",
+            "issue": "Saved/reopened presentation and geometry comparisons have no numeric tolerances. Area and bounding box are absent, and the edit target is not explicitly identified as the converted output in the target application.",
+            "disposition": "Added declared per-scope measurement tolerances and area/bounding-box checks; ordered the converted-output edit, rebuild, restore and fresh reopen with before/after values."
+          },
+          {
+            "severity": "P2",
+            "field": "setup",
+            "issue": "Decal placement origin and scale are merely described as fixed without numerical values or a coordinate frame.",
+            "disposition": "Specified the scope-specific fixed setup and measurement frame in the recipe; setup is a proposal pending oracle calibration."
+          }
+        ],
+        "partially_addressed": [
+          {
+            "severity": "P1",
+            "field": "invalid, controls, expected_refusal",
+            "issue": "Missing_Configuration does not violate an explicitly stated allowed-name bound, and the converter input that would expose the dangling binding is unspecified.",
+            "disposition": "Identified the documented CLI and added a zero-byte source mutation with an overwrite-enabled sentinel and healthy control; this checks general malformed input only. Scope-specific malformed owner binding and a qualifying healthy conversion remain unresolved."
+          }
+        ],
+        "rejected": []
+      },
+      "family:appearance:texture": {
+        "addressed": [
+          {
+            "severity": "P2",
+            "field": "examples, holdout, setup",
+            "issue": "Every example changes configuration together with the principal presentation variable, so differences cannot be attributed to either factor even though the listed holdout values are distinct.",
+            "disposition": "Kept all three examples in independent Case_A documents, added a Case_B-only contrast and reserved the independently authored holdout."
+          },
+          {
+            "severity": "P2",
+            "field": "saved_observations, reopened_observations, driving_edit, recompute, restore",
+            "issue": "Saved/reopened presentation and geometry comparisons have no numeric tolerances. Area and bounding box are absent, and the edit target is not explicitly identified as the converted output in the target application.",
+            "disposition": "Added declared per-scope measurement tolerances and area/bounding-box checks; ordered the converted-output edit, rebuild, restore and fresh reopen with before/after values."
+          },
+          {
+            "severity": "P2",
+            "field": "setup",
+            "issue": "Tile scale and origin are fixed only in words, without values or a coordinate frame.",
+            "disposition": "Specified the scope-specific fixed setup and measurement frame in the recipe; setup is a proposal pending oracle calibration."
+          }
+        ],
+        "partially_addressed": [
+          {
+            "severity": "P1",
+            "field": "invalid, controls, expected_refusal",
+            "issue": "Missing_Configuration does not violate an explicitly stated allowed-name bound, and the converter input that would expose the dangling binding is unspecified.",
+            "disposition": "Identified the documented CLI and added a zero-byte source mutation with an overwrite-enabled sentinel and healthy control; this checks general malformed input only. Scope-specific malformed owner binding and a qualifying healthy conversion remain unresolved."
+          }
+        ],
+        "rejected": []
+      },
+      "family:appearance:scene": {
+        "addressed": [
+          {
+            "severity": "P2",
+            "field": "examples, holdout, setup",
+            "issue": "Every example changes configuration together with the principal presentation variable, so differences cannot be attributed to either factor even though the listed holdout values are distinct.",
+            "disposition": "Kept all three examples in independent Case_A documents, added a Case_B-only contrast and reserved the independently authored holdout."
+          },
+          {
+            "severity": "P2",
+            "field": "saved_observations, reopened_observations, driving_edit, recompute, restore",
+            "issue": "Saved/reopened presentation and geometry comparisons have no numeric tolerances. Area and bounding box are absent, and the edit target is not explicitly identified as the converted output in the target application.",
+            "disposition": "Added declared per-scope measurement tolerances and area/bounding-box checks; ordered the converted-output edit, rebuild, restore and fresh reopen with before/after values."
+          },
+          {
+            "severity": "P2",
+            "field": "setup",
+            "issue": "Fixed camera and lights have no specified numerical values or coordinate frame.",
+            "disposition": "Specified the scope-specific fixed setup and measurement frame in the recipe; setup is a proposal pending oracle calibration."
+          },
+          {
+            "severity": "P2",
+            "field": "evidence.proposed",
+            "issue": "The supplied snapshots do not establish the current state or scope of PRs #121, #623, #632, #633 and #638.",
+            "disposition": "Marked historical PR overlaps and states as unverified; no ownership clearance is claimed."
+          }
+        ],
+        "partially_addressed": [
+          {
+            "severity": "P1",
+            "field": "invalid, controls, expected_refusal",
+            "issue": "Missing_Configuration does not violate an explicitly stated allowed-name bound, and the converter input that would expose the dangling binding is unspecified. The assumed configuration binding may not even apply to this document- or viewport-scoped object.",
+            "disposition": "Identified the documented CLI and added a zero-byte source mutation with an overwrite-enabled sentinel and healthy control; this checks general malformed input only. Scope-specific malformed owner binding and a qualifying healthy conversion remain unresolved."
+          }
+        ],
+        "rejected": []
+      },
+      "family:appearance:light": {
+        "addressed": [
+          {
+            "severity": "P2",
+            "field": "examples, holdout, setup",
+            "issue": "Every example changes configuration together with the principal presentation variable, so differences cannot be attributed to either factor even though the listed holdout values are distinct.",
+            "disposition": "Kept all three examples in independent Case_A documents, added a Case_B-only contrast and reserved the independently authored holdout."
+          },
+          {
+            "severity": "P2",
+            "field": "saved_observations, reopened_observations, driving_edit, recompute, restore",
+            "issue": "Saved/reopened presentation and geometry comparisons have no numeric tolerances. Area and bounding box are absent, and the edit target is not explicitly identified as the converted output in the target application.",
+            "disposition": "Added declared per-scope measurement tolerances and area/bounding-box checks; ordered the converted-output edit, rebuild, restore and fresh reopen with before/after values."
+          },
+          {
+            "severity": "P2",
+            "field": "setup",
+            "issue": "Fixed elevation and intensity lack values and a direction coordinate frame.",
+            "disposition": "Specified the scope-specific fixed setup and measurement frame in the recipe; setup is a proposal pending oracle calibration."
+          },
+          {
+            "severity": "P2",
+            "field": "evidence.measured",
+            "issue": "The cited author/reopen phases and bracket controls passed, but the same section says the aggregate outcome was false because the separate property-getter arm failed; this material limit is omitted.",
+            "disposition": "Narrowed the measured claim to the cited source and explicitly recorded its limitations."
+          }
+        ],
+        "partially_addressed": [
+          {
+            "severity": "P1",
+            "field": "invalid, controls, expected_refusal",
+            "issue": "Missing_Configuration does not violate an explicitly stated allowed-name bound, and the converter input that would expose the dangling binding is unspecified. The assumed configuration binding may not even apply to this document- or viewport-scoped object.",
+            "disposition": "Identified the documented CLI and added a zero-byte source mutation with an overwrite-enabled sentinel and healthy control; this checks general malformed input only. Scope-specific malformed owner binding and a qualifying healthy conversion remain unresolved."
+          }
+        ],
+        "rejected": []
+      },
+      "family:appearance:camera": {
+        "addressed": [
+          {
+            "severity": "P2",
+            "field": "examples, holdout, setup",
+            "issue": "Every example changes configuration together with the principal presentation variable, so differences cannot be attributed to either factor even though the listed holdout values are distinct.",
+            "disposition": "Kept all three examples in independent Case_A documents, added a Case_B-only contrast and reserved the independently authored holdout."
+          },
+          {
+            "severity": "P2",
+            "field": "saved_observations, reopened_observations, driving_edit, recompute, restore",
+            "issue": "Saved/reopened presentation and geometry comparisons have no numeric tolerances. Area and bounding box are absent, and the edit target is not explicitly identified as the converted output in the target application.",
+            "disposition": "Added declared per-scope measurement tolerances and area/bounding-box checks; ordered the converted-output edit, rebuild, restore and fresh reopen with before/after values."
+          },
+          {
+            "severity": "P2",
+            "field": "setup",
+            "issue": "The supposed asymmetric seed comprises two equal cuboids in a symmetric arrangement, making some poses ambiguous; distance and elevation are unspecified.",
+            "disposition": "Specified the scope-specific fixed setup and measurement frame in the recipe; setup is a proposal pending oracle calibration."
+          },
+          {
+            "severity": "P2",
+            "field": "evidence.measured",
+            "issue": "The cited record concerns saved document pose, not a created named camera; a user environment can override the document pose.",
+            "disposition": "Narrowed the measured claim to the cited source and explicitly recorded its limitations."
+          }
+        ],
+        "partially_addressed": [
+          {
+            "severity": "P1",
+            "field": "invalid, controls, expected_refusal",
+            "issue": "Missing_Configuration does not violate an explicitly stated allowed-name bound, and the converter input that would expose the dangling binding is unspecified. The assumed configuration binding may not even apply to this document- or viewport-scoped object.",
+            "disposition": "Identified the documented CLI and added a zero-byte source mutation with an overwrite-enabled sentinel and healthy control; this checks general malformed input only. Scope-specific malformed owner binding and a qualifying healthy conversion remain unresolved."
+          }
+        ],
+        "rejected": []
+      },
+      "family:appearance:display-mode": {
+        "addressed": [
+          {
+            "severity": "P2",
+            "field": "examples, holdout, setup",
+            "issue": "Every example changes configuration together with the principal presentation variable, so differences cannot be attributed to either factor even though the listed holdout values are distinct.",
+            "disposition": "Kept all three examples in independent Case_A documents, added a Case_B-only contrast and reserved the independently authored holdout."
+          },
+          {
+            "severity": "P2",
+            "field": "saved_observations, reopened_observations, driving_edit, recompute, restore",
+            "issue": "Saved/reopened presentation and geometry comparisons have no numeric tolerances. Area and bounding box are absent, and the edit target is not explicitly identified as the converted output in the target application.",
+            "disposition": "Added declared per-scope measurement tolerances and area/bounding-box checks; ordered the converted-output edit, rebuild, restore and fresh reopen with before/after values."
+          },
+          {
+            "severity": "P2",
+            "field": "setup",
+            "issue": "The two equal symmetrically placed cuboids are not the claimed asymmetric seed, and visual distinctions among modes lack a precise check.",
+            "disposition": "Specified the scope-specific fixed setup and measurement frame in the recipe; setup is a proposal pending oracle calibration."
+          }
+        ],
+        "partially_addressed": [
+          {
+            "severity": "P1",
+            "field": "invalid, controls, expected_refusal",
+            "issue": "Missing_Configuration does not violate an explicitly stated allowed-name bound, and the converter input that would expose the dangling binding is unspecified. The assumed configuration binding may not even apply to this document- or viewport-scoped object.",
+            "disposition": "Identified the documented CLI and added a zero-byte source mutation with an overwrite-enabled sentinel and healthy control; this checks general malformed input only. Scope-specific malformed owner binding and a qualifying healthy conversion remain unresolved."
+          }
+        ],
+        "rejected": []
+      },
+      "family:appearance:color": {
+        "addressed": [
+          {
+            "severity": "P2",
+            "field": "examples, holdout, setup",
+            "issue": "Every example changes configuration together with the principal presentation variable, so differences cannot be attributed to either factor even though the listed holdout values are distinct.",
+            "disposition": "Kept all three examples in independent Case_A documents, added a Case_B-only contrast and reserved the independently authored holdout."
+          },
+          {
+            "severity": "P2",
+            "field": "saved_observations, reopened_observations, driving_edit, recompute, restore",
+            "issue": "Saved/reopened presentation and geometry comparisons have no numeric tolerances. Area and bounding box are absent, and the edit target is not explicitly identified as the converted output in the target application.",
+            "disposition": "Added declared per-scope measurement tolerances and area/bounding-box checks; ordered the converted-output edit, rebuild, restore and fresh reopen with before/after values."
+          },
+          {
+            "severity": "P2",
+            "field": "setup",
+            "issue": "The underlying body color and color-space/readback conventions are unspecified.",
+            "disposition": "Specified the scope-specific fixed setup and measurement frame in the recipe; setup is a proposal pending oracle calibration."
+          }
+        ],
+        "partially_addressed": [
+          {
+            "severity": "P1",
+            "field": "invalid, controls, expected_refusal",
+            "issue": "Missing_Configuration does not violate an explicitly stated allowed-name bound, and the converter input that would expose the dangling binding is unspecified.",
+            "disposition": "Identified the documented CLI and added a zero-byte source mutation with an overwrite-enabled sentinel and healthy control; this checks general malformed input only. Scope-specific malformed owner binding and a qualifying healthy conversion remain unresolved."
+          }
+        ],
+        "rejected": []
+      },
+      "family:appearance:transparency": {
+        "addressed": [
+          {
+            "severity": "P2",
+            "field": "examples, holdout, setup",
+            "issue": "Every example changes configuration together with the principal presentation variable, so differences cannot be attributed to either factor even though the listed holdout values are distinct.",
+            "disposition": "Kept all three examples in independent Case_A documents, added a Case_B-only contrast and reserved the independently authored holdout."
+          },
+          {
+            "severity": "P2",
+            "field": "saved_observations, reopened_observations, driving_edit, recompute, restore",
+            "issue": "Saved/reopened presentation and geometry comparisons have no numeric tolerances. Area and bounding box are absent, and the edit target is not explicitly identified as the converted output in the target application.",
+            "disposition": "Added declared per-scope measurement tolerances and area/bounding-box checks; ordered the converted-output edit, rebuild, restore and fresh reopen with before/after values."
+          },
+          {
+            "severity": "P2",
+            "field": "setup",
+            "issue": "The fixed color and camera are unspecified, and the opacity-versus-transparency scale is unresolved.",
+            "disposition": "Specified the scope-specific fixed setup and measurement frame in the recipe; setup is a proposal pending oracle calibration."
+          }
+        ],
+        "partially_addressed": [
+          {
+            "severity": "P1",
+            "field": "invalid, controls, expected_refusal",
+            "issue": "Missing_Configuration does not violate an explicitly stated allowed-name bound, and the converter input that would expose the dangling binding is unspecified.",
+            "disposition": "Identified the documented CLI and added a zero-byte source mutation with an overwrite-enabled sentinel and healthy control; this checks general malformed input only. Scope-specific malformed owner binding and a qualifying healthy conversion remain unresolved."
+          }
+        ],
+        "rejected": []
+      },
+      "family:appearance:named-view": {
+        "addressed": [
+          {
+            "severity": "P2",
+            "field": "examples, holdout, setup",
+            "issue": "Every example changes configuration together with the principal presentation variable, so differences cannot be attributed to either factor even though the listed holdout values are distinct.",
+            "disposition": "Kept all three examples in independent Case_A documents, added a Case_B-only contrast and reserved the independently authored holdout."
+          },
+          {
+            "severity": "P2",
+            "field": "saved_observations, reopened_observations, driving_edit, recompute, restore",
+            "issue": "Saved/reopened presentation and geometry comparisons have no numeric tolerances. Area and bounding box are absent, and the edit target is not explicitly identified as the converted output in the target application.",
+            "disposition": "Added declared per-scope measurement tolerances and area/bounding-box checks; ordered the converted-output edit, rebuild, restore and fresh reopen with before/after values."
+          },
+          {
+            "severity": "P2",
+            "field": "setup, examples",
+            "issue": "The seed consists of two equal symmetrically placed cuboids, not asymmetric geometry, and each case also changes the view name; elevation and target are unspecified.",
+            "disposition": "Specified the scope-specific fixed setup and measurement frame in the recipe; setup is a proposal pending oracle calibration."
+          },
+          {
+            "severity": "P2",
+            "field": "evidence.measured",
+            "issue": "The cited evidence measures bounded view groups but explicitly leaves user-view paths open; it does not establish user-named-view coverage.",
+            "disposition": "Narrowed the measured claim to the cited source and explicitly recorded its limitations."
+          }
+        ],
+        "partially_addressed": [
+          {
+            "severity": "P1",
+            "field": "invalid, controls, expected_refusal",
+            "issue": "Missing_Configuration does not violate an explicitly stated allowed-name bound, and the converter input that would expose the dangling binding is unspecified. The assumed configuration binding may not even apply to this document- or viewport-scoped object.",
+            "disposition": "Identified the documented CLI and added a zero-byte source mutation with an overwrite-enabled sentinel and healthy control; this checks general malformed input only. Scope-specific malformed owner binding and a qualifying healthy conversion remain unresolved."
+          }
+        ],
+        "rejected": []
+      }
+    }
+  },
+  "family:appearance:appearance": {
+    "status": "unverified",
+    "name": "Appearance",
+    "prerequisites": [
+      "family:document",
+      "family:configuration"
+    ],
+    "setup": [
+      "Proposed: on an isolated licensed SOLIDWORKS authoring machine pin executable/build and clean template identity. Create a left 40 x 20 mm rectangle spanning (0,0) to (40,20) mm and extrude it 10 mm with a named driving depth; create a separate right 30 x 20 mm rectangle spanning (60,0) to (90,20) mm and extrude it 10 mm. Use equal uniform density and record owners and feature tree. Analytical baseline: two solids, volume 14000 mm³, exposed area 5000 mm², centre of mass (43.571428571,10,5) mm and bounding box (0,0,0) to (90,20,10) mm.",
+      "Create configurations Case_A, Case_B and Case_H with identical starting geometry and record their actual display-state associations. Author each of the three examples in a separate document with Case_A, changing only the principal case control. In a separate Case_B document repeat example 1 unchanged to isolate configuration; if presentation is document- or viewport-scoped, record that observation instead of assuming configuration ownership. Independently author and hash the Case_H holdout before any model, rule or writer is fitted; do not inspect it during fitting.",
+      "Use a plain appearance asset; record its exact identity, locator and digest.",
+      "Use the same independently authored plain, untextured RGB (180,90,45) appearance and asset digest for every owner; separately authored Case_A documents differ only in owner part, left body, left top face, or left boss feature. Hold all other appearance assignments and configuration fixed; feature is reserved as the holdout.",
+      "For each separate Case_A example apply the same plain appearance and identical asset to its requested part, left body or top face; reserve the left feature owner for the independently authored holdout.",
+      "Record scope, configuration, asset link, mapping, orientation, visibility and projection; mark inapplicable axes explicitly and do not infer textured behavior from a plain appearance.",
+      "Record source file hash, dependencies, template and asset digests, owner references, names, units and version. Keep linked assets in a controlled fixture directory; conversion must run offline without a CAD runtime, network, vendor kernel or donor data.",
+      "Bracket source and output measurements with healthy control documents in separate fresh application processes; discard the batch if either control fails. Capture load/rebuild diagnostics, feature tree, bodies, geometry and presentation-specific values."
+    ],
+    "controls": [
+      {
+        "name": "configuration",
+        "unit": "name",
+        "min": null,
+        "max": null,
+        "default": "Case_A",
+        "notes": "Proposed recipe configurations Case_A, Case_B and Case_H; the first three example documents each use Case_A. Case_B is an extra configuration-only contrast. Actual ownership and display-state associations require measurement."
+      },
+      {
+        "name": "owner_scope",
+        "unit": "category",
+        "min": null,
+        "max": null,
+        "default": "part",
+        "notes": "Proposed categories: part, body, face, feature; verify support on the pinned build."
+      },
+      {
+        "name": "source_integrity",
+        "unit": "category",
+        "min": null,
+        "max": null,
+        "default": "complete",
+        "notes": "Proposed admissible source category: complete only. An empty file is an invalid malformed source; this is a harness fixture control, not a claimed native format property."
+      }
+    ],
+    "examples": [
+      {
+        "id": "appearance-example-1",
+        "values": {
+          "configuration": "Case_A",
+          "owner_scope": "part",
+          "source_integrity": "complete"
+        },
+        "why_distinctive": "Proposed independent Case_A document varying only the principal presentation control; compare to the other Case_A cases and a separate Case_B copy of example 1."
+      },
+      {
+        "id": "appearance-example-2",
+        "values": {
+          "configuration": "Case_A",
+          "owner_scope": "body",
+          "source_integrity": "complete"
+        },
+        "why_distinctive": "Proposed independent Case_A document varying only the principal presentation control; compare to the other Case_A cases and a separate Case_B copy of example 1."
+      },
+      {
+        "id": "appearance-example-3",
+        "values": {
+          "configuration": "Case_A",
+          "owner_scope": "face",
+          "source_integrity": "complete"
+        },
+        "why_distinctive": "Proposed independent Case_A document varying only the principal presentation control; compare to the other Case_A cases and a separate Case_B copy of example 1."
+      }
+    ],
+    "holdout": {
+      "id": "appearance-holdout",
+      "values": {
+        "configuration": "Case_H",
+        "owner_scope": "feature",
+        "source_integrity": "complete"
+      },
+      "why_independent": "Proposed independently authored and hash-reserved Case_H and its distinct principal value before fitting; its value is neither an example nor a pairwise midpoint or linear extrapolation of the numeric example ladder, or is a distinct categorical value. Do not inspect the holdout while deriving rules."
+    },
+    "invalid": {
+      "id": "appearance-invalid-empty-source",
+      "values": {
+        "configuration": "Case_A",
+        "source_integrity": "empty",
+        "source_length_bytes": 0
+      },
+      "why_invalid": "Proposed executable malformed-source fixture: copy the healthy example-1 native source to a separate path and truncate that copy to zero bytes, preserving its expected native file extension. Its source_integrity is empty, outside the explicitly allowed complete-only domain; an empty file cannot contain the required part. This does not test malformed appearance ownership."
+    },
+    "expected_refusal": "Proposed research execution: copy the healthy example-1 .SLDPRT source to invalid.SLDPRT and truncate the copy to zero bytes; create rejected.SLDPRT containing a known sentinel and record its hash. Invoke kit convert invalid.SLDPRT rejected.SLDPRT --overwrite --json, the documented conversion CLI syntax (Documentation/Tasks/CommandLine.md, Convert a file). Require a nonzero exit, an explicit invalid-input diagnostic, no successful report and an unchanged sentinel hash. Run the same command with the healthy source and a separate sentinel destination as control; that control must succeed and replace its sentinel, so an early overwrite-policy rejection is not a pass. The SOLIDWORKS writer and this scope are not qualified here; if the healthy conversion is unsupported, record the negative as inconclusive rather than passed. Record native UI refusal separately.",
+    "saved_observations": [
+      "After native source save, measure the source in a fresh process and separately measure the converted output in a fresh SOLIDWORKS process between healthy source control processes. Record the named feature tree, active configuration, presentation owner, values, asset resolution, visibility, hashes, load and rebuild errors. Any missing owner, warning, value or changed geometry fails against the healthy source; screenshots supplement but do not replace numeric readback.",
+      "At saved baseline measure two bodies, depth 10 mm, volume 14000 mm³, surface area 5000 mm², centre of mass (43.571428571,10,5) mm and bounding-box endpoints (0,0,0) and (90,20,10) mm. Proposed acceptance measurements (calibrate against repeatable source controls on the pinned build before applying): body count: unit bodies, absolute tolerance 0; seed depth: unit mm, absolute tolerance 0.001; total volume: unit mm^3, absolute tolerance 0.01; surface area: unit mm^2, absolute tolerance 0.01; center of mass, each component: unit mm, absolute tolerance 0.001; bounding-box endpoints, each component: unit mm, absolute tolerance 0.001; stored RGB, each 8-bit channel: unit channel count, absolute tolerance 0; owner and inheritance equality: unit mismatch count, absolute tolerance 0. Compare presentation readback to the independently authored healthy source; names, asset hashes, owners and state are exact, not pixel approximations."
+    ],
+    "reopened_observations": [
+      "Close and reopen the saved source and converted output in separate fresh SOLIDWORKS processes, reselect the expected configuration and presentation state, then repeat all saved baseline geometry, presentation, owner, hash, error and region measurements with the declared tolerances. A missing owner or value, stale state, empty tree, unresolved asset, failed rebuild or mismatch versus the healthy source is a failure.",
+      "Discard the measurement batch if either bracketing healthy control fails. Proposed acceptance measurements (calibrate against repeatable source controls on the pinned build before applying): body count: unit bodies, absolute tolerance 0; seed depth: unit mm, absolute tolerance 0.001; total volume: unit mm^3, absolute tolerance 0.01; surface area: unit mm^2, absolute tolerance 0.01; center of mass, each component: unit mm, absolute tolerance 0.001; bounding-box endpoints, each component: unit mm, absolute tolerance 0.001; stored RGB, each 8-bit channel: unit channel count, absolute tolerance 0; owner and inheritance equality: unit mismatch count, absolute tolerance 0. Compare presentation readback to the independently authored healthy source; names, asset hashes, owners and state are exact, not pixel approximations."
+    ],
+    "driving_edit": [
+      "In the reopened converted output in SOLIDWORKS, select the appropriate case configuration and record the pre-edit depth 10 mm, complete baseline geometry, tree and scope-specific presentation measurements; compare with its independently authored healthy source.",
+      "In that converted output change the named left seed depth from 10 mm to 14 mm using its live dimension, leaving all presentation settings fixed. Independently make the same edit to the healthy source and record before and after values."
+    ],
+    "recompute": [
+      "Rebuild the edited converted output in SOLIDWORKS and record success or every error; independently rebuild the edited healthy source. Expect two solids, depth 14 mm, total volume 17200 mm³, area 5480 mm², centre of mass (39.186046512,10,6.302325581) mm and bounding box (0,0,0) to (90,20,14) mm. Compare each value using the saved-observation tolerances and verify the live tree.",
+      "Read the edited case presentation, owner, state and assets again, and compare them to the independently edited healthy source; values should remain as specified by the case. Proposed acceptance measurements (calibrate against repeatable source controls on the pinned build before applying): body count: unit bodies, absolute tolerance 0; seed depth: unit mm, absolute tolerance 0.001; total volume: unit mm^3, absolute tolerance 0.01; surface area: unit mm^2, absolute tolerance 0.01; center of mass, each component: unit mm, absolute tolerance 0.001; bounding-box endpoints, each component: unit mm, absolute tolerance 0.001; stored RGB, each 8-bit channel: unit channel count, absolute tolerance 0; owner and inheritance equality: unit mismatch count, absolute tolerance 0. Compare presentation readback to the independently authored healthy source; names, asset hashes, owners and state are exact, not pixel approximations."
+    ],
+    "restore": [
+      "In SOLIDWORKS restore the converted output left depth to 10 mm and restore the originally recorded active configuration and presentation settings, then rebuild. Independently restore and rebuild the edited healthy source.",
+      "Confirm two solids, depth 10 mm, volume 14000 mm³, area 5000 mm², centre of mass (43.571428571,10,5) mm, bounding box (0,0,0) to (90,20,10) mm, owner, presentation values, tree and diagnostics against the restored healthy source using the declared tolerances. Save and reopen the output and source in fresh processes and repeat all measurements, recording hashes and both bracketing controls."
+    ],
+    "evidence": {
+      "measured": [
+        {
+          "file": "Documentation/Changes/Research/Solidworks/VendorBossPresentationContrast.md",
+          "section": "Verification and limits",
+          "claim": "A bounded comparison of a vendor part and a prior native-saved edit matched the measured material, appearance and four lights; display-state names differed. It did not qualify general presentation transfer."
+        }
+      ],
+      "proposed": [
+        "The Appearance cases, bounds, controls, expected behavior, edit, suppression, restore and refusal are proposed and unverified.",
+        "Record scope, configuration, asset link, mapping, orientation, visibility and projection; mark inapplicable axes explicitly and do not infer textured behavior from a plain appearance.",
+        "Historical overlap to recheck, not current ownership clearance: PR #232 was reported and covers bounded active-configuration-0 stored part visuals, not effective body/face appearance or native round-trip; coordinate owner linkage rather than duplicate its reader.",
+        "Historical overlap to recheck, not current ownership clearance: PR #121 has bounded appearance allocation research; PR #225 addresses a sheet-metal master, not a presentation recipe.",
+        "The CLI invocation follows the documented entry point and overwrite option in Documentation/Tasks/CommandLine.md, Convert a file; acceptance and destination behavior for these appearance fixtures remain unverified."
+      ]
+    },
+    "unresolved_questions": [
+      "How is appearance precedence resolved among part, body, face and feature across suppression and configuration switching?",
+      "Historical overlap to recheck, not current ownership clearance: PR #232 was reported and covers bounded active-configuration-0 stored part visuals, not effective body/face appearance or native round-trip; coordinate owner linkage rather than duplicate its reader.",
+      "Historical overlap to recheck, not current ownership clearance: PR #121 has bounded appearance allocation research; PR #225 addresses a sheet-metal master, not a presentation recipe.",
+      "API member unresolved: identify and cite an authoring and readback route before automation; verify proposed UI operations and supported combinations on the pinned build.",
+      "Are all seven catalogue axes applicable here, and which are coupled to display state rather than configuration? Record inapplicable axes explicitly.",
+      "Can source/output provenance, exact owners, linked assets and full offline lossless native edit/reopen qualification be established without donor bytes or a CAD runtime in conversion?",
+      "How can a scope-specific dangling presentation owner be created and supplied without inventing an input interface, and can the documented CLI route convert the healthy case? The zero-byte source is only a general corruption control."
+    ]
+  },
+  "family:appearance:decal": {
+    "status": "unverified",
+    "name": "Decal",
+    "prerequisites": [
+      "family:document",
+      "family:configuration"
+    ],
+    "setup": [
+      "Proposed: on an isolated licensed SOLIDWORKS authoring machine pin executable/build and clean template identity. Create a left 40 x 20 mm rectangle spanning (0,0) to (40,20) mm and extrude it 10 mm with a named driving depth; create a separate right 30 x 20 mm rectangle spanning (60,0) to (90,20) mm and extrude it 10 mm. Use equal uniform density and record owners and feature tree. Analytical baseline: two solids, volume 14000 mm³, exposed area 5000 mm², centre of mass (43.571428571,10,5) mm and bounding box (0,0,0) to (90,20,10) mm.",
+      "Create configurations Case_A, Case_B and Case_H with identical starting geometry and record their actual display-state associations. Author each of the three examples in a separate document with Case_A, changing only the principal case control. In a separate Case_B document repeat example 1 unchanged to isolate configuration; if presentation is document- or viewport-scoped, record that observation instead of assuming configuration ownership. Independently author and hash the Case_H holdout before any model, rule or writer is fitted; do not inspect it during fitting.",
+      "Use an independently created asymmetric four-quadrant image with an arrow; record its digest and link/embedded status. Hold placement origin and scale fixed.",
+      "On the left top face use a right-handed face frame origin (0,0,depth) mm, depth 10 mm initially and 14 mm after edit with +u=world +X, +v=world +Y. The independently authored arrow image has an unrotated 12 x 8 mm footprint with lower-left (4,4) mm and arrow tail (6,8) mm and tip (14,8) mm in that frame. Rotate the footprint and landmarks about (10,8) mm by the case angle; measure origin, scale and rotated landmarks on the face.",
+      "For each case, place an asymmetric labeled image decal on the left body top planar face using planar projection and the requested rotation.",
+      "Record face scope, configuration, asset link, planar mapping, rotation, visibility and projection; verify these proposed settings exist on the pinned build.",
+      "Record source file hash, dependencies, template and asset digests, owner references, names, units and version. Keep linked assets in a controlled fixture directory; conversion must run offline without a CAD runtime, network, vendor kernel or donor data.",
+      "Bracket source and output measurements with healthy control documents in separate fresh application processes; discard the batch if either control fails. Capture load/rebuild diagnostics, feature tree, bodies, geometry and presentation-specific values."
+    ],
+    "controls": [
+      {
+        "name": "configuration",
+        "unit": "name",
+        "min": null,
+        "max": null,
+        "default": "Case_A",
+        "notes": "Proposed recipe configurations Case_A, Case_B and Case_H; the first three example documents each use Case_A. Case_B is an extra configuration-only contrast. Actual ownership and display-state associations require measurement."
+      },
+      {
+        "name": "rotation_deg",
+        "unit": "deg",
+        "min": 0,
+        "max": 360,
+        "default": 0,
+        "notes": "Proposed bounded test domain only; verify exact legal limits and units before authoring."
+      },
+      {
+        "name": "source_integrity",
+        "unit": "category",
+        "min": null,
+        "max": null,
+        "default": "complete",
+        "notes": "Proposed admissible source category: complete only. An empty file is an invalid malformed source; this is a harness fixture control, not a claimed native format property."
+      }
+    ],
+    "examples": [
+      {
+        "id": "decal-example-1",
+        "values": {
+          "configuration": "Case_A",
+          "rotation_deg": 0,
+          "source_integrity": "complete"
+        },
+        "why_distinctive": "Proposed independent Case_A document varying only the principal presentation control; compare to the other Case_A cases and a separate Case_B copy of example 1."
+      },
+      {
+        "id": "decal-example-2",
+        "values": {
+          "configuration": "Case_A",
+          "rotation_deg": 40,
+          "source_integrity": "complete"
+        },
+        "why_distinctive": "Proposed independent Case_A document varying only the principal presentation control; compare to the other Case_A cases and a separate Case_B copy of example 1."
+      },
+      {
+        "id": "decal-example-3",
+        "values": {
+          "configuration": "Case_A",
+          "rotation_deg": 110,
+          "source_integrity": "complete"
+        },
+        "why_distinctive": "Proposed independent Case_A document varying only the principal presentation control; compare to the other Case_A cases and a separate Case_B copy of example 1."
+      }
+    ],
+    "holdout": {
+      "id": "decal-holdout",
+      "values": {
+        "configuration": "Case_H",
+        "rotation_deg": 137,
+        "source_integrity": "complete"
+      },
+      "why_independent": "Proposed independently authored and hash-reserved Case_H and its distinct principal value before fitting; its value is neither an example nor a pairwise midpoint or linear extrapolation of the numeric example ladder, or is a distinct categorical value. Do not inspect the holdout while deriving rules."
+    },
+    "invalid": {
+      "id": "decal-invalid-empty-source",
+      "values": {
+        "configuration": "Case_A",
+        "source_integrity": "empty",
+        "source_length_bytes": 0
+      },
+      "why_invalid": "Proposed executable malformed-source fixture: copy the healthy example-1 native source to a separate path and truncate that copy to zero bytes, preserving its expected native file extension. Its source_integrity is empty, outside the explicitly allowed complete-only domain; an empty file cannot contain the required part. This does not test malformed appearance ownership."
+    },
+    "expected_refusal": "Proposed research execution: copy the healthy example-1 .SLDPRT source to invalid.SLDPRT and truncate the copy to zero bytes; create rejected.SLDPRT containing a known sentinel and record its hash. Invoke kit convert invalid.SLDPRT rejected.SLDPRT --overwrite --json, the documented conversion CLI syntax (Documentation/Tasks/CommandLine.md, Convert a file). Require a nonzero exit, an explicit invalid-input diagnostic, no successful report and an unchanged sentinel hash. Run the same command with the healthy source and a separate sentinel destination as control; that control must succeed and replace its sentinel, so an early overwrite-policy rejection is not a pass. The SOLIDWORKS writer and this scope are not qualified here; if the healthy conversion is unsupported, record the negative as inconclusive rather than passed. Record native UI refusal separately.",
+    "saved_observations": [
+      "After native source save, measure the source in a fresh process and separately measure the converted output in a fresh SOLIDWORKS process between healthy source control processes. Record the named feature tree, active configuration, presentation owner, values, asset resolution, visibility, hashes, load and rebuild errors. Any missing owner, warning, value or changed geometry fails against the healthy source; screenshots supplement but do not replace numeric readback.",
+      "At saved baseline measure two bodies, depth 10 mm, volume 14000 mm³, surface area 5000 mm², centre of mass (43.571428571,10,5) mm and bounding-box endpoints (0,0,0) and (90,20,10) mm. Proposed acceptance measurements (calibrate against repeatable source controls on the pinned build before applying): body count: unit bodies, absolute tolerance 0; seed depth: unit mm, absolute tolerance 0.001; total volume: unit mm^3, absolute tolerance 0.01; surface area: unit mm^2, absolute tolerance 0.01; center of mass, each component: unit mm, absolute tolerance 0.001; bounding-box endpoints, each component: unit mm, absolute tolerance 0.001; decal rotation, modulo 360: unit degree, absolute tolerance 0.01; decal origin and arrow endpoints, each planar component: unit mm, absolute tolerance 0.01; owner and asset digest equality: unit mismatch count, absolute tolerance 0. Compare presentation readback to the independently authored healthy source; names, asset hashes, owners and state are exact, not pixel approximations."
+    ],
+    "reopened_observations": [
+      "Close and reopen the saved source and converted output in separate fresh SOLIDWORKS processes, reselect the expected configuration and presentation state, then repeat all saved baseline geometry, presentation, owner, hash, error and region measurements with the declared tolerances. A missing owner or value, stale state, empty tree, unresolved asset, failed rebuild or mismatch versus the healthy source is a failure.",
+      "Discard the measurement batch if either bracketing healthy control fails. Proposed acceptance measurements (calibrate against repeatable source controls on the pinned build before applying): body count: unit bodies, absolute tolerance 0; seed depth: unit mm, absolute tolerance 0.001; total volume: unit mm^3, absolute tolerance 0.01; surface area: unit mm^2, absolute tolerance 0.01; center of mass, each component: unit mm, absolute tolerance 0.001; bounding-box endpoints, each component: unit mm, absolute tolerance 0.001; decal rotation, modulo 360: unit degree, absolute tolerance 0.01; decal origin and arrow endpoints, each planar component: unit mm, absolute tolerance 0.01; owner and asset digest equality: unit mismatch count, absolute tolerance 0. Compare presentation readback to the independently authored healthy source; names, asset hashes, owners and state are exact, not pixel approximations."
+    ],
+    "driving_edit": [
+      "In the reopened converted output in SOLIDWORKS, select the appropriate case configuration and record the pre-edit depth 10 mm, complete baseline geometry, tree and scope-specific presentation measurements; compare with its independently authored healthy source.",
+      "In that converted output change the named left seed depth from 10 mm to 14 mm using its live dimension, leaving all presentation settings fixed. Independently make the same edit to the healthy source and record before and after values."
+    ],
+    "recompute": [
+      "Rebuild the edited converted output in SOLIDWORKS and record success or every error; independently rebuild the edited healthy source. Expect two solids, depth 14 mm, total volume 17200 mm³, area 5480 mm², centre of mass (39.186046512,10,6.302325581) mm and bounding box (0,0,0) to (90,20,14) mm. Compare each value using the saved-observation tolerances and verify the live tree.",
+      "Read the edited case presentation, owner, state and assets again, and compare them to the independently edited healthy source; values should remain as specified by the case. Proposed acceptance measurements (calibrate against repeatable source controls on the pinned build before applying): body count: unit bodies, absolute tolerance 0; seed depth: unit mm, absolute tolerance 0.001; total volume: unit mm^3, absolute tolerance 0.01; surface area: unit mm^2, absolute tolerance 0.01; center of mass, each component: unit mm, absolute tolerance 0.001; bounding-box endpoints, each component: unit mm, absolute tolerance 0.001; decal rotation, modulo 360: unit degree, absolute tolerance 0.01; decal origin and arrow endpoints, each planar component: unit mm, absolute tolerance 0.01; owner and asset digest equality: unit mismatch count, absolute tolerance 0. Compare presentation readback to the independently authored healthy source; names, asset hashes, owners and state are exact, not pixel approximations."
+    ],
+    "restore": [
+      "In SOLIDWORKS restore the converted output left depth to 10 mm and restore the originally recorded active configuration and presentation settings, then rebuild. Independently restore and rebuild the edited healthy source.",
+      "Confirm two solids, depth 10 mm, volume 14000 mm³, area 5000 mm², centre of mass (43.571428571,10,5) mm, bounding box (0,0,0) to (90,20,10) mm, owner, presentation values, tree and diagnostics against the restored healthy source using the declared tolerances. Save and reopen the output and source in fresh processes and repeat all measurements, recording hashes and both bracketing controls."
+    ],
+    "evidence": {
+      "measured": [],
+      "proposed": [
+        "The Decal cases, bounds, controls, expected behavior, edit, suppression, restore and refusal are proposed and unverified.",
+        "Record face scope, configuration, asset link, planar mapping, rotation, visibility and projection; verify these proposed settings exist on the pinned build.",
+        "The CLI invocation follows the documented entry point and overwrite option in Documentation/Tasks/CommandLine.md, Convert a file; acceptance and destination behavior for these appearance fixtures remain unverified."
+      ]
+    },
+    "unresolved_questions": [
+      "Does a missing image produce a diagnostic or fallback, and are placement, clipping, mapping and link semantics preserved independently of texture?",
+      "API member unresolved: identify and cite an authoring and readback route before automation; verify proposed UI operations and supported combinations on the pinned build.",
+      "Are all seven catalogue axes applicable here, and which are coupled to display state rather than configuration? Record inapplicable axes explicitly.",
+      "Can source/output provenance, exact owners, linked assets and full offline lossless native edit/reopen qualification be established without donor bytes or a CAD runtime in conversion?",
+      "How can a scope-specific dangling presentation owner be created and supplied without inventing an input interface, and can the documented CLI route convert the healthy case? The zero-byte source is only a general corruption control."
+    ]
+  },
+  "family:appearance:texture": {
+    "status": "unverified",
+    "name": "Texture",
+    "prerequisites": [
+      "family:document",
+      "family:configuration"
+    ],
+    "setup": [
+      "Proposed: on an isolated licensed SOLIDWORKS authoring machine pin executable/build and clean template identity. Create a left 40 x 20 mm rectangle spanning (0,0) to (40,20) mm and extrude it 10 mm with a named driving depth; create a separate right 30 x 20 mm rectangle spanning (60,0) to (90,20) mm and extrude it 10 mm. Use equal uniform density and record owners and feature tree. Analytical baseline: two solids, volume 14000 mm³, exposed area 5000 mm², centre of mass (43.571428571,10,5) mm and bounding box (0,0,0) to (90,20,10) mm.",
+      "Create configurations Case_A, Case_B and Case_H with identical starting geometry and record their actual display-state associations. Author each of the three examples in a separate document with Case_A, changing only the principal case control. In a separate Case_B document repeat example 1 unchanged to isolate configuration; if presentation is document- or viewport-scoped, record that observation instead of assuming configuration ownership. Independently author and hash the Case_H holdout before any model, rule or writer is fitted; do not inspect it during fitting.",
+      "Create and hash a non-square checker asset with an arrow; hold tile scale and placement origin fixed and record pixel dimensions.",
+      "On the left top face use face frame origin (0,0,depth) mm, depth 10 mm initially and 14 mm after edit, +u=world +X and +v=world +Y; set texture origin (4,4) mm and tile pitch (8,6) mm before rotation about that origin. Use one independently authored non-square checker/arrow asset and its digest in every case; measure pitch and origin in the face frame.",
+      "For each case, apply a tiled asymmetric checker texture to the left top face with planar mapping and the requested rotation.",
+      "Record face scope, configuration, asset link, planar mapping, rotation, visibility and projection; do not infer effective face ownership from stored part data.",
+      "Record source file hash, dependencies, template and asset digests, owner references, names, units and version. Keep linked assets in a controlled fixture directory; conversion must run offline without a CAD runtime, network, vendor kernel or donor data.",
+      "Bracket source and output measurements with healthy control documents in separate fresh application processes; discard the batch if either control fails. Capture load/rebuild diagnostics, feature tree, bodies, geometry and presentation-specific values."
+    ],
+    "controls": [
+      {
+        "name": "configuration",
+        "unit": "name",
+        "min": null,
+        "max": null,
+        "default": "Case_A",
+        "notes": "Proposed recipe configurations Case_A, Case_B and Case_H; the first three example documents each use Case_A. Case_B is an extra configuration-only contrast. Actual ownership and display-state associations require measurement."
+      },
+      {
+        "name": "rotation_deg",
+        "unit": "deg",
+        "min": 0,
+        "max": 360,
+        "default": 0,
+        "notes": "Proposed bounded test domain only; verify exact legal limits and units before authoring."
+      },
+      {
+        "name": "source_integrity",
+        "unit": "category",
+        "min": null,
+        "max": null,
+        "default": "complete",
+        "notes": "Proposed admissible source category: complete only. An empty file is an invalid malformed source; this is a harness fixture control, not a claimed native format property."
+      }
+    ],
+    "examples": [
+      {
+        "id": "texture-example-1",
+        "values": {
+          "configuration": "Case_A",
+          "rotation_deg": 0,
+          "source_integrity": "complete"
+        },
+        "why_distinctive": "Proposed independent Case_A document varying only the principal presentation control; compare to the other Case_A cases and a separate Case_B copy of example 1."
+      },
+      {
+        "id": "texture-example-2",
+        "values": {
+          "configuration": "Case_A",
+          "rotation_deg": 40,
+          "source_integrity": "complete"
+        },
+        "why_distinctive": "Proposed independent Case_A document varying only the principal presentation control; compare to the other Case_A cases and a separate Case_B copy of example 1."
+      },
+      {
+        "id": "texture-example-3",
+        "values": {
+          "configuration": "Case_A",
+          "rotation_deg": 110,
+          "source_integrity": "complete"
+        },
+        "why_distinctive": "Proposed independent Case_A document varying only the principal presentation control; compare to the other Case_A cases and a separate Case_B copy of example 1."
+      }
+    ],
+    "holdout": {
+      "id": "texture-holdout",
+      "values": {
+        "configuration": "Case_H",
+        "rotation_deg": 137,
+        "source_integrity": "complete"
+      },
+      "why_independent": "Proposed independently authored and hash-reserved Case_H and its distinct principal value before fitting; its value is neither an example nor a pairwise midpoint or linear extrapolation of the numeric example ladder, or is a distinct categorical value. Do not inspect the holdout while deriving rules."
+    },
+    "invalid": {
+      "id": "texture-invalid-empty-source",
+      "values": {
+        "configuration": "Case_A",
+        "source_integrity": "empty",
+        "source_length_bytes": 0
+      },
+      "why_invalid": "Proposed executable malformed-source fixture: copy the healthy example-1 native source to a separate path and truncate that copy to zero bytes, preserving its expected native file extension. Its source_integrity is empty, outside the explicitly allowed complete-only domain; an empty file cannot contain the required part. This does not test malformed appearance ownership."
+    },
+    "expected_refusal": "Proposed research execution: copy the healthy example-1 .SLDPRT source to invalid.SLDPRT and truncate the copy to zero bytes; create rejected.SLDPRT containing a known sentinel and record its hash. Invoke kit convert invalid.SLDPRT rejected.SLDPRT --overwrite --json, the documented conversion CLI syntax (Documentation/Tasks/CommandLine.md, Convert a file). Require a nonzero exit, an explicit invalid-input diagnostic, no successful report and an unchanged sentinel hash. Run the same command with the healthy source and a separate sentinel destination as control; that control must succeed and replace its sentinel, so an early overwrite-policy rejection is not a pass. The SOLIDWORKS writer and this scope are not qualified here; if the healthy conversion is unsupported, record the negative as inconclusive rather than passed. Record native UI refusal separately.",
+    "saved_observations": [
+      "After native source save, measure the source in a fresh process and separately measure the converted output in a fresh SOLIDWORKS process between healthy source control processes. Record the named feature tree, active configuration, presentation owner, values, asset resolution, visibility, hashes, load and rebuild errors. Any missing owner, warning, value or changed geometry fails against the healthy source; screenshots supplement but do not replace numeric readback.",
+      "At saved baseline measure two bodies, depth 10 mm, volume 14000 mm³, surface area 5000 mm², centre of mass (43.571428571,10,5) mm and bounding-box endpoints (0,0,0) and (90,20,10) mm. Proposed acceptance measurements (calibrate against repeatable source controls on the pinned build before applying): body count: unit bodies, absolute tolerance 0; seed depth: unit mm, absolute tolerance 0.001; total volume: unit mm^3, absolute tolerance 0.01; surface area: unit mm^2, absolute tolerance 0.01; center of mass, each component: unit mm, absolute tolerance 0.001; bounding-box endpoints, each component: unit mm, absolute tolerance 0.001; texture rotation, modulo 360: unit degree, absolute tolerance 0.01; texture tile pitch and origin, each component: unit mm, absolute tolerance 0.01; owner and asset digest equality: unit mismatch count, absolute tolerance 0. Compare presentation readback to the independently authored healthy source; names, asset hashes, owners and state are exact, not pixel approximations."
+    ],
+    "reopened_observations": [
+      "Close and reopen the saved source and converted output in separate fresh SOLIDWORKS processes, reselect the expected configuration and presentation state, then repeat all saved baseline geometry, presentation, owner, hash, error and region measurements with the declared tolerances. A missing owner or value, stale state, empty tree, unresolved asset, failed rebuild or mismatch versus the healthy source is a failure.",
+      "Discard the measurement batch if either bracketing healthy control fails. Proposed acceptance measurements (calibrate against repeatable source controls on the pinned build before applying): body count: unit bodies, absolute tolerance 0; seed depth: unit mm, absolute tolerance 0.001; total volume: unit mm^3, absolute tolerance 0.01; surface area: unit mm^2, absolute tolerance 0.01; center of mass, each component: unit mm, absolute tolerance 0.001; bounding-box endpoints, each component: unit mm, absolute tolerance 0.001; texture rotation, modulo 360: unit degree, absolute tolerance 0.01; texture tile pitch and origin, each component: unit mm, absolute tolerance 0.01; owner and asset digest equality: unit mismatch count, absolute tolerance 0. Compare presentation readback to the independently authored healthy source; names, asset hashes, owners and state are exact, not pixel approximations."
+    ],
+    "driving_edit": [
+      "In the reopened converted output in SOLIDWORKS, select the appropriate case configuration and record the pre-edit depth 10 mm, complete baseline geometry, tree and scope-specific presentation measurements; compare with its independently authored healthy source.",
+      "In that converted output change the named left seed depth from 10 mm to 14 mm using its live dimension, leaving all presentation settings fixed. Independently make the same edit to the healthy source and record before and after values."
+    ],
+    "recompute": [
+      "Rebuild the edited converted output in SOLIDWORKS and record success or every error; independently rebuild the edited healthy source. Expect two solids, depth 14 mm, total volume 17200 mm³, area 5480 mm², centre of mass (39.186046512,10,6.302325581) mm and bounding box (0,0,0) to (90,20,14) mm. Compare each value using the saved-observation tolerances and verify the live tree.",
+      "Read the edited case presentation, owner, state and assets again, and compare them to the independently edited healthy source; values should remain as specified by the case. Proposed acceptance measurements (calibrate against repeatable source controls on the pinned build before applying): body count: unit bodies, absolute tolerance 0; seed depth: unit mm, absolute tolerance 0.001; total volume: unit mm^3, absolute tolerance 0.01; surface area: unit mm^2, absolute tolerance 0.01; center of mass, each component: unit mm, absolute tolerance 0.001; bounding-box endpoints, each component: unit mm, absolute tolerance 0.001; texture rotation, modulo 360: unit degree, absolute tolerance 0.01; texture tile pitch and origin, each component: unit mm, absolute tolerance 0.01; owner and asset digest equality: unit mismatch count, absolute tolerance 0. Compare presentation readback to the independently authored healthy source; names, asset hashes, owners and state are exact, not pixel approximations."
+    ],
+    "restore": [
+      "In SOLIDWORKS restore the converted output left depth to 10 mm and restore the originally recorded active configuration and presentation settings, then rebuild. Independently restore and rebuild the edited healthy source.",
+      "Confirm two solids, depth 10 mm, volume 14000 mm³, area 5000 mm², centre of mass (43.571428571,10,5) mm, bounding box (0,0,0) to (90,20,10) mm, owner, presentation values, tree and diagnostics against the restored healthy source using the declared tolerances. Save and reopen the output and source in fresh processes and repeat all measurements, recording hashes and both bracketing controls."
+    ],
+    "evidence": {
+      "measured": [],
+      "proposed": [
+        "The Texture cases, bounds, controls, expected behavior, edit, suppression, restore and refusal are proposed and unverified.",
+        "Record face scope, configuration, asset link, planar mapping, rotation, visibility and projection; do not infer effective face ownership from stored part data.",
+        "Historical overlap to recheck, not current ownership clearance: PR #232 was reported and covers bounded active-configuration-0 stored part visuals, not effective body/face appearance or native round-trip; coordinate owner linkage rather than duplicate its reader.",
+        "The CLI invocation follows the documented entry point and overwrite option in Documentation/Tasks/CommandLine.md, Convert a file; acceptance and destination behavior for these appearance fixtures remain unverified."
+      ]
+    },
+    "unresolved_questions": [
+      "Historical overlap to recheck, not current ownership clearance: Which texture mapping, scale and face-owner fields correspond to the bounded wire fields in PR #232?",
+      "Historical overlap to recheck, not current ownership clearance: PR #232 was reported and covers bounded active-configuration-0 stored part visuals, not effective body/face appearance or native round-trip; coordinate owner linkage rather than duplicate its reader.",
+      "API member unresolved: identify and cite an authoring and readback route before automation; verify proposed UI operations and supported combinations on the pinned build.",
+      "Are all seven catalogue axes applicable here, and which are coupled to display state rather than configuration? Record inapplicable axes explicitly.",
+      "Can source/output provenance, exact owners, linked assets and full offline lossless native edit/reopen qualification be established without donor bytes or a CAD runtime in conversion?",
+      "How can a scope-specific dangling presentation owner be created and supplied without inventing an input interface, and can the documented CLI route convert the healthy case? The zero-byte source is only a general corruption control."
+    ]
+  },
+  "family:appearance:scene": {
+    "status": "unverified",
+    "name": "Scene",
+    "prerequisites": [
+      "family:document",
+      "family:configuration"
+    ],
+    "setup": [
+      "Proposed: on an isolated licensed SOLIDWORKS authoring machine pin executable/build and clean template identity. Create a left 40 x 20 mm rectangle spanning (0,0) to (40,20) mm and extrude it 10 mm with a named driving depth; create a separate right 30 x 20 mm rectangle spanning (60,0) to (90,20) mm and extrude it 10 mm. Use equal uniform density and record owners and feature tree. Analytical baseline: two solids, volume 14000 mm³, exposed area 5000 mm², centre of mass (43.571428571,10,5) mm and bounding box (0,0,0) to (90,20,10) mm.",
+      "Create configurations Case_A, Case_B and Case_H with identical starting geometry and record their actual display-state associations. Author each of the three examples in a separate document with Case_A, changing only the principal case control. In a separate Case_B document repeat example 1 unchanged to isolate configuration; if presentation is document- or viewport-scoped, record that observation instead of assuming configuration ownership. Independently author and hash the Case_H holdout before any model, rule or writer is fitted; do not inspect it during fitting.",
+      "Choose a locally available asymmetric scene asset, pin its digest and exact identity, and hold camera and lights constant. If it cannot rotate, record unsupported rather than substitute another variable.",
+      "Use one independently authored asymmetric locally stored environment asset, pin its identity and digest. Define rotation about world +Z, zero aligned to world +X and positive toward +Y. Use the fixed orthographic view targeting (45,10,5) mm from azimuth 45 degrees, elevation 30 degrees and distance 200 mm, world +Z up; fix one directional light at azimuth 45 degrees, elevation 30 degrees and intensity 50 percent of the pinned UI scale, with other lights disabled. Record any incompatible UI and stop the case rather than substitute values.",
+      "For each case, select the same explicitly identified scene and change its environment rotation to the requested value.",
+      "Record document/display-state scope, configuration, scene asset link, environment mapping, rotation and scene visibility; projection is the fixed camera setting, not assumed scene ownership.",
+      "Record source file hash, dependencies, template and asset digests, owner references, names, units and version. Keep linked assets in a controlled fixture directory; conversion must run offline without a CAD runtime, network, vendor kernel or donor data.",
+      "Bracket source and output measurements with healthy control documents in separate fresh application processes; discard the batch if either control fails. Capture load/rebuild diagnostics, feature tree, bodies, geometry and presentation-specific values."
+    ],
+    "controls": [
+      {
+        "name": "configuration",
+        "unit": "name",
+        "min": null,
+        "max": null,
+        "default": "Case_A",
+        "notes": "Proposed recipe configurations Case_A, Case_B and Case_H; the first three example documents each use Case_A. Case_B is an extra configuration-only contrast. Actual ownership and display-state associations require measurement."
+      },
+      {
+        "name": "environment_rotation_deg",
+        "unit": "deg",
+        "min": 0,
+        "max": 360,
+        "default": 0,
+        "notes": "Proposed bounded test domain only; verify exact legal limits and units before authoring."
+      },
+      {
+        "name": "source_integrity",
+        "unit": "category",
+        "min": null,
+        "max": null,
+        "default": "complete",
+        "notes": "Proposed admissible source category: complete only. An empty file is an invalid malformed source; this is a harness fixture control, not a claimed native format property."
+      }
+    ],
+    "examples": [
+      {
+        "id": "scene-example-1",
+        "values": {
+          "configuration": "Case_A",
+          "environment_rotation_deg": 0,
+          "source_integrity": "complete"
+        },
+        "why_distinctive": "Proposed independent Case_A document varying only the principal presentation control; compare to the other Case_A cases and a separate Case_B copy of example 1."
+      },
+      {
+        "id": "scene-example-2",
+        "values": {
+          "configuration": "Case_A",
+          "environment_rotation_deg": 40,
+          "source_integrity": "complete"
+        },
+        "why_distinctive": "Proposed independent Case_A document varying only the principal presentation control; compare to the other Case_A cases and a separate Case_B copy of example 1."
+      },
+      {
+        "id": "scene-example-3",
+        "values": {
+          "configuration": "Case_A",
+          "environment_rotation_deg": 110,
+          "source_integrity": "complete"
+        },
+        "why_distinctive": "Proposed independent Case_A document varying only the principal presentation control; compare to the other Case_A cases and a separate Case_B copy of example 1."
+      }
+    ],
+    "holdout": {
+      "id": "scene-holdout",
+      "values": {
+        "configuration": "Case_H",
+        "environment_rotation_deg": 137,
+        "source_integrity": "complete"
+      },
+      "why_independent": "Proposed independently authored and hash-reserved Case_H and its distinct principal value before fitting; its value is neither an example nor a pairwise midpoint or linear extrapolation of the numeric example ladder, or is a distinct categorical value. Do not inspect the holdout while deriving rules."
+    },
+    "invalid": {
+      "id": "scene-invalid-empty-source",
+      "values": {
+        "configuration": "Case_A",
+        "source_integrity": "empty",
+        "source_length_bytes": 0
+      },
+      "why_invalid": "Proposed executable malformed-source fixture: copy the healthy example-1 native source to a separate path and truncate that copy to zero bytes, preserving its expected native file extension. Its source_integrity is empty, outside the explicitly allowed complete-only domain; an empty file cannot contain the required part. This does not test malformed appearance ownership."
+    },
+    "expected_refusal": "Proposed research execution: copy the healthy example-1 .SLDPRT source to invalid.SLDPRT and truncate the copy to zero bytes; create rejected.SLDPRT containing a known sentinel and record its hash. Invoke kit convert invalid.SLDPRT rejected.SLDPRT --overwrite --json, the documented conversion CLI syntax (Documentation/Tasks/CommandLine.md, Convert a file). Require a nonzero exit, an explicit invalid-input diagnostic, no successful report and an unchanged sentinel hash. Run the same command with the healthy source and a separate sentinel destination as control; that control must succeed and replace its sentinel, so an early overwrite-policy rejection is not a pass. The SOLIDWORKS writer and this scope are not qualified here; if the healthy conversion is unsupported, record the negative as inconclusive rather than passed. Record native UI refusal separately.",
+    "saved_observations": [
+      "After native source save, measure the source in a fresh process and separately measure the converted output in a fresh SOLIDWORKS process between healthy source control processes. Record the named feature tree, active configuration, presentation owner, values, asset resolution, visibility, hashes, load and rebuild errors. Any missing owner, warning, value or changed geometry fails against the healthy source; screenshots supplement but do not replace numeric readback.",
+      "At saved baseline measure two bodies, depth 10 mm, volume 14000 mm³, surface area 5000 mm², centre of mass (43.571428571,10,5) mm and bounding-box endpoints (0,0,0) and (90,20,10) mm. Proposed acceptance measurements (calibrate against repeatable source controls on the pinned build before applying): body count: unit bodies, absolute tolerance 0; seed depth: unit mm, absolute tolerance 0.001; total volume: unit mm^3, absolute tolerance 0.01; surface area: unit mm^2, absolute tolerance 0.01; center of mass, each component: unit mm, absolute tolerance 0.001; bounding-box endpoints, each component: unit mm, absolute tolerance 0.001; environment rotation, modulo 360: unit degree, absolute tolerance 0.01; scene identity, owner and asset digest equality: unit mismatch count, absolute tolerance 0. Compare presentation readback to the independently authored healthy source; names, asset hashes, owners and state are exact, not pixel approximations."
+    ],
+    "reopened_observations": [
+      "Close and reopen the saved source and converted output in separate fresh SOLIDWORKS processes, reselect the expected configuration and presentation state, then repeat all saved baseline geometry, presentation, owner, hash, error and region measurements with the declared tolerances. A missing owner or value, stale state, empty tree, unresolved asset, failed rebuild or mismatch versus the healthy source is a failure.",
+      "Discard the measurement batch if either bracketing healthy control fails. Proposed acceptance measurements (calibrate against repeatable source controls on the pinned build before applying): body count: unit bodies, absolute tolerance 0; seed depth: unit mm, absolute tolerance 0.001; total volume: unit mm^3, absolute tolerance 0.01; surface area: unit mm^2, absolute tolerance 0.01; center of mass, each component: unit mm, absolute tolerance 0.001; bounding-box endpoints, each component: unit mm, absolute tolerance 0.001; environment rotation, modulo 360: unit degree, absolute tolerance 0.01; scene identity, owner and asset digest equality: unit mismatch count, absolute tolerance 0. Compare presentation readback to the independently authored healthy source; names, asset hashes, owners and state are exact, not pixel approximations."
+    ],
+    "driving_edit": [
+      "In the reopened converted output in SOLIDWORKS, select the appropriate case configuration and record the pre-edit depth 10 mm, complete baseline geometry, tree and scope-specific presentation measurements; compare with its independently authored healthy source.",
+      "In that converted output change the named left seed depth from 10 mm to 14 mm using its live dimension, leaving all presentation settings fixed. Independently make the same edit to the healthy source and record before and after values."
+    ],
+    "recompute": [
+      "Rebuild the edited converted output in SOLIDWORKS and record success or every error; independently rebuild the edited healthy source. Expect two solids, depth 14 mm, total volume 17200 mm³, area 5480 mm², centre of mass (39.186046512,10,6.302325581) mm and bounding box (0,0,0) to (90,20,14) mm. Compare each value using the saved-observation tolerances and verify the live tree.",
+      "Read the edited case presentation, owner, state and assets again, and compare them to the independently edited healthy source; values should remain as specified by the case. Proposed acceptance measurements (calibrate against repeatable source controls on the pinned build before applying): body count: unit bodies, absolute tolerance 0; seed depth: unit mm, absolute tolerance 0.001; total volume: unit mm^3, absolute tolerance 0.01; surface area: unit mm^2, absolute tolerance 0.01; center of mass, each component: unit mm, absolute tolerance 0.001; bounding-box endpoints, each component: unit mm, absolute tolerance 0.001; environment rotation, modulo 360: unit degree, absolute tolerance 0.01; scene identity, owner and asset digest equality: unit mismatch count, absolute tolerance 0. Compare presentation readback to the independently authored healthy source; names, asset hashes, owners and state are exact, not pixel approximations."
+    ],
+    "restore": [
+      "In SOLIDWORKS restore the converted output left depth to 10 mm and restore the originally recorded active configuration and presentation settings, then rebuild. Independently restore and rebuild the edited healthy source.",
+      "Confirm two solids, depth 10 mm, volume 14000 mm³, area 5000 mm², centre of mass (43.571428571,10,5) mm, bounding box (0,0,0) to (90,20,10) mm, owner, presentation values, tree and diagnostics against the restored healthy source using the declared tolerances. Save and reopen the output and source in fresh processes and repeat all measurements, recording hashes and both bracketing controls."
+    ],
+    "evidence": {
+      "measured": [
+        {
+          "file": "re/solidworks/records/ConfigSceneSlice2026.md",
+          "section": "Disclosed physical profiles",
+          "claim": "Two disclosed scenes have different bounded environment and light owner records; other scene classes and user-facing presentation semantics remain open."
+        }
+      ],
+      "proposed": [
+        "The Scene cases, bounds, controls, expected behavior, edit, suppression, restore and refusal are proposed and unverified.",
+        "Record document/display-state scope, configuration, scene asset link, environment mapping, rotation and scene visibility; projection is the fixed camera setting, not assumed scene ownership.",
+        "Historical overlap to recheck, not current ownership clearance: PR #623 and #633 cover bounded feature timeline scene ordering; #632 checks ordered inventory and #638 concerns circle diameter display ties. PR #121 covers bounded saved scene research, not a complete rendered-scene recipe.",
+        "The CLI invocation follows the documented entry point and overwrite option in Documentation/Tasks/CommandLine.md, Convert a file; acceptance and destination behavior for these appearance fixtures remain unverified."
+      ]
+    },
+    "unresolved_questions": [
+      "Is scene orientation persisted per document, configuration, or display state, and can the asset resolve without network access?",
+      "Historical overlap to recheck, not current ownership clearance: PR #623 and #633 cover bounded feature timeline scene ordering; #632 checks ordered inventory and #638 concerns circle diameter display ties. PR #121 covers bounded saved scene research, not a complete rendered-scene recipe.",
+      "API member unresolved: identify and cite an authoring and readback route before automation; verify proposed UI operations and supported combinations on the pinned build.",
+      "Are all seven catalogue axes applicable here, and which are coupled to display state rather than configuration? Record inapplicable axes explicitly.",
+      "Can source/output provenance, exact owners, linked assets and full offline lossless native edit/reopen qualification be established without donor bytes or a CAD runtime in conversion?",
+      "How can a scope-specific dangling presentation owner be created and supplied without inventing an input interface, and can the documented CLI route convert the healthy case? The zero-byte source is only a general corruption control."
+    ]
+  },
+  "family:appearance:light": {
+    "status": "unverified",
+    "name": "Light",
+    "prerequisites": [
+      "family:document",
+      "family:configuration"
+    ],
+    "setup": [
+      "Proposed: on an isolated licensed SOLIDWORKS authoring machine pin executable/build and clean template identity. Create a left 40 x 20 mm rectangle spanning (0,0) to (40,20) mm and extrude it 10 mm with a named driving depth; create a separate right 30 x 20 mm rectangle spanning (60,0) to (90,20) mm and extrude it 10 mm. Use equal uniform density and record owners and feature tree. Analytical baseline: two solids, volume 14000 mm³, exposed area 5000 mm², centre of mass (43.571428571,10,5) mm and bounding box (0,0,0) to (90,20,10) mm.",
+      "Create configurations Case_A, Case_B and Case_H with identical starting geometry and record their actual display-state associations. Author each of the three examples in a separate document with Case_A, changing only the principal case control. In a separate Case_B document repeat example 1 unchanged to isolate configuration; if presentation is document- or viewport-scoped, record that observation instead of assuming configuration ownership. Independently author and hash the Case_H holdout before any model, rule or writer is fitted; do not inspect it during fitting.",
+      "Keep ambient and all other lights fixed and record the requested elevation and intensity; use a matte seed for visible illumination contrast.",
+      "Use the world frame: azimuth zero along +X, positive toward +Y around +Z; fixed elevation 30 degrees above XY. Use the same single enabled directional light with intensity 50 percent of the pinned UI scale, ambient 20 percent and every other light disabled. If those units or settings are unavailable on the pinned build, record the incompatibility and do not claim the case ran.",
+      "For each case, create or select one directional light and set its azimuth while holding elevation and intensity fixed.",
+      "Record light owner, configuration, linked environment asset if any, direction and enabled visibility. Mapping and projection are inapplicable to a directional light unless the pinned build exposes them.",
+      "Record source file hash, dependencies, template and asset digests, owner references, names, units and version. Keep linked assets in a controlled fixture directory; conversion must run offline without a CAD runtime, network, vendor kernel or donor data.",
+      "Bracket source and output measurements with healthy control documents in separate fresh application processes; discard the batch if either control fails. Capture load/rebuild diagnostics, feature tree, bodies, geometry and presentation-specific values."
+    ],
+    "controls": [
+      {
+        "name": "configuration",
+        "unit": "name",
+        "min": null,
+        "max": null,
+        "default": "Case_A",
+        "notes": "Proposed recipe configurations Case_A, Case_B and Case_H; the first three example documents each use Case_A. Case_B is an extra configuration-only contrast. Actual ownership and display-state associations require measurement."
+      },
+      {
+        "name": "azimuth_deg",
+        "unit": "deg",
+        "min": 0,
+        "max": 360,
+        "default": 0,
+        "notes": "Proposed bounded test domain only; verify exact legal limits and units before authoring."
+      },
+      {
+        "name": "source_integrity",
+        "unit": "category",
+        "min": null,
+        "max": null,
+        "default": "complete",
+        "notes": "Proposed admissible source category: complete only. An empty file is an invalid malformed source; this is a harness fixture control, not a claimed native format property."
+      }
+    ],
+    "examples": [
+      {
+        "id": "light-example-1",
+        "values": {
+          "configuration": "Case_A",
+          "azimuth_deg": 0,
+          "source_integrity": "complete"
+        },
+        "why_distinctive": "Proposed independent Case_A document varying only the principal presentation control; compare to the other Case_A cases and a separate Case_B copy of example 1."
+      },
+      {
+        "id": "light-example-2",
+        "values": {
+          "configuration": "Case_A",
+          "azimuth_deg": 40,
+          "source_integrity": "complete"
+        },
+        "why_distinctive": "Proposed independent Case_A document varying only the principal presentation control; compare to the other Case_A cases and a separate Case_B copy of example 1."
+      },
+      {
+        "id": "light-example-3",
+        "values": {
+          "configuration": "Case_A",
+          "azimuth_deg": 110,
+          "source_integrity": "complete"
+        },
+        "why_distinctive": "Proposed independent Case_A document varying only the principal presentation control; compare to the other Case_A cases and a separate Case_B copy of example 1."
+      }
+    ],
+    "holdout": {
+      "id": "light-holdout",
+      "values": {
+        "configuration": "Case_H",
+        "azimuth_deg": 137,
+        "source_integrity": "complete"
+      },
+      "why_independent": "Proposed independently authored and hash-reserved Case_H and its distinct principal value before fitting; its value is neither an example nor a pairwise midpoint or linear extrapolation of the numeric example ladder, or is a distinct categorical value. Do not inspect the holdout while deriving rules."
+    },
+    "invalid": {
+      "id": "light-invalid-empty-source",
+      "values": {
+        "configuration": "Case_A",
+        "source_integrity": "empty",
+        "source_length_bytes": 0
+      },
+      "why_invalid": "Proposed executable malformed-source fixture: copy the healthy example-1 native source to a separate path and truncate that copy to zero bytes, preserving its expected native file extension. Its source_integrity is empty, outside the explicitly allowed complete-only domain; an empty file cannot contain the required part. This does not test malformed appearance ownership."
+    },
+    "expected_refusal": "Proposed research execution: copy the healthy example-1 .SLDPRT source to invalid.SLDPRT and truncate the copy to zero bytes; create rejected.SLDPRT containing a known sentinel and record its hash. Invoke kit convert invalid.SLDPRT rejected.SLDPRT --overwrite --json, the documented conversion CLI syntax (Documentation/Tasks/CommandLine.md, Convert a file). Require a nonzero exit, an explicit invalid-input diagnostic, no successful report and an unchanged sentinel hash. Run the same command with the healthy source and a separate sentinel destination as control; that control must succeed and replace its sentinel, so an early overwrite-policy rejection is not a pass. The SOLIDWORKS writer and this scope are not qualified here; if the healthy conversion is unsupported, record the negative as inconclusive rather than passed. Record native UI refusal separately.",
+    "saved_observations": [
+      "After native source save, measure the source in a fresh process and separately measure the converted output in a fresh SOLIDWORKS process between healthy source control processes. Record the named feature tree, active configuration, presentation owner, values, asset resolution, visibility, hashes, load and rebuild errors. Any missing owner, warning, value or changed geometry fails against the healthy source; screenshots supplement but do not replace numeric readback.",
+      "At saved baseline measure two bodies, depth 10 mm, volume 14000 mm³, surface area 5000 mm², centre of mass (43.571428571,10,5) mm and bounding-box endpoints (0,0,0) and (90,20,10) mm. Proposed acceptance measurements (calibrate against repeatable source controls on the pinned build before applying): body count: unit bodies, absolute tolerance 0; seed depth: unit mm, absolute tolerance 0.001; total volume: unit mm^3, absolute tolerance 0.01; surface area: unit mm^2, absolute tolerance 0.01; center of mass, each component: unit mm, absolute tolerance 0.001; bounding-box endpoints, each component: unit mm, absolute tolerance 0.001; light azimuth and elevation: unit degree, absolute tolerance 0.01; light count: unit lights, absolute tolerance 0; light enabled state and owner equality: unit mismatch count, absolute tolerance 0. Compare presentation readback to the independently authored healthy source; names, asset hashes, owners and state are exact, not pixel approximations."
+    ],
+    "reopened_observations": [
+      "Close and reopen the saved source and converted output in separate fresh SOLIDWORKS processes, reselect the expected configuration and presentation state, then repeat all saved baseline geometry, presentation, owner, hash, error and region measurements with the declared tolerances. A missing owner or value, stale state, empty tree, unresolved asset, failed rebuild or mismatch versus the healthy source is a failure.",
+      "Discard the measurement batch if either bracketing healthy control fails. Proposed acceptance measurements (calibrate against repeatable source controls on the pinned build before applying): body count: unit bodies, absolute tolerance 0; seed depth: unit mm, absolute tolerance 0.001; total volume: unit mm^3, absolute tolerance 0.01; surface area: unit mm^2, absolute tolerance 0.01; center of mass, each component: unit mm, absolute tolerance 0.001; bounding-box endpoints, each component: unit mm, absolute tolerance 0.001; light azimuth and elevation: unit degree, absolute tolerance 0.01; light count: unit lights, absolute tolerance 0; light enabled state and owner equality: unit mismatch count, absolute tolerance 0. Compare presentation readback to the independently authored healthy source; names, asset hashes, owners and state are exact, not pixel approximations."
+    ],
+    "driving_edit": [
+      "In the reopened converted output in SOLIDWORKS, select the appropriate case configuration and record the pre-edit depth 10 mm, complete baseline geometry, tree and scope-specific presentation measurements; compare with its independently authored healthy source.",
+      "In that converted output change the named left seed depth from 10 mm to 14 mm using its live dimension, leaving all presentation settings fixed. Independently make the same edit to the healthy source and record before and after values."
+    ],
+    "recompute": [
+      "Rebuild the edited converted output in SOLIDWORKS and record success or every error; independently rebuild the edited healthy source. Expect two solids, depth 14 mm, total volume 17200 mm³, area 5480 mm², centre of mass (39.186046512,10,6.302325581) mm and bounding box (0,0,0) to (90,20,14) mm. Compare each value using the saved-observation tolerances and verify the live tree.",
+      "Read the edited case presentation, owner, state and assets again, and compare them to the independently edited healthy source; values should remain as specified by the case. Proposed acceptance measurements (calibrate against repeatable source controls on the pinned build before applying): body count: unit bodies, absolute tolerance 0; seed depth: unit mm, absolute tolerance 0.001; total volume: unit mm^3, absolute tolerance 0.01; surface area: unit mm^2, absolute tolerance 0.01; center of mass, each component: unit mm, absolute tolerance 0.001; bounding-box endpoints, each component: unit mm, absolute tolerance 0.001; light azimuth and elevation: unit degree, absolute tolerance 0.01; light count: unit lights, absolute tolerance 0; light enabled state and owner equality: unit mismatch count, absolute tolerance 0. Compare presentation readback to the independently authored healthy source; names, asset hashes, owners and state are exact, not pixel approximations."
+    ],
+    "restore": [
+      "In SOLIDWORKS restore the converted output left depth to 10 mm and restore the originally recorded active configuration and presentation settings, then rebuild. Independently restore and rebuild the edited healthy source.",
+      "Confirm two solids, depth 10 mm, volume 14000 mm³, area 5000 mm², centre of mass (43.571428571,10,5) mm, bounding box (0,0,0) to (90,20,10) mm, owner, presentation values, tree and diagnostics against the restored healthy source using the declared tolerances. Save and reopen the output and source in fresh processes and repeat all measurements, recording hashes and both bracketing controls."
+    ],
+    "evidence": {
+      "measured": [
+        {
+          "file": "re/solidworks/records/ConfigSceneSlice2026.md",
+          "section": "Independently saved one and two direction controls",
+          "claim": "One- and two-directional-light native author/reopen pairs and bracket controls passed, but the aggregate outcome was false because a separate property getter arm failed; queue execution was pending in the record, and there is no held-out or production qualification."
+        }
+      ],
+      "proposed": [
+        "The Light cases, bounds, controls, expected behavior, edit, suppression, restore and refusal are proposed and unverified.",
+        "Record light owner, configuration, linked environment asset if any, direction and enabled visibility. Mapping and projection are inapplicable to a directional light unless the pinned build exposes them.",
+        "Historical overlap to recheck, not current ownership clearance: PR #121 includes independently saved one- and two-directional-light research; the proposed angle edit does not duplicate or qualify its bounded work.",
+        "The CLI invocation follows the documented entry point and overwrite option in Documentation/Tasks/CommandLine.md, Convert a file; acceptance and destination behavior for these appearance fixtures remain unverified."
+      ]
+    },
+    "unresolved_questions": [
+      "Which light coordinate frame, intensity units and enable-state semantics survive configuration switches and edit/reopen?",
+      "Historical overlap to recheck, not current ownership clearance: PR #121 includes independently saved one- and two-directional-light research; the proposed angle edit does not duplicate or qualify its bounded work.",
+      "API member unresolved: identify and cite an authoring and readback route before automation; verify proposed UI operations and supported combinations on the pinned build.",
+      "Are all seven catalogue axes applicable here, and which are coupled to display state rather than configuration? Record inapplicable axes explicitly.",
+      "Can source/output provenance, exact owners, linked assets and full offline lossless native edit/reopen qualification be established without donor bytes or a CAD runtime in conversion?",
+      "How can a scope-specific dangling presentation owner be created and supplied without inventing an input interface, and can the documented CLI route convert the healthy case? The zero-byte source is only a general corruption control."
+    ]
+  },
+  "family:appearance:camera": {
+    "status": "unverified",
+    "name": "Camera",
+    "prerequisites": [
+      "family:document",
+      "family:configuration"
+    ],
+    "setup": [
+      "Proposed: on an isolated licensed SOLIDWORKS authoring machine pin executable/build and clean template identity. Create a left 40 x 20 mm rectangle spanning (0,0) to (40,20) mm and extrude it 10 mm with a named driving depth; create a separate right 30 x 20 mm rectangle spanning (60,0) to (90,20) mm and extrude it 10 mm. Use equal uniform density and record owners and feature tree. Analytical baseline: two solids, volume 14000 mm³, exposed area 5000 mm², centre of mass (43.571428571,10,5) mm and bounding box (0,0,0) to (90,20,10) mm.",
+      "Create configurations Case_A, Case_B and Case_H with identical starting geometry and record their actual display-state associations. Author each of the three examples in a separate document with Case_A, changing only the principal case control. In a separate Case_B document repeat example 1 unchanged to isolate configuration; if presentation is document- or viewport-scoped, record that observation instead of assuming configuration ownership. Independently author and hash the Case_H holdout before any model, rule or writer is fitted; do not inspect it during fitting.",
+      "Record camera position, target, up direction, distance and projection; use a fixed asymmetric seed and retain a reference image.",
+      "Use the asymmetric two-body seed below, target (45,10,5) mm, camera distance 200 mm, elevation 30 degrees above world XY, azimuth zero +X and positive toward +Y, with the projected +Z direction as up and orthographic projection. For each azimuth place the camera on that radius about the target; hold name Camera_A, target, radius, elevation, projection and all other settings constant. If this camera projection is unavailable record unsupported.",
+      "For each case, create a named camera, aim it at the specified fixed target and set its azimuth while keeping distance, elevation and orthographic projection fixed.",
+      "Record document owner, active configuration, linked asset if any, camera orientation, visibility and orthographic projection. Material texture mapping is not assumed to apply.",
+      "Record source file hash, dependencies, template and asset digests, owner references, names, units and version. Keep linked assets in a controlled fixture directory; conversion must run offline without a CAD runtime, network, vendor kernel or donor data.",
+      "Bracket source and output measurements with healthy control documents in separate fresh application processes; discard the batch if either control fails. Capture load/rebuild diagnostics, feature tree, bodies, geometry and presentation-specific values."
+    ],
+    "controls": [
+      {
+        "name": "configuration",
+        "unit": "name",
+        "min": null,
+        "max": null,
+        "default": "Case_A",
+        "notes": "Proposed recipe configurations Case_A, Case_B and Case_H; the first three example documents each use Case_A. Case_B is an extra configuration-only contrast. Actual ownership and display-state associations require measurement."
+      },
+      {
+        "name": "azimuth_deg",
+        "unit": "deg",
+        "min": 0,
+        "max": 360,
+        "default": 0,
+        "notes": "Proposed bounded test domain only; verify exact legal limits and units before authoring."
+      },
+      {
+        "name": "source_integrity",
+        "unit": "category",
+        "min": null,
+        "max": null,
+        "default": "complete",
+        "notes": "Proposed admissible source category: complete only. An empty file is an invalid malformed source; this is a harness fixture control, not a claimed native format property."
+      }
+    ],
+    "examples": [
+      {
+        "id": "camera-example-1",
+        "values": {
+          "configuration": "Case_A",
+          "azimuth_deg": 0,
+          "source_integrity": "complete"
+        },
+        "why_distinctive": "Proposed independent Case_A document varying only the principal presentation control; compare to the other Case_A cases and a separate Case_B copy of example 1."
+      },
+      {
+        "id": "camera-example-2",
+        "values": {
+          "configuration": "Case_A",
+          "azimuth_deg": 40,
+          "source_integrity": "complete"
+        },
+        "why_distinctive": "Proposed independent Case_A document varying only the principal presentation control; compare to the other Case_A cases and a separate Case_B copy of example 1."
+      },
+      {
+        "id": "camera-example-3",
+        "values": {
+          "configuration": "Case_A",
+          "azimuth_deg": 110,
+          "source_integrity": "complete"
+        },
+        "why_distinctive": "Proposed independent Case_A document varying only the principal presentation control; compare to the other Case_A cases and a separate Case_B copy of example 1."
+      }
+    ],
+    "holdout": {
+      "id": "camera-holdout",
+      "values": {
+        "configuration": "Case_H",
+        "azimuth_deg": 137,
+        "source_integrity": "complete"
+      },
+      "why_independent": "Proposed independently authored and hash-reserved Case_H and its distinct principal value before fitting; its value is neither an example nor a pairwise midpoint or linear extrapolation of the numeric example ladder, or is a distinct categorical value. Do not inspect the holdout while deriving rules."
+    },
+    "invalid": {
+      "id": "camera-invalid-empty-source",
+      "values": {
+        "configuration": "Case_A",
+        "source_integrity": "empty",
+        "source_length_bytes": 0
+      },
+      "why_invalid": "Proposed executable malformed-source fixture: copy the healthy example-1 native source to a separate path and truncate that copy to zero bytes, preserving its expected native file extension. Its source_integrity is empty, outside the explicitly allowed complete-only domain; an empty file cannot contain the required part. This does not test malformed appearance ownership."
+    },
+    "expected_refusal": "Proposed research execution: copy the healthy example-1 .SLDPRT source to invalid.SLDPRT and truncate the copy to zero bytes; create rejected.SLDPRT containing a known sentinel and record its hash. Invoke kit convert invalid.SLDPRT rejected.SLDPRT --overwrite --json, the documented conversion CLI syntax (Documentation/Tasks/CommandLine.md, Convert a file). Require a nonzero exit, an explicit invalid-input diagnostic, no successful report and an unchanged sentinel hash. Run the same command with the healthy source and a separate sentinel destination as control; that control must succeed and replace its sentinel, so an early overwrite-policy rejection is not a pass. The SOLIDWORKS writer and this scope are not qualified here; if the healthy conversion is unsupported, record the negative as inconclusive rather than passed. Record native UI refusal separately.",
+    "saved_observations": [
+      "After native source save, measure the source in a fresh process and separately measure the converted output in a fresh SOLIDWORKS process between healthy source control processes. Record the named feature tree, active configuration, presentation owner, values, asset resolution, visibility, hashes, load and rebuild errors. Any missing owner, warning, value or changed geometry fails against the healthy source; screenshots supplement but do not replace numeric readback.",
+      "At saved baseline measure two bodies, depth 10 mm, volume 14000 mm³, surface area 5000 mm², centre of mass (43.571428571,10,5) mm and bounding-box endpoints (0,0,0) and (90,20,10) mm. Proposed acceptance measurements (calibrate against repeatable source controls on the pinned build before applying): body count: unit bodies, absolute tolerance 0; seed depth: unit mm, absolute tolerance 0.001; total volume: unit mm^3, absolute tolerance 0.01; surface area: unit mm^2, absolute tolerance 0.01; center of mass, each component: unit mm, absolute tolerance 0.001; bounding-box endpoints, each component: unit mm, absolute tolerance 0.001; camera orientation angular difference: unit degree, absolute tolerance 0.01; camera position and target, each component: unit mm, absolute tolerance 0.01; camera identity and projection equality: unit mismatch count, absolute tolerance 0. Compare presentation readback to the independently authored healthy source; names, asset hashes, owners and state are exact, not pixel approximations."
+    ],
+    "reopened_observations": [
+      "Close and reopen the saved source and converted output in separate fresh SOLIDWORKS processes, reselect the expected configuration and presentation state, then repeat all saved baseline geometry, presentation, owner, hash, error and region measurements with the declared tolerances. A missing owner or value, stale state, empty tree, unresolved asset, failed rebuild or mismatch versus the healthy source is a failure.",
+      "Discard the measurement batch if either bracketing healthy control fails. Proposed acceptance measurements (calibrate against repeatable source controls on the pinned build before applying): body count: unit bodies, absolute tolerance 0; seed depth: unit mm, absolute tolerance 0.001; total volume: unit mm^3, absolute tolerance 0.01; surface area: unit mm^2, absolute tolerance 0.01; center of mass, each component: unit mm, absolute tolerance 0.001; bounding-box endpoints, each component: unit mm, absolute tolerance 0.001; camera orientation angular difference: unit degree, absolute tolerance 0.01; camera position and target, each component: unit mm, absolute tolerance 0.01; camera identity and projection equality: unit mismatch count, absolute tolerance 0. Compare presentation readback to the independently authored healthy source; names, asset hashes, owners and state are exact, not pixel approximations."
+    ],
+    "driving_edit": [
+      "In the reopened converted output in SOLIDWORKS, select the appropriate case configuration and record the pre-edit depth 10 mm, complete baseline geometry, tree and scope-specific presentation measurements; compare with its independently authored healthy source.",
+      "In that converted output change the named left seed depth from 10 mm to 14 mm using its live dimension, leaving all presentation settings fixed. Independently make the same edit to the healthy source and record before and after values."
+    ],
+    "recompute": [
+      "Rebuild the edited converted output in SOLIDWORKS and record success or every error; independently rebuild the edited healthy source. Expect two solids, depth 14 mm, total volume 17200 mm³, area 5480 mm², centre of mass (39.186046512,10,6.302325581) mm and bounding box (0,0,0) to (90,20,14) mm. Compare each value using the saved-observation tolerances and verify the live tree.",
+      "Read the edited case presentation, owner, state and assets again, and compare them to the independently edited healthy source; values should remain as specified by the case. Proposed acceptance measurements (calibrate against repeatable source controls on the pinned build before applying): body count: unit bodies, absolute tolerance 0; seed depth: unit mm, absolute tolerance 0.001; total volume: unit mm^3, absolute tolerance 0.01; surface area: unit mm^2, absolute tolerance 0.01; center of mass, each component: unit mm, absolute tolerance 0.001; bounding-box endpoints, each component: unit mm, absolute tolerance 0.001; camera orientation angular difference: unit degree, absolute tolerance 0.01; camera position and target, each component: unit mm, absolute tolerance 0.01; camera identity and projection equality: unit mismatch count, absolute tolerance 0. Compare presentation readback to the independently authored healthy source; names, asset hashes, owners and state are exact, not pixel approximations."
+    ],
+    "restore": [
+      "In SOLIDWORKS restore the converted output left depth to 10 mm and restore the originally recorded active configuration and presentation settings, then rebuild. Independently restore and rebuild the edited healthy source.",
+      "Confirm two solids, depth 10 mm, volume 14000 mm³, area 5000 mm², centre of mass (43.571428571,10,5) mm, bounding box (0,0,0) to (90,20,10) mm, owner, presentation values, tree and diagnostics against the restored healthy source using the declared tolerances. Save and reopen the output and source in fresh processes and repeat all measurements, recording hashes and both bracketing controls."
+    ],
+    "evidence": {
+      "measured": [
+        {
+          "file": "re/solidworks/records/SavedPartViewRead2026.md",
+          "section": "Native owners; Direct archive evidence",
+          "claim": "Adjacent saved orthographic document-pose archive records were read and re-emitted; this does not establish a created named camera, and an independent user environment may override active window pose. Native visual acceptance remains open."
+        }
+      ],
+      "proposed": [
+        "The Camera cases, bounds, controls, expected behavior, edit, suppression, restore and refusal are proposed and unverified.",
+        "Record document owner, active configuration, linked asset if any, camera orientation, visibility and orthographic projection. Material texture mapping is not assumed to apply.",
+        "The CLI invocation follows the documented entry point and overwrite option in Documentation/Tasks/CommandLine.md, Convert a file; acceptance and destination behavior for these appearance fixtures remain unverified."
+      ]
+    },
+    "unresolved_questions": [
+      "Are named cameras distinct from stored document pose and user-environment view, and does an orthographic camera persist through fresh reopen?",
+      "API member unresolved: identify and cite an authoring and readback route before automation; verify proposed UI operations and supported combinations on the pinned build.",
+      "Are all seven catalogue axes applicable here, and which are coupled to display state rather than configuration? Record inapplicable axes explicitly.",
+      "Can source/output provenance, exact owners, linked assets and full offline lossless native edit/reopen qualification be established without donor bytes or a CAD runtime in conversion?",
+      "How can a scope-specific dangling presentation owner be created and supplied without inventing an input interface, and can the documented CLI route convert the healthy case? The zero-byte source is only a general corruption control."
+    ]
+  },
+  "family:appearance:display-mode": {
+    "status": "unverified",
+    "name": "Display mode",
+    "prerequisites": [
+      "family:document",
+      "family:configuration"
+    ],
+    "setup": [
+      "Proposed: on an isolated licensed SOLIDWORKS authoring machine pin executable/build and clean template identity. Create a left 40 x 20 mm rectangle spanning (0,0) to (40,20) mm and extrude it 10 mm with a named driving depth; create a separate right 30 x 20 mm rectangle spanning (60,0) to (90,20) mm and extrude it 10 mm. Use equal uniform density and record owners and feature tree. Analytical baseline: two solids, volume 14000 mm³, exposed area 5000 mm², centre of mass (43.571428571,10,5) mm and bounding box (0,0,0) to (90,20,10) mm.",
+      "Create configurations Case_A, Case_B and Case_H with identical starting geometry and record their actual display-state associations. Author each of the three examples in a separate document with Case_A, changing only the principal case control. In a separate Case_B document repeat example 1 unchanged to isolate configuration; if presentation is document- or viewport-scoped, record that observation instead of assuming configuration ownership. Independently author and hash the Case_H holdout before any model, rule or writer is fitted; do not inspect it during fitting.",
+      "Keep view pose fixed and use an asymmetric two-body part; record display state, configuration and selected mode explicitly.",
+      "Use the asymmetric seed and a fixed orthographic view targeting (45,10,5) mm from azimuth 45 degrees, elevation 30 degrees and distance 200 mm, with world +Z up. Fix viewport resolution and renderer; define one region on the left top-face interior, one crossing a visible outer edge, and one crossing an occluded rear edge. On healthy native source controls record each region as shaded face, visible edge or background for each mode; compare the output region classifications to the corresponding source, with zero mismatches. Record exact region coordinates and calibration images before conversion.",
+      "For each case, select the requested display mode for a named display state.",
+      "Record document/display-state scope, configuration, mode visibility and camera projection; asset link, texture mapping and appearance orientation are not presumed properties of display mode.",
+      "Record source file hash, dependencies, template and asset digests, owner references, names, units and version. Keep linked assets in a controlled fixture directory; conversion must run offline without a CAD runtime, network, vendor kernel or donor data.",
+      "Bracket source and output measurements with healthy control documents in separate fresh application processes; discard the batch if either control fails. Capture load/rebuild diagnostics, feature tree, bodies, geometry and presentation-specific values."
+    ],
+    "controls": [
+      {
+        "name": "configuration",
+        "unit": "name",
+        "min": null,
+        "max": null,
+        "default": "Case_A",
+        "notes": "Proposed recipe configurations Case_A, Case_B and Case_H; the first three example documents each use Case_A. Case_B is an extra configuration-only contrast. Actual ownership and display-state associations require measurement."
+      },
+      {
+        "name": "mode",
+        "unit": "category",
+        "min": null,
+        "max": null,
+        "default": "wireframe",
+        "notes": "Proposed categories: wireframe, hidden lines removed, shaded, shaded with edges; verify support on the pinned build."
+      },
+      {
+        "name": "source_integrity",
+        "unit": "category",
+        "min": null,
+        "max": null,
+        "default": "complete",
+        "notes": "Proposed admissible source category: complete only. An empty file is an invalid malformed source; this is a harness fixture control, not a claimed native format property."
+      }
+    ],
+    "examples": [
+      {
+        "id": "display-mode-example-1",
+        "values": {
+          "configuration": "Case_A",
+          "mode": "wireframe",
+          "source_integrity": "complete"
+        },
+        "why_distinctive": "Proposed independent Case_A document varying only the principal presentation control; compare to the other Case_A cases and a separate Case_B copy of example 1."
+      },
+      {
+        "id": "display-mode-example-2",
+        "values": {
+          "configuration": "Case_A",
+          "mode": "hidden lines removed",
+          "source_integrity": "complete"
+        },
+        "why_distinctive": "Proposed independent Case_A document varying only the principal presentation control; compare to the other Case_A cases and a separate Case_B copy of example 1."
+      },
+      {
+        "id": "display-mode-example-3",
+        "values": {
+          "configuration": "Case_A",
+          "mode": "shaded",
+          "source_integrity": "complete"
+        },
+        "why_distinctive": "Proposed independent Case_A document varying only the principal presentation control; compare to the other Case_A cases and a separate Case_B copy of example 1."
+      }
+    ],
+    "holdout": {
+      "id": "display-mode-holdout",
+      "values": {
+        "configuration": "Case_H",
+        "mode": "shaded with edges",
+        "source_integrity": "complete"
+      },
+      "why_independent": "Proposed independently authored and hash-reserved Case_H and its distinct principal value before fitting; its value is neither an example nor a pairwise midpoint or linear extrapolation of the numeric example ladder, or is a distinct categorical value. Do not inspect the holdout while deriving rules."
+    },
+    "invalid": {
+      "id": "display-mode-invalid-empty-source",
+      "values": {
+        "configuration": "Case_A",
+        "source_integrity": "empty",
+        "source_length_bytes": 0
+      },
+      "why_invalid": "Proposed executable malformed-source fixture: copy the healthy example-1 native source to a separate path and truncate that copy to zero bytes, preserving its expected native file extension. Its source_integrity is empty, outside the explicitly allowed complete-only domain; an empty file cannot contain the required part. This does not test malformed appearance ownership."
+    },
+    "expected_refusal": "Proposed research execution: copy the healthy example-1 .SLDPRT source to invalid.SLDPRT and truncate the copy to zero bytes; create rejected.SLDPRT containing a known sentinel and record its hash. Invoke kit convert invalid.SLDPRT rejected.SLDPRT --overwrite --json, the documented conversion CLI syntax (Documentation/Tasks/CommandLine.md, Convert a file). Require a nonzero exit, an explicit invalid-input diagnostic, no successful report and an unchanged sentinel hash. Run the same command with the healthy source and a separate sentinel destination as control; that control must succeed and replace its sentinel, so an early overwrite-policy rejection is not a pass. The SOLIDWORKS writer and this scope are not qualified here; if the healthy conversion is unsupported, record the negative as inconclusive rather than passed. Record native UI refusal separately.",
+    "saved_observations": [
+      "After native source save, measure the source in a fresh process and separately measure the converted output in a fresh SOLIDWORKS process between healthy source control processes. Record the named feature tree, active configuration, presentation owner, values, asset resolution, visibility, hashes, load and rebuild errors. Any missing owner, warning, value or changed geometry fails against the healthy source; screenshots supplement but do not replace numeric readback.",
+      "At saved baseline measure two bodies, depth 10 mm, volume 14000 mm³, surface area 5000 mm², centre of mass (43.571428571,10,5) mm and bounding-box endpoints (0,0,0) and (90,20,10) mm. Proposed acceptance measurements (calibrate against repeatable source controls on the pinned build before applying): body count: unit bodies, absolute tolerance 0; seed depth: unit mm, absolute tolerance 0.001; total volume: unit mm^3, absolute tolerance 0.01; surface area: unit mm^2, absolute tolerance 0.01; center of mass, each component: unit mm, absolute tolerance 0.001; bounding-box endpoints, each component: unit mm, absolute tolerance 0.001; selected mode and display-state equality: unit mismatch count, absolute tolerance 0; visible test-region edge/face classification: unit mismatched regions, absolute tolerance 0. Compare presentation readback to the independently authored healthy source; names, asset hashes, owners and state are exact, not pixel approximations."
+    ],
+    "reopened_observations": [
+      "Close and reopen the saved source and converted output in separate fresh SOLIDWORKS processes, reselect the expected configuration and presentation state, then repeat all saved baseline geometry, presentation, owner, hash, error and region measurements with the declared tolerances. A missing owner or value, stale state, empty tree, unresolved asset, failed rebuild or mismatch versus the healthy source is a failure.",
+      "Discard the measurement batch if either bracketing healthy control fails. Proposed acceptance measurements (calibrate against repeatable source controls on the pinned build before applying): body count: unit bodies, absolute tolerance 0; seed depth: unit mm, absolute tolerance 0.001; total volume: unit mm^3, absolute tolerance 0.01; surface area: unit mm^2, absolute tolerance 0.01; center of mass, each component: unit mm, absolute tolerance 0.001; bounding-box endpoints, each component: unit mm, absolute tolerance 0.001; selected mode and display-state equality: unit mismatch count, absolute tolerance 0; visible test-region edge/face classification: unit mismatched regions, absolute tolerance 0. Compare presentation readback to the independently authored healthy source; names, asset hashes, owners and state are exact, not pixel approximations."
+    ],
+    "driving_edit": [
+      "In the reopened converted output in SOLIDWORKS, select the appropriate case configuration and record the pre-edit depth 10 mm, complete baseline geometry, tree and scope-specific presentation measurements; compare with its independently authored healthy source.",
+      "In that converted output change the named left seed depth from 10 mm to 14 mm using its live dimension, leaving all presentation settings fixed. Independently make the same edit to the healthy source and record before and after values."
+    ],
+    "recompute": [
+      "Rebuild the edited converted output in SOLIDWORKS and record success or every error; independently rebuild the edited healthy source. Expect two solids, depth 14 mm, total volume 17200 mm³, area 5480 mm², centre of mass (39.186046512,10,6.302325581) mm and bounding box (0,0,0) to (90,20,14) mm. Compare each value using the saved-observation tolerances and verify the live tree.",
+      "Read the edited case presentation, owner, state and assets again, and compare them to the independently edited healthy source; values should remain as specified by the case. Proposed acceptance measurements (calibrate against repeatable source controls on the pinned build before applying): body count: unit bodies, absolute tolerance 0; seed depth: unit mm, absolute tolerance 0.001; total volume: unit mm^3, absolute tolerance 0.01; surface area: unit mm^2, absolute tolerance 0.01; center of mass, each component: unit mm, absolute tolerance 0.001; bounding-box endpoints, each component: unit mm, absolute tolerance 0.001; selected mode and display-state equality: unit mismatch count, absolute tolerance 0; visible test-region edge/face classification: unit mismatched regions, absolute tolerance 0. Compare presentation readback to the independently authored healthy source; names, asset hashes, owners and state are exact, not pixel approximations."
+    ],
+    "restore": [
+      "In SOLIDWORKS restore the converted output left depth to 10 mm and restore the originally recorded active configuration and presentation settings, then rebuild. Independently restore and rebuild the edited healthy source.",
+      "Confirm two solids, depth 10 mm, volume 14000 mm³, area 5000 mm², centre of mass (43.571428571,10,5) mm, bounding box (0,0,0) to (90,20,10) mm, owner, presentation values, tree and diagnostics against the restored healthy source using the declared tolerances. Save and reopen the output and source in fresh processes and repeat all measurements, recording hashes and both bracketing controls."
+    ],
+    "evidence": {
+      "measured": [
+        {
+          "file": "Documentation/Changes/Research/Solidworks/VendorBossPresentationContrast.md",
+          "section": "Verification and limits",
+          "claim": "A bounded comparison of a vendor part and a prior native-saved edit matched the measured material, appearance and four lights; display-state names differed. It did not qualify general presentation transfer."
+        }
+      ],
+      "proposed": [
+        "The Display mode cases, bounds, controls, expected behavior, edit, suppression, restore and refusal are proposed and unverified.",
+        "Record document/display-state scope, configuration, mode visibility and camera projection; asset link, texture mapping and appearance orientation are not presumed properties of display mode.",
+        "The CLI invocation follows the documented entry point and overwrite option in Documentation/Tasks/CommandLine.md, Convert a file; acceptance and destination behavior for these appearance fixtures remain unverified."
+      ]
+    },
+    "unresolved_questions": [
+      "Which display modes and state-to-configuration associations persist on this build, and is the mode document-wide or viewport-specific?",
+      "API member unresolved: identify and cite an authoring and readback route before automation; verify proposed UI operations and supported combinations on the pinned build.",
+      "Are all seven catalogue axes applicable here, and which are coupled to display state rather than configuration? Record inapplicable axes explicitly.",
+      "Can source/output provenance, exact owners, linked assets and full offline lossless native edit/reopen qualification be established without donor bytes or a CAD runtime in conversion?",
+      "How can a scope-specific dangling presentation owner be created and supplied without inventing an input interface, and can the documented CLI route convert the healthy case? The zero-byte source is only a general corruption control."
+    ]
+  },
+  "family:appearance:color": {
+    "status": "unverified",
+    "name": "Color",
+    "prerequisites": [
+      "family:document",
+      "family:configuration"
+    ],
+    "setup": [
+      "Proposed: on an isolated licensed SOLIDWORKS authoring machine pin executable/build and clean template identity. Create a left 40 x 20 mm rectangle spanning (0,0) to (40,20) mm and extrude it 10 mm with a named driving depth; create a separate right 30 x 20 mm rectangle spanning (60,0) to (90,20) mm and extrude it 10 mm. Use equal uniform density and record owners and feature tree. Analytical baseline: two solids, volume 14000 mm³, exposed area 5000 mm², centre of mass (43.571428571,10,5) mm and bounding box (0,0,0) to (90,20,10) mm.",
+      "Create configurations Case_A, Case_B and Case_H with identical starting geometry and record their actual display-state associations. Author each of the three examples in a separate document with Case_A, changing only the principal case control. In a separate Case_B document repeat example 1 unchanged to isolate configuration; if presentation is document- or viewport-scoped, record that observation instead of assuming configuration ownership. Independently author and hash the Case_H holdout before any model, rule or writer is fitted; do not inspect it during fitting.",
+      "Use untextured opaque colors and a fixed renderer; capture numeric source properties separately from screenshots.",
+      "Set the underlying left body to fixed untextured opaque RGB (180,140,90), each channel on the proposed 8-bit 0..255 UI scale; set the top-face RGB to (case red,29,61). Pin renderer and color management, record whether readback is linear or encoded and any conversion formula. Compare like-for-like stored UI channels, not rendered pixels; if the mapping to 8-bit is unconfirmed, do not claim numerical acceptance.",
+      "For each case, set the left top-face color with the requested red channel, green 29 and blue 61, retaining a distinct underlying body color.",
+      "Record face scope, configuration, color asset link if any and visibility. Mapping, orientation and projection are fixed or inapplicable for a uniform color.",
+      "Record source file hash, dependencies, template and asset digests, owner references, names, units and version. Keep linked assets in a controlled fixture directory; conversion must run offline without a CAD runtime, network, vendor kernel or donor data.",
+      "Bracket source and output measurements with healthy control documents in separate fresh application processes; discard the batch if either control fails. Capture load/rebuild diagnostics, feature tree, bodies, geometry and presentation-specific values."
+    ],
+    "controls": [
+      {
+        "name": "configuration",
+        "unit": "name",
+        "min": null,
+        "max": null,
+        "default": "Case_A",
+        "notes": "Proposed recipe configurations Case_A, Case_B and Case_H; the first three example documents each use Case_A. Case_B is an extra configuration-only contrast. Actual ownership and display-state associations require measurement."
+      },
+      {
+        "name": "red_channel",
+        "unit": "8-bit channel",
+        "min": 0,
+        "max": 255,
+        "default": 0,
+        "notes": "Proposed bounded test domain only; verify exact legal limits and units before authoring."
+      },
+      {
+        "name": "source_integrity",
+        "unit": "category",
+        "min": null,
+        "max": null,
+        "default": "complete",
+        "notes": "Proposed admissible source category: complete only. An empty file is an invalid malformed source; this is a harness fixture control, not a claimed native format property."
+      }
+    ],
+    "examples": [
+      {
+        "id": "color-example-1",
+        "values": {
+          "configuration": "Case_A",
+          "red_channel": 0,
+          "source_integrity": "complete"
+        },
+        "why_distinctive": "Proposed independent Case_A document varying only the principal presentation control; compare to the other Case_A cases and a separate Case_B copy of example 1."
+      },
+      {
+        "id": "color-example-2",
+        "values": {
+          "configuration": "Case_A",
+          "red_channel": 40,
+          "source_integrity": "complete"
+        },
+        "why_distinctive": "Proposed independent Case_A document varying only the principal presentation control; compare to the other Case_A cases and a separate Case_B copy of example 1."
+      },
+      {
+        "id": "color-example-3",
+        "values": {
+          "configuration": "Case_A",
+          "red_channel": 110,
+          "source_integrity": "complete"
+        },
+        "why_distinctive": "Proposed independent Case_A document varying only the principal presentation control; compare to the other Case_A cases and a separate Case_B copy of example 1."
+      }
+    ],
+    "holdout": {
+      "id": "color-holdout",
+      "values": {
+        "configuration": "Case_H",
+        "red_channel": 137,
+        "source_integrity": "complete"
+      },
+      "why_independent": "Proposed independently authored and hash-reserved Case_H and its distinct principal value before fitting; its value is neither an example nor a pairwise midpoint or linear extrapolation of the numeric example ladder, or is a distinct categorical value. Do not inspect the holdout while deriving rules."
+    },
+    "invalid": {
+      "id": "color-invalid-empty-source",
+      "values": {
+        "configuration": "Case_A",
+        "source_integrity": "empty",
+        "source_length_bytes": 0
+      },
+      "why_invalid": "Proposed executable malformed-source fixture: copy the healthy example-1 native source to a separate path and truncate that copy to zero bytes, preserving its expected native file extension. Its source_integrity is empty, outside the explicitly allowed complete-only domain; an empty file cannot contain the required part. This does not test malformed appearance ownership."
+    },
+    "expected_refusal": "Proposed research execution: copy the healthy example-1 .SLDPRT source to invalid.SLDPRT and truncate the copy to zero bytes; create rejected.SLDPRT containing a known sentinel and record its hash. Invoke kit convert invalid.SLDPRT rejected.SLDPRT --overwrite --json, the documented conversion CLI syntax (Documentation/Tasks/CommandLine.md, Convert a file). Require a nonzero exit, an explicit invalid-input diagnostic, no successful report and an unchanged sentinel hash. Run the same command with the healthy source and a separate sentinel destination as control; that control must succeed and replace its sentinel, so an early overwrite-policy rejection is not a pass. The SOLIDWORKS writer and this scope are not qualified here; if the healthy conversion is unsupported, record the negative as inconclusive rather than passed. Record native UI refusal separately.",
+    "saved_observations": [
+      "After native source save, measure the source in a fresh process and separately measure the converted output in a fresh SOLIDWORKS process between healthy source control processes. Record the named feature tree, active configuration, presentation owner, values, asset resolution, visibility, hashes, load and rebuild errors. Any missing owner, warning, value or changed geometry fails against the healthy source; screenshots supplement but do not replace numeric readback.",
+      "At saved baseline measure two bodies, depth 10 mm, volume 14000 mm³, surface area 5000 mm², centre of mass (43.571428571,10,5) mm and bounding-box endpoints (0,0,0) and (90,20,10) mm. Proposed acceptance measurements (calibrate against repeatable source controls on the pinned build before applying): body count: unit bodies, absolute tolerance 0; seed depth: unit mm, absolute tolerance 0.001; total volume: unit mm^3, absolute tolerance 0.01; surface area: unit mm^2, absolute tolerance 0.01; center of mass, each component: unit mm, absolute tolerance 0.001; bounding-box endpoints, each component: unit mm, absolute tolerance 0.001; stored face and body RGB, each 8-bit channel: unit channel count, absolute tolerance 0; face and body owner equality: unit mismatch count, absolute tolerance 0. Compare presentation readback to the independently authored healthy source; names, asset hashes, owners and state are exact, not pixel approximations."
+    ],
+    "reopened_observations": [
+      "Close and reopen the saved source and converted output in separate fresh SOLIDWORKS processes, reselect the expected configuration and presentation state, then repeat all saved baseline geometry, presentation, owner, hash, error and region measurements with the declared tolerances. A missing owner or value, stale state, empty tree, unresolved asset, failed rebuild or mismatch versus the healthy source is a failure.",
+      "Discard the measurement batch if either bracketing healthy control fails. Proposed acceptance measurements (calibrate against repeatable source controls on the pinned build before applying): body count: unit bodies, absolute tolerance 0; seed depth: unit mm, absolute tolerance 0.001; total volume: unit mm^3, absolute tolerance 0.01; surface area: unit mm^2, absolute tolerance 0.01; center of mass, each component: unit mm, absolute tolerance 0.001; bounding-box endpoints, each component: unit mm, absolute tolerance 0.001; stored face and body RGB, each 8-bit channel: unit channel count, absolute tolerance 0; face and body owner equality: unit mismatch count, absolute tolerance 0. Compare presentation readback to the independently authored healthy source; names, asset hashes, owners and state are exact, not pixel approximations."
+    ],
+    "driving_edit": [
+      "In the reopened converted output in SOLIDWORKS, select the appropriate case configuration and record the pre-edit depth 10 mm, complete baseline geometry, tree and scope-specific presentation measurements; compare with its independently authored healthy source.",
+      "In that converted output change the named left seed depth from 10 mm to 14 mm using its live dimension, leaving all presentation settings fixed. Independently make the same edit to the healthy source and record before and after values."
+    ],
+    "recompute": [
+      "Rebuild the edited converted output in SOLIDWORKS and record success or every error; independently rebuild the edited healthy source. Expect two solids, depth 14 mm, total volume 17200 mm³, area 5480 mm², centre of mass (39.186046512,10,6.302325581) mm and bounding box (0,0,0) to (90,20,14) mm. Compare each value using the saved-observation tolerances and verify the live tree.",
+      "Read the edited case presentation, owner, state and assets again, and compare them to the independently edited healthy source; values should remain as specified by the case. Proposed acceptance measurements (calibrate against repeatable source controls on the pinned build before applying): body count: unit bodies, absolute tolerance 0; seed depth: unit mm, absolute tolerance 0.001; total volume: unit mm^3, absolute tolerance 0.01; surface area: unit mm^2, absolute tolerance 0.01; center of mass, each component: unit mm, absolute tolerance 0.001; bounding-box endpoints, each component: unit mm, absolute tolerance 0.001; stored face and body RGB, each 8-bit channel: unit channel count, absolute tolerance 0; face and body owner equality: unit mismatch count, absolute tolerance 0. Compare presentation readback to the independently authored healthy source; names, asset hashes, owners and state are exact, not pixel approximations."
+    ],
+    "restore": [
+      "In SOLIDWORKS restore the converted output left depth to 10 mm and restore the originally recorded active configuration and presentation settings, then rebuild. Independently restore and rebuild the edited healthy source.",
+      "Confirm two solids, depth 10 mm, volume 14000 mm³, area 5000 mm², centre of mass (43.571428571,10,5) mm, bounding box (0,0,0) to (90,20,10) mm, owner, presentation values, tree and diagnostics against the restored healthy source using the declared tolerances. Save and reopen the output and source in fresh processes and repeat all measurements, recording hashes and both bracketing controls."
+    ],
+    "evidence": {
+      "measured": [
+        {
+          "file": "Documentation/Changes/Research/Solidworks/VendorBossPresentationContrast.md",
+          "section": "Verification and limits",
+          "claim": "A bounded comparison of a vendor part and a prior native-saved edit matched the measured material, appearance and four lights; display-state names differed. It did not qualify general presentation transfer."
+        }
+      ],
+      "proposed": [
+        "The Color cases, bounds, controls, expected behavior, edit, suppression, restore and refusal are proposed and unverified.",
+        "Record face scope, configuration, color asset link if any and visibility. Mapping, orientation and projection are fixed or inapplicable for a uniform color.",
+        "Historical overlap to recheck, not current ownership clearance: PR #232 was reported and covers bounded active-configuration-0 stored part visuals, not effective body/face appearance or native round-trip; coordinate owner linkage rather than duplicate its reader.",
+        "The CLI invocation follows the documented entry point and overwrite option in Documentation/Tasks/CommandLine.md, Convert a file; acceptance and destination behavior for these appearance fixtures remain unverified."
+      ]
+    },
+    "unresolved_questions": [
+      "How are stored RGB values and effective face/body colors related, including inheritance and color-space conversion?",
+      "Historical overlap to recheck, not current ownership clearance: PR #232 was reported and covers bounded active-configuration-0 stored part visuals, not effective body/face appearance or native round-trip; coordinate owner linkage rather than duplicate its reader.",
+      "API member unresolved: identify and cite an authoring and readback route before automation; verify proposed UI operations and supported combinations on the pinned build.",
+      "Are all seven catalogue axes applicable here, and which are coupled to display state rather than configuration? Record inapplicable axes explicitly.",
+      "Can source/output provenance, exact owners, linked assets and full offline lossless native edit/reopen qualification be established without donor bytes or a CAD runtime in conversion?",
+      "How can a scope-specific dangling presentation owner be created and supplied without inventing an input interface, and can the documented CLI route convert the healthy case? The zero-byte source is only a general corruption control."
+    ]
+  },
+  "family:appearance:transparency": {
+    "status": "unverified",
+    "name": "Transparency",
+    "prerequisites": [
+      "family:document",
+      "family:configuration"
+    ],
+    "setup": [
+      "Proposed: on an isolated licensed SOLIDWORKS authoring machine pin executable/build and clean template identity. Create a left 40 x 20 mm rectangle spanning (0,0) to (40,20) mm and extrude it 10 mm with a named driving depth; create a separate right 30 x 20 mm rectangle spanning (60,0) to (90,20) mm and extrude it 10 mm. Use equal uniform density and record owners and feature tree. Analytical baseline: two solids, volume 14000 mm³, exposed area 5000 mm², centre of mass (43.571428571,10,5) mm and bounding box (0,0,0) to (90,20,10) mm.",
+      "Create configurations Case_A, Case_B and Case_H with identical starting geometry and record their actual display-state associations. Author each of the three examples in a separate document with Case_A, changing only the principal case control. In a separate Case_B document repeat example 1 unchanged to isolate configuration; if presentation is document- or viewport-scoped, record that observation instead of assuming configuration ownership. Independently author and hash the Case_H holdout before any model, rule or writer is fitted; do not inspect it during fitting.",
+      "Use a plain fixed color and camera; record the interface scale and any inverted opacity convention before comparing numerical values.",
+      "Use untextured body RGB (180,140,90), fixed opaque right body and an orthographic view targeting (45,10,5) mm from azimuth 45 degrees, elevation 30 degrees and distance 200 mm with world +Z up. First calibrate 0 and 100 percent against opaque and fully transparent controls in the pinned UI. If the UI instead gives opacity, record and confirm transparency=100-opacity before comparison; otherwise leave the numerical assertion unverified.",
+      "For each case, set left body appearance transparency to the requested percentage against an opaque right body.",
+      "Record body scope, configuration, appearance asset link, visibility and fixed camera projection. Mapping and orientation are inapplicable for a uniform finish unless exposed by the material.",
+      "Record source file hash, dependencies, template and asset digests, owner references, names, units and version. Keep linked assets in a controlled fixture directory; conversion must run offline without a CAD runtime, network, vendor kernel or donor data.",
+      "Bracket source and output measurements with healthy control documents in separate fresh application processes; discard the batch if either control fails. Capture load/rebuild diagnostics, feature tree, bodies, geometry and presentation-specific values."
+    ],
+    "controls": [
+      {
+        "name": "configuration",
+        "unit": "name",
+        "min": null,
+        "max": null,
+        "default": "Case_A",
+        "notes": "Proposed recipe configurations Case_A, Case_B and Case_H; the first three example documents each use Case_A. Case_B is an extra configuration-only contrast. Actual ownership and display-state associations require measurement."
+      },
+      {
+        "name": "transparency_percent",
+        "unit": "percent",
+        "min": 0,
+        "max": 100,
+        "default": 0,
+        "notes": "Proposed bounded test domain only; verify exact legal limits and units before authoring."
+      },
+      {
+        "name": "source_integrity",
+        "unit": "category",
+        "min": null,
+        "max": null,
+        "default": "complete",
+        "notes": "Proposed admissible source category: complete only. An empty file is an invalid malformed source; this is a harness fixture control, not a claimed native format property."
+      }
+    ],
+    "examples": [
+      {
+        "id": "transparency-example-1",
+        "values": {
+          "configuration": "Case_A",
+          "transparency_percent": 0,
+          "source_integrity": "complete"
+        },
+        "why_distinctive": "Proposed independent Case_A document varying only the principal presentation control; compare to the other Case_A cases and a separate Case_B copy of example 1."
+      },
+      {
+        "id": "transparency-example-2",
+        "values": {
+          "configuration": "Case_A",
+          "transparency_percent": 30,
+          "source_integrity": "complete"
+        },
+        "why_distinctive": "Proposed independent Case_A document varying only the principal presentation control; compare to the other Case_A cases and a separate Case_B copy of example 1."
+      },
+      {
+        "id": "transparency-example-3",
+        "values": {
+          "configuration": "Case_A",
+          "transparency_percent": 70,
+          "source_integrity": "complete"
+        },
+        "why_distinctive": "Proposed independent Case_A document varying only the principal presentation control; compare to the other Case_A cases and a separate Case_B copy of example 1."
+      }
+    ],
+    "holdout": {
+      "id": "transparency-holdout",
+      "values": {
+        "configuration": "Case_H",
+        "transparency_percent": 83,
+        "source_integrity": "complete"
+      },
+      "why_independent": "Proposed independently authored and hash-reserved Case_H and its distinct principal value before fitting; its value is neither an example nor a pairwise midpoint or linear extrapolation of the numeric example ladder, or is a distinct categorical value. Do not inspect the holdout while deriving rules."
+    },
+    "invalid": {
+      "id": "transparency-invalid-empty-source",
+      "values": {
+        "configuration": "Case_A",
+        "source_integrity": "empty",
+        "source_length_bytes": 0
+      },
+      "why_invalid": "Proposed executable malformed-source fixture: copy the healthy example-1 native source to a separate path and truncate that copy to zero bytes, preserving its expected native file extension. Its source_integrity is empty, outside the explicitly allowed complete-only domain; an empty file cannot contain the required part. This does not test malformed appearance ownership."
+    },
+    "expected_refusal": "Proposed research execution: copy the healthy example-1 .SLDPRT source to invalid.SLDPRT and truncate the copy to zero bytes; create rejected.SLDPRT containing a known sentinel and record its hash. Invoke kit convert invalid.SLDPRT rejected.SLDPRT --overwrite --json, the documented conversion CLI syntax (Documentation/Tasks/CommandLine.md, Convert a file). Require a nonzero exit, an explicit invalid-input diagnostic, no successful report and an unchanged sentinel hash. Run the same command with the healthy source and a separate sentinel destination as control; that control must succeed and replace its sentinel, so an early overwrite-policy rejection is not a pass. The SOLIDWORKS writer and this scope are not qualified here; if the healthy conversion is unsupported, record the negative as inconclusive rather than passed. Record native UI refusal separately.",
+    "saved_observations": [
+      "After native source save, measure the source in a fresh process and separately measure the converted output in a fresh SOLIDWORKS process between healthy source control processes. Record the named feature tree, active configuration, presentation owner, values, asset resolution, visibility, hashes, load and rebuild errors. Any missing owner, warning, value or changed geometry fails against the healthy source; screenshots supplement but do not replace numeric readback.",
+      "At saved baseline measure two bodies, depth 10 mm, volume 14000 mm³, surface area 5000 mm², centre of mass (43.571428571,10,5) mm and bounding-box endpoints (0,0,0) and (90,20,10) mm. Proposed acceptance measurements (calibrate against repeatable source controls on the pinned build before applying): body count: unit bodies, absolute tolerance 0; seed depth: unit mm, absolute tolerance 0.001; total volume: unit mm^3, absolute tolerance 0.01; surface area: unit mm^2, absolute tolerance 0.01; center of mass, each component: unit mm, absolute tolerance 0.001; bounding-box endpoints, each component: unit mm, absolute tolerance 0.001; body transparency readback: unit percentage points, absolute tolerance 0.1; body owner and visibility equality: unit mismatch count, absolute tolerance 0. Compare presentation readback to the independently authored healthy source; names, asset hashes, owners and state are exact, not pixel approximations."
+    ],
+    "reopened_observations": [
+      "Close and reopen the saved source and converted output in separate fresh SOLIDWORKS processes, reselect the expected configuration and presentation state, then repeat all saved baseline geometry, presentation, owner, hash, error and region measurements with the declared tolerances. A missing owner or value, stale state, empty tree, unresolved asset, failed rebuild or mismatch versus the healthy source is a failure.",
+      "Discard the measurement batch if either bracketing healthy control fails. Proposed acceptance measurements (calibrate against repeatable source controls on the pinned build before applying): body count: unit bodies, absolute tolerance 0; seed depth: unit mm, absolute tolerance 0.001; total volume: unit mm^3, absolute tolerance 0.01; surface area: unit mm^2, absolute tolerance 0.01; center of mass, each component: unit mm, absolute tolerance 0.001; bounding-box endpoints, each component: unit mm, absolute tolerance 0.001; body transparency readback: unit percentage points, absolute tolerance 0.1; body owner and visibility equality: unit mismatch count, absolute tolerance 0. Compare presentation readback to the independently authored healthy source; names, asset hashes, owners and state are exact, not pixel approximations."
+    ],
+    "driving_edit": [
+      "In the reopened converted output in SOLIDWORKS, select the appropriate case configuration and record the pre-edit depth 10 mm, complete baseline geometry, tree and scope-specific presentation measurements; compare with its independently authored healthy source.",
+      "In that converted output change the named left seed depth from 10 mm to 14 mm using its live dimension, leaving all presentation settings fixed. Independently make the same edit to the healthy source and record before and after values."
+    ],
+    "recompute": [
+      "Rebuild the edited converted output in SOLIDWORKS and record success or every error; independently rebuild the edited healthy source. Expect two solids, depth 14 mm, total volume 17200 mm³, area 5480 mm², centre of mass (39.186046512,10,6.302325581) mm and bounding box (0,0,0) to (90,20,14) mm. Compare each value using the saved-observation tolerances and verify the live tree.",
+      "Read the edited case presentation, owner, state and assets again, and compare them to the independently edited healthy source; values should remain as specified by the case. Proposed acceptance measurements (calibrate against repeatable source controls on the pinned build before applying): body count: unit bodies, absolute tolerance 0; seed depth: unit mm, absolute tolerance 0.001; total volume: unit mm^3, absolute tolerance 0.01; surface area: unit mm^2, absolute tolerance 0.01; center of mass, each component: unit mm, absolute tolerance 0.001; bounding-box endpoints, each component: unit mm, absolute tolerance 0.001; body transparency readback: unit percentage points, absolute tolerance 0.1; body owner and visibility equality: unit mismatch count, absolute tolerance 0. Compare presentation readback to the independently authored healthy source; names, asset hashes, owners and state are exact, not pixel approximations."
+    ],
+    "restore": [
+      "In SOLIDWORKS restore the converted output left depth to 10 mm and restore the originally recorded active configuration and presentation settings, then rebuild. Independently restore and rebuild the edited healthy source.",
+      "Confirm two solids, depth 10 mm, volume 14000 mm³, area 5000 mm², centre of mass (43.571428571,10,5) mm, bounding box (0,0,0) to (90,20,10) mm, owner, presentation values, tree and diagnostics against the restored healthy source using the declared tolerances. Save and reopen the output and source in fresh processes and repeat all measurements, recording hashes and both bracketing controls."
+    ],
+    "evidence": {
+      "measured": [
+        {
+          "file": "Documentation/Changes/Research/Solidworks/VendorBossPresentationContrast.md",
+          "section": "Verification and limits",
+          "claim": "A bounded comparison of a vendor part and a prior native-saved edit matched the measured material, appearance and four lights; display-state names differed. It did not qualify general presentation transfer."
+        }
+      ],
+      "proposed": [
+        "The Transparency cases, bounds, controls, expected behavior, edit, suppression, restore and refusal are proposed and unverified.",
+        "Record body scope, configuration, appearance asset link, visibility and fixed camera projection. Mapping and orientation are inapplicable for a uniform finish unless exposed by the material.",
+        "Historical overlap to recheck, not current ownership clearance: PR #232 was reported and covers bounded active-configuration-0 stored part visuals, not effective body/face appearance or native round-trip; coordinate owner linkage rather than duplicate its reader.",
+        "The CLI invocation follows the documented entry point and overwrite option in Documentation/Tasks/CommandLine.md, Convert a file; acceptance and destination behavior for these appearance fixtures remain unverified."
+      ]
+    },
+    "unresolved_questions": [
+      "Does the interface represent opacity or transparency, and do renderer-specific values and scope precedence survive reopen?",
+      "Historical overlap to recheck, not current ownership clearance: PR #232 was reported and covers bounded active-configuration-0 stored part visuals, not effective body/face appearance or native round-trip; coordinate owner linkage rather than duplicate its reader.",
+      "API member unresolved: identify and cite an authoring and readback route before automation; verify proposed UI operations and supported combinations on the pinned build.",
+      "Are all seven catalogue axes applicable here, and which are coupled to display state rather than configuration? Record inapplicable axes explicitly.",
+      "Can source/output provenance, exact owners, linked assets and full offline lossless native edit/reopen qualification be established without donor bytes or a CAD runtime in conversion?",
+      "How can a scope-specific dangling presentation owner be created and supplied without inventing an input interface, and can the documented CLI route convert the healthy case? The zero-byte source is only a general corruption control."
+    ]
+  },
+  "family:appearance:named-view": {
+    "status": "unverified",
+    "name": "Named view",
+    "prerequisites": [
+      "family:document",
+      "family:configuration"
+    ],
+    "setup": [
+      "Proposed: on an isolated licensed SOLIDWORKS authoring machine pin executable/build and clean template identity. Create a left 40 x 20 mm rectangle spanning (0,0) to (40,20) mm and extrude it 10 mm with a named driving depth; create a separate right 30 x 20 mm rectangle spanning (60,0) to (90,20) mm and extrude it 10 mm. Use equal uniform density and record owners and feature tree. Analytical baseline: two solids, volume 14000 mm³, exposed area 5000 mm², centre of mass (43.571428571,10,5) mm and bounding box (0,0,0) to (90,20,10) mm.",
+      "Create configurations Case_A, Case_B and Case_H with identical starting geometry and record their actual display-state associations. Author each of the three examples in a separate document with Case_A, changing only the principal case control. In a separate Case_B document repeat example 1 unchanged to isolate configuration; if presentation is document- or viewport-scoped, record that observation instead of assuming configuration ownership. Independently author and hash the Case_H holdout before any model, rule or writer is fitted; do not inspect it during fitting.",
+      "Use identical View_A in each independently authored source; pose changes only by the requested azimuth. Save an additional View_B at example 1 pose as the independent name-only contrast.",
+      "Use the asymmetric seed. In each independently authored document save the same view name View_A, orthographic projection, target (45,10,5) mm, radius 200 mm and elevation 30 degrees, varying only azimuth measured from world +X toward +Y about +Z, with projected +Z up. Run a separate same-pose View_B versus View_A name-only contrast. Verify the pinned UI can set and read these values; otherwise record unsupported.",
+      "Orient and save View_A in each separate source at the requested azimuth using the explicitly defined frame; the name-only contrast uses View_B without a pose change.",
+      "Record view owner and configuration, view name, orientation, visibility and projection; asset link and texture mapping are not assumed named-view properties.",
+      "Record source file hash, dependencies, template and asset digests, owner references, names, units and version. Keep linked assets in a controlled fixture directory; conversion must run offline without a CAD runtime, network, vendor kernel or donor data.",
+      "Bracket source and output measurements with healthy control documents in separate fresh application processes; discard the batch if either control fails. Capture load/rebuild diagnostics, feature tree, bodies, geometry and presentation-specific values."
+    ],
+    "controls": [
+      {
+        "name": "configuration",
+        "unit": "name",
+        "min": null,
+        "max": null,
+        "default": "Case_A",
+        "notes": "Proposed recipe configurations Case_A, Case_B and Case_H; the first three example documents each use Case_A. Case_B is an extra configuration-only contrast. Actual ownership and display-state associations require measurement."
+      },
+      {
+        "name": "azimuth_deg",
+        "unit": "deg",
+        "min": 0,
+        "max": 360,
+        "default": 0,
+        "notes": "Proposed bounded test domain only; verify exact legal limits and units before authoring."
+      },
+      {
+        "name": "source_integrity",
+        "unit": "category",
+        "min": null,
+        "max": null,
+        "default": "complete",
+        "notes": "Proposed admissible source category: complete only. An empty file is an invalid malformed source; this is a harness fixture control, not a claimed native format property."
+      }
+    ],
+    "examples": [
+      {
+        "id": "named-view-example-1",
+        "values": {
+          "configuration": "Case_A",
+          "azimuth_deg": 0,
+          "source_integrity": "complete"
+        },
+        "why_distinctive": "Proposed independent Case_A document varying only the principal presentation control; compare to the other Case_A cases and a separate Case_B copy of example 1."
+      },
+      {
+        "id": "named-view-example-2",
+        "values": {
+          "configuration": "Case_A",
+          "azimuth_deg": 40,
+          "source_integrity": "complete"
+        },
+        "why_distinctive": "Proposed independent Case_A document varying only the principal presentation control; compare to the other Case_A cases and a separate Case_B copy of example 1."
+      },
+      {
+        "id": "named-view-example-3",
+        "values": {
+          "configuration": "Case_A",
+          "azimuth_deg": 110,
+          "source_integrity": "complete"
+        },
+        "why_distinctive": "Proposed independent Case_A document varying only the principal presentation control; compare to the other Case_A cases and a separate Case_B copy of example 1."
+      }
+    ],
+    "holdout": {
+      "id": "named-view-holdout",
+      "values": {
+        "configuration": "Case_H",
+        "azimuth_deg": 137,
+        "source_integrity": "complete"
+      },
+      "why_independent": "Proposed independently authored and hash-reserved Case_H and its distinct principal value before fitting; its value is neither an example nor a pairwise midpoint or linear extrapolation of the numeric example ladder, or is a distinct categorical value. Do not inspect the holdout while deriving rules."
+    },
+    "invalid": {
+      "id": "named-view-invalid-empty-source",
+      "values": {
+        "configuration": "Case_A",
+        "source_integrity": "empty",
+        "source_length_bytes": 0
+      },
+      "why_invalid": "Proposed executable malformed-source fixture: copy the healthy example-1 native source to a separate path and truncate that copy to zero bytes, preserving its expected native file extension. Its source_integrity is empty, outside the explicitly allowed complete-only domain; an empty file cannot contain the required part. This does not test malformed appearance ownership."
+    },
+    "expected_refusal": "Proposed research execution: copy the healthy example-1 .SLDPRT source to invalid.SLDPRT and truncate the copy to zero bytes; create rejected.SLDPRT containing a known sentinel and record its hash. Invoke kit convert invalid.SLDPRT rejected.SLDPRT --overwrite --json, the documented conversion CLI syntax (Documentation/Tasks/CommandLine.md, Convert a file). Require a nonzero exit, an explicit invalid-input diagnostic, no successful report and an unchanged sentinel hash. Run the same command with the healthy source and a separate sentinel destination as control; that control must succeed and replace its sentinel, so an early overwrite-policy rejection is not a pass. The SOLIDWORKS writer and this scope are not qualified here; if the healthy conversion is unsupported, record the negative as inconclusive rather than passed. Record native UI refusal separately.",
+    "saved_observations": [
+      "After native source save, measure the source in a fresh process and separately measure the converted output in a fresh SOLIDWORKS process between healthy source control processes. Record the named feature tree, active configuration, presentation owner, values, asset resolution, visibility, hashes, load and rebuild errors. Any missing owner, warning, value or changed geometry fails against the healthy source; screenshots supplement but do not replace numeric readback.",
+      "At saved baseline measure two bodies, depth 10 mm, volume 14000 mm³, surface area 5000 mm², centre of mass (43.571428571,10,5) mm and bounding-box endpoints (0,0,0) and (90,20,10) mm. Proposed acceptance measurements (calibrate against repeatable source controls on the pinned build before applying): body count: unit bodies, absolute tolerance 0; seed depth: unit mm, absolute tolerance 0.001; total volume: unit mm^3, absolute tolerance 0.01; surface area: unit mm^2, absolute tolerance 0.01; center of mass, each component: unit mm, absolute tolerance 0.001; bounding-box endpoints, each component: unit mm, absolute tolerance 0.001; view orientation angular difference: unit degree, absolute tolerance 0.01; view target or pan, each component: unit mm, absolute tolerance 0.01; view name and projection equality: unit mismatch count, absolute tolerance 0. Compare presentation readback to the independently authored healthy source; names, asset hashes, owners and state are exact, not pixel approximations."
+    ],
+    "reopened_observations": [
+      "Close and reopen the saved source and converted output in separate fresh SOLIDWORKS processes, reselect the expected configuration and presentation state, then repeat all saved baseline geometry, presentation, owner, hash, error and region measurements with the declared tolerances. A missing owner or value, stale state, empty tree, unresolved asset, failed rebuild or mismatch versus the healthy source is a failure.",
+      "Discard the measurement batch if either bracketing healthy control fails. Proposed acceptance measurements (calibrate against repeatable source controls on the pinned build before applying): body count: unit bodies, absolute tolerance 0; seed depth: unit mm, absolute tolerance 0.001; total volume: unit mm^3, absolute tolerance 0.01; surface area: unit mm^2, absolute tolerance 0.01; center of mass, each component: unit mm, absolute tolerance 0.001; bounding-box endpoints, each component: unit mm, absolute tolerance 0.001; view orientation angular difference: unit degree, absolute tolerance 0.01; view target or pan, each component: unit mm, absolute tolerance 0.01; view name and projection equality: unit mismatch count, absolute tolerance 0. Compare presentation readback to the independently authored healthy source; names, asset hashes, owners and state are exact, not pixel approximations."
+    ],
+    "driving_edit": [
+      "In the reopened converted output in SOLIDWORKS, select the appropriate case configuration and record the pre-edit depth 10 mm, complete baseline geometry, tree and scope-specific presentation measurements; compare with its independently authored healthy source.",
+      "In that converted output change the named left seed depth from 10 mm to 14 mm using its live dimension, leaving all presentation settings fixed. Independently make the same edit to the healthy source and record before and after values."
+    ],
+    "recompute": [
+      "Rebuild the edited converted output in SOLIDWORKS and record success or every error; independently rebuild the edited healthy source. Expect two solids, depth 14 mm, total volume 17200 mm³, area 5480 mm², centre of mass (39.186046512,10,6.302325581) mm and bounding box (0,0,0) to (90,20,14) mm. Compare each value using the saved-observation tolerances and verify the live tree.",
+      "Read the edited case presentation, owner, state and assets again, and compare them to the independently edited healthy source; values should remain as specified by the case. Proposed acceptance measurements (calibrate against repeatable source controls on the pinned build before applying): body count: unit bodies, absolute tolerance 0; seed depth: unit mm, absolute tolerance 0.001; total volume: unit mm^3, absolute tolerance 0.01; surface area: unit mm^2, absolute tolerance 0.01; center of mass, each component: unit mm, absolute tolerance 0.001; bounding-box endpoints, each component: unit mm, absolute tolerance 0.001; view orientation angular difference: unit degree, absolute tolerance 0.01; view target or pan, each component: unit mm, absolute tolerance 0.01; view name and projection equality: unit mismatch count, absolute tolerance 0. Compare presentation readback to the independently authored healthy source; names, asset hashes, owners and state are exact, not pixel approximations."
+    ],
+    "restore": [
+      "In SOLIDWORKS restore the converted output left depth to 10 mm and restore the originally recorded active configuration and presentation settings, then rebuild. Independently restore and rebuild the edited healthy source.",
+      "Confirm two solids, depth 10 mm, volume 14000 mm³, area 5000 mm², centre of mass (43.571428571,10,5) mm, bounding box (0,0,0) to (90,20,10) mm, owner, presentation values, tree and diagnostics against the restored healthy source using the declared tolerances. Save and reopen the output and source in fresh processes and repeat all measurements, recording hashes and both bracketing controls."
+    ],
+    "evidence": {
+      "measured": [
+        {
+          "file": "re/solidworks/records/ConfigViewSlice2026.md",
+          "section": "Native intervals and process verification",
+          "claim": "Adjacent bounded saved view groups retained names and transform fields; the cited record leaves user-view paths and native viewport/application acceptance open, so it does not establish user-named-view coverage."
+        }
+      ],
+      "proposed": [
+        "The Named view cases, bounds, controls, expected behavior, edit, suppression, restore and refusal are proposed and unverified.",
+        "Record view owner and configuration, view name, orientation, visibility and projection; asset link and texture mapping are not assumed named-view properties.",
+        "The CLI invocation follows the documented entry point and overwrite option in Documentation/Tasks/CommandLine.md, Convert a file; acceptance and destination behavior for these appearance fixtures remain unverified."
+      ]
+    },
+    "unresolved_questions": [
+      "Are user-named views stored separately from standard views and cameras, and is their visibility or active selection per configuration?",
+      "API member unresolved: identify and cite an authoring and readback route before automation; verify proposed UI operations and supported combinations on the pinned build.",
+      "Are all seven catalogue axes applicable here, and which are coupled to display state rather than configuration? Record inapplicable axes explicitly.",
+      "Can source/output provenance, exact owners, linked assets and full offline lossless native edit/reopen qualification be established without donor bytes or a CAD runtime in conversion?",
+      "How can a scope-specific dangling presentation owner be created and supplied without inventing an input interface, and can the documented CLI route convert the healthy case? The zero-byte source is only a general corruption control."
+    ]
+  }
+}

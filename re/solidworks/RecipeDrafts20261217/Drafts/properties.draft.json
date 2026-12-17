@@ -1,0 +1,1616 @@
+{
+  "_meta": {
+    "family": "properties",
+    "inspected_revision": "218701b09e38ac8832d59273a0183dc17b3a5c55",
+    "assignment_revision": "24c199271b374723ea1ac8c442b90b725a9340ca",
+    "catalogue_sha256_live": "4df47bdadbf583e8507d2746b4ffdc9e248d43116b1a74cb9c2fd74aae1448b1",
+    "catalogue_sha256_assignment": "05dec6e1bb0fd57097ed8fb051831a7989c2b5d891ea833e212cbdf85dadf83a",
+    "generated_by": "Worker 2 (properties), draft only",
+    "notes": [
+      "The assignment catalogue's duplicated prerequisite family:document is deduplicated; the inspected parent and child each declare it.",
+      "All cases, bounds and expectations are unverified proposals. No new CAD captures, conversion, builders or native acceptance ran.",
+      "Checked-in FeatureRecipeSpecs.json explicitly excludes SOLIDWORKS properties; the inspected #644 discovery change does not author these recipes.",
+      "Live GitHub state checks on 2026-12-17: gh pr view N -R TryUniCAD/Kit --json state returned CLOSED for 260 and OPEN for 232, 619, 626 and 644. The checked-in PR260 planning link still labels decode active; these bounded claims do not establish recipe acceptance.",
+      "Offline conversion must use no CAD runtime, vendor kernel, network or donor bytes; target application acceptance is separate. Bounded alpha and strict lossless qualification remain separate.",
+      "For all nine scopes the supplied inventory says needs_recipe with recipes []; its six research axes are units, material identity, density, type, evaluation context and computed versus cached. These are not verified legal combinations.",
+      "The catalogue file is byte-identical at assignment revision 24c199271b374723ea1ac8c442b90b725a9340ca and inspected revision 218701b09e38ac8832d59273a0183dc17b3a5c55, SHA-256 4df47bdadbf583e8507d2746b4ffdc9e248d43116b1a74cb9c2fd74aae1448b1. The brief's assignment digest 05dec6e1bb0fd57097ed8fb051831a7989c2b5d891ea833e212cbdf85dadf83a does not match the file bytes.",
+      "Reviewer measurement definitions are unverified proposals, not native observations. Confirm build, locale, coordinate frame, units, readback availability, configuration and control noise before applying tolerances. No native acceptance was run.",
+      "No independent-review findings were rejected; the bounded signed width edit corrects the review's illustrative +7 mm measurement formula while addressing its explicit range finding."
+    ],
+    "measurement_definitions": {
+      "family:properties:part-material": [
+        {
+          "quantity": "Native geometry and feature tree",
+          "units": "mm, mm³, mm², count",
+          "definition": "Propose a model frame with rectangle corners (0,0,0) and (40,30,0), extrusion along +Z. Record body count, volume, area, bbox, centre of mass, tree node/type/order/suppression and errors before save, on reopen, after edit and after restore. For single-box baseline expect one body, 12000 mm³, 3800 mm², bbox (0,0,0)-(40,30,10), centre (20,15,5); at depth 12.5 mm expect 15000 mm³, 4150 mm², bbox z max 12.5 and centre z 6.25.",
+          "tolerance": "Proposed volume/area max(1e-6 relative, 0.001 mm³/mm² absolute), coordinates 0.001 mm absolute; counts, tree and diagnostics exact. Confirm native coordinate conventions and control noise."
+        },
+        {
+          "quantity": "Owner, configuration and identity",
+          "units": "text / enum / identity",
+          "definition": "Read scope, configuration ID/name and relevant material/property/feature/face references before save, on reopen, after rebuild and after restoration; resolve each reference independently.",
+          "tolerance": "Exact text, enum, owner and reference after documented native normalization; missing or silently substituted owners fail."
+        },
+        {
+          "quantity": "Material-aware mass and density",
+          "units": "kg, kg/m³, mm³",
+          "definition": "Measure whole-model effective mass and density in the named configuration using material-aware native readback, not body mass evaluated at supplied unit density; for a single body compare mass with density × measured volume × 1e-9. Record cache separately.",
+          "tolerance": "Proposed mass max(1e-6 relative, 1e-9 kg absolute), density max(1e-6 relative, 1e-6 kg/m³ absolute); volume as geometry definition."
+        }
+      ],
+      "family:properties:body-material": [
+        {
+          "quantity": "Two-body geometry",
+          "units": "mm, mm³, mm², count",
+          "definition": "Propose body 1 bbox (0,0,0)-(40,30,10), body 2 bbox (60,0,0)-(80,30,10), +Z extrusion. Baseline: two bodies, volumes 12000 and 6000 mm³, total 18000 mm³, total area 6000 mm², bbox (0,0,0)-(80,30,10). At second depth 12.5 mm: volumes 12000 and 7500 mm³, total 19500 mm³, bbox z max 12.5 mm; first body unchanged.",
+          "tolerance": "Proposed max(1e-6 relative, 0.001 mm³/mm² absolute), coordinates 0.001 mm; exact body count and feature ownership."
+        },
+        {
+          "quantity": "Owner, configuration and identity",
+          "units": "text / enum / identity",
+          "definition": "Read scope, configuration ID/name and relevant material/property/feature/face references before save, on reopen, after rebuild and after restoration; resolve each reference independently.",
+          "tolerance": "Exact text, enum, owner and reference after documented native normalization; missing or silently substituted owners fail."
+        },
+        {
+          "quantity": "Body material mass and centre",
+          "units": "kg, kg/m³, mm",
+          "definition": "For density 1000 on body 1 and ρ on body 2, compare effective mass to (12000×1000+6000×ρ)×1e-9 kg initially and (12000×1000+7500×ρ)×1e-9 kg after edit, assuming verified override precedence. Capture each body's density/mass; derive total centre as the mass-weighted vector of the measured body centroids.",
+          "tolerance": "Proposed mass max(1e-6 relative, 1e-9 kg absolute), density max(1e-6 relative, 1e-6 kg/m³ absolute), centre 0.001 mm; ownership exact."
+        }
+      ],
+      "family:properties:density": [
+        {
+          "quantity": "Native geometry and feature tree",
+          "units": "mm, mm³, mm², count",
+          "definition": "Propose a model frame with rectangle corners (0,0,0) and (40,30,0), extrusion along +Z. Record body count, volume, area, bbox, centre of mass, tree node/type/order/suppression and errors before save, on reopen, after edit and after restore. For single-box baseline expect one body, 12000 mm³, 3800 mm², bbox (0,0,0)-(40,30,10), centre (20,15,5); at depth 12.5 mm expect 15000 mm³, 4150 mm², bbox z max 12.5 and centre z 6.25.",
+          "tolerance": "Proposed volume/area max(1e-6 relative, 0.001 mm³/mm² absolute), coordinates 0.001 mm absolute; counts, tree and diagnostics exact. Confirm native coordinate conventions and control noise."
+        },
+        {
+          "quantity": "Owner, configuration and identity",
+          "units": "text / enum / identity",
+          "definition": "Read scope, configuration ID/name and relevant material/property/feature/face references before save, on reopen, after rebuild and after restoration; resolve each reference independently.",
+          "tolerance": "Exact text, enum, owner and reference after documented native normalization; missing or silently substituted owners fail."
+        },
+        {
+          "quantity": "Material-aware mass and density",
+          "units": "kg, kg/m³, mm³",
+          "definition": "Measure whole-model effective mass and density in the named configuration using material-aware native readback, not body mass evaluated at supplied unit density; for a single body compare mass with density × measured volume × 1e-9. Record cache separately.",
+          "tolerance": "Proposed mass max(1e-6 relative, 1e-9 kg absolute), density max(1e-6 relative, 1e-6 kg/m³ absolute); volume as geometry definition."
+        },
+        {
+          "quantity": "Density-edit response",
+          "units": "kg/m³, kg",
+          "definition": "At fixed 12000 mm³, change density ρ to recorded distinct ρ'; compare effective mass ρ×1.2e-5 versus ρ'×1.2e-5 kg with unchanged geometry and owner, then restore.",
+          "tolerance": "Proposed density max(1e-6 relative, 1e-6 kg/m³ absolute), mass max(1e-6 relative, 1e-9 kg absolute)."
+        }
+      ],
+      "family:properties:mass-override": [
+        {
+          "quantity": "Native geometry and feature tree",
+          "units": "mm, mm³, mm², count",
+          "definition": "Propose a model frame with rectangle corners (0,0,0) and (40,30,0), extrusion along +Z. Record body count, volume, area, bbox, centre of mass, tree node/type/order/suppression and errors before save, on reopen, after edit and after restore. For single-box baseline expect one body, 12000 mm³, 3800 mm², bbox (0,0,0)-(40,30,10), centre (20,15,5); at depth 12.5 mm expect 15000 mm³, 4150 mm², bbox z max 12.5 and centre z 6.25.",
+          "tolerance": "Proposed volume/area max(1e-6 relative, 0.001 mm³/mm² absolute), coordinates 0.001 mm absolute; counts, tree and diagnostics exact. Confirm native coordinate conventions and control noise."
+        },
+        {
+          "quantity": "Owner, configuration and identity",
+          "units": "text / enum / identity",
+          "definition": "Read scope, configuration ID/name and relevant material/property/feature/face references before save, on reopen, after rebuild and after restoration; resolve each reference independently.",
+          "tolerance": "Exact text, enum, owner and reference after documented native normalization; missing or silently substituted owners fail."
+        },
+        {
+          "quantity": "Computed versus overridden mass",
+          "units": "kg",
+          "definition": "At density 7800 kg/m³ compare the geometry formula to 0.0936 kg baseline and 0.117 kg at 12.5 mm depth. Record override flag/value and effective model mass: enabled equals the case override, disabled equals geometric mass; restore flag/value.",
+          "tolerance": "Proposed max(1e-6 relative, 1e-9 kg absolute); flag and owner exact; cached/live separate."
+        }
+      ],
+      "family:properties:custom-property": [
+        {
+          "quantity": "Native geometry and feature tree",
+          "units": "mm, mm³, mm², count",
+          "definition": "Propose a model frame with rectangle corners (0,0,0) and (40,30,0), extrusion along +Z. Record body count, volume, area, bbox, centre of mass, tree node/type/order/suppression and errors before save, on reopen, after edit and after restore. For single-box baseline expect one body, 12000 mm³, 3800 mm², bbox (0,0,0)-(40,30,10), centre (20,15,5); at depth 12.5 mm expect 15000 mm³, 4150 mm², bbox z max 12.5 and centre z 6.25.",
+          "tolerance": "Proposed volume/area max(1e-6 relative, 0.001 mm³/mm² absolute), coordinates 0.001 mm absolute; counts, tree and diagnostics exact. Confirm native coordinate conventions and control noise."
+        },
+        {
+          "quantity": "Owner, configuration and identity",
+          "units": "text / enum / identity",
+          "definition": "Read scope, configuration ID/name and relevant material/property/feature/face references before save, on reopen, after rebuild and after restoration; resolve each reference independently.",
+          "tolerance": "Exact text, enum, owner and reference after documented native normalization; missing or silently substituted owners fail."
+        },
+        {
+          "quantity": "Typed file property",
+          "units": "text / dimensionless number / calendar date / boolean",
+          "definition": "In file scope read RecipeValue owner, type, raw entry, evaluated value and locale before save and after reopen; test a distinct specified valid literal of the same type before restoring. Compare dates as calendar year-month-day while retaining localized display.",
+          "tolerance": "Text/raw/type/owner exact after documented normalization; proposed numeric max(1e-9 relative, 1e-9 absolute); date exact day and boolean exact."
+        }
+      ],
+      "family:properties:configuration-property": [
+        {
+          "quantity": "Native geometry and feature tree",
+          "units": "mm, mm³, mm², count",
+          "definition": "Propose a model frame with rectangle corners (0,0,0) and (40,30,0), extrusion along +Z. Record body count, volume, area, bbox, centre of mass, tree node/type/order/suppression and errors before save, on reopen, after edit and after restore. For single-box baseline expect one body, 12000 mm³, 3800 mm², bbox (0,0,0)-(40,30,10), centre (20,15,5); at depth 12.5 mm expect 15000 mm³, 4150 mm², bbox z max 12.5 and centre z 6.25.",
+          "tolerance": "Proposed volume/area max(1e-6 relative, 0.001 mm³/mm² absolute), coordinates 0.001 mm absolute; counts, tree and diagnostics exact. Confirm native coordinate conventions and control noise."
+        },
+        {
+          "quantity": "Owner, configuration and identity",
+          "units": "text / enum / identity",
+          "definition": "Read scope, configuration ID/name and relevant material/property/feature/face references before save, on reopen, after rebuild and after restoration; resolve each reference independently.",
+          "tolerance": "Exact text, enum, owner and reference after documented native normalization; missing or silently substituted owners fail."
+        },
+        {
+          "quantity": "Per-configuration property",
+          "units": "text / configuration identity",
+          "definition": "In the reopened target read file RecipeValue=File-11, activate A and read A-13, activate B and read the case value. Edit B to B-edit-73, verify file and A unchanged, restore B and repeat.",
+          "tolerance": "Exact Unicode strings and configuration/property-bag ownership after documented native normalization; fallback is failure."
+        }
+      ],
+      "family:properties:linked-property": [
+        {
+          "quantity": "Owner, configuration and identity",
+          "units": "text / enum / identity",
+          "definition": "Read scope, configuration ID/name and relevant material/property/feature/face references before save, on reopen, after rebuild and after restoration; resolve each reference independently.",
+          "tolerance": "Exact text, enum, owner and reference after documented native normalization; missing or silently substituted owners fail."
+        },
+        {
+          "quantity": "Linked width and prism volume",
+          "units": "mm, mm³",
+          "definition": "For width w read the active driving dimension, raw expression/source and evaluated value. Baseline volume is 300w mm³; use Δ=+7 mm for w≤93 and -7 mm otherwise, rebuild and expect 300(w+Δ) mm³ and property w+Δ mm without editing the expression. Restore w and repeat after reopen.",
+          "tolerance": "Proposed 0.001 mm for numeric width/property, volume max(1e-6 relative, 0.001 mm³ absolute); owner/expression/reference exact after documented normalization."
+        },
+        {
+          "quantity": "Geometry and tree",
+          "units": "mm, mm², count",
+          "definition": "In a fixed frame expect one body, bbox (0,0,0)-(w,30,10), centroid (w/2,15,5), area 2×(30w+10w+300) mm²; compare at edited/restored width and record tree/types/suppression and errors.",
+          "tolerance": "Proposed 0.001 mm coordinates, area max(1e-6 relative, 0.001 mm² absolute), exact body count/tree/errors."
+        }
+      ],
+      "family:properties:attribute": [
+        {
+          "quantity": "Native geometry and feature tree",
+          "units": "mm, mm³, mm², count",
+          "definition": "Propose a model frame with rectangle corners (0,0,0) and (40,30,0), extrusion along +Z. Record body count, volume, area, bbox, centre of mass, tree node/type/order/suppression and errors before save, on reopen, after edit and after restore. For single-box baseline expect one body, 12000 mm³, 3800 mm², bbox (0,0,0)-(40,30,10), centre (20,15,5); at depth 12.5 mm expect 15000 mm³, 4150 mm², bbox z max 12.5 and centre z 6.25.",
+          "tolerance": "Proposed volume/area max(1e-6 relative, 0.001 mm³/mm² absolute), coordinates 0.001 mm absolute; counts, tree and diagnostics exact. Confirm native coordinate conventions and control noise."
+        },
+        {
+          "quantity": "Owner, configuration and identity",
+          "units": "text / enum / identity",
+          "definition": "Read scope, configuration ID/name and relevant material/property/feature/face references before save, on reopen, after rebuild and after restoration; resolve each reference independently.",
+          "tolerance": "Exact text, enum, owner and reference after documented native normalization; missing or silently substituted owners fail."
+        },
+        {
+          "quantity": "Face-owned user attribute",
+          "units": "integer / mm / identity",
+          "definition": "Read RecipeTag definition, integer parameter/value and owning reference; identify the top planar face by +Z normal, z=10 mm and extents x=0..40,y=0..30, then z=12.5 mm after edit. Compare persistent reference and actual resolved face; do not count automation attributes.",
+          "tolerance": "Exact definition/type/value/identity; proposed plane/extents 0.001 mm and normal 1e-6 rad. Inspection path remains unresolved."
+        }
+      ],
+      "family:properties:sensor": [
+        {
+          "quantity": "Native geometry and feature tree",
+          "units": "mm, mm³, mm², count",
+          "definition": "Propose a model frame with rectangle corners (0,0,0) and (40,30,0), extrusion along +Z. Record body count, volume, area, bbox, centre of mass, tree node/type/order/suppression and errors before save, on reopen, after edit and after restore. For single-box baseline expect one body, 12000 mm³, 3800 mm², bbox (0,0,0)-(40,30,10), centre (20,15,5); at depth 12.5 mm expect 15000 mm³, 4150 mm², bbox z max 12.5 and centre z 6.25.",
+          "tolerance": "Proposed volume/area max(1e-6 relative, 0.001 mm³/mm² absolute), coordinates 0.001 mm absolute; counts, tree and diagnostics exact. Confirm native coordinate conventions and control noise."
+        },
+        {
+          "quantity": "Owner, configuration and identity",
+          "units": "text / enum / identity",
+          "definition": "Read scope, configuration ID/name and relevant material/property/feature/face references before save, on reopen, after rebuild and after restoration; resolve each reference independently.",
+          "tolerance": "Exact text, enum, owner and reference after documented native normalization; missing or silently substituted owners fail."
+        },
+        {
+          "quantity": "Mass sensor and alert",
+          "units": "g / boolean / configuration identity",
+          "definition": "At density 7800 kg/m³ measure model effective mass and sensor live value independently: 93.6 g baseline and 117 g after depth edit. Read threshold, comparator, enabled state and alert in the same configuration, with cache separate. Expected (baseline,edited): 90 g=(true,true), 100 g=(false,true), 110 g=(false,true), 107 g=(false,true).",
+          "tolerance": "Proposed mass max(1e-6 relative, 0.001 g absolute), threshold 0.001 g; comparator, alert, owner and configuration exact."
+        }
+      ]
+    },
+    "revision_log": [
+      {
+        "scope": "family:properties:part-material",
+        "findings": [
+          {
+            "field": "setup; driving_edit; recompute",
+            "issue": "The sequence does not explicitly start a fresh target process for each candidate or specify that edits and measurements happen on the converted output; source-only results could be mistaken for target acceptance.",
+            "disposition": "addressed",
+            "resolution": "Fresh-start the target for each converted output, open and rebuild it, record errors and geometry/tree, perform the edits there, and bracket the batch with healthy controls; retain source and output evidence separately."
+          },
+          {
+            "field": "driving_edit; recompute; restore",
+            "issue": "The generic edit records a save and hash before the subsequent rebuild, without requiring close before hashing; suppression records possible outcomes without defining a checkable result.",
+            "disposition": "addressed",
+            "resolution": "Edit, rebuild, measure and compare, save, close, hash, then reopen to check persistence. Mark suppression exploratory until supported behavior is established, and define unsuppression and restoration pass/fail checks."
+          },
+          {
+            "field": "saved_observations; reopened_observations",
+            "issue": "The requested measurements lack units, tolerances and exact comparison context, preventing reproducible numerical pass/fail decisions.",
+            "disposition": "addressed",
+            "resolution": "Adopt the proposed per-scope measurement definitions, recording build, units, configuration and readback context; characterize tolerances with controls before acceptance."
+          },
+          {
+            "field": "evidence.measured[2]",
+            "issue": "The cited Planning/Links.json row identifies PR260 and its active decode label, but does not establish the fresh PR query or its claimed closed status.",
+            "disposition": "addressed",
+            "resolution": "Keep only the checked-in planning claim in measured; attach a dated verifiable PR-status receipt or mark live status unverified."
+          },
+          {
+            "field": "controls.material_id",
+            "issue": "Identity has null min/max and no nonempty rule, yet the invalid case claims the empty identity violates the domain.",
+            "disposition": "addressed",
+            "resolution": "Define a proposed nonempty identity constraint and maximum length or allowed values; keep the negative density as an independently invalid numeric case."
+          },
+          {
+            "field": "setup; examples",
+            "issue": "Identity and density vary together, obscuring whether identity or density caused a result.",
+            "disposition": "addressed",
+            "resolution": "Add one-factor companions varying density with fixed identity and identity with fixed density."
+          }
+        ],
+        "rejected": []
+      },
+      {
+        "scope": "family:properties:body-material",
+        "findings": [
+          {
+            "field": "setup; driving_edit; recompute",
+            "issue": "The sequence does not explicitly start a fresh target process for each candidate or specify that edits and measurements happen on the converted output; source-only results could be mistaken for target acceptance.",
+            "disposition": "addressed",
+            "resolution": "Fresh-start the target for each converted output, open and rebuild it, record errors and geometry/tree, perform the edits there, and bracket the batch with healthy controls; retain source and output evidence separately."
+          },
+          {
+            "field": "driving_edit; recompute; restore",
+            "issue": "The generic edit records a save and hash before the subsequent rebuild, without requiring close before hashing; suppression records possible outcomes without defining a checkable result.",
+            "disposition": "addressed",
+            "resolution": "Edit, rebuild, measure and compare, save, close, hash, then reopen to check persistence. Mark suppression exploratory until supported behavior is established, and define unsuppression and restoration pass/fail checks."
+          },
+          {
+            "field": "saved_observations; reopened_observations",
+            "issue": "The requested measurements lack units, tolerances and exact comparison context, preventing reproducible numerical pass/fail decisions.",
+            "disposition": "addressed",
+            "resolution": "Adopt the proposed per-scope measurement definitions, recording build, units, configuration and readback context; characterize tolerances with controls before acceptance."
+          },
+          {
+            "field": "controls.body_material_id",
+            "issue": "Identity has null bounds and no nonempty constraint although the invalid case claims the empty identity is invalid.",
+            "disposition": "addressed",
+            "resolution": "Specify proposed nonempty identity and length/allowed-value bounds; negative density is independently invalid."
+          },
+          {
+            "field": "setup; recompute",
+            "issue": "The second body offset lacks a fully specified frame, and generic 'referenced boss' suppression does not identify which body or feature is affected.",
+            "disposition": "addressed",
+            "resolution": "Fix both boxes in model coordinates, name each feature, suppress the second body's feature and compare both bodies and total mass before and after unsuppression."
+          },
+          {
+            "field": "examples",
+            "issue": "Each case changes both identity and density, limiting diagnosis of owner versus density errors.",
+            "disposition": "addressed",
+            "resolution": "Add matched one-factor identity and density contrasts for the body-specific override."
+          }
+        ],
+        "rejected": []
+      },
+      {
+        "scope": "family:properties:density",
+        "findings": [
+          {
+            "field": "setup; driving_edit; recompute",
+            "issue": "The sequence does not explicitly start a fresh target process for each candidate or specify that edits and measurements happen on the converted output; source-only results could be mistaken for target acceptance.",
+            "disposition": "addressed",
+            "resolution": "Fresh-start the target for each converted output, open and rebuild it, record errors and geometry/tree, perform the edits there, and bracket the batch with healthy controls; retain source and output evidence separately."
+          },
+          {
+            "field": "driving_edit; recompute; restore",
+            "issue": "The generic edit records a save and hash before the subsequent rebuild, without requiring close before hashing; suppression records possible outcomes without defining a checkable result.",
+            "disposition": "addressed",
+            "resolution": "Edit, rebuild, measure and compare, save, close, hash, then reopen to check persistence. Mark suppression exploratory until supported behavior is established, and define unsuppression and restoration pass/fail checks."
+          },
+          {
+            "field": "saved_observations; reopened_observations",
+            "issue": "The requested measurements lack units, tolerances and exact comparison context, preventing reproducible numerical pass/fail decisions.",
+            "disposition": "addressed",
+            "resolution": "Adopt the proposed per-scope measurement definitions, recording build, units, configuration and readback context; characterize tolerances with controls before acceptance."
+          },
+          {
+            "field": "setup; examples; driving_edit",
+            "issue": "The material identity is unspecified and only geometry changes, so density-change recomputation and persistence are untested.",
+            "disposition": "addressed",
+            "resolution": "Fix a material identity, add a density-only change to a distinct valid value, rebuild/measure, save/reopen, then independently restore density and geometry."
+          },
+          {
+            "field": "setup",
+            "issue": "Display units and SI conversion are mentioned but no concrete unit contrast or conversion is defined.",
+            "disposition": "addressed",
+            "resolution": "Propose an explicit display-unit/SI contrast, record both readbacks and conversion, and mark native UI support unverified."
+          }
+        ],
+        "rejected": []
+      },
+      {
+        "scope": "family:properties:mass-override",
+        "findings": [
+          {
+            "field": "setup; driving_edit; recompute",
+            "issue": "The sequence does not explicitly start a fresh target process for each candidate or specify that edits and measurements happen on the converted output; source-only results could be mistaken for target acceptance.",
+            "disposition": "addressed",
+            "resolution": "Fresh-start the target for each converted output, open and rebuild it, record errors and geometry/tree, perform the edits there, and bracket the batch with healthy controls; retain source and output evidence separately."
+          },
+          {
+            "field": "driving_edit; recompute; restore",
+            "issue": "The generic edit records a save and hash before the subsequent rebuild, without requiring close before hashing; suppression records possible outcomes without defining a checkable result.",
+            "disposition": "addressed",
+            "resolution": "Edit, rebuild, measure and compare, save, close, hash, then reopen to check persistence. Mark suppression exploratory until supported behavior is established, and define unsuppression and restoration pass/fail checks."
+          },
+          {
+            "field": "saved_observations; reopened_observations",
+            "issue": "The requested measurements lack units, tolerances and exact comparison context, preventing reproducible numerical pass/fail decisions.",
+            "disposition": "addressed",
+            "resolution": "Adopt the proposed per-scope measurement definitions, recording build, units, configuration and readback context; characterize tolerances with controls before acceptance."
+          },
+          {
+            "field": "driving_edit; recompute",
+            "issue": "The override is disabled before the subsequent rebuild, so the claimed fixed effective override after the geometry edit is not actually checked in its enabled state.",
+            "disposition": "addressed",
+            "resolution": "Edit depth, rebuild and capture computed and effective overridden mass; then disable, rebuild and measure computed mass, re-enable and verify original value, then restore depth."
+          },
+          {
+            "field": "saved_observations; reopened_observations",
+            "issue": "Computed, effective and cached mass lack an independent comparison method and tolerance.",
+            "disposition": "addressed",
+            "resolution": "Read flag/value and effective model mass separately, calculate the geometric reference independently, and retain cached versus live values."
+          }
+        ],
+        "rejected": []
+      },
+      {
+        "scope": "family:properties:custom-property",
+        "findings": [
+          {
+            "field": "setup; driving_edit; recompute",
+            "issue": "The sequence does not explicitly start a fresh target process for each candidate or specify that edits and measurements happen on the converted output; source-only results could be mistaken for target acceptance.",
+            "disposition": "addressed",
+            "resolution": "Fresh-start the target for each converted output, open and rebuild it, record errors and geometry/tree, perform the edits there, and bracket the batch with healthy controls; retain source and output evidence separately."
+          },
+          {
+            "field": "driving_edit; recompute; restore",
+            "issue": "The generic edit records a save and hash before the subsequent rebuild, without requiring close before hashing; suppression records possible outcomes without defining a checkable result.",
+            "disposition": "addressed",
+            "resolution": "Edit, rebuild, measure and compare, save, close, hash, then reopen to check persistence. Mark suppression exploratory until supported behavior is established, and define unsuppression and restoration pass/fail checks."
+          },
+          {
+            "field": "saved_observations; reopened_observations",
+            "issue": "The requested measurements lack units, tolerances and exact comparison context, preventing reproducible numerical pass/fail decisions.",
+            "disposition": "addressed",
+            "resolution": "Adopt the proposed per-scope measurement definitions, recording build, units, configuration and readback context; characterize tolerances with controls before acceptance."
+          },
+          {
+            "field": "driving_edit; recompute; restore",
+            "issue": "The original literal is restored before the edited model is saved or rebuilt, so loss of the edited value can go undetected.",
+            "disposition": "addressed",
+            "resolution": "Specify a legal replacement for each type; edit, rebuild, save, close and reopen, compare raw/evaluated values, then restore the original."
+          },
+          {
+            "field": "driving_edit",
+            "issue": "A custom-property value edit does not exercise a geometry-driving dimension, so it cannot establish a live parametric target.",
+            "disposition": "addressed",
+            "resolution": "Also change target boss depth 10 to 12.5 mm, rebuild and compare volume/tree, then restore while checking the property remains unchanged."
+          },
+          {
+            "field": "controls.property_type; controls.literal",
+            "issue": "Typed-literal bounds, legal syntax, locale and concrete replacement values are undefined.",
+            "disposition": "addressed",
+            "resolution": "Define the proposed closed type enum, per-type finite ranges or string lengths, locale-specific syntax and type/value combinations, without claiming native limits."
+          },
+          {
+            "field": "holdout; examples",
+            "issue": "The date holdout is the sole date case: it tests a new type, but cannot alone demonstrate generalization of a date-specific rule.",
+            "disposition": "addressed",
+            "resolution": "Add separately held-out cases per type after training evidence exists for that type, preserving an independent nonduplicate holdout."
+          }
+        ],
+        "rejected": []
+      },
+      {
+        "scope": "family:properties:configuration-property",
+        "findings": [
+          {
+            "field": "setup; driving_edit; recompute",
+            "issue": "The sequence does not explicitly start a fresh target process for each candidate or specify that edits and measurements happen on the converted output; source-only results could be mistaken for target acceptance.",
+            "disposition": "addressed",
+            "resolution": "Fresh-start the target for each converted output, open and rebuild it, record errors and geometry/tree, perform the edits there, and bracket the batch with healthy controls; retain source and output evidence separately."
+          },
+          {
+            "field": "driving_edit; recompute; restore",
+            "issue": "The generic edit records a save and hash before the subsequent rebuild, without requiring close before hashing; suppression records possible outcomes without defining a checkable result.",
+            "disposition": "addressed",
+            "resolution": "Edit, rebuild, measure and compare, save, close, hash, then reopen to check persistence. Mark suppression exploratory until supported behavior is established, and define unsuppression and restoration pass/fail checks."
+          },
+          {
+            "field": "saved_observations; reopened_observations",
+            "issue": "The requested measurements lack units, tolerances and exact comparison context, preventing reproducible numerical pass/fail decisions.",
+            "disposition": "addressed",
+            "resolution": "Adopt the proposed per-scope measurement definitions, recording build, units, configuration and readback context; characterize tolerances with controls before acceptance."
+          },
+          {
+            "field": "driving_edit",
+            "issue": "Editing only a configuration property does not demonstrate a geometry-driving target dimension and parametric rebuild.",
+            "disposition": "addressed",
+            "resolution": "Also change target boss depth 10 to 12.5 mm, rebuild and compare 12000 to 15000 mm³, then restore while checking file/A/B values."
+          },
+          {
+            "field": "controls.variant_value",
+            "issue": "The nonempty text rule has null min/max and no upper bound or string-length unit.",
+            "disposition": "addressed",
+            "resolution": "State proposed minimum and maximum Unicode length and normalization; null remains type-invalid."
+          },
+          {
+            "field": "reopened_observations; driving_edit",
+            "issue": "Reopen does not explicitly activate A and B and independently read all three same-named property bags.",
+            "disposition": "addressed",
+            "resolution": "Read the file bag, activate/read A, activate/read B after reopen and after B's edit/restore; compare owner and value, not fallback."
+          }
+        ],
+        "rejected": []
+      },
+      {
+        "scope": "family:properties:linked-property",
+        "findings": [
+          {
+            "field": "setup; driving_edit; recompute",
+            "issue": "The sequence does not explicitly start a fresh target process for each candidate or specify that edits and measurements happen on the converted output; source-only results could be mistaken for target acceptance.",
+            "disposition": "addressed",
+            "resolution": "Fresh-start the target for each converted output, open and rebuild it, record errors and geometry/tree, perform the edits there, and bracket the batch with healthy controls; retain source and output evidence separately."
+          },
+          {
+            "field": "driving_edit; recompute; restore",
+            "issue": "The generic edit records a save and hash before the subsequent rebuild, without requiring close before hashing; suppression records possible outcomes without defining a checkable result.",
+            "disposition": "addressed",
+            "resolution": "Edit, rebuild, measure and compare, save, close, hash, then reopen to check persistence. Mark suppression exploratory until supported behavior is established, and define unsuppression and restoration pass/fail checks."
+          },
+          {
+            "field": "saved_observations; reopened_observations",
+            "issue": "The requested measurements lack units, tolerances and exact comparison context, preventing reproducible numerical pass/fail decisions.",
+            "disposition": "addressed",
+            "resolution": "Adopt the proposed per-scope measurement definitions, recording build, units, configuration and readback context; characterize tolerances with controls before acceptance."
+          },
+          {
+            "field": "controls.width_mm; driving_edit",
+            "issue": "Adding 7 mm to every valid width exceeds the stated 100 mm maximum for inputs above 93 mm.",
+            "disposition": "addressed",
+            "resolution": "Restrict the +7 operation to widths ≤93 mm or choose a bounded nonzero signed edit for larger widths."
+          },
+          {
+            "field": "recompute",
+            "issue": "Suppressing the boss may not suppress the named sketch-width source, so this does not necessarily test the link dependency.",
+            "disposition": "addressed",
+            "resolution": "Identify and actually make the source unavailable, or mark suppression exploratory; verify link liveness by rebuilding after a width edit with unchanged raw reference."
+          },
+          {
+            "field": "saved_observations; reopened_observations",
+            "issue": "The linked raw, evaluated and cached values lack a numeric unit-conversion and rounding tolerance.",
+            "disposition": "addressed",
+            "resolution": "Read the named dimension and property in the same configuration; retain expression/reference and compare millimetres with a declared tolerance."
+          }
+        ],
+        "rejected": []
+      },
+      {
+        "scope": "family:properties:attribute",
+        "findings": [
+          {
+            "field": "setup; driving_edit; recompute",
+            "issue": "The sequence does not explicitly start a fresh target process for each candidate or specify that edits and measurements happen on the converted output; source-only results could be mistaken for target acceptance.",
+            "disposition": "addressed",
+            "resolution": "Fresh-start the target for each converted output, open and rebuild it, record errors and geometry/tree, perform the edits there, and bracket the batch with healthy controls; retain source and output evidence separately."
+          },
+          {
+            "field": "driving_edit; recompute; restore",
+            "issue": "The generic edit records a save and hash before the subsequent rebuild, without requiring close before hashing; suppression records possible outcomes without defining a checkable result.",
+            "disposition": "addressed",
+            "resolution": "Edit, rebuild, measure and compare, save, close, hash, then reopen to check persistence. Mark suppression exploratory until supported behavior is established, and define unsuppression and restoration pass/fail checks."
+          },
+          {
+            "field": "saved_observations; reopened_observations",
+            "issue": "The requested measurements lack units, tolerances and exact comparison context, preventing reproducible numerical pass/fail decisions.",
+            "disposition": "addressed",
+            "resolution": "Adopt the proposed per-scope measurement definitions, recording build, units, configuration and readback context; characterize tolerances with controls before acceptance."
+          },
+          {
+            "field": "setup; saved_observations; driving_edit",
+            "issue": "The face-owned user-attribute authoring/readback path is unresolved and the observations do not say how to distinguish it from a topology automation attribute or independently find its face.",
+            "disposition": "addressed",
+            "resolution": "Establish a cited supported authoring/inspection path or record unsupported refusal; define the face selector and read definition, type, value and resolved reference before/after edit and reopen."
+          },
+          {
+            "field": "driving_edit; recompute",
+            "issue": "The top-face ownership check occurs after changing depth but before the separately ordered rebuild, and can inspect a stale owner.",
+            "disposition": "addressed",
+            "resolution": "Rebuild first, identify the current top face geometrically, compare the user-attribute owner/reference, then save/reopen and repeat."
+          }
+        ],
+        "rejected": []
+      },
+      {
+        "scope": "family:properties:sensor",
+        "findings": [
+          {
+            "field": "setup; driving_edit; recompute",
+            "issue": "The sequence does not explicitly start a fresh target process for each candidate or specify that edits and measurements happen on the converted output; source-only results could be mistaken for target acceptance.",
+            "disposition": "addressed",
+            "resolution": "Fresh-start the target for each converted output, open and rebuild it, record errors and geometry/tree, perform the edits there, and bracket the batch with healthy controls; retain source and output evidence separately."
+          },
+          {
+            "field": "driving_edit; recompute; restore",
+            "issue": "The generic edit records a save and hash before the subsequent rebuild, without requiring close before hashing; suppression records possible outcomes without defining a checkable result.",
+            "disposition": "addressed",
+            "resolution": "Edit, rebuild, measure and compare, save, close, hash, then reopen to check persistence. Mark suppression exploratory until supported behavior is established, and define unsuppression and restoration pass/fail checks."
+          },
+          {
+            "field": "saved_observations; reopened_observations",
+            "issue": "The requested measurements lack units, tolerances and exact comparison context, preventing reproducible numerical pass/fail decisions.",
+            "disposition": "addressed",
+            "resolution": "Adopt the proposed per-scope measurement definitions, recording build, units, configuration and readback context; characterize tolerances with controls before acceptance."
+          },
+          {
+            "field": "driving_edit; recompute",
+            "issue": "The sensor comparison occurs before the separately ordered rebuild and may read stale mass or alert; expected states are not specified per threshold.",
+            "disposition": "addressed",
+            "resolution": "Rebuild before reading live sensor/alert, retain pre-rebuild cache separately, and explicitly compare the alert at each case and after restore."
+          },
+          {
+            "field": "saved_observations; reopened_observations",
+            "issue": "The 90 g threshold is already exceeded at baseline, so it must not be treated as a crossing.",
+            "disposition": "addressed",
+            "resolution": "For strict above comparison, expect baseline/edited alerts 90 g true/true, 100 g false/true, 110 g false/true, holdout 107 g false/true, subject to native confirmation."
+          }
+        ],
+        "rejected": []
+      }
+    ]
+  },
+  "family:properties:part-material": {
+    "status": "unverified",
+    "name": "Part material",
+    "prerequisites": [
+      "family:document"
+    ],
+    "setup": [
+      "In a recorded application version, build, locale and units, create a fully dimensioned 40 × 30 mm rectangle on the front plane and 10 mm blind boss. Preserve origin, constraints, placement and feature order; proposed volume is 12,000 mm³ (1.2e-5 m³).",
+      "Create the four independently named custom materials with case densities and assign one to the part in its active configuration; no body override. Record library reference, identity, density and appearance separately.",
+      "The proposed material-aware mass is 1.2e-5 × density kg; do not mistake unit-density body mass for effective mass.",
+      "Add independent one-factor companions to case-1: RecipeAlloy-A at 7850 kg/m³ changes only density from 2700; RecipeAlloy-B at 2700 kg/m³ changes only identity from RecipeAlloy-A. Use separate libraries/files if native materials bind identity to density; keep part owner, geometry and configuration fixed.",
+      "Before and after each batch freshly open and measure a separate healthy control. Record timeouts, dialogs and diagnostics; discard the batch if either control fails.",
+      "Author and save independent candidates. Record requested and native readback values, ownership, references, constraints, tree and suppression, units, geometry and application build. Close before hashing each source and manifest.",
+      "Before and after each batch measure a separate healthy control in the target application; discard the batch if either fails. Keep source and output measurements and hashes separate. Record build, locale, units, active configuration, frame and readback context; characterize control noise before applying the proposed tolerances in _meta.measurement_definitions.",
+      "Convert offline without CAD runtime, vendor kernel, network or donor bytes; record converter revision and output hash. Start a fresh SOLIDWORKS target application process for each converted output, open without repair, rebuild, and record load/rebuild errors, geometry and the feature tree before editing. Only target-process checks of the converted output can establish target acceptance, never source-only observations."
+    ],
+    "controls": [
+      {
+        "name": "material_id",
+        "unit": "Unicode code points",
+        "min": 1,
+        "max": 64,
+        "default": "RecipeAlloy-A",
+        "notes": "Proposed 1–64 NFC-normalized Unicode code points, nonempty; custom library identity, not a native limit."
+      },
+      {
+        "name": "density_kg_m3",
+        "unit": "kg/m³",
+        "min": 100,
+        "max": 20000,
+        "default": 2700,
+        "notes": "Proposed material density domain; not a native limit."
+      }
+    ],
+    "examples": [
+      {
+        "id": "case-1",
+        "values": {
+          "material_id": "RecipeAlloy-A",
+          "density_kg_m3": 2700
+        },
+        "why_distinctive": "Light material"
+      },
+      {
+        "id": "case-2",
+        "values": {
+          "material_id": "RecipeAlloy-B",
+          "density_kg_m3": 7850
+        },
+        "why_distinctive": "Dense material"
+      },
+      {
+        "id": "case-3",
+        "values": {
+          "material_id": "RecipeAlloy-C",
+          "density_kg_m3": 1250
+        },
+        "why_distinctive": "Low density and a distinct identity"
+      }
+    ],
+    "holdout": {
+      "id": "holdout",
+      "values": {
+        "material_id": "RecipeAlloy-H",
+        "density_kg_m3": 5637
+      },
+      "why_independent": "Fresh identity and independently chosen non-midpoint density"
+    },
+    "invalid": {
+      "id": "invalid",
+      "values": {
+        "material_id": "",
+        "density_kg_m3": -1
+      },
+      "why_invalid": "Empty identity and negative density violate the proposed domain"
+    },
+    "expected_refusal": "Recipe preflight must refuse the invalid input before publishing output, identify the control and leave an existing destination unchanged; a healthy in-range case proceeds to observation. Record native refusal separately and do not assume the native application rejects a recipe-domain boundary.",
+    "saved_observations": [
+      "Proposed: Part material identity and density source persist and material-aware mass follows volume × density.",
+      "Record raw and evaluated values, owners, feature tree and suppression, body count, volume, bounding box, centre of mass, constraints, source hash and diagnostics. A missing owner, wrong reference or silent substitution differs from the healthy control and fails.",
+      "On the converted output record the quantities, units and proposed tolerances in this scope's _meta.measurement_definitions at baseline, after rebuild and after restoration. Keep native live, cached and source values separate; unavailable readback is unresolved, not a pass."
+    ],
+    "reopened_observations": [
+      "Proposed after fresh reopen: Part material identity and density source persist and material-aware mass follows volume × density.",
+      "Compare units, configuration, references, live and cached values, feature tree and geometry/domain measurements to the saved case and healthy control. Changed values, unresolved owners or repair dialogs are failures.",
+      "Reopen the saved converted output in a fresh SOLIDWORKS target process and compare live geometry, tree, owner, references and scope-specific quantities against the saved output and healthy control using this scope's proposed measurement definitions."
+    ],
+    "driving_edit": [
+      "All following edits and readbacks are on the converted output in the fresh SOLIDWORKS target process, not the source.",
+      "Change the converted output boss depth 10 to 12.5 mm; rebuild before measuring. Compare material identity, owner and density to baseline, volume 12000 to 15000 mm³ and material-aware mass to density × volume × 1e-9 kg; record errors and cache separately.",
+      "After edit and rebuild, measure and compare the converted output using the scope definitions; save, close, hash, reopen in a fresh SOLIDWORKS target process and verify the edited state persisted before exploratory recomputation or restoration."
+    ],
+    "recompute": [
+      "Exploratory suppression only: if a relevant dependency can be safely identified, suppress it, rebuild and record its supported behavior and diagnostic; unavailable, stale and recomputed are observations, not interchangeable passes.",
+      "Unsuppress the same dependency and rebuild. Pass restoration only if pre-suppression live values, geometry, owner/reference and tree return within proposed tolerances without new errors; otherwise fail or record unsupported. Save, close, hash and reopen to check persistence."
+    ],
+    "restore": [
+      "On the converted output restore the original driving dimension and original property/material state; rebuild, measure and compare with initial target records. Save, close, hash, then reopen in a fresh SOLIDWORKS process and confirm original geometry, owner, reference, units, configuration, expression, scope values, tree and diagnostics persist.",
+      "Measure the second healthy target control and discard the batch if either control fails. Keep separate revision-bound source and output hashes; report unsupported paths. Bounded alpha is not strict lossless conversion."
+    ],
+    "evidence": {
+      "measured": [
+        {
+          "file": "re/solidworks/records/ConfigMaterialSlice2026.md",
+          "section": "Original part observations",
+          "claim": "One observed part frame has a material and density owner storing 1000.0 with no override; another has a null material owner. This is bounded evidence, not complete material conversion."
+        },
+        {
+          "file": "Documentation/Gotchas/Research/Workers/SolidWorks/SolidWorksBodyMassUsesSuppliedDensity.md",
+          "section": "SOLIDWORKS body mass uses the supplied density",
+          "claim": "Body measurement at supplied unit density numerically equals volume and is not material-aware mass."
+        },
+        {
+          "file": "Documentation/Planning/Links.json",
+          "section": "ScopeId sw:family:properties:part-material",
+          "claim": "The checked-in planning link identifies PR260 as the assigned part material read subset and labels decode active; this file does not establish live PR state."
+        }
+      ],
+      "proposed": [
+        "All ranges, cases, formulas, observations and lifecycle outcomes are proposals, not new measured results.",
+        "Run the above offline conversion and target checks; bounded reader evidence and alpha results do not establish strict lossless qualification.",
+        "Coordinate the physical-assignment draft with closed PR #260 and open PR #232; the latter is a bounded visual inspection, not proof of physical assignment or whole conversion.",
+        "All _meta.measurement_definitions for this scope, including quantities, units, tolerances and expected geometry, are proposed unverified expectations, not measured evidence.",
+        "GitHub status receipt checked 2026-12-17: gh pr view 260 -R TryUniCAD/Kit --json state returned CLOSED; gh pr view 232 -R TryUniCAD/Kit --json state returned OPEN. Status does not establish recipe or conversion acceptance."
+      ]
+    },
+    "unresolved_questions": [
+      "How are material identity, library reference and configuration ownership preserved without external dependencies?",
+      "How does this interact with closed PR #260's assigned-material read subset and open PR #232's bounded part-visual reader, without duplicating or overstating either?",
+      "Which documented native authoring and readback API members implement this case? API member unresolved; this draft asserts no member names.",
+      "What legal bounds, tolerances, diagnostics, build and locale will the controlled corpus establish?"
+    ]
+  },
+  "family:properties:body-material": {
+    "status": "unverified",
+    "name": "Body material",
+    "prerequisites": [
+      "family:document"
+    ],
+    "setup": [
+      "In a recorded application version, build, locale and units, create a fully dimensioned 40 × 30 mm rectangle on the front plane and 10 mm blind boss. Preserve origin, constraints, placement and feature order; proposed volume is 12,000 mm³ (1.2e-5 m³).",
+      "Name the existing baseline boss Boss1/body 1 with bbox (0,0,0) to (40,30,10); create unmerged Boss2/body 2 from (60,0,0) to (80,30,10), both extruded +Z. Assign part-material density 1000 kg/m³ to body 1 and the case material to body 2 only; record names and persistent references.",
+      "The proposed total volume is 18,000 mm³ and, assuming body assignment precedence, mass is (1.2e-5 × 1000 + 6e-6 × body density) kg.",
+      "Add independently authored one-factor case-1 companions: BodyAlloy-A at 8100 kg/m³ changes only density from 3200; BodyAlloy-B at 3200 kg/m³ changes only identity from BodyAlloy-A. Use separate libraries/files if required by native material binding and keep the body owner, geometry and configuration fixed.",
+      "Before and after each batch freshly open and measure a separate healthy control. Record timeouts, dialogs and diagnostics; discard the batch if either control fails.",
+      "Author and save independent candidates. Record requested and native readback values, ownership, references, constraints, tree and suppression, units, geometry and application build. Close before hashing each source and manifest.",
+      "Before and after each batch measure a separate healthy control in the target application; discard the batch if either fails. Keep source and output measurements and hashes separate. Record build, locale, units, active configuration, frame and readback context; characterize control noise before applying the proposed tolerances in _meta.measurement_definitions.",
+      "Convert offline without CAD runtime, vendor kernel, network or donor bytes; record converter revision and output hash. Start a fresh SOLIDWORKS target application process for each converted output, open without repair, rebuild, and record load/rebuild errors, geometry and the feature tree before editing. Only target-process checks of the converted output can establish target acceptance, never source-only observations."
+    ],
+    "controls": [
+      {
+        "name": "body_material_id",
+        "unit": "Unicode code points",
+        "min": 1,
+        "max": 64,
+        "default": "BodyAlloy-A",
+        "notes": "Proposed 1–64 NFC-normalized Unicode code points, nonempty; custom library identity, not a native limit."
+      },
+      {
+        "name": "body_density_kg_m3",
+        "unit": "kg/m³",
+        "min": 100,
+        "max": 20000,
+        "default": 3200,
+        "notes": "Proposed density domain, not vendor limits."
+      }
+    ],
+    "examples": [
+      {
+        "id": "case-1",
+        "values": {
+          "body_material_id": "BodyAlloy-A",
+          "body_density_kg_m3": 3200
+        },
+        "why_distinctive": "Light second body"
+      },
+      {
+        "id": "case-2",
+        "values": {
+          "body_material_id": "BodyAlloy-B",
+          "body_density_kg_m3": 8100
+        },
+        "why_distinctive": "Dense second body"
+      },
+      {
+        "id": "case-3",
+        "values": {
+          "body_material_id": "BodyAlloy-C",
+          "body_density_kg_m3": 1500
+        },
+        "why_distinctive": "Low-density distinct owner"
+      }
+    ],
+    "holdout": {
+      "id": "holdout",
+      "values": {
+        "body_material_id": "BodyAlloy-H",
+        "body_density_kg_m3": 5743
+      },
+      "why_independent": "Fresh identity and independently chosen non-midpoint density"
+    },
+    "invalid": {
+      "id": "invalid",
+      "values": {
+        "body_material_id": "",
+        "body_density_kg_m3": -2
+      },
+      "why_invalid": "Missing identity and negative density violate the recipe domain"
+    },
+    "expected_refusal": "Recipe preflight must refuse the invalid input before publishing output, identify the control and leave an existing destination unchanged; a healthy in-range case proceeds to observation. Record native refusal separately and do not assume the native application rejects a recipe-domain boundary.",
+    "saved_observations": [
+      "Proposed: Both bodies retain distinct owners and effective material identities; total mass and placement agree with the two-body model, not a flattened part-wide assignment.",
+      "Record raw and evaluated values, owners, feature tree and suppression, body count, volume, bounding box, centre of mass, constraints, source hash and diagnostics. A missing owner, wrong reference or silent substitution differs from the healthy control and fails.",
+      "On the converted output record the quantities, units and proposed tolerances in this scope's _meta.measurement_definitions at baseline, after rebuild and after restoration. Keep native live, cached and source values separate; unavailable readback is unresolved, not a pass."
+    ],
+    "reopened_observations": [
+      "Proposed after fresh reopen: Both bodies retain distinct owners and effective material identities; total mass and placement agree with the two-body model, not a flattened part-wide assignment.",
+      "Compare units, configuration, references, live and cached values, feature tree and geometry/domain measurements to the saved case and healthy control. Changed values, unresolved owners or repair dialogs are failures.",
+      "Reopen the saved converted output in a fresh SOLIDWORKS target process and compare live geometry, tree, owner, references and scope-specific quantities against the saved output and healthy control using this scope's proposed measurement definitions."
+    ],
+    "driving_edit": [
+      "All following edits and readbacks are on the converted output in the fresh SOLIDWORKS target process, not the source.",
+      "Change Boss2 depth 10 to 12.5 mm on the converted output and rebuild before measuring. Compare body 1 unchanged at 12000 mm³, body 2 at 7500 mm³, each owner and total material-aware mass against the proposed formula.",
+      "After edit and rebuild, measure and compare the converted output using the scope definitions; save, close, hash, reopen in a fresh SOLIDWORKS target process and verify the edited state persisted before exploratory recomputation or restoration."
+    ],
+    "recompute": [
+      "Exploratory, not an acceptance claim: suppress Boss2 on the converted output, rebuild and check whether only body 2 disappears while body 1 and its owner remain and effective mass is 0.012 kg. Unsupported suppression or divergent native behavior remains unresolved.",
+      "Unsuppress Boss2, rebuild and resolve both owners independently; pass restoration only if both bodies, pre-suppression volumes, identities and total mass return within proposed tolerances without errors. Save, close, hash, reopen and repeat."
+    ],
+    "restore": [
+      "On the converted output restore the original driving dimension and original property/material state; rebuild, measure and compare with initial target records. Save, close, hash, then reopen in a fresh SOLIDWORKS process and confirm original geometry, owner, reference, units, configuration, expression, scope values, tree and diagnostics persist.",
+      "Measure the second healthy target control and discard the batch if either control fails. Keep separate revision-bound source and output hashes; report unsupported paths. Bounded alpha is not strict lossless conversion."
+    ],
+    "evidence": {
+      "measured": [
+        {
+          "file": "Documentation/Gotchas/Research/Workers/SolidWorks/SolidWorksBodyMassUsesSuppliedDensity.md",
+          "section": "SOLIDWORKS body mass uses the supplied density",
+          "claim": "Body measurement at supplied unit density numerically equals volume and is not material-aware mass."
+        }
+      ],
+      "proposed": [
+        "All ranges, cases, formulas, observations and lifecycle outcomes are proposals, not new measured results.",
+        "Run the above offline conversion and target checks; bounded reader evidence and alpha results do not establish strict lossless qualification.",
+        "All _meta.measurement_definitions for this scope, including quantities, units, tolerances and expected geometry, are proposed unverified expectations, not measured evidence."
+      ]
+    },
+    "unresolved_questions": [
+      "What is the precedence of part, body and configuration materials, including suppression?",
+      "How are stable body references preserved after edits, and how does PR #232's explicitly unbound body appearance interact?",
+      "Which documented native authoring and readback API members implement this case? API member unresolved; this draft asserts no member names.",
+      "What legal bounds, tolerances, diagnostics, build and locale will the controlled corpus establish?"
+    ]
+  },
+  "family:properties:density": {
+    "status": "unverified",
+    "name": "Density",
+    "prerequisites": [
+      "family:document"
+    ],
+    "setup": [
+      "In a recorded application version, build, locale and units, create a fully dimensioned 40 × 30 mm rectangle on the front plane and 10 mm blind boss. Preserve origin, constraints, placement and feature order; proposed volume is 12,000 mm³ (1.2e-5 m³).",
+      "Assign a custom physical material and record material identity, density, display units and SI conversion. Record material-aware mass and volume separately.",
+      "For the proposed 12,000 mm³ solid mass is density × 1.2e-5 kg; distinguish computed and cached values.",
+      "Fix the material identity RecipeDensity across examples. If the native UI permits, contrast density readbacks in kg/m³ and g/cm³: 1000 kg/m³ = 1 g/cm³; SI = displayed g/cm³ × 1000. Record both readbacks, locale and units; native unit switching remains unverified.",
+      "Before and after each batch freshly open and measure a separate healthy control. Record timeouts, dialogs and diagnostics; discard the batch if either control fails.",
+      "Author and save independent candidates. Record requested and native readback values, ownership, references, constraints, tree and suppression, units, geometry and application build. Close before hashing each source and manifest.",
+      "Before and after each batch measure a separate healthy control in the target application; discard the batch if either fails. Keep source and output measurements and hashes separate. Record build, locale, units, active configuration, frame and readback context; characterize control noise before applying the proposed tolerances in _meta.measurement_definitions.",
+      "Convert offline without CAD runtime, vendor kernel, network or donor bytes; record converter revision and output hash. Start a fresh SOLIDWORKS target application process for each converted output, open without repair, rebuild, and record load/rebuild errors, geometry and the feature tree before editing. Only target-process checks of the converted output can establish target acceptance, never source-only observations."
+    ],
+    "controls": [
+      {
+        "name": "density_kg_m3",
+        "unit": "kg/m³",
+        "min": 100,
+        "max": 20000,
+        "default": 1200,
+        "notes": "Proposed positive physical density range; not a native limit."
+      }
+    ],
+    "examples": [
+      {
+        "id": "case-1",
+        "values": {
+          "density_kg_m3": 1200
+        },
+        "why_distinctive": "Low density"
+      },
+      {
+        "id": "case-2",
+        "values": {
+          "density_kg_m3": 7850
+        },
+        "why_distinctive": "Intermediate density"
+      },
+      {
+        "id": "case-3",
+        "values": {
+          "density_kg_m3": 14450
+        },
+        "why_distinctive": "High density"
+      }
+    ],
+    "holdout": {
+      "id": "holdout",
+      "values": {
+        "density_kg_m3": 6437
+      },
+      "why_independent": "Independently selected non-midpoint value"
+    },
+    "invalid": {
+      "id": "invalid",
+      "values": {
+        "density_kg_m3": -1
+      },
+      "why_invalid": "Negative density violates the recipe domain"
+    },
+    "expected_refusal": "Recipe preflight must refuse the invalid input before publishing output, identify the control and leave an existing destination unchanged; a healthy in-range case proceeds to observation. Record native refusal separately and do not assume the native application rejects a recipe-domain boundary.",
+    "saved_observations": [
+      "Proposed: Density and unit retain their material owner; computed mass follows density and measured volume, not stale cache.",
+      "Record raw and evaluated values, owners, feature tree and suppression, body count, volume, bounding box, centre of mass, constraints, source hash and diagnostics. A missing owner, wrong reference or silent substitution differs from the healthy control and fails.",
+      "On the converted output record the quantities, units and proposed tolerances in this scope's _meta.measurement_definitions at baseline, after rebuild and after restoration. Keep native live, cached and source values separate; unavailable readback is unresolved, not a pass."
+    ],
+    "reopened_observations": [
+      "Proposed after fresh reopen: Density and unit retain their material owner; computed mass follows density and measured volume, not stale cache.",
+      "Compare units, configuration, references, live and cached values, feature tree and geometry/domain measurements to the saved case and healthy control. Changed values, unresolved owners or repair dialogs are failures.",
+      "Reopen the saved converted output in a fresh SOLIDWORKS target process and compare live geometry, tree, owner, references and scope-specific quantities against the saved output and healthy control using this scope's proposed measurement definitions."
+    ],
+    "driving_edit": [
+      "All following edits and readbacks are on the converted output in the fresh SOLIDWORKS target process, not the source.",
+      "At unchanged depth, change converted-output density ρ to ρ′: add 100 kg/m³ if the result is at most 20000, otherwise subtract 100. Keep RecipeDensity and configuration fixed; rebuild first.",
+      "Compare effective mass to ρ′ × 1.2e-5 kg and geometry to baseline; save, close, hash, reopen and check density, owner and live versus cached mass.",
+      "Restore ρ independently, rebuild and check baseline mass, geometry and owner. Then edit depth 10 to 12.5 mm at restored density, rebuild and compare mass and volume.",
+      "After edit and rebuild, measure and compare the converted output using the scope definitions; save, close, hash, reopen in a fresh SOLIDWORKS target process and verify the edited state persisted before exploratory recomputation or restoration."
+    ],
+    "recompute": [
+      "Exploratory suppression only: if a relevant dependency can be safely identified, suppress it, rebuild and record its supported behavior and diagnostic; unavailable, stale and recomputed are observations, not interchangeable passes.",
+      "Unsuppress the same dependency and rebuild. Pass restoration only if pre-suppression live values, geometry, owner/reference and tree return within proposed tolerances without new errors; otherwise fail or record unsupported. Save, close, hash and reopen to check persistence."
+    ],
+    "restore": [
+      "Independently restore original depth and original density on the converted output, rebuilding and comparing each state with baseline; save, close, hash and reopen to check both values, owner and geometry.",
+      "Measure the second healthy target control; discard the batch if either control fails and retain separate source and output receipts."
+    ],
+    "evidence": {
+      "measured": [
+        {
+          "file": "re/solidworks/records/ConfigMaterialSlice2026.md",
+          "section": "Original part observations",
+          "claim": "One observed part frame has a material and density owner storing 1000.0 with no override; another has a null material owner. This is bounded evidence, not complete material conversion."
+        },
+        {
+          "file": "Documentation/Gotchas/Research/Workers/SolidWorks/SolidWorksBodyMassUsesSuppliedDensity.md",
+          "section": "SOLIDWORKS body mass uses the supplied density",
+          "claim": "Body measurement at supplied unit density numerically equals volume and is not material-aware mass."
+        }
+      ],
+      "proposed": [
+        "All ranges, cases, formulas, observations and lifecycle outcomes are proposals, not new measured results.",
+        "Run the above offline conversion and target checks; bounded reader evidence and alpha results do not establish strict lossless qualification.",
+        "All _meta.measurement_definitions for this scope, including quantities, units, tolerances and expected geometry, are proposed unverified expectations, not measured evidence."
+      ]
+    },
+    "unresolved_questions": [
+      "What are the native density bounds, units and computed versus cached representations?",
+      "What semantics does the alternate density state excluded by the bounded reader have?",
+      "Which documented native authoring and readback API members implement this case? API member unresolved; this draft asserts no member names.",
+      "What legal bounds, tolerances, diagnostics, build and locale will the controlled corpus establish?"
+    ]
+  },
+  "family:properties:mass-override": {
+    "status": "unverified",
+    "name": "Mass override",
+    "prerequisites": [
+      "family:document"
+    ],
+    "setup": [
+      "In a recorded application version, build, locale and units, create a fully dimensioned 40 × 30 mm rectangle on the front plane and 10 mm blind boss. Preserve origin, constraints, placement and feature order; proposed volume is 12,000 mm³ (1.2e-5 m³).",
+      "Assign density 7800 kg/m³ and enable a whole-part mass override. Record computed and effective masses, override state, units and centre/inertia override settings independently.",
+      "The proposed baseline computed mass is 0.0936 kg; effective mass should be the case override, subject to native confirmation.",
+      "Before and after each batch freshly open and measure a separate healthy control. Record timeouts, dialogs and diagnostics; discard the batch if either control fails.",
+      "Author and save independent candidates. Record requested and native readback values, ownership, references, constraints, tree and suppression, units, geometry and application build. Close before hashing each source and manifest.",
+      "Before and after each batch measure a separate healthy control in the target application; discard the batch if either fails. Keep source and output measurements and hashes separate. Record build, locale, units, active configuration, frame and readback context; characterize control noise before applying the proposed tolerances in _meta.measurement_definitions.",
+      "Convert offline without CAD runtime, vendor kernel, network or donor bytes; record converter revision and output hash. Start a fresh SOLIDWORKS target application process for each converted output, open without repair, rebuild, and record load/rebuild errors, geometry and the feature tree before editing. Only target-process checks of the converted output can establish target acceptance, never source-only observations."
+    ],
+    "controls": [
+      {
+        "name": "override_mass_kg",
+        "unit": "kg",
+        "min": 0.001,
+        "max": 10,
+        "default": 0.123,
+        "notes": "Proposed positive whole-part override range, not a native limit."
+      }
+    ],
+    "examples": [
+      {
+        "id": "case-1",
+        "values": {
+          "override_mass_kg": 0.123
+        },
+        "why_distinctive": "Override above computed baseline"
+      },
+      {
+        "id": "case-2",
+        "values": {
+          "override_mass_kg": 0.218
+        },
+        "why_distinctive": "Intermediate override"
+      },
+      {
+        "id": "case-3",
+        "values": {
+          "override_mass_kg": 0.399
+        },
+        "why_distinctive": "Larger override"
+      }
+    ],
+    "holdout": {
+      "id": "holdout",
+      "values": {
+        "override_mass_kg": 0.327
+      },
+      "why_independent": "Independently selected non-midpoint value"
+    },
+    "invalid": {
+      "id": "invalid",
+      "values": {
+        "override_mass_kg": -0.2
+      },
+      "why_invalid": "Negative mass violates the recipe domain"
+    },
+    "expected_refusal": "Recipe preflight must refuse the invalid input before publishing output, identify the control and leave an existing destination unchanged; a healthy in-range case proceeds to observation. Record native refusal separately and do not assume the native application rejects a recipe-domain boundary.",
+    "saved_observations": [
+      "Proposed: The override flag, value and unit remain distinct from computed and cached mass and from geometry.",
+      "Record raw and evaluated values, owners, feature tree and suppression, body count, volume, bounding box, centre of mass, constraints, source hash and diagnostics. A missing owner, wrong reference or silent substitution differs from the healthy control and fails.",
+      "On the converted output record the quantities, units and proposed tolerances in this scope's _meta.measurement_definitions at baseline, after rebuild and after restoration. Keep native live, cached and source values separate; unavailable readback is unresolved, not a pass."
+    ],
+    "reopened_observations": [
+      "Proposed after fresh reopen: The override flag, value and unit remain distinct from computed and cached mass and from geometry.",
+      "Compare units, configuration, references, live and cached values, feature tree and geometry/domain measurements to the saved case and healthy control. Changed values, unresolved owners or repair dialogs are failures.",
+      "Reopen the saved converted output in a fresh SOLIDWORKS target process and compare live geometry, tree, owner, references and scope-specific quantities against the saved output and healthy control using this scope's proposed measurement definitions."
+    ],
+    "driving_edit": [
+      "All following edits and readbacks are on the converted output in the fresh SOLIDWORKS target process, not the source.",
+      "With override enabled, change converted-output depth 10 to 12.5 mm and rebuild. Independently calculate geometry mass 0.117 kg; separately read effective model mass, override flag/value and cache: effective mass should equal the case override.",
+      "Disable the override, rebuild and compare live effective mass with 0.117 kg; retain cache separately. Re-enable the original flag/value, rebuild and verify the original effective override before saving.",
+      "After edit and rebuild, measure and compare the converted output using the scope definitions; save, close, hash, reopen in a fresh SOLIDWORKS target process and verify the edited state persisted before exploratory recomputation or restoration."
+    ],
+    "recompute": [
+      "Exploratory suppression only: if a relevant dependency can be safely identified, suppress it, rebuild and record its supported behavior and diagnostic; unavailable, stale and recomputed are observations, not interchangeable passes.",
+      "Unsuppress the same dependency and rebuild. Pass restoration only if pre-suppression live values, geometry, owner/reference and tree return within proposed tolerances without new errors; otherwise fail or record unsupported. Save, close, hash and reopen to check persistence."
+    ],
+    "restore": [
+      "On the converted output restore the original driving dimension and original property/material state; rebuild, measure and compare with initial target records. Save, close, hash, then reopen in a fresh SOLIDWORKS process and confirm original geometry, owner, reference, units, configuration, expression, scope values, tree and diagnostics persist.",
+      "Measure the second healthy target control and discard the batch if either control fails. Keep separate revision-bound source and output hashes; report unsupported paths. Bounded alpha is not strict lossless conversion."
+    ],
+    "evidence": {
+      "measured": [
+        {
+          "file": "Documentation/Changes/Research/Writers/SolidWorks/Configuration/SolidWorksConfigMassCaches.md",
+          "section": "Construct SOLIDWORKS configuration mass caches",
+          "claim": "A bounded research cache replay covered saved cache lists; complete configuration generation and native opening remained pending."
+        },
+        {
+          "file": "Documentation/Gotchas/Research/Workers/SolidWorks/SolidWorksBodyMassUsesSuppliedDensity.md",
+          "section": "SOLIDWORKS body mass uses the supplied density",
+          "claim": "Body measurement at supplied unit density numerically equals volume and is not material-aware mass."
+        }
+      ],
+      "proposed": [
+        "All ranges, cases, formulas, observations and lifecycle outcomes are proposals, not new measured results.",
+        "Run the above offline conversion and target checks; bounded reader evidence and alpha results do not establish strict lossless qualification.",
+        "All _meta.measurement_definitions for this scope, including quantities, units, tolerances and expected geometry, are proposed unverified expectations, not measured evidence."
+      ]
+    },
+    "unresolved_questions": [
+      "Which native controls independently override mass, centre and inertia, and are they configuration-specific?",
+      "Can computed mass and stale cache be read independently when an override is active?",
+      "Which documented native authoring and readback API members implement this case? API member unresolved; this draft asserts no member names.",
+      "What legal bounds, tolerances, diagnostics, build and locale will the controlled corpus establish?"
+    ]
+  },
+  "family:properties:custom-property": {
+    "status": "unverified",
+    "name": "Custom property",
+    "prerequisites": [
+      "family:document"
+    ],
+    "setup": [
+      "In a recorded application version, build, locale and units, create a fully dimensioned 40 × 30 mm rectangle on the front plane and 10 mm blind boss. Preserve origin, constraints, placement and feature order; proposed volume is 12,000 mm³ (1.2e-5 m³).",
+      "Create a file-wide custom property RecipeValue with the case type and literal. Record scope, type, locale, raw and evaluated values; keep configuration properties separate.",
+      "Confirm date and boolean entry and display in the recorded locale; retain a refusal if the proposed type is unavailable.",
+      "Per-type training and holdout are required before promoting a rule. Retain the three examples and date holdout; add separate date training 2029-03-14 and per-type holdouts text=Omega-83, number=73.625, yes/no=no, date=2031-07-19. The boolean holdout is the other enum member, not a numeric midpoint; because the domain has only two values, also use independent context/configuration holdouts. None is evidence of completed training.",
+      "Before and after each batch freshly open and measure a separate healthy control. Record timeouts, dialogs and diagnostics; discard the batch if either control fails.",
+      "Author and save independent candidates. Record requested and native readback values, ownership, references, constraints, tree and suppression, units, geometry and application build. Close before hashing each source and manifest.",
+      "Before and after each batch measure a separate healthy control in the target application; discard the batch if either fails. Keep source and output measurements and hashes separate. Record build, locale, units, active configuration, frame and readback context; characterize control noise before applying the proposed tolerances in _meta.measurement_definitions.",
+      "Convert offline without CAD runtime, vendor kernel, network or donor bytes; record converter revision and output hash. Start a fresh SOLIDWORKS target application process for each converted output, open without repair, rebuild, and record load/rebuild errors, geometry and the feature tree before editing. Only target-process checks of the converted output can establish target acceptance, never source-only observations."
+    ],
+    "controls": [
+      {
+        "name": "property_type",
+        "unit": "type",
+        "min": null,
+        "max": null,
+        "default": "text",
+        "notes": "Proposed closed enum text, number, yes/no, date; native labels and availability remain unverified."
+      },
+      {
+        "name": "literal",
+        "unit": "typed literal",
+        "min": null,
+        "max": null,
+        "default": "Alfa-17",
+        "notes": "Proposed en-US syntax: text 1–64 NFC Unicode code points; finite dot-decimal number -1000000 to 1000000; yes/no exactly yes or no; Gregorian ISO date YYYY-MM-DD between 2000-01-01 and 2099-12-31. Native limits, locale entry and normalization are unverified."
+      }
+    ],
+    "examples": [
+      {
+        "id": "case-1",
+        "values": {
+          "property_type": "text",
+          "literal": "Alfa-17"
+        },
+        "why_distinctive": "Text literal"
+      },
+      {
+        "id": "case-2",
+        "values": {
+          "property_type": "number",
+          "literal": "29.375"
+        },
+        "why_distinctive": "Number literal"
+      },
+      {
+        "id": "case-3",
+        "values": {
+          "property_type": "yes/no",
+          "literal": "yes"
+        },
+        "why_distinctive": "Boolean-like literal"
+      }
+    ],
+    "holdout": {
+      "id": "holdout",
+      "values": {
+        "property_type": "date",
+        "literal": "2031-07-19"
+      },
+      "why_independent": "New date and proposed type; date generalization is unproven until separate date training exists. Setup specifies per-type holdouts and additional boolean context controls."
+    },
+    "invalid": {
+      "id": "invalid",
+      "values": {
+        "property_type": "not-a-type",
+        "literal": "bad"
+      },
+      "why_invalid": "Type is outside the declared enumeration"
+    },
+    "expected_refusal": "Recipe preflight must refuse the invalid input before publishing output, identify the control and leave an existing destination unchanged; a healthy in-range case proceeds to observation. Record native refusal separately and do not assume the native application rejects a recipe-domain boundary.",
+    "saved_observations": [
+      "Proposed: The file bag retains name, type, raw and evaluated value; configuration values are not substituted.",
+      "Record raw and evaluated values, owners, feature tree and suppression, body count, volume, bounding box, centre of mass, constraints, source hash and diagnostics. A missing owner, wrong reference or silent substitution differs from the healthy control and fails.",
+      "On the converted output record the quantities, units and proposed tolerances in this scope's _meta.measurement_definitions at baseline, after rebuild and after restoration. Keep native live, cached and source values separate; unavailable readback is unresolved, not a pass."
+    ],
+    "reopened_observations": [
+      "Proposed after fresh reopen: The file bag retains name, type, raw and evaluated value; configuration values are not substituted.",
+      "Compare units, configuration, references, live and cached values, feature tree and geometry/domain measurements to the saved case and healthy control. Changed values, unresolved owners or repair dialogs are failures.",
+      "Reopen the saved converted output in a fresh SOLIDWORKS target process and compare live geometry, tree, owner, references and scope-specific quantities against the saved output and healthy control using this scope's proposed measurement definitions."
+    ],
+    "driving_edit": [
+      "All following edits and readbacks are on the converted output in the fresh SOLIDWORKS target process, not the source.",
+      "Replace RecipeValue on the converted output with a different legal same-type literal: text=Bravo-71 unless already that value, otherwise Delta-37; number=41.625 unless already that value, otherwise 62.875; yes/no=the opposite value; date=2032-11-03 unless already that value, otherwise 2033-04-18. Record locale, raw and evaluated values.",
+      "Rebuild and compare owner, type, raw and evaluated readbacks; save, close, hash, reopen and check edited literal before restoration.",
+      "Keep the edited property, change boss depth 10 to 12.5 mm, rebuild and compare volume 12000 to 15000 mm³ and tree; check the property is unchanged.",
+      "After edit and rebuild, measure and compare the converted output using the scope definitions; save, close, hash, reopen in a fresh SOLIDWORKS target process and verify the edited state persisted before exploratory recomputation or restoration."
+    ],
+    "recompute": [
+      "Exploratory suppression only: if a relevant dependency can be safely identified, suppress it, rebuild and record its supported behavior and diagnostic; unavailable, stale and recomputed are observations, not interchangeable passes.",
+      "Unsuppress the same dependency and rebuild. Pass restoration only if pre-suppression live values, geometry, owner/reference and tree return within proposed tolerances without new errors; otherwise fail or record unsupported. Save, close, hash and reopen to check persistence."
+    ],
+    "restore": [
+      "On the converted output restore the original driving dimension and original property/material state; rebuild, measure and compare with initial target records. Save, close, hash, then reopen in a fresh SOLIDWORKS process and confirm original geometry, owner, reference, units, configuration, expression, scope values, tree and diagnostics persist.",
+      "Measure the second healthy target control and discard the batch if either control fails. Keep separate revision-bound source and output hashes; report unsupported paths. Bounded alpha is not strict lossless conversion."
+    ],
+    "evidence": {
+      "measured": [
+        {
+          "file": "re/solidworks/records/LiteralPartTextReaderSlice2026.md",
+          "section": "Main-target compatible part text projection",
+          "claim": "The bounded reader separates file and active-configuration literal text and refuses expressions, populated managers and conflicting owners."
+        }
+      ],
+      "proposed": [
+        "All ranges, cases, formulas, observations and lifecycle outcomes are proposals, not new measured results.",
+        "Run the above offline conversion and target checks; bounded reader evidence and alpha results do not establish strict lossless qualification.",
+        "Coordinate with open PRs #619 and #626, which address bounded empty property managers and typed cut-equation owners, not these populated typed-property recipes.",
+        "All _meta.measurement_definitions for this scope, including quantities, units, tolerances and expected geometry, are proposed unverified expectations, not measured evidence."
+      ]
+    },
+    "unresolved_questions": [
+      "Which non-text literal types and locales are supported, and how do raw and evaluated values round-trip?",
+      "How do open PRs #619 and #626's empty-manager and cut-equation owner paths interact with populated typed properties?",
+      "Which documented native authoring and readback API members implement this case? API member unresolved; this draft asserts no member names.",
+      "What legal bounds, tolerances, diagnostics, build and locale will the controlled corpus establish?"
+    ]
+  },
+  "family:properties:configuration-property": {
+    "status": "unverified",
+    "name": "Configuration property",
+    "prerequisites": [
+      "family:document"
+    ],
+    "setup": [
+      "In a recorded application version, build, locale and units, create a fully dimensioned 40 × 30 mm rectangle on the front plane and 10 mm blind boss. Preserve origin, constraints, placement and feature order; proposed volume is 12,000 mm³ (1.2e-5 m³).",
+      "Create named configurations A and B. Set file-wide RecipeValue = File-11, A's same-named value = A-13, and B's value to the case literal; record active configuration IDs, names and bag owners.",
+      "Switch configurations and record raw and evaluated values, feature-tree state and suppression for each.",
+      "Before and after each batch freshly open and measure a separate healthy control. Record timeouts, dialogs and diagnostics; discard the batch if either control fails.",
+      "Author and save independent candidates. Record requested and native readback values, ownership, references, constraints, tree and suppression, units, geometry and application build. Close before hashing each source and manifest.",
+      "Before and after each batch measure a separate healthy control in the target application; discard the batch if either fails. Keep source and output measurements and hashes separate. Record build, locale, units, active configuration, frame and readback context; characterize control noise before applying the proposed tolerances in _meta.measurement_definitions.",
+      "Convert offline without CAD runtime, vendor kernel, network or donor bytes; record converter revision and output hash. Start a fresh SOLIDWORKS target application process for each converted output, open without repair, rebuild, and record load/rebuild errors, geometry and the feature tree before editing. Only target-process checks of the converted output can establish target acceptance, never source-only observations."
+    ],
+    "controls": [
+      {
+        "name": "variant_value",
+        "unit": "Unicode code points",
+        "min": 1,
+        "max": 64,
+        "default": "Alpha-17",
+        "notes": "Proposed 1–64 NFC-normalized Unicode code points, nonempty; not a native limit."
+      }
+    ],
+    "examples": [
+      {
+        "id": "case-1",
+        "values": {
+          "variant_value": "Alpha-17"
+        },
+        "why_distinctive": "ASCII value"
+      },
+      {
+        "id": "case-2",
+        "values": {
+          "variant_value": "Béta-29"
+        },
+        "why_distinctive": "Accented value"
+      },
+      {
+        "id": "case-3",
+        "values": {
+          "variant_value": "Case-43"
+        },
+        "why_distinctive": "Distinct text"
+      }
+    ],
+    "holdout": {
+      "id": "holdout",
+      "values": {
+        "variant_value": "持出-61"
+      },
+      "why_independent": "New script and independently chosen token, not an example or midpoint"
+    },
+    "invalid": {
+      "id": "invalid",
+      "values": {
+        "variant_value": null
+      },
+      "why_invalid": "Null is not a nonempty text literal"
+    },
+    "expected_refusal": "Recipe preflight must refuse the invalid input before publishing output, identify the control and leave an existing destination unchanged; a healthy in-range case proceeds to observation. Record native refusal separately and do not assume the native application rejects a recipe-domain boundary.",
+    "saved_observations": [
+      "Proposed: File, A and B retain separate same-named values and owner identities; a file fallback is not B's value.",
+      "Record raw and evaluated values, owners, feature tree and suppression, body count, volume, bounding box, centre of mass, constraints, source hash and diagnostics. A missing owner, wrong reference or silent substitution differs from the healthy control and fails.",
+      "On the converted output record the quantities, units and proposed tolerances in this scope's _meta.measurement_definitions at baseline, after rebuild and after restoration. Keep native live, cached and source values separate; unavailable readback is unresolved, not a pass."
+    ],
+    "reopened_observations": [
+      "Proposed after fresh reopen: File, A and B retain separate same-named values and owner identities; a file fallback is not B's value.",
+      "Compare units, configuration, references, live and cached values, feature tree and geometry/domain measurements to the saved case and healthy control. Changed values, unresolved owners or repair dialogs are failures.",
+      "Reopen the saved converted output in a fresh SOLIDWORKS target process and compare live geometry, tree, owner, references and scope-specific quantities against the saved output and healthy control using this scope's proposed measurement definitions.",
+      "After reopen, after B edit and after restoration read the file bag, then activate/read A and activate/read B; compare each exact owner and value after documented normalization. Fallback is failure."
+    ],
+    "driving_edit": [
+      "All following edits and readbacks are on the converted output in the fresh SOLIDWORKS target process, not the source.",
+      "Edit B's RecipeValue to B-edit-73 on the converted output and rebuild. Read the file bag, activate/read A and activate/read B; verify File-11 and A-13 unchanged, with separate owner IDs and no fallback.",
+      "Save, close, hash and reopen; read file, A and B independently and verify B-edit-73 persisted before restoration.",
+      "In B change boss depth 10 to 12.5 mm, rebuild and compare 12000 to 15000 mm³ and tree. Activate A and B and independently read all three property bags; do not assume depth is configuration-independent.",
+      "After edit and rebuild, measure and compare the converted output using the scope definitions; save, close, hash, reopen in a fresh SOLIDWORKS target process and verify the edited state persisted before exploratory recomputation or restoration."
+    ],
+    "recompute": [
+      "Exploratory suppression only: if a relevant dependency can be safely identified, suppress it, rebuild and record its supported behavior and diagnostic; unavailable, stale and recomputed are observations, not interchangeable passes.",
+      "Unsuppress the same dependency and rebuild. Pass restoration only if pre-suppression live values, geometry, owner/reference and tree return within proposed tolerances without new errors; otherwise fail or record unsupported. Save, close, hash and reopen to check persistence."
+    ],
+    "restore": [
+      "Restore B's original case value and the edited configuration's original boss depth on the converted output; rebuild, then independently read file, A and B: File-11, A-13 and original B must have their own correct owners. Save, close, hash and reopen; repeat bag and geometry comparisons.",
+      "Measure the second healthy target control; discard the batch if either fails and retain separate source and output receipts."
+    ],
+    "evidence": {
+      "measured": [
+        {
+          "file": "re/solidworks/records/LiteralPartTextReaderSlice2026.md",
+          "section": "Main-target compatible part text projection",
+          "claim": "The bounded reader separates file and active-configuration literal text and refuses expressions, populated managers and conflicting owners."
+        }
+      ],
+      "proposed": [
+        "All ranges, cases, formulas, observations and lifecycle outcomes are proposals, not new measured results.",
+        "Run the above offline conversion and target checks; bounded reader evidence and alpha results do not establish strict lossless qualification.",
+        "Coordinate with open PRs #619 and #626 on empty owner checks; do not treat them as multi-configuration recipe evidence.",
+        "All _meta.measurement_definitions for this scope, including quantities, units, tolerances and expected geometry, are proposed unverified expectations, not measured evidence."
+      ]
+    },
+    "unresolved_questions": [
+      "How do inherited, inactive and empty configuration property owners map beyond the bounded active unparented profile?",
+      "How do open PRs #619 and #626's empty-manager readers interact with populated multi-configuration properties?",
+      "Which documented native authoring and readback API members implement this case? API member unresolved; this draft asserts no member names.",
+      "What legal bounds, tolerances, diagnostics, build and locale will the controlled corpus establish?"
+    ]
+  },
+  "family:properties:linked-property": {
+    "status": "unverified",
+    "name": "Linked property",
+    "prerequisites": [
+      "family:document"
+    ],
+    "setup": [
+      "In a recorded application version, build, locale and units, create a fully dimensioned 40 × 30 mm rectangle on the front plane and 10 mm blind boss. Preserve origin, constraints, placement and feature order; proposed volume is 12,000 mm³ (1.2e-5 m³).",
+      "Replace the baseline width of 40 mm with the case width; retain a named driving dimension, 30 mm height and 10 mm boss depth.",
+      "Create a file custom property linked to that named dimension through the property-link selection. Record expression, source object and configuration, unit, evaluated and cached value. If the UI cannot link it, record refusal rather than inventing expression syntax.",
+      "Before and after each batch freshly open and measure a separate healthy control. Record timeouts, dialogs and diagnostics; discard the batch if either control fails.",
+      "Author and save independent candidates. Record requested and native readback values, ownership, references, constraints, tree and suppression, units, geometry and application build. Close before hashing each source and manifest.",
+      "Before and after each batch measure a separate healthy control in the target application; discard the batch if either fails. Keep source and output measurements and hashes separate. Record build, locale, units, active configuration, frame and readback context; characterize control noise before applying the proposed tolerances in _meta.measurement_definitions.",
+      "Convert offline without CAD runtime, vendor kernel, network or donor bytes; record converter revision and output hash. Start a fresh SOLIDWORKS target application process for each converted output, open without repair, rebuild, and record load/rebuild errors, geometry and the feature tree before editing. Only target-process checks of the converted output can establish target acceptance, never source-only observations."
+    ],
+    "controls": [
+      {
+        "name": "width_mm",
+        "unit": "mm",
+        "min": 5,
+        "max": 100,
+        "default": 29,
+        "notes": "Proposed driving sketch width; not a vendor limit."
+      }
+    ],
+    "examples": [
+      {
+        "id": "case-1",
+        "values": {
+          "width_mm": 29
+        },
+        "why_distinctive": "Short width"
+      },
+      {
+        "id": "case-2",
+        "values": {
+          "width_mm": 47
+        },
+        "why_distinctive": "Intermediate width"
+      },
+      {
+        "id": "case-3",
+        "values": {
+          "width_mm": 61
+        },
+        "why_distinctive": "Long width"
+      }
+    ],
+    "holdout": {
+      "id": "holdout",
+      "values": {
+        "width_mm": 53
+      },
+      "why_independent": "Independently selected prime unequal to cases and their midpoints"
+    },
+    "invalid": {
+      "id": "invalid",
+      "values": {
+        "width_mm": -1
+      },
+      "why_invalid": "Negative width is below the proposed geometry domain"
+    },
+    "expected_refusal": "Recipe preflight must refuse the invalid input before publishing output, identify the control and leave an existing destination unchanged; a healthy in-range case proceeds to observation. Record native refusal separately and do not assume the native application rejects a recipe-domain boundary.",
+    "saved_observations": [
+      "Proposed: The raw property expression and reference remain live and evaluated width follows the active dimension; a matching literal or stale cache is not equivalent.",
+      "Record raw and evaluated values, owners, feature tree and suppression, body count, volume, bounding box, centre of mass, constraints, source hash and diagnostics. A missing owner, wrong reference or silent substitution differs from the healthy control and fails.",
+      "On the converted output record the quantities, units and proposed tolerances in this scope's _meta.measurement_definitions at baseline, after rebuild and after restoration. Keep native live, cached and source values separate; unavailable readback is unresolved, not a pass."
+    ],
+    "reopened_observations": [
+      "Proposed after fresh reopen: The raw property expression and reference remain live and evaluated width follows the active dimension; a matching literal or stale cache is not equivalent.",
+      "Compare units, configuration, references, live and cached values, feature tree and geometry/domain measurements to the saved case and healthy control. Changed values, unresolved owners or repair dialogs are failures.",
+      "Reopen the saved converted output in a fresh SOLIDWORKS target process and compare live geometry, tree, owner, references and scope-specific quantities against the saved output and healthy control using this scope's proposed measurement definitions."
+    ],
+    "driving_edit": [
+      "All following edits and readbacks are on the converted output in the fresh SOLIDWORKS target process, not the source.",
+      "Keep the converted output raw property expression and source reference unchanged. For original width w use Δ=+7 mm if w≤93 mm, otherwise Δ=-7 mm, keeping width in the proposed 5–100 mm domain.",
+      "Edit the named driving width to w+Δ and rebuild; then read dimension and evaluated property in the same configuration in mm. Compare volume with 300(w+Δ) mm³ and retain expression/reference unchanged and cache separately.",
+      "After edit and rebuild, measure and compare the converted output using the scope definitions; save, close, hash, reopen in a fresh SOLIDWORKS target process and verify the edited state persisted before exploratory recomputation or restoration."
+    ],
+    "recompute": [
+      "Live evaluation after the width edit is the dependency check; suppressing the boss does not prove that the named sketch-width source is unavailable. Source suppression/deletion is exploratory until a supported way to make that exact source unavailable is established; never accept stale cache as live.",
+      "If source unavailability is explored, restore the actual source and rebuild. Pass restoration only when the original reference resolves, expected width evaluates within tolerance, geometry and tree return and no new errors occur; save, close, hash and reopen."
+    ],
+    "restore": [
+      "On the converted output restore the original driving dimension and original property/material state; rebuild, measure and compare with initial target records. Save, close, hash, then reopen in a fresh SOLIDWORKS process and confirm original geometry, owner, reference, units, configuration, expression, scope values, tree and diagnostics persist.",
+      "Measure the second healthy target control and discard the batch if either control fails. Keep separate revision-bound source and output hashes; report unsupported paths. Bounded alpha is not strict lossless conversion."
+    ],
+    "evidence": {
+      "measured": [
+        {
+          "file": "re/solidworks/records/LiteralPartTextReaderSlice2026.md",
+          "section": "Main-target compatible part text projection",
+          "claim": "The bounded reader separates file and active-configuration literal text and refuses expressions, populated managers and conflicting owners."
+        }
+      ],
+      "proposed": [
+        "All ranges, cases, formulas, observations and lifecycle outcomes are proposals, not new measured results.",
+        "Run the above offline conversion and target checks; bounded reader evidence and alpha results do not establish strict lossless qualification.",
+        "Coordinate with open PRs #619 and #626 on owner checks; do not treat their bounded work as evidence for live property links.",
+        "All _meta.measurement_definitions for this scope, including quantities, units, tolerances and expected geometry, are proposed unverified expectations, not measured evidence."
+      ]
+    },
+    "unresolved_questions": [
+      "Can the target property UI link this direct dimension, and what exact expression syntax and API are supported?",
+      "How are expression, configuration and cached values represented when the source is suppressed or missing?",
+      "How do #619 and #626 interact with live expressions, which the checked-in literal reader refuses?",
+      "Which documented native authoring and readback API members implement this case? API member unresolved; this draft asserts no member names.",
+      "What legal bounds, tolerances, diagnostics, build and locale will the controlled corpus establish?"
+    ]
+  },
+  "family:properties:attribute": {
+    "status": "unverified",
+    "name": "Attribute",
+    "prerequisites": [
+      "family:document"
+    ],
+    "setup": [
+      "In a recorded application version, build, locale and units, create a fully dimensioned 40 × 30 mm rectangle on the front plane and 10 mm blind boss. Preserve origin, constraints, placement and feature order; proposed volume is 12,000 mm³ (1.2e-5 m³).",
+      "Attach a named user attribute definition RecipeTag with one integer value to the boss top planar face; record definition, parameter type, owning feature, owning face and reference path.",
+      "If creation needs an API, establish and cite the exact member before implementation; if unsupported, record refusal and do not substitute a topology automation attribute.",
+      "Face-owned user-attribute authoring and inspection remain unresolved: establish and cite supported members before implementation, or record unsupported refusal. Never substitute a topology automation attribute for RecipeTag.",
+      "Before and after each batch freshly open and measure a separate healthy control. Record timeouts, dialogs and diagnostics; discard the batch if either control fails.",
+      "Author and save independent candidates. Record requested and native readback values, ownership, references, constraints, tree and suppression, units, geometry and application build. Close before hashing each source and manifest.",
+      "Before and after each batch measure a separate healthy control in the target application; discard the batch if either fails. Keep source and output measurements and hashes separate. Record build, locale, units, active configuration, frame and readback context; characterize control noise before applying the proposed tolerances in _meta.measurement_definitions.",
+      "Convert offline without CAD runtime, vendor kernel, network or donor bytes; record converter revision and output hash. Start a fresh SOLIDWORKS target application process for each converted output, open without repair, rebuild, and record load/rebuild errors, geometry and the feature tree before editing. Only target-process checks of the converted output can establish target acceptance, never source-only observations."
+    ],
+    "controls": [
+      {
+        "name": "integer_value",
+        "unit": "integer",
+        "min": 1,
+        "max": 10000,
+        "default": 17,
+        "notes": "Proposed positive integer on a face-owned user attribute; native authoring and legal range are unverified."
+      }
+    ],
+    "examples": [
+      {
+        "id": "case-1",
+        "values": {
+          "integer_value": 17
+        },
+        "why_distinctive": "Small prime"
+      },
+      {
+        "id": "case-2",
+        "values": {
+          "integer_value": 103
+        },
+        "why_distinctive": "Three-digit prime"
+      },
+      {
+        "id": "case-3",
+        "values": {
+          "integer_value": 997
+        },
+        "why_distinctive": "Larger prime"
+      }
+    ],
+    "holdout": {
+      "id": "holdout",
+      "values": {
+        "integer_value": 2719
+      },
+      "why_independent": "Fresh prime outside the examples and not a midpoint"
+    },
+    "invalid": {
+      "id": "invalid",
+      "values": {
+        "integer_value": 0
+      },
+      "why_invalid": "Zero is outside this recipe's declared positive range, regardless of native legality"
+    },
+    "expected_refusal": "Recipe preflight must refuse the invalid input before publishing output, identify the control and leave an existing destination unchanged; a healthy in-range case proceeds to observation. Record native refusal separately and do not assume the native application rejects a recipe-domain boundary.",
+    "saved_observations": [
+      "Proposed: Attribute definition, integer and face/feature owner resolve to the intended top face after reopen; topology automation attributes are not equivalent.",
+      "Record raw and evaluated values, owners, feature tree and suppression, body count, volume, bounding box, centre of mass, constraints, source hash and diagnostics. A missing owner, wrong reference or silent substitution differs from the healthy control and fails.",
+      "On the converted output record the quantities, units and proposed tolerances in this scope's _meta.measurement_definitions at baseline, after rebuild and after restoration. Keep native live, cached and source values separate; unavailable readback is unresolved, not a pass."
+    ],
+    "reopened_observations": [
+      "Proposed after fresh reopen: Attribute definition, integer and face/feature owner resolve to the intended top face after reopen; topology automation attributes are not equivalent.",
+      "Compare units, configuration, references, live and cached values, feature tree and geometry/domain measurements to the saved case and healthy control. Changed values, unresolved owners or repair dialogs are failures.",
+      "Reopen the saved converted output in a fresh SOLIDWORKS target process and compare live geometry, tree, owner, references and scope-specific quantities against the saved output and healthy control using this scope's proposed measurement definitions.",
+      "Independently locate the top face using the frame and tolerance in the measurement definitions and resolve the persistent user-attribute reference; read its definition, parameter type and value. Unsupported inspection is refusal, not acceptance."
+    ],
+    "driving_edit": [
+      "All following edits and readbacks are on the converted output in the fresh SOLIDWORKS target process, not the source.",
+      "Change converted-output boss depth 10 to 12.5 mm and rebuild before resolving or measuring the owner.",
+      "Independently identify the top planar face by +Z normal, z=12.5 mm and x=0..40, y=0..30 mm extents. Resolve the stored user-attribute reference to that face and compare RecipeTag definition, integer type and value. Also compare baseline z=10 mm and repeat on reopen; unresolved owner or topology automation attribute fails.",
+      "After edit and rebuild, measure and compare the converted output using the scope definitions; save, close, hash, reopen in a fresh SOLIDWORKS target process and verify the edited state persisted before exploratory recomputation or restoration."
+    ],
+    "recompute": [
+      "Exploratory suppression only: if a relevant dependency can be safely identified, suppress it, rebuild and record its supported behavior and diagnostic; unavailable, stale and recomputed are observations, not interchangeable passes.",
+      "Unsuppress the same dependency and rebuild. Pass restoration only if pre-suppression live values, geometry, owner/reference and tree return within proposed tolerances without new errors; otherwise fail or record unsupported. Save, close, hash and reopen to check persistence."
+    ],
+    "restore": [
+      "On the converted output restore the original driving dimension and original property/material state; rebuild, measure and compare with initial target records. Save, close, hash, then reopen in a fresh SOLIDWORKS process and confirm original geometry, owner, reference, units, configuration, expression, scope values, tree and diagnostics persist.",
+      "Measure the second healthy target control and discard the batch if either control fails. Keep separate revision-bound source and output hashes; report unsupported paths. Bounded alpha is not strict lossless conversion."
+    ],
+    "evidence": {
+      "measured": [
+        {
+          "file": "Documentation/Gotchas/Research/Readers/SolidWorksVendor/SavedVerticesCanCarryAutomationAttributes.md",
+          "section": "Saved vertices can carry automation attributes",
+          "claim": "Three saved vertices in one native partition had automation-attribute references. Owner, definition and type-order links must be retained; this does not prove a user-attribute lifecycle."
+        }
+      ],
+      "proposed": [
+        "All ranges, cases, formulas, observations and lifecycle outcomes are proposals, not new measured results.",
+        "Run the above offline conversion and target checks; bounded reader evidence and alpha results do not establish strict lossless qualification.",
+        "All _meta.measurement_definitions for this scope, including quantities, units, tolerances and expected geometry, are proposed unverified expectations, not measured evidence."
+      ]
+    },
+    "unresolved_questions": [
+      "What supported API and types create a face-owned user attribute, and how are definitions and references serialized?",
+      "Can the face be reidentified after edit and suppression without confusing topology automation attributes with user attributes?",
+      "Which documented native authoring and readback API members implement this case? API member unresolved; this draft asserts no member names.",
+      "What legal bounds, tolerances, diagnostics, build and locale will the controlled corpus establish?"
+    ]
+  },
+  "family:properties:sensor": {
+    "status": "unverified",
+    "name": "Sensor",
+    "prerequisites": [
+      "family:document"
+    ],
+    "setup": [
+      "In a recorded application version, build, locale and units, create a fully dimensioned 40 × 30 mm rectangle on the front plane and 10 mm blind boss. Preserve origin, constraints, placement and feature order; proposed volume is 12,000 mm³ (1.2e-5 m³).",
+      "Assign density 7800 kg/m³ and create a proposed whole-part mass sensor with an above-threshold alert. Record name, quantity, reference, comparison, threshold, unit and configuration.",
+      "Expected baseline mass is 93.6 g and edited mass 117 g. Capture actual sensor current value, alert state and any cached result; if the proposed sensor is unavailable record refusal.",
+      "Before and after each batch freshly open and measure a separate healthy control. Record timeouts, dialogs and diagnostics; discard the batch if either control fails.",
+      "Author and save independent candidates. Record requested and native readback values, ownership, references, constraints, tree and suppression, units, geometry and application build. Close before hashing each source and manifest.",
+      "Before and after each batch measure a separate healthy control in the target application; discard the batch if either fails. Keep source and output measurements and hashes separate. Record build, locale, units, active configuration, frame and readback context; characterize control noise before applying the proposed tolerances in _meta.measurement_definitions.",
+      "Convert offline without CAD runtime, vendor kernel, network or donor bytes; record converter revision and output hash. Start a fresh SOLIDWORKS target application process for each converted output, open without repair, rebuild, and record load/rebuild errors, geometry and the feature tree before editing. Only target-process checks of the converted output can establish target acceptance, never source-only observations."
+    ],
+    "controls": [
+      {
+        "name": "threshold_g",
+        "unit": "g",
+        "min": 1,
+        "max": 1000,
+        "default": 90,
+        "notes": "Proposed above-mass threshold; comparison and native limits require capture."
+      }
+    ],
+    "examples": [
+      {
+        "id": "case-1",
+        "values": {
+          "threshold_g": 90
+        },
+        "why_distinctive": "Below baseline mass"
+      },
+      {
+        "id": "case-2",
+        "values": {
+          "threshold_g": 100
+        },
+        "why_distinctive": "Between baseline and edited mass"
+      },
+      {
+        "id": "case-3",
+        "values": {
+          "threshold_g": 110
+        },
+        "why_distinctive": "Higher threshold crossed by edit"
+      }
+    ],
+    "holdout": {
+      "id": "holdout",
+      "values": {
+        "threshold_g": 107
+      },
+      "why_independent": "Fresh prime unequal to all examples and midpoints"
+    },
+    "invalid": {
+      "id": "invalid",
+      "values": {
+        "threshold_g": -3
+      },
+      "why_invalid": "Negative threshold lies below the declared positive range"
+    },
+    "expected_refusal": "Recipe preflight must refuse the invalid input before publishing output, identify the control and leave an existing destination unchanged; a healthy in-range case proceeds to observation. Record native refusal separately and do not assume the native application rejects a recipe-domain boundary.",
+    "saved_observations": [
+      "Proposed: The tree retains a live sensor with correct owner, quantity, comparison and threshold; its reported mass and alert agree with current geometry and configuration.",
+      "Record raw and evaluated values, owners, feature tree and suppression, body count, volume, bounding box, centre of mass, constraints, source hash and diagnostics. A missing owner, wrong reference or silent substitution differs from the healthy control and fails.",
+      "On the converted output record the quantities, units and proposed tolerances in this scope's _meta.measurement_definitions at baseline, after rebuild and after restoration. Keep native live, cached and source values separate; unavailable readback is unresolved, not a pass."
+    ],
+    "reopened_observations": [
+      "Proposed after fresh reopen: The tree retains a live sensor with correct owner, quantity, comparison and threshold; its reported mass and alert agree with current geometry and configuration.",
+      "Compare units, configuration, references, live and cached values, feature tree and geometry/domain measurements to the saved case and healthy control. Changed values, unresolved owners or repair dialogs are failures.",
+      "Reopen the saved converted output in a fresh SOLIDWORKS target process and compare live geometry, tree, owner, references and scope-specific quantities against the saved output and healthy control using this scope's proposed measurement definitions."
+    ],
+    "driving_edit": [
+      "All following edits and readbacks are on the converted output in the fresh SOLIDWORKS target process, not the source.",
+      "Record any pre-rebuild sensor cache separately on the converted output, change depth 10 to 12.5 mm and rebuild before reading live material-aware model mass, sensor value and alert in the same configuration.",
+      "For proposed strict above comparison, baseline/edited alert pairs are 90 g true/true (not a crossing), 100 g false/true, 110 g false/true and holdout 107 g false/true. Compare 93.6 g to 117 g within the proposed tolerance; native comparator semantics remain unverified.",
+      "After edit and rebuild, measure and compare the converted output using the scope definitions; save, close, hash, reopen in a fresh SOLIDWORKS target process and verify the edited state persisted before exploratory recomputation or restoration."
+    ],
+    "recompute": [
+      "Exploratory suppression only: if a relevant dependency can be safely identified, suppress it, rebuild and record its supported behavior and diagnostic; unavailable, stale and recomputed are observations, not interchangeable passes.",
+      "Unsuppress the same dependency and rebuild. Pass restoration only if pre-suppression live values, geometry, owner/reference and tree return within proposed tolerances without new errors; otherwise fail or record unsupported. Save, close, hash and reopen to check persistence."
+    ],
+    "restore": [
+      "Restore 10 mm depth on the converted output, rebuild and independently measure 93.6 g and the expected baseline alert for each threshold; save, close, hash and reopen to verify live value, alert, threshold, owner and configuration.",
+      "Measure the second healthy target control; discard the batch if either fails and retain separate source and output receipts."
+    ],
+    "evidence": {
+      "measured": [
+        {
+          "file": "Documentation/Gotchas/Research/Workers/SolidWorks/SolidWorksBodyMassUsesSuppliedDensity.md",
+          "section": "SOLIDWORKS body mass uses the supplied density",
+          "claim": "Body measurement at supplied unit density numerically equals volume and is not material-aware mass."
+        }
+      ],
+      "proposed": [
+        "All ranges, cases, formulas, observations and lifecycle outcomes are proposals, not new measured results.",
+        "Run the above offline conversion and target checks; bounded reader evidence and alpha results do not establish strict lossless qualification.",
+        "All _meta.measurement_definitions for this scope, including quantities, units, tolerances and expected geometry, are proposed unverified expectations, not measured evidence."
+      ]
+    },
+    "unresolved_questions": [
+      "Does the target build support the proposed mass sensor and above-threshold mode, and what is the exact API?",
+      "How are sensor value, alert, units and dependencies represented under suppression and cache staleness?",
+      "Which documented native authoring and readback API members implement this case? API member unresolved; this draft asserts no member names.",
+      "What legal bounds, tolerances, diagnostics, build and locale will the controlled corpus establish?"
+    ]
+  }
+}

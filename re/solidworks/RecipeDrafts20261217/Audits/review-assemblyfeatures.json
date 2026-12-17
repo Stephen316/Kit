@@ -1,0 +1,484 @@
+{
+  "_meta": {
+    "family": "assemblyfeatures",
+    "reviewed_file": "/tmp/recipe-drafts/assemblyfeatures.draft.json",
+    "inspected_revision": "218701b09e38ac8832d59273a0183dc17b3a5c55",
+    "reviewer": "Hoplite independent review"
+  },
+  "family:assemblyfeatures:assembly-cut": {
+    "verdict": "needs_fix",
+    "findings": [
+      {
+        "field": "setup, driving_edit, recompute, restore",
+        "severity": "P1",
+        "issue": "The sequence saves and reopens the authored assembly, but never explicitly converts it offline or edits the converted output. The separate healthy control is not measured before and after the candidate.",
+        "suggested_fix": "Record source and output paths and hashes, convert without CAD runtime, vendor kernel, network or donor input, then open the output in a fresh target process. Measure the same healthy vendor control before and after the candidate and discard the batch if either fails. Edit, rebuild, restore and cold-reopen the converted output, comparing baseline, edited and restored values."
+      },
+      {
+        "field": "saved_observations, reopened_observations",
+        "severity": "P2",
+        "issue": "The observations do not specify numeric comparison tolerances for the scope's lengths, volumes or placements, nor enough independent positional measurements to catch displaced or mirrored geometry.",
+        "suggested_fix": "Apply the proposed definitions for saved, reopened, edited and restored output, compare each value with an independent control, and confirm the proposed tolerances against the oracle noise floor."
+      }
+    ],
+    "measurement_definitions": [
+      {
+        "quantity": "sketch width",
+        "unit": "mm",
+        "tolerance": "±0.0001; proposed"
+      },
+      {
+        "quantity": "selected occurrence volume 12000 − 60 × width; unselected volume 12000",
+        "unit": "mm³",
+        "tolerance": "±0.01 per occurrence; proposed"
+      },
+      {
+        "quantity": "body count and selected component or reference identities",
+        "unit": "count / identity",
+        "tolerance": "0 / exact"
+      },
+      {
+        "quantity": "component centroid coordinates in the recorded assembly frame",
+        "unit": "mm",
+        "tolerance": "±0.0001 per coordinate; proposed"
+      }
+    ]
+  },
+  "family:assemblyfeatures:assembly-hole": {
+    "verdict": "needs_fix",
+    "findings": [
+      {
+        "field": "setup, driving_edit, recompute, restore",
+        "severity": "P1",
+        "issue": "The sequence saves and reopens the authored assembly, but never explicitly converts it offline or edits the converted output. The separate healthy control is not measured before and after the candidate.",
+        "suggested_fix": "Record source and output paths and hashes, convert without CAD runtime, vendor kernel, network or donor input, then open the output in a fresh target process. Measure the same healthy vendor control before and after the candidate and discard the batch if either fails. Edit, rebuild, restore and cold-reopen the converted output, comparing baseline, edited and restored values."
+      },
+      {
+        "field": "saved_observations, reopened_observations",
+        "severity": "P2",
+        "issue": "The observations do not specify numeric comparison tolerances for the scope's lengths, volumes or placements, nor enough independent positional measurements to catch displaced or mirrored geometry.",
+        "suggested_fix": "Apply the proposed definitions for saved, reopened, edited and restored output, compare each value with an independent control, and confirm the proposed tolerances against the oracle noise floor."
+      }
+    ],
+    "measurement_definitions": [
+      {
+        "quantity": "hole diameter and center coordinates in assembly frame",
+        "unit": "mm",
+        "tolerance": "±0.0001; proposed"
+      },
+      {
+        "quantity": "selected occurrence volume 12000 − 2.5π × diameter²; unselected volume 12000",
+        "unit": "mm³",
+        "tolerance": "±0.01 per occurrence; proposed"
+      },
+      {
+        "quantity": "body count and selected component or reference identities",
+        "unit": "count / identity",
+        "tolerance": "0 / exact"
+      },
+      {
+        "quantity": "component centroid coordinates in the recorded assembly frame",
+        "unit": "mm",
+        "tolerance": "±0.0001 per coordinate; proposed"
+      }
+    ]
+  },
+  "family:assemblyfeatures:assembly-hole-series": {
+    "verdict": "needs_fix",
+    "findings": [
+      {
+        "field": "setup, driving_edit, recompute, restore",
+        "severity": "P1",
+        "issue": "The sequence saves and reopens the authored assembly, but never explicitly converts it offline or edits the converted output. The separate healthy control is not measured before and after the candidate.",
+        "suggested_fix": "Record source and output paths and hashes, convert without CAD runtime, vendor kernel, network or donor input, then open the output in a fresh target process. Measure the same healthy vendor control before and after the candidate and discard the batch if either fails. Edit, rebuild, restore and cold-reopen the converted output, comparing baseline, edited and restored values."
+      },
+      {
+        "field": "saved_observations, reopened_observations",
+        "severity": "P2",
+        "issue": "The observations do not specify numeric comparison tolerances for the scope's lengths, volumes or placements, nor enough independent positional measurements to catch displaced or mirrored geometry.",
+        "suggested_fix": "Apply the proposed definitions for saved, reopened, edited and restored output, compare each value with an independent control, and confirm the proposed tolerances against the oracle noise floor."
+      },
+      {
+        "field": "controls, examples, driving_edit",
+        "severity": "P2",
+        "issue": "Examples assume arbitrary common diameters and simple through holes although setup makes them conditional. Changing an unspecified standard-size field is not a reproducible 6.1 mm edit or an independent volume oracle.",
+        "suggested_fix": "Specify a natively available bounded size and mode, actual member diameters, depths and expected geometry for every case, plus the exact edited values and formulas. If unavailable, record the case as blocked rather than claiming it executed."
+      },
+      {
+        "field": "unresolved_questions",
+        "severity": "P3",
+        "issue": "The other hole-series recipe is mentioned but its existing two-part fixture and catalogue ID are not cited.",
+        "suggested_fix": "Reference re/automation/FeatureRecipeSpecs.json, recipe hole-series mapped to family:holes:hole-series, as a separate unverified authoring recipe. Explain which three-part and ownership cases are new without treating the two IDs as established equivalent scopes."
+      }
+    ],
+    "measurement_definitions": [
+      {
+        "quantity": "each member diameter, depth and common-axis location",
+        "unit": "mm",
+        "tolerance": "±0.0001; proposed"
+      },
+      {
+        "quantity": "each member solid volume from its actual documented geometry",
+        "unit": "mm³",
+        "tolerance": "±0.01; proposed"
+      },
+      {
+        "quantity": "ordered member count and component references",
+        "unit": "count / identity",
+        "tolerance": "0 / exact"
+      },
+      {
+        "quantity": "component centroid coordinates in the recorded assembly frame",
+        "unit": "mm",
+        "tolerance": "±0.0001 per coordinate; proposed"
+      }
+    ]
+  },
+  "family:assemblyfeatures:assembly-fillet": {
+    "verdict": "needs_fix",
+    "findings": [
+      {
+        "field": "setup, driving_edit, recompute, restore",
+        "severity": "P1",
+        "issue": "The sequence saves and reopens the authored assembly, but never explicitly converts it offline or edits the converted output. The separate healthy control is not measured before and after the candidate.",
+        "suggested_fix": "Record source and output paths and hashes, convert without CAD runtime, vendor kernel, network or donor input, then open the output in a fresh target process. Measure the same healthy vendor control before and after the candidate and discard the batch if either fails. Edit, rebuild, restore and cold-reopen the converted output, comparing baseline, edited and restored values."
+      },
+      {
+        "field": "saved_observations, reopened_observations",
+        "severity": "P2",
+        "issue": "The observations do not specify numeric comparison tolerances for the scope's lengths, volumes or placements, nor enough independent positional measurements to catch displaced or mirrored geometry.",
+        "suggested_fix": "Apply the proposed definitions for saved, reopened, edited and restored output, compare each value with an independent control, and confirm the proposed tolerances against the oracle noise floor."
+      },
+      {
+        "field": "setup, examples",
+        "severity": "P2",
+        "issue": "The third case depends on multi-component assembly filleting, while the setup leaves native availability of the feature itself unresolved; three executable cases are not established.",
+        "suggested_fix": "Resolve supported feature scope by native capture and specify a supported third case; otherwise explicitly record the affected case as blocked."
+      }
+    ],
+    "measurement_definitions": [
+      {
+        "quantity": "fillet radius and selected-edge endpoints",
+        "unit": "mm",
+        "tolerance": "±0.0001; proposed"
+      },
+      {
+        "quantity": "selected occurrence volume 12000 − (1 − π/4) × radius² × 40; unselected volume 12000",
+        "unit": "mm³",
+        "tolerance": "±0.01 per occurrence; proposed"
+      },
+      {
+        "quantity": "body count and selected component or reference identities",
+        "unit": "count / identity",
+        "tolerance": "0 / exact"
+      },
+      {
+        "quantity": "component centroid coordinates in the recorded assembly frame",
+        "unit": "mm",
+        "tolerance": "±0.0001 per coordinate; proposed"
+      }
+    ]
+  },
+  "family:assemblyfeatures:assembly-chamfer": {
+    "verdict": "needs_fix",
+    "findings": [
+      {
+        "field": "setup, driving_edit, recompute, restore",
+        "severity": "P1",
+        "issue": "The sequence saves and reopens the authored assembly, but never explicitly converts it offline or edits the converted output. The separate healthy control is not measured before and after the candidate.",
+        "suggested_fix": "Record source and output paths and hashes, convert without CAD runtime, vendor kernel, network or donor input, then open the output in a fresh target process. Measure the same healthy vendor control before and after the candidate and discard the batch if either fails. Edit, rebuild, restore and cold-reopen the converted output, comparing baseline, edited and restored values."
+      },
+      {
+        "field": "saved_observations, reopened_observations",
+        "severity": "P2",
+        "issue": "The observations do not specify numeric comparison tolerances for the scope's lengths, volumes or placements, nor enough independent positional measurements to catch displaced or mirrored geometry.",
+        "suggested_fix": "Apply the proposed definitions for saved, reopened, edited and restored output, compare each value with an independent control, and confirm the proposed tolerances against the oracle noise floor."
+      },
+      {
+        "field": "setup, examples",
+        "severity": "P2",
+        "issue": "Assembly-level chamfer and the third multi-component case are explicitly conditional, so three executable cases are not established.",
+        "suggested_fix": "Determine supported scope by native capture and specify a supported third case; otherwise record it as blocked without substituting a part-level chamfer."
+      }
+    ],
+    "measurement_definitions": [
+      {
+        "quantity": "both chamfer distances and selected-edge endpoints",
+        "unit": "mm",
+        "tolerance": "±0.0001; proposed"
+      },
+      {
+        "quantity": "selected occurrence volume 12000 − 20 × distance²; unselected volume 12000",
+        "unit": "mm³",
+        "tolerance": "±0.01 per occurrence; proposed"
+      },
+      {
+        "quantity": "body count and selected component or reference identities",
+        "unit": "count / identity",
+        "tolerance": "0 / exact"
+      },
+      {
+        "quantity": "component centroid coordinates in the recorded assembly frame",
+        "unit": "mm",
+        "tolerance": "±0.0001 per coordinate; proposed"
+      }
+    ]
+  },
+  "family:assemblyfeatures:assembly-weld-bead": {
+    "verdict": "needs_fix",
+    "findings": [
+      {
+        "field": "setup, driving_edit, recompute, restore",
+        "severity": "P1",
+        "issue": "The sequence saves and reopens the authored assembly, but never explicitly converts it offline or edits the converted output. The separate healthy control is not measured before and after the candidate.",
+        "suggested_fix": "Record source and output paths and hashes, convert without CAD runtime, vendor kernel, network or donor input, then open the output in a fresh target process. Measure the same healthy vendor control before and after the candidate and discard the batch if either fails. Edit, rebuild, restore and cold-reopen the converted output, comparing baseline, edited and restored values."
+      },
+      {
+        "field": "saved_observations, reopened_observations",
+        "severity": "P2",
+        "issue": "The observations do not specify numeric comparison tolerances for the scope's lengths, volumes or placements, nor enough independent positional measurements to catch displaced or mirrored geometry.",
+        "suggested_fix": "Apply the proposed definitions for saved, reopened, edited and restored output, compare each value with an independent control, and confirm the proposed tolerances against the oracle noise floor."
+      },
+      {
+        "field": "examples, setup",
+        "severity": "P2",
+        "issue": "The third example requests the opposite side of the seam, but the fixture only has the exposed right-angle seam at y=10. At y=0 the two outer faces are coplanar and there is no corresponding exposed top face.",
+        "suggested_fix": "Use the defined y=10 seam for the third size, or reposition B strictly inside A's y extent and explicitly define a second valid exposed seam and its face owners."
+      },
+      {
+        "field": "saved_observations",
+        "severity": "P2",
+        "issue": "Whether the bead adds physical volume, cosmetic metadata, or both remains unresolved, so a numerical bead-volume change cannot yet be asserted.",
+        "suggested_fix": "Determine representation by native capture and record the actual result before specifying a bead-volume formula; separately compare both original part volumes."
+      }
+    ],
+    "measurement_definitions": [
+      {
+        "quantity": "bead size and seam endpoints; nominal seam length 40",
+        "unit": "mm",
+        "tolerance": "±0.0001; proposed"
+      },
+      {
+        "quantity": "each part and assembly solid volume",
+        "unit": "mm³",
+        "tolerance": "±0.01; proposed; expected added volume unresolved until representation is captured"
+      },
+      {
+        "quantity": "bead feature count and face-owner identities",
+        "unit": "count / identity",
+        "tolerance": "0 / exact"
+      },
+      {
+        "quantity": "component centroid coordinates in the recorded assembly frame",
+        "unit": "mm",
+        "tolerance": "±0.0001 per coordinate; proposed"
+      }
+    ]
+  },
+  "family:assemblyfeatures:exploded-view": {
+    "verdict": "needs_fix",
+    "findings": [
+      {
+        "field": "setup, driving_edit, recompute, restore",
+        "severity": "P1",
+        "issue": "The sequence saves and reopens the authored assembly, but never explicitly converts it offline or edits the converted output. The separate healthy control is not measured before and after the candidate.",
+        "suggested_fix": "Record source and output paths and hashes, convert without CAD runtime, vendor kernel, network or donor input, then open the output in a fresh target process. Measure the same healthy vendor control before and after the candidate and discard the batch if either fails. Edit, rebuild, restore and cold-reopen the converted output, comparing baseline, edited and restored values."
+      },
+      {
+        "field": "saved_observations, reopened_observations",
+        "severity": "P2",
+        "issue": "The observations do not specify numeric comparison tolerances for the scope's lengths, volumes or placements, nor enough independent positional measurements to catch displaced or mirrored geometry.",
+        "suggested_fix": "Apply the proposed definitions for saved, reopened, edited and restored output, compare each value with an independent control, and confirm the proposed tolerances against the oracle noise floor."
+      },
+      {
+        "field": "evidence.measured",
+        "severity": "P2",
+        "issue": "The cited Offline receipt replay table reports 111 Exploded Views native-record findings across 111 recovery parts; it does not demonstrate that each individual part had one such row. Its caveat that a row does not establish an exploded state is supported.",
+        "suggested_fix": "State the aggregate 111 record findings without asserting per-part distribution, or cite independent per-file evidence for that stronger claim."
+      },
+      {
+        "field": "setup, holdout",
+        "severity": "P2",
+        "issue": "The holdout moves A but the fixture does not identify the fixed occurrence; moving a fixed occurrence is explicitly unresolved.",
+        "suggested_fix": "Define a fixture with another fixed occurrence and compatible mates for the A-move holdout and verify the installed version permits it; otherwise record the case as blocked."
+      }
+    ],
+    "measurement_definitions": [
+      {
+        "quantity": "expanded-minus-collapsed translation: selected (0,0,distance), others (0,0,0)",
+        "unit": "mm",
+        "tolerance": "±0.0001 per coordinate; proposed"
+      },
+      {
+        "quantity": "occurrence orientation difference",
+        "unit": "degrees",
+        "tolerance": "±0.001; proposed"
+      },
+      {
+        "quantity": "view count, step count and ordered selected occurrence identities",
+        "unit": "count / identity",
+        "tolerance": "0 / exact"
+      },
+      {
+        "quantity": "individual component solid volumes",
+        "unit": "mm³",
+        "tolerance": "±0.01 per occurrence; proposed"
+      },
+      {
+        "quantity": "component centroid coordinates in the recorded assembly frame",
+        "unit": "mm",
+        "tolerance": "±0.0001 per coordinate; proposed"
+      }
+    ]
+  },
+  "family:assemblyfeatures:explode-line-sketch": {
+    "verdict": "needs_fix",
+    "findings": [
+      {
+        "field": "setup, driving_edit, recompute, restore",
+        "severity": "P1",
+        "issue": "The sequence saves and reopens the authored assembly, but never explicitly converts it offline or edits the converted output. The separate healthy control is not measured before and after the candidate.",
+        "suggested_fix": "Record source and output paths and hashes, convert without CAD runtime, vendor kernel, network or donor input, then open the output in a fresh target process. Measure the same healthy vendor control before and after the candidate and discard the batch if either fails. Edit, rebuild, restore and cold-reopen the converted output, comparing baseline, edited and restored values."
+      },
+      {
+        "field": "saved_observations, reopened_observations",
+        "severity": "P2",
+        "issue": "The observations do not specify numeric comparison tolerances for the scope's lengths, volumes or placements, nor enough independent positional measurements to catch displaced or mirrored geometry.",
+        "suggested_fix": "Apply the proposed definitions for saved, reopened, edited and restored output, compare each value with an independent control, and confirm the proposed tolerances against the oracle noise floor."
+      },
+      {
+        "field": "driving_edit, recompute",
+        "severity": "P2",
+        "issue": "The result after changing explode-step distance is described generically even though whether the line remains associative is unresolved.",
+        "suggested_fix": "Compare the baseline line length, the proposed 18.7 mm edited length and the restored baseline after fresh reopen. Record a stale line as an observed failure or limitation rather than assuming associativity."
+      }
+    ],
+    "measurement_definitions": [
+      {
+        "quantity": "exploded gap and line length; edited expected length 18.7 if association is confirmed",
+        "unit": "mm",
+        "tolerance": "±0.0001; proposed"
+      },
+      {
+        "quantity": "line endpoint coordinates relative to the two face centers in expanded assembly frame",
+        "unit": "mm",
+        "tolerance": "±0.0001 per coordinate; proposed"
+      },
+      {
+        "quantity": "line count and referenced occurrence/face identities",
+        "unit": "count / identity",
+        "tolerance": "0 / exact"
+      },
+      {
+        "quantity": "individual component solid volumes",
+        "unit": "mm³",
+        "tolerance": "±0.01; proposed"
+      },
+      {
+        "quantity": "component centroid coordinates in the recorded assembly frame",
+        "unit": "mm",
+        "tolerance": "±0.0001 per coordinate; proposed"
+      }
+    ]
+  },
+  "family:assemblyfeatures:interference-detection": {
+    "verdict": "needs_fix",
+    "findings": [
+      {
+        "field": "setup, driving_edit, recompute, restore",
+        "severity": "P1",
+        "issue": "The sequence saves and reopens the authored assembly, but never explicitly converts it offline or edits the converted output. The separate healthy control is not measured before and after the candidate.",
+        "suggested_fix": "Record source and output paths and hashes, convert without CAD runtime, vendor kernel, network or donor input, then open the output in a fresh target process. Measure the same healthy vendor control before and after the candidate and discard the batch if either fails. Edit, rebuild, restore and cold-reopen the converted output, comparing baseline, edited and restored values."
+      },
+      {
+        "field": "saved_observations, reopened_observations",
+        "severity": "P2",
+        "issue": "The observations do not specify numeric comparison tolerances for the scope's lengths, volumes or placements, nor enough independent positional measurements to catch displaced or mirrored geometry.",
+        "suggested_fix": "Apply the proposed definitions for saved, reopened, edited and restored output, compare each value with an independent control, and confirm the proposed tolerances against the oracle noise floor."
+      },
+      {
+        "field": "driving_edit, expected_refusal",
+        "severity": "P2",
+        "issue": "The separate 1 mm gap fixture corresponds to negative overlap, outside the declared positive-overlap recipe bounds; treating it as a valid recipe input would contradict the invalid-case preflight.",
+        "suggested_fix": "Explicitly treat the gap as a separately authored healthy oracle fixture outside the bounded recipe input, not as an accepted negative-overlap case. Report evaluation status separately from zero pairs."
+      }
+    ],
+    "measurement_definitions": [
+      {
+        "quantity": "placement overlap; edited overlap 4.3; separate non-overlap control gap 1",
+        "unit": "mm",
+        "tolerance": "±0.0001; proposed"
+      },
+      {
+        "quantity": "intersection volume 200 × overlap; edited expected 860",
+        "unit": "mm³",
+        "tolerance": "±0.01; proposed"
+      },
+      {
+        "quantity": "reported interference pair count and evaluated occurrence identities",
+        "unit": "count / identity",
+        "tolerance": "0 / exact; expect one for overlap and zero for gap after successful evaluation"
+      },
+      {
+        "quantity": "individual component solid volumes",
+        "unit": "mm³",
+        "tolerance": "±0.01; proposed"
+      },
+      {
+        "quantity": "component centroid coordinates in the recorded assembly frame",
+        "unit": "mm",
+        "tolerance": "±0.0001 per coordinate; proposed"
+      }
+    ]
+  },
+  "family:assemblyfeatures:clearance-verification": {
+    "verdict": "needs_fix",
+    "findings": [
+      {
+        "field": "setup, driving_edit, recompute, restore",
+        "severity": "P1",
+        "issue": "The sequence saves and reopens the authored assembly, but never explicitly converts it offline or edits the converted output. The separate healthy control is not measured before and after the candidate.",
+        "suggested_fix": "Record source and output paths and hashes, convert without CAD runtime, vendor kernel, network or donor input, then open the output in a fresh target process. Measure the same healthy vendor control before and after the candidate and discard the batch if either fails. Edit, rebuild, restore and cold-reopen the converted output, comparing baseline, edited and restored values."
+      },
+      {
+        "field": "saved_observations, reopened_observations",
+        "severity": "P2",
+        "issue": "The observations do not specify numeric comparison tolerances for the scope's lengths, volumes or placements, nor enough independent positional measurements to catch displaced or mirrored geometry.",
+        "suggested_fix": "Apply the proposed definitions for saved, reopened, edited and restored output, compare each value with an independent control, and confirm the proposed tolerances against the oracle noise floor."
+      },
+      {
+        "field": "recompute",
+        "severity": "P2",
+        "issue": "Two edits are requested but the sequence does not explicitly require separate measured results for each before restoration.",
+        "suggested_fix": "Measure and save results at both 1.3 and 4.3 mm, distinguish command failure from an empty successful result, record actual threshold semantics, then compare the restored baseline."
+      }
+    ],
+    "measurement_definitions": [
+      {
+        "quantity": "nearest pair distance and threshold; edits 1.3 and 4.3; threshold 3",
+        "unit": "mm",
+        "tolerance": "±0.0001; proposed"
+      },
+      {
+        "quantity": "flagged pair count under confirmed strict less-than rule",
+        "unit": "count",
+        "tolerance": "0; expect one at 1.3 and zero at 4.3 after successful evaluation"
+      },
+      {
+        "quantity": "evaluated occurrence identities and comparison rule",
+        "unit": "identity / enum",
+        "tolerance": "exact"
+      },
+      {
+        "quantity": "individual component solid volumes",
+        "unit": "mm³",
+        "tolerance": "±0.01; proposed"
+      },
+      {
+        "quantity": "component centroid coordinates in the recorded assembly frame",
+        "unit": "mm",
+        "tolerance": "±0.0001 per coordinate; proposed"
+      }
+    ]
+  }
+}

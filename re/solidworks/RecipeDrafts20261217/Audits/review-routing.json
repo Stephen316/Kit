@@ -1,0 +1,875 @@
+{
+  "_meta": {
+    "family": "family:routing",
+    "reviewed_file": "/tmp/recipe-drafts/routing.draft.json",
+    "inspected_revision": "218701b09e38ac8832d59273a0183dc17b3a5c55",
+    "reviewer": "independent routing reviewer"
+  },
+  "family:routing:piping-route": {
+    "verdict": "needs_fix",
+    "findings": [
+      {
+        "field": "setup / saved_observations / driving_edit / recompute / restore",
+        "severity": "P2",
+        "issue": "The steps author an oracle fixture and mention offline conversion but never actually convert it, open the converted artifact in the target application, or identify that artifact as the edit/rebuild/restore target. The sequence could pass on the original fixture without demonstrating a live converted result.",
+        "suggested_fix": "Specify source save and baseline measurement, donor-free offline source-to-target conversion, then open the revision- and hash-identified converted output in a fresh target-application process between healthy controls. Perform saved/reopened measurements, driving edit, rebuild, suppression cycle and restore on that converted output, comparing against source and controls."
+      },
+      {
+        "field": "saved_observations / reopened_observations / recompute / restore",
+        "severity": "P2",
+        "issue": "The observations request coordinates, length, section, orientation, volume and centre of mass but provide no numeric tolerances; 'justified tolerance' does not define a pass/fail threshold. The edit/restore formulas also lack acceptance tolerances.",
+        "suggested_fix": "Declare numeric tolerances, units and baselines before capture; record actual before/after/restored values and compare with an independent source or healthy control. The measurement definitions below are proposed starting thresholds, not measured precision or established vendor behavior."
+      },
+      {
+        "field": "evidence.proposed / unresolved_questions",
+        "severity": "P3",
+        "issue": "The repeated claim that PR 644 is open is not supported by the supplied PR snapshot: /tmp/recipe-context/pr644.json contains title, body, files and headRefName but no state or observation time. Its body and diff support discovery/generation, not its current open state or per-scope classification.",
+        "suggested_fix": "Recheck PR 644 state against a timestamped live source before calling it open, or say its state is unverified and cite the snapshot only for its described content. Do not infer individual classifications from aggregate counts."
+      }
+    ],
+    "measurement_definitions": [
+      {
+        "quantity": "route endpoints, tangent lengths, bend radius, cross-section dimensions and cut/centreline length",
+        "unit": "mm",
+        "tolerance": "absolute 0.001 mm",
+        "notes": "Proposed, not measured; compare output with source/control at matching state and compare edit/restore with specified expected values."
+      },
+      {
+        "quantity": "body centre of mass XYZ where bodies exist",
+        "unit": "mm",
+        "tolerance": "absolute 0.001 mm per coordinate",
+        "notes": "Proposed; compare corresponding source and converted bodies."
+      },
+      {
+        "quantity": "body volume where bodies exist",
+        "unit": "mm^3",
+        "tolerance": "absolute difference <= max(0.001 mm^3, 0.000001 times the source volume)",
+        "notes": "Proposed; compare matching bodies and record source/output values."
+      },
+      {
+        "quantity": "fitting/section orientation angle",
+        "unit": "degree",
+        "tolerance": "absolute 0.01 degree",
+        "notes": "Proposed; compare corresponding source and output directions in the same frame."
+      },
+      {
+        "quantity": "body and connected-end counts",
+        "unit": "count",
+        "tolerance": "0",
+        "notes": "Proposed exact comparison where applicable; separately compare owner, port/pin IDs, order, references, suppression, diagnostics and topology exactly."
+      }
+    ]
+  },
+  "family:routing:flexible-tubing-route": {
+    "verdict": "needs_fix",
+    "findings": [
+      {
+        "field": "setup / saved_observations / driving_edit / recompute / restore",
+        "severity": "P2",
+        "issue": "The steps author an oracle fixture and mention offline conversion but never actually convert it, open the converted artifact in the target application, or identify that artifact as the edit/rebuild/restore target. The sequence could pass on the original fixture without demonstrating a live converted result.",
+        "suggested_fix": "Specify source save and baseline measurement, donor-free offline source-to-target conversion, then open the revision- and hash-identified converted output in a fresh target-application process between healthy controls. Perform saved/reopened measurements, driving edit, rebuild, suppression cycle and restore on that converted output, comparing against source and controls."
+      },
+      {
+        "field": "saved_observations / reopened_observations / recompute / restore",
+        "severity": "P2",
+        "issue": "The observations request coordinates, length, section, orientation, volume and centre of mass but provide no numeric tolerances; 'justified tolerance' does not define a pass/fail threshold. The edit/restore formulas also lack acceptance tolerances.",
+        "suggested_fix": "Declare numeric tolerances, units and baselines before capture; record actual before/after/restored values and compare with an independent source or healthy control. The measurement definitions below are proposed starting thresholds, not measured precision or established vendor behavior."
+      },
+      {
+        "field": "evidence.proposed / unresolved_questions",
+        "severity": "P3",
+        "issue": "The repeated claim that PR 644 is open is not supported by the supplied PR snapshot: /tmp/recipe-context/pr644.json contains title, body, files and headRefName but no state or observation time. Its body and diff support discovery/generation, not its current open state or per-scope classification.",
+        "suggested_fix": "Recheck PR 644 state against a timestamped live source before calling it open, or say its state is unverified and cite the snapshot only for its described content. Do not infer individual classifications from aggregate counts."
+      }
+    ],
+    "measurement_definitions": [
+      {
+        "quantity": "route endpoints, tangent lengths, bend radius, cross-section dimensions and cut/centreline length",
+        "unit": "mm",
+        "tolerance": "absolute 0.001 mm",
+        "notes": "Proposed, not measured; compare output with source/control at matching state and compare edit/restore with specified expected values."
+      },
+      {
+        "quantity": "body centre of mass XYZ where bodies exist",
+        "unit": "mm",
+        "tolerance": "absolute 0.001 mm per coordinate",
+        "notes": "Proposed; compare corresponding source and converted bodies."
+      },
+      {
+        "quantity": "body volume where bodies exist",
+        "unit": "mm^3",
+        "tolerance": "absolute difference <= max(0.001 mm^3, 0.000001 times the source volume)",
+        "notes": "Proposed; compare matching bodies and record source/output values."
+      },
+      {
+        "quantity": "fitting/section orientation angle",
+        "unit": "degree",
+        "tolerance": "absolute 0.01 degree",
+        "notes": "Proposed; compare corresponding source and output directions in the same frame."
+      },
+      {
+        "quantity": "body and connected-end counts",
+        "unit": "count",
+        "tolerance": "0",
+        "notes": "Proposed exact comparison where applicable; separately compare owner, port/pin IDs, order, references, suppression, diagnostics and topology exactly."
+      }
+    ]
+  },
+  "family:routing:electrical-wire-route": {
+    "verdict": "needs_fix",
+    "findings": [
+      {
+        "field": "setup / saved_observations / driving_edit / recompute / restore",
+        "severity": "P2",
+        "issue": "The steps author an oracle fixture and mention offline conversion but never actually convert it, open the converted artifact in the target application, or identify that artifact as the edit/rebuild/restore target. The sequence could pass on the original fixture without demonstrating a live converted result.",
+        "suggested_fix": "Specify source save and baseline measurement, donor-free offline source-to-target conversion, then open the revision- and hash-identified converted output in a fresh target-application process between healthy controls. Perform saved/reopened measurements, driving edit, rebuild, suppression cycle and restore on that converted output, comparing against source and controls."
+      },
+      {
+        "field": "saved_observations / reopened_observations / recompute / restore",
+        "severity": "P2",
+        "issue": "The observations request coordinates, length, section, orientation, volume and centre of mass but provide no numeric tolerances; 'justified tolerance' does not define a pass/fail threshold. The edit/restore formulas also lack acceptance tolerances.",
+        "suggested_fix": "Declare numeric tolerances, units and baselines before capture; record actual before/after/restored values and compare with an independent source or healthy control. The measurement definitions below are proposed starting thresholds, not measured precision or established vendor behavior."
+      },
+      {
+        "field": "evidence.proposed / unresolved_questions",
+        "severity": "P3",
+        "issue": "The repeated claim that PR 644 is open is not supported by the supplied PR snapshot: /tmp/recipe-context/pr644.json contains title, body, files and headRefName but no state or observation time. Its body and diff support discovery/generation, not its current open state or per-scope classification.",
+        "suggested_fix": "Recheck PR 644 state against a timestamped live source before calling it open, or say its state is unverified and cite the snapshot only for its described content. Do not infer individual classifications from aggregate counts."
+      }
+    ],
+    "measurement_definitions": [
+      {
+        "quantity": "route endpoints, tangent lengths, bend radius, cross-section dimensions and cut/centreline length",
+        "unit": "mm",
+        "tolerance": "absolute 0.001 mm",
+        "notes": "Proposed, not measured; compare output with source/control at matching state and compare edit/restore with specified expected values."
+      },
+      {
+        "quantity": "body centre of mass XYZ where bodies exist",
+        "unit": "mm",
+        "tolerance": "absolute 0.001 mm per coordinate",
+        "notes": "Proposed; compare corresponding source and converted bodies."
+      },
+      {
+        "quantity": "body volume where bodies exist",
+        "unit": "mm^3",
+        "tolerance": "absolute difference <= max(0.001 mm^3, 0.000001 times the source volume)",
+        "notes": "Proposed; compare matching bodies and record source/output values."
+      },
+      {
+        "quantity": "fitting/section orientation angle",
+        "unit": "degree",
+        "tolerance": "absolute 0.01 degree",
+        "notes": "Proposed; compare corresponding source and output directions in the same frame."
+      },
+      {
+        "quantity": "body and connected-end counts",
+        "unit": "count",
+        "tolerance": "0",
+        "notes": "Proposed exact comparison where applicable; separately compare owner, port/pin IDs, order, references, suppression, diagnostics and topology exactly."
+      }
+    ]
+  },
+  "family:routing:cable-route": {
+    "verdict": "needs_fix",
+    "findings": [
+      {
+        "field": "setup / saved_observations / driving_edit / recompute / restore",
+        "severity": "P2",
+        "issue": "The steps author an oracle fixture and mention offline conversion but never actually convert it, open the converted artifact in the target application, or identify that artifact as the edit/rebuild/restore target. The sequence could pass on the original fixture without demonstrating a live converted result.",
+        "suggested_fix": "Specify source save and baseline measurement, donor-free offline source-to-target conversion, then open the revision- and hash-identified converted output in a fresh target-application process between healthy controls. Perform saved/reopened measurements, driving edit, rebuild, suppression cycle and restore on that converted output, comparing against source and controls."
+      },
+      {
+        "field": "saved_observations / reopened_observations / recompute / restore",
+        "severity": "P2",
+        "issue": "The observations request coordinates, length, section, orientation, volume and centre of mass but provide no numeric tolerances; 'justified tolerance' does not define a pass/fail threshold. The edit/restore formulas also lack acceptance tolerances.",
+        "suggested_fix": "Declare numeric tolerances, units and baselines before capture; record actual before/after/restored values and compare with an independent source or healthy control. The measurement definitions below are proposed starting thresholds, not measured precision or established vendor behavior."
+      },
+      {
+        "field": "evidence.proposed / unresolved_questions",
+        "severity": "P3",
+        "issue": "The repeated claim that PR 644 is open is not supported by the supplied PR snapshot: /tmp/recipe-context/pr644.json contains title, body, files and headRefName but no state or observation time. Its body and diff support discovery/generation, not its current open state or per-scope classification.",
+        "suggested_fix": "Recheck PR 644 state against a timestamped live source before calling it open, or say its state is unverified and cite the snapshot only for its described content. Do not infer individual classifications from aggregate counts."
+      }
+    ],
+    "measurement_definitions": [
+      {
+        "quantity": "route endpoints, tangent lengths, bend radius, cross-section dimensions and cut/centreline length",
+        "unit": "mm",
+        "tolerance": "absolute 0.001 mm",
+        "notes": "Proposed, not measured; compare output with source/control at matching state and compare edit/restore with specified expected values."
+      },
+      {
+        "quantity": "body centre of mass XYZ where bodies exist",
+        "unit": "mm",
+        "tolerance": "absolute 0.001 mm per coordinate",
+        "notes": "Proposed; compare corresponding source and converted bodies."
+      },
+      {
+        "quantity": "body volume where bodies exist",
+        "unit": "mm^3",
+        "tolerance": "absolute difference <= max(0.001 mm^3, 0.000001 times the source volume)",
+        "notes": "Proposed; compare matching bodies and record source/output values."
+      },
+      {
+        "quantity": "fitting/section orientation angle",
+        "unit": "degree",
+        "tolerance": "absolute 0.01 degree",
+        "notes": "Proposed; compare corresponding source and output directions in the same frame."
+      },
+      {
+        "quantity": "body and connected-end counts",
+        "unit": "count",
+        "tolerance": "0",
+        "notes": "Proposed exact comparison where applicable; separately compare owner, port/pin IDs, order, references, suppression, diagnostics and topology exactly."
+      }
+    ]
+  },
+  "family:routing:cable-tray-route": {
+    "verdict": "needs_fix",
+    "findings": [
+      {
+        "field": "setup / saved_observations / driving_edit / recompute / restore",
+        "severity": "P2",
+        "issue": "The steps author an oracle fixture and mention offline conversion but never actually convert it, open the converted artifact in the target application, or identify that artifact as the edit/rebuild/restore target. The sequence could pass on the original fixture without demonstrating a live converted result.",
+        "suggested_fix": "Specify source save and baseline measurement, donor-free offline source-to-target conversion, then open the revision- and hash-identified converted output in a fresh target-application process between healthy controls. Perform saved/reopened measurements, driving edit, rebuild, suppression cycle and restore on that converted output, comparing against source and controls."
+      },
+      {
+        "field": "saved_observations / reopened_observations / recompute / restore",
+        "severity": "P2",
+        "issue": "The observations request coordinates, length, section, orientation, volume and centre of mass but provide no numeric tolerances; 'justified tolerance' does not define a pass/fail threshold. The edit/restore formulas also lack acceptance tolerances.",
+        "suggested_fix": "Declare numeric tolerances, units and baselines before capture; record actual before/after/restored values and compare with an independent source or healthy control. The measurement definitions below are proposed starting thresholds, not measured precision or established vendor behavior."
+      },
+      {
+        "field": "evidence.proposed / unresolved_questions",
+        "severity": "P3",
+        "issue": "The repeated claim that PR 644 is open is not supported by the supplied PR snapshot: /tmp/recipe-context/pr644.json contains title, body, files and headRefName but no state or observation time. Its body and diff support discovery/generation, not its current open state or per-scope classification.",
+        "suggested_fix": "Recheck PR 644 state against a timestamped live source before calling it open, or say its state is unverified and cite the snapshot only for its described content. Do not infer individual classifications from aggregate counts."
+      }
+    ],
+    "measurement_definitions": [
+      {
+        "quantity": "route endpoints, tangent lengths, bend radius, cross-section dimensions and cut/centreline length",
+        "unit": "mm",
+        "tolerance": "absolute 0.001 mm",
+        "notes": "Proposed, not measured; compare output with source/control at matching state and compare edit/restore with specified expected values."
+      },
+      {
+        "quantity": "body centre of mass XYZ where bodies exist",
+        "unit": "mm",
+        "tolerance": "absolute 0.001 mm per coordinate",
+        "notes": "Proposed; compare corresponding source and converted bodies."
+      },
+      {
+        "quantity": "body volume where bodies exist",
+        "unit": "mm^3",
+        "tolerance": "absolute difference <= max(0.001 mm^3, 0.000001 times the source volume)",
+        "notes": "Proposed; compare matching bodies and record source/output values."
+      },
+      {
+        "quantity": "fitting/section orientation angle",
+        "unit": "degree",
+        "tolerance": "absolute 0.01 degree",
+        "notes": "Proposed; compare corresponding source and output directions in the same frame."
+      },
+      {
+        "quantity": "body and connected-end counts",
+        "unit": "count",
+        "tolerance": "0",
+        "notes": "Proposed exact comparison where applicable; separately compare owner, port/pin IDs, order, references, suppression, diagnostics and topology exactly."
+      }
+    ]
+  },
+  "family:routing:ducting-route": {
+    "verdict": "needs_fix",
+    "findings": [
+      {
+        "field": "setup / saved_observations / driving_edit / recompute / restore",
+        "severity": "P2",
+        "issue": "The steps author an oracle fixture and mention offline conversion but never actually convert it, open the converted artifact in the target application, or identify that artifact as the edit/rebuild/restore target. The sequence could pass on the original fixture without demonstrating a live converted result.",
+        "suggested_fix": "Specify source save and baseline measurement, donor-free offline source-to-target conversion, then open the revision- and hash-identified converted output in a fresh target-application process between healthy controls. Perform saved/reopened measurements, driving edit, rebuild, suppression cycle and restore on that converted output, comparing against source and controls."
+      },
+      {
+        "field": "saved_observations / reopened_observations / recompute / restore",
+        "severity": "P2",
+        "issue": "The observations request coordinates, length, section, orientation, volume and centre of mass but provide no numeric tolerances; 'justified tolerance' does not define a pass/fail threshold. The edit/restore formulas also lack acceptance tolerances.",
+        "suggested_fix": "Declare numeric tolerances, units and baselines before capture; record actual before/after/restored values and compare with an independent source or healthy control. The measurement definitions below are proposed starting thresholds, not measured precision or established vendor behavior."
+      },
+      {
+        "field": "evidence.proposed / unresolved_questions",
+        "severity": "P3",
+        "issue": "The repeated claim that PR 644 is open is not supported by the supplied PR snapshot: /tmp/recipe-context/pr644.json contains title, body, files and headRefName but no state or observation time. Its body and diff support discovery/generation, not its current open state or per-scope classification.",
+        "suggested_fix": "Recheck PR 644 state against a timestamped live source before calling it open, or say its state is unverified and cite the snapshot only for its described content. Do not infer individual classifications from aggregate counts."
+      }
+    ],
+    "measurement_definitions": [
+      {
+        "quantity": "route endpoints, tangent lengths, bend radius, cross-section dimensions and cut/centreline length",
+        "unit": "mm",
+        "tolerance": "absolute 0.001 mm",
+        "notes": "Proposed, not measured; compare output with source/control at matching state and compare edit/restore with specified expected values."
+      },
+      {
+        "quantity": "body centre of mass XYZ where bodies exist",
+        "unit": "mm",
+        "tolerance": "absolute 0.001 mm per coordinate",
+        "notes": "Proposed; compare corresponding source and converted bodies."
+      },
+      {
+        "quantity": "body volume where bodies exist",
+        "unit": "mm^3",
+        "tolerance": "absolute difference <= max(0.001 mm^3, 0.000001 times the source volume)",
+        "notes": "Proposed; compare matching bodies and record source/output values."
+      },
+      {
+        "quantity": "fitting/section orientation angle",
+        "unit": "degree",
+        "tolerance": "absolute 0.01 degree",
+        "notes": "Proposed; compare corresponding source and output directions in the same frame."
+      },
+      {
+        "quantity": "body and connected-end counts",
+        "unit": "count",
+        "tolerance": "0",
+        "notes": "Proposed exact comparison where applicable; separately compare owner, port/pin IDs, order, references, suppression, diagnostics and topology exactly."
+      }
+    ]
+  },
+  "family:routing:trunking-route": {
+    "verdict": "needs_fix",
+    "findings": [
+      {
+        "field": "setup / saved_observations / driving_edit / recompute / restore",
+        "severity": "P2",
+        "issue": "The steps author an oracle fixture and mention offline conversion but never actually convert it, open the converted artifact in the target application, or identify that artifact as the edit/rebuild/restore target. The sequence could pass on the original fixture without demonstrating a live converted result.",
+        "suggested_fix": "Specify source save and baseline measurement, donor-free offline source-to-target conversion, then open the revision- and hash-identified converted output in a fresh target-application process between healthy controls. Perform saved/reopened measurements, driving edit, rebuild, suppression cycle and restore on that converted output, comparing against source and controls."
+      },
+      {
+        "field": "saved_observations / reopened_observations / recompute / restore",
+        "severity": "P2",
+        "issue": "The observations request coordinates, length, section, orientation, volume and centre of mass but provide no numeric tolerances; 'justified tolerance' does not define a pass/fail threshold. The edit/restore formulas also lack acceptance tolerances.",
+        "suggested_fix": "Declare numeric tolerances, units and baselines before capture; record actual before/after/restored values and compare with an independent source or healthy control. The measurement definitions below are proposed starting thresholds, not measured precision or established vendor behavior."
+      },
+      {
+        "field": "evidence.proposed / unresolved_questions",
+        "severity": "P3",
+        "issue": "The repeated claim that PR 644 is open is not supported by the supplied PR snapshot: /tmp/recipe-context/pr644.json contains title, body, files and headRefName but no state or observation time. Its body and diff support discovery/generation, not its current open state or per-scope classification.",
+        "suggested_fix": "Recheck PR 644 state against a timestamped live source before calling it open, or say its state is unverified and cite the snapshot only for its described content. Do not infer individual classifications from aggregate counts."
+      }
+    ],
+    "measurement_definitions": [
+      {
+        "quantity": "route endpoints, tangent lengths, bend radius, cross-section dimensions and cut/centreline length",
+        "unit": "mm",
+        "tolerance": "absolute 0.001 mm",
+        "notes": "Proposed, not measured; compare output with source/control at matching state and compare edit/restore with specified expected values."
+      },
+      {
+        "quantity": "body centre of mass XYZ where bodies exist",
+        "unit": "mm",
+        "tolerance": "absolute 0.001 mm per coordinate",
+        "notes": "Proposed; compare corresponding source and converted bodies."
+      },
+      {
+        "quantity": "body volume where bodies exist",
+        "unit": "mm^3",
+        "tolerance": "absolute difference <= max(0.001 mm^3, 0.000001 times the source volume)",
+        "notes": "Proposed; compare matching bodies and record source/output values."
+      },
+      {
+        "quantity": "fitting/section orientation angle",
+        "unit": "degree",
+        "tolerance": "absolute 0.01 degree",
+        "notes": "Proposed; compare corresponding source and output directions in the same frame."
+      },
+      {
+        "quantity": "body and connected-end counts",
+        "unit": "count",
+        "tolerance": "0",
+        "notes": "Proposed exact comparison where applicable; separately compare owner, port/pin IDs, order, references, suppression, diagnostics and topology exactly."
+      }
+    ]
+  },
+  "family:routing:conduit-route": {
+    "verdict": "needs_fix",
+    "findings": [
+      {
+        "field": "setup / saved_observations / driving_edit / recompute / restore",
+        "severity": "P2",
+        "issue": "The steps author an oracle fixture and mention offline conversion but never actually convert it, open the converted artifact in the target application, or identify that artifact as the edit/rebuild/restore target. The sequence could pass on the original fixture without demonstrating a live converted result.",
+        "suggested_fix": "Specify source save and baseline measurement, donor-free offline source-to-target conversion, then open the revision- and hash-identified converted output in a fresh target-application process between healthy controls. Perform saved/reopened measurements, driving edit, rebuild, suppression cycle and restore on that converted output, comparing against source and controls."
+      },
+      {
+        "field": "saved_observations / reopened_observations / recompute / restore",
+        "severity": "P2",
+        "issue": "The observations request coordinates, length, section, orientation, volume and centre of mass but provide no numeric tolerances; 'justified tolerance' does not define a pass/fail threshold. The edit/restore formulas also lack acceptance tolerances.",
+        "suggested_fix": "Declare numeric tolerances, units and baselines before capture; record actual before/after/restored values and compare with an independent source or healthy control. The measurement definitions below are proposed starting thresholds, not measured precision or established vendor behavior."
+      },
+      {
+        "field": "evidence.proposed / unresolved_questions",
+        "severity": "P3",
+        "issue": "The repeated claim that PR 644 is open is not supported by the supplied PR snapshot: /tmp/recipe-context/pr644.json contains title, body, files and headRefName but no state or observation time. Its body and diff support discovery/generation, not its current open state or per-scope classification.",
+        "suggested_fix": "Recheck PR 644 state against a timestamped live source before calling it open, or say its state is unverified and cite the snapshot only for its described content. Do not infer individual classifications from aggregate counts."
+      }
+    ],
+    "measurement_definitions": [
+      {
+        "quantity": "route endpoints, tangent lengths, bend radius, cross-section dimensions and cut/centreline length",
+        "unit": "mm",
+        "tolerance": "absolute 0.001 mm",
+        "notes": "Proposed, not measured; compare output with source/control at matching state and compare edit/restore with specified expected values."
+      },
+      {
+        "quantity": "body centre of mass XYZ where bodies exist",
+        "unit": "mm",
+        "tolerance": "absolute 0.001 mm per coordinate",
+        "notes": "Proposed; compare corresponding source and converted bodies."
+      },
+      {
+        "quantity": "body volume where bodies exist",
+        "unit": "mm^3",
+        "tolerance": "absolute difference <= max(0.001 mm^3, 0.000001 times the source volume)",
+        "notes": "Proposed; compare matching bodies and record source/output values."
+      },
+      {
+        "quantity": "fitting/section orientation angle",
+        "unit": "degree",
+        "tolerance": "absolute 0.01 degree",
+        "notes": "Proposed; compare corresponding source and output directions in the same frame."
+      },
+      {
+        "quantity": "body and connected-end counts",
+        "unit": "count",
+        "tolerance": "0",
+        "notes": "Proposed exact comparison where applicable; separately compare owner, port/pin IDs, order, references, suppression, diagnostics and topology exactly."
+      }
+    ]
+  },
+  "family:routing:ribbon-cable-route": {
+    "verdict": "needs_fix",
+    "findings": [
+      {
+        "field": "setup / saved_observations / driving_edit / recompute / restore",
+        "severity": "P2",
+        "issue": "The steps author an oracle fixture and mention offline conversion but never actually convert it, open the converted artifact in the target application, or identify that artifact as the edit/rebuild/restore target. The sequence could pass on the original fixture without demonstrating a live converted result.",
+        "suggested_fix": "Specify source save and baseline measurement, donor-free offline source-to-target conversion, then open the revision- and hash-identified converted output in a fresh target-application process between healthy controls. Perform saved/reopened measurements, driving edit, rebuild, suppression cycle and restore on that converted output, comparing against source and controls."
+      },
+      {
+        "field": "saved_observations / reopened_observations / recompute / restore",
+        "severity": "P2",
+        "issue": "The observations request coordinates, length, section, orientation, volume and centre of mass but provide no numeric tolerances; 'justified tolerance' does not define a pass/fail threshold. The edit/restore formulas also lack acceptance tolerances.",
+        "suggested_fix": "Declare numeric tolerances, units and baselines before capture; record actual before/after/restored values and compare with an independent source or healthy control. The measurement definitions below are proposed starting thresholds, not measured precision or established vendor behavior."
+      },
+      {
+        "field": "evidence.proposed / unresolved_questions",
+        "severity": "P3",
+        "issue": "The repeated claim that PR 644 is open is not supported by the supplied PR snapshot: /tmp/recipe-context/pr644.json contains title, body, files and headRefName but no state or observation time. Its body and diff support discovery/generation, not its current open state or per-scope classification.",
+        "suggested_fix": "Recheck PR 644 state against a timestamped live source before calling it open, or say its state is unverified and cite the snapshot only for its described content. Do not infer individual classifications from aggregate counts."
+      }
+    ],
+    "measurement_definitions": [
+      {
+        "quantity": "route endpoints, tangent lengths, bend radius, cross-section dimensions and cut/centreline length",
+        "unit": "mm",
+        "tolerance": "absolute 0.001 mm",
+        "notes": "Proposed, not measured; compare output with source/control at matching state and compare edit/restore with specified expected values."
+      },
+      {
+        "quantity": "body centre of mass XYZ where bodies exist",
+        "unit": "mm",
+        "tolerance": "absolute 0.001 mm per coordinate",
+        "notes": "Proposed; compare corresponding source and converted bodies."
+      },
+      {
+        "quantity": "body volume where bodies exist",
+        "unit": "mm^3",
+        "tolerance": "absolute difference <= max(0.001 mm^3, 0.000001 times the source volume)",
+        "notes": "Proposed; compare matching bodies and record source/output values."
+      },
+      {
+        "quantity": "fitting/section orientation angle",
+        "unit": "degree",
+        "tolerance": "absolute 0.01 degree",
+        "notes": "Proposed; compare corresponding source and output directions in the same frame."
+      },
+      {
+        "quantity": "body and connected-end counts",
+        "unit": "count",
+        "tolerance": "0",
+        "notes": "Proposed exact comparison where applicable; separately compare owner, port/pin IDs, order, references, suppression, diagnostics and topology exactly."
+      }
+    ]
+  },
+  "family:routing:flex-cable-route": {
+    "verdict": "needs_fix",
+    "findings": [
+      {
+        "field": "setup / saved_observations / driving_edit / recompute / restore",
+        "severity": "P2",
+        "issue": "The steps author an oracle fixture and mention offline conversion but never actually convert it, open the converted artifact in the target application, or identify that artifact as the edit/rebuild/restore target. The sequence could pass on the original fixture without demonstrating a live converted result.",
+        "suggested_fix": "Specify source save and baseline measurement, donor-free offline source-to-target conversion, then open the revision- and hash-identified converted output in a fresh target-application process between healthy controls. Perform saved/reopened measurements, driving edit, rebuild, suppression cycle and restore on that converted output, comparing against source and controls."
+      },
+      {
+        "field": "saved_observations / reopened_observations / recompute / restore",
+        "severity": "P2",
+        "issue": "The observations request coordinates, length, section, orientation, volume and centre of mass but provide no numeric tolerances; 'justified tolerance' does not define a pass/fail threshold. The edit/restore formulas also lack acceptance tolerances.",
+        "suggested_fix": "Declare numeric tolerances, units and baselines before capture; record actual before/after/restored values and compare with an independent source or healthy control. The measurement definitions below are proposed starting thresholds, not measured precision or established vendor behavior."
+      },
+      {
+        "field": "evidence.proposed / unresolved_questions",
+        "severity": "P3",
+        "issue": "The repeated claim that PR 644 is open is not supported by the supplied PR snapshot: /tmp/recipe-context/pr644.json contains title, body, files and headRefName but no state or observation time. Its body and diff support discovery/generation, not its current open state or per-scope classification.",
+        "suggested_fix": "Recheck PR 644 state against a timestamped live source before calling it open, or say its state is unverified and cite the snapshot only for its described content. Do not infer individual classifications from aggregate counts."
+      }
+    ],
+    "measurement_definitions": [
+      {
+        "quantity": "route endpoints, tangent lengths, bend radius, cross-section dimensions and cut/centreline length",
+        "unit": "mm",
+        "tolerance": "absolute 0.001 mm",
+        "notes": "Proposed, not measured; compare output with source/control at matching state and compare edit/restore with specified expected values."
+      },
+      {
+        "quantity": "body centre of mass XYZ where bodies exist",
+        "unit": "mm",
+        "tolerance": "absolute 0.001 mm per coordinate",
+        "notes": "Proposed; compare corresponding source and converted bodies."
+      },
+      {
+        "quantity": "body volume where bodies exist",
+        "unit": "mm^3",
+        "tolerance": "absolute difference <= max(0.001 mm^3, 0.000001 times the source volume)",
+        "notes": "Proposed; compare matching bodies and record source/output values."
+      },
+      {
+        "quantity": "fitting/section orientation angle",
+        "unit": "degree",
+        "tolerance": "absolute 0.01 degree",
+        "notes": "Proposed; compare corresponding source and output directions in the same frame."
+      },
+      {
+        "quantity": "body and connected-end counts",
+        "unit": "count",
+        "tolerance": "0",
+        "notes": "Proposed exact comparison where applicable; separately compare owner, port/pin IDs, order, references, suppression, diagnostics and topology exactly."
+      }
+    ]
+  },
+  "family:routing:user-defined-route": {
+    "verdict": "needs_fix",
+    "findings": [
+      {
+        "field": "setup / saved_observations / driving_edit / recompute / restore",
+        "severity": "P2",
+        "issue": "The steps author an oracle fixture and mention offline conversion but never actually convert it, open the converted artifact in the target application, or identify that artifact as the edit/rebuild/restore target. The sequence could pass on the original fixture without demonstrating a live converted result.",
+        "suggested_fix": "Specify source save and baseline measurement, donor-free offline source-to-target conversion, then open the revision- and hash-identified converted output in a fresh target-application process between healthy controls. Perform saved/reopened measurements, driving edit, rebuild, suppression cycle and restore on that converted output, comparing against source and controls."
+      },
+      {
+        "field": "saved_observations / reopened_observations / recompute / restore",
+        "severity": "P2",
+        "issue": "The observations request coordinates, length, section, orientation, volume and centre of mass but provide no numeric tolerances; 'justified tolerance' does not define a pass/fail threshold. The edit/restore formulas also lack acceptance tolerances.",
+        "suggested_fix": "Declare numeric tolerances, units and baselines before capture; record actual before/after/restored values and compare with an independent source or healthy control. The measurement definitions below are proposed starting thresholds, not measured precision or established vendor behavior."
+      },
+      {
+        "field": "evidence.proposed / unresolved_questions",
+        "severity": "P3",
+        "issue": "The repeated claim that PR 644 is open is not supported by the supplied PR snapshot: /tmp/recipe-context/pr644.json contains title, body, files and headRefName but no state or observation time. Its body and diff support discovery/generation, not its current open state or per-scope classification.",
+        "suggested_fix": "Recheck PR 644 state against a timestamped live source before calling it open, or say its state is unverified and cite the snapshot only for its described content. Do not infer individual classifications from aggregate counts."
+      },
+      {
+        "field": "setup / saved_observations",
+        "severity": "P2",
+        "issue": "The fixture calls for a named custom class 'with custom property' but does not specify a property name, type or value. Merely recording 'property' cannot establish whether that custom property survives conversion.",
+        "suggested_fix": "Choose a reproducible, independently authored custom property name, type and nonempty value in the setup and require exact comparison of that class and property before/after save, reopen, edit and restore."
+      }
+    ],
+    "measurement_definitions": [
+      {
+        "quantity": "route endpoints, tangent lengths, bend radius, cross-section dimensions and cut/centreline length",
+        "unit": "mm",
+        "tolerance": "absolute 0.001 mm",
+        "notes": "Proposed, not measured; compare output with source/control at matching state and compare edit/restore with specified expected values."
+      },
+      {
+        "quantity": "body centre of mass XYZ where bodies exist",
+        "unit": "mm",
+        "tolerance": "absolute 0.001 mm per coordinate",
+        "notes": "Proposed; compare corresponding source and converted bodies."
+      },
+      {
+        "quantity": "body volume where bodies exist",
+        "unit": "mm^3",
+        "tolerance": "absolute difference <= max(0.001 mm^3, 0.000001 times the source volume)",
+        "notes": "Proposed; compare matching bodies and record source/output values."
+      },
+      {
+        "quantity": "fitting/section orientation angle",
+        "unit": "degree",
+        "tolerance": "absolute 0.01 degree",
+        "notes": "Proposed; compare corresponding source and output directions in the same frame."
+      },
+      {
+        "quantity": "body and connected-end counts",
+        "unit": "count",
+        "tolerance": "0",
+        "notes": "Proposed exact comparison where applicable; separately compare owner, port/pin IDs, order, references, suppression, diagnostics and topology exactly."
+      }
+    ]
+  },
+  "family:routing:connection-point": {
+    "verdict": "needs_fix",
+    "findings": [
+      {
+        "field": "setup / saved_observations / driving_edit / recompute / restore",
+        "severity": "P2",
+        "issue": "The steps author an oracle fixture and mention offline conversion but never actually convert it, open the converted artifact in the target application, or identify that artifact as the edit/rebuild/restore target. The sequence could pass on the original fixture without demonstrating a live converted result.",
+        "suggested_fix": "Specify source save and baseline measurement, donor-free offline source-to-target conversion, then open the revision- and hash-identified converted output in a fresh target-application process between healthy controls. Perform saved/reopened measurements, driving edit, rebuild, suppression cycle and restore on that converted output, comparing against source and controls."
+      },
+      {
+        "field": "saved_observations / reopened_observations / recompute / restore",
+        "severity": "P2",
+        "issue": "The observations request coordinates, length, section, orientation, volume and centre of mass but provide no numeric tolerances; 'justified tolerance' does not define a pass/fail threshold. The edit/restore formulas also lack acceptance tolerances.",
+        "suggested_fix": "Declare numeric tolerances, units and baselines before capture; record actual before/after/restored values and compare with an independent source or healthy control. The measurement definitions below are proposed starting thresholds, not measured precision or established vendor behavior."
+      },
+      {
+        "field": "evidence.proposed / unresolved_questions",
+        "severity": "P3",
+        "issue": "The repeated claim that PR 644 is open is not supported by the supplied PR snapshot: /tmp/recipe-context/pr644.json contains title, body, files and headRefName but no state or observation time. Its body and diff support discovery/generation, not its current open state or per-scope classification.",
+        "suggested_fix": "Recheck PR 644 state against a timestamped live source before calling it open, or say its state is unverified and cite the snapshot only for its described content. Do not infer individual classifications from aggregate counts."
+      },
+      {
+        "field": "setup / controls / invalid / expected_refusal",
+        "severity": "P2",
+        "issue": "Context bend radius and port diameter are varied and the negative diameter is rejected, but the context route is only created 'where supported' and the setup never binds either control to actual fixture geometry. A point-only fixture could ignore the invalid dimension while still appearing healthy.",
+        "suggested_fix": "Explicitly construct and dimension a connected context route and port from the controls and require validator refusal for the negative diameter, or define a point-owned structurally invalid case once ownership is resolved; compare with an otherwise identical valid point and assert no mutation/output."
+      }
+    ],
+    "measurement_definitions": [
+      {
+        "quantity": "point XYZ and carrier offset",
+        "unit": "mm",
+        "tolerance": "absolute 0.001 mm",
+        "notes": "Proposed, not measured; compare output with source/control at matching state and compare edit/restore with specified expected values."
+      },
+      {
+        "quantity": "body centre of mass XYZ where bodies exist",
+        "unit": "mm",
+        "tolerance": "absolute 0.001 mm per coordinate",
+        "notes": "Proposed; compare corresponding source and converted bodies."
+      },
+      {
+        "quantity": "body volume where bodies exist",
+        "unit": "mm^3",
+        "tolerance": "absolute difference <= max(0.001 mm^3, 0.000001 times the source volume)",
+        "notes": "Proposed; compare matching bodies and record source/output values."
+      },
+      {
+        "quantity": "point direction angle relative to owner",
+        "unit": "degree",
+        "tolerance": "absolute 0.01 degree",
+        "notes": "Proposed; compare corresponding source and output directions in the same frame."
+      },
+      {
+        "quantity": "body and connected-end counts",
+        "unit": "count",
+        "tolerance": "0",
+        "notes": "Proposed exact comparison where applicable; separately compare owner, port/pin IDs, order, references, suppression, diagnostics and topology exactly."
+      }
+    ]
+  },
+  "family:routing:route-point": {
+    "verdict": "needs_fix",
+    "findings": [
+      {
+        "field": "setup / saved_observations / driving_edit / recompute / restore",
+        "severity": "P2",
+        "issue": "The steps author an oracle fixture and mention offline conversion but never actually convert it, open the converted artifact in the target application, or identify that artifact as the edit/rebuild/restore target. The sequence could pass on the original fixture without demonstrating a live converted result.",
+        "suggested_fix": "Specify source save and baseline measurement, donor-free offline source-to-target conversion, then open the revision- and hash-identified converted output in a fresh target-application process between healthy controls. Perform saved/reopened measurements, driving edit, rebuild, suppression cycle and restore on that converted output, comparing against source and controls."
+      },
+      {
+        "field": "saved_observations / reopened_observations / recompute / restore",
+        "severity": "P2",
+        "issue": "The observations request coordinates, length, section, orientation, volume and centre of mass but provide no numeric tolerances; 'justified tolerance' does not define a pass/fail threshold. The edit/restore formulas also lack acceptance tolerances.",
+        "suggested_fix": "Declare numeric tolerances, units and baselines before capture; record actual before/after/restored values and compare with an independent source or healthy control. The measurement definitions below are proposed starting thresholds, not measured precision or established vendor behavior."
+      },
+      {
+        "field": "evidence.proposed / unresolved_questions",
+        "severity": "P3",
+        "issue": "The repeated claim that PR 644 is open is not supported by the supplied PR snapshot: /tmp/recipe-context/pr644.json contains title, body, files and headRefName but no state or observation time. Its body and diff support discovery/generation, not its current open state or per-scope classification.",
+        "suggested_fix": "Recheck PR 644 state against a timestamped live source before calling it open, or say its state is unverified and cite the snapshot only for its described content. Do not infer individual classifications from aggregate counts."
+      },
+      {
+        "field": "setup / controls / invalid / expected_refusal",
+        "severity": "P2",
+        "issue": "Context bend radius and port diameter are varied and the negative diameter is rejected, but the context route is only created 'where supported' and the setup never binds either control to actual fixture geometry. A point-only fixture could ignore the invalid dimension while still appearing healthy.",
+        "suggested_fix": "Explicitly construct and dimension a connected context route and port from the controls and require validator refusal for the negative diameter, or define a point-owned structurally invalid case once ownership is resolved; compare with an otherwise identical valid point and assert no mutation/output."
+      }
+    ],
+    "measurement_definitions": [
+      {
+        "quantity": "point XYZ and carrier offset",
+        "unit": "mm",
+        "tolerance": "absolute 0.001 mm",
+        "notes": "Proposed, not measured; compare output with source/control at matching state and compare edit/restore with specified expected values."
+      },
+      {
+        "quantity": "body centre of mass XYZ where bodies exist",
+        "unit": "mm",
+        "tolerance": "absolute 0.001 mm per coordinate",
+        "notes": "Proposed; compare corresponding source and converted bodies."
+      },
+      {
+        "quantity": "body volume where bodies exist",
+        "unit": "mm^3",
+        "tolerance": "absolute difference <= max(0.001 mm^3, 0.000001 times the source volume)",
+        "notes": "Proposed; compare matching bodies and record source/output values."
+      },
+      {
+        "quantity": "point direction angle relative to owner",
+        "unit": "degree",
+        "tolerance": "absolute 0.01 degree",
+        "notes": "Proposed; compare corresponding source and output directions in the same frame."
+      },
+      {
+        "quantity": "body and connected-end counts",
+        "unit": "count",
+        "tolerance": "0",
+        "notes": "Proposed exact comparison where applicable; separately compare owner, port/pin IDs, order, references, suppression, diagnostics and topology exactly."
+      }
+    ]
+  },
+  "family:routing:route-fitting": {
+    "verdict": "needs_fix",
+    "findings": [
+      {
+        "field": "setup / saved_observations / driving_edit / recompute / restore",
+        "severity": "P2",
+        "issue": "The steps author an oracle fixture and mention offline conversion but never actually convert it, open the converted artifact in the target application, or identify that artifact as the edit/rebuild/restore target. The sequence could pass on the original fixture without demonstrating a live converted result.",
+        "suggested_fix": "Specify source save and baseline measurement, donor-free offline source-to-target conversion, then open the revision- and hash-identified converted output in a fresh target-application process between healthy controls. Perform saved/reopened measurements, driving edit, rebuild, suppression cycle and restore on that converted output, comparing against source and controls."
+      },
+      {
+        "field": "saved_observations / reopened_observations / recompute / restore",
+        "severity": "P2",
+        "issue": "The observations request coordinates, length, section, orientation, volume and centre of mass but provide no numeric tolerances; 'justified tolerance' does not define a pass/fail threshold. The edit/restore formulas also lack acceptance tolerances.",
+        "suggested_fix": "Declare numeric tolerances, units and baselines before capture; record actual before/after/restored values and compare with an independent source or healthy control. The measurement definitions below are proposed starting thresholds, not measured precision or established vendor behavior."
+      },
+      {
+        "field": "evidence.proposed / unresolved_questions",
+        "severity": "P3",
+        "issue": "The repeated claim that PR 644 is open is not supported by the supplied PR snapshot: /tmp/recipe-context/pr644.json contains title, body, files and headRefName but no state or observation time. Its body and diff support discovery/generation, not its current open state or per-scope classification.",
+        "suggested_fix": "Recheck PR 644 state against a timestamped live source before calling it open, or say its state is unverified and cite the snapshot only for its described content. Do not infer individual classifications from aggregate counts."
+      },
+      {
+        "field": "driving_edit / recompute / restore",
+        "severity": "P2",
+        "issue": "The driving edit checks route endpoint and length only; it gives no before/after/restored positions or orientation for the fitting's two ports, so a detached, stale or incorrectly oriented fitting could pass the numerical check.",
+        "suggested_fix": "For the specified movable geometry compare fitting port centres initially at (L,0,0) and (L+R,R,0), after edit at (L+11,0,0) and (L+R+11,R,0), and restored at their originals, with port direction and connectivity checks; mark these expectations proposed and conditional on the constraints."
+      }
+    ],
+    "measurement_definitions": [
+      {
+        "quantity": "route endpoints, tangent lengths, bend radius, cross-section dimensions and cut/centreline length",
+        "unit": "mm",
+        "tolerance": "absolute 0.001 mm",
+        "notes": "Proposed, not measured; compare output with source/control at matching state and compare edit/restore with specified expected values."
+      },
+      {
+        "quantity": "body centre of mass XYZ where bodies exist",
+        "unit": "mm",
+        "tolerance": "absolute 0.001 mm per coordinate",
+        "notes": "Proposed; compare corresponding source and converted bodies."
+      },
+      {
+        "quantity": "body volume where bodies exist",
+        "unit": "mm^3",
+        "tolerance": "absolute difference <= max(0.001 mm^3, 0.000001 times the source volume)",
+        "notes": "Proposed; compare matching bodies and record source/output values."
+      },
+      {
+        "quantity": "fitting/section orientation angle",
+        "unit": "degree",
+        "tolerance": "absolute 0.01 degree",
+        "notes": "Proposed; compare corresponding source and output directions in the same frame."
+      },
+      {
+        "quantity": "body and connected-end counts",
+        "unit": "count",
+        "tolerance": "0",
+        "notes": "Proposed exact comparison where applicable; separately compare owner, port/pin IDs, order, references, suppression, diagnostics and topology exactly."
+      },
+      {
+        "quantity": "fitting port-centre XYZ",
+        "unit": "mm",
+        "tolerance": "absolute 0.001 mm per coordinate",
+        "notes": "Proposed; compare each port against its state-specific source position and orientation."
+      }
+    ]
+  },
+  "family:routing:route-flattening": {
+    "verdict": "needs_fix",
+    "findings": [
+      {
+        "field": "setup / saved_observations / driving_edit / recompute / restore",
+        "severity": "P2",
+        "issue": "The steps author an oracle fixture and mention offline conversion but never actually convert it, open the converted artifact in the target application, or identify that artifact as the edit/rebuild/restore target. The sequence could pass on the original fixture without demonstrating a live converted result.",
+        "suggested_fix": "Specify source save and baseline measurement, donor-free offline source-to-target conversion, then open the revision- and hash-identified converted output in a fresh target-application process between healthy controls. Perform saved/reopened measurements, driving edit, rebuild, suppression cycle and restore on that converted output, comparing against source and controls."
+      },
+      {
+        "field": "saved_observations / reopened_observations / recompute / restore",
+        "severity": "P2",
+        "issue": "The observations request coordinates, length, section, orientation, volume and centre of mass but provide no numeric tolerances; 'justified tolerance' does not define a pass/fail threshold. The edit/restore formulas also lack acceptance tolerances.",
+        "suggested_fix": "Declare numeric tolerances, units and baselines before capture; record actual before/after/restored values and compare with an independent source or healthy control. The measurement definitions below are proposed starting thresholds, not measured precision or established vendor behavior."
+      },
+      {
+        "field": "evidence.proposed / unresolved_questions",
+        "severity": "P3",
+        "issue": "The repeated claim that PR 644 is open is not supported by the supplied PR snapshot: /tmp/recipe-context/pr644.json contains title, body, files and headRefName but no state or observation time. Its body and diff support discovery/generation, not its current open state or per-scope classification.",
+        "suggested_fix": "Recheck PR 644 state against a timestamped live source before calling it open, or say its state is unverified and cite the snapshot only for its described content. Do not infer individual classifications from aggregate counts."
+      },
+      {
+        "field": "recompute / restore",
+        "severity": "P2",
+        "issue": "Edit and restore predictions describe the 3D route endpoint and length but do not define checkable before/after/restored values or source comparisons for the flattened output itself. A stale flattened representation could go unnoticed.",
+        "suggested_fix": "Record flat length and connector/conductor identity in the source before and after the same edit, then compare the converted flat result before, after rebuild, after reopen and after restore to the corresponding source observations within a declared tolerance; do not assume flat length equals 3D length."
+      }
+    ],
+    "measurement_definitions": [
+      {
+        "quantity": "route endpoints, tangent lengths, bend radius, cross-section dimensions and cut/centreline length",
+        "unit": "mm",
+        "tolerance": "absolute 0.001 mm",
+        "notes": "Proposed, not measured; compare output with source/control at matching state and compare edit/restore with specified expected values."
+      },
+      {
+        "quantity": "body centre of mass XYZ where bodies exist",
+        "unit": "mm",
+        "tolerance": "absolute 0.001 mm per coordinate",
+        "notes": "Proposed; compare corresponding source and converted bodies."
+      },
+      {
+        "quantity": "body volume where bodies exist",
+        "unit": "mm^3",
+        "tolerance": "absolute difference <= max(0.001 mm^3, 0.000001 times the source volume)",
+        "notes": "Proposed; compare matching bodies and record source/output values."
+      },
+      {
+        "quantity": "fitting/section orientation angle",
+        "unit": "degree",
+        "tolerance": "absolute 0.01 degree",
+        "notes": "Proposed; compare corresponding source and output directions in the same frame."
+      },
+      {
+        "quantity": "body and connected-end counts",
+        "unit": "count",
+        "tolerance": "0",
+        "notes": "Proposed exact comparison where applicable; separately compare owner, port/pin IDs, order, references, suppression, diagnostics and topology exactly."
+      },
+      {
+        "quantity": "flattened route length",
+        "unit": "mm",
+        "tolerance": "absolute 0.001 mm",
+        "notes": "Proposed; match the source flat measurement at baseline, edited, reopened and restored states, without assuming equality with 3D length."
+      }
+    ]
+  }
+}

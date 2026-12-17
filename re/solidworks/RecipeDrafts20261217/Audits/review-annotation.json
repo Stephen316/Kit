@@ -1,0 +1,752 @@
+{
+  "_meta": {
+    "family": "family:annotation",
+    "reviewed_file": "/tmp/recipe-drafts/annotation.draft.json",
+    "inspected_revision": "218701b09e38ac8832d59273a0183dc17b3a5c55",
+    "reviewer": "independent annotation reviewer"
+  },
+  "family:annotation:model-items": {
+    "verdict": "needs_fix",
+    "findings": [
+      {
+        "field": "holdout",
+        "severity": "P1",
+        "issue": "The driver 61 is outside the 17–43 training interval, hence a linear extrapolation even though it is not a pairwise midpoint; this review forbids extrapolated holdouts.",
+        "suggested_fix": "Use a sealed in-range driver not equal to an example or pairwise midpoint, such as 37, and retain an independently unseen variant."
+      },
+      {
+        "field": "saved_observations, reopened_observations",
+        "severity": "P1",
+        "issue": "The draft gives no numeric quantities with units and tolerances for saved or reopened values and placement; qualitative 'different placement' and 'stale' are not repeatable pass/fail criteria.",
+        "suggested_fix": "Define object-specific readback, placement, unit conversion, rounding, visible text and association comparisons against the native control at save and fresh reopen; use the proposed measurement definitions."
+      },
+      {
+        "field": "driving_edit, recompute, restore",
+        "severity": "P1",
+        "issue": "The edit targets the 'source model' after opening the candidate without proving that linked model, assembly and drawing are the converted output rather than the original; before/after/restored numerical assertions are missing.",
+        "suggested_fix": "In the target application open and identify the converted drawing and linked converted files, change the converted model driver to 73 in the stated unit, rebuild/save, restore suppression and the original driver, then compare explicit before/after/restored values and associations with the separate native control."
+      },
+      {
+        "field": "examples, controls, holdout",
+        "severity": "P2",
+        "issue": "All examples change the driver and variant together, confounding numeric effects with association and formatting; qualitative variants such as alternate font and longer extensions are not reproducible.",
+        "suggested_fix": "Add independently authored one-factor pairs or ladders with exact font, extension, tolerance, text and placement settings, keeping the holdout sealed and untrained."
+      },
+      {
+        "field": "invalid, expected_refusal",
+        "severity": "P2",
+        "issue": "A negative dimension cannot necessarily be saved by the source application; the draft does not explain how this input reaches the converter or how to distinguish authoring failure from conversion refusal.",
+        "suggested_fix": "Define a malformed request or preflight boundary receiving -1, assert non-success and a diagnostic plus an unchanged pre-existing destination hash, and compare an in-range control that completes and saves."
+      },
+      {
+        "field": "setup",
+        "severity": "P2",
+        "issue": "The non-selected through-hole diameter and block dimensions are not all specified: a hole that is too large for a 17 mm-wide or 29 mm-high block will invalidate those cases. The 300 mm instruction applies to stock dimensions and does not itself define the hole diameter.",
+        "suggested_fix": "Specify a fixed hole diameter with positive clearance and explicit stock dimensions for each variant; confirm valid solids before capture."
+      },
+      {
+        "field": "setup",
+        "severity": "P2",
+        "issue": "A view normal to the hole does not establish that the depth dimension, parallel to the view direction, is visible as a model item.",
+        "suggested_fix": "Specify an appropriate additional or alternative view for depth and verify view ownership."
+      }
+    ],
+    "measurement_definitions": [
+      {
+        "quantity": "Imported model-item dimension value",
+        "unit": "mm",
+        "tolerance": 0.01,
+        "note": "Proposed threshold against paired native control at save, reopen, edited recompute and restored reopen, where applicable."
+      },
+      {
+        "quantity": "Sheet-space annotation anchor or relevant endpoint difference against paired native control",
+        "unit": "mm",
+        "tolerance": 0.01,
+        "note": "Use the same sheet origin, scale and coordinate system; compare at each lifecycle stage."
+      },
+      {
+        "quantity": "Expected annotation count, attachment/member identity, visible text and native error count",
+        "unit": "count",
+        "tolerance": 0,
+        "note": "Require exact text, ordered identity and state equality; missing or invisible annotations fail."
+      }
+    ]
+  },
+  "family:annotation:linear-drawing-dimension": {
+    "verdict": "needs_fix",
+    "findings": [
+      {
+        "field": "holdout",
+        "severity": "P1",
+        "issue": "The driver 61 is outside the 17–43 training interval, hence a linear extrapolation even though it is not a pairwise midpoint; this review forbids extrapolated holdouts.",
+        "suggested_fix": "Use a sealed in-range driver not equal to an example or pairwise midpoint, such as 37, and retain an independently unseen variant."
+      },
+      {
+        "field": "saved_observations, reopened_observations",
+        "severity": "P1",
+        "issue": "The draft gives no numeric quantities with units and tolerances for saved or reopened values and placement; qualitative 'different placement' and 'stale' are not repeatable pass/fail criteria.",
+        "suggested_fix": "Define object-specific readback, placement, unit conversion, rounding, visible text and association comparisons against the native control at save and fresh reopen; use the proposed measurement definitions."
+      },
+      {
+        "field": "driving_edit, recompute, restore",
+        "severity": "P1",
+        "issue": "The edit targets the 'source model' after opening the candidate without proving that linked model, assembly and drawing are the converted output rather than the original; before/after/restored numerical assertions are missing.",
+        "suggested_fix": "In the target application open and identify the converted drawing and linked converted files, change the converted model driver to 73 in the stated unit, rebuild/save, restore suppression and the original driver, then compare explicit before/after/restored values and associations with the separate native control."
+      },
+      {
+        "field": "examples, controls, holdout",
+        "severity": "P2",
+        "issue": "All examples change the driver and variant together, confounding numeric effects with association and formatting; qualitative variants such as alternate font and longer extensions are not reproducible.",
+        "suggested_fix": "Add independently authored one-factor pairs or ladders with exact font, extension, tolerance, text and placement settings, keeping the holdout sealed and untrained."
+      },
+      {
+        "field": "invalid, expected_refusal",
+        "severity": "P2",
+        "issue": "A negative dimension cannot necessarily be saved by the source application; the draft does not explain how this input reaches the converter or how to distinguish authoring failure from conversion refusal.",
+        "suggested_fix": "Define a malformed request or preflight boundary receiving -1, assert non-success and a diagnostic plus an unchanged pre-existing destination hash, and compare an in-range control that completes and saves."
+      },
+      {
+        "field": "setup",
+        "severity": "P2",
+        "issue": "Slot width, end-edge selection and whether driver means overall or center-to-center length are unspecified, so the selected distance may not equal driver.",
+        "suggested_fix": "Fix the slot width and reference geometry and define a driven distance and expected displayed value for each unit variant."
+      }
+    ],
+    "measurement_definitions": [
+      {
+        "quantity": "Slot dimension readback, converted from inches when applicable",
+        "unit": "mm",
+        "tolerance": 0.01,
+        "note": "Proposed threshold against paired native control at save, reopen, edited recompute and restored reopen, where applicable."
+      },
+      {
+        "quantity": "Sheet-space annotation anchor or relevant endpoint difference against paired native control",
+        "unit": "mm",
+        "tolerance": 0.01,
+        "note": "Use the same sheet origin, scale and coordinate system; compare at each lifecycle stage."
+      },
+      {
+        "quantity": "Expected annotation count, attachment/member identity, visible text and native error count",
+        "unit": "count",
+        "tolerance": 0,
+        "note": "Require exact text, ordered identity and state equality; missing or invisible annotations fail."
+      }
+    ]
+  },
+  "family:annotation:angular-drawing-dimension": {
+    "verdict": "needs_fix",
+    "findings": [
+      {
+        "field": "holdout",
+        "severity": "P1",
+        "issue": "The driver 61 is outside the 17–43 training interval, hence a linear extrapolation even though it is not a pairwise midpoint; this review forbids extrapolated holdouts.",
+        "suggested_fix": "Use a sealed in-range driver not equal to an example or pairwise midpoint, such as 37, and retain an independently unseen variant."
+      },
+      {
+        "field": "saved_observations, reopened_observations",
+        "severity": "P1",
+        "issue": "The draft gives no numeric quantities with units and tolerances for saved or reopened values and placement; qualitative 'different placement' and 'stale' are not repeatable pass/fail criteria.",
+        "suggested_fix": "Define object-specific readback, placement, unit conversion, rounding, visible text and association comparisons against the native control at save and fresh reopen; use the proposed measurement definitions."
+      },
+      {
+        "field": "driving_edit, recompute, restore",
+        "severity": "P1",
+        "issue": "The edit targets the 'source model' after opening the candidate without proving that linked model, assembly and drawing are the converted output rather than the original; before/after/restored numerical assertions are missing.",
+        "suggested_fix": "In the target application open and identify the converted drawing and linked converted files, change the converted model driver to 73 in the stated unit, rebuild/save, restore suppression and the original driver, then compare explicit before/after/restored values and associations with the separate native control."
+      },
+      {
+        "field": "examples, controls, holdout",
+        "severity": "P2",
+        "issue": "All examples change the driver and variant together, confounding numeric effects with association and formatting; qualitative variants such as alternate font and longer extensions are not reproducible.",
+        "suggested_fix": "Add independently authored one-factor pairs or ladders with exact font, extension, tolerance, text and placement settings, keeping the holdout sealed and untrained."
+      },
+      {
+        "field": "invalid, expected_refusal",
+        "severity": "P2",
+        "issue": "A negative dimension cannot necessarily be saved by the source application; the draft does not explain how this input reaches the converter or how to distinguish authoring failure from conversion refusal.",
+        "suggested_fix": "Define a malformed request or preflight boundary receiving -1, assert non-success and a diagnostic plus an unchanged pre-existing destination hash, and compare an in-range control that completes and saves."
+      }
+    ],
+    "measurement_definitions": [
+      {
+        "quantity": "Included angle, not its supplement",
+        "unit": "degree",
+        "tolerance": 0.01,
+        "note": "Proposed threshold against paired native control at save, reopen, edited recompute and restored reopen, where applicable."
+      },
+      {
+        "quantity": "Sheet-space annotation anchor or relevant endpoint difference against paired native control",
+        "unit": "mm",
+        "tolerance": 0.01,
+        "note": "Use the same sheet origin, scale and coordinate system; compare at each lifecycle stage."
+      },
+      {
+        "quantity": "Expected annotation count, attachment/member identity, visible text and native error count",
+        "unit": "count",
+        "tolerance": 0,
+        "note": "Require exact text, ordered identity and state equality; missing or invisible annotations fail."
+      }
+    ]
+  },
+  "family:annotation:ordinate-dimension": {
+    "verdict": "needs_fix",
+    "findings": [
+      {
+        "field": "holdout",
+        "severity": "P1",
+        "issue": "The driver 61 is outside the 17–43 training interval, hence a linear extrapolation even though it is not a pairwise midpoint; this review forbids extrapolated holdouts.",
+        "suggested_fix": "Use a sealed in-range driver not equal to an example or pairwise midpoint, such as 37, and retain an independently unseen variant."
+      },
+      {
+        "field": "saved_observations, reopened_observations",
+        "severity": "P1",
+        "issue": "The draft gives no numeric quantities with units and tolerances for saved or reopened values and placement; qualitative 'different placement' and 'stale' are not repeatable pass/fail criteria.",
+        "suggested_fix": "Define object-specific readback, placement, unit conversion, rounding, visible text and association comparisons against the native control at save and fresh reopen; use the proposed measurement definitions."
+      },
+      {
+        "field": "driving_edit, recompute, restore",
+        "severity": "P1",
+        "issue": "The edit targets the 'source model' after opening the candidate without proving that linked model, assembly and drawing are the converted output rather than the original; before/after/restored numerical assertions are missing.",
+        "suggested_fix": "In the target application open and identify the converted drawing and linked converted files, change the converted model driver to 73 in the stated unit, rebuild/save, restore suppression and the original driver, then compare explicit before/after/restored values and associations with the separate native control."
+      },
+      {
+        "field": "examples, controls, holdout",
+        "severity": "P2",
+        "issue": "All examples change the driver and variant together, confounding numeric effects with association and formatting; qualitative variants such as alternate font and longer extensions are not reproducible.",
+        "suggested_fix": "Add independently authored one-factor pairs or ladders with exact font, extension, tolerance, text and placement settings, keeping the holdout sealed and untrained."
+      },
+      {
+        "field": "invalid, expected_refusal",
+        "severity": "P2",
+        "issue": "A negative dimension cannot necessarily be saved by the source application; the draft does not explain how this input reaches the converter or how to distinguish authoring failure from conversion refusal.",
+        "suggested_fix": "Define a malformed request or preflight boundary receiving -1, assert non-success and a diagnostic plus an unchanged pre-existing destination hash, and compare an in-range control that completes and saves."
+      },
+      {
+        "field": "setup, driving_edit",
+        "severity": "P1",
+        "issue": "Three initial hole offsets are given but the second and third are not constrained to follow the first. Editing only the first hole does not necessarily produce driver+13 and driver+31.",
+        "suggested_fix": "Explicitly constrain all three centers to the converted model's driver and verify all three readbacks at the original value, 73 mm and restored value."
+      }
+    ],
+    "measurement_definitions": [
+      {
+        "quantity": "Each ordered ordinate value relative to the origin",
+        "unit": "mm",
+        "tolerance": 0.01,
+        "note": "Proposed threshold against paired native control at save, reopen, edited recompute and restored reopen, where applicable."
+      },
+      {
+        "quantity": "Sheet-space annotation anchor or relevant endpoint difference against paired native control",
+        "unit": "mm",
+        "tolerance": 0.01,
+        "note": "Use the same sheet origin, scale and coordinate system; compare at each lifecycle stage."
+      },
+      {
+        "quantity": "Expected annotation count, attachment/member identity, visible text and native error count",
+        "unit": "count",
+        "tolerance": 0,
+        "note": "Require exact text, ordered identity and state equality; missing or invisible annotations fail."
+      }
+    ]
+  },
+  "family:annotation:chamfer-dimension": {
+    "verdict": "needs_fix",
+    "findings": [
+      {
+        "field": "holdout",
+        "severity": "P1",
+        "issue": "The driver 61 is outside the 17–43 training interval, hence a linear extrapolation even though it is not a pairwise midpoint; this review forbids extrapolated holdouts.",
+        "suggested_fix": "Use a sealed in-range driver not equal to an example or pairwise midpoint, such as 37, and retain an independently unseen variant."
+      },
+      {
+        "field": "saved_observations, reopened_observations",
+        "severity": "P1",
+        "issue": "The draft gives no numeric quantities with units and tolerances for saved or reopened values and placement; qualitative 'different placement' and 'stale' are not repeatable pass/fail criteria.",
+        "suggested_fix": "Define object-specific readback, placement, unit conversion, rounding, visible text and association comparisons against the native control at save and fresh reopen; use the proposed measurement definitions."
+      },
+      {
+        "field": "driving_edit, recompute, restore",
+        "severity": "P1",
+        "issue": "The edit targets the 'source model' after opening the candidate without proving that linked model, assembly and drawing are the converted output rather than the original; before/after/restored numerical assertions are missing.",
+        "suggested_fix": "In the target application open and identify the converted drawing and linked converted files, change the converted model driver to 73 in the stated unit, rebuild/save, restore suppression and the original driver, then compare explicit before/after/restored values and associations with the separate native control."
+      },
+      {
+        "field": "examples, controls, holdout",
+        "severity": "P2",
+        "issue": "All examples change the driver and variant together, confounding numeric effects with association and formatting; qualitative variants such as alternate font and longer extensions are not reproducible.",
+        "suggested_fix": "Add independently authored one-factor pairs or ladders with exact font, extension, tolerance, text and placement settings, keeping the holdout sealed and untrained."
+      },
+      {
+        "field": "invalid, expected_refusal",
+        "severity": "P2",
+        "issue": "A negative dimension cannot necessarily be saved by the source application; the draft does not explain how this input reaches the converter or how to distinguish authoring failure from conversion refusal.",
+        "suggested_fix": "Define a malformed request or preflight boundary receiving -1, assert non-success and a diagnostic plus an unchanged pre-existing destination hash, and compare an in-range control that completes and saves."
+      },
+      {
+        "field": "controls, setup",
+        "severity": "P2",
+        "issue": "The 100 mm maximum equal-distance chamfer reaches half the 200 mm stock dimension, potentially producing degenerate geometry, so validity across the proposed range is not established.",
+        "suggested_fix": "Increase stock dimensions or reduce the bound with positive clearance; record original, edited and restored setback and the fixed angle."
+      }
+    ],
+    "measurement_definitions": [
+      {
+        "quantity": "Chamfer setback, converted from inches when applicable",
+        "unit": "mm",
+        "tolerance": 0.01,
+        "note": "Proposed threshold against paired native control at save, reopen, edited recompute and restored reopen, where applicable."
+      },
+      {
+        "quantity": "Sheet-space annotation anchor or relevant endpoint difference against paired native control",
+        "unit": "mm",
+        "tolerance": 0.01,
+        "note": "Use the same sheet origin, scale and coordinate system; compare at each lifecycle stage."
+      },
+      {
+        "quantity": "Expected annotation count, attachment/member identity, visible text and native error count",
+        "unit": "count",
+        "tolerance": 0,
+        "note": "Require exact text, ordered identity and state equality; missing or invisible annotations fail."
+      },
+      {
+        "quantity": "Chamfer angle compared to paired native source",
+        "unit": "degree",
+        "tolerance": 0.01,
+        "note": "Record original, edited and restored values."
+      }
+    ]
+  },
+  "family:annotation:hole-callout": {
+    "verdict": "needs_fix",
+    "findings": [
+      {
+        "field": "holdout",
+        "severity": "P1",
+        "issue": "The driver 61 is outside the 17–43 training interval, hence a linear extrapolation even though it is not a pairwise midpoint; this review forbids extrapolated holdouts.",
+        "suggested_fix": "Use a sealed in-range driver not equal to an example or pairwise midpoint, such as 37, and retain an independently unseen variant."
+      },
+      {
+        "field": "saved_observations, reopened_observations",
+        "severity": "P1",
+        "issue": "The draft gives no numeric quantities with units and tolerances for saved or reopened values and placement; qualitative 'different placement' and 'stale' are not repeatable pass/fail criteria.",
+        "suggested_fix": "Define object-specific readback, placement, unit conversion, rounding, visible text and association comparisons against the native control at save and fresh reopen; use the proposed measurement definitions."
+      },
+      {
+        "field": "driving_edit, recompute, restore",
+        "severity": "P1",
+        "issue": "The edit targets the 'source model' after opening the candidate without proving that linked model, assembly and drawing are the converted output rather than the original; before/after/restored numerical assertions are missing.",
+        "suggested_fix": "In the target application open and identify the converted drawing and linked converted files, change the converted model driver to 73 in the stated unit, rebuild/save, restore suppression and the original driver, then compare explicit before/after/restored values and associations with the separate native control."
+      },
+      {
+        "field": "examples, controls, holdout",
+        "severity": "P2",
+        "issue": "All examples change the driver and variant together, confounding numeric effects with association and formatting; qualitative variants such as alternate font and longer extensions are not reproducible.",
+        "suggested_fix": "Add independently authored one-factor pairs or ladders with exact font, extension, tolerance, text and placement settings, keeping the holdout sealed and untrained."
+      },
+      {
+        "field": "invalid, expected_refusal",
+        "severity": "P2",
+        "issue": "A negative dimension cannot necessarily be saved by the source application; the draft does not explain how this input reaches the converter or how to distinguish authoring failure from conversion refusal.",
+        "suggested_fix": "Define a malformed request or preflight boundary receiving -1, assert non-success and a diagnostic plus an unchanged pre-existing destination hash, and compare an in-range control that completes and saves."
+      }
+    ],
+    "measurement_definitions": [
+      {
+        "quantity": "Hole callout diameter, converted from inches when applicable",
+        "unit": "mm",
+        "tolerance": 0.01,
+        "note": "Proposed threshold against paired native control at save, reopen, edited recompute and restored reopen, where applicable."
+      },
+      {
+        "quantity": "Sheet-space annotation anchor or relevant endpoint difference against paired native control",
+        "unit": "mm",
+        "tolerance": 0.01,
+        "note": "Use the same sheet origin, scale and coordinate system; compare at each lifecycle stage."
+      },
+      {
+        "quantity": "Expected annotation count, attachment/member identity, visible text and native error count",
+        "unit": "count",
+        "tolerance": 0,
+        "note": "Require exact text, ordered identity and state equality; missing or invisible annotations fail."
+      }
+    ]
+  },
+  "family:annotation:note": {
+    "verdict": "needs_fix",
+    "findings": [
+      {
+        "field": "holdout",
+        "severity": "P1",
+        "issue": "The driver 61 is outside the 17–43 training interval, hence a linear extrapolation even though it is not a pairwise midpoint; this review forbids extrapolated holdouts.",
+        "suggested_fix": "Use a sealed in-range driver not equal to an example or pairwise midpoint, such as 37, and retain an independently unseen variant."
+      },
+      {
+        "field": "saved_observations, reopened_observations",
+        "severity": "P1",
+        "issue": "The draft gives no numeric quantities with units and tolerances for saved or reopened values and placement; qualitative 'different placement' and 'stale' are not repeatable pass/fail criteria.",
+        "suggested_fix": "Define object-specific readback, placement, unit conversion, rounding, visible text and association comparisons against the native control at save and fresh reopen; use the proposed measurement definitions."
+      },
+      {
+        "field": "driving_edit, recompute, restore",
+        "severity": "P1",
+        "issue": "The edit targets the 'source model' after opening the candidate without proving that linked model, assembly and drawing are the converted output rather than the original; before/after/restored numerical assertions are missing.",
+        "suggested_fix": "In the target application open and identify the converted drawing and linked converted files, change the converted model driver to 73 in the stated unit, rebuild/save, restore suppression and the original driver, then compare explicit before/after/restored values and associations with the separate native control."
+      },
+      {
+        "field": "examples, controls, holdout",
+        "severity": "P2",
+        "issue": "All examples change the driver and variant together, confounding numeric effects with association and formatting; qualitative variants such as alternate font and longer extensions are not reproducible.",
+        "suggested_fix": "Add independently authored one-factor pairs or ladders with exact font, extension, tolerance, text and placement settings, keeping the holdout sealed and untrained."
+      },
+      {
+        "field": "invalid, expected_refusal",
+        "severity": "P2",
+        "issue": "A negative dimension cannot necessarily be saved by the source application; the draft does not explain how this input reaches the converter or how to distinguish authoring failure from conversion refusal.",
+        "suggested_fix": "Define a malformed request or preflight boundary receiving -1, assert non-success and a diagnostic plus an unchanged pre-existing destination hash, and compare an in-range control that completes and saves."
+      },
+      {
+        "field": "setup, driving_edit",
+        "severity": "P2",
+        "issue": "The property link is only intended, without a concrete expression, format or expected edited text, yet preserving it is essential for linked notes.",
+        "suggested_fix": "Specify a verifiable property expression and format in the converted output and assert original, 73 mm and restored linked values and exact literal text."
+      }
+    ],
+    "measurement_definitions": [
+      {
+        "quantity": "Linked property numeric width; literal text must match exactly",
+        "unit": "mm",
+        "tolerance": 0.01,
+        "note": "Proposed threshold against paired native control at save, reopen, edited recompute and restored reopen, where applicable."
+      },
+      {
+        "quantity": "Sheet-space annotation anchor or relevant endpoint difference against paired native control",
+        "unit": "mm",
+        "tolerance": 0.01,
+        "note": "Use the same sheet origin, scale and coordinate system; compare at each lifecycle stage."
+      },
+      {
+        "quantity": "Expected annotation count, attachment/member identity, visible text and native error count",
+        "unit": "count",
+        "tolerance": 0,
+        "note": "Require exact text, ordered identity and state equality; missing or invisible annotations fail."
+      }
+    ]
+  },
+  "family:annotation:balloon": {
+    "verdict": "needs_fix",
+    "findings": [
+      {
+        "field": "holdout",
+        "severity": "P1",
+        "issue": "The driver 61 is outside the 17–43 training interval, hence a linear extrapolation even though it is not a pairwise midpoint; this review forbids extrapolated holdouts.",
+        "suggested_fix": "Use a sealed in-range driver not equal to an example or pairwise midpoint, such as 37, and retain an independently unseen variant."
+      },
+      {
+        "field": "saved_observations, reopened_observations",
+        "severity": "P1",
+        "issue": "The draft gives no numeric quantities with units and tolerances for saved or reopened values and placement; qualitative 'different placement' and 'stale' are not repeatable pass/fail criteria.",
+        "suggested_fix": "Define object-specific readback, placement, unit conversion, rounding, visible text and association comparisons against the native control at save and fresh reopen; use the proposed measurement definitions."
+      },
+      {
+        "field": "driving_edit, recompute, restore",
+        "severity": "P1",
+        "issue": "The edit targets the 'source model' after opening the candidate without proving that linked model, assembly and drawing are the converted output rather than the original; before/after/restored numerical assertions are missing.",
+        "suggested_fix": "In the target application open and identify the converted drawing and linked converted files, change the converted model driver to 73 in the stated unit, rebuild/save, restore suppression and the original driver, then compare explicit before/after/restored values and associations with the separate native control."
+      },
+      {
+        "field": "examples, controls, holdout",
+        "severity": "P2",
+        "issue": "All examples change the driver and variant together, confounding numeric effects with association and formatting; qualitative variants such as alternate font and longer extensions are not reproducible.",
+        "suggested_fix": "Add independently authored one-factor pairs or ladders with exact font, extension, tolerance, text and placement settings, keeping the holdout sealed and untrained."
+      },
+      {
+        "field": "invalid, expected_refusal",
+        "severity": "P2",
+        "issue": "A negative dimension cannot necessarily be saved by the source application; the draft does not explain how this input reaches the converter or how to distinguish authoring failure from conversion refusal.",
+        "suggested_fix": "Define a malformed request or preflight boundary receiving -1, assert non-success and a diagnostic plus an unchanged pre-existing destination hash, and compare an in-range control that completes and saves."
+      },
+      {
+        "field": "setup, driving_edit",
+        "severity": "P1",
+        "issue": "Only one component is specified as width-driven, but some cases attach to the other component and the edit targets the selected component. The target driver is undefined for those cases.",
+        "suggested_fix": "Give both components independently named width drivers or drive the referenced component per case; verify output component identity, width and BOM row."
+      }
+    ],
+    "measurement_definitions": [
+      {
+        "quantity": "Balloon item number and matching BOM row number",
+        "unit": "count",
+        "tolerance": 0,
+        "note": "Proposed threshold against paired native control at save, reopen, edited recompute and restored reopen, where applicable."
+      },
+      {
+        "quantity": "Sheet-space annotation anchor or relevant endpoint difference against paired native control",
+        "unit": "mm",
+        "tolerance": 0.01,
+        "note": "Use the same sheet origin, scale and coordinate system; compare at each lifecycle stage."
+      },
+      {
+        "quantity": "Expected annotation count, attachment/member identity, visible text and native error count",
+        "unit": "count",
+        "tolerance": 0,
+        "note": "Require exact text, ordered identity and state equality; missing or invisible annotations fail."
+      }
+    ]
+  },
+  "family:annotation:stacked-balloon": {
+    "verdict": "needs_fix",
+    "findings": [
+      {
+        "field": "holdout",
+        "severity": "P1",
+        "issue": "The driver 61 is outside the 17–43 training interval, hence a linear extrapolation even though it is not a pairwise midpoint; this review forbids extrapolated holdouts.",
+        "suggested_fix": "Use a sealed in-range driver not equal to an example or pairwise midpoint, such as 37, and retain an independently unseen variant."
+      },
+      {
+        "field": "saved_observations, reopened_observations",
+        "severity": "P1",
+        "issue": "The draft gives no numeric quantities with units and tolerances for saved or reopened values and placement; qualitative 'different placement' and 'stale' are not repeatable pass/fail criteria.",
+        "suggested_fix": "Define object-specific readback, placement, unit conversion, rounding, visible text and association comparisons against the native control at save and fresh reopen; use the proposed measurement definitions."
+      },
+      {
+        "field": "driving_edit, recompute, restore",
+        "severity": "P1",
+        "issue": "The edit targets the 'source model' after opening the candidate without proving that linked model, assembly and drawing are the converted output rather than the original; before/after/restored numerical assertions are missing.",
+        "suggested_fix": "In the target application open and identify the converted drawing and linked converted files, change the converted model driver to 73 in the stated unit, rebuild/save, restore suppression and the original driver, then compare explicit before/after/restored values and associations with the separate native control."
+      },
+      {
+        "field": "examples, controls, holdout",
+        "severity": "P2",
+        "issue": "All examples change the driver and variant together, confounding numeric effects with association and formatting; qualitative variants such as alternate font and longer extensions are not reproducible.",
+        "suggested_fix": "Add independently authored one-factor pairs or ladders with exact font, extension, tolerance, text and placement settings, keeping the holdout sealed and untrained."
+      },
+      {
+        "field": "invalid, expected_refusal",
+        "severity": "P2",
+        "issue": "A negative dimension cannot necessarily be saved by the source application; the draft does not explain how this input reaches the converter or how to distinguish authoring failure from conversion refusal.",
+        "suggested_fix": "Define a malformed request or preflight boundary receiving -1, assert non-success and a diagnostic plus an unchanged pre-existing destination hash, and compare an in-range control that completes and saves."
+      },
+      {
+        "field": "driving_edit, recompute",
+        "severity": "P2",
+        "issue": "A width edit alone does not show that item numbers follow their BOM links because item numbers need not change.",
+        "suggested_fix": "Add a controlled BOM renumber or reorder on the converted output and record before, after and restored item numbers and member order against a native control."
+      }
+    ],
+    "measurement_definitions": [
+      {
+        "quantity": "Ordered group member count and per-member BOM item numbers",
+        "unit": "count",
+        "tolerance": 0,
+        "note": "Proposed threshold against paired native control at save, reopen, edited recompute and restored reopen, where applicable."
+      },
+      {
+        "quantity": "Sheet-space annotation anchor or relevant endpoint difference against paired native control",
+        "unit": "mm",
+        "tolerance": 0.01,
+        "note": "Use the same sheet origin, scale and coordinate system; compare at each lifecycle stage."
+      },
+      {
+        "quantity": "Expected annotation count, attachment/member identity, visible text and native error count",
+        "unit": "count",
+        "tolerance": 0,
+        "note": "Require exact text, ordered identity and state equality; missing or invisible annotations fail."
+      }
+    ]
+  },
+  "family:annotation:center-mark": {
+    "verdict": "needs_fix",
+    "findings": [
+      {
+        "field": "holdout",
+        "severity": "P1",
+        "issue": "The driver 61 is outside the 17–43 training interval, hence a linear extrapolation even though it is not a pairwise midpoint; this review forbids extrapolated holdouts.",
+        "suggested_fix": "Use a sealed in-range driver not equal to an example or pairwise midpoint, such as 37, and retain an independently unseen variant."
+      },
+      {
+        "field": "saved_observations, reopened_observations",
+        "severity": "P1",
+        "issue": "The draft gives no numeric quantities with units and tolerances for saved or reopened values and placement; qualitative 'different placement' and 'stale' are not repeatable pass/fail criteria.",
+        "suggested_fix": "Define object-specific readback, placement, unit conversion, rounding, visible text and association comparisons against the native control at save and fresh reopen; use the proposed measurement definitions."
+      },
+      {
+        "field": "driving_edit, recompute, restore",
+        "severity": "P1",
+        "issue": "The edit targets the 'source model' after opening the candidate without proving that linked model, assembly and drawing are the converted output rather than the original; before/after/restored numerical assertions are missing.",
+        "suggested_fix": "In the target application open and identify the converted drawing and linked converted files, change the converted model driver to 73 in the stated unit, rebuild/save, restore suppression and the original driver, then compare explicit before/after/restored values and associations with the separate native control."
+      },
+      {
+        "field": "examples, controls, holdout",
+        "severity": "P2",
+        "issue": "All examples change the driver and variant together, confounding numeric effects with association and formatting; qualitative variants such as alternate font and longer extensions are not reproducible.",
+        "suggested_fix": "Add independently authored one-factor pairs or ladders with exact font, extension, tolerance, text and placement settings, keeping the holdout sealed and untrained."
+      },
+      {
+        "field": "invalid, expected_refusal",
+        "severity": "P2",
+        "issue": "A negative dimension cannot necessarily be saved by the source application; the draft does not explain how this input reaches the converter or how to distinguish authoring failure from conversion refusal.",
+        "suggested_fix": "Define a malformed request or preflight boundary receiving -1, assert non-success and a diagnostic plus an unchanged pre-existing destination hash, and compare an in-range control that completes and saves."
+      }
+    ],
+    "measurement_definitions": [
+      {
+        "quantity": "Distance from mark center to projected circular-edge center",
+        "unit": "mm",
+        "tolerance": 0.01,
+        "note": "Proposed threshold against paired native control at save, reopen, edited recompute and restored reopen, where applicable."
+      },
+      {
+        "quantity": "Sheet-space annotation anchor or relevant endpoint difference against paired native control",
+        "unit": "mm",
+        "tolerance": 0.01,
+        "note": "Use the same sheet origin, scale and coordinate system; compare at each lifecycle stage."
+      },
+      {
+        "quantity": "Expected annotation count, attachment/member identity, visible text and native error count",
+        "unit": "count",
+        "tolerance": 0,
+        "note": "Require exact text, ordered identity and state equality; missing or invisible annotations fail."
+      },
+      {
+        "quantity": "Projected annotation orientation compared to paired native control",
+        "unit": "degree",
+        "tolerance": 0.01,
+        "note": "Apply when an orientation is defined."
+      }
+    ]
+  },
+  "family:annotation:centerline": {
+    "verdict": "needs_fix",
+    "findings": [
+      {
+        "field": "holdout",
+        "severity": "P1",
+        "issue": "The driver 61 is outside the 17–43 training interval, hence a linear extrapolation even though it is not a pairwise midpoint; this review forbids extrapolated holdouts.",
+        "suggested_fix": "Use a sealed in-range driver not equal to an example or pairwise midpoint, such as 37, and retain an independently unseen variant."
+      },
+      {
+        "field": "saved_observations, reopened_observations",
+        "severity": "P1",
+        "issue": "The draft gives no numeric quantities with units and tolerances for saved or reopened values and placement; qualitative 'different placement' and 'stale' are not repeatable pass/fail criteria.",
+        "suggested_fix": "Define object-specific readback, placement, unit conversion, rounding, visible text and association comparisons against the native control at save and fresh reopen; use the proposed measurement definitions."
+      },
+      {
+        "field": "driving_edit, recompute, restore",
+        "severity": "P1",
+        "issue": "The edit targets the 'source model' after opening the candidate without proving that linked model, assembly and drawing are the converted output rather than the original; before/after/restored numerical assertions are missing.",
+        "suggested_fix": "In the target application open and identify the converted drawing and linked converted files, change the converted model driver to 73 in the stated unit, rebuild/save, restore suppression and the original driver, then compare explicit before/after/restored values and associations with the separate native control."
+      },
+      {
+        "field": "examples, controls, holdout",
+        "severity": "P2",
+        "issue": "All examples change the driver and variant together, confounding numeric effects with association and formatting; qualitative variants such as alternate font and longer extensions are not reproducible.",
+        "suggested_fix": "Add independently authored one-factor pairs or ladders with exact font, extension, tolerance, text and placement settings, keeping the holdout sealed and untrained."
+      },
+      {
+        "field": "invalid, expected_refusal",
+        "severity": "P2",
+        "issue": "A negative dimension cannot necessarily be saved by the source application; the draft does not explain how this input reaches the converter or how to distinguish authoring failure from conversion refusal.",
+        "suggested_fix": "Define a malformed request or preflight boundary receiving -1, assert non-success and a diagnostic plus an unchanged pre-existing destination hash, and compare an in-range control that completes and saves."
+      },
+      {
+        "field": "controls, setup",
+        "severity": "P1",
+        "issue": "The 1–100 mm center-spacing range includes values at or below the 5 mm hole diameter, where holes touch or overlap and cannot supply two distinct circular edges.",
+        "suggested_fix": "Raise the lower bound above 5 mm with clearance or shrink the holes, and validate both end bounds and the 73 mm edit."
+      }
+    ],
+    "measurement_definitions": [
+      {
+        "quantity": "Perpendicular distance of each hole center from the centerline",
+        "unit": "mm",
+        "tolerance": 0.01,
+        "note": "Proposed threshold against paired native control at save, reopen, edited recompute and restored reopen, where applicable."
+      },
+      {
+        "quantity": "Sheet-space annotation anchor or relevant endpoint difference against paired native control",
+        "unit": "mm",
+        "tolerance": 0.01,
+        "note": "Use the same sheet origin, scale and coordinate system; compare at each lifecycle stage."
+      },
+      {
+        "quantity": "Expected annotation count, attachment/member identity, visible text and native error count",
+        "unit": "count",
+        "tolerance": 0,
+        "note": "Require exact text, ordered identity and state equality; missing or invisible annotations fail."
+      },
+      {
+        "quantity": "Projected annotation orientation compared to paired native control",
+        "unit": "degree",
+        "tolerance": 0.01,
+        "note": "Apply when an orientation is defined."
+      }
+    ]
+  },
+  "family:annotation:virtual-sharp": {
+    "verdict": "needs_fix",
+    "findings": [
+      {
+        "field": "holdout",
+        "severity": "P1",
+        "issue": "The driver 61 is outside the 17–43 training interval, hence a linear extrapolation even though it is not a pairwise midpoint; this review forbids extrapolated holdouts.",
+        "suggested_fix": "Use a sealed in-range driver not equal to an example or pairwise midpoint, such as 37, and retain an independently unseen variant."
+      },
+      {
+        "field": "saved_observations, reopened_observations",
+        "severity": "P1",
+        "issue": "The draft gives no numeric quantities with units and tolerances for saved or reopened values and placement; qualitative 'different placement' and 'stale' are not repeatable pass/fail criteria.",
+        "suggested_fix": "Define object-specific readback, placement, unit conversion, rounding, visible text and association comparisons against the native control at save and fresh reopen; use the proposed measurement definitions."
+      },
+      {
+        "field": "driving_edit, recompute, restore",
+        "severity": "P1",
+        "issue": "The edit targets the 'source model' after opening the candidate without proving that linked model, assembly and drawing are the converted output rather than the original; before/after/restored numerical assertions are missing.",
+        "suggested_fix": "In the target application open and identify the converted drawing and linked converted files, change the converted model driver to 73 in the stated unit, rebuild/save, restore suppression and the original driver, then compare explicit before/after/restored values and associations with the separate native control."
+      },
+      {
+        "field": "examples, controls, holdout",
+        "severity": "P2",
+        "issue": "All examples change the driver and variant together, confounding numeric effects with association and formatting; qualitative variants such as alternate font and longer extensions are not reproducible.",
+        "suggested_fix": "Add independently authored one-factor pairs or ladders with exact font, extension, tolerance, text and placement settings, keeping the holdout sealed and untrained."
+      },
+      {
+        "field": "invalid, expected_refusal",
+        "severity": "P2",
+        "issue": "A negative dimension cannot necessarily be saved by the source application; the draft does not explain how this input reaches the converter or how to distinguish authoring failure from conversion refusal.",
+        "suggested_fix": "Define a malformed request or preflight boundary receiving -1, assert non-success and a diagnostic plus an unchanged pre-existing destination hash, and compare an in-range control that completes and saves."
+      },
+      {
+        "field": "controls, setup",
+        "severity": "P1",
+        "issue": "The 1–160 degree range is not feasible with 300 mm edges and a 3 mm fillet: at 1 degree the tangent setback is approximately 344 mm, longer than an edge.",
+        "suggested_fix": "Narrow the range or adjust geometry so the fillet fits throughout, with explicit clearance and a calculated limiting case."
+      }
+    ],
+    "measurement_definitions": [
+      {
+        "quantity": "Distance from virtual point to intersection of projected edge extensions",
+        "unit": "mm",
+        "tolerance": 0.01,
+        "note": "Proposed threshold against paired native control at save, reopen, edited recompute and restored reopen, where applicable."
+      },
+      {
+        "quantity": "Sheet-space annotation anchor or relevant endpoint difference against paired native control",
+        "unit": "mm",
+        "tolerance": 0.01,
+        "note": "Use the same sheet origin, scale and coordinate system; compare at each lifecycle stage."
+      },
+      {
+        "quantity": "Expected annotation count, attachment/member identity, visible text and native error count",
+        "unit": "count",
+        "tolerance": 0,
+        "note": "Require exact text, ordered identity and state equality; missing or invisible annotations fail."
+      },
+      {
+        "quantity": "Projected annotation orientation compared to paired native control",
+        "unit": "degree",
+        "tolerance": 0.01,
+        "note": "Apply when an orientation is defined."
+      }
+    ]
+  }
+}

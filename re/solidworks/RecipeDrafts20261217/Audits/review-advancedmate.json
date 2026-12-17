@@ -1,0 +1,335 @@
+{
+  "_meta": {
+    "family": "family:advancedmate",
+    "reviewed_file": "/tmp/recipe-drafts/advancedmate.draft.json",
+    "inspected_revision": "218701b09e38ac8832d59273a0183dc17b3a5c55",
+    "reviewer": "Hoplite independent advancedmate reviewer"
+  },
+  "family:advancedmate:profile-center-mate": {
+    "verdict": "needs_fix",
+    "findings": [
+      {
+        "field": "driving_edit / recompute / restore",
+        "severity": "P1",
+        "issue": "The lifecycle does not explicitly target the converted output in the target application; it saves the edit before the explicit rebuild, so a source-only exercise could pass.",
+        "suggested_fix": "Open the converted assembly and components in the target application; measure converted block sketch center and the moving face center initially, apply the edit, rebuild and remeasure, save and reopen, restore the original value, rebuild and remeasure."
+      },
+      {
+        "field": "saved_observations / reopened_observations",
+        "severity": "P2",
+        "issue": "The fixture tolerance does not specify acceptance thresholds for body counts, volumes and centers of mass, and reopened fixture comparisons have no explicit numerical criteria.",
+        "suggested_fix": "Apply the proposed component and fixture measurements below to source versus converted output, and repeat after fresh-process reopening; calibrate tolerances against healthy controls before acceptance."
+      },
+      {
+        "field": "invalid / expected_refusal",
+        "severity": "P2",
+        "issue": "The missing profile reference may prevent native creation or be normalized by the application, leaving no invalid saved assembly for conversion; the generic refusal conflates native authoring with offline conversion.",
+        "suggested_fix": "Define a converter input with missing profile reference and require an observable diagnostic identifying that defect and no partial publication; separately record actual native behavior and a healthy neighboring control. Do not imply that proposed bounds are vendor legal limits."
+      }
+    ],
+    "measurement_definitions": [
+      {
+        "quantity": "moving face center x, y and z against the expected initial, edited and restored positions",
+        "unit": "mm",
+        "tolerance": "proposed absolute 0.01 per coordinate"
+      },
+      {
+        "quantity": "body count per component, target versus source",
+        "unit": "count",
+        "tolerance": "0"
+      },
+      {
+        "quantity": "body volume per component, target versus source",
+        "unit": "mm^3",
+        "tolerance": "proposed max(0.01, 1e-6 times source volume) absolute"
+      },
+      {
+        "quantity": "center of mass per component, target versus source, in a declared common frame",
+        "unit": "mm",
+        "tolerance": "proposed absolute 0.01 per coordinate"
+      }
+    ]
+  },
+  "family:advancedmate:symmetric-mate": {
+    "verdict": "needs_fix",
+    "findings": [
+      {
+        "field": "driving_edit / recompute / restore",
+        "severity": "P1",
+        "issue": "The lifecycle does not explicitly target the converted output in the target application; it saves the edit before the explicit rebuild, so a source-only exercise could pass.",
+        "suggested_fix": "Open the converted assembly and components in the target application; measure converted right-hand distance mate and both vertex positions initially, apply the edit, rebuild and remeasure, save and reopen, restore the original value, rebuild and remeasure."
+      },
+      {
+        "field": "saved_observations / reopened_observations",
+        "severity": "P2",
+        "issue": "The fixture tolerance does not specify acceptance thresholds for body counts, volumes and centers of mass, and reopened fixture comparisons have no explicit numerical criteria.",
+        "suggested_fix": "Apply the proposed component and fixture measurements below to source versus converted output, and repeat after fresh-process reopening; calibrate tolerances against healthy controls before acceptance."
+      },
+      {
+        "field": "invalid / expected_refusal",
+        "severity": "P2",
+        "issue": "The missing symmetry-plane reference may prevent native creation or be normalized by the application, leaving no invalid saved assembly for conversion; the generic refusal conflates native authoring with offline conversion.",
+        "suggested_fix": "Define a converter input with missing symmetry-plane reference and require an observable diagnostic identifying that defect and no partial publication; separately record actual native behavior and a healthy neighboring control. Do not imply that proposed bounds are vendor legal limits."
+      }
+    ],
+    "measurement_definitions": [
+      {
+        "quantity": "left and right vertex coordinates against the signed expected positions, plus x_left+x_right",
+        "unit": "mm",
+        "tolerance": "proposed absolute 0.01 per coordinate and residual"
+      },
+      {
+        "quantity": "body count per component, target versus source",
+        "unit": "count",
+        "tolerance": "0"
+      },
+      {
+        "quantity": "body volume per component, target versus source",
+        "unit": "mm^3",
+        "tolerance": "proposed max(0.01, 1e-6 times source volume) absolute"
+      },
+      {
+        "quantity": "center of mass per component, target versus source, in a declared common frame",
+        "unit": "mm",
+        "tolerance": "proposed absolute 0.01 per coordinate"
+      }
+    ]
+  },
+  "family:advancedmate:width-mate": {
+    "verdict": "needs_fix",
+    "findings": [
+      {
+        "field": "driving_edit / recompute / restore",
+        "severity": "P1",
+        "issue": "The lifecycle does not explicitly target the converted output in the target application; it saves the edit before the explicit rebuild, so a source-only exercise could pass.",
+        "suggested_fix": "Open the converted assembly and components in the target application; measure converted slot sketch width, tab face coordinates and clearances initially, apply the edit, rebuild and remeasure, save and reopen, restore the original value, rebuild and remeasure."
+      },
+      {
+        "field": "saved_observations / reopened_observations",
+        "severity": "P2",
+        "issue": "The fixture tolerance does not specify acceptance thresholds for body counts, volumes and centers of mass, and reopened fixture comparisons have no explicit numerical criteria.",
+        "suggested_fix": "Apply the proposed component and fixture measurements below to source versus converted output, and repeat after fresh-process reopening; calibrate tolerances against healthy controls before acceptance."
+      },
+      {
+        "field": "invalid / expected_refusal",
+        "severity": "P2",
+        "issue": "The missing tab-face reference may prevent native creation or be normalized by the application, leaving no invalid saved assembly for conversion; the generic refusal conflates native authoring with offline conversion.",
+        "suggested_fix": "Define a converter input with missing tab-face reference and require an observable diagnostic identifying that defect and no partial publication; separately record actual native behavior and a healthy neighboring control. Do not imply that proposed bounds are vendor legal limits."
+      }
+    ],
+    "measurement_definitions": [
+      {
+        "quantity": "tab face coordinates and both clearances against the stated formulas",
+        "unit": "mm",
+        "tolerance": "proposed absolute 0.01 each"
+      },
+      {
+        "quantity": "body count per component, target versus source",
+        "unit": "count",
+        "tolerance": "0"
+      },
+      {
+        "quantity": "body volume per component, target versus source",
+        "unit": "mm^3",
+        "tolerance": "proposed max(0.01, 1e-6 times source volume) absolute"
+      },
+      {
+        "quantity": "center of mass per component, target versus source, in a declared common frame",
+        "unit": "mm",
+        "tolerance": "proposed absolute 0.01 per coordinate"
+      }
+    ]
+  },
+  "family:advancedmate:limit-distance-mate": {
+    "verdict": "needs_fix",
+    "findings": [
+      {
+        "field": "driving_edit / recompute / restore",
+        "severity": "P1",
+        "issue": "The lifecycle does not explicitly target the converted output in the target application; it saves the edit before the explicit rebuild, so a source-only exercise could pass.",
+        "suggested_fix": "Open the converted assembly and components in the target application; measure converted maximum limit and both slider stops initially, apply the edit, rebuild and remeasure, save and reopen, restore the original value, rebuild and remeasure."
+      },
+      {
+        "field": "saved_observations / reopened_observations",
+        "severity": "P2",
+        "issue": "The fixture tolerance does not specify acceptance thresholds for body counts, volumes and centers of mass, and reopened fixture comparisons have no explicit numerical criteria.",
+        "suggested_fix": "Apply the proposed component and fixture measurements below to source versus converted output, and repeat after fresh-process reopening; calibrate tolerances against healthy controls before acceptance."
+      },
+      {
+        "field": "invalid / expected_refusal",
+        "severity": "P2",
+        "issue": "The reversed minimum and maximum may prevent native creation or be normalized by the application, leaving no invalid saved assembly for conversion; the generic refusal conflates native authoring with offline conversion.",
+        "suggested_fix": "Define a converter input with reversed minimum and maximum and require an observable diagnostic identifying that defect and no partial publication; separately record actual native behavior and a healthy neighboring control. Do not imply that proposed bounds are vendor legal limits."
+      }
+    ],
+    "measurement_definitions": [
+      {
+        "quantity": "slider stop positions along x against minimum and initial, edited or restored maximum",
+        "unit": "mm",
+        "tolerance": "proposed absolute 0.01 at each stop"
+      },
+      {
+        "quantity": "body count per component, target versus source",
+        "unit": "count",
+        "tolerance": "0"
+      },
+      {
+        "quantity": "body volume per component, target versus source",
+        "unit": "mm^3",
+        "tolerance": "proposed max(0.01, 1e-6 times source volume) absolute"
+      },
+      {
+        "quantity": "center of mass per component, target versus source, in a declared common frame",
+        "unit": "mm",
+        "tolerance": "proposed absolute 0.01 per coordinate"
+      }
+    ]
+  },
+  "family:advancedmate:limit-angle-mate": {
+    "verdict": "needs_fix",
+    "findings": [
+      {
+        "field": "driving_edit / recompute / restore",
+        "severity": "P1",
+        "issue": "The lifecycle does not explicitly target the converted output in the target application; it saves the edit before the explicit rebuild, so a source-only exercise could pass.",
+        "suggested_fix": "Open the converted assembly and components in the target application; measure converted maximum limit and both angular stops initially, apply the edit, rebuild and remeasure, save and reopen, restore the original value, rebuild and remeasure."
+      },
+      {
+        "field": "saved_observations / reopened_observations",
+        "severity": "P2",
+        "issue": "The fixture tolerance does not specify acceptance thresholds for body counts, volumes and centers of mass, and reopened fixture comparisons have no explicit numerical criteria.",
+        "suggested_fix": "Apply the proposed component and fixture measurements below to source versus converted output, and repeat after fresh-process reopening; calibrate tolerances against healthy controls before acceptance."
+      },
+      {
+        "field": "invalid / expected_refusal",
+        "severity": "P2",
+        "issue": "The reversed minimum and maximum may prevent native creation or be normalized by the application, leaving no invalid saved assembly for conversion; the generic refusal conflates native authoring with offline conversion.",
+        "suggested_fix": "Define a converter input with reversed minimum and maximum and require an observable diagnostic identifying that defect and no partial publication; separately record actual native behavior and a healthy neighboring control. Do not imply that proposed bounds are vendor legal limits."
+      },
+      {
+        "field": "setup / saved_observations",
+        "severity": "P2",
+        "issue": "An unspecified angle between undirected planes cannot uniquely distinguish the 148 degree holdout or 164 degree edited stop from their supplementary orientations.",
+        "suggested_fix": "Mark oriented vectors on both planes and the positive hinge-axis direction; measure directed rotation about that axis in a defined angular range and probe the native convention."
+      }
+    ],
+    "measurement_definitions": [
+      {
+        "quantity": "directed rotation about an oriented hinge axis against minimum and initial, edited or restored maximum",
+        "unit": "degree",
+        "tolerance": "proposed absolute 0.01 at each stop"
+      },
+      {
+        "quantity": "body count per component, target versus source",
+        "unit": "count",
+        "tolerance": "0"
+      },
+      {
+        "quantity": "body volume per component, target versus source",
+        "unit": "mm^3",
+        "tolerance": "proposed max(0.01, 1e-6 times source volume) absolute"
+      },
+      {
+        "quantity": "center of mass per component, target versus source, in a declared common frame",
+        "unit": "mm",
+        "tolerance": "proposed absolute 0.01 per coordinate"
+      }
+    ]
+  },
+  "family:advancedmate:path-mate": {
+    "verdict": "needs_fix",
+    "findings": [
+      {
+        "field": "driving_edit / recompute / restore",
+        "severity": "P1",
+        "issue": "The lifecycle does not explicitly target the converted output in the target application; it saves the edit before the explicit rebuild, so a source-only exercise could pass.",
+        "suggested_fix": "Open the converted assembly and components in the target application; measure converted path-position driver and selected point coordinates initially, apply the edit, rebuild and remeasure, save and reopen, restore the original value, rebuild and remeasure."
+      },
+      {
+        "field": "saved_observations / reopened_observations",
+        "severity": "P2",
+        "issue": "The fixture tolerance does not specify acceptance thresholds for body counts, volumes and centers of mass, and reopened fixture comparisons have no explicit numerical criteria.",
+        "suggested_fix": "Apply the proposed component and fixture measurements below to source versus converted output, and repeat after fresh-process reopening; calibrate tolerances against healthy controls before acceptance."
+      },
+      {
+        "field": "invalid / expected_refusal",
+        "severity": "P2",
+        "issue": "The zero-length path may prevent native creation or be normalized by the application, leaving no invalid saved assembly for conversion; the generic refusal conflates native authoring with offline conversion.",
+        "suggested_fix": "Define a converter input with zero-length path and require an observable diagnostic identifying that defect and no partial publication; separately record actual native behavior and a healthy neighboring control. Do not imply that proposed bounds are vendor legal limits."
+      }
+    ],
+    "measurement_definitions": [
+      {
+        "quantity": "selected point x, y and z against initial, edited and restored path coordinates",
+        "unit": "mm",
+        "tolerance": "proposed absolute 0.01 per coordinate"
+      },
+      {
+        "quantity": "body count per component, target versus source",
+        "unit": "count",
+        "tolerance": "0"
+      },
+      {
+        "quantity": "body volume per component, target versus source",
+        "unit": "mm^3",
+        "tolerance": "proposed max(0.01, 1e-6 times source volume) absolute"
+      },
+      {
+        "quantity": "center of mass per component, target versus source, in a declared common frame",
+        "unit": "mm",
+        "tolerance": "proposed absolute 0.01 per coordinate"
+      }
+    ]
+  },
+  "family:advancedmate:linear-coupler-mate": {
+    "verdict": "needs_fix",
+    "findings": [
+      {
+        "field": "driving_edit / recompute / restore",
+        "severity": "P1",
+        "issue": "The lifecycle does not explicitly target the converted output in the target application; it saves the edit before the explicit rebuild, so a source-only exercise could pass.",
+        "suggested_fix": "Open the converted assembly and components in the target application; measure converted input slider driver and output slider displacement initially, apply the edit, rebuild and remeasure, save and reopen, restore the original value, rebuild and remeasure."
+      },
+      {
+        "field": "saved_observations / reopened_observations",
+        "severity": "P2",
+        "issue": "The fixture tolerance does not specify acceptance thresholds for body counts, volumes and centers of mass, and reopened fixture comparisons have no explicit numerical criteria.",
+        "suggested_fix": "Apply the proposed component and fixture measurements below to source versus converted output, and repeat after fresh-process reopening; calibrate tolerances against healthy controls before acceptance."
+      },
+      {
+        "field": "invalid / expected_refusal",
+        "severity": "P2",
+        "issue": "The zero coupling ratio may prevent native creation or be normalized by the application, leaving no invalid saved assembly for conversion; the generic refusal conflates native authoring with offline conversion.",
+        "suggested_fix": "Define a converter input with zero coupling ratio and require an observable diagnostic identifying that defect and no partial publication; separately record actual native behavior and a healthy neighboring control. Do not imply that proposed bounds are vendor legal limits."
+      },
+      {
+        "field": "holdout",
+        "severity": "P2",
+        "issue": "The holdout ratio 3 is a direct linear extrapolation of example ratios 1 and 2: 3 = 2*2 - 1, violating the independent-holdout rule.",
+        "suggested_fix": "Use an in-bounds unseen ratio such as 1.3, which lies within the example range and is not an example midpoint; update the independence explanation and seal the holdout before deriving rules."
+      }
+    ],
+    "measurement_definitions": [
+      {
+        "quantity": "signed input displacement and output displacement magnitude from marked zeros against ratio times input, initially, edited and restored",
+        "unit": "mm",
+        "tolerance": "proposed absolute 0.01 per displacement"
+      },
+      {
+        "quantity": "body count per component, target versus source",
+        "unit": "count",
+        "tolerance": "0"
+      },
+      {
+        "quantity": "body volume per component, target versus source",
+        "unit": "mm^3",
+        "tolerance": "proposed max(0.01, 1e-6 times source volume) absolute"
+      },
+      {
+        "quantity": "center of mass per component, target versus source, in a declared common frame",
+        "unit": "mm",
+        "tolerance": "proposed absolute 0.01 per coordinate"
+      }
+    ]
+  }
+}

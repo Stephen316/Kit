@@ -1,0 +1,299 @@
+{
+  "_meta": {
+    "family": "family:drawing",
+    "source_revision": "aeccd708818bce5b566d24926e7d8e5df073d6c1",
+    "author": "Hoplite case constraints group 2"
+  },
+  "family:drawing:drawing-sheet": {
+    "controls": {
+      "sheet_count": {
+        "type": "integer",
+        "min": 1,
+        "max": 8,
+        "unit": "sheets"
+      }
+    },
+    "base": {
+      "sheet_count": 1
+    },
+    "constraints": [],
+    "fixed": {
+      "fixture_setup": [
+        "Establish a saved healthy part document and named active configuration; record their names, paths and hashes.",
+        "Proposed oracle-only fixture: author a 40 × 20 × 10 mm part with a 4 × 3 mm asymmetric corner notch, except where model width is a control. Author and save a separate drawing; never use captured vendor data as production writer input.",
+        "Create sheet_count sheets named Sheet-01 onward, with a 200 × 150 mm custom size and 1:1 scale; place a front view on the first and last sheet, linked to the same saved part configuration. When there is only one sheet, place the view once, not twice."
+      ]
+    },
+    "variation_controls": [
+      "sheet_count"
+    ],
+    "notes": "Bounds and fixture behavior are proposed research inputs, not verified native limits or acceptance. View placement, clipping and linked-model references require fixture validation."
+  },
+  "family:drawing:sheet-format": {
+    "controls": {
+      "marker_x_mm": {
+        "type": "real",
+        "min": 1,
+        "max": 40,
+        "unit": "mm"
+      }
+    },
+    "base": {
+      "marker_x_mm": 8
+    },
+    "constraints": [],
+    "fixed": {
+      "fixture_setup": [
+        "Establish a saved healthy part document and named active configuration; record their names, paths and hashes.",
+        "Proposed oracle-only fixture: author a 40 × 20 × 10 mm part with a 4 × 3 mm asymmetric corner notch, except where model width is a control. Author and save a separate drawing; never use captured vendor data as production writer input.",
+        "On a 200 × 150 mm sheet, edit the format; draw a 10 mm horizontal line from (marker_x_mm, 10) in sheet coordinates and label it FORMAT-A. Save the format to a local file, exit format editing and place a model view in sheet space."
+      ]
+    },
+    "variation_controls": [
+      "marker_x_mm"
+    ],
+    "notes": "Bounds and fixture behavior are proposed research inputs, not verified native limits or acceptance. View placement, clipping and linked-model references require fixture validation."
+  },
+  "family:drawing:sheet-size": {
+    "controls": {
+      "width_mm": {
+        "type": "real",
+        "min": 100,
+        "max": 500,
+        "unit": "mm"
+      }
+    },
+    "base": {
+      "width_mm": 160
+    },
+    "constraints": [],
+    "fixed": {
+      "fixture_setup": [
+        "Establish a saved healthy part document and named active configuration; record their names, paths and hashes.",
+        "Proposed oracle-only fixture: author a 40 × 20 × 10 mm part with a 4 × 3 mm asymmetric corner notch, except where model width is a control. Author and save a separate drawing; never use captured vendor data as production writer input.",
+        "Create a custom sheet width_mm × 150 mm, with minimal or disabled format; place a 1:1 front view of a linked 40 × 20 mm face at a fixed sheet position."
+      ]
+    },
+    "variation_controls": [
+      "width_mm"
+    ],
+    "notes": "Bounds and fixture behavior are proposed research inputs, not verified native limits or acceptance. View placement, clipping and linked-model references require fixture validation."
+  },
+  "family:drawing:sheet-scale": {
+    "controls": {
+      "scale_numerator": {
+        "type": "integer",
+        "min": 1,
+        "max": 8,
+        "unit": "ratio numerator"
+      }
+    },
+    "base": {
+      "scale_numerator": 1
+    },
+    "constraints": [],
+    "fixed": {
+      "fixture_setup": [
+        "Establish a saved healthy part document and named active configuration; record their names, paths and hashes.",
+        "Proposed oracle-only fixture: author a 40 × 20 × 10 mm part with a 4 × 3 mm asymmetric corner notch, except where model width is a control. Author and save a separate drawing; never use captured vendor data as production writer input.",
+        "Set the sheet scale to scale_numerator:5 on a 200 × 150 mm sheet; insert a front view using sheet scale of a linked 40 mm model edge, placed clear of the border. Select an unnotched full 40 mm edge."
+      ]
+    },
+    "variation_controls": [
+      "scale_numerator"
+    ],
+    "notes": "Bounds and fixture behavior are proposed research inputs, not verified native limits or acceptance. View placement, clipping and linked-model references require fixture validation."
+  },
+  "family:drawing:projection-convention": {
+    "controls": {
+      "model_width_mm": {
+        "type": "real",
+        "min": 20,
+        "max": 100,
+        "unit": "mm"
+      },
+      "projection_convention": {
+        "type": "enum",
+        "values": [
+          "first-angle",
+          "third-angle"
+        ]
+      }
+    },
+    "base": {
+      "model_width_mm": 31,
+      "projection_convention": "first-angle"
+    },
+    "constraints": [],
+    "fixed": {
+      "fixture_setup": [
+        "Establish a saved healthy part document and named active configuration; record their names, paths and hashes.",
+        "Proposed oracle-only fixture: author a 40 × 20 × 10 mm part with a 4 × 3 mm asymmetric corner notch, except where model width is a control. Author and save a separate drawing; never use captured vendor data as production writer input.",
+        "Build an asymmetric part model_width_mm × 20 × 10 mm with a 4 × 3 mm notch near one corner. Add a front and an aligned right-side projected view on a custom sheet. For each width, independently author the other projection convention at the same width as a paired control so convention and width can be separated."
+      ]
+    },
+    "variation_controls": [
+      "model_width_mm",
+      "projection_convention"
+    ],
+    "notes": "Bounds and fixture behavior are proposed research inputs, not verified native limits or acceptance. View placement, clipping and linked-model references require fixture validation."
+  },
+  "family:drawing:sheet-properties": {
+    "controls": {
+      "name_suffix": {
+        "type": "integer",
+        "min": 1,
+        "max": 99,
+        "unit": "integer label"
+      },
+      "sheet_width_mm": {
+        "type": "real",
+        "min": 150,
+        "max": 400,
+        "unit": "mm"
+      },
+      "sheet_height_mm": {
+        "type": "real",
+        "min": 100,
+        "max": 250,
+        "unit": "mm"
+      },
+      "scale_numerator": {
+        "type": "integer",
+        "min": 1,
+        "max": 8,
+        "unit": "integer numerator of ratio n:5"
+      },
+      "projection_convention": {
+        "type": "enum",
+        "values": [
+          "first-angle",
+          "third-angle"
+        ]
+      }
+    },
+    "base": {
+      "name_suffix": 11,
+      "sheet_width_mm": 180,
+      "sheet_height_mm": 130,
+      "scale_numerator": 1,
+      "projection_convention": "first-angle"
+    },
+    "constraints": [],
+    "fixed": {
+      "fixture_setup": [
+        "Establish a saved healthy part document and named active configuration; record their names, paths and hashes.",
+        "Proposed oracle-only fixture: author a 40 × 20 × 10 mm part with a 4 × 3 mm asymmetric corner notch, except where model width is a control. Author and save a separate drawing; never use captured vendor data as production writer input.",
+        "Create sheets S-name_suffix and Reference. Set the first to sheet_width_mm × sheet_height_mm, scale_numerator:5 and projection_convention; set Reference to 240 × 150 mm, 1:1 and first-angle. Place a linked model view on each and use mm document units. For each case independently author four paired controls: add 10 mm to width only; add 10 mm to height only; add 1 to the numerator only; and flip projection only. Keep every other first-sheet property and the complete Reference tuple fixed; record each pair."
+      ]
+    },
+    "variation_controls": [
+      "name_suffix",
+      "sheet_width_mm",
+      "sheet_height_mm",
+      "scale_numerator",
+      "projection_convention"
+    ],
+    "notes": "Bounds and fixture behavior are proposed research inputs, not verified native limits or acceptance. View placement, clipping and linked-model references require fixture validation."
+  },
+  "family:drawing:layers": {
+    "controls": {
+      "layer_count": {
+        "type": "integer",
+        "min": 1,
+        "max": 8,
+        "unit": "layers"
+      }
+    },
+    "base": {
+      "layer_count": 1
+    },
+    "constraints": [],
+    "fixed": {
+      "fixture_setup": [
+        "Establish a saved healthy part document and named active configuration; record their names, paths and hashes.",
+        "Proposed oracle-only fixture: author a 40 × 20 × 10 mm part with a 4 × 3 mm asymmetric corner notch, except where model width is a control. Author and save a separate drawing; never use captured vendor data as production writer input.",
+        "Create layer_count named layers L01 onward with distinguishable colors; add a separate note to each at a known distinct sheet position; make all visible."
+      ]
+    },
+    "variation_controls": [
+      "layer_count"
+    ],
+    "notes": "Bounds and fixture behavior are proposed research inputs, not verified native limits or acceptance. View placement, clipping and linked-model references require fixture validation."
+  },
+  "family:drawing:drawing-blocks": {
+    "controls": {
+      "instance_count": {
+        "type": "integer",
+        "min": 1,
+        "max": 8,
+        "unit": "instances"
+      }
+    },
+    "base": {
+      "instance_count": 1
+    },
+    "constraints": [],
+    "fixed": {
+      "fixture_setup": [
+        "Establish a saved healthy part document and named active configuration; record their names, paths and hashes.",
+        "Proposed oracle-only fixture: author a 40 × 20 × 10 mm part with a 4 × 3 mm asymmetric corner notch, except where model width is a control. Author and save a separate drawing; never use captured vendor data as production writer input.",
+        "Create a shared block definition with 10 mm horizontal and 5 mm vertical arms for examples, or 12 mm horizontal and 6 mm vertical arms for the independently authored holdout. Place instance_count instances at (20 + 20i, 30) mm for zero-based i on a 200 × 150 mm sheet; for the holdout use y=45 mm. Record L as the actual horizontal baseline and preserve all insertion points."
+      ]
+    },
+    "variation_controls": [
+      "instance_count"
+    ],
+    "notes": "Bounds and fixture behavior are proposed research inputs, not verified native limits or acceptance. View placement, clipping and linked-model references require fixture validation."
+  },
+  "family:drawing:detached-drawing": {
+    "controls": {
+      "model_width_mm": {
+        "type": "real",
+        "min": 20,
+        "max": 100,
+        "unit": "mm"
+      }
+    },
+    "base": {
+      "model_width_mm": 31
+    },
+    "constraints": [],
+    "fixed": {
+      "fixture_setup": [
+        "Establish a saved healthy part document and named active configuration; record their names, paths and hashes.",
+        "Proposed oracle-only fixture: author a 40 × 20 × 10 mm part with a 4 × 3 mm asymmetric corner notch, except where model width is a control. Author and save a separate drawing; never use captured vendor data as production writer input.",
+        "Create a 1:1 front view linked to the isolated model with model_width_mm × 20 mm front face; save a detached drawing and record version, local reference identities, mode and cached width."
+      ]
+    },
+    "variation_controls": [
+      "model_width_mm"
+    ],
+    "notes": "Bounds and fixture behavior are proposed research inputs, not verified native limits or acceptance. View placement, clipping and linked-model references require fixture validation."
+  },
+  "family:drawing:detailing-mode": {
+    "controls": {
+      "note_count": {
+        "type": "integer",
+        "min": 1,
+        "max": 8,
+        "unit": "notes"
+      }
+    },
+    "base": {
+      "note_count": 1
+    },
+    "constraints": [],
+    "fixed": {
+      "fixture_setup": [
+        "Establish a saved healthy part document and named active configuration; record their names, paths and hashes.",
+        "Proposed oracle-only fixture: author a 40 × 20 × 10 mm part with a 4 × 3 mm asymmetric corner notch, except where model width is a control. Author and save a separate drawing; never use captured vendor data as production writer input.",
+        "Create a resolved model-linked drawing with a front view and note_count distinct sheet notes N01 onward at known positions; save and close. Open a separate copy in detailing mode."
+      ]
+    },
+    "variation_controls": [
+      "note_count"
+    ],
+    "notes": "Bounds and fixture behavior are proposed research inputs, not verified native limits or acceptance. View placement, clipping and linked-model references require fixture validation."
+  }
+}

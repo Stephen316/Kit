@@ -1,0 +1,302 @@
+{
+  "_meta": {
+    "family": "assembly",
+    "reviewed_file": "/tmp/recipe-drafts/assembly.draft.json",
+    "inspected_revision": "218701b09e38ac8832d59273a0183dc17b3a5c55",
+    "reviewer": "independent assembly recipe reviewer"
+  },
+  "family:assembly:component-instance": {
+    "verdict": "needs_fix",
+    "findings": [
+      {
+        "field": "holdout",
+        "severity": "P1",
+        "issue": "The holdout 7 is a linear extrapolation of 1 and 4: 7 = 4 + (4 - 1), and lies beyond the example range.",
+        "suggested_fix": "Use examples 1, 3 and 7 and hold out 6; it is inside their range, differs from every example and pairwise midpoint, and its whole case must be reserved before inference."
+      },
+      {
+        "field": "saved_observations/reopened_observations",
+        "severity": "P1",
+        "issue": "Tree, transforms, bodies, bounds, volume and centre of mass have no numerical acceptance tolerances or defined matching control geometry.",
+        "suggested_fix": "Define independently authored matching healthy controls and observable per-quantity tolerances for saved and fresh-reopened states, calibrated against repeated healthy controls; keep discrete semantic checks exact."
+      },
+      {
+        "field": "driving_edit/recompute/restore",
+        "severity": "P1",
+        "issue": "The moved occurrence is not explicitly on the converted output in the target application, and +7 mm, unchanged sibling poses and the restored poses are not quantified before suppression is toggled.",
+        "suggested_fix": "Open the converted bundle in a fresh target process. Record all occurrence poses; move the last +7 mm in parent x, rebuild and measure it and unchanged siblings; separately toggle suppression; restore, rebuild, save, reopen and compare each baseline."
+      },
+      {
+        "field": "invalid/expected_refusal",
+        "severity": "P2",
+        "issue": "The proposed bound refusal does not identify an executable harness request and operation, and an in-range control is only said to be eligible, not demonstrated successful.",
+        "suggested_fix": "Specify the request and call, bound-specific diagnostic and failure status; verify the destination is absent or unchanged, and run an otherwise matching valid request that succeeds and produces the expected artifact. Record native behavior separately."
+      }
+    ],
+    "measurement_definitions": [
+      "Proposed only, not measured acceptance: compare translations, boss depths, bounding-box extrema and centre-of-mass components in mm within 0.000001 mm; dimensionless rotation-basis entries within 1e-8; volume in mm³ within max(0.00001 mm³, 1e-8 times the matching control volume). Calibrate tolerances against repeated healthy native controls before acceptance.",
+      "Compare discrete occurrence/body counts, ordered ownership, selected configurations, references, state markers and diagnostics by mismatch count in count with tolerance 0. Compare IDs within the same saved/reopened bundle and semantic correspondence across independently authored bundles.",
+      "Record every local/world translation in mm; after rebuild the last occurrence x must equal its baseline +7 mm and siblings must remain unchanged, then all poses must match baseline after restore/reopen, tolerance 0.000001 mm."
+    ]
+  },
+  "family:assembly:subassembly": {
+    "verdict": "needs_fix",
+    "findings": [
+      {
+        "field": "holdout",
+        "severity": "P1",
+        "issue": "The holdout depth 7 is a linear extrapolation: 7 = 4 + (4 - 1), and lies beyond the example range.",
+        "suggested_fix": "Use examples 1, 3 and 7 and hold out 6; reserve the complete case, which lies inside their range and is not any example or pairwise midpoint."
+      },
+      {
+        "field": "saved_observations/reopened_observations",
+        "severity": "P1",
+        "issue": "Hierarchy, composed placement and geometry lack numeric tolerances; the local translations and leaf geometry are not sufficiently specified for reproducible matching controls.",
+        "suggested_fix": "Define independently authored matching healthy controls and observable per-quantity tolerances for saved and fresh-reopened states, calibrated against repeated healthy controls; keep discrete semantic checks exact."
+      },
+      {
+        "field": "driving_edit/recompute/restore",
+        "severity": "P1",
+        "issue": "The leaf edit is not explicitly made in the converted output in the target application and the depth and geometry are not quantified before, after rebuild and after restore.",
+        "suggested_fix": "Open the converted bundle in a fresh target process, record leaf depth and all poses, increase depth by 7 mm, rebuild leaf and ancestors and measure before suppression toggling; restore, save all affected files, reopen root and compare the full baseline."
+      },
+      {
+        "field": "invalid/expected_refusal",
+        "severity": "P2",
+        "issue": "The proposed bound refusal does not identify an executable harness request and operation, and an in-range control is only said to be eligible, not demonstrated successful.",
+        "suggested_fix": "Specify the request and call, bound-specific diagnostic and failure status; verify the destination is absent or unchanged, and run an otherwise matching valid request that succeeds and produces the expected artifact. Record native behavior separately."
+      }
+    ],
+    "measurement_definitions": [
+      "Proposed only, not measured acceptance: compare translations, boss depths, bounding-box extrema and centre-of-mass components in mm within 0.000001 mm; dimensionless rotation-basis entries within 1e-8; volume in mm³ within max(0.00001 mm³, 1e-8 times the matching control volume). Calibrate tolerances against repeated healthy native controls before acceptance.",
+      "Compare discrete occurrence/body counts, ordered ownership, selected configurations, references, state markers and diagnostics by mismatch count in count with tolerance 0. Compare IDs within the same saved/reopened bundle and semantic correspondence across independently authored bundles.",
+      "Record leaf depth d in mm at baseline, d+7 after rebuilding and d after restore/reopen, tolerance 0.000001 mm. Record and compare every local/world translation, with 0.000001 mm tolerance."
+    ]
+  },
+  "family:assembly:virtual-component": {
+    "verdict": "needs_fix",
+    "findings": [
+      {
+        "field": "saved_observations/reopened_observations",
+        "severity": "P1",
+        "issue": "Ownership and geometry lack numerical tolerances, and the external component is a useful contrast but is not a matching virtual-component healthy control.",
+        "suggested_fix": "Define independently authored matching healthy controls and observable per-quantity tolerances for saved and fresh-reopened states, calibrated against repeated healthy controls; keep discrete semantic checks exact."
+      },
+      {
+        "field": "driving_edit/recompute/restore",
+        "severity": "P1",
+        "issue": "The virtual child edit is not explicitly performed on the converted output in the target app and no measurable before, rebuilt and restored depth is required.",
+        "suggested_fix": "Open the converted parent in a fresh target process, measure depth and owner, edit depth +7 mm, rebuild and measure before separately toggling suppression; restore, save, close, reopen and compare the initial depth and owner."
+      },
+      {
+        "field": "invalid/expected_refusal",
+        "severity": "P2",
+        "issue": "The proposed bound refusal does not identify an executable harness request and operation, and an in-range control is only said to be eligible, not demonstrated successful.",
+        "suggested_fix": "Specify the request and call, bound-specific diagnostic and failure status; verify the destination is absent or unchanged, and run an otherwise matching valid request that succeeds and produces the expected artifact. Record native behavior separately."
+      }
+    ],
+    "measurement_definitions": [
+      "Proposed only, not measured acceptance: compare translations, boss depths, bounding-box extrema and centre-of-mass components in mm within 0.000001 mm; dimensionless rotation-basis entries within 1e-8; volume in mm³ within max(0.00001 mm³, 1e-8 times the matching control volume). Calibrate tolerances against repeated healthy native controls before acceptance.",
+      "Compare discrete occurrence/body counts, ordered ownership, selected configurations, references, state markers and diagnostics by mismatch count in count with tolerance 0. Compare IDs within the same saved/reopened bundle and semantic correspondence across independently authored bundles.",
+      "Measure boss depth d in mm before edit, d+7 after rebuild and d after restore/save/reopen, tolerance 0.000001 mm; count virtual-marker, internal owner and reference mismatches with tolerance 0."
+    ]
+  },
+  "family:assembly:flexible-subassembly": {
+    "verdict": "needs_fix",
+    "findings": [
+      {
+        "field": "controls/driving_edit",
+        "severity": "P2",
+        "issue": "The guide is specified only for 1–80 mm, so a legal initial position above 73 mm plus the required 7 mm edit can exceed the authored guide.",
+        "suggested_fix": "Extend the guide to at least 87 mm, or restrict editable starting positions to at most 73 mm and define the edited-state domain."
+      },
+      {
+        "field": "saved_observations/reopened_observations",
+        "severity": "P1",
+        "issue": "Occurrence-specific poses, geometry and mate results have no numeric tolerances; the rigid occurrence is a semantic contrast rather than a matching flexible healthy control.",
+        "suggested_fix": "Define independently authored matching healthy controls and observable per-quantity tolerances for saved and fresh-reopened states, calibrated against repeated healthy controls; keep discrete semantic checks exact."
+      },
+      {
+        "field": "driving_edit/recompute/restore",
+        "severity": "P1",
+        "issue": "The slider action does not explicitly target converted output in the target app or require measured baseline, rebuilt and restored positions.",
+        "suggested_fix": "Open the converted bundle in a fresh target process. Record both slider positions and parent poses; move the first +7 mm, rebuild and measure both before separately toggling suppression; restore, save, reopen and compare both baselines."
+      },
+      {
+        "field": "invalid/expected_refusal",
+        "severity": "P2",
+        "issue": "The proposed bound refusal does not identify an executable harness request and operation, and an in-range control is only said to be eligible, not demonstrated successful.",
+        "suggested_fix": "Specify the request and call, bound-specific diagnostic and failure status; verify the destination is absent or unchanged, and run an otherwise matching valid request that succeeds and produces the expected artifact. Record native behavior separately."
+      }
+    ],
+    "measurement_definitions": [
+      "Proposed only, not measured acceptance: compare translations, boss depths, bounding-box extrema and centre-of-mass components in mm within 0.000001 mm; dimensionless rotation-basis entries within 1e-8; volume in mm³ within max(0.00001 mm³, 1e-8 times the matching control volume). Calibrate tolerances against repeated healthy native controls before acceptance.",
+      "Compare discrete occurrence/body counts, ordered ownership, selected configurations, references, state markers and diagnostics by mismatch count in count with tolerance 0. Compare IDs within the same saved/reopened bundle and semantic correspondence across independently authored bundles.",
+      "Measure positions p1,p2 in mm; after rebuild require p1+7,p2 and after restore/reopen p1,p2, tolerance 0.000001 mm; parent-pose and mate-diagnostic mismatch counts must be 0."
+    ]
+  },
+  "family:assembly:fixed-component": {
+    "verdict": "needs_fix",
+    "findings": [
+      {
+        "field": "saved_observations/reopened_observations",
+        "severity": "P1",
+        "issue": "Fixed state and geometry comparisons have no numeric thresholds, and a floating occurrence is a contrast rather than a matching fixed healthy control.",
+        "suggested_fix": "Define independently authored matching healthy controls and observable per-quantity tolerances for saved and fresh-reopened states, calibrated against repeated healthy controls; keep discrete semantic checks exact."
+      },
+      {
+        "field": "driving_edit/recompute/restore",
+        "severity": "P1",
+        "issue": "The steps do not explicitly edit converted output in the target application or quantify fixed and floating movement and boss depth at each checkpoint.",
+        "suggested_fix": "Open the converted bundle in a fresh target process; record poses and depth, attempt the fixed drag and move the floating control +7 mm, record both, then edit depth +7 mm and rebuild; restore, save, reopen and remeasure."
+      },
+      {
+        "field": "invalid/expected_refusal",
+        "severity": "P2",
+        "issue": "The proposed bound refusal does not identify an executable harness request and operation, and an in-range control is only said to be eligible, not demonstrated successful.",
+        "suggested_fix": "Specify the request and call, bound-specific diagnostic and failure status; verify the destination is absent or unchanged, and run an otherwise matching valid request that succeeds and produces the expected artifact. Record native behavior separately."
+      }
+    ],
+    "measurement_definitions": [
+      "Proposed only, not measured acceptance: compare translations, boss depths, bounding-box extrema and centre-of-mass components in mm within 0.000001 mm; dimensionless rotation-basis entries within 1e-8; volume in mm³ within max(0.00001 mm³, 1e-8 times the matching control volume). Calibrate tolerances against repeated healthy native controls before acceptance.",
+      "Compare discrete occurrence/body counts, ordered ownership, selected configurations, references, state markers and diagnostics by mismatch count in count with tolerance 0. Compare IDs within the same saved/reopened bundle and semantic correspondence across independently authored bundles.",
+      "Record fixed target x=t and floating control x=c in mm. After attempted drags require t and c+7; after restore/reopen require t,c, tolerance 0.000001 mm. Boss depth d becomes d+7 and returns to d mm."
+    ]
+  },
+  "family:assembly:floating-component": {
+    "verdict": "needs_fix",
+    "findings": [
+      {
+        "field": "saved_observations/reopened_observations",
+        "severity": "P1",
+        "issue": "Pose, geometry and drag comparisons have no numeric tolerances, and the fixed control is a contrast rather than a matching floating healthy control.",
+        "suggested_fix": "Define independently authored matching healthy controls and observable per-quantity tolerances for saved and fresh-reopened states, calibrated against repeated healthy controls; keep discrete semantic checks exact."
+      },
+      {
+        "field": "driving_edit/recompute/restore",
+        "severity": "P1",
+        "issue": "The motion edit is not explicitly performed on converted output in the target application and before, rebuilt and restored values are not required.",
+        "suggested_fix": "Open converted output in a fresh target process, record floating and fixed poses, drag the floating occurrence +7 mm and attempt the fixed drag, rebuild and measure before suppression toggles; restore, save, reopen and compare baselines."
+      },
+      {
+        "field": "invalid/expected_refusal",
+        "severity": "P2",
+        "issue": "The proposed bound refusal does not identify an executable harness request and operation, and an in-range control is only said to be eligible, not demonstrated successful.",
+        "suggested_fix": "Specify the request and call, bound-specific diagnostic and failure status; verify the destination is absent or unchanged, and run an otherwise matching valid request that succeeds and produces the expected artifact. Record native behavior separately."
+      }
+    ],
+    "measurement_definitions": [
+      "Proposed only, not measured acceptance: compare translations, boss depths, bounding-box extrema and centre-of-mass components in mm within 0.000001 mm; dimensionless rotation-basis entries within 1e-8; volume in mm³ within max(0.00001 mm³, 1e-8 times the matching control volume). Calibrate tolerances against repeated healthy native controls before acceptance.",
+      "Compare discrete occurrence/body counts, ordered ownership, selected configurations, references, state markers and diagnostics by mismatch count in count with tolerance 0. Compare IDs within the same saved/reopened bundle and semantic correspondence across independently authored bundles.",
+      "Measure floating x=f and fixed x=g in mm; after rebuild require f+7 and g, then f and g after restore/reopen, tolerance 0.000001 mm, with all other pose components unchanged."
+    ]
+  },
+  "family:assembly:referenced-configuration": {
+    "verdict": "needs_fix",
+    "findings": [
+      {
+        "field": "controls/saved_observations",
+        "severity": "P1",
+        "issue": "The valid alternate-depth domain 1–80 mm includes 5 mm, equal to baseline, but the observation requires the depths or bounding boxes to differ.",
+        "suggested_fix": "Enforce alternate depth != 5 mm for valid cases, or make expected geometry equality conditional when depths are equal; keep the bounds and invalid case consistent."
+      },
+      {
+        "field": "controls/driving_edit",
+        "severity": "P2",
+        "issue": "For a valid alternate depth above 73 mm the +7 mm edit exceeds the stated 80 mm bound, with no edited-state domain defined.",
+        "suggested_fix": "Restrict editable initial depths to at most 73 mm or explicitly extend the edited-state corpus domain to 87 mm."
+      },
+      {
+        "field": "saved_observations/reopened_observations",
+        "severity": "P1",
+        "issue": "Configuration selections and geometry are compared without numeric depth, bounds, volume or centre-of-mass tolerances.",
+        "suggested_fix": "Define independently authored matching healthy controls and observable per-quantity tolerances for saved and fresh-reopened states, calibrated against repeated healthy controls; keep discrete semantic checks exact."
+      },
+      {
+        "field": "driving_edit/recompute/restore",
+        "severity": "P1",
+        "issue": "Switching and editing are not explicitly performed on converted output in the target application and baseline, rebuilt and restored dimensions are not specified.",
+        "suggested_fix": "Open the converted bundle in a fresh target process, record both selections and depths, switch the second baseline and back, increase only the alternate depth 7 mm, rebuild and record both before suppression toggles; restore, save both files, reopen and compare."
+      },
+      {
+        "field": "invalid/expected_refusal",
+        "severity": "P2",
+        "issue": "The proposed bound refusal does not identify an executable harness request and operation, and an in-range control is only said to be eligible, not demonstrated successful.",
+        "suggested_fix": "Specify the request and call, bound-specific diagnostic and failure status; verify the destination is absent or unchanged, and run an otherwise matching valid request that succeeds and produces the expected artifact. Record native behavior separately."
+      }
+    ],
+    "measurement_definitions": [
+      "Proposed only, not measured acceptance: compare translations, boss depths, bounding-box extrema and centre-of-mass components in mm within 0.000001 mm; dimensionless rotation-basis entries within 1e-8; volume in mm³ within max(0.00001 mm³, 1e-8 times the matching control volume). Calibrate tolerances against repeated healthy native controls before acceptance.",
+      "Compare discrete occurrence/body counts, ordered ownership, selected configurations, references, state markers and diagnostics by mismatch count in count with tolerance 0. Compare IDs within the same saved/reopened bundle and semantic correspondence across independently authored bundles.",
+      "Measure baseline and alternate depths in mm as 5 and a initially, 5 and a+7 after rebuild, 5 and a after restore/reopen, tolerance 0.000001 mm; record selected configuration at each switch."
+    ]
+  },
+  "family:assembly:component-transform": {
+    "verdict": "needs_fix",
+    "findings": [
+      {
+        "field": "setup/examples",
+        "severity": "P2",
+        "issue": "Only x varies: the 37-degree z rotation and parent pose are fixed, so these cases alone cannot establish a general 3D rotation/composition rule.",
+        "suggested_fix": "Limit the inferred rule to the fixed orientations, or add independently varied axes, angles and parent poses and hold out distinct combinations before claiming general transform support."
+      },
+      {
+        "field": "saved_observations/reopened_observations",
+        "severity": "P1",
+        "issue": "Matrix composition, landmarks and geometry lack numeric tolerances; the identity-orientation assembly is a contrast rather than a matched rotated healthy control.",
+        "suggested_fix": "Define independently authored matching healthy controls and observable per-quantity tolerances for saved and fresh-reopened states, calibrated against repeated healthy controls; keep discrete semantic checks exact."
+      },
+      {
+        "field": "driving_edit/recompute/restore",
+        "severity": "P1",
+        "issue": "The edit does not explicitly target converted output in the target application or quantify the before, rebuilt and restored poses.",
+        "suggested_fix": "Open the converted bundle in a fresh target process, snapshot local/world poses and landmarks; move +7 mm along parent x, rebuild and measure local change and parent-rotated world change; restore, save, reopen and compare snapshots."
+      },
+      {
+        "field": "invalid/expected_refusal",
+        "severity": "P2",
+        "issue": "The proposed bound refusal does not identify an executable harness request and operation, and an in-range control is only said to be eligible, not demonstrated successful.",
+        "suggested_fix": "Specify the request and call, bound-specific diagnostic and failure status; verify the destination is absent or unchanged, and run an otherwise matching valid request that succeeds and produces the expected artifact. Record native behavior separately."
+      }
+    ],
+    "measurement_definitions": [
+      "Proposed only, not measured acceptance: compare translations, boss depths, bounding-box extrema and centre-of-mass components in mm within 0.000001 mm; dimensionless rotation-basis entries within 1e-8; volume in mm³ within max(0.00001 mm³, 1e-8 times the matching control volume). Calibrate tolerances against repeated healthy native controls before acceptance.",
+      "Compare discrete occurrence/body counts, ordered ownership, selected configurations, references, state markers and diagnostics by mismatch count in count with tolerance 0. Compare IDs within the same saved/reopened bundle and semantic correspondence across independently authored bundles.",
+      "For local baseline translation t and parent rotation R, rebuilt local translation is t+(7,0,0) mm and world translation changes by R·(7,0,0) mm; after restore/reopen both match baseline within 0.000001 mm."
+    ]
+  },
+  "family:assembly:envelope-component": {
+    "verdict": "needs_fix",
+    "findings": [
+      {
+        "field": "saved_observations",
+        "severity": "P2",
+        "issue": "Mass and bill-of-materials results depend on chosen material, density and inclusion settings, but their expected relationship to the recorded settings is unspecified.",
+        "suggested_fix": "Define an equivalent matched envelope control, fixed material/density and explicitly authored inclusion settings; specify the expected values for those settings without assuming vendor defaults."
+      },
+      {
+        "field": "saved_observations/reopened_observations",
+        "severity": "P1",
+        "issue": "Envelope placement, mass and bill-of-materials observations lack numeric tolerances and defined expected inclusion outcomes; an ordinary occurrence is a contrast rather than a matching envelope control.",
+        "suggested_fix": "Define independently authored matching healthy controls and observable per-quantity tolerances for saved and fresh-reopened states, calibrated against repeated healthy controls; keep discrete semantic checks exact."
+      },
+      {
+        "field": "driving_edit/recompute/restore",
+        "severity": "P1",
+        "issue": "The steps do not explicitly act on converted output in the target application or require numerical before, rebuilt and restored positions.",
+        "suggested_fix": "Open the converted bundle in a fresh target process; record envelope and ordinary poses and inclusion settings, move envelope +7 mm, rebuild and measure before suppression toggles; restore, save, reopen and compare baseline states."
+      },
+      {
+        "field": "invalid/expected_refusal",
+        "severity": "P2",
+        "issue": "The proposed bound refusal does not identify an executable harness request and operation, and an in-range control is only said to be eligible, not demonstrated successful.",
+        "suggested_fix": "Specify the request and call, bound-specific diagnostic and failure status; verify the destination is absent or unchanged, and run an otherwise matching valid request that succeeds and produces the expected artifact. Record native behavior separately."
+      }
+    ],
+    "measurement_definitions": [
+      "Proposed only, not measured acceptance: compare translations, boss depths, bounding-box extrema and centre-of-mass components in mm within 0.000001 mm; dimensionless rotation-basis entries within 1e-8; volume in mm³ within max(0.00001 mm³, 1e-8 times the matching control volume). Calibrate tolerances against repeated healthy native controls before acceptance.",
+      "Compare discrete occurrence/body counts, ordered ownership, selected configurations, references, state markers and diagnostics by mismatch count in count with tolerance 0. Compare IDs within the same saved/reopened bundle and semantic correspondence across independently authored bundles.",
+      "Record envelope x=e and ordinary x=o in mm; after rebuild require e+7 and o and after restore/reopen e and o, tolerance 0.000001 mm. Proposed mass tolerance max(0.000001 g, 1e-8 times control mass), with material density fixed."
+    ]
+  }
+}

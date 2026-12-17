@@ -1,0 +1,2464 @@
+{
+  "_meta": {
+    "family": "family:selection",
+    "inspected_revision": "218701b09e38ac8832d59273a0183dc17b3a5c55",
+    "assignment_revision": "24c199271b374723ea1ac8c442b90b725a9340ca",
+    "catalogue_sha256_live": "4df47bdadbf583e8507d2746b4ffdc9e248d43116b1a74cb9c2fd74aae1448b1",
+    "catalogue_sha256_assignment": "05dec6e1bb0fd57097ed8fb051831a7989c2b5d891ea833e212cbdf85dadf83a",
+    "generated_by": "selection recipe drafter",
+    "scope_ids": [
+      "family:selection:vertex-references",
+      "family:selection:edge-references",
+      "family:selection:face-references",
+      "family:selection:loop-and-coedge-orientation",
+      "family:selection:body-identity",
+      "family:selection:selection-marks",
+      "family:selection:persistent-reference-rebinding",
+      "family:selection:selection-sets"
+    ],
+    "notes": [
+      "All options, cases, tolerances, actions and expectations are proposed and unverified; no CAD was run.",
+      "The catalogue file is byte-identical at assignment revision 24c199271b374723ea1ac8c442b90b725a9340ca and inspected revision 218701b09e38ac8832d59273a0183dc17b3a5c55, sha256 4df47bdadbf583e8507d2746b4ffdc9e248d43116b1a74cb9c2fd74aae1448b1; the assignment quoted digest 05dec6e1bb0fd57097ed8fb051831a7989c2b5d891ea833e212cbdf85dadf83a does not match the file bytes (unresolved).",
+      "Links and recipe discovery overlap are bounded research context, not support or completed recipes; conversion must be offline, donor-free and explicitly refuse unsupported semantics."
+    ],
+    "revision_log": {
+      "family:selection:body-identity": {
+        "addressed": [
+          {
+            "severity": "P1",
+            "field": "driving_edit / recompute / restore",
+            "issue": "The draft edits and suppresses the source before separately converting it, and does not explicitly perform the lifecycle on the converted output in the target application.",
+            "resolution": "Addressed: Convert the saved 10 mm source offline first; open the exact output in a fresh target process bracketed by healthy controls, then edit to 14 mm, rebuild, suppress and unsuppress, restore to 10 mm, save and reopen, recording each state against independent source measurements."
+          },
+          {
+            "severity": "P1",
+            "field": "holdout.values.tolerance_mm",
+            "issue": "The holdout value 0.007 is a linear extrapolation: 2 × 0.004 − 0.001. The tolerance is also a measurement setting rather than a source-model variation.",
+            "resolution": "Addressed: Reserve a non-derived value and add an unseen authored-model or reference variant. Set qualification tolerances independently of case identity."
+          },
+          {
+            "severity": "P1",
+            "field": "saved_observations / reopened_observations",
+            "issue": "The requested coordinate, geometry, volume and center-of-mass comparisons lack explicit numeric acceptance tolerances and complete before/after/restored expectations; semantic identity comparisons also need exact criteria.",
+            "resolution": "Addressed: Use explicit proposed tolerances and the measurement definitions for source, saved output, reopened output, edited and restored states; compare owners and bindings exactly."
+          },
+          {
+            "severity": "P2",
+            "field": "controls.reference_scope / controls.selection_order",
+            "issue": "String endpoints do not enumerate allowed configuration values, and target-label bounds alone do not require a valid nonduplicated permutation.",
+            "resolution": "Addressed: Enumerate part:C1 through part:C4 and A through D, and explicitly require one occurrence of each selected target label."
+          },
+          {
+            "severity": "P1",
+            "field": "setup / examples",
+            "issue": "All four bodies are selected for an identical cut, so swapping body IDs can preserve both the scope set and the physical result. Focus owner affects only the later edit, not initial scope membership.",
+            "resolution": "Addressed: Add strict-subset scope cases, distinct body geometry or cuts, and an intersected but unselected body; compare exact producer-to-body and affected/unaffected outcomes. Specify the sketch plane and through-all direction unambiguously."
+          }
+        ],
+        "rejected": []
+      },
+      "family:selection:edge-references": {
+        "addressed": [
+          {
+            "severity": "P1",
+            "field": "driving_edit / recompute / restore",
+            "issue": "The draft edits and suppresses the source before separately converting it, and does not explicitly perform the lifecycle on the converted output in the target application.",
+            "resolution": "Addressed: Convert the saved 10 mm source offline first; open the exact output in a fresh target process bracketed by healthy controls, then edit to 14 mm, rebuild, suppress and unsuppress, restore to 10 mm, save and reopen, recording each state against independent source measurements."
+          },
+          {
+            "severity": "P1",
+            "field": "holdout.values.tolerance_mm",
+            "issue": "The holdout value 0.007 is a linear extrapolation: 2 × 0.004 − 0.001. The tolerance is also a measurement setting rather than a source-model variation.",
+            "resolution": "Addressed: Reserve a non-derived value and add an unseen authored-model or reference variant. Set qualification tolerances independently of case identity."
+          },
+          {
+            "severity": "P1",
+            "field": "saved_observations / reopened_observations",
+            "issue": "The requested coordinate, geometry, volume and center-of-mass comparisons lack explicit numeric acceptance tolerances and complete before/after/restored expectations; semantic identity comparisons also need exact criteria.",
+            "resolution": "Addressed: Use explicit proposed tolerances and the measurement definitions for source, saved output, reopened output, edited and restored states; compare owners and bindings exactly."
+          },
+          {
+            "severity": "P2",
+            "field": "controls.reference_scope / controls.selection_order",
+            "issue": "String endpoints do not enumerate allowed configuration values, and target-label bounds alone do not require a valid nonduplicated permutation.",
+            "resolution": "Addressed: Enumerate part:C1 through part:C4 and A through D, and explicitly require one occurrence of each selected target label."
+          }
+        ],
+        "rejected": []
+      },
+      "family:selection:face-references": {
+        "addressed": [
+          {
+            "severity": "P1",
+            "field": "driving_edit / recompute / restore",
+            "issue": "The draft edits and suppresses the source before separately converting it, and does not explicitly perform the lifecycle on the converted output in the target application.",
+            "resolution": "Addressed: Convert the saved 10 mm source offline first; open the exact output in a fresh target process bracketed by healthy controls, then edit to 14 mm, rebuild, suppress and unsuppress, restore to 10 mm, save and reopen, recording each state against independent source measurements."
+          },
+          {
+            "severity": "P1",
+            "field": "holdout.values.tolerance_mm",
+            "issue": "The holdout value 0.007 is a linear extrapolation: 2 × 0.004 − 0.001. The tolerance is also a measurement setting rather than a source-model variation.",
+            "resolution": "Addressed: Reserve a non-derived value and add an unseen authored-model or reference variant. Set qualification tolerances independently of case identity."
+          },
+          {
+            "severity": "P1",
+            "field": "saved_observations / reopened_observations",
+            "issue": "The requested coordinate, geometry, volume and center-of-mass comparisons lack explicit numeric acceptance tolerances and complete before/after/restored expectations; semantic identity comparisons also need exact criteria.",
+            "resolution": "Addressed: Use explicit proposed tolerances and the measurement definitions for source, saved output, reopened output, edited and restored states; compare owners and bindings exactly."
+          },
+          {
+            "severity": "P2",
+            "field": "controls.reference_scope / controls.selection_order",
+            "issue": "String endpoints do not enumerate allowed configuration values, and target-label bounds alone do not require a valid nonduplicated permutation.",
+            "resolution": "Addressed: Enumerate part:C1 through part:C4 and A through D, and explicitly require one occurrence of each selected target label."
+          }
+        ],
+        "rejected": []
+      },
+      "family:selection:loop-and-coedge-orientation": {
+        "addressed": [
+          {
+            "severity": "P1",
+            "field": "driving_edit / recompute / restore",
+            "issue": "The draft edits and suppresses the source before separately converting it, and does not explicitly perform the lifecycle on the converted output in the target application.",
+            "resolution": "Addressed: Convert the saved 10 mm source offline first; open the exact output in a fresh target process bracketed by healthy controls, then edit to 14 mm, rebuild, suppress and unsuppress, restore to 10 mm, save and reopen, recording each state against independent source measurements."
+          },
+          {
+            "severity": "P1",
+            "field": "holdout.values.tolerance_mm",
+            "issue": "The holdout value 0.007 is a linear extrapolation: 2 × 0.004 − 0.001. The tolerance is also a measurement setting rather than a source-model variation.",
+            "resolution": "Addressed: Reserve a non-derived value and add an unseen authored-model or reference variant. Set qualification tolerances independently of case identity."
+          },
+          {
+            "severity": "P1",
+            "field": "saved_observations / reopened_observations",
+            "issue": "The requested coordinate, geometry, volume and center-of-mass comparisons lack explicit numeric acceptance tolerances and complete before/after/restored expectations; semantic identity comparisons also need exact criteria.",
+            "resolution": "Addressed: Use explicit proposed tolerances and the measurement definitions for source, saved output, reopened output, edited and restored states; compare owners and bindings exactly."
+          },
+          {
+            "severity": "P2",
+            "field": "controls.reference_scope / controls.selection_order",
+            "issue": "String endpoints do not enumerate allowed configuration values, and target-label bounds alone do not require a valid nonduplicated permutation.",
+            "resolution": "Addressed: Enumerate part:C1 through part:C4 and A through D, and explicitly require one occurrence of each selected target label."
+          },
+          {
+            "severity": "P1",
+            "field": "examples / holdout",
+            "issue": "All cases use the same rectangular face and four through-holes; owner, rotation and UI selection order are not shown to change intrinsic coedge sense or loop topology.",
+            "resolution": "Addressed: Add independently authored topology or orientation contrasts and an unseen holdout. Verify actual directed edge use with the observer rather than using selection order as a proxy."
+          }
+        ],
+        "rejected": []
+      },
+      "family:selection:persistent-reference-rebinding": {
+        "addressed": [
+          {
+            "severity": "P1",
+            "field": "driving_edit / recompute / restore",
+            "issue": "The draft edits and suppresses the source before separately converting it, and does not explicitly perform the lifecycle on the converted output in the target application.",
+            "resolution": "Addressed: Convert the saved 10 mm source offline first; open the exact output in a fresh target process bracketed by healthy controls, then edit to 14 mm, rebuild, suppress and unsuppress, restore to 10 mm, save and reopen, recording each state against independent source measurements."
+          },
+          {
+            "severity": "P1",
+            "field": "holdout.values.tolerance_mm",
+            "issue": "The holdout value 0.007 is a linear extrapolation: 2 × 0.004 − 0.001. The tolerance is also a measurement setting rather than a source-model variation.",
+            "resolution": "Addressed: Reserve a non-derived value and add an unseen authored-model or reference variant. Set qualification tolerances independently of case identity."
+          },
+          {
+            "severity": "P1",
+            "field": "saved_observations / reopened_observations",
+            "issue": "The requested coordinate, geometry, volume and center-of-mass comparisons lack explicit numeric acceptance tolerances and complete before/after/restored expectations; semantic identity comparisons also need exact criteria.",
+            "resolution": "Addressed: Use explicit proposed tolerances and the measurement definitions for source, saved output, reopened output, edited and restored states; compare owners and bindings exactly."
+          },
+          {
+            "severity": "P2",
+            "field": "controls.reference_scope / controls.selection_order",
+            "issue": "String endpoints do not enumerate allowed configuration values, and target-label bounds alone do not require a valid nonduplicated permutation.",
+            "resolution": "Addressed: Enumerate part:C1 through part:C4 and A through D, and explicitly require one occurrence of each selected target label."
+          },
+          {
+            "severity": "P1",
+            "field": "saved_observations / reopened_observations",
+            "issue": "Resolution status alone does not explicitly require resolving the same captured reference through each lifecycle state, or define how references from different documents relate. IDs scoped to different documents cannot safely be presumed byte-identical.",
+            "resolution": "Addressed: Capture source and target references separately with their owning documents; resolve the same reference within its own document after edit, reopen and restore; compare owner and geometry semantics across documents, recording native status and wrong-owner resolutions."
+          }
+        ],
+        "rejected": []
+      },
+      "family:selection:selection-marks": {
+        "addressed": [
+          {
+            "severity": "P1",
+            "field": "driving_edit / recompute / restore",
+            "issue": "The draft edits and suppresses the source before separately converting it, and does not explicitly perform the lifecycle on the converted output in the target application.",
+            "resolution": "Addressed: Convert the saved 10 mm source offline first; open the exact output in a fresh target process bracketed by healthy controls, then edit to 14 mm, rebuild, suppress and unsuppress, restore to 10 mm, save and reopen, recording each state against independent source measurements."
+          },
+          {
+            "severity": "P1",
+            "field": "holdout.values.tolerance_mm",
+            "issue": "The holdout value 0.007 is a linear extrapolation: 2 × 0.004 − 0.001. The tolerance is also a measurement setting rather than a source-model variation.",
+            "resolution": "Addressed: Reserve a non-derived value and add an unseen authored-model or reference variant. Set qualification tolerances independently of case identity."
+          },
+          {
+            "severity": "P1",
+            "field": "saved_observations / reopened_observations",
+            "issue": "The requested coordinate, geometry, volume and center-of-mass comparisons lack explicit numeric acceptance tolerances and complete before/after/restored expectations; semantic identity comparisons also need exact criteria.",
+            "resolution": "Addressed: Use explicit proposed tolerances and the measurement definitions for source, saved output, reopened output, edited and restored states; compare owners and bindings exactly."
+          },
+          {
+            "severity": "P2",
+            "field": "controls.reference_scope / controls.selection_order",
+            "issue": "String endpoints do not enumerate allowed configuration values, and target-label bounds alone do not require a valid nonduplicated permutation.",
+            "resolution": "Addressed: Enumerate part:C1 through part:C4 and A through D, and explicitly require one occurrence of each selected target label."
+          },
+          {
+            "severity": "P1",
+            "field": "setup / examples",
+            "issue": "All cases select the same profile role and all four bodies in the same scope role. Changing order and unrelated geometry does not establish a difference in actual marks or distinguish swapped/subset scope assignments.",
+            "resolution": "Addressed: Add observed role or mark contrasts where supported plus strict-subset body-scope and unselected-body controls; retain uncertainty about numeric marks and persistence."
+          },
+          {
+            "severity": "P2",
+            "field": "reopened_observations",
+            "issue": "The request to re-observe creation-time marks and order after reopen conflicts with the warning that those inputs can be transient.",
+            "resolution": "Addressed: Record marks and selection order during creation only; after reopen inspect committed profile and scope semantics, and label transient observations unavailable when appropriate."
+          }
+        ],
+        "rejected": []
+      },
+      "family:selection:selection-sets": {
+        "addressed": [
+          {
+            "severity": "P1",
+            "field": "driving_edit / recompute / restore",
+            "issue": "The draft edits and suppresses the source before separately converting it, and does not explicitly perform the lifecycle on the converted output in the target application.",
+            "resolution": "Addressed: Convert the saved 10 mm source offline first; open the exact output in a fresh target process bracketed by healthy controls, then edit to 14 mm, rebuild, suppress and unsuppress, restore to 10 mm, save and reopen, recording each state against independent source measurements."
+          },
+          {
+            "severity": "P1",
+            "field": "holdout.values.tolerance_mm",
+            "issue": "The holdout value 0.007 is a linear extrapolation: 2 × 0.004 − 0.001. The tolerance is also a measurement setting rather than a source-model variation.",
+            "resolution": "Addressed: Reserve a non-derived value and add an unseen authored-model or reference variant. Set qualification tolerances independently of case identity."
+          },
+          {
+            "severity": "P1",
+            "field": "saved_observations / reopened_observations",
+            "issue": "The requested coordinate, geometry, volume and center-of-mass comparisons lack explicit numeric acceptance tolerances and complete before/after/restored expectations; semantic identity comparisons also need exact criteria.",
+            "resolution": "Addressed: Use explicit proposed tolerances and the measurement definitions for source, saved output, reopened output, edited and restored states; compare owners and bindings exactly."
+          },
+          {
+            "severity": "P2",
+            "field": "controls.reference_scope / controls.selection_order",
+            "issue": "String endpoints do not enumerate allowed configuration values, and target-label bounds alone do not require a valid nonduplicated permutation.",
+            "resolution": "Addressed: Enumerate part:C1 through part:C4 and A through D, and explicitly require one occurrence of each selected target label."
+          },
+          {
+            "severity": "P2",
+            "field": "setup / examples",
+            "issue": "All examples use the same four members and change only insertion order, owner and rotation; they do not cover distinct membership subsets.",
+            "resolution": "Addressed: Add separately authored nonempty strict subsets or mixed eligible member types and reserve an unseen membership variant. Record whether the application normalizes ordering."
+          }
+        ],
+        "rejected": []
+      },
+      "family:selection:vertex-references": {
+        "addressed": [
+          {
+            "severity": "P1",
+            "field": "driving_edit / recompute / restore",
+            "issue": "The draft edits and suppresses the source before separately converting it, and does not explicitly perform the lifecycle on the converted output in the target application.",
+            "resolution": "Addressed: Convert the saved 10 mm source offline first; open the exact output in a fresh target process bracketed by healthy controls, then edit to 14 mm, rebuild, suppress and unsuppress, restore to 10 mm, save and reopen, recording each state against independent source measurements."
+          },
+          {
+            "severity": "P1",
+            "field": "holdout.values.tolerance_mm",
+            "issue": "The holdout value 0.007 is a linear extrapolation: 2 × 0.004 − 0.001. The tolerance is also a measurement setting rather than a source-model variation.",
+            "resolution": "Addressed: Reserve a non-derived value and add an unseen authored-model or reference variant. Set qualification tolerances independently of case identity."
+          },
+          {
+            "severity": "P1",
+            "field": "saved_observations / reopened_observations",
+            "issue": "The requested coordinate, geometry, volume and center-of-mass comparisons lack explicit numeric acceptance tolerances and complete before/after/restored expectations; semantic identity comparisons also need exact criteria.",
+            "resolution": "Addressed: Use explicit proposed tolerances and the measurement definitions for source, saved output, reopened output, edited and restored states; compare owners and bindings exactly."
+          },
+          {
+            "severity": "P2",
+            "field": "controls.reference_scope / controls.selection_order",
+            "issue": "String endpoints do not enumerate allowed configuration values, and target-label bounds alone do not require a valid nonduplicated permutation.",
+            "resolution": "Addressed: Enumerate part:C1 through part:C4 and A through D, and explicitly require one occurrence of each selected target label."
+          }
+        ],
+        "rejected": []
+      }
+    }
+  },
+  "family:selection:vertex-references": {
+    "status": "unverified",
+    "name": "Vertex references",
+    "prerequisites": [
+      "family:document"
+    ],
+    "setup": [
+      "In an isolated licensed research environment, record application build, checkout revision, units and a healthy control's complete tree, body count, geometry and rebuild diagnostics. Conversion itself must remain offline and use no vendor runtime, kernel, network or donor bytes.",
+      "For each separately authored part activate the case configuration C1, C2, C3 or C4. Create four separate unmerged blind extrusions A through D with initial depth 10 mm, centers x=0, 80, 160, 240 mm and y=center_y_mm, rotating each rectangle around its own center by orientation_deg about +Z. For body-identity and selection-marks use widths A=40, B=44, C=48, D=52 mm, all height 30 mm; otherwise use 40 by 30 mm for each. Record producer-to-body mappings, local frames and bounds.",
+      "Choose the focus owner specified by the case and verify its body producer, bounds and local frame. Define target labels 1–4 within the selected owner as described below.",
+      "On the chosen body's upper cap identify its four corners by local coordinates and label them 1–4 clockwise. In a separate 3D witness sketch create four points and constrain each point coincident to its corresponding existing vertex in the case's specified order; record each relation's actual target and owner.",
+      "Record case plan and source revision, hash the saved native source and separately record output hashes, observation provenance and explicit scope. Reserve the independent holdout before investigating serialization."
+    ],
+    "controls": [
+      {
+        "name": "orientation_deg",
+        "unit": "degree",
+        "min": 0,
+        "max": 270,
+        "default": 0,
+        "notes": "Proposed corpus axis: rotate each rectangular profile about its own Z axis by the case angle; physical orientation is not a claim about an entity's native direction parameter."
+      },
+      {
+        "name": "owner",
+        "unit": "body label",
+        "min": "A",
+        "max": "D",
+        "default": "A",
+        "notes": "Allowed body labels are exactly A, B, C and D; each has a separate producer."
+      },
+      {
+        "name": "selection_order",
+        "unit": "ordered target labels",
+        "min": 1,
+        "max": 4,
+        "default": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "notes": "A permutation containing each target label 1, 2, 3 and 4 exactly once; where selected_targets is present, filter this order to those members. Recorded creation order is not assumed to persist."
+      },
+      {
+        "name": "reference_scope",
+        "unit": "document:configuration",
+        "min": "part:C1",
+        "max": "part:C4",
+        "default": "part:C1",
+        "notes": "Allowed values are exactly part:C1, part:C2, part:C3 and part:C4; each case is a separately authored local part with that active configuration."
+      },
+      {
+        "name": "tolerance_mm",
+        "unit": "mm",
+        "min": 0,
+        "max": 0.01,
+        "default": 0.001,
+        "notes": "Nonnegative harness-input validation axis only, not an authored model property and not the qualification threshold. All cases use fixed proposed qualification tolerances in measurement_definitions."
+      },
+      {
+        "name": "center_y_mm",
+        "unit": "mm",
+        "min": 0,
+        "max": 50,
+        "default": 0,
+        "notes": "Independently authored common Y translation of all four bodies; a model variation, not a qualification tolerance."
+      }
+    ],
+    "examples": [
+      {
+        "id": "case-a",
+        "values": {
+          "orientation_deg": 0,
+          "owner": "A",
+          "selection_order": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "reference_scope": "part:C1",
+          "tolerance_mm": 0.001,
+          "center_y_mm": 0
+        },
+        "why_distinctive": "Unrotated A in C1 establishes the first owner and ascending target order."
+      },
+      {
+        "id": "case-b",
+        "values": {
+          "orientation_deg": 60,
+          "owner": "B",
+          "selection_order": [
+            2,
+            1,
+            4,
+            3
+          ],
+          "reference_scope": "part:C2",
+          "tolerance_mm": 0.002,
+          "center_y_mm": 7
+        },
+        "why_distinctive": "Rotated B and swapped pairs check a different owner, scope and order."
+      },
+      {
+        "id": "case-c",
+        "values": {
+          "orientation_deg": 150,
+          "owner": "C",
+          "selection_order": [
+            3,
+            4,
+            1,
+            2
+          ],
+          "reference_scope": "part:C3",
+          "tolerance_mm": 0.004,
+          "center_y_mm": 19
+        },
+        "why_distinctive": "A further rotation with C and shifted order checks independent ownership."
+      }
+    ],
+    "holdout": {
+      "id": "held-out-d",
+      "values": {
+        "orientation_deg": 217,
+        "owner": "D",
+        "selection_order": [
+          4,
+          3,
+          2,
+          1
+        ],
+        "reference_scope": "part:C4",
+        "tolerance_mm": 0.0063,
+        "center_y_mm": 37
+      },
+      "why_independent": "Reserve and hash before deriving any rule: separately authored owner D in C4, reverse selection order, 217 degree rotation and 37 mm model translation; the numeric model values are neither example values, midpoints nor two-point linear extrapolations. The 0.0063 mm harness-validation input is not a qualification tolerance."
+    },
+    "invalid": {
+      "id": "invalid-duplicate-target",
+      "values": {
+        "orientation_deg": 0,
+        "owner": "A",
+        "selection_order": [
+          1,
+          1,
+          3,
+          4
+        ],
+        "reference_scope": "part:C1",
+        "tolerance_mm": 0.001,
+        "center_y_mm": 0
+      },
+      "why_invalid": "The order repeats label 1 and omits label 2, violating the required permutation; build an otherwise identical case-a fixture and alter only the submitted plan order before authoring."
+    },
+    "expected_refusal": "The recipe harness rejects the duplicate target order with an explicit invalid-permutation diagnostic and no published output before native authoring or conversion. The identical case-a plan with order [1,2,3,4] passes validation and proceeds to authoring and conversion; results are unverified. Do not claim a native application refusal.",
+    "saved_observations": [
+      "Save and hash the independently authored source at baseline depth 10 mm. Record complete tree, active configuration, per-body producer, bounds, volume, center of mass, case-specific reference semantics and rebuild errors. Independently perform and measure the source 10 to 14 to 10 mm sequence and suppression transitions, preserving a separate unedited baseline for conversion; use the proposed measurement_definitions at each state.",
+      "Convert that exact unedited source offline with no CAD runtime, kernel, network or donor data. Record output path, hash and diagnostic; unsupported semantics must be refused without partial success. Measure a healthy control before and after, and discard the batch if either fails."
+    ],
+    "reopened_observations": [
+      "Open the exact hashed converted output in a fresh target-application process between healthy controls; save and reopen it, then compare against independently measured baseline source using measurement_definitions, including tree, configuration, suppression, body count, per-body volume, center of mass, geometry, exact owners, roles and case-specific memberships. Record opening, repair and rebuild diagnostics; an empty or wrong-owner model fails.",
+      "Observe only committed semantics on reopen. If a transient creation-time input or required observer is unavailable, record unavailable and leave the scope unverified; do not infer persistence or native success."
+    ],
+    "driving_edit": [
+      "In the opened converted output in the target application, record focus producer depth 10 mm, tree, bindings and physical measurements against the independently measured baseline source using measurement_definitions.",
+      "Change that same converted focus producer depth to 14 mm; rebuild and compare against the separately authored source at 14 mm. Depth is 14 mm plus or minus 0.001 mm and change is 4 mm plus or minus 0.001 mm; confirm all selected references, owners and case-specific physical changes."
+    ],
+    "recompute": [
+      "In the converted output, rebuild at 14 mm and record zero healthy-state rebuild errors, four bodies, per-body measurements and exact reference bindings using measurement_definitions. Compare to source at 14 mm; a dangling or wrong-owner binding fails even when geometry coincides.",
+      "Suppress the focus producer in the converted output and rebuild; record body count, dependent-feature state, native reference resolutions and diagnostics alongside independently observed suppressed source. Do not assume which native diagnostic occurs; an unobservable state is unverified."
+    ],
+    "restore": [
+      "In the same converted output unsuppress the producer, restore depth to 10 mm and rebuild. Compare geometry, per-body volume and center of mass, tree, identities and bindings to independently measured restored source and baseline with measurement_definitions; require zero rebuild errors and four bodies.",
+      "Save and hash this restored converted output, reopen it in a fresh target process, and recheck the 10 mm depth, complete tree, references and physical quantities with the same tolerances. Measure the healthy control after the batch; discard results if either control fails."
+    ],
+    "evidence": {
+      "measured": [],
+      "proposed": [
+        "All controls, numeric bounds, case validity, native authoring interactions and lifecycle expectations are proposed, not measured.",
+        "Catalogue acceptance includes revision-bound hashes, reference/owner/constraint preservation, distinctive examples and an independent holdout, offline conversion, target checks, edit/recompute/restore including suppression, and separate bounded-alpha and strict-lossless claims.",
+        "Open PR 644 supplies offline recipe discovery/generation tooling and does not itself author these selection recipes; integration and executable-builder availability remain unverified.",
+        "All listed tolerances, formulas, case validity, required observers and expected outcomes are unverified proposals; mark inaccessible observer measurements unavailable rather than treating them as passes."
+      ]
+    },
+    "unresolved_questions": [
+      "Can the installed version create and inspect four external point-to-vertex relations without substituting sketch points for solid vertices?",
+      "Which persisted vertex owner and occurrence fields distinguish the intended corner from coincident or reordered vertices?",
+      "API member unresolved: which version-bound methods capture and resolve vertex identities and relation targets?",
+      "Have case combinations and proposed comparison tolerances been validated for the exact application build, and can each case be captured with fresh-process healthy controls?",
+      "Can each supported reference be generated from proven format knowledge without donor data, preserving full source intent and strict lossless conversion?",
+      "Can the exact proposed held-out model and case-specific controls be independently authored and inspected on the target build without normalizing away the intended distinction?"
+    ],
+    "measurement_definitions": [
+      {
+        "quantity": "focus extrusion depth",
+        "unit": "mm",
+        "tolerance": 0.001,
+        "expected": "10 before, 14 after edit, 10 after restore; edited change 4"
+      },
+      {
+        "quantity": "center of mass",
+        "unit": "mm per coordinate",
+        "tolerance": 0.001,
+        "expected": "Compare each body against independently measured source at each state"
+      },
+      {
+        "quantity": "body count and rebuild errors",
+        "unit": "count",
+        "tolerance": 0,
+        "expected": "4 bodies and zero rebuild errors in healthy unsuppressed states"
+      },
+      {
+        "quantity": "vertex coordinate and witness-point separation",
+        "unit": "mm",
+        "tolerance": 0.001,
+        "expected": "Four witness points coincide with their intended labeled vertices; each vertex owner and relation matches exactly"
+      },
+      {
+        "quantity": "correct point-to-vertex bindings",
+        "unit": "count",
+        "tolerance": 0,
+        "expected": "4 in each healthy state"
+      },
+      {
+        "quantity": "per-body volume",
+        "unit": "mm^3",
+        "tolerance": 0.01,
+        "expected": "Compare every body to independently measured corresponding source at each state. Uncut 40x30 boxes have 12000 at 10 mm and focus 16800 at 14 mm; for scoped boxes use (width*30 - pi*selected)*depth, where selected is 1 for a selected body and 0 otherwise. Loop variants use (1200 - total hole area)*depth for the focus body. Restore to the original value; compare all unaffected bodies before and after."
+      },
+      {
+        "quantity": "body bounds and referenced geometry",
+        "unit": "mm per coordinate",
+        "tolerance": 0.001,
+        "expected": "Compare bounding coordinates, face/plane positions, vertex and edge endpoints, seam and witness geometry with independently measured source at baseline, edited and restored states."
+      },
+      {
+        "quantity": "area",
+        "unit": "mm^2",
+        "tolerance": 0.01,
+        "expected": "Compare per-face area with independently measured source in each state."
+      },
+      {
+        "quantity": "tree, bindings and state",
+        "unit": "count",
+        "tolerance": 0,
+        "expected": "Exactly match source feature types, order, suppression, configurations, producer owners, reference roles and case-specific membership; healthy unsuppressed states require four bodies and zero rebuild errors. Missing or wrong-owner identities fail even when coincident."
+      }
+    ]
+  },
+  "family:selection:edge-references": {
+    "status": "unverified",
+    "name": "Edge references",
+    "prerequisites": [
+      "family:document"
+    ],
+    "setup": [
+      "In an isolated licensed research environment, record application build, checkout revision, units and a healthy control's complete tree, body count, geometry and rebuild diagnostics. Conversion itself must remain offline and use no vendor runtime, kernel, network or donor bytes.",
+      "For each separately authored part activate the case configuration C1, C2, C3 or C4. Create four separate unmerged blind extrusions A through D with initial depth 10 mm, centers x=0, 80, 160, 240 mm and y=center_y_mm, rotating each rectangle around its own center by orientation_deg about +Z. For body-identity and selection-marks use widths A=40, B=44, C=48, D=52 mm, all height 30 mm; otherwise use 40 by 30 mm for each. Record producer-to-body mappings, local frames and bounds.",
+      "Choose the focus owner specified by the case and verify its body producer, bounds and local frame. Define target labels 1–4 within the selected owner as described below.",
+      "On the chosen body's upper cap label its four straight boundary edges 1–4 clockwise in the local frame. Start a sketch on that cap, convert those existing edges in the specified order, and record each resulting segment's source edge and direction.",
+      "Record case plan and source revision, hash the saved native source and separately record output hashes, observation provenance and explicit scope. Reserve the independent holdout before investigating serialization."
+    ],
+    "controls": [
+      {
+        "name": "orientation_deg",
+        "unit": "degree",
+        "min": 0,
+        "max": 270,
+        "default": 0,
+        "notes": "Proposed corpus axis: rotate each rectangular profile about its own Z axis by the case angle; physical orientation is not a claim about an entity's native direction parameter."
+      },
+      {
+        "name": "owner",
+        "unit": "body label",
+        "min": "A",
+        "max": "D",
+        "default": "A",
+        "notes": "Allowed body labels are exactly A, B, C and D; each has a separate producer."
+      },
+      {
+        "name": "selection_order",
+        "unit": "ordered target labels",
+        "min": 1,
+        "max": 4,
+        "default": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "notes": "A permutation containing each target label 1, 2, 3 and 4 exactly once; where selected_targets is present, filter this order to those members. Recorded creation order is not assumed to persist."
+      },
+      {
+        "name": "reference_scope",
+        "unit": "document:configuration",
+        "min": "part:C1",
+        "max": "part:C4",
+        "default": "part:C1",
+        "notes": "Allowed values are exactly part:C1, part:C2, part:C3 and part:C4; each case is a separately authored local part with that active configuration."
+      },
+      {
+        "name": "tolerance_mm",
+        "unit": "mm",
+        "min": 0,
+        "max": 0.01,
+        "default": 0.001,
+        "notes": "Nonnegative harness-input validation axis only, not an authored model property and not the qualification threshold. All cases use fixed proposed qualification tolerances in measurement_definitions."
+      },
+      {
+        "name": "center_y_mm",
+        "unit": "mm",
+        "min": 0,
+        "max": 50,
+        "default": 0,
+        "notes": "Independently authored common Y translation of all four bodies; a model variation, not a qualification tolerance."
+      }
+    ],
+    "examples": [
+      {
+        "id": "case-a",
+        "values": {
+          "orientation_deg": 0,
+          "owner": "A",
+          "selection_order": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "reference_scope": "part:C1",
+          "tolerance_mm": 0.001,
+          "center_y_mm": 0
+        },
+        "why_distinctive": "Unrotated A in C1 establishes the first owner and ascending target order."
+      },
+      {
+        "id": "case-b",
+        "values": {
+          "orientation_deg": 60,
+          "owner": "B",
+          "selection_order": [
+            2,
+            1,
+            4,
+            3
+          ],
+          "reference_scope": "part:C2",
+          "tolerance_mm": 0.002,
+          "center_y_mm": 7
+        },
+        "why_distinctive": "Rotated B and swapped pairs check a different owner, scope and order."
+      },
+      {
+        "id": "case-c",
+        "values": {
+          "orientation_deg": 150,
+          "owner": "C",
+          "selection_order": [
+            3,
+            4,
+            1,
+            2
+          ],
+          "reference_scope": "part:C3",
+          "tolerance_mm": 0.004,
+          "center_y_mm": 19
+        },
+        "why_distinctive": "A further rotation with C and shifted order checks independent ownership."
+      }
+    ],
+    "holdout": {
+      "id": "held-out-d",
+      "values": {
+        "orientation_deg": 217,
+        "owner": "D",
+        "selection_order": [
+          4,
+          3,
+          2,
+          1
+        ],
+        "reference_scope": "part:C4",
+        "tolerance_mm": 0.0063,
+        "center_y_mm": 37
+      },
+      "why_independent": "Reserve and hash before deriving any rule: separately authored owner D in C4, reverse selection order, 217 degree rotation and 37 mm model translation; the numeric model values are neither example values, midpoints nor two-point linear extrapolations. The 0.0063 mm harness-validation input is not a qualification tolerance."
+    },
+    "invalid": {
+      "id": "invalid-duplicate-target",
+      "values": {
+        "orientation_deg": 0,
+        "owner": "A",
+        "selection_order": [
+          1,
+          1,
+          3,
+          4
+        ],
+        "reference_scope": "part:C1",
+        "tolerance_mm": 0.001,
+        "center_y_mm": 0
+      },
+      "why_invalid": "The order repeats label 1 and omits label 2, violating the required permutation; build an otherwise identical case-a fixture and alter only the submitted plan order before authoring."
+    },
+    "expected_refusal": "The recipe harness rejects the duplicate target order with an explicit invalid-permutation diagnostic and no published output before native authoring or conversion. The identical case-a plan with order [1,2,3,4] passes validation and proceeds to authoring and conversion; results are unverified. Do not claim a native application refusal.",
+    "saved_observations": [
+      "Save and hash the independently authored source at baseline depth 10 mm. Record complete tree, active configuration, per-body producer, bounds, volume, center of mass, case-specific reference semantics and rebuild errors. Independently perform and measure the source 10 to 14 to 10 mm sequence and suppression transitions, preserving a separate unedited baseline for conversion; use the proposed measurement_definitions at each state.",
+      "Convert that exact unedited source offline with no CAD runtime, kernel, network or donor data. Record output path, hash and diagnostic; unsupported semantics must be refused without partial success. Measure a healthy control before and after, and discard the batch if either fails."
+    ],
+    "reopened_observations": [
+      "Open the exact hashed converted output in a fresh target-application process between healthy controls; save and reopen it, then compare against independently measured baseline source using measurement_definitions, including tree, configuration, suppression, body count, per-body volume, center of mass, geometry, exact owners, roles and case-specific memberships. Record opening, repair and rebuild diagnostics; an empty or wrong-owner model fails.",
+      "Observe only committed semantics on reopen. If a transient creation-time input or required observer is unavailable, record unavailable and leave the scope unverified; do not infer persistence or native success."
+    ],
+    "driving_edit": [
+      "In the opened converted output in the target application, record focus producer depth 10 mm, tree, bindings and physical measurements against the independently measured baseline source using measurement_definitions.",
+      "Change that same converted focus producer depth to 14 mm; rebuild and compare against the separately authored source at 14 mm. Depth is 14 mm plus or minus 0.001 mm and change is 4 mm plus or minus 0.001 mm; confirm all selected references, owners and case-specific physical changes."
+    ],
+    "recompute": [
+      "In the converted output, rebuild at 14 mm and record zero healthy-state rebuild errors, four bodies, per-body measurements and exact reference bindings using measurement_definitions. Compare to source at 14 mm; a dangling or wrong-owner binding fails even when geometry coincides.",
+      "Suppress the focus producer in the converted output and rebuild; record body count, dependent-feature state, native reference resolutions and diagnostics alongside independently observed suppressed source. Do not assume which native diagnostic occurs; an unobservable state is unverified."
+    ],
+    "restore": [
+      "In the same converted output unsuppress the producer, restore depth to 10 mm and rebuild. Compare geometry, per-body volume and center of mass, tree, identities and bindings to independently measured restored source and baseline with measurement_definitions; require zero rebuild errors and four bodies.",
+      "Save and hash this restored converted output, reopen it in a fresh target process, and recheck the 10 mm depth, complete tree, references and physical quantities with the same tolerances. Measure the healthy control after the batch; discard results if either control fails."
+    ],
+    "evidence": {
+      "measured": [
+        {
+          "file": "Documentation/Changes/Research/Readers/SolidWorksFaceOccurrence.md",
+          "section": "From the sketch to its support",
+          "claim": "A bounded P04 support walk reaches four edge references associated with the supporting cap and ordered boundary occurrences; this does not establish arbitrary edge selection or coedge orientation."
+        }
+      ],
+      "proposed": [
+        "All controls, numeric bounds, case validity, native authoring interactions and lifecycle expectations are proposed, not measured.",
+        "Catalogue acceptance includes revision-bound hashes, reference/owner/constraint preservation, distinctive examples and an independent holdout, offline conversion, target checks, edit/recompute/restore including suppression, and separate bounded-alpha and strict-lossless claims.",
+        "Open PR 644 supplies offline recipe discovery/generation tooling and does not itself author these selection recipes; integration and executable-builder availability remain unverified.",
+        "All listed tolerances, formulas, case validity, required observers and expected outcomes are unverified proposals; mark inaccessible observer measurements unavailable rather than treating them as passes."
+      ]
+    },
+    "unresolved_questions": [
+      "Does the installed version expose the source edge and direction for each converted segment after save and reopen?",
+      "How are edge occurrence and direction distinguished when geometry is coincident or reference order changes?",
+      "API member unresolved: which version-bound methods inspect edge ownership and direction?",
+      "Have case combinations and proposed comparison tolerances been validated for the exact application build, and can each case be captured with fresh-process healthy controls?",
+      "Can each supported reference be generated from proven format knowledge without donor data, preserving full source intent and strict lossless conversion?",
+      "Can the exact proposed held-out model and case-specific controls be independently authored and inspected on the target build without normalizing away the intended distinction?"
+    ],
+    "measurement_definitions": [
+      {
+        "quantity": "focus extrusion depth",
+        "unit": "mm",
+        "tolerance": 0.001,
+        "expected": "10 before, 14 after edit, 10 after restore; edited change 4"
+      },
+      {
+        "quantity": "center of mass",
+        "unit": "mm per coordinate",
+        "tolerance": 0.001,
+        "expected": "Compare each body against independently measured source at each state"
+      },
+      {
+        "quantity": "body count and rebuild errors",
+        "unit": "count",
+        "tolerance": 0,
+        "expected": "4 bodies and zero rebuild errors in healthy unsuppressed states"
+      },
+      {
+        "quantity": "edge endpoints and converted-segment coincidence",
+        "unit": "mm",
+        "tolerance": 0.001,
+        "expected": "Four converted segments coincide with their intended owned cap edges; separately check semantic direction and source edge identity"
+      },
+      {
+        "quantity": "correct edge bindings",
+        "unit": "count",
+        "tolerance": 0,
+        "expected": "4 in each healthy state"
+      },
+      {
+        "quantity": "per-body volume",
+        "unit": "mm^3",
+        "tolerance": 0.01,
+        "expected": "Compare every body to independently measured corresponding source at each state. Uncut 40x30 boxes have 12000 at 10 mm and focus 16800 at 14 mm; for scoped boxes use (width*30 - pi*selected)*depth, where selected is 1 for a selected body and 0 otherwise. Loop variants use (1200 - total hole area)*depth for the focus body. Restore to the original value; compare all unaffected bodies before and after."
+      },
+      {
+        "quantity": "body bounds and referenced geometry",
+        "unit": "mm per coordinate",
+        "tolerance": 0.001,
+        "expected": "Compare bounding coordinates, face/plane positions, vertex and edge endpoints, seam and witness geometry with independently measured source at baseline, edited and restored states."
+      },
+      {
+        "quantity": "area",
+        "unit": "mm^2",
+        "tolerance": 0.01,
+        "expected": "Compare per-face area with independently measured source in each state."
+      },
+      {
+        "quantity": "tree, bindings and state",
+        "unit": "count",
+        "tolerance": 0,
+        "expected": "Exactly match source feature types, order, suppression, configurations, producer owners, reference roles and case-specific membership; healthy unsuppressed states require four bodies and zero rebuild errors. Missing or wrong-owner identities fail even when coincident."
+      }
+    ]
+  },
+  "family:selection:face-references": {
+    "status": "unverified",
+    "name": "Face references",
+    "prerequisites": [
+      "family:document"
+    ],
+    "setup": [
+      "In an isolated licensed research environment, record application build, checkout revision, units and a healthy control's complete tree, body count, geometry and rebuild diagnostics. Conversion itself must remain offline and use no vendor runtime, kernel, network or donor bytes.",
+      "For each separately authored part activate the case configuration C1, C2, C3 or C4. Create four separate unmerged blind extrusions A through D with initial depth 10 mm, centers x=0, 80, 160, 240 mm and y=center_y_mm, rotating each rectangle around its own center by orientation_deg about +Z. For body-identity and selection-marks use widths A=40, B=44, C=48, D=52 mm, all height 30 mm; otherwise use 40 by 30 mm for each. Record producer-to-body mappings, local frames and bounds.",
+      "Choose the focus owner specified by the case and verify its body producer, bounds and local frame. Define target labels 1–4 within the selected owner as described below.",
+      "Label the four side faces of the chosen body 1–4 around its local rectangular section. Create four offset reference planes, each 2 mm from one labelled side face, in the specified order; record the referenced face, plane origin and oriented normal.",
+      "Record case plan and source revision, hash the saved native source and separately record output hashes, observation provenance and explicit scope. Reserve the independent holdout before investigating serialization."
+    ],
+    "controls": [
+      {
+        "name": "orientation_deg",
+        "unit": "degree",
+        "min": 0,
+        "max": 270,
+        "default": 0,
+        "notes": "Proposed corpus axis: rotate each rectangular profile about its own Z axis by the case angle; physical orientation is not a claim about an entity's native direction parameter."
+      },
+      {
+        "name": "owner",
+        "unit": "body label",
+        "min": "A",
+        "max": "D",
+        "default": "A",
+        "notes": "Allowed body labels are exactly A, B, C and D; each has a separate producer."
+      },
+      {
+        "name": "selection_order",
+        "unit": "ordered target labels",
+        "min": 1,
+        "max": 4,
+        "default": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "notes": "A permutation containing each target label 1, 2, 3 and 4 exactly once; where selected_targets is present, filter this order to those members. Recorded creation order is not assumed to persist."
+      },
+      {
+        "name": "reference_scope",
+        "unit": "document:configuration",
+        "min": "part:C1",
+        "max": "part:C4",
+        "default": "part:C1",
+        "notes": "Allowed values are exactly part:C1, part:C2, part:C3 and part:C4; each case is a separately authored local part with that active configuration."
+      },
+      {
+        "name": "tolerance_mm",
+        "unit": "mm",
+        "min": 0,
+        "max": 0.01,
+        "default": 0.001,
+        "notes": "Nonnegative harness-input validation axis only, not an authored model property and not the qualification threshold. All cases use fixed proposed qualification tolerances in measurement_definitions."
+      },
+      {
+        "name": "center_y_mm",
+        "unit": "mm",
+        "min": 0,
+        "max": 50,
+        "default": 0,
+        "notes": "Independently authored common Y translation of all four bodies; a model variation, not a qualification tolerance."
+      }
+    ],
+    "examples": [
+      {
+        "id": "case-a",
+        "values": {
+          "orientation_deg": 0,
+          "owner": "A",
+          "selection_order": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "reference_scope": "part:C1",
+          "tolerance_mm": 0.001,
+          "center_y_mm": 0
+        },
+        "why_distinctive": "Unrotated A in C1 establishes the first owner and ascending target order."
+      },
+      {
+        "id": "case-b",
+        "values": {
+          "orientation_deg": 60,
+          "owner": "B",
+          "selection_order": [
+            2,
+            1,
+            4,
+            3
+          ],
+          "reference_scope": "part:C2",
+          "tolerance_mm": 0.002,
+          "center_y_mm": 7
+        },
+        "why_distinctive": "Rotated B and swapped pairs check a different owner, scope and order."
+      },
+      {
+        "id": "case-c",
+        "values": {
+          "orientation_deg": 150,
+          "owner": "C",
+          "selection_order": [
+            3,
+            4,
+            1,
+            2
+          ],
+          "reference_scope": "part:C3",
+          "tolerance_mm": 0.004,
+          "center_y_mm": 19
+        },
+        "why_distinctive": "A further rotation with C and shifted order checks independent ownership."
+      }
+    ],
+    "holdout": {
+      "id": "held-out-d",
+      "values": {
+        "orientation_deg": 217,
+        "owner": "D",
+        "selection_order": [
+          4,
+          3,
+          2,
+          1
+        ],
+        "reference_scope": "part:C4",
+        "tolerance_mm": 0.0063,
+        "center_y_mm": 37
+      },
+      "why_independent": "Reserve and hash before deriving any rule: separately authored owner D in C4, reverse selection order, 217 degree rotation and 37 mm model translation; the numeric model values are neither example values, midpoints nor two-point linear extrapolations. The 0.0063 mm harness-validation input is not a qualification tolerance."
+    },
+    "invalid": {
+      "id": "invalid-duplicate-target",
+      "values": {
+        "orientation_deg": 0,
+        "owner": "A",
+        "selection_order": [
+          1,
+          1,
+          3,
+          4
+        ],
+        "reference_scope": "part:C1",
+        "tolerance_mm": 0.001,
+        "center_y_mm": 0
+      },
+      "why_invalid": "The order repeats label 1 and omits label 2, violating the required permutation; build an otherwise identical case-a fixture and alter only the submitted plan order before authoring."
+    },
+    "expected_refusal": "The recipe harness rejects the duplicate target order with an explicit invalid-permutation diagnostic and no published output before native authoring or conversion. The identical case-a plan with order [1,2,3,4] passes validation and proceeds to authoring and conversion; results are unverified. Do not claim a native application refusal.",
+    "saved_observations": [
+      "Save and hash the independently authored source at baseline depth 10 mm. Record complete tree, active configuration, per-body producer, bounds, volume, center of mass, case-specific reference semantics and rebuild errors. Independently perform and measure the source 10 to 14 to 10 mm sequence and suppression transitions, preserving a separate unedited baseline for conversion; use the proposed measurement_definitions at each state.",
+      "Convert that exact unedited source offline with no CAD runtime, kernel, network or donor data. Record output path, hash and diagnostic; unsupported semantics must be refused without partial success. Measure a healthy control before and after, and discard the batch if either fails."
+    ],
+    "reopened_observations": [
+      "Open the exact hashed converted output in a fresh target-application process between healthy controls; save and reopen it, then compare against independently measured baseline source using measurement_definitions, including tree, configuration, suppression, body count, per-body volume, center of mass, geometry, exact owners, roles and case-specific memberships. Record opening, repair and rebuild diagnostics; an empty or wrong-owner model fails.",
+      "Observe only committed semantics on reopen. If a transient creation-time input or required observer is unavailable, record unavailable and leave the scope unverified; do not infer persistence or native success."
+    ],
+    "driving_edit": [
+      "In the opened converted output in the target application, record focus producer depth 10 mm, tree, bindings and physical measurements against the independently measured baseline source using measurement_definitions.",
+      "Change that same converted focus producer depth to 14 mm; rebuild and compare against the separately authored source at 14 mm. Depth is 14 mm plus or minus 0.001 mm and change is 4 mm plus or minus 0.001 mm; confirm all selected references, owners and case-specific physical changes."
+    ],
+    "recompute": [
+      "In the converted output, rebuild at 14 mm and record zero healthy-state rebuild errors, four bodies, per-body measurements and exact reference bindings using measurement_definitions. Compare to source at 14 mm; a dangling or wrong-owner binding fails even when geometry coincides.",
+      "Suppress the focus producer in the converted output and rebuild; record body count, dependent-feature state, native reference resolutions and diagnostics alongside independently observed suppressed source. Do not assume which native diagnostic occurs; an unobservable state is unverified."
+    ],
+    "restore": [
+      "In the same converted output unsuppress the producer, restore depth to 10 mm and rebuild. Compare geometry, per-body volume and center of mass, tree, identities and bindings to independently measured restored source and baseline with measurement_definitions; require zero rebuild errors and four bodies.",
+      "Save and hash this restored converted output, reopen it in a fresh target process, and recheck the 10 mm depth, complete tree, references and physical quantities with the same tolerances. Measure the healthy control after the batch; discard results if either control fails."
+    ],
+    "evidence": {
+      "measured": [
+        {
+          "file": "Documentation/Changes/Research/Workers/SolidWorksCutFaceReadback.md",
+          "section": "Limits and verification",
+          "claim": "For eleven P04 parts on one recorded build, the cut sketch's boss-face support and its persistent reference resolved to the same face before and after rebuild, with healthy before/after controls; this is not general rebinding qualification."
+        }
+      ],
+      "proposed": [
+        "All controls, numeric bounds, case validity, native authoring interactions and lifecycle expectations are proposed, not measured.",
+        "Catalogue acceptance includes revision-bound hashes, reference/owner/constraint preservation, distinctive examples and an independent holdout, offline conversion, target checks, edit/recompute/restore including suppression, and separate bounded-alpha and strict-lossless claims.",
+        "Open PR 644 supplies offline recipe discovery/generation tooling and does not itself author these selection recipes; integration and executable-builder availability remain unverified.",
+        "All listed tolerances, formulas, case validity, required observers and expected outcomes are unverified proposals; mark inaccessible observer measurements unavailable rather than treating them as passes."
+      ]
+    },
+    "unresolved_questions": [
+      "Which face occurrence and sense fields identify each intended side without relying on wrapper identity?",
+      "Does each 2 mm offset plane remain associated with its face across this edit and reopen on the target version?",
+      "API member unresolved: which version-bound methods report plane-to-face support and orientation?",
+      "Have case combinations and proposed comparison tolerances been validated for the exact application build, and can each case be captured with fresh-process healthy controls?",
+      "Can each supported reference be generated from proven format knowledge without donor data, preserving full source intent and strict lossless conversion?",
+      "Can the exact proposed held-out model and case-specific controls be independently authored and inspected on the target build without normalizing away the intended distinction?"
+    ],
+    "measurement_definitions": [
+      {
+        "quantity": "focus extrusion depth",
+        "unit": "mm",
+        "tolerance": 0.001,
+        "expected": "10 before, 14 after edit, 10 after restore; edited change 4"
+      },
+      {
+        "quantity": "center of mass",
+        "unit": "mm per coordinate",
+        "tolerance": 0.001,
+        "expected": "Compare each body against independently measured source at each state"
+      },
+      {
+        "quantity": "body count and rebuild errors",
+        "unit": "count",
+        "tolerance": 0,
+        "expected": "4 bodies and zero rebuild errors in healthy unsuppressed states"
+      },
+      {
+        "quantity": "signed face-to-plane offset",
+        "unit": "mm",
+        "tolerance": 0.001,
+        "expected": "Absolute offset 2 for each of four planes; compare signed direction and owner to source"
+      },
+      {
+        "quantity": "oriented normal deviation",
+        "unit": "degree",
+        "tolerance": 0.01,
+        "expected": "Compare target plane and face orientation with independently inspected source at each state"
+      },
+      {
+        "quantity": "face-plane bindings",
+        "unit": "count",
+        "tolerance": 0,
+        "expected": "4 correct bindings"
+      },
+      {
+        "quantity": "per-body volume",
+        "unit": "mm^3",
+        "tolerance": 0.01,
+        "expected": "Compare every body to independently measured corresponding source at each state. Uncut 40x30 boxes have 12000 at 10 mm and focus 16800 at 14 mm; for scoped boxes use (width*30 - pi*selected)*depth, where selected is 1 for a selected body and 0 otherwise. Loop variants use (1200 - total hole area)*depth for the focus body. Restore to the original value; compare all unaffected bodies before and after."
+      },
+      {
+        "quantity": "body bounds and referenced geometry",
+        "unit": "mm per coordinate",
+        "tolerance": 0.001,
+        "expected": "Compare bounding coordinates, face/plane positions, vertex and edge endpoints, seam and witness geometry with independently measured source at baseline, edited and restored states."
+      },
+      {
+        "quantity": "area",
+        "unit": "mm^2",
+        "tolerance": 0.01,
+        "expected": "Compare per-face area with independently measured source in each state."
+      },
+      {
+        "quantity": "tree, bindings and state",
+        "unit": "count",
+        "tolerance": 0,
+        "expected": "Exactly match source feature types, order, suppression, configurations, producer owners, reference roles and case-specific membership; healthy unsuppressed states require four bodies and zero rebuild errors. Missing or wrong-owner identities fail even when coincident."
+      }
+    ]
+  },
+  "family:selection:loop-and-coedge-orientation": {
+    "status": "unverified",
+    "name": "Loop and coedge orientation",
+    "prerequisites": [
+      "family:document"
+    ],
+    "setup": [
+      "In an isolated licensed research environment, record application build, checkout revision, units and a healthy control's complete tree, body count, geometry and rebuild diagnostics. Conversion itself must remain offline and use no vendor runtime, kernel, network or donor bytes.",
+      "For each separately authored part activate the case configuration C1, C2, C3 or C4. Create four separate unmerged blind extrusions A through D with initial depth 10 mm, centers x=0, 80, 160, 240 mm and y=center_y_mm, rotating each rectangle around its own center by orientation_deg about +Z. For body-identity and selection-marks use widths A=40, B=44, C=48, D=52 mm, all height 30 mm; otherwise use 40 by 30 mm for each. Record producer-to-body mappings, local frames and bounds.",
+      "Choose the focus owner specified by the case and verify its body producer, bounds and local frame. Define target labels 1–4 within the selected owner as described below.",
+      "On the focus upper cap create four through-holes centered at local (+/-10,+/-6) mm. In circles use diameter 2 mm for all; rectangles use 2 by 2 mm; slots use straight-slot overall length 4 mm and width 2 mm aligned to local X; mixed assigns in local offset order a circle, rectangle, slot, circle. Label holes 1 through 4 by local coordinates. Through-cut toward -Z. Use a version-verified traversal observer to record actual directed edge uses, endpoints, periodic seams, adjacent face and oriented face normal; selection order is never a proxy for intrinsic sense. Inspect the four labelled boundaries in selection_order only as an observation sequence; it must not be treated as the native loop traversal direction.",
+      "Record case plan and source revision, hash the saved native source and separately record output hashes, observation provenance and explicit scope. Reserve the independent holdout before investigating serialization."
+    ],
+    "controls": [
+      {
+        "name": "orientation_deg",
+        "unit": "degree",
+        "min": 0,
+        "max": 270,
+        "default": 0,
+        "notes": "Proposed corpus axis: rotate each rectangular profile about its own Z axis by the case angle; physical orientation is not a claim about an entity's native direction parameter."
+      },
+      {
+        "name": "owner",
+        "unit": "body label",
+        "min": "A",
+        "max": "D",
+        "default": "A",
+        "notes": "Allowed body labels are exactly A, B, C and D; each has a separate producer."
+      },
+      {
+        "name": "selection_order",
+        "unit": "ordered target labels",
+        "min": 1,
+        "max": 4,
+        "default": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "notes": "A permutation containing each target label 1, 2, 3 and 4 exactly once; where selected_targets is present, filter this order to those members. Recorded creation order is not assumed to persist."
+      },
+      {
+        "name": "reference_scope",
+        "unit": "document:configuration",
+        "min": "part:C1",
+        "max": "part:C4",
+        "default": "part:C1",
+        "notes": "Allowed values are exactly part:C1, part:C2, part:C3 and part:C4; each case is a separately authored local part with that active configuration."
+      },
+      {
+        "name": "tolerance_mm",
+        "unit": "mm",
+        "min": 0,
+        "max": 0.01,
+        "default": 0.001,
+        "notes": "Nonnegative harness-input validation axis only, not an authored model property and not the qualification threshold. All cases use fixed proposed qualification tolerances in measurement_definitions."
+      },
+      {
+        "name": "center_y_mm",
+        "unit": "mm",
+        "min": 0,
+        "max": 50,
+        "default": 0,
+        "notes": "Independently authored common Y translation of all four bodies; a model variation, not a qualification tolerance."
+      },
+      {
+        "name": "cut_profile_variant",
+        "unit": "profile kind",
+        "min": "circles",
+        "max": "mixed",
+        "default": "circles",
+        "notes": "Allowed values circles, rectangles, slots, mixed; four independently created through-holes at the fixed offsets. This varies actual boundary geometry, not UI order."
+      }
+    ],
+    "examples": [
+      {
+        "id": "case-a",
+        "values": {
+          "orientation_deg": 0,
+          "owner": "A",
+          "selection_order": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "reference_scope": "part:C1",
+          "tolerance_mm": 0.001,
+          "center_y_mm": 0,
+          "cut_profile_variant": "circles"
+        },
+        "why_distinctive": "Unrotated A in C1 establishes the first owner and ascending target order. Four circular profiles."
+      },
+      {
+        "id": "case-b",
+        "values": {
+          "orientation_deg": 60,
+          "owner": "B",
+          "selection_order": [
+            2,
+            1,
+            4,
+            3
+          ],
+          "reference_scope": "part:C2",
+          "tolerance_mm": 0.002,
+          "center_y_mm": 7,
+          "cut_profile_variant": "rectangles"
+        },
+        "why_distinctive": "Rotated B and swapped pairs check a different owner, scope and order. Four rectangular profiles change the edge topology."
+      },
+      {
+        "id": "case-c",
+        "values": {
+          "orientation_deg": 150,
+          "owner": "C",
+          "selection_order": [
+            3,
+            4,
+            1,
+            2
+          ],
+          "reference_scope": "part:C3",
+          "tolerance_mm": 0.004,
+          "center_y_mm": 19,
+          "cut_profile_variant": "slots"
+        },
+        "why_distinctive": "A further rotation with C and shifted order checks independent ownership. Four slot profiles change the edge topology."
+      }
+    ],
+    "holdout": {
+      "id": "held-out-d",
+      "values": {
+        "orientation_deg": 217,
+        "owner": "D",
+        "selection_order": [
+          4,
+          3,
+          2,
+          1
+        ],
+        "reference_scope": "part:C4",
+        "tolerance_mm": 0.0063,
+        "center_y_mm": 37,
+        "cut_profile_variant": "mixed"
+      },
+      "why_independent": "Reserve and hash before deriving any rule: separately authored owner D in C4, reverse selection order, 217 degree rotation and 37 mm model translation; the numeric model values are neither example values, midpoints nor two-point linear extrapolations. The 0.0063 mm harness-validation input is not a qualification tolerance. The mixed four-hole geometry is a separately authored unseen topology variant."
+    },
+    "invalid": {
+      "id": "invalid-duplicate-target",
+      "values": {
+        "orientation_deg": 0,
+        "owner": "A",
+        "selection_order": [
+          1,
+          1,
+          3,
+          4
+        ],
+        "reference_scope": "part:C1",
+        "tolerance_mm": 0.001,
+        "center_y_mm": 0,
+        "cut_profile_variant": "circles"
+      },
+      "why_invalid": "The order repeats label 1 and omits label 2, violating the required permutation; build an otherwise identical case-a fixture and alter only the submitted plan order before authoring."
+    },
+    "expected_refusal": "The recipe harness rejects the duplicate target order with an explicit invalid-permutation diagnostic and no published output before native authoring or conversion. The identical case-a plan with order [1,2,3,4] passes validation and proceeds to authoring and conversion; results are unverified. Do not claim a native application refusal.",
+    "saved_observations": [
+      "Save and hash the independently authored source at baseline depth 10 mm. Record complete tree, active configuration, per-body producer, bounds, volume, center of mass, case-specific reference semantics and rebuild errors. Independently perform and measure the source 10 to 14 to 10 mm sequence and suppression transitions, preserving a separate unedited baseline for conversion; use the proposed measurement_definitions at each state.",
+      "Convert that exact unedited source offline with no CAD runtime, kernel, network or donor data. Record output path, hash and diagnostic; unsupported semantics must be refused without partial success. Measure a healthy control before and after, and discard the batch if either fails.",
+      "Proposed hole areas in mm^2: circles 4*pi, rectangles 16, slots 16+4*pi, mixed 8+3*pi; compare focus volume (1200-area)*depth at 10, 14 and restored 10 mm within 0.01 mm^3 and source at each state. Match actual ordered directed edge uses modulo cyclic start and periodic seams, without masking reversal."
+    ],
+    "reopened_observations": [
+      "Open the exact hashed converted output in a fresh target-application process between healthy controls; save and reopen it, then compare against independently measured baseline source using measurement_definitions, including tree, configuration, suppression, body count, per-body volume, center of mass, geometry, exact owners, roles and case-specific memberships. Record opening, repair and rebuild diagnostics; an empty or wrong-owner model fails.",
+      "Observe only committed semantics on reopen. If a transient creation-time input or required observer is unavailable, record unavailable and leave the scope unverified; do not infer persistence or native success."
+    ],
+    "driving_edit": [
+      "In the opened converted output in the target application, record focus producer depth 10 mm, tree, bindings and physical measurements against the independently measured baseline source using measurement_definitions.",
+      "Change that same converted focus producer depth to 14 mm; rebuild and compare against the separately authored source at 14 mm. Depth is 14 mm plus or minus 0.001 mm and change is 4 mm plus or minus 0.001 mm; confirm all selected references, owners and case-specific physical changes."
+    ],
+    "recompute": [
+      "In the converted output, rebuild at 14 mm and record zero healthy-state rebuild errors, four bodies, per-body measurements and exact reference bindings using measurement_definitions. Compare to source at 14 mm; a dangling or wrong-owner binding fails even when geometry coincides.",
+      "Suppress the focus producer in the converted output and rebuild; record body count, dependent-feature state, native reference resolutions and diagnostics alongside independently observed suppressed source. Do not assume which native diagnostic occurs; an unobservable state is unverified."
+    ],
+    "restore": [
+      "In the same converted output unsuppress the producer, restore depth to 10 mm and rebuild. Compare geometry, per-body volume and center of mass, tree, identities and bindings to independently measured restored source and baseline with measurement_definitions; require zero rebuild errors and four bodies.",
+      "Save and hash this restored converted output, reopen it in a fresh target process, and recheck the 10 mm depth, complete tree, references and physical quantities with the same tolerances. Measure the healthy control after the batch; discard results if either control fails."
+    ],
+    "evidence": {
+      "measured": [
+        {
+          "file": "Documentation/Changes/Research/Readers/SolidWorksFaceOccurrence.md",
+          "section": "From the sketch to its support",
+          "claim": "A bounded P04 support walk reaches four edge references associated with the supporting cap and ordered boundary occurrences; this does not establish arbitrary edge selection or coedge orientation."
+        }
+      ],
+      "proposed": [
+        "All controls, numeric bounds, case validity, native authoring interactions and lifecycle expectations are proposed, not measured.",
+        "Catalogue acceptance includes revision-bound hashes, reference/owner/constraint preservation, distinctive examples and an independent holdout, offline conversion, target checks, edit/recompute/restore including suppression, and separate bounded-alpha and strict-lossless claims.",
+        "Open PR 644 supplies offline recipe discovery/generation tooling and does not itself author these selection recipes; integration and executable-builder availability remain unverified.",
+        "All listed tolerances, formulas, case validity, required observers and expected outcomes are unverified proposals; mark inaccessible observer measurements unavailable rather than treating them as passes."
+      ]
+    },
+    "unresolved_questions": [
+      "Which supported observer exposes complete loop membership and directed coedge use, including periodic-edge seams?",
+      "Are native loop traversal direction and sense invariant or merely equivalent under this edit, rotation and reopen?",
+      "API member unresolved: which version-bound methods expose loops and oriented edge uses?",
+      "Have case combinations and proposed comparison tolerances been validated for the exact application build, and can each case be captured with fresh-process healthy controls?",
+      "Can each supported reference be generated from proven format knowledge without donor data, preserving full source intent and strict lossless conversion?",
+      "Can the exact proposed held-out model and case-specific controls be independently authored and inspected on the target build without normalizing away the intended distinction?"
+    ],
+    "measurement_definitions": [
+      {
+        "quantity": "focus extrusion depth",
+        "unit": "mm",
+        "tolerance": 0.001,
+        "expected": "10 before, 14 after edit, 10 after restore; edited change 4"
+      },
+      {
+        "quantity": "center of mass",
+        "unit": "mm per coordinate",
+        "tolerance": 0.001,
+        "expected": "Compare each body against independently measured source at each state"
+      },
+      {
+        "quantity": "body count and rebuild errors",
+        "unit": "count",
+        "tolerance": 0,
+        "expected": "4 bodies and zero rebuild errors in healthy unsuppressed states"
+      },
+      {
+        "quantity": "hole profile dimensions and seam positions",
+        "unit": "mm",
+        "tolerance": 0.001,
+        "expected": "Circles have diameter 2 mm, rectangles 2 by 2 mm, slots overall length 4 mm and width 2 mm; compare periodic seams and all profile geometry to the corresponding source."
+      },
+      {
+        "quantity": "oriented normal deviation",
+        "unit": "degree",
+        "tolerance": 0.01,
+        "expected": "Compare each target face with its source normal"
+      },
+      {
+        "quantity": "per-body volume",
+        "unit": "mm^3",
+        "tolerance": 0.01,
+        "expected": "Compare every body to independently measured corresponding source at each state. Uncut 40x30 boxes have 12000 at 10 mm and focus 16800 at 14 mm; for scoped boxes use (width*30 - pi*selected)*depth, where selected is 1 for a selected body and 0 otherwise. Loop variants use (1200 - total hole area)*depth for the focus body. Restore to the original value; compare all unaffected bodies before and after."
+      },
+      {
+        "quantity": "body bounds and referenced geometry",
+        "unit": "mm per coordinate",
+        "tolerance": 0.001,
+        "expected": "Compare bounding coordinates, face/plane positions, vertex and edge endpoints, seam and witness geometry with independently measured source at baseline, edited and restored states."
+      },
+      {
+        "quantity": "area",
+        "unit": "mm^2",
+        "tolerance": 0.01,
+        "expected": "Compare per-face area with independently measured source in each state."
+      },
+      {
+        "quantity": "tree, bindings and state",
+        "unit": "count",
+        "tolerance": 0,
+        "expected": "Exactly match source feature types, order, suppression, configurations, producer owners, reference roles and case-specific membership; healthy unsuppressed states require four bodies and zero rebuild errors. Missing or wrong-owner identities fail even when coincident."
+      },
+      {
+        "quantity": "loops and directed edge uses",
+        "unit": "count",
+        "tolerance": 0,
+        "expected": "Compare one outer and four inner loops, exact constituent geometry, adjacency and directed use against the independently inspected source; cyclic start and periodic seam normalization are allowed but reversed sense is not. Count edges according to the observed profile type."
+      }
+    ]
+  },
+  "family:selection:body-identity": {
+    "status": "unverified",
+    "name": "Body identity",
+    "prerequisites": [
+      "family:document"
+    ],
+    "setup": [
+      "In an isolated licensed research environment, record application build, checkout revision, units and a healthy control's complete tree, body count, geometry and rebuild diagnostics. Conversion itself must remain offline and use no vendor runtime, kernel, network or donor bytes.",
+      "For each separately authored part activate the case configuration C1, C2, C3 or C4. Create four separate unmerged blind extrusions A through D with initial depth 10 mm, centers x=0, 80, 160, 240 mm and y=center_y_mm, rotating each rectangle around its own center by orientation_deg about +Z. For body-identity and selection-marks use widths A=40, B=44, C=48, D=52 mm, all height 30 mm; otherwise use 40 by 30 mm for each. Record producer-to-body mappings, local frames and bounds.",
+      "Choose the case focus owner and identify A through D as labels 1 through 4; verify exact producer mappings, unequal widths and bounds.",
+      "On a datum plane at z=20 mm sketch four circles of diameter 2 mm, one centered over each body. Cut through all in the -Z direction; select that sketch as the profile input, enable explicit feature scope and select only selected_targets in selection_order. Every circle geometrically intersects its body, including excluded bodies. Capture before and after per-body volume, exact profile role, scoped bodies and producer mappings. Observe creation role, order and marks with a version-verified observer; do not presume mark values or persistence. At creation compare the observed profile-role mark with the body-scope-role mark and compare observed assignments across cases where the observer supports it; record identical or unavailable marks without assuming a difference.",
+      "Record case plan and source revision, hash the saved native source and separately record output hashes, observation provenance and explicit scope. Reserve the independent holdout before investigating serialization."
+    ],
+    "controls": [
+      {
+        "name": "orientation_deg",
+        "unit": "degree",
+        "min": 0,
+        "max": 270,
+        "default": 0,
+        "notes": "Proposed corpus axis: rotate each rectangular profile about its own Z axis by the case angle; physical orientation is not a claim about an entity's native direction parameter."
+      },
+      {
+        "name": "owner",
+        "unit": "body label",
+        "min": "A",
+        "max": "D",
+        "default": "A",
+        "notes": "Allowed body labels are exactly A, B, C and D; each has a separate producer."
+      },
+      {
+        "name": "selection_order",
+        "unit": "ordered target labels",
+        "min": 1,
+        "max": 4,
+        "default": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "notes": "A permutation containing each target label 1, 2, 3 and 4 exactly once; where selected_targets is present, filter this order to those members. Recorded creation order is not assumed to persist."
+      },
+      {
+        "name": "reference_scope",
+        "unit": "document:configuration",
+        "min": "part:C1",
+        "max": "part:C4",
+        "default": "part:C1",
+        "notes": "Allowed values are exactly part:C1, part:C2, part:C3 and part:C4; each case is a separately authored local part with that active configuration."
+      },
+      {
+        "name": "tolerance_mm",
+        "unit": "mm",
+        "min": 0,
+        "max": 0.01,
+        "default": 0.001,
+        "notes": "Nonnegative harness-input validation axis only, not an authored model property and not the qualification threshold. All cases use fixed proposed qualification tolerances in measurement_definitions."
+      },
+      {
+        "name": "center_y_mm",
+        "unit": "mm",
+        "min": 0,
+        "max": 50,
+        "default": 0,
+        "notes": "Independently authored common Y translation of all four bodies; a model variation, not a qualification tolerance."
+      },
+      {
+        "name": "selected_targets",
+        "unit": "body labels",
+        "min": 1,
+        "max": 4,
+        "default": [
+          1,
+          2
+        ],
+        "notes": "Nonempty strict subset of distinct labels 1 through 4; the remaining intersected bodies must remain uncut. Select members in selection_order after filtering."
+      }
+    ],
+    "examples": [
+      {
+        "id": "case-a",
+        "values": {
+          "orientation_deg": 0,
+          "owner": "A",
+          "selection_order": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "reference_scope": "part:C1",
+          "tolerance_mm": 0.001,
+          "center_y_mm": 0,
+          "selected_targets": [
+            1,
+            2
+          ]
+        },
+        "why_distinctive": "Unrotated A in C1 establishes the first owner and ascending target order. Scope subset [1,2] leaves bodies 3 and 4 uncut."
+      },
+      {
+        "id": "case-b",
+        "values": {
+          "orientation_deg": 60,
+          "owner": "B",
+          "selection_order": [
+            2,
+            1,
+            4,
+            3
+          ],
+          "reference_scope": "part:C2",
+          "tolerance_mm": 0.002,
+          "center_y_mm": 7,
+          "selected_targets": [
+            2,
+            3
+          ]
+        },
+        "why_distinctive": "Rotated B and swapped pairs check a different owner, scope and order. Scope subset [2,3] leaves bodies 1 and 4 uncut."
+      },
+      {
+        "id": "case-c",
+        "values": {
+          "orientation_deg": 150,
+          "owner": "C",
+          "selection_order": [
+            3,
+            4,
+            1,
+            2
+          ],
+          "reference_scope": "part:C3",
+          "tolerance_mm": 0.004,
+          "center_y_mm": 19,
+          "selected_targets": [
+            1,
+            3,
+            4
+          ]
+        },
+        "why_distinctive": "A further rotation with C and shifted order checks independent ownership. Scope subset [1,3,4] leaves body 2 uncut."
+      }
+    ],
+    "holdout": {
+      "id": "held-out-d",
+      "values": {
+        "orientation_deg": 217,
+        "owner": "D",
+        "selection_order": [
+          4,
+          3,
+          2,
+          1
+        ],
+        "reference_scope": "part:C4",
+        "tolerance_mm": 0.0063,
+        "center_y_mm": 37,
+        "selected_targets": [
+          2,
+          4
+        ]
+      },
+      "why_independent": "Reserve and hash before deriving any rule: separately authored owner D in C4, reverse selection order, 217 degree rotation and 37 mm model translation; the numeric model values are neither example values, midpoints nor two-point linear extrapolations. The 0.0063 mm harness-validation input is not a qualification tolerance. This also reserves the unseen scope subset [2,4]."
+    },
+    "invalid": {
+      "id": "invalid-duplicate-target",
+      "values": {
+        "orientation_deg": 0,
+        "owner": "A",
+        "selection_order": [
+          1,
+          1,
+          3,
+          4
+        ],
+        "reference_scope": "part:C1",
+        "tolerance_mm": 0.001,
+        "center_y_mm": 0,
+        "selected_targets": [
+          1,
+          2
+        ]
+      },
+      "why_invalid": "The order repeats label 1 and omits label 2, violating the required permutation; build an otherwise identical case-a fixture and alter only the submitted plan order before authoring. The otherwise valid scope subset is [1,2]."
+    },
+    "expected_refusal": "The recipe harness rejects the duplicate target order with an explicit invalid-permutation diagnostic and no published output before native authoring or conversion. The identical case-a plan with order [1,2,3,4] passes validation and proceeds to authoring and conversion; results are unverified. Do not claim a native application refusal.",
+    "saved_observations": [
+      "Save and hash the independently authored source at baseline depth 10 mm. Record complete tree, active configuration, per-body producer, bounds, volume, center of mass, case-specific reference semantics and rebuild errors. Independently perform and measure the source 10 to 14 to 10 mm sequence and suppression transitions, preserving a separate unedited baseline for conversion; use the proposed measurement_definitions at each state.",
+      "Convert that exact unedited source offline with no CAD runtime, kernel, network or donor data. Record output path, hash and diagnostic; unsupported semantics must be refused without partial success. Measure a healthy control before and after, and discard the batch if either fails.",
+      "At creation record the profile and body-scope roles, marks and selection order if the observer supports them; compare exact selected set and producer mappings. Each selected body loses pi*10 mm^3 at baseline; each intersected unselected body loses 0 mm^3, tolerance 0.01 mm^3. In the 14 mm focus edit loss is pi*14 mm^3 for selected focus, otherwise 0; restore baseline loss."
+    ],
+    "reopened_observations": [
+      "Open the exact hashed converted output in a fresh target-application process between healthy controls; save and reopen it, then compare against independently measured baseline source using measurement_definitions, including tree, configuration, suppression, body count, per-body volume, center of mass, geometry, exact owners, roles and case-specific memberships. Record opening, repair and rebuild diagnostics; an empty or wrong-owner model fails.",
+      "Observe only committed semantics on reopen. If a transient creation-time input or required observer is unavailable, record unavailable and leave the scope unverified; do not infer persistence or native success.",
+      "Inspect committed profile and exact scoped body set and their producers, not transient creation marks or insertion order. Compare affected and unaffected body volumes with the source at each state; record creation-time marks as unavailable after reopen if not inspectable."
+    ],
+    "driving_edit": [
+      "In the opened converted output in the target application, record focus producer depth 10 mm, tree, bindings and physical measurements against the independently measured baseline source using measurement_definitions.",
+      "Change that same converted focus producer depth to 14 mm; rebuild and compare against the separately authored source at 14 mm. Depth is 14 mm plus or minus 0.001 mm and change is 4 mm plus or minus 0.001 mm; confirm all selected references, owners and case-specific physical changes."
+    ],
+    "recompute": [
+      "In the converted output, rebuild at 14 mm and record zero healthy-state rebuild errors, four bodies, per-body measurements and exact reference bindings using measurement_definitions. Compare to source at 14 mm; a dangling or wrong-owner binding fails even when geometry coincides.",
+      "Suppress the focus producer in the converted output and rebuild; record body count, dependent-feature state, native reference resolutions and diagnostics alongside independently observed suppressed source. Do not assume which native diagnostic occurs; an unobservable state is unverified."
+    ],
+    "restore": [
+      "In the same converted output unsuppress the producer, restore depth to 10 mm and rebuild. Compare geometry, per-body volume and center of mass, tree, identities and bindings to independently measured restored source and baseline with measurement_definitions; require zero rebuild errors and four bodies.",
+      "Save and hash this restored converted output, reopen it in a fresh target process, and recheck the 10 mm depth, complete tree, references and physical quantities with the same tolerances. Measure the healthy control after the batch; discard results if either control fails."
+    ],
+    "evidence": {
+      "measured": [
+        {
+          "file": "Documentation/Changes/Research/Workers/SolidWorks/AutomaticScopeBodyIdentity.md",
+          "section": "Bind both saved automatic-scope solids to resolved body IDs",
+          "claim": "Two retained automatic-scope saves tie distinct saved region and shell owners to distinct atom and producer identities; the finding is limited to those saves and schema."
+        },
+        {
+          "file": "Documentation/Changes/Research/Workers/SolidWorks/ThroughAllScopeControl.md",
+          "section": "Licensed through-all body scope control",
+          "claim": "The documented bounded through-all author selects a sketch and appends explicit bodies at a scope selection mark, then records scope and resolved body references before and after save; this is not proof that transient mark numbers persist."
+        }
+      ],
+      "proposed": [
+        "All controls, numeric bounds, case validity, native authoring interactions and lifecycle expectations are proposed, not measured.",
+        "Catalogue acceptance includes revision-bound hashes, reference/owner/constraint preservation, distinctive examples and an independent holdout, offline conversion, target checks, edit/recompute/restore including suppression, and separate bounded-alpha and strict-lossless claims.",
+        "Open PR 513 describes Fusion hole body-identity checking; its text is a cross-format overlap, not measured evidence for this SOLIDWORKS scope.",
+        "Open PR 644 supplies offline recipe discovery/generation tooling and does not itself author these selection recipes; integration and executable-builder availability remain unverified.",
+        "All listed tolerances, formulas, case validity, required observers and expected outcomes are unverified proposals; mark inaccessible observer measurements unavailable rather than treating them as passes."
+      ]
+    },
+    "unresolved_questions": [
+      "How are body identities mapped across save, reopen, depth edit and reordering without assuming native traversal order?",
+      "Does explicit selection order persist or normalize while the correct scoped body set remains unchanged?",
+      "API member unresolved: which version-bound methods recover body producer and scope membership?",
+      "PR 513 mentions body identity for a bounded Fusion hole reader, not this SOLIDWORKS recipe; can future shared neutral identity work be coordinated without conflating the formats?",
+      "Have case combinations and proposed comparison tolerances been validated for the exact application build, and can each case be captured with fresh-process healthy controls?",
+      "Can each supported reference be generated from proven format knowledge without donor data, preserving full source intent and strict lossless conversion?",
+      "Can the exact proposed held-out model and case-specific controls be independently authored and inspected on the target build without normalizing away the intended distinction?"
+    ],
+    "measurement_definitions": [
+      {
+        "quantity": "focus extrusion depth",
+        "unit": "mm",
+        "tolerance": 0.001,
+        "expected": "10 before, 14 after edit, 10 after restore; edited change 4"
+      },
+      {
+        "quantity": "center of mass",
+        "unit": "mm per coordinate",
+        "tolerance": 0.001,
+        "expected": "Compare each body against independently measured source at each state"
+      },
+      {
+        "quantity": "body count and rebuild errors",
+        "unit": "count",
+        "tolerance": 0,
+        "expected": "4 bodies and zero rebuild errors in healthy unsuppressed states"
+      },
+      {
+        "quantity": "scope membership and producer links",
+        "unit": "count",
+        "tolerance": 0,
+        "expected": "Exact case-specific scoped bodies and correct producer mapping; include affected and unaffected bodies"
+      },
+      {
+        "quantity": "per-body volume",
+        "unit": "mm^3",
+        "tolerance": 0.01,
+        "expected": "Compare every body to independently measured corresponding source at each state. Uncut 40x30 boxes have 12000 at 10 mm and focus 16800 at 14 mm; for scoped boxes use (width*30 - pi*selected)*depth, where selected is 1 for a selected body and 0 otherwise. Loop variants use (1200 - total hole area)*depth for the focus body. Restore to the original value; compare all unaffected bodies before and after."
+      },
+      {
+        "quantity": "body bounds and referenced geometry",
+        "unit": "mm per coordinate",
+        "tolerance": 0.001,
+        "expected": "Compare bounding coordinates, face/plane positions, vertex and edge endpoints, seam and witness geometry with independently measured source at baseline, edited and restored states."
+      },
+      {
+        "quantity": "area",
+        "unit": "mm^2",
+        "tolerance": 0.01,
+        "expected": "Compare per-face area with independently measured source in each state."
+      },
+      {
+        "quantity": "tree, bindings and state",
+        "unit": "count",
+        "tolerance": 0,
+        "expected": "Exactly match source feature types, order, suppression, configurations, producer owners, reference roles and case-specific membership; healthy unsuppressed states require four bodies and zero rebuild errors. Missing or wrong-owner identities fail even when coincident."
+      }
+    ]
+  },
+  "family:selection:selection-marks": {
+    "status": "unverified",
+    "name": "Selection marks",
+    "prerequisites": [
+      "family:document"
+    ],
+    "setup": [
+      "In an isolated licensed research environment, record application build, checkout revision, units and a healthy control's complete tree, body count, geometry and rebuild diagnostics. Conversion itself must remain offline and use no vendor runtime, kernel, network or donor bytes.",
+      "For each separately authored part activate the case configuration C1, C2, C3 or C4. Create four separate unmerged blind extrusions A through D with initial depth 10 mm, centers x=0, 80, 160, 240 mm and y=center_y_mm, rotating each rectangle around its own center by orientation_deg about +Z. For body-identity and selection-marks use widths A=40, B=44, C=48, D=52 mm, all height 30 mm; otherwise use 40 by 30 mm for each. Record producer-to-body mappings, local frames and bounds.",
+      "Choose the case focus owner and identify A through D as labels 1 through 4; verify exact producer mappings, unequal widths and bounds.",
+      "On a datum plane at z=20 mm sketch four circles of diameter 2 mm, one centered over each body. Cut through all in the -Z direction; select that sketch as the profile input, enable explicit feature scope and select only selected_targets in selection_order. Every circle geometrically intersects its body, including excluded bodies. Capture before and after per-body volume, exact profile role, scoped bodies and producer mappings. Observe creation role, order and marks with a version-verified observer; do not presume mark values or persistence. At creation compare the observed profile-role mark with the body-scope-role mark and compare observed assignments across cases where the observer supports it; record identical or unavailable marks without assuming a difference.",
+      "Record case plan and source revision, hash the saved native source and separately record output hashes, observation provenance and explicit scope. Reserve the independent holdout before investigating serialization."
+    ],
+    "controls": [
+      {
+        "name": "orientation_deg",
+        "unit": "degree",
+        "min": 0,
+        "max": 270,
+        "default": 0,
+        "notes": "Proposed corpus axis: rotate each rectangular profile about its own Z axis by the case angle; physical orientation is not a claim about an entity's native direction parameter."
+      },
+      {
+        "name": "owner",
+        "unit": "body label",
+        "min": "A",
+        "max": "D",
+        "default": "A",
+        "notes": "Allowed body labels are exactly A, B, C and D; each has a separate producer."
+      },
+      {
+        "name": "selection_order",
+        "unit": "ordered target labels",
+        "min": 1,
+        "max": 4,
+        "default": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "notes": "A permutation containing each target label 1, 2, 3 and 4 exactly once; where selected_targets is present, filter this order to those members. Recorded creation order is not assumed to persist."
+      },
+      {
+        "name": "reference_scope",
+        "unit": "document:configuration",
+        "min": "part:C1",
+        "max": "part:C4",
+        "default": "part:C1",
+        "notes": "Allowed values are exactly part:C1, part:C2, part:C3 and part:C4; each case is a separately authored local part with that active configuration."
+      },
+      {
+        "name": "tolerance_mm",
+        "unit": "mm",
+        "min": 0,
+        "max": 0.01,
+        "default": 0.001,
+        "notes": "Nonnegative harness-input validation axis only, not an authored model property and not the qualification threshold. All cases use fixed proposed qualification tolerances in measurement_definitions."
+      },
+      {
+        "name": "center_y_mm",
+        "unit": "mm",
+        "min": 0,
+        "max": 50,
+        "default": 0,
+        "notes": "Independently authored common Y translation of all four bodies; a model variation, not a qualification tolerance."
+      },
+      {
+        "name": "selected_targets",
+        "unit": "body labels",
+        "min": 1,
+        "max": 4,
+        "default": [
+          1,
+          2
+        ],
+        "notes": "Nonempty strict subset of distinct labels 1 through 4; the remaining intersected bodies must remain uncut. Select members in selection_order after filtering."
+      }
+    ],
+    "examples": [
+      {
+        "id": "case-a",
+        "values": {
+          "orientation_deg": 0,
+          "owner": "A",
+          "selection_order": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "reference_scope": "part:C1",
+          "tolerance_mm": 0.001,
+          "center_y_mm": 0,
+          "selected_targets": [
+            1,
+            2
+          ]
+        },
+        "why_distinctive": "Unrotated A in C1 establishes the first owner and ascending target order. Scope subset [1,2] leaves bodies 3 and 4 uncut."
+      },
+      {
+        "id": "case-b",
+        "values": {
+          "orientation_deg": 60,
+          "owner": "B",
+          "selection_order": [
+            2,
+            1,
+            4,
+            3
+          ],
+          "reference_scope": "part:C2",
+          "tolerance_mm": 0.002,
+          "center_y_mm": 7,
+          "selected_targets": [
+            2,
+            3
+          ]
+        },
+        "why_distinctive": "Rotated B and swapped pairs check a different owner, scope and order. Scope subset [2,3] leaves bodies 1 and 4 uncut."
+      },
+      {
+        "id": "case-c",
+        "values": {
+          "orientation_deg": 150,
+          "owner": "C",
+          "selection_order": [
+            3,
+            4,
+            1,
+            2
+          ],
+          "reference_scope": "part:C3",
+          "tolerance_mm": 0.004,
+          "center_y_mm": 19,
+          "selected_targets": [
+            1,
+            3,
+            4
+          ]
+        },
+        "why_distinctive": "A further rotation with C and shifted order checks independent ownership. Scope subset [1,3,4] leaves body 2 uncut."
+      }
+    ],
+    "holdout": {
+      "id": "held-out-d",
+      "values": {
+        "orientation_deg": 217,
+        "owner": "D",
+        "selection_order": [
+          4,
+          3,
+          2,
+          1
+        ],
+        "reference_scope": "part:C4",
+        "tolerance_mm": 0.0063,
+        "center_y_mm": 37,
+        "selected_targets": [
+          2,
+          4
+        ]
+      },
+      "why_independent": "Reserve and hash before deriving any rule: separately authored owner D in C4, reverse selection order, 217 degree rotation and 37 mm model translation; the numeric model values are neither example values, midpoints nor two-point linear extrapolations. The 0.0063 mm harness-validation input is not a qualification tolerance. This also reserves the unseen scope subset [2,4]."
+    },
+    "invalid": {
+      "id": "invalid-duplicate-target",
+      "values": {
+        "orientation_deg": 0,
+        "owner": "A",
+        "selection_order": [
+          1,
+          1,
+          3,
+          4
+        ],
+        "reference_scope": "part:C1",
+        "tolerance_mm": 0.001,
+        "center_y_mm": 0,
+        "selected_targets": [
+          1,
+          2
+        ]
+      },
+      "why_invalid": "The order repeats label 1 and omits label 2, violating the required permutation; build an otherwise identical case-a fixture and alter only the submitted plan order before authoring. The otherwise valid scope subset is [1,2]."
+    },
+    "expected_refusal": "The recipe harness rejects the duplicate target order with an explicit invalid-permutation diagnostic and no published output before native authoring or conversion. The identical case-a plan with order [1,2,3,4] passes validation and proceeds to authoring and conversion; results are unverified. Do not claim a native application refusal.",
+    "saved_observations": [
+      "Save and hash the independently authored source at baseline depth 10 mm. Record complete tree, active configuration, per-body producer, bounds, volume, center of mass, case-specific reference semantics and rebuild errors. Independently perform and measure the source 10 to 14 to 10 mm sequence and suppression transitions, preserving a separate unedited baseline for conversion; use the proposed measurement_definitions at each state.",
+      "Convert that exact unedited source offline with no CAD runtime, kernel, network or donor data. Record output path, hash and diagnostic; unsupported semantics must be refused without partial success. Measure a healthy control before and after, and discard the batch if either fails.",
+      "At creation record the profile and body-scope roles, marks and selection order if the observer supports them; compare exact selected set and producer mappings. Each selected body loses pi*10 mm^3 at baseline; each intersected unselected body loses 0 mm^3, tolerance 0.01 mm^3. In the 14 mm focus edit loss is pi*14 mm^3 for selected focus, otherwise 0; restore baseline loss."
+    ],
+    "reopened_observations": [
+      "Open the exact hashed converted output in a fresh target-application process between healthy controls; save and reopen it, then compare against independently measured baseline source using measurement_definitions, including tree, configuration, suppression, body count, per-body volume, center of mass, geometry, exact owners, roles and case-specific memberships. Record opening, repair and rebuild diagnostics; an empty or wrong-owner model fails.",
+      "Observe only committed semantics on reopen. If a transient creation-time input or required observer is unavailable, record unavailable and leave the scope unverified; do not infer persistence or native success.",
+      "Inspect committed profile and exact scoped body set and their producers, not transient creation marks or insertion order. Compare affected and unaffected body volumes with the source at each state; record creation-time marks as unavailable after reopen if not inspectable."
+    ],
+    "driving_edit": [
+      "In the opened converted output in the target application, record focus producer depth 10 mm, tree, bindings and physical measurements against the independently measured baseline source using measurement_definitions.",
+      "Change that same converted focus producer depth to 14 mm; rebuild and compare against the separately authored source at 14 mm. Depth is 14 mm plus or minus 0.001 mm and change is 4 mm plus or minus 0.001 mm; confirm all selected references, owners and case-specific physical changes."
+    ],
+    "recompute": [
+      "In the converted output, rebuild at 14 mm and record zero healthy-state rebuild errors, four bodies, per-body measurements and exact reference bindings using measurement_definitions. Compare to source at 14 mm; a dangling or wrong-owner binding fails even when geometry coincides.",
+      "Suppress the focus producer in the converted output and rebuild; record body count, dependent-feature state, native reference resolutions and diagnostics alongside independently observed suppressed source. Do not assume which native diagnostic occurs; an unobservable state is unverified."
+    ],
+    "restore": [
+      "In the same converted output unsuppress the producer, restore depth to 10 mm and rebuild. Compare geometry, per-body volume and center of mass, tree, identities and bindings to independently measured restored source and baseline with measurement_definitions; require zero rebuild errors and four bodies.",
+      "Save and hash this restored converted output, reopen it in a fresh target process, and recheck the 10 mm depth, complete tree, references and physical quantities with the same tolerances. Measure the healthy control after the batch; discard results if either control fails."
+    ],
+    "evidence": {
+      "measured": [
+        {
+          "file": "Documentation/Changes/Research/Workers/SolidWorks/ThroughAllScopeControl.md",
+          "section": "Licensed through-all body scope control",
+          "claim": "The documented bounded through-all author selects a sketch and appends explicit bodies at a scope selection mark, then records scope and resolved body references before and after save; this is not proof that transient mark numbers persist."
+        }
+      ],
+      "proposed": [
+        "All controls, numeric bounds, case validity, native authoring interactions and lifecycle expectations are proposed, not measured.",
+        "Catalogue acceptance includes revision-bound hashes, reference/owner/constraint preservation, distinctive examples and an independent holdout, offline conversion, target checks, edit/recompute/restore including suppression, and separate bounded-alpha and strict-lossless claims.",
+        "Open PR 644 supplies offline recipe discovery/generation tooling and does not itself author these selection recipes; integration and executable-builder availability remain unverified.",
+        "All listed tolerances, formulas, case validity, required observers and expected outcomes are unverified proposals; mark inaccessible observer measurements unavailable rather than treating them as passes."
+      ]
+    },
+    "unresolved_questions": [
+      "Which version-bound observer can capture each mark and ordered selection before feature creation?",
+      "Which mark values and assignments are actually accepted for this operation and build?",
+      "Are marks transient UI input tags or persisted semantics; which role bindings can be inspected after reopen?",
+      "API member unresolved: which version-bound methods report marks and committed feature role bindings?",
+      "Have case combinations and proposed comparison tolerances been validated for the exact application build, and can each case be captured with fresh-process healthy controls?",
+      "Can each supported reference be generated from proven format knowledge without donor data, preserving full source intent and strict lossless conversion?",
+      "Can the exact proposed held-out model and case-specific controls be independently authored and inspected on the target build without normalizing away the intended distinction?"
+    ],
+    "measurement_definitions": [
+      {
+        "quantity": "focus extrusion depth",
+        "unit": "mm",
+        "tolerance": 0.001,
+        "expected": "10 before, 14 after edit, 10 after restore; edited change 4"
+      },
+      {
+        "quantity": "center of mass",
+        "unit": "mm per coordinate",
+        "tolerance": 0.001,
+        "expected": "Compare each body against independently measured source at each state"
+      },
+      {
+        "quantity": "body count and rebuild errors",
+        "unit": "count",
+        "tolerance": 0,
+        "expected": "4 bodies and zero rebuild errors in healthy unsuppressed states"
+      },
+      {
+        "quantity": "profile and scoped-body bindings",
+        "unit": "count",
+        "tolerance": 0,
+        "expected": "One correct profile and exact case-specific body set; record marks only when observable rather than assuming persistence"
+      },
+      {
+        "quantity": "per-body volume",
+        "unit": "mm^3",
+        "tolerance": 0.01,
+        "expected": "Compare every body to independently measured corresponding source at each state. Uncut 40x30 boxes have 12000 at 10 mm and focus 16800 at 14 mm; for scoped boxes use (width*30 - pi*selected)*depth, where selected is 1 for a selected body and 0 otherwise. Loop variants use (1200 - total hole area)*depth for the focus body. Restore to the original value; compare all unaffected bodies before and after."
+      },
+      {
+        "quantity": "body bounds and referenced geometry",
+        "unit": "mm per coordinate",
+        "tolerance": 0.001,
+        "expected": "Compare bounding coordinates, face/plane positions, vertex and edge endpoints, seam and witness geometry with independently measured source at baseline, edited and restored states."
+      },
+      {
+        "quantity": "area",
+        "unit": "mm^2",
+        "tolerance": 0.01,
+        "expected": "Compare per-face area with independently measured source in each state."
+      },
+      {
+        "quantity": "tree, bindings and state",
+        "unit": "count",
+        "tolerance": 0,
+        "expected": "Exactly match source feature types, order, suppression, configurations, producer owners, reference roles and case-specific membership; healthy unsuppressed states require four bodies and zero rebuild errors. Missing or wrong-owner identities fail even when coincident."
+      }
+    ]
+  },
+  "family:selection:persistent-reference-rebinding": {
+    "status": "unverified",
+    "name": "Persistent reference rebinding",
+    "prerequisites": [
+      "family:document"
+    ],
+    "setup": [
+      "In an isolated licensed research environment, record application build, checkout revision, units and a healthy control's complete tree, body count, geometry and rebuild diagnostics. Conversion itself must remain offline and use no vendor runtime, kernel, network or donor bytes.",
+      "For each separately authored part activate the case configuration C1, C2, C3 or C4. Create four separate unmerged blind extrusions A through D with initial depth 10 mm, centers x=0, 80, 160, 240 mm and y=center_y_mm, rotating each rectangle around its own center by orientation_deg about +Z. For body-identity and selection-marks use widths A=40, B=44, C=48, D=52 mm, all height 30 mm; otherwise use 40 by 30 mm for each. Record producer-to-body mappings, local frames and bounds.",
+      "Choose the focus owner specified by the case and verify its body producer, bounds and local frame. Define target labels 1–4 within the selected owner as described below.",
+      "On the focus body's upper cap label its four boundary edges 1–4 in local-frame order. Convert them into a witness sketch in the case order and, using an independently version-verified observer, capture each native reference and its owner, endpoints and associated sketch segment before save; retain sensitive raw reference material only in private evidence storage.",
+      "Record case plan and source revision, hash the saved native source and separately record output hashes, observation provenance and explicit scope. Reserve the independent holdout before investigating serialization."
+    ],
+    "controls": [
+      {
+        "name": "orientation_deg",
+        "unit": "degree",
+        "min": 0,
+        "max": 270,
+        "default": 0,
+        "notes": "Proposed corpus axis: rotate each rectangular profile about its own Z axis by the case angle; physical orientation is not a claim about an entity's native direction parameter."
+      },
+      {
+        "name": "owner",
+        "unit": "body label",
+        "min": "A",
+        "max": "D",
+        "default": "A",
+        "notes": "Allowed body labels are exactly A, B, C and D; each has a separate producer."
+      },
+      {
+        "name": "selection_order",
+        "unit": "ordered target labels",
+        "min": 1,
+        "max": 4,
+        "default": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "notes": "A permutation containing each target label 1, 2, 3 and 4 exactly once; where selected_targets is present, filter this order to those members. Recorded creation order is not assumed to persist."
+      },
+      {
+        "name": "reference_scope",
+        "unit": "document:configuration",
+        "min": "part:C1",
+        "max": "part:C4",
+        "default": "part:C1",
+        "notes": "Allowed values are exactly part:C1, part:C2, part:C3 and part:C4; each case is a separately authored local part with that active configuration."
+      },
+      {
+        "name": "tolerance_mm",
+        "unit": "mm",
+        "min": 0,
+        "max": 0.01,
+        "default": 0.001,
+        "notes": "Nonnegative harness-input validation axis only, not an authored model property and not the qualification threshold. All cases use fixed proposed qualification tolerances in measurement_definitions."
+      },
+      {
+        "name": "center_y_mm",
+        "unit": "mm",
+        "min": 0,
+        "max": 50,
+        "default": 0,
+        "notes": "Independently authored common Y translation of all four bodies; a model variation, not a qualification tolerance."
+      }
+    ],
+    "examples": [
+      {
+        "id": "case-a",
+        "values": {
+          "orientation_deg": 0,
+          "owner": "A",
+          "selection_order": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "reference_scope": "part:C1",
+          "tolerance_mm": 0.001,
+          "center_y_mm": 0
+        },
+        "why_distinctive": "Unrotated A in C1 establishes the first owner and ascending target order."
+      },
+      {
+        "id": "case-b",
+        "values": {
+          "orientation_deg": 60,
+          "owner": "B",
+          "selection_order": [
+            2,
+            1,
+            4,
+            3
+          ],
+          "reference_scope": "part:C2",
+          "tolerance_mm": 0.002,
+          "center_y_mm": 7
+        },
+        "why_distinctive": "Rotated B and swapped pairs check a different owner, scope and order."
+      },
+      {
+        "id": "case-c",
+        "values": {
+          "orientation_deg": 150,
+          "owner": "C",
+          "selection_order": [
+            3,
+            4,
+            1,
+            2
+          ],
+          "reference_scope": "part:C3",
+          "tolerance_mm": 0.004,
+          "center_y_mm": 19
+        },
+        "why_distinctive": "A further rotation with C and shifted order checks independent ownership."
+      }
+    ],
+    "holdout": {
+      "id": "held-out-d",
+      "values": {
+        "orientation_deg": 217,
+        "owner": "D",
+        "selection_order": [
+          4,
+          3,
+          2,
+          1
+        ],
+        "reference_scope": "part:C4",
+        "tolerance_mm": 0.0063,
+        "center_y_mm": 37
+      },
+      "why_independent": "Reserve and hash before deriving any rule: separately authored owner D in C4, reverse selection order, 217 degree rotation and 37 mm model translation; the numeric model values are neither example values, midpoints nor two-point linear extrapolations. The 0.0063 mm harness-validation input is not a qualification tolerance."
+    },
+    "invalid": {
+      "id": "invalid-duplicate-target",
+      "values": {
+        "orientation_deg": 0,
+        "owner": "A",
+        "selection_order": [
+          1,
+          1,
+          3,
+          4
+        ],
+        "reference_scope": "part:C1",
+        "tolerance_mm": 0.001,
+        "center_y_mm": 0
+      },
+      "why_invalid": "The order repeats label 1 and omits label 2, violating the required permutation; build an otherwise identical case-a fixture and alter only the submitted plan order before authoring."
+    },
+    "expected_refusal": "The recipe harness rejects the duplicate target order with an explicit invalid-permutation diagnostic and no published output before native authoring or conversion. The identical case-a plan with order [1,2,3,4] passes validation and proceeds to authoring and conversion; results are unverified. Do not claim a native application refusal.",
+    "saved_observations": [
+      "Save and hash the independently authored source at baseline depth 10 mm. Record complete tree, active configuration, per-body producer, bounds, volume, center of mass, case-specific reference semantics and rebuild errors. Independently perform and measure the source 10 to 14 to 10 mm sequence and suppression transitions, preserving a separate unedited baseline for conversion; use the proposed measurement_definitions at each state.",
+      "Convert that exact unedited source offline with no CAD runtime, kernel, network or donor data. Record output path, hash and diagnostic; unsupported semantics must be refused without partial success. Measure a healthy control before and after, and discard the batch if either fails.",
+      "Capture native persistent references separately in the authored source and converted output with each owning document and hash. Resolve the same captured reference within its own document at baseline, edit, suppression, restore and reopen. Compare cross-document owner, producer and endpoint semantics, not raw reference bytes; record native status and any wrong-owner resolution."
+    ],
+    "reopened_observations": [
+      "Open the exact hashed converted output in a fresh target-application process between healthy controls; save and reopen it, then compare against independently measured baseline source using measurement_definitions, including tree, configuration, suppression, body count, per-body volume, center of mass, geometry, exact owners, roles and case-specific memberships. Record opening, repair and rebuild diagnostics; an empty or wrong-owner model fails.",
+      "Observe only committed semantics on reopen. If a transient creation-time input or required observer is unavailable, record unavailable and leave the scope unverified; do not infer persistence or native success.",
+      "Resolve the same captured output reference within that output document after reopen and after restore; compare against the independently captured source-document reference resolved within its own source. Require four of four intended focus-owner edges in healthy states, tolerance 0 count; endpoint and witness agreement 0.001 mm. Never require byte-identical references across documents."
+    ],
+    "driving_edit": [
+      "In the opened converted output in the target application, record focus producer depth 10 mm, tree, bindings and physical measurements against the independently measured baseline source using measurement_definitions.",
+      "Change that same converted focus producer depth to 14 mm; rebuild and compare against the separately authored source at 14 mm. Depth is 14 mm plus or minus 0.001 mm and change is 4 mm plus or minus 0.001 mm; confirm all selected references, owners and case-specific physical changes."
+    ],
+    "recompute": [
+      "In the converted output, rebuild at 14 mm and record zero healthy-state rebuild errors, four bodies, per-body measurements and exact reference bindings using measurement_definitions. Compare to source at 14 mm; a dangling or wrong-owner binding fails even when geometry coincides.",
+      "Suppress the focus producer in the converted output and rebuild; record body count, dependent-feature state, native reference resolutions and diagnostics alongside independently observed suppressed source. Do not assume which native diagnostic occurs; an unobservable state is unverified."
+    ],
+    "restore": [
+      "In the same converted output unsuppress the producer, restore depth to 10 mm and rebuild. Compare geometry, per-body volume and center of mass, tree, identities and bindings to independently measured restored source and baseline with measurement_definitions; require zero rebuild errors and four bodies.",
+      "Save and hash this restored converted output, reopen it in a fresh target process, and recheck the 10 mm depth, complete tree, references and physical quantities with the same tolerances. Measure the healthy control after the batch; discard results if either control fails."
+    ],
+    "evidence": {
+      "measured": [
+        {
+          "file": "Documentation/Changes/Research/Workers/SolidWorksCutFaceReadback.md",
+          "section": "Limits and verification",
+          "claim": "For eleven P04 parts on one recorded build, the cut sketch's boss-face support and its persistent reference resolved to the same face before and after rebuild, with healthy before/after controls; this is not general rebinding qualification."
+        }
+      ],
+      "proposed": [
+        "All controls, numeric bounds, case validity, native authoring interactions and lifecycle expectations are proposed, not measured.",
+        "Catalogue acceptance includes revision-bound hashes, reference/owner/constraint preservation, distinctive examples and an independent holdout, offline conversion, target checks, edit/recompute/restore including suppression, and separate bounded-alpha and strict-lossless claims.",
+        "Open PR 644 supplies offline recipe discovery/generation tooling and does not itself author these selection recipes; integration and executable-builder availability remain unverified.",
+        "All listed tolerances, formulas, case validity, required observers and expected outcomes are unverified proposals; mark inaccessible observer measurements unavailable rather than treating them as passes."
+      ]
+    },
+    "unresolved_questions": [
+      "Which recorded identities remain resolvable for these edge references after the depth edit and fresh reopen, and under what file/document scope?",
+      "What diagnostic results from a suppressed or deleted owner, and can stale references ever resolve to an incorrect edge?",
+      "API member unresolved: which version-bound methods obtain, resolve and compare these persistent edge references?",
+      "Have case combinations and proposed comparison tolerances been validated for the exact application build, and can each case be captured with fresh-process healthy controls?",
+      "Can each supported reference be generated from proven format knowledge without donor data, preserving full source intent and strict lossless conversion?",
+      "Can the exact proposed held-out model and case-specific controls be independently authored and inspected on the target build without normalizing away the intended distinction?"
+    ],
+    "measurement_definitions": [
+      {
+        "quantity": "focus extrusion depth",
+        "unit": "mm",
+        "tolerance": 0.001,
+        "expected": "10 before, 14 after edit, 10 after restore; edited change 4"
+      },
+      {
+        "quantity": "center of mass",
+        "unit": "mm per coordinate",
+        "tolerance": 0.001,
+        "expected": "Compare each body against independently measured source at each state"
+      },
+      {
+        "quantity": "body count and rebuild errors",
+        "unit": "count",
+        "tolerance": 0,
+        "expected": "4 bodies and zero rebuild errors in healthy unsuppressed states"
+      },
+      {
+        "quantity": "edge endpoint and converted-segment agreement",
+        "unit": "mm",
+        "tolerance": 0.001,
+        "expected": "Each resolved edge agrees with its source-mapped witness at each state"
+      },
+      {
+        "quantity": "reference resolution and ownership",
+        "unit": "count",
+        "tolerance": 0,
+        "expected": "4 of 4 resolve to intended focus-owner edges in healthy states; record rather than assume the suppressed-state native result"
+      },
+      {
+        "quantity": "per-body volume",
+        "unit": "mm^3",
+        "tolerance": 0.01,
+        "expected": "Compare every body to independently measured corresponding source at each state. Uncut 40x30 boxes have 12000 at 10 mm and focus 16800 at 14 mm; for scoped boxes use (width*30 - pi*selected)*depth, where selected is 1 for a selected body and 0 otherwise. Loop variants use (1200 - total hole area)*depth for the focus body. Restore to the original value; compare all unaffected bodies before and after."
+      },
+      {
+        "quantity": "body bounds and referenced geometry",
+        "unit": "mm per coordinate",
+        "tolerance": 0.001,
+        "expected": "Compare bounding coordinates, face/plane positions, vertex and edge endpoints, seam and witness geometry with independently measured source at baseline, edited and restored states."
+      },
+      {
+        "quantity": "area",
+        "unit": "mm^2",
+        "tolerance": 0.01,
+        "expected": "Compare per-face area with independently measured source in each state."
+      },
+      {
+        "quantity": "tree, bindings and state",
+        "unit": "count",
+        "tolerance": 0,
+        "expected": "Exactly match source feature types, order, suppression, configurations, producer owners, reference roles and case-specific membership; healthy unsuppressed states require four bodies and zero rebuild errors. Missing or wrong-owner identities fail even when coincident."
+      }
+    ]
+  },
+  "family:selection:selection-sets": {
+    "status": "unverified",
+    "name": "Selection sets",
+    "prerequisites": [
+      "family:document"
+    ],
+    "setup": [
+      "In an isolated licensed research environment, record application build, checkout revision, units and a healthy control's complete tree, body count, geometry and rebuild diagnostics. Conversion itself must remain offline and use no vendor runtime, kernel, network or donor bytes.",
+      "For each separately authored part activate the case configuration C1, C2, C3 or C4. Create four separate unmerged blind extrusions A through D with initial depth 10 mm, centers x=0, 80, 160, 240 mm and y=center_y_mm, rotating each rectangle around its own center by orientation_deg about +Z. For body-identity and selection-marks use widths A=40, B=44, C=48, D=52 mm, all height 30 mm; otherwise use 40 by 30 mm for each. Record producer-to-body mappings, local frames and bounds.",
+      "Choose the focus owner specified by the case and verify its body producer, bounds and local frame. Define target labels 1–4 within the selected owner as described below.",
+      "On the focus upper cap label four boundary edges 1 through 4. Select exactly selected_targets in selection_order filtered to that subset; save named selection set witness-set and create a separate cap sketch converting exactly those edges as a witness. Record member identities, entity type, owner and observed creation order, not assumed persisted order.",
+      "Record case plan and source revision, hash the saved native source and separately record output hashes, observation provenance and explicit scope. Reserve the independent holdout before investigating serialization."
+    ],
+    "controls": [
+      {
+        "name": "orientation_deg",
+        "unit": "degree",
+        "min": 0,
+        "max": 270,
+        "default": 0,
+        "notes": "Proposed corpus axis: rotate each rectangular profile about its own Z axis by the case angle; physical orientation is not a claim about an entity's native direction parameter."
+      },
+      {
+        "name": "owner",
+        "unit": "body label",
+        "min": "A",
+        "max": "D",
+        "default": "A",
+        "notes": "Allowed body labels are exactly A, B, C and D; each has a separate producer."
+      },
+      {
+        "name": "selection_order",
+        "unit": "ordered target labels",
+        "min": 1,
+        "max": 4,
+        "default": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "notes": "A permutation containing each target label 1, 2, 3 and 4 exactly once; where selected_targets is present, filter this order to those members. Recorded creation order is not assumed to persist."
+      },
+      {
+        "name": "reference_scope",
+        "unit": "document:configuration",
+        "min": "part:C1",
+        "max": "part:C4",
+        "default": "part:C1",
+        "notes": "Allowed values are exactly part:C1, part:C2, part:C3 and part:C4; each case is a separately authored local part with that active configuration."
+      },
+      {
+        "name": "tolerance_mm",
+        "unit": "mm",
+        "min": 0,
+        "max": 0.01,
+        "default": 0.001,
+        "notes": "Nonnegative harness-input validation axis only, not an authored model property and not the qualification threshold. All cases use fixed proposed qualification tolerances in measurement_definitions."
+      },
+      {
+        "name": "center_y_mm",
+        "unit": "mm",
+        "min": 0,
+        "max": 50,
+        "default": 0,
+        "notes": "Independently authored common Y translation of all four bodies; a model variation, not a qualification tolerance."
+      },
+      {
+        "name": "selected_targets",
+        "unit": "edge labels",
+        "min": 1,
+        "max": 4,
+        "default": [
+          1,
+          2
+        ],
+        "notes": "Nonempty strict subset of distinct labels 1 through 4. Select members in selection_order after filtering; no persistence of insertion order is assumed."
+      }
+    ],
+    "examples": [
+      {
+        "id": "case-a",
+        "values": {
+          "orientation_deg": 0,
+          "owner": "A",
+          "selection_order": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "reference_scope": "part:C1",
+          "tolerance_mm": 0.001,
+          "center_y_mm": 0,
+          "selected_targets": [
+            1,
+            2
+          ]
+        },
+        "why_distinctive": "Unrotated A in C1 establishes the first owner and ascending target order. Member subset [1,2]."
+      },
+      {
+        "id": "case-b",
+        "values": {
+          "orientation_deg": 60,
+          "owner": "B",
+          "selection_order": [
+            2,
+            1,
+            4,
+            3
+          ],
+          "reference_scope": "part:C2",
+          "tolerance_mm": 0.002,
+          "center_y_mm": 7,
+          "selected_targets": [
+            2,
+            4
+          ]
+        },
+        "why_distinctive": "Rotated B and swapped pairs check a different owner, scope and order. Member subset [2,4]."
+      },
+      {
+        "id": "case-c",
+        "values": {
+          "orientation_deg": 150,
+          "owner": "C",
+          "selection_order": [
+            3,
+            4,
+            1,
+            2
+          ],
+          "reference_scope": "part:C3",
+          "tolerance_mm": 0.004,
+          "center_y_mm": 19,
+          "selected_targets": [
+            1,
+            3,
+            4
+          ]
+        },
+        "why_distinctive": "A further rotation with C and shifted order checks independent ownership. Member subset [1,3,4]."
+      }
+    ],
+    "holdout": {
+      "id": "held-out-d",
+      "values": {
+        "orientation_deg": 217,
+        "owner": "D",
+        "selection_order": [
+          4,
+          3,
+          2,
+          1
+        ],
+        "reference_scope": "part:C4",
+        "tolerance_mm": 0.0063,
+        "center_y_mm": 37,
+        "selected_targets": [
+          1,
+          4
+        ]
+      },
+      "why_independent": "Reserve and hash before deriving any rule: separately authored owner D in C4, reverse selection order, 217 degree rotation and 37 mm model translation; the numeric model values are neither example values, midpoints nor two-point linear extrapolations. The 0.0063 mm harness-validation input is not a qualification tolerance. Its [1,4] member subset is unseen."
+    },
+    "invalid": {
+      "id": "invalid-duplicate-target",
+      "values": {
+        "orientation_deg": 0,
+        "owner": "A",
+        "selection_order": [
+          1,
+          1,
+          3,
+          4
+        ],
+        "reference_scope": "part:C1",
+        "tolerance_mm": 0.001,
+        "center_y_mm": 0,
+        "selected_targets": [
+          1,
+          2
+        ]
+      },
+      "why_invalid": "The order repeats label 1 and omits label 2, violating the required permutation; build an otherwise identical case-a fixture and alter only the submitted plan order before authoring."
+    },
+    "expected_refusal": "The recipe harness rejects the duplicate target order with an explicit invalid-permutation diagnostic and no published output before native authoring or conversion. The identical case-a plan with order [1,2,3,4] passes validation and proceeds to authoring and conversion; results are unverified. Do not claim a native application refusal.",
+    "saved_observations": [
+      "Save and hash the independently authored source at baseline depth 10 mm. Record complete tree, active configuration, per-body producer, bounds, volume, center of mass, case-specific reference semantics and rebuild errors. Independently perform and measure the source 10 to 14 to 10 mm sequence and suppression transitions, preserving a separate unedited baseline for conversion; use the proposed measurement_definitions at each state.",
+      "Convert that exact unedited source offline with no CAD runtime, kernel, network or donor data. Record output path, hash and diagnostic; unsupported semantics must be refused without partial success. Measure a healthy control before and after, and discard the batch if either fails.",
+      "Compare the exact selected member set and owners to the independently authored case; membership count equals selected_targets length with tolerance 0 count, witness endpoints agree within 0.001 mm, and insertion ordering is reported separately without assuming retention."
+    ],
+    "reopened_observations": [
+      "Open the exact hashed converted output in a fresh target-application process between healthy controls; save and reopen it, then compare against independently measured baseline source using measurement_definitions, including tree, configuration, suppression, body count, per-body volume, center of mass, geometry, exact owners, roles and case-specific memberships. Record opening, repair and rebuild diagnostics; an empty or wrong-owner model fails.",
+      "Observe only committed semantics on reopen. If a transient creation-time input or required observer is unavailable, record unavailable and leave the scope unverified; do not infer persistence or native success.",
+      "Compare the exact set and owner of each selected edge, membership count within 0 count and corresponding witness endpoints within 0.001 mm against the independently observed source; record any normalized or unavailable ordering."
+    ],
+    "driving_edit": [
+      "In the opened converted output in the target application, record focus producer depth 10 mm, tree, bindings and physical measurements against the independently measured baseline source using measurement_definitions.",
+      "Change that same converted focus producer depth to 14 mm; rebuild and compare against the separately authored source at 14 mm. Depth is 14 mm plus or minus 0.001 mm and change is 4 mm plus or minus 0.001 mm; confirm all selected references, owners and case-specific physical changes."
+    ],
+    "recompute": [
+      "In the converted output, rebuild at 14 mm and record zero healthy-state rebuild errors, four bodies, per-body measurements and exact reference bindings using measurement_definitions. Compare to source at 14 mm; a dangling or wrong-owner binding fails even when geometry coincides.",
+      "Suppress the focus producer in the converted output and rebuild; record body count, dependent-feature state, native reference resolutions and diagnostics alongside independently observed suppressed source. Do not assume which native diagnostic occurs; an unobservable state is unverified."
+    ],
+    "restore": [
+      "In the same converted output unsuppress the producer, restore depth to 10 mm and rebuild. Compare geometry, per-body volume and center of mass, tree, identities and bindings to independently measured restored source and baseline with measurement_definitions; require zero rebuild errors and four bodies.",
+      "Save and hash this restored converted output, reopen it in a fresh target process, and recheck the 10 mm depth, complete tree, references and physical quantities with the same tolerances. Measure the healthy control after the batch; discard results if either control fails."
+    ],
+    "evidence": {
+      "measured": [
+        {
+          "file": "Documentation/Changes/Research/Readers/SolidWorksResolvedEntry.md",
+          "section": "P04 SOLIDWORKS resolved entry and profile linkage",
+          "claim": "The bounded P04 resolved-entry walk reaches a Selection Sets folder; this does not establish nonempty set membership or ordering persistence."
+        }
+      ],
+      "proposed": [
+        "All controls, numeric bounds, case validity, native authoring interactions and lifecycle expectations are proposed, not measured.",
+        "Catalogue acceptance includes revision-bound hashes, reference/owner/constraint preservation, distinctive examples and an independent holdout, offline conversion, target checks, edit/recompute/restore including suppression, and separate bounded-alpha and strict-lossless claims.",
+        "Open PR 644 supplies offline recipe discovery/generation tooling and does not itself author these selection recipes; integration and executable-builder availability remain unverified.",
+        "All listed tolerances, formulas, case validity, required observers and expected outcomes are unverified proposals; mark inaccessible observer measurements unavailable rather than treating them as passes."
+      ]
+    },
+    "unresolved_questions": [
+      "Can the installed version create and reopen a nonempty selection set with these four solid edges?",
+      "Is selection-set membership and order stored, normalized or discarded after an edit and reopen?",
+      "What diagnostic and membership state result from a suppressed member owner?",
+      "API member unresolved: which version-bound methods enumerate and identify selection-set members?",
+      "Have case combinations and proposed comparison tolerances been validated for the exact application build, and can each case be captured with fresh-process healthy controls?",
+      "Can each supported reference be generated from proven format knowledge without donor data, preserving full source intent and strict lossless conversion?",
+      "Can the exact proposed held-out model and case-specific controls be independently authored and inspected on the target build without normalizing away the intended distinction?"
+    ],
+    "measurement_definitions": [
+      {
+        "quantity": "focus extrusion depth",
+        "unit": "mm",
+        "tolerance": 0.001,
+        "expected": "10 before, 14 after edit, 10 after restore; edited change 4"
+      },
+      {
+        "quantity": "center of mass",
+        "unit": "mm per coordinate",
+        "tolerance": 0.001,
+        "expected": "Compare each body against independently measured source at each state"
+      },
+      {
+        "quantity": "body count and rebuild errors",
+        "unit": "count",
+        "tolerance": 0,
+        "expected": "4 bodies and zero rebuild errors in healthy unsuppressed states"
+      },
+      {
+        "quantity": "member endpoint and witness segment agreement",
+        "unit": "mm",
+        "tolerance": 0.001,
+        "expected": "Each selected edge matches its source-mapped witness at each state"
+      },
+      {
+        "quantity": "selection-set membership and owner links",
+        "unit": "count",
+        "tolerance": 0,
+        "expected": "Exact authored member set and producer for each edge; record order separately without assuming persistence"
+      },
+      {
+        "quantity": "per-body volume",
+        "unit": "mm^3",
+        "tolerance": 0.01,
+        "expected": "Compare every body to independently measured corresponding source at each state. Uncut 40x30 boxes have 12000 at 10 mm and focus 16800 at 14 mm; for scoped boxes use (width*30 - pi*selected)*depth, where selected is 1 for a selected body and 0 otherwise. Loop variants use (1200 - total hole area)*depth for the focus body. Restore to the original value; compare all unaffected bodies before and after."
+      },
+      {
+        "quantity": "body bounds and referenced geometry",
+        "unit": "mm per coordinate",
+        "tolerance": 0.001,
+        "expected": "Compare bounding coordinates, face/plane positions, vertex and edge endpoints, seam and witness geometry with independently measured source at baseline, edited and restored states."
+      },
+      {
+        "quantity": "area",
+        "unit": "mm^2",
+        "tolerance": 0.01,
+        "expected": "Compare per-face area with independently measured source in each state."
+      },
+      {
+        "quantity": "tree, bindings and state",
+        "unit": "count",
+        "tolerance": 0,
+        "expected": "Exactly match source feature types, order, suppression, configurations, producer owners, reference roles and case-specific membership; healthy unsuppressed states require four bodies and zero rebuild errors. Missing or wrong-owner identities fail even when coincident."
+      }
+    ]
+  }
+}
