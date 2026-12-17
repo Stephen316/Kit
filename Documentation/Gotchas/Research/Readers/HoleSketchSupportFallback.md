@@ -16,3 +16,7 @@ correct the working reader's fallback or transfer that frame to a new source.
 The [qualification challenge builder](../../../Changes/Research/HoleSupportQualificationControls.md)
 can prepare disjoint controls varying seed height. These are plans, not captured
 native evidence, and they do not establish which face owns an existing sketch.
+
+The [qualification evidence consumer](../../../Changes/Research/HoleSupportQualificationConsumer.md)
+requires source-bound native support-owner receipts and separate unexposed
+validation controls before it can qualify a varied-height candidate.
