@@ -1,0 +1,356 @@
+{
+  "_meta": {
+    "family": "family:sketchedit",
+    "inspected_revision": "218701b09e38ac8832d59273a0183dc17b3a5c55",
+    "catalogue_sha256": "4df47bdadbf583e8507d2746b4ffdc9e248d43116b1a74cb9c2fd74aae1448b1",
+    "method": "Offline reading of the catalogue, related documentation and research, selected production source, and upstream open PR titles, bodies and changed files, including targeted patches; no tests or CAD.",
+    "limitations": [
+      "Targeted keyword and source inspection is not an exhaustive uncertainty census and cannot prove absence; empty evidence or reader arrays indicate no direct match found.",
+      "SupportMatrix.md describes revision 1619f00, not the inspected revision. Historical results and open PRs are not current acceptance.",
+      "The current task policy says SOLIDWORKS is read-only, despite bounded writer claims in the older matrix and snapshot. This audit grants no write support.",
+      "Sketch offset/intersection array association to named operations is a hypothesis, not established ownership."
+    ]
+  },
+  "subfeatures": [
+    {
+      "id": "family:sketchedit:trim-entities",
+      "src_readers": [],
+      "support_matrix_claim": {
+        "file": "Documentation/Reference/Operations/SupportMatrix.md",
+        "section": "File types, versions and feature boundaries",
+        "claim": "The older SOLIDWORKS row claims part/assembly interpretation with opaque native definitions outside portable semantics and a bounded straight-loop/blind-boss write profile; it does not qualify this subfeature."
+      },
+      "open_upstream_prs": [],
+      "gaps": [
+        {
+          "file": "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json",
+          "section": "family:sketchedit / family:sketchedit:trim-entities",
+          "claim": "The catalogue marks decoding, writing and verification unverified; a complete feature-specific reader and acceptance evidence were not established by this audit."
+        }
+      ]
+    },
+    {
+      "id": "family:sketchedit:extend-entities",
+      "src_readers": [],
+      "support_matrix_claim": {
+        "file": "Documentation/Reference/Operations/SupportMatrix.md",
+        "section": "File types, versions and feature boundaries",
+        "claim": "The older SOLIDWORKS row claims part/assembly interpretation with opaque native definitions outside portable semantics and a bounded straight-loop/blind-boss write profile; it does not qualify this subfeature."
+      },
+      "open_upstream_prs": [],
+      "gaps": [
+        {
+          "file": "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json",
+          "section": "family:sketchedit / family:sketchedit:extend-entities",
+          "claim": "The catalogue marks decoding, writing and verification unverified; a complete feature-specific reader and acceptance evidence were not established by this audit."
+        }
+      ]
+    },
+    {
+      "id": "family:sketchedit:split-entities",
+      "src_readers": [],
+      "support_matrix_claim": {
+        "file": "Documentation/Reference/Operations/SupportMatrix.md",
+        "section": "File types, versions and feature boundaries",
+        "claim": "The older SOLIDWORKS row claims part/assembly interpretation with opaque native definitions outside portable semantics and a bounded straight-loop/blind-boss write profile; it does not qualify this subfeature."
+      },
+      "open_upstream_prs": [],
+      "gaps": [
+        {
+          "file": "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json",
+          "section": "family:sketchedit / family:sketchedit:split-entities",
+          "claim": "The catalogue marks decoding, writing and verification unverified; a complete feature-specific reader and acceptance evidence were not established by this audit."
+        }
+      ]
+    },
+    {
+      "id": "family:sketchedit:sketch-fillet",
+      "src_readers": [],
+      "support_matrix_claim": {
+        "file": "Documentation/Reference/Operations/SupportMatrix.md",
+        "section": "File types, versions and feature boundaries",
+        "claim": "The older SOLIDWORKS row claims part/assembly interpretation with opaque native definitions outside portable semantics and a bounded straight-loop/blind-boss write profile; it does not qualify this subfeature."
+      },
+      "open_upstream_prs": [],
+      "gaps": [
+        {
+          "file": "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json",
+          "section": "family:sketchedit / family:sketchedit:sketch-fillet",
+          "claim": "The catalogue marks decoding, writing and verification unverified; a complete feature-specific reader and acceptance evidence were not established by this audit."
+        }
+      ]
+    },
+    {
+      "id": "family:sketchedit:sketch-chamfer",
+      "src_readers": [],
+      "support_matrix_claim": {
+        "file": "Documentation/Reference/Operations/SupportMatrix.md",
+        "section": "File types, versions and feature boundaries",
+        "claim": "The older SOLIDWORKS row claims part/assembly interpretation with opaque native definitions outside portable semantics and a bounded straight-loop/blind-boss write profile; it does not qualify this subfeature."
+      },
+      "open_upstream_prs": [],
+      "gaps": [
+        {
+          "file": "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json",
+          "section": "family:sketchedit / family:sketchedit:sketch-chamfer",
+          "claim": "The catalogue marks decoding, writing and verification unverified; a complete feature-specific reader and acceptance evidence were not established by this audit."
+        }
+      ]
+    },
+    {
+      "id": "family:sketchedit:offset-entities",
+      "src_readers": [],
+      "support_matrix_claim": {
+        "file": "Documentation/Reference/Operations/SupportMatrix.md",
+        "section": "File types, versions and feature boundaries",
+        "claim": "The older SOLIDWORKS row claims part/assembly interpretation with opaque native definitions outside portable semantics and a bounded straight-loop/blind-boss write profile; it does not qualify this subfeature."
+      },
+      "open_upstream_prs": [],
+      "gaps": [
+        {
+          "file": "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json",
+          "section": "family:sketchedit / family:sketchedit:offset-entities",
+          "claim": "The catalogue marks decoding, writing and verification unverified; a complete feature-specific reader and acceptance evidence were not established by this audit."
+        }
+      ]
+    },
+    {
+      "id": "family:sketchedit:offset-on-surface",
+      "src_readers": [],
+      "support_matrix_claim": {
+        "file": "Documentation/Reference/Operations/SupportMatrix.md",
+        "section": "File types, versions and feature boundaries",
+        "claim": "The older SOLIDWORKS row claims part/assembly interpretation with opaque native definitions outside portable semantics and a bounded straight-loop/blind-boss write profile; it does not qualify this subfeature."
+      },
+      "open_upstream_prs": [],
+      "gaps": [
+        {
+          "file": "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json",
+          "section": "family:sketchedit / family:sketchedit:offset-on-surface",
+          "claim": "The catalogue marks decoding, writing and verification unverified; a complete feature-specific reader and acceptance evidence were not established by this audit."
+        }
+      ]
+    },
+    {
+      "id": "family:sketchedit:convert-entities",
+      "src_readers": [],
+      "support_matrix_claim": {
+        "file": "Documentation/Reference/Operations/SupportMatrix.md",
+        "section": "File types, versions and feature boundaries",
+        "claim": "The older SOLIDWORKS row claims part/assembly interpretation with opaque native definitions outside portable semantics and a bounded straight-loop/blind-boss write profile; it does not qualify this subfeature."
+      },
+      "open_upstream_prs": [
+        {
+          "number": 675,
+          "title": "Decode projected sketch lines from ordered handles and planar backups",
+          "url": "https://github.com/TryUniCAD/Kit/pull/675",
+          "file": "src/convert/adapters/solidworks/Core/ProjectedEdges.py",
+          "section": "ProjectedEnds and ProjectedEdges (open PR patch)",
+          "claim": "Related projected-line proposal checks ordered handles and coordinates; the external association remains unqualified. Equivalence to Convert Entities is not established."
+        },
+        {
+          "number": 719,
+          "title": "fix: type and structure solidworks reader checks",
+          "url": "https://github.com/TryUniCAD/Kit/pull/719",
+          "file": "src/convert/adapters/solidworks/Core/ProjectedEdges.py",
+          "section": "HasLineLayout and ProjectedEnds (open PR patch)",
+          "claim": "Stacked projected-edge reader restructuring, not evidence of new conversion acceptance."
+        }
+      ],
+      "gaps": [
+        {
+          "file": "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json",
+          "section": "family:sketchedit / family:sketchedit:convert-entities",
+          "claim": "The catalogue marks decoding, writing and verification unverified; a complete feature-specific reader and acceptance evidence were not established by this audit."
+        }
+      ]
+    },
+    {
+      "id": "family:sketchedit:silhouette-entities",
+      "src_readers": [],
+      "support_matrix_claim": {
+        "file": "Documentation/Reference/Operations/SupportMatrix.md",
+        "section": "File types, versions and feature boundaries",
+        "claim": "The older SOLIDWORKS row claims part/assembly interpretation with opaque native definitions outside portable semantics and a bounded straight-loop/blind-boss write profile; it does not qualify this subfeature."
+      },
+      "open_upstream_prs": [],
+      "gaps": [
+        {
+          "file": "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json",
+          "section": "family:sketchedit / family:sketchedit:silhouette-entities",
+          "claim": "The catalogue marks decoding, writing and verification unverified; a complete feature-specific reader and acceptance evidence were not established by this audit."
+        }
+      ]
+    },
+    {
+      "id": "family:sketchedit:intersection-curve",
+      "src_readers": [],
+      "support_matrix_claim": {
+        "file": "Documentation/Reference/Operations/SupportMatrix.md",
+        "section": "File types, versions and feature boundaries",
+        "claim": "The older SOLIDWORKS row claims part/assembly interpretation with opaque native definitions outside portable semantics and a bounded straight-loop/blind-boss write profile; it does not qualify this subfeature."
+      },
+      "open_upstream_prs": [],
+      "gaps": [
+        {
+          "file": "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json",
+          "section": "family:sketchedit / family:sketchedit:intersection-curve",
+          "claim": "The catalogue marks decoding, writing and verification unverified; a complete feature-specific reader and acceptance evidence were not established by this audit."
+        }
+      ]
+    },
+    {
+      "id": "family:sketchedit:face-curves",
+      "src_readers": [],
+      "support_matrix_claim": {
+        "file": "Documentation/Reference/Operations/SupportMatrix.md",
+        "section": "File types, versions and feature boundaries",
+        "claim": "The older SOLIDWORKS row claims part/assembly interpretation with opaque native definitions outside portable semantics and a bounded straight-loop/blind-boss write profile; it does not qualify this subfeature."
+      },
+      "open_upstream_prs": [],
+      "gaps": [
+        {
+          "file": "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json",
+          "section": "family:sketchedit / family:sketchedit:face-curves",
+          "claim": "The catalogue marks decoding, writing and verification unverified; a complete feature-specific reader and acceptance evidence were not established by this audit."
+        }
+      ]
+    },
+    {
+      "id": "family:sketchedit:move-entities",
+      "src_readers": [],
+      "support_matrix_claim": {
+        "file": "Documentation/Reference/Operations/SupportMatrix.md",
+        "section": "File types, versions and feature boundaries",
+        "claim": "The older SOLIDWORKS row claims part/assembly interpretation with opaque native definitions outside portable semantics and a bounded straight-loop/blind-boss write profile; it does not qualify this subfeature."
+      },
+      "open_upstream_prs": [],
+      "gaps": [
+        {
+          "file": "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json",
+          "section": "family:sketchedit / family:sketchedit:move-entities",
+          "claim": "The catalogue marks decoding, writing and verification unverified; a complete feature-specific reader and acceptance evidence were not established by this audit."
+        }
+      ]
+    },
+    {
+      "id": "family:sketchedit:copy-entities",
+      "src_readers": [],
+      "support_matrix_claim": {
+        "file": "Documentation/Reference/Operations/SupportMatrix.md",
+        "section": "File types, versions and feature boundaries",
+        "claim": "The older SOLIDWORKS row claims part/assembly interpretation with opaque native definitions outside portable semantics and a bounded straight-loop/blind-boss write profile; it does not qualify this subfeature."
+      },
+      "open_upstream_prs": [],
+      "gaps": [
+        {
+          "file": "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json",
+          "section": "family:sketchedit / family:sketchedit:copy-entities",
+          "claim": "The catalogue marks decoding, writing and verification unverified; a complete feature-specific reader and acceptance evidence were not established by this audit."
+        }
+      ]
+    },
+    {
+      "id": "family:sketchedit:rotate-entities",
+      "src_readers": [],
+      "support_matrix_claim": {
+        "file": "Documentation/Reference/Operations/SupportMatrix.md",
+        "section": "File types, versions and feature boundaries",
+        "claim": "The older SOLIDWORKS row claims part/assembly interpretation with opaque native definitions outside portable semantics and a bounded straight-loop/blind-boss write profile; it does not qualify this subfeature."
+      },
+      "open_upstream_prs": [],
+      "gaps": [
+        {
+          "file": "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json",
+          "section": "family:sketchedit / family:sketchedit:rotate-entities",
+          "claim": "The catalogue marks decoding, writing and verification unverified; a complete feature-specific reader and acceptance evidence were not established by this audit."
+        }
+      ]
+    },
+    {
+      "id": "family:sketchedit:scale-entities",
+      "src_readers": [],
+      "support_matrix_claim": {
+        "file": "Documentation/Reference/Operations/SupportMatrix.md",
+        "section": "File types, versions and feature boundaries",
+        "claim": "The older SOLIDWORKS row claims part/assembly interpretation with opaque native definitions outside portable semantics and a bounded straight-loop/blind-boss write profile; it does not qualify this subfeature."
+      },
+      "open_upstream_prs": [],
+      "gaps": [
+        {
+          "file": "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json",
+          "section": "family:sketchedit / family:sketchedit:scale-entities",
+          "claim": "The catalogue marks decoding, writing and verification unverified; a complete feature-specific reader and acceptance evidence were not established by this audit."
+        }
+      ]
+    },
+    {
+      "id": "family:sketchedit:stretch-entities",
+      "src_readers": [],
+      "support_matrix_claim": {
+        "file": "Documentation/Reference/Operations/SupportMatrix.md",
+        "section": "File types, versions and feature boundaries",
+        "claim": "The older SOLIDWORKS row claims part/assembly interpretation with opaque native definitions outside portable semantics and a bounded straight-loop/blind-boss write profile; it does not qualify this subfeature."
+      },
+      "open_upstream_prs": [],
+      "gaps": [
+        {
+          "file": "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json",
+          "section": "family:sketchedit / family:sketchedit:stretch-entities",
+          "claim": "The catalogue marks decoding, writing and verification unverified; a complete feature-specific reader and acceptance evidence were not established by this audit."
+        }
+      ]
+    },
+    {
+      "id": "family:sketchedit:replace-entity",
+      "src_readers": [],
+      "support_matrix_claim": {
+        "file": "Documentation/Reference/Operations/SupportMatrix.md",
+        "section": "File types, versions and feature boundaries",
+        "claim": "The older SOLIDWORKS row claims part/assembly interpretation with opaque native definitions outside portable semantics and a bounded straight-loop/blind-boss write profile; it does not qualify this subfeature."
+      },
+      "open_upstream_prs": [],
+      "gaps": [
+        {
+          "file": "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json",
+          "section": "family:sketchedit / family:sketchedit:replace-entity",
+          "claim": "The catalogue marks decoding, writing and verification unverified; a complete feature-specific reader and acceptance evidence were not established by this audit."
+        }
+      ]
+    },
+    {
+      "id": "family:sketchedit:segment-entities",
+      "src_readers": [],
+      "support_matrix_claim": {
+        "file": "Documentation/Reference/Operations/SupportMatrix.md",
+        "section": "File types, versions and feature boundaries",
+        "claim": "The older SOLIDWORKS row claims part/assembly interpretation with opaque native definitions outside portable semantics and a bounded straight-loop/blind-boss write profile; it does not qualify this subfeature."
+      },
+      "open_upstream_prs": [],
+      "gaps": [
+        {
+          "file": "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json",
+          "section": "family:sketchedit / family:sketchedit:segment-entities",
+          "claim": "The catalogue marks decoding, writing and verification unverified; a complete feature-specific reader and acceptance evidence were not established by this audit."
+        }
+      ]
+    },
+    {
+      "id": "family:sketchedit:make-path",
+      "src_readers": [],
+      "support_matrix_claim": {
+        "file": "Documentation/Reference/Operations/SupportMatrix.md",
+        "section": "File types, versions and feature boundaries",
+        "claim": "The older SOLIDWORKS row claims part/assembly interpretation with opaque native definitions outside portable semantics and a bounded straight-loop/blind-boss write profile; it does not qualify this subfeature."
+      },
+      "open_upstream_prs": [],
+      "gaps": [
+        {
+          "file": "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json",
+          "section": "family:sketchedit / family:sketchedit:make-path",
+          "claim": "The catalogue marks decoding, writing and verification unverified; a complete feature-specific reader and acceptance evidence were not established by this audit."
+        }
+      ]
+    }
+  ]
+}

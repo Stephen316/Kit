@@ -1,0 +1,192 @@
+{
+  "_meta": {
+    "task": "SOLIDWORKS sheet-metal foundations implementation audit",
+    "inspected_revision": "218701b09e38ac8832d59273a0183dc17b3a5c55",
+    "catalogue_sha256": "4df47bdadbf583e8507d2746b4ffdc9e248d43116b1a74cb9c2fd74aae1448b1",
+    "method": "Read-only inspection of checked-in source and records, plus parent-supplied live metadata for open PRs #225 and #200. No tests, conversions, CAD process, or native output.",
+    "limitations": [
+      "The live upstream open-PR inventory was checked; #225 and #200 are related proposals, not pinned implementation.",
+      "SupportMatrix states it audited 1619f00bf532caad262d1557bd69281179e5c497 and is stale relative to this revision.",
+      "Pinned repository AGENTS.md says a bounded SOLIDWORKS part writer exists, while current workspace policy says it was removed and SOLIDWORKS is read-only. This audit does not resolve the difference.",
+      "Recipes and corpus inventories are not native application acceptance evidence.",
+      "The verified `git diff origin/upstream-main HEAD` comparison contains recipe-draft deliverables and one recipe-drafts change document; there are no changed paths under `src/`, `re/solidworks/PlannerCatalog/`, `re/solidworks/records/`, or `re/automation/FeatureRecipeSpecs.json`. These inspected source/catalogue/record/spec paths therefore match the pinned source scope; the earlier revision-mismatch caveat is withdrawn.",
+      "Parent-supplied live metadata identifies open PRs #225 and #200 as proposals, not pinned implementation. PR #225 covers a bounded empty master with provisional populated research; native edit/rebuild and populated production admission remain open."
+    ],
+    "open_upstream_prs": [
+      {
+        "number": 225,
+        "title": "Model the bounded SOLIDWORKS configuration sheet metal master",
+        "url": "https://github.com/TryUniCAD/Kit/pull/225",
+        "status": "open proposal; not part of the pinned implementation",
+        "changed_files": [
+          "re/solidworks/records/ConfigSheetMetalMaster2026.md",
+          "re/solidworks/records/SheetMetalCapture2026.md",
+          "re/solidworks/records/SheetMetalLegacyLinked2026.md",
+          "re/solidworks/records/SheetMetalManagerPair2026.md",
+          "re/solidworks/records/SheetMetalPerBodyStatic2026.md"
+        ],
+        "scope": "Bounded empty master; populated-master material remains provisional research. Native edit/rebuild and populated production admission remain open."
+      },
+      {
+        "number": 200,
+        "title": "Read bounded SOLIDWORKS configuration master bridge",
+        "url": "https://github.com/TryUniCAD/Kit/pull/200",
+        "status": "open proposal; not part of the pinned implementation",
+        "changed_files": [
+          "src/convert/adapters/solidworks/Archive/Config/SheetMetal/ReadCfgMaster.py"
+        ],
+        "scope": "Proposes a selected-configuration master bridge; does not establish populated production admission or native edit/rebuild acceptance."
+      }
+    ],
+    "family": "family:sheetbase"
+  },
+  "support_matrix_claim": {
+    "citations": [
+      "Documentation/Reference/Operations/SupportMatrix.md#File types, versions and feature boundaries",
+      "re/solidworks/CorpusCoverage.md#Feature family x SOLIDWORKS version coverage"
+    ],
+    "claim": "SupportMatrix’s SOLIDWORKS row asserts bounded output for one blind boss and keeps opaque native definitions outside portable semantics; it makes no sheet-metal feature acceptance claim. The historical family table says foundations are tree-only and flanges/bends partial with zero samples/no writer. Open PR proposals #225 and #200 are not pinned implementation."
+  },
+  "subfeatures": [
+    {
+      "id": "family:sheetbase:base-flange",
+      "name": "Base flange",
+      "read_decode_status": "native-name classification only",
+      "write_status": "No sheet-metal subfeature writer or native-output evidence is established by the pinned sources; the SupportMatrix bounded-output claim is for a blind boss and does not establish sheet-metal generation. Open proposals are listed separately.",
+      "support_matrix_claim": {
+        "citations": [
+          "Documentation/Reference/Operations/SupportMatrix.md#File types, versions and feature boundaries",
+          "re/solidworks/CorpusCoverage.md#Feature family x SOLIDWORKS version coverage"
+        ],
+        "claim": "SupportMatrix’s SOLIDWORKS row asserts bounded output for one blind boss and keeps opaque native definitions outside portable semantics; it makes no sheet-metal feature acceptance claim. The historical family table says foundations are tree-only and flanges/bends partial with zero samples/no writer. Open PR proposals #225 and #200 are not pinned implementation."
+      },
+      "open_upstream_prs": [
+        {
+          "number": 225,
+          "title": "Model the bounded SOLIDWORKS configuration sheet metal master",
+          "url": "https://github.com/TryUniCAD/Kit/pull/225",
+          "status": "Open proposal, not pinned implementation",
+          "scope": "PR description Validation reports base-flange discovery and per-body research; full clean capture, held-out, native edit and rebuild and populated production admission remain open.",
+          "changed_files": [
+            "re/solidworks/records/SheetMetalCapture2026.md",
+            "Documentation/Gotchas/Conversion/Solidworks/Archive/SheetMetalBaseThicknessDirection.md"
+          ]
+        }
+      ],
+      "gaps": "Only the native-name classifier recognizes smbaseflange as EXTRUSION; no sheet-metal parameter, relief or edge-binding grammar or family-specific acceptance is evidenced. Recipe is not a captured control.",
+      "src_readers": []
+    },
+    {
+      "id": "family:sheetbase:tab",
+      "name": "Tab",
+      "read_decode_status": "generic timeline retention only",
+      "write_status": "No sheet-metal subfeature writer or native-output evidence is established by the pinned sources; the SupportMatrix bounded-output claim is for a blind boss and does not establish sheet-metal generation. Open proposals are listed separately.",
+      "support_matrix_claim": {
+        "citations": [
+          "Documentation/Reference/Operations/SupportMatrix.md#File types, versions and feature boundaries",
+          "re/solidworks/CorpusCoverage.md#Feature family x SOLIDWORKS version coverage"
+        ],
+        "claim": "SupportMatrix’s SOLIDWORKS row asserts bounded output for one blind boss and keeps opaque native definitions outside portable semantics; it makes no sheet-metal feature acceptance claim. The historical family table says foundations are tree-only and flanges/bends partial with zero samples/no writer. Open PR proposals #225 and #200 are not pinned implementation."
+      },
+      "open_upstream_prs": [],
+      "gaps": "No tab-specific reader or native-name alias was found in the inspected map; only generic timeline retention/fallback classification is evidenced. No family-specific write or native acceptance is evidenced.",
+      "src_readers": []
+    },
+    {
+      "id": "family:sheetbase:convert-to-sheet-metal",
+      "name": "Convert to sheet metal",
+      "read_decode_status": "generic native classification only",
+      "write_status": "No sheet-metal subfeature writer or native-output evidence is established by the pinned sources; the SupportMatrix bounded-output claim is for a blind boss and does not establish sheet-metal generation. Open proposals are listed separately.",
+      "support_matrix_claim": {
+        "citations": [
+          "Documentation/Reference/Operations/SupportMatrix.md#File types, versions and feature boundaries",
+          "re/solidworks/CorpusCoverage.md#Feature family x SOLIDWORKS version coverage"
+        ],
+        "claim": "SupportMatrix’s SOLIDWORKS row asserts bounded output for one blind boss and keeps opaque native definitions outside portable semantics; it makes no sheet-metal feature acceptance claim. The historical family table says foundations are tree-only and flanges/bends partial with zero samples/no writer. Open PR proposals #225 and #200 are not pinned implementation."
+      },
+      "open_upstream_prs": [],
+      "gaps": "solidtosheetmetal is retained as generic NATIVE; conversion semantics, fixed-face ownership and thickness binding are not decoded or acceptance-qualified.",
+      "src_readers": []
+    },
+    {
+      "id": "family:sheetbase:insert-bends",
+      "name": "Insert bends",
+      "read_decode_status": "generic classifier token; exact alias unverified",
+      "write_status": "No sheet-metal subfeature writer or native-output evidence is established by the pinned sources; the SupportMatrix bounded-output claim is for a blind boss and does not establish sheet-metal generation. Open proposals are listed separately.",
+      "support_matrix_claim": {
+        "citations": [
+          "Documentation/Reference/Operations/SupportMatrix.md#File types, versions and feature boundaries",
+          "re/solidworks/CorpusCoverage.md#Feature family x SOLIDWORKS version coverage"
+        ],
+        "claim": "SupportMatrix’s SOLIDWORKS row asserts bounded output for one blind boss and keeps opaque native definitions outside portable semantics; it makes no sheet-metal feature acceptance claim. The historical family table says foundations are tree-only and flanges/bends partial with zero samples/no writer. Open PR proposals #225 and #200 are not pinned implementation."
+      },
+      "open_upstream_prs": [],
+      "gaps": "processbends is generic NATIVE classification and its relation to this catalogue label is unverified; bend definitions/references are not typed.",
+      "src_readers": []
+    },
+    {
+      "id": "family:sheetbase:rip",
+      "name": "Rip",
+      "read_decode_status": "generic native classification only",
+      "write_status": "No sheet-metal subfeature writer or native-output evidence is established by the pinned sources; the SupportMatrix bounded-output claim is for a blind boss and does not establish sheet-metal generation. Open proposals are listed separately.",
+      "support_matrix_claim": {
+        "citations": [
+          "Documentation/Reference/Operations/SupportMatrix.md#File types, versions and feature boundaries",
+          "re/solidworks/CorpusCoverage.md#Feature family x SOLIDWORKS version coverage"
+        ],
+        "claim": "SupportMatrix’s SOLIDWORKS row asserts bounded output for one blind boss and keeps opaque native definitions outside portable semantics; it makes no sheet-metal feature acceptance claim. The historical family table says foundations are tree-only and flanges/bends partial with zero samples/no writer. Open PR proposals #225 and #200 are not pinned implementation."
+      },
+      "open_upstream_prs": [],
+      "gaps": "rip is generic NATIVE classification; edge identity, gap and propagation semantics are not decoded.",
+      "src_readers": []
+    },
+    {
+      "id": "family:sheetbase:sheet-metal-parameters",
+      "name": "Sheet metal parameters",
+      "read_decode_status": "typed empty-master marker only",
+      "write_status": "No sheet-metal subfeature writer or native-output evidence is established by the pinned sources; the SupportMatrix bounded-output claim is for a blind boss and does not establish sheet-metal generation. Open proposals are listed separately.",
+      "support_matrix_claim": {
+        "citations": [
+          "Documentation/Reference/Operations/SupportMatrix.md#File types, versions and feature boundaries",
+          "re/solidworks/CorpusCoverage.md#Feature family x SOLIDWORKS version coverage"
+        ],
+        "claim": "SupportMatrix’s SOLIDWORKS row asserts bounded output for one blind boss and keeps opaque native definitions outside portable semantics; it makes no sheet-metal feature acceptance claim. The historical family table says foundations are tree-only and flanges/bends partial with zero samples/no writer. Open PR proposals #225 and #200 are not pinned implementation."
+      },
+      "gaps": "Only a narrowly matched empty-master marker is typed. Nonempty master lists and populated extension arrays are rejected; parameter values are not decoded.",
+      "src_readers": [
+        {
+          "module": "src/convert/adapters/solidworks/Core/TypedResolved/BindEmptyMaster.py",
+          "function/class": "BindEmptyMaster",
+          "verified_by_reading": true,
+          "scope": "Binds only the exactly matched empty configuration master owner as a marker; it does not decode thickness, bend-radius, K-factor, bend-table, relief, or any other sheet-metal parameter values."
+        }
+      ],
+      "open_upstream_prs": [
+        {
+          "number": 225,
+          "title": "Model the bounded SOLIDWORKS configuration sheet metal master",
+          "url": "https://github.com/TryUniCAD/Kit/pull/225",
+          "status": "open proposal; not part of the pinned implementation",
+          "changed_files": [
+            "re/solidworks/records/ConfigSheetMetalMaster2026.md",
+            "re/solidworks/records/SheetMetalCapture2026.md",
+            "re/solidworks/records/SheetMetalLegacyLinked2026.md",
+            "re/solidworks/records/SheetMetalManagerPair2026.md",
+            "re/solidworks/records/SheetMetalPerBodyStatic2026.md"
+          ],
+          "scope": "Bounded empty master; populated-master material remains provisional research. Native edit/rebuild and populated production admission remain open."
+        },
+        {
+          "number": 200,
+          "title": "Read bounded SOLIDWORKS configuration master bridge",
+          "url": "https://github.com/TryUniCAD/Kit/pull/200",
+          "status": "open proposal; not part of the pinned implementation",
+          "changed_files": [
+            "src/convert/adapters/solidworks/Archive/Config/SheetMetal/ReadCfgMaster.py"
+          ],
+          "scope": "Proposes a selected-configuration master bridge; does not establish populated production admission or native edit/rebuild acceptance."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,99 @@
+{
+  "_meta": {
+    "family": "family:sheetflange",
+    "inspected_revision": "218701b09e38ac8832d59273a0183dc17b3a5c55",
+    "catalogue_sha256": "4df47bdadbf583e8507d2746b4ffdc9e248d43116b1a74cb9c2fd74aae1448b1",
+    "revision_verification": {
+      "workspace_head": "aeccd708818bce5b566d24926e7d8e5df073d6c1",
+      "compared_ref": "origin/upstream-main",
+      "compared_ref_revision": "218701b09e38ac8832d59273a0183dc17b3a5c55",
+      "result": "origin/upstream-main resolves to the requested inspected revision. git diff --quiet origin/upstream-main HEAD -- src/convert/adapters/solidworks/Core/Adapter.py, src/convert/adapters/solidworks/Core/FeatureKindByNative.py, re/solidworks/DecodedPromotion20261127/Inventory.md, re/solidworks/PlannerCatalog/Sources/FeaturePlan.json, Documentation/Reference/Operations/SupportMatrix.md, and re/automation/FeatureRecipeSpecs.json returned 0. The source blobs cited here therefore match the pinned revision; the branch difference is confined to the recipe-draft rollout."
+    },
+    "method": "Direct inspection of each matching recipe hypothesis, the pinned production classifier and its call path, the documented sheet-metal decoder boundary and support matrix; refreshed open-PR metadata and relevant PR #225 changed files.",
+    "limitations": "Recipe specifications are hypotheses, not captures. Classifier categories are not feature-specific readers. PR #225 research and gotchas are open, unmerged proposals and are kept separate from pinned implementation evidence. No CAD runtime, capture, conversion or tests were run."
+  },
+  "subfeatures": {
+    "family:sheetflange:edge-flange": [
+      {
+        "file": "re/automation/FeatureRecipeSpecs.json",
+        "section": "sm-edge-flange — Edge flange",
+        "kind": "hypothesis",
+        "claim": "The recipe proposes: “Add an edge flange on the top edge y = 20 (full length), 90 degrees, length 10 to the outer virtual sharp.” This is an individual planning hypothesis, not a measured native feature or decoded parameter rule."
+      },
+      {
+        "file": "https://github.com/TryUniCAD/Kit/blob/dcafdde163986b8a5f85515b82152215c42b5e6b/Documentation/Gotchas/Conversion/Solidworks/Archive/EdgeFlangeOwnedDimension.md",
+        "section": "Resolve the edge-flange length on its native sketch feature (open PR #225 proposal)",
+        "kind": "gotcha",
+        "claim": "The proposal says its SP04.1 discovery stopped before saving because a document-level synthesized-name lookup could not establish the flange length; it proposes resolving the named driving dimension through native sketch subfeatures owned by the flange. This is capture research, not a product reader."
+      },
+      {
+        "file": "https://github.com/TryUniCAD/Kit/blob/dcafdde163986b8a5f85515b82152215c42b5e6b/Documentation/Changes/Solidworks/Archive/Configuration/SolidworksSheetMetalNativeCaptureRecipe.md",
+        "section": "SOLIDWORKS sheet-metal native capture recipe (open PR #225 proposal)",
+        "kind": "change entry",
+        "claim": "The proposed capture recipe includes length edit and restoration among six contrasts, but its text says a populated capture/oracle run is required and the recipe alone provides no populated reader or writer acceptance."
+      }
+    ],
+    "family:sheetflange:miter-flange": [
+      {
+        "file": "re/automation/FeatureRecipeSpecs.json",
+        "section": "sm-miter-flange — Miter flange",
+        "kind": "hypothesis",
+        "claim": "The recipe proposes: “Sketch an L profile 10 × 5 on the end face x = 0 and add a miter flange along the edges y = 20 and x = 40.” This is an individual planning hypothesis, not a measured native feature or decoded parameter rule."
+      },
+      {
+        "file": "https://github.com/TryUniCAD/Kit/blob/dcafdde163986b8a5f85515b82152215c42b5e6b/re/solidworks/records/SheetMetalLegacyLinked2026.md",
+        "section": "Mitered flange and UI bends; deterministic observation (open PR #225 research proposal)",
+        "kind": "measured capture",
+        "claim": "The proposal reports a bounded legacy mitered-flange interval replay and says semantic meaning of its geometry fields still needs native correlation. This is unmerged archive research, not feature-level production support."
+      }
+    ],
+    "family:sheetflange:swept-flange": [
+      {
+        "file": "re/automation/FeatureRecipeSpecs.json",
+        "section": "sm-swept-flange — Swept flange",
+        "kind": "hypothesis",
+        "claim": "The recipe proposes: “Sketch a 5 mm line profile at the edge y = 20 and sweep it along the top edges y = 20 and x = 40.” This is an individual planning hypothesis, not a measured native feature or decoded parameter rule."
+      }
+    ],
+    "family:sheetflange:lofted-bend": [
+      {
+        "file": "re/automation/FeatureRecipeSpecs.json",
+        "section": "sm-lofted-bend — Lofted bend",
+        "kind": "hypothesis",
+        "claim": "The recipe proposes: “Sketch an open 40 × 20 rectangle profile at z = 0 and an open circle of diameter 20 at z = 30, each with a small gap; create a formed lofted bend, thickness 1.” This is an individual planning hypothesis, not a measured native feature or decoded parameter rule."
+      }
+    ],
+    "family:sheetflange:sketched-bend": [
+      {
+        "file": "re/automation/FeatureRecipeSpecs.json",
+        "section": "sm-sketched-bend — Sketched bend",
+        "kind": "hypothesis",
+        "claim": "The recipe proposes: “On the top face, sketch a bend line at x = 20; add a sketched bend of 90 degrees, bend radius 1, fixed face x < 20.” This is an individual planning hypothesis, not a measured native feature or decoded parameter rule."
+      }
+    ],
+    "family:sheetflange:hem": [
+      {
+        "file": "re/automation/FeatureRecipeSpecs.json",
+        "section": "sm-hem — Hem",
+        "kind": "hypothesis",
+        "claim": "The recipe proposes: “Add a closed hem on the edge y = 20 with length 5 and gap 0.1.” This is an individual planning hypothesis, not a measured native feature or decoded parameter rule."
+      }
+    ],
+    "family:sheetflange:jog": [
+      {
+        "file": "re/automation/FeatureRecipeSpecs.json",
+        "section": "sm-jog — Jog",
+        "kind": "hypothesis",
+        "claim": "The recipe proposes: “On the top face, sketch a line at x = 20; add a jog with offset 5 and angle 90.” This is an individual planning hypothesis, not a measured native feature or decoded parameter rule."
+      }
+    ],
+    "family:sheetflange:cross-break": [
+      {
+        "file": "re/automation/FeatureRecipeSpecs.json",
+        "section": "sm-cross-break — Cross break",
+        "kind": "hypothesis",
+        "claim": "The recipe proposes: “Add a cross break along the diagonal from (0, 0) to (40, 20), angle 1 degree.” This is an individual planning hypothesis, not a measured native feature or decoded parameter rule."
+      }
+    ]
+  }
+}

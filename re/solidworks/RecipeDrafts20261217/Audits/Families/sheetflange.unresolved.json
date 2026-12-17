@@ -1,0 +1,322 @@
+{
+  "_meta": {
+    "family": "family:sheetflange",
+    "inspected_revision": "218701b09e38ac8832d59273a0183dc17b3a5c55",
+    "catalogue_sha256": "4df47bdadbf583e8507d2746b4ffdc9e248d43116b1a74cb9c2fd74aae1448b1",
+    "revision_verification": {
+      "workspace_head": "aeccd708818bce5b566d24926e7d8e5df073d6c1",
+      "compared_ref": "origin/upstream-main",
+      "compared_ref_revision": "218701b09e38ac8832d59273a0183dc17b3a5c55",
+      "result": "origin/upstream-main resolves to the requested inspected revision. git diff --quiet origin/upstream-main HEAD -- src/convert/adapters/solidworks/Core/Adapter.py, src/convert/adapters/solidworks/Core/FeatureKindByNative.py, re/solidworks/DecodedPromotion20261127/Inventory.md, re/solidworks/PlannerCatalog/Sources/FeaturePlan.json, Documentation/Reference/Operations/SupportMatrix.md, and re/automation/FeatureRecipeSpecs.json returned 0. The source blobs cited here therefore match the pinned revision; the branch difference is confined to the recipe-draft rollout."
+    },
+    "method": "Recorded each subfeature's explicit catalogue qualification gaps, documented sheet-metal decoder boundary, and only directly relevant open PR #225 research caveats.",
+    "limitations": "Catalogue option axes are not native fields or legal combinations. PR #225 findings are proposal-stage and do not alter pinned support. No CAD runtime, capture, conversion or tests were run."
+  },
+  "records": [
+    {
+      "item": "Native owner, record layout, encoding and legal domain for the catalogue axes profile, bend angle, radius, position, material side, relief, gap, length and end condition are not established; the catalogue labels these unverified research axes, not legal combinations.",
+      "file": "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json",
+      "section": "family:sheetflange:edge-flange (subfeature entry)",
+      "kind": "hypothesis",
+      "blocking_subfeature_ids": [
+        "family:sheetflange:edge-flange"
+      ],
+      "stage": "decode"
+    },
+    {
+      "item": "Authoring and writing status is unverified; no generative encoding rule or accepted output claim is recorded for Edge flange.",
+      "file": "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json",
+      "section": "family:sheetflange:edge-flange (subfeature entry)",
+      "kind": "unresolved",
+      "blocking_subfeature_ids": [
+        "family:sheetflange:edge-flange"
+      ],
+      "stage": "write"
+    },
+    {
+      "item": "Verification status is unverified; the catalogue lists source/output, held-out, target-application and edit/recompute obligations without recording a result for Edge flange.",
+      "file": "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json",
+      "section": "family:sheetflange:edge-flange (subfeature entry)",
+      "kind": "unresolved",
+      "blocking_subfeature_ids": [
+        "family:sheetflange:edge-flange"
+      ],
+      "stage": "verify"
+    },
+    {
+      "item": "Native owner, record layout, encoding and legal domain for the catalogue axes profile, bend angle, radius, position, material side, relief, gap, length and end condition are not established; the catalogue labels these unverified research axes, not legal combinations.",
+      "file": "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json",
+      "section": "family:sheetflange:miter-flange (subfeature entry)",
+      "kind": "hypothesis",
+      "blocking_subfeature_ids": [
+        "family:sheetflange:miter-flange"
+      ],
+      "stage": "decode"
+    },
+    {
+      "item": "Authoring and writing status is unverified; no generative encoding rule or accepted output claim is recorded for Miter flange.",
+      "file": "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json",
+      "section": "family:sheetflange:miter-flange (subfeature entry)",
+      "kind": "unresolved",
+      "blocking_subfeature_ids": [
+        "family:sheetflange:miter-flange"
+      ],
+      "stage": "write"
+    },
+    {
+      "item": "Verification status is unverified; the catalogue lists source/output, held-out, target-application and edit/recompute obligations without recording a result for Miter flange.",
+      "file": "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json",
+      "section": "family:sheetflange:miter-flange (subfeature entry)",
+      "kind": "unresolved",
+      "blocking_subfeature_ids": [
+        "family:sheetflange:miter-flange"
+      ],
+      "stage": "verify"
+    },
+    {
+      "item": "Native owner, record layout, encoding and legal domain for the catalogue axes profile, bend angle, radius, position, material side, relief, gap, length and end condition are not established; the catalogue labels these unverified research axes, not legal combinations.",
+      "file": "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json",
+      "section": "family:sheetflange:swept-flange (subfeature entry)",
+      "kind": "hypothesis",
+      "blocking_subfeature_ids": [
+        "family:sheetflange:swept-flange"
+      ],
+      "stage": "decode"
+    },
+    {
+      "item": "Authoring and writing status is unverified; no generative encoding rule or accepted output claim is recorded for Swept flange.",
+      "file": "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json",
+      "section": "family:sheetflange:swept-flange (subfeature entry)",
+      "kind": "unresolved",
+      "blocking_subfeature_ids": [
+        "family:sheetflange:swept-flange"
+      ],
+      "stage": "write"
+    },
+    {
+      "item": "Verification status is unverified; the catalogue lists source/output, held-out, target-application and edit/recompute obligations without recording a result for Swept flange.",
+      "file": "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json",
+      "section": "family:sheetflange:swept-flange (subfeature entry)",
+      "kind": "unresolved",
+      "blocking_subfeature_ids": [
+        "family:sheetflange:swept-flange"
+      ],
+      "stage": "verify"
+    },
+    {
+      "item": "Native owner, record layout, encoding and legal domain for the catalogue axes profile, bend angle, radius, position, material side, relief, gap, length and end condition are not established; the catalogue labels these unverified research axes, not legal combinations.",
+      "file": "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json",
+      "section": "family:sheetflange:lofted-bend (subfeature entry)",
+      "kind": "hypothesis",
+      "blocking_subfeature_ids": [
+        "family:sheetflange:lofted-bend"
+      ],
+      "stage": "decode"
+    },
+    {
+      "item": "Authoring and writing status is unverified; no generative encoding rule or accepted output claim is recorded for Lofted bend.",
+      "file": "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json",
+      "section": "family:sheetflange:lofted-bend (subfeature entry)",
+      "kind": "unresolved",
+      "blocking_subfeature_ids": [
+        "family:sheetflange:lofted-bend"
+      ],
+      "stage": "write"
+    },
+    {
+      "item": "Verification status is unverified; the catalogue lists source/output, held-out, target-application and edit/recompute obligations without recording a result for Lofted bend.",
+      "file": "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json",
+      "section": "family:sheetflange:lofted-bend (subfeature entry)",
+      "kind": "unresolved",
+      "blocking_subfeature_ids": [
+        "family:sheetflange:lofted-bend"
+      ],
+      "stage": "verify"
+    },
+    {
+      "item": "Native owner, record layout, encoding and legal domain for the catalogue axes profile, bend angle, radius, position, material side, relief, gap, length and end condition are not established; the catalogue labels these unverified research axes, not legal combinations.",
+      "file": "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json",
+      "section": "family:sheetflange:sketched-bend (subfeature entry)",
+      "kind": "hypothesis",
+      "blocking_subfeature_ids": [
+        "family:sheetflange:sketched-bend"
+      ],
+      "stage": "decode"
+    },
+    {
+      "item": "Authoring and writing status is unverified; no generative encoding rule or accepted output claim is recorded for Sketched bend.",
+      "file": "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json",
+      "section": "family:sheetflange:sketched-bend (subfeature entry)",
+      "kind": "unresolved",
+      "blocking_subfeature_ids": [
+        "family:sheetflange:sketched-bend"
+      ],
+      "stage": "write"
+    },
+    {
+      "item": "Verification status is unverified; the catalogue lists source/output, held-out, target-application and edit/recompute obligations without recording a result for Sketched bend.",
+      "file": "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json",
+      "section": "family:sheetflange:sketched-bend (subfeature entry)",
+      "kind": "unresolved",
+      "blocking_subfeature_ids": [
+        "family:sheetflange:sketched-bend"
+      ],
+      "stage": "verify"
+    },
+    {
+      "item": "Native owner, record layout, encoding and legal domain for the catalogue axes profile, bend angle, radius, position, material side, relief, gap, length and end condition are not established; the catalogue labels these unverified research axes, not legal combinations.",
+      "file": "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json",
+      "section": "family:sheetflange:hem (subfeature entry)",
+      "kind": "hypothesis",
+      "blocking_subfeature_ids": [
+        "family:sheetflange:hem"
+      ],
+      "stage": "decode"
+    },
+    {
+      "item": "Authoring and writing status is unverified; no generative encoding rule or accepted output claim is recorded for Hem.",
+      "file": "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json",
+      "section": "family:sheetflange:hem (subfeature entry)",
+      "kind": "unresolved",
+      "blocking_subfeature_ids": [
+        "family:sheetflange:hem"
+      ],
+      "stage": "write"
+    },
+    {
+      "item": "Verification status is unverified; the catalogue lists source/output, held-out, target-application and edit/recompute obligations without recording a result for Hem.",
+      "file": "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json",
+      "section": "family:sheetflange:hem (subfeature entry)",
+      "kind": "unresolved",
+      "blocking_subfeature_ids": [
+        "family:sheetflange:hem"
+      ],
+      "stage": "verify"
+    },
+    {
+      "item": "Native owner, record layout, encoding and legal domain for the catalogue axes profile, bend angle, radius, position, material side, relief, gap, length and end condition are not established; the catalogue labels these unverified research axes, not legal combinations.",
+      "file": "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json",
+      "section": "family:sheetflange:jog (subfeature entry)",
+      "kind": "hypothesis",
+      "blocking_subfeature_ids": [
+        "family:sheetflange:jog"
+      ],
+      "stage": "decode"
+    },
+    {
+      "item": "Authoring and writing status is unverified; no generative encoding rule or accepted output claim is recorded for Jog.",
+      "file": "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json",
+      "section": "family:sheetflange:jog (subfeature entry)",
+      "kind": "unresolved",
+      "blocking_subfeature_ids": [
+        "family:sheetflange:jog"
+      ],
+      "stage": "write"
+    },
+    {
+      "item": "Verification status is unverified; the catalogue lists source/output, held-out, target-application and edit/recompute obligations without recording a result for Jog.",
+      "file": "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json",
+      "section": "family:sheetflange:jog (subfeature entry)",
+      "kind": "unresolved",
+      "blocking_subfeature_ids": [
+        "family:sheetflange:jog"
+      ],
+      "stage": "verify"
+    },
+    {
+      "item": "Native owner, record layout, encoding and legal domain for the catalogue axes profile, bend angle, radius, position, material side, relief, gap, length and end condition are not established; the catalogue labels these unverified research axes, not legal combinations.",
+      "file": "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json",
+      "section": "family:sheetflange:cross-break (subfeature entry)",
+      "kind": "hypothesis",
+      "blocking_subfeature_ids": [
+        "family:sheetflange:cross-break"
+      ],
+      "stage": "decode"
+    },
+    {
+      "item": "Authoring and writing status is unverified; no generative encoding rule or accepted output claim is recorded for Cross break.",
+      "file": "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json",
+      "section": "family:sheetflange:cross-break (subfeature entry)",
+      "kind": "unresolved",
+      "blocking_subfeature_ids": [
+        "family:sheetflange:cross-break"
+      ],
+      "stage": "write"
+    },
+    {
+      "item": "Verification status is unverified; the catalogue lists source/output, held-out, target-application and edit/recompute obligations without recording a result for Cross break.",
+      "file": "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json",
+      "section": "family:sheetflange:cross-break (subfeature entry)",
+      "kind": "unresolved",
+      "blocking_subfeature_ids": [
+        "family:sheetflange:cross-break"
+      ],
+      "stage": "verify"
+    },
+    {
+      "item": "The production research inventory explicitly says sheet metal is not decoded completely by current operation dispatch; feature-specific parameter grammar remains incomplete.",
+      "file": "re/solidworks/DecodedPromotion20261127/Inventory.md",
+      "section": "Production support and decoded families",
+      "kind": "unresolved",
+      "blocking_subfeature_ids": [
+        "family:sheetflange:edge-flange",
+        "family:sheetflange:miter-flange",
+        "family:sheetflange:swept-flange",
+        "family:sheetflange:lofted-bend",
+        "family:sheetflange:sketched-bend",
+        "family:sheetflange:hem",
+        "family:sheetflange:jog",
+        "family:sheetflange:cross-break"
+      ],
+      "stage": "decode"
+    },
+    {
+      "item": "The support matrix places opaque native definitions outside portable semantics and makes no feature-specific flange/bend support claim.",
+      "file": "Documentation/Reference/Operations/SupportMatrix.md",
+      "section": "File types, versions and feature boundaries",
+      "kind": "opaque",
+      "blocking_subfeature_ids": [
+        "family:sheetflange:edge-flange",
+        "family:sheetflange:miter-flange",
+        "family:sheetflange:swept-flange",
+        "family:sheetflange:lofted-bend",
+        "family:sheetflange:sketched-bend",
+        "family:sheetflange:hem",
+        "family:sheetflange:jog",
+        "family:sheetflange:cross-break"
+      ],
+      "stage": "decode"
+    },
+    {
+      "item": "The open PR #225 proposal states populated production admission and native edit/rebuild acceptance remain open; its capture recipe is not acceptance evidence.",
+      "file": "https://github.com/TryUniCAD/Kit/pull/225",
+      "section": "Model the bounded SOLIDWORKS configuration sheet metal master — PR description, Validation",
+      "kind": "unresolved",
+      "blocking_subfeature_ids": [
+        "family:sheetflange:edge-flange",
+        "family:sheetflange:miter-flange"
+      ],
+      "stage": "verify"
+    },
+    {
+      "item": "The open PR #225 edge-flange capture gotcha reports the discovery stopped before saving; the proposed method requires a single flange-owned driving dimension and an edit/restoration/reopen check. This is a remaining proposal-stage capture/verification task, not a claim about a production reader.",
+      "file": "https://github.com/TryUniCAD/Kit/blob/dcafdde163986b8a5f85515b82152215c42b5e6b/Documentation/Gotchas/Conversion/Solidworks/Archive/EdgeFlangeOwnedDimension.md",
+      "section": "Resolve the edge-flange length on its native sketch feature",
+      "kind": "unresolved",
+      "blocking_subfeature_ids": [
+        "family:sheetflange:edge-flange"
+      ],
+      "stage": "verify"
+    },
+    {
+      "item": "The open PR #225 mitered-flange record says semantic meaning of the replayed geometry fields still needs native correlation.",
+      "file": "https://github.com/TryUniCAD/Kit/blob/dcafdde163986b8a5f85515b82152215c42b5e6b/re/solidworks/records/SheetMetalLegacyLinked2026.md",
+      "section": "Mitered flange and UI bends",
+      "kind": "unresolved",
+      "blocking_subfeature_ids": [
+        "family:sheetflange:miter-flange"
+      ],
+      "stage": "decode"
+    }
+  ]
+}

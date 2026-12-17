@@ -1,0 +1,359 @@
+{
+  "_meta": {
+    "family": "family:sheetflange",
+    "inspected_revision": "218701b09e38ac8832d59273a0183dc17b3a5c55",
+    "catalogue_sha256": "4df47bdadbf583e8507d2746b4ffdc9e248d43116b1a74cb9c2fd74aae1448b1",
+    "revision_verification": {
+      "workspace_head": "aeccd708818bce5b566d24926e7d8e5df073d6c1",
+      "compared_ref": "origin/upstream-main",
+      "compared_ref_revision": "218701b09e38ac8832d59273a0183dc17b3a5c55",
+      "result": "origin/upstream-main resolves to the requested inspected revision. git diff --quiet origin/upstream-main HEAD -- src/convert/adapters/solidworks/Core/Adapter.py, src/convert/adapters/solidworks/Core/FeatureKindByNative.py, re/solidworks/DecodedPromotion20261127/Inventory.md, re/solidworks/PlannerCatalog/Sources/FeaturePlan.json, Documentation/Reference/Operations/SupportMatrix.md, and re/automation/FeatureRecipeSpecs.json returned 0. The source blobs cited here therefore match the pinned revision; the branch difference is confined to the recipe-draft rollout."
+    },
+    "method": "Read the production feature-kind classification and documented decode boundary; matched each recipe hypothesis to its catalogue subfeature; refreshed open PR #225/#200 metadata and the relevant PR #225 changed files.",
+    "limitations": "src_readers is empty for every subfeature: inspected code supplies only broad classifier labels/fallback, not feature-specific semantic readers. PR #225 is open and unmerged; proposal research is not pinned production support. PR #200 is a bounded configuration-master bridge, not a flange reader. SupportMatrix.md states an older audit revision, so its text is only a documented boundary, not a current feature acceptance claim."
+  },
+  "related_upstream_prs": [
+    {
+      "number": 200,
+      "title": "Read bounded SOLIDWORKS configuration master bridge",
+      "url": "https://github.com/TryUniCAD/Kit/pull/200",
+      "state": "OPEN",
+      "relevance": "The PR body describes a bounded configuration master reader and explicitly leaves populated master lists and native sheet-metal conversion open. It is not a flange/bend feature reader and is not used as feature evidence."
+    }
+  ],
+  "subfeatures": [
+    {
+      "id": "family:sheetflange:edge-flange",
+      "name": "Edge flange",
+      "src_readers": [],
+      "support_matrix_claim": {
+        "file": "Documentation/Reference/Operations/SupportMatrix.md",
+        "section": "File types, versions and feature boundaries",
+        "claim": "The matrix describes broad SOLIDWORKS read bounds with opaque native definitions outside portable semantics; it makes no feature-specific claim for this flange/bend. It notes catalogue qualification remains unverified."
+      },
+      "open_upstream_prs": [
+        {
+          "number": 225,
+          "title": "Model the bounded SOLIDWORKS configuration sheet metal master",
+          "url": "https://github.com/TryUniCAD/Kit/pull/225",
+          "state": "OPEN",
+          "head": "dcafdde163986b8a5f85515b82152215c42b5e6b",
+          "status": "Open, unmerged proposal; not part of the pinned production implementation and not current support.",
+          "summary": "The PR proposes bounded configuration-master modelling and records separate research follow-up. Its own description states that populated production admission and native edit/rebuild acceptance remain open.",
+          "common_relevant_files": [
+            {
+              "path": "Documentation/Changes/Solidworks/Archive/Configuration/SolidworksSheetMetalNativeCaptureRecipe.md",
+              "url": "https://github.com/TryUniCAD/Kit/blob/dcafdde163986b8a5f85515b82152215c42b5e6b/Documentation/Changes/Solidworks/Archive/Configuration/SolidworksSheetMetalNativeCaptureRecipe.md",
+              "section": "SOLIDWORKS sheet-metal native capture recipe",
+              "claim": "Proposed exact-build research capture for six populated contrasts with save/reopen, a length edit/restoration, controls and held-out isolation; it explicitly provides no populated reader or writer acceptance on its own."
+            }
+          ],
+          "relevant_files": [
+            {
+              "path": "Documentation/Gotchas/Conversion/Solidworks/Archive/EdgeFlangeOwnedDimension.md",
+              "section": "Resolve the edge-flange length on its native sketch feature",
+              "claim": "Proposal-stage discovery stopped before save due dimension lookup; a flange-owned driving sketch dimension and edit/restoration/reopen check are described."
+            },
+            {
+              "path": "Documentation/Changes/Solidworks/Archive/Configuration/SolidworksSheetMetalNativeCaptureRecipe.md",
+              "section": "SOLIDWORKS sheet-metal native capture recipe",
+              "claim": "Proposed capture procedure includes six populated contrasts and length edit/restoration; populated reader/writer acceptance is explicitly not provided."
+            }
+          ],
+          "pr_description": "Validation says clean batch exit, independent reopen, edge-flange edit/restoration and held-out evidence remain required."
+        }
+      ],
+      "gaps": [
+        {
+          "file": "src/convert/adapters/solidworks/Core/Adapter.py",
+          "section": "FeatureKindA; BuildFeature FeatureStep.kind assignment",
+          "claim": "The code path assigns a broad FeatureKind category from the native type. It is feature classification only, not a semantic reader; no feature-level reader was found in the inspected path."
+        },
+        {
+          "file": "src/convert/adapters/solidworks/Core/FeatureKindByNative.py",
+          "section": "KFeatureKindByNative",
+          "claim": "edgeflange → broad EXTRUSION classification."
+        },
+        {
+          "file": "re/solidworks/DecodedPromotion20261127/Inventory.md",
+          "section": "Production support and decoded families",
+          "claim": "The inventory explicitly says sheet metal is not decoded completely by current operation dispatch; it does not establish this subfeature's fields."
+        },
+        {
+          "file": "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json",
+          "section": "family:sheetflange:edge-flange (subfeature entry)",
+          "claim": "The four authoring/decoding/writing/verification statuses remain unverified."
+        }
+      ]
+    },
+    {
+      "id": "family:sheetflange:miter-flange",
+      "name": "Miter flange",
+      "src_readers": [],
+      "support_matrix_claim": {
+        "file": "Documentation/Reference/Operations/SupportMatrix.md",
+        "section": "File types, versions and feature boundaries",
+        "claim": "The matrix describes broad SOLIDWORKS read bounds with opaque native definitions outside portable semantics; it makes no feature-specific claim for this flange/bend. It notes catalogue qualification remains unverified."
+      },
+      "open_upstream_prs": [
+        {
+          "number": 225,
+          "title": "Model the bounded SOLIDWORKS configuration sheet metal master",
+          "url": "https://github.com/TryUniCAD/Kit/pull/225",
+          "state": "OPEN",
+          "head": "dcafdde163986b8a5f85515b82152215c42b5e6b",
+          "status": "Open, unmerged proposal; not part of the pinned production implementation and not current support.",
+          "summary": "The PR proposes bounded configuration-master modelling and records separate research follow-up. Its own description states that populated production admission and native edit/rebuild acceptance remain open.",
+          "common_relevant_files": [
+            {
+              "path": "Documentation/Changes/Solidworks/Archive/Configuration/SolidworksSheetMetalNativeCaptureRecipe.md",
+              "url": "https://github.com/TryUniCAD/Kit/blob/dcafdde163986b8a5f85515b82152215c42b5e6b/Documentation/Changes/Solidworks/Archive/Configuration/SolidworksSheetMetalNativeCaptureRecipe.md",
+              "section": "SOLIDWORKS sheet-metal native capture recipe",
+              "claim": "Proposed exact-build research capture for six populated contrasts with save/reopen, a length edit/restoration, controls and held-out isolation; it explicitly provides no populated reader or writer acceptance on its own."
+            }
+          ],
+          "relevant_files": [
+            {
+              "path": "re/solidworks/records/SheetMetalLegacyLinked2026.md",
+              "section": "Mitered flange and UI bends; deterministic observation",
+              "claim": "Proposal reports a bounded archive replay and explicitly leaves semantic meaning of geometry fields for native correlation."
+            }
+          ],
+          "pr_description": "The open proposal says populated production admission and native edit/rebuild acceptance remain open."
+        }
+      ],
+      "gaps": [
+        {
+          "file": "src/convert/adapters/solidworks/Core/Adapter.py",
+          "section": "FeatureKindA; BuildFeature FeatureStep.kind assignment",
+          "claim": "The code path assigns a broad FeatureKind category from the native type. It is feature classification only, not a semantic reader; no feature-level reader was found in the inspected path."
+        },
+        {
+          "file": "src/convert/adapters/solidworks/Core/FeatureKindByNative.py",
+          "section": "KFeatureKindByNative",
+          "claim": "smmiteredflange → broad EXTRUSION classification."
+        },
+        {
+          "file": "re/solidworks/DecodedPromotion20261127/Inventory.md",
+          "section": "Production support and decoded families",
+          "claim": "The inventory explicitly says sheet metal is not decoded completely by current operation dispatch; it does not establish this subfeature's fields."
+        },
+        {
+          "file": "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json",
+          "section": "family:sheetflange:miter-flange (subfeature entry)",
+          "claim": "The four authoring/decoding/writing/verification statuses remain unverified."
+        }
+      ]
+    },
+    {
+      "id": "family:sheetflange:swept-flange",
+      "name": "Swept flange",
+      "src_readers": [],
+      "support_matrix_claim": {
+        "file": "Documentation/Reference/Operations/SupportMatrix.md",
+        "section": "File types, versions and feature boundaries",
+        "claim": "The matrix describes broad SOLIDWORKS read bounds with opaque native definitions outside portable semantics; it makes no feature-specific claim for this flange/bend. It notes catalogue qualification remains unverified."
+      },
+      "open_upstream_prs": [],
+      "gaps": [
+        {
+          "file": "src/convert/adapters/solidworks/Core/Adapter.py",
+          "section": "FeatureKindA; BuildFeature FeatureStep.kind assignment",
+          "claim": "The code path assigns a broad FeatureKind category from the native type. It is feature classification only, not a semantic reader; no feature-level reader was found in the inspected path."
+        },
+        {
+          "file": "src/convert/adapters/solidworks/Core/FeatureKindByNative.py",
+          "section": "KFeatureKindByNative",
+          "claim": "No swept-flange-specific classifier key was found; the generic sweep mapping is not this feature's decoder."
+        },
+        {
+          "file": "re/solidworks/DecodedPromotion20261127/Inventory.md",
+          "section": "Production support and decoded families",
+          "claim": "The inventory explicitly says sheet metal is not decoded completely by current operation dispatch; it does not establish this subfeature's fields."
+        },
+        {
+          "file": "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json",
+          "section": "family:sheetflange:swept-flange (subfeature entry)",
+          "claim": "The four authoring/decoding/writing/verification statuses remain unverified."
+        }
+      ]
+    },
+    {
+      "id": "family:sheetflange:lofted-bend",
+      "name": "Lofted bend",
+      "src_readers": [],
+      "support_matrix_claim": {
+        "file": "Documentation/Reference/Operations/SupportMatrix.md",
+        "section": "File types, versions and feature boundaries",
+        "claim": "The matrix describes broad SOLIDWORKS read bounds with opaque native definitions outside portable semantics; it makes no feature-specific claim for this flange/bend. It notes catalogue qualification remains unverified."
+      },
+      "open_upstream_prs": [],
+      "gaps": [
+        {
+          "file": "src/convert/adapters/solidworks/Core/Adapter.py",
+          "section": "FeatureKindA; BuildFeature FeatureStep.kind assignment",
+          "claim": "The code path assigns a broad FeatureKind category from the native type. It is feature classification only, not a semantic reader; no feature-level reader was found in the inspected path."
+        },
+        {
+          "file": "src/convert/adapters/solidworks/Core/FeatureKindByNative.py",
+          "section": "KFeatureKindByNative",
+          "claim": "loftedbend → broad LOFT classification."
+        },
+        {
+          "file": "re/solidworks/DecodedPromotion20261127/Inventory.md",
+          "section": "Production support and decoded families",
+          "claim": "The inventory explicitly says sheet metal is not decoded completely by current operation dispatch; it does not establish this subfeature's fields."
+        },
+        {
+          "file": "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json",
+          "section": "family:sheetflange:lofted-bend (subfeature entry)",
+          "claim": "The four authoring/decoding/writing/verification statuses remain unverified."
+        }
+      ]
+    },
+    {
+      "id": "family:sheetflange:sketched-bend",
+      "name": "Sketched bend",
+      "src_readers": [],
+      "support_matrix_claim": {
+        "file": "Documentation/Reference/Operations/SupportMatrix.md",
+        "section": "File types, versions and feature boundaries",
+        "claim": "The matrix describes broad SOLIDWORKS read bounds with opaque native definitions outside portable semantics; it makes no feature-specific claim for this flange/bend. It notes catalogue qualification remains unverified."
+      },
+      "open_upstream_prs": [
+        {
+          "number": 225,
+          "title": "Model the bounded SOLIDWORKS configuration sheet metal master",
+          "url": "https://github.com/TryUniCAD/Kit/pull/225",
+          "status": "Open proposal, not pinned implementation",
+          "scope": "PR-head research describes bounded legacy sketch-bend record replay; semantics, independent topology and held-out validation remain open.",
+          "changed_files": [
+            "re/solidworks/records/SheetMetalLegacyLinked2026.md"
+          ],
+          "section": "One-bend and sketch-bend records"
+        }
+      ],
+      "gaps": [
+        {
+          "file": "src/convert/adapters/solidworks/Core/Adapter.py",
+          "section": "FeatureKindA; BuildFeature FeatureStep.kind assignment",
+          "claim": "The code path assigns a broad FeatureKind category from the native type. It is feature classification only, not a semantic reader; no feature-level reader was found in the inspected path."
+        },
+        {
+          "file": "src/convert/adapters/solidworks/Core/FeatureKindByNative.py",
+          "section": "KFeatureKindByNative",
+          "claim": "sketchbend → broad NATIVE classification."
+        },
+        {
+          "file": "re/solidworks/DecodedPromotion20261127/Inventory.md",
+          "section": "Production support and decoded families",
+          "claim": "The inventory explicitly says sheet metal is not decoded completely by current operation dispatch; it does not establish this subfeature's fields."
+        },
+        {
+          "file": "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json",
+          "section": "family:sheetflange:sketched-bend (subfeature entry)",
+          "claim": "The four authoring/decoding/writing/verification statuses remain unverified."
+        }
+      ]
+    },
+    {
+      "id": "family:sheetflange:hem",
+      "name": "Hem",
+      "src_readers": [],
+      "support_matrix_claim": {
+        "file": "Documentation/Reference/Operations/SupportMatrix.md",
+        "section": "File types, versions and feature boundaries",
+        "claim": "The matrix describes broad SOLIDWORKS read bounds with opaque native definitions outside portable semantics; it makes no feature-specific claim for this flange/bend. It notes catalogue qualification remains unverified."
+      },
+      "open_upstream_prs": [],
+      "gaps": [
+        {
+          "file": "src/convert/adapters/solidworks/Core/Adapter.py",
+          "section": "FeatureKindA; BuildFeature FeatureStep.kind assignment",
+          "claim": "The code path assigns a broad FeatureKind category from the native type. It is feature classification only, not a semantic reader; no feature-level reader was found in the inspected path."
+        },
+        {
+          "file": "src/convert/adapters/solidworks/Core/FeatureKindByNative.py",
+          "section": "KFeatureKindByNative",
+          "claim": "hem → broad NATIVE classification."
+        },
+        {
+          "file": "re/solidworks/DecodedPromotion20261127/Inventory.md",
+          "section": "Production support and decoded families",
+          "claim": "The inventory explicitly says sheet metal is not decoded completely by current operation dispatch; it does not establish this subfeature's fields."
+        },
+        {
+          "file": "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json",
+          "section": "family:sheetflange:hem (subfeature entry)",
+          "claim": "The four authoring/decoding/writing/verification statuses remain unverified."
+        }
+      ]
+    },
+    {
+      "id": "family:sheetflange:jog",
+      "name": "Jog",
+      "src_readers": [],
+      "support_matrix_claim": {
+        "file": "Documentation/Reference/Operations/SupportMatrix.md",
+        "section": "File types, versions and feature boundaries",
+        "claim": "The matrix describes broad SOLIDWORKS read bounds with opaque native definitions outside portable semantics; it makes no feature-specific claim for this flange/bend. It notes catalogue qualification remains unverified."
+      },
+      "open_upstream_prs": [],
+      "gaps": [
+        {
+          "file": "src/convert/adapters/solidworks/Core/Adapter.py",
+          "section": "FeatureKindA; BuildFeature FeatureStep.kind assignment",
+          "claim": "The code path assigns a broad FeatureKind category from the native type. It is feature classification only, not a semantic reader; no feature-level reader was found in the inspected path."
+        },
+        {
+          "file": "src/convert/adapters/solidworks/Core/FeatureKindByNative.py",
+          "section": "KFeatureKindByNative",
+          "claim": "jog → broad NATIVE classification."
+        },
+        {
+          "file": "re/solidworks/DecodedPromotion20261127/Inventory.md",
+          "section": "Production support and decoded families",
+          "claim": "The inventory explicitly says sheet metal is not decoded completely by current operation dispatch; it does not establish this subfeature's fields."
+        },
+        {
+          "file": "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json",
+          "section": "family:sheetflange:jog (subfeature entry)",
+          "claim": "The four authoring/decoding/writing/verification statuses remain unverified."
+        }
+      ]
+    },
+    {
+      "id": "family:sheetflange:cross-break",
+      "name": "Cross break",
+      "src_readers": [],
+      "support_matrix_claim": {
+        "file": "Documentation/Reference/Operations/SupportMatrix.md",
+        "section": "File types, versions and feature boundaries",
+        "claim": "The matrix describes broad SOLIDWORKS read bounds with opaque native definitions outside portable semantics; it makes no feature-specific claim for this flange/bend. It notes catalogue qualification remains unverified."
+      },
+      "open_upstream_prs": [],
+      "gaps": [
+        {
+          "file": "src/convert/adapters/solidworks/Core/Adapter.py",
+          "section": "FeatureKindA; BuildFeature FeatureStep.kind assignment",
+          "claim": "The code path assigns a broad FeatureKind category from the native type. It is feature classification only, not a semantic reader; no feature-level reader was found in the inspected path."
+        },
+        {
+          "file": "src/convert/adapters/solidworks/Core/FeatureKindByNative.py",
+          "section": "KFeatureKindByNative",
+          "claim": "crossbreak → broad NATIVE classification."
+        },
+        {
+          "file": "re/solidworks/DecodedPromotion20261127/Inventory.md",
+          "section": "Production support and decoded families",
+          "claim": "The inventory explicitly says sheet metal is not decoded completely by current operation dispatch; it does not establish this subfeature's fields."
+        },
+        {
+          "file": "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json",
+          "section": "family:sheetflange:cross-break (subfeature entry)",
+          "claim": "The four authoring/decoding/writing/verification statuses remain unverified."
+        }
+      ]
+    }
+  ]
+}

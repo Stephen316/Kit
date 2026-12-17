@@ -1,0 +1,127 @@
+{
+  "_meta": {
+    "family": "family:sketchedit",
+    "inspected_revision": "218701b09e38ac8832d59273a0183dc17b3a5c55",
+    "catalogue_sha256": "4df47bdadbf583e8507d2746b4ffdc9e248d43116b1a74cb9c2fd74aae1448b1",
+    "method": "Offline reading of the catalogue, related documentation and research, selected production source, and upstream open PR titles, bodies and changed files, including targeted patches; no tests or CAD.",
+    "limitations": [
+      "Targeted keyword and source inspection is not an exhaustive uncertainty census and cannot prove absence; empty evidence or reader arrays indicate no direct match found.",
+      "SupportMatrix.md describes revision 1619f00, not the inspected revision. Historical results and open PRs are not current acceptance.",
+      "The current task policy says SOLIDWORKS is read-only, despite bounded writer claims in the older matrix and snapshot. This audit grants no write support.",
+      "Sketch offset/intersection array association to named operations is a hypothesis, not established ownership."
+    ]
+  },
+  "subfeatures": [
+    {
+      "id": "family:sketchedit:trim-entities",
+      "evidence": []
+    },
+    {
+      "id": "family:sketchedit:extend-entities",
+      "evidence": []
+    },
+    {
+      "id": "family:sketchedit:split-entities",
+      "evidence": []
+    },
+    {
+      "id": "family:sketchedit:sketch-fillet",
+      "evidence": []
+    },
+    {
+      "id": "family:sketchedit:sketch-chamfer",
+      "evidence": []
+    },
+    {
+      "id": "family:sketchedit:offset-entities",
+      "evidence": [
+        {
+          "file": "src/convert/adapters/solidworks/Archive/Bodies/Layouts/Resolved/SketchFields.py",
+          "section": "KSketchFields / sgSketch offsets and sketch_offsets",
+          "kind": "decoder field",
+          "claim": "The layout declares offset arrays and refuses alternate item bodies; mapping these to specific operations is not established."
+        }
+      ]
+    },
+    {
+      "id": "family:sketchedit:offset-on-surface",
+      "evidence": [
+        {
+          "file": "src/convert/adapters/solidworks/Archive/Bodies/Layouts/Resolved/SketchFields.py",
+          "section": "KSketchFields / sgSketch offsets and sketch_offsets",
+          "kind": "decoder field",
+          "claim": "The layout declares offset arrays and refuses alternate item bodies; mapping these to specific operations is not established."
+        }
+      ]
+    },
+    {
+      "id": "family:sketchedit:convert-entities",
+      "evidence": [
+        {
+          "file": "re/solidworks/SketchStreamInventory.md",
+          "section": "Native records inside Contents/Config-0-ResolvedFeatures",
+          "kind": "hypothesis",
+          "claim": "External-entity proxies retain partially decoded reference identity in an older rectangle corpus; an association with a specific Convert Entities operation is not established."
+        }
+      ]
+    },
+    {
+      "id": "family:sketchedit:silhouette-entities",
+      "evidence": [
+        {
+          "file": "src/convert/adapters/solidworks/Archive/Bodies/Layouts/Resolved/SketchFields.py",
+          "section": "KSketchFields / sgSketch silhouettes",
+          "kind": "decoder field",
+          "claim": "The resolved layout declares silhouettes and refuses alternate item bodies."
+        }
+      ]
+    },
+    {
+      "id": "family:sketchedit:intersection-curve",
+      "evidence": [
+        {
+          "file": "src/convert/adapters/solidworks/Archive/Bodies/Layouts/Resolved/SketchFields.py",
+          "section": "KSketchFields / sgSketch intersections",
+          "kind": "decoder field",
+          "claim": "The layout declares intersections but refuses alternate item bodies; mapping to the operation is unproven."
+        }
+      ]
+    },
+    {
+      "id": "family:sketchedit:face-curves",
+      "evidence": []
+    },
+    {
+      "id": "family:sketchedit:move-entities",
+      "evidence": []
+    },
+    {
+      "id": "family:sketchedit:copy-entities",
+      "evidence": []
+    },
+    {
+      "id": "family:sketchedit:rotate-entities",
+      "evidence": []
+    },
+    {
+      "id": "family:sketchedit:scale-entities",
+      "evidence": []
+    },
+    {
+      "id": "family:sketchedit:stretch-entities",
+      "evidence": []
+    },
+    {
+      "id": "family:sketchedit:replace-entity",
+      "evidence": []
+    },
+    {
+      "id": "family:sketchedit:segment-entities",
+      "evidence": []
+    },
+    {
+      "id": "family:sketchedit:make-path",
+      "evidence": []
+    }
+  ]
+}
