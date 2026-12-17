@@ -586,3 +586,5 @@ For an explicitly precharged held catalogue cohort, the opt-in [capture claim fe
 See [measured timeline owners](../../Changes/Research/Workers/SolidWorks/Extrusions/MeasuredTimelineOwners.md) for per-source feature type comparisons and [cut admission](../../Changes/Research/Workers/SolidWorks/Extrusions/DisjointCutAdmission.md) for validation holds.
 
 See [timeline class learning](../../Changes/Research/Workers/SolidWorks/Extrusions/TimelineClassLearning.md) for the training split, candidate fields and sketch-only checks.
+
+See [working owner transfer](../../Changes/Research/Workers/SolidWorks/Extrusions/WorkingOwnerTransfer.md) for per-file sketch, mirror and extrusion results.
