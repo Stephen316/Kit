@@ -1,3 +1,4 @@
+from math import isfinite as IsFinite
 from typing import TypedDict
 
 from convert.adapters.solidworks.Container.Archive import (
@@ -163,9 +164,12 @@ def ReadDepthRefs(
     if AllowCacheRoundoff:
         RequireArch(Copies[1], Metres, "saved depth copy agrees with parameter")
         RequireArch(
-            Copies[0] == Metres
-            or IsAxialCache(
-                Copies[0], Metres, Reference["points_metres"], Reference["vectors"]
+            IsFinite(Metres)
+            and (
+                Copies[0] == Metres
+                or IsAxialCache(
+                    Copies[0], Metres, Reference["points_metres"], Reference["vectors"]
+                )
             ),
             True,
             "depth cache agrees with parameter or axial reference points",
