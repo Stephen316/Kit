@@ -13,6 +13,7 @@ from MeasuredSource import FrozenSource, ConfirmSource
 from CaseEvidence import CaseEvidence
 from ExtendFields import Learn, Decode
 from functools import partial
+from ReplayWorking import Replay
 from WorkingOwner import WorkingMove
 from LearnAngles import LearnAngles, ProjectAngles
 from SelectQualified import Shape, Training
@@ -73,6 +74,9 @@ def Apply(spec, source, pin, home):
                 rule = result["rule"]
                 state = "learned"
             Require(digest(rule)==item["rule"] and (rule["plan"] if angles else rule)["build"]==build, "candidate needs fresh independent evidence")
+            trials = Replay(record,slot,db,rule,build,decode)
+            if trials:
+                Publish(folder/"Experiments.json", dict(rule=item["rule"], results=trials, exposure="training"))
             matches = [(case, file) for case in report["qualified"][slot]["evidence"]
                        for file in case["files"] if file["source"] == pin]
             if matches:
@@ -85,6 +89,13 @@ def Apply(spec, source, pin, home):
                 projection["measured_source"] = dict(checkpoint=file["checkpoint"],source=case["source"],
                     native=file["native"],build=build,archive=pin,fields=sorted(projection["fields"]),
                     exposure="validation_replay")
+            elif pin in trials:
+                trial = trials[pin]
+                args.build = trial["build"]
+                projection = Project(args,db)
+                Require(projection["fields"] == trial["fields"], "different experiment projection")
+                projection["measured_source"] = dict(trial, fields=sorted(trial["fields"]),
+                                                     exposure="training_experiment")
             elif db.execute("SELECT 1 FROM exposure WHERE worker=? AND token=? AND owner='training'",
                             (item["worker"],"archive:"+pin)).fetchone():
                 retained = FrozenSource(args,db)
@@ -100,7 +111,7 @@ def Apply(spec, source, pin, home):
             Require(ReadBytes(args.validation)==proof and ReadBytes(source)==raw,"changed evidence")
             if not cache.exists():
                 Publish(cache,rule)
-            return dict(projection, learning=state, shape=shape)
+            return dict(projection, learning=state, shape=shape, experiment_saves=len(trials))
 
 
 if __name__=="__main__":
