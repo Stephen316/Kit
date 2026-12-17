@@ -65,6 +65,15 @@ def bind_constraints(entry):
             Require(item["owner"]==entry["root"] and item["definition"]==link["definition"],
                 "inconsistent historical occurrence")
             states[key]="paired_visual" if item.get("paired",False) else "unpaired_visual"
+    entry["placement_path_mates"]=[]
+    for rule,owners in entry["mate_placements"]["unnamed"].items():
+        if not items:continue
+        matched=[items["sldasm:instance:"+str(owner["occurrence"])] for owner in owners]
+        Require(len(matched)==2 and all(item["owner"]==entry["root"] and
+            item["definition"]==owner["definition"] for item,owner in zip(matched,owners)),
+            "inconsistent anonymous mate occurrence")
+        if all(item.get("paired",False) for item in matched):
+            entry["placement_path_mates"].append(rule)
     entry["entity_bindings"]=states
     entry["visual_path_mates"]=[rule["id"] for rule in constraints["mates"]
         if any(states[key]=="paired_visual" for key in rule["entity_ids"]["$tuple"])
