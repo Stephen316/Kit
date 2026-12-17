@@ -7,6 +7,24 @@
 # to you under it immediately and permanently.
 
 KSketchBuilders = {
+    "center-rectangle": {
+        "applications": ("solidworks",), "modes": ("qualification",),
+        "profile": "sketch_geometry", "operation": "sketch", "extent": "none", "effect": "none", "seed": None,
+        "defaults": {"width_mm": 30, "height_mm": 20}, "units": {"width_mm": "mm", "height_mm": "mm"},
+        "domains": {"width_mm": (1.0, 1000.0), "height_mm": (1.0, 1000.0)},
+        "native_fields": {"width_mm": ("RecipeProfile", "profile.width_mm"), "height_mm": ("RecipeProfile", "profile.height_mm")},
+        "basis": ("XY",), "direction": (1,), "supported_variants": ("units-inch",), "unsupported_variants": (),
+        "written_edit": ("width_mm", 40), "written_recipe_sha256": "d0ebd83fd10627069b2508af2019434f3a5afafe9eb8fac59e08fff4bf7b5f9d",
+    },
+    "polygon": {
+        "applications": ("solidworks",), "modes": ("qualification",),
+        "profile": "sketch_geometry", "operation": "sketch", "extent": "none", "effect": "none", "seed": None,
+        "defaults": {"diameter_mm": 20}, "units": {"diameter_mm": "mm"},
+        "domains": {"diameter_mm": (1.0, 1000.0)}, "native_fields": {"diameter_mm": ("RecipeProfile", "profile.diameter_mm")},
+        "basis": ("XY",), "direction": (1,), "supported_variants": ("units-inch",),
+        "unsupported_variants": ("circumscribed", "8-sides"),
+        "written_edit": ("diameter_mm", 30), "written_recipe_sha256": "38f2758a053b031210ebcaf6674d90552a6d782827eb447cf0324b416fe78633",
+    },
     "line": {
         "applications": ("solidworks",),
         "modes": ("qualification",),

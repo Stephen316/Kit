@@ -27,7 +27,7 @@ def SketchGeometry(Recipe, Params):
         for First, Second in zip(Points, Points[1:] + (Points[:1] if Closed else [])):
             Line(First, Second)
 
-    def Arc(Center, Start, End, Radius, Sweep, Circle=False):
+    def Arc(Center, Start, End, Radius, Sweep, Circle=False, Construction=False):
         Entities.append(
             dict(
                 kind="circle" if Circle else "arc",
@@ -35,14 +35,28 @@ def SketchGeometry(Recipe, Params):
                 start_mm=[*Start, 0],
                 end_mm=[*End, 0],
                 radius_mm=Radius,
-                construction=False,
+                construction=Construction,
                 length_mm=Radius * Sweep,
             )
         )
 
     Area, Regions = None, 0
     Points = []
-    if Recipe == "line":
+    if Recipe == "center-rectangle":
+        Width, Height = Params["width_mm"], Params["height_mm"]
+        PointsValue = [(-Width/2, -Height/2), (Width/2, -Height/2),
+                       (Width/2, Height/2), (-Width/2, Height/2)]
+        Chain(PointsValue, True)
+        Line(PointsValue[0], PointsValue[2], True)
+        Line(PointsValue[1], PointsValue[3], True)
+        Area, Regions = Width * Height, 1
+    elif Recipe == "polygon":
+        Radius = Params["diameter_mm"] / 2
+        PointsValue = [(Radius*cos(2*pi*i/6), Radius*sin(2*pi*i/6)) for i in range(6)]
+        Chain(PointsValue, True)
+        Arc((0,0), (Radius,0), (Radius,0), Radius, 2*pi, True, True)
+        Area, Regions = 3 * (3**0.5) * Radius * Radius / 2, 1
+    elif Recipe == "line":
         Length = Params["length_mm"]
         Line((0, 0), (0.6 * Length, 0.8 * Length))
         Line((0, 0), (10, 0), True)

@@ -13,6 +13,8 @@ using System.Linq;
 public sealed partial class SolidWorksCapture
 {
     static readonly Dictionary<string,string[]> SketchParameters=new Dictionary<string,string[]> {
+        {"center-rectangle",new[]{"width_mm","height_mm"}},
+        {"polygon",new[]{"diameter_mm"}},
         {"line",new[]{"length_mm"}},
         {"midpoint-line",new[]{"length_mm"}},
         {"sketch-point",new[]{"x_mm","y_mm"}},
@@ -30,6 +32,8 @@ public sealed partial class SolidWorksCapture
         {"tangent-arc",new string[0]},
     };
     static readonly Dictionary<string,string> SketchPins=new Dictionary<string,string> {
+        {"center-rectangle","d0ebd83fd10627069b2508af2019434f3a5afafe9eb8fac59e08fff4bf7b5f9d"},
+        {"polygon","38f2758a053b031210ebcaf6674d90552a6d782827eb447cf0324b416fe78633"},
         {"line","4a83e501e289c2a2e1a51cfd475bdd8a1ad57b3d6bf4e3470cf27c14adef2194"},
         {"midpoint-line","270a043270c77a27f0e986cbad7562314809973f2c70b1d878efee77626110f7"},
         {"sketch-point","6e819d1205072d21e68b224d8d3dd1a41b34051d8900a9f8f0e6846a05f6277d"},

@@ -3065,3 +3065,5 @@ The [assembly dependency metadata cross-check](../../Changes/Research/Inference/
 The [assembly source placement and mate audit](../../Changes/Research/Inference/AssemblySourcePlacementAudit.md) reports saved transform and selector coverage, with an optional comparison against a pinned serialized document. It does not qualify binary placement or mate topology.
 
 The opt-in [working assembly placement receipt](../../Changes/Research/Inference/WorkingAssemblyPlacementReceipt.md) binds that audit to a strict working read without changing holds or acceptance.
+
+The [centre rectangle and hexagon catalogue builders](../../Changes/Research/Inference/CenterRectanglePolygonCatalogue.md) compile standalone sketch controls with independent edit and reopen checks; their native behavior remains unverified until captured.

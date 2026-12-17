@@ -1,0 +1,7 @@
+﻿# Centre rectangle and hexagon catalogue builders
+
+The SOLIDWORKS standalone sketch catalogue now compiles the written `center-rectangle` and `polygon` recipes with pinned source rows. The centre rectangle carries independent width and height drivers. The regular six-sided polygon carries a diameter driver for its construction circumcircle; circumscribed polygons and other side counts remain unsupported. The standard capture path edits every declared driver separately and compares baseline, edited, restored and reopened sketches to the independently calculated entity coordinates, construction geometry, section area, driver bindings and constraint state.
+
+The complete configured C# capture source compiled against the installed SOLIDWORKS interop assembly without launching SOLIDWORKS. Offline recipe compilation checked both baselines, all three independent edits and rejection of out-of-domain controls. The expected rectangle area changes from 600 to 800 square millimetres for the written width edit; the hexagon area changes from approximately 259.8076 to 584.5671 square millimetres for its written diameter edit.
+
+These are executable capture candidates, not native validation. Actual creation, solver constraints, dimension changes, saved edit reopen and geometry comparison require a separately authorized native capture. The existing capture checks must hold the case if any native result differs. No acceptance or generalization is claimed.

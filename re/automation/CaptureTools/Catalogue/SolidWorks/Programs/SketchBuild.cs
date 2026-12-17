@@ -66,7 +66,31 @@ public sealed partial class SolidWorksCapture
         bool Previous=Manager.AddToDB;
         Manager.AddToDB=true;
         try {
-            if(Recipe=="line") {
+            if(Recipe=="center-rectangle") {
+                double Width=Millimetres(Params,"width_mm"), Height=Millimetres(Params,"height_mm");
+                Manager.AddToDB=false;
+                var Segments=Array(Manager.CreateCenterRectangle(0,0,0,Width/2,Height/2,0)).Cast<ISketchSegment>().ToArray();
+                Check(Segments.Length==6 && Segments.Count(Segment=>Segment.ConstructionGeometry)==2,"Create native centered rectangle and diagonals");
+                var Edges=Segments.Where(Segment=>!Segment.ConstructionGeometry).ToArray();
+                var Diagonal=Segments.First(Segment=>Segment.ConstructionGeometry);
+                Document.ClearSelection2(true); Origin(Document); Select(Diagonal,true); Document.SketchAddConstraints("sgATMIDDLE");
+                EdgeDimension(Document,Edge(Sketch,Edges,"XY",1,-Height/2),"width_mm",Width);
+                EdgeDimension(Document,Edge(Sketch,Edges,"XY",0,-Width/2),"height_mm",Height);
+            } else if(Recipe=="polygon") {
+                double Diameter=Millimetres(Params,"diameter_mm"), Radius=Diameter/2;
+                Manager.AddToDB=false;
+                var Segments=Array(Manager.CreatePolygon(0,0,0,Radius,0,0,6,false)).Cast<ISketchSegment>().ToArray();
+                var Circles=Segments.Where(Segment=>OptionalSketchInterface<ISketchArc>(Segment)!=null).ToArray();
+                var Edges=Segments.Where(Segment=>OptionalSketchInterface<ISketchLine>(Segment)!=null).ToArray();
+                Check(Circles.Length==1 && Edges.Length==6 && Circles[0].ConstructionGeometry,"Create native inscribed hexagon and circumcircle");
+                var Centre=SketchInterface<ISketchArc>(Circles[0]).IGetCenterPoint2();
+                SketchAnchor(Document,Centre);
+                var Vertex=Edges.SelectMany(EdgeValue=>new[]{SketchInterface<ISketchLine>(EdgeValue).IGetStartPoint2(),SketchInterface<ISketchLine>(EdgeValue).IGetEndPoint2()})
+                    .First(Point=>Math.Abs(Point.X-Radius)<1e-8 && Math.Abs(Point.Y)<1e-8);
+                SketchRelation(Document,"sgHORIZPOINTS",Centre,Vertex);
+                Document.ClearSelection2(true); Select(Circles[0]);
+                SetName(Document.IAddDiameterDimension2(Radius*1.5,Radius*1.5,0),"diameter_mm",Diameter);
+            } else if(Recipe=="line") {
                 double Length=NumberValue(Params,"length_mm");
                 var Segment=SketchLine(Document,0,0,.6*Length,.8*Length);
                 var Guide=SketchLine(Document,0,0,10,0,true);
