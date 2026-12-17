@@ -92,6 +92,8 @@ describe the limits. No selection promotes a decoder rule.
 
 [Fillet tangent propagation](../../Changes/Research/Workers/SolidWorks/Extrusions/FilletTangentPropagation.md) reads the loader-owned switch and prepares guarded contrast controls.
 
+[Adjacent-tangent fillet fixture](../../Changes/Research/Workers/SolidWorks/Extrusions/AdjacentTangentFilletFixture.md) describes the generated witness for a rebuild that traverses a line?arc?line tangent chain.
+
 [Boss direction state](../../Changes/Research/Workers/SolidWorks/Extrusions/BossDirectionState.md) reads the native two-direction switch on a typed source owner and preserves the single-direction midplane mode.
 
 For tied draft angles the discovery worker consults the retained operation
