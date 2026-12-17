@@ -1,0 +1,10 @@
+# Hole sketch support plane can be a stream-order fallback
+
+A face-supported `hole-simple` sketch can be assigned a principal plane by the
+retained strict reader's `stream-order` fallback, even when the native sketch
+reports a face support at a different world offset. The retained reader can also
+mark the hole circle as construction while native reports a nonconstruction
+circle. Do not use that support plane or construction flag to place the hole in
+world space. The [local hole geometry candidate](../../../Changes/Research/SketchHoleLocalGeometry.md)
+compares local center and radius with native evidence and keeps these fields
+unverified.
