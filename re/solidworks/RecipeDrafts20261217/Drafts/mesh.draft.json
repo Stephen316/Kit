@@ -1,0 +1,1177 @@
+{
+  "family:mesh:imported-mesh-body": {
+    "status": "unverified",
+    "name": "Imported mesh body",
+    "prerequisites": [
+      "family:selection"
+    ],
+    "setup": [
+      "Independently generate a closed cuboid at the origin, width w, depth 3w/4 and height w/2. Subdivide each face into an n by n grid, split every square along one local diagonal, weld shared vertices, and orient all triangles outward. Verify the source has 12n² triangles, 18n² edges and 6n²+2 vertices and record its hash.",
+      "Use a fresh part and a healthy unchanged control in the same target application version; record exact revision, version, units and source hash.",
+      "Import the generated cuboid as a mesh body, selecting millimetres and recording all repair and import options.",
+      "Catalogue axes: facets, units, connectivity, normals, segmentation, tolerance and texture mapping. The source uses mm, one welded closed shell and outward normals, with no segments or texture except the explicit texture case. Later isolate untested axes; do not assume all combinations are supported.",
+      "Save source and observations with unique case IDs and hashes. Generate the checker image independently for the texture case; never use a vendor-saved donor as writer input."
+    ],
+    "controls": [
+      {
+        "name": "width",
+        "unit": "mm",
+        "min": 10,
+        "max": 60,
+        "default": 12,
+        "notes": "Proposed width w; depth=3w/4, height=w/2, corner at origin. Not a vendor limit."
+      },
+      {
+        "name": "divisions",
+        "unit": "integer per edge",
+        "min": 1,
+        "max": 12,
+        "default": 3,
+        "notes": "Proposed square subdivisions n per face edge, common vertices welded. Not a vendor limit."
+      }
+    ],
+    "examples": [
+      {
+        "id": "coarse-small",
+        "values": {
+          "width": 12,
+          "divisions": 3
+        },
+        "why_distinctive": "Small baseline with the coarsest proposed source."
+      },
+      {
+        "id": "medium",
+        "values": {
+          "width": 21,
+          "divisions": 5
+        },
+        "why_distinctive": "Intermediate dimensions and, where applicable, mesh density and operation setting."
+      },
+      {
+        "id": "large-fine",
+        "values": {
+          "width": 34,
+          "divisions": 8
+        },
+        "why_distinctive": "Larger dimensions and, where applicable, a finer mesh and higher operation setting."
+      }
+    ],
+    "holdout": {
+      "id": "independent-large",
+      "values": {
+        "width": 49,
+        "divisions": 11
+      },
+      "why_independent": "All held-out control values differ from every example and none is a midpoint of two example values. Reserve this case before inferring any rule."
+    },
+    "invalid": {
+      "id": "invalid-zero",
+      "values": {
+        "width": 12,
+        "divisions": 0
+      },
+      "why_invalid": "Zero subdivisions is outside the proposed range and cannot form the triangulated surface."
+    },
+    "expected_refusal": "Reject the invalid input with an observable error, invalid-geometry diagnostic or no created result; do not silently substitute degenerate or repaired success. The adjacent healthy control should create its result without an error. Actual refusal wording and timing are unverified.",
+    "saved_observations": [
+      "Record body type, source bounds, accessible facet count, normals and connected shells.",
+      "Record feature tree and body classification, selected references, placement, units, visibility, suppressibility and rebuild diagnostics against the healthy control; missing references, errors or a changed body type are failures.",
+      "Record source/result counts where available and revision-bound hashes, settings and observations. For closed solids record volume and centre of mass; otherwise mark not applicable, not zero."
+    ],
+    "reopened_observations": [
+      "Close and reopen in a fresh process between healthy controls; compare saved tree, reference identity, units, placement, body type, geometry and diagnostics. Missing or repaired bodies, changed metrics or an error differ from the healthy control.",
+      "Where supported compare persisted texture, normals and segments independently; report unavailable measurements explicitly."
+    ],
+    "driving_edit": [
+      "Change source width and update or reimport the mesh; record whether a live source link exists.",
+      "Record edited value, whether the original owner and selected references are retained, resulting geometry or an explicit inability to edit."
+    ],
+    "recompute": [
+      "Rebuild after the edit, measure the result and check tree diagnostics against the healthy control; stale geometry, broken references or errors are failures.",
+      "Suppress the operation or body if supported and rebuild; record changed state. Unsuppress and rebuild. If unsupported, record this limitation, not a pass."
+    ],
+    "restore": [
+      "Restore the original driving value or original source asset, rebuild, save and reopen.",
+      "Compare restored geometry, body classification, selected references and diagnostics with the baseline and healthy control; any residual deviation beyond a separately measured tolerance is a failure."
+    ],
+    "evidence": {
+      "measured": [],
+      "proposed": [
+        "All controls, values, actions, topology expectations, refusal behavior and measurements are proposed and unverified. No checked-in exact-scope recipe or exact-scope planning link was found; open PR 644/656 discovery and refill tooling do not themselves establish a mesh recipe.",
+        "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json family:mesh supplies the option axes, family:selection dependency and the same seven acceptance requirements for every subfeature; option domains are unverified.",
+        "Qualification also requires independent offline conversion without CAD runtime, vendor kernel, network or donor bytes; source and output hashes; target checks with controls; edit, recompute, restore, suppression and diagnostics. Bounded alpha and strict lossless qualification remain separate."
+      ]
+    },
+    "unresolved_questions": [
+      "Which import format preserves connectivity, normals, units and attributes without repair?",
+      "Can the imported source be updated associatively or only replaced?",
+      "API member unresolved; establish the supported UI route, legal option combinations and actual parameter limits before automation.",
+      "How are facets, connectivity, normals, units, segmentation, tolerance and texture mapping represented and preserved, including unsupported attributes?",
+      "Can suppression, driving edit, offline conversion and strict lossless native acceptance be demonstrated with independent held-out cases and healthy controls?"
+    ]
+  },
+  "family:mesh:graphics-body": {
+    "status": "unverified",
+    "name": "Graphics body",
+    "prerequisites": [
+      "family:selection"
+    ],
+    "setup": [
+      "Independently generate a closed cuboid at the origin, width w, depth 3w/4 and height w/2. Subdivide each face into an n by n grid, split every square along one local diagonal, weld shared vertices, and orient all triangles outward. Verify the source has 12n² triangles, 18n² edges and 6n²+2 vertices and record its hash.",
+      "Use a fresh part and a healthy unchanged control in the same target application version; record exact revision, version, units and source hash.",
+      "Import the generated cuboid as a graphics body and record the import mode.",
+      "Catalogue axes: facets, units, connectivity, normals, segmentation, tolerance and texture mapping. The source uses mm, one welded closed shell and outward normals, with no segments or texture except the explicit texture case. Later isolate untested axes; do not assume all combinations are supported.",
+      "Save source and observations with unique case IDs and hashes. Generate the checker image independently for the texture case; never use a vendor-saved donor as writer input."
+    ],
+    "controls": [
+      {
+        "name": "width",
+        "unit": "mm",
+        "min": 10,
+        "max": 60,
+        "default": 12,
+        "notes": "Proposed width w; depth=3w/4, height=w/2, corner at origin. Not a vendor limit."
+      },
+      {
+        "name": "divisions",
+        "unit": "integer per edge",
+        "min": 1,
+        "max": 12,
+        "default": 3,
+        "notes": "Proposed square subdivisions n per face edge, common vertices welded. Not a vendor limit."
+      }
+    ],
+    "examples": [
+      {
+        "id": "coarse-small",
+        "values": {
+          "width": 12,
+          "divisions": 3
+        },
+        "why_distinctive": "Small baseline with the coarsest proposed source."
+      },
+      {
+        "id": "medium",
+        "values": {
+          "width": 21,
+          "divisions": 5
+        },
+        "why_distinctive": "Intermediate dimensions and, where applicable, mesh density and operation setting."
+      },
+      {
+        "id": "large-fine",
+        "values": {
+          "width": 34,
+          "divisions": 8
+        },
+        "why_distinctive": "Larger dimensions and, where applicable, a finer mesh and higher operation setting."
+      }
+    ],
+    "holdout": {
+      "id": "independent-large",
+      "values": {
+        "width": 49,
+        "divisions": 11
+      },
+      "why_independent": "All held-out control values differ from every example and none is a midpoint of two example values. Reserve this case before inferring any rule."
+    },
+    "invalid": {
+      "id": "invalid-zero",
+      "values": {
+        "width": 12,
+        "divisions": 0
+      },
+      "why_invalid": "Zero subdivisions is outside the proposed range and cannot form the triangulated surface."
+    },
+    "expected_refusal": "Reject the invalid input with an observable error, invalid-geometry diagnostic or no created result; do not silently substitute degenerate or repaired success. The adjacent healthy control should create its result without an error. Actual refusal wording and timing are unverified.",
+    "saved_observations": [
+      "The visible graphics body should have the source bounds; record available tree, facet and measurement data without assuming solid semantics.",
+      "Record feature tree and body classification, selected references, placement, units, visibility, suppressibility and rebuild diagnostics against the healthy control; missing references, errors or a changed body type are failures.",
+      "Record source/result counts where available and revision-bound hashes, settings and observations. For closed solids record volume and centre of mass; otherwise mark not applicable, not zero."
+    ],
+    "reopened_observations": [
+      "Close and reopen in a fresh process between healthy controls; compare saved tree, reference identity, units, placement, body type, geometry and diagnostics. Missing or repaired bodies, changed metrics or an error differ from the healthy control.",
+      "Where supported compare persisted texture, normals and segments independently; report unavailable measurements explicitly."
+    ],
+    "driving_edit": [
+      "Change source width and update or reimport the graphics body; record whether a live link exists.",
+      "Record edited value, whether the original owner and selected references are retained, resulting geometry or an explicit inability to edit."
+    ],
+    "recompute": [
+      "Rebuild after the edit, measure the result and check tree diagnostics against the healthy control; stale geometry, broken references or errors are failures.",
+      "Suppress the operation or body if supported and rebuild; record changed state. Unsuppress and rebuild. If unsupported, record this limitation, not a pass."
+    ],
+    "restore": [
+      "Restore the original driving value or original source asset, rebuild, save and reopen.",
+      "Compare restored geometry, body classification, selected references and diagnostics with the baseline and healthy control; any residual deviation beyond a separately measured tolerance is a failure."
+    ],
+    "evidence": {
+      "measured": [],
+      "proposed": [
+        "All controls, values, actions, topology expectations, refusal behavior and measurements are proposed and unverified. No checked-in exact-scope recipe or exact-scope planning link was found; open PR 644/656 discovery and refill tooling do not themselves establish a mesh recipe.",
+        "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json family:mesh supplies the option axes, family:selection dependency and the same seven acceptance requirements for every subfeature; option domains are unverified.",
+        "Qualification also requires independent offline conversion without CAD runtime, vendor kernel, network or donor bytes; source and output hashes; target checks with controls; edit, recompute, restore, suppression and diagnostics. Bounded alpha and strict lossless qualification remain separate."
+      ]
+    },
+    "unresolved_questions": [
+      "Which format and import choices produce a graphics body rather than a mesh or solid?",
+      "Which counts, measurements, edits and suppression states are exposed?",
+      "API member unresolved; establish the supported UI route, legal option combinations and actual parameter limits before automation.",
+      "How are facets, connectivity, normals, units, segmentation, tolerance and texture mapping represented and preserved, including unsupported attributes?",
+      "Can suppression, driving edit, offline conversion and strict lossless native acceptance be demonstrated with independent held-out cases and healthy controls?"
+    ]
+  },
+  "family:mesh:mesh-brep-body": {
+    "status": "unverified",
+    "name": "Mesh BREP body",
+    "prerequisites": [
+      "family:selection"
+    ],
+    "setup": [
+      "Independently generate a closed cuboid at the origin, width w, depth 3w/4 and height w/2. Subdivide each face into an n by n grid, split every square along one local diagonal, weld shared vertices, and orient all triangles outward. Verify the source has 12n² triangles, 18n² edges and 6n²+2 vertices and record its hash.",
+      "Use a fresh part and a healthy unchanged control in the same target application version; record exact revision, version, units and source hash.",
+      "Import the generated cuboid using the mesh BREP body option and record import choices.",
+      "Catalogue axes: facets, units, connectivity, normals, segmentation, tolerance and texture mapping. The source uses mm, one welded closed shell and outward normals, with no segments or texture except the explicit texture case. Later isolate untested axes; do not assume all combinations are supported.",
+      "Save source and observations with unique case IDs and hashes. Generate the checker image independently for the texture case; never use a vendor-saved donor as writer input."
+    ],
+    "controls": [
+      {
+        "name": "width",
+        "unit": "mm",
+        "min": 10,
+        "max": 60,
+        "default": 12,
+        "notes": "Proposed width w; depth=3w/4, height=w/2, corner at origin. Not a vendor limit."
+      },
+      {
+        "name": "divisions",
+        "unit": "integer per edge",
+        "min": 1,
+        "max": 12,
+        "default": 3,
+        "notes": "Proposed square subdivisions n per face edge, common vertices welded. Not a vendor limit."
+      }
+    ],
+    "examples": [
+      {
+        "id": "coarse-small",
+        "values": {
+          "width": 12,
+          "divisions": 3
+        },
+        "why_distinctive": "Small baseline with the coarsest proposed source."
+      },
+      {
+        "id": "medium",
+        "values": {
+          "width": 21,
+          "divisions": 5
+        },
+        "why_distinctive": "Intermediate dimensions and, where applicable, mesh density and operation setting."
+      },
+      {
+        "id": "large-fine",
+        "values": {
+          "width": 34,
+          "divisions": 8
+        },
+        "why_distinctive": "Larger dimensions and, where applicable, a finer mesh and higher operation setting."
+      }
+    ],
+    "holdout": {
+      "id": "independent-large",
+      "values": {
+        "width": 49,
+        "divisions": 11
+      },
+      "why_independent": "All held-out control values differ from every example and none is a midpoint of two example values. Reserve this case before inferring any rule."
+    },
+    "invalid": {
+      "id": "invalid-zero",
+      "values": {
+        "width": 12,
+        "divisions": 0
+      },
+      "why_invalid": "Zero subdivisions is outside the proposed range and cannot form the triangulated surface."
+    },
+    "expected_refusal": "Reject the invalid input with an observable error, invalid-geometry diagnostic or no created result; do not silently substitute degenerate or repaired success. The adjacent healthy control should create its result without an error. Actual refusal wording and timing are unverified.",
+    "saved_observations": [
+      "The body should be classified as mesh BREP, selectable, and have the source bounds; record available face, facet and shell counts.",
+      "Record feature tree and body classification, selected references, placement, units, visibility, suppressibility and rebuild diagnostics against the healthy control; missing references, errors or a changed body type are failures.",
+      "Record source/result counts where available and revision-bound hashes, settings and observations. For closed solids record volume and centre of mass; otherwise mark not applicable, not zero."
+    ],
+    "reopened_observations": [
+      "Close and reopen in a fresh process between healthy controls; compare saved tree, reference identity, units, placement, body type, geometry and diagnostics. Missing or repaired bodies, changed metrics or an error differ from the healthy control.",
+      "Where supported compare persisted texture, normals and segments independently; report unavailable measurements explicitly."
+    ],
+    "driving_edit": [
+      "Change source width and update or reimport the mesh BREP, recording whether the edit is associative.",
+      "Record edited value, whether the original owner and selected references are retained, resulting geometry or an explicit inability to edit."
+    ],
+    "recompute": [
+      "Rebuild after the edit, measure the result and check tree diagnostics against the healthy control; stale geometry, broken references or errors are failures.",
+      "Suppress the operation or body if supported and rebuild; record changed state. Unsuppress and rebuild. If unsupported, record this limitation, not a pass."
+    ],
+    "restore": [
+      "Restore the original driving value or original source asset, rebuild, save and reopen.",
+      "Compare restored geometry, body classification, selected references and diagnostics with the baseline and healthy control; any residual deviation beyond a separately measured tolerance is a failure."
+    ],
+    "evidence": {
+      "measured": [],
+      "proposed": [
+        "All controls, values, actions, topology expectations, refusal behavior and measurements are proposed and unverified. No checked-in exact-scope recipe or exact-scope planning link was found; open PR 644/656 discovery and refill tooling do not themselves establish a mesh recipe.",
+        "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json family:mesh supplies the option axes, family:selection dependency and the same seven acceptance requirements for every subfeature; option domains are unverified.",
+        "Qualification also requires independent offline conversion without CAD runtime, vendor kernel, network or donor bytes; source and output hashes; target checks with controls; edit, recompute, restore, suppression and diagnostics. Bounded alpha and strict lossless qualification remain separate."
+      ]
+    },
+    "unresolved_questions": [
+      "What import mode, facet limits and topology yield a mesh BREP rather than a graphics or standard BREP body?",
+      "Are source edits and face selections retained across reimport?",
+      "API member unresolved; establish the supported UI route, legal option combinations and actual parameter limits before automation.",
+      "How are facets, connectivity, normals, units, segmentation, tolerance and texture mapping represented and preserved, including unsupported attributes?",
+      "Can suppression, driving edit, offline conversion and strict lossless native acceptance be demonstrated with independent held-out cases and healthy controls?"
+    ]
+  },
+  "family:mesh:hybrid-body": {
+    "status": "unverified",
+    "name": "Hybrid body",
+    "prerequisites": [
+      "family:selection"
+    ],
+    "setup": [
+      "Independently generate a closed cuboid at the origin, width w, depth 3w/4 and height w/2. Subdivide each face into an n by n grid, split every square along one local diagonal, weld shared vertices, and orient all triangles outward. Verify the source has 12n² triangles, 18n² edges and 6n²+2 vertices and record its hash.",
+      "Use a fresh part and a healthy unchanged control in the same target application version; record exact revision, version, units and source hash.",
+      "Create the generated cuboid as a mesh BREP; add an analytic cylindrical boss on its top face, centred at (w/2, 3w/8), with diameter w/4 and height w/8. Record the operation and body classification.",
+      "Catalogue axes: facets, units, connectivity, normals, segmentation, tolerance and texture mapping. The source uses mm, one welded closed shell and outward normals, with no segments or texture except the explicit texture case. Later isolate untested axes; do not assume all combinations are supported.",
+      "Save source and observations with unique case IDs and hashes. Generate the checker image independently for the texture case; never use a vendor-saved donor as writer input."
+    ],
+    "controls": [
+      {
+        "name": "width",
+        "unit": "mm",
+        "min": 10,
+        "max": 60,
+        "default": 12,
+        "notes": "Proposed width w; depth=3w/4, height=w/2, corner at origin. Not a vendor limit."
+      },
+      {
+        "name": "divisions",
+        "unit": "integer per edge",
+        "min": 1,
+        "max": 12,
+        "default": 3,
+        "notes": "Proposed square subdivisions n per face edge, common vertices welded. Not a vendor limit."
+      }
+    ],
+    "examples": [
+      {
+        "id": "coarse-small",
+        "values": {
+          "width": 12,
+          "divisions": 3
+        },
+        "why_distinctive": "Small baseline with the coarsest proposed source."
+      },
+      {
+        "id": "medium",
+        "values": {
+          "width": 21,
+          "divisions": 5
+        },
+        "why_distinctive": "Intermediate dimensions and, where applicable, mesh density and operation setting."
+      },
+      {
+        "id": "large-fine",
+        "values": {
+          "width": 34,
+          "divisions": 8
+        },
+        "why_distinctive": "Larger dimensions and, where applicable, a finer mesh and higher operation setting."
+      }
+    ],
+    "holdout": {
+      "id": "independent-large",
+      "values": {
+        "width": 49,
+        "divisions": 11
+      },
+      "why_independent": "All held-out control values differ from every example and none is a midpoint of two example values. Reserve this case before inferring any rule."
+    },
+    "invalid": {
+      "id": "invalid-zero",
+      "values": {
+        "width": 12,
+        "divisions": 0
+      },
+      "why_invalid": "Zero subdivisions is outside the proposed range and cannot form the triangulated surface."
+    },
+    "expected_refusal": "Reject the invalid input with an observable error, invalid-geometry diagnostic or no created result; do not silently substitute degenerate or repaired success. The adjacent healthy control should create its result without an error. Actual refusal wording and timing are unverified.",
+    "saved_observations": [
+      "The proposed hybrid should expose both the faceted seed and analytic boss; measure bounds and, if closed, volume and inspect the join.",
+      "Record feature tree and body classification, selected references, placement, units, visibility, suppressibility and rebuild diagnostics against the healthy control; missing references, errors or a changed body type are failures.",
+      "Record source/result counts where available and revision-bound hashes, settings and observations. For closed solids record volume and centre of mass; otherwise mark not applicable, not zero."
+    ],
+    "reopened_observations": [
+      "Close and reopen in a fresh process between healthy controls; compare saved tree, reference identity, units, placement, body type, geometry and diagnostics. Missing or repaired bodies, changed metrics or an error differ from the healthy control.",
+      "Where supported compare persisted texture, normals and segments independently; report unavailable measurements explicitly."
+    ],
+    "driving_edit": [
+      "Edit the boss diameter from w/4 to w/3 while leaving height at w/8.",
+      "Record edited value, whether the original owner and selected references are retained, resulting geometry or an explicit inability to edit."
+    ],
+    "recompute": [
+      "Rebuild after the edit, measure the result and check tree diagnostics against the healthy control; stale geometry, broken references or errors are failures.",
+      "Suppress the operation or body if supported and rebuild; record changed state. Unsuppress and rebuild. If unsupported, record this limitation, not a pass."
+    ],
+    "restore": [
+      "Restore the original driving value or original source asset, rebuild, save and reopen.",
+      "Compare restored geometry, body classification, selected references and diagnostics with the baseline and healthy control; any residual deviation beyond a separately measured tolerance is a failure."
+    ],
+    "evidence": {
+      "measured": [],
+      "proposed": [
+        "All controls, values, actions, topology expectations, refusal behavior and measurements are proposed and unverified. No checked-in exact-scope recipe or exact-scope planning link was found; open PR 644/656 discovery and refill tooling do not themselves establish a mesh recipe.",
+        "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json family:mesh supplies the option axes, family:selection dependency and the same seven acceptance requirements for every subfeature; option domains are unverified.",
+        "Qualification also requires independent offline conversion without CAD runtime, vendor kernel, network or donor bytes; source and output hashes; target checks with controls; edit, recompute, restore, suppression and diagnostics. Bounded alpha and strict lossless qualification remain separate."
+      ]
+    },
+    "unresolved_questions": [
+      "Which mesh BREP and analytic operation genuinely create one hybrid body and are those face selections supported?",
+      "Does the hybrid retain an editable boss and connected join on save and reopen?",
+      "API member unresolved; establish the supported UI route, legal option combinations and actual parameter limits before automation.",
+      "How are facets, connectivity, normals, units, segmentation, tolerance and texture mapping represented and preserved, including unsupported attributes?",
+      "Can suppression, driving edit, offline conversion and strict lossless native acceptance be demonstrated with independent held-out cases and healthy controls?"
+    ]
+  },
+  "family:mesh:convert-to-mesh-body": {
+    "status": "unverified",
+    "name": "Convert to mesh body",
+    "prerequisites": [
+      "family:selection"
+    ],
+    "setup": [
+      "Create a dimensioned analytic cuboid at the origin, width w, depth 3w/4 and height w/2.",
+      "Use a fresh part and a healthy unchanged control in the same target application version; record exact revision, version, units and source hash.",
+      "Create the analytic cuboid and select it for conversion to a mesh body using the proposed tolerance control.",
+      "Catalogue axes: facets, units, connectivity, normals, segmentation, tolerance and texture mapping. The source uses mm, one welded closed shell and outward normals, with no segments or texture except the explicit texture case. Later isolate untested axes; do not assume all combinations are supported.",
+      "Save source and observations with unique case IDs and hashes. Generate the checker image independently for the texture case; never use a vendor-saved donor as writer input."
+    ],
+    "controls": [
+      {
+        "name": "width",
+        "unit": "mm",
+        "min": 10,
+        "max": 60,
+        "default": 12,
+        "notes": "Proposed width w; depth=3w/4, height=w/2, corner at origin. Not a vendor limit."
+      },
+      {
+        "name": "tolerance",
+        "unit": "mm",
+        "min": 0.05,
+        "max": 0.5,
+        "default": 0.1,
+        "notes": "Proposed experimental range and logical control, not established native limits or an assured UI control."
+      }
+    ],
+    "examples": [
+      {
+        "id": "coarse-small",
+        "values": {
+          "width": 12,
+          "tolerance": 0.1
+        },
+        "why_distinctive": "Small baseline with the coarsest proposed source."
+      },
+      {
+        "id": "medium",
+        "values": {
+          "width": 21,
+          "tolerance": 0.25
+        },
+        "why_distinctive": "Intermediate dimensions and, where applicable, mesh density and operation setting."
+      },
+      {
+        "id": "large-fine",
+        "values": {
+          "width": 34,
+          "tolerance": 0.4
+        },
+        "why_distinctive": "Larger dimensions and, where applicable, a finer mesh and higher operation setting."
+      }
+    ],
+    "holdout": {
+      "id": "independent-large",
+      "values": {
+        "width": 49,
+        "tolerance": 0.17
+      },
+      "why_independent": "All held-out control values differ from every example and none is a midpoint of two example values. Reserve this case before inferring any rule."
+    },
+    "invalid": {
+      "id": "invalid-zero",
+      "values": {
+        "width": 0,
+        "tolerance": 0.1
+      },
+      "why_invalid": "Zero width is outside the proposed range and cannot define a nondegenerate solid."
+    },
+    "expected_refusal": "Reject the invalid input with an observable error, invalid-geometry diagnostic or no created result; do not silently substitute degenerate or repaired success. The adjacent healthy control should create its result without an error. Actual refusal wording and timing are unverified.",
+    "saved_observations": [
+      "The result should be classified as a mesh body with the source bounds and one closed shell; record actual facet count and deviation without assuming a particular tessellation.",
+      "Record feature tree and body classification, selected references, placement, units, visibility, suppressibility and rebuild diagnostics against the healthy control; missing references, errors or a changed body type are failures.",
+      "Record source/result counts where available and revision-bound hashes, settings and observations. For closed solids record volume and centre of mass; otherwise mark not applicable, not zero."
+    ],
+    "reopened_observations": [
+      "Close and reopen in a fresh process between healthy controls; compare saved tree, reference identity, units, placement, body type, geometry and diagnostics. Missing or repaired bodies, changed metrics or an error differ from the healthy control.",
+      "Where supported compare persisted texture, normals and segments independently; report unavailable measurements explicitly."
+    ],
+    "driving_edit": [
+      "Edit the source cuboid width upward by 10 percent, then rebuild; if the source is consumed or the relationship not live, record the limitation.",
+      "Record edited value, whether the original owner and selected references are retained, resulting geometry or an explicit inability to edit."
+    ],
+    "recompute": [
+      "Rebuild after the edit, measure the result and check tree diagnostics against the healthy control; stale geometry, broken references or errors are failures.",
+      "Suppress the operation or body if supported and rebuild; record changed state. Unsuppress and rebuild. If unsupported, record this limitation, not a pass."
+    ],
+    "restore": [
+      "Restore the original driving value or original source asset, rebuild, save and reopen.",
+      "Compare restored geometry, body classification, selected references and diagnostics with the baseline and healthy control; any residual deviation beyond a separately measured tolerance is a failure."
+    ],
+    "evidence": {
+      "measured": [],
+      "proposed": [
+        "All controls, values, actions, topology expectations, refusal behavior and measurements are proposed and unverified. No checked-in exact-scope recipe or exact-scope planning link was found; open PR 644/656 discovery and refill tooling do not themselves establish a mesh recipe.",
+        "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json family:mesh supplies the option axes, family:selection dependency and the same seven acceptance requirements for every subfeature; option domains are unverified.",
+        "Qualification also requires independent offline conversion without CAD runtime, vendor kernel, network or donor bytes; source and output hashes; target checks with controls; edit, recompute, restore, suppression and diagnostics. Bounded alpha and strict lossless qualification remain separate."
+      ]
+    },
+    "unresolved_questions": [
+      "Which conversion UI and tessellation parameters exist, and is a length tolerance meaningful here?",
+      "Is the analytic source retained as a live parent and can suppression and restoration be exercised?",
+      "API member unresolved; establish the supported UI route, legal option combinations and actual parameter limits before automation.",
+      "How are facets, connectivity, normals, units, segmentation, tolerance and texture mapping represented and preserved, including unsupported attributes?",
+      "Can suppression, driving edit, offline conversion and strict lossless native acceptance be demonstrated with independent held-out cases and healthy controls?"
+    ]
+  },
+  "family:mesh:segment-mesh": {
+    "status": "unverified",
+    "name": "Segment mesh",
+    "prerequisites": [
+      "family:selection"
+    ],
+    "setup": [
+      "Independently generate a closed cuboid at the origin, width w, depth 3w/4 and height w/2. Subdivide each face into an n by n grid, split every square along one local diagonal, weld shared vertices, and orient all triangles outward. Verify the source has 12n² triangles, 18n² edges and 6n²+2 vertices and record its hash.",
+      "Use a fresh part and a healthy unchanged control in the same target application version; record exact revision, version, units and source hash.",
+      "Import the cuboid as a suitable mesh body; select its connected top and side facets and use mesh segmentation with the proposed threshold.",
+      "Catalogue axes: facets, units, connectivity, normals, segmentation, tolerance and texture mapping. The source uses mm, one welded closed shell and outward normals, with no segments or texture except the explicit texture case. Later isolate untested axes; do not assume all combinations are supported.",
+      "Save source and observations with unique case IDs and hashes. Generate the checker image independently for the texture case; never use a vendor-saved donor as writer input."
+    ],
+    "controls": [
+      {
+        "name": "width",
+        "unit": "mm",
+        "min": 10,
+        "max": 60,
+        "default": 12,
+        "notes": "Proposed width w; depth=3w/4, height=w/2, corner at origin. Not a vendor limit."
+      },
+      {
+        "name": "divisions",
+        "unit": "integer per edge",
+        "min": 1,
+        "max": 12,
+        "default": 3,
+        "notes": "Proposed square subdivisions n per face edge, common vertices welded. Not a vendor limit."
+      },
+      {
+        "name": "threshold",
+        "unit": "degree",
+        "min": 5,
+        "max": 85,
+        "default": 15,
+        "notes": "Proposed experimental range and logical control, not established native limits or an assured UI control."
+      }
+    ],
+    "examples": [
+      {
+        "id": "coarse-small",
+        "values": {
+          "width": 12,
+          "divisions": 3,
+          "threshold": 15
+        },
+        "why_distinctive": "Small baseline with the coarsest proposed source."
+      },
+      {
+        "id": "medium",
+        "values": {
+          "width": 21,
+          "divisions": 5,
+          "threshold": 35
+        },
+        "why_distinctive": "Intermediate dimensions and, where applicable, mesh density and operation setting."
+      },
+      {
+        "id": "large-fine",
+        "values": {
+          "width": 34,
+          "divisions": 8,
+          "threshold": 70
+        },
+        "why_distinctive": "Larger dimensions and, where applicable, a finer mesh and higher operation setting."
+      }
+    ],
+    "holdout": {
+      "id": "independent-large",
+      "values": {
+        "width": 49,
+        "divisions": 11,
+        "threshold": 53
+      },
+      "why_independent": "All held-out control values differ from every example and none is a midpoint of two example values. Reserve this case before inferring any rule."
+    },
+    "invalid": {
+      "id": "invalid-zero",
+      "values": {
+        "width": 12,
+        "divisions": 0,
+        "threshold": 15
+      },
+      "why_invalid": "Zero subdivisions is outside the proposed range and cannot form the triangulated surface."
+    },
+    "expected_refusal": "Reject the invalid input with an observable error, invalid-geometry diagnostic or no created result; do not silently substitute degenerate or repaired success. The adjacent healthy control should create its result without an error. Actual refusal wording and timing are unverified.",
+    "saved_observations": [
+      "Record segment count, membership, colour or selectable boundaries and compare the top/side seam to the seed. Bounds and connectivity should remain unchanged unless the operation reports otherwise.",
+      "Record feature tree and body classification, selected references, placement, units, visibility, suppressibility and rebuild diagnostics against the healthy control; missing references, errors or a changed body type are failures.",
+      "Record source/result counts where available and revision-bound hashes, settings and observations. For closed solids record volume and centre of mass; otherwise mark not applicable, not zero."
+    ],
+    "reopened_observations": [
+      "Close and reopen in a fresh process between healthy controls; compare saved tree, reference identity, units, placement, body type, geometry and diagnostics. Missing or repaired bodies, changed metrics or an error differ from the healthy control.",
+      "Where supported compare persisted texture, normals and segments independently; report unavailable measurements explicitly."
+    ],
+    "driving_edit": [
+      "Edit the proposed segmentation angle to 55 degrees and rebuild, recording segment membership before and after.",
+      "Record edited value, whether the original owner and selected references are retained, resulting geometry or an explicit inability to edit."
+    ],
+    "recompute": [
+      "Rebuild after the edit, measure the result and check tree diagnostics against the healthy control; stale geometry, broken references or errors are failures.",
+      "Suppress the operation or body if supported and rebuild; record changed state. Unsuppress and rebuild. If unsupported, record this limitation, not a pass."
+    ],
+    "restore": [
+      "Restore the original driving value or original source asset, rebuild, save and reopen.",
+      "Compare restored geometry, body classification, selected references and diagnostics with the baseline and healthy control; any residual deviation beyond a separately measured tolerance is a failure."
+    ],
+    "evidence": {
+      "measured": [],
+      "proposed": [
+        "All controls, values, actions, topology expectations, refusal behavior and measurements are proposed and unverified. No checked-in exact-scope recipe or exact-scope planning link was found; open PR 644/656 discovery and refill tooling do not themselves establish a mesh recipe.",
+        "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json family:mesh supplies the option axes, family:selection dependency and the same seven acceptance requirements for every subfeature; option domains are unverified.",
+        "Qualification also requires independent offline conversion without CAD runtime, vendor kernel, network or donor bytes; source and output hashes; target checks with controls; edit, recompute, restore, suppression and diagnostics. Bounded alpha and strict lossless qualification remain separate."
+      ]
+    },
+    "unresolved_questions": [
+      "Does segmentation expose an angle threshold and persistent segment identities, or require another selection mechanism?",
+      "Do boundaries, normals and texture attributes survive segmentation and reopen?",
+      "API member unresolved; establish the supported UI route, legal option combinations and actual parameter limits before automation.",
+      "How are facets, connectivity, normals, units, segmentation, tolerance and texture mapping represented and preserved, including unsupported attributes?",
+      "Can suppression, driving edit, offline conversion and strict lossless native acceptance be demonstrated with independent held-out cases and healthy controls?"
+    ]
+  },
+  "family:mesh:decimate-mesh": {
+    "status": "unverified",
+    "name": "Decimate mesh",
+    "prerequisites": [
+      "family:selection"
+    ],
+    "setup": [
+      "Independently generate a closed cuboid at the origin, width w, depth 3w/4 and height w/2. Subdivide each face into an n by n grid, split every square along one local diagonal, weld shared vertices, and orient all triangles outward. Verify the source has 12n² triangles, 18n² edges and 6n²+2 vertices and record its hash.",
+      "Use a fresh part and a healthy unchanged control in the same target application version; record exact revision, version, units and source hash.",
+      "Import the cuboid as a suitable mesh body; select it and request the stated percentage reduction in facet count.",
+      "Catalogue axes: facets, units, connectivity, normals, segmentation, tolerance and texture mapping. The source uses mm, one welded closed shell and outward normals, with no segments or texture except the explicit texture case. Later isolate untested axes; do not assume all combinations are supported.",
+      "Save source and observations with unique case IDs and hashes. Generate the checker image independently for the texture case; never use a vendor-saved donor as writer input."
+    ],
+    "controls": [
+      {
+        "name": "width",
+        "unit": "mm",
+        "min": 10,
+        "max": 60,
+        "default": 12,
+        "notes": "Proposed width w; depth=3w/4, height=w/2, corner at origin. Not a vendor limit."
+      },
+      {
+        "name": "divisions",
+        "unit": "integer per edge",
+        "min": 1,
+        "max": 12,
+        "default": 3,
+        "notes": "Proposed square subdivisions n per face edge, common vertices welded. Not a vendor limit."
+      },
+      {
+        "name": "reduction",
+        "unit": "percent",
+        "min": 5,
+        "max": 75,
+        "default": 15,
+        "notes": "Proposed experimental range and logical control, not established native limits or an assured UI control."
+      }
+    ],
+    "examples": [
+      {
+        "id": "coarse-small",
+        "values": {
+          "width": 12,
+          "divisions": 3,
+          "reduction": 15
+        },
+        "why_distinctive": "Small baseline with the coarsest proposed source."
+      },
+      {
+        "id": "medium",
+        "values": {
+          "width": 21,
+          "divisions": 5,
+          "reduction": 30
+        },
+        "why_distinctive": "Intermediate dimensions and, where applicable, mesh density and operation setting."
+      },
+      {
+        "id": "large-fine",
+        "values": {
+          "width": 34,
+          "divisions": 8,
+          "reduction": 65
+        },
+        "why_distinctive": "Larger dimensions and, where applicable, a finer mesh and higher operation setting."
+      }
+    ],
+    "holdout": {
+      "id": "independent-large",
+      "values": {
+        "width": 49,
+        "divisions": 11,
+        "reduction": 47
+      },
+      "why_independent": "All held-out control values differ from every example and none is a midpoint of two example values. Reserve this case before inferring any rule."
+    },
+    "invalid": {
+      "id": "invalid-zero",
+      "values": {
+        "width": 12,
+        "divisions": 0,
+        "reduction": 15
+      },
+      "why_invalid": "Zero subdivisions is outside the proposed range and cannot form the triangulated surface."
+    },
+    "expected_refusal": "Reject the invalid input with an observable error, invalid-geometry diagnostic or no created result; do not silently substitute degenerate or repaired success. The adjacent healthy control should create its result without an error. Actual refusal wording and timing are unverified.",
+    "saved_observations": [
+      "Record source and result facet counts and achieved reduction, bounds, connected shells and maximum surface deviation; expect fewer facets without an unreported open shell.",
+      "Record feature tree and body classification, selected references, placement, units, visibility, suppressibility and rebuild diagnostics against the healthy control; missing references, errors or a changed body type are failures.",
+      "Record source/result counts where available and revision-bound hashes, settings and observations. For closed solids record volume and centre of mass; otherwise mark not applicable, not zero."
+    ],
+    "reopened_observations": [
+      "Close and reopen in a fresh process between healthy controls; compare saved tree, reference identity, units, placement, body type, geometry and diagnostics. Missing or repaired bodies, changed metrics or an error differ from the healthy control.",
+      "Where supported compare persisted texture, normals and segments independently; report unavailable measurements explicitly."
+    ],
+    "driving_edit": [
+      "Edit requested reduction to 45 percent and rebuild, recording requested and achieved counts.",
+      "Record edited value, whether the original owner and selected references are retained, resulting geometry or an explicit inability to edit."
+    ],
+    "recompute": [
+      "Rebuild after the edit, measure the result and check tree diagnostics against the healthy control; stale geometry, broken references or errors are failures.",
+      "Suppress the operation or body if supported and rebuild; record changed state. Unsuppress and rebuild. If unsupported, record this limitation, not a pass."
+    ],
+    "restore": [
+      "Restore the original driving value or original source asset, rebuild, save and reopen.",
+      "Compare restored geometry, body classification, selected references and diagnostics with the baseline and healthy control; any residual deviation beyond a separately measured tolerance is a failure."
+    ],
+    "evidence": {
+      "measured": [],
+      "proposed": [
+        "All controls, values, actions, topology expectations, refusal behavior and measurements are proposed and unverified. No checked-in exact-scope recipe or exact-scope planning link was found; open PR 644/656 discovery and refill tooling do not themselves establish a mesh recipe.",
+        "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json family:mesh supplies the option axes, family:selection dependency and the same seven acceptance requirements for every subfeature; option domains are unverified.",
+        "Qualification also requires independent offline conversion without CAD runtime, vendor kernel, network or donor bytes; source and output hashes; target checks with controls; edit, recompute, restore, suppression and diagnostics. Bounded alpha and strict lossless qualification remain separate."
+      ]
+    },
+    "unresolved_questions": [
+      "Is percentage reduction exposed and does it mean removed or retained facets?",
+      "What facet minimum, topology, deviation and attribute-preservation constraints apply?",
+      "API member unresolved; establish the supported UI route, legal option combinations and actual parameter limits before automation.",
+      "How are facets, connectivity, normals, units, segmentation, tolerance and texture mapping represented and preserved, including unsupported attributes?",
+      "Can suppression, driving edit, offline conversion and strict lossless native acceptance be demonstrated with independent held-out cases and healthy controls?"
+    ]
+  },
+  "family:mesh:convert-mesh-to-standard-brep": {
+    "status": "unverified",
+    "name": "Convert mesh to standard BREP",
+    "prerequisites": [
+      "family:selection"
+    ],
+    "setup": [
+      "Independently generate a closed cuboid at the origin, width w, depth 3w/4 and height w/2. Subdivide each face into an n by n grid, split every square along one local diagonal, weld shared vertices, and orient all triangles outward. Verify the source has 12n² triangles, 18n² edges and 6n²+2 vertices and record its hash.",
+      "Use a fresh part and a healthy unchanged control in the same target application version; record exact revision, version, units and source hash.",
+      "Import the cuboid as mesh BREP; select the closed mesh and invoke conversion to standard BREP, recording fitting and tolerance options.",
+      "Catalogue axes: facets, units, connectivity, normals, segmentation, tolerance and texture mapping. The source uses mm, one welded closed shell and outward normals, with no segments or texture except the explicit texture case. Later isolate untested axes; do not assume all combinations are supported.",
+      "Save source and observations with unique case IDs and hashes. Generate the checker image independently for the texture case; never use a vendor-saved donor as writer input."
+    ],
+    "controls": [
+      {
+        "name": "width",
+        "unit": "mm",
+        "min": 10,
+        "max": 60,
+        "default": 12,
+        "notes": "Proposed width w; depth=3w/4, height=w/2, corner at origin. Not a vendor limit."
+      },
+      {
+        "name": "divisions",
+        "unit": "integer per edge",
+        "min": 1,
+        "max": 12,
+        "default": 3,
+        "notes": "Proposed square subdivisions n per face edge, common vertices welded. Not a vendor limit."
+      }
+    ],
+    "examples": [
+      {
+        "id": "coarse-small",
+        "values": {
+          "width": 12,
+          "divisions": 3
+        },
+        "why_distinctive": "Small baseline with the coarsest proposed source."
+      },
+      {
+        "id": "medium",
+        "values": {
+          "width": 21,
+          "divisions": 5
+        },
+        "why_distinctive": "Intermediate dimensions and, where applicable, mesh density and operation setting."
+      },
+      {
+        "id": "large-fine",
+        "values": {
+          "width": 34,
+          "divisions": 8
+        },
+        "why_distinctive": "Larger dimensions and, where applicable, a finer mesh and higher operation setting."
+      }
+    ],
+    "holdout": {
+      "id": "independent-large",
+      "values": {
+        "width": 49,
+        "divisions": 11
+      },
+      "why_independent": "All held-out control values differ from every example and none is a midpoint of two example values. Reserve this case before inferring any rule."
+    },
+    "invalid": {
+      "id": "invalid-zero",
+      "values": {
+        "width": 12,
+        "divisions": 0
+      },
+      "why_invalid": "Zero subdivisions is outside the proposed range and cannot form the triangulated surface."
+    },
+    "expected_refusal": "Reject the invalid input with an observable error, invalid-geometry diagnostic or no created result; do not silently substitute degenerate or repaired success. The adjacent healthy control should create its result without an error. Actual refusal wording and timing are unverified.",
+    "saved_observations": [
+      "The standard BREP should have the seed bounds and closed volume 3w³/8; record face count and deviation because planar-face grouping is unknown.",
+      "Record feature tree and body classification, selected references, placement, units, visibility, suppressibility and rebuild diagnostics against the healthy control; missing references, errors or a changed body type are failures.",
+      "Record source/result counts where available and revision-bound hashes, settings and observations. For closed solids record volume and centre of mass; otherwise mark not applicable, not zero."
+    ],
+    "reopened_observations": [
+      "Close and reopen in a fresh process between healthy controls; compare saved tree, reference identity, units, placement, body type, geometry and diagnostics. Missing or repaired bodies, changed metrics or an error differ from the healthy control.",
+      "Where supported compare persisted texture, normals and segments independently; report unavailable measurements explicitly."
+    ],
+    "driving_edit": [
+      "Change source mesh width and update it, then rebuild conversion; report if reimport breaks the live edit.",
+      "Record edited value, whether the original owner and selected references are retained, resulting geometry or an explicit inability to edit."
+    ],
+    "recompute": [
+      "Rebuild after the edit, measure the result and check tree diagnostics against the healthy control; stale geometry, broken references or errors are failures.",
+      "Suppress the operation or body if supported and rebuild; record changed state. Unsuppress and rebuild. If unsupported, record this limitation, not a pass."
+    ],
+    "restore": [
+      "Restore the original driving value or original source asset, rebuild, save and reopen.",
+      "Compare restored geometry, body classification, selected references and diagnostics with the baseline and healthy control; any residual deviation beyond a separately measured tolerance is a failure."
+    ],
+    "evidence": {
+      "measured": [],
+      "proposed": [
+        "All controls, values, actions, topology expectations, refusal behavior and measurements are proposed and unverified. No checked-in exact-scope recipe or exact-scope planning link was found; open PR 644/656 discovery and refill tooling do not themselves establish a mesh recipe.",
+        "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json family:mesh supplies the option axes, family:selection dependency and the same seven acceptance requirements for every subfeature; option domains are unverified.",
+        "Qualification also requires independent offline conversion without CAD runtime, vendor kernel, network or donor bytes; source and output hashes; target checks with controls; edit, recompute, restore, suppression and diagnostics. Bounded alpha and strict lossless qualification remain separate."
+      ]
+    },
+    "unresolved_questions": [
+      "Which conversion route accepts this mesh and what topology and facet limits apply?",
+      "Are coplanar triangles merged and is the conversion relationship live after reimport?",
+      "API member unresolved; establish the supported UI route, legal option combinations and actual parameter limits before automation.",
+      "How are facets, connectivity, normals, units, segmentation, tolerance and texture mapping represented and preserved, including unsupported attributes?",
+      "Can suppression, driving edit, offline conversion and strict lossless native acceptance be demonstrated with independent held-out cases and healthy controls?"
+    ]
+  },
+  "family:mesh:surface-from-mesh": {
+    "status": "unverified",
+    "name": "Surface from mesh",
+    "prerequisites": [
+      "family:selection"
+    ],
+    "setup": [
+      "Independently generate a closed cuboid at the origin, width w, depth 3w/4 and height w/2. Subdivide each face into an n by n grid, split every square along one local diagonal, weld shared vertices, and orient all triangles outward. Verify the source has 12n² triangles, 18n² edges and 6n²+2 vertices and record its hash.",
+      "Use a fresh part and a healthy unchanged control in the same target application version; record exact revision, version, units and source hash.",
+      "Import the cuboid as mesh BREP; select only all top-plane facets and create a planar surface from that patch.",
+      "Catalogue axes: facets, units, connectivity, normals, segmentation, tolerance and texture mapping. The source uses mm, one welded closed shell and outward normals, with no segments or texture except the explicit texture case. Later isolate untested axes; do not assume all combinations are supported.",
+      "Save source and observations with unique case IDs and hashes. Generate the checker image independently for the texture case; never use a vendor-saved donor as writer input."
+    ],
+    "controls": [
+      {
+        "name": "width",
+        "unit": "mm",
+        "min": 10,
+        "max": 60,
+        "default": 12,
+        "notes": "Proposed width w; depth=3w/4, height=w/2, corner at origin. Not a vendor limit."
+      },
+      {
+        "name": "divisions",
+        "unit": "integer per edge",
+        "min": 1,
+        "max": 12,
+        "default": 3,
+        "notes": "Proposed square subdivisions n per face edge, common vertices welded. Not a vendor limit."
+      }
+    ],
+    "examples": [
+      {
+        "id": "coarse-small",
+        "values": {
+          "width": 12,
+          "divisions": 3
+        },
+        "why_distinctive": "Small baseline with the coarsest proposed source."
+      },
+      {
+        "id": "medium",
+        "values": {
+          "width": 21,
+          "divisions": 5
+        },
+        "why_distinctive": "Intermediate dimensions and, where applicable, mesh density and operation setting."
+      },
+      {
+        "id": "large-fine",
+        "values": {
+          "width": 34,
+          "divisions": 8
+        },
+        "why_distinctive": "Larger dimensions and, where applicable, a finer mesh and higher operation setting."
+      }
+    ],
+    "holdout": {
+      "id": "independent-large",
+      "values": {
+        "width": 49,
+        "divisions": 11
+      },
+      "why_independent": "All held-out control values differ from every example and none is a midpoint of two example values. Reserve this case before inferring any rule."
+    },
+    "invalid": {
+      "id": "invalid-zero",
+      "values": {
+        "width": 12,
+        "divisions": 0
+      },
+      "why_invalid": "Zero subdivisions is outside the proposed range and cannot form the triangulated surface."
+    },
+    "expected_refusal": "Reject the invalid input with an observable error, invalid-geometry diagnostic or no created result; do not silently substitute degenerate or repaired success. The adjacent healthy control should create its result without an error. Actual refusal wording and timing are unverified.",
+    "saved_observations": [
+      "The created surface should have area 3w²/4, a rectangular boundary and lie at z=w/2; record whether the seed remains and the surface is a distinct body.",
+      "Record feature tree and body classification, selected references, placement, units, visibility, suppressibility and rebuild diagnostics against the healthy control; missing references, errors or a changed body type are failures.",
+      "Record source/result counts where available and revision-bound hashes, settings and observations. For closed solids record volume and centre of mass; otherwise mark not applicable, not zero."
+    ],
+    "reopened_observations": [
+      "Close and reopen in a fresh process between healthy controls; compare saved tree, reference identity, units, placement, body type, geometry and diagnostics. Missing or repaired bodies, changed metrics or an error differ from the healthy control.",
+      "Where supported compare persisted texture, normals and segments independently; report unavailable measurements explicitly."
+    ],
+    "driving_edit": [
+      "Change mesh width and update or reimport the seed, then rebuild the surface; record whether selected facets remain linked.",
+      "Record edited value, whether the original owner and selected references are retained, resulting geometry or an explicit inability to edit."
+    ],
+    "recompute": [
+      "Rebuild after the edit, measure the result and check tree diagnostics against the healthy control; stale geometry, broken references or errors are failures.",
+      "Suppress the operation or body if supported and rebuild; record changed state. Unsuppress and rebuild. If unsupported, record this limitation, not a pass."
+    ],
+    "restore": [
+      "Restore the original driving value or original source asset, rebuild, save and reopen.",
+      "Compare restored geometry, body classification, selected references and diagnostics with the baseline and healthy control; any residual deviation beyond a separately measured tolerance is a failure."
+    ],
+    "evidence": {
+      "measured": [],
+      "proposed": [
+        "All controls, values, actions, topology expectations, refusal behavior and measurements are proposed and unverified. The checked-in surface-from-mesh recipe explicitly covers family:surfaces:surface-from-mesh, not this exact ID; it is related authoring intent, not measured evidence.",
+        "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json family:mesh supplies the option axes, family:selection dependency and the same seven acceptance requirements for every subfeature; option domains are unverified.",
+        "Qualification also requires independent offline conversion without CAD runtime, vendor kernel, network or donor bytes; source and output hashes; target checks with controls; edit, recompute, restore, suppression and diagnostics. Bounded alpha and strict lossless qualification remain separate."
+      ]
+    },
+    "unresolved_questions": [
+      "Existing surface-from-mesh recipe covers family:surfaces:surface-from-mesh only; should it be shared with this exact mesh ID rather than registering duplicate operations?",
+      "Which surface-fitting route accepts the patch, and does source update retain references and a live edit?",
+      "API member unresolved; establish the supported UI route, legal option combinations and actual parameter limits before automation.",
+      "How are facets, connectivity, normals, units, segmentation, tolerance and texture mapping represented and preserved, including unsupported attributes?",
+      "Can suppression, driving edit, offline conversion and strict lossless native acceptance be demonstrated with independent held-out cases and healthy controls?"
+    ]
+  },
+  "family:mesh:three-dimensional-texture": {
+    "status": "unverified",
+    "name": "Three dimensional texture",
+    "prerequisites": [
+      "family:selection"
+    ],
+    "setup": [
+      "Independently generate a closed cuboid at the origin, width w, depth 3w/4 and height w/2. Subdivide each face into an n by n grid, split every square along one local diagonal, weld shared vertices, and orient all triangles outward. Verify the source has 12n² triangles, 18n² edges and 6n²+2 vertices and record its hash.",
+      "Use a fresh part and a healthy unchanged control in the same target application version; record exact revision, version, units and source hash.",
+      "Import the cuboid as a suitable mesh body; map a generated 4×4 black-and-white checker image to the top face in one repeat, and apply three-dimensional texture using the proposed relief depth.",
+      "Catalogue axes: facets, units, connectivity, normals, segmentation, tolerance and texture mapping. The source uses mm, one welded closed shell and outward normals, with no segments or texture except the explicit texture case. Later isolate untested axes; do not assume all combinations are supported.",
+      "Save source and observations with unique case IDs and hashes. Generate the checker image independently for the texture case; never use a vendor-saved donor as writer input."
+    ],
+    "controls": [
+      {
+        "name": "width",
+        "unit": "mm",
+        "min": 10,
+        "max": 60,
+        "default": 12,
+        "notes": "Proposed width w; depth=3w/4, height=w/2, corner at origin. Not a vendor limit."
+      },
+      {
+        "name": "divisions",
+        "unit": "integer per edge",
+        "min": 1,
+        "max": 12,
+        "default": 3,
+        "notes": "Proposed square subdivisions n per face edge, common vertices welded. Not a vendor limit."
+      },
+      {
+        "name": "relief_depth",
+        "unit": "mm",
+        "min": 0.05,
+        "max": 0.8,
+        "default": 0.1,
+        "notes": "Proposed experimental range and logical control, not established native limits or an assured UI control."
+      }
+    ],
+    "examples": [
+      {
+        "id": "coarse-small",
+        "values": {
+          "width": 12,
+          "divisions": 3,
+          "relief_depth": 0.1
+        },
+        "why_distinctive": "Small baseline with the coarsest proposed source."
+      },
+      {
+        "id": "medium",
+        "values": {
+          "width": 21,
+          "divisions": 5,
+          "relief_depth": 0.2
+        },
+        "why_distinctive": "Intermediate dimensions and, where applicable, mesh density and operation setting."
+      },
+      {
+        "id": "large-fine",
+        "values": {
+          "width": 34,
+          "divisions": 8,
+          "relief_depth": 0.6
+        },
+        "why_distinctive": "Larger dimensions and, where applicable, a finer mesh and higher operation setting."
+      }
+    ],
+    "holdout": {
+      "id": "independent-large",
+      "values": {
+        "width": 49,
+        "divisions": 11,
+        "relief_depth": 0.37
+      },
+      "why_independent": "All held-out control values differ from every example and none is a midpoint of two example values. Reserve this case before inferring any rule."
+    },
+    "invalid": {
+      "id": "invalid-zero",
+      "values": {
+        "width": 12,
+        "divisions": 0,
+        "relief_depth": 0.1
+      },
+      "why_invalid": "Zero subdivisions is outside the proposed range and cannot form the triangulated surface."
+    },
+    "expected_refusal": "Reject the invalid input with an observable error, invalid-geometry diagnostic or no created result; do not silently substitute degenerate or repaired success. The adjacent healthy control should create its result without an error. Actual refusal wording and timing are unverified.",
+    "saved_observations": [
+      "Record image reference, top-face mapping, relief depth, resulting body type, raised/recessed range and facets; visual appearance alone is not geometry.",
+      "Record feature tree and body classification, selected references, placement, units, visibility, suppressibility and rebuild diagnostics against the healthy control; missing references, errors or a changed body type are failures.",
+      "Record source/result counts where available and revision-bound hashes, settings and observations. For closed solids record volume and centre of mass; otherwise mark not applicable, not zero."
+    ],
+    "reopened_observations": [
+      "Close and reopen in a fresh process between healthy controls; compare saved tree, reference identity, units, placement, body type, geometry and diagnostics. Missing or repaired bodies, changed metrics or an error differ from the healthy control.",
+      "Where supported compare persisted texture, normals and segments independently; report unavailable measurements explicitly."
+    ],
+    "driving_edit": [
+      "Edit relief depth to 0.3 mm and rebuild; compare measured relief and facet count with baseline.",
+      "Record edited value, whether the original owner and selected references are retained, resulting geometry or an explicit inability to edit."
+    ],
+    "recompute": [
+      "Rebuild after the edit, measure the result and check tree diagnostics against the healthy control; stale geometry, broken references or errors are failures.",
+      "Suppress the operation or body if supported and rebuild; record changed state. Unsuppress and rebuild. If unsupported, record this limitation, not a pass."
+    ],
+    "restore": [
+      "Restore the original driving value or original source asset, rebuild, save and reopen.",
+      "Compare restored geometry, body classification, selected references and diagnostics with the baseline and healthy control; any residual deviation beyond a separately measured tolerance is a failure."
+    ],
+    "evidence": {
+      "measured": [],
+      "proposed": [
+        "All controls, values, actions, topology expectations, refusal behavior and measurements are proposed and unverified. No checked-in exact-scope recipe or exact-scope planning link was found; open PR 644/656 discovery and refill tooling do not themselves establish a mesh recipe.",
+        "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json family:mesh supplies the option axes, family:selection dependency and the same seven acceptance requirements for every subfeature; option domains are unverified.",
+        "Qualification also requires independent offline conversion without CAD runtime, vendor kernel, network or donor bytes; source and output hashes; target checks with controls; edit, recompute, restore, suppression and diagnostics. Bounded alpha and strict lossless qualification remain separate."
+      ]
+    },
+    "unresolved_questions": [
+      "Which body type, image mapping, relief control and UI route support geometric 3D texture?",
+      "Are image reference, mapping, relief and editable feature preserved after save and reopen?",
+      "API member unresolved; establish the supported UI route, legal option combinations and actual parameter limits before automation.",
+      "How are facets, connectivity, normals, units, segmentation, tolerance and texture mapping represented and preserved, including unsupported attributes?",
+      "Can suppression, driving edit, offline conversion and strict lossless native acceptance be demonstrated with independent held-out cases and healthy controls?"
+    ]
+  },
+  "_meta": {
+    "family": "family:mesh",
+    "scope_ids": [
+      "family:mesh:imported-mesh-body",
+      "family:mesh:graphics-body",
+      "family:mesh:mesh-brep-body",
+      "family:mesh:hybrid-body",
+      "family:mesh:convert-to-mesh-body",
+      "family:mesh:segment-mesh",
+      "family:mesh:decimate-mesh",
+      "family:mesh:convert-mesh-to-standard-brep",
+      "family:mesh:surface-from-mesh",
+      "family:mesh:three-dimensional-texture"
+    ],
+    "inspected_revision": "218701b09e38ac8832d59273a0183dc17b3a5c55",
+    "assignment_revision": "24c199271b374723ea1ac8c442b90b725a9340ca",
+    "catalogue_sha256_live": "4df47bdadbf583e8507d2746b4ffdc9e248d43116b1a74cb9c2fd74aae1448b1",
+    "catalogue_sha256_assignment": "05dec6e1... (only prefix supplied in brief)",
+    "generated_by": "Hoplite mesh recipe drafter",
+    "notes": [
+      "Proposed research specifications only; no native capture or CAD application was run and no measured mesh evidence was found.",
+      "Checked-in surface-from-mesh recipe is mapped to family:surfaces:surface-from-mesh, not the exact mesh scope; coordinate consolidation before registration.",
+      "Planning links and open PR titles, bodies and changed-file lists checked; PR 644 and 656 implement discovery/refill, not exact mesh recipes. Live project ownership was not checked.",
+      "Options and acceptance are inherited from FeaturePlan.json for each scope; repeated family and subfeature dependencies are deduplicated."
+    ]
+  }
+}

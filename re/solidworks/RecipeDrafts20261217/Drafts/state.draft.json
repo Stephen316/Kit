@@ -1,0 +1,859 @@
+{
+  "_meta": {
+    "family": "family:state",
+    "scope_ids": [
+      "family:state:feature-order",
+      "family:state:suppression",
+      "family:state:rollback",
+      "family:state:frozen-features",
+      "family:state:rebuild-state",
+      "family:state:feature-errors-and-warnings",
+      "family:state:parent-child-dependencies",
+      "family:state:feature-folders"
+    ],
+    "inspected_revision": "218701b09e38ac8832d59273a0183dc17b3a5c55",
+    "assignment_revision": "24c199271b374723ea1ac8c442b90b725a9340ca",
+    "catalogue_sha256_live": "4df47bdadbf583e8507d2746b4ffdc9e248d43116b1a74cb9c2fd74aae1448b1",
+    "catalogue_sha256_assignment": "05dec6e1...",
+    "generated_by": "Hoplite delegated state recipe drafter",
+    "notes": [
+      "All recipes, numeric bounds, states, refusals and geometry below are unverified proposals. The brief supplied only the abbreviated assignment catalogue hash; the assignment revision was not available in the local checkout.",
+      "Shared baseline: in a new metric part create a fully dimensioned rectangular base B spanning x=0..width, y=0..30 mm, extruded upward z=0..10 mm. On a datum plane at z=10 mm draw cut C over x=5..10, y=5..11 mm, cut downward 4 mm. On the same plane draw boss D over x=15..19, y=5..10 mm, extrude upward 3 mm and merge with B. Give operations and sketches distinct names. Proposed fully active one-body volume is 300*width-60 mm^3 and bounds are [0,0,0] to [width,30,13] mm; proposed B-only volume is 300*width, B+C is 300*width-120 and B+D is 300*width+60 mm^3. Record centre of mass and compare to a separately measured healthy control; volume alone is insufficient.",
+      "For each case use independent healthy controls before and after each batch. Record version, locale, units, requested and read-back definitions, source and output hashes, exact ordered tree including sketches and folders, configuration, references, suppression, diagnostics, body count, volume, centre of mass and bounds. Save, close and reopen in a fresh process. Record normalized, blocked or unpersisted states as observations, not passes. Qualify conversion separately with no CAD runtime, vendor kernel, network or donor bytes; then test native reopen and live editability. Bounded alpha and strict lossless qualification are separate.",
+      "The catalogue's options for every scope are configuration, executing flags, failed references and history order; these are unverified research axes, not established legal combinations. Start in one named configuration, vary history as specified, and investigate other configurations, execution flags and failing references independently. Every scope depends on family:document. The common acceptance requirements are source/output hashes, preservation of owners, references, units, placement, constraints and dependencies, three cases plus holdout and invalid, offline conversion, healthy-control native tree and geometry checks, edit/recompute/restore including suppression and diagnostics, and separate alpha versus strict lossless qualification.",
+      "At the inspected revision Links.json has no exact sw:family:state scope claim, FeatureRecipeSpecs.json has no exact family:state ID, and RecipePrerequisites.json lists all eight outside the written-recipe scope. Open PR 644 supplies generic recipe discovery, not these recipes; open PR 200 is a bounded configuration bridge; open PR 257 is retained open-shell rollback research, not this authored rollback recipe."
+    ]
+  },
+  "family:state:feature-order": {
+    "status": "unverified",
+    "name": "Feature order",
+    "prerequisites": [
+      "family:document",
+      "Shared baseline and evidence protocol in _meta.notes."
+    ],
+    "setup": [
+      "Create the shared B-C-D baseline, with both later sketches on the datum plane.",
+      "For CD leave C before D; for DC move D and its sketch before C and its sketch; for CD-return first establish DC and then restore CD; for DC-return establish CD, move to DC, restore CD, and move to DC again. Confirm actual operation and sketch order and supports after every move; record refusal if the requested history is unavailable.",
+      "Set case width, rebuild, record the tree and measurements, then save."
+    ],
+    "controls": [
+      {
+        "name": "width",
+        "unit": "mm",
+        "min": 20,
+        "max": 80,
+        "default": 31,
+        "notes": "Proposed inclusive specimen range, not a vendor limit."
+      },
+      {
+        "name": "order_history",
+        "unit": "category",
+        "min": null,
+        "max": null,
+        "default": "CD",
+        "notes": "Proposed values CD, DC, CD-return, DC-return as defined in setup."
+      }
+    ],
+    "examples": [
+      {
+        "id": "order-01",
+        "values": {
+          "width": 31,
+          "order_history": "CD"
+        },
+        "why_distinctive": "Original cut then boss order."
+      },
+      {
+        "id": "order-02",
+        "values": {
+          "width": 47,
+          "order_history": "DC"
+        },
+        "why_distinctive": "Independent operations exchanged."
+      },
+      {
+        "id": "order-03",
+        "values": {
+          "width": 62,
+          "order_history": "CD-return"
+        },
+        "why_distinctive": "Original order reached through reorder and restore."
+      }
+    ],
+    "holdout": {
+      "id": "order-holdout",
+      "values": {
+        "width": 73,
+        "order_history": "DC-return"
+      },
+      "why_independent": "73 is neither an example nor a pairwise midpoint; the alternate final order follows a separate multi-step history."
+    },
+    "invalid": {
+      "id": "order-invalid",
+      "values": {
+        "width": 31,
+        "order_history": "move-B-after-C"
+      },
+      "why_invalid": "C consumes B's solid, so a requested producer-after-consumer order is structurally impossible."
+    },
+    "expected_refusal": "Proposed: reject the move or expose a dependency/rebuild diagnostic; do not silently report a successful invalid history. A same-width CD control should rebuild with one body and no error.",
+    "saved_observations": [
+      "Record exact operation and sketch order, support references and diagnostic state. Compare one body, volume 300*width-60 mm^3, bounds and centre of mass against the healthy control."
+    ],
+    "reopened_observations": [
+      "Compare order, references, errors and measurements to the saved record; a reset order or stale geometry is not a pass."
+    ],
+    "driving_edit": [
+      "Increase B width by 2 mm without intentionally changing the chosen order or supports."
+    ],
+    "recompute": [
+      "Rebuild and compare the exact tree and references, one body, volume 300*(width+2)-60 mm^3, bounds, centre of mass and diagnostics."
+    ],
+    "restore": [
+      "Restore width, rebuild, and compare order, references, measurements and diagnostics to the saved baseline."
+    ],
+    "evidence": {
+      "measured": [
+        {
+          "file": "re/solidworks/corpus/CorpusTwo.md",
+          "section": "9. Round-trip proof (PROVE IT)",
+          "claim": "Historical donor-patched case D reports an ordered three-feature tree and measured volume 20243.999999999996 mm^3; it does not establish generative writing or reorder acceptance."
+        }
+      ],
+      "proposed": [
+        "Disjoint datum-plane-supported operations may be reordered while retaining geometry and references; unmeasured.",
+        "Open PR 644 supplies generic discovery tooling, not a state recipe."
+      ]
+    },
+    "unresolved_questions": [
+      "Which UI action or API member establishes and reads order?",
+      "Do moves include sketches and do reorder histories persist?",
+      "How do configuration-specific execution flags and failed references affect order?",
+      "How should open PR 644 classify this unverified, non-executable recipe?"
+    ]
+  },
+  "family:state:suppression": {
+    "status": "unverified",
+    "name": "Suppression",
+    "prerequisites": [
+      "family:document",
+      "Shared baseline and evidence protocol in _meta.notes."
+    ],
+    "setup": [
+      "Build the shared B-C-D baseline with the later sketches on the datum plane.",
+      "In the named configuration apply none, C-only, D-only, or both C and D suppression; leave B and support sketches available. Record any automatic sketch suppression separately; hidden is not suppressed.",
+      "Set width, rebuild, inspect the tree and save."
+    ],
+    "controls": [
+      {
+        "name": "width",
+        "unit": "mm",
+        "min": 20,
+        "max": 80,
+        "default": 31,
+        "notes": "Proposed inclusive specimen range."
+      },
+      {
+        "name": "suppression",
+        "unit": "category",
+        "min": null,
+        "max": null,
+        "default": "none",
+        "notes": "Proposed values none, C-only, D-only, both."
+      }
+    ],
+    "examples": [
+      {
+        "id": "suppression-01",
+        "values": {
+          "width": 31,
+          "suppression": "none"
+        },
+        "why_distinctive": "Both operations active."
+      },
+      {
+        "id": "suppression-02",
+        "values": {
+          "width": 47,
+          "suppression": "C-only"
+        },
+        "why_distinctive": "Cut suppressed, boss active."
+      },
+      {
+        "id": "suppression-03",
+        "values": {
+          "width": 62,
+          "suppression": "D-only"
+        },
+        "why_distinctive": "Boss suppressed, cut active."
+      }
+    ],
+    "holdout": {
+      "id": "suppression-holdout",
+      "values": {
+        "width": 73,
+        "suppression": "both"
+      },
+      "why_independent": "73 is neither an example nor a midpoint; the combined suppression state is not an example."
+    },
+    "invalid": {
+      "id": "suppression-invalid",
+      "values": {
+        "width": 31,
+        "suppression": "missing-feature"
+      },
+      "why_invalid": "The requested suppression target does not exist."
+    },
+    "expected_refusal": "Proposed: reject the absent target with a diagnostic and leave the model unchanged; the same-width none control rebuilds cleanly.",
+    "saved_observations": [
+      "Record C and D suppression indicators, sketches and configuration. Proposed one-body volumes for none, C-only, D-only, both are respectively 300*width-60, 300*width+60, 300*width-120 and 300*width mm^3; compare bounds, centre of mass and errors against same-state controls."
+    ],
+    "reopened_observations": [
+      "Check states, order and geometry against the saved record; unexpected unsuppression, missing nodes or errors differ from the healthy control."
+    ],
+    "driving_edit": [
+      "Increase B width by 2 mm, preserving C and D suppression."
+    ],
+    "recompute": [
+      "Rebuild and compare states and the appropriate volume formula with width+2, one body, bounds, centre of mass and diagnostics."
+    ],
+    "restore": [
+      "Restore width and rebuild; compare state and measurements to baseline, then temporarily unsuppress and restore the original states to check live editability."
+    ],
+    "evidence": {
+      "measured": [],
+      "proposed": [
+        "Independent suppression and persistence of C and D are unmeasured.",
+        "Open PR 225 concerns a bounded configuration sheet-metal master and PR 200 a bounded configuration master bridge, not this recipe.",
+        "Open PR 225 reports a sheet-metal fold-child suppression observation after reopen; it is a different feature family, but motivates independent owner and child state readback here."
+      ]
+    },
+    "unresolved_questions": [
+      "Which UI action or API member sets and reads suppression?",
+      "Does feature suppression also change its sketch or body ownership?",
+      "How do configuration overrides, execution flags and failed parents interact, including bounded PRs 200 and 225?",
+      "How should open PR 644 classify this recipe until a builder exists?"
+    ]
+  },
+  "family:state:rollback": {
+    "status": "unverified",
+    "name": "Rollback",
+    "prerequisites": [
+      "family:document",
+      "Shared baseline and evidence protocol in _meta.notes."
+    ],
+    "setup": [
+      "Create B, C and D in that order and confirm a clean full rebuild.",
+      "Set width before placing the rollback bar after B, after C, at end after D, or before B. Record the positions of support sketches and the datum plane relative to the bar.",
+      "Attempt to save and record whether the application permits or normalizes the requested state."
+    ],
+    "controls": [
+      {
+        "name": "width",
+        "unit": "mm",
+        "min": 20,
+        "max": 80,
+        "default": 31,
+        "notes": "Proposed inclusive specimen range."
+      },
+      {
+        "name": "position",
+        "unit": "category",
+        "min": null,
+        "max": null,
+        "default": "after-B",
+        "notes": "Proposed values after-B, after-C, end, before-B."
+      }
+    ],
+    "examples": [
+      {
+        "id": "rollback-01",
+        "values": {
+          "width": 31,
+          "position": "after-B"
+        },
+        "why_distinctive": "Only the base operation is active."
+      },
+      {
+        "id": "rollback-02",
+        "values": {
+          "width": 47,
+          "position": "after-C"
+        },
+        "why_distinctive": "Base and cut active; boss rolled back."
+      },
+      {
+        "id": "rollback-03",
+        "values": {
+          "width": 62,
+          "position": "end"
+        },
+        "why_distinctive": "Complete history control."
+      }
+    ],
+    "holdout": {
+      "id": "rollback-holdout",
+      "values": {
+        "width": 73,
+        "position": "before-B"
+      },
+      "why_independent": "73 is neither an example nor a midpoint; the held-out bar precedes every body-producing operation."
+    },
+    "invalid": {
+      "id": "rollback-invalid",
+      "values": {
+        "width": 31,
+        "position": "after-missing-feature"
+      },
+      "why_invalid": "An absent feature cannot anchor a bar position."
+    },
+    "expected_refusal": "Proposed: reject the nonexistent anchor, retain the prior bar position, and report a diagnostic; the valid end control has one body and no error.",
+    "saved_observations": [
+      "Record bar position, tree, rolled-back versus suppressed states and diagnostics. Proposed volumes after B, after C and end are 300*width, 300*width-120 and 300*width-60 mm^3, with one body. Before B expect no body, not a full-part success."
+    ],
+    "reopened_observations": [
+      "Record whether the bar survives or save/reopen normalizes it; compare the active tree, geometry and diagnostics to the actual saved record."
+    ],
+    "driving_edit": [
+      "Move bar to end if needed, increase B width by 2 mm, rebuild, then return bar to the requested position."
+    ],
+    "recompute": [
+      "Compare active tree and the corresponding geometry formula with width+2, or zero bodies before B; report inability to rebuild in the rolled-back state."
+    ],
+    "restore": [
+      "Move bar to end, restore width, rebuild and return to the requested bar position; compare tree and measurements with baseline."
+    ],
+    "evidence": {
+      "measured": [],
+      "proposed": [
+        "Save and persistence of a rollback position remain unresolved.",
+        "Open PR 257 studies retained open-shell partition rollback with observed replay inputs, not this authored feature-tree bar or fresh generative rollback."
+      ]
+    },
+    "unresolved_questions": [
+      "Which UI action or API member positions and reads the bar?",
+      "Can each bar position survive save and reopen, and be distinguished from suppression?",
+      "How do configuration, execution flags and failed references interact with rollback?",
+      "How can open PR 257's saved-history evidence inform independent generated cases without substituting for them?"
+    ]
+  },
+  "family:state:frozen-features": {
+    "status": "unverified",
+    "name": "Frozen features",
+    "prerequisites": [
+      "family:document",
+      "Shared baseline and evidence protocol in _meta.notes.",
+      "A release exposing a feature freeze control."
+    ],
+    "setup": [
+      "Create the shared B-C-D baseline at the case width, rebuild fully, and enable the feature freeze control if available.",
+      "Place the freeze boundary before B, after B, after C or after D for none, B, BC or BCD respectively; record the actual frozen operations and support features.",
+      "Record boundary and diagnostics, and save. If unavailable, record the case as unavailable."
+    ],
+    "controls": [
+      {
+        "name": "width",
+        "unit": "mm",
+        "min": 20,
+        "max": 80,
+        "default": 31,
+        "notes": "Proposed inclusive specimen range."
+      },
+      {
+        "name": "frozen_prefix",
+        "unit": "category",
+        "min": null,
+        "max": null,
+        "default": "none",
+        "notes": "Proposed ordered prefixes none, B, BC, BCD; eligibility unresolved."
+      }
+    ],
+    "examples": [
+      {
+        "id": "freeze-01",
+        "values": {
+          "width": 31,
+          "frozen_prefix": "none"
+        },
+        "why_distinctive": "Unfrozen control."
+      },
+      {
+        "id": "freeze-02",
+        "values": {
+          "width": 47,
+          "frozen_prefix": "B"
+        },
+        "why_distinctive": "Only base prefix frozen."
+      },
+      {
+        "id": "freeze-03",
+        "values": {
+          "width": 62,
+          "frozen_prefix": "BC"
+        },
+        "why_distinctive": "Base and cut frozen with later boss active."
+      }
+    ],
+    "holdout": {
+      "id": "freeze-holdout",
+      "values": {
+        "width": 73,
+        "frozen_prefix": "BCD"
+      },
+      "why_independent": "73 is neither an example nor a midpoint; the whole operation prefix is frozen."
+    },
+    "invalid": {
+      "id": "freeze-invalid",
+      "values": {
+        "width": 31,
+        "frozen_prefix": "after-missing-feature"
+      },
+      "why_invalid": "The boundary references a nonexistent feature."
+    },
+    "expected_refusal": "Proposed: reject the absent boundary target and retain the previous prefix; the same-width unfrozen control rebuilds cleanly.",
+    "saved_observations": [
+      "Record boundary, frozen indicators, tree, diagnostics, one body, volume 300*width-60 mm^3, bounds and centre of mass against an unfrozen same-width control."
+    ],
+    "reopened_observations": [
+      "Record whether boundary and indicators persist and whether geometry or errors change; do not equate a missing boundary with a frozen state."
+    ],
+    "driving_edit": [
+      "Attempt to increase B width by 2 mm while frozen; record whether the edit is refused, deferred or accepted, then unfreeze enough to edit if necessary."
+    ],
+    "recompute": [
+      "Record whether the frozen prefix executes, retains prior geometry or is blocked. After unfreezing, rebuild and compare volume 300*(width+2)-60 mm^3, bounds and centre of mass with a healthy control."
+    ],
+    "restore": [
+      "Restore width with B unfrozen, rebuild, restore the requested boundary and compare state and measurements to baseline."
+    ],
+    "evidence": {
+      "measured": [],
+      "proposed": [
+        "Freeze availability, edit behavior and persistence are unmeasured.",
+        "PR 644 is discovery tooling, not coverage for this recipe."
+      ]
+    },
+    "unresolved_questions": [
+      "Which UI action or API member enables, positions and reads the freeze boundary?",
+      "Which operations and support sketches are eligible, and are frozen edits refused or deferred?",
+      "Is freeze document-wide or configuration-specific and how does it interact with execution flags and failed references?",
+      "How will open PR 644 classify this case without an executable builder?"
+    ]
+  },
+  "family:state:rebuild-state": {
+    "status": "unverified",
+    "name": "Rebuild state",
+    "prerequisites": [
+      "family:document",
+      "Shared baseline and evidence protocol in _meta.notes."
+    ],
+    "setup": [
+      "Create the shared B-C-D baseline and rebuild cleanly.",
+      "For clean use an immediate rebuild; for pending commit a width edit from width-2 but do not rebuild if possible; for suppressed rebuild with C suppressed; for failed reassign C to a plane at z=20 mm and rebuild the 4 mm downward cut. Record whether pending can be held or save forces rebuild.",
+      "Set each case's intended width and record actual dimension, pre-save indicators, geometry and diagnostics before attempting save."
+    ],
+    "controls": [
+      {
+        "name": "width",
+        "unit": "mm",
+        "min": 20,
+        "max": 80,
+        "default": 31,
+        "notes": "Proposed inclusive specimen range; pending starts at width-2."
+      },
+      {
+        "name": "rebuild_scenario",
+        "unit": "category",
+        "min": null,
+        "max": null,
+        "default": "clean",
+        "notes": "Proposed values clean, pending, suppressed, failed."
+      }
+    ],
+    "examples": [
+      {
+        "id": "rebuild-01",
+        "values": {
+          "width": 31,
+          "rebuild_scenario": "clean"
+        },
+        "why_distinctive": "Clean full rebuild."
+      },
+      {
+        "id": "rebuild-02",
+        "values": {
+          "width": 47,
+          "rebuild_scenario": "pending"
+        },
+        "why_distinctive": "Committed edit awaiting recompute, if maintainable."
+      },
+      {
+        "id": "rebuild-03",
+        "values": {
+          "width": 62,
+          "rebuild_scenario": "suppressed"
+        },
+        "why_distinctive": "Rebuilt model with deliberately nonexecuting cut."
+      }
+    ],
+    "holdout": {
+      "id": "rebuild-holdout",
+      "values": {
+        "width": 73,
+        "rebuild_scenario": "failed"
+      },
+      "why_independent": "73 is neither an example nor a midpoint; a proposed failed or empty-intersection rebuild differs qualitatively from the examples."
+    },
+    "invalid": {
+      "id": "rebuild-invalid",
+      "values": {
+        "width": 31,
+        "rebuild_scenario": "rebuild-missing-document"
+      },
+      "why_invalid": "A nonexistent document cannot be a rebuild target."
+    },
+    "expected_refusal": "Proposed: reject absent-document rebuild with a diagnostic; the clean control reports successful rebuild and one body.",
+    "saved_observations": [
+      "Record dirty/rebuild indicators, actual dimension, feature and reference states, messages, save result and geometry. Proposed clean volume is 300*width-60 and suppressed-C volume 300*width+60 mm^3; do not apply clean formulas to pending or failed cases."
+    ],
+    "reopened_observations": [
+      "Record whether dirty state survives or save/reopen recomputes, and whether C and diagnostics persist; compare geometry and centre of mass to the saved record and clean control."
+    ],
+    "driving_edit": [
+      "Repair C's original support if failed, unsuppress C if needed, and increase B width by 2 mm; record indicators before rebuild."
+    ],
+    "recompute": [
+      "Rebuild after repair; compare the tree, successful diagnostic state, one-body volume 300*(width+2)-60 mm^3, bounds and centre of mass to a healthy control."
+    ],
+    "restore": [
+      "Restore original width and support, rebuild, then recreate the requested scenario; compare actual state and measurements with baseline."
+    ],
+    "evidence": {
+      "measured": [
+        {
+          "file": "re/solidworks/corpus/CorpusTwo.md",
+          "section": "9. Round-trip proof (PROVE IT)",
+          "claim": "Four historical donor-patched cases report successful rebuild and one body; case D reports volume 20243.999999999996 mm^3. This does not establish dirty-state persistence or generative writing."
+        }
+      ],
+      "proposed": [
+        "Clean, pending, suppressed and failed transitions and persistence are unmeasured."
+      ]
+    },
+    "unresolved_questions": [
+      "Which UI action or API member reads dirty and rebuild execution state separately from save?",
+      "Can pending persist without automatic rebuild and how does configuration affect it?",
+      "Does the z=20 mm support cause a failed reference or an empty-intersection diagnostic?",
+      "How do execution flags and history affect rebuild results?"
+    ]
+  },
+  "family:state:feature-errors-and-warnings": {
+    "status": "unverified",
+    "name": "Feature errors and warnings",
+    "prerequisites": [
+      "family:document",
+      "Shared baseline and evidence protocol in _meta.notes."
+    ],
+    "setup": [
+      "Create and cleanly rebuild the shared B-C-D baseline; preserve the original support for repair.",
+      "For healthy leave C unchanged; for empty-cut reassign its sketch to a parallel plane at z=20 mm and cut downward 4 mm; for suppressed-parent suppress B while requesting C active; for missing-support delete a disposable plane supporting C only if permitted. Rebuild each case and record blocked operations, cascading changes, errors, warnings or silent repairs.",
+      "Set width before inducing the condition and attempt save without hiding diagnostics."
+    ],
+    "controls": [
+      {
+        "name": "width",
+        "unit": "mm",
+        "min": 20,
+        "max": 80,
+        "default": 31,
+        "notes": "Proposed inclusive specimen range."
+      },
+      {
+        "name": "diagnostic_scenario",
+        "unit": "category",
+        "min": null,
+        "max": null,
+        "default": "healthy",
+        "notes": "Proposed values healthy, empty-cut, suppressed-parent, missing-support; actual severities unresolved."
+      }
+    ],
+    "examples": [
+      {
+        "id": "diagnostic-01",
+        "values": {
+          "width": 31,
+          "diagnostic_scenario": "healthy"
+        },
+        "why_distinctive": "Healthy comparison."
+      },
+      {
+        "id": "diagnostic-02",
+        "values": {
+          "width": 47,
+          "diagnostic_scenario": "empty-cut"
+        },
+        "why_distinctive": "Proposed nonintersecting cut."
+      },
+      {
+        "id": "diagnostic-03",
+        "values": {
+          "width": 62,
+          "diagnostic_scenario": "suppressed-parent"
+        },
+        "why_distinctive": "Suppressed producer exercises dependency diagnostics."
+      }
+    ],
+    "holdout": {
+      "id": "diagnostic-holdout",
+      "values": {
+        "width": 73,
+        "diagnostic_scenario": "missing-support"
+      },
+      "why_independent": "73 is neither an example nor a midpoint; a deleted support is a distinct broken-reference mechanism."
+    },
+    "invalid": {
+      "id": "diagnostic-invalid",
+      "values": {
+        "width": 31,
+        "diagnostic_scenario": "diagnose-missing-feature"
+      },
+      "why_invalid": "The requested diagnostic target is absent."
+    },
+    "expected_refusal": "Proposed: report an absent target rather than manufacturing an error-free result; the healthy control has no feature error and a measurable body.",
+    "saved_observations": [
+      "Record indicators, full available diagnostic text, reference graph, operation and save result and body measurements. A blocked edit differs from a saved failing feature; do not assume a particular error or warning severity."
+    ],
+    "reopened_observations": [
+      "Compare persisted failing nodes and diagnostics with the saved state and healthy control; report cleared messages, deleted nodes, missing references and changed geometry distinctly."
+    ],
+    "driving_edit": [
+      "Repair the parent or rebind C to the original plane, then increase B width by 2 mm."
+    ],
+    "recompute": [
+      "Rebuild and verify resolved references, cleared diagnostics, one body and volume 300*(width+2)-60 mm^3 with corresponding bounds and centre of mass."
+    ],
+    "restore": [
+      "Restore width, rebuild the healthy model, recreate the requested scenario and compare observed failure, tree and geometry with its saved record."
+    ],
+    "evidence": {
+      "measured": [],
+      "proposed": [
+        "The suggested faults are probes, not demonstrated error or warning generators.",
+        "Open PR 644 adds discovery tooling rather than this recipe."
+      ]
+    },
+    "unresolved_questions": [
+      "Which UI action or API member reads feature errors and warnings?",
+      "Which reproducible supported scenario produces a warning rather than an error in each target version?",
+      "Can missing support be saved without deleting dependents, and are diagnostics recomputed or serialized?",
+      "How do configuration, execution flags and order affect propagation?",
+      "How should open PR 644 classify unsupported diagnostic builders?"
+    ]
+  },
+  "family:state:parent-child-dependencies": {
+    "status": "unverified",
+    "name": "Parent child dependencies",
+    "prerequisites": [
+      "family:document",
+      "Shared baseline and evidence protocol in _meta.notes."
+    ],
+    "setup": [
+      "Build B, C and D in that order. Provide a distinct datum plane at z=10 mm for each later sketch and retain the shared baseline footprints.",
+      "For plane-plane support both sketches on their datum planes; for face-plane support C on B's top face and D on its plane; for plane-face use C's plane and the surviving B top face for D; for face-face use the appropriate surviving top face for both. Record exact selected face identity and both support and body-producer edges.",
+      "Set width, rebuild and record parent-child view, tree and body measurements. If face selection resolves differently or fails, record it rather than substituting a plane."
+    ],
+    "controls": [
+      {
+        "name": "width",
+        "unit": "mm",
+        "min": 20,
+        "max": 80,
+        "default": 31,
+        "notes": "Proposed inclusive specimen range."
+      },
+      {
+        "name": "supports",
+        "unit": "category",
+        "min": null,
+        "max": null,
+        "default": "plane-plane",
+        "notes": "Proposed C-D support choices plane-plane, face-plane, plane-face, face-face; body dependencies are recorded separately."
+      }
+    ],
+    "examples": [
+      {
+        "id": "dependency-01",
+        "values": {
+          "width": 31,
+          "supports": "plane-plane"
+        },
+        "why_distinctive": "Both supports are planes."
+      },
+      {
+        "id": "dependency-02",
+        "values": {
+          "width": 47,
+          "supports": "face-plane"
+        },
+        "why_distinctive": "Cut support is the base face."
+      },
+      {
+        "id": "dependency-03",
+        "values": {
+          "width": 62,
+          "supports": "plane-face"
+        },
+        "why_distinctive": "Boss support is the surviving base face."
+      }
+    ],
+    "holdout": {
+      "id": "dependency-holdout",
+      "values": {
+        "width": 73,
+        "supports": "face-face"
+      },
+      "why_independent": "73 is neither an example nor a midpoint; both children use face supports, a new combination."
+    },
+    "invalid": {
+      "id": "dependency-invalid",
+      "values": {
+        "width": 31,
+        "supports": "B-depends-on-D"
+      },
+      "why_invalid": "Making the base depend on the later boss it produces creates a dependency cycle."
+    },
+    "expected_refusal": "Proposed: reject the cycle or expose an unresolved-reference diagnostic, never claim an acyclic graph; a same-width plane-plane control has resolvable supports and clean rebuild.",
+    "saved_observations": [
+      "Record sketch-to-plane or sketch-to-face edges, body dependencies, tree order, configuration and diagnostics. Compare one-body volume 300*width-60 mm^3, bounds and centre of mass with a healthy control."
+    ],
+    "reopened_observations": [
+      "Compare each support and body reference with the saved graph and check tree and geometry; changed references fail even when shape appears unchanged."
+    ],
+    "driving_edit": [
+      "Increase B width by 2 mm and record whether any chosen face reference is remapped."
+    ],
+    "recompute": [
+      "Rebuild; compare graph, diagnostics, one-body volume 300*(width+2)-60 mm^3, bounds and centre of mass; report missing or changed parents."
+    ],
+    "restore": [
+      "Restore width and rebuild; compare supports, body edges, order and measurements with baseline."
+    ],
+    "evidence": {
+      "measured": [],
+      "proposed": [
+        "Equivalent geometry may retain different plane and face support edges; stability and equivalence are unmeasured.",
+        "The semantic graph comparison documentation discusses observable dependency references but does not establish native completeness."
+      ]
+    },
+    "unresolved_questions": [
+      "Which UI action or API member enumerates complete parent-child and support references?",
+      "Does the selected face retain identity through edits and save/reopen?",
+      "What exact body-consumption edges exist beyond sketch-support edges?",
+      "How do configuration, execution flags, failure propagation and history reorder affect the graph?"
+    ]
+  },
+  "family:state:feature-folders": {
+    "status": "unverified",
+    "name": "Feature folders",
+    "prerequisites": [
+      "family:document",
+      "Shared baseline and evidence protocol in _meta.notes."
+    ],
+    "setup": [
+      "Create and cleanly rebuild the shared B-C-D baseline with distinct operation and sketch names.",
+      "Create a user feature folder; request empty, C-only, C-and-D or D-only membership. Record actual members and any implicit sketch moves or operation reorder. If empty is unsupported, record refusal rather than substituting another state.",
+      "Set width, record ordered tree and folder boundaries, references and body measurements, and save."
+    ],
+    "controls": [
+      {
+        "name": "width",
+        "unit": "mm",
+        "min": 20,
+        "max": 80,
+        "default": 31,
+        "notes": "Proposed inclusive specimen range."
+      },
+      {
+        "name": "folder_members",
+        "unit": "category",
+        "min": null,
+        "max": null,
+        "default": "empty",
+        "notes": "Proposed values empty, C-only, C-and-D, D-only; eligibility and sketch movement are unresolved."
+      }
+    ],
+    "examples": [
+      {
+        "id": "folder-01",
+        "values": {
+          "width": 31,
+          "folder_members": "empty"
+        },
+        "why_distinctive": "Empty folder persistence probe."
+      },
+      {
+        "id": "folder-02",
+        "values": {
+          "width": 47,
+          "folder_members": "C-only"
+        },
+        "why_distinctive": "Only the cut operation is grouped."
+      },
+      {
+        "id": "folder-03",
+        "values": {
+          "width": 62,
+          "folder_members": "C-and-D"
+        },
+        "why_distinctive": "Two sequential operations grouped."
+      }
+    ],
+    "holdout": {
+      "id": "folder-holdout",
+      "values": {
+        "width": 73,
+        "folder_members": "D-only"
+      },
+      "why_independent": "73 is neither an example nor a midpoint; only the later boss is grouped, unlike every example."
+    },
+    "invalid": {
+      "id": "folder-invalid",
+      "values": {
+        "width": 31,
+        "folder_members": "missing-feature"
+      },
+      "why_invalid": "A nonexistent node cannot be a folder member."
+    },
+    "expected_refusal": "Proposed: reject a missing member without substituting a different feature; a same-width C-only control retains its observed members and clean geometry.",
+    "saved_observations": [
+      "Record folder name, ordered members, boundaries, sketch placement and operation order, plus one body, volume 300*width-60 mm^3, bounds, centre of mass and errors. Folder omission is not a geometry-only pass."
+    ],
+    "reopened_observations": [
+      "Check existence, membership, order, references and diagnostics against the saved record and control; report empty-folder normalization separately."
+    ],
+    "driving_edit": [
+      "Increase B width by 2 mm without intentionally changing folder membership."
+    ],
+    "recompute": [
+      "Rebuild and verify observed membership and tree, no error, one-body volume 300*(width+2)-60 mm^3, bounds and centre of mass."
+    ],
+    "restore": [
+      "Restore width, rebuild and compare membership, order, references and geometry to baseline."
+    ],
+    "evidence": {
+      "measured": [],
+      "proposed": [
+        "Folder legality, persistence and geometry independence are unmeasured.",
+        "Open PR 644 supplies generic discovery tooling, not this folder recipe.",
+        "Open PR 225 includes a sheet-metal fold-folder suppression gotcha; do not infer that specialized folder behavior applies to these generic feature folders."
+      ]
+    },
+    "unresolved_questions": [
+      "Which UI action or API member creates a folder and enumerates members?",
+      "Are empty folders persisted and does grouping operations move sketches or history?",
+      "Are membership and execution state configuration-specific, and what happens with suppressed or failing members?",
+      "How will open PR 644 classify this recipe before a builder exists?",
+      "How do generic folders differ from the specialized fold-folder observations in open PR 225?"
+    ]
+  }
+}

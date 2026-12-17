@@ -1,0 +1,946 @@
+{
+  "_meta": {
+    "family": "family:viewderived",
+    "scope_ids": [
+      "family:viewderived:projected-view",
+      "family:viewderived:auxiliary-view",
+      "family:viewderived:detail-view",
+      "family:viewderived:crop-view",
+      "family:viewderived:section-view",
+      "family:viewderived:aligned-section-view",
+      "family:viewderived:broken-out-section",
+      "family:viewderived:break-view",
+      "family:viewderived:alternate-position-view"
+    ],
+    "inspected_revision": "218701b09e38ac8832d59273a0183dc17b3a5c55",
+    "assignment_revision": "24c199271b374723ea1ac8c442b90b725a9340ca",
+    "catalogue_sha256_live": "4df47bdadbf583e8507d2746b4ffdc9e248d43116b1a74cb9c2fd74aae1448b1",
+    "catalogue_sha256_assignment": "05dec6e1... (only prefix supplied)",
+    "generated_by": "Hoplite delegated recipe drafter",
+    "notes": [
+      "Proposals only: no native capture, live CAD, decoding, writing, or qualification performed.",
+      "Every catalogue subfeature repeats these unverified research axes: parent view, section path, depth, boundary, alignment, scale, configuration link; they are not asserted legal in every combination.",
+      "Catalogue family and subfeature dependency family:baseview is deduplicated in each recipe.",
+      "The assignment hash is known only by its supplied prefix; obtain its full value before revision-bound qualification.",
+      "No exact scope found in inspected planning links, checked-in recipes, or live open PR title/body inventory; general discovery PR 644 is not a written scope recipe. Project-wide ownership is not inferred."
+    ]
+  },
+  "family:viewderived:projected-view": {
+    "status": "unverified",
+    "name": "Projected view",
+    "prerequisites": [
+      "family:baseview",
+      "A saved model or assembly and drawing sheet with a healthy parent view; arrange exclusive licensed application access for future controlled measurement.",
+      "Bind source revision and source/output hashes, application version, units, owner and reference identities; measure healthy controls before and after capture."
+    ],
+    "setup": [
+      "Use an 80 x 50 x 20 mm plate with a 10 mm through-hole centred at (20,15) mm. Orient the 80 x 50 face toward the base view at sheet (100,100) mm.",
+      "Create and save the model or assembly and a 420 x 297 mm landscape sheet with a healthy parent view at 1:1; place views clear of the sheet border and record parent and model/configuration identities.",
+      "Project a right-hand child view from the base view at 1:1, horizontally aligned; set the parent-centre to child-centre horizontal distance to the control.",
+      "Record requested and actual controls, selected references, projection convention, sheet coordinates and version; save and close, then hash source and drawing."
+    ],
+    "controls": [
+      {
+        "name": "offset",
+        "unit": "mm",
+        "min": 90,
+        "max": 160,
+        "default": 120,
+        "notes": "Proposed inclusive experimental range, not established native limits; other settings are fixed by setup. Parent view, alignment, inherited scale and configuration link are exercised; section path, depth and boundary are not selected."
+      }
+    ],
+    "examples": [
+      {
+        "id": "projected-view-example-1",
+        "values": {
+          "offset": 90
+        },
+        "why_distinctive": "Nearest child placement exercises alignment without changing orientation."
+      },
+      {
+        "id": "projected-view-example-2",
+        "values": {
+          "offset": 120
+        },
+        "why_distinctive": "Intermediate placement tests position persistence independently of scale."
+      },
+      {
+        "id": "projected-view-example-3",
+        "values": {
+          "offset": 160
+        },
+        "why_distinctive": "Farthest placement probes sheet position while retaining the same parent."
+      }
+    ],
+    "holdout": {
+      "id": "projected-view-holdout",
+      "values": {
+        "offset": 135
+      },
+      "why_independent": "This value differs from all examples and is not the midpoint of any pair; reserve capture until the expectation is frozen."
+    },
+    "invalid": {
+      "id": "projected-view-invalid",
+      "values": {
+        "parent_view": "missing-parent"
+      },
+      "why_invalid": "A nonexistent parent cannot be a valid live view reference; this is structurally impossible independently of the proposed scalar bounds."
+    },
+    "expected_refusal": "Proposed: an input validator rejects the missing parent without writing a valid output, or the target application reports an unresolved reference when opening a controlled missing-reference case. A healthy control creates and reopens with a resolved parent and no diagnostic. Record acceptance or a different warning as evidence, not an established refusal.",
+    "saved_observations": [
+      "Before close record the view or modifier identity and parent, selected references, actual control, sheet placement, scale, configuration, visible geometry and all diagnostics; a missing parent, incorrect geometry or error differs from the healthy control.",
+      "Proposed silhouette is 20 x 50 mm on the sheet, at the specified horizontal offset; the projected hole and horizontal alignment remain visible.",
+      "After close record source and drawing hashes, application version, units, requested versus actual values and before/after healthy-control outcomes."
+    ],
+    "reopened_observations": [
+      "Reopen the drawing and source; record the same node or modifier, parent and references, control, placement, configuration, geometry and diagnostics. Missing references, changed geometry or warnings differ from the healthy control.",
+      "Compare with saved observations using tolerances measured from healthy controls; record load and rebuild warnings."
+    ],
+    "driving_edit": [
+      "From example 2, edit offset to 135 through the view, sketch or source configuration as appropriate, then compare to the separately reserved holdout expectation.",
+      "Change a reversible source dimension or assembly placement that visibly changes the parent view; save and record old and new values and all selected reference identities."
+    ],
+    "recompute": [
+      "Update the drawing and record refreshed parent and dependent geometry, offset readback, placement, configuration and warnings; stale geometry or lost reference is failure relative to the healthy control.",
+      "Where supported, suppress the source feature or configuration, update, and record visible suppression or diagnostic; if not supported record the limitation rather than asserting a result."
+    ],
+    "restore": [
+      "Restore the source feature or configuration and its original dimension or placement, reset offset to 120, then rebuild, save and reopen.",
+      "Compare the restored view or modifier, parent references, placement, scale, configuration, geometry and diagnostics to the original healthy control; stale geometry or residual errors are failures."
+    ],
+    "evidence": {
+      "measured": [],
+      "proposed": [
+        "Proposed silhouette is 20 x 50 mm on the sheet, at the specified horizontal offset; the projected hole and horizontal alignment remain visible.",
+        "Parent view, alignment, inherited scale and configuration link are exercised; section path, depth and boundary are not selected.",
+        "No scope-specific native measurement was found in the inspected checked-in evidence; these are proposed expectations only.",
+        "Capture exact revision, scope, source/output hashes, owners, references, units, placement, constraints and live dependencies. Compare target application tree and geometry, healthy controls, edit, recompute, suppression diagnostics and restore.",
+        "Offline conversion must use no CAD runtime, vendor kernel, network or donor bytes. Bounded alpha and strict lossless qualification are separate.",
+        "Open PR 644 provides general recipe discovery, not a written recipe or measured native result for this exact ID; recheck before integration."
+      ]
+    },
+    "unresolved_questions": [
+      "API member unresolved; any future named member needs a checked-in citation or use UI actions.",
+      "Does the child retain alignment, inherited scale, configuration link and identity after the parent is moved or suppressed?",
+      "Which of the catalogue's seven research axes apply to this feature, and what legal ranges, combinations and configuration-link behaviour does the target version support?",
+      "Do independent native capture and reopen confirm the proposed geometry, invalid refusal, edit, suppression, restore and healthy-control tolerances?",
+      "Does general discovery PR 644 interact with this scope when integrated, and has another owner claimed it before handoff?"
+    ]
+  },
+  "family:viewderived:auxiliary-view": {
+    "status": "unverified",
+    "name": "Auxiliary view",
+    "prerequisites": [
+      "family:baseview",
+      "A saved model or assembly and drawing sheet with a healthy parent view; arrange exclusive licensed application access for future controlled measurement.",
+      "Bind source revision and source/output hashes, application version, units, owner and reference identities; measure healthy controls before and after capture."
+    ],
+    "setup": [
+      "Use a 20 mm-thick prism whose visible planar profile includes a 30 mm straight edge starting at (20,10) mm and inclined at the control angle; add an asymmetric adjacent step.",
+      "Create and save the model or assembly and a 420 x 297 mm landscape sheet with a healthy parent view at 1:1; place views clear of the sheet border and record parent and model/configuration identities.",
+      "Select that edge in the base view and place an aligned auxiliary view at 1:1.",
+      "Record requested and actual controls, selected references, projection convention, sheet coordinates and version; save and close, then hash source and drawing."
+    ],
+    "controls": [
+      {
+        "name": "edge_angle",
+        "unit": "degree",
+        "min": 11,
+        "max": 43,
+        "default": 19,
+        "notes": "Proposed inclusive experimental range, not established native limits; other settings are fixed by setup. Parent view, alignment, scale and configuration link are exercised; section path, depth and boundary are not intentionally selected."
+      }
+    ],
+    "examples": [
+      {
+        "id": "auxiliary-view-example-1",
+        "values": {
+          "edge_angle": 11
+        },
+        "why_distinctive": "Shallow edge probes orientation from a small nonzero slope."
+      },
+      {
+        "id": "auxiliary-view-example-2",
+        "values": {
+          "edge_angle": 19
+        },
+        "why_distinctive": "Intermediate edge angle exercises reference identity at a different orientation."
+      },
+      {
+        "id": "auxiliary-view-example-3",
+        "values": {
+          "edge_angle": 31
+        },
+        "why_distinctive": "Steep example tests another oblique projection without changing edge length."
+      }
+    ],
+    "holdout": {
+      "id": "auxiliary-view-holdout",
+      "values": {
+        "edge_angle": 43
+      },
+      "why_independent": "This value differs from all examples and is not the midpoint of any pair; reserve capture until the expectation is frozen."
+    },
+    "invalid": {
+      "id": "auxiliary-view-invalid",
+      "values": {
+        "parent_view": "missing-parent"
+      },
+      "why_invalid": "A nonexistent parent cannot be a valid live view reference; this is structurally impossible independently of the proposed scalar bounds."
+    },
+    "expected_refusal": "Proposed: an input validator rejects the missing parent without writing a valid output, or the target application reports an unresolved reference when opening a controlled missing-reference case. A healthy control creates and reopens with a resolved parent and no diagnostic. Record acceptance or a different warning as evidence, not an established refusal.",
+    "saved_observations": [
+      "Before close record the view or modifier identity and parent, selected references, actual control, sheet placement, scale, configuration, visible geometry and all diagnostics; a missing parent, incorrect geometry or error differs from the healthy control.",
+      "Proposed child orientation follows the selected edge, which appears true length 30 mm at 1:1; the asymmetric step distinguishes a flipped orientation.",
+      "After close record source and drawing hashes, application version, units, requested versus actual values and before/after healthy-control outcomes."
+    ],
+    "reopened_observations": [
+      "Reopen the drawing and source; record the same node or modifier, parent and references, control, placement, configuration, geometry and diagnostics. Missing references, changed geometry or warnings differ from the healthy control.",
+      "Compare with saved observations using tolerances measured from healthy controls; record load and rebuild warnings."
+    ],
+    "driving_edit": [
+      "From example 2, edit edge_angle to 43 through the view, sketch or source configuration as appropriate, then compare to the separately reserved holdout expectation.",
+      "Change a reversible source dimension or assembly placement that visibly changes the parent view; save and record old and new values and all selected reference identities."
+    ],
+    "recompute": [
+      "Update the drawing and record refreshed parent and dependent geometry, edge_angle readback, placement, configuration and warnings; stale geometry or lost reference is failure relative to the healthy control.",
+      "Where supported, suppress the source feature or configuration, update, and record visible suppression or diagnostic; if not supported record the limitation rather than asserting a result."
+    ],
+    "restore": [
+      "Restore the source feature or configuration and its original dimension or placement, reset edge_angle to 19, then rebuild, save and reopen.",
+      "Compare the restored view or modifier, parent references, placement, scale, configuration, geometry and diagnostics to the original healthy control; stale geometry or residual errors are failures."
+    ],
+    "evidence": {
+      "measured": [],
+      "proposed": [
+        "Proposed child orientation follows the selected edge, which appears true length 30 mm at 1:1; the asymmetric step distinguishes a flipped orientation.",
+        "Parent view, alignment, scale and configuration link are exercised; section path, depth and boundary are not intentionally selected.",
+        "No scope-specific native measurement was found in the inspected checked-in evidence; these are proposed expectations only.",
+        "Capture exact revision, scope, source/output hashes, owners, references, units, placement, constraints and live dependencies. Compare target application tree and geometry, healthy controls, edit, recompute, suppression diagnostics and restore.",
+        "Offline conversion must use no CAD runtime, vendor kernel, network or donor bytes. Bounded alpha and strict lossless qualification are separate.",
+        "Open PR 644 provides general recipe discovery, not a written recipe or measured native result for this exact ID; recheck before integration."
+      ]
+    },
+    "unresolved_questions": [
+      "API member unresolved; any future named member needs a checked-in citation or use UI actions.",
+      "Which edge types and angles are accepted, and how is the source edge reference preserved through source topology changes?",
+      "Which of the catalogue's seven research axes apply to this feature, and what legal ranges, combinations and configuration-link behaviour does the target version support?",
+      "Do independent native capture and reopen confirm the proposed geometry, invalid refusal, edit, suppression, restore and healthy-control tolerances?",
+      "Does general discovery PR 644 interact with this scope when integrated, and has another owner claimed it before handoff?"
+    ]
+  },
+  "family:viewderived:detail-view": {
+    "status": "unverified",
+    "name": "Detail view",
+    "prerequisites": [
+      "family:baseview",
+      "A saved model or assembly and drawing sheet with a healthy parent view; arrange exclusive licensed application access for future controlled measurement.",
+      "Bind source revision and source/output hashes, application version, units, owner and reference identities; measure healthy controls before and after capture."
+    ],
+    "setup": [
+      "Use an 80 x 50 x 20 mm plate with a 10 mm through-hole centred at (20,15) mm and an asymmetric corner notch.",
+      "Create and save the model or assembly and a 420 x 297 mm landscape sheet with a healthy parent view at 1:1; place views clear of the sheet border and record parent and model/configuration identities.",
+      "On the 1:1 base view draw a circle centred on the hole with the control radius in model-plane mm, then create a separate 2:1 detail view.",
+      "Record requested and actual controls, selected references, projection convention, sheet coordinates and version; save and close, then hash source and drawing."
+    ],
+    "controls": [
+      {
+        "name": "radius",
+        "unit": "mm",
+        "min": 8,
+        "max": 19,
+        "default": 12,
+        "notes": "Proposed inclusive experimental range, not established native limits; other settings are fixed by setup. Parent view, circular boundary, child scale and configuration link are exercised; section path and depth are not selected and alignment is not constrained."
+      }
+    ],
+    "examples": [
+      {
+        "id": "detail-view-example-1",
+        "values": {
+          "radius": 8
+        },
+        "why_distinctive": "Tight circular boundary isolates the hole with little surrounding material."
+      },
+      {
+        "id": "detail-view-example-2",
+        "values": {
+          "radius": 12
+        },
+        "why_distinctive": "Intermediate boundary includes more surrounding plate while keeping the hole fixed."
+      },
+      {
+        "id": "detail-view-example-3",
+        "values": {
+          "radius": 16
+        },
+        "why_distinctive": "Largest example includes a broader neighborhood, testing the boundary independently of scale."
+      }
+    ],
+    "holdout": {
+      "id": "detail-view-holdout",
+      "values": {
+        "radius": 19
+      },
+      "why_independent": "This value differs from all examples and is not the midpoint of any pair; reserve capture until the expectation is frozen."
+    },
+    "invalid": {
+      "id": "detail-view-invalid",
+      "values": {
+        "parent_view": "missing-parent"
+      },
+      "why_invalid": "A nonexistent parent cannot be a valid live view reference; this is structurally impossible independently of the proposed scalar bounds."
+    },
+    "expected_refusal": "Proposed: an input validator rejects the missing parent without writing a valid output, or the target application reports an unresolved reference when opening a controlled missing-reference case. A healthy control creates and reopens with a resolved parent and no diagnostic. Record acceptance or a different warning as evidence, not an established refusal.",
+    "saved_observations": [
+      "Before close record the view or modifier identity and parent, selected references, actual control, sheet placement, scale, configuration, visible geometry and all diagnostics; a missing parent, incorrect geometry or error differs from the healthy control.",
+      "Proposed parent boundary diameter is twice the control; the 10 mm hole measures 20 mm in the detail at 2:1, and the label remains associated with the boundary.",
+      "After close record source and drawing hashes, application version, units, requested versus actual values and before/after healthy-control outcomes."
+    ],
+    "reopened_observations": [
+      "Reopen the drawing and source; record the same node or modifier, parent and references, control, placement, configuration, geometry and diagnostics. Missing references, changed geometry or warnings differ from the healthy control.",
+      "Compare with saved observations using tolerances measured from healthy controls; record load and rebuild warnings."
+    ],
+    "driving_edit": [
+      "From example 2, edit radius to 19 through the view, sketch or source configuration as appropriate, then compare to the separately reserved holdout expectation.",
+      "Change a reversible source dimension or assembly placement that visibly changes the parent view; save and record old and new values and all selected reference identities."
+    ],
+    "recompute": [
+      "Update the drawing and record refreshed parent and dependent geometry, radius readback, placement, configuration and warnings; stale geometry or lost reference is failure relative to the healthy control.",
+      "Where supported, suppress the source feature or configuration, update, and record visible suppression or diagnostic; if not supported record the limitation rather than asserting a result."
+    ],
+    "restore": [
+      "Restore the source feature or configuration and its original dimension or placement, reset radius to 12, then rebuild, save and reopen.",
+      "Compare the restored view or modifier, parent references, placement, scale, configuration, geometry and diagnostics to the original healthy control; stale geometry or residual errors are failures."
+    ],
+    "evidence": {
+      "measured": [],
+      "proposed": [
+        "Proposed parent boundary diameter is twice the control; the 10 mm hole measures 20 mm in the detail at 2:1, and the label remains associated with the boundary.",
+        "Parent view, circular boundary, child scale and configuration link are exercised; section path and depth are not selected and alignment is not constrained.",
+        "No scope-specific native measurement was found in the inspected checked-in evidence; these are proposed expectations only.",
+        "Capture exact revision, scope, source/output hashes, owners, references, units, placement, constraints and live dependencies. Compare target application tree and geometry, healthy controls, edit, recompute, suppression diagnostics and restore.",
+        "Offline conversion must use no CAD runtime, vendor kernel, network or donor bytes. Bounded alpha and strict lossless qualification are separate.",
+        "Open PR 644 provides general recipe discovery, not a written recipe or measured native result for this exact ID; recheck before integration."
+      ]
+    },
+    "unresolved_questions": [
+      "API member unresolved; any future named member needs a checked-in citation or use UI actions.",
+      "Are detail boundary size and child scale independently editable, and which boundary types and inheritance modes are legal?",
+      "Which of the catalogue's seven research axes apply to this feature, and what legal ranges, combinations and configuration-link behaviour does the target version support?",
+      "Do independent native capture and reopen confirm the proposed geometry, invalid refusal, edit, suppression, restore and healthy-control tolerances?",
+      "Does general discovery PR 644 interact with this scope when integrated, and has another owner claimed it before handoff?"
+    ]
+  },
+  "family:viewderived:crop-view": {
+    "status": "unverified",
+    "name": "Crop view",
+    "prerequisites": [
+      "family:baseview",
+      "A saved model or assembly and drawing sheet with a healthy parent view; arrange exclusive licensed application access for future controlled measurement.",
+      "Bind source revision and source/output hashes, application version, units, owner and reference identities; measure healthy controls before and after capture."
+    ],
+    "setup": [
+      "Use an 80 x 50 x 20 mm plate with a 10 mm through-hole centred at (20,15) mm; retain a separate uncropped 1:1 view as control.",
+      "Create and save the model or assembly and a 420 x 297 mm landscape sheet with a healthy parent view at 1:1; place views clear of the sheet border and record parent and model/configuration identities.",
+      "On a duplicate 1:1 view draw a closed circle centred on the hole with the control radius, then crop that view to the sketch.",
+      "Record requested and actual controls, selected references, projection convention, sheet coordinates and version; save and close, then hash source and drawing."
+    ],
+    "controls": [
+      {
+        "name": "radius",
+        "unit": "mm",
+        "min": 8,
+        "max": 19,
+        "default": 12,
+        "notes": "Proposed inclusive experimental range, not established native limits; other settings are fixed by setup. Parent view, closed boundary, inherited scale and configuration link are exercised; section path and depth are not selected and no child alignment is assumed."
+      }
+    ],
+    "examples": [
+      {
+        "id": "crop-view-example-1",
+        "values": {
+          "radius": 8
+        },
+        "why_distinctive": "Tight crop retains the hole but hides most of the plate."
+      },
+      {
+        "id": "crop-view-example-2",
+        "values": {
+          "radius": 12
+        },
+        "why_distinctive": "Intermediate crop reveals more plate without changing the source."
+      },
+      {
+        "id": "crop-view-example-3",
+        "values": {
+          "radius": 16
+        },
+        "why_distinctive": "Largest example crosses the lower plate edge, testing crop and model-boundary intersection."
+      }
+    ],
+    "holdout": {
+      "id": "crop-view-holdout",
+      "values": {
+        "radius": 19
+      },
+      "why_independent": "This value differs from all examples and is not the midpoint of any pair; reserve capture until the expectation is frozen."
+    },
+    "invalid": {
+      "id": "crop-view-invalid",
+      "values": {
+        "parent_view": "missing-parent"
+      },
+      "why_invalid": "A nonexistent parent cannot be a valid live view reference; this is structurally impossible independently of the proposed scalar bounds."
+    },
+    "expected_refusal": "Proposed: an input validator rejects the missing parent without writing a valid output, or the target application reports an unresolved reference when opening a controlled missing-reference case. A healthy control creates and reopens with a resolved parent and no diagnostic. Record acceptance or a different warning as evidence, not an established refusal.",
+    "saved_observations": [
+      "Before close record the view or modifier identity and parent, selected references, actual control, sheet placement, scale, configuration, visible geometry and all diagnostics; a missing parent, incorrect geometry or error differs from the healthy control.",
+      "Proposed geometry outside the circle is hidden, the hole remains 10 mm on the sheet, and the view retains its source association.",
+      "After close record source and drawing hashes, application version, units, requested versus actual values and before/after healthy-control outcomes."
+    ],
+    "reopened_observations": [
+      "Reopen the drawing and source; record the same node or modifier, parent and references, control, placement, configuration, geometry and diagnostics. Missing references, changed geometry or warnings differ from the healthy control.",
+      "Compare with saved observations using tolerances measured from healthy controls; record load and rebuild warnings."
+    ],
+    "driving_edit": [
+      "From example 2, edit radius to 19 through the view, sketch or source configuration as appropriate, then compare to the separately reserved holdout expectation.",
+      "Change a reversible source dimension or assembly placement that visibly changes the parent view; save and record old and new values and all selected reference identities."
+    ],
+    "recompute": [
+      "Update the drawing and record refreshed parent and dependent geometry, radius readback, placement, configuration and warnings; stale geometry or lost reference is failure relative to the healthy control.",
+      "Where supported, suppress the source feature or configuration, update, and record visible suppression or diagnostic; if not supported record the limitation rather than asserting a result."
+    ],
+    "restore": [
+      "Restore the source feature or configuration and its original dimension or placement, reset radius to 12, then rebuild, save and reopen.",
+      "Compare the restored view or modifier, parent references, placement, scale, configuration, geometry and diagnostics to the original healthy control; stale geometry or residual errors are failures."
+    ],
+    "evidence": {
+      "measured": [],
+      "proposed": [
+        "Proposed geometry outside the circle is hidden, the hole remains 10 mm on the sheet, and the view retains its source association.",
+        "Parent view, closed boundary, inherited scale and configuration link are exercised; section path and depth are not selected and no child alignment is assumed.",
+        "No scope-specific native measurement was found in the inspected checked-in evidence; these are proposed expectations only.",
+        "Capture exact revision, scope, source/output hashes, owners, references, units, placement, constraints and live dependencies. Compare target application tree and geometry, healthy controls, edit, recompute, suppression diagnostics and restore.",
+        "Offline conversion must use no CAD runtime, vendor kernel, network or donor bytes. Bounded alpha and strict lossless qualification are separate.",
+        "Open PR 644 provides general recipe discovery, not a written recipe or measured native result for this exact ID; recheck before integration."
+      ]
+    },
+    "unresolved_questions": [
+      "API member unresolved; any future named member needs a checked-in citation or use UI actions.",
+      "Is crop a modifier rather than a separate node, and what happens when its boundary sketch is suppressed?",
+      "Which of the catalogue's seven research axes apply to this feature, and what legal ranges, combinations and configuration-link behaviour does the target version support?",
+      "Do independent native capture and reopen confirm the proposed geometry, invalid refusal, edit, suppression, restore and healthy-control tolerances?",
+      "Does general discovery PR 644 interact with this scope when integrated, and has another owner claimed it before handoff?"
+    ]
+  },
+  "family:viewderived:section-view": {
+    "status": "unverified",
+    "name": "Section view",
+    "prerequisites": [
+      "family:baseview",
+      "A saved model or assembly and drawing sheet with a healthy parent view; arrange exclusive licensed application access for future controlled measurement.",
+      "Bind source revision and source/output hashes, application version, units, owner and reference identities; measure healthy controls before and after capture."
+    ],
+    "setup": [
+      "Use an 80 x 50 x 20 mm plate with a 10 mm through-hole centred at (20,15) mm; show the 80 x 50 face at 1:1.",
+      "Create and save the model or assembly and a 420 x 297 mm landscape sheet with a healthy parent view at 1:1; place views clear of the sheet border and record parent and model/configuration identities.",
+      "Draw a full straight section line parallel to the 50 mm edge at x equal to the control, extending beyond both edges; place a full section at 1:1.",
+      "Record requested and actual controls, selected references, projection convention, sheet coordinates and version; save and close, then hash source and drawing."
+    ],
+    "controls": [
+      {
+        "name": "cut_x",
+        "unit": "mm",
+        "min": 13,
+        "max": 37,
+        "default": 23,
+        "notes": "Proposed inclusive experimental range, not established native limits; other settings are fixed by setup. Parent view, straight section path, full-depth mode, alignment, scale and configuration link are exercised; a separate crop boundary is not selected."
+      }
+    ],
+    "examples": [
+      {
+        "id": "section-view-example-1",
+        "values": {
+          "cut_x": 13
+        },
+        "why_distinctive": "The cut misses the hole on its left."
+      },
+      {
+        "id": "section-view-example-2",
+        "values": {
+          "cut_x": 23
+        },
+        "why_distinctive": "The cut crosses the hole, changing the section topology."
+      },
+      {
+        "id": "section-view-example-3",
+        "values": {
+          "cut_x": 37
+        },
+        "why_distinctive": "The cut misses the hole on its right and changes the section position."
+      }
+    ],
+    "holdout": {
+      "id": "section-view-holdout",
+      "values": {
+        "cut_x": 31
+      },
+      "why_independent": "This value differs from all examples and is not the midpoint of any pair; reserve capture until the expectation is frozen."
+    },
+    "invalid": {
+      "id": "section-view-invalid",
+      "values": {
+        "parent_view": "missing-parent"
+      },
+      "why_invalid": "A nonexistent parent cannot be a valid live view reference; this is structurally impossible independently of the proposed scalar bounds."
+    },
+    "expected_refusal": "Proposed: an input validator rejects the missing parent without writing a valid output, or the target application reports an unresolved reference when opening a controlled missing-reference case. A healthy control creates and reopens with a resolved parent and no diagnostic. Record acceptance or a different warning as evidence, not an established refusal.",
+    "saved_observations": [
+      "Before close record the view or modifier identity and parent, selected references, actual control, sheet placement, scale, configuration, visible geometry and all diagnostics; a missing parent, incorrect geometry or error differs from the healthy control.",
+      "Proposed section envelope is 50 x 20 mm with hatch; x=13 and 37 miss the hole, while x=23 and 31 respectively cross and miss it.",
+      "After close record source and drawing hashes, application version, units, requested versus actual values and before/after healthy-control outcomes."
+    ],
+    "reopened_observations": [
+      "Reopen the drawing and source; record the same node or modifier, parent and references, control, placement, configuration, geometry and diagnostics. Missing references, changed geometry or warnings differ from the healthy control.",
+      "Compare with saved observations using tolerances measured from healthy controls; record load and rebuild warnings."
+    ],
+    "driving_edit": [
+      "From example 2, edit cut_x to 31 through the view, sketch or source configuration as appropriate, then compare to the separately reserved holdout expectation.",
+      "Change a reversible source dimension or assembly placement that visibly changes the parent view; save and record old and new values and all selected reference identities."
+    ],
+    "recompute": [
+      "Update the drawing and record refreshed parent and dependent geometry, cut_x readback, placement, configuration and warnings; stale geometry or lost reference is failure relative to the healthy control.",
+      "Where supported, suppress the source feature or configuration, update, and record visible suppression or diagnostic; if not supported record the limitation rather than asserting a result."
+    ],
+    "restore": [
+      "Restore the source feature or configuration and its original dimension or placement, reset cut_x to 23, then rebuild, save and reopen.",
+      "Compare the restored view or modifier, parent references, placement, scale, configuration, geometry and diagnostics to the original healthy control; stale geometry or residual errors are failures."
+    ],
+    "evidence": {
+      "measured": [],
+      "proposed": [
+        "Proposed section envelope is 50 x 20 mm with hatch; x=13 and 37 miss the hole, while x=23 and 31 respectively cross and miss it.",
+        "Parent view, straight section path, full-depth mode, alignment, scale and configuration link are exercised; a separate crop boundary is not selected.",
+        "No scope-specific native measurement was found in the inspected checked-in evidence; these are proposed expectations only.",
+        "Capture exact revision, scope, source/output hashes, owners, references, units, placement, constraints and live dependencies. Compare target application tree and geometry, healthy controls, edit, recompute, suppression diagnostics and restore.",
+        "Offline conversion must use no CAD runtime, vendor kernel, network or donor bytes. Bounded alpha and strict lossless qualification are separate.",
+        "Open PR 644 provides general recipe discovery, not a written recipe or measured native result for this exact ID; recheck before integration."
+      ]
+    },
+    "unresolved_questions": [
+      "API member unresolved; any future named member needs a checked-in citation or use UI actions.",
+      "Which section directions, hatch and reference settings persist, and does editing the path or configuration preserve identity?",
+      "Which of the catalogue's seven research axes apply to this feature, and what legal ranges, combinations and configuration-link behaviour does the target version support?",
+      "Do independent native capture and reopen confirm the proposed geometry, invalid refusal, edit, suppression, restore and healthy-control tolerances?",
+      "Does general discovery PR 644 interact with this scope when integrated, and has another owner claimed it before handoff?"
+    ]
+  },
+  "family:viewderived:aligned-section-view": {
+    "status": "unverified",
+    "name": "Aligned section view",
+    "prerequisites": [
+      "family:baseview",
+      "A saved model or assembly and drawing sheet with a healthy parent view; arrange exclusive licensed application access for future controlled measurement.",
+      "Bind source revision and source/output hashes, application version, units, owner and reference identities; measure healthy controls before and after capture."
+    ],
+    "setup": [
+      "Use a circular plate 100 mm diameter and 20 mm thick, with an asymmetric 6 mm diameter through-hole at polar radius 25 mm and angle 20 degrees; show its face at 1:1.",
+      "Create and save the model or assembly and a 420 x 297 mm landscape sheet with a healthy parent view at 1:1; place views clear of the sheet border and record parent and model/configuration identities.",
+      "Draw a two-leg radial section path meeting at the plate centre: one leg horizontal, the other at the control angle; extend each leg beyond the outer circle and create an aligned section at 1:1.",
+      "Record requested and actual controls, selected references, projection convention, sheet coordinates and version; save and close, then hash source and drawing."
+    ],
+    "controls": [
+      {
+        "name": "bend_angle",
+        "unit": "degree",
+        "min": 11,
+        "max": 43,
+        "default": 19,
+        "notes": "Proposed inclusive experimental range, not established native limits; other settings are fixed by setup. Parent view, bent section path, full-depth mode, alignment, scale and configuration link are exercised; no separate crop boundary is selected."
+      }
+    ],
+    "examples": [
+      {
+        "id": "aligned-section-view-example-1",
+        "values": {
+          "bend_angle": 11
+        },
+        "why_distinctive": "Shallow bend probes two-leg alignment near a straight direction."
+      },
+      {
+        "id": "aligned-section-view-example-2",
+        "values": {
+          "bend_angle": 19
+        },
+        "why_distinctive": "The second leg passes near the off-axis hole direction."
+      },
+      {
+        "id": "aligned-section-view-example-3",
+        "values": {
+          "bend_angle": 31
+        },
+        "why_distinctive": "Steeper bend tests orientation and section references on the other side of the hole."
+      }
+    ],
+    "holdout": {
+      "id": "aligned-section-view-holdout",
+      "values": {
+        "bend_angle": 43
+      },
+      "why_independent": "This value differs from all examples and is not the midpoint of any pair; reserve capture until the expectation is frozen."
+    },
+    "invalid": {
+      "id": "aligned-section-view-invalid",
+      "values": {
+        "parent_view": "missing-parent"
+      },
+      "why_invalid": "A nonexistent parent cannot be a valid live view reference; this is structurally impossible independently of the proposed scalar bounds."
+    },
+    "expected_refusal": "Proposed: an input validator rejects the missing parent without writing a valid output, or the target application reports an unresolved reference when opening a controlled missing-reference case. A healthy control creates and reopens with a resolved parent and no diagnostic. Record acceptance or a different warning as evidence, not an established refusal.",
+    "saved_observations": [
+      "Before close record the view or modifier identity and parent, selected references, actual control, sheet placement, scale, configuration, visible geometry and all diagnostics; a missing parent, incorrect geometry or error differs from the healthy control.",
+      "Proposed aligned section has a 100 x 20 mm outer envelope and retains both path legs; record hole intersection and hatch separately.",
+      "After close record source and drawing hashes, application version, units, requested versus actual values and before/after healthy-control outcomes."
+    ],
+    "reopened_observations": [
+      "Reopen the drawing and source; record the same node or modifier, parent and references, control, placement, configuration, geometry and diagnostics. Missing references, changed geometry or warnings differ from the healthy control.",
+      "Compare with saved observations using tolerances measured from healthy controls; record load and rebuild warnings."
+    ],
+    "driving_edit": [
+      "From example 2, edit bend_angle to 43 through the view, sketch or source configuration as appropriate, then compare to the separately reserved holdout expectation.",
+      "Change a reversible source dimension or assembly placement that visibly changes the parent view; save and record old and new values and all selected reference identities."
+    ],
+    "recompute": [
+      "Update the drawing and record refreshed parent and dependent geometry, bend_angle readback, placement, configuration and warnings; stale geometry or lost reference is failure relative to the healthy control.",
+      "Where supported, suppress the source feature or configuration, update, and record visible suppression or diagnostic; if not supported record the limitation rather than asserting a result."
+    ],
+    "restore": [
+      "Restore the source feature or configuration and its original dimension or placement, reset bend_angle to 19, then rebuild, save and reopen.",
+      "Compare the restored view or modifier, parent references, placement, scale, configuration, geometry and diagnostics to the original healthy control; stale geometry or residual errors are failures."
+    ],
+    "evidence": {
+      "measured": [],
+      "proposed": [
+        "Proposed aligned section has a 100 x 20 mm outer envelope and retains both path legs; record hole intersection and hatch separately.",
+        "Parent view, bent section path, full-depth mode, alignment, scale and configuration link are exercised; no separate crop boundary is selected.",
+        "No scope-specific native measurement was found in the inspected checked-in evidence; these are proposed expectations only.",
+        "Capture exact revision, scope, source/output hashes, owners, references, units, placement, constraints and live dependencies. Compare target application tree and geometry, healthy controls, edit, recompute, suppression diagnostics and restore.",
+        "Offline conversion must use no CAD runtime, vendor kernel, network or donor bytes. Bounded alpha and strict lossless qualification are separate.",
+        "Open PR 644 provides general recipe discovery, not a written recipe or measured native result for this exact ID; recheck before integration."
+      ]
+    },
+    "unresolved_questions": [
+      "API member unresolved; any future named member needs a checked-in citation or use UI actions.",
+      "Which angles and path shapes are accepted, and does the aligned-section transformation preserve segment identities and the predicted envelope?",
+      "Which of the catalogue's seven research axes apply to this feature, and what legal ranges, combinations and configuration-link behaviour does the target version support?",
+      "Do independent native capture and reopen confirm the proposed geometry, invalid refusal, edit, suppression, restore and healthy-control tolerances?",
+      "Does general discovery PR 644 interact with this scope when integrated, and has another owner claimed it before handoff?"
+    ]
+  },
+  "family:viewderived:broken-out-section": {
+    "status": "unverified",
+    "name": "Broken out section",
+    "prerequisites": [
+      "family:baseview",
+      "A saved model or assembly and drawing sheet with a healthy parent view; arrange exclusive licensed application access for future controlled measurement.",
+      "Bind source revision and source/output hashes, application version, units, owner and reference identities; measure healthy controls before and after capture."
+    ],
+    "setup": [
+      "Use an 80 x 50 x 20 mm plate with a 6 mm blind hole centred at (40,25) mm drilled 10 mm from the back; show the front face at 1:1.",
+      "Create and save the model or assembly and a 420 x 297 mm landscape sheet with a healthy parent view at 1:1; place views clear of the sheet border and record parent and model/configuration identities.",
+      "Draw a closed circular boundary of radius 12 mm centred at (40,25) on the view and apply a broken-out section to the control depth from the front.",
+      "Record requested and actual controls, selected references, projection convention, sheet coordinates and version; save and close, then hash source and drawing."
+    ],
+    "controls": [
+      {
+        "name": "depth",
+        "unit": "mm",
+        "min": 4,
+        "max": 19,
+        "default": 7,
+        "notes": "Proposed inclusive experimental range, not established native limits; other settings are fixed by setup. Parent view, closed boundary, finite depth, inherited scale and configuration link are exercised; a full section path and separate child alignment are not selected."
+      }
+    ],
+    "examples": [
+      {
+        "id": "broken-out-section-example-1",
+        "values": {
+          "depth": 4
+        },
+        "why_distinctive": "A shallow cut stops before the cavity."
+      },
+      {
+        "id": "broken-out-section-example-2",
+        "values": {
+          "depth": 7
+        },
+        "why_distinctive": "A deeper cut still stops before the cavity."
+      },
+      {
+        "id": "broken-out-section-example-3",
+        "values": {
+          "depth": 13
+        },
+        "why_distinctive": "This cut reaches the back-drilled cavity and changes section topology."
+      }
+    ],
+    "holdout": {
+      "id": "broken-out-section-holdout",
+      "values": {
+        "depth": 19
+      },
+      "why_independent": "This value differs from all examples and is not the midpoint of any pair; reserve capture until the expectation is frozen."
+    },
+    "invalid": {
+      "id": "broken-out-section-invalid",
+      "values": {
+        "parent_view": "missing-parent"
+      },
+      "why_invalid": "A nonexistent parent cannot be a valid live view reference; this is structurally impossible independently of the proposed scalar bounds."
+    },
+    "expected_refusal": "Proposed: an input validator rejects the missing parent without writing a valid output, or the target application reports an unresolved reference when opening a controlled missing-reference case. A healthy control creates and reopens with a resolved parent and no diagnostic. Record acceptance or a different warning as evidence, not an established refusal.",
+    "saved_observations": [
+      "Before close record the view or modifier identity and parent, selected references, actual control, sheet placement, scale, configuration, visible geometry and all diagnostics; a missing parent, incorrect geometry or error differs from the healthy control.",
+      "Proposed depth equals the control and the circle bounds the cut; depths 4 and 7 do not reach the back-drilled cavity, while 13 and 19 intersect it.",
+      "After close record source and drawing hashes, application version, units, requested versus actual values and before/after healthy-control outcomes."
+    ],
+    "reopened_observations": [
+      "Reopen the drawing and source; record the same node or modifier, parent and references, control, placement, configuration, geometry and diagnostics. Missing references, changed geometry or warnings differ from the healthy control.",
+      "Compare with saved observations using tolerances measured from healthy controls; record load and rebuild warnings."
+    ],
+    "driving_edit": [
+      "From example 2, edit depth to 19 through the view, sketch or source configuration as appropriate, then compare to the separately reserved holdout expectation.",
+      "Change a reversible source dimension or assembly placement that visibly changes the parent view; save and record old and new values and all selected reference identities."
+    ],
+    "recompute": [
+      "Update the drawing and record refreshed parent and dependent geometry, depth readback, placement, configuration and warnings; stale geometry or lost reference is failure relative to the healthy control.",
+      "Where supported, suppress the source feature or configuration, update, and record visible suppression or diagnostic; if not supported record the limitation rather than asserting a result."
+    ],
+    "restore": [
+      "Restore the source feature or configuration and its original dimension or placement, reset depth to 7, then rebuild, save and reopen.",
+      "Compare the restored view or modifier, parent references, placement, scale, configuration, geometry and diagnostics to the original healthy control; stale geometry or residual errors are failures."
+    ],
+    "evidence": {
+      "measured": [],
+      "proposed": [
+        "Proposed depth equals the control and the circle bounds the cut; depths 4 and 7 do not reach the back-drilled cavity, while 13 and 19 intersect it.",
+        "Parent view, closed boundary, finite depth, inherited scale and configuration link are exercised; a full section path and separate child alignment are not selected.",
+        "No scope-specific native measurement was found in the inspected checked-in evidence; these are proposed expectations only.",
+        "Capture exact revision, scope, source/output hashes, owners, references, units, placement, constraints and live dependencies. Compare target application tree and geometry, healthy controls, edit, recompute, suppression diagnostics and restore.",
+        "Offline conversion must use no CAD runtime, vendor kernel, network or donor bytes. Bounded alpha and strict lossless qualification are separate.",
+        "Open PR 644 provides general recipe discovery, not a written recipe or measured native result for this exact ID; recheck before integration."
+      ]
+    },
+    "unresolved_questions": [
+      "API member unresolved; any future named member needs a checked-in citation or use UI actions.",
+      "Is depth measured from the visible face or another reference, and how are the boundary, depth and hatch represented on reopen?",
+      "Which of the catalogue's seven research axes apply to this feature, and what legal ranges, combinations and configuration-link behaviour does the target version support?",
+      "Do independent native capture and reopen confirm the proposed geometry, invalid refusal, edit, suppression, restore and healthy-control tolerances?",
+      "Does general discovery PR 644 interact with this scope when integrated, and has another owner claimed it before handoff?"
+    ]
+  },
+  "family:viewderived:break-view": {
+    "status": "unverified",
+    "name": "Break view",
+    "prerequisites": [
+      "family:baseview",
+      "A saved model or assembly and drawing sheet with a healthy parent view; arrange exclusive licensed application access for future controlled measurement.",
+      "Bind source revision and source/output hashes, application version, units, owner and reference identities; measure healthy controls before and after capture."
+    ],
+    "setup": [
+      "Use an 80 x 20 x 10 mm bar with a small hole at x=10 mm as an orientation marker; display its 80 mm axis at 1:1.",
+      "Create and save the model or assembly and a 420 x 297 mm landscape sheet with a healthy parent view at 1:1; place views clear of the sheet border and record parent and model/configuration identities.",
+      "Place vertical break lines at x=30 mm and x=30 plus the control; request a 2 mm displayed gap and show a physical 80 mm model dimension.",
+      "Record requested and actual controls, selected references, projection convention, sheet coordinates and version; save and close, then hash source and drawing."
+    ],
+    "controls": [
+      {
+        "name": "removed_length",
+        "unit": "mm",
+        "min": 7,
+        "max": 29,
+        "default": 13,
+        "notes": "Proposed inclusive experimental range, not established native limits; other settings are fixed by setup. Parent view, paired break boundaries, inherited scale and configuration link are exercised; section path, depth and separate child alignment are not selected."
+      }
+    ],
+    "examples": [
+      {
+        "id": "break-view-example-1",
+        "values": {
+          "removed_length": 7
+        },
+        "why_distinctive": "Short removed span keeps most of the bar visible."
+      },
+      {
+        "id": "break-view-example-2",
+        "values": {
+          "removed_length": 13
+        },
+        "why_distinctive": "Intermediate removed span tests a different break spacing."
+      },
+      {
+        "id": "break-view-example-3",
+        "values": {
+          "removed_length": 23
+        },
+        "why_distinctive": "Long removed span gives the shortest displayed bar of the three examples."
+      }
+    ],
+    "holdout": {
+      "id": "break-view-holdout",
+      "values": {
+        "removed_length": 29
+      },
+      "why_independent": "This value differs from all examples and is not the midpoint of any pair; reserve capture until the expectation is frozen."
+    },
+    "invalid": {
+      "id": "break-view-invalid",
+      "values": {
+        "parent_view": "missing-parent"
+      },
+      "why_invalid": "A nonexistent parent cannot be a valid live view reference; this is structurally impossible independently of the proposed scalar bounds."
+    },
+    "expected_refusal": "Proposed: an input validator rejects the missing parent without writing a valid output, or the target application reports an unresolved reference when opening a controlled missing-reference case. A healthy control creates and reopens with a resolved parent and no diagnostic. Record acceptance or a different warning as evidence, not an established refusal.",
+    "saved_observations": [
+      "Before close record the view or modifier identity and parent, selected references, actual control, sheet placement, scale, configuration, visible geometry and all diagnostics; a missing parent, incorrect geometry or error differs from the healthy control.",
+      "Proposed displayed width is 80 minus removed length plus 2 mm, while physical model length remains 80 mm; both break marks and the orientation hole remain visible.",
+      "After close record source and drawing hashes, application version, units, requested versus actual values and before/after healthy-control outcomes."
+    ],
+    "reopened_observations": [
+      "Reopen the drawing and source; record the same node or modifier, parent and references, control, placement, configuration, geometry and diagnostics. Missing references, changed geometry or warnings differ from the healthy control.",
+      "Compare with saved observations using tolerances measured from healthy controls; record load and rebuild warnings."
+    ],
+    "driving_edit": [
+      "From example 2, edit removed_length to 29 through the view, sketch or source configuration as appropriate, then compare to the separately reserved holdout expectation.",
+      "Change a reversible source dimension or assembly placement that visibly changes the parent view; save and record old and new values and all selected reference identities."
+    ],
+    "recompute": [
+      "Update the drawing and record refreshed parent and dependent geometry, removed_length readback, placement, configuration and warnings; stale geometry or lost reference is failure relative to the healthy control.",
+      "Where supported, suppress the source feature or configuration, update, and record visible suppression or diagnostic; if not supported record the limitation rather than asserting a result."
+    ],
+    "restore": [
+      "Restore the source feature or configuration and its original dimension or placement, reset removed_length to 13, then rebuild, save and reopen.",
+      "Compare the restored view or modifier, parent references, placement, scale, configuration, geometry and diagnostics to the original healthy control; stale geometry or residual errors are failures."
+    ],
+    "evidence": {
+      "measured": [],
+      "proposed": [
+        "Proposed displayed width is 80 minus removed length plus 2 mm, while physical model length remains 80 mm; both break marks and the orientation hole remain visible.",
+        "Parent view, paired break boundaries, inherited scale and configuration link are exercised; section path, depth and separate child alignment are not selected.",
+        "No scope-specific native measurement was found in the inspected checked-in evidence; these are proposed expectations only.",
+        "Capture exact revision, scope, source/output hashes, owners, references, units, placement, constraints and live dependencies. Compare target application tree and geometry, healthy controls, edit, recompute, suppression diagnostics and restore.",
+        "Offline conversion must use no CAD runtime, vendor kernel, network or donor bytes. Bounded alpha and strict lossless qualification are separate.",
+        "Open PR 644 provides general recipe discovery, not a written recipe or measured native result for this exact ID; recheck before integration."
+      ]
+    },
+    "unresolved_questions": [
+      "API member unresolved; any future named member needs a checked-in citation or use UI actions.",
+      "Are break positions in model or sheet units, is the requested gap accepted, and does the physical model dimension remain unchanged?",
+      "Which of the catalogue's seven research axes apply to this feature, and what legal ranges, combinations and configuration-link behaviour does the target version support?",
+      "Do independent native capture and reopen confirm the proposed geometry, invalid refusal, edit, suppression, restore and healthy-control tolerances?",
+      "Does general discovery PR 644 interact with this scope when integrated, and has another owner claimed it before handoff?"
+    ]
+  },
+  "family:viewderived:alternate-position-view": {
+    "status": "unverified",
+    "name": "Alternate position view",
+    "prerequisites": [
+      "family:baseview",
+      "A saved model or assembly and drawing sheet with a healthy parent view; arrange exclusive licensed application access for future controlled measurement.",
+      "Bind source revision and source/output hashes, application version, units, owner and reference identities; measure healthy controls before and after capture."
+    ],
+    "setup": [
+      "Use a planar assembly with a fixed base and 60 mm bar hinged at the origin; create primary and alternate configurations with bar angles 0 degrees and the control respectively, and view the hinge plane at 1:1.",
+      "Create and save the model or assembly and a 420 x 297 mm landscape sheet with a healthy parent view at 1:1; place views clear of the sheet border and record parent and model/configuration identities.",
+      "Create a base view of the primary assembly configuration, then an alternate-position overlay referencing the alternate configuration at the same placement and scale.",
+      "Record requested and actual controls, selected references, projection convention, sheet coordinates and version; save and close, then hash source and drawing."
+    ],
+    "controls": [
+      {
+        "name": "angle",
+        "unit": "degree",
+        "min": 11,
+        "max": 43,
+        "default": 19,
+        "notes": "Proposed inclusive experimental range, not established native limits; other settings are fixed by setup. Parent view, alignment, scale and both configuration links are exercised; section path, depth and boundary are not selected."
+      }
+    ],
+    "examples": [
+      {
+        "id": "alternate-position-view-example-1",
+        "values": {
+          "angle": 11
+        },
+        "why_distinctive": "Small rotation gives a near-primary overlay."
+      },
+      {
+        "id": "alternate-position-view-example-2",
+        "values": {
+          "angle": 19
+        },
+        "why_distinctive": "Intermediate rotation exposes distinct primary and alternate bar tips."
+      },
+      {
+        "id": "alternate-position-view-example-3",
+        "values": {
+          "angle": 31
+        },
+        "why_distinctive": "Largest example tests a separated overlay and configuration link."
+      }
+    ],
+    "holdout": {
+      "id": "alternate-position-view-holdout",
+      "values": {
+        "angle": 43
+      },
+      "why_independent": "This value differs from all examples and is not the midpoint of any pair; reserve capture until the expectation is frozen."
+    },
+    "invalid": {
+      "id": "alternate-position-view-invalid",
+      "values": {
+        "parent_view": "missing-parent"
+      },
+      "why_invalid": "A nonexistent parent cannot be a valid live view reference; this is structurally impossible independently of the proposed scalar bounds."
+    },
+    "expected_refusal": "Proposed: an input validator rejects the missing parent without writing a valid output, or the target application reports an unresolved reference when opening a controlled missing-reference case. A healthy control creates and reopens with a resolved parent and no diagnostic. Record acceptance or a different warning as evidence, not an established refusal.",
+    "saved_observations": [
+      "Before close record the view or modifier identity and parent, selected references, actual control, sheet placement, scale, configuration, visible geometry and all diagnostics; a missing parent, incorrect geometry or error differs from the healthy control.",
+      "Proposed primary tip is (60,0) mm and alternate tip is (60 cos(angle), 60 sin(angle)) mm from the hinge in model-plane coordinates; overlay geometry is visually distinguishable.",
+      "After close record source and drawing hashes, application version, units, requested versus actual values and before/after healthy-control outcomes."
+    ],
+    "reopened_observations": [
+      "Reopen the drawing and source; record the same node or modifier, parent and references, control, placement, configuration, geometry and diagnostics. Missing references, changed geometry or warnings differ from the healthy control.",
+      "Compare with saved observations using tolerances measured from healthy controls; record load and rebuild warnings."
+    ],
+    "driving_edit": [
+      "From example 2, edit angle to 43 through the view, sketch or source configuration as appropriate, then compare to the separately reserved holdout expectation.",
+      "Change a reversible source dimension or assembly placement that visibly changes the parent view; save and record old and new values and all selected reference identities."
+    ],
+    "recompute": [
+      "Update the drawing and record refreshed parent and dependent geometry, angle readback, placement, configuration and warnings; stale geometry or lost reference is failure relative to the healthy control.",
+      "Where supported, suppress the source feature or configuration, update, and record visible suppression or diagnostic; if not supported record the limitation rather than asserting a result."
+    ],
+    "restore": [
+      "Restore the source feature or configuration and its original dimension or placement, reset angle to 19, then rebuild, save and reopen.",
+      "Compare the restored view or modifier, parent references, placement, scale, configuration, geometry and diagnostics to the original healthy control; stale geometry or residual errors are failures."
+    ],
+    "evidence": {
+      "measured": [],
+      "proposed": [
+        "Proposed primary tip is (60,0) mm and alternate tip is (60 cos(angle), 60 sin(angle)) mm from the hinge in model-plane coordinates; overlay geometry is visually distinguishable.",
+        "Parent view, alignment, scale and both configuration links are exercised; section path, depth and boundary are not selected.",
+        "No scope-specific native measurement was found in the inspected checked-in evidence; these are proposed expectations only.",
+        "Capture exact revision, scope, source/output hashes, owners, references, units, placement, constraints and live dependencies. Compare target application tree and geometry, healthy controls, edit, recompute, suppression diagnostics and restore.",
+        "Offline conversion must use no CAD runtime, vendor kernel, network or donor bytes. Bounded alpha and strict lossless qualification are separate.",
+        "Open PR 644 provides general recipe discovery, not a written recipe or measured native result for this exact ID; recheck before integration."
+      ]
+    },
+    "unresolved_questions": [
+      "API member unresolved; any future named member needs a checked-in citation or use UI actions.",
+      "Can both configuration links, overlay line style and mate-driven updates be preserved after reopen?",
+      "Which of the catalogue's seven research axes apply to this feature, and what legal ranges, combinations and configuration-link behaviour does the target version support?",
+      "Do independent native capture and reopen confirm the proposed geometry, invalid refusal, edit, suppression, restore and healthy-control tolerances?",
+      "Does general discovery PR 644 interact with this scope when integrated, and has another owner claimed it before handoff?"
+    ]
+  }
+}

@@ -1,0 +1,1423 @@
+{
+  "_meta": {
+    "family": "family:annotation",
+    "scope_ids": [
+      "family:annotation:model-items",
+      "family:annotation:linear-drawing-dimension",
+      "family:annotation:angular-drawing-dimension",
+      "family:annotation:ordinate-dimension",
+      "family:annotation:chamfer-dimension",
+      "family:annotation:hole-callout",
+      "family:annotation:note",
+      "family:annotation:balloon",
+      "family:annotation:stacked-balloon",
+      "family:annotation:center-mark",
+      "family:annotation:centerline",
+      "family:annotation:virtual-sharp"
+    ],
+    "inspected_revision": "218701b09e38ac8832d59273a0183dc17b3a5c55",
+    "assignment_revision": "24c199271b374723ea1ac8c442b90b725a9340ca",
+    "catalogue_sha256_live": "4df47bdadbf583e8507d2746b4ffdc9e248d43116b1a74cb9c2fd74aae1448b1",
+    "catalogue_sha256_assignment": "05dec6e1... (as stated in brief; full hash not supplied)",
+    "generated_by": "annotation recipe drafting subagent",
+    "notes": [
+      "All axes, values, bounds, variants and expected behavior are proposed, not measured; scope applicability and legal combinations require native confirmation.",
+      "The assignment commit's catalogue was independently read with git show and hashes to 4df47bdadbf583e8507d2746b4ffdc9e248d43116b1a74cb9c2fd74aae1448b1, conflicting with the 05dec6e1... assignment hash stated in the brief.",
+      "Live Links.json contains no family:annotation ID; open PR body search found no exact family IDs. PR 644 adds recipe discovery, not these recipes; PR 121 reports populated-note viewport loss. PRs 611, 612 and 631 use note in unrelated prose. Existing sketch-dimension, ordinate and centerline recipes have different exact scope IDs.",
+      "Prerequisites union family and subfeature dependencies without duplicates. No CAD capture, implementation or qualification performed."
+    ]
+  },
+  "family:annotation:model-items": {
+    "status": "unverified",
+    "name": "Model items",
+    "prerequisites": [
+      "family:drawing",
+      "family:selection"
+    ],
+    "setup": [
+      "Make a block with independently driven width, height, depth and through-hole diameter, and a drawing view normal to the hole. Keep all non-driven stock dimensions at 300 mm.",
+      "Set selected model dimension to the case value in mm; set all other geometry so every selected reference remains distinct and inside the view.",
+      "Import the chosen model dimension into its view as a model item.",
+      "Apply the case variant: 1=width, document defaults; 2=height, prefix text; 3=hole diameter, symmetric tolerance; 4=depth, alternate font. Record any unavailable option instead of silently substituting.",
+      "For each supported case record associated entities, source model parameter, text override, tolerance, leader, units, view/sheet placement and font; explicitly mark non-applicable axes and do not invent a model parameter for reference-only annotations.",
+      "Capture a healthy source and before/after healthy control in fresh application processes; record source revision, application build, units, parameters, references, tree, view, diagnostics and file hashes. No capture is authorized by this draft."
+    ],
+    "controls": [
+      {
+        "name": "driver",
+        "unit": "mm",
+        "min": 1,
+        "max": 100,
+        "default": 17,
+        "notes": "Proposed positive research range, not vendor limits. Meaning: selected model dimension; values are model inputs rather than asserted drawing-driving dimensions."
+      },
+      {
+        "name": "variant",
+        "unit": "enum",
+        "min": null,
+        "max": null,
+        "default": "width, document defaults",
+        "notes": "Proposed selections: width, document defaults; height, prefix text; hole diameter, symmetric tolerance; depth, alternate font. Applicability and legal combinations are unverified."
+      }
+    ],
+    "examples": [
+      {
+        "id": "model-items-example-1",
+        "values": {
+          "driver": 17,
+          "variant": "width, document defaults"
+        },
+        "why_distinctive": "17 mm; width, document defaults exercises a different proposed association or presentation."
+      },
+      {
+        "id": "model-items-example-2",
+        "values": {
+          "driver": 29,
+          "variant": "height, prefix text"
+        },
+        "why_distinctive": "29 mm; height, prefix text exercises a different proposed association or presentation."
+      },
+      {
+        "id": "model-items-example-3",
+        "values": {
+          "driver": 43,
+          "variant": "hole diameter, symmetric tolerance"
+        },
+        "why_distinctive": "43 mm; hole diameter, symmetric tolerance exercises a different proposed association or presentation."
+      }
+    ],
+    "holdout": {
+      "id": "model-items-holdout",
+      "values": {
+        "driver": 61,
+        "variant": "depth, alternate font"
+      },
+      "why_independent": "61 mm is distinct from 17, 29 and 43 and is not any pairwise midpoint; depth, alternate font is a separate variant. Seal before deriving rules and do not train on it."
+    },
+    "invalid": {
+      "id": "model-items-invalid",
+      "values": {
+        "driver": -1,
+        "variant": "width, document defaults"
+      },
+      "why_invalid": "-1 mm lies outside this recipe's proposed positive driver range; this asserts no vendor-wide limit."
+    },
+    "expected_refusal": "The scoped converter must reject the invalid request with a diagnostic before modifying the destination; the healthy in-range control produces a saved result. Record actual application behavior separately rather than assuming the UI refuses the input.",
+    "saved_observations": [
+      "Record the source drawing's sheet/view ownership, selected entity identities and model parameter, visible Model items and its placement, value or text, leader, font, units, tolerance and applicable variant; The imported displayed value changes with its named model parameter without losing its view and entity owners.",
+      "Record feature and drawing trees, rebuild diagnostics, suppression state, source and output SHA-256 hashes and revision. Compare with the healthy source; missing content, stale values, broken links or different visible placement are failures, not equivalent success."
+    ],
+    "reopened_observations": [
+      "Close and reopen each source and candidate in separate fresh application processes between healthy controls; inspect the visible Model items, association, display and diagnostics. The imported displayed value changes with its named model parameter without losing its view and entity owners.",
+      "Capture visible rendering as well as properties: an existing tree node with missing or stale pixels is a failure. Record all native open and rebuild errors."
+    ],
+    "driving_edit": [
+      "Open the healthy candidate and change selected model dimension from the original case value to 73 mm in the source model, not just annotation text.",
+      "Rebuild and save the model and drawing; record exact references and visible before/after values.",
+      "Suppress the feature owning the selected dimension and observe visibility or dangling diagnostics."
+    ],
+    "recompute": [
+      "Restore the suppressed item, rebuild model and drawing, then verify: The imported displayed value changes with its named model parameter without losing its view and entity owners.",
+      "Compare visible result and diagnostics against an independently edited native source with both controls healthy; record unchanged literal text or item numbers where appropriate, not a fabricated numerical change."
+    ],
+    "restore": [
+      "Restore selected model dimension to the case value and original suppression state; rebuild model and drawing.",
+      "Save, close and reopen in a fresh process, and compare the original value, attachment, tree, appearance and diagnostics with the initial healthy capture."
+    ],
+    "evidence": {
+      "measured": [],
+      "proposed": [
+        "All setup, numeric bounds, cases, object semantics and observable outcomes for Model items are proposed and unverified.",
+        "Qualification requires revision-bound source/output hashes, preservation of owners, references, units, placement, constraints and dependencies, offline conversion without CAD runtime, vendor kernel, network or donor bytes; compare native source and output with fresh-process healthy controls, real edit/recompute/restore and suppression diagnostics. Bounded alpha and strict lossless qualification remain separate.",
+        "Existing part-configuration formatting or sketch-dimension evidence is not proof of the corresponding drawing object."
+      ]
+    },
+    "unresolved_questions": [
+      "Which model-item import modes and text or tolerance overrides retain a live source parameter?",
+      "API member unresolved: establish supported authoring and readback actions from checked-in sources or a separately authorized native recorder.",
+      "Are the proposed variants, numeric bounds and axis applicability legal for the pinned application version, and what are the actual failure diagnostics?",
+      "Which saved owners, references and rendering dependencies require loader analysis, independent held-out controls and offline reconstruction before lossless qualification?"
+    ]
+  },
+  "family:annotation:linear-drawing-dimension": {
+    "status": "unverified",
+    "name": "Linear drawing dimension",
+    "prerequisites": [
+      "family:drawing",
+      "family:selection"
+    ],
+    "setup": [
+      "Make a 300 mm plate with a straight slot driven by length, then place an orthographic view normal to its face.",
+      "Set slot length to the case value in mm; set all other geometry so every selected reference remains distinct and inside the view.",
+      "Select the two slot end edges and place a horizontal linear dimension.",
+      "Apply the case variant: 1=document units and default text; 2=millimetres with prefix text; 3=inches with symmetric tolerance; 4=millimetres with alternate font. Record any unavailable option instead of silently substituting.",
+      "For each supported case record associated entities, source model parameter, text override, tolerance, leader, units, view/sheet placement and font; explicitly mark non-applicable axes and do not invent a model parameter for reference-only annotations.",
+      "Capture a healthy source and before/after healthy control in fresh application processes; record source revision, application build, units, parameters, references, tree, view, diagnostics and file hashes. No capture is authorized by this draft."
+    ],
+    "controls": [
+      {
+        "name": "driver",
+        "unit": "mm",
+        "min": 1,
+        "max": 100,
+        "default": 17,
+        "notes": "Proposed positive research range, not vendor limits. Meaning: slot length; values are model inputs rather than asserted drawing-driving dimensions."
+      },
+      {
+        "name": "variant",
+        "unit": "enum",
+        "min": null,
+        "max": null,
+        "default": "document units and default text",
+        "notes": "Proposed selections: document units and default text; millimetres with prefix text; inches with symmetric tolerance; millimetres with alternate font. Applicability and legal combinations are unverified."
+      }
+    ],
+    "examples": [
+      {
+        "id": "linear-drawing-dimension-example-1",
+        "values": {
+          "driver": 17,
+          "variant": "document units and default text"
+        },
+        "why_distinctive": "17 mm; document units and default text exercises a different proposed association or presentation."
+      },
+      {
+        "id": "linear-drawing-dimension-example-2",
+        "values": {
+          "driver": 29,
+          "variant": "millimetres with prefix text"
+        },
+        "why_distinctive": "29 mm; millimetres with prefix text exercises a different proposed association or presentation."
+      },
+      {
+        "id": "linear-drawing-dimension-example-3",
+        "values": {
+          "driver": 43,
+          "variant": "inches with symmetric tolerance"
+        },
+        "why_distinctive": "43 mm; inches with symmetric tolerance exercises a different proposed association or presentation."
+      }
+    ],
+    "holdout": {
+      "id": "linear-drawing-dimension-holdout",
+      "values": {
+        "driver": 61,
+        "variant": "millimetres with alternate font"
+      },
+      "why_independent": "61 mm is distinct from 17, 29 and 43 and is not any pairwise midpoint; millimetres with alternate font is a separate variant. Seal before deriving rules and do not train on it."
+    },
+    "invalid": {
+      "id": "linear-drawing-dimension-invalid",
+      "values": {
+        "driver": -1,
+        "variant": "document units and default text"
+      },
+      "why_invalid": "-1 mm lies outside this recipe's proposed positive driver range; this asserts no vendor-wide limit."
+    },
+    "expected_refusal": "The scoped converter must reject the invalid request with a diagnostic before modifying the destination; the healthy in-range control produces a saved result. Record actual application behavior separately rather than assuming the UI refuses the input.",
+    "saved_observations": [
+      "Record the source drawing's sheet/view ownership, selected entity identities and model parameter, visible Linear drawing dimension and its placement, value or text, leader, font, units, tolerance and applicable variant; The displayed length follows the selected slot endpoints and retains its text and tolerance settings.",
+      "Record feature and drawing trees, rebuild diagnostics, suppression state, source and output SHA-256 hashes and revision. Compare with the healthy source; missing content, stale values, broken links or different visible placement are failures, not equivalent success."
+    ],
+    "reopened_observations": [
+      "Close and reopen each source and candidate in separate fresh application processes between healthy controls; inspect the visible Linear drawing dimension, association, display and diagnostics. The displayed length follows the selected slot endpoints and retains its text and tolerance settings.",
+      "Capture visible rendering as well as properties: an existing tree node with missing or stale pixels is a failure. Record all native open and rebuild errors."
+    ],
+    "driving_edit": [
+      "Open the healthy candidate and change slot length from the original case value to 73 mm in the source model, not just annotation text.",
+      "Rebuild and save the model and drawing; record exact references and visible before/after values.",
+      "Suppress the slot and observe whether the dimension is dangling, hidden or diagnosed."
+    ],
+    "recompute": [
+      "Restore the suppressed item, rebuild model and drawing, then verify: The displayed length follows the selected slot endpoints and retains its text and tolerance settings.",
+      "Compare visible result and diagnostics against an independently edited native source with both controls healthy; record unchanged literal text or item numbers where appropriate, not a fabricated numerical change."
+    ],
+    "restore": [
+      "Restore slot length to the case value and original suppression state; rebuild model and drawing.",
+      "Save, close and reopen in a fresh process, and compare the original value, attachment, tree, appearance and diagnostics with the initial healthy capture."
+    ],
+    "evidence": {
+      "measured": [
+        {
+          "file": "re/solidworks/WriterResearch/ConfigDimensionStyles.md",
+          "section": "Pinned comparison",
+          "claim": "Fourteen P01/P03 part saves shared the bounded dimension-style interval; this is part configuration evidence, not proof of any drawing annotation."
+        }
+      ],
+      "proposed": [
+        "All setup, numeric bounds, cases, object semantics and observable outcomes for Linear drawing dimension are proposed and unverified.",
+        "Qualification requires revision-bound source/output hashes, preservation of owners, references, units, placement, constraints and dependencies, offline conversion without CAD runtime, vendor kernel, network or donor bytes; compare native source and output with fresh-process healthy controls, real edit/recompute/restore and suppression diagnostics. Bounded alpha and strict lossless qualification remain separate.",
+        "Existing part-configuration formatting or sketch-dimension evidence is not proof of the corresponding drawing object."
+      ]
+    },
+    "unresolved_questions": [
+      "Is this dimension reference-only, and which unit, text and tolerance overrides preserve its association?",
+      "API member unresolved: establish supported authoring and readback actions from checked-in sources or a separately authorized native recorder.",
+      "Are the proposed variants, numeric bounds and axis applicability legal for the pinned application version, and what are the actual failure diagnostics?",
+      "Which saved owners, references and rendering dependencies require loader analysis, independent held-out controls and offline reconstruction before lossless qualification?"
+    ]
+  },
+  "family:annotation:angular-drawing-dimension": {
+    "status": "unverified",
+    "name": "Angular drawing dimension",
+    "prerequisites": [
+      "family:drawing",
+      "family:selection"
+    ],
+    "setup": [
+      "Make an extruded wedge with two coplanar rays sharing a vertex, one fixed and the other driven by the included angle; create a view normal to their plane.",
+      "Set included angle to the case value in degree; set all other geometry so every selected reference remains distinct and inside the view.",
+      "Select the two visible wedge edges and place an angular dimension in the included-angle sector.",
+      "Apply the case variant: 1=default degree display; 2=degree display with prefix; 3=degree display with symmetric tolerance; 4=alternate font and manually placed leader. Record any unavailable option instead of silently substituting.",
+      "For each supported case record associated entities, source model parameter, text override, tolerance, leader, units, view/sheet placement and font; explicitly mark non-applicable axes and do not invent a model parameter for reference-only annotations.",
+      "Capture a healthy source and before/after healthy control in fresh application processes; record source revision, application build, units, parameters, references, tree, view, diagnostics and file hashes. No capture is authorized by this draft."
+    ],
+    "controls": [
+      {
+        "name": "driver",
+        "unit": "degree",
+        "min": 1,
+        "max": 160,
+        "default": 17,
+        "notes": "Proposed positive research range, not vendor limits. Meaning: included angle; values are model inputs rather than asserted drawing-driving dimensions."
+      },
+      {
+        "name": "variant",
+        "unit": "enum",
+        "min": null,
+        "max": null,
+        "default": "default degree display",
+        "notes": "Proposed selections: default degree display; degree display with prefix; degree display with symmetric tolerance; alternate font and manually placed leader. Applicability and legal combinations are unverified."
+      }
+    ],
+    "examples": [
+      {
+        "id": "angular-drawing-dimension-example-1",
+        "values": {
+          "driver": 17,
+          "variant": "default degree display"
+        },
+        "why_distinctive": "17 degree; default degree display exercises a different proposed association or presentation."
+      },
+      {
+        "id": "angular-drawing-dimension-example-2",
+        "values": {
+          "driver": 29,
+          "variant": "degree display with prefix"
+        },
+        "why_distinctive": "29 degree; degree display with prefix exercises a different proposed association or presentation."
+      },
+      {
+        "id": "angular-drawing-dimension-example-3",
+        "values": {
+          "driver": 43,
+          "variant": "degree display with symmetric tolerance"
+        },
+        "why_distinctive": "43 degree; degree display with symmetric tolerance exercises a different proposed association or presentation."
+      }
+    ],
+    "holdout": {
+      "id": "angular-drawing-dimension-holdout",
+      "values": {
+        "driver": 61,
+        "variant": "alternate font and manually placed leader"
+      },
+      "why_independent": "61 degree is distinct from 17, 29 and 43 and is not any pairwise midpoint; alternate font and manually placed leader is a separate variant. Seal before deriving rules and do not train on it."
+    },
+    "invalid": {
+      "id": "angular-drawing-dimension-invalid",
+      "values": {
+        "driver": -1,
+        "variant": "default degree display"
+      },
+      "why_invalid": "-1 degree lies outside this recipe's proposed positive driver range; this asserts no vendor-wide limit."
+    },
+    "expected_refusal": "The scoped converter must reject the invalid request with a diagnostic before modifying the destination; the healthy in-range control produces a saved result. Record actual application behavior separately rather than assuming the UI refuses the input.",
+    "saved_observations": [
+      "Record the source drawing's sheet/view ownership, selected entity identities and model parameter, visible Angular drawing dimension and its placement, value or text, leader, font, units, tolerance and applicable variant; The measured included angle and witness edges follow the wedge, not its supplement or a stale value.",
+      "Record feature and drawing trees, rebuild diagnostics, suppression state, source and output SHA-256 hashes and revision. Compare with the healthy source; missing content, stale values, broken links or different visible placement are failures, not equivalent success."
+    ],
+    "reopened_observations": [
+      "Close and reopen each source and candidate in separate fresh application processes between healthy controls; inspect the visible Angular drawing dimension, association, display and diagnostics. The measured included angle and witness edges follow the wedge, not its supplement or a stale value.",
+      "Capture visible rendering as well as properties: an existing tree node with missing or stale pixels is a failure. Record all native open and rebuild errors."
+    ],
+    "driving_edit": [
+      "Open the healthy candidate and change included angle from the original case value to 73 degree in the source model, not just annotation text.",
+      "Rebuild and save the model and drawing; record exact references and visible before/after values.",
+      "Suppress the wedge and observe the dimension, broken references and diagnostics."
+    ],
+    "recompute": [
+      "Restore the suppressed item, rebuild model and drawing, then verify: The measured included angle and witness edges follow the wedge, not its supplement or a stale value.",
+      "Compare visible result and diagnostics against an independently edited native source with both controls healthy; record unchanged literal text or item numbers where appropriate, not a fabricated numerical change."
+    ],
+    "restore": [
+      "Restore included angle to the case value and original suppression state; rebuild model and drawing.",
+      "Save, close and reopen in a fresh process, and compare the original value, attachment, tree, appearance and diagnostics with the initial healthy capture."
+    ],
+    "evidence": {
+      "measured": [
+        {
+          "file": "re/solidworks/WriterResearch/ConfigDimensionStyles.md",
+          "section": "Pinned comparison",
+          "claim": "Fourteen P01/P03 part saves shared the bounded dimension-style interval; this is part configuration evidence, not proof of any drawing annotation."
+        }
+      ],
+      "proposed": [
+        "All setup, numeric bounds, cases, object semantics and observable outcomes for Angular drawing dimension are proposed and unverified.",
+        "Qualification requires revision-bound source/output hashes, preservation of owners, references, units, placement, constraints and dependencies, offline conversion without CAD runtime, vendor kernel, network or donor bytes; compare native source and output with fresh-process healthy controls, real edit/recompute/restore and suppression diagnostics. Bounded alpha and strict lossless qualification remain separate.",
+        "Existing part-configuration formatting or sketch-dimension evidence is not proof of the corresponding drawing object."
+      ]
+    },
+    "unresolved_questions": [
+      "What sector and orientation rules, precision and angle unit overrides survive reopen and edit?",
+      "API member unresolved: establish supported authoring and readback actions from checked-in sources or a separately authorized native recorder.",
+      "Are the proposed variants, numeric bounds and axis applicability legal for the pinned application version, and what are the actual failure diagnostics?",
+      "Which saved owners, references and rendering dependencies require loader analysis, independent held-out controls and offline reconstruction before lossless qualification?"
+    ]
+  },
+  "family:annotation:ordinate-dimension": {
+    "status": "unverified",
+    "name": "Ordinate dimension",
+    "prerequisites": [
+      "family:drawing",
+      "family:selection"
+    ],
+    "setup": [
+      "Make a 300 by 300 mm plate with datum corner x=0 and three hole centres at x=driver, driver+13 and driver+31 mm, then create a normal view.",
+      "Set first hole x offset to the case value in mm; set all other geometry so every selected reference remains distinct and inside the view.",
+      "Set the datum corner as horizontal ordinate origin and dimension the three hole centres as a group.",
+      "Apply the case variant: 1=default units and aligned labels; 2=millimetres with staggered labels; 3=inches and default text; 4=millimetres with alternate font. Record any unavailable option instead of silently substituting.",
+      "For each supported case record associated entities, source model parameter, text override, tolerance, leader, units, view/sheet placement and font; explicitly mark non-applicable axes and do not invent a model parameter for reference-only annotations.",
+      "Capture a healthy source and before/after healthy control in fresh application processes; record source revision, application build, units, parameters, references, tree, view, diagnostics and file hashes. No capture is authorized by this draft."
+    ],
+    "controls": [
+      {
+        "name": "driver",
+        "unit": "mm",
+        "min": 1,
+        "max": 100,
+        "default": 17,
+        "notes": "Proposed positive research range, not vendor limits. Meaning: first hole x offset; values are model inputs rather than asserted drawing-driving dimensions."
+      },
+      {
+        "name": "variant",
+        "unit": "enum",
+        "min": null,
+        "max": null,
+        "default": "default units and aligned labels",
+        "notes": "Proposed selections: default units and aligned labels; millimetres with staggered labels; inches and default text; millimetres with alternate font. Applicability and legal combinations are unverified."
+      }
+    ],
+    "examples": [
+      {
+        "id": "ordinate-dimension-example-1",
+        "values": {
+          "driver": 17,
+          "variant": "default units and aligned labels"
+        },
+        "why_distinctive": "17 mm; default units and aligned labels exercises a different proposed association or presentation."
+      },
+      {
+        "id": "ordinate-dimension-example-2",
+        "values": {
+          "driver": 29,
+          "variant": "millimetres with staggered labels"
+        },
+        "why_distinctive": "29 mm; millimetres with staggered labels exercises a different proposed association or presentation."
+      },
+      {
+        "id": "ordinate-dimension-example-3",
+        "values": {
+          "driver": 43,
+          "variant": "inches and default text"
+        },
+        "why_distinctive": "43 mm; inches and default text exercises a different proposed association or presentation."
+      }
+    ],
+    "holdout": {
+      "id": "ordinate-dimension-holdout",
+      "values": {
+        "driver": 61,
+        "variant": "millimetres with alternate font"
+      },
+      "why_independent": "61 mm is distinct from 17, 29 and 43 and is not any pairwise midpoint; millimetres with alternate font is a separate variant. Seal before deriving rules and do not train on it."
+    },
+    "invalid": {
+      "id": "ordinate-dimension-invalid",
+      "values": {
+        "driver": -1,
+        "variant": "default units and aligned labels"
+      },
+      "why_invalid": "-1 mm lies outside this recipe's proposed positive driver range; this asserts no vendor-wide limit."
+    },
+    "expected_refusal": "The scoped converter must reject the invalid request with a diagnostic before modifying the destination; the healthy in-range control produces a saved result. Record actual application behavior separately rather than assuming the UI refuses the input.",
+    "saved_observations": [
+      "Record the source drawing's sheet/view ownership, selected entity identities and model parameter, visible Ordinate dimension and its placement, value or text, leader, font, units, tolerance and applicable variant; The datum and all three ordered members retain their respective hole references and report driver, driver+13 and driver+31 in the chosen units.",
+      "Record feature and drawing trees, rebuild diagnostics, suppression state, source and output SHA-256 hashes and revision. Compare with the healthy source; missing content, stale values, broken links or different visible placement are failures, not equivalent success."
+    ],
+    "reopened_observations": [
+      "Close and reopen each source and candidate in separate fresh application processes between healthy controls; inspect the visible Ordinate dimension, association, display and diagnostics. The datum and all three ordered members retain their respective hole references and report driver, driver+13 and driver+31 in the chosen units.",
+      "Capture visible rendering as well as properties: an existing tree node with missing or stale pixels is a failure. Record all native open and rebuild errors."
+    ],
+    "driving_edit": [
+      "Open the healthy candidate and change first hole x offset from the original case value to 73 mm in the source model, not just annotation text.",
+      "Rebuild and save the model and drawing; record exact references and visible before/after values.",
+      "Suppress the hole features and observe the group members and diagnostics."
+    ],
+    "recompute": [
+      "Restore the suppressed item, rebuild model and drawing, then verify: The datum and all three ordered members retain their respective hole references and report driver, driver+13 and driver+31 in the chosen units.",
+      "Compare visible result and diagnostics against an independently edited native source with both controls healthy; record unchanged literal text or item numbers where appropriate, not a fabricated numerical change."
+    ],
+    "restore": [
+      "Restore first hole x offset to the case value and original suppression state; rebuild model and drawing.",
+      "Save, close and reopen in a fresh process, and compare the original value, attachment, tree, appearance and diagnostics with the initial healthy capture."
+    ],
+    "evidence": {
+      "measured": [
+        {
+          "file": "re/solidworks/WriterResearch/ConfigDimensionStyles.md",
+          "section": "Pinned comparison",
+          "claim": "Fourteen P01/P03 part saves shared the bounded dimension-style interval; this is part configuration evidence, not proof of any drawing annotation."
+        }
+      ],
+      "proposed": [
+        "All setup, numeric bounds, cases, object semantics and observable outcomes for Ordinate dimension are proposed and unverified.",
+        "Qualification requires revision-bound source/output hashes, preservation of owners, references, units, placement, constraints and dependencies, offline conversion without CAD runtime, vendor kernel, network or donor bytes; compare native source and output with fresh-process healthy controls, real edit/recompute/restore and suppression diagnostics. Bounded alpha and strict lossless qualification remain separate.",
+        "Existing part-configuration formatting or sketch-dimension evidence is not proof of the corresponding drawing object."
+      ]
+    },
+    "unresolved_questions": [
+      "How are common datum, member order, units and broken members represented in the saved group?",
+      "API member unresolved: establish supported authoring and readback actions from checked-in sources or a separately authorized native recorder.",
+      "Are the proposed variants, numeric bounds and axis applicability legal for the pinned application version, and what are the actual failure diagnostics?",
+      "Which saved owners, references and rendering dependencies require loader analysis, independent held-out controls and offline reconstruction before lossless qualification?"
+    ]
+  },
+  "family:annotation:chamfer-dimension": {
+    "status": "unverified",
+    "name": "Chamfer dimension",
+    "prerequisites": [
+      "family:drawing",
+      "family:selection"
+    ],
+    "setup": [
+      "Make a 400 by 300 by 200 mm block with an equal-distance chamfer on one straight outer edge and a view showing its adjacent edges.",
+      "Set chamfer setback to the case value in mm; set all other geometry so every selected reference remains distinct and inside the view.",
+      "Select the chamfer and adjacent edge and place a chamfer dimension.",
+      "Apply the case variant: 1=default chamfer text; 2=millimetres with prefix text; 3=inches with symmetric tolerance; 4=millimetres with alternate font. Record any unavailable option instead of silently substituting.",
+      "For each supported case record associated entities, source model parameter, text override, tolerance, leader, units, view/sheet placement and font; explicitly mark non-applicable axes and do not invent a model parameter for reference-only annotations.",
+      "Capture a healthy source and before/after healthy control in fresh application processes; record source revision, application build, units, parameters, references, tree, view, diagnostics and file hashes. No capture is authorized by this draft."
+    ],
+    "controls": [
+      {
+        "name": "driver",
+        "unit": "mm",
+        "min": 1,
+        "max": 100,
+        "default": 17,
+        "notes": "Proposed positive research range, not vendor limits. Meaning: chamfer setback; values are model inputs rather than asserted drawing-driving dimensions."
+      },
+      {
+        "name": "variant",
+        "unit": "enum",
+        "min": null,
+        "max": null,
+        "default": "default chamfer text",
+        "notes": "Proposed selections: default chamfer text; millimetres with prefix text; inches with symmetric tolerance; millimetres with alternate font. Applicability and legal combinations are unverified."
+      }
+    ],
+    "examples": [
+      {
+        "id": "chamfer-dimension-example-1",
+        "values": {
+          "driver": 17,
+          "variant": "default chamfer text"
+        },
+        "why_distinctive": "17 mm; default chamfer text exercises a different proposed association or presentation."
+      },
+      {
+        "id": "chamfer-dimension-example-2",
+        "values": {
+          "driver": 29,
+          "variant": "millimetres with prefix text"
+        },
+        "why_distinctive": "29 mm; millimetres with prefix text exercises a different proposed association or presentation."
+      },
+      {
+        "id": "chamfer-dimension-example-3",
+        "values": {
+          "driver": 43,
+          "variant": "inches with symmetric tolerance"
+        },
+        "why_distinctive": "43 mm; inches with symmetric tolerance exercises a different proposed association or presentation."
+      }
+    ],
+    "holdout": {
+      "id": "chamfer-dimension-holdout",
+      "values": {
+        "driver": 61,
+        "variant": "millimetres with alternate font"
+      },
+      "why_independent": "61 mm is distinct from 17, 29 and 43 and is not any pairwise midpoint; millimetres with alternate font is a separate variant. Seal before deriving rules and do not train on it."
+    },
+    "invalid": {
+      "id": "chamfer-dimension-invalid",
+      "values": {
+        "driver": -1,
+        "variant": "default chamfer text"
+      },
+      "why_invalid": "-1 mm lies outside this recipe's proposed positive driver range; this asserts no vendor-wide limit."
+    },
+    "expected_refusal": "The scoped converter must reject the invalid request with a diagnostic before modifying the destination; the healthy in-range control produces a saved result. Record actual application behavior separately rather than assuming the UI refuses the input.",
+    "saved_observations": [
+      "Record the source drawing's sheet/view ownership, selected entity identities and model parameter, visible Chamfer dimension and its placement, value or text, leader, font, units, tolerance and applicable variant; The dimension retains its chamfer references and reflects the changed setback and angle presentation.",
+      "Record feature and drawing trees, rebuild diagnostics, suppression state, source and output SHA-256 hashes and revision. Compare with the healthy source; missing content, stale values, broken links or different visible placement are failures, not equivalent success."
+    ],
+    "reopened_observations": [
+      "Close and reopen each source and candidate in separate fresh application processes between healthy controls; inspect the visible Chamfer dimension, association, display and diagnostics. The dimension retains its chamfer references and reflects the changed setback and angle presentation.",
+      "Capture visible rendering as well as properties: an existing tree node with missing or stale pixels is a failure. Record all native open and rebuild errors."
+    ],
+    "driving_edit": [
+      "Open the healthy candidate and change chamfer setback from the original case value to 73 mm in the source model, not just annotation text.",
+      "Rebuild and save the model and drawing; record exact references and visible before/after values.",
+      "Suppress the chamfer and record the attachment and diagnostic changes."
+    ],
+    "recompute": [
+      "Restore the suppressed item, rebuild model and drawing, then verify: The dimension retains its chamfer references and reflects the changed setback and angle presentation.",
+      "Compare visible result and diagnostics against an independently edited native source with both controls healthy; record unchanged literal text or item numbers where appropriate, not a fabricated numerical change."
+    ],
+    "restore": [
+      "Restore chamfer setback to the case value and original suppression state; rebuild model and drawing.",
+      "Save, close and reopen in a fresh process, and compare the original value, attachment, tree, appearance and diagnostics with the initial healthy capture."
+    ],
+    "evidence": {
+      "measured": [
+        {
+          "file": "re/solidworks/WriterResearch/ConfigDimensionStyles.md",
+          "section": "Pinned comparison",
+          "claim": "Fourteen P01/P03 part saves shared the bounded dimension-style interval; this is part configuration evidence, not proof of any drawing annotation."
+        }
+      ],
+      "proposed": [
+        "All setup, numeric bounds, cases, object semantics and observable outcomes for Chamfer dimension are proposed and unverified.",
+        "Qualification requires revision-bound source/output hashes, preservation of owners, references, units, placement, constraints and dependencies, offline conversion without CAD runtime, vendor kernel, network or donor bytes; compare native source and output with fresh-process healthy controls, real edit/recompute/restore and suppression diagnostics. Bounded alpha and strict lossless qualification remain separate.",
+        "Existing part-configuration formatting or sketch-dimension evidence is not proof of the corresponding drawing object."
+      ]
+    },
+    "unresolved_questions": [
+      "Which chamfer selections, distance-angle formatting and tolerance forms are supported?",
+      "API member unresolved: establish supported authoring and readback actions from checked-in sources or a separately authorized native recorder.",
+      "Are the proposed variants, numeric bounds and axis applicability legal for the pinned application version, and what are the actual failure diagnostics?",
+      "Which saved owners, references and rendering dependencies require loader analysis, independent held-out controls and offline reconstruction before lossless qualification?"
+    ]
+  },
+  "family:annotation:hole-callout": {
+    "status": "unverified",
+    "name": "Hole callout",
+    "prerequisites": [
+      "family:drawing",
+      "family:selection"
+    ],
+    "setup": [
+      "Make a 300 by 300 by 200 mm plate with one simple through hole driven by diameter and a normal drawing view.",
+      "Set hole diameter to the case value in mm; set all other geometry so every selected reference remains distinct and inside the view.",
+      "Select the circular edge and attach a hole callout.",
+      "Apply the case variant: 1=default callout; 2=millimetre display with prefix; 3=inch display with tolerance; 4=alternate font and leader placement. Record any unavailable option instead of silently substituting.",
+      "For each supported case record associated entities, source model parameter, text override, tolerance, leader, units, view/sheet placement and font; explicitly mark non-applicable axes and do not invent a model parameter for reference-only annotations.",
+      "Capture a healthy source and before/after healthy control in fresh application processes; record source revision, application build, units, parameters, references, tree, view, diagnostics and file hashes. No capture is authorized by this draft."
+    ],
+    "controls": [
+      {
+        "name": "driver",
+        "unit": "mm",
+        "min": 1,
+        "max": 100,
+        "default": 17,
+        "notes": "Proposed positive research range, not vendor limits. Meaning: hole diameter; values are model inputs rather than asserted drawing-driving dimensions."
+      },
+      {
+        "name": "variant",
+        "unit": "enum",
+        "min": null,
+        "max": null,
+        "default": "default callout",
+        "notes": "Proposed selections: default callout; millimetre display with prefix; inch display with tolerance; alternate font and leader placement. Applicability and legal combinations are unverified."
+      }
+    ],
+    "examples": [
+      {
+        "id": "hole-callout-example-1",
+        "values": {
+          "driver": 17,
+          "variant": "default callout"
+        },
+        "why_distinctive": "17 mm; default callout exercises a different proposed association or presentation."
+      },
+      {
+        "id": "hole-callout-example-2",
+        "values": {
+          "driver": 29,
+          "variant": "millimetre display with prefix"
+        },
+        "why_distinctive": "29 mm; millimetre display with prefix exercises a different proposed association or presentation."
+      },
+      {
+        "id": "hole-callout-example-3",
+        "values": {
+          "driver": 43,
+          "variant": "inch display with tolerance"
+        },
+        "why_distinctive": "43 mm; inch display with tolerance exercises a different proposed association or presentation."
+      }
+    ],
+    "holdout": {
+      "id": "hole-callout-holdout",
+      "values": {
+        "driver": 61,
+        "variant": "alternate font and leader placement"
+      },
+      "why_independent": "61 mm is distinct from 17, 29 and 43 and is not any pairwise midpoint; alternate font and leader placement is a separate variant. Seal before deriving rules and do not train on it."
+    },
+    "invalid": {
+      "id": "hole-callout-invalid",
+      "values": {
+        "driver": -1,
+        "variant": "default callout"
+      },
+      "why_invalid": "-1 mm lies outside this recipe's proposed positive driver range; this asserts no vendor-wide limit."
+    },
+    "expected_refusal": "The scoped converter must reject the invalid request with a diagnostic before modifying the destination; the healthy in-range control produces a saved result. Record actual application behavior separately rather than assuming the UI refuses the input.",
+    "saved_observations": [
+      "Record the source drawing's sheet/view ownership, selected entity identities and model parameter, visible Hole callout and its placement, value or text, leader, font, units, tolerance and applicable variant; The callout remains attached to the same hole and reflects its current diameter in the selected units.",
+      "Record feature and drawing trees, rebuild diagnostics, suppression state, source and output SHA-256 hashes and revision. Compare with the healthy source; missing content, stale values, broken links or different visible placement are failures, not equivalent success."
+    ],
+    "reopened_observations": [
+      "Close and reopen each source and candidate in separate fresh application processes between healthy controls; inspect the visible Hole callout, association, display and diagnostics. The callout remains attached to the same hole and reflects its current diameter in the selected units.",
+      "Capture visible rendering as well as properties: an existing tree node with missing or stale pixels is a failure. Record all native open and rebuild errors."
+    ],
+    "driving_edit": [
+      "Open the healthy candidate and change hole diameter from the original case value to 73 mm in the source model, not just annotation text.",
+      "Rebuild and save the model and drawing; record exact references and visible before/after values.",
+      "Suppress the hole and observe the callout attachment and diagnostics."
+    ],
+    "recompute": [
+      "Restore the suppressed item, rebuild model and drawing, then verify: The callout remains attached to the same hole and reflects its current diameter in the selected units.",
+      "Compare visible result and diagnostics against an independently edited native source with both controls healthy; record unchanged literal text or item numbers where appropriate, not a fabricated numerical change."
+    ],
+    "restore": [
+      "Restore hole diameter to the case value and original suppression state; rebuild model and drawing.",
+      "Save, close and reopen in a fresh process, and compare the original value, attachment, tree, appearance and diagnostics with the initial healthy capture."
+    ],
+    "evidence": {
+      "measured": [
+        {
+          "file": "re/solidworks/WriterResearch/ConfigDimensionStyles.md",
+          "section": "Pinned comparison",
+          "claim": "Fourteen P01/P03 part saves shared the bounded dimension-style interval; this is part configuration evidence, not proof of any drawing annotation."
+        }
+      ],
+      "proposed": [
+        "All setup, numeric bounds, cases, object semantics and observable outcomes for Hole callout are proposed and unverified.",
+        "Qualification requires revision-bound source/output hashes, preservation of owners, references, units, placement, constraints and dependencies, offline conversion without CAD runtime, vendor kernel, network or donor bytes; compare native source and output with fresh-process healthy controls, real edit/recompute/restore and suppression diagnostics. Bounded alpha and strict lossless qualification remain separate.",
+        "Existing part-configuration formatting or sketch-dimension evidence is not proof of the corresponding drawing object."
+      ]
+    },
+    "unresolved_questions": [
+      "Does a simple extruded through hole support a callout like a dedicated hole feature, and which formatting is retained?",
+      "API member unresolved: establish supported authoring and readback actions from checked-in sources or a separately authorized native recorder.",
+      "Are the proposed variants, numeric bounds and axis applicability legal for the pinned application version, and what are the actual failure diagnostics?",
+      "Which saved owners, references and rendering dependencies require loader analysis, independent held-out controls and offline reconstruction before lossless qualification?"
+    ]
+  },
+  "family:annotation:note": {
+    "status": "unverified",
+    "name": "Note",
+    "prerequisites": [
+      "family:drawing",
+      "family:selection"
+    ],
+    "setup": [
+      "Make a plate with a driven width and a model property intended to reflect that width; create a drawing view. For property-linked cases establish and independently verify the link before capture.",
+      "Set plate width to the case value in mm; set all other geometry so every selected reference remains distinct and inside the view.",
+      "Place a drawing note with the variant's literal text or linked property; attach a leader to an edge where specified.",
+      "Apply the case variant: 1=literal NOTE A without leader; 2=literal NOTE B with edge leader; 3=linked width property with default font; 4=linked width property with alternate font and edge leader. Record any unavailable option instead of silently substituting.",
+      "For each supported case record associated entities, source model parameter, text override, tolerance, leader, units, view/sheet placement and font; explicitly mark non-applicable axes and do not invent a model parameter for reference-only annotations.",
+      "Capture a healthy source and before/after healthy control in fresh application processes; record source revision, application build, units, parameters, references, tree, view, diagnostics and file hashes. No capture is authorized by this draft."
+    ],
+    "controls": [
+      {
+        "name": "driver",
+        "unit": "mm",
+        "min": 1,
+        "max": 100,
+        "default": 17,
+        "notes": "Proposed positive research range, not vendor limits. Meaning: plate width; values are model inputs rather than asserted drawing-driving dimensions."
+      },
+      {
+        "name": "variant",
+        "unit": "enum",
+        "min": null,
+        "max": null,
+        "default": "literal NOTE A without leader",
+        "notes": "Proposed selections: literal NOTE A without leader; literal NOTE B with edge leader; linked width property with default font; linked width property with alternate font and edge leader. Applicability and legal combinations are unverified."
+      }
+    ],
+    "examples": [
+      {
+        "id": "note-example-1",
+        "values": {
+          "driver": 17,
+          "variant": "literal NOTE A without leader"
+        },
+        "why_distinctive": "17 mm; literal NOTE A without leader exercises a different proposed association or presentation."
+      },
+      {
+        "id": "note-example-2",
+        "values": {
+          "driver": 29,
+          "variant": "literal NOTE B with edge leader"
+        },
+        "why_distinctive": "29 mm; literal NOTE B with edge leader exercises a different proposed association or presentation."
+      },
+      {
+        "id": "note-example-3",
+        "values": {
+          "driver": 43,
+          "variant": "linked width property with default font"
+        },
+        "why_distinctive": "43 mm; linked width property with default font exercises a different proposed association or presentation."
+      }
+    ],
+    "holdout": {
+      "id": "note-holdout",
+      "values": {
+        "driver": 61,
+        "variant": "linked width property with alternate font and edge leader"
+      },
+      "why_independent": "61 mm is distinct from 17, 29 and 43 and is not any pairwise midpoint; linked width property with alternate font and edge leader is a separate variant. Seal before deriving rules and do not train on it."
+    },
+    "invalid": {
+      "id": "note-invalid",
+      "values": {
+        "driver": -1,
+        "variant": "literal NOTE A without leader"
+      },
+      "why_invalid": "-1 mm lies outside this recipe's proposed positive driver range; this asserts no vendor-wide limit."
+    },
+    "expected_refusal": "The scoped converter must reject the invalid request with a diagnostic before modifying the destination; the healthy in-range control produces a saved result. Record actual application behavior separately rather than assuming the UI refuses the input.",
+    "saved_observations": [
+      "Record the source drawing's sheet/view ownership, selected entity identities and model parameter, visible Note and its placement, value or text, leader, font, units, tolerance and applicable variant; Linked text follows the updated property; literal text stays unchanged and any leader remains attached.",
+      "Record feature and drawing trees, rebuild diagnostics, suppression state, source and output SHA-256 hashes and revision. Compare with the healthy source; missing content, stale values, broken links or different visible placement are failures, not equivalent success."
+    ],
+    "reopened_observations": [
+      "Close and reopen each source and candidate in separate fresh application processes between healthy controls; inspect the visible Note, association, display and diagnostics. Linked text follows the updated property; literal text stays unchanged and any leader remains attached.",
+      "Capture visible rendering as well as properties: an existing tree node with missing or stale pixels is a failure. Record all native open and rebuild errors."
+    ],
+    "driving_edit": [
+      "Open the healthy candidate and change plate width from the original case value to 73 mm in the source model, not just annotation text.",
+      "Rebuild and save the model and drawing; record exact references and visible before/after values.",
+      "Suppress the edge-owning feature and compare attachment, visibility and diagnostics with the unattached literal control."
+    ],
+    "recompute": [
+      "Restore the suppressed item, rebuild model and drawing, then verify: Linked text follows the updated property; literal text stays unchanged and any leader remains attached.",
+      "Compare visible result and diagnostics against an independently edited native source with both controls healthy; record unchanged literal text or item numbers where appropriate, not a fabricated numerical change."
+    ],
+    "restore": [
+      "Restore plate width to the case value and original suppression state; rebuild model and drawing.",
+      "Save, close and reopen in a fresh process, and compare the original value, attachment, tree, appearance and diagnostics with the initial healthy capture."
+    ],
+    "evidence": {
+      "measured": [
+        {
+          "file": "re/solidworks/WriterResearch/ConfigAnnotations.md",
+          "section": "Pinned comparison",
+          "claim": "Fourteen P01/P03 part saves shared a bounded annotation-default interval; this is not evidence of populated drawing objects."
+        }
+      ],
+      "proposed": [
+        "All setup, numeric bounds, cases, object semantics and observable outcomes for Note are proposed and unverified.",
+        "Qualification requires revision-bound source/output hashes, preservation of owners, references, units, placement, constraints and dependencies, offline conversion without CAD runtime, vendor kernel, network or donor bytes; compare native source and output with fresh-process healthy controls, real edit/recompute/restore and suppression diagnostics. Bounded alpha and strict lossless qualification remain separate.",
+        "Existing part-configuration formatting or sketch-dimension evidence is not proof of the corresponding drawing object."
+      ]
+    },
+    "unresolved_questions": [
+      "How is a live width property created and refreshed, which note attachments persist, and can the generated note remain visible after rebuild despite PR 121's reported pixel loss?",
+      "API member unresolved: establish supported authoring and readback actions from checked-in sources or a separately authorized native recorder.",
+      "Are the proposed variants, numeric bounds and axis applicability legal for the pinned application version, and what are the actual failure diagnostics?",
+      "Which saved owners, references and rendering dependencies require loader analysis, independent held-out controls and offline reconstruction before lossless qualification?",
+      "PR 121 reports generated populated note data/tree retention but loss of note pixels after rebuild; determine its overlap and fix before claiming visual acceptance."
+    ]
+  },
+  "family:annotation:balloon": {
+    "status": "unverified",
+    "name": "Balloon",
+    "prerequisites": [
+      "family:drawing",
+      "family:selection"
+    ],
+    "setup": [
+      "Make an assembly of two distinct plate components, with one component's width driven, and create a drawing view and bill of materials with item numbers.",
+      "Set selected component width to the case value in mm; set all other geometry so every selected reference remains distinct and inside the view.",
+      "Attach one item-number balloon to the specified visible component.",
+      "Apply the case variant: 1=first component with default balloon; 2=second component with manually placed leader; 3=first component with alternate font; 4=second component with explicit circular balloon. Record any unavailable option instead of silently substituting.",
+      "For each supported case record associated entities, source model parameter, text override, tolerance, leader, units, view/sheet placement and font; explicitly mark non-applicable axes and do not invent a model parameter for reference-only annotations.",
+      "Capture a healthy source and before/after healthy control in fresh application processes; record source revision, application build, units, parameters, references, tree, view, diagnostics and file hashes. No capture is authorized by this draft."
+    ],
+    "controls": [
+      {
+        "name": "driver",
+        "unit": "mm",
+        "min": 1,
+        "max": 100,
+        "default": 17,
+        "notes": "Proposed positive research range, not vendor limits. Meaning: selected component width; values are model inputs rather than asserted drawing-driving dimensions."
+      },
+      {
+        "name": "variant",
+        "unit": "enum",
+        "min": null,
+        "max": null,
+        "default": "first component with default balloon",
+        "notes": "Proposed selections: first component with default balloon; second component with manually placed leader; first component with alternate font; second component with explicit circular balloon. Applicability and legal combinations are unverified."
+      }
+    ],
+    "examples": [
+      {
+        "id": "balloon-example-1",
+        "values": {
+          "driver": 17,
+          "variant": "first component with default balloon"
+        },
+        "why_distinctive": "17 mm; first component with default balloon exercises a different proposed association or presentation."
+      },
+      {
+        "id": "balloon-example-2",
+        "values": {
+          "driver": 29,
+          "variant": "second component with manually placed leader"
+        },
+        "why_distinctive": "29 mm; second component with manually placed leader exercises a different proposed association or presentation."
+      },
+      {
+        "id": "balloon-example-3",
+        "values": {
+          "driver": 43,
+          "variant": "first component with alternate font"
+        },
+        "why_distinctive": "43 mm; first component with alternate font exercises a different proposed association or presentation."
+      }
+    ],
+    "holdout": {
+      "id": "balloon-holdout",
+      "values": {
+        "driver": 61,
+        "variant": "second component with explicit circular balloon"
+      },
+      "why_independent": "61 mm is distinct from 17, 29 and 43 and is not any pairwise midpoint; second component with explicit circular balloon is a separate variant. Seal before deriving rules and do not train on it."
+    },
+    "invalid": {
+      "id": "balloon-invalid",
+      "values": {
+        "driver": -1,
+        "variant": "first component with default balloon"
+      },
+      "why_invalid": "-1 mm lies outside this recipe's proposed positive driver range; this asserts no vendor-wide limit."
+    },
+    "expected_refusal": "The scoped converter must reject the invalid request with a diagnostic before modifying the destination; the healthy in-range control produces a saved result. Record actual application behavior separately rather than assuming the UI refuses the input.",
+    "saved_observations": [
+      "Record the source drawing's sheet/view ownership, selected entity identities and model parameter, visible Balloon and its placement, value or text, leader, font, units, tolerance and applicable variant; The leader stays attached to the same component and its item number agrees with the corresponding bill-of-materials row as geometry changes.",
+      "Record feature and drawing trees, rebuild diagnostics, suppression state, source and output SHA-256 hashes and revision. Compare with the healthy source; missing content, stale values, broken links or different visible placement are failures, not equivalent success."
+    ],
+    "reopened_observations": [
+      "Close and reopen each source and candidate in separate fresh application processes between healthy controls; inspect the visible Balloon, association, display and diagnostics. The leader stays attached to the same component and its item number agrees with the corresponding bill-of-materials row as geometry changes.",
+      "Capture visible rendering as well as properties: an existing tree node with missing or stale pixels is a failure. Record all native open and rebuild errors."
+    ],
+    "driving_edit": [
+      "Open the healthy candidate and change selected component width from the original case value to 73 mm in the source model, not just annotation text.",
+      "Rebuild and save the model and drawing; record exact references and visible before/after values.",
+      "Suppress the referenced component and record the row, attachment and diagnostics, then restore it."
+    ],
+    "recompute": [
+      "Restore the suppressed item, rebuild model and drawing, then verify: The leader stays attached to the same component and its item number agrees with the corresponding bill-of-materials row as geometry changes.",
+      "Compare visible result and diagnostics against an independently edited native source with both controls healthy; record unchanged literal text or item numbers where appropriate, not a fabricated numerical change."
+    ],
+    "restore": [
+      "Restore selected component width to the case value and original suppression state; rebuild model and drawing.",
+      "Save, close and reopen in a fresh process, and compare the original value, attachment, tree, appearance and diagnostics with the initial healthy capture."
+    ],
+    "evidence": {
+      "measured": [
+        {
+          "file": "re/solidworks/WriterResearch/ConfigAnnotations.md",
+          "section": "Pinned comparison",
+          "claim": "Fourteen P01/P03 part saves shared a bounded annotation-default interval; this is not evidence of populated drawing objects."
+        }
+      ],
+      "proposed": [
+        "All setup, numeric bounds, cases, object semantics and observable outcomes for Balloon are proposed and unverified.",
+        "Qualification requires revision-bound source/output hashes, preservation of owners, references, units, placement, constraints and dependencies, offline conversion without CAD runtime, vendor kernel, network or donor bytes; compare native source and output with fresh-process healthy controls, real edit/recompute/restore and suppression diagnostics. Bounded alpha and strict lossless qualification remain separate.",
+        "Existing part-configuration formatting or sketch-dimension evidence is not proof of the corresponding drawing object."
+      ]
+    },
+    "unresolved_questions": [
+      "Which balloon style, leader and item-number links persist after component suppression or row renumbering?",
+      "API member unresolved: establish supported authoring and readback actions from checked-in sources or a separately authorized native recorder.",
+      "Are the proposed variants, numeric bounds and axis applicability legal for the pinned application version, and what are the actual failure diagnostics?",
+      "Which saved owners, references and rendering dependencies require loader analysis, independent held-out controls and offline reconstruction before lossless qualification?"
+    ]
+  },
+  "family:annotation:stacked-balloon": {
+    "status": "unverified",
+    "name": "Stacked balloon",
+    "prerequisites": [
+      "family:drawing",
+      "family:selection"
+    ],
+    "setup": [
+      "Make an assembly of three distinct plate components with the first component width driven, and create a drawing view and bill of materials with distinct item numbers.",
+      "Set first component width to the case value in mm; set all other geometry so every selected reference remains distinct and inside the view.",
+      "Attach a stacked balloon group to the specified components and record member order and each bill-of-materials reference.",
+      "Apply the case variant: 1=two members in first-second order; 2=three members in first-second-third order; 3=two members in second-first order with alternate font; 4=three members in third-first-second order with manual placement. Record any unavailable option instead of silently substituting.",
+      "For each supported case record associated entities, source model parameter, text override, tolerance, leader, units, view/sheet placement and font; explicitly mark non-applicable axes and do not invent a model parameter for reference-only annotations.",
+      "Capture a healthy source and before/after healthy control in fresh application processes; record source revision, application build, units, parameters, references, tree, view, diagnostics and file hashes. No capture is authorized by this draft."
+    ],
+    "controls": [
+      {
+        "name": "driver",
+        "unit": "mm",
+        "min": 1,
+        "max": 100,
+        "default": 17,
+        "notes": "Proposed positive research range, not vendor limits. Meaning: first component width; values are model inputs rather than asserted drawing-driving dimensions."
+      },
+      {
+        "name": "variant",
+        "unit": "enum",
+        "min": null,
+        "max": null,
+        "default": "two members in first-second order",
+        "notes": "Proposed selections: two members in first-second order; three members in first-second-third order; two members in second-first order with alternate font; three members in third-first-second order with manual placement. Applicability and legal combinations are unverified."
+      }
+    ],
+    "examples": [
+      {
+        "id": "stacked-balloon-example-1",
+        "values": {
+          "driver": 17,
+          "variant": "two members in first-second order"
+        },
+        "why_distinctive": "17 mm; two members in first-second order exercises a different proposed association or presentation."
+      },
+      {
+        "id": "stacked-balloon-example-2",
+        "values": {
+          "driver": 29,
+          "variant": "three members in first-second-third order"
+        },
+        "why_distinctive": "29 mm; three members in first-second-third order exercises a different proposed association or presentation."
+      },
+      {
+        "id": "stacked-balloon-example-3",
+        "values": {
+          "driver": 43,
+          "variant": "two members in second-first order with alternate font"
+        },
+        "why_distinctive": "43 mm; two members in second-first order with alternate font exercises a different proposed association or presentation."
+      }
+    ],
+    "holdout": {
+      "id": "stacked-balloon-holdout",
+      "values": {
+        "driver": 61,
+        "variant": "three members in third-first-second order with manual placement"
+      },
+      "why_independent": "61 mm is distinct from 17, 29 and 43 and is not any pairwise midpoint; three members in third-first-second order with manual placement is a separate variant. Seal before deriving rules and do not train on it."
+    },
+    "invalid": {
+      "id": "stacked-balloon-invalid",
+      "values": {
+        "driver": -1,
+        "variant": "two members in first-second order"
+      },
+      "why_invalid": "-1 mm lies outside this recipe's proposed positive driver range; this asserts no vendor-wide limit."
+    },
+    "expected_refusal": "The scoped converter must reject the invalid request with a diagnostic before modifying the destination; the healthy in-range control produces a saved result. Record actual application behavior separately rather than assuming the UI refuses the input.",
+    "saved_observations": [
+      "Record the source drawing's sheet/view ownership, selected entity identities and model parameter, visible Stacked balloon and its placement, value or text, leader, font, units, tolerance and applicable variant; Group membership, member order, displayed item numbers and attachments match the corresponding bill-of-materials rows.",
+      "Record feature and drawing trees, rebuild diagnostics, suppression state, source and output SHA-256 hashes and revision. Compare with the healthy source; missing content, stale values, broken links or different visible placement are failures, not equivalent success."
+    ],
+    "reopened_observations": [
+      "Close and reopen each source and candidate in separate fresh application processes between healthy controls; inspect the visible Stacked balloon, association, display and diagnostics. Group membership, member order, displayed item numbers and attachments match the corresponding bill-of-materials rows.",
+      "Capture visible rendering as well as properties: an existing tree node with missing or stale pixels is a failure. Record all native open and rebuild errors."
+    ],
+    "driving_edit": [
+      "Open the healthy candidate and change first component width from the original case value to 73 mm in the source model, not just annotation text.",
+      "Rebuild and save the model and drawing; record exact references and visible before/after values.",
+      "Suppress one referenced component and observe the group, row, attachment and diagnostics."
+    ],
+    "recompute": [
+      "Restore the suppressed item, rebuild model and drawing, then verify: Group membership, member order, displayed item numbers and attachments match the corresponding bill-of-materials rows.",
+      "Compare visible result and diagnostics against an independently edited native source with both controls healthy; record unchanged literal text or item numbers where appropriate, not a fabricated numerical change."
+    ],
+    "restore": [
+      "Restore first component width to the case value and original suppression state; rebuild model and drawing.",
+      "Save, close and reopen in a fresh process, and compare the original value, attachment, tree, appearance and diagnostics with the initial healthy capture."
+    ],
+    "evidence": {
+      "measured": [
+        {
+          "file": "re/solidworks/WriterResearch/ConfigAnnotations.md",
+          "section": "Pinned comparison",
+          "claim": "Fourteen P01/P03 part saves shared a bounded annotation-default interval; this is not evidence of populated drawing objects."
+        }
+      ],
+      "proposed": [
+        "All setup, numeric bounds, cases, object semantics and observable outcomes for Stacked balloon are proposed and unverified.",
+        "Qualification requires revision-bound source/output hashes, preservation of owners, references, units, placement, constraints and dependencies, offline conversion without CAD runtime, vendor kernel, network or donor bytes; compare native source and output with fresh-process healthy controls, real edit/recompute/restore and suppression diagnostics. Bounded alpha and strict lossless qualification remain separate.",
+        "Existing part-configuration formatting or sketch-dimension evidence is not proof of the corresponding drawing object."
+      ]
+    },
+    "unresolved_questions": [
+      "Which member counts, order, shared leader and bill-of-materials links survive suppression and restoration?",
+      "API member unresolved: establish supported authoring and readback actions from checked-in sources or a separately authorized native recorder.",
+      "Are the proposed variants, numeric bounds and axis applicability legal for the pinned application version, and what are the actual failure diagnostics?",
+      "Which saved owners, references and rendering dependencies require loader analysis, independent held-out controls and offline reconstruction before lossless qualification?"
+    ]
+  },
+  "family:annotation:center-mark": {
+    "status": "unverified",
+    "name": "Center mark",
+    "prerequisites": [
+      "family:drawing",
+      "family:selection"
+    ],
+    "setup": [
+      "Make a 300 by 300 mm plate with one 5 mm through hole whose centre x offset from a datum is independently driven; create a normal view showing its circular edge.",
+      "Set hole centre x offset to the case value in mm; set all other geometry so every selected reference remains distinct and inside the view.",
+      "Select the circular edge and place a center mark with extensions.",
+      "Apply the case variant: 1=default mark; 2=longer horizontal extension; 3=longer vertical extension; 4=alternate mark size and placement. Record any unavailable option instead of silently substituting.",
+      "For each supported case record associated entities, source model parameter, text override, tolerance, leader, units, view/sheet placement and font; explicitly mark non-applicable axes and do not invent a model parameter for reference-only annotations.",
+      "Capture a healthy source and before/after healthy control in fresh application processes; record source revision, application build, units, parameters, references, tree, view, diagnostics and file hashes. No capture is authorized by this draft."
+    ],
+    "controls": [
+      {
+        "name": "driver",
+        "unit": "mm",
+        "min": 1,
+        "max": 100,
+        "default": 17,
+        "notes": "Proposed positive research range, not vendor limits. Meaning: hole centre x offset; values are model inputs rather than asserted drawing-driving dimensions."
+      },
+      {
+        "name": "variant",
+        "unit": "enum",
+        "min": null,
+        "max": null,
+        "default": "default mark",
+        "notes": "Proposed selections: default mark; longer horizontal extension; longer vertical extension; alternate mark size and placement. Applicability and legal combinations are unverified."
+      }
+    ],
+    "examples": [
+      {
+        "id": "center-mark-example-1",
+        "values": {
+          "driver": 17,
+          "variant": "default mark"
+        },
+        "why_distinctive": "17 mm; default mark exercises a different proposed association or presentation."
+      },
+      {
+        "id": "center-mark-example-2",
+        "values": {
+          "driver": 29,
+          "variant": "longer horizontal extension"
+        },
+        "why_distinctive": "29 mm; longer horizontal extension exercises a different proposed association or presentation."
+      },
+      {
+        "id": "center-mark-example-3",
+        "values": {
+          "driver": 43,
+          "variant": "longer vertical extension"
+        },
+        "why_distinctive": "43 mm; longer vertical extension exercises a different proposed association or presentation."
+      }
+    ],
+    "holdout": {
+      "id": "center-mark-holdout",
+      "values": {
+        "driver": 61,
+        "variant": "alternate mark size and placement"
+      },
+      "why_independent": "61 mm is distinct from 17, 29 and 43 and is not any pairwise midpoint; alternate mark size and placement is a separate variant. Seal before deriving rules and do not train on it."
+    },
+    "invalid": {
+      "id": "center-mark-invalid",
+      "values": {
+        "driver": -1,
+        "variant": "default mark"
+      },
+      "why_invalid": "-1 mm lies outside this recipe's proposed positive driver range; this asserts no vendor-wide limit."
+    },
+    "expected_refusal": "The scoped converter must reject the invalid request with a diagnostic before modifying the destination; the healthy in-range control produces a saved result. Record actual application behavior separately rather than assuming the UI refuses the input.",
+    "saved_observations": [
+      "Record the source drawing's sheet/view ownership, selected entity identities and model parameter, visible Center mark and its placement, value or text, leader, font, units, tolerance and applicable variant; The mark centre tracks the circular edge centre and its visible extensions and orientation persist.",
+      "Record feature and drawing trees, rebuild diagnostics, suppression state, source and output SHA-256 hashes and revision. Compare with the healthy source; missing content, stale values, broken links or different visible placement are failures, not equivalent success."
+    ],
+    "reopened_observations": [
+      "Close and reopen each source and candidate in separate fresh application processes between healthy controls; inspect the visible Center mark, association, display and diagnostics. The mark centre tracks the circular edge centre and its visible extensions and orientation persist.",
+      "Capture visible rendering as well as properties: an existing tree node with missing or stale pixels is a failure. Record all native open and rebuild errors."
+    ],
+    "driving_edit": [
+      "Open the healthy candidate and change hole centre x offset from the original case value to 73 mm in the source model, not just annotation text.",
+      "Rebuild and save the model and drawing; record exact references and visible before/after values.",
+      "Suppress the hole and observe whether the mark is dangling, hidden or diagnosed."
+    ],
+    "recompute": [
+      "Restore the suppressed item, rebuild model and drawing, then verify: The mark centre tracks the circular edge centre and its visible extensions and orientation persist.",
+      "Compare visible result and diagnostics against an independently edited native source with both controls healthy; record unchanged literal text or item numbers where appropriate, not a fabricated numerical change."
+    ],
+    "restore": [
+      "Restore hole centre x offset to the case value and original suppression state; rebuild model and drawing.",
+      "Save, close and reopen in a fresh process, and compare the original value, attachment, tree, appearance and diagnostics with the initial healthy capture."
+    ],
+    "evidence": {
+      "measured": [],
+      "proposed": [
+        "All setup, numeric bounds, cases, object semantics and observable outcomes for Center mark are proposed and unverified.",
+        "Qualification requires revision-bound source/output hashes, preservation of owners, references, units, placement, constraints and dependencies, offline conversion without CAD runtime, vendor kernel, network or donor bytes; compare native source and output with fresh-process healthy controls, real edit/recompute/restore and suppression diagnostics. Bounded alpha and strict lossless qualification remain separate.",
+        "Existing part-configuration formatting or sketch-dimension evidence is not proof of the corresponding drawing object."
+      ]
+    },
+    "unresolved_questions": [
+      "Which extension and placement controls apply, and how is the circular edge identity persisted?",
+      "API member unresolved: establish supported authoring and readback actions from checked-in sources or a separately authorized native recorder.",
+      "Are the proposed variants, numeric bounds and axis applicability legal for the pinned application version, and what are the actual failure diagnostics?",
+      "Which saved owners, references and rendering dependencies require loader analysis, independent held-out controls and offline reconstruction before lossless qualification?"
+    ]
+  },
+  "family:annotation:centerline": {
+    "status": "unverified",
+    "name": "Centerline",
+    "prerequisites": [
+      "family:drawing",
+      "family:selection"
+    ],
+    "setup": [
+      "Make a 300 by 300 mm plate with two 5 mm diameter through holes constrained on a horizontal axis; drive their centre-to-centre spacing and create a normal view.",
+      "Set hole centre-to-centre spacing to the case value in mm; set all other geometry so every selected reference remains distinct and inside the view.",
+      "Select both circular edges and place a centerline through their centres.",
+      "Apply the case variant: 1=default extension at both ends; 2=manually lengthened first end; 3=manually lengthened second end; 4=manually lengthened both ends. Record any unavailable option instead of silently substituting.",
+      "For each supported case record associated entities, source model parameter, text override, tolerance, leader, units, view/sheet placement and font; explicitly mark non-applicable axes and do not invent a model parameter for reference-only annotations.",
+      "Capture a healthy source and before/after healthy control in fresh application processes; record source revision, application build, units, parameters, references, tree, view, diagnostics and file hashes. No capture is authorized by this draft."
+    ],
+    "controls": [
+      {
+        "name": "driver",
+        "unit": "mm",
+        "min": 1,
+        "max": 100,
+        "default": 17,
+        "notes": "Proposed positive research range, not vendor limits. Meaning: hole centre-to-centre spacing; values are model inputs rather than asserted drawing-driving dimensions."
+      },
+      {
+        "name": "variant",
+        "unit": "enum",
+        "min": null,
+        "max": null,
+        "default": "default extension at both ends",
+        "notes": "Proposed selections: default extension at both ends; manually lengthened first end; manually lengthened second end; manually lengthened both ends. Applicability and legal combinations are unverified."
+      }
+    ],
+    "examples": [
+      {
+        "id": "centerline-example-1",
+        "values": {
+          "driver": 17,
+          "variant": "default extension at both ends"
+        },
+        "why_distinctive": "17 mm; default extension at both ends exercises a different proposed association or presentation."
+      },
+      {
+        "id": "centerline-example-2",
+        "values": {
+          "driver": 29,
+          "variant": "manually lengthened first end"
+        },
+        "why_distinctive": "29 mm; manually lengthened first end exercises a different proposed association or presentation."
+      },
+      {
+        "id": "centerline-example-3",
+        "values": {
+          "driver": 43,
+          "variant": "manually lengthened second end"
+        },
+        "why_distinctive": "43 mm; manually lengthened second end exercises a different proposed association or presentation."
+      }
+    ],
+    "holdout": {
+      "id": "centerline-holdout",
+      "values": {
+        "driver": 61,
+        "variant": "manually lengthened both ends"
+      },
+      "why_independent": "61 mm is distinct from 17, 29 and 43 and is not any pairwise midpoint; manually lengthened both ends is a separate variant. Seal before deriving rules and do not train on it."
+    },
+    "invalid": {
+      "id": "centerline-invalid",
+      "values": {
+        "driver": -1,
+        "variant": "default extension at both ends"
+      },
+      "why_invalid": "-1 mm lies outside this recipe's proposed positive driver range; this asserts no vendor-wide limit."
+    },
+    "expected_refusal": "The scoped converter must reject the invalid request with a diagnostic before modifying the destination; the healthy in-range control produces a saved result. Record actual application behavior separately rather than assuming the UI refuses the input.",
+    "saved_observations": [
+      "Record the source drawing's sheet/view ownership, selected entity identities and model parameter, visible Centerline and its placement, value or text, leader, font, units, tolerance and applicable variant; The centerline stays collinear with both hole centres and retains its endpoints or extension settings.",
+      "Record feature and drawing trees, rebuild diagnostics, suppression state, source and output SHA-256 hashes and revision. Compare with the healthy source; missing content, stale values, broken links or different visible placement are failures, not equivalent success."
+    ],
+    "reopened_observations": [
+      "Close and reopen each source and candidate in separate fresh application processes between healthy controls; inspect the visible Centerline, association, display and diagnostics. The centerline stays collinear with both hole centres and retains its endpoints or extension settings.",
+      "Capture visible rendering as well as properties: an existing tree node with missing or stale pixels is a failure. Record all native open and rebuild errors."
+    ],
+    "driving_edit": [
+      "Open the healthy candidate and change hole centre-to-centre spacing from the original case value to 73 mm in the source model, not just annotation text.",
+      "Rebuild and save the model and drawing; record exact references and visible before/after values.",
+      "Suppress one hole and observe the references and the diagnostic or disappearance."
+    ],
+    "recompute": [
+      "Restore the suppressed item, rebuild model and drawing, then verify: The centerline stays collinear with both hole centres and retains its endpoints or extension settings.",
+      "Compare visible result and diagnostics against an independently edited native source with both controls healthy; record unchanged literal text or item numbers where appropriate, not a fabricated numerical change."
+    ],
+    "restore": [
+      "Restore hole centre-to-centre spacing to the case value and original suppression state; rebuild model and drawing.",
+      "Save, close and reopen in a fresh process, and compare the original value, attachment, tree, appearance and diagnostics with the initial healthy capture."
+    ],
+    "evidence": {
+      "measured": [],
+      "proposed": [
+        "All setup, numeric bounds, cases, object semantics and observable outcomes for Centerline are proposed and unverified.",
+        "Qualification requires revision-bound source/output hashes, preservation of owners, references, units, placement, constraints and dependencies, offline conversion without CAD runtime, vendor kernel, network or donor bytes; compare native source and output with fresh-process healthy controls, real edit/recompute/restore and suppression diagnostics. Bounded alpha and strict lossless qualification remain separate.",
+        "Existing part-configuration formatting or sketch-dimension evidence is not proof of the corresponding drawing object."
+      ]
+    },
+    "unresolved_questions": [
+      "Which two-edge selection and extension controls are valid, and how are broken references reported?",
+      "API member unresolved: establish supported authoring and readback actions from checked-in sources or a separately authorized native recorder.",
+      "Are the proposed variants, numeric bounds and axis applicability legal for the pinned application version, and what are the actual failure diagnostics?",
+      "Which saved owners, references and rendering dependencies require loader analysis, independent held-out controls and offline reconstruction before lossless qualification?"
+    ]
+  },
+  "family:annotation:virtual-sharp": {
+    "status": "unverified",
+    "name": "Virtual sharp",
+    "prerequisites": [
+      "family:drawing",
+      "family:selection"
+    ],
+    "setup": [
+      "Make an extruded wedge from two 300 mm straight edges meeting at a driven included angle and add a fixed 3 mm fillet at the corner; create a view normal to the wedge.",
+      "Set unfilleted edge included angle to the case value in degree; set all other geometry so every selected reference remains distinct and inside the view.",
+      "Select the two straight edges adjacent to the fillet and place their virtual intersection in the view.",
+      "Apply the case variant: 1=default sharp symbol; 2=cross-style sharp symbol; 3=alternate symbol size; 4=manually placed sharp with alternate symbol style. Record any unavailable option instead of silently substituting.",
+      "For each supported case record associated entities, source model parameter, text override, tolerance, leader, units, view/sheet placement and font; explicitly mark non-applicable axes and do not invent a model parameter for reference-only annotations.",
+      "Capture a healthy source and before/after healthy control in fresh application processes; record source revision, application build, units, parameters, references, tree, view, diagnostics and file hashes. No capture is authorized by this draft."
+    ],
+    "controls": [
+      {
+        "name": "driver",
+        "unit": "degree",
+        "min": 1,
+        "max": 160,
+        "default": 17,
+        "notes": "Proposed positive research range, not vendor limits. Meaning: unfilleted edge included angle; values are model inputs rather than asserted drawing-driving dimensions."
+      },
+      {
+        "name": "variant",
+        "unit": "enum",
+        "min": null,
+        "max": null,
+        "default": "default sharp symbol",
+        "notes": "Proposed selections: default sharp symbol; cross-style sharp symbol; alternate symbol size; manually placed sharp with alternate symbol style. Applicability and legal combinations are unverified."
+      }
+    ],
+    "examples": [
+      {
+        "id": "virtual-sharp-example-1",
+        "values": {
+          "driver": 17,
+          "variant": "default sharp symbol"
+        },
+        "why_distinctive": "17 degree; default sharp symbol exercises a different proposed association or presentation."
+      },
+      {
+        "id": "virtual-sharp-example-2",
+        "values": {
+          "driver": 29,
+          "variant": "cross-style sharp symbol"
+        },
+        "why_distinctive": "29 degree; cross-style sharp symbol exercises a different proposed association or presentation."
+      },
+      {
+        "id": "virtual-sharp-example-3",
+        "values": {
+          "driver": 43,
+          "variant": "alternate symbol size"
+        },
+        "why_distinctive": "43 degree; alternate symbol size exercises a different proposed association or presentation."
+      }
+    ],
+    "holdout": {
+      "id": "virtual-sharp-holdout",
+      "values": {
+        "driver": 61,
+        "variant": "manually placed sharp with alternate symbol style"
+      },
+      "why_independent": "61 degree is distinct from 17, 29 and 43 and is not any pairwise midpoint; manually placed sharp with alternate symbol style is a separate variant. Seal before deriving rules and do not train on it."
+    },
+    "invalid": {
+      "id": "virtual-sharp-invalid",
+      "values": {
+        "driver": -1,
+        "variant": "default sharp symbol"
+      },
+      "why_invalid": "-1 degree lies outside this recipe's proposed positive driver range; this asserts no vendor-wide limit."
+    },
+    "expected_refusal": "The scoped converter must reject the invalid request with a diagnostic before modifying the destination; the healthy in-range control produces a saved result. Record actual application behavior separately rather than assuming the UI refuses the input.",
+    "saved_observations": [
+      "Record the source drawing's sheet/view ownership, selected entity identities and model parameter, visible Virtual sharp and its placement, value or text, leader, font, units, tolerance and applicable variant; The virtual point stays at the intersection of the extended adjacent edges as the angle changes, not on the fillet arc.",
+      "Record feature and drawing trees, rebuild diagnostics, suppression state, source and output SHA-256 hashes and revision. Compare with the healthy source; missing content, stale values, broken links or different visible placement are failures, not equivalent success."
+    ],
+    "reopened_observations": [
+      "Close and reopen each source and candidate in separate fresh application processes between healthy controls; inspect the visible Virtual sharp, association, display and diagnostics. The virtual point stays at the intersection of the extended adjacent edges as the angle changes, not on the fillet arc.",
+      "Capture visible rendering as well as properties: an existing tree node with missing or stale pixels is a failure. Record all native open and rebuild errors."
+    ],
+    "driving_edit": [
+      "Open the healthy candidate and change unfilleted edge included angle from the original case value to 73 degree in the source model, not just annotation text.",
+      "Rebuild and save the model and drawing; record exact references and visible before/after values.",
+      "Suppress the fillet or parent wedge and record whether the point remains attached, is hidden or reports failure."
+    ],
+    "recompute": [
+      "Restore the suppressed item, rebuild model and drawing, then verify: The virtual point stays at the intersection of the extended adjacent edges as the angle changes, not on the fillet arc.",
+      "Compare visible result and diagnostics against an independently edited native source with both controls healthy; record unchanged literal text or item numbers where appropriate, not a fabricated numerical change."
+    ],
+    "restore": [
+      "Restore unfilleted edge included angle to the case value and original suppression state; rebuild model and drawing.",
+      "Save, close and reopen in a fresh process, and compare the original value, attachment, tree, appearance and diagnostics with the initial healthy capture."
+    ],
+    "evidence": {
+      "measured": [],
+      "proposed": [
+        "All setup, numeric bounds, cases, object semantics and observable outcomes for Virtual sharp are proposed and unverified.",
+        "Qualification requires revision-bound source/output hashes, preservation of owners, references, units, placement, constraints and dependencies, offline conversion without CAD runtime, vendor kernel, network or donor bytes; compare native source and output with fresh-process healthy controls, real edit/recompute/restore and suppression diagnostics. Bounded alpha and strict lossless qualification remain separate.",
+        "Existing part-configuration formatting or sketch-dimension evidence is not proof of the corresponding drawing object."
+      ]
+    },
+    "unresolved_questions": [
+      "Which virtual-sharp symbols, positions and edge-selection modes exist, and how does removing the fillet affect its references?",
+      "API member unresolved: establish supported authoring and readback actions from checked-in sources or a separately authorized native recorder.",
+      "Are the proposed variants, numeric bounds and axis applicability legal for the pinned application version, and what are the actual failure diagnostics?",
+      "Which saved owners, references and rendering dependencies require loader analysis, independent held-out controls and offline reconstruction before lossless qualification?"
+    ]
+  }
+}

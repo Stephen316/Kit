@@ -1,0 +1,1189 @@
+{
+  "_meta": {
+    "family": "family:mbd",
+    "scope_ids": [
+      "family:mbd:annotation-view",
+      "family:mbd:three-dimensional-view",
+      "family:mbd:dimxpert-feature",
+      "family:mbd:dimxpert-size-dimension",
+      "family:mbd:dimxpert-location-dimension",
+      "family:mbd:datum-system",
+      "family:mbd:geometric-tolerance",
+      "family:mbd:tolerance-pattern",
+      "family:mbd:three-dimensional-pdf-publication",
+      "family:mbd:tolanalyst"
+    ],
+    "inspected_revision": "218701b09e38ac8832d59273a0183dc17b3a5c55",
+    "assignment_revision": "24c199271b374723ea1ac8c442b90b725a9340ca",
+    "catalogue_sha256_live": "4df47bdadbf583e8507d2746b4ffdc9e248d43116b1a74cb9c2fd74aae1448b1",
+    "catalogue_sha256_assignment": "05dec6e1... (only prefix supplied in assignment)",
+    "generated_by": "Hoplite delegated mbd recipe drafter",
+    "notes": [
+      "All entries are proposed and unverified, not executable recipes or native acceptance.",
+      "Live scope links contained no family:mbd entries; open PR inventory searched by title, branch, body and recipe-related changed paths. PR 644 discovery and PR 656 refill do not claim an exact MBD recipe in their inspected descriptions.",
+      "Family and subfeature prerequisites are deduplicated. Each case must retain source revision, exact scope, source and output hashes and manifest; bounded alpha and strict lossless qualification are separate.",
+      "Catalogue options are research axes, not legal combinations. No live CAD was used."
+    ]
+  },
+  "family:mbd:annotation-view": {
+    "status": "unverified",
+    "name": "Annotation view",
+    "prerequisites": [
+      "family:annotation",
+      "family:selection"
+    ],
+    "setup": [
+      "Record the application version, add-in and license availability. Use an independent vendor-authored healthy control and a fresh model for each case; do not use vendor data as a donor for conversion.",
+      "Set document units to mm. Sketch a width × 60 mm rectangle with lower-left at (0,0); extrude +Z by 10 mm as one solid plate. Cut a vertical through-hole at (20, 20) mm with 10 mm diameter.",
+      "Create a top-facing annotation view named InspectionTop; attach a diameter annotation to the hole and position its label annotation_offset mm to the right of its center. Keep the annotation visible in this view and record its owner and view membership.",
+      "Record all source feature identities, references, units, placements, constraints, active configuration, view state, annotation state and model dimensions. Compare the saved native source and independently generated output, including all referenced objects.",
+      "Research axes from the catalogue (not confirmed valid options): feature association; datum order; tolerance semantics; view state; publish schema; license dependency."
+    ],
+    "controls": [
+      {
+        "name": "width",
+        "unit": "mm",
+        "min": 75,
+        "max": 120,
+        "default": 80,
+        "notes": "Proposed plate width; bounds and geometric assumptions require native confirmation."
+      },
+      {
+        "name": "annotation_offset",
+        "unit": "mm",
+        "min": 5,
+        "max": 40,
+        "default": 12,
+        "notes": "Proposed range; no vendor-supported bounds are asserted."
+      }
+    ],
+    "examples": [
+      {
+        "id": "example-a",
+        "values": {
+          "width": 80,
+          "annotation_offset": 12
+        },
+        "why_distinctive": "Width 80 mm and annotation_offset 12 mm exercise a distinct proposed configuration and measurement."
+      },
+      {
+        "id": "example-b",
+        "values": {
+          "width": 92,
+          "annotation_offset": 18
+        },
+        "why_distinctive": "Width 92 mm and annotation_offset 18 mm exercise a distinct proposed configuration and measurement."
+      },
+      {
+        "id": "example-c",
+        "values": {
+          "width": 108,
+          "annotation_offset": 26
+        },
+        "why_distinctive": "Width 108 mm and annotation_offset 26 mm exercise a distinct proposed configuration and measurement."
+      }
+    ],
+    "holdout": {
+      "id": "held-out",
+      "values": {
+        "width": 101,
+        "annotation_offset": 23
+      },
+      "why_independent": "Width 101 and annotation_offset 23 are not used in examples and neither is a pairwise midpoint of the example values. Reserve this combination before rule derivation."
+    },
+    "invalid": {
+      "id": "invalid-negative-width",
+      "values": {
+        "width": -1,
+        "annotation_offset": 12
+      },
+      "why_invalid": "A negative rectangular plate width is outside the proposed positive width bounds, so the geometric seed cannot be constructed under this recipe."
+    },
+    "expected_refusal": "The recipe validator must reject the negative width before emitting an output and report the width constraint; a healthy in-range control produces a seed and a scope object. Record the vendor diagnostic if attempted separately without assuming its wording.",
+    "saved_observations": [
+      "The part has one plate of volume 600×width − 250π mm³.",
+      "InspectionTop exists with its top-facing orientation, assigned diameter annotation, association with the hole, visibility and label offset; compare full view roster including hidden assigned views.",
+      "Record creation/rebuild status, model tree, scope object, units and assigned references, source/output SHA-256 hashes and exact revision. Compare the saved native source and independently generated output, including all referenced objects."
+    ],
+    "reopened_observations": [
+      "Close and reopen the healthy source and output independently. The part has one plate of volume 600×width − 250π mm³. InspectionTop exists with its top-facing orientation, assigned diameter annotation, association with the hole, visibility and label offset; compare full view roster including hidden assigned views.",
+      "Check exact persisted values, ownership, visible and hidden state, unresolved-reference diagnostics and no silent repair against the healthy control. A missing node, stale value, orphan reference or unexpected warning fails this proposed comparison."
+    ],
+    "driving_edit": [
+      "Increase the plate width by 4 mm while preserving all referenced faces and the hole.",
+      "Save the edited model separately and record the changed source parameter, object associations and source/output hashes."
+    ],
+    "recompute": [
+      "Rebuild; compare the revised width and InspectionTop exists with its top-facing orientation, assigned diameter annotation, association with the hole, visibility and label offset; compare full view roster including hidden assigned views.",
+      "Suppress the source cut or the affected occurrence, rebuild, and record whether the affected object is suppressed, dangling or diagnosed. Compare with the same suppression in the healthy control; never interpret an absent diagnostic as success."
+    ],
+    "restore": [
+      "Unsuppress the source feature or occurrence and rebuild; verify that associations and diagnostics recover against the healthy control.",
+      "Restore the original plate width, rebuild and verify the original dimension and annotation/analysis state.",
+      "Save and reopen the restored model; compare the original geometry, domain semantics and view/analysis state against the pre-edit control."
+    ],
+    "evidence": {
+      "measured": [
+        {
+          "file": "re/solidworks/WriterResearch/ConfigScene/Annotation.md",
+          "section": "Ordinary saved annotation views; First-ID Top view",
+          "claim": "Pinned ordinary saved annotation-view lists and a bounded Top-view replay were examined; fresh vendor acceptance and other view settings remain open."
+        },
+        {
+          "file": "Documentation/Gotchas/Conversion/Solidworks/Archive/Presentation/RegeneratedLightsDoNotRestoreTopView.md",
+          "section": "A native resave can leave the top annotation view missing",
+          "claim": "A documented 2026 contrast had two annotation views in a vendor part and one in a Kit part despite matching lights and clean rebuild."
+        }
+      ],
+      "proposed": [
+        "Proposed, not measured: The part has one plate of volume 600×width − 250π mm³. InspectionTop exists with its top-facing orientation, assigned diameter annotation, association with the hole, visibility and label offset; compare full view roster including hidden assigned views.",
+        "Catalogue research axes and acceptance requirements are from re/solidworks/PlannerCatalog/Sources/FeaturePlan.json, family:mbd / family:mbd:annotation-view.",
+        "Acceptance requirements to be established: Revision-bound source and output hashes and explicit scope. | Preserve owners, references, units, placement, constraints and live dependencies. | Three distinctive cases plus held-out and invalid cases where meaningful. | Offline conversion without CAD runtime, vendor kernel, network or donor bytes. | Target application checks with healthy controls, feature tree and geometry or domain semantics. | Driving edit, recompute and restore, including suppression and diagnostics. | Bounded alpha and strict lossless qualification remain separate.",
+        "PR 644 (open) describes offline recipe discovery without authoring a recipe for this scope; PR 656 (open) describes disjoint refill inputs for other recorded rules. Neither supplies a scope-specific native capture."
+      ]
+    },
+    "unresolved_questions": [
+      "Are user-created annotation view assignment, label offset and hidden views retained independently of standard views?",
+      "Which installed product version, add-in activation and license entitlements enable this operation and its target-application verification?",
+      "What exact UI workflow and API member, if any, produces and reads each authored object? API member unresolved.",
+      "Which legal parameter bounds, tolerance modes, unit conventions, precision and option combinations apply? All stated bounds are proposed.",
+      "Which native fields, identities, references, view states and publish schema are required for a generative donor-free offline conversion and strict lossless qualification?",
+      "PR 644 provides discovery tooling and PR 656 prepares refill inputs; neither reviewed description establishes this exact MBD recipe. How will any future integration reserve cases and avoid overlapping their ownership?"
+    ]
+  },
+  "family:mbd:three-dimensional-view": {
+    "status": "unverified",
+    "name": "Three dimensional view",
+    "prerequisites": [
+      "family:annotation",
+      "family:selection"
+    ],
+    "setup": [
+      "Record the application version, add-in and license availability. Use an independent vendor-authored healthy control and a fresh model for each case; do not use vendor data as a donor for conversion.",
+      "Set document units to mm. Sketch a width × 60 mm rectangle with lower-left at (0,0); extrude +Z by 10 mm as one solid plate. Cut a vertical through-hole at (20, 20) mm with 10 mm diameter.",
+      "Create a top-facing annotation view containing a hole diameter annotation. Capture a named three-dimensional view called Inspection3D with that annotation visible and camera zoom zoom_percent; record the complete camera orientation, zoom, section/visibility state, active configuration and annotation roster.",
+      "Record all source feature identities, references, units, placements, constraints, active configuration, view state, annotation state and model dimensions. Compare the saved native source and independently generated output, including all referenced objects.",
+      "Research axes from the catalogue (not confirmed valid options): feature association; datum order; tolerance semantics; view state; publish schema; license dependency."
+    ],
+    "controls": [
+      {
+        "name": "width",
+        "unit": "mm",
+        "min": 75,
+        "max": 120,
+        "default": 80,
+        "notes": "Proposed plate width; bounds and geometric assumptions require native confirmation."
+      },
+      {
+        "name": "zoom_percent",
+        "unit": "percent",
+        "min": 50,
+        "max": 200,
+        "default": 80,
+        "notes": "Proposed range; no vendor-supported bounds are asserted."
+      }
+    ],
+    "examples": [
+      {
+        "id": "example-a",
+        "values": {
+          "width": 80,
+          "zoom_percent": 80
+        },
+        "why_distinctive": "Width 80 mm and zoom_percent 80 percent exercise a distinct proposed configuration and measurement."
+      },
+      {
+        "id": "example-b",
+        "values": {
+          "width": 92,
+          "zoom_percent": 110
+        },
+        "why_distinctive": "Width 92 mm and zoom_percent 110 percent exercise a distinct proposed configuration and measurement."
+      },
+      {
+        "id": "example-c",
+        "values": {
+          "width": 108,
+          "zoom_percent": 150
+        },
+        "why_distinctive": "Width 108 mm and zoom_percent 150 percent exercise a distinct proposed configuration and measurement."
+      }
+    ],
+    "holdout": {
+      "id": "held-out",
+      "values": {
+        "width": 101,
+        "zoom_percent": 127
+      },
+      "why_independent": "Width 101 and zoom_percent 127 are not used in examples and neither is a pairwise midpoint of the example values. Reserve this combination before rule derivation."
+    },
+    "invalid": {
+      "id": "invalid-negative-width",
+      "values": {
+        "width": -1,
+        "zoom_percent": 80
+      },
+      "why_invalid": "A negative rectangular plate width is outside the proposed positive width bounds, so the geometric seed cannot be constructed under this recipe."
+    },
+    "expected_refusal": "The recipe validator must reject the negative width before emitting an output and report the width constraint; a healthy in-range control produces a seed and a scope object. Record the vendor diagnostic if attempted separately without assuming its wording.",
+    "saved_observations": [
+      "The part has one plate of volume 600×width − 250π mm³.",
+      "Inspection3D appears in the view roster and recalls the recorded orientation, zoom, active configuration, visible body and hole annotation. Compare camera, visibility and annotation values rather than merely a thumbnail.",
+      "Record creation/rebuild status, model tree, scope object, units and assigned references, source/output SHA-256 hashes and exact revision. Compare the saved native source and independently generated output, including all referenced objects."
+    ],
+    "reopened_observations": [
+      "Close and reopen the healthy source and output independently. The part has one plate of volume 600×width − 250π mm³. Inspection3D appears in the view roster and recalls the recorded orientation, zoom, active configuration, visible body and hole annotation. Compare camera, visibility and annotation values rather than merely a thumbnail.",
+      "Check exact persisted values, ownership, visible and hidden state, unresolved-reference diagnostics and no silent repair against the healthy control. A missing node, stale value, orphan reference or unexpected warning fails this proposed comparison."
+    ],
+    "driving_edit": [
+      "Increase the plate width by 4 mm while preserving all referenced faces and the hole.",
+      "Save the edited model separately and record the changed source parameter, object associations and source/output hashes."
+    ],
+    "recompute": [
+      "Rebuild; compare the revised width and Inspection3D appears in the view roster and recalls the recorded orientation, zoom, active configuration, visible body and hole annotation. Compare camera, visibility and annotation values rather than merely a thumbnail.",
+      "Suppress the source cut or the affected occurrence, rebuild, and record whether the affected object is suppressed, dangling or diagnosed. Compare with the same suppression in the healthy control; never interpret an absent diagnostic as success."
+    ],
+    "restore": [
+      "Unsuppress the source feature or occurrence and rebuild; verify that associations and diagnostics recover against the healthy control.",
+      "Restore the original plate width, rebuild and verify the original dimension and annotation/analysis state.",
+      "Save and reopen the restored model; compare the original geometry, domain semantics and view/analysis state against the pre-edit control."
+    ],
+    "evidence": {
+      "measured": [],
+      "proposed": [
+        "Proposed, not measured: The part has one plate of volume 600×width − 250π mm³. Inspection3D appears in the view roster and recalls the recorded orientation, zoom, active configuration, visible body and hole annotation. Compare camera, visibility and annotation values rather than merely a thumbnail.",
+        "Catalogue research axes and acceptance requirements are from re/solidworks/PlannerCatalog/Sources/FeaturePlan.json, family:mbd / family:mbd:three-dimensional-view.",
+        "Acceptance requirements to be established: Revision-bound source and output hashes and explicit scope. | Preserve owners, references, units, placement, constraints and live dependencies. | Three distinctive cases plus held-out and invalid cases where meaningful. | Offline conversion without CAD runtime, vendor kernel, network or donor bytes. | Target application checks with healthy controls, feature tree and geometry or domain semantics. | Driving edit, recompute and restore, including suppression and diagnostics. | Bounded alpha and strict lossless qualification remain separate.",
+        "PR 644 (open) describes offline recipe discovery without authoring a recipe for this scope; PR 656 (open) describes disjoint refill inputs for other recorded rules. Neither supplies a scope-specific native capture."
+      ]
+    },
+    "unresolved_questions": [
+      "Which camera, configuration, annotation and visibility properties belong to a saved three-dimensional view, and is the proposed zoom control directly authorable?",
+      "Which installed product version, add-in activation and license entitlements enable this operation and its target-application verification?",
+      "What exact UI workflow and API member, if any, produces and reads each authored object? API member unresolved.",
+      "Which legal parameter bounds, tolerance modes, unit conventions, precision and option combinations apply? All stated bounds are proposed.",
+      "Which native fields, identities, references, view states and publish schema are required for a generative donor-free offline conversion and strict lossless qualification?",
+      "PR 644 provides discovery tooling and PR 656 prepares refill inputs; neither reviewed description establishes this exact MBD recipe. How will any future integration reserve cases and avoid overlapping their ownership?"
+    ]
+  },
+  "family:mbd:dimxpert-feature": {
+    "status": "unverified",
+    "name": "DimXpert feature",
+    "prerequisites": [
+      "family:annotation",
+      "family:selection"
+    ],
+    "setup": [
+      "Record the application version, add-in and license availability. Use an independent vendor-authored healthy control and a fresh model for each case; do not use vendor data as a donor for conversion.",
+      "Set document units to mm. Sketch a width × 60 mm rectangle with lower-left at (0,0); extrude +Z by 10 mm as one solid plate. Cut a vertical through-hole at (20, 20) mm with hole_diameter mm diameter.",
+      "Recognize or explicitly define the through-hole as a DimXpert cylindrical feature named InspectionHole, using the hole wall as its association; record its feature type, references and nominal diameter.",
+      "Record all source feature identities, references, units, placements, constraints, active configuration, view state, annotation state and model dimensions. Compare the saved native source and independently generated output, including all referenced objects.",
+      "Research axes from the catalogue (not confirmed valid options): feature association; datum order; tolerance semantics; view state; publish schema; license dependency."
+    ],
+    "controls": [
+      {
+        "name": "width",
+        "unit": "mm",
+        "min": 75,
+        "max": 120,
+        "default": 80,
+        "notes": "Proposed plate width; bounds and geometric assumptions require native confirmation."
+      },
+      {
+        "name": "hole_diameter",
+        "unit": "mm",
+        "min": 6,
+        "max": 20,
+        "default": 8,
+        "notes": "Proposed range; no vendor-supported bounds are asserted."
+      }
+    ],
+    "examples": [
+      {
+        "id": "example-a",
+        "values": {
+          "width": 80,
+          "hole_diameter": 8
+        },
+        "why_distinctive": "Width 80 mm and hole_diameter 8 mm exercise a distinct proposed configuration and measurement."
+      },
+      {
+        "id": "example-b",
+        "values": {
+          "width": 92,
+          "hole_diameter": 12
+        },
+        "why_distinctive": "Width 92 mm and hole_diameter 12 mm exercise a distinct proposed configuration and measurement."
+      },
+      {
+        "id": "example-c",
+        "values": {
+          "width": 108,
+          "hole_diameter": 18
+        },
+        "why_distinctive": "Width 108 mm and hole_diameter 18 mm exercise a distinct proposed configuration and measurement."
+      }
+    ],
+    "holdout": {
+      "id": "held-out",
+      "values": {
+        "width": 101,
+        "hole_diameter": 17
+      },
+      "why_independent": "Width 101 and hole_diameter 17 are not used in examples and neither is a pairwise midpoint of the example values. Reserve this combination before rule derivation."
+    },
+    "invalid": {
+      "id": "invalid-negative-width",
+      "values": {
+        "width": -1,
+        "hole_diameter": 8
+      },
+      "why_invalid": "A negative rectangular plate width is outside the proposed positive width bounds, so the geometric seed cannot be constructed under this recipe."
+    },
+    "expected_refusal": "The recipe validator must reject the negative width before emitting an output and report the width constraint; a healthy in-range control produces a seed and a scope object. Record the vendor diagnostic if attempted separately without assuming its wording.",
+    "saved_observations": [
+      "The part has one plate of volume 600×width − 2.5π×hole_diameter² mm³.",
+      "InspectionHole is listed in the DimXpert tree, associates to the selected cylindrical wall, and reports the same nominal diameter as the driving hole; any detached reference or absent node is a mismatch.",
+      "Record creation/rebuild status, model tree, scope object, units and assigned references, source/output SHA-256 hashes and exact revision. Compare the saved native source and independently generated output, including all referenced objects."
+    ],
+    "reopened_observations": [
+      "Close and reopen the healthy source and output independently. The part has one plate of volume 600×width − 2.5π×hole_diameter² mm³. InspectionHole is listed in the DimXpert tree, associates to the selected cylindrical wall, and reports the same nominal diameter as the driving hole; any detached reference or absent node is a mismatch.",
+      "Check exact persisted values, ownership, visible and hidden state, unresolved-reference diagnostics and no silent repair against the healthy control. A missing node, stale value, orphan reference or unexpected warning fails this proposed comparison."
+    ],
+    "driving_edit": [
+      "Increase the driving hole diameter by 2 mm, preserving the through cut.",
+      "Save the edited model separately and record the changed source parameter, object associations and source/output hashes."
+    ],
+    "recompute": [
+      "Rebuild and compare measured hole diameter and InspectionHole is listed in the DimXpert tree, associates to the selected cylindrical wall, and reports the same nominal diameter as the driving hole; any detached reference or absent node is a mismatch.",
+      "Suppress the source cut or the affected occurrence, rebuild, and record whether the affected object is suppressed, dangling or diagnosed. Compare with the same suppression in the healthy control; never interpret an absent diagnostic as success."
+    ],
+    "restore": [
+      "Unsuppress the source feature or occurrence and rebuild; verify that associations and diagnostics recover against the healthy control.",
+      "Restore the original hole diameter, rebuild and verify the original diameter and annotation/analysis state.",
+      "Save and reopen the restored model; compare the original geometry, domain semantics and view/analysis state against the pre-edit control."
+    ],
+    "evidence": {
+      "measured": [],
+      "proposed": [
+        "Proposed, not measured: The part has one plate of volume 600×width − 2.5π×hole_diameter² mm³. InspectionHole is listed in the DimXpert tree, associates to the selected cylindrical wall, and reports the same nominal diameter as the driving hole; any detached reference or absent node is a mismatch.",
+        "Catalogue research axes and acceptance requirements are from re/solidworks/PlannerCatalog/Sources/FeaturePlan.json, family:mbd / family:mbd:dimxpert-feature.",
+        "Acceptance requirements to be established: Revision-bound source and output hashes and explicit scope. | Preserve owners, references, units, placement, constraints and live dependencies. | Three distinctive cases plus held-out and invalid cases where meaningful. | Offline conversion without CAD runtime, vendor kernel, network or donor bytes. | Target application checks with healthy controls, feature tree and geometry or domain semantics. | Driving edit, recompute and restore, including suppression and diagnostics. | Bounded alpha and strict lossless qualification remain separate.",
+        "PR 644 (open) describes offline recipe discovery without authoring a recipe for this scope; PR 656 (open) describes disjoint refill inputs for other recorded rules. Neither supplies a scope-specific native capture."
+      ]
+    },
+    "unresolved_questions": [
+      "What native ownership and references distinguish a recognized DimXpert hole feature from its source cylindrical face, and which recognition choices are stable after topology edits?",
+      "Which installed product version, add-in activation and license entitlements enable this operation and its target-application verification?",
+      "What exact UI workflow and API member, if any, produces and reads each authored object? API member unresolved.",
+      "Which legal parameter bounds, tolerance modes, unit conventions, precision and option combinations apply? All stated bounds are proposed.",
+      "Which native fields, identities, references, view states and publish schema are required for a generative donor-free offline conversion and strict lossless qualification?",
+      "PR 644 provides discovery tooling and PR 656 prepares refill inputs; neither reviewed description establishes this exact MBD recipe. How will any future integration reserve cases and avoid overlapping their ownership?"
+    ]
+  },
+  "family:mbd:dimxpert-size-dimension": {
+    "status": "unverified",
+    "name": "DimXpert size dimension",
+    "prerequisites": [
+      "family:annotation",
+      "family:selection"
+    ],
+    "setup": [
+      "Record the application version, add-in and license availability. Use an independent vendor-authored healthy control and a fresh model for each case; do not use vendor data as a donor for conversion.",
+      "Set document units to mm. Sketch a width × 60 mm rectangle with lower-left at (0,0); extrude +Z by 10 mm as one solid plate. Cut a vertical through-hole at (20, 20) mm with hole_diameter mm diameter.",
+      "Recognize the through-hole as a DimXpert cylindrical feature; add a diameter size dimension to it with symmetric tolerance ±0.10 mm and show it in the top annotation view. Record nominal, lower and upper limits and selected feature.",
+      "Record all source feature identities, references, units, placements, constraints, active configuration, view state, annotation state and model dimensions. Compare the saved native source and independently generated output, including all referenced objects.",
+      "Research axes from the catalogue (not confirmed valid options): feature association; datum order; tolerance semantics; view state; publish schema; license dependency."
+    ],
+    "controls": [
+      {
+        "name": "width",
+        "unit": "mm",
+        "min": 75,
+        "max": 120,
+        "default": 80,
+        "notes": "Proposed plate width; bounds and geometric assumptions require native confirmation."
+      },
+      {
+        "name": "hole_diameter",
+        "unit": "mm",
+        "min": 6,
+        "max": 20,
+        "default": 8,
+        "notes": "Proposed range; no vendor-supported bounds are asserted."
+      }
+    ],
+    "examples": [
+      {
+        "id": "example-a",
+        "values": {
+          "width": 80,
+          "hole_diameter": 8
+        },
+        "why_distinctive": "Width 80 mm and hole_diameter 8 mm exercise a distinct proposed configuration and measurement."
+      },
+      {
+        "id": "example-b",
+        "values": {
+          "width": 92,
+          "hole_diameter": 12
+        },
+        "why_distinctive": "Width 92 mm and hole_diameter 12 mm exercise a distinct proposed configuration and measurement."
+      },
+      {
+        "id": "example-c",
+        "values": {
+          "width": 108,
+          "hole_diameter": 18
+        },
+        "why_distinctive": "Width 108 mm and hole_diameter 18 mm exercise a distinct proposed configuration and measurement."
+      }
+    ],
+    "holdout": {
+      "id": "held-out",
+      "values": {
+        "width": 101,
+        "hole_diameter": 17
+      },
+      "why_independent": "Width 101 and hole_diameter 17 are not used in examples and neither is a pairwise midpoint of the example values. Reserve this combination before rule derivation."
+    },
+    "invalid": {
+      "id": "invalid-negative-width",
+      "values": {
+        "width": -1,
+        "hole_diameter": 8
+      },
+      "why_invalid": "A negative rectangular plate width is outside the proposed positive width bounds, so the geometric seed cannot be constructed under this recipe."
+    },
+    "expected_refusal": "The recipe validator must reject the negative width before emitting an output and report the width constraint; a healthy in-range control produces a seed and a scope object. Record the vendor diagnostic if attempted separately without assuming its wording.",
+    "saved_observations": [
+      "The part has one plate of volume 600×width − 2.5π×hole_diameter² mm³.",
+      "The size annotation belongs to the cylindrical feature and displays the hole_diameter nominal with lower limit hole_diameter − 0.10 mm and upper limit hole_diameter + 0.10 mm; compare tolerance mode, units and view membership.",
+      "Record creation/rebuild status, model tree, scope object, units and assigned references, source/output SHA-256 hashes and exact revision. Compare the saved native source and independently generated output, including all referenced objects."
+    ],
+    "reopened_observations": [
+      "Close and reopen the healthy source and output independently. The part has one plate of volume 600×width − 2.5π×hole_diameter² mm³. The size annotation belongs to the cylindrical feature and displays the hole_diameter nominal with lower limit hole_diameter − 0.10 mm and upper limit hole_diameter + 0.10 mm; compare tolerance mode, units and view membership.",
+      "Check exact persisted values, ownership, visible and hidden state, unresolved-reference diagnostics and no silent repair against the healthy control. A missing node, stale value, orphan reference or unexpected warning fails this proposed comparison."
+    ],
+    "driving_edit": [
+      "Increase the driving hole diameter by 2 mm, preserving the through cut.",
+      "Save the edited model separately and record the changed source parameter, object associations and source/output hashes."
+    ],
+    "recompute": [
+      "Rebuild and compare measured hole diameter and The size annotation belongs to the cylindrical feature and displays the hole_diameter nominal with lower limit hole_diameter − 0.10 mm and upper limit hole_diameter + 0.10 mm; compare tolerance mode, units and view membership.",
+      "Suppress the source cut or the affected occurrence, rebuild, and record whether the affected object is suppressed, dangling or diagnosed. Compare with the same suppression in the healthy control; never interpret an absent diagnostic as success."
+    ],
+    "restore": [
+      "Unsuppress the source feature or occurrence and rebuild; verify that associations and diagnostics recover against the healthy control.",
+      "Restore the original hole diameter, rebuild and verify the original diameter and annotation/analysis state.",
+      "Save and reopen the restored model; compare the original geometry, domain semantics and view/analysis state against the pre-edit control."
+    ],
+    "evidence": {
+      "measured": [],
+      "proposed": [
+        "Proposed, not measured: The part has one plate of volume 600×width − 2.5π×hole_diameter² mm³. The size annotation belongs to the cylindrical feature and displays the hole_diameter nominal with lower limit hole_diameter − 0.10 mm and upper limit hole_diameter + 0.10 mm; compare tolerance mode, units and view membership.",
+        "Catalogue research axes and acceptance requirements are from re/solidworks/PlannerCatalog/Sources/FeaturePlan.json, family:mbd / family:mbd:dimxpert-size-dimension.",
+        "Acceptance requirements to be established: Revision-bound source and output hashes and explicit scope. | Preserve owners, references, units, placement, constraints and live dependencies. | Three distinctive cases plus held-out and invalid cases where meaningful. | Offline conversion without CAD runtime, vendor kernel, network or donor bytes. | Target application checks with healthy controls, feature tree and geometry or domain semantics. | Driving edit, recompute and restore, including suppression and diagnostics. | Bounded alpha and strict lossless qualification remain separate.",
+        "PR 644 (open) describes offline recipe discovery without authoring a recipe for this scope; PR 656 (open) describes disjoint refill inputs for other recorded rules. Neither supplies a scope-specific native capture."
+      ]
+    },
+    "unresolved_questions": [
+      "Is a DimXpert size annotation always driven by the source hole rather than driving it, and how are its unit precision and tolerance mode preserved?",
+      "Which installed product version, add-in activation and license entitlements enable this operation and its target-application verification?",
+      "What exact UI workflow and API member, if any, produces and reads each authored object? API member unresolved.",
+      "Which legal parameter bounds, tolerance modes, unit conventions, precision and option combinations apply? All stated bounds are proposed.",
+      "Which native fields, identities, references, view states and publish schema are required for a generative donor-free offline conversion and strict lossless qualification?",
+      "PR 644 provides discovery tooling and PR 656 prepares refill inputs; neither reviewed description establishes this exact MBD recipe. How will any future integration reserve cases and avoid overlapping their ownership?"
+    ]
+  },
+  "family:mbd:dimxpert-location-dimension": {
+    "status": "unverified",
+    "name": "DimXpert location dimension",
+    "prerequisites": [
+      "family:annotation",
+      "family:selection"
+    ],
+    "setup": [
+      "Record the application version, add-in and license availability. Use an independent vendor-authored healthy control and a fresh model for each case; do not use vendor data as a donor for conversion.",
+      "Set document units to mm. Sketch a width × 60 mm rectangle with lower-left at (0,0); extrude +Z by 10 mm as one solid plate. Cut a vertical through-hole at (hole_x, 20) mm with 10 mm diameter.",
+      "Set the hole center x coordinate to hole_x. Recognize the hole and the x=0 side face as DimXpert features; add a location dimension from the side reference to the hole axis, with symmetric tolerance ±0.10 mm, visible in the top annotation view.",
+      "Record all source feature identities, references, units, placements, constraints, active configuration, view state, annotation state and model dimensions. Compare the saved native source and independently generated output, including all referenced objects.",
+      "Research axes from the catalogue (not confirmed valid options): feature association; datum order; tolerance semantics; view state; publish schema; license dependency."
+    ],
+    "controls": [
+      {
+        "name": "width",
+        "unit": "mm",
+        "min": 75,
+        "max": 120,
+        "default": 80,
+        "notes": "Proposed plate width; bounds and geometric assumptions require native confirmation."
+      },
+      {
+        "name": "hole_x",
+        "unit": "mm",
+        "min": 12,
+        "max": 45,
+        "default": 15,
+        "notes": "Proposed range; no vendor-supported bounds are asserted."
+      }
+    ],
+    "examples": [
+      {
+        "id": "example-a",
+        "values": {
+          "width": 80,
+          "hole_x": 15
+        },
+        "why_distinctive": "Width 80 mm and hole_x 15 mm exercise a distinct proposed configuration and measurement."
+      },
+      {
+        "id": "example-b",
+        "values": {
+          "width": 92,
+          "hole_x": 25
+        },
+        "why_distinctive": "Width 92 mm and hole_x 25 mm exercise a distinct proposed configuration and measurement."
+      },
+      {
+        "id": "example-c",
+        "values": {
+          "width": 108,
+          "hole_x": 35
+        },
+        "why_distinctive": "Width 108 mm and hole_x 35 mm exercise a distinct proposed configuration and measurement."
+      }
+    ],
+    "holdout": {
+      "id": "held-out",
+      "values": {
+        "width": 101,
+        "hole_x": 27
+      },
+      "why_independent": "Width 101 and hole_x 27 are not used in examples and neither is a pairwise midpoint of the example values. Reserve this combination before rule derivation."
+    },
+    "invalid": {
+      "id": "invalid-negative-width",
+      "values": {
+        "width": -1,
+        "hole_x": 15
+      },
+      "why_invalid": "A negative rectangular plate width is outside the proposed positive width bounds, so the geometric seed cannot be constructed under this recipe."
+    },
+    "expected_refusal": "The recipe validator must reject the negative width before emitting an output and report the width constraint; a healthy in-range control produces a seed and a scope object. Record the vendor diagnostic if attempted separately without assuming its wording.",
+    "saved_observations": [
+      "The part has one plate of volume 600×width − 250π mm³.",
+      "The location annotation resolves the x=0 reference and hole axis and displays hole_x mm nominal with lower and upper limits hole_x − 0.10 and hole_x + 0.10 mm; record sign and direction and distinguish detached references.",
+      "Record creation/rebuild status, model tree, scope object, units and assigned references, source/output SHA-256 hashes and exact revision. Compare the saved native source and independently generated output, including all referenced objects."
+    ],
+    "reopened_observations": [
+      "Close and reopen the healthy source and output independently. The part has one plate of volume 600×width − 250π mm³. The location annotation resolves the x=0 reference and hole axis and displays hole_x mm nominal with lower and upper limits hole_x − 0.10 and hole_x + 0.10 mm; record sign and direction and distinguish detached references.",
+      "Check exact persisted values, ownership, visible and hidden state, unresolved-reference diagnostics and no silent repair against the healthy control. A missing node, stale value, orphan reference or unexpected warning fails this proposed comparison."
+    ],
+    "driving_edit": [
+      "Increase the driving hole center x coordinate by 3 mm.",
+      "Save the edited model separately and record the changed source parameter, object associations and source/output hashes."
+    ],
+    "recompute": [
+      "Rebuild and compare measured hole center x and The location annotation resolves the x=0 reference and hole axis and displays hole_x mm nominal with lower and upper limits hole_x − 0.10 and hole_x + 0.10 mm; record sign and direction and distinguish detached references.",
+      "Suppress the source cut or the affected occurrence, rebuild, and record whether the affected object is suppressed, dangling or diagnosed. Compare with the same suppression in the healthy control; never interpret an absent diagnostic as success."
+    ],
+    "restore": [
+      "Unsuppress the source feature or occurrence and rebuild; verify that associations and diagnostics recover against the healthy control.",
+      "Restore the original hole x coordinate, rebuild and verify the original location and annotation state.",
+      "Save and reopen the restored model; compare the original geometry, domain semantics and view/analysis state against the pre-edit control."
+    ],
+    "evidence": {
+      "measured": [],
+      "proposed": [
+        "Proposed, not measured: The part has one plate of volume 600×width − 250π mm³. The location annotation resolves the x=0 reference and hole axis and displays hole_x mm nominal with lower and upper limits hole_x − 0.10 and hole_x + 0.10 mm; record sign and direction and distinguish detached references.",
+        "Catalogue research axes and acceptance requirements are from re/solidworks/PlannerCatalog/Sources/FeaturePlan.json, family:mbd / family:mbd:dimxpert-location-dimension.",
+        "Acceptance requirements to be established: Revision-bound source and output hashes and explicit scope. | Preserve owners, references, units, placement, constraints and live dependencies. | Three distinctive cases plus held-out and invalid cases where meaningful. | Offline conversion without CAD runtime, vendor kernel, network or donor bytes. | Target application checks with healthy controls, feature tree and geometry or domain semantics. | Driving edit, recompute and restore, including suppression and diagnostics. | Bounded alpha and strict lossless qualification remain separate.",
+        "PR 644 (open) describes offline recipe discovery without authoring a recipe for this scope; PR 656 (open) describes disjoint refill inputs for other recorded rules. Neither supplies a scope-specific native capture."
+      ]
+    },
+    "unresolved_questions": [
+      "Which reference and direction conventions govern a planar-face-to-axis location dimension, and which supported tolerance modes persist?",
+      "Which installed product version, add-in activation and license entitlements enable this operation and its target-application verification?",
+      "What exact UI workflow and API member, if any, produces and reads each authored object? API member unresolved.",
+      "Which legal parameter bounds, tolerance modes, unit conventions, precision and option combinations apply? All stated bounds are proposed.",
+      "Which native fields, identities, references, view states and publish schema are required for a generative donor-free offline conversion and strict lossless qualification?",
+      "PR 644 provides discovery tooling and PR 656 prepares refill inputs; neither reviewed description establishes this exact MBD recipe. How will any future integration reserve cases and avoid overlapping their ownership?"
+    ]
+  },
+  "family:mbd:datum-system": {
+    "status": "unverified",
+    "name": "Datum system",
+    "prerequisites": [
+      "family:annotation",
+      "family:selection"
+    ],
+    "setup": [
+      "Record the application version, add-in and license availability. Use an independent vendor-authored healthy control and a fresh model for each case; do not use vendor data as a donor for conversion.",
+      "Set document units to mm. Sketch a width × 60 mm rectangle with lower-left at (0,0); extrude +Z by 10 mm as one solid plate. Cut a vertical through-hole at (20, 20) mm with 10 mm diameter.",
+      "Assign datum A to the z=0 base face, B to the y=0 side, and C to the x=0 side. Form a three-datum reference system; datum_order codes are 1=ABC, 2=ACB, 3=BAC, 4=BCA, 5=CAB and 6=CBA. Record the actual primary, secondary and tertiary order and all face associations.",
+      "Record all source feature identities, references, units, placements, constraints, active configuration, view state, annotation state and model dimensions. Compare the saved native source and independently generated output, including all referenced objects.",
+      "Research axes from the catalogue (not confirmed valid options): feature association; datum order; tolerance semantics; view state; publish schema; license dependency."
+    ],
+    "controls": [
+      {
+        "name": "width",
+        "unit": "mm",
+        "min": 75,
+        "max": 120,
+        "default": 80,
+        "notes": "Proposed plate width; bounds and geometric assumptions require native confirmation."
+      },
+      {
+        "name": "datum_order",
+        "unit": "permutation code",
+        "min": 1,
+        "max": 6,
+        "default": 1,
+        "notes": "Proposed codes 1=ABC, 2=ACB, 3=BAC, 4=BCA, 5=CAB, 6=CBA; legal combinations unverified."
+      }
+    ],
+    "examples": [
+      {
+        "id": "example-a",
+        "values": {
+          "width": 80,
+          "datum_order": 1
+        },
+        "why_distinctive": "Width 80 mm and datum_order 1 permutation code exercise a distinct proposed configuration and measurement."
+      },
+      {
+        "id": "example-b",
+        "values": {
+          "width": 92,
+          "datum_order": 2
+        },
+        "why_distinctive": "Width 92 mm and datum_order 2 permutation code exercise a distinct proposed configuration and measurement."
+      },
+      {
+        "id": "example-c",
+        "values": {
+          "width": 108,
+          "datum_order": 3
+        },
+        "why_distinctive": "Width 108 mm and datum_order 3 permutation code exercise a distinct proposed configuration and measurement."
+      }
+    ],
+    "holdout": {
+      "id": "held-out",
+      "values": {
+        "width": 101,
+        "datum_order": 4
+      },
+      "why_independent": "Width 101 and datum_order 4 are not used in examples and neither is a pairwise midpoint of the example values. Reserve this combination before rule derivation."
+    },
+    "invalid": {
+      "id": "invalid-negative-width",
+      "values": {
+        "width": -1,
+        "datum_order": 1
+      },
+      "why_invalid": "A negative rectangular plate width is outside the proposed positive width bounds, so the geometric seed cannot be constructed under this recipe."
+    },
+    "expected_refusal": "The recipe validator must reject the negative width before emitting an output and report the width constraint; a healthy in-range control produces a seed and a scope object. Record the vendor diagnostic if attempted separately without assuming its wording.",
+    "saved_observations": [
+      "The part has one plate of volume 600×width − 250π mm³.",
+      "The datum system presents the mapped ordered labels and each label resolves to its designated perpendicular face; compare primary/secondary/tertiary order, feature owners and view membership rather than the visible letters alone.",
+      "Record creation/rebuild status, model tree, scope object, units and assigned references, source/output SHA-256 hashes and exact revision. Compare the saved native source and independently generated output, including all referenced objects."
+    ],
+    "reopened_observations": [
+      "Close and reopen the healthy source and output independently. The part has one plate of volume 600×width − 250π mm³. The datum system presents the mapped ordered labels and each label resolves to its designated perpendicular face; compare primary/secondary/tertiary order, feature owners and view membership rather than the visible letters alone.",
+      "Check exact persisted values, ownership, visible and hidden state, unresolved-reference diagnostics and no silent repair against the healthy control. A missing node, stale value, orphan reference or unexpected warning fails this proposed comparison."
+    ],
+    "driving_edit": [
+      "Increase the plate width by 4 mm while preserving all referenced faces and the hole.",
+      "Save the edited model separately and record the changed source parameter, object associations and source/output hashes."
+    ],
+    "recompute": [
+      "Rebuild; compare the revised width and The datum system presents the mapped ordered labels and each label resolves to its designated perpendicular face; compare primary/secondary/tertiary order, feature owners and view membership rather than the visible letters alone.",
+      "Suppress the source cut or the affected occurrence, rebuild, and record whether the affected object is suppressed, dangling or diagnosed. Compare with the same suppression in the healthy control; never interpret an absent diagnostic as success."
+    ],
+    "restore": [
+      "Unsuppress the source feature or occurrence and rebuild; verify that associations and diagnostics recover against the healthy control.",
+      "Restore the original plate width, rebuild and verify the original dimension and annotation/analysis state.",
+      "Save and reopen the restored model; compare the original geometry, domain semantics and view/analysis state against the pre-edit control."
+    ],
+    "evidence": {
+      "measured": [],
+      "proposed": [
+        "Proposed, not measured: The part has one plate of volume 600×width − 250π mm³. The datum system presents the mapped ordered labels and each label resolves to its designated perpendicular face; compare primary/secondary/tertiary order, feature owners and view membership rather than the visible letters alone.",
+        "Catalogue research axes and acceptance requirements are from re/solidworks/PlannerCatalog/Sources/FeaturePlan.json, family:mbd / family:mbd:datum-system.",
+        "Acceptance requirements to be established: Revision-bound source and output hashes and explicit scope. | Preserve owners, references, units, placement, constraints and live dependencies. | Three distinctive cases plus held-out and invalid cases where meaningful. | Offline conversion without CAD runtime, vendor kernel, network or donor bytes. | Target application checks with healthy controls, feature tree and geometry or domain semantics. | Driving edit, recompute and restore, including suppression and diagnostics. | Bounded alpha and strict lossless qualification remain separate.",
+        "PR 644 (open) describes offline recipe discovery without authoring a recipe for this scope; PR 656 (open) describes disjoint refill inputs for other recorded rules. Neither supplies a scope-specific native capture."
+      ]
+    },
+    "unresolved_questions": [
+      "Are all six proposed orthogonal-face orderings legal and persistent, and are datum references owned by a separate system or a tolerance frame?",
+      "Which installed product version, add-in activation and license entitlements enable this operation and its target-application verification?",
+      "What exact UI workflow and API member, if any, produces and reads each authored object? API member unresolved.",
+      "Which legal parameter bounds, tolerance modes, unit conventions, precision and option combinations apply? All stated bounds are proposed.",
+      "Which native fields, identities, references, view states and publish schema are required for a generative donor-free offline conversion and strict lossless qualification?",
+      "PR 644 provides discovery tooling and PR 656 prepares refill inputs; neither reviewed description establishes this exact MBD recipe. How will any future integration reserve cases and avoid overlapping their ownership?"
+    ]
+  },
+  "family:mbd:geometric-tolerance": {
+    "status": "unverified",
+    "name": "Geometric tolerance",
+    "prerequisites": [
+      "family:annotation",
+      "family:selection"
+    ],
+    "setup": [
+      "Record the application version, add-in and license availability. Use an independent vendor-authored healthy control and a fresh model for each case; do not use vendor data as a donor for conversion.",
+      "Set document units to mm. Sketch a width × 60 mm rectangle with lower-left at (0,0); extrude +Z by 10 mm as one solid plate. Cut a vertical through-hole at (20, 20) mm with 10 mm diameter.",
+      "Assign datum A to z=0, B to y=0, and C to x=0. Recognize the hole as a cylindrical DimXpert feature, establish basic x and y locations relative to C and B, and attach a position tolerance with diameter zone position_tolerance and datum order A|B|C. Expose it in the top annotation view.",
+      "Record all source feature identities, references, units, placements, constraints, active configuration, view state, annotation state and model dimensions. Compare the saved native source and independently generated output, including all referenced objects.",
+      "Research axes from the catalogue (not confirmed valid options): feature association; datum order; tolerance semantics; view state; publish schema; license dependency."
+    ],
+    "controls": [
+      {
+        "name": "width",
+        "unit": "mm",
+        "min": 75,
+        "max": 120,
+        "default": 80,
+        "notes": "Proposed plate width; bounds and geometric assumptions require native confirmation."
+      },
+      {
+        "name": "position_tolerance",
+        "unit": "mm",
+        "min": 0.01,
+        "max": 0.5,
+        "default": 0.05,
+        "notes": "Proposed range; no vendor-supported bounds are asserted."
+      }
+    ],
+    "examples": [
+      {
+        "id": "example-a",
+        "values": {
+          "width": 80,
+          "position_tolerance": 0.05
+        },
+        "why_distinctive": "Width 80 mm and position_tolerance 0.05 mm exercise a distinct proposed configuration and measurement."
+      },
+      {
+        "id": "example-b",
+        "values": {
+          "width": 92,
+          "position_tolerance": 0.12
+        },
+        "why_distinctive": "Width 92 mm and position_tolerance 0.12 mm exercise a distinct proposed configuration and measurement."
+      },
+      {
+        "id": "example-c",
+        "values": {
+          "width": 108,
+          "position_tolerance": 0.24
+        },
+        "why_distinctive": "Width 108 mm and position_tolerance 0.24 mm exercise a distinct proposed configuration and measurement."
+      }
+    ],
+    "holdout": {
+      "id": "held-out",
+      "values": {
+        "width": 101,
+        "position_tolerance": 0.19
+      },
+      "why_independent": "Width 101 and position_tolerance 0.19 are not used in examples and neither is a pairwise midpoint of the example values. Reserve this combination before rule derivation."
+    },
+    "invalid": {
+      "id": "invalid-negative-width",
+      "values": {
+        "width": -1,
+        "position_tolerance": 0.05
+      },
+      "why_invalid": "A negative rectangular plate width is outside the proposed positive width bounds, so the geometric seed cannot be constructed under this recipe."
+    },
+    "expected_refusal": "The recipe validator must reject the negative width before emitting an output and report the width constraint; a healthy in-range control produces a seed and a scope object. Record the vendor diagnostic if attempted separately without assuming its wording.",
+    "saved_observations": [
+      "The part has one plate of volume 600×width − 250π mm³.",
+      "The feature control frame shows position, the diameter-zone symbol, position_tolerance mm and ordered A|B|C datum references; its owner remains the hole feature and each datum remains attached to its face.",
+      "Record creation/rebuild status, model tree, scope object, units and assigned references, source/output SHA-256 hashes and exact revision. Compare the saved native source and independently generated output, including all referenced objects."
+    ],
+    "reopened_observations": [
+      "Close and reopen the healthy source and output independently. The part has one plate of volume 600×width − 250π mm³. The feature control frame shows position, the diameter-zone symbol, position_tolerance mm and ordered A|B|C datum references; its owner remains the hole feature and each datum remains attached to its face.",
+      "Check exact persisted values, ownership, visible and hidden state, unresolved-reference diagnostics and no silent repair against the healthy control. A missing node, stale value, orphan reference or unexpected warning fails this proposed comparison."
+    ],
+    "driving_edit": [
+      "Increase the plate width by 4 mm while preserving all referenced faces and the hole.",
+      "Save the edited model separately and record the changed source parameter, object associations and source/output hashes."
+    ],
+    "recompute": [
+      "Rebuild; compare the revised width and The feature control frame shows position, the diameter-zone symbol, position_tolerance mm and ordered A|B|C datum references; its owner remains the hole feature and each datum remains attached to its face.",
+      "Suppress the source cut or the affected occurrence, rebuild, and record whether the affected object is suppressed, dangling or diagnosed. Compare with the same suppression in the healthy control; never interpret an absent diagnostic as success."
+    ],
+    "restore": [
+      "Unsuppress the source feature or occurrence and rebuild; verify that associations and diagnostics recover against the healthy control.",
+      "Restore the original plate width, rebuild and verify the original dimension and annotation/analysis state.",
+      "Save and reopen the restored model; compare the original geometry, domain semantics and view/analysis state against the pre-edit control."
+    ],
+    "evidence": {
+      "measured": [],
+      "proposed": [
+        "Proposed, not measured: The part has one plate of volume 600×width − 250π mm³. The feature control frame shows position, the diameter-zone symbol, position_tolerance mm and ordered A|B|C datum references; its owner remains the hole feature and each datum remains attached to its face.",
+        "Catalogue research axes and acceptance requirements are from re/solidworks/PlannerCatalog/Sources/FeaturePlan.json, family:mbd / family:mbd:geometric-tolerance.",
+        "Acceptance requirements to be established: Revision-bound source and output hashes and explicit scope. | Preserve owners, references, units, placement, constraints and live dependencies. | Three distinctive cases plus held-out and invalid cases where meaningful. | Offline conversion without CAD runtime, vendor kernel, network or donor bytes. | Target application checks with healthy controls, feature tree and geometry or domain semantics. | Driving edit, recompute and restore, including suppression and diagnostics. | Bounded alpha and strict lossless qualification remain separate.",
+        "PR 644 (open) describes offline recipe discovery without authoring a recipe for this scope; PR 656 (open) describes disjoint refill inputs for other recorded rules. Neither supplies a scope-specific native capture."
+      ]
+    },
+    "unresolved_questions": [
+      "Which position tolerance modifiers, zone units, datum references and feature ownership are preserved, and is the proposed basic-dimension context required?",
+      "Which installed product version, add-in activation and license entitlements enable this operation and its target-application verification?",
+      "What exact UI workflow and API member, if any, produces and reads each authored object? API member unresolved.",
+      "Which legal parameter bounds, tolerance modes, unit conventions, precision and option combinations apply? All stated bounds are proposed.",
+      "Which native fields, identities, references, view states and publish schema are required for a generative donor-free offline conversion and strict lossless qualification?",
+      "PR 644 provides discovery tooling and PR 656 prepares refill inputs; neither reviewed description establishes this exact MBD recipe. How will any future integration reserve cases and avoid overlapping their ownership?"
+    ]
+  },
+  "family:mbd:tolerance-pattern": {
+    "status": "unverified",
+    "name": "Tolerance pattern",
+    "prerequisites": [
+      "family:annotation",
+      "family:selection"
+    ],
+    "setup": [
+      "Record the application version, add-in and license availability. Use an independent vendor-authored healthy control and a fresh model for each case; do not use vendor data as a donor for conversion.",
+      "Set document units to mm. Sketch a width × 60 mm rectangle with lower-left at (0,0); extrude +Z by 10 mm as one solid plate. Do not cut the default single hole; use the hole pattern in the next step.",
+      "Instead of the single hole, cut hole_count through holes, each 10 mm diameter, at x=12+10i, y=20, i=0..hole_count−1. Recognize them as one linear DimXpert feature pattern; establish basic x and y locations relative to C and B and attach a 0.10 mm diameter position tolerance to the pattern with datum order A|B|C (A=z=0, B=y=0, C=x=0).",
+      "Record all source feature identities, references, units, placements, constraints, active configuration, view state, annotation state and model dimensions. Compare the saved native source and independently generated output, including all referenced objects.",
+      "Research axes from the catalogue (not confirmed valid options): feature association; datum order; tolerance semantics; view state; publish schema; license dependency."
+    ],
+    "controls": [
+      {
+        "name": "width",
+        "unit": "mm",
+        "min": 75,
+        "max": 120,
+        "default": 80,
+        "notes": "Proposed plate width; bounds and geometric assumptions require native confirmation."
+      },
+      {
+        "name": "hole_count",
+        "unit": "count",
+        "min": 2,
+        "max": 6,
+        "default": 2,
+        "notes": "Proposed range; no vendor-supported bounds are asserted."
+      }
+    ],
+    "examples": [
+      {
+        "id": "example-a",
+        "values": {
+          "width": 80,
+          "hole_count": 2
+        },
+        "why_distinctive": "Width 80 mm and hole_count 2 count exercise a distinct proposed configuration and measurement."
+      },
+      {
+        "id": "example-b",
+        "values": {
+          "width": 92,
+          "hole_count": 3
+        },
+        "why_distinctive": "Width 92 mm and hole_count 3 count exercise a distinct proposed configuration and measurement."
+      },
+      {
+        "id": "example-c",
+        "values": {
+          "width": 108,
+          "hole_count": 5
+        },
+        "why_distinctive": "Width 108 mm and hole_count 5 count exercise a distinct proposed configuration and measurement."
+      }
+    ],
+    "holdout": {
+      "id": "held-out",
+      "values": {
+        "width": 101,
+        "hole_count": 6
+      },
+      "why_independent": "Width 101 and hole_count 6 are not used in examples and neither is a pairwise midpoint of the example values. Reserve this combination before rule derivation."
+    },
+    "invalid": {
+      "id": "invalid-negative-width",
+      "values": {
+        "width": -1,
+        "hole_count": 2
+      },
+      "why_invalid": "A negative rectangular plate width is outside the proposed positive width bounds, so the geometric seed cannot be constructed under this recipe."
+    },
+    "expected_refusal": "The recipe validator must reject the negative width before emitting an output and report the width constraint; a healthy in-range control produces a seed and a scope object. Record the vendor diagnostic if attempted separately without assuming its wording.",
+    "saved_observations": [
+      "The part has one plate of volume 600×width − hole_count×25π mm³.",
+      "The pattern associates exactly hole_count distinct cylindrical walls, each with the requested center; the pattern tolerance frame retains its 0.10 mm zone and ordered A|B|C datums. A tolerance applied only to one hole is a mismatch.",
+      "Record creation/rebuild status, model tree, scope object, units and assigned references, source/output SHA-256 hashes and exact revision. Compare the saved native source and independently generated output, including all referenced objects."
+    ],
+    "reopened_observations": [
+      "Close and reopen the healthy source and output independently. The part has one plate of volume 600×width − hole_count×25π mm³. The pattern associates exactly hole_count distinct cylindrical walls, each with the requested center; the pattern tolerance frame retains its 0.10 mm zone and ordered A|B|C datums. A tolerance applied only to one hole is a mismatch.",
+      "Check exact persisted values, ownership, visible and hidden state, unresolved-reference diagnostics and no silent repair against the healthy control. A missing node, stale value, orphan reference or unexpected warning fails this proposed comparison."
+    ],
+    "driving_edit": [
+      "Increase the driving spacing from 10 mm to 11 mm, keeping the hole count fixed and all holes inside the plate.",
+      "Save the edited model separately and record the changed source parameter, object associations and source/output hashes."
+    ],
+    "recompute": [
+      "Rebuild and compare the hole center x positions 12+11i and The pattern associates exactly hole_count distinct cylindrical walls, each with the requested center; the pattern tolerance frame retains its 0.10 mm zone and ordered A|B|C datums. A tolerance applied only to one hole is a mismatch.",
+      "Suppress the source cut or the affected occurrence, rebuild, and record whether the affected object is suppressed, dangling or diagnosed. Compare with the same suppression in the healthy control; never interpret an absent diagnostic as success."
+    ],
+    "restore": [
+      "Unsuppress the source feature or occurrence and rebuild; verify that associations and diagnostics recover against the healthy control.",
+      "Restore 10 mm pitch, rebuild and verify all original centers and pattern associations.",
+      "Save and reopen the restored model; compare the original geometry, domain semantics and view/analysis state against the pre-edit control."
+    ],
+    "evidence": {
+      "measured": [],
+      "proposed": [
+        "Proposed, not measured: The part has one plate of volume 600×width − hole_count×25π mm³. The pattern associates exactly hole_count distinct cylindrical walls, each with the requested center; the pattern tolerance frame retains its 0.10 mm zone and ordered A|B|C datums. A tolerance applied only to one hole is a mismatch.",
+        "Catalogue research axes and acceptance requirements are from re/solidworks/PlannerCatalog/Sources/FeaturePlan.json, family:mbd / family:mbd:tolerance-pattern.",
+        "Acceptance requirements to be established: Revision-bound source and output hashes and explicit scope. | Preserve owners, references, units, placement, constraints and live dependencies. | Three distinctive cases plus held-out and invalid cases where meaningful. | Offline conversion without CAD runtime, vendor kernel, network or donor bytes. | Target application checks with healthy controls, feature tree and geometry or domain semantics. | Driving edit, recompute and restore, including suppression and diagnostics. | Bounded alpha and strict lossless qualification remain separate.",
+        "PR 644 (open) describes offline recipe discovery without authoring a recipe for this scope; PR 656 (open) describes disjoint refill inputs for other recorded rules. Neither supplies a scope-specific native capture."
+      ]
+    },
+    "unresolved_questions": [
+      "How does a DimXpert tolerance pattern distinguish its pattern owner from individually annotated holes, and which pattern constructions are eligible?",
+      "Which installed product version, add-in activation and license entitlements enable this operation and its target-application verification?",
+      "What exact UI workflow and API member, if any, produces and reads each authored object? API member unresolved.",
+      "Which legal parameter bounds, tolerance modes, unit conventions, precision and option combinations apply? All stated bounds are proposed.",
+      "Which native fields, identities, references, view states and publish schema are required for a generative donor-free offline conversion and strict lossless qualification?",
+      "PR 644 provides discovery tooling and PR 656 prepares refill inputs; neither reviewed description establishes this exact MBD recipe. How will any future integration reserve cases and avoid overlapping their ownership?"
+    ]
+  },
+  "family:mbd:three-dimensional-pdf-publication": {
+    "status": "unverified",
+    "name": "Three dimensional PDF publication",
+    "prerequisites": [
+      "family:annotation",
+      "family:selection"
+    ],
+    "setup": [
+      "Record the application version, add-in and license availability. Use an independent vendor-authored healthy control and a fresh model for each case; do not use vendor data as a donor for conversion.",
+      "Set document units to mm. Sketch a width × 60 mm rectangle with lower-left at (0,0); extrude +Z by 10 mm as one solid plate. Cut a vertical through-hole at (20, 20) mm with 10 mm diameter.",
+      "Create up to four named three-dimensional views V1 through V4, respectively front, back, left and top, with the hole diameter annotation shown. Select the first view_count views and publish one three-dimensional PDF using a named local template; retain the source and PDF as separate artifacts.",
+      "Record all source feature identities, references, units, placements, constraints, active configuration, view state, annotation state and model dimensions. The PDF is an additional publication artifact; check source model round-trip separately from PDF generation.",
+      "Research axes from the catalogue (not confirmed valid options): feature association; datum order; tolerance semantics; view state; publish schema; license dependency."
+    ],
+    "controls": [
+      {
+        "name": "width",
+        "unit": "mm",
+        "min": 75,
+        "max": 120,
+        "default": 80,
+        "notes": "Proposed plate width; bounds and geometric assumptions require native confirmation."
+      },
+      {
+        "name": "view_count",
+        "unit": "count",
+        "min": 1,
+        "max": 4,
+        "default": 1,
+        "notes": "Proposed range; no vendor-supported bounds are asserted."
+      }
+    ],
+    "examples": [
+      {
+        "id": "example-a",
+        "values": {
+          "width": 80,
+          "view_count": 1
+        },
+        "why_distinctive": "Width 80 mm and view_count 1 count exercise a distinct proposed configuration and measurement."
+      },
+      {
+        "id": "example-b",
+        "values": {
+          "width": 92,
+          "view_count": 2
+        },
+        "why_distinctive": "Width 92 mm and view_count 2 count exercise a distinct proposed configuration and measurement."
+      },
+      {
+        "id": "example-c",
+        "values": {
+          "width": 108,
+          "view_count": 3
+        },
+        "why_distinctive": "Width 108 mm and view_count 3 count exercise a distinct proposed configuration and measurement."
+      }
+    ],
+    "holdout": {
+      "id": "held-out",
+      "values": {
+        "width": 101,
+        "view_count": 4
+      },
+      "why_independent": "Width 101 and view_count 4 are not used in examples and neither is a pairwise midpoint of the example values. Reserve this combination before rule derivation."
+    },
+    "invalid": {
+      "id": "invalid-negative-width",
+      "values": {
+        "width": -1,
+        "view_count": 1
+      },
+      "why_invalid": "A negative rectangular plate width is outside the proposed positive width bounds, so the geometric seed cannot be constructed under this recipe."
+    },
+    "expected_refusal": "The recipe validator must reject the negative width before emitting an output and report the width constraint; a healthy in-range control produces a seed and a scope object. Record the vendor diagnostic if attempted separately without assuming its wording.",
+    "saved_observations": [
+      "The part has one plate of volume 600×width − 250π mm³.",
+      "The published PDF opens in a reader capable of interactive three-dimensional content and lists exactly the selected view_count named views; changing each view displays the model and annotation with its associated feature. Record reader security prompts and template identity.",
+      "Record creation/rebuild status, model tree, scope object, units and assigned references, source/output SHA-256 hashes and exact revision. The PDF is an additional publication artifact; check source model round-trip separately from PDF generation."
+    ],
+    "reopened_observations": [
+      "Close and reopen the healthy source and output independently. The part has one plate of volume 600×width − 250π mm³. The published PDF opens in a reader capable of interactive three-dimensional content and lists exactly the selected view_count named views; changing each view displays the model and annotation with its associated feature. Record reader security prompts and template identity.",
+      "Check exact persisted values, ownership, visible and hidden state, unresolved-reference diagnostics and no silent repair against the healthy control. A missing node, stale value, orphan reference or unexpected warning fails this proposed comparison."
+    ],
+    "driving_edit": [
+      "Increase the plate width by 4 mm while preserving all referenced faces and the hole.",
+      "Save the edited model separately and record the changed source parameter, object associations and source/output hashes."
+    ],
+    "recompute": [
+      "Rebuild; compare the revised width and The published PDF opens in a reader capable of interactive three-dimensional content and lists exactly the selected view_count named views; changing each view displays the model and annotation with its associated feature. Record reader security prompts and template identity.",
+      "Suppress the source cut or the affected occurrence, rebuild, and record whether the affected object is suppressed, dangling or diagnosed. Compare with the same suppression in the healthy control; never interpret an absent diagnostic as success."
+    ],
+    "restore": [
+      "Unsuppress the source feature or occurrence and rebuild; verify that associations and diagnostics recover against the healthy control.",
+      "Restore the original plate width, rebuild and verify the original dimension and annotation/analysis state.",
+      "Save and reopen the restored model; compare the original geometry, domain semantics and view/analysis state against the pre-edit control."
+    ],
+    "evidence": {
+      "measured": [],
+      "proposed": [
+        "Proposed, not measured: The part has one plate of volume 600×width − 250π mm³. The published PDF opens in a reader capable of interactive three-dimensional content and lists exactly the selected view_count named views; changing each view displays the model and annotation with its associated feature. Record reader security prompts and template identity.",
+        "Catalogue research axes and acceptance requirements are from re/solidworks/PlannerCatalog/Sources/FeaturePlan.json, family:mbd / family:mbd:three-dimensional-pdf-publication.",
+        "Acceptance requirements to be established: Revision-bound source and output hashes and explicit scope. | Preserve owners, references, units, placement, constraints and live dependencies. | Three distinctive cases plus held-out and invalid cases where meaningful. | Offline conversion without CAD runtime, vendor kernel, network or donor bytes. | Target application checks with healthy controls, feature tree and geometry or domain semantics. | Driving edit, recompute and restore, including suppression and diagnostics. | Bounded alpha and strict lossless qualification remain separate.",
+        "PR 644 (open) describes offline recipe discovery without authoring a recipe for this scope; PR 656 (open) describes disjoint refill inputs for other recorded rules. Neither supplies a scope-specific native capture."
+      ]
+    },
+    "unresolved_questions": [
+      "Which publication templates, 3D PDF schemas, reader capabilities, annotation mappings and license entitlements are required, and does a given reader expose semantic references or only display?",
+      "Which installed product version, add-in activation and license entitlements enable this operation and its target-application verification?",
+      "What exact UI workflow and API member, if any, produces and reads each authored object? API member unresolved.",
+      "Which legal parameter bounds, tolerance modes, unit conventions, precision and option combinations apply? All stated bounds are proposed.",
+      "Which native fields, identities, references, view states and publish schema are required for a generative donor-free offline conversion and strict lossless qualification?",
+      "PR 644 provides discovery tooling and PR 656 prepares refill inputs; neither reviewed description establishes this exact MBD recipe. How will any future integration reserve cases and avoid overlapping their ownership?"
+    ]
+  },
+  "family:mbd:tolanalyst": {
+    "status": "unverified",
+    "name": "TolAnalyst",
+    "prerequisites": [
+      "family:annotation",
+      "family:selection"
+    ],
+    "setup": [
+      "Record the application version, add-in and license availability. Use an independent vendor-authored healthy control and a fresh model for each case; do not use vendor data as a donor for conversion.",
+      "Set document units to mm. Sketch a width × 60 mm rectangle with lower-left at (0,0); extrude +Z by 10 mm as one solid plate. Cut a vertical through-hole at (20, 20) mm with 10 mm diameter.",
+      "Create a second separate 20×60×10 mm plate and an assembly placing it flush at the right end of the W×60×10 mm plate, so the total X span is W+20 mm. Fix the left occurrence and constrain the plates with flush and alignment mates so the second follows edits to W. Apply symmetric size tolerances ±left_tolerance on W and ±0.20 mm on the second plate width. Create a TolAnalyst study with a directed end-to-end X measurement and an assembly sequence that includes both parts; select worst-case analysis if available.",
+      "Record all source feature identities, references, units, placements, constraints, active configuration, view state, annotation state and model dimensions. Compare the saved assembly, its two referenced parts and the persisted study; retain independent hashes for each.",
+      "Research axes from the catalogue (not confirmed valid options): feature association; datum order; tolerance semantics; view state; publish schema; license dependency."
+    ],
+    "controls": [
+      {
+        "name": "width",
+        "unit": "mm",
+        "min": 75,
+        "max": 120,
+        "default": 80,
+        "notes": "Proposed plate width; bounds and geometric assumptions require native confirmation."
+      },
+      {
+        "name": "left_tolerance",
+        "unit": "mm",
+        "min": 0.01,
+        "max": 0.5,
+        "default": 0.05,
+        "notes": "Proposed range; no vendor-supported bounds are asserted."
+      }
+    ],
+    "examples": [
+      {
+        "id": "example-a",
+        "values": {
+          "width": 80,
+          "left_tolerance": 0.05
+        },
+        "why_distinctive": "Width 80 mm and left_tolerance 0.05 mm exercise a distinct proposed configuration and measurement."
+      },
+      {
+        "id": "example-b",
+        "values": {
+          "width": 92,
+          "left_tolerance": 0.12
+        },
+        "why_distinctive": "Width 92 mm and left_tolerance 0.12 mm exercise a distinct proposed configuration and measurement."
+      },
+      {
+        "id": "example-c",
+        "values": {
+          "width": 108,
+          "left_tolerance": 0.24
+        },
+        "why_distinctive": "Width 108 mm and left_tolerance 0.24 mm exercise a distinct proposed configuration and measurement."
+      }
+    ],
+    "holdout": {
+      "id": "held-out",
+      "values": {
+        "width": 101,
+        "left_tolerance": 0.19
+      },
+      "why_independent": "Width 101 and left_tolerance 0.19 are not used in examples and neither is a pairwise midpoint of the example values. Reserve this combination before rule derivation."
+    },
+    "invalid": {
+      "id": "invalid-negative-width",
+      "values": {
+        "width": -1,
+        "left_tolerance": 0.05
+      },
+      "why_invalid": "A negative rectangular plate width is outside the proposed positive width bounds, so the geometric seed cannot be constructed under this recipe."
+    },
+    "expected_refusal": "The recipe validator must reject the negative width before emitting an output and report the width constraint; a healthy in-range control produces a seed and a scope object. Record the vendor diagnostic if attempted separately without assuming its wording.",
+    "saved_observations": [
+      "The part has one plate of volume 600×width − 250π mm³; the assembly has two distinct part occurrences, the second 20×60×10 mm.",
+      "The study identifies both occurrences, the correct end faces, their assembly sequence and tolerance contributors. The proposed nominal X span is W+20 mm and the linear worst-case limits are W+20±(left_tolerance+0.20) mm if the study supports that stack and method; compare actual method, contributors and units.",
+      "Record creation/rebuild status, model tree, scope object, units and assigned references, source/output SHA-256 hashes and exact revision. Compare the saved assembly, its two referenced parts and the persisted study; retain independent hashes for each."
+    ],
+    "reopened_observations": [
+      "Close and reopen the healthy source and output independently. The part has one plate of volume 600×width − 250π mm³; the assembly has two distinct part occurrences, the second 20×60×10 mm. The study identifies both occurrences, the correct end faces, their assembly sequence and tolerance contributors. The proposed nominal X span is W+20 mm and the linear worst-case limits are W+20±(left_tolerance+0.20) mm if the study supports that stack and method; compare actual method, contributors and units.",
+      "Check exact persisted values, ownership, visible and hidden state, unresolved-reference diagnostics and no silent repair against the healthy control. A missing node, stale value, orphan reference or unexpected warning fails this proposed comparison."
+    ],
+    "driving_edit": [
+      "Increase the plate width by 4 mm while preserving all referenced faces and the hole.",
+      "Save the edited model separately and record the changed source parameter, object associations and source/output hashes."
+    ],
+    "recompute": [
+      "Rebuild; compare the revised width and The study identifies both occurrences, the correct end faces, their assembly sequence and tolerance contributors. The proposed nominal X span is W+20 mm and the linear worst-case limits are W+20±(left_tolerance+0.20) mm if the study supports that stack and method; compare actual method, contributors and units.",
+      "Suppress the source cut or the affected occurrence, rebuild, and record whether the affected object is suppressed, dangling or diagnosed. Compare with the same suppression in the healthy control; never interpret an absent diagnostic as success."
+    ],
+    "restore": [
+      "Unsuppress the source feature or occurrence and rebuild; verify that associations and diagnostics recover against the healthy control.",
+      "Restore the original plate width, rebuild and verify the original dimension and annotation/analysis state.",
+      "Save and reopen the restored model; compare the original geometry, domain semantics and view/analysis state against the pre-edit control."
+    ],
+    "evidence": {
+      "measured": [],
+      "proposed": [
+        "Proposed, not measured: The part has one plate of volume 600×width − 250π mm³; the assembly has two distinct part occurrences, the second 20×60×10 mm. The study identifies both occurrences, the correct end faces, their assembly sequence and tolerance contributors. The proposed nominal X span is W+20 mm and the linear worst-case limits are W+20±(left_tolerance+0.20) mm if the study supports that stack and method; compare actual method, contributors and units.",
+        "Catalogue research axes and acceptance requirements are from re/solidworks/PlannerCatalog/Sources/FeaturePlan.json, family:mbd / family:mbd:tolanalyst.",
+        "Acceptance requirements to be established: Revision-bound source and output hashes and explicit scope. | Preserve owners, references, units, placement, constraints and live dependencies. | Three distinctive cases plus held-out and invalid cases where meaningful. | Offline conversion without CAD runtime, vendor kernel, network or donor bytes. | Target application checks with healthy controls, feature tree and geometry or domain semantics. | Driving edit, recompute and restore, including suppression and diagnostics. | Bounded alpha and strict lossless qualification remain separate.",
+        "PR 644 (open) describes offline recipe discovery without authoring a recipe for this scope; PR 656 (open) describes disjoint refill inputs for other recorded rules. Neither supplies a scope-specific native capture."
+      ]
+    },
+    "unresolved_questions": [
+      "Does the installed TolAnalyst support this two-part end-to-end stack, what mating/fixture and datum constraints are required, and which contributors and result fields persist?",
+      "Which installed product version, add-in activation and license entitlements enable this operation and its target-application verification?",
+      "What exact UI workflow and API member, if any, produces and reads each authored object? API member unresolved.",
+      "Which legal parameter bounds, tolerance modes, unit conventions, precision and option combinations apply? All stated bounds are proposed.",
+      "Which native fields, identities, references, view states and publish schema are required for a generative donor-free offline conversion and strict lossless qualification?",
+      "PR 644 provides discovery tooling and PR 656 prepares refill inputs; neither reviewed description establishes this exact MBD recipe. How will any future integration reserve cases and avoid overlapping their ownership?"
+    ]
+  }
+}

@@ -1,0 +1,1004 @@
+{
+  "_meta": {
+    "family": "document",
+    "inspected_revision": "218701b09e38ac8832d59273a0183dc17b3a5c55",
+    "assignment_revision": "24c199271b374723ea1ac8c442b90b725a9340ca",
+    "catalogue_sha256_live": "4df47bdadbf583e8507d2746b4ffdc9e248d43116b1a74cb9c2fd74aae1448b1",
+    "catalogue_sha256_assignment": "05dec6e1bb0fd57097ed8fb051831a7989c2b5d891ea833e212cbdf85dadf83a",
+    "generated_by": "Worker 1 (document), independent offline draft",
+    "notes": [
+      "All values, ranges, scenario outcomes and authoring choices are proposed and unverified unless explicitly cited as historical measured evidence; no CAD capture or conversion was run in this task.",
+      "All eight IDs have catalogue stage unverified and empty prerequisites and API anchors; listed prerequisites are research dependencies, not catalogue facts.",
+      "FeatureRecipeSpecs.json explicitly excludes document families; PR 644 describes discovery tooling rather than a checked-in recipe. The selected live planning snapshot supplies claims, not current remote status.",
+      "All production output must be generative and donor-free; historical replays and bounded assembly records are evidence only, not permission to use recorded programs or a production qualification claim.",
+      "Unresolved discrepancy: the supplied assignment digest 05dec6e1bb0fd57097ed8fb051831a7989c2b5d891ea833e212cbdf85dadf83a does not match the catalogue bytes. The catalogue is byte-identical at assignment revision 24c19927 and inspected revision 218701b0, with SHA-256 4df47bdadbf583e8507d2746b4ffdc9e248d43116b1a74cb9c2fd74aae1448b1. The assignment digest provenance remains unresolved."
+    ],
+    "revision_log": {
+      "global": [
+        "Addressed native inventory, comparison thresholds, ordered converted-target edits, sealed holdouts, and scoped malformed portable-input refusal for all scopes.",
+        "Rejected the review assertion that the full assignment digest was not supplied and its proposed replacement by an unknown prefix: the current assignment explicitly supplies the full digest and confirms actual bytes at both revisions. Retained both and recorded their unresolved mismatch."
+      ],
+      "family:document:part-document": "Specified document property, full quantitative measurements and boundary-safe edit.",
+      "family:document:assembly-document": "Specified per-instance measurements, conditional overlap aggregation, target component edit and mate checks; narrowed the cited recursive-assembly claim.",
+      "family:document:drawing-document": "Replaced trivial holdout; specified sheet, projection and part measurements, target links and suppression.",
+      "family:document:document-units": "Declared enum and integer domains, nonsequential holdout precision, physical and display readback.",
+      "family:document:origin-and-primary-planes": "Made plane explicit and isolated its effect with same-width examples; reserved a new combination and specified frame and boundary-safe edits. The brief's per-control unseen-value condition cannot apply to the finite plane factor when all three planes must be represented in the requested controlled swap; the withheld plane-width combination and additional blind cases address independence without pretending a fourth plane exists.",
+      "family:document:document-tolerances": "Added an explicit override and default-change inheritance probe, stored tolerance and geometry measurements.",
+      "family:document:persistent-identity": "Reserved a new count and withheld placement pattern, specified resolution and per-instance geometry, and changed edits to the converted dependency.",
+      "family:document:document-properties": "Specified active configuration and exact property, link and display readback and converted-bundle edits."
+    }
+  },
+  "family:document:part-document": {
+    "status": "unverified",
+    "name": "Part document",
+    "prerequisites": [
+      "A known healthy standalone part control and an isolated target oracle for later acceptance.",
+      "Editable constrained rectangle and blind extrusion support; no assertion of existing write coverage."
+    ],
+    "setup": [
+      "PROPOSED protocol only: author or obtain a separately controlled source and healthy target-application control in an authorized isolated oracle session; this draft did not run CAD.",
+      "Before rule derivation, an independent steward freezes sample IDs, complete values and split in a canonical manifest, records generator and source revisions, deterministic seed 410337, application build, source/dependency hashes and manifest SHA-256, and seals holdout documents and value-bearing manifest away from the derivation team. Only examples may inform rules. Freeze and hash rules before unlocking holdouts; retain custody and execution records. These candidate values are published here and cannot be blind to readers: an independent steward must also select and seal fresh undisclosed in-domain holdouts with a separate secret seed and manifest before derivation. Do not claim blind validation from visible candidates or claim this procedure has already occurred. Seed 410337 is the generator seed for the explicitly enumerated candidate IDs and split; the separate secret seed selects additional undisclosed cases. When evaluating holdouts, first freeze rules, unseal under independent verification, and then execute the complete source-to-target procedure without using results to revise the frozen rules.",
+      "Use a fresh document; unless a case overrides it, choose millimetres, three decimal display places and 0.05 mm symmetric dimension tolerance; record actual accepted settings and their document owner rather than assuming proposed limits are vendor limits.",
+      "On the XY principal plane create an origin-anchored, fully constrained rectangle of width w and height 20 mm; extrude 10 mm in +Z into one named body. Name the width dimension as the driving variable.",
+      "Capture the exact feature owner and sketch-to-plane dependency and retain an unsuppressed feature.",
+      "Create document-owned text property RecipeMarker = PART-ANCHOR-29; retain its exact owner, key, text type and value.",
+      "Save and close the source and dependencies; hash each. Start a fresh source application process, reopen the complete bundle, rebuild and capture the full native inventory and scope-specific measurements. Record diagnostics and exact owners; distinguish independent source measurement from analytic prediction and exclude sealed holdouts from derivation. Preserve the original bundle unchanged; use a separate source-oracle working copy to measure the same edit, suppression and restored states as the target, recording its paths and hashes. Compare target values only with the matching source state and corresponding analytic prediction, not the unedited baseline.",
+      "Convert the complete bundle offline on a clean machine with no CAD runtime, vendor kernel, network, donor files, donor bytes, copied captures or fitted template values; compute every output byte from established format knowledge and bind each output hash to its source and exact converter revision.",
+      "Measure a known-good target pre-control, start a fresh target process, open the converted output and converted dependencies without repair, rebuild and capture the inventory and scope measurements. Perform ordered target edits, suppression, restoration and fresh restored-target reopen before measuring the post-control; discard the batch if either control fails. Keep bounded alpha distinct from strict lossless qualification."
+    ],
+    "controls": [
+      {
+        "name": "width_mm",
+        "unit": "mm",
+        "min": 1,
+        "max": 100,
+        "default": 29,
+        "notes": "Proposed research bound, not a verified vendor limit. Positive width of the rectangle."
+      }
+    ],
+    "examples": [
+      {
+        "id": "part-17",
+        "values": {
+          "width_mm": 17
+        },
+        "why_distinctive": "A narrow non-round width gives volume 3400 mm³ and centroid (8.5,10,5) mm."
+      },
+      {
+        "id": "part-29",
+        "values": {
+          "width_mm": 29
+        },
+        "why_distinctive": "A second prime width gives volume 5800 mm³ and centroid (14.5,10,5) mm."
+      },
+      {
+        "id": "part-53",
+        "values": {
+          "width_mm": 53
+        },
+        "why_distinctive": "A wider prime gives volume 10600 mm³ and centroid (26.5,10,5) mm."
+      }
+    ],
+    "holdout": {
+      "id": "part-held-71",
+      "values": {
+        "width_mm": 71
+      },
+      "why_independent": "A separately reserved prime beyond the example range, not an example or their midpoint. The candidate is reserved before derivation; sealed physical inputs and additional undisclosed holdouts are required by setup, not yet executed."
+    },
+    "invalid": {
+      "id": "part-invalid-negative",
+      "values": {
+        "width_mm": 17
+      },
+      "why_invalid": "The converter-facing graph has a required owner-qualified reference to a nonexistent target, so it is structurally impossible to resolve losslessly. Values match the healthy example; sampling bounds are not universal converter limits.",
+      "fixture": "PROPOSED canonical semantic fixture envelope: scope_id is family:document:part-document; case_values exactly match the first healthy example; nodes include {id:root, type:document} and a distinct {id:target, type:required-semantic-target}, plus every other node and attribute needed to represent that example; required_references contains {owner:root, role:required-semantic-link, target:target}. Bind role and target to the actual owner-qualified driving feature reference, or the model/view or note/property reference for a drawing/property scope, and retain the complete graph and dependency hashes. Clone this healthy graph and change exactly required_references[0].target to __missing_required_target__, with no node of that ID. Submit each serialized graph through the actual converter portable-input interface using an adapter only if it demonstrably preserves all graph semantics and this unresolved link. If the interface cannot express or carry the fixture, record the gate as blocked, not passed. These fixture keys define the research envelope, not a claimed existing converter schema; the defect is a missing mandatory reference, not an out-of-range sampling value."
+    },
+    "expected_refusal": "PROPOSED: the offline converter must refuse the malformed portable graph before publication with a non-success result and actionable diagnostic identifying the missing required reference and offending key, not emit partial success. Check an initially empty output destination stays empty and separately check a prepopulated destination retains identical file names, bytes and hashes, including dependencies. A matched healthy graph differing only in that reference must pass this gate without the diagnostic; report any later unsupported-feature refusal separately, not as successful conversion. Native target rejection and existence of this interface are not assumed.",
+    "saved_observations": [
+      "PROPOSED: one body; tree contains origin, three primary planes, constrained sketch and unsuppressed extrusion; width w, height 20 and depth 10 mm; volume 200w mm³, area 60w+400 mm², centroid (w/2,10,5) mm. Different tree, dimensions or measured solid fails.",
+      "PROPOSED: save and close, then hash every source, dependency and manifest; compare the saved property/feature-tree and reference inventory with the authored values and report any missing owner, unresolved reference or diagnostic against the healthy source control.",
+      "PROPOSED comparison thresholds in a common world frame and mm units against both independently measured source and analytic predictions: absolute 0.000001 mm for lengths, centroid and bounds; 0.0001 mm^2 for area; 0.001 mm^3 for volume; 0.000000001 for each rotation component. Counts, type, order, suppression, owner links and normalized strings compare exactly. Measure the healthy-control noise floor and native precision first; predeclare and justify alternatives before testing if needed. Compare like-for-like edited, suppressed or restored states against independently measured source working-copy states.",
+      "Record native active body count, volume (mm^3), area (mm^2), center of mass (mm), per-axis world bounds (mm), feature types/order/suppression, parameters, constraints, exact semantic links, transforms, units, diagnostics and application build. For drawings also measure the referenced part. Compare each target quantity with the source measurement and analytic prediction, using the proposed thresholds; compare semantic inventories exactly.",
+      "Native world-frame measurement: exactly one body; volume 200w mm^3, area 60w+400 mm^2, centroid (w/2,10,5) mm, bounds [(0,0,0),(w,20,10)] mm; use common thresholds.",
+      "After target edit measure volume 200(w+d) mm^3, centroid ((w+d)/2,10,5) mm and corresponding area/bounds. Suppression leaves zero active bodies; restoration returns one body and the original tree and property.",
+      "Compare document owner, RecipeMarker key, text type and PART-ANCHOR-29 value exactly."
+    ],
+    "reopened_observations": [
+      "PROPOSED: same features, document property, dimension ownership and sketch support; one body with volume 200w mm³ and centroid (w/2,10,5) mm, within a declared measurement tolerance.",
+      "PROPOSED: after offline conversion, fresh-process reopen against healthy pre/post controls; no missing references, unexpected suppression, repair or rebuild diagnostic; compare source and target owner graph, units, constraints, placements and applicable measurements, not just file presence.",
+      "PROPOSED comparison thresholds in a common world frame and mm units against both independently measured source and analytic predictions: absolute 0.000001 mm for lengths, centroid and bounds; 0.0001 mm^2 for area; 0.001 mm^3 for volume; 0.000000001 for each rotation component. Counts, type, order, suppression, owner links and normalized strings compare exactly. Measure the healthy-control noise floor and native precision first; predeclare and justify alternatives before testing if needed. Compare like-for-like edited, suppressed or restored states against independently measured source working-copy states.",
+      "Record native active body count, volume (mm^3), area (mm^2), center of mass (mm), per-axis world bounds (mm), feature types/order/suppression, parameters, constraints, exact semantic links, transforms, units, diagnostics and application build. For drawings also measure the referenced part. Compare each target quantity with the source measurement and analytic prediction, using the proposed thresholds; compare semantic inventories exactly.",
+      "Native world-frame measurement: exactly one body; volume 200w mm^3, area 60w+400 mm^2, centroid (w/2,10,5) mm, bounds [(0,0,0),(w,20,10)] mm; use common thresholds.",
+      "After target edit measure volume 200(w+d) mm^3, centroid ((w+d)/2,10,5) mm and corresponding area/bounds. Suppression leaves zero active bodies; restoration returns one body and the original tree and property.",
+      "Compare document owner, RecipeMarker key, text type and PART-ANCHOR-29 value exactly."
+    ],
+    "driving_edit": [
+      "In the fresh target application select the reopened converted output and converted dependencies, never the source originals; bind their paths and hashes to the conversion receipt.",
+      "On the converted target let d=+7 mm when w<=93 mm, otherwise d=-7 mm, and set width to w+d; rebuild. Before suppression measure one body, volume 200(w+d) mm^3, area 60(w+d)+400 mm^2, centroid ((w+d)/2,10,5) mm and bounds [(0,0,0),(w+d,20,10)] mm. Compare owners and property. The edit remains within the proposed 1..100 mm bounds.",
+      "Before suppression rebuild the converted dependency and parent, refresh any converted drawing, and capture the full inventory, semantic links and edited measurements against source and predictions.",
+      "Suppress the extrusion: body count becomes zero while sketch and parent remain; record expected suppression and absence of unrelated errors.",
+      "For deliberate suppression predeclare and separately record, where applicable, an empty view, hidden or unresolved linked dimension/note, and the marked suppressed feature/occurrence; do not assume these appear. Record all actual warnings and errors and accept only diagnostics independently established by the healthy control for the identical suppression state before the run. Other, new or persistent diagnostics fail; unsuppressed restored reopen must have no repair, unresolved links or unexpected diagnostics."
+    ],
+    "recompute": [
+      "After each edit and suppression, rebuild converted documents and every converted dependent document; refresh any converted drawing. Capture the full inventory and scope-specific edited geometry and references before suppression, then separately record suppression-state observations and all diagnostics. Unexpected, unapproved diagnostics, missing links or stale output fail. Compare each edited or suppressed target state with the corresponding independently measured source working-copy state, never with the unedited source baseline."
+    ],
+    "restore": [
+      "Unsuppress the extrusion and set width to w.",
+      "In the converted bundle confirm original ownership, links, tree order, transforms, mate states and quantitative measurements; save, close and reopen the restored converted output and dependencies in a fresh target process. Repeat the complete inventory against the source and analytic predictions; retain hashes and diagnostics, then measure the healthy post-control. A failing pre- or post-control invalidates the batch."
+    ],
+    "evidence": {
+      "measured": [
+        {
+          "file": "re/OfflinePartCorpusReplay/README.md",
+          "section": "Result; Acceptance limits and status",
+          "claim": "A bounded offline replay selected 57 SOLIDWORKS part files; decoded documents remain unqualified and writing, lossless conversion and native acceptance are unverified."
+        },
+        {
+          "file": "re/MergedDecoderReplay20261204/README.md",
+          "section": "Result; Boundaries and progress",
+          "claim": "The subsequent replay used the same selected inputs, changed no decoded output, and did not infer or implement a new rule."
+        }
+      ],
+      "proposed": [
+        "The w-based analytic dimensions, edit, suppression and refusal are proposed, not observed results.",
+        "This recipe does not extend or re-run the existing bounded decode replay."
+      ]
+    },
+    "unresolved_questions": [
+      "How will this recipe coordinate with OfflinePartCorpusReplay, Replay20261204 and A08-Retry without duplicating their bounded decode work or changing their owners?",
+      "Which versions, exact authoring operations and native acceptance evidence support the proposed part range and feature lifecycle?"
+    ]
+  },
+  "family:document:assembly-document": {
+    "status": "unverified",
+    "name": "Assembly document",
+    "prerequisites": [
+      "Independently qualified source and target component document support and a complete assembly bundle resolver.",
+      "A healthy assembly control with independently measured occurrences, dependencies and transforms."
+    ],
+    "setup": [
+      "PROPOSED protocol only: author or obtain a separately controlled source and healthy target-application control in an authorized isolated oracle session; this draft did not run CAD.",
+      "Before rule derivation, an independent steward freezes sample IDs, complete values and split in a canonical manifest, records generator and source revisions, deterministic seed 410337, application build, source/dependency hashes and manifest SHA-256, and seals holdout documents and value-bearing manifest away from the derivation team. Only examples may inform rules. Freeze and hash rules before unlocking holdouts; retain custody and execution records. These candidate values are published here and cannot be blind to readers: an independent steward must also select and seal fresh undisclosed in-domain holdouts with a separate secret seed and manifest before derivation. Do not claim blind validation from visible candidates or claim this procedure has already occurred. Seed 410337 is the generator seed for the explicitly enumerated candidate IDs and split; the separate secret seed selects additional undisclosed cases. When evaluating holdouts, first freeze rules, unseal under independent verification, and then execute the complete source-to-target procedure without using results to revise the frozen rules.",
+      "Use a fresh document; unless a case overrides it, choose millimetres, three decimal display places and 0.05 mm symmetric dimension tolerance; record actual accepted settings and their document owner rather than assuming proposed limits are vendor limits.",
+      "Create one standalone origin-anchored 40×20×10 mm part with a constrained rectangle and insert two occurrences of the same definition in a new assembly. Fix the first at the origin; use coincident front-plane and top-plane mates plus a right-plane distance mate of t mm to place the second at (t,0,0) with matching orientation. Record mate direction and verify the resulting transforms.",
+      "Retain the shared definition, distinct occurrence identities and their references, transform and ownership; save the component and assembly together.",
+      "Save and close the source and dependencies; hash each. Start a fresh source application process, reopen the complete bundle, rebuild and capture the full native inventory and scope-specific measurements. Record diagnostics and exact owners; distinguish independent source measurement from analytic prediction and exclude sealed holdouts from derivation. Preserve the original bundle unchanged; use a separate source-oracle working copy to measure the same edit, suppression and restored states as the target, recording its paths and hashes. Compare target values only with the matching source state and corresponding analytic prediction, not the unedited baseline.",
+      "Convert the complete bundle offline on a clean machine with no CAD runtime, vendor kernel, network, donor files, donor bytes, copied captures or fitted template values; compute every output byte from established format knowledge and bind each output hash to its source and exact converter revision.",
+      "Measure a known-good target pre-control, start a fresh target process, open the converted output and converted dependencies without repair, rebuild and capture the inventory and scope measurements. Perform ordered target edits, suppression, restoration and fresh restored-target reopen before measuring the post-control; discard the batch if either control fails. Keep bounded alpha distinct from strict lossless qualification."
+    ],
+    "controls": [
+      {
+        "name": "offset_mm",
+        "unit": "mm",
+        "min": 1,
+        "max": 200,
+        "default": 53,
+        "notes": "Proposed research bound, not a verified vendor limit. Positive X translation of the second occurrence."
+      }
+    ],
+    "examples": [
+      {
+        "id": "assembly-near",
+        "values": {
+          "offset_mm": 17
+        },
+        "why_distinctive": "Close placement exercises overlap without merging separate component occurrences."
+      },
+      {
+        "id": "assembly-touch-gap",
+        "values": {
+          "offset_mm": 43
+        },
+        "why_distinctive": "A small gap follows the 40 mm component width."
+      },
+      {
+        "id": "assembly-far",
+        "values": {
+          "offset_mm": 89
+        },
+        "why_distinctive": "A larger translation exercises independent placement."
+      }
+    ],
+    "holdout": {
+      "id": "assembly-held-137",
+      "values": {
+        "offset_mm": 137
+      },
+      "why_independent": "A separately reserved larger offset, not any example or pair midpoint. The candidate is reserved before derivation; sealed physical inputs and additional undisclosed holdouts are required by setup, not yet executed."
+    },
+    "invalid": {
+      "id": "assembly-invalid",
+      "values": {
+        "offset_mm": 17
+      },
+      "why_invalid": "The converter-facing graph has a required owner-qualified reference to a nonexistent target, so it is structurally impossible to resolve losslessly. Values match the healthy example; sampling bounds are not universal converter limits.",
+      "fixture": "PROPOSED canonical semantic fixture envelope: scope_id is family:document:assembly-document; case_values exactly match the first healthy example; nodes include {id:root, type:document} and a distinct {id:target, type:required-semantic-target}, plus every other node and attribute needed to represent that example; required_references contains {owner:root, role:required-semantic-link, target:target}. Bind role and target to the actual owner-qualified driving feature reference, or the model/view or note/property reference for a drawing/property scope, and retain the complete graph and dependency hashes. Clone this healthy graph and change exactly required_references[0].target to __missing_required_target__, with no node of that ID. Submit each serialized graph through the actual converter portable-input interface using an adapter only if it demonstrably preserves all graph semantics and this unresolved link. If the interface cannot express or carry the fixture, record the gate as blocked, not passed. These fixture keys define the research envelope, not a claimed existing converter schema; the defect is a missing mandatory reference, not an out-of-range sampling value."
+    },
+    "expected_refusal": "PROPOSED: the offline converter must refuse the malformed portable graph before publication with a non-success result and actionable diagnostic identifying the missing required reference and offending key, not emit partial success. Check an initially empty output destination stays empty and separately check a prepopulated destination retains identical file names, bytes and hashes, including dependencies. A matched healthy graph differing only in that reference must pass this gate without the diagnostic; report any later unsupported-feature refusal separately, not as successful conversion. Native target rejection and existence of this interface are not assumed.",
+    "saved_observations": [
+      "PROPOSED: the tree lists two occurrences sharing one definition; each is a 40×20×10 mm, 8000 mm³ solid; centroids are (20,10,5) and (20+t,10,5) mm, and overall X extent is [0,40+t] mm. Preserve mates and fixed state; stale position or broken dependency fails.",
+      "PROPOSED: save and close, then hash every source, dependency and manifest; compare the saved property/feature-tree and reference inventory with the authored values and report any missing owner, unresolved reference or diagnostic against the healthy source control.",
+      "PROPOSED comparison thresholds in a common world frame and mm units against both independently measured source and analytic predictions: absolute 0.000001 mm for lengths, centroid and bounds; 0.0001 mm^2 for area; 0.001 mm^3 for volume; 0.000000001 for each rotation component. Counts, type, order, suppression, owner links and normalized strings compare exactly. Measure the healthy-control noise floor and native precision first; predeclare and justify alternatives before testing if needed. Compare like-for-like edited, suppressed or restored states against independently measured source working-copy states.",
+      "Record native active body count, volume (mm^3), area (mm^2), center of mass (mm), per-axis world bounds (mm), feature types/order/suppression, parameters, constraints, exact semantic links, transforms, units, diagnostics and application build. For drawings also measure the referenced part. Compare each target quantity with the source measurement and analytic prediction, using the proposed thresholds; compare semantic inventories exactly.",
+      "Read two occurrence transforms: translations (0,0,0) and (t,0,0) mm, identity rotation. Each body has volume 8000 mm^3, area 2800 mm^2, centroids (20,10,5) and (20+t,10,5) mm, bounds [(0,0,0),(40,20,10)] and [(t,0,0),(t+40,20,10)] mm. Compare with common thresholds.",
+      "For independent equal-density occurrence aggregation the total volume is 16000 mm^3 and centroid (20+t/2,10,5) mm; use only if native semantics count overlapping occurrences separately. After depth edit each body is 10400 mm^3, area 3160 mm^2 and centroid z=6.5 mm; suppression leaves one active occurrence.",
+      "Read all nine identity-basis components and translations per occurrence. At t<40 mm bodies overlap: measure each independently and record native aggregate convention. Compare total volume 16000 mm^3 and centroid (20+t/2,10,5) mm only if native equal-density mass properties sum occurrences, not if they report geometric union."
+    ],
+    "reopened_observations": [
+      "PROPOSED: both distinct occurrence paths still resolve to the same owned component, with the original positions, constraints and no missing-component or rebuild diagnostics.",
+      "PROPOSED: after offline conversion, fresh-process reopen against healthy pre/post controls; no missing references, unexpected suppression, repair or rebuild diagnostic; compare source and target owner graph, units, constraints, placements and applicable measurements, not just file presence.",
+      "PROPOSED comparison thresholds in a common world frame and mm units against both independently measured source and analytic predictions: absolute 0.000001 mm for lengths, centroid and bounds; 0.0001 mm^2 for area; 0.001 mm^3 for volume; 0.000000001 for each rotation component. Counts, type, order, suppression, owner links and normalized strings compare exactly. Measure the healthy-control noise floor and native precision first; predeclare and justify alternatives before testing if needed. Compare like-for-like edited, suppressed or restored states against independently measured source working-copy states.",
+      "Record native active body count, volume (mm^3), area (mm^2), center of mass (mm), per-axis world bounds (mm), feature types/order/suppression, parameters, constraints, exact semantic links, transforms, units, diagnostics and application build. For drawings also measure the referenced part. Compare each target quantity with the source measurement and analytic prediction, using the proposed thresholds; compare semantic inventories exactly.",
+      "Read two occurrence transforms: translations (0,0,0) and (t,0,0) mm, identity rotation. Each body has volume 8000 mm^3, area 2800 mm^2, centroids (20,10,5) and (20+t,10,5) mm, bounds [(0,0,0),(40,20,10)] and [(t,0,0),(t+40,20,10)] mm. Compare with common thresholds.",
+      "For independent equal-density occurrence aggregation the total volume is 16000 mm^3 and centroid (20+t/2,10,5) mm; use only if native semantics count overlapping occurrences separately. After depth edit each body is 10400 mm^3, area 3160 mm^2 and centroid z=6.5 mm; suppression leaves one active occurrence.",
+      "Compare all per-occurrence basis components, translations and geometry even during overlap. Use aggregate volume 16000 mm^3 and centroid (20+t/2,10,5) mm only if the measured native convention sums equal-density occurrences, not geometric union."
+    ],
+    "driving_edit": [
+      "In the fresh target application select the reopened converted output and converted dependencies, never the source originals; bind their paths and hashes to the conversion receipt.",
+      "In the reopened converted component dependency change depth from 10 to 13 mm; rebuild it and the converted assembly. Before suppression check each occurrence has volume 10400 mm^3, area 3160 mm^2, centroid z=6.5 mm, bounds with z max 13 mm, original translations and identity bases, and unchanged owner-qualified mate targets and mate states.",
+      "Before suppression rebuild the converted dependency and parent, refresh any converted drawing, and capture the full inventory, semantic links and edited measurements against source and predictions.",
+      "Suppress the second occurrence and rebuild; its tree entry remains marked suppressed and only the first resolves as an active body.",
+      "For deliberate suppression predeclare and separately record, where applicable, an empty view, hidden or unresolved linked dimension/note, and the marked suppressed feature/occurrence; do not assume these appear. Record all actual warnings and errors and accept only diagnostics independently established by the healthy control for the identical suppression state before the run. Other, new or persistent diagnostics fail; unsuppressed restored reopen must have no repair, unresolved links or unexpected diagnostics."
+    ],
+    "recompute": [
+      "After each edit and suppression, rebuild converted documents and every converted dependent document; refresh any converted drawing. Capture the full inventory and scope-specific edited geometry and references before suppression, then separately record suppression-state observations and all diagnostics. Unexpected, unapproved diagnostics, missing links or stale output fail. Compare each edited or suppressed target state with the corresponding independently measured source working-copy state, never with the unedited source baseline."
+    ],
+    "restore": [
+      "Unsuppress the second occurrence and restore component depth to 10 mm.",
+      "Record all mate states and references during suppression and after unsuppression; after restoring depth compare both transforms and original mate states against source.",
+      "Record all mate states and references during suppression and after unsuppression; after restore compare both transforms and original mate states against source."
+    ],
+    "evidence": {
+      "measured": [
+        {
+          "file": "re/solidworks/records/AssemblyClosure.md",
+          "section": "Live vendor validation; Recursive corpus boundary",
+          "claim": "A historical generated four-occurrence assembly was measured in SOLIDWORKS 2025; the five recursively audited assemblies with unsupported component histories or mate records were not qualified. This does not qualify the proposed mated assembly."
+        }
+      ],
+      "proposed": [
+        "This two-occurrence, mate-aware recipe and its acceptance are unverified; do not infer that a historical writer meets current donor policy."
+      ]
+    },
+    "unresolved_questions": [
+      "How should the active bounded assembly-writing work in PR 236 interact with this mate, shared-owner and suppression recipe, given its stated exclusion of mates and suppressed components?",
+      "Which version-specific placement and mate authoring operations, legal ranges and native bundle measurements apply?"
+    ]
+  },
+  "family:document:drawing-document": {
+    "status": "unverified",
+    "name": "Drawing document",
+    "prerequisites": [
+      "An independently qualified editable part and dependent drawing support.",
+      "An isolated target oracle and a healthy drawing control with its model dependency."
+    ],
+    "setup": [
+      "PROPOSED protocol only: author or obtain a separately controlled source and healthy target-application control in an authorized isolated oracle session; this draft did not run CAD.",
+      "Before rule derivation, an independent steward freezes sample IDs, complete values and split in a canonical manifest, records generator and source revisions, deterministic seed 410337, application build, source/dependency hashes and manifest SHA-256, and seals holdout documents and value-bearing manifest away from the derivation team. Only examples may inform rules. Freeze and hash rules before unlocking holdouts; retain custody and execution records. These candidate values are published here and cannot be blind to readers: an independent steward must also select and seal fresh undisclosed in-domain holdouts with a separate secret seed and manifest before derivation. Do not claim blind validation from visible candidates or claim this procedure has already occurred. Seed 410337 is the generator seed for the explicitly enumerated candidate IDs and split; the separate secret seed selects additional undisclosed cases. When evaluating holdouts, first freeze rules, unseal under independent verification, and then execute the complete source-to-target procedure without using results to revise the frozen rules.",
+      "Use a fresh document; unless a case overrides it, choose millimetres, three decimal display places and 0.05 mm symmetric dimension tolerance; record actual accepted settings and their document owner rather than assuming proposed limits are vendor limits.",
+      "Create a 40×20×10 mm origin-anchored part with a driving width of 40 mm, then create a 297×210 mm drawing sheet and an orthographic view normal to the source XY plane, centered on the sheet.",
+      "Set the view scale to s:1, add a model-linked width dimension and retain the model, view, sheet and dimension owner/reference graph. Save the drawing with its referenced part as a bundle.",
+      "Save and close the source and dependencies; hash each. Start a fresh source application process, reopen the complete bundle, rebuild and capture the full native inventory and scope-specific measurements. Record diagnostics and exact owners; distinguish independent source measurement from analytic prediction and exclude sealed holdouts from derivation. Preserve the original bundle unchanged; use a separate source-oracle working copy to measure the same edit, suppression and restored states as the target, recording its paths and hashes. Compare target values only with the matching source state and corresponding analytic prediction, not the unedited baseline.",
+      "Convert the complete bundle offline on a clean machine with no CAD runtime, vendor kernel, network, donor files, donor bytes, copied captures or fitted template values; compute every output byte from established format knowledge and bind each output hash to its source and exact converter revision.",
+      "Measure a known-good target pre-control, start a fresh target process, open the converted output and converted dependencies without repair, rebuild and capture the inventory and scope measurements. Perform ordered target edits, suppression, restoration and fresh restored-target reopen before measuring the post-control; discard the batch if either control fails. Keep bounded alpha distinct from strict lossless qualification."
+    ],
+    "controls": [
+      {
+        "name": "view_scale",
+        "unit": "ratio",
+        "min": 0.1,
+        "max": 2,
+        "default": 1,
+        "notes": "Proposed research bound, not a verified vendor limit. Sheet-to-model scale; preserve the exact ratio."
+      }
+    ],
+    "examples": [
+      {
+        "id": "drawing-half",
+        "values": {
+          "view_scale": 0.5
+        },
+        "why_distinctive": "A reduced view measures 20×10 mm on paper."
+      },
+      {
+        "id": "drawing-one",
+        "values": {
+          "view_scale": 1
+        },
+        "why_distinctive": "A full-scale view measures 40×20 mm on paper."
+      },
+      {
+        "id": "drawing-double",
+        "values": {
+          "view_scale": 2
+        },
+        "why_distinctive": "An enlarged view measures 80×40 mm on paper."
+      }
+    ],
+    "holdout": {
+      "id": "drawing-held",
+      "values": {
+        "view_scale": 0.4375
+      },
+      "why_independent": "Reserved exact scale 7/16 (0.4375) is neither an example nor pair midpoint nor the trivial halving progression. Seal this candidate and additional undisclosed holdouts as in setup."
+    },
+    "invalid": {
+      "id": "drawing-invalid",
+      "values": {
+        "view_scale": 0.5
+      },
+      "why_invalid": "The converter-facing graph has a required owner-qualified reference to a nonexistent target, so it is structurally impossible to resolve losslessly. Values match the healthy example; sampling bounds are not universal converter limits.",
+      "fixture": "PROPOSED canonical semantic fixture envelope: scope_id is family:document:drawing-document; case_values exactly match the first healthy example; nodes include {id:root, type:document} and a distinct {id:target, type:required-semantic-target}, plus every other node and attribute needed to represent that example; required_references contains {owner:root, role:required-semantic-link, target:target}. Bind role and target to the actual owner-qualified driving feature reference, or the model/view or note/property reference for a drawing/property scope, and retain the complete graph and dependency hashes. Clone this healthy graph and change exactly required_references[0].target to __missing_required_target__, with no node of that ID. Submit each serialized graph through the actual converter portable-input interface using an adapter only if it demonstrably preserves all graph semantics and this unresolved link. If the interface cannot express or carry the fixture, record the gate as blocked, not passed. These fixture keys define the research envelope, not a claimed existing converter schema; the defect is a missing mandatory reference, not an out-of-range sampling value."
+    },
+    "expected_refusal": "PROPOSED: the offline converter must refuse the malformed portable graph before publication with a non-success result and actionable diagnostic identifying the missing required reference and offending key, not emit partial success. Check an initially empty output destination stays empty and separately check a prepopulated destination retains identical file names, bytes and hashes, including dependencies. A matched healthy graph differing only in that reference must pass this gate without the diagnostic; report any later unsupported-feature refusal separately, not as successful conversion. Native target rejection and existence of this interface are not assumed.",
+    "saved_observations": [
+      "PROPOSED: one sheet, one resolved model view and one model-linked 40 mm width annotation; projected paper dimensions are 40s×20s mm. Tree, annotation owner, model path and bounds must match, rather than a blank view or detached text.",
+      "PROPOSED: save and close, then hash every source, dependency and manifest; compare the saved property/feature-tree and reference inventory with the authored values and report any missing owner, unresolved reference or diagnostic against the healthy source control.",
+      "PROPOSED comparison thresholds in a common world frame and mm units against both independently measured source and analytic predictions: absolute 0.000001 mm for lengths, centroid and bounds; 0.0001 mm^2 for area; 0.001 mm^3 for volume; 0.000000001 for each rotation component. Counts, type, order, suppression, owner links and normalized strings compare exactly. Measure the healthy-control noise floor and native precision first; predeclare and justify alternatives before testing if needed. Compare like-for-like edited, suppressed or restored states against independently measured source working-copy states.",
+      "Record native active body count, volume (mm^3), area (mm^2), center of mass (mm), per-axis world bounds (mm), feature types/order/suppression, parameters, constraints, exact semantic links, transforms, units, diagnostics and application build. For drawings also measure the referenced part. Compare each target quantity with the source measurement and analytic prediction, using the proposed thresholds; compare semantic inventories exactly.",
+      "Measure sheet dimensions 297 by 210 mm and centre (148.5,105) mm; record scale s as an exact normalized ratio if available. Measure projected geometry bounds excluding annotations: width 40s and height 20s mm, centred on the sheet, using common length tolerance or a predeclared justified display-resolution tolerance.",
+      "Measure referenced converted part: one body, volume 8000 mm^3, area 2800 mm^2, centroid (20,10,5) mm, bounds [(0,0,0),(40,20,10)] mm. After target edit: 9400 mm^3, 3220 mm^2, centroid (23.5,10,5) mm and projected width 47s mm. Compare exact links and common numeric thresholds."
+    ],
+    "reopened_observations": [
+      "PROPOSED: sheet size, scale, view orientation, linked dimension and model reference resolve after offline conversion and fresh reopen; no missing model or rebuild diagnostics.",
+      "PROPOSED: after offline conversion, fresh-process reopen against healthy pre/post controls; no missing references, unexpected suppression, repair or rebuild diagnostic; compare source and target owner graph, units, constraints, placements and applicable measurements, not just file presence.",
+      "PROPOSED comparison thresholds in a common world frame and mm units against both independently measured source and analytic predictions: absolute 0.000001 mm for lengths, centroid and bounds; 0.0001 mm^2 for area; 0.001 mm^3 for volume; 0.000000001 for each rotation component. Counts, type, order, suppression, owner links and normalized strings compare exactly. Measure the healthy-control noise floor and native precision first; predeclare and justify alternatives before testing if needed. Compare like-for-like edited, suppressed or restored states against independently measured source working-copy states.",
+      "Record native active body count, volume (mm^3), area (mm^2), center of mass (mm), per-axis world bounds (mm), feature types/order/suppression, parameters, constraints, exact semantic links, transforms, units, diagnostics and application build. For drawings also measure the referenced part. Compare each target quantity with the source measurement and analytic prediction, using the proposed thresholds; compare semantic inventories exactly.",
+      "Measure sheet dimensions 297 by 210 mm and centre (148.5,105) mm; record scale s as an exact normalized ratio if available. Measure projected geometry bounds excluding annotations: width 40s and height 20s mm, centred on the sheet, using common length tolerance or a predeclared justified display-resolution tolerance.",
+      "Measure referenced converted part: one body, volume 8000 mm^3, area 2800 mm^2, centroid (20,10,5) mm, bounds [(0,0,0),(40,20,10)] mm. After target edit: 9400 mm^3, 3220 mm^2, centroid (23.5,10,5) mm and projected width 47s mm. Compare exact links and common numeric thresholds."
+    ],
+    "driving_edit": [
+      "In the fresh target application select the reopened converted output and converted dependencies, never the source originals; bind their paths and hashes to the conversion receipt.",
+      "Open the converted referenced part, not the source, and change width from 40 to 47 mm; rebuild it and refresh the converted drawing. Before suppression verify 9400 mm^3 volume, 3220 mm^2 area, centroid (23.5,10,5) mm, bounds [(0,0,0),(47,20,10)] mm, linked dimension 47 mm, projected geometry width 47s mm excluding annotations, and exact model-view-dimension links.",
+      "Before suppression rebuild the converted dependency and parent, refresh any converted drawing, and capture the full inventory, semantic links and edited measurements against source and predictions.",
+      "Suppress the extrusion in the part and refresh the view; record the suppressed feature and view/annotation diagnostics or empty-view state without treating it as a healthy geometry result.",
+      "For deliberate suppression predeclare and separately record, where applicable, an empty view, hidden or unresolved linked dimension/note, and the marked suppressed feature/occurrence; do not assume these appear. Record all actual warnings and errors and accept only diagnostics independently established by the healthy control for the identical suppression state before the run. Other, new or persistent diagnostics fail; unsuppressed restored reopen must have no repair, unresolved links or unexpected diagnostics."
+    ],
+    "recompute": [
+      "After each edit and suppression, rebuild converted documents and every converted dependent document; refresh any converted drawing. Capture the full inventory and scope-specific edited geometry and references before suppression, then separately record suppression-state observations and all diagnostics. Unexpected, unapproved diagnostics, missing links or stale output fail. Compare each edited or suppressed target state with the corresponding independently measured source working-copy state, never with the unedited source baseline."
+    ],
+    "restore": [
+      "Unsuppress the extrusion, restore part width to 40 mm, rebuild the part and refresh the drawing; the original view and width annotation return.",
+      "In the converted bundle confirm original ownership, links, tree order, transforms, mate states and quantitative measurements; save, close and reopen the restored converted output and dependencies in a fresh target process. Repeat the complete inventory against the source and analytic predictions; retain hashes and diagnostics, then measure the healthy post-control. A failing pre- or post-control invalidates the batch."
+    ],
+    "evidence": {
+      "measured": [],
+      "proposed": [
+        "Sheet sizing, scale, projection, associativity and edit results are proposed; no checked-in drawing-specific measurement was established in this inspection."
+      ]
+    },
+    "unresolved_questions": [
+      "Which source and destination versions and sheet/view/annotation APIs or UI actions preserve the live model reference through bundle conversion?",
+      "How do linked dimensions and view diagnostics behave during suppression and refresh on each supported target version?"
+    ]
+  },
+  "family:document:document-units": {
+    "status": "unverified",
+    "name": "Document units",
+    "prerequisites": [
+      "Editable part and unit-state ownership support for independently authored documents.",
+      "A native oracle capable of reporting both physical values and displayed unit settings."
+    ],
+    "setup": [
+      "PROPOSED protocol only: author or obtain a separately controlled source and healthy target-application control in an authorized isolated oracle session; this draft did not run CAD.",
+      "Before rule derivation, an independent steward freezes sample IDs, complete values and split in a canonical manifest, records generator and source revisions, deterministic seed 410337, application build, source/dependency hashes and manifest SHA-256, and seals holdout documents and value-bearing manifest away from the derivation team. Only examples may inform rules. Freeze and hash rules before unlocking holdouts; retain custody and execution records. These candidate values are published here and cannot be blind to readers: an independent steward must also select and seal fresh undisclosed in-domain holdouts with a separate secret seed and manifest before derivation. Do not claim blind validation from visible candidates or claim this procedure has already occurred. Seed 410337 is the generator seed for the explicitly enumerated candidate IDs and split; the separate secret seed selects additional undisclosed cases. When evaluating holdouts, first freeze rules, unseal under independent verification, and then execute the complete source-to-target procedure without using results to revise the frozen rules.",
+      "Use a fresh document; unless a case overrides it, choose millimetres, three decimal display places and 0.05 mm symmetric dimension tolerance; record actual accepted settings and their document owner rather than assuming proposed limits are vendor limits.",
+      "Build a 25.4×20×10 mm rectangular prism on XY with a width dimension and capture its physical geometry before changing display units.",
+      "Set the case's length display unit and decimal precision at document scope; keep actual width 25.4 mm, angles in degrees and all other settings explicitly recorded; save and retain the unit owner.",
+      "Save and close the source and dependencies; hash each. Start a fresh source application process, reopen the complete bundle, rebuild and capture the full native inventory and scope-specific measurements. Record diagnostics and exact owners; distinguish independent source measurement from analytic prediction and exclude sealed holdouts from derivation. Preserve the original bundle unchanged; use a separate source-oracle working copy to measure the same edit, suppression and restored states as the target, recording its paths and hashes. Compare target values only with the matching source state and corresponding analytic prediction, not the unedited baseline.",
+      "Convert the complete bundle offline on a clean machine with no CAD runtime, vendor kernel, network, donor files, donor bytes, copied captures or fitted template values; compute every output byte from established format knowledge and bind each output hash to its source and exact converter revision.",
+      "Measure a known-good target pre-control, start a fresh target process, open the converted output and converted dependencies without repair, rebuild and capture the inventory and scope measurements. Perform ordered target edits, suppression, restoration and fresh restored-target reopen before measuring the post-control; discard the batch if either control fails. Keep bounded alpha distinct from strict lossless qualification."
+    ],
+    "controls": [
+      {
+        "name": "unit",
+        "unit": "length display enum",
+        "min": null,
+        "max": null,
+        "default": "mm",
+        "notes": "Proposed research bound, not a verified vendor limit. Proposed candidates: mm, in, m, cm; actual availability and other unit settings are version-dependent. Numeric min/max are not applicable to this enum; allowed_values is the complete proposed test domain.",
+        "allowed_values": [
+          "mm",
+          "in",
+          "m",
+          "cm"
+        ]
+      },
+      {
+        "name": "precision",
+        "unit": "decimal places",
+        "min": 0,
+        "max": 8,
+        "default": 3,
+        "notes": "Proposed research bound, not a verified vendor limit. Display precision only; not geometric rounding. Precision must be an integer from 0 through 8 inclusive."
+      }
+    ],
+    "examples": [
+      {
+        "id": "units-mm",
+        "values": {
+          "unit": "mm",
+          "precision": 2
+        },
+        "why_distinctive": "The exact 25.4 mm case displays with two decimal places."
+      },
+      {
+        "id": "units-inch",
+        "values": {
+          "unit": "in",
+          "precision": 3
+        },
+        "why_distinctive": "25.4 mm is exactly one inch; distinguishes conversion from display rounding."
+      },
+      {
+        "id": "units-metre",
+        "values": {
+          "unit": "m",
+          "precision": 4
+        },
+        "why_distinctive": "A small metre display exercises decimal scaling."
+      }
+    ],
+    "holdout": {
+      "id": "units-held-cm",
+      "values": {
+        "unit": "cm",
+        "precision": 7
+      },
+      "why_independent": "Centimetres and seven decimal places are individually unused; seven is not the sequential extension of 2,3,4. Seal this candidate and fresh undisclosed holdouts as described in setup."
+    },
+    "invalid": {
+      "id": "units-invalid",
+      "values": {
+        "unit": "mm",
+        "precision": 2
+      },
+      "why_invalid": "The converter-facing graph has a required owner-qualified reference to a nonexistent target, so it is structurally impossible to resolve losslessly. Values match the healthy example; sampling bounds are not universal converter limits.",
+      "fixture": "PROPOSED canonical semantic fixture envelope: scope_id is family:document:document-units; case_values exactly match the first healthy example; nodes include {id:root, type:document} and a distinct {id:target, type:required-semantic-target}, plus every other node and attribute needed to represent that example; required_references contains {owner:root, role:required-semantic-link, target:target}. Bind role and target to the actual owner-qualified driving feature reference, or the model/view or note/property reference for a drawing/property scope, and retain the complete graph and dependency hashes. Clone this healthy graph and change exactly required_references[0].target to __missing_required_target__, with no node of that ID. Submit each serialized graph through the actual converter portable-input interface using an adapter only if it demonstrably preserves all graph semantics and this unresolved link. If the interface cannot express or carry the fixture, record the gate as blocked, not passed. These fixture keys define the research envelope, not a claimed existing converter schema; the defect is a missing mandatory reference, not an out-of-range sampling value."
+    },
+    "expected_refusal": "PROPOSED: the offline converter must refuse the malformed portable graph before publication with a non-success result and actionable diagnostic identifying the missing required reference and offending key, not emit partial success. Check an initially empty output destination stays empty and separately check a prepopulated destination retains identical file names, bytes and hashes, including dependencies. A matched healthy graph differing only in that reference must pass this gate without the diagnostic; report any later unsupported-feature refusal separately, not as successful conversion. Native target rejection and existence of this interface are not assumed.",
+    "saved_observations": [
+      "PROPOSED: one body has volume 5080 mm³ and centroid (12.7,10,5) mm independent of display unit; record selected unit, precision, displayed width and internal dimension. A changed solid or wrong physical magnitude fails.",
+      "PROPOSED: save and close, then hash every source, dependency and manifest; compare the saved property/feature-tree and reference inventory with the authored values and report any missing owner, unresolved reference or diagnostic against the healthy source control.",
+      "PROPOSED comparison thresholds in a common world frame and mm units against both independently measured source and analytic predictions: absolute 0.000001 mm for lengths, centroid and bounds; 0.0001 mm^2 for area; 0.001 mm^3 for volume; 0.000000001 for each rotation component. Counts, type, order, suppression, owner links and normalized strings compare exactly. Measure the healthy-control noise floor and native precision first; predeclare and justify alternatives before testing if needed. Compare like-for-like edited, suppressed or restored states against independently measured source working-copy states.",
+      "Record native active body count, volume (mm^3), area (mm^2), center of mass (mm), per-axis world bounds (mm), feature types/order/suppression, parameters, constraints, exact semantic links, transforms, units, diagnostics and application build. For drawings also measure the referenced part. Compare each target quantity with the source measurement and analytic prediction, using the proposed thresholds; compare semantic inventories exactly.",
+      "Measure physical width 25.4 mm = 0.0254 m, one solid, volume 5080 mm^3, area 1924 mm^2, centroid (12.7,10,5) mm and bounds [(0,0,0),(25.4,20,10)] mm. Compare selected unit and precision exactly and formatted display according to recorded locale and verified rounding policy.",
+      "After target edit measure width 31.75 mm = 0.03175 m, volume 6350 mm^3, area 2305 mm^2, centroid (15.875,10,5) mm and maximum X 31.75 mm; compare with common thresholds, then check suppression and restoration.",
+      "Read requested and stored physical width in metres and mm, document unit owner and precision exactly, and displayed width in the selected unit. Record locale, actual formatting and separately verified rounding policy; never infer physical rounding from display."
+    ],
+    "reopened_observations": [
+      "PROPOSED: same owned unit and precision settings, displayed width after declared rounding, physical 25.4 mm width and unchanged body/feature tree; distinguish normalized display from physical mismatch.",
+      "PROPOSED: after offline conversion, fresh-process reopen against healthy pre/post controls; no missing references, unexpected suppression, repair or rebuild diagnostic; compare source and target owner graph, units, constraints, placements and applicable measurements, not just file presence.",
+      "PROPOSED comparison thresholds in a common world frame and mm units against both independently measured source and analytic predictions: absolute 0.000001 mm for lengths, centroid and bounds; 0.0001 mm^2 for area; 0.001 mm^3 for volume; 0.000000001 for each rotation component. Counts, type, order, suppression, owner links and normalized strings compare exactly. Measure the healthy-control noise floor and native precision first; predeclare and justify alternatives before testing if needed. Compare like-for-like edited, suppressed or restored states against independently measured source working-copy states.",
+      "Record native active body count, volume (mm^3), area (mm^2), center of mass (mm), per-axis world bounds (mm), feature types/order/suppression, parameters, constraints, exact semantic links, transforms, units, diagnostics and application build. For drawings also measure the referenced part. Compare each target quantity with the source measurement and analytic prediction, using the proposed thresholds; compare semantic inventories exactly.",
+      "Measure physical width 25.4 mm = 0.0254 m, one solid, volume 5080 mm^3, area 1924 mm^2, centroid (12.7,10,5) mm and bounds [(0,0,0),(25.4,20,10)] mm. Compare selected unit and precision exactly and formatted display according to recorded locale and verified rounding policy.",
+      "After target edit measure width 31.75 mm = 0.03175 m, volume 6350 mm^3, area 2305 mm^2, centroid (15.875,10,5) mm and maximum X 31.75 mm; compare with common thresholds, then check suppression and restoration.",
+      "Read physical width in metres and mm, document unit owner and precision exactly, and displayed width in the selected unit. Compare actual formatting against independently observed locale and rounding policy."
+    ],
+    "driving_edit": [
+      "In the fresh target application select the reopened converted output and converted dependencies, never the source originals; bind their paths and hashes to the conversion receipt.",
+      "Change the width physically from 25.4 to 31.75 mm (1.25 in); rebuild and compare internal value and display under the selected unit and precision. Expected volume is 6350 mm³ and centroid (15.875,10,5) mm.",
+      "Before suppression rebuild the converted dependency and parent, refresh any converted drawing, and capture the full inventory, semantic links and edited measurements against source and predictions.",
+      "Suppress the extrusion; verify marked suppression and zero active bodies, while document units and sketch dimension remain.",
+      "For deliberate suppression predeclare and separately record, where applicable, an empty view, hidden or unresolved linked dimension/note, and the marked suppressed feature/occurrence; do not assume these appear. Record all actual warnings and errors and accept only diagnostics independently established by the healthy control for the identical suppression state before the run. Other, new or persistent diagnostics fail; unsuppressed restored reopen must have no repair, unresolved links or unexpected diagnostics."
+    ],
+    "recompute": [
+      "After each edit and suppression, rebuild converted documents and every converted dependent document; refresh any converted drawing. Capture the full inventory and scope-specific edited geometry and references before suppression, then separately record suppression-state observations and all diagnostics. Unexpected, unapproved diagnostics, missing links or stale output fail. Compare each edited or suppressed target state with the corresponding independently measured source working-copy state, never with the unedited source baseline."
+    ],
+    "restore": [
+      "Unsuppress extrusion, restore physical width to 25.4 mm and restore the case's chosen unit and precision.",
+      "In the converted bundle confirm original ownership, links, tree order, transforms, mate states and quantitative measurements; save, close and reopen the restored converted output and dependencies in a fresh target process. Repeat the complete inventory against the source and analytic predictions; retain hashes and diagnostics, then measure the healthy post-control. A failing pre- or post-control invalidates the batch."
+    ],
+    "evidence": {
+      "measured": [
+        {
+          "file": "re/solidworks/WriterResearch/SavedLineBoss/SavedUnitState.md",
+          "section": "Saved straight-line Boss model unit owners; Exact offline checks",
+          "claim": "The bounded saved-part research identifies separate document and optional analysis unit owners; user-facing formatter meanings remain partial and native/held-out checks pending."
+        }
+      ],
+      "proposed": [
+        "The unit options, precision range, fixed physical geometry and expected values are proposed, not demonstrated legal combinations."
+      ]
+    },
+    "unresolved_questions": [
+      "Which document and analysis unit fields, per-version enum values, precision limits and display-rounding rules are independently established?",
+      "Which authoring operations and fresh native evidence can preserve both unit owners without replaying vendor-saved rows or values?"
+    ]
+  },
+  "family:document:origin-and-primary-planes": {
+    "status": "unverified",
+    "name": "Origin and primary planes",
+    "prerequisites": [
+      "A target with an inspectable origin, three principal datum frames and editable sketches.",
+      "Independent measurements of source-local frame ownership and transform conventions."
+    ],
+    "setup": [
+      "PROPOSED protocol only: author or obtain a separately controlled source and healthy target-application control in an authorized isolated oracle session; this draft did not run CAD.",
+      "Before rule derivation, an independent steward freezes sample IDs, complete values and split in a canonical manifest, records generator and source revisions, deterministic seed 410337, application build, source/dependency hashes and manifest SHA-256, and seals holdout documents and value-bearing manifest away from the derivation team. Only examples may inform rules. Freeze and hash rules before unlocking holdouts; retain custody and execution records. These candidate values are published here and cannot be blind to readers: an independent steward must also select and seal fresh undisclosed in-domain holdouts with a separate secret seed and manifest before derivation. Do not claim blind validation from visible candidates or claim this procedure has already occurred. Seed 410337 is the generator seed for the explicitly enumerated candidate IDs and split; the separate secret seed selects additional undisclosed cases. When evaluating holdouts, first freeze rules, unseal under independent verification, and then execute the complete source-to-target procedure without using results to revise the frozen rules.",
+      "Use a fresh document; unless a case overrides it, choose millimetres, three decimal display places and 0.05 mm symmetric dimension tolerance; record actual accepted settings and their document owner rather than assuming proposed limits are vendor limits.",
+      "Create an origin-anchored fully constrained w by 20 mm rectangle on the principal plane named by the case factor, extruded 10 mm along its recorded positive normal. The three examples use width 29 mm on front, top and right; the candidate holdout uses top and 71 mm.",
+      "Record origin coordinates, all three named basis frames, handedness, sketch support reference, local-to-world placement, body extent, centroid and volume before save.",
+      "Save and close the source and dependencies; hash each. Start a fresh source application process, reopen the complete bundle, rebuild and capture the full native inventory and scope-specific measurements. Record diagnostics and exact owners; distinguish independent source measurement from analytic prediction and exclude sealed holdouts from derivation. Preserve the original bundle unchanged; use a separate source-oracle working copy to measure the same edit, suppression and restored states as the target, recording its paths and hashes. Compare target values only with the matching source state and corresponding analytic prediction, not the unedited baseline.",
+      "Convert the complete bundle offline on a clean machine with no CAD runtime, vendor kernel, network, donor files, donor bytes, copied captures or fitted template values; compute every output byte from established format knowledge and bind each output hash to its source and exact converter revision.",
+      "Measure a known-good target pre-control, start a fresh target process, open the converted output and converted dependencies without repair, rebuild and capture the inventory and scope measurements. Perform ordered target edits, suppression, restoration and fresh restored-target reopen before measuring the post-control; discard the batch if either control fails. Keep bounded alpha distinct from strict lossless qualification."
+    ],
+    "controls": [
+      {
+        "name": "width_mm",
+        "unit": "mm",
+        "min": 1,
+        "max": 100,
+        "default": 29,
+        "notes": "Proposed research bound, not a verified vendor limit. Rectangle width in its plane's local first axis."
+      },
+      {
+        "name": "plane",
+        "unit": "principal plane enum",
+        "min": null,
+        "max": null,
+        "default": "front",
+        "allowed_values": [
+          "front",
+          "top",
+          "right"
+        ],
+        "notes": "Proposed categorical factor; numeric bounds do not apply. All three planes appear in the same-width examples, so a holdout must reuse a plane; independence is the withheld plane-width combination, not a novel plane."
+      }
+    ],
+    "examples": [
+      {
+        "id": "origin-front",
+        "values": {
+          "width_mm": 29,
+          "plane": "front"
+        },
+        "why_distinctive": "Front plane at common width 29 mm isolates frame; volume 5800 mm^3."
+      },
+      {
+        "id": "origin-top",
+        "values": {
+          "width_mm": 29,
+          "plane": "top"
+        },
+        "why_distinctive": "Top plane at common width 29 mm isolates support-frame swap; volume 5800 mm^3."
+      },
+      {
+        "id": "origin-right",
+        "values": {
+          "width_mm": 29,
+          "plane": "right"
+        },
+        "why_distinctive": "Right plane at common width 29 mm completes the controlled swap; volume 5800 mm^3."
+      }
+    ],
+    "holdout": {
+      "id": "origin-held",
+      "values": {
+        "width_mm": 71,
+        "plane": "top"
+      },
+      "why_independent": "Top/71 mm is a withheld combination; 71 is unseen and not a midpoint. Every finite plane value appears in the controlled swap, so plane alone cannot be unseen. Seal the physical sample and reserve fresh undisclosed combinations as in setup."
+    },
+    "invalid": {
+      "id": "origin-invalid",
+      "values": {
+        "width_mm": 29,
+        "plane": "front"
+      },
+      "why_invalid": "The converter-facing graph has a required owner-qualified reference to a nonexistent target, so it is structurally impossible to resolve losslessly. Values match the healthy example; sampling bounds are not universal converter limits.",
+      "fixture": "PROPOSED canonical semantic fixture envelope: scope_id is family:document:origin-and-primary-planes; case_values exactly match the first healthy example; nodes include {id:root, type:document} and a distinct {id:target, type:required-semantic-target}, plus every other node and attribute needed to represent that example; required_references contains {owner:root, role:required-semantic-link, target:target}. Bind role and target to the actual owner-qualified driving feature reference, or the model/view or note/property reference for a drawing/property scope, and retain the complete graph and dependency hashes. Clone this healthy graph and change exactly required_references[0].target to __missing_required_target__, with no node of that ID. Submit each serialized graph through the actual converter portable-input interface using an adapter only if it demonstrably preserves all graph semantics and this unresolved link. If the interface cannot express or carry the fixture, record the gate as blocked, not passed. These fixture keys define the research envelope, not a claimed existing converter schema; the defect is a missing mandatory reference, not an out-of-range sampling value."
+    },
+    "expected_refusal": "PROPOSED: the offline converter must refuse the malformed portable graph before publication with a non-success result and actionable diagnostic identifying the missing required reference and offending key, not emit partial success. Check an initially empty output destination stays empty and separately check a prepopulated destination retains identical file names, bytes and hashes, including dependencies. A matched healthy graph differing only in that reference must pass this gate without the diagnostic; report any later unsupported-feature refusal separately, not as successful conversion. Native target rejection and existence of this interface are not assumed.",
+    "saved_observations": [
+      "PROPOSED: origin is (0,0,0), the three distinct orthonormal principal frames remain document-owned, sketch is attached to the assigned frame and volume is 200w mm³. Transform local centroid (w/2,10,5) through the recorded frame; wrong support or handedness fails even if volume matches.",
+      "PROPOSED: save and close, then hash every source, dependency and manifest; compare the saved property/feature-tree and reference inventory with the authored values and report any missing owner, unresolved reference or diagnostic against the healthy source control.",
+      "PROPOSED comparison thresholds in a common world frame and mm units against both independently measured source and analytic predictions: absolute 0.000001 mm for lengths, centroid and bounds; 0.0001 mm^2 for area; 0.001 mm^3 for volume; 0.000000001 for each rotation component. Counts, type, order, suppression, owner links and normalized strings compare exactly. Measure the healthy-control noise floor and native precision first; predeclare and justify alternatives before testing if needed. Compare like-for-like edited, suppressed or restored states against independently measured source working-copy states.",
+      "Record native active body count, volume (mm^3), area (mm^2), center of mass (mm), per-axis world bounds (mm), feature types/order/suppression, parameters, constraints, exact semantic links, transforms, units, diagnostics and application build. For drawings also measure the referenced part. Compare each target quantity with the source measurement and analytic prediction, using the proposed thresholds; compare semantic inventories exactly.",
+      "Read each native local-to-world frame: origin in mm, three unit vectors and determinant sign. Compare target to source with common thresholds; origin must be (0,0,0) mm within 0.000001 mm, unit-vector dot products within 0.000000001 of identity, handedness exact.",
+      "For origin o and basis e1,e2,n measure volume 200w mm^3, area 60w+400 mm^2, centroid o+(w/2)e1+10e2+5n mm. Calculate world-axis bounds by transforming all eight local prism corners; compare against source and prediction with common thresholds, including edited and restored states."
+    ],
+    "reopened_observations": [
+      "PROPOSED: compare the full source-to-target origin and principal-frame bases and transformed centroid, not only volume; preserve sketch support and any constraints without fallback-induced wrong-plane placement.",
+      "PROPOSED: after offline conversion, fresh-process reopen against healthy pre/post controls; no missing references, unexpected suppression, repair or rebuild diagnostic; compare source and target owner graph, units, constraints, placements and applicable measurements, not just file presence.",
+      "PROPOSED comparison thresholds in a common world frame and mm units against both independently measured source and analytic predictions: absolute 0.000001 mm for lengths, centroid and bounds; 0.0001 mm^2 for area; 0.001 mm^3 for volume; 0.000000001 for each rotation component. Counts, type, order, suppression, owner links and normalized strings compare exactly. Measure the healthy-control noise floor and native precision first; predeclare and justify alternatives before testing if needed. Compare like-for-like edited, suppressed or restored states against independently measured source working-copy states.",
+      "Record native active body count, volume (mm^3), area (mm^2), center of mass (mm), per-axis world bounds (mm), feature types/order/suppression, parameters, constraints, exact semantic links, transforms, units, diagnostics and application build. For drawings also measure the referenced part. Compare each target quantity with the source measurement and analytic prediction, using the proposed thresholds; compare semantic inventories exactly.",
+      "Read each native local-to-world frame: origin in mm, three unit vectors and determinant sign. Compare target to source with common thresholds; origin must be (0,0,0) mm within 0.000001 mm, unit-vector dot products within 0.000000001 of identity, handedness exact.",
+      "For origin o and basis e1,e2,n measure volume 200w mm^3, area 60w+400 mm^2, centroid o+(w/2)e1+10e2+5n mm. Calculate world-axis bounds by transforming all eight local prism corners; compare against source and prediction with common thresholds, including edited and restored states."
+    ],
+    "driving_edit": [
+      "In the fresh target application select the reopened converted output and converted dependencies, never the source originals; bind their paths and hashes to the conversion receipt.",
+      "In the converted target let d=+7 mm if w<=93 mm, otherwise d=-7 mm; edit width to w+d and rebuild. Before suppression compare area 60(w+d)+400 mm^2, volume 200(w+d) mm^3, centroid o+((w+d)/2)e1+10e2+5n mm, transformed-corner bounds and full basis. Width remains within 1..100 mm.",
+      "Before suppression rebuild the converted dependency and parent, refresh any converted drawing, and capture the full inventory, semantic links and edited measurements against source and predictions.",
+      "Suppress the extrusion: the sketch and datum reference stay in the tree while active solid body count is zero.",
+      "For deliberate suppression predeclare and separately record, where applicable, an empty view, hidden or unresolved linked dimension/note, and the marked suppressed feature/occurrence; do not assume these appear. Record all actual warnings and errors and accept only diagnostics independently established by the healthy control for the identical suppression state before the run. Other, new or persistent diagnostics fail; unsuppressed restored reopen must have no repair, unresolved links or unexpected diagnostics."
+    ],
+    "recompute": [
+      "After each edit and suppression, rebuild converted documents and every converted dependent document; refresh any converted drawing. Capture the full inventory and scope-specific edited geometry and references before suppression, then separately record suppression-state observations and all diagnostics. Unexpected, unapproved diagnostics, missing links or stale output fail. Compare each edited or suppressed target state with the corresponding independently measured source working-copy state, never with the unedited source baseline."
+    ],
+    "restore": [
+      "Unsuppress and restore w; compare the full datum basis, reference owner and original centroid.",
+      "In the converted bundle confirm original ownership, links, tree order, transforms, mate states and quantitative measurements; save, close and reopen the restored converted output and dependencies in a fresh target process. Repeat the complete inventory against the source and analytic predictions; retain hashes and diagnostics, then measure the healthy post-control. A failing pre- or post-control invalidates the batch."
+    ],
+    "evidence": {
+      "measured": [
+        {
+          "file": "Documentation/Changes/Solidworks/Inspection/Parts/SolidworksPlanePlacement.md",
+          "section": "Verification; Limits",
+          "claim": "A bounded reader comparison reported 288 reads over 144 ladder files without centroid mismatches; fresh native acceptance and editable conversion remain unestablished."
+        },
+        {
+          "file": "Documentation/Gotchas/Conversion/Solidworks/Readers/OriginOwnerPoseFallback.md",
+          "section": "Actual behavior; Required handling",
+          "claim": "Origin-owner lookup and owned-sketch pose validation have distinct fallback and rejection behavior; synthetic rotated pose evidence is not a vendor-saved rotated-origin file."
+        }
+      ],
+      "proposed": [
+        "The three-plane profile and held-out/edit outcomes are proposals beyond the cited bounded reader evidence."
+      ]
+    },
+    "unresolved_questions": [
+      "How will frame, owner and reference identity map across versions, and when should an unavailable origin owner fall back versus refuse?",
+      "Which supported UI operations and native controls can establish canonical basis, plane naming and suppression behavior without assuming a specific API?"
+    ]
+  },
+  "family:document:document-tolerances": {
+    "status": "unverified",
+    "name": "Document tolerances",
+    "prerequisites": [
+      "Editable part with independently observable default dimension tolerance and explicit dimension override.",
+      "A target oracle able to inspect both document property and dimension-level tolerance owners."
+    ],
+    "setup": [
+      "PROPOSED protocol only: author or obtain a separately controlled source and healthy target-application control in an authorized isolated oracle session; this draft did not run CAD.",
+      "Before rule derivation, an independent steward freezes sample IDs, complete values and split in a canonical manifest, records generator and source revisions, deterministic seed 410337, application build, source/dependency hashes and manifest SHA-256, and seals holdout documents and value-bearing manifest away from the derivation team. Only examples may inform rules. Freeze and hash rules before unlocking holdouts; retain custody and execution records. These candidate values are published here and cannot be blind to readers: an independent steward must also select and seal fresh undisclosed in-domain holdouts with a separate secret seed and manifest before derivation. Do not claim blind validation from visible candidates or claim this procedure has already occurred. Seed 410337 is the generator seed for the explicitly enumerated candidate IDs and split; the separate secret seed selects additional undisclosed cases. When evaluating holdouts, first freeze rules, unseal under independent verification, and then execute the complete source-to-target procedure without using results to revise the frozen rules.",
+      "Use a fresh document; unless a case overrides it, choose millimetres, three decimal display places and 0.05 mm symmetric dimension tolerance; record actual accepted settings and their document owner rather than assuming proposed limits are vendor limits.",
+      "Create a 40×20×10 mm constrained rectangular part with a 40 mm driving width dimension.",
+      "Set the document's default linear symmetric dimension tolerance to ±t mm with three decimal places; leave the width dimension inheriting that default. Record any application normalization and distinguish display tolerance from geometry/solver tolerance.",
+      "Give the independent 20 mm height dimension explicit symmetric tolerance +/-1.234 mm at dimension scope; record both dimension owners and the document default. Probe the freshly reopened source by temporarily changing default t to t+0.2 mm: verify only inherited width changes and the override stays +/-1.234 mm, then restore t. Repeat this probe on the converted target only after its fresh reopen; the probe is separate from geometry edits.",
+      "Save and close the source and dependencies; hash each. Start a fresh source application process, reopen the complete bundle, rebuild and capture the full native inventory and scope-specific measurements. Record diagnostics and exact owners; distinguish independent source measurement from analytic prediction and exclude sealed holdouts from derivation. Preserve the original bundle unchanged; use a separate source-oracle working copy to measure the same edit, suppression and restored states as the target, recording its paths and hashes. Compare target values only with the matching source state and corresponding analytic prediction, not the unedited baseline.",
+      "Convert the complete bundle offline on a clean machine with no CAD runtime, vendor kernel, network, donor files, donor bytes, copied captures or fitted template values; compute every output byte from established format knowledge and bind each output hash to its source and exact converter revision.",
+      "Measure a known-good target pre-control, start a fresh target process, open the converted output and converted dependencies without repair, rebuild and capture the inventory and scope measurements. Perform ordered target edits, suppression, restoration and fresh restored-target reopen before measuring the post-control; discard the batch if either control fails. Keep bounded alpha distinct from strict lossless qualification."
+    ],
+    "controls": [
+      {
+        "name": "tolerance_mm",
+        "unit": "mm",
+        "min": 0.001,
+        "max": 1,
+        "default": 0.037,
+        "notes": "Proposed research bound, not a verified vendor limit. Proposed symmetric display tolerance; does not assert kernel modeling tolerance."
+      }
+    ],
+    "examples": [
+      {
+        "id": "tolerance-small",
+        "values": {
+          "tolerance_mm": 0.017
+        },
+        "why_distinctive": "A small non-round tolerance stresses precision."
+      },
+      {
+        "id": "tolerance-medium",
+        "values": {
+          "tolerance_mm": 0.037
+        },
+        "why_distinctive": "A second non-round tolerance checks owner value."
+      },
+      {
+        "id": "tolerance-large",
+        "values": {
+          "tolerance_mm": 0.089
+        },
+        "why_distinctive": "A larger tolerance is distinct from precision and nominal size."
+      }
+    ],
+    "holdout": {
+      "id": "tolerance-held",
+      "values": {
+        "tolerance_mm": 0.143
+      },
+      "why_independent": "A separately reserved tolerance larger than all examples and not their midpoint. The candidate is reserved before derivation; sealed physical inputs and additional undisclosed holdouts are required by setup, not yet executed."
+    },
+    "invalid": {
+      "id": "tolerance-invalid",
+      "values": {
+        "tolerance_mm": 0.017
+      },
+      "why_invalid": "The converter-facing graph has a required owner-qualified reference to a nonexistent target, so it is structurally impossible to resolve losslessly. Values match the healthy example; sampling bounds are not universal converter limits.",
+      "fixture": "PROPOSED canonical semantic fixture envelope: scope_id is family:document:document-tolerances; case_values exactly match the first healthy example; nodes include {id:root, type:document} and a distinct {id:target, type:required-semantic-target}, plus every other node and attribute needed to represent that example; required_references contains {owner:root, role:required-semantic-link, target:target}. Bind role and target to the actual owner-qualified driving feature reference, or the model/view or note/property reference for a drawing/property scope, and retain the complete graph and dependency hashes. Clone this healthy graph and change exactly required_references[0].target to __missing_required_target__, with no node of that ID. Submit each serialized graph through the actual converter portable-input interface using an adapter only if it demonstrably preserves all graph semantics and this unresolved link. If the interface cannot express or carry the fixture, record the gate as blocked, not passed. These fixture keys define the research envelope, not a claimed existing converter schema; the defect is a missing mandatory reference, not an out-of-range sampling value."
+    },
+    "expected_refusal": "PROPOSED: the offline converter must refuse the malformed portable graph before publication with a non-success result and actionable diagnostic identifying the missing required reference and offending key, not emit partial success. Check an initially empty output destination stays empty and separately check a prepopulated destination retains identical file names, bytes and hashes, including dependencies. A matched healthy graph differing only in that reference must pass this gate without the diagnostic; report any later unsupported-feature refusal separately, not as successful conversion. Native target rejection and existence of this interface are not assumed.",
+    "saved_observations": [
+      "PROPOSED: inherited width displays nominal 40 mm with ±t mm, document owns the tolerance, and the original solid remains 8000 mm³ with centroid (20,10,5) mm. A silently lost inheritance or changed solid fails.",
+      "PROPOSED: save and close, then hash every source, dependency and manifest; compare the saved property/feature-tree and reference inventory with the authored values and report any missing owner, unresolved reference or diagnostic against the healthy source control.",
+      "PROPOSED comparison thresholds in a common world frame and mm units against both independently measured source and analytic predictions: absolute 0.000001 mm for lengths, centroid and bounds; 0.0001 mm^2 for area; 0.001 mm^3 for volume; 0.000000001 for each rotation component. Counts, type, order, suppression, owner links and normalized strings compare exactly. Measure the healthy-control noise floor and native precision first; predeclare and justify alternatives before testing if needed. Compare like-for-like edited, suppressed or restored states against independently measured source working-copy states.",
+      "Record native active body count, volume (mm^3), area (mm^2), center of mass (mm), per-axis world bounds (mm), feature types/order/suppression, parameters, constraints, exact semantic links, transforms, units, diagnostics and application build. For drawings also measure the referenced part. Compare each target quantity with the source measurement and analytic prediction, using the proposed thresholds; compare semantic inventories exactly.",
+      "Read document symmetric tolerance magnitude t in mm with absolute tolerance 0.000001 mm; compare precision, type, owner and inherited versus explicit state exactly. In a fixed locale compare formatted nominal/tolerance strings according to the observed rounding policy; changing the default must affect only the inherited dimension.",
+      "Measure one body: volume 8000 mm^3, area 2800 mm^2, centroid (20,10,5) mm, bounds [(0,0,0),(40,20,10)] mm. After width edit: 9400 mm^3, 3220 mm^2, centroid (23.5,10,5) mm and maximum X 47 mm, using common thresholds.",
+      "At fixed locale compare actual nominal and tolerance strings under observed rounding; read t within 0.000001 mm and compare owner, symmetric type, precision, inherited width and explicit height override +/-1.234 mm, including the default-change probe."
+    ],
+    "reopened_observations": [
+      "PROPOSED: same document-level tolerance, nominal, precision, inherited dimension ownership, tree and geometry; inspect actual rounded display separately from the stored magnitude.",
+      "PROPOSED: after offline conversion, fresh-process reopen against healthy pre/post controls; no missing references, unexpected suppression, repair or rebuild diagnostic; compare source and target owner graph, units, constraints, placements and applicable measurements, not just file presence.",
+      "PROPOSED comparison thresholds in a common world frame and mm units against both independently measured source and analytic predictions: absolute 0.000001 mm for lengths, centroid and bounds; 0.0001 mm^2 for area; 0.001 mm^3 for volume; 0.000000001 for each rotation component. Counts, type, order, suppression, owner links and normalized strings compare exactly. Measure the healthy-control noise floor and native precision first; predeclare and justify alternatives before testing if needed. Compare like-for-like edited, suppressed or restored states against independently measured source working-copy states.",
+      "Record native active body count, volume (mm^3), area (mm^2), center of mass (mm), per-axis world bounds (mm), feature types/order/suppression, parameters, constraints, exact semantic links, transforms, units, diagnostics and application build. For drawings also measure the referenced part. Compare each target quantity with the source measurement and analytic prediction, using the proposed thresholds; compare semantic inventories exactly.",
+      "Read document symmetric tolerance magnitude t in mm with absolute tolerance 0.000001 mm; compare precision, type, owner and inherited versus explicit state exactly. In a fixed locale compare formatted nominal/tolerance strings according to the observed rounding policy; changing the default must affect only the inherited dimension.",
+      "Measure one body: volume 8000 mm^3, area 2800 mm^2, centroid (20,10,5) mm, bounds [(0,0,0),(40,20,10)] mm. After width edit: 9400 mm^3, 3220 mm^2, centroid (23.5,10,5) mm and maximum X 47 mm, using common thresholds.",
+      "At fixed locale compare actual nominal and tolerance strings under observed rounding; read t within 0.000001 mm and compare owner, symmetric type, precision, inherited width and explicit height override +/-1.234 mm. Change converted target default to t+0.2 mm: only inherited width changes; restore t before geometry edit."
+    ],
+    "driving_edit": [
+      "In the fresh target application select the reopened converted output and converted dependencies, never the source originals; bind their paths and hashes to the conversion receipt.",
+      "Change width from 40 to 47 mm; rebuild and confirm the inherited tolerance remains ±t mm, volume is 9400 mm³ and centroid is (23.5,10,5) mm.",
+      "Before suppression rebuild the converted dependency and parent, refresh any converted drawing, and capture the full inventory, semantic links and edited measurements against source and predictions.",
+      "Suppress the extrusion and record the sketch's dimension and tolerance state, tree suppression and any diagnostic.",
+      "For deliberate suppression predeclare and separately record, where applicable, an empty view, hidden or unresolved linked dimension/note, and the marked suppressed feature/occurrence; do not assume these appear. Record all actual warnings and errors and accept only diagnostics independently established by the healthy control for the identical suppression state before the run. Other, new or persistent diagnostics fail; unsuppressed restored reopen must have no repair, unresolved links or unexpected diagnostics."
+    ],
+    "recompute": [
+      "After each edit and suppression, rebuild converted documents and every converted dependent document; refresh any converted drawing. Capture the full inventory and scope-specific edited geometry and references before suppression, then separately record suppression-state observations and all diagnostics. Unexpected, unapproved diagnostics, missing links or stale output fail. Compare each edited or suppressed target state with the corresponding independently measured source working-copy state, never with the unedited source baseline."
+    ],
+    "restore": [
+      "Unsuppress the extrusion and restore width to 40 mm; retain the original tolerance owner, magnitude and precision.",
+      "In the converted bundle confirm original ownership, links, tree order, transforms, mate states and quantitative measurements; save, close and reopen the restored converted output and dependencies in a fresh target process. Repeat the complete inventory against the source and analytic predictions; retain hashes and diagnostics, then measure the healthy post-control. A failing pre- or post-control invalidates the batch."
+    ],
+    "evidence": {
+      "measured": [],
+      "proposed": [
+        "Default tolerance inheritance, bounds, display and edit outcomes require targeted oracle measurement; there is no claim that document display tolerance equals geometric kernel tolerance."
+      ]
+    },
+    "unresolved_questions": [
+      "Which document settings and per-dimension overrides control linear, angular and geometric tolerances in each version, and which ranges and normalization rules apply?",
+      "Which operations and inspection method prove inherited versus explicit tolerance ownership after editing, suppression and reopen?"
+    ]
+  },
+  "family:document:persistent-identity": {
+    "status": "unverified",
+    "name": "Persistent identity",
+    "prerequisites": [
+      "Resolvable part and assembly references, including stable owner-qualified semantic paths.",
+      "A source and target oracle with a way to observe reference resolution independently of display names."
+    ],
+    "setup": [
+      "PROPOSED protocol only: author or obtain a separately controlled source and healthy target-application control in an authorized isolated oracle session; this draft did not run CAD.",
+      "Before rule derivation, an independent steward freezes sample IDs, complete values and split in a canonical manifest, records generator and source revisions, deterministic seed 410337, application build, source/dependency hashes and manifest SHA-256, and seals holdout documents and value-bearing manifest away from the derivation team. Only examples may inform rules. Freeze and hash rules before unlocking holdouts; retain custody and execution records. These candidate values are published here and cannot be blind to readers: an independent steward must also select and seal fresh undisclosed in-domain holdouts with a separate secret seed and manifest before derivation. Do not claim blind validation from visible candidates or claim this procedure has already occurred. Seed 410337 is the generator seed for the explicitly enumerated candidate IDs and split; the separate secret seed selects additional undisclosed cases. When evaluating holdouts, first freeze rules, unseal under independent verification, and then execute the complete source-to-target procedure without using results to revise the frozen rules.",
+      "Use a fresh document; unless a case overrides it, choose millimetres, three decimal display places and 0.05 mm symmetric dimension tolerance; record actual accepted settings and their document owner rather than assuming proposed limits are vendor limits.",
+      "Create an editable 40 by 20 by 10 mm part with an origin-anchored fully constrained rectangle, named width dimension and 10 mm extrusion; add n occurrences of the same owned part. For i=0..n-1 use translation (60i,0,0) mm for linear examples, and (60i,11(i mod 2),0) mm for the alternating holdout; all bases are identity.",
+      "Record each occurrence path, definition owner, transforms, feature and sketch references, dimension references, configuration and source/target identity mappings. Include duplicate display names where accepted but never assume matching names imply matching identities.",
+      "Save and close the source and dependencies; hash each. Start a fresh source application process, reopen the complete bundle, rebuild and capture the full native inventory and scope-specific measurements. Record diagnostics and exact owners; distinguish independent source measurement from analytic prediction and exclude sealed holdouts from derivation. Preserve the original bundle unchanged; use a separate source-oracle working copy to measure the same edit, suppression and restored states as the target, recording its paths and hashes. Compare target values only with the matching source state and corresponding analytic prediction, not the unedited baseline.",
+      "Convert the complete bundle offline on a clean machine with no CAD runtime, vendor kernel, network, donor files, donor bytes, copied captures or fitted template values; compute every output byte from established format knowledge and bind each output hash to its source and exact converter revision.",
+      "Measure a known-good target pre-control, start a fresh target process, open the converted output and converted dependencies without repair, rebuild and capture the inventory and scope measurements. Perform ordered target edits, suppression, restoration and fresh restored-target reopen before measuring the post-control; discard the batch if either control fails. Keep bounded alpha distinct from strict lossless qualification."
+    ],
+    "controls": [
+      {
+        "name": "occurrences",
+        "unit": "count",
+        "min": 1,
+        "max": 10,
+        "default": 2,
+        "notes": "Proposed research bound, not a verified vendor limit. Repeated occurrences of one part definition."
+      },
+      {
+        "name": "placement_pattern",
+        "unit": "enum",
+        "min": null,
+        "max": null,
+        "default": "linear",
+        "allowed_values": [
+          "linear",
+          "alternating"
+        ],
+        "notes": "Proposed categorical factor; numeric bounds do not apply. Alternating placement is withheld from derivation."
+      }
+    ],
+    "examples": [
+      {
+        "id": "identity-one",
+        "values": {
+          "occurrences": 1,
+          "placement_pattern": "linear"
+        },
+        "why_distinctive": "One occurrence establishes the owner/reference baseline."
+      },
+      {
+        "id": "identity-two",
+        "values": {
+          "occurrences": 2,
+          "placement_pattern": "linear"
+        },
+        "why_distinctive": "Two occurrences share a definition but must have distinct occurrence identities."
+      },
+      {
+        "id": "identity-four",
+        "values": {
+          "occurrences": 4,
+          "placement_pattern": "linear"
+        },
+        "why_distinctive": "Four occurrences stress repeated-reference disambiguation."
+      }
+    ],
+    "holdout": {
+      "id": "identity-held",
+      "values": {
+        "occurrences": 10,
+        "placement_pattern": "alternating"
+      },
+      "why_independent": "Ten is outside 1,2,4 and not a pair midpoint; alternating Y placement is independently withheld from every linear example. Seal this count-pattern combination and fresh undisclosed holdouts before derivation."
+    },
+    "invalid": {
+      "id": "identity-invalid",
+      "values": {
+        "occurrences": 1,
+        "placement_pattern": "linear"
+      },
+      "why_invalid": "The converter-facing graph has a required owner-qualified reference to a nonexistent target, so it is structurally impossible to resolve losslessly. Values match the healthy example; sampling bounds are not universal converter limits.",
+      "fixture": "PROPOSED canonical semantic fixture envelope: scope_id is family:document:persistent-identity; case_values exactly match the first healthy example; nodes include {id:root, type:document} and a distinct {id:target, type:required-semantic-target}, plus every other node and attribute needed to represent that example; required_references contains {owner:root, role:required-semantic-link, target:target}. Bind role and target to the actual owner-qualified driving feature reference, or the model/view or note/property reference for a drawing/property scope, and retain the complete graph and dependency hashes. Clone this healthy graph and change exactly required_references[0].target to __missing_required_target__, with no node of that ID. Submit each serialized graph through the actual converter portable-input interface using an adapter only if it demonstrably preserves all graph semantics and this unresolved link. If the interface cannot express or carry the fixture, record the gate as blocked, not passed. These fixture keys define the research envelope, not a claimed existing converter schema; the defect is a missing mandatory reference, not an out-of-range sampling value."
+    },
+    "expected_refusal": "PROPOSED: the offline converter must refuse the malformed portable graph before publication with a non-success result and actionable diagnostic identifying the missing required reference and offending key, not emit partial success. Check an initially empty output destination stays empty and separately check a prepopulated destination retains identical file names, bytes and hashes, including dependencies. A matched healthy graph differing only in that reference must pass this gate without the diagnostic; report any later unsupported-feature refusal separately, not as successful conversion. Native target rejection and existence of this interface are not assumed.",
+    "saved_observations": [
+      "PROPOSED: n distinct occurrence paths share one definition and each resolves the intended sketch/extrusion and 8000 mm³ body at X=60i mm; source identities and references remain unambiguous. Lost or conflated owners fail.",
+      "PROPOSED: save and close, then hash every source, dependency and manifest; compare the saved property/feature-tree and reference inventory with the authored values and report any missing owner, unresolved reference or diagnostic against the healthy source control.",
+      "PROPOSED comparison thresholds in a common world frame and mm units against both independently measured source and analytic predictions: absolute 0.000001 mm for lengths, centroid and bounds; 0.0001 mm^2 for area; 0.001 mm^3 for volume; 0.000000001 for each rotation component. Counts, type, order, suppression, owner links and normalized strings compare exactly. Measure the healthy-control noise floor and native precision first; predeclare and justify alternatives before testing if needed. Compare like-for-like edited, suppressed or restored states against independently measured source working-copy states.",
+      "Record native active body count, volume (mm^3), area (mm^2), center of mass (mm), per-axis world bounds (mm), feature types/order/suppression, parameters, constraints, exact semantic links, transforms, units, diagnostics and application build. For drawings also measure the referenced part. Compare each target quantity with the source measurement and analytic prediction, using the proposed thresholds; compare semantic inventories exactly.",
+      "Resolve each occurrence path to its owning definition, sketch, extrusion and driving dimension. Compare exact path-to-semantic-target mapping, n distinct occurrence identities, one shared definition and expected suppression; do not require opaque token equality across formats.",
+      "For the linear pattern, for i=0..n-1 compare translation (60i,0,0) mm and identity basis; body volume 8000 mm^3, area 2800 mm^2, centroid (60i+20,10,5) mm, bounds [(60i,0,0),(60i+40,20,10)] mm. After target edit use volume 9400 mm^3, area 3220 mm^2, centroid (60i+23.5,10,5) mm and max X 60i+47 mm, using common thresholds.",
+      "For alternating placement let y_i=11(i mod 2) mm. Translation is (60i,y_i,0) mm and basis is identity; centroid is (60i+20,y_i+10,5) mm, bounds [(60i,y_i,0),(60i+40,y_i+20,10)] mm. After the 47 mm width edit centroid is (60i+23.5,y_i+10,5) mm and maximum X is 60i+47 mm; volume and area remain as in the linear definition. Compare n distinct occurrence identities and semantic mappings, not opaque cross-format tokens."
+    ],
+    "reopened_observations": [
+      "PROPOSED: resolve all n occurrence paths and their feature references to the same semantic targets and transforms; compare explicit source-to-target identity mappings rather than requiring identical opaque tokens across formats.",
+      "PROPOSED: after offline conversion, fresh-process reopen against healthy pre/post controls; no missing references, unexpected suppression, repair or rebuild diagnostic; compare source and target owner graph, units, constraints, placements and applicable measurements, not just file presence.",
+      "PROPOSED comparison thresholds in a common world frame and mm units against both independently measured source and analytic predictions: absolute 0.000001 mm for lengths, centroid and bounds; 0.0001 mm^2 for area; 0.001 mm^3 for volume; 0.000000001 for each rotation component. Counts, type, order, suppression, owner links and normalized strings compare exactly. Measure the healthy-control noise floor and native precision first; predeclare and justify alternatives before testing if needed. Compare like-for-like edited, suppressed or restored states against independently measured source working-copy states.",
+      "Record native active body count, volume (mm^3), area (mm^2), center of mass (mm), per-axis world bounds (mm), feature types/order/suppression, parameters, constraints, exact semantic links, transforms, units, diagnostics and application build. For drawings also measure the referenced part. Compare each target quantity with the source measurement and analytic prediction, using the proposed thresholds; compare semantic inventories exactly.",
+      "Resolve each occurrence path to its owning definition, sketch, extrusion and driving dimension. Compare exact path-to-semantic-target mapping, n distinct occurrence identities, one shared definition and expected suppression; do not require opaque token equality across formats.",
+      "For the linear pattern, for i=0..n-1 compare translation (60i,0,0) mm and identity basis; body volume 8000 mm^3, area 2800 mm^2, centroid (60i+20,10,5) mm, bounds [(60i,0,0),(60i+40,20,10)] mm. After target edit use volume 9400 mm^3, area 3220 mm^2, centroid (60i+23.5,10,5) mm and max X 60i+47 mm, using common thresholds.",
+      "For alternating placement let y_i=11(i mod 2) mm. Translation is (60i,y_i,0) mm and basis is identity; centroid is (60i+20,y_i+10,5) mm, bounds [(60i,y_i,0),(60i+40,y_i+20,10)] mm. After the 47 mm width edit centroid is (60i+23.5,y_i+10,5) mm and maximum X is 60i+47 mm; volume and area remain as in the linear definition. Compare n distinct occurrence identities and semantic mappings, not opaque cross-format tokens."
+    ],
+    "driving_edit": [
+      "In the fresh target application select the reopened converted output and converted dependencies, never the source originals; bind their paths and hashes to the conversion receipt.",
+      "In the converted part dependency change width 40 to 47 mm, rebuild it and the converted assembly, then before suppression resolve each owner-qualified occurrence path to its shared converted definition, sketch, extrusion and driving dimension. Compare each instance edited geometry and mapping before suppressing the last occurrence.",
+      "Before suppression rebuild the converted dependency and parent, refresh any converted drawing, and capture the full inventory, semantic links and edited measurements against source and predictions.",
+      "Suppress the last occurrence and rebuild; its identity stays distinguishable and is marked suppressed while other occurrences and references remain valid.",
+      "For deliberate suppression predeclare and separately record, where applicable, an empty view, hidden or unresolved linked dimension/note, and the marked suppressed feature/occurrence; do not assume these appear. Record all actual warnings and errors and accept only diagnostics independently established by the healthy control for the identical suppression state before the run. Other, new or persistent diagnostics fail; unsuppressed restored reopen must have no repair, unresolved links or unexpected diagnostics."
+    ],
+    "recompute": [
+      "After each edit and suppression, rebuild converted documents and every converted dependent document; refresh any converted drawing. Capture the full inventory and scope-specific edited geometry and references before suppression, then separately record suppression-state observations and all diagnostics. Unexpected, unapproved diagnostics, missing links or stale output fail. Compare each edited or suppressed target state with the corresponding independently measured source working-copy state, never with the unedited source baseline."
+    ],
+    "restore": [
+      "Unsuppress the last occurrence and restore width to 40 mm; resolve every original owner-qualified reference again.",
+      "In the converted bundle confirm original ownership, links, tree order, transforms, mate states and quantitative measurements; save, close and reopen the restored converted output and dependencies in a fresh target process. Repeat the complete inventory against the source and analytic predictions; retain hashes and diagnostics, then measure the healthy post-control. A failing pre- or post-control invalidates the batch."
+    ],
+    "evidence": {
+      "measured": [
+        {
+          "file": "Documentation/Changes/Solidworks/Inspection/Parts/SolidworksPlanePlacement.md",
+          "section": "Principal-plane placement across native timestamps",
+          "claim": "The bounded reader checks source-local unit and part owner identities for qualified principal references, with explicit fallback boundaries."
+        }
+      ],
+      "proposed": [
+        "Identity persistence and mappings across conversion, edits and suppression are proposed semantics; byte-level or token identity is not assumed."
+      ]
+    },
+    "unresolved_questions": [
+      "Which identities are stable within a document, through save/reopen, across conversion, across occurrence copies and through suppression?",
+      "Which authoring and inspection operations expose stable owner-qualified resolution and detect ambiguous or duplicate identities?"
+    ]
+  },
+  "family:document:document-properties": {
+    "status": "unverified",
+    "name": "Document properties",
+    "prerequisites": [
+      "Document-level and configuration-level property ownership plus dependent annotation support.",
+      "A fresh target oracle and healthy source control with separately observable property scopes."
+    ],
+    "setup": [
+      "PROPOSED protocol only: author or obtain a separately controlled source and healthy target-application control in an authorized isolated oracle session; this draft did not run CAD.",
+      "Before rule derivation, an independent steward freezes sample IDs, complete values and split in a canonical manifest, records generator and source revisions, deterministic seed 410337, application build, source/dependency hashes and manifest SHA-256, and seals holdout documents and value-bearing manifest away from the derivation team. Only examples may inform rules. Freeze and hash rules before unlocking holdouts; retain custody and execution records. These candidate values are published here and cannot be blind to readers: an independent steward must also select and seal fresh undisclosed in-domain holdouts with a separate secret seed and manifest before derivation. Do not claim blind validation from visible candidates or claim this procedure has already occurred. Seed 410337 is the generator seed for the explicitly enumerated candidate IDs and split; the separate secret seed selects additional undisclosed cases. When evaluating holdouts, first freeze rules, unseal under independent verification, and then execute the complete source-to-target procedure without using results to revise the frozen rules.",
+      "Use a fresh document; unless a case overrides it, choose millimetres, three decimal display places and 0.05 mm symmetric dimension tolerance; record actual accepted settings and their document owner rather than assuming proposed limits are vendor limits.",
+      "Create a 40 by 20 by 10 mm editable part, name its active configuration RecipeConfig, and set document text property RevisionNote to REV-r and the RecipeConfig-owned property of the same name to CFG-r. Record both owners, types and exact values.",
+      "Create a drawing view linked to the part and a note linked explicitly to the document-level RevisionNote; save the part and drawing with their dependency references.",
+      "Read the document and active RecipeConfig owner-qualified RevisionNote key, text type and exact value independently; capture the stored document-scoped note-link expression separately from its resolved display and record source drawing-to-part and note-to-property reference paths. Record corresponding converted paths only after conversion.",
+      "Save and close the source and dependencies; hash each. Start a fresh source application process, reopen the complete bundle, rebuild and capture the full native inventory and scope-specific measurements. Record diagnostics and exact owners; distinguish independent source measurement from analytic prediction and exclude sealed holdouts from derivation. Preserve the original bundle unchanged; use a separate source-oracle working copy to measure the same edit, suppression and restored states as the target, recording its paths and hashes. Compare target values only with the matching source state and corresponding analytic prediction, not the unedited baseline.",
+      "Convert the complete bundle offline on a clean machine with no CAD runtime, vendor kernel, network, donor files, donor bytes, copied captures or fitted template values; compute every output byte from established format knowledge and bind each output hash to its source and exact converter revision.",
+      "Measure a known-good target pre-control, start a fresh target process, open the converted output and converted dependencies without repair, rebuild and capture the inventory and scope measurements. Perform ordered target edits, suppression, restoration and fresh restored-target reopen before measuring the post-control; discard the batch if either control fails. Keep bounded alpha distinct from strict lossless qualification."
+    ],
+    "controls": [
+      {
+        "name": "revision_number",
+        "unit": "integer",
+        "min": 1,
+        "max": 999,
+        "default": 29,
+        "notes": "Proposed research bound, not a verified vendor limit. Used only to build distinct text property values."
+      }
+    ],
+    "examples": [
+      {
+        "id": "properties-17",
+        "values": {
+          "revision_number": 17
+        },
+        "why_distinctive": "Document REV-17 and configuration CFG-17 distinguish property scopes."
+      },
+      {
+        "id": "properties-29",
+        "values": {
+          "revision_number": 29
+        },
+        "why_distinctive": "Different strings and same key exercise exact values and owner lookup."
+      },
+      {
+        "id": "properties-53",
+        "values": {
+          "revision_number": 53
+        },
+        "why_distinctive": "A third text value checks that the value is not a constant or fitted row."
+      }
+    ],
+    "holdout": {
+      "id": "properties-held",
+      "values": {
+        "revision_number": 71
+      },
+      "why_independent": "A separately reserved value outside the example range and not a midpoint. The candidate is reserved before derivation; sealed physical inputs and additional undisclosed holdouts are required by setup, not yet executed."
+    },
+    "invalid": {
+      "id": "properties-invalid",
+      "values": {
+        "revision_number": 17
+      },
+      "why_invalid": "The converter-facing graph has a required owner-qualified reference to a nonexistent target, so it is structurally impossible to resolve losslessly. Values match the healthy example; sampling bounds are not universal converter limits.",
+      "fixture": "PROPOSED canonical semantic fixture envelope: scope_id is family:document:document-properties; case_values exactly match the first healthy example; nodes include {id:root, type:document} and a distinct {id:target, type:required-semantic-target}, plus every other node and attribute needed to represent that example; required_references contains {owner:root, role:required-semantic-link, target:target}. Bind role and target to the actual owner-qualified driving feature reference, or the model/view or note/property reference for a drawing/property scope, and retain the complete graph and dependency hashes. Clone this healthy graph and change exactly required_references[0].target to __missing_required_target__, with no node of that ID. Submit each serialized graph through the actual converter portable-input interface using an adapter only if it demonstrably preserves all graph semantics and this unresolved link. If the interface cannot express or carry the fixture, record the gate as blocked, not passed. These fixture keys define the research envelope, not a claimed existing converter schema; the defect is a missing mandatory reference, not an out-of-range sampling value."
+    },
+    "expected_refusal": "PROPOSED: the offline converter must refuse the malformed portable graph before publication with a non-success result and actionable diagnostic identifying the missing required reference and offending key, not emit partial success. Check an initially empty output destination stays empty and separately check a prepopulated destination retains identical file names, bytes and hashes, including dependencies. A matched healthy graph differing only in that reference must pass this gate without the diagnostic; report any later unsupported-feature refusal separately, not as successful conversion. Native target rejection and existence of this interface are not assumed.",
+    "saved_observations": [
+      "PROPOSED: document owner contains RevisionNote=REV-r, configuration owner contains RevisionNote=CFG-r, and the drawing's explicitly document-scoped note resolves REV-r; part volume is 8000 mm³ and the two values must not be conflated.",
+      "PROPOSED: save and close, then hash every source, dependency and manifest; compare the saved property/feature-tree and reference inventory with the authored values and report any missing owner, unresolved reference or diagnostic against the healthy source control.",
+      "PROPOSED comparison thresholds in a common world frame and mm units against both independently measured source and analytic predictions: absolute 0.000001 mm for lengths, centroid and bounds; 0.0001 mm^2 for area; 0.001 mm^3 for volume; 0.000000001 for each rotation component. Counts, type, order, suppression, owner links and normalized strings compare exactly. Measure the healthy-control noise floor and native precision first; predeclare and justify alternatives before testing if needed. Compare like-for-like edited, suppressed or restored states against independently measured source working-copy states.",
+      "Record native active body count, volume (mm^3), area (mm^2), center of mass (mm), per-axis world bounds (mm), feature types/order/suppression, parameters, constraints, exact semantic links, transforms, units, diagnostics and application build. For drawings also measure the referenced part. Compare each target quantity with the source measurement and analytic prediction, using the proposed thresholds; compare semantic inventories exactly.",
+      "For the named configuration compare document owner/key/type/value RevisionNote/text/REV-r and configuration owner/key/type/value RevisionNote/text/CFG-r exactly, as well as the stored note-link expression and separately resolved display REV-r. After edit the document value and display become REV-r-EDIT while CFG-r remains unchanged.",
+      "Measure the converted part as one body with volume 8000 mm^3, area 2800 mm^2, centroid (20,10,5) mm and bounds [(0,0,0),(40,20,10)] mm. Apply common numeric thresholds; record feature and reference states through suppression and restored fresh reopen.",
+      "Read active configuration RecipeConfig, owner-qualified key, type and both exact property strings, stored note-link expression and separately resolved display; compare each rather than inferring a live link from matching text."
+    ],
+    "reopened_observations": [
+      "PROPOSED: fresh reopen preserves both owners, key, text type and exact distinct values, drawing reference and linked note; an unresolved property or static substitute fails.",
+      "PROPOSED: after offline conversion, fresh-process reopen against healthy pre/post controls; no missing references, unexpected suppression, repair or rebuild diagnostic; compare source and target owner graph, units, constraints, placements and applicable measurements, not just file presence.",
+      "PROPOSED comparison thresholds in a common world frame and mm units against both independently measured source and analytic predictions: absolute 0.000001 mm for lengths, centroid and bounds; 0.0001 mm^2 for area; 0.001 mm^3 for volume; 0.000000001 for each rotation component. Counts, type, order, suppression, owner links and normalized strings compare exactly. Measure the healthy-control noise floor and native precision first; predeclare and justify alternatives before testing if needed. Compare like-for-like edited, suppressed or restored states against independently measured source working-copy states.",
+      "Record native active body count, volume (mm^3), area (mm^2), center of mass (mm), per-axis world bounds (mm), feature types/order/suppression, parameters, constraints, exact semantic links, transforms, units, diagnostics and application build. For drawings also measure the referenced part. Compare each target quantity with the source measurement and analytic prediction, using the proposed thresholds; compare semantic inventories exactly.",
+      "For the named configuration compare document owner/key/type/value RevisionNote/text/REV-r and configuration owner/key/type/value RevisionNote/text/CFG-r exactly, as well as the stored note-link expression and separately resolved display REV-r. After edit the document value and display become REV-r-EDIT while CFG-r remains unchanged.",
+      "Measure the converted part as one body with volume 8000 mm^3, area 2800 mm^2, centroid (20,10,5) mm and bounds [(0,0,0),(40,20,10)] mm. Apply common numeric thresholds; record feature and reference states through suppression and restored fresh reopen.",
+      "Read active configuration RecipeConfig, owner-qualified key, type and both exact property strings, stored note-link expression and separately resolved display; compare each to source and test live resolution under the converted-target edit."
+    ],
+    "driving_edit": [
+      "In the fresh target application select the reopened converted output and converted dependencies, never the source originals; bind their paths and hashes to the conversion receipt.",
+      "In the reopened converted part set the document-owned property to REV-r-EDIT; rebuild the part and refresh the converted drawing. Before suppression compare exact stored note-link expression, resolved display REV-r-EDIT, active RecipeConfig and unchanged configuration-owned CFG-r; measure the converted part and verify all references.",
+      "Before suppression rebuild the converted dependency and parent, refresh any converted drawing, and capture the full inventory, semantic links and edited measurements against source and predictions.",
+      "Suppress the extrusion and refresh the drawing; record suppression and any expected view or annotation diagnostic without deleting or merging property owners.",
+      "For deliberate suppression predeclare and separately record, where applicable, an empty view, hidden or unresolved linked dimension/note, and the marked suppressed feature/occurrence; do not assume these appear. Record all actual warnings and errors and accept only diagnostics independently established by the healthy control for the identical suppression state before the run. Other, new or persistent diagnostics fail; unsuppressed restored reopen must have no repair, unresolved links or unexpected diagnostics."
+    ],
+    "recompute": [
+      "After each edit and suppression, rebuild converted documents and every converted dependent document; refresh any converted drawing. Capture the full inventory and scope-specific edited geometry and references before suppression, then separately record suppression-state observations and all diagnostics. Unexpected, unapproved diagnostics, missing links or stale output fail. Compare each edited or suppressed target state with the corresponding independently measured source working-copy state, never with the unedited source baseline."
+    ],
+    "restore": [
+      "Unsuppress the extrusion, restore the document property to REV-r, rebuild and refresh the drawing; both original property values and the linked note return.",
+      "In the converted bundle confirm original ownership, links, tree order, transforms, mate states and quantitative measurements; save, close and reopen the restored converted output and dependencies in a fresh target process. Repeat the complete inventory against the source and analytic predictions; retain hashes and diagnostics, then measure the healthy post-control. A failing pre- or post-control invalidates the batch."
+    ],
+    "evidence": {
+      "measured": [
+        {
+          "file": "Documentation/Changes/Research/Writers/SolidWorks/Metadata/SolidWorksPartSidecars.md",
+          "section": "Empty document and configuration property sections; Standalone information property table",
+          "claim": "Historical bounded research records empty document and configuration property sections and notes that populated sections and whole-file native verification need separate evidence."
+        }
+      ],
+      "proposed": [
+        "The populated scoped-property, linked-note and editing behaviors are proposed and unverified; historical typed replay is not authority for donor-backed output."
+      ]
+    },
+    "unresolved_questions": [
+      "How do the bounded property-manager readers in PRs 619 and 626 interact with populated document and configuration values, without claiming their current scope covers this recipe?",
+      "What are the exact per-version property-owner, type, resolution-precedence and linked-note semantics, including edits and configuration switching?"
+    ]
+  }
+}

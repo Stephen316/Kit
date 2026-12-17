@@ -1,0 +1,837 @@
+{
+  "_meta": {
+    "family": "document",
+    "inspected_revision": "218701b09e38ac8832d59273a0183dc17b3a5c55",
+    "assignment_revision": "24c199271b374723ea1ac8c442b90b725a9340ca",
+    "catalogue_sha256_live": "4df47bdadbf583e8507d2746b4ffdc9e248d43116b1a74cb9c2fd74aae1448b1",
+    "catalogue_sha256_assignment": "05dec6e1bb0fd57097ed8fb051831a7989c2b5d891ea833e212cbdf85dadf83a",
+    "generated_by": "Worker 1 (document), independent offline draft",
+    "notes": [
+      "All values, ranges, scenario outcomes and authoring choices are proposed and unverified unless explicitly cited as historical measured evidence; no CAD capture or conversion was run in this task.",
+      "All eight IDs have catalogue stage unverified and empty prerequisites and API anchors; listed prerequisites are research dependencies, not catalogue facts.",
+      "FeatureRecipeSpecs.json explicitly excludes document families; PR 644 describes discovery tooling rather than a checked-in recipe. The selected live planning snapshot supplies claims, not current remote status.",
+      "All production output must be generative and donor-free; historical replays and bounded assembly records are evidence only, not permission to use recorded programs or a production qualification claim.",
+      "Catalogue assignment digest was provided only as 05dec6e1... and is deliberately not fabricated; exact version, build and legal options require later capture."
+    ]
+  },
+  "family:document:part-document": {
+    "status": "unverified",
+    "name": "Part document",
+    "prerequisites": [
+      "A known healthy standalone part control and an isolated target oracle for later acceptance.",
+      "Editable constrained rectangle and blind extrusion support; no assertion of existing write coverage."
+    ],
+    "setup": [
+      "PROPOSED protocol only: author or obtain a separately controlled source and healthy target-application control in an authorized isolated oracle session; this draft did not run CAD.",
+      "Bind the exact source revision, generator and converter revisions, application build, locale, active configuration, scope, input model and every file SHA-256; label and isolate holdout inputs before deriving rules.",
+      "Use a fresh document; unless a case overrides it, choose millimetres, three decimal display places and 0.05 mm symmetric dimension tolerance; record actual accepted settings and their document owner rather than assuming proposed limits are vendor limits.",
+      "On the XY principal plane create an origin-anchored, fully constrained rectangle of width w and height 20 mm; extrude 10 mm in +Z into one named body. Name the width dimension as the driving variable.",
+      "Create and retain a document-level text property and an unsuppressed feature; capture the exact feature owner and sketch-to-plane dependency.",
+      "Save and close every source and its dependencies; capture source feature tree, owner/reference graph, unit and tolerance properties, placement, driving constraints, suppression and diagnostics, and geometry or domain measurements.",
+      "Convert the complete bundle offline on a clean machine with no CAD runtime, vendor kernel, network, donor files, donor bytes, copied captures or fitted template values; compute every output byte from established format knowledge and bind each output hash to its source and exact converter revision.",
+      "In a fresh target process between known-good pre- and post-controls, open without repair, rebuild, record all warnings and feature tree/semantic measurements, and reject the batch if either control fails; keep bounded alpha separate from strict lossless qualification."
+    ],
+    "controls": [
+      {
+        "name": "width_mm",
+        "unit": "mm",
+        "min": 1,
+        "max": 100,
+        "default": 29,
+        "notes": "Proposed research bound, not a verified vendor limit. Positive width of the rectangle."
+      }
+    ],
+    "examples": [
+      {
+        "id": "part-17",
+        "values": {
+          "width_mm": 17
+        },
+        "why_distinctive": "A narrow non-round width gives volume 3400 mm³ and centroid (8.5,10,5) mm."
+      },
+      {
+        "id": "part-29",
+        "values": {
+          "width_mm": 29
+        },
+        "why_distinctive": "A second prime width gives volume 5800 mm³ and centroid (14.5,10,5) mm."
+      },
+      {
+        "id": "part-53",
+        "values": {
+          "width_mm": 53
+        },
+        "why_distinctive": "A wider prime gives volume 10600 mm³ and centroid (26.5,10,5) mm."
+      }
+    ],
+    "holdout": {
+      "id": "part-held-71",
+      "values": {
+        "width_mm": 71
+      },
+      "why_independent": "A separately reserved prime beyond the example range, not an example or their midpoint."
+    },
+    "invalid": {
+      "id": "part-invalid-negative",
+      "values": {
+        "width_mm": -1
+      },
+      "why_invalid": "Width is below the recipe's positive bound and cannot form the specified rectangle."
+    },
+    "expected_refusal": "The offline converter must refuse the invalid portable input with a scope-specific actionable diagnostic before publishing any output, leaving the destination unchanged; a healthy in-range source must convert without that diagnostic. Any target application rejection is separately observed, not presumed.",
+    "saved_observations": [
+      "PROPOSED: one body; tree contains origin, three primary planes, constrained sketch and unsuppressed extrusion; width w, height 20 and depth 10 mm; volume 200w mm³, area 60w+400 mm², centroid (w/2,10,5) mm. Different tree, dimensions or measured solid fails.",
+      "PROPOSED: save and close, then hash every source, dependency and manifest; compare the saved property/feature-tree and reference inventory with the authored values and report any missing owner, unresolved reference or diagnostic against the healthy source control."
+    ],
+    "reopened_observations": [
+      "PROPOSED: same features, document property, dimension ownership and sketch support; one body with volume 200w mm³ and centroid (w/2,10,5) mm, within a declared measurement tolerance.",
+      "PROPOSED: after offline conversion, fresh-process reopen against healthy pre/post controls; no missing references, unexpected suppression, repair or rebuild diagnostic; compare source and target owner graph, units, constraints, placements and applicable measurements, not just file presence."
+    ],
+    "driving_edit": [
+      "Change width w to w+7 mm; rebuild: expected volume increases by 1400 mm³ and centroid X by 3.5 mm, with the same sketch and extrusion owners.",
+      "Suppress the extrusion: body count becomes zero while sketch and parent remain; record expected suppression and absence of unrelated errors."
+    ],
+    "recompute": [
+      "Rebuild the changed document and all dependent documents, record warnings and errors and compare edited semantic values, tree and geometry to the stated predictions and to the healthy control; unexpected diagnostics, missing references or stale output fail."
+    ],
+    "restore": [
+      "Unsuppress the extrusion and set width to w.",
+      "Restore original parameter and suppression states, rebuild and refresh dependent documents, save, close and reopen in a fresh process; original inventory and measurements must return and post-control must remain healthy. Hash the restored outputs and retain any diagnostics."
+    ],
+    "evidence": {
+      "measured": [
+        {
+          "file": "re/OfflinePartCorpusReplay/README.md",
+          "section": "Result; Acceptance limits and status",
+          "claim": "A bounded offline replay selected 57 SOLIDWORKS part files; decoded documents remain unqualified and writing, lossless conversion and native acceptance are unverified."
+        },
+        {
+          "file": "re/MergedDecoderReplay20261204/README.md",
+          "section": "Result; Boundaries and progress",
+          "claim": "The subsequent replay used the same selected inputs, changed no decoded output, and did not infer or implement a new rule."
+        }
+      ],
+      "proposed": [
+        "The w-based analytic dimensions, edit, suppression and refusal are proposed, not observed results.",
+        "This recipe does not extend or re-run the existing bounded decode replay."
+      ]
+    },
+    "unresolved_questions": [
+      "How will this recipe coordinate with OfflinePartCorpusReplay, Replay20261204 and A08-Retry without duplicating their bounded decode work or changing their owners?",
+      "Which versions, exact authoring operations and native acceptance evidence support the proposed part range and feature lifecycle?"
+    ]
+  },
+  "family:document:assembly-document": {
+    "status": "unverified",
+    "name": "Assembly document",
+    "prerequisites": [
+      "Independently qualified source and target component document support and a complete assembly bundle resolver.",
+      "A healthy assembly control with independently measured occurrences, dependencies and transforms."
+    ],
+    "setup": [
+      "PROPOSED protocol only: author or obtain a separately controlled source and healthy target-application control in an authorized isolated oracle session; this draft did not run CAD.",
+      "Bind the exact source revision, generator and converter revisions, application build, locale, active configuration, scope, input model and every file SHA-256; label and isolate holdout inputs before deriving rules.",
+      "Use a fresh document; unless a case overrides it, choose millimetres, three decimal display places and 0.05 mm symmetric dimension tolerance; record actual accepted settings and their document owner rather than assuming proposed limits are vendor limits.",
+      "Create one standalone origin-anchored 40×20×10 mm part with a constrained rectangle and insert two occurrences of the same definition in a new assembly. Fix the first at the origin; use coincident front-plane and top-plane mates plus a right-plane distance mate of t mm to place the second at (t,0,0) with matching orientation. Record mate direction and verify the resulting transforms.",
+      "Retain the shared definition, distinct occurrence identities and their references, transform and ownership; save the component and assembly together.",
+      "Save and close every source and its dependencies; capture source feature tree, owner/reference graph, unit and tolerance properties, placement, driving constraints, suppression and diagnostics, and geometry or domain measurements.",
+      "Convert the complete bundle offline on a clean machine with no CAD runtime, vendor kernel, network, donor files, donor bytes, copied captures or fitted template values; compute every output byte from established format knowledge and bind each output hash to its source and exact converter revision.",
+      "In a fresh target process between known-good pre- and post-controls, open without repair, rebuild, record all warnings and feature tree/semantic measurements, and reject the batch if either control fails; keep bounded alpha separate from strict lossless qualification."
+    ],
+    "controls": [
+      {
+        "name": "offset_mm",
+        "unit": "mm",
+        "min": 1,
+        "max": 200,
+        "default": 53,
+        "notes": "Proposed research bound, not a verified vendor limit. Positive X translation of the second occurrence."
+      }
+    ],
+    "examples": [
+      {
+        "id": "assembly-near",
+        "values": {
+          "offset_mm": 17
+        },
+        "why_distinctive": "Close placement exercises overlap without merging separate component occurrences."
+      },
+      {
+        "id": "assembly-touch-gap",
+        "values": {
+          "offset_mm": 43
+        },
+        "why_distinctive": "A small gap follows the 40 mm component width."
+      },
+      {
+        "id": "assembly-far",
+        "values": {
+          "offset_mm": 89
+        },
+        "why_distinctive": "A larger translation exercises independent placement."
+      }
+    ],
+    "holdout": {
+      "id": "assembly-held-137",
+      "values": {
+        "offset_mm": 137
+      },
+      "why_independent": "A separately reserved larger offset, not any example or pair midpoint."
+    },
+    "invalid": {
+      "id": "assembly-invalid",
+      "values": {
+        "offset_mm": -1
+      },
+      "why_invalid": "Negative offset is outside this recipe's declared bounded domain, regardless of whether the application permits it elsewhere."
+    },
+    "expected_refusal": "The offline converter must refuse the invalid portable input with a scope-specific actionable diagnostic before publishing any output, leaving the destination unchanged; a healthy in-range source must convert without that diagnostic. Any target application rejection is separately observed, not presumed.",
+    "saved_observations": [
+      "PROPOSED: the tree lists two occurrences sharing one definition; each is a 40×20×10 mm, 8000 mm³ solid; centroids are (20,10,5) and (20+t,10,5) mm, and overall X extent is [0,40+t] mm. Preserve mates and fixed state; stale position or broken dependency fails.",
+      "PROPOSED: save and close, then hash every source, dependency and manifest; compare the saved property/feature-tree and reference inventory with the authored values and report any missing owner, unresolved reference or diagnostic against the healthy source control."
+    ],
+    "reopened_observations": [
+      "PROPOSED: both distinct occurrence paths still resolve to the same owned component, with the original positions, constraints and no missing-component or rebuild diagnostics.",
+      "PROPOSED: after offline conversion, fresh-process reopen against healthy pre/post controls; no missing references, unexpected suppression, repair or rebuild diagnostic; compare source and target owner graph, units, constraints, placements and applicable measurements, not just file presence."
+    ],
+    "driving_edit": [
+      "Change the driving component depth from 10 to 13 mm and rebuild; each resolved occurrence should have volume 10400 mm³, preserving both transforms and references.",
+      "Suppress the second occurrence and rebuild; its tree entry remains marked suppressed and only the first resolves as an active body."
+    ],
+    "recompute": [
+      "Rebuild the changed document and all dependent documents, record warnings and errors and compare edited semantic values, tree and geometry to the stated predictions and to the healthy control; unexpected diagnostics, missing references or stale output fail."
+    ],
+    "restore": [
+      "Unsuppress the second occurrence and restore component depth to 10 mm.",
+      "Restore original parameter and suppression states, rebuild and refresh dependent documents, save, close and reopen in a fresh process; original inventory and measurements must return and post-control must remain healthy. Hash the restored outputs and retain any diagnostics."
+    ],
+    "evidence": {
+      "measured": [
+        {
+          "file": "re/solidworks/records/AssemblyClosure.md",
+          "section": "Live vendor validation; Recursive corpus boundary",
+          "claim": "A historical four-occurrence generated assembly was measured in SOLIDWORKS 2025; recursive assemblies, unsupported histories and mates were explicitly not qualified."
+        }
+      ],
+      "proposed": [
+        "This two-occurrence, mate-aware recipe and its acceptance are unverified; do not infer that a historical writer meets current donor policy."
+      ]
+    },
+    "unresolved_questions": [
+      "How should the active bounded assembly-writing work in PR 236 interact with this mate, shared-owner and suppression recipe, given its stated exclusion of mates and suppressed components?",
+      "Which version-specific placement and mate authoring operations, legal ranges and native bundle measurements apply?"
+    ]
+  },
+  "family:document:drawing-document": {
+    "status": "unverified",
+    "name": "Drawing document",
+    "prerequisites": [
+      "An independently qualified editable part and dependent drawing support.",
+      "An isolated target oracle and a healthy drawing control with its model dependency."
+    ],
+    "setup": [
+      "PROPOSED protocol only: author or obtain a separately controlled source and healthy target-application control in an authorized isolated oracle session; this draft did not run CAD.",
+      "Bind the exact source revision, generator and converter revisions, application build, locale, active configuration, scope, input model and every file SHA-256; label and isolate holdout inputs before deriving rules.",
+      "Use a fresh document; unless a case overrides it, choose millimetres, three decimal display places and 0.05 mm symmetric dimension tolerance; record actual accepted settings and their document owner rather than assuming proposed limits are vendor limits.",
+      "Create a 40×20×10 mm origin-anchored part with a driving width of 40 mm, then create a 297×210 mm drawing sheet and an orthographic view normal to the source XY plane, centered on the sheet.",
+      "Set the view scale to s:1, add a model-linked width dimension and retain the model, view, sheet and dimension owner/reference graph. Save the drawing with its referenced part as a bundle.",
+      "Save and close every source and its dependencies; capture source feature tree, owner/reference graph, unit and tolerance properties, placement, driving constraints, suppression and diagnostics, and geometry or domain measurements.",
+      "Convert the complete bundle offline on a clean machine with no CAD runtime, vendor kernel, network, donor files, donor bytes, copied captures or fitted template values; compute every output byte from established format knowledge and bind each output hash to its source and exact converter revision.",
+      "In a fresh target process between known-good pre- and post-controls, open without repair, rebuild, record all warnings and feature tree/semantic measurements, and reject the batch if either control fails; keep bounded alpha separate from strict lossless qualification."
+    ],
+    "controls": [
+      {
+        "name": "view_scale",
+        "unit": "ratio",
+        "min": 0.1,
+        "max": 2,
+        "default": 1,
+        "notes": "Proposed research bound, not a verified vendor limit. Sheet-to-model scale; preserve the exact ratio."
+      }
+    ],
+    "examples": [
+      {
+        "id": "drawing-half",
+        "values": {
+          "view_scale": 0.5
+        },
+        "why_distinctive": "A reduced view measures 20×10 mm on paper."
+      },
+      {
+        "id": "drawing-one",
+        "values": {
+          "view_scale": 1
+        },
+        "why_distinctive": "A full-scale view measures 40×20 mm on paper."
+      },
+      {
+        "id": "drawing-double",
+        "values": {
+          "view_scale": 2
+        },
+        "why_distinctive": "An enlarged view measures 80×40 mm on paper."
+      }
+    ],
+    "holdout": {
+      "id": "drawing-held",
+      "values": {
+        "view_scale": 0.25
+      },
+      "why_independent": "A separately reserved quarter scale below every example and not a midpoint."
+    },
+    "invalid": {
+      "id": "drawing-invalid",
+      "values": {
+        "view_scale": 0
+      },
+      "why_invalid": "Zero scale is outside the proposed domain and cannot define the requested projection."
+    },
+    "expected_refusal": "The offline converter must refuse the invalid portable input with a scope-specific actionable diagnostic before publishing any output, leaving the destination unchanged; a healthy in-range source must convert without that diagnostic. Any target application rejection is separately observed, not presumed.",
+    "saved_observations": [
+      "PROPOSED: one sheet, one resolved model view and one model-linked 40 mm width annotation; projected paper dimensions are 40s×20s mm. Tree, annotation owner, model path and bounds must match, rather than a blank view or detached text.",
+      "PROPOSED: save and close, then hash every source, dependency and manifest; compare the saved property/feature-tree and reference inventory with the authored values and report any missing owner, unresolved reference or diagnostic against the healthy source control."
+    ],
+    "reopened_observations": [
+      "PROPOSED: sheet size, scale, view orientation, linked dimension and model reference resolve after offline conversion and fresh reopen; no missing model or rebuild diagnostics.",
+      "PROPOSED: after offline conversion, fresh-process reopen against healthy pre/post controls; no missing references, unexpected suppression, repair or rebuild diagnostic; compare source and target owner graph, units, constraints, placements and applicable measurements, not just file presence."
+    ],
+    "driving_edit": [
+      "Open the referenced part and change width from 40 to 47 mm; rebuild the part and refresh the drawing. The linked width reads 47 mm and projected view width becomes 47s mm.",
+      "Suppress the extrusion in the part and refresh the view; record the suppressed feature and view/annotation diagnostics or empty-view state without treating it as a healthy geometry result."
+    ],
+    "recompute": [
+      "Rebuild the changed document and all dependent documents, record warnings and errors and compare edited semantic values, tree and geometry to the stated predictions and to the healthy control; unexpected diagnostics, missing references or stale output fail."
+    ],
+    "restore": [
+      "Unsuppress the extrusion, restore part width to 40 mm, rebuild the part and refresh the drawing; the original view and width annotation return.",
+      "Restore original parameter and suppression states, rebuild and refresh dependent documents, save, close and reopen in a fresh process; original inventory and measurements must return and post-control must remain healthy. Hash the restored outputs and retain any diagnostics."
+    ],
+    "evidence": {
+      "measured": [],
+      "proposed": [
+        "Sheet sizing, scale, projection, associativity and edit results are proposed; no checked-in drawing-specific measurement was established in this inspection."
+      ]
+    },
+    "unresolved_questions": [
+      "Which source and destination versions and sheet/view/annotation APIs or UI actions preserve the live model reference through bundle conversion?",
+      "How do linked dimensions and view diagnostics behave during suppression and refresh on each supported target version?"
+    ]
+  },
+  "family:document:document-units": {
+    "status": "unverified",
+    "name": "Document units",
+    "prerequisites": [
+      "Editable part and unit-state ownership support for independently authored documents.",
+      "A native oracle capable of reporting both physical values and displayed unit settings."
+    ],
+    "setup": [
+      "PROPOSED protocol only: author or obtain a separately controlled source and healthy target-application control in an authorized isolated oracle session; this draft did not run CAD.",
+      "Bind the exact source revision, generator and converter revisions, application build, locale, active configuration, scope, input model and every file SHA-256; label and isolate holdout inputs before deriving rules.",
+      "Use a fresh document; unless a case overrides it, choose millimetres, three decimal display places and 0.05 mm symmetric dimension tolerance; record actual accepted settings and their document owner rather than assuming proposed limits are vendor limits.",
+      "Build a 25.4×20×10 mm rectangular prism on XY with a width dimension and capture its physical geometry before changing display units.",
+      "Set the case's length display unit and decimal precision at document scope; keep actual width 25.4 mm, angles in degrees and all other settings explicitly recorded; save and retain the unit owner.",
+      "Save and close every source and its dependencies; capture source feature tree, owner/reference graph, unit and tolerance properties, placement, driving constraints, suppression and diagnostics, and geometry or domain measurements.",
+      "Convert the complete bundle offline on a clean machine with no CAD runtime, vendor kernel, network, donor files, donor bytes, copied captures or fitted template values; compute every output byte from established format knowledge and bind each output hash to its source and exact converter revision.",
+      "In a fresh target process between known-good pre- and post-controls, open without repair, rebuild, record all warnings and feature tree/semantic measurements, and reject the batch if either control fails; keep bounded alpha separate from strict lossless qualification."
+    ],
+    "controls": [
+      {
+        "name": "unit",
+        "unit": "length display enum",
+        "min": null,
+        "max": null,
+        "default": "mm",
+        "notes": "Proposed research bound, not a verified vendor limit. Proposed candidates: mm, in, m, cm; actual availability and other unit settings are version-dependent."
+      },
+      {
+        "name": "precision",
+        "unit": "decimal places",
+        "min": 0,
+        "max": 8,
+        "default": 3,
+        "notes": "Proposed research bound, not a verified vendor limit. Display precision only; not geometric rounding."
+      }
+    ],
+    "examples": [
+      {
+        "id": "units-mm",
+        "values": {
+          "unit": "mm",
+          "precision": 2
+        },
+        "why_distinctive": "The exact 25.4 mm case displays with two decimal places."
+      },
+      {
+        "id": "units-inch",
+        "values": {
+          "unit": "in",
+          "precision": 3
+        },
+        "why_distinctive": "25.4 mm is exactly one inch; distinguishes conversion from display rounding."
+      },
+      {
+        "id": "units-metre",
+        "values": {
+          "unit": "m",
+          "precision": 4
+        },
+        "why_distinctive": "A small metre display exercises decimal scaling."
+      }
+    ],
+    "holdout": {
+      "id": "units-held-cm",
+      "values": {
+        "unit": "cm",
+        "precision": 5
+      },
+      "why_independent": "The centimetre unit and five-place precision are both unused in examples and independently reserved."
+    },
+    "invalid": {
+      "id": "units-invalid",
+      "values": {
+        "unit": "mm",
+        "precision": -1
+      },
+      "why_invalid": "Negative precision is outside the declared display domain; no vendor rejection is presumed."
+    },
+    "expected_refusal": "The offline converter must refuse the invalid portable input with a scope-specific actionable diagnostic before publishing any output, leaving the destination unchanged; a healthy in-range source must convert without that diagnostic. Any target application rejection is separately observed, not presumed.",
+    "saved_observations": [
+      "PROPOSED: one body has volume 5080 mm³ and centroid (12.7,10,5) mm independent of display unit; record selected unit, precision, displayed width and internal dimension. A changed solid or wrong physical magnitude fails.",
+      "PROPOSED: save and close, then hash every source, dependency and manifest; compare the saved property/feature-tree and reference inventory with the authored values and report any missing owner, unresolved reference or diagnostic against the healthy source control."
+    ],
+    "reopened_observations": [
+      "PROPOSED: same owned unit and precision settings, displayed width after declared rounding, physical 25.4 mm width and unchanged body/feature tree; distinguish normalized display from physical mismatch.",
+      "PROPOSED: after offline conversion, fresh-process reopen against healthy pre/post controls; no missing references, unexpected suppression, repair or rebuild diagnostic; compare source and target owner graph, units, constraints, placements and applicable measurements, not just file presence."
+    ],
+    "driving_edit": [
+      "Change the width physically from 25.4 to 31.75 mm (1.25 in); rebuild and compare internal value and display under the selected unit and precision. Expected volume is 6350 mm³ and centroid (15.875,10,5) mm.",
+      "Suppress the extrusion; verify marked suppression and zero active bodies, while document units and sketch dimension remain."
+    ],
+    "recompute": [
+      "Rebuild the changed document and all dependent documents, record warnings and errors and compare edited semantic values, tree and geometry to the stated predictions and to the healthy control; unexpected diagnostics, missing references or stale output fail."
+    ],
+    "restore": [
+      "Unsuppress extrusion, restore physical width to 25.4 mm and restore the case's chosen unit and precision.",
+      "Restore original parameter and suppression states, rebuild and refresh dependent documents, save, close and reopen in a fresh process; original inventory and measurements must return and post-control must remain healthy. Hash the restored outputs and retain any diagnostics."
+    ],
+    "evidence": {
+      "measured": [
+        {
+          "file": "re/solidworks/WriterResearch/SavedLineBoss/SavedUnitState.md",
+          "section": "Saved straight-line Boss model unit owners; Exact offline checks",
+          "claim": "The bounded saved-part research identifies separate document and optional analysis unit owners; user-facing formatter meanings remain partial and native/held-out checks pending."
+        }
+      ],
+      "proposed": [
+        "The unit options, precision range, fixed physical geometry and expected values are proposed, not demonstrated legal combinations."
+      ]
+    },
+    "unresolved_questions": [
+      "Which document and analysis unit fields, per-version enum values, precision limits and display-rounding rules are independently established?",
+      "Which authoring operations and fresh native evidence can preserve both unit owners without replaying vendor-saved rows or values?"
+    ]
+  },
+  "family:document:origin-and-primary-planes": {
+    "status": "unverified",
+    "name": "Origin and primary planes",
+    "prerequisites": [
+      "A target with an inspectable origin, three principal datum frames and editable sketches.",
+      "Independent measurements of source-local frame ownership and transform conventions."
+    ],
+    "setup": [
+      "PROPOSED protocol only: author or obtain a separately controlled source and healthy target-application control in an authorized isolated oracle session; this draft did not run CAD.",
+      "Bind the exact source revision, generator and converter revisions, application build, locale, active configuration, scope, input model and every file SHA-256; label and isolate holdout inputs before deriving rules.",
+      "Use a fresh document; unless a case overrides it, choose millimetres, three decimal display places and 0.05 mm symmetric dimension tolerance; record actual accepted settings and their document owner rather than assuming proposed limits are vendor limits.",
+      "Create an origin-anchored, fully constrained w×20 mm rectangle on the assigned principal plane and extrude 10 mm along its positive normal. Case assignments are front for origin-front, top for origin-top, right for origin-right and right for the held-out case.",
+      "Record origin coordinates, all three named basis frames, handedness, sketch support reference, local-to-world placement, body extent, centroid and volume before save.",
+      "Save and close every source and its dependencies; capture source feature tree, owner/reference graph, unit and tolerance properties, placement, driving constraints, suppression and diagnostics, and geometry or domain measurements.",
+      "Convert the complete bundle offline on a clean machine with no CAD runtime, vendor kernel, network, donor files, donor bytes, copied captures or fitted template values; compute every output byte from established format knowledge and bind each output hash to its source and exact converter revision.",
+      "In a fresh target process between known-good pre- and post-controls, open without repair, rebuild, record all warnings and feature tree/semantic measurements, and reject the batch if either control fails; keep bounded alpha separate from strict lossless qualification."
+    ],
+    "controls": [
+      {
+        "name": "width_mm",
+        "unit": "mm",
+        "min": 1,
+        "max": 100,
+        "default": 29,
+        "notes": "Proposed research bound, not a verified vendor limit. Rectangle width in its plane's local first axis."
+      }
+    ],
+    "examples": [
+      {
+        "id": "origin-front",
+        "values": {
+          "width_mm": 17
+        },
+        "why_distinctive": "Front-plane sketch and 3400 mm³ volume."
+      },
+      {
+        "id": "origin-top",
+        "values": {
+          "width_mm": 29
+        },
+        "why_distinctive": "Top-plane sketch and 5800 mm³ volume expose a different support frame."
+      },
+      {
+        "id": "origin-right",
+        "values": {
+          "width_mm": 53
+        },
+        "why_distinctive": "Right-plane sketch and 10600 mm³ volume expose the third support frame."
+      }
+    ],
+    "holdout": {
+      "id": "origin-held",
+      "values": {
+        "width_mm": 71
+      },
+      "why_independent": "Reserved 71 mm right-plane case is outside the example widths and not a midpoint; it separately challenges the frame with an unseen magnitude."
+    },
+    "invalid": {
+      "id": "origin-invalid",
+      "values": {
+        "width_mm": -1
+      },
+      "why_invalid": "The width cannot form the positive-size profile in the stated recipe."
+    },
+    "expected_refusal": "The offline converter must refuse the invalid portable input with a scope-specific actionable diagnostic before publishing any output, leaving the destination unchanged; a healthy in-range source must convert without that diagnostic. Any target application rejection is separately observed, not presumed.",
+    "saved_observations": [
+      "PROPOSED: origin is (0,0,0), the three distinct orthonormal principal frames remain document-owned, sketch is attached to the assigned frame and volume is 200w mm³. Transform local centroid (w/2,10,5) through the recorded frame; wrong support or handedness fails even if volume matches.",
+      "PROPOSED: save and close, then hash every source, dependency and manifest; compare the saved property/feature-tree and reference inventory with the authored values and report any missing owner, unresolved reference or diagnostic against the healthy source control."
+    ],
+    "reopened_observations": [
+      "PROPOSED: compare the full source-to-target origin and principal-frame bases and transformed centroid, not only volume; preserve sketch support and any constraints without fallback-induced wrong-plane placement.",
+      "PROPOSED: after offline conversion, fresh-process reopen against healthy pre/post controls; no missing references, unexpected suppression, repair or rebuild diagnostic; compare source and target owner graph, units, constraints, placements and applicable measurements, not just file presence."
+    ],
+    "driving_edit": [
+      "Increase w by 7 mm and rebuild; volume increases by 1400 mm³ and the centroid moves 3.5 mm along the recorded plane's first axis.",
+      "Suppress the extrusion: the sketch and datum reference stay in the tree while active solid body count is zero."
+    ],
+    "recompute": [
+      "Rebuild the changed document and all dependent documents, record warnings and errors and compare edited semantic values, tree and geometry to the stated predictions and to the healthy control; unexpected diagnostics, missing references or stale output fail."
+    ],
+    "restore": [
+      "Unsuppress and restore w; compare the full datum basis, reference owner and original centroid.",
+      "Restore original parameter and suppression states, rebuild and refresh dependent documents, save, close and reopen in a fresh process; original inventory and measurements must return and post-control must remain healthy. Hash the restored outputs and retain any diagnostics."
+    ],
+    "evidence": {
+      "measured": [
+        {
+          "file": "Documentation/Changes/Solidworks/Inspection/Parts/SolidworksPlanePlacement.md",
+          "section": "Verification; Limits",
+          "claim": "A bounded reader comparison reported 288 reads over 144 ladder files without centroid mismatches; fresh native acceptance and editable conversion remain unestablished."
+        },
+        {
+          "file": "Documentation/Gotchas/Conversion/Solidworks/Readers/OriginOwnerPoseFallback.md",
+          "section": "Actual behavior; Required handling",
+          "claim": "Origin-owner lookup and owned-sketch pose validation have distinct fallback and rejection behavior; synthetic rotated pose evidence is not a vendor-saved rotated-origin file."
+        }
+      ],
+      "proposed": [
+        "The three-plane profile and held-out/edit outcomes are proposals beyond the cited bounded reader evidence."
+      ]
+    },
+    "unresolved_questions": [
+      "How will frame, owner and reference identity map across versions, and when should an unavailable origin owner fall back versus refuse?",
+      "Which supported UI operations and native controls can establish canonical basis, plane naming and suppression behavior without assuming a specific API?"
+    ]
+  },
+  "family:document:document-tolerances": {
+    "status": "unverified",
+    "name": "Document tolerances",
+    "prerequisites": [
+      "Editable part with independently observable default dimension tolerance and explicit dimension override.",
+      "A target oracle able to inspect both document property and dimension-level tolerance owners."
+    ],
+    "setup": [
+      "PROPOSED protocol only: author or obtain a separately controlled source and healthy target-application control in an authorized isolated oracle session; this draft did not run CAD.",
+      "Bind the exact source revision, generator and converter revisions, application build, locale, active configuration, scope, input model and every file SHA-256; label and isolate holdout inputs before deriving rules.",
+      "Use a fresh document; unless a case overrides it, choose millimetres, three decimal display places and 0.05 mm symmetric dimension tolerance; record actual accepted settings and their document owner rather than assuming proposed limits are vendor limits.",
+      "Create a 40×20×10 mm constrained rectangular part with a 40 mm driving width dimension.",
+      "Set the document's default linear symmetric dimension tolerance to ±t mm with three decimal places; leave the width dimension inheriting that default. Record any application normalization and distinguish display tolerance from geometry/solver tolerance.",
+      "Save and close every source and its dependencies; capture source feature tree, owner/reference graph, unit and tolerance properties, placement, driving constraints, suppression and diagnostics, and geometry or domain measurements.",
+      "Convert the complete bundle offline on a clean machine with no CAD runtime, vendor kernel, network, donor files, donor bytes, copied captures or fitted template values; compute every output byte from established format knowledge and bind each output hash to its source and exact converter revision.",
+      "In a fresh target process between known-good pre- and post-controls, open without repair, rebuild, record all warnings and feature tree/semantic measurements, and reject the batch if either control fails; keep bounded alpha separate from strict lossless qualification."
+    ],
+    "controls": [
+      {
+        "name": "tolerance_mm",
+        "unit": "mm",
+        "min": 0.001,
+        "max": 1,
+        "default": 0.037,
+        "notes": "Proposed research bound, not a verified vendor limit. Proposed symmetric display tolerance; does not assert kernel modeling tolerance."
+      }
+    ],
+    "examples": [
+      {
+        "id": "tolerance-small",
+        "values": {
+          "tolerance_mm": 0.017
+        },
+        "why_distinctive": "A small non-round tolerance stresses precision."
+      },
+      {
+        "id": "tolerance-medium",
+        "values": {
+          "tolerance_mm": 0.037
+        },
+        "why_distinctive": "A second non-round tolerance checks owner value."
+      },
+      {
+        "id": "tolerance-large",
+        "values": {
+          "tolerance_mm": 0.089
+        },
+        "why_distinctive": "A larger tolerance is distinct from precision and nominal size."
+      }
+    ],
+    "holdout": {
+      "id": "tolerance-held",
+      "values": {
+        "tolerance_mm": 0.143
+      },
+      "why_independent": "A separately reserved tolerance larger than all examples and not their midpoint."
+    },
+    "invalid": {
+      "id": "tolerance-invalid",
+      "values": {
+        "tolerance_mm": -0.01
+      },
+      "why_invalid": "Negative symmetric tolerance magnitude is outside the declared recipe domain."
+    },
+    "expected_refusal": "The offline converter must refuse the invalid portable input with a scope-specific actionable diagnostic before publishing any output, leaving the destination unchanged; a healthy in-range source must convert without that diagnostic. Any target application rejection is separately observed, not presumed.",
+    "saved_observations": [
+      "PROPOSED: inherited width displays nominal 40 mm with ±t mm, document owns the tolerance, and the original solid remains 8000 mm³ with centroid (20,10,5) mm. A silently lost inheritance or changed solid fails.",
+      "PROPOSED: save and close, then hash every source, dependency and manifest; compare the saved property/feature-tree and reference inventory with the authored values and report any missing owner, unresolved reference or diagnostic against the healthy source control."
+    ],
+    "reopened_observations": [
+      "PROPOSED: same document-level tolerance, nominal, precision, inherited dimension ownership, tree and geometry; inspect actual rounded display separately from the stored magnitude.",
+      "PROPOSED: after offline conversion, fresh-process reopen against healthy pre/post controls; no missing references, unexpected suppression, repair or rebuild diagnostic; compare source and target owner graph, units, constraints, placements and applicable measurements, not just file presence."
+    ],
+    "driving_edit": [
+      "Change width from 40 to 47 mm; rebuild and confirm the inherited tolerance remains ±t mm, volume is 9400 mm³ and centroid is (23.5,10,5) mm.",
+      "Suppress the extrusion and record the sketch's dimension and tolerance state, tree suppression and any diagnostic."
+    ],
+    "recompute": [
+      "Rebuild the changed document and all dependent documents, record warnings and errors and compare edited semantic values, tree and geometry to the stated predictions and to the healthy control; unexpected diagnostics, missing references or stale output fail."
+    ],
+    "restore": [
+      "Unsuppress the extrusion and restore width to 40 mm; retain the original tolerance owner, magnitude and precision.",
+      "Restore original parameter and suppression states, rebuild and refresh dependent documents, save, close and reopen in a fresh process; original inventory and measurements must return and post-control must remain healthy. Hash the restored outputs and retain any diagnostics."
+    ],
+    "evidence": {
+      "measured": [],
+      "proposed": [
+        "Default tolerance inheritance, bounds, display and edit outcomes require targeted oracle measurement; there is no claim that document display tolerance equals geometric kernel tolerance."
+      ]
+    },
+    "unresolved_questions": [
+      "Which document settings and per-dimension overrides control linear, angular and geometric tolerances in each version, and which ranges and normalization rules apply?",
+      "Which operations and inspection method prove inherited versus explicit tolerance ownership after editing, suppression and reopen?"
+    ]
+  },
+  "family:document:persistent-identity": {
+    "status": "unverified",
+    "name": "Persistent identity",
+    "prerequisites": [
+      "Resolvable part and assembly references, including stable owner-qualified semantic paths.",
+      "A source and target oracle with a way to observe reference resolution independently of display names."
+    ],
+    "setup": [
+      "PROPOSED protocol only: author or obtain a separately controlled source and healthy target-application control in an authorized isolated oracle session; this draft did not run CAD.",
+      "Bind the exact source revision, generator and converter revisions, application build, locale, active configuration, scope, input model and every file SHA-256; label and isolate holdout inputs before deriving rules.",
+      "Use a fresh document; unless a case overrides it, choose millimetres, three decimal display places and 0.05 mm symmetric dimension tolerance; record actual accepted settings and their document owner rather than assuming proposed limits are vendor limits.",
+      "Create an editable 40×20×10 mm part with an origin-anchored fully constrained rectangle, named width dimension and 10 mm extrusion; add n occurrences of the same owned part in an assembly at X=60i mm for i=0..n-1.",
+      "Record each occurrence path, definition owner, transforms, feature and sketch references, dimension references, configuration and source/target identity mappings. Include duplicate display names where accepted but never assume matching names imply matching identities.",
+      "Save and close every source and its dependencies; capture source feature tree, owner/reference graph, unit and tolerance properties, placement, driving constraints, suppression and diagnostics, and geometry or domain measurements.",
+      "Convert the complete bundle offline on a clean machine with no CAD runtime, vendor kernel, network, donor files, donor bytes, copied captures or fitted template values; compute every output byte from established format knowledge and bind each output hash to its source and exact converter revision.",
+      "In a fresh target process between known-good pre- and post-controls, open without repair, rebuild, record all warnings and feature tree/semantic measurements, and reject the batch if either control fails; keep bounded alpha separate from strict lossless qualification."
+    ],
+    "controls": [
+      {
+        "name": "occurrences",
+        "unit": "count",
+        "min": 1,
+        "max": 10,
+        "default": 2,
+        "notes": "Proposed research bound, not a verified vendor limit. Repeated occurrences of one part definition."
+      }
+    ],
+    "examples": [
+      {
+        "id": "identity-one",
+        "values": {
+          "occurrences": 1
+        },
+        "why_distinctive": "One occurrence establishes the owner/reference baseline."
+      },
+      {
+        "id": "identity-two",
+        "values": {
+          "occurrences": 2
+        },
+        "why_distinctive": "Two occurrences share a definition but must have distinct occurrence identities."
+      },
+      {
+        "id": "identity-four",
+        "values": {
+          "occurrences": 4
+        },
+        "why_distinctive": "Four occurrences stress repeated-reference disambiguation."
+      }
+    ],
+    "holdout": {
+      "id": "identity-held",
+      "values": {
+        "occurrences": 7
+      },
+      "why_independent": "Seven independently reserved occurrences exceed all examples and are not a midpoint."
+    },
+    "invalid": {
+      "id": "identity-invalid",
+      "values": {
+        "occurrences": 0
+      },
+      "why_invalid": "No occurrence is outside the declared recipe and cannot provide the required occurrence reference."
+    },
+    "expected_refusal": "The offline converter must refuse the invalid portable input with a scope-specific actionable diagnostic before publishing any output, leaving the destination unchanged; a healthy in-range source must convert without that diagnostic. Any target application rejection is separately observed, not presumed.",
+    "saved_observations": [
+      "PROPOSED: n distinct occurrence paths share one definition and each resolves the intended sketch/extrusion and 8000 mm³ body at X=60i mm; source identities and references remain unambiguous. Lost or conflated owners fail.",
+      "PROPOSED: save and close, then hash every source, dependency and manifest; compare the saved property/feature-tree and reference inventory with the authored values and report any missing owner, unresolved reference or diagnostic against the healthy source control."
+    ],
+    "reopened_observations": [
+      "PROPOSED: resolve all n occurrence paths and their feature references to the same semantic targets and transforms; compare explicit source-to-target identity mappings rather than requiring identical opaque tokens across formats.",
+      "PROPOSED: after offline conversion, fresh-process reopen against healthy pre/post controls; no missing references, unexpected suppression, repair or rebuild diagnostic; compare source and target owner graph, units, constraints, placements and applicable measurements, not just file presence."
+    ],
+    "driving_edit": [
+      "Change source part width from 40 to 47 mm; all resolved occurrences should reference the same edited feature and each have volume 9400 mm³.",
+      "Suppress the last occurrence and rebuild; its identity stays distinguishable and is marked suppressed while other occurrences and references remain valid."
+    ],
+    "recompute": [
+      "Rebuild the changed document and all dependent documents, record warnings and errors and compare edited semantic values, tree and geometry to the stated predictions and to the healthy control; unexpected diagnostics, missing references or stale output fail."
+    ],
+    "restore": [
+      "Unsuppress the last occurrence and restore width to 40 mm; resolve every original owner-qualified reference again.",
+      "Restore original parameter and suppression states, rebuild and refresh dependent documents, save, close and reopen in a fresh process; original inventory and measurements must return and post-control must remain healthy. Hash the restored outputs and retain any diagnostics."
+    ],
+    "evidence": {
+      "measured": [
+        {
+          "file": "Documentation/Changes/Solidworks/Inspection/Parts/SolidworksPlanePlacement.md",
+          "section": "Principal-plane placement across native timestamps",
+          "claim": "The bounded reader checks source-local unit and part owner identities for qualified principal references, with explicit fallback boundaries."
+        }
+      ],
+      "proposed": [
+        "Identity persistence and mappings across conversion, edits and suppression are proposed semantics; byte-level or token identity is not assumed."
+      ]
+    },
+    "unresolved_questions": [
+      "Which identities are stable within a document, through save/reopen, across conversion, across occurrence copies and through suppression?",
+      "Which authoring and inspection operations expose stable owner-qualified resolution and detect ambiguous or duplicate identities?"
+    ]
+  },
+  "family:document:document-properties": {
+    "status": "unverified",
+    "name": "Document properties",
+    "prerequisites": [
+      "Document-level and configuration-level property ownership plus dependent annotation support.",
+      "A fresh target oracle and healthy source control with separately observable property scopes."
+    ],
+    "setup": [
+      "PROPOSED protocol only: author or obtain a separately controlled source and healthy target-application control in an authorized isolated oracle session; this draft did not run CAD.",
+      "Bind the exact source revision, generator and converter revisions, application build, locale, active configuration, scope, input model and every file SHA-256; label and isolate holdout inputs before deriving rules.",
+      "Use a fresh document; unless a case overrides it, choose millimetres, three decimal display places and 0.05 mm symmetric dimension tolerance; record actual accepted settings and their document owner rather than assuming proposed limits are vendor limits.",
+      "Create a 40×20×10 mm editable part and set a document-level text property named RevisionNote to REV-r, where r is the case number; add a configuration-level property of the same name with value CFG-r. Record both owners, types and values.",
+      "Create a drawing view linked to the part and a note linked explicitly to the document-level RevisionNote; save the part and drawing with their dependency references.",
+      "Save and close every source and its dependencies; capture source feature tree, owner/reference graph, unit and tolerance properties, placement, driving constraints, suppression and diagnostics, and geometry or domain measurements.",
+      "Convert the complete bundle offline on a clean machine with no CAD runtime, vendor kernel, network, donor files, donor bytes, copied captures or fitted template values; compute every output byte from established format knowledge and bind each output hash to its source and exact converter revision.",
+      "In a fresh target process between known-good pre- and post-controls, open without repair, rebuild, record all warnings and feature tree/semantic measurements, and reject the batch if either control fails; keep bounded alpha separate from strict lossless qualification."
+    ],
+    "controls": [
+      {
+        "name": "revision_number",
+        "unit": "integer",
+        "min": 1,
+        "max": 999,
+        "default": 29,
+        "notes": "Proposed research bound, not a verified vendor limit. Used only to build distinct text property values."
+      }
+    ],
+    "examples": [
+      {
+        "id": "properties-17",
+        "values": {
+          "revision_number": 17
+        },
+        "why_distinctive": "Document REV-17 and configuration CFG-17 distinguish property scopes."
+      },
+      {
+        "id": "properties-29",
+        "values": {
+          "revision_number": 29
+        },
+        "why_distinctive": "Different strings and same key exercise exact values and owner lookup."
+      },
+      {
+        "id": "properties-53",
+        "values": {
+          "revision_number": 53
+        },
+        "why_distinctive": "A third text value checks that the value is not a constant or fitted row."
+      }
+    ],
+    "holdout": {
+      "id": "properties-held",
+      "values": {
+        "revision_number": 71
+      },
+      "why_independent": "A separately reserved value outside the example range and not a midpoint."
+    },
+    "invalid": {
+      "id": "properties-invalid",
+      "values": {
+        "revision_number": 0
+      },
+      "why_invalid": "Zero is outside the recipe's revision-number domain; this does not claim the application rejects text REV-0 generally."
+    },
+    "expected_refusal": "The offline converter must refuse the invalid portable input with a scope-specific actionable diagnostic before publishing any output, leaving the destination unchanged; a healthy in-range source must convert without that diagnostic. Any target application rejection is separately observed, not presumed.",
+    "saved_observations": [
+      "PROPOSED: document owner contains RevisionNote=REV-r, configuration owner contains RevisionNote=CFG-r, and the drawing's explicitly document-scoped note resolves REV-r; part volume is 8000 mm³ and the two values must not be conflated.",
+      "PROPOSED: save and close, then hash every source, dependency and manifest; compare the saved property/feature-tree and reference inventory with the authored values and report any missing owner, unresolved reference or diagnostic against the healthy source control."
+    ],
+    "reopened_observations": [
+      "PROPOSED: fresh reopen preserves both owners, key, text type and exact distinct values, drawing reference and linked note; an unresolved property or static substitute fails.",
+      "PROPOSED: after offline conversion, fresh-process reopen against healthy pre/post controls; no missing references, unexpected suppression, repair or rebuild diagnostic; compare source and target owner graph, units, constraints, placements and applicable measurements, not just file presence."
+    ],
+    "driving_edit": [
+      "Change document property to REV-r-EDIT, rebuild and refresh the drawing; the linked note changes accordingly while the configuration value stays CFG-r.",
+      "Suppress the extrusion and refresh the drawing; record suppression and any expected view or annotation diagnostic without deleting or merging property owners."
+    ],
+    "recompute": [
+      "Rebuild the changed document and all dependent documents, record warnings and errors and compare edited semantic values, tree and geometry to the stated predictions and to the healthy control; unexpected diagnostics, missing references or stale output fail."
+    ],
+    "restore": [
+      "Unsuppress the extrusion, restore the document property to REV-r, rebuild and refresh the drawing; both original property values and the linked note return.",
+      "Restore original parameter and suppression states, rebuild and refresh dependent documents, save, close and reopen in a fresh process; original inventory and measurements must return and post-control must remain healthy. Hash the restored outputs and retain any diagnostics."
+    ],
+    "evidence": {
+      "measured": [
+        {
+          "file": "Documentation/Changes/Research/Writers/SolidWorks/Metadata/SolidWorksPartSidecars.md",
+          "section": "Empty document and configuration property sections; Standalone information property table",
+          "claim": "Historical bounded research records empty document and configuration property sections and notes that populated sections and whole-file native verification need separate evidence."
+        }
+      ],
+      "proposed": [
+        "The populated scoped-property, linked-note and editing behaviors are proposed and unverified; historical typed replay is not authority for donor-backed output."
+      ]
+    },
+    "unresolved_questions": [
+      "How do the bounded property-manager readers in PRs 619 and 626 interact with populated document and configuration values, without claiming their current scope covers this recipe?",
+      "What are the exact per-version property-owner, type, resolution-precedence and linked-note semantics, including edits and configuration switching?"
+    ]
+  }
+}

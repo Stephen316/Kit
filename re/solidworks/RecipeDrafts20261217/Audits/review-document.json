@@ -1,0 +1,317 @@
+{
+  "_meta": {
+    "reviewed_file": "/tmp/recipe-drafts/document.draft.json",
+    "inspected_revision": "218701b09e38ac8832d59273a0183dc17b3a5c55",
+    "assignment_revision": "24c199271b374723ea1ac8c442b90b725a9340ca",
+    "status_counts": {
+      "ok": 0,
+      "needs_fix": 8
+    },
+    "review_scope": "Eight scope entries; no CAD capture, conversion, or native measurement performed.",
+    "evidence_checks": [
+      {
+        "scope": "part-document",
+        "file": "re/OfflinePartCorpusReplay/README.md",
+        "result": "Result and Acceptance limits and status substantiate 57 selected SOLIDWORKS inputs, unqualified decode and unverified downstream acceptance."
+      },
+      {
+        "scope": "part-document",
+        "file": "re/MergedDecoderReplay20261204/README.md",
+        "result": "Result and Boundaries and progress substantiate the same inputs, unchanged decoded documents and no new rule."
+      },
+      {
+        "scope": "assembly-document",
+        "file": "re/solidworks/records/AssemblyClosure.md",
+        "result": "Live vendor validation reports four resolved occurrences in SOLIDWORKS 2025; Recursive corpus boundary leaves unsupported histories and mates unqualified. This does not qualify the proposed mated assembly."
+      },
+      {
+        "scope": "document-units",
+        "file": "re/solidworks/WriterResearch/SavedLineBoss/SavedUnitState.md",
+        "result": "The named sections support separate document and optional analysis owners, partial formatter semantics and pending native and held-out checks."
+      },
+      {
+        "scope": "origin-and-primary-planes",
+        "file": "Documentation/Changes/Solidworks/Inspection/Parts/SolidworksPlanePlacement.md",
+        "result": "Verification and Limits support 288 full/design-only reader comparisons across 144 ladder files without centroid mismatches, not fresh native or editable conversion acceptance."
+      },
+      {
+        "scope": "origin-and-primary-planes",
+        "file": "Documentation/Gotchas/Conversion/Solidworks/Readers/OriginOwnerPoseFallback.md",
+        "result": "Actual behavior and Required handling support differing origin and sketch outcomes and synthetic-only rotated-origin evidence."
+      },
+      {
+        "scope": "persistent-identity",
+        "file": "Documentation/Changes/Solidworks/Inspection/Parts/SolidworksPlanePlacement.md",
+        "result": "The opening section supports source-local unit and part owner checks and their fallback boundary, not occurrence identity persistence."
+      },
+      {
+        "scope": "document-properties",
+        "file": "Documentation/Changes/Research/Writers/SolidWorks/Metadata/SolidWorksPartSidecars.md",
+        "result": "The named sections support limited empty-section replay, the need for separate populated-section evidence and pending whole-file native verification."
+      }
+    ],
+    "global_findings": [
+      {
+        "field": "_meta.catalogue_sha256_assignment",
+        "severity": "high",
+        "issue": "The brief supplies only prefix 05dec6e1..., but the draft includes a full assignment digest while its own notes say the full digest was not supplied. Its remaining characters are unsubstantiated.",
+        "suggested_fix": "Use the supplied prefix and explicitly mark the complete digest unknown unless an independently pinned assignment snapshot proves it."
+      },
+      {
+        "field": "setup; observations; driving_edit; recompute; restore",
+        "severity": "high",
+        "issue": "Recipes omit parts of the GenerativeCorpus native inventory, including actual area, bounding box and quantitative comparison tolerances; most do not explicitly require editing the reopened converted target. Capture after source closure also needs a defined fresh source reopen.",
+        "suggested_fix": "Record native body count, volume, area, centre of mass, per-axis bounds, feature types/order and suppression, parameters, diagnostics and exact semantic links after fresh source and target reopen, target edit and restored target reopen. Measure the converted part for drawing scopes; perform the post-control after restoration."
+      },
+      {
+        "field": "invalid; expected_refusal",
+        "severity": "medium",
+        "issue": "All invalid values violate recipe bounds, but no concrete malformed portable fixture is specified. A generator control is not necessarily represented in a source document: REV-0 and negative assembly offsets may be valid native data. A research sampling range alone must not be asserted as a universal converter restriction.",
+        "suggested_fix": "Create a scoped portable-input fixture and representability gate, with an actionable diagnostic and atomic no-output assertion versus a matched healthy fixture; do not treat a valid native document outside a sampling bound as universally invalid. Pre-register and seal holdouts before rule derivation."
+      },
+      {
+        "field": "holdout",
+        "severity": "medium",
+        "issue": "Labels and unseen values do not specify an actual blind split, seed or immutable manifest; no rule generalization has been measured.",
+        "suggested_fix": "Pre-register and seal reproducible sample identities, generator seed and split before analysis; keep holdouts out of derivation, and report any later execution separately."
+      }
+    ],
+    "api_review": "No SOLIDWORKS API member names were found in the draft; no uncited member identified.",
+    "attestation_review": "All eight scopes are unverified, and proposed outcomes are not presented as completed measurements. All eight measured citations were checked in their named sections.",
+    "measurement_basis": "Proposed initial thresholds, not measured acceptance: compare in a common world frame and mm-based units against both independently measured source and analytic prediction. Length, centroid and bounds: absolute 0.000001 mm; area: 0.0001 mm^2; volume: 0.001 mm^3; rotation matrix components: 0.000000001. Confirm the control noise floor and native precision first; predeclare justified alternatives if necessary. Counts, order, ownership links, types, states and normalized strings compare exactly."
+  },
+  "family:document:part-document": {
+    "verdict": "needs_fix",
+    "findings": [
+      {
+        "field": "setup; saved_observations; reopened_observations",
+        "severity": "high",
+        "issue": "The document property has no specified key or value; reopen has no explicit area or bounds and refers to an undeclared measurement tolerance.",
+        "suggested_fix": "Specify and compare the property owner, key, type and distinctive value exactly. Apply the shared proposed measurement thresholds, capture the full native inventory, and explicitly edit/rebuild the converted target and its converted dependencies before restoring and reopening."
+      },
+      {
+        "field": "driving_edit",
+        "severity": "high",
+        "issue": "The edit is not explicitly on the converted target; w+7 exceeds the declared maximum for valid widths greater than 93 mm.",
+        "suggested_fix": "Edit the converted target and observe the edited state before suppression; choose an in-domain edit at boundaries or restrict the edit input range."
+      },
+      {
+        "field": "invalid; expected_refusal; holdout",
+        "severity": "medium",
+        "issue": "The out-of-bounds negative width has no defined converter fixture, and holdout isolation is not reproducible.",
+        "suggested_fix": "Create a scoped portable-input fixture and representability gate, with an actionable diagnostic and atomic no-output assertion versus a matched healthy fixture; do not treat a valid native document outside a sampling bound as universally invalid. Pre-register and seal holdouts before rule derivation."
+      }
+    ],
+    "measurement_definitions": [
+      "Native world-frame measurement: exactly one body; volume 200w mm^3, area 60w+400 mm^2, centroid (w/2,10,5) mm, bounds [(0,0,0),(w,20,10)] mm; use common thresholds.",
+      "After target edit measure volume 200(w+7) mm^3, centroid ((w+7)/2,10,5) mm and corresponding area/bounds. Suppression leaves zero active bodies; restoration returns one body and the original tree and property."
+    ]
+  },
+  "family:document:assembly-document": {
+    "verdict": "needs_fix",
+    "findings": [
+      {
+        "field": "saved_observations; reopened_observations",
+        "severity": "high",
+        "issue": "The examples include overlapping solids at t=17, but there is no defined assembly aggregation, full transform comparison, area, full bounds or measurement tolerance.",
+        "suggested_fix": "Measure per-occurrence geometry and all transforms; define whether native assembly properties sum occurrences or use geometric union, particularly for overlap. Apply the shared proposed measurement thresholds, capture the full native inventory, and explicitly edit/rebuild the converted target and its converted dependencies before restoring and reopening."
+      },
+      {
+        "field": "driving_edit; restore",
+        "severity": "high",
+        "issue": "The component edited is not explicitly the converted dependency, and mate states and restored transforms are not explicitly checked.",
+        "suggested_fix": "Edit the converted component, rebuild the converted assembly and measure before suppression; inspect mates during suppression and after restoring."
+      },
+      {
+        "field": "invalid; expected_refusal; holdout",
+        "severity": "medium",
+        "issue": "Negative X offset is only outside the recipe domain, not intrinsically invalid, and the held-out split is not reproducible.",
+        "suggested_fix": "Create a scoped portable-input fixture and representability gate, with an actionable diagnostic and atomic no-output assertion versus a matched healthy fixture; do not treat a valid native document outside a sampling bound as universally invalid. Pre-register and seal holdouts before rule derivation."
+      }
+    ],
+    "measurement_definitions": [
+      "Read two occurrence transforms: translations (0,0,0) and (t,0,0) mm, identity rotation. Each body has volume 8000 mm^3, area 2800 mm^2, centroids (20,10,5) and (20+t,10,5) mm, bounds [(0,0,0),(40,20,10)] and [(t,0,0),(t+40,20,10)] mm. Compare with common thresholds.",
+      "For independent equal-density occurrence aggregation the total volume is 16000 mm^3 and centroid (20+t/2,10,5) mm; use only if native semantics count overlapping occurrences separately. After depth edit each body is 10400 mm^3, area 3160 mm^2 and centroid z=6.5 mm; suppression leaves one active occurrence."
+    ]
+  },
+  "family:document:drawing-document": {
+    "verdict": "needs_fix",
+    "findings": [
+      {
+        "field": "holdout",
+        "severity": "high",
+        "issue": "Quarter scale is a trivial halving extrapolation of the example ladder 1/2, 1 and 2, notwithstanding the independence claim.",
+        "suggested_fix": "Seal a nontrivially selected unused ratio such as 7/13 before rule derivation."
+      },
+      {
+        "field": "saved_observations; reopened_observations",
+        "severity": "high",
+        "issue": "Paper extents lack a native measurement definition, tolerances and exact reference identity, and the referenced part's physical mass properties are not specified.",
+        "suggested_fix": "Measure projected geometry excluding annotations, sheet centre and scale, exact model-view-dimension links and the converted part's mass properties and feature tree. Apply the shared proposed measurement thresholds, capture the full native inventory, and explicitly edit/rebuild the converted target and its converted dependencies before restoring and reopening."
+      },
+      {
+        "field": "driving_edit; recompute",
+        "severity": "high",
+        "issue": "The referenced part could mean the source rather than the converted target; anticipated empty-view or annotation diagnostics during suppression are not enumerated and conflict with the generic unexpected-diagnostic rule.",
+        "suggested_fix": "Edit and rebuild the converted part and refresh its converted drawing; measure the 47 mm result before suppression and distinguish expected suppression-state observations from genuine diagnostics."
+      },
+      {
+        "field": "invalid; expected_refusal",
+        "severity": "medium",
+        "issue": "Zero scale is outside the domain but lacks a concrete malformed fixture and scoped refusal gate.",
+        "suggested_fix": "Create a scoped portable-input fixture and representability gate, with an actionable diagnostic and atomic no-output assertion versus a matched healthy fixture; do not treat a valid native document outside a sampling bound as universally invalid. Pre-register and seal holdouts before rule derivation."
+      }
+    ],
+    "measurement_definitions": [
+      "Measure sheet dimensions 297 by 210 mm and centre (148.5,105) mm; record scale s as an exact normalized ratio if available. Measure projected geometry bounds excluding annotations: width 40s and height 20s mm, centred on the sheet, using common length tolerance or a predeclared justified display-resolution tolerance.",
+      "Measure referenced converted part: one body, volume 8000 mm^3, area 2800 mm^2, centroid (20,10,5) mm, bounds [(0,0,0),(40,20,10)] mm. After target edit: 9400 mm^3, 3220 mm^2, centroid (23.5,10,5) mm and projected width 47s mm. Compare exact links and common numeric thresholds."
+    ]
+  },
+  "family:document:document-units": {
+    "verdict": "needs_fix",
+    "findings": [
+      {
+        "field": "controls",
+        "severity": "medium",
+        "issue": "The enum control has null min and max and admissible values only in prose, so its domain is not machine-checkable.",
+        "suggested_fix": "Add explicit allowed values mm, in, m and cm; mark numeric bounds not applicable to this enum, and require precision to be an integer from 0 through 8."
+      },
+      {
+        "field": "holdout",
+        "severity": "medium",
+        "issue": "Centimetres are unseen, but precision 5 immediately extrapolates the example sequence 2, 3, 4; the claimed two-factor independence is weak.",
+        "suggested_fix": "Seal an unused non-sequential precision such as 7 with the centimetre unit before analysis."
+      },
+      {
+        "field": "saved_observations; reopened_observations; driving_edit",
+        "severity": "high",
+        "issue": "The rounding policy, internal units, comparison tolerances and target-edit identity are unspecified.",
+        "suggested_fix": "Capture requested and read-back values in metres and display units, actual formatting and precision with locale and observed rounding. Apply the shared proposed measurement thresholds, capture the full native inventory, and explicitly edit/rebuild the converted target and its converted dependencies before restoring and reopening."
+      },
+      {
+        "field": "invalid; expected_refusal",
+        "severity": "medium",
+        "issue": "Precision -1 violates the bound but the malformed portable fixture and scoped refusal are undefined.",
+        "suggested_fix": "Create a scoped portable-input fixture and representability gate, with an actionable diagnostic and atomic no-output assertion versus a matched healthy fixture; do not treat a valid native document outside a sampling bound as universally invalid. Pre-register and seal holdouts before rule derivation."
+      }
+    ],
+    "measurement_definitions": [
+      "Measure physical width 25.4 mm = 0.0254 m, one solid, volume 5080 mm^3, area 1924 mm^2, centroid (12.7,10,5) mm and bounds [(0,0,0),(25.4,20,10)] mm. Compare selected unit and precision exactly and formatted display according to recorded locale and verified rounding policy.",
+      "After target edit measure width 31.75 mm = 0.03175 m, volume 6350 mm^3, area 2305 mm^2, centroid (15.875,10,5) mm and maximum X 31.75 mm; compare with common thresholds, then check suppression and restoration."
+    ]
+  },
+  "family:document:origin-and-primary-planes": {
+    "verdict": "needs_fix",
+    "findings": [
+      {
+        "field": "examples; holdout; setup",
+        "severity": "high",
+        "issue": "Plane and width change together across examples, confounding reference-frame effects with width; the holdout reuses the right plane and varies only width.",
+        "suggested_fix": "Add a same-width three-plane reference swap and independently reserve a different plane-width combination; record plane selection explicitly as a case factor."
+      },
+      {
+        "field": "saved_observations; reopened_observations; driving_edit",
+        "severity": "high",
+        "issue": "Frame, centroid and bounds have no numeric tolerances; the edit is not explicitly on the converted target and w+7 exceeds the declared maximum when w is greater than 93 mm.",
+        "suggested_fix": "Compare native world-frame origin and basis componentwise, handedness, area and bounds with declared tolerances; edit the converted target and choose in-domain boundary edits."
+      },
+      {
+        "field": "invalid; expected_refusal; holdout",
+        "severity": "medium",
+        "issue": "Negative width is out of range but has no concrete portable fixture, and reservation lacks a reproducible blind split.",
+        "suggested_fix": "Create a scoped portable-input fixture and representability gate, with an actionable diagnostic and atomic no-output assertion versus a matched healthy fixture; do not treat a valid native document outside a sampling bound as universally invalid. Pre-register and seal holdouts before rule derivation."
+      }
+    ],
+    "measurement_definitions": [
+      "Read each native local-to-world frame: origin in mm, three unit vectors and determinant sign. Compare target to source with common thresholds; origin must be (0,0,0) mm within 0.000001 mm, unit-vector dot products within 0.000000001 of identity, handedness exact.",
+      "For origin o and basis e1,e2,n measure volume 200w mm^3, area 60w+400 mm^2, centroid o+(w/2)e1+10e2+5n mm. Calculate world-axis bounds by transforming all eight local prism corners; compare against source and prediction with common thresholds, including edited and restored states."
+    ]
+  },
+  "family:document:document-tolerances": {
+    "verdict": "needs_fix",
+    "findings": [
+      {
+        "field": "prerequisites; setup; saved_observations",
+        "severity": "high",
+        "issue": "An explicit dimension override is a prerequisite, but none is created or inspected. The current value alone cannot distinguish inheritance from a copied constant.",
+        "suggested_fix": "Create a second dimension with a distinct explicit tolerance; temporarily change the document default and verify only the inherited dimension changes, then restore both."
+      },
+      {
+        "field": "reopened_observations; driving_edit; recompute",
+        "severity": "high",
+        "issue": "Stored values and geometry have no declared comparison tolerance; the target of the edit and expected suppression diagnostics are ambiguous.",
+        "suggested_fix": "Compare stored magnitude and geometry quantitatively and owner/display exactly. Apply the shared proposed measurement thresholds, capture the full native inventory, and explicitly edit/rebuild the converted target and its converted dependencies before restoring and reopening. Enumerate suppression-state observations separately."
+      },
+      {
+        "field": "invalid; expected_refusal; holdout",
+        "severity": "medium",
+        "issue": "Negative tolerance is outside bounds but lacks a concrete converter fixture and reproducible blind split.",
+        "suggested_fix": "Create a scoped portable-input fixture and representability gate, with an actionable diagnostic and atomic no-output assertion versus a matched healthy fixture; do not treat a valid native document outside a sampling bound as universally invalid. Pre-register and seal holdouts before rule derivation."
+      }
+    ],
+    "measurement_definitions": [
+      "Read document symmetric tolerance magnitude t in mm with absolute tolerance 0.000001 mm; compare precision, type, owner and inherited versus explicit state exactly. In a fixed locale compare formatted nominal/tolerance strings according to the observed rounding policy; changing the default must affect only the inherited dimension.",
+      "Measure one body: volume 8000 mm^3, area 2800 mm^2, centroid (20,10,5) mm, bounds [(0,0,0),(40,20,10)] mm. After width edit: 9400 mm^3, 3220 mm^2, centroid (23.5,10,5) mm and maximum X 47 mm, using common thresholds."
+    ]
+  },
+  "family:document:persistent-identity": {
+    "verdict": "needs_fix",
+    "findings": [
+      {
+        "field": "holdout",
+        "severity": "high",
+        "issue": "The held-out count 7 is a trivial extrapolation of 1, 2, 4: 7 = 2*4-1 and 1+2+4.",
+        "suggested_fix": "Preselect a seeded unused count within 1..10, avoiding simple extension of the ladder, and vary an independently withheld placement or identity pattern; seal the combined holdout."
+      },
+      {
+        "field": "driving_edit; recompute; restore",
+        "severity": "high",
+        "issue": "The instructions explicitly change the source part, which does not prove the converted target is editable. No observation is explicitly required between the edit and suppression.",
+        "suggested_fix": "Edit the converted part dependency, rebuild the converted assembly, compare all occurrence geometry and reference mappings before suppression, then suppress and restore the converted bundle."
+      },
+      {
+        "field": "saved_observations; reopened_observations",
+        "severity": "high",
+        "issue": "The mapping oracle lacks a reproducible resolution observation and transform tolerances; native geometry inventory is incomplete.",
+        "suggested_fix": "Define owner-qualified path resolution, exact occurrence count and suppression state, plus per-instance basis, translation, area, bounds, volume and centroid comparisons. Apply the shared proposed measurement thresholds, capture the full native inventory, and explicitly edit/rebuild the converted target and its converted dependencies before restoring and reopening."
+      },
+      {
+        "field": "invalid; expected_refusal",
+        "severity": "medium",
+        "issue": "Zero occurrences can be valid for an assembly even if outside the recipe; no scoped converter fixture is defined.",
+        "suggested_fix": "Create a scoped portable-input fixture and representability gate, with an actionable diagnostic and atomic no-output assertion versus a matched healthy fixture; do not treat a valid native document outside a sampling bound as universally invalid. Pre-register and seal holdouts before rule derivation."
+      }
+    ],
+    "measurement_definitions": [
+      "Resolve each occurrence path to its owning definition, sketch, extrusion and driving dimension. Compare exact path-to-semantic-target mapping, n distinct occurrence identities, one shared definition and expected suppression; do not require opaque token equality across formats.",
+      "For i=0..n-1 compare translation (60i,0,0) mm and identity basis; body volume 8000 mm^3, area 2800 mm^2, centroid (60i+20,10,5) mm, bounds [(60i,0,0),(60i+40,20,10)] mm. After target edit use volume 9400 mm^3, area 3220 mm^2, centroid (60i+23.5,10,5) mm and max X 60i+47 mm, using common thresholds."
+    ]
+  },
+  "family:document:document-properties": {
+    "verdict": "needs_fix",
+    "findings": [
+      {
+        "field": "driving_edit; recompute; restore",
+        "severity": "high",
+        "issue": "The property edit is not explicitly performed on the converted part and refreshed in the converted drawing; suppression-state view diagnostics are undefined.",
+        "suggested_fix": "Change the reopened converted part, refresh its converted drawing and verify both owners and the note before suppression. Record suppression separately and restore before fresh reopen."
+      },
+      {
+        "field": "saved_observations; reopened_observations",
+        "severity": "high",
+        "issue": "The property oracle lacks an exact active configuration identifier, repeatable readback and numeric geometry tolerances; it does not distinguish the stored note link from resolved display.",
+        "suggested_fix": "Record active configuration and owner-qualified key, exact type and strings, stored note-link expression and resolved display independently. Apply the shared proposed measurement thresholds, capture the full native inventory, and explicitly edit/rebuild the converted target and its converted dependencies before restoring and reopening."
+      },
+      {
+        "field": "invalid; expected_refusal; holdout",
+        "severity": "medium",
+        "issue": "REV-0 can be an ordinary text value and the generator's numeric parameter need not be a converter input; no blind manifest is specified.",
+        "suggested_fix": "Create a scoped portable-input fixture and representability gate, with an actionable diagnostic and atomic no-output assertion versus a matched healthy fixture; do not treat a valid native document outside a sampling bound as universally invalid. Pre-register and seal holdouts before rule derivation."
+      }
+    ],
+    "measurement_definitions": [
+      "For the named configuration compare document owner/key/type/value RevisionNote/text/REV-r and configuration owner/key/type/value RevisionNote/text/CFG-r exactly, as well as the stored note-link expression and separately resolved display REV-r. After edit the document value and display become REV-r-EDIT while CFG-r remains unchanged.",
+      "Measure the converted part as one body with volume 8000 mm^3, area 2800 mm^2, centroid (20,10,5) mm and bounds [(0,0,0),(40,20,10)] mm. Apply common numeric thresholds; record feature and reference states through suppression and restored fresh reopen."
+    ]
+  }
+}

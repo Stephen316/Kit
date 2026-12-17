@@ -1,0 +1,1639 @@
+{
+  "_meta": {
+    "family": "configuration",
+    "inspected_revision": "218701b09e38ac8832d59273a0183dc17b3a5c55",
+    "assignment_revision": "24c199271b374723ea1ac8c442b90b725a9340ca",
+    "catalogue_sha256_live": "4df47bdadbf583e8507d2746b4ffdc9e248d43116b1a74cb9c2fd74aae1448b1",
+    "catalogue_sha256_assignment": "05dec6e1bb0fd57097ed8fb051831a7989c2b5d891ea833e212cbdf85dadf83a",
+    "generated_by": "Worker 3 configuration recipe-draft author",
+    "notes": [
+      "Family and subfeature both declare family:document and family:state; the flattened prerequisites deliberately repeat both.",
+      "The six catalogue options parent, expression, units, external workbook, update scope and dependency cycle are research axes, not claims that every scope accepts every combination.",
+      "Local live-scope-links snapshot records PR200's configuration bounded decode and PR258's equation bounded write claims; open states were supplied by the coordinator and not refreshed over the network.",
+      "No exact configuration IDs occur in FeatureRecipeSpecs.json; the sheetflatten flat-pattern recipe incidentally uses a derived configuration but has a different ID.",
+      "No CAD session, capture, conversion, runtime test, sample source/output hash, or target acceptance was performed for these drafts.",
+      "Unresolved discrepancy: the supplied assignment digest 05dec6e1bb0fd57097ed8fb051831a7989c2b5d891ea833e212cbdf85dadf83a does not match the catalogue bytes: at both assignment revision 24c199271b374723ea1ac8c442b90b725a9340ca and inspected revision 218701b09e38ac8832d59273a0183dc17b3a5c55, SHA-256 is 4df47bdadbf583e8507d2746b4ffdc9e248d43116b1a74cb9c2fd74aae1448b1; the two files are byte-identical. The origin of the supplied digest remains unknown.",
+      "Holdout selections are predetermined proposals reserved in full from rule inference, not evidence of generalization or independent native captures. For each numeric scope/control the recorded selection uses the first eight hex digits of SHA-256 of configuration-holdout-v2:<scope suffix>:<control label>, modulo the length of the ordered candidate list: base/width/lower = [24,25,26,28,29,30,32,34,35,36,38,39,40,41,42]; variant = [58,59,60,61,62,63,65,66,67,68,69,70,72,74,75,76,77,78,79,81,82,83,84,85,86,87,88]; upper = [72,73,74,75,76,77,78,80,81,82,83,84,85,86,87,88]; divisor = [3,4,7]; sample = [7,8]. Controls are labelled base, variant, width, lower, upper, divisor and sample respectively. This is deterministic allocation, not a random native capture."
+    ],
+    "revision_log": {
+      "review_file": "/tmp/swarm-out/review-configuration.json",
+      "family:configuration:configuration": {
+        "findings": [
+          {
+            "field": "holdout",
+            "issue": "Width 49 mm is a simple half-step extrapolation from examples: 49 = 43 + (43 − 31)/2; it is beyond every example. Different and not a midpoint does not establish the requested nontrivial independence.",
+            "disposition": "addressed",
+            "action": "Choose a seeded legal width inside the example span, different from every example and pairwise midpoint, and reserve the whole case from inference."
+          },
+          {
+            "field": "saved_observations/reopened_observations",
+            "issue": "The recipe requests recorded geometry tolerances but supplies no numerical tolerance or comparison rule, so the proposed observations are not reproducible pass/fail checks.",
+            "disposition": "addressed",
+            "action": "Specify native quantities, units and explicit absolute/relative tolerances, calibrated against repeated healthy controls, and exact comparisons for discrete state."
+          },
+          {
+            "field": "invalid/expected_refusal",
+            "issue": "The negative case adds a malformed reference or graph to values, but setup never constructs that invalid source or converter input. Therefore the stated rejection and unchanged output are not exercisable as written.",
+            "disposition": "addressed",
+            "action": "Define the actual input schema, injection or fixture construction, operation expected to refuse, failure status and diagnostic; compare an otherwise identical valid input and verify the destination is unchanged. Distinguish authoring refusal from converter refusal."
+          },
+          {
+            "field": "controls/driving_edit",
+            "issue": "A +5 mm driving edit can exceed the declared maximum for a legal initial width; the allowed edited-state domain is unspecified.",
+            "disposition": "addressed",
+            "action": "Require initial values to leave 5 mm headroom, explicitly extend the edited-state domain, or select a bounded signed edit."
+          },
+          {
+            "field": "invalid",
+            "issue": "variant_reference is not a declared control or connected to an authored active-reference input; the missing configuration fixture is not defined.",
+            "disposition": "addressed",
+            "action": "Construct or inject an unresolved active reference into a concrete input, or use a stated out-of-range control and identify which layer refuses it."
+          },
+          {
+            "field": "controls",
+            "issue": "variant_width is described as distinct from base_width, but the ranges overlap and the inequality is not enforced.",
+            "disposition": "addressed",
+            "action": "Declare and validate base_width != variant_width for valid cases and edits."
+          }
+        ]
+      },
+      "family:configuration:derived-configuration": {
+        "findings": [
+          {
+            "field": "holdout",
+            "issue": "Width 49 mm is a simple half-step extrapolation from examples: 49 = 43 + (43 − 31)/2; it is beyond every example. Different and not a midpoint does not establish the requested nontrivial independence.",
+            "disposition": "addressed",
+            "action": "Choose a seeded legal width inside the example span, different from every example and pairwise midpoint, and reserve the whole case from inference."
+          },
+          {
+            "field": "saved_observations/reopened_observations",
+            "issue": "The recipe requests recorded geometry tolerances but supplies no numerical tolerance or comparison rule, so the proposed observations are not reproducible pass/fail checks.",
+            "disposition": "addressed",
+            "action": "Specify native quantities, units and explicit absolute/relative tolerances, calibrated against repeated healthy controls, and exact comparisons for discrete state."
+          },
+          {
+            "field": "invalid/expected_refusal",
+            "issue": "The negative case adds a malformed reference or graph to values, but setup never constructs that invalid source or converter input. Therefore the stated rejection and unchanged output are not exercisable as written.",
+            "disposition": "addressed",
+            "action": "Define the actual input schema, injection or fixture construction, operation expected to refuse, failure status and diagnostic; compare an otherwise identical valid input and verify the destination is unchanged. Distinguish authoring refusal from converter refusal."
+          },
+          {
+            "field": "controls/driving_edit",
+            "issue": "A +5 mm driving edit can exceed the declared maximum for a legal initial width; the allowed edited-state domain is unspecified.",
+            "disposition": "addressed",
+            "action": "Require initial values to leave 5 mm headroom, explicitly extend the edited-state domain, or select a bounded signed edit."
+          },
+          {
+            "field": "driving_edit/recompute",
+            "issue": "Inheritance and override indicators are unspecified, and the generic cut probe requires other configurations to remain unchanged despite possible inherited suppression.",
+            "disposition": "addressed",
+            "action": "Capture the native parent/override indicators; edit parent depth and child width separately, rebuild and compare source and output in each configuration. Test inherited cut propagation separately rather than assuming isolation."
+          }
+        ]
+      },
+      "family:configuration:design-table": {
+        "findings": [
+          {
+            "field": "holdout",
+            "issue": "Width 49 mm is a simple half-step extrapolation from examples: 49 = 43 + (43 − 31)/2; it is beyond every example. Different and not a midpoint does not establish the requested nontrivial independence.",
+            "disposition": "addressed",
+            "action": "Choose a seeded legal width inside the example span, different from every example and pairwise midpoint, and reserve the whole case from inference."
+          },
+          {
+            "field": "saved_observations/reopened_observations",
+            "issue": "The recipe requests recorded geometry tolerances but supplies no numerical tolerance or comparison rule, so the proposed observations are not reproducible pass/fail checks.",
+            "disposition": "addressed",
+            "action": "Specify native quantities, units and explicit absolute/relative tolerances, calibrated against repeated healthy controls, and exact comparisons for discrete state."
+          },
+          {
+            "field": "invalid/expected_refusal",
+            "issue": "The negative case adds a malformed reference or graph to values, but setup never constructs that invalid source or converter input. Therefore the stated rejection and unchanged output are not exercisable as written.",
+            "disposition": "addressed",
+            "action": "Define the actual input schema, injection or fixture construction, operation expected to refuse, failure status and diagnostic; compare an otherwise identical valid input and verify the destination is unchanged. Distinguish authoring refusal from converter refusal."
+          },
+          {
+            "field": "controls/driving_edit",
+            "issue": "A +5 mm driving edit can exceed the declared maximum for a legal initial width; the allowed edited-state domain is unspecified.",
+            "disposition": "addressed",
+            "action": "Require initial values to leave 5 mm headroom, explicitly extend the edited-state domain, or select a bounded signed edit."
+          },
+          {
+            "field": "invalid/expected_refusal",
+            "issue": "A missing workbook is not established as an intrinsically invalid native part; cached values may still open. Fixture removal order and a converter live-link preservation contract are absent.",
+            "disposition": "addressed",
+            "action": "Save and hash a valid linked part/workbook; create healthy and negative copies and remove only the required workbook from the latter. Define and check the converter missing-dependency refusal separately from native application behavior."
+          },
+          {
+            "field": "driving_edit/restore",
+            "issue": "The workbook edited after reopening is not explicitly an output-side copy; editing the sole source workbook compromises comparison.",
+            "disposition": "addressed",
+            "action": "Use separate source and output workbooks, record hashes and resolved links, edit the output copy only, restore its cell, and verify the original source is unchanged."
+          }
+        ]
+      },
+      "family:configuration:configuration-table": {
+        "findings": [
+          {
+            "field": "holdout",
+            "issue": "Width 49 mm is a simple half-step extrapolation from examples: 49 = 43 + (43 − 31)/2; it is beyond every example. Different and not a midpoint does not establish the requested nontrivial independence.",
+            "disposition": "addressed",
+            "action": "Choose a seeded legal width inside the example span, different from every example and pairwise midpoint, and reserve the whole case from inference."
+          },
+          {
+            "field": "saved_observations/reopened_observations",
+            "issue": "The recipe requests recorded geometry tolerances but supplies no numerical tolerance or comparison rule, so the proposed observations are not reproducible pass/fail checks.",
+            "disposition": "addressed",
+            "action": "Specify native quantities, units and explicit absolute/relative tolerances, calibrated against repeated healthy controls, and exact comparisons for discrete state."
+          },
+          {
+            "field": "invalid/expected_refusal",
+            "issue": "The negative case adds a malformed reference or graph to values, but setup never constructs that invalid source or converter input. Therefore the stated rejection and unchanged output are not exercisable as written.",
+            "disposition": "addressed",
+            "action": "Define the actual input schema, injection or fixture construction, operation expected to refuse, failure status and diagnostic; compare an otherwise identical valid input and verify the destination is unchanged. Distinguish authoring refusal from converter refusal."
+          },
+          {
+            "field": "controls/driving_edit",
+            "issue": "A +5 mm driving edit can exceed the declared maximum for a legal initial width; the allowed edited-state domain is unspecified.",
+            "disposition": "addressed",
+            "action": "Require initial values to leave 5 mm headroom, explicitly extend the edited-state domain, or select a bounded signed edit."
+          },
+          {
+            "field": "saved_observations/reopened_observations",
+            "issue": "Visible table rows alone do not distinguish a separately persisted table object from a reconstructed editing view, although the draft asks which exists.",
+            "disposition": "addressed",
+            "action": "Test the visible mapping and live edit, and leave separate-object persistence unresolved unless a specific native observation can prove it."
+          }
+        ]
+      },
+      "family:configuration:global-variable": {
+        "findings": [
+          {
+            "field": "holdout",
+            "issue": "Width 49 mm is a simple half-step extrapolation from examples: 49 = 43 + (43 − 31)/2; it is beyond every example. Different and not a midpoint does not establish the requested nontrivial independence.",
+            "disposition": "addressed",
+            "action": "Choose a seeded legal width inside the example span, different from every example and pairwise midpoint, and reserve the whole case from inference."
+          },
+          {
+            "field": "saved_observations/reopened_observations",
+            "issue": "The recipe requests recorded geometry tolerances but supplies no numerical tolerance or comparison rule, so the proposed observations are not reproducible pass/fail checks.",
+            "disposition": "addressed",
+            "action": "Specify native quantities, units and explicit absolute/relative tolerances, calibrated against repeated healthy controls, and exact comparisons for discrete state."
+          },
+          {
+            "field": "invalid/expected_refusal",
+            "issue": "The negative case adds a malformed reference or graph to values, but setup never constructs that invalid source or converter input. Therefore the stated rejection and unchanged output are not exercisable as written.",
+            "disposition": "addressed",
+            "action": "Define the actual input schema, injection or fixture construction, operation expected to refuse, failure status and diagnostic; compare an otherwise identical valid input and verify the destination is unchanged. Distinguish authoring refusal from converter refusal."
+          },
+          {
+            "field": "controls/driving_edit",
+            "issue": "A +5 mm driving edit can exceed the declared maximum for a legal initial width; the allowed edited-state domain is unspecified.",
+            "disposition": "addressed",
+            "action": "Require initial values to leave 5 mm headroom, explicitly extend the edited-state domain, or select a bounded signed edit."
+          },
+          {
+            "field": "reopened_observations",
+            "issue": "The variable owner and binding are not tied to a concrete native inspection surface or exact expression/unit comparisons.",
+            "disposition": "addressed",
+            "action": "Record the variable editor row, expression text and unit, dependent dimension expression and their identities before/after reopen, then edit the variable and rebuild."
+          }
+        ]
+      },
+      "family:configuration:equation": {
+        "findings": [
+          {
+            "field": "holdout",
+            "issue": "Width 49 mm is a simple half-step extrapolation from examples: 49 = 43 + (43 − 31)/2; it is beyond every example. Different and not a midpoint does not establish the requested nontrivial independence.",
+            "disposition": "addressed",
+            "action": "Choose a seeded legal width inside the example span, different from every example and pairwise midpoint, and reserve the whole case from inference."
+          },
+          {
+            "field": "saved_observations/reopened_observations",
+            "issue": "The recipe requests recorded geometry tolerances but supplies no numerical tolerance or comparison rule, so the proposed observations are not reproducible pass/fail checks.",
+            "disposition": "addressed",
+            "action": "Specify native quantities, units and explicit absolute/relative tolerances, calibrated against repeated healthy controls, and exact comparisons for discrete state."
+          },
+          {
+            "field": "invalid/expected_refusal",
+            "issue": "The negative case adds a malformed reference or graph to values, but setup never constructs that invalid source or converter input. Therefore the stated rejection and unchanged output are not exercisable as written.",
+            "disposition": "addressed",
+            "action": "Define the actual input schema, injection or fixture construction, operation expected to refuse, failure status and diagnostic; compare an otherwise identical valid input and verify the destination is unchanged. Distinguish authoring refusal from converter refusal."
+          },
+          {
+            "field": "controls/driving_edit",
+            "issue": "A +5 mm driving edit can exceed the declared maximum for a legal initial width; the allowed edited-state domain is unspecified.",
+            "disposition": "addressed",
+            "action": "Require initial values to leave 5 mm headroom, explicitly extend the edited-state domain, or select a bounded signed edit."
+          },
+          {
+            "field": "holdout",
+            "issue": "Holdout divisor 7 is a half-step extrapolation beyond examples 2, 4, 6.",
+            "disposition": "addressed",
+            "action": "Choose an independently selected legal integer distinct from the examples and their pairwise midpoints, or revise examples/domain."
+          },
+          {
+            "field": "controls",
+            "issue": "The divisor is described as integer, but min/max do not alone enforce integrality.",
+            "disposition": "addressed",
+            "action": "Explicitly validate an integer divisor in {2,3,4,5,6,7,8}."
+          }
+        ]
+      },
+      "family:configuration:dimension-link": {
+        "findings": [
+          {
+            "field": "holdout",
+            "issue": "Width 49 mm is a simple half-step extrapolation from examples: 49 = 43 + (43 − 31)/2; it is beyond every example. Different and not a midpoint does not establish the requested nontrivial independence.",
+            "disposition": "addressed",
+            "action": "Choose a seeded legal width inside the example span, different from every example and pairwise midpoint, and reserve the whole case from inference."
+          },
+          {
+            "field": "saved_observations/reopened_observations",
+            "issue": "The recipe requests recorded geometry tolerances but supplies no numerical tolerance or comparison rule, so the proposed observations are not reproducible pass/fail checks.",
+            "disposition": "addressed",
+            "action": "Specify native quantities, units and explicit absolute/relative tolerances, calibrated against repeated healthy controls, and exact comparisons for discrete state."
+          },
+          {
+            "field": "invalid/expected_refusal",
+            "issue": "The negative case adds a malformed reference or graph to values, but setup never constructs that invalid source or converter input. Therefore the stated rejection and unchanged output are not exercisable as written.",
+            "disposition": "addressed",
+            "action": "Define the actual input schema, injection or fixture construction, operation expected to refuse, failure status and diagnostic; compare an otherwise identical valid input and verify the destination is unchanged. Distinguish authoring refusal from converter refusal."
+          },
+          {
+            "field": "controls/driving_edit",
+            "issue": "A +5 mm driving edit can exceed the declared maximum for a legal initial width; the allowed edited-state domain is unspecified.",
+            "disposition": "addressed",
+            "action": "Require initial values to leave 5 mm headroom, explicitly extend the edited-state domain, or select a bounded signed edit."
+          },
+          {
+            "field": "reopened_observations",
+            "issue": "The draft does not name a native observation that distinguishes a linked group from two independently equal dimensions.",
+            "disposition": "addressed",
+            "action": "Capture the group name and member names in the native link editor or available equivalent and edit each member separately to verify the other follows."
+          }
+        ]
+      },
+      "family:configuration:configuration-specific-parameter": {
+        "findings": [
+          {
+            "field": "holdout",
+            "issue": "Width 49 mm is a simple half-step extrapolation from examples: 49 = 43 + (43 − 31)/2; it is beyond every example. Different and not a midpoint does not establish the requested nontrivial independence.",
+            "disposition": "addressed",
+            "action": "Choose a seeded legal width inside the example span, different from every example and pairwise midpoint, and reserve the whole case from inference."
+          },
+          {
+            "field": "saved_observations/reopened_observations",
+            "issue": "The recipe requests recorded geometry tolerances but supplies no numerical tolerance or comparison rule, so the proposed observations are not reproducible pass/fail checks.",
+            "disposition": "addressed",
+            "action": "Specify native quantities, units and explicit absolute/relative tolerances, calibrated against repeated healthy controls, and exact comparisons for discrete state."
+          },
+          {
+            "field": "invalid/expected_refusal",
+            "issue": "The negative case adds a malformed reference or graph to values, but setup never constructs that invalid source or converter input. Therefore the stated rejection and unchanged output are not exercisable as written.",
+            "disposition": "addressed",
+            "action": "Define the actual input schema, injection or fixture construction, operation expected to refuse, failure status and diagnostic; compare an otherwise identical valid input and verify the destination is unchanged. Distinguish authoring refusal from converter refusal."
+          },
+          {
+            "field": "controls/driving_edit",
+            "issue": "A +5 mm driving edit can exceed the declared maximum for a legal initial width; the allowed edited-state domain is unspecified.",
+            "disposition": "addressed",
+            "action": "Require initial values to leave 5 mm headroom, explicitly extend the edited-state domain, or select a bounded signed edit."
+          },
+          {
+            "field": "controls",
+            "issue": "The width ranges overlap although the notes require distinct values, potentially hiding an incorrect global edit.",
+            "disposition": "addressed",
+            "action": "Enforce base_width != variant_width for every valid case and ensure the edited values stay observably distinct."
+          }
+        ]
+      },
+      "family:configuration:configuration-specific-suppression": {
+        "findings": [
+          {
+            "field": "holdout",
+            "issue": "Width 49 mm is a simple half-step extrapolation from examples: 49 = 43 + (43 − 31)/2; it is beyond every example. Different and not a midpoint does not establish the requested nontrivial independence.",
+            "disposition": "addressed",
+            "action": "Choose a seeded legal width inside the example span, different from every example and pairwise midpoint, and reserve the whole case from inference."
+          },
+          {
+            "field": "saved_observations/reopened_observations",
+            "issue": "The recipe requests recorded geometry tolerances but supplies no numerical tolerance or comparison rule, so the proposed observations are not reproducible pass/fail checks.",
+            "disposition": "addressed",
+            "action": "Specify native quantities, units and explicit absolute/relative tolerances, calibrated against repeated healthy controls, and exact comparisons for discrete state."
+          },
+          {
+            "field": "controls/invalid/expected_refusal",
+            "issue": "Mask 4 is outside 0–3, but suppression_mask is an abstract recipe parameter, not an identified native or converter input, so the layer expected to reject it is unclear.",
+            "disposition": "addressed",
+            "action": "Validate integer mask 4 at the generator input before authoring, record status/diagnostic and unchanged destination against a healthy mask. Test converter refusal only with a concrete invalid native or neutral representation."
+          },
+          {
+            "field": "controls",
+            "issue": "Bitmask min/max alone also allow noninteger values.",
+            "disposition": "addressed",
+            "action": "Declare and validate exactly the integer domain {0,1,2,3}, with bit meanings."
+          }
+        ]
+      },
+      "family:configuration:design-study": {
+        "findings": [
+          {
+            "field": "holdout",
+            "issue": "Width 49 mm is a simple half-step extrapolation from examples: 49 = 43 + (43 − 31)/2; it is beyond every example. Different and not a midpoint does not establish the requested nontrivial independence.",
+            "disposition": "addressed",
+            "action": "Choose a seeded legal width inside the example span, different from every example and pairwise midpoint, and reserve the whole case from inference."
+          },
+          {
+            "field": "saved_observations/reopened_observations",
+            "issue": "The recipe requests recorded geometry tolerances but supplies no numerical tolerance or comparison rule, so the proposed observations are not reproducible pass/fail checks.",
+            "disposition": "addressed",
+            "action": "Specify native quantities, units and explicit absolute/relative tolerances, calibrated against repeated healthy controls, and exact comparisons for discrete state."
+          },
+          {
+            "field": "holdout",
+            "issue": "sample_count 5 trivially continues example counts 2, 3, 4, and lower_width 49 is a half-step extrapolation.",
+            "disposition": "addressed",
+            "action": "Select independently seeded legal values not equal to an example, pairwise midpoint or trivial continuation; change examples/domain if required."
+          },
+          {
+            "field": "driving_edit/recompute",
+            "issue": "The driving edit runs the study immediately, yet recompute asks to observe stale results before that run. Baseline sample results are also requested without first running a baseline study.",
+            "disposition": "addressed",
+            "action": "Run and record a baseline; edit the bound; capture stale status before rerunning; run and compare all samples and optimum; restore and rerun or explicitly record stale state."
+          },
+          {
+            "field": "controls/driving_edit",
+            "issue": "sample_count lacks an enforced integer domain and lower_width+2 can exceed the maximum 60 mm.",
+            "disposition": "addressed",
+            "action": "Validate integer count 2–10 and leave 2 mm edit headroom or declare the edited-state domain."
+          },
+          {
+            "field": "expected_refusal",
+            "issue": "The inverted interval also violates both independent width bounds, so a generic out-of-range diagnostic does not demonstrate the ordering check.",
+            "disposition": "addressed",
+            "action": "Use separate overlapping individual ranges and lower>upper to isolate interval ordering, or explicitly accept and identify individual-bound rejection."
+          }
+        ]
+      },
+      "_meta": {
+        "findings": [
+          {
+            "field": "catalogue_sha256_assignment",
+            "issue": "The draft asserts a complete assignment catalogue SHA-256 although the supplied brief gives only 05dec6e1... and the draft's own notes say the full digest was not supplied. Its suffix is unsupported by the reviewed inputs.",
+            "disposition": "rejected",
+            "reason": "The full digest was supplied in the assignment. Directly hashing FeaturePlan.json at both revisions returns 4df47bda…, not the supplied 05dec6e1…; retain both full digests and record the mismatch as unresolved rather than claiming the full assignment digest is unavailable."
+          }
+        ]
+      }
+    }
+  },
+  "family:configuration:configuration": {
+    "status": "unverified",
+    "name": "Configuration",
+    "prerequisites": [
+      "family:document",
+      "family:state",
+      "family:document",
+      "family:state"
+    ],
+    "setup": [
+      "Proposed future capture only: create a new part and fully constrained rectangle on the Front plane, lower-left corner at the origin, width W along X and fixed height 19 mm along Y. Make a blind boss of depth D along positive Z.",
+      "Add a 2 mm radius through-all circular cut centered at (W/2,9.5 mm), constrained to the rectangle center; suppress it unless the scope says otherwise. Preserve plane, origin, constraints, dimensions, feature order, owner and reference identities.",
+      "Create separate independent configurations Base and Variant, with W=base_width and W=variant_width respectively, D=11 mm, and the cut suppressed in both. Activate Base.",
+      "Use an independently authored healthy target control before and after each fresh-process candidate; save the authored source and close before hashing. Record creator revision, application build, unit expressions, identities, tree, diagnostics and source hash.",
+      "Convert on a clean offline machine without CAD runtime, vendor kernel, network or donor bytes; hash output and all explicit external inputs, record exact revisions and declared scope. Refuse unsupported dependencies rather than silently bake or drop them.",
+      "Proposed preflight: validate all controls against declared domains before authoring, and refuse invalid recipe-input fixtures as described; no native API or converter behavior is assumed. A future harness must implement this recipe input and validator; until then mark negative cases blocked.",
+      "Valid cases require base_width != variant_width, initial variant_width <= 115 mm, and variant_width+5 != base_width; validate before authoring so the edit stays in range and visibly distinct.",
+      "For the proposed recipe-input fixtures, values contains the declared controls plus the named reference or expression field; configuration_names, dimension_owners, variables and group_members, when present, define the corresponding owner registry. The future harness must validate that object before using its fields to author the model; it must not pass synthetic JSON off as a native CAD part."
+    ],
+    "controls": [
+      {
+        "name": "base_width",
+        "unit": "mm",
+        "min": 20,
+        "max": 100,
+        "default": 31,
+        "notes": "Proposed Base width."
+      },
+      {
+        "name": "variant_width",
+        "unit": "mm",
+        "min": 25,
+        "max": 120,
+        "default": 71,
+        "notes": "Proposed Variant width, distinct from Base."
+      }
+    ],
+    "examples": [
+      {
+        "id": "case-1",
+        "values": {
+          "base_width": 23,
+          "variant_width": 57
+        },
+        "why_distinctive": "Low-end width and first state combination."
+      },
+      {
+        "id": "case-2",
+        "values": {
+          "base_width": 31,
+          "variant_width": 71
+        },
+        "why_distinctive": "Intermediate widths and a distinct state combination."
+      },
+      {
+        "id": "case-3",
+        "values": {
+          "base_width": 43,
+          "variant_width": 89
+        },
+        "why_distinctive": "Larger unequal values exercise another magnitude or state."
+      }
+    ],
+    "holdout": {
+      "id": "holdout-1",
+      "values": {
+        "base_width": 29,
+        "variant_width": 72
+      },
+      "why_independent": "Deterministically allocated from the recorded per-scope hash and reserved in its entirety from inference; each numeric value differs from example values and pairwise midpoints. This proposed control is not a measured holdout or proof of generalization."
+    },
+    "invalid": {
+      "id": "invalid-1",
+      "values": {
+        "base_width": 31,
+        "variant_width": 71,
+        "variant_reference": "MissingConfig"
+      },
+      "why_invalid": "The active configuration reference has no matching configuration owner. Proposed executable preflight fixture: Use JSON {\"values\":{\"base_width\":31,\"variant_width\":71,\"variant_reference\":\"Variant\"},\"configuration_names\":[\"Base\",\"Variant\"]}; set values.variant_reference to \"MissingConfig\". Validate that the active reference is a member of configuration_names. Start with the healthy fixture, change only the named field(s) to invalid.values, and run the proposed recipe-input validator before any CAD authoring or conversion. This JSON is an explicit future harness input, not a claim that such a validator already exists."
+    },
+    "expected_refusal": "Proposed recipe-input validation must return a non-success status and a diagnostic identifying the bad field and violated rule before any authoring or conversion, with no output created or existing destination bytes changed (hash before and after). The otherwise identical healthy fixture must pass preflight and proceed to its native healthy control; if the validator or native authoring is unavailable, mark this case blocked, not passed. This does not claim a native-app or converter refusal.",
+    "saved_observations": [
+      "Proposed: save source, then inspect scope-specific owner, references, expression, configuration states and tree order; record reported values in display units and internal metres.",
+      "Proposed: at baseline measure solid-body count (count, exactly 1); W and D, each bounding-box min/max and center-of-mass component (mm; absolute error <= max(0.000001 mm, 1e-8 times absolute expected component)); and volume (mm³; absolute error <= max(0.00001 mm³, 1e-8 times absolute expected volume)). Record internal metres and m³, display units, application build, measurement method and diagnostics. Compare to independent source and analytic predictions, not output to itself. Proposed thresholds must first be calibrated against repeated healthy native controls; if controls exceed them, investigate and predeclare justified tolerances before evaluating candidates, never silently widen post hoc.",
+      "Proposed: Base and Variant are listed with their widths; Base is active and has volume 209*base_width mm³, Variant 209*variant_width mm³.",
+      "Proposed geometry: bounding box (0,0,0) to (W,19,D) mm, center (W/2,9.5,D/2) mm. Volume is 19*W*D mm³ with the centered cut suppressed or (19*W-4*pi)*D mm³ active; use the current configuration's W and D, the measurement tolerances above, and verify the centered geometry was actually authored.",
+      "Record active marker and width in mm for Base and Variant; switch Base → inactive Variant → Base. With D=11 mm and the cut suppressed, volume is 209W mm³, center is (W/2,9.5,5.5) mm; after a Variant-only +5 mm edit its volume increases by 1045 mm³ and Base is unchanged."
+    ],
+    "reopened_observations": [
+      "Proposed: between healthy pre- and post-controls, open output in a fresh target-application process without repair; record errors, tree, owners, constraints, units, configuration states and scope-specific values.",
+      "Proposed: use the same numerical length and volume tolerances and exact body count as saved_observations; measure each applicable configuration against the independently measured source and formulas at baseline, post-edit/rebuild, and restored save/reopen. Compare feature names, types, order, owner/reference identities, active and suppression states, units and load/rebuild diagnostics exactly; missing nodes, baked dependencies or any mismatch fail. Check healthy controls before and after; discard the batch if either fails.",
+      "Proposed: Select the previously inactive Variant and check the active marker, name, width, tree and volume change; simply reselecting Base is not a switching test.",
+      "Record active marker and width in mm for Base and Variant; switch Base → inactive Variant → Base. With D=11 mm and the cut suppressed, volume is 209W mm³, center is (W/2,9.5,5.5) mm; after a Variant-only +5 mm edit its volume increases by 1045 mm³ and Base is unchanged.",
+      "Proposed: switch Base to the previously inactive Variant and back to Base; compare markers, names, widths in mm and volumes in mm³ using the stated tolerances. Selecting the already-active state alone is not evidence of switching."
+    ],
+    "driving_edit": [
+      "Increase Variant width by 5 mm using its configuration-specific scope; leave Base unchanged.",
+      "First rebuild and record the primary edit and scope-specific measurements. Then, as a separate probe, toggle the centered cut in one declared configuration, rebuild and measure it, and restore the cut to its post-primary-edit state; check other configurations are unchanged."
+    ],
+    "recompute": [
+      "Variant volume should increase by 1045 mm³ while Base volume is unchanged.",
+      "Rebuild the active configuration, capture errors, expressions and the full feature tree; switch to each other configuration and rebuild it too.",
+      "Compare scope-specific formulas at the recorded primary-edit state before the separate cut probe. For that probe, verify cut toggle changes volume by 4*pi*D mm³ without changing the bounding box or centered mass location; an unexpected diagnostic, stale value or missing owner fails."
+    ],
+    "restore": [
+      "Restore Variant width and Base as the active configuration.",
+      "Restore every edited input, state and original cut suppression; rebuild, switch through configurations, save, close and reopen.",
+      "Compare restored parameters, live references, tree, volume, center of mass and diagnostics with baseline; verify the post-control is healthy and invalidate the batch if either control failed."
+    ],
+    "evidence": {
+      "measured": [
+        {
+          "file": "Documentation/Gotchas/Conversion/Solidworks/ActiveConfigurationControl.md",
+          "section": "Selecting an already active configuration does not verify switching",
+          "claim": "The checked-in gotcha says reselecting the only active native configuration does not prove switching; an inactive-to-active control is needed."
+        }
+      ],
+      "proposed": [
+        "All ranges, UI behaviors, analytic geometry and expected refusals in this recipe are proposals, not native measurements or verified legal limits.",
+        "Capture a scoped bounded alpha separately; never promote it to strict lossless until every relevant source field, configuration, dependency, presentation and state is preserved and qualified.",
+        "Each output field needs traceable generative knowledge and held-out validation; a blank or repaired file, literalized expression or donor-based writer is not acceptance.",
+        "Overlap reference: Documentation/Planning/Links.json, ScopeId sw:family:configuration:configuration, lists PR200 as active for bounded configuration-master decoding; the coordinator snapshot says the PR is open. This is not a recipe or whole-family acceptance."
+      ]
+    },
+    "unresolved_questions": [
+      "API member unresolved: confirm authoring, readback, selection and recomputation operations with the target version's recorder and pinned documentation.",
+      "Legal bounds, unit precision, persisted identities, version availability, loader grammar and target acceptance require controlled captures; the proposed cases are not measured.",
+      "How does this scope interact with PR200's bounded configuration-master decode claim, and which multi-configuration fields remain outside it?",
+      "Which state and display flags distinguish a stored configuration from its currently active view?"
+    ]
+  },
+  "family:configuration:derived-configuration": {
+    "status": "unverified",
+    "name": "Derived configuration",
+    "prerequisites": [
+      "family:document",
+      "family:state",
+      "family:document",
+      "family:state"
+    ],
+    "setup": [
+      "Proposed future capture only: create a new part and fully constrained rectangle on the Front plane, lower-left corner at the origin, width W along X and fixed height 19 mm along Y. Make a blind boss of depth D along positive Z.",
+      "Add a 2 mm radius through-all circular cut centered at (W/2,9.5 mm), constrained to the rectangle center; suppress it unless the scope says otherwise. Preserve plane, origin, constraints, dimensions, feature order, owner and reference identities.",
+      "Create Base with W=base_width and D=11 mm. Add Child derived from Base with width overridden to variant_width but depth inherited; suppress the cut. Confirm inheritance and override in the application before capture.",
+      "Use an independently authored healthy target control before and after each fresh-process candidate; save the authored source and close before hashing. Record creator revision, application build, unit expressions, identities, tree, diagnostics and source hash.",
+      "Convert on a clean offline machine without CAD runtime, vendor kernel, network or donor bytes; hash output and all explicit external inputs, record exact revisions and declared scope. Refuse unsupported dependencies rather than silently bake or drop them.",
+      "Proposed preflight: validate all controls against declared domains before authoring, and refuse invalid recipe-input fixtures as described; no native API or converter behavior is assumed. A future harness must implement this recipe input and validator; until then mark negative cases blocked.",
+      "Valid cases require base_width != variant_width, base_width <= 95 mm, base_width+5 != variant_width, variant_width <= 115 mm, and variant_width+5 != base_width+5. Validate before authoring; the two edits stay in bounds and visibly distinct.",
+      "For the proposed recipe-input fixtures, values contains the declared controls plus the named reference or expression field; configuration_names, dimension_owners, variables and group_members, when present, define the corresponding owner registry. The future harness must validate that object before using its fields to author the model; it must not pass synthetic JSON off as a native CAD part."
+    ],
+    "controls": [
+      {
+        "name": "base_width",
+        "unit": "mm",
+        "min": 20,
+        "max": 100,
+        "default": 31,
+        "notes": "Proposed Base width."
+      },
+      {
+        "name": "variant_width",
+        "unit": "mm",
+        "min": 25,
+        "max": 120,
+        "default": 71,
+        "notes": "Proposed Variant width, distinct from Base."
+      }
+    ],
+    "examples": [
+      {
+        "id": "case-1",
+        "values": {
+          "base_width": 23,
+          "variant_width": 57
+        },
+        "why_distinctive": "Low-end width and first state combination."
+      },
+      {
+        "id": "case-2",
+        "values": {
+          "base_width": 31,
+          "variant_width": 71
+        },
+        "why_distinctive": "Intermediate widths and a distinct state combination."
+      },
+      {
+        "id": "case-3",
+        "values": {
+          "base_width": 43,
+          "variant_width": 89
+        },
+        "why_distinctive": "Larger unequal values exercise another magnitude or state."
+      }
+    ],
+    "holdout": {
+      "id": "holdout-1",
+      "values": {
+        "base_width": 29,
+        "variant_width": 83
+      },
+      "why_independent": "Deterministically allocated from the recorded per-scope hash and reserved in its entirety from inference; each numeric value differs from example values and pairwise midpoints. This proposed control is not a measured holdout or proof of generalization."
+    },
+    "invalid": {
+      "id": "invalid-1",
+      "values": {
+        "base_width": 31,
+        "variant_width": 71,
+        "parent": "Child",
+        "child": "Child"
+      },
+      "why_invalid": "A configuration cannot be its own ancestor; the proposed parent graph is cyclic. Proposed executable preflight fixture: Use JSON {\"values\":{\"base_width\":31,\"variant_width\":71,\"parent\":\"Base\",\"child\":\"Child\"},\"configuration_names\":[\"Base\",\"Child\"]}; set values.parent to \"Child\". Validate that parent and child exist and the parent edge is acyclic. Start with the healthy fixture, change only the named field(s) to invalid.values, and run the proposed recipe-input validator before any CAD authoring or conversion. This JSON is an explicit future harness input, not a claim that such a validator already exists."
+    },
+    "expected_refusal": "Proposed recipe-input validation must return a non-success status and a diagnostic identifying the bad field and violated rule before any authoring or conversion, with no output created or existing destination bytes changed (hash before and after). The otherwise identical healthy fixture must pass preflight and proceed to its native healthy control; if the validator or native authoring is unavailable, mark this case blocked, not passed. This does not claim a native-app or converter refusal.",
+    "saved_observations": [
+      "Proposed: save source, then inspect scope-specific owner, references, expression, configuration states and tree order; record reported values in display units and internal metres.",
+      "Proposed: at baseline measure solid-body count (count, exactly 1); W and D, each bounding-box min/max and center-of-mass component (mm; absolute error <= max(0.000001 mm, 1e-8 times absolute expected component)); and volume (mm³; absolute error <= max(0.00001 mm³, 1e-8 times absolute expected volume)). Record internal metres and m³, display units, application build, measurement method and diagnostics. Compare to independent source and analytic predictions, not output to itself. Proposed thresholds must first be calibrated against repeated healthy native controls; if controls exceed them, investigate and predeclare justified tolerances before evaluating candidates, never silently widen post hoc.",
+      "Proposed: Child appears under Base with a width override and inherited depth; volumes are 209*base_width and 209*variant_width mm³.",
+      "Proposed geometry: bounding box (0,0,0) to (W,19,D) mm, center (W/2,9.5,D/2) mm. Volume is 19*W*D mm³ with the centered cut suppressed or (19*W-4*pi)*D mm³ active; use the current configuration's W and D, the measurement tolerances above, and verify the centered geometry was actually authored.",
+      "Record the parent-child relation and native width-override/depth-inheritance indicators exactly. Before and after the parent edit measure Base and Child width and depth in mm: expected edited Base (base_width+5,13), Child (variant_width,13), with volume 19×width×depth mm³; baseline D=11 mm."
+    ],
+    "reopened_observations": [
+      "Proposed: between healthy pre- and post-controls, open output in a fresh target-application process without repair; record errors, tree, owners, constraints, units, configuration states and scope-specific values.",
+      "Proposed: use the same numerical length and volume tolerances and exact body count as saved_observations; measure each applicable configuration against the independently measured source and formulas at baseline, post-edit/rebuild, and restored save/reopen. Compare feature names, types, order, owner/reference identities, active and suppression states, units and load/rebuild diagnostics exactly; missing nodes, baked dependencies or any mismatch fail. Check healthy controls before and after; discard the batch if either fails.",
+      "Proposed: The tree retains explicit parent-child relation, width override and inherited depth; a flattened independent configuration is not equivalent.",
+      "Record the parent-child relation and native width-override/depth-inheritance indicators exactly. Before and after the parent edit measure Base and Child width and depth in mm: expected edited Base (base_width+5,13), Child (variant_width,13), with volume 19×width×depth mm³; baseline D=11 mm."
+    ],
+    "driving_edit": [
+      "Capture the native parent-child relation, width override and inherited depth indicators. Change Base width by +5 mm and depth from 11 to 13 mm; rebuild and measure Base and Child separately, expecting the child width override to remain and its depth to follow.",
+      "Separately change Child width by +5 mm, rebuild and measure both configurations; Base must remain at its edited width/depth while the child override changes. Restore the child width to variant_width before the separate cut probe.",
+      "As a separate inheritance probe toggle the cut in Base, record whether Child inherits or overrides its suppression, rebuild and compare each configuration with the independently observed native source; do not assume isolation. Restore both cut states."
+    ],
+    "recompute": [
+      "After the parent edit expect Base volume 19*(base_width+5)*13 and Child volume 19*variant_width*13 mm³. After the separate Child width edit expect Child volume 19*(variant_width+5)*13 mm³ while Base remains unchanged; compare override and inheritance indicators and the source.",
+      "Rebuild and measure both configurations after each probe using the stated tolerances. For the cut probe check each observed state against its source and use 4*pi*D mm³ as the signed change per actual toggle; record native inheritance or override without assuming either.",
+      "Unexpected diagnostics, stale values, missing owner or flattened dependency fail; a native behavior inconsistent with the proposed inheritance is a finding, not a claimed pass."
+    ],
+    "restore": [
+      "Restore the Child width override to variant_width and Base width and depth to their original values; verify parent-child, width override and inherited depth indicators.",
+      "Restore every edited input, state and original cut suppression; rebuild, switch through configurations, save, close and reopen.",
+      "Compare restored parameters, live references, tree, volume, center of mass and diagnostics with baseline; verify the post-control is healthy and invalidate the batch if either control failed."
+    ],
+    "evidence": {
+      "measured": [],
+      "proposed": [
+        "All ranges, UI behaviors, analytic geometry and expected refusals in this recipe are proposals, not native measurements or verified legal limits.",
+        "Capture a scoped bounded alpha separately; never promote it to strict lossless until every relevant source field, configuration, dependency, presentation and state is preserved and qualified.",
+        "Each output field needs traceable generative knowledge and held-out validation; a blank or repaired file, literalized expression or donor-based writer is not acceptance."
+      ]
+    },
+    "unresolved_questions": [
+      "API member unresolved: confirm authoring, readback, selection and recomputation operations with the target version's recorder and pinned documentation.",
+      "Legal bounds, unit precision, persisted identities, version availability, loader grammar and target acceptance require controlled captures; the proposed cases are not measured.",
+      "Which parameter and suppression inheritance/override rules apply in the target versions?",
+      "The existing sheet-metal flat-pattern recipe incidentally uses a derived configuration; how can its coverage be shared without treating it as this general recipe?"
+    ]
+  },
+  "family:configuration:design-table": {
+    "status": "unverified",
+    "name": "Design table",
+    "prerequisites": [
+      "family:document",
+      "family:state",
+      "family:document",
+      "family:state"
+    ],
+    "setup": [
+      "Proposed future capture only: create a new part and fully constrained rectangle on the Front plane, lower-left corner at the origin, width W along X and fixed height 19 mm along Y. Make a blind boss of depth D along positive Z.",
+      "Add a 2 mm radius through-all circular cut centered at (W/2,9.5 mm), constrained to the rectangle center; suppress it unless the scope says otherwise. Preserve plane, origin, constraints, dimensions, feature order, owner and reference identities.",
+      "Create Base and Variant with their widths and D=11 mm, cut suppressed. Independently author a local external workbook mapping the two configuration names to those values; create a linked design table through the target UI.",
+      "Record the workbook's relative reference, content hash, column owner and update scope. Treat it as an explicit local source input, not a donor or network resource.",
+      "Use an independently authored healthy target control before and after each fresh-process candidate; save the authored source and close before hashing. Record creator revision, application build, unit expressions, identities, tree, diagnostics and source hash.",
+      "Convert on a clean offline machine without CAD runtime, vendor kernel, network or donor bytes; hash output and all explicit external inputs, record exact revisions and declared scope. Refuse unsupported dependencies rather than silently bake or drop them.",
+      "Proposed preflight: validate all controls against declared domains before authoring, and refuse invalid recipe-input fixtures as described; no native API or converter behavior is assumed. A future harness must implement this recipe input and validator; until then mark negative cases blocked.",
+      "Valid cases require base_width != variant_width, initial variant_width <= 115 mm, and variant_width+5 != base_width; validate before authoring so the edit stays in range and visibly distinct.",
+      "For a live-link capture use separate source and output-side workbook copies, record each hash and resolved relative link, and ensure output refers only to its output-side copy. If that link cannot be preserved, record unsupported or blocked rather than assuming success.",
+      "For the proposed recipe-input fixtures, values contains the declared controls plus the named reference or expression field; configuration_names, dimension_owners, variables and group_members, when present, define the corresponding owner registry. The future harness must validate that object before using its fields to author the model; it must not pass synthetic JSON off as a native CAD part."
+    ],
+    "controls": [
+      {
+        "name": "base_width",
+        "unit": "mm",
+        "min": 20,
+        "max": 100,
+        "default": 31,
+        "notes": "Proposed Base width."
+      },
+      {
+        "name": "variant_width",
+        "unit": "mm",
+        "min": 25,
+        "max": 120,
+        "default": 71,
+        "notes": "Proposed Variant width, distinct from Base."
+      }
+    ],
+    "examples": [
+      {
+        "id": "case-1",
+        "values": {
+          "base_width": 23,
+          "variant_width": 57
+        },
+        "why_distinctive": "Low-end width and first state combination."
+      },
+      {
+        "id": "case-2",
+        "values": {
+          "base_width": 31,
+          "variant_width": 71
+        },
+        "why_distinctive": "Intermediate widths and a distinct state combination."
+      },
+      {
+        "id": "case-3",
+        "values": {
+          "base_width": 43,
+          "variant_width": 89
+        },
+        "why_distinctive": "Larger unequal values exercise another magnitude or state."
+      }
+    ],
+    "holdout": {
+      "id": "holdout-1",
+      "values": {
+        "base_width": 25,
+        "variant_width": 85
+      },
+      "why_independent": "Deterministically allocated from the recorded per-scope hash and reserved in its entirety from inference; each numeric value differs from example values and pairwise midpoints. This proposed control is not a measured holdout or proof of generalization."
+    },
+    "invalid": {
+      "id": "invalid-1",
+      "values": {
+        "base_width": 31,
+        "variant_width": 71,
+        "workbook": "missing-local-input"
+      },
+      "why_invalid": "Proposed missing live-link conversion input, not proof that the native part is invalid: author a healthy part linked by the relative path missing-local-input to a local workbook named missing-local-input; save and close both, then hash both. Copy the part and workbook to independent healthy/ and negative/ directories without changing either relative link. Delete only negative/missing-local-input after copying, leaving negative's part unchanged. Pass negative's part and its now-missing relative workbook path as explicit local inputs to the converter with live-link preservation requested; run the same operation on healthy/ with its workbook present."
+    },
+    "expected_refusal": "Proposed converter live-link-preservation contract: return a non-success status and a missing-workbook diagnostic identifying the relative path, with no partial output and an existing destination byte-identical by before/after hash. The identical healthy copy with its workbook present must pass dependency preflight and proceed to conversion. A native app may open cached values; record that separately, never treat it as converter acceptance. If a suitable linked part, explicit preservation mode, or converter operation is unavailable, mark this fixture blocked, not passed.",
+    "saved_observations": [
+      "Proposed: save source, then inspect scope-specific owner, references, expression, configuration states and tree order; record reported values in display units and internal metres.",
+      "Proposed: at baseline measure solid-body count (count, exactly 1); W and D, each bounding-box min/max and center-of-mass component (mm; absolute error <= max(0.000001 mm, 1e-8 times absolute expected component)); and volume (mm³; absolute error <= max(0.00001 mm³, 1e-8 times absolute expected volume)). Record internal metres and m³, display units, application build, measurement method and diagnostics. Compare to independent source and analytic predictions, not output to itself. Proposed thresholds must first be calibrated against repeated healthy native controls; if controls exceed them, investigate and predeclare justified tolerances before evaluating candidates, never silently widen post hoc.",
+      "Proposed: Inspect the link, configuration rows, declared units and evaluated widths; retain workbook identity and hash separately from the part.",
+      "Proposed geometry: bounding box (0,0,0) to (W,19,D) mm, center (W/2,9.5,D/2) mm. Volume is 19*W*D mm³ with the centered cut suppressed or (19*W-4*pi)*D mm³ active; use the current configuration's W and D, the measurement tolerances above, and verify the centered geometry was actually authored.",
+      "Record workbook identity/hash, exact relative link, configuration-row/width-column bindings and values in mm. After output Variant cell +5 mm and refresh, require Variant volume 209×(variant_width+5) mm³ and Base volume 209×base_width mm³; record update and link diagnostics."
+    ],
+    "reopened_observations": [
+      "Proposed: between healthy pre- and post-controls, open output in a fresh target-application process without repair; record errors, tree, owners, constraints, units, configuration states and scope-specific values.",
+      "Proposed: use the same numerical length and volume tolerances and exact body count as saved_observations; measure each applicable configuration against the independently measured source and formulas at baseline, post-edit/rebuild, and restored save/reopen. Compare feature names, types, order, owner/reference identities, active and suppression states, units and load/rebuild diagnostics exactly; missing nodes, baked dependencies or any mismatch fail. Check healthy controls before and after; discard the batch if either fails.",
+      "Proposed: Confirm the external link and row-to-configuration bindings survive without network access; an unresolved link or literalized snapshot fails live-link scope.",
+      "Record workbook identity/hash, exact relative link, configuration-row/width-column bindings and values in mm. After output Variant cell +5 mm and refresh, require Variant volume 209×(variant_width+5) mm³ and Base volume 209×base_width mm³; record update and link diagnostics."
+    ],
+    "driving_edit": [
+      "Change only the Variant width cell of the output-side workbook copy by +5 mm, invoke the linked update in the reopened output, and hash the untouched source workbook.",
+      "First rebuild and record the primary edit and scope-specific measurements. Then, as a separate probe, toggle the centered cut in one declared configuration, rebuild and measure it, and restore the cut to its post-primary-edit state; check other configurations are unchanged."
+    ],
+    "recompute": [
+      "Verify Variant volume becomes 209*(variant_width+5) mm³ while the Base row and volume remain unchanged; record update prompts and link diagnostics.",
+      "Rebuild the active configuration, capture errors, expressions and the full feature tree; switch to each other configuration and rebuild it too.",
+      "Compare scope-specific formulas at the recorded primary-edit state before the separate cut probe. For that probe, verify cut toggle changes volume by 4*pi*D mm³ without changing the bounding box or centered mass location; an unexpected diagnostic, stale value or missing owner fails."
+    ],
+    "restore": [
+      "Restore the output-side workbook cell and linked state; update and hash both workbooks and the part. Verify the original source workbook hash is unchanged.",
+      "Restore every edited input, state and original cut suppression; rebuild, switch through configurations, save, close and reopen.",
+      "Compare restored parameters, live references, tree, volume, center of mass and diagnostics with baseline; verify the post-control is healthy and invalidate the batch if either control failed."
+    ],
+    "evidence": {
+      "measured": [],
+      "proposed": [
+        "All ranges, UI behaviors, analytic geometry and expected refusals in this recipe are proposals, not native measurements or verified legal limits.",
+        "Capture a scoped bounded alpha separately; never promote it to strict lossless until every relevant source field, configuration, dependency, presentation and state is preserved and qualified.",
+        "Each output field needs traceable generative knowledge and held-out validation; a blank or repaired file, literalized expression or donor-based writer is not acceptance."
+      ]
+    },
+    "unresolved_questions": [
+      "API member unresolved: confirm authoring, readback, selection and recomputation operations with the target version's recorder and pinned documentation.",
+      "Legal bounds, unit precision, persisted identities, version availability, loader grammar and target acceptance require controlled captures; the proposed cases are not measured.",
+      "Does the installed product support an external linked workbook and how are refresh, paths, storage and missing-file diagnostics represented?",
+      "Can a generative converter preserve the workbook semantics and link offline without copying opaque payloads, and what access is needed for target verification?",
+      "Can the converter accept an explicitly requested external live-link-preservation mode and reject a missing workbook before touching the destination? If not, the negative case remains blocked."
+    ]
+  },
+  "family:configuration:configuration-table": {
+    "status": "unverified",
+    "name": "Configuration table",
+    "prerequisites": [
+      "family:document",
+      "family:state",
+      "family:document",
+      "family:state"
+    ],
+    "setup": [
+      "Proposed future capture only: create a new part and fully constrained rectangle on the Front plane, lower-left corner at the origin, width W along X and fixed height 19 mm along Y. Make a blind boss of depth D along positive Z.",
+      "Add a 2 mm radius through-all circular cut centered at (W/2,9.5 mm), constrained to the rectangle center; suppress it unless the scope says otherwise. Preserve plane, origin, constraints, dimensions, feature order, owner and reference identities.",
+      "Create Base and Variant at D=11 mm, cut suppressed; use the native configuration-parameter table interface to associate each configuration with its width. Do not assume that the UI table is a separately persisted native object.",
+      "Use an independently authored healthy target control before and after each fresh-process candidate; save the authored source and close before hashing. Record creator revision, application build, unit expressions, identities, tree, diagnostics and source hash.",
+      "Convert on a clean offline machine without CAD runtime, vendor kernel, network or donor bytes; hash output and all explicit external inputs, record exact revisions and declared scope. Refuse unsupported dependencies rather than silently bake or drop them.",
+      "Proposed preflight: validate all controls against declared domains before authoring, and refuse invalid recipe-input fixtures as described; no native API or converter behavior is assumed. A future harness must implement this recipe input and validator; until then mark negative cases blocked.",
+      "Valid cases require base_width != variant_width, initial variant_width <= 115 mm, and variant_width+5 != base_width; validate before authoring so the edit stays in range and visibly distinct.",
+      "For the proposed recipe-input fixtures, values contains the declared controls plus the named reference or expression field; configuration_names, dimension_owners, variables and group_members, when present, define the corresponding owner registry. The future harness must validate that object before using its fields to author the model; it must not pass synthetic JSON off as a native CAD part."
+    ],
+    "controls": [
+      {
+        "name": "base_width",
+        "unit": "mm",
+        "min": 20,
+        "max": 100,
+        "default": 31,
+        "notes": "Proposed Base width."
+      },
+      {
+        "name": "variant_width",
+        "unit": "mm",
+        "min": 25,
+        "max": 120,
+        "default": 71,
+        "notes": "Proposed Variant width, distinct from Base."
+      }
+    ],
+    "examples": [
+      {
+        "id": "case-1",
+        "values": {
+          "base_width": 23,
+          "variant_width": 57
+        },
+        "why_distinctive": "Low-end width and first state combination."
+      },
+      {
+        "id": "case-2",
+        "values": {
+          "base_width": 31,
+          "variant_width": 71
+        },
+        "why_distinctive": "Intermediate widths and a distinct state combination."
+      },
+      {
+        "id": "case-3",
+        "values": {
+          "base_width": 43,
+          "variant_width": 89
+        },
+        "why_distinctive": "Larger unequal values exercise another magnitude or state."
+      }
+    ],
+    "holdout": {
+      "id": "holdout-1",
+      "values": {
+        "base_width": 34,
+        "variant_width": 67
+      },
+      "why_independent": "Deterministically allocated from the recorded per-scope hash and reserved in its entirety from inference; each numeric value differs from example values and pairwise midpoints. This proposed control is not a measured holdout or proof of generalization."
+    },
+    "invalid": {
+      "id": "invalid-1",
+      "values": {
+        "base_width": 31,
+        "variant_width": 71,
+        "column_owner": "MissingSketchWidth"
+      },
+      "why_invalid": "The table column points to an absent dimension owner. Proposed executable preflight fixture: Use JSON {\"values\":{\"base_width\":31,\"variant_width\":71,\"column_owner\":\"SketchWidth\"},\"dimension_owners\":[\"SketchWidth\"]}; set values.column_owner to \"MissingSketchWidth\". Validate that the table column names an existing dimension owner. Start with the healthy fixture, change only the named field(s) to invalid.values, and run the proposed recipe-input validator before any CAD authoring or conversion. This JSON is an explicit future harness input, not a claim that such a validator already exists."
+    },
+    "expected_refusal": "Proposed recipe-input validation must return a non-success status and a diagnostic identifying the bad field and violated rule before any authoring or conversion, with no output created or existing destination bytes changed (hash before and after). The otherwise identical healthy fixture must pass preflight and proceed to its native healthy control; if the validator or native authoring is unavailable, mark this case blocked, not passed. This does not claim a native-app or converter refusal.",
+    "saved_observations": [
+      "Proposed: save source, then inspect scope-specific owner, references, expression, configuration states and tree order; record reported values in display units and internal metres.",
+      "Proposed: at baseline measure solid-body count (count, exactly 1); W and D, each bounding-box min/max and center-of-mass component (mm; absolute error <= max(0.000001 mm, 1e-8 times absolute expected component)); and volume (mm³; absolute error <= max(0.00001 mm³, 1e-8 times absolute expected volume)). Record internal metres and m³, display units, application build, measurement method and diagnostics. Compare to independent source and analytic predictions, not output to itself. Proposed thresholds must first be calibrated against repeated healthy native controls; if controls exceed them, investigate and predeclare justified tolerances before evaluating candidates, never silently widen post hoc.",
+      "Proposed: inspect both visible configuration rows, width column, exact dimension owner and values; this UI mapping does not establish a separately persisted table object.",
+      "Proposed geometry: bounding box (0,0,0) to (W,19,D) mm, center (W/2,9.5,D/2) mm. Volume is 19*W*D mm³ with the centered cut suppressed or (19*W-4*pi)*D mm³ active; use the current configuration's W and D, the measurement tolerances above, and verify the centered geometry was actually authored.",
+      "Compare exact configuration-row and width-dimension owner mappings, row values in mm and active marker at save and reopen. Change only Variant's cell by +5 mm; compare Variant volume 209×(variant_width+5) and Base volume 209×base_width mm³."
+    ],
+    "reopened_observations": [
+      "Proposed: between healthy pre- and post-controls, open output in a fresh target-application process without repair; record errors, tree, owners, constraints, units, configuration states and scope-specific values.",
+      "Proposed: use the same numerical length and volume tolerances and exact body count as saved_observations; measure each applicable configuration against the independently measured source and formulas at baseline, post-edit/rebuild, and restored save/reopen. Compare feature names, types, order, owner/reference identities, active and suppression states, units and load/rebuild diagnostics exactly; missing nodes, baked dependencies or any mismatch fail. Check healthy controls before and after; discard the batch if either fails.",
+      "Proposed: Reopen the table and verify the same configuration-to-dimension mapping; a table pointing at a different dimension fails.",
+      "Compare exact configuration-row and width-dimension owner mappings, row values in mm and active marker at save and reopen. Change only Variant's cell by +5 mm; compare Variant volume 209×(variant_width+5) and Base volume 209×base_width mm³.",
+      "Proposed: test the reopened visible row mapping and live Variant-only edit; leave separate-object persistence unresolved unless independent native evidence establishes it."
+    ],
+    "driving_edit": [
+      "Change Variant width table cell by +5 mm using variant-only scope, leaving Base untouched.",
+      "First rebuild and record the primary edit and scope-specific measurements. Then, as a separate probe, toggle the centered cut in one declared configuration, rebuild and measure it, and restore the cut to its post-primary-edit state; check other configurations are unchanged."
+    ],
+    "recompute": [
+      "Variant volume becomes 209*(variant_width+5) mm³ and Base remains 209*base_width mm³; inspect the table and selection after switching.",
+      "Rebuild the active configuration, capture errors, expressions and the full feature tree; switch to each other configuration and rebuild it too.",
+      "Compare scope-specific formulas at the recorded primary-edit state before the separate cut probe. For that probe, verify cut toggle changes volume by 4*pi*D mm³ without changing the bounding box or centered mass location; an unexpected diagnostic, stale value or missing owner fails."
+    ],
+    "restore": [
+      "Restore the Variant table cell and Base selection.",
+      "Restore every edited input, state and original cut suppression; rebuild, switch through configurations, save, close and reopen.",
+      "Compare restored parameters, live references, tree, volume, center of mass and diagnostics with baseline; verify the post-control is healthy and invalidate the batch if either control failed."
+    ],
+    "evidence": {
+      "measured": [],
+      "proposed": [
+        "All ranges, UI behaviors, analytic geometry and expected refusals in this recipe are proposals, not native measurements or verified legal limits.",
+        "Capture a scoped bounded alpha separately; never promote it to strict lossless until every relevant source field, configuration, dependency, presentation and state is preserved and qualified.",
+        "Each output field needs traceable generative knowledge and held-out validation; a blank or repaired file, literalized expression or donor-based writer is not acceptance."
+      ]
+    },
+    "unresolved_questions": [
+      "API member unresolved: confirm authoring, readback, selection and recomputation operations with the target version's recorder and pinned documentation.",
+      "Legal bounds, unit precision, persisted identities, version availability, loader grammar and target acceptance require controlled captures; the proposed cases are not measured.",
+      "Is this table persisted, a generated editing view, or a version-specific feature distinct from a design table?",
+      "Which column identifiers and update scopes restore its live dimension binding?"
+    ]
+  },
+  "family:configuration:global-variable": {
+    "status": "unverified",
+    "name": "Global variable",
+    "prerequisites": [
+      "family:document",
+      "family:state",
+      "family:document",
+      "family:state"
+    ],
+    "setup": [
+      "Proposed future capture only: create a new part and fully constrained rectangle on the Front plane, lower-left corner at the origin, width W along X and fixed height 19 mm along Y. Make a blind boss of depth D along positive Z.",
+      "Add a 2 mm radius through-all circular cut centered at (W/2,9.5 mm), constrained to the rectangle center; suppress it unless the scope says otherwise. Preserve plane, origin, constraints, dimensions, feature order, owner and reference identities.",
+      "Create a named length variable Span set to width mm and bind the rectangle's width dimension to Span as a live expression; D=11 mm and the cut is suppressed.",
+      "Use an independently authored healthy target control before and after each fresh-process candidate; save the authored source and close before hashing. Record creator revision, application build, unit expressions, identities, tree, diagnostics and source hash.",
+      "Convert on a clean offline machine without CAD runtime, vendor kernel, network or donor bytes; hash output and all explicit external inputs, record exact revisions and declared scope. Refuse unsupported dependencies rather than silently bake or drop them.",
+      "Proposed preflight: validate all controls against declared domains before authoring, and refuse invalid recipe-input fixtures as described; no native API or converter behavior is assumed. A future harness must implement this recipe input and validator; until then mark negative cases blocked.",
+      "For the +5 mm edit, valid initial width is at most 95 mm; validate before authoring so the edited value stays in the stated domain.",
+      "For the proposed recipe-input fixtures, values contains the declared controls plus the named reference or expression field; configuration_names, dimension_owners, variables and group_members, when present, define the corresponding owner registry. The future harness must validate that object before using its fields to author the model; it must not pass synthetic JSON off as a native CAD part."
+    ],
+    "controls": [
+      {
+        "name": "width",
+        "unit": "mm",
+        "min": 20,
+        "max": 100,
+        "default": 31,
+        "notes": "Proposed width W, with room for a 2 mm radius cut."
+      }
+    ],
+    "examples": [
+      {
+        "id": "case-1",
+        "values": {
+          "width": 23
+        },
+        "why_distinctive": "Low-end width and first state combination."
+      },
+      {
+        "id": "case-2",
+        "values": {
+          "width": 31
+        },
+        "why_distinctive": "Intermediate widths and a distinct state combination."
+      },
+      {
+        "id": "case-3",
+        "values": {
+          "width": 43
+        },
+        "why_distinctive": "Larger unequal values exercise another magnitude or state."
+      }
+    ],
+    "holdout": {
+      "id": "holdout-1",
+      "values": {
+        "width": 26
+      },
+      "why_independent": "Deterministically allocated from the recorded per-scope hash and reserved in its entirety from inference; each numeric value differs from example values and pairwise midpoints. This proposed control is not a measured holdout or proof of generalization."
+    },
+    "invalid": {
+      "id": "invalid-1",
+      "values": {
+        "width": 31,
+        "variable_reference": "UnknownSpan"
+      },
+      "why_invalid": "The width expression references an undefined variable instead of Span. Proposed executable preflight fixture: Use JSON {\"values\":{\"width\":31,\"variable_reference\":\"Span\"},\"variables\":[\"Span\"]}; set values.variable_reference to \"UnknownSpan\". Validate that the expression references a declared variable. Start with the healthy fixture, change only the named field(s) to invalid.values, and run the proposed recipe-input validator before any CAD authoring or conversion. This JSON is an explicit future harness input, not a claim that such a validator already exists."
+    },
+    "expected_refusal": "Proposed recipe-input validation must return a non-success status and a diagnostic identifying the bad field and violated rule before any authoring or conversion, with no output created or existing destination bytes changed (hash before and after). The otherwise identical healthy fixture must pass preflight and proceed to its native healthy control; if the validator or native authoring is unavailable, mark this case blocked, not passed. This does not claim a native-app or converter refusal.",
+    "saved_observations": [
+      "Proposed: save source, then inspect scope-specific owner, references, expression, configuration states and tree order; record reported values in display units and internal metres.",
+      "Proposed: at baseline measure solid-body count (count, exactly 1); W and D, each bounding-box min/max and center-of-mass component (mm; absolute error <= max(0.000001 mm, 1e-8 times absolute expected component)); and volume (mm³; absolute error <= max(0.00001 mm³, 1e-8 times absolute expected volume)). Record internal metres and m³, display units, application build, measurement method and diagnostics. Compare to independent source and analytic predictions, not output to itself. Proposed thresholds must first be calibrated against repeated healthy native controls; if controls exceed them, investigate and predeclare justified tolerances before evaluating candidates, never silently widen post hoc.",
+      "Proposed: Variable owner Span has its unit-bearing expression and value, sketch width depends on it, and volume is 209*width mm³.",
+      "Proposed geometry: bounding box (0,0,0) to (W,19,D) mm, center (W/2,9.5,D/2) mm. Volume is 19*W*D mm³ with the centered cut suppressed or (19*W-4*pi)*D mm³ active; use the current configuration's W and D, the measurement tolerances above, and verify the centered geometry was actually authored.",
+      "Read Span and dependent width expression in the native variable/equation editor; compare names, expressions, units and target exactly, and evaluated lengths in mm to proposed tolerance. Span=width gives 209×width mm³; Span+5 gives width+5 and 209×(width+5) mm³."
+    ],
+    "reopened_observations": [
+      "Proposed: between healthy pre- and post-controls, open output in a fresh target-application process without repair; record errors, tree, owners, constraints, units, configuration states and scope-specific values.",
+      "Proposed: use the same numerical length and volume tolerances and exact body count as saved_observations; measure each applicable configuration against the independently measured source and formulas at baseline, post-edit/rebuild, and restored save/reopen. Compare feature names, types, order, owner/reference identities, active and suppression states, units and load/rebuild diagnostics exactly; missing nodes, baked dependencies or any mismatch fail. Check healthy controls before and after; discard the batch if either fails.",
+      "Proposed: Inspect variable identity, expression and the dependency from Span to width; equal cached values alone are insufficient.",
+      "Read Span and dependent width expression in the native variable/equation editor; compare names, expressions, units and target exactly, and evaluated lengths in mm to proposed tolerance. Span=width gives 209×width mm³; Span+5 gives width+5 and 209×(width+5) mm³.",
+      "Proposed: in the native variable/equation editor compare the Span row name, expression text and unit and dependent width dimension's expression and owner exactly against the saved source; evaluate lengths with the declared mm tolerance, then edit Span and rebuild."
+    ],
+    "driving_edit": [
+      "Edit Span to width+5 mm, not the dependent width dimension.",
+      "First rebuild and record the primary edit and scope-specific measurements. Then, as a separate probe, toggle the centered cut in one declared configuration, rebuild and measure it, and restore the cut to its post-primary-edit state; check other configurations are unchanged."
+    ],
+    "recompute": [
+      "Sketch width changes to width+5 and volume to 209*(width+5) mm³; the expression remains attached.",
+      "Rebuild the active configuration, capture errors, expressions and the full feature tree; switch to each other configuration and rebuild it too.",
+      "Compare scope-specific formulas at the recorded primary-edit state before the separate cut probe. For that probe, verify cut toggle changes volume by 4*pi*D mm³ without changing the bounding box or centered mass location; an unexpected diagnostic, stale value or missing owner fails."
+    ],
+    "restore": [
+      "Restore Span to width mm and check the binding still exists.",
+      "Restore every edited input, state and original cut suppression; rebuild, switch through configurations, save, close and reopen.",
+      "Compare restored parameters, live references, tree, volume, center of mass and diagnostics with baseline; verify the post-control is healthy and invalidate the batch if either control failed."
+    ],
+    "evidence": {
+      "measured": [
+        {
+          "file": "re/solidworks/records/Equations.md",
+          "section": "1. Where the list lives; 3. The relation record; 4. What this does and does not license a writer to do",
+          "claim": "The historical read-side report describes equation-bearing parts, dimension and global-variable reference chains, and unresolved dimension handles; it does not qualify an arbitrary generative writer."
+        }
+      ],
+      "proposed": [
+        "All ranges, UI behaviors, analytic geometry and expected refusals in this recipe are proposals, not native measurements or verified legal limits.",
+        "Capture a scoped bounded alpha separately; never promote it to strict lossless until every relevant source field, configuration, dependency, presentation and state is preserved and qualified.",
+        "Each output field needs traceable generative knowledge and held-out validation; a blank or repaired file, literalized expression or donor-based writer is not acceptance."
+      ]
+    },
+    "unresolved_questions": [
+      "API member unresolved: confirm authoring, readback, selection and recomputation operations with the target version's recorder and pinned documentation.",
+      "Legal bounds, unit precision, persisted identities, version availability, loader grammar and target acceptance require controlled captures; the proposed cases are not measured.",
+      "How are global-variable identity, unit expressions, configuration scope and reference chains generated from first principles?",
+      "How are unresolved variables and cycles diagnosed by the target product versus offline conversion?"
+    ]
+  },
+  "family:configuration:equation": {
+    "status": "unverified",
+    "name": "Equation",
+    "prerequisites": [
+      "family:document",
+      "family:state",
+      "family:document",
+      "family:state"
+    ],
+    "setup": [
+      "Proposed future capture only: create a new part and fully constrained rectangle on the Front plane, lower-left corner at the origin, width W along X and fixed height 19 mm along Y. Make a blind boss of depth D along positive Z.",
+      "Add a 2 mm radius through-all circular cut centered at (W/2,9.5 mm), constrained to the rectangle center; suppress it unless the scope says otherwise. Preserve plane, origin, constraints, dimensions, feature order, owner and reference identities.",
+      "Give the sketch width its own driving dimension W; use a native equation to bind boss depth D to W/divisor, cut initially suppressed. Save formula text, operand ownership and dimension roles.",
+      "Use an independently authored healthy target control before and after each fresh-process candidate; save the authored source and close before hashing. Record creator revision, application build, unit expressions, identities, tree, diagnostics and source hash.",
+      "Convert on a clean offline machine without CAD runtime, vendor kernel, network or donor bytes; hash output and all explicit external inputs, record exact revisions and declared scope. Refuse unsupported dependencies rather than silently bake or drop them.",
+      "Proposed preflight: validate all controls against declared domains before authoring, and refuse invalid recipe-input fixtures as described; no native API or converter behavior is assumed. A future harness must implement this recipe input and validator; until then mark negative cases blocked.",
+      "For the +5 mm edit, valid initial width is at most 95 mm; validate before authoring so the edited value stays in the stated domain.",
+      "For the proposed recipe-input fixtures, values contains the declared controls plus the named reference or expression field; configuration_names, dimension_owners, variables and group_members, when present, define the corresponding owner registry. The future harness must validate that object before using its fields to author the model; it must not pass synthetic JSON off as a native CAD part."
+    ],
+    "controls": [
+      {
+        "name": "width",
+        "unit": "mm",
+        "min": 20,
+        "max": 100,
+        "default": 31,
+        "notes": "Proposed sketch width W."
+      },
+      {
+        "name": "divisor",
+        "unit": "dimensionless",
+        "min": 2,
+        "max": 8,
+        "default": 4,
+        "notes": "Positive proposed integer depth divisor K. Preflight requires an integer in {2,3,4,5,6,7,8}."
+      }
+    ],
+    "examples": [
+      {
+        "id": "case-1",
+        "values": {
+          "width": 23,
+          "divisor": 2
+        },
+        "why_distinctive": "Low-end width and first state combination."
+      },
+      {
+        "id": "case-2",
+        "values": {
+          "width": 31,
+          "divisor": 5
+        },
+        "why_distinctive": "Intermediate widths and a distinct state combination."
+      },
+      {
+        "id": "case-3",
+        "values": {
+          "width": 43,
+          "divisor": 8
+        },
+        "why_distinctive": "Larger unequal values exercise another magnitude or state."
+      }
+    ],
+    "holdout": {
+      "id": "holdout-1",
+      "values": {
+        "width": 30,
+        "divisor": 7
+      },
+      "why_independent": "Deterministically allocated from the recorded per-scope hash and reserved in its entirety from inference; each numeric value differs from example values and pairwise midpoints. This proposed control is not a measured holdout or proof of generalization."
+    },
+    "invalid": {
+      "id": "invalid-1",
+      "values": {
+        "width": 31,
+        "divisor": 4,
+        "expression": "depth = depth + 1 mm"
+      },
+      "why_invalid": "The destination dimension directly depends on itself, forming a dependency cycle. Proposed executable preflight fixture: Use JSON {\"values\":{\"width\":31,\"divisor\":4,\"expression\":\"depth = width / divisor\"},\"dimensions\":[\"width\",\"depth\"]}; set values.expression to \"depth = depth + 1 mm\". Validate that assignment dependencies form an acyclic graph; depth depending on itself is a cycle. Start with the healthy fixture, change only the named field(s) to invalid.values, and run the proposed recipe-input validator before any CAD authoring or conversion. This JSON is an explicit future harness input, not a claim that such a validator already exists."
+    },
+    "expected_refusal": "Proposed recipe-input validation must return a non-success status and a diagnostic identifying the bad field and violated rule before any authoring or conversion, with no output created or existing destination bytes changed (hash before and after). The otherwise identical healthy fixture must pass preflight and proceed to its native healthy control; if the validator or native authoring is unavailable, mark this case blocked, not passed. This does not claim a native-app or converter refusal.",
+    "saved_observations": [
+      "Proposed: save source, then inspect scope-specific owner, references, expression, configuration states and tree order; record reported values in display units and internal metres.",
+      "Proposed: at baseline measure solid-body count (count, exactly 1); W and D, each bounding-box min/max and center-of-mass component (mm; absolute error <= max(0.000001 mm, 1e-8 times absolute expected component)); and volume (mm³; absolute error <= max(0.00001 mm³, 1e-8 times absolute expected volume)). Record internal metres and m³, display units, application build, measurement method and diagnostics. Compare to independent source and analytic predictions, not output to itself. Proposed thresholds must first be calibrated against repeated healthy native controls; if controls exceed them, investigate and predeclare justified tolerances before evaluating candidates, never silently widen post hoc.",
+      "Proposed: Width is driving, depth is equation-driven with expression W/divisor, and one-body volume is 19*width²/divisor mm³.",
+      "Proposed geometry: bounding box (0,0,0) to (W,19,D) mm, center (W/2,9.5,D/2) mm. Volume is 19*W*D mm³ with the centered cut suppressed or (19*W-4*pi)*D mm³ active; use the current configuration's W and D, the measurement tolerances above, and verify the centered geometry was actually authored.",
+      "Record equation text, dimension owner references and driving/dependent roles exactly in the native editor at save and reopen. Measure W and D=W/K in mm and volume 19W²/K mm³; after width+5 compare D=(W+5)/K and volume 19(W+5)²/K mm³."
+    ],
+    "reopened_observations": [
+      "Proposed: between healthy pre- and post-controls, open output in a fresh target-application process without repair; record errors, tree, owners, constraints, units, configuration states and scope-specific values.",
+      "Proposed: use the same numerical length and volume tolerances and exact body count as saved_observations; measure each applicable configuration against the independently measured source and formulas at baseline, post-edit/rebuild, and restored save/reopen. Compare feature names, types, order, owner/reference identities, active and suppression states, units and load/rebuild diagnostics exactly; missing nodes, baked dependencies or any mismatch fail. Check healthy controls before and after; discard the batch if either fails.",
+      "Proposed: The original expression, operand owners, dependent depth and calculated value survive reopen and are not fixed numbers.",
+      "Record equation text, dimension owner references and driving/dependent roles exactly in the native editor at save and reopen. Measure W and D=W/K in mm and volume 19W²/K mm³; after width+5 compare D=(W+5)/K and volume 19(W+5)²/K mm³."
+    ],
+    "driving_edit": [
+      "Change the driving width dimension to width+5 mm, leaving divisor and equation unchanged.",
+      "First rebuild and record the primary edit and scope-specific measurements. Then, as a separate probe, toggle the centered cut in one declared configuration, rebuild and measure it, and restore the cut to its post-primary-edit state; check other configurations are unchanged."
+    ],
+    "recompute": [
+      "Depth becomes (width+5)/divisor and volume 19*(width+5)²/divisor mm³; record circular-reference and rebuild diagnostics.",
+      "Rebuild the active configuration, capture errors, expressions and the full feature tree; switch to each other configuration and rebuild it too.",
+      "Compare scope-specific formulas at the recorded primary-edit state before the separate cut probe. For that probe, verify cut toggle changes volume by 4*pi*D mm³ without changing the bounding box or centered mass location; an unexpected diagnostic, stale value or missing owner fails."
+    ],
+    "restore": [
+      "Restore the original width and verify the equation and calculated depth.",
+      "Restore every edited input, state and original cut suppression; rebuild, switch through configurations, save, close and reopen.",
+      "Compare restored parameters, live references, tree, volume, center of mass and diagnostics with baseline; verify the post-control is healthy and invalidate the batch if either control failed."
+    ],
+    "evidence": {
+      "measured": [
+        {
+          "file": "re/solidworks/records/Equations.md",
+          "section": "1. Where the list lives; 3. The relation record; 4. What this does and does not license a writer to do",
+          "claim": "The historical read-side report describes equation-bearing parts, dimension and global-variable reference chains, and unresolved dimension handles; it does not qualify an arbitrary generative writer."
+        },
+        {
+          "file": "Documentation/Changes/Research/SolidWorksEquationBindings.md",
+          "section": "SOLIDWORKS dimension references in equations",
+          "claim": "The documented initial census reports both P04 formulas reaching the neutral document in all 11 P04 parts; unresolved equation references are documented as refused by public output paths."
+        }
+      ],
+      "proposed": [
+        "All ranges, UI behaviors, analytic geometry and expected refusals in this recipe are proposals, not native measurements or verified legal limits.",
+        "Capture a scoped bounded alpha separately; never promote it to strict lossless until every relevant source field, configuration, dependency, presentation and state is preserved and qualified.",
+        "Each output field needs traceable generative knowledge and held-out validation; a blank or repaired file, literalized expression or donor-based writer is not acceptance.",
+        "Overlap reference: Documentation/Planning/Links.json, ScopeId sw:family:configuration:equation, lists PR258 as active for the measured width-to-depth write only; the coordinator snapshot says the PR is open. This does not qualify this broader recipe."
+      ]
+    },
+    "unresolved_questions": [
+      "API member unresolved: confirm authoring, readback, selection and recomputation operations with the target version's recorder and pinned documentation.",
+      "Legal bounds, unit precision, persisted identities, version availability, loader grammar and target acceptance require controlled captures; the proposed cases are not measured.",
+      "PR258's open measured width-to-half-depth writer covers only a bounded cache-free input; how should its exact receipt and ownership interact with this broader variable-divisor recipe?",
+      "How are dimension handles, dependency ordering, cycles and cache refresh generatively encoded for the wider domain?"
+    ]
+  },
+  "family:configuration:dimension-link": {
+    "status": "unverified",
+    "name": "Dimension link",
+    "prerequisites": [
+      "family:document",
+      "family:state",
+      "family:document",
+      "family:state"
+    ],
+    "setup": [
+      "Proposed future capture only: create a new part and fully constrained rectangle on the Front plane, lower-left corner at the origin, width W along X and fixed height 19 mm along Y. Make a blind boss of depth D along positive Z.",
+      "Add a 2 mm radius through-all circular cut centered at (W/2,9.5 mm), constrained to the rectangle center; suppress it unless the scope says otherwise. Preserve plane, origin, constraints, dimensions, feature order, owner and reference identities.",
+      "Create a shared native linked-value group containing sketch width and boss depth, both width mm; height is 19 mm and cut initially suppressed. This is a shared-value relation, not just equal cached values.",
+      "Use an independently authored healthy target control before and after each fresh-process candidate; save the authored source and close before hashing. Record creator revision, application build, unit expressions, identities, tree, diagnostics and source hash.",
+      "Convert on a clean offline machine without CAD runtime, vendor kernel, network or donor bytes; hash output and all explicit external inputs, record exact revisions and declared scope. Refuse unsupported dependencies rather than silently bake or drop them.",
+      "Proposed preflight: validate all controls against declared domains before authoring, and refuse invalid recipe-input fixtures as described; no native API or converter behavior is assumed. A future harness must implement this recipe input and validator; until then mark negative cases blocked.",
+      "For the +5 mm edit, valid initial width is at most 95 mm; validate before authoring so the edited value stays in the stated domain.",
+      "For the proposed recipe-input fixtures, values contains the declared controls plus the named reference or expression field; configuration_names, dimension_owners, variables and group_members, when present, define the corresponding owner registry. The future harness must validate that object before using its fields to author the model; it must not pass synthetic JSON off as a native CAD part."
+    ],
+    "controls": [
+      {
+        "name": "width",
+        "unit": "mm",
+        "min": 20,
+        "max": 100,
+        "default": 31,
+        "notes": "Proposed width W, with room for a 2 mm radius cut."
+      }
+    ],
+    "examples": [
+      {
+        "id": "case-1",
+        "values": {
+          "width": 23
+        },
+        "why_distinctive": "Low-end width and first state combination."
+      },
+      {
+        "id": "case-2",
+        "values": {
+          "width": 31
+        },
+        "why_distinctive": "Intermediate widths and a distinct state combination."
+      },
+      {
+        "id": "case-3",
+        "values": {
+          "width": 43
+        },
+        "why_distinctive": "Larger unequal values exercise another magnitude or state."
+      }
+    ],
+    "holdout": {
+      "id": "holdout-1",
+      "values": {
+        "width": 25
+      },
+      "why_independent": "Deterministically allocated from the recorded per-scope hash and reserved in its entirety from inference; each numeric value differs from example values and pairwise midpoints. This proposed control is not a measured holdout or proof of generalization."
+    },
+    "invalid": {
+      "id": "invalid-1",
+      "values": {
+        "width": 31,
+        "member_dimension": "MissingFeatureDepth"
+      },
+      "why_invalid": "The link group names a member without a dimension owner. Proposed executable preflight fixture: Use JSON {\"values\":{\"width\":31,\"member_dimension\":\"FeatureDepth\"},\"dimension_owners\":[\"SketchWidth\",\"FeatureDepth\"],\"group_members\":[\"SketchWidth\"]}; set values.member_dimension to \"MissingFeatureDepth\". Validate that group_members plus values.member_dimension each name an existing dimension owner. Start with the healthy fixture, change only the named field(s) to invalid.values, and run the proposed recipe-input validator before any CAD authoring or conversion. This JSON is an explicit future harness input, not a claim that such a validator already exists."
+    },
+    "expected_refusal": "Proposed recipe-input validation must return a non-success status and a diagnostic identifying the bad field and violated rule before any authoring or conversion, with no output created or existing destination bytes changed (hash before and after). The otherwise identical healthy fixture must pass preflight and proceed to its native healthy control; if the validator or native authoring is unavailable, mark this case blocked, not passed. This does not claim a native-app or converter refusal.",
+    "saved_observations": [
+      "Proposed: save source, then inspect scope-specific owner, references, expression, configuration states and tree order; record reported values in display units and internal metres.",
+      "Proposed: at baseline measure solid-body count (count, exactly 1); W and D, each bounding-box min/max and center-of-mass component (mm; absolute error <= max(0.000001 mm, 1e-8 times absolute expected component)); and volume (mm³; absolute error <= max(0.00001 mm³, 1e-8 times absolute expected volume)). Record internal metres and m³, display units, application build, measurement method and diagnostics. Compare to independent source and analytic predictions, not output to itself. Proposed thresholds must first be calibrated against repeated healthy native controls; if controls exceed them, investigate and predeclare justified tolerances before evaluating candidates, never silently widen post hoc.",
+      "Proposed: The link group lists exactly the two intended dimension owners, both values equal width, and volume is 19*width² mm³.",
+      "Proposed geometry: bounding box (0,0,0) to (W,19,D) mm, center (W/2,9.5,D/2) mm. Volume is 19*W*D mm³ with the centered cut suppressed or (19*W-4*pi)*D mm³ active; use the current configuration's W and D, the measurement tolerances above, and verify the centered geometry was actually authored.",
+      "Record link-group identity and its two dimension-member names exactly. Measure width and depth in mm: at W, volume is 19W² mm³; after editing to W+5, both dimensions are W+5 and volume is 19(W+5)² mm³."
+    ],
+    "reopened_observations": [
+      "Proposed: between healthy pre- and post-controls, open output in a fresh target-application process without repair; record errors, tree, owners, constraints, units, configuration states and scope-specific values.",
+      "Proposed: use the same numerical length and volume tolerances and exact body count as saved_observations; measure each applicable configuration against the independently measured source and formulas at baseline, post-edit/rebuild, and restored save/reopen. Compare feature names, types, order, owner/reference identities, active and suppression states, units and load/rebuild diagnostics exactly; missing nodes, baked dependencies or any mismatch fail. Check healthy controls before and after; discard the batch if either fails.",
+      "Proposed: Inspect shared link identity and both member references; equal but independent dimensions fail the dependency requirement.",
+      "Record link-group identity and its two dimension-member names exactly. Measure width and depth in mm: at W, volume is 19W² mm³; after editing to W+5, both dimensions are W+5 and volume is 19(W+5)² mm³.",
+      "Proposed: in the native link editor or an available equivalent inspect the link-group name and both member dimension names exactly. If no inspection surface exists, record it as unresolved rather than infer identity from equal values."
+    ],
+    "driving_edit": [
+      "Edit the linked value through sketch width to width+5 mm, rebuild and measure both members, then restore width. Separately edit it through boss depth to width+5 mm, rebuild and measure both members; record the group and member identities after each edit.",
+      "First rebuild and record the primary edit and scope-specific measurements. Then, as a separate probe, toggle the centered cut in one declared configuration, rebuild and measure it, and restore the cut to its post-primary-edit state; check other configurations are unchanged."
+    ],
+    "recompute": [
+      "In each independent member-edit probe both width and depth become width+5 mm, the group remains attached and volume becomes 19*(width+5)² mm³; restore between probes.",
+      "Rebuild the active configuration, capture errors, expressions and the full feature tree; switch to each other configuration and rebuild it too.",
+      "Compare scope-specific formulas at the recorded primary-edit state before the separate cut probe. For that probe, verify cut toggle changes volume by 4*pi*D mm³ without changing the bounding box or centered mass location; an unexpected diagnostic, stale value or missing owner fails."
+    ],
+    "restore": [
+      "Restore linked value to width and verify both memberships.",
+      "Restore every edited input, state and original cut suppression; rebuild, switch through configurations, save, close and reopen.",
+      "Compare restored parameters, live references, tree, volume, center of mass and diagnostics with baseline; verify the post-control is healthy and invalidate the batch if either control failed."
+    ],
+    "evidence": {
+      "measured": [],
+      "proposed": [
+        "All ranges, UI behaviors, analytic geometry and expected refusals in this recipe are proposals, not native measurements or verified legal limits.",
+        "Capture a scoped bounded alpha separately; never promote it to strict lossless until every relevant source field, configuration, dependency, presentation and state is preserved and qualified.",
+        "Each output field needs traceable generative knowledge and held-out validation; a blank or repaired file, literalized expression or donor-based writer is not acceptance."
+      ]
+    },
+    "unresolved_questions": [
+      "API member unresolved: confirm authoring, readback, selection and recomputation operations with the target version's recorder and pinned documentation.",
+      "Legal bounds, unit precision, persisted identities, version availability, loader grammar and target acceptance require controlled captures; the proposed cases are not measured.",
+      "Does this version persist shared-value groups separately from equations, and which dimensions can share a group?",
+      "What happens when a linked member is suppressed, deleted, renamed or unit-incompatible?"
+    ]
+  },
+  "family:configuration:configuration-specific-parameter": {
+    "status": "unverified",
+    "name": "Configuration specific parameter",
+    "prerequisites": [
+      "family:document",
+      "family:state",
+      "family:document",
+      "family:state"
+    ],
+    "setup": [
+      "Proposed future capture only: create a new part and fully constrained rectangle on the Front plane, lower-left corner at the origin, width W along X and fixed height 19 mm along Y. Make a blind boss of depth D along positive Z.",
+      "Add a 2 mm radius through-all circular cut centered at (W/2,9.5 mm), constrained to the rectangle center; suppress it unless the scope says otherwise. Preserve plane, origin, constraints, dimensions, feature order, owner and reference identities.",
+      "Create Base and Variant, set the same sketch width dimension specifically to base_width and variant_width respectively, with explicit per-configuration scope; D=11 mm and the cut is suppressed.",
+      "Use an independently authored healthy target control before and after each fresh-process candidate; save the authored source and close before hashing. Record creator revision, application build, unit expressions, identities, tree, diagnostics and source hash.",
+      "Convert on a clean offline machine without CAD runtime, vendor kernel, network or donor bytes; hash output and all explicit external inputs, record exact revisions and declared scope. Refuse unsupported dependencies rather than silently bake or drop them.",
+      "Proposed preflight: validate all controls against declared domains before authoring, and refuse invalid recipe-input fixtures as described; no native API or converter behavior is assumed. A future harness must implement this recipe input and validator; until then mark negative cases blocked.",
+      "Valid cases require base_width != variant_width, initial variant_width <= 115 mm, and variant_width+5 != base_width; validate before authoring so the edit stays in range and visibly distinct.",
+      "For the proposed recipe-input fixtures, values contains the declared controls plus the named reference or expression field; configuration_names, dimension_owners, variables and group_members, when present, define the corresponding owner registry. The future harness must validate that object before using its fields to author the model; it must not pass synthetic JSON off as a native CAD part."
+    ],
+    "controls": [
+      {
+        "name": "base_width",
+        "unit": "mm",
+        "min": 20,
+        "max": 100,
+        "default": 31,
+        "notes": "Proposed Base width."
+      },
+      {
+        "name": "variant_width",
+        "unit": "mm",
+        "min": 25,
+        "max": 120,
+        "default": 71,
+        "notes": "Proposed Variant width, distinct from Base."
+      }
+    ],
+    "examples": [
+      {
+        "id": "case-1",
+        "values": {
+          "base_width": 23,
+          "variant_width": 57
+        },
+        "why_distinctive": "Low-end width and first state combination."
+      },
+      {
+        "id": "case-2",
+        "values": {
+          "base_width": 31,
+          "variant_width": 71
+        },
+        "why_distinctive": "Intermediate widths and a distinct state combination."
+      },
+      {
+        "id": "case-3",
+        "values": {
+          "base_width": 43,
+          "variant_width": 89
+        },
+        "why_distinctive": "Larger unequal values exercise another magnitude or state."
+      }
+    ],
+    "holdout": {
+      "id": "holdout-1",
+      "values": {
+        "base_width": 39,
+        "variant_width": 68
+      },
+      "why_independent": "Deterministically allocated from the recorded per-scope hash and reserved in its entirety from inference; each numeric value differs from example values and pairwise midpoints. This proposed control is not a measured holdout or proof of generalization."
+    },
+    "invalid": {
+      "id": "invalid-1",
+      "values": {
+        "base_width": 31,
+        "variant_width": 71,
+        "scope_configuration": "NoSuchConfiguration"
+      },
+      "why_invalid": "The requested override names a configuration that does not exist. Proposed executable preflight fixture: Use JSON {\"values\":{\"base_width\":31,\"variant_width\":71,\"scope_configuration\":\"Variant\"},\"configuration_names\":[\"Base\",\"Variant\"]}; set values.scope_configuration to \"NoSuchConfiguration\". Validate that the override scope names an existing configuration. Start with the healthy fixture, change only the named field(s) to invalid.values, and run the proposed recipe-input validator before any CAD authoring or conversion. This JSON is an explicit future harness input, not a claim that such a validator already exists."
+    },
+    "expected_refusal": "Proposed recipe-input validation must return a non-success status and a diagnostic identifying the bad field and violated rule before any authoring or conversion, with no output created or existing destination bytes changed (hash before and after). The otherwise identical healthy fixture must pass preflight and proceed to its native healthy control; if the validator or native authoring is unavailable, mark this case blocked, not passed. This does not claim a native-app or converter refusal.",
+    "saved_observations": [
+      "Proposed: save source, then inspect scope-specific owner, references, expression, configuration states and tree order; record reported values in display units and internal metres.",
+      "Proposed: at baseline measure solid-body count (count, exactly 1); W and D, each bounding-box min/max and center-of-mass component (mm; absolute error <= max(0.000001 mm, 1e-8 times absolute expected component)); and volume (mm³; absolute error <= max(0.00001 mm³, 1e-8 times absolute expected volume)). Record internal metres and m³, display units, application build, measurement method and diagnostics. Compare to independent source and analytic predictions, not output to itself. Proposed thresholds must first be calibrated against repeated healthy native controls; if controls exceed them, investigate and predeclare justified tolerances before evaluating candidates, never silently widen post hoc.",
+      "Proposed: Inspect the single width dimension and its two configuration-specific values, expressions and owners; verify volumes 209*base_width and 209*variant_width mm³.",
+      "Proposed geometry: bounding box (0,0,0) to (W,19,D) mm, center (W/2,9.5,D/2) mm. Volume is 19*W*D mm³ with the centered cut suppressed or (19*W-4*pi)*D mm³ active; use the current configuration's W and D, the measurement tolerances above, and verify the centered geometry was actually authored.",
+      "Record exact configuration names, one width-dimension owner, edit scopes and per-configuration values in mm. Initial volumes are 209×base_width and 209×variant_width mm³; after Variant-only +5, Base remains unchanged and Variant is 209×(variant_width+5) mm³."
+    ],
+    "reopened_observations": [
+      "Proposed: between healthy pre- and post-controls, open output in a fresh target-application process without repair; record errors, tree, owners, constraints, units, configuration states and scope-specific values.",
+      "Proposed: use the same numerical length and volume tolerances and exact body count as saved_observations; measure each applicable configuration against the independently measured source and formulas at baseline, post-edit/rebuild, and restored save/reopen. Compare feature names, types, order, owner/reference identities, active and suppression states, units and load/rebuild diagnostics exactly; missing nodes, baked dependencies or any mismatch fail. Check healthy controls before and after; discard the batch if either fails.",
+      "Proposed: Switch configurations and inspect the same dimension identity, respective values and edit scopes; unrelated dimensions or a globally applied value do not satisfy the recipe.",
+      "Record exact configuration names, one width-dimension owner, edit scopes and per-configuration values in mm. Initial volumes are 209×base_width and 209×variant_width mm³; after Variant-only +5, Base remains unchanged and Variant is 209×(variant_width+5) mm³."
+    ],
+    "driving_edit": [
+      "Set Variant width to variant_width+5 mm using configuration-specific scope.",
+      "First rebuild and record the primary edit and scope-specific measurements. Then, as a separate probe, toggle the centered cut in one declared configuration, rebuild and measure it, and restore the cut to its post-primary-edit state; check other configurations are unchanged."
+    ],
+    "recompute": [
+      "Variant volume is 209*(variant_width+5) mm³; Base remains unchanged after switching and rebuild.",
+      "Rebuild the active configuration, capture errors, expressions and the full feature tree; switch to each other configuration and rebuild it too.",
+      "Compare scope-specific formulas at the recorded primary-edit state before the separate cut probe. For that probe, verify cut toggle changes volume by 4*pi*D mm³ without changing the bounding box or centered mass location; an unexpected diagnostic, stale value or missing owner fails."
+    ],
+    "restore": [
+      "Restore the Variant override and verify Base stayed unchanged.",
+      "Restore every edited input, state and original cut suppression; rebuild, switch through configurations, save, close and reopen.",
+      "Compare restored parameters, live references, tree, volume, center of mass and diagnostics with baseline; verify the post-control is healthy and invalidate the batch if either control failed."
+    ],
+    "evidence": {
+      "measured": [],
+      "proposed": [
+        "All ranges, UI behaviors, analytic geometry and expected refusals in this recipe are proposals, not native measurements or verified legal limits.",
+        "Capture a scoped bounded alpha separately; never promote it to strict lossless until every relevant source field, configuration, dependency, presentation and state is preserved and qualified.",
+        "Each output field needs traceable generative knowledge and held-out validation; a blank or repaired file, literalized expression or donor-based writer is not acceptance."
+      ]
+    },
+    "unresolved_questions": [
+      "API member unresolved: confirm authoring, readback, selection and recomputation operations with the target version's recorder and pinned documentation.",
+      "Legal bounds, unit precision, persisted identities, version availability, loader grammar and target acceptance require controlled captures; the proposed cases are not measured.",
+      "How are configuration-specific values, inherited defaults and expression units distinguished from global parameters?",
+      "Does setting one configuration's value change any other override or generate a prompt in supported versions?"
+    ]
+  },
+  "family:configuration:configuration-specific-suppression": {
+    "status": "unverified",
+    "name": "Configuration specific suppression",
+    "prerequisites": [
+      "family:document",
+      "family:state",
+      "family:document",
+      "family:state"
+    ],
+    "setup": [
+      "Proposed future capture only: create a new part and fully constrained rectangle on the Front plane, lower-left corner at the origin, width W along X and fixed height 19 mm along Y. Make a blind boss of depth D along positive Z.",
+      "Add a 2 mm radius through-all circular cut centered at (W/2,9.5 mm), constrained to the rectangle center; suppress it unless the scope says otherwise. Preserve plane, origin, constraints, dimensions, feature order, owner and reference identities.",
+      "Create Base and Variant with W=width and D=11 mm. Set cut suppression independently according to suppression_mask; leave boss and sketches active.",
+      "Use an independently authored healthy target control before and after each fresh-process candidate; save the authored source and close before hashing. Record creator revision, application build, unit expressions, identities, tree, diagnostics and source hash.",
+      "Convert on a clean offline machine without CAD runtime, vendor kernel, network or donor bytes; hash output and all explicit external inputs, record exact revisions and declared scope. Refuse unsupported dependencies rather than silently bake or drop them.",
+      "Proposed preflight: validate all controls against declared domains before authoring, and refuse invalid recipe-input fixtures as described; no native API or converter behavior is assumed. A future harness must implement this recipe input and validator; until then mark negative cases blocked.",
+      "For the proposed recipe-input fixtures, values contains the declared controls plus the named reference or expression field; configuration_names, dimension_owners, variables and group_members, when present, define the corresponding owner registry. The future harness must validate that object before using its fields to author the model; it must not pass synthetic JSON off as a native CAD part."
+    ],
+    "controls": [
+      {
+        "name": "width",
+        "unit": "mm",
+        "min": 20,
+        "max": 100,
+        "default": 31,
+        "notes": "Same width in Base and Variant."
+      },
+      {
+        "name": "suppression_mask",
+        "unit": "bitmask",
+        "min": 0,
+        "max": 3,
+        "default": 1,
+        "notes": "Bit 0 suppresses the cut in Base; bit 1 suppresses it in Variant; 0 means active. Preflight requires exactly one integer in {0,1,2,3}; no fractional mask is valid."
+      }
+    ],
+    "examples": [
+      {
+        "id": "case-1",
+        "values": {
+          "width": 23,
+          "suppression_mask": 0
+        },
+        "why_distinctive": "Low-end width and first state combination."
+      },
+      {
+        "id": "case-2",
+        "values": {
+          "width": 31,
+          "suppression_mask": 1
+        },
+        "why_distinctive": "Intermediate widths and a distinct state combination."
+      },
+      {
+        "id": "case-3",
+        "values": {
+          "width": 43,
+          "suppression_mask": 2
+        },
+        "why_distinctive": "Larger unequal values exercise another magnitude or state."
+      }
+    ],
+    "holdout": {
+      "id": "holdout-1",
+      "values": {
+        "width": 32,
+        "suppression_mask": 3
+      },
+      "why_independent": "Width is allocated from the recorded per-scope hash and differs from example values and pairwise midpoints. Mask 3 is the sole unobserved category in finite domain {0,1,2,3} after examples 0, 1 and 2, not an independent random draw or an interior numeric sample. Reserve the whole width/mask combination from inference; this is categorical coverage, not measured generalization."
+    },
+    "invalid": {
+      "id": "invalid-1",
+      "values": {
+        "width": 31,
+        "suppression_mask": 4
+      },
+      "why_invalid": "Bit 2 is outside the two-configuration mask domain. Proposed executable preflight fixture: Use JSON {\"values\":{\"width\":31,\"suppression_mask\":1}}; set values.suppression_mask to 4. Validate that the mask is an integer in {0,1,2,3}. Start with the healthy fixture, change only the named field(s) to invalid.values, and run the proposed recipe-input validator before any CAD authoring or conversion. This JSON is an explicit future harness input, not a claim that such a validator already exists."
+    },
+    "expected_refusal": "Proposed recipe-input validation must return a non-success status and a diagnostic identifying the bad field and violated rule before any authoring or conversion, with no output created or existing destination bytes changed (hash before and after). The otherwise identical healthy fixture must pass preflight and proceed to its native healthy control; if the validator or native authoring is unavailable, mark this case blocked, not passed. This does not claim a native-app or converter refusal.",
+    "saved_observations": [
+      "Proposed: save source, then inspect scope-specific owner, references, expression, configuration states and tree order; record reported values in display units and internal metres.",
+      "Proposed: at baseline measure solid-body count (count, exactly 1); W and D, each bounding-box min/max and center-of-mass component (mm; absolute error <= max(0.000001 mm, 1e-8 times absolute expected component)); and volume (mm³; absolute error <= max(0.00001 mm³, 1e-8 times absolute expected volume)). Record internal metres and m³, display units, application build, measurement method and diagnostics. Compare to independent source and analytic predictions, not output to itself. Proposed thresholds must first be calibrated against repeated healthy native controls; if controls exceed them, investigate and predeclare justified tolerances before evaluating candidates, never silently widen post hoc.",
+      "Proposed: For each configuration inspect cut tree state and volume: 209*width mm³ if its bit is set, otherwise (19*width-4*pi)*11 mm³.",
+      "Proposed geometry: bounding box (0,0,0) to (W,19,D) mm, center (W/2,9.5,D/2) mm. Volume is 19*W*D mm³ with the centered cut suppressed or (19*W-4*pi)*D mm³ active; use the current configuration's W and D, the measurement tolerances above, and verify the centered geometry was actually authored.",
+      "For each named configuration record the cut feature state exactly against its mask bit. Volume is 209W mm³ suppressed and (19W−4π)×11 mm³ active. Variant-only toggling changes Variant volume by signed 44π mm³; Base state and volume remain unchanged."
+    ],
+    "reopened_observations": [
+      "Proposed: between healthy pre- and post-controls, open output in a fresh target-application process without repair; record errors, tree, owners, constraints, units, configuration states and scope-specific values.",
+      "Proposed: use the same numerical length and volume tolerances and exact body count as saved_observations; measure each applicable configuration against the independently measured source and formulas at baseline, post-edit/rebuild, and restored save/reopen. Compare feature names, types, order, owner/reference identities, active and suppression states, units and load/rebuild diagnostics exactly; missing nodes, baked dependencies or any mismatch fail. Check healthy controls before and after; discard the batch if either fails.",
+      "Proposed: Verify both cut-state bits, feature owner and configuration volumes; active-configuration-only evidence does not establish the other state.",
+      "For each named configuration record the cut feature state exactly against its mask bit. Volume is 209W mm³ suppressed and (19W−4π)×11 mm³ active. Variant-only toggling changes Variant volume by signed 44π mm³; Base state and volume remain unchanged."
+    ],
+    "driving_edit": [
+      "In Variant toggle its cut suppression only; leave Base state and both widths unchanged.",
+      "First rebuild and record the primary edit and scope-specific measurements. Then, as a separate probe, toggle the centered cut in one declared configuration, rebuild and measure it, and restore the cut to its post-primary-edit state; check other configurations are unchanged."
+    ],
+    "recompute": [
+      "Variant volume changes by 44*pi mm³ with sign determined by suppression; Base tree state and volume stay unchanged.",
+      "Rebuild the active configuration, capture errors, expressions and the full feature tree; switch to each other configuration and rebuild it too.",
+      "Compare scope-specific formulas at the recorded primary-edit state before the separate cut probe. For that probe, verify cut toggle changes volume by 4*pi*D mm³ without changing the bounding box or centered mass location; an unexpected diagnostic, stale value or missing owner fails."
+    ],
+    "restore": [
+      "Restore the original Variant suppression bit and original Base state; do not assume Base was active.",
+      "Restore every edited input, state and original cut suppression; rebuild, switch through configurations, save, close and reopen.",
+      "Compare restored parameters, live references, tree, volume, center of mass and diagnostics with baseline; verify the post-control is healthy and invalidate the batch if either control failed."
+    ],
+    "evidence": {
+      "measured": [],
+      "proposed": [
+        "All ranges, UI behaviors, analytic geometry and expected refusals in this recipe are proposals, not native measurements or verified legal limits.",
+        "Capture a scoped bounded alpha separately; never promote it to strict lossless until every relevant source field, configuration, dependency, presentation and state is preserved and qualified.",
+        "Each output field needs traceable generative knowledge and held-out validation; a blank or repaired file, literalized expression or donor-based writer is not acceptance."
+      ]
+    },
+    "unresolved_questions": [
+      "API member unresolved: confirm authoring, readback, selection and recomputation operations with the target version's recorder and pinned documentation.",
+      "Legal bounds, unit precision, persisted identities, version availability, loader grammar and target acceptance require controlled captures; the proposed cases are not measured.",
+      "What are the serialized feature-state owners and transitions for active versus inactive configurations?",
+      "How do derived configurations inherit or override suppression, and is a separate capture needed for inherited states?"
+    ]
+  },
+  "family:configuration:design-study": {
+    "status": "unverified",
+    "name": "Design study",
+    "prerequisites": [
+      "family:document",
+      "family:state",
+      "family:document",
+      "family:state"
+    ],
+    "setup": [
+      "Proposed future capture only: create a new part and fully constrained rectangle on the Front plane, lower-left corner at the origin, width W along X and fixed height 19 mm along Y. Make a blind boss of depth D along positive Z.",
+      "Add a 2 mm radius through-all circular cut centered at (W/2,9.5 mm), constrained to the rectangle center; suppress it unless the scope says otherwise. Preserve plane, origin, constraints, dimensions, feature order, owner and reference identities.",
+      "Set the initial active sketch width W to lower_width. Create a design study varying sketch width over sample_count equally spaced values from lower_width through upper_width inclusive, D=11 mm, cut suppressed. Set the objective to minimize body volume; retain the width owner and complete study input.",
+      "Record product version, add-in/license availability, study settings, configuration associations, run status, freshness and per-sample metrics. If unavailable record a blocked capture, not an invented substitute.",
+      "Use an independently authored healthy target control before and after each fresh-process candidate; save the authored source and close before hashing. Record creator revision, application build, unit expressions, identities, tree, diagnostics and source hash.",
+      "Convert on a clean offline machine without CAD runtime, vendor kernel, network or donor bytes; hash output and all explicit external inputs, record exact revisions and declared scope. Refuse unsupported dependencies rather than silently bake or drop them.",
+      "Proposed preflight: validate all controls against declared domains before authoring, and refuse invalid recipe-input fixtures as described; no native API or converter behavior is assumed. A future harness must implement this recipe input and validator; until then mark negative cases blocked.",
+      "Proposed valid study input requires lower_width < upper_width and lower_width+2 <= 60 mm and lower_width+2 < upper_width, preserving edited-state headroom. Validate count as an integer from 2 through 10. Run the baseline study before saving, recording all samples, optimum, freshness and diagnostics; if study authoring or execution is unavailable mark the capture blocked.",
+      "For the proposed recipe-input fixtures, values contains the declared controls plus the named reference or expression field; configuration_names, dimension_owners, variables and group_members, when present, define the corresponding owner registry. The future harness must validate that object before using its fields to author the model; it must not pass synthetic JSON off as a native CAD part."
+    ],
+    "controls": [
+      {
+        "name": "lower_width",
+        "unit": "mm",
+        "min": 20,
+        "max": 60,
+        "default": 31,
+        "notes": "Proposed inclusive lower bound."
+      },
+      {
+        "name": "upper_width",
+        "unit": "mm",
+        "min": 20,
+        "max": 110,
+        "default": 79,
+        "notes": "Proposed inclusive upper bound, greater than lower_width."
+      },
+      {
+        "name": "sample_count",
+        "unit": "count",
+        "min": 2,
+        "max": 10,
+        "default": 3,
+        "notes": "Proposed discrete sample count, including endpoints. Preflight requires an integer in {2,3,4,5,6,7,8,9,10}."
+      }
+    ],
+    "examples": [
+      {
+        "id": "case-1",
+        "values": {
+          "lower_width": 23,
+          "upper_width": 71,
+          "sample_count": 2
+        },
+        "why_distinctive": "Low-end width and first state combination."
+      },
+      {
+        "id": "case-2",
+        "values": {
+          "lower_width": 31,
+          "upper_width": 79,
+          "sample_count": 4
+        },
+        "why_distinctive": "Intermediate widths and a distinct state combination."
+      },
+      {
+        "id": "case-3",
+        "values": {
+          "lower_width": 43,
+          "upper_width": 89,
+          "sample_count": 9
+        },
+        "why_distinctive": "Larger unequal values exercise another magnitude or state."
+      }
+    ],
+    "holdout": {
+      "id": "holdout-1",
+      "values": {
+        "lower_width": 42,
+        "upper_width": 81,
+        "sample_count": 8
+      },
+      "why_independent": "Deterministically allocated from the recorded per-scope hash and reserved in its entirety from inference; each numeric value differs from example values and pairwise midpoints. This proposed control is not a measured holdout or proof of generalization."
+    },
+    "invalid": {
+      "id": "invalid-1",
+      "values": {
+        "lower_width": 50,
+        "upper_width": 45,
+        "sample_count": 3
+      },
+      "why_invalid": "The lower bound exceeds the upper bound, making the ordered interval impossible. Proposed executable preflight fixture: Use JSON {\"values\":{\"lower_width\":50,\"upper_width\":65,\"sample_count\":3}}; set values.upper_width to 45. All individual values remain within their stated ranges. Validate that lower_width is strictly less than upper_width; check ordering before edited-state headroom. Start with the healthy fixture, change only the named field(s) to invalid.values, and run the proposed recipe-input validator before any CAD authoring or conversion. This JSON is an explicit future harness input, not a claim that such a validator already exists."
+    },
+    "expected_refusal": "Proposed recipe-input validation must return a non-success status and a diagnostic identifying the bad field and violated rule before any authoring or conversion, with no output created or existing destination bytes changed (hash before and after). The otherwise identical healthy fixture must pass preflight and proceed to its native healthy control; if the validator or native authoring is unavailable, mark this case blocked, not passed. This does not claim a native-app or converter refusal.",
+    "saved_observations": [
+      "Proposed: save source, then inspect scope-specific owner, references, expression, configuration states and tree order; record reported values in display units and internal metres.",
+      "Proposed: at baseline measure solid-body count (count, exactly 1); W and D, each bounding-box min/max and center-of-mass component (mm; absolute error <= max(0.000001 mm, 1e-8 times absolute expected component)); and volume (mm³; absolute error <= max(0.00001 mm³, 1e-8 times absolute expected volume)). Record internal metres and m³, display units, application build, measurement method and diagnostics. Compare to independent source and analytic predictions, not output to itself. Proposed thresholds must first be calibrated against repeated healthy native controls; if controls exceed them, investigate and predeclare justified tolerances before evaluating candidates, never silently widen post hoc.",
+      "Proposed: Study inputs show range, count, units, objective, owner and run status; predicted volume at sample i is 209*(lower_width+i*(upper_width-lower_width)/(sample_count-1)) mm³.",
+      "Proposed geometry: bounding box (0,0,0) to (W,19,D) mm, center (W/2,9.5,D/2) mm. Volume is 19*W*D mm³ with the centered cut suppressed or (19*W-4*pi)*D mm³ active; use the current configuration's W and D, the measurement tolerances above, and verify the centered geometry was actually authored.",
+      "Record native study owner, integer count, bound values in mm, objective and freshness/run status exactly. For i=0…N−1 measure each width lower+i(upper−lower)/(N−1) mm and volume 209×width mm³; compare minimum to 209×lower mm³, and repeat after bound+2 and rerun."
+    ],
+    "reopened_observations": [
+      "Proposed: between healthy pre- and post-controls, open output in a fresh target-application process without repair; record errors, tree, owners, constraints, units, configuration states and scope-specific values.",
+      "Proposed: use the same numerical length and volume tolerances and exact body count as saved_observations; measure each applicable configuration against the independently measured source and formulas at baseline, post-edit/rebuild, and restored save/reopen. Compare feature names, types, order, owner/reference identities, active and suppression states, units and load/rebuild diagnostics exactly; missing nodes, baked dependencies or any mismatch fail. Check healthy controls before and after; discard the batch if either fails.",
+      "Proposed: Compare study definition, variable reference, objective, result freshness and sample results where supported; an absent study with a cached body fails.",
+      "Record native study owner, integer count, bound values in mm, objective and freshness/run status exactly. For i=0…N−1 measure each width lower+i(upper−lower)/(N−1) mm and volume 209×width mm³; compare minimum to 209×lower mm³, and repeat after bound+2 and rerun."
+    ],
+    "driving_edit": [
+      "After recording the completed baseline, change lower_width to lower_width+2 mm with upper bound and count unchanged; before rerunning capture result freshness or the absence of an observable freshness indication.",
+      "First rebuild and record the primary edit and scope-specific measurements. Then, as a separate probe, toggle the centered cut in one declared configuration, rebuild and measure it, and restore the cut to its post-primary-edit state; check other configurations are unchanged."
+    ],
+    "recompute": [
+      "Before a fresh run inspect stale status; if the application does not expose it record that limitation. Run in the authorized target oracle, then compare all N widths lower+2+i*(upper-lower-2)/(N-1) mm and their 209*width mm³ volumes using stated tolerances, and compare the minimum to 209*(lower+2) mm³. Capture actual diagnostics.",
+      "Rebuild the active configuration, capture errors, expressions and the full feature tree; switch to each other configuration and rebuild it too.",
+      "Compare scope-specific formulas at the recorded primary-edit state before the separate cut probe. For that probe, verify cut toggle changes volume by 4*pi*D mm³ without changing the bounding box or centered mass location; an unexpected diagnostic, stale value or missing owner fails."
+    ],
+    "restore": [
+      "Restore the lower bound, explicitly record freshness, rerun where supported, and compare every restored sample and optimum to baseline; if rerun is unavailable record stale or blocked rather than claim restoration verified.",
+      "Restore every edited input, state and original cut suppression; rebuild, switch through configurations, save, close and reopen.",
+      "Compare restored parameters, live references, tree, volume, center of mass and diagnostics with baseline; verify the post-control is healthy and invalidate the batch if either control failed."
+    ],
+    "evidence": {
+      "measured": [],
+      "proposed": [
+        "All ranges, UI behaviors, analytic geometry and expected refusals in this recipe are proposals, not native measurements or verified legal limits.",
+        "Capture a scoped bounded alpha separately; never promote it to strict lossless until every relevant source field, configuration, dependency, presentation and state is preserved and qualified.",
+        "Each output field needs traceable generative knowledge and held-out validation; a blank or repaired file, literalized expression or donor-based writer is not acceptance."
+      ]
+    },
+    "unresolved_questions": [
+      "API member unresolved: confirm authoring, readback, selection and recomputation operations with the target version's recorder and pinned documentation.",
+      "Legal bounds, unit precision, persisted identities, version availability, loader grammar and target acceptance require controlled captures; the proposed cases are not measured.",
+      "Which study features, licenses and versions are available, and can this volume objective be authored and rerun?",
+      "Which study definitions, results, solver caches and freshness flags must a lossless converter preserve or refuse?"
+    ]
+  }
+}

@@ -1,0 +1,649 @@
+{
+  "_meta": {
+    "family": "family:assemblyrefs",
+    "inspected_revision": "218701b09e38ac8832d59273a0183dc17b3a5c55",
+    "assignment_revision": "24c199271b374723ea1ac8c442b90b725a9340ca",
+    "catalogue_sha256_live": "4df47bdadbf583e8507d2746b4ffdc9e248d43116b1a74cb9c2fd74aae1448b1",
+    "catalogue_sha256_assignment": "05dec6e1...",
+    "generated_by": "Hoplite recipe-drafting subagent",
+    "notes": [
+      "The assignment brief supplied only the prefix of the assignment catalogue digest; it is not a full hash.",
+      "All bounds, geometry, behaviors and state combinations here are proposed hypotheses, not vendor measurements or established legal domains. Record unavailable operations rather than substituting a different feature.",
+      "The catalogue lists owner, context path, update policy, lock break state, virtual storage and cycle detection as research axes for every scope. Record whether each axis applies and whether the selected combination is offered; make cycle and irreversible break attempts only on separate disposable copies.",
+      "The live planning links contain no exact assemblyrefs scope claims. PR 644 discovers recipes; PRs 654 and 665 concern pinned assembly/component reads; PR 236 addresses bounded rigid assemblies; PRs 242 and 261 concern bounded mate groups. Their scope does not establish these recipes.",
+      "For future capture use exclusive oracle ownership and healthy controls before and after each batch. Record native version, locale, units, manifests, source/output and referenced-document SHA-256 hashes, exact scoped IDs, selected entities, occurrence paths, transforms, suppression, errors, and domain measurements. Compare offline conversion without CAD runtime, vendor kernel, network or donor bytes against native reopen and driving edit/rebuild/restore. Treat bounded coverage separately from strict lossless qualification; this draft performed no native run."
+    ],
+    "scope_ids": [
+      "family:assemblyrefs:in-context-feature",
+      "family:assemblyrefs:external-reference",
+      "family:assemblyrefs:assembly-layout",
+      "family:assemblyrefs:layout-sketch",
+      "family:assemblyrefs:smart-component",
+      "family:assemblyrefs:mate-reference",
+      "family:assemblyrefs:derived-assembly"
+    ]
+  },
+  "family:assemblyrefs:in-context-feature": {
+    "status": "unverified",
+    "name": "In context feature",
+    "prerequisites": [
+      "family:assembly",
+      "family:selection"
+    ],
+    "setup": [
+      "Create a source plate with a stable straight edge of length W and a separate owner block 60 x 20 x 4 mm in an assembly; locate the source edge over the block with a recorded occurrence transform.",
+      "Edit the owner in assembly context and create a 3 mm high boss from a W x 6 mm rectangle on the block top face driven by the source edge. Keep it entirely inside the face and record the owner, edge identity and feature history.",
+      "Use root/external/unlocked, nested/virtual/unlocked and nested/external/locked contexts for the three example cases, respectively; use a distinct nested external/unlocked occurrence for the holdout. Record update policy and whether each option combination is offered; do not invent unsupported states.",
+      "In separate disposable copies inspect lock/unlock and break behavior, virtual storage and a cyclic dependency attempt. Record the observed diagnostics or mark the axis not applicable."
+    ],
+    "controls": [
+      {
+        "name": "source_edge_width",
+        "unit": "mm",
+        "min": 5,
+        "max": 50,
+        "default": 17,
+        "notes": "Proposed closed recipe range, not a vendor limit. Scenario descriptions vary the other catalogue axes; unsupported combinations remain unresolved."
+      }
+    ],
+    "examples": [
+      {
+        "id": "in-context-feature-root",
+        "values": {
+          "source_edge_width": 17
+        },
+        "why_distinctive": "Root context, external storage and unlocked reference provide the baseline."
+      },
+      {
+        "id": "in-context-feature-virtual",
+        "values": {
+          "source_edge_width": 29
+        },
+        "why_distinctive": "Nested context with virtual storage tests ownership and path, if offered."
+      },
+      {
+        "id": "in-context-feature-locked",
+        "values": {
+          "source_edge_width": 43
+        },
+        "why_distinctive": "Nested external context with the selected reference locked tests update state, if offered."
+      }
+    ],
+    "holdout": {
+      "id": "in-context-feature-holdout",
+      "values": {
+        "source_edge_width": 37
+      },
+      "why_independent": "37 mm differs from 17, 29 and 43 and from their pairwise midpoints 23, 30 and 36; freeze a distinct nested occurrence and independent source before analysis."
+    },
+    "invalid": {
+      "id": "in-context-feature-invalid",
+      "values": {
+        "source_edge_width": 0
+      },
+      "why_invalid": "Zero is outside the proposed positive-width domain and cannot form the intended rectangle."
+    },
+    "expected_refusal": "The recipe validator should reject zero source edge width with an explicit diagnostic and publish no success artifact. Record whether native authoring rejects, clamps or otherwise handles zero; the 17 mm healthy control should produce an error-free boss.",
+    "saved_observations": [
+      "Record the owning occurrence path, referenced edge identity, dependency status, feature tree node, selected update/lock state, component storage, body count, volume and bounding box. Proposed owner volume is 4800 + 18W mm3; missing geometry, unresolved references or a different volume fail against the healthy control."
+    ],
+    "reopened_observations": [
+      "Reopen the complete assembly bundle and compare owner, edge identity, feature definition, reference state, body count and volume; a missing or silently rebound edge differs from the saved control."
+    ],
+    "driving_edit": [
+      "Change the source edge to W + 7 mm without replacing its identity and rebuild. In a live unlocked case compare boss width and volume; where locking is offered, first observe the locked state, then unlock and rebuild."
+    ],
+    "recompute": [
+      "Rebuild component and assembly and record dependency status, boss width, body count, volume and errors. A live unlocked boss is proposed to increase volume by 126 mm3; suppress and unsuppress it and record the result."
+    ],
+    "restore": [
+      "Restore W and the original lock state; rebuild, save and reopen. Compare original edge identity, boss width, volume and diagnostics. Test break only in a disposable copy."
+    ],
+    "evidence": {
+      "measured": [],
+      "proposed": [
+        "No checked-in measurement was located for this exact scope; the setup, domain and all expected observations are proposed and unverified.",
+        "PR 654 and PR 665 cover pinned assembly/component reads, while PR 236 covers bounded rigid assembly writing; none establishes in-context feature semantics."
+      ]
+    },
+    "unresolved_questions": [
+      "Which native actions and API members create and interrogate this exact in-context edge dependency? API member unresolved.",
+      "Which owner paths, update policies, locks, breaks, virtual storage and cycle responses are supported together?",
+      "Can PR 654/665 preserve the dependent feature and can PR 236 represent it without flattening or donor data?"
+    ]
+  },
+  "family:assemblyrefs:external-reference": {
+    "status": "unverified",
+    "name": "External reference",
+    "prerequisites": [
+      "family:assembly",
+      "family:selection"
+    ],
+    "setup": [
+      "Create an external source plate with a straight edge W mm long and an owner part containing a 60 x 20 x 4 mm block; place both in an assembly and record their transforms.",
+      "Create a 3 mm high owner boss from a W x 6 mm rectangle linked to the source edge, wholly within the block. Record source document identity, path, occurrence path, selected edge, owning feature and update policy.",
+      "Use root/external/unlocked, nested/virtual/unlocked and nested/external/locked contexts for the three example cases, respectively; use a distinct nested external/unlocked occurrence for the holdout. Record update policy and whether each option combination is offered; do not invent unsupported states.",
+      "In separate disposable copies inspect lock/unlock and break behavior, virtual storage and a cyclic dependency attempt. Record the observed diagnostics or mark the axis not applicable."
+    ],
+    "controls": [
+      {
+        "name": "source_edge_width",
+        "unit": "mm",
+        "min": 5,
+        "max": 50,
+        "default": 17,
+        "notes": "Proposed closed recipe range, not a vendor limit. Scenario descriptions vary the other catalogue axes; unsupported combinations remain unresolved."
+      }
+    ],
+    "examples": [
+      {
+        "id": "external-reference-root",
+        "values": {
+          "source_edge_width": 17
+        },
+        "why_distinctive": "Root context, external storage and unlocked reference provide the baseline."
+      },
+      {
+        "id": "external-reference-virtual",
+        "values": {
+          "source_edge_width": 29
+        },
+        "why_distinctive": "Nested context with virtual storage tests ownership and path, if offered."
+      },
+      {
+        "id": "external-reference-locked",
+        "values": {
+          "source_edge_width": 43
+        },
+        "why_distinctive": "Nested external context with the selected reference locked tests update state, if offered."
+      }
+    ],
+    "holdout": {
+      "id": "external-reference-holdout",
+      "values": {
+        "source_edge_width": 37
+      },
+      "why_independent": "37 mm differs from 17, 29 and 43 and from their pairwise midpoints 23, 30 and 36; freeze a distinct nested occurrence and independent source before analysis."
+    },
+    "invalid": {
+      "id": "external-reference-invalid",
+      "values": {
+        "source_edge_width": 0
+      },
+      "why_invalid": "Zero is outside this proposed domain and degenerates the dependent rectangle."
+    },
+    "expected_refusal": "The recipe validator should reject zero source edge width with an explicit diagnostic and publish no success artifact. Record the native application's actual response. Separately remove the source in a disposable copy and record unresolved-reference diagnostics; do not silently use a different file.",
+    "saved_observations": [
+      "Record exact source and owner identities, source path, selected edge, external-reference state, update policy, lock/break state, storage, tree and volume. Proposed owner volume is 4800 + 18W mm3; missing or rebound links differ from the healthy control."
+    ],
+    "reopened_observations": [
+      "Reopen all documents and compare resolved source identity, paths, link state, boss definition and volume. Explicitly diagnose a missing or wrongly resolved source instead of counting cached geometry as success."
+    ],
+    "driving_edit": [
+      "Change W to W + 7 mm in the same source edge and rebuild. Compare the linked boss width and volume when unlocked; observe locked behavior before unlocking if available. Move the source only in a separate copy and record its resolution diagnostic."
+    ],
+    "recompute": [
+      "Rebuild source, owner and assembly; record edge identity, link status, body count, feature errors and volume. The proposed live volume increase is 126 mm3; suppress and unsuppress the owner feature."
+    ],
+    "restore": [
+      "Restore the source location, W and original lock state, rebuild, save and reopen; compare original source identity and volume. Break the link only on a disposable copy."
+    ],
+    "evidence": {
+      "measured": [],
+      "proposed": [
+        "No checked-in measurement was located for this exact scope; the setup, domain and all expected observations are proposed and unverified.",
+        "PR 665 links pinned part documents but leaves full component semantics and native acceptance unqualified; PR 654 records missing nested-source refusal. Neither proves a feature-level external reference."
+      ]
+    },
+    "unresolved_questions": [
+      "Which native actions and API members create and interrogate the exact feature-level external reference? API member unresolved.",
+      "How do moved or missing source files, lock/break, virtual storage, update policy and cycles interact?",
+      "Do PR 654/665 preserve feature-level source references rather than only component-document links?"
+    ]
+  },
+  "family:assemblyrefs:assembly-layout": {
+    "status": "unverified",
+    "name": "Assembly layout",
+    "prerequisites": [
+      "family:assembly",
+      "family:selection"
+    ],
+    "setup": [
+      "Create an assembly layout with two named anchor points constrained horizontally W mm apart and one fixed at the layout origin.",
+      "Associate distinguishable 10 x 10 x 5 mm components with those anchors if the layout workflow allows it; retain selected identities and full occurrence paths. Do not substitute ordinary placement if layout association is unavailable.",
+      "Use root/external/unlocked, nested/virtual/unlocked and nested/external/locked contexts for the three example cases, respectively; use a distinct nested external/unlocked occurrence for the holdout. Record update policy and whether each option combination is offered; do not invent unsupported states.",
+      "In separate disposable copies inspect lock/unlock and break behavior, virtual storage and a cyclic dependency attempt. Record the observed diagnostics or mark the axis not applicable."
+    ],
+    "controls": [
+      {
+        "name": "anchor_spacing",
+        "unit": "mm",
+        "min": 5,
+        "max": 50,
+        "default": 17,
+        "notes": "Proposed closed recipe range, not a vendor limit. Scenario descriptions vary the other catalogue axes; unsupported combinations remain unresolved."
+      }
+    ],
+    "examples": [
+      {
+        "id": "assembly-layout-root",
+        "values": {
+          "anchor_spacing": 17
+        },
+        "why_distinctive": "Root context, external storage and unlocked reference provide the baseline."
+      },
+      {
+        "id": "assembly-layout-virtual",
+        "values": {
+          "anchor_spacing": 29
+        },
+        "why_distinctive": "Nested context with virtual storage tests ownership and path, if offered."
+      },
+      {
+        "id": "assembly-layout-locked",
+        "values": {
+          "anchor_spacing": 43
+        },
+        "why_distinctive": "Nested external context with the selected reference locked tests update state, if offered."
+      }
+    ],
+    "holdout": {
+      "id": "assembly-layout-holdout",
+      "values": {
+        "anchor_spacing": 37
+      },
+      "why_independent": "37 mm differs from 17, 29 and 43 and from their pairwise midpoints 23, 30 and 36; freeze a distinct nested occurrence and independent source before analysis."
+    },
+    "invalid": {
+      "id": "assembly-layout-invalid",
+      "values": {
+        "anchor_spacing": 0
+      },
+      "why_invalid": "Zero is outside the proposed positive-separation domain."
+    },
+    "expected_refusal": "The recipe validator should reject zero anchor spacing with an explicit diagnostic and publish no success artifact. Record the native solver response separately; the healthy 17 mm case should retain two distinct anchors.",
+    "saved_observations": [
+      "Record the layout tree node, owner, occurrence and reference paths, anchor coordinates, association endpoints, lock state and rebuild errors. Proposed horizontal anchor separation is W mm; collapsed anchors or a missing layout differ from the control."
+    ],
+    "reopened_observations": [
+      "Reopen the complete bundle and compare layout identity, anchor coordinates, component associations and transforms. An unresolved or frozen association is not a live layout."
+    ],
+    "driving_edit": [
+      "Change anchor spacing to W + 7 mm and rebuild; compare anchor positions and associated component transforms. If a lock is offered, observe it before unlocking."
+    ],
+    "recompute": [
+      "Rebuild and record anchor distance, association identities, transforms and errors. Proposed unlocked distance increases by 7 mm. Suppress and unsuppress the layout or association where offered and record actual diagnostics."
+    ],
+    "restore": [
+      "Restore W and the original reference state, rebuild, save and reopen; compare original anchor positions, occurrence identities and associations."
+    ],
+    "evidence": {
+      "measured": [],
+      "proposed": [
+        "No checked-in measurement was located for this exact scope; the setup, domain and all expected observations are proposed and unverified.",
+        "PR 236 addresses rigid nested placement and excludes extra native semantics; PR 644 provides discovery tooling rather than an authored layout recipe."
+      ]
+    },
+    "unresolved_questions": [
+      "What native layout workflow associates anchors with components, and what API members expose it? API member unresolved.",
+      "Which layout owners, nested paths, virtual storage, locking and cyclic-reference operations are actually supported?",
+      "Can the layout association remain editable through offline conversion despite PR 236's rigid-assembly boundary?"
+    ]
+  },
+  "family:assemblyrefs:layout-sketch": {
+    "status": "unverified",
+    "name": "Layout sketch",
+    "prerequisites": [
+      "family:assembly",
+      "family:selection"
+    ],
+    "setup": [
+      "Create a layout sketch in an assembly with a closed horizontal W x 8 mm rectangle, its lower-left corner constrained to the layout origin. Dimension both sides and record its four endpoint constraints.",
+      "Associate a component reference to a designated corner if supported and record sketch owner, full occurrence path and entity identities. An ordinary detached assembly sketch is not an equivalent substitute.",
+      "Use root/external/unlocked, nested/virtual/unlocked and nested/external/locked contexts for the three example cases, respectively; use a distinct nested external/unlocked occurrence for the holdout. Record update policy and whether each option combination is offered; do not invent unsupported states.",
+      "In separate disposable copies inspect lock/unlock and break behavior, virtual storage and a cyclic dependency attempt. Record the observed diagnostics or mark the axis not applicable."
+    ],
+    "controls": [
+      {
+        "name": "rectangle_width",
+        "unit": "mm",
+        "min": 5,
+        "max": 50,
+        "default": 17,
+        "notes": "Proposed closed recipe range, not a vendor limit. Scenario descriptions vary the other catalogue axes; unsupported combinations remain unresolved."
+      }
+    ],
+    "examples": [
+      {
+        "id": "layout-sketch-root",
+        "values": {
+          "rectangle_width": 17
+        },
+        "why_distinctive": "Root context, external storage and unlocked reference provide the baseline."
+      },
+      {
+        "id": "layout-sketch-virtual",
+        "values": {
+          "rectangle_width": 29
+        },
+        "why_distinctive": "Nested context with virtual storage tests ownership and path, if offered."
+      },
+      {
+        "id": "layout-sketch-locked",
+        "values": {
+          "rectangle_width": 43
+        },
+        "why_distinctive": "Nested external context with the selected reference locked tests update state, if offered."
+      }
+    ],
+    "holdout": {
+      "id": "layout-sketch-holdout",
+      "values": {
+        "rectangle_width": 37
+      },
+      "why_independent": "37 mm differs from 17, 29 and 43 and from their pairwise midpoints 23, 30 and 36; freeze a distinct nested occurrence and independent source before analysis."
+    },
+    "invalid": {
+      "id": "layout-sketch-invalid",
+      "values": {
+        "rectangle_width": 0
+      },
+      "why_invalid": "Zero is outside the proposed domain and collapses two rectangle sides."
+    },
+    "expected_refusal": "The recipe validator should reject zero rectangle width with an explicit diagnostic and publish no success artifact. Record whether the native sketch solver rejects or accepts the degenerate geometry; the 17 mm control should retain a closed error-free rectangle.",
+    "saved_observations": [
+      "Record layout sketch node, owner and path, four endpoints, width, height, constraints, any component association and diagnostics. Proposed perimeter is 2(W + 8) mm; an open profile or lost constraint differs from the control."
+    ],
+    "reopened_observations": [
+      "Reopen the bundle and compare sketch owner, entity count, coordinates, dimensions, constraints and component association; a detached ordinary sketch does not satisfy this check."
+    ],
+    "driving_edit": [
+      "Change the rectangle width to W + 7 mm and rebuild; record endpoints, constraint status and any associated component movement. Observe a locked reference before unlocking if that state is supported."
+    ],
+    "recompute": [
+      "Rebuild and record width, perimeter and sketch diagnostics; proposed perimeter increases by 14 mm. Suppress and unsuppress the sketch or dependent association if offered."
+    ],
+    "restore": [
+      "Restore W and the original reference state, rebuild, save and reopen; compare original perimeter, closure, constraints and association."
+    ],
+    "evidence": {
+      "measured": [],
+      "proposed": [
+        "No checked-in measurement was located for this exact scope; the setup, domain and all expected observations are proposed and unverified.",
+        "PR 644 is recipe discovery tooling and PR 236 covers rigid assembly placement, not layout sketch semantics."
+      ]
+    },
+    "unresolved_questions": [
+      "How is a layout sketch distinguished from a plain assembly sketch, and which API members expose it? API member unresolved.",
+      "Are sketch-component links, nested layouts, locking, virtual storage and cycle tests supported together?",
+      "Can constraints and layout association survive offline conversion and native reopen?"
+    ]
+  },
+  "family:assemblyrefs:smart-component": {
+    "status": "unverified",
+    "name": "Smart component",
+    "prerequisites": [
+      "family:assembly",
+      "family:selection"
+    ],
+    "setup": [
+      "Propose a smart component definition adding one 5 mm diameter through-hole to a separate 60 x 20 x 4 mm receiver; place its center W mm from the left edge and 10 mm from the long edge.",
+      "Insert the component, activate its associated feature and record owner, occurrence, target face, selected references and smart definition. If this workflow or placement driver is unavailable, record the failure rather than inserting an ordinary hole.",
+      "Use root/external/unlocked, nested/virtual/unlocked and nested/external/locked contexts for the three example cases, respectively; use a distinct nested external/unlocked occurrence for the holdout. Record update policy and whether each option combination is offered; do not invent unsupported states.",
+      "In separate disposable copies inspect lock/unlock and break behavior, virtual storage and a cyclic dependency attempt. Record the observed diagnostics or mark the axis not applicable."
+    ],
+    "controls": [
+      {
+        "name": "hole_center_offset",
+        "unit": "mm",
+        "min": 5,
+        "max": 50,
+        "default": 17,
+        "notes": "Proposed closed recipe range, not a vendor limit. Scenario descriptions vary the other catalogue axes; unsupported combinations remain unresolved."
+      }
+    ],
+    "examples": [
+      {
+        "id": "smart-component-root",
+        "values": {
+          "hole_center_offset": 17
+        },
+        "why_distinctive": "Root context, external storage and unlocked reference provide the baseline."
+      },
+      {
+        "id": "smart-component-virtual",
+        "values": {
+          "hole_center_offset": 29
+        },
+        "why_distinctive": "Nested context with virtual storage tests ownership and path, if offered."
+      },
+      {
+        "id": "smart-component-locked",
+        "values": {
+          "hole_center_offset": 43
+        },
+        "why_distinctive": "Nested external context with the selected reference locked tests update state, if offered."
+      }
+    ],
+    "holdout": {
+      "id": "smart-component-holdout",
+      "values": {
+        "hole_center_offset": 37
+      },
+      "why_independent": "37 mm differs from 17, 29 and 43 and from their pairwise midpoints 23, 30 and 36; freeze a distinct nested occurrence and independent source before analysis."
+    },
+    "invalid": {
+      "id": "smart-component-invalid",
+      "values": {
+        "hole_center_offset": 0
+      },
+      "why_invalid": "Zero is outside the proposed range and places the hole center on the block edge rather than inside the receiver."
+    },
+    "expected_refusal": "The recipe validator should reject zero hole center offset with an explicit diagnostic and publish no success artifact. Record the native insertion result separately. The healthy 17 mm case should have one enclosed hole and no feature error.",
+    "saved_observations": [
+      "Record smart definition, occurrence, target owner and face, associated hole node, center, diameter, through-depth, source references and diagnostics. Proposed receiver volume is 4800 - 25π mm3; a missing hole or wrong target differs from the control."
+    ],
+    "reopened_observations": [
+      "Reopen all referenced documents and compare smart definition, owner, selections, hole center and volume. An inert copied hole with lost smart association is not equivalent."
+    ],
+    "driving_edit": [
+      "Move the driving placement or reference point from W to W + 7 mm within the receiver and rebuild; record whether the hole follows and link identity persists. Observe a lock before unlocking if available."
+    ],
+    "recompute": [
+      "Rebuild and measure hole center, diameter, depth, volume and errors. The proposed center moves +7 mm while volume remains constant. Suppress and unsuppress the associated feature if offered."
+    ],
+    "restore": [
+      "Restore W and initial reference state, rebuild, save and reopen; compare original center, smart definition, feature identity and volume."
+    ],
+    "evidence": {
+      "measured": [],
+      "proposed": [
+        "No checked-in measurement was located for this exact scope; the setup, domain and all expected observations are proposed and unverified.",
+        "PRs 654/665 read pinned assemblies and PR 236 covers rigid nested placement; none establishes authoring or propagation of smart features."
+      ]
+    },
+    "unresolved_questions": [
+      "Which native actions define and place a smart component with the proposed dependent hole? API member unresolved.",
+      "Can the hole be driven after insertion, and do nested, virtual, locked, broken and cyclic cases apply?",
+      "Can the pinned readers or bounded assembly writer retain the smart definition and dependent feature without flattening?"
+    ]
+  },
+  "family:assemblyrefs:mate-reference": {
+    "status": "unverified",
+    "name": "Mate reference",
+    "prerequisites": [
+      "family:assembly",
+      "family:selection"
+    ],
+    "setup": [
+      "Create an external 10 x 10 x 5 mm component with a named primary planar mate reference on its bottom face. Create a receiver plane offset W mm from the assembly origin and record its transform.",
+      "Use mate-reference-assisted insertion and record the proposed coincident relationship, alignment, selected face and generated mate endpoints. If the reference is not used automatically, report the outcome rather than substituting an ordinary mate.",
+      "Use root/external/unlocked, nested/virtual/unlocked and nested/external/locked contexts for the three example cases, respectively; use a distinct nested external/unlocked occurrence for the holdout. Record update policy and whether each option combination is offered; do not invent unsupported states.",
+      "In separate disposable copies inspect lock/unlock and break behavior, virtual storage and a cyclic dependency attempt. Record the observed diagnostics or mark the axis not applicable."
+    ],
+    "controls": [
+      {
+        "name": "receiver_plane_offset",
+        "unit": "mm",
+        "min": 5,
+        "max": 50,
+        "default": 17,
+        "notes": "Proposed closed recipe range, not a vendor limit. Scenario descriptions vary the other catalogue axes; unsupported combinations remain unresolved."
+      }
+    ],
+    "examples": [
+      {
+        "id": "mate-reference-root",
+        "values": {
+          "receiver_plane_offset": 17
+        },
+        "why_distinctive": "Root context, external storage and unlocked reference provide the baseline."
+      },
+      {
+        "id": "mate-reference-virtual",
+        "values": {
+          "receiver_plane_offset": 29
+        },
+        "why_distinctive": "Nested context with virtual storage tests ownership and path, if offered."
+      },
+      {
+        "id": "mate-reference-locked",
+        "values": {
+          "receiver_plane_offset": 43
+        },
+        "why_distinctive": "Nested external context with the selected reference locked tests update state, if offered."
+      }
+    ],
+    "holdout": {
+      "id": "mate-reference-holdout",
+      "values": {
+        "receiver_plane_offset": 37
+      },
+      "why_independent": "37 mm differs from 17, 29 and 43 and from their pairwise midpoints 23, 30 and 36; freeze a distinct nested occurrence and independent source before analysis."
+    },
+    "invalid": {
+      "id": "mate-reference-invalid",
+      "values": {
+        "receiver_plane_offset": 0
+      },
+      "why_invalid": "Zero lies outside this recipe's positive offset domain, although the application may allow coincident origin planes."
+    },
+    "expected_refusal": "The recipe validator should reject zero receiver plane offset with an explicit diagnostic and publish no success artifact. Do not claim that a zero offset is rejected by the application. Probe an invalid face selection separately and record the actual native response.",
+    "saved_observations": [
+      "Record the named reference definition, owner, primary face identity, generated mate endpoints, alignment, occurrence transforms and rebuild state. Proposed mating plane position is W mm from the origin; a normal mate without the retained definition is not equivalent."
+    ],
+    "reopened_observations": [
+      "Reopen and compare the reference definition, selected face, generated mate, occurrence paths and plane separation. A missing definition or a mate rebound to another occurrence fails against the control."
+    ],
+    "driving_edit": [
+      "Change receiver-plane offset to W + 7 mm and rebuild; record plane positions. Where locking is available, observe before unlocking and rebuilding."
+    ],
+    "recompute": [
+      "Measure both mating planes, separation and mate errors. The proposed component movement is +7 mm with zero mating-plane separation. Suppress and unsuppress the generated mate and record solver behavior."
+    ],
+    "restore": [
+      "Restore W and the original reference state, rebuild, save and reopen; compare original face, reference definition, mate endpoints and transform."
+    ],
+    "evidence": {
+      "measured": [],
+      "proposed": [
+        "No checked-in measurement was located for this exact scope; the setup, domain and all expected observations are proposed and unverified.",
+        "The checked-in re/automation/FeatureRecipeSpecs.json recipe ref-mate-reference covers family:reference:mate-reference, not this exact assembly-context ID. PR 242 covers a planar mate pair and PR 261 a cold mate-group read, not reference-assisted insertion."
+      ]
+    },
+    "unresolved_questions": [
+      "Is family:assemblyrefs:mate-reference distinct from or an alias of family:reference:mate-reference? Coordinate the existing part-face recipe without treating equal names as exact coverage.",
+      "What native insertion workflow, face selection and API members expose the reference and generated mate? API member unresolved.",
+      "Which nested, virtual, locked, broken and cyclic cases apply, and do PRs 242/261 retain the reference definition rather than only mates?"
+    ]
+  },
+  "family:assemblyrefs:derived-assembly": {
+    "status": "unverified",
+    "name": "Derived assembly",
+    "prerequisites": [
+      "family:assembly",
+      "family:selection"
+    ],
+    "setup": [
+      "Propose an assembly-derived part formed by inserting an assembly containing one 20 x 10 x W mm source block into a new part as a live derived reference; confirm this interpretation matches the catalogue before capture.",
+      "Record source assembly identity, block occurrence path and transform, destination owner, body selection, update policy and reference state. Preserve a live assembly-to-part relationship rather than treating a static export as equivalent.",
+      "Use root/external/unlocked, nested/virtual/unlocked and nested/external/locked contexts for the three example cases, respectively; use a distinct nested external/unlocked occurrence for the holdout. Record update policy and whether each option combination is offered; do not invent unsupported states.",
+      "In separate disposable copies inspect lock/unlock and break behavior, virtual storage and a cyclic dependency attempt. Record the observed diagnostics or mark the axis not applicable."
+    ],
+    "controls": [
+      {
+        "name": "source_block_depth",
+        "unit": "mm",
+        "min": 5,
+        "max": 50,
+        "default": 17,
+        "notes": "Proposed closed recipe range, not a vendor limit. Scenario descriptions vary the other catalogue axes; unsupported combinations remain unresolved."
+      }
+    ],
+    "examples": [
+      {
+        "id": "derived-assembly-root",
+        "values": {
+          "source_block_depth": 17
+        },
+        "why_distinctive": "Root context, external storage and unlocked reference provide the baseline."
+      },
+      {
+        "id": "derived-assembly-virtual",
+        "values": {
+          "source_block_depth": 29
+        },
+        "why_distinctive": "Nested context with virtual storage tests ownership and path, if offered."
+      },
+      {
+        "id": "derived-assembly-locked",
+        "values": {
+          "source_block_depth": 43
+        },
+        "why_distinctive": "Nested external context with the selected reference locked tests update state, if offered."
+      }
+    ],
+    "holdout": {
+      "id": "derived-assembly-holdout",
+      "values": {
+        "source_block_depth": 37
+      },
+      "why_independent": "37 mm differs from 17, 29 and 43 and from their pairwise midpoints 23, 30 and 36; freeze a distinct nested occurrence and independent source before analysis."
+    },
+    "invalid": {
+      "id": "derived-assembly-invalid",
+      "values": {
+        "source_block_depth": 0
+      },
+      "why_invalid": "Zero is outside the proposed positive solid-depth domain and degenerates the source block."
+    },
+    "expected_refusal": "The recipe validator should reject zero source block depth with an explicit diagnostic and publish no success artifact. Record the native source-creation result separately. The healthy 17 mm control should yield one nondegenerate derived body in the proposed workflow.",
+    "saved_observations": [
+      "Record source assembly and occurrence identities, selected body, destination feature, update/lock state, placement, body count and volume. Proposed volume is 200W mm3; a static copy or missing source is not evidence of a live relationship."
+    ],
+    "reopened_observations": [
+      "Reopen the destination with its source bundle and compare feature identity, source path, body selection, placement and volume. A cached body alone does not prove a resolved source."
+    ],
+    "driving_edit": [
+      "Change source depth from W to W + 7 mm without replacing its identity, then rebuild source and destination. Observe a locked state before unlocking if available."
+    ],
+    "recompute": [
+      "Record rebuild status, source and destination body count, dimensions, placement and volume. Proposed live volume increases by 1400 mm3. Suppress and unsuppress the derived feature if offered."
+    ],
+    "restore": [
+      "Restore W and original reference state, rebuild, save and reopen; compare source identity, transform, body and volume. Test break and cycles only on separate copies."
+    ],
+    "evidence": {
+      "measured": [],
+      "proposed": [
+        "No checked-in measurement was located for this exact scope; the setup, domain and all expected observations are proposed and unverified.",
+        "PR 236 generates a limited rigid nested assembly while PRs 654/665 concern pinned reads; none demonstrates a live assembly-derived part."
+      ]
+    },
+    "unresolved_questions": [
+      "Does the catalogue mean an assembly-derived part, a derived assembly document, or another feature? Resolve the command and owner before implementation; API member unresolved.",
+      "Are nested and virtual sources, lock/break states, update modes and cycle prevention supported in this workflow?",
+      "Can PR 236 and PR 654/665 boundaries retain the derived relationship without donor data or flattening?"
+    ]
+  }
+}

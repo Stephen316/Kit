@@ -1,0 +1,1440 @@
+{
+  "_meta": {
+    "family": "tables",
+    "inspected_revision": "218701b09e38ac8832d59273a0183dc17b3a5c55",
+    "assignment_revision": "24c199271b374723ea1ac8c442b90b725a9340ca",
+    "catalogue_sha256_live": "4df47bdadbf583e8507d2746b4ffdc9e248d43116b1a74cb9c2fd74aae1448b1",
+    "catalogue_sha256_assignment": "05dec6e1bb0fd57097ed8fb051831a7989c2b5d891ea833e212cbdf85dadf83a",
+    "generated_by": "Worker 4 (tables); independently authored from checkout",
+    "notes": [
+      "Planning drafts only: ranges, examples, outputs and UI operations are proposed and unverified.",
+      "The assignment gave duplicated prerequisites [family:drawing, family:properties, family:drawing, family:properties]; the live catalogue has two unique dependencies. Each draft preserves the assignment duplication without treating it as four distinct dependencies.",
+      "Exact table-family scope IDs are absent from the checked-in recipe specification, checkout planning links and supplied live-scope-links snapshot; absence from these sources does not prove no other live ownership exists.",
+      "Configuration table settings are not evidence of table instances or native table conversion. Read cited sections before reusing the bounded configuration finding.",
+      "Record source/output hashes, revision, application build and scope after capture; none were generated here. Offline conversion must not use donor bytes, vendor kernel, network or CAD runtime.",
+      "Record actual units, dimensions, constraints and placement; compare feature trees, owners/references, table domain values, suppression and diagnostics with healthy controls bracketing fresh-process target inspection.",
+      "Freeze rules before inspecting independently authored held-out identities. Bounded alpha and strict lossless qualification are distinct; unsupported fields must be refused, never silently dropped.",
+      "Adjacent snapshot claims cover part-material reading, configuration reading, an equation-only write, part-document decoding and generic recipe discovery, not table recipes. Recheck live ownership at dispatch.",
+      "The catalogue at assignment revision 24c199271b374723ea1ac8c442b90b725a9340ca and inspected revision 218701b09e38ac8832d59273a0183dc17b3a5c55 is byte-identical, SHA-256 4df47bdadbf583e8507d2746b4ffdc9e248d43116b1a74cb9c2fd74aae1448b1. The brief's assignment digest 05dec6e1bb0fd57097ed8fb051831a7989c2b5d891ea833e212cbdf85dadf83a does not match those file bytes; it is retained as the reported digest, not a verified hash.",
+      "Review disposition: 12 actionable findings addressed, 0 rejected; there are no rejected findings requiring reasons. The eight existing measured citations concern configuration-level definitions, not table instances; the other two correctly have none."
+    ],
+    "revision_log": [
+      {
+        "scope": "all ten scopes",
+        "disposition": "addressed",
+        "finding": "Replace extrapolated holdouts with a proposed separately reserved (5, 37, 23) combination; freeze rules and verify independent lineage."
+      },
+      {
+        "scope": "all ten scopes",
+        "disposition": "addressed",
+        "finding": "Specify exact comparisons and numeric tolerances at saved, reopened, edited and restored states; controls with insufficient precision make results inconclusive."
+      },
+      {
+        "scope": "bill-of-materials",
+        "disposition": "addressed",
+        "finding": "Initialize descriptions; edit driving geometry and measure descriptions, identities and 2-to-1-to-2 quantities."
+      },
+      {
+        "scope": "hole-table",
+        "disposition": "addressed",
+        "finding": "Compare tag associations and coordinates across 20-to-27-to-20 mm."
+      },
+      {
+        "scope": "revision-table",
+        "disposition": "addressed",
+        "finding": "Create alternate configuration, edit driving geometry and compare ordered rows and heights."
+      },
+      {
+        "scope": "general-table",
+        "disposition": "addressed",
+        "finding": "Create alternate configuration, edit driving geometry and compare ordered rows and heights."
+      },
+      {
+        "scope": "weldment-cut-list-table",
+        "disposition": "addressed",
+        "finding": "Use a driving line and noncolliding +12 mm edit; compare each body-to-group mapping and length."
+      },
+      {
+        "scope": "bend-table",
+        "disposition": "addressed",
+        "finding": "Specify independently editable topology and angle convention; compare 90-to-75-to-90 degrees and bend identities."
+      },
+      {
+        "scope": "punch-table",
+        "disposition": "addressed",
+        "finding": "Compare tag associations and coordinates across 20-to-27-to-20 mm."
+      },
+      {
+        "scope": "weld-table",
+        "disposition": "addressed",
+        "finding": "Specify full-range seam and driving weld span; check linked length and identity or record unsupported association as unresolved."
+      },
+      {
+        "scope": "title-block-table",
+        "disposition": "addressed",
+        "finding": "Initialize DrawingTitle and alternate configuration; edit driving geometry and compare linked text and field widths."
+      },
+      {
+        "scope": "design-table-display",
+        "disposition": "addressed",
+        "finding": "Measure C01 depth and volume through edit and restore, and save with C01 active."
+      }
+    ]
+  },
+  "family:tables:bill-of-materials": {
+    "status": "unverified",
+    "name": "Bill of materials",
+    "prerequisites": [
+      "family:drawing",
+      "family:properties",
+      "family:drawing",
+      "family:properties"
+    ],
+    "setup": [
+      "Start a new local source document and independently authored 700 by 600 mm drawing sheet, in millimetres and degrees. Sheet origin is lower-left; request the table top-left at (anchor_x_mm, 560 mm). Record actual placement and constraints.",
+      "In this recipe N means component_types, D means component_width_mm, and i is an integer index. Build N distinct part files, each a constrained rectangular block with driving width D+i, depth 11 and height 7 mm for i=1..N; place two non-overlapping occurrences per type in an assembly with clearance for the edited width. Initialize descriptions Part-01, Part-02, etc. Create two named assembly configurations and a drawing view of the first. Insert a bill of materials linked to that view, with item number, description and quantity columns; request one unmerged row per type and record actual grouping.",
+      "Use a table style authored for the experiment, not vendor-saved template bytes in conversion. Specify row/column order, configuration, sorting, anchor and associations where the native type permits; record unavailable options.",
+      "Save and close source files; retain source SHA-256 hashes, revision, feature scope, dependency hashes and application build. Conversion must run offline without CAD runtime, vendor kernel, network or donor bytes; retain output hashes and scope."
+    ],
+    "controls": [
+      {
+        "name": "component_types",
+        "unit": "count",
+        "min": 2,
+        "max": 9,
+        "default": 2,
+        "notes": "Proposed fixture count of distinct part types, not a proven vendor limit; if aggregation changes displayed row counts, record both source count and actual rows."
+      },
+      {
+        "name": "component_width_mm",
+        "unit": "mm",
+        "min": 12,
+        "max": 60,
+        "default": 17,
+        "notes": "Proposed fixture dimension, not a proven vendor limit; record requested and measured values."
+      },
+      {
+        "name": "anchor_x_mm",
+        "unit": "mm",
+        "min": 10,
+        "max": 70,
+        "default": 19,
+        "notes": "Proposed top-left sheet coordinate; record actual position and native anchor mode or clamp."
+      }
+    ],
+    "examples": [
+      {
+        "id": "bill-of-materials-a",
+        "values": {
+          "component_types": 2,
+          "component_width_mm": 17,
+          "anchor_x_mm": 19
+        },
+        "why_distinctive": "Small baseline with two distinct part types."
+      },
+      {
+        "id": "bill-of-materials-b",
+        "values": {
+          "component_types": 4,
+          "component_width_mm": 29,
+          "anchor_x_mm": 31
+        },
+        "why_distinctive": "Four entities, a different dimension and shifted anchor exercise count and placement."
+      },
+      {
+        "id": "bill-of-materials-c",
+        "values": {
+          "component_types": 7,
+          "component_width_mm": 41,
+          "anchor_x_mm": 47
+        },
+        "why_distinctive": "Seven entities, larger dimension and different anchor exercise scaling and identity."
+      }
+    ],
+    "holdout": {
+      "id": "bill-of-materials-held-out",
+      "values": {
+        "component_types": 5,
+        "component_width_mm": 37,
+        "anchor_x_mm": 23
+      },
+      "why_independent": "The proposed separately reserved combination (5, 37 mm, 23 mm) differs from every corresponding example value, is not an example midpoint and does not continue the dimension ladder. An independent author reserves the source and manifest before rule derivation; freeze rules and comparison protocol before inspecting it. Distinct values alone do not establish independent lineage."
+    },
+    "invalid": {
+      "id": "bill-of-materials-invalid",
+      "values": {
+        "component_types": 0,
+        "component_width_mm": 17,
+        "anchor_x_mm": 19
+      },
+      "why_invalid": "Zero distinct part types is outside the proposed fixture domain [2,9]; do not infer the vendor's own legal minimum."
+    },
+    "expected_refusal": "The fixture or conversion validator must reject component_types=0 with a scope-specific diagnostic and no successful partial output; an otherwise identical healthy 2-count control must pass. Native rejection or acceptance of zero is an independent question.",
+    "saved_observations": [
+      "Proposed: inspect the saved native Bill of materials or creation diagnostic, owning sheet/view/model, actual cells, row/column counts, evaluated and literal content, identifiers, placement, anchor, units, sort/group settings and references. Missing objects or diagnostics fail against the healthy control.",
+      "Proposed: inventory source feature tree, dimensional constraints, suppression states, referenced-document hashes, geometry or domain values, and rebuild warnings; record requested and actual values with unit conversions.",
+      "At baseline compare source and output counts, ordered text, identities, associations, configurations and suppression states exactly. Compare lengths, positions, bounding-box coordinates and centre-of-mass components within 0.01 mm, angles within 0.01 degrees, volume within max(0.001 mm^3, 1e-6 relative to source), and surface area within max(0.01 mm^2, 1e-6 relative to source). Record actual units and precision; compare unrounded read-back values.",
+      "These are proposed thresholds, not proof of losslessness. If bracketing controls cannot establish the stated precision mark the result inconclusive instead of relaxing them. For model bodies record body count, volume, surface area, centre of mass, bounding box, feature tree and rebuild diagnostics."
+    ],
+    "reopened_observations": [
+      "Proposed: inspect source in its application and converted output in fresh target processes, bracketed by known-good control measurements. Discard the batch if either control is unhealthy; capture all load/rebuild dialogs and diagnostics.",
+      "Proposed: compare the reopened Bill of materials owner, tree node, links, domain values, applicable geometry, configuration, units, placement and row identities with source. Empty or disconnected tables, repair dialogs, changed values or missing references fail even if the file opens.",
+      "Repeat the saved-state comparisons after close/reopen: exact counts, ordered text, identities, associations, configurations and suppression; 0.01 mm lengths, positions and centre-of-mass components; 0.01 degrees angles; max(0.001 mm^3, 1e-6 relative) volume; max(0.01 mm^2, 1e-6 relative) surface area. If controls cannot establish precision, mark inconclusive."
+    ],
+    "driving_edit": [
+      "Change first part driving width D+1 -> D+12 mm and Description Part-01 -> Edited-01; suppress one of its two occurrences in the displayed configuration, leaving all others active.",
+      "Record dimensions, geometry, part and occurrence identities, descriptions, rows, quantities and suppression before and after."
+    ],
+    "recompute": [
+      "Rebuild the model and update the drawing/table, then save, close and reopen.",
+      "Proposed: width D+12 mm and single-occurrence volume 77(D+12) mm^3, instead of width D+1 and volume 77(D+1) mm^3. The first part's description is Edited-01 and quantity exactly 1 instead of 2; all other named parts retain quantity 2. Compare ordered descriptions, counts and item-to-part links exactly and geometry using stated thresholds.",
+      "Compare body count, volume and centre of mass for model-bearing examples when meaningful and table-domain measurements for drawing-only semantics; record numeric deltas and tolerances.",
+      "At the edited state compare the expected values and source/output measurements using the saved-state numeric thresholds and exact counts, ordered text, identities, links and suppression. Record all differences and diagnostics."
+    ],
+    "restore": [
+      "Restore driving width D+12 -> D+1 mm, Description Edited-01 -> Part-01 and unsuppress the occurrence. Verify width D+1, volume 77(D+1) mm^3, exact quantity 2 and baseline descriptions and part/occurrence-to-row links.",
+      "Save, close and reopen; compare baseline links, cells, dimensions, configuration and feature-tree suppression states and check for new diagnostics. Mismatch or stale values fail.",
+      "After restore and reopen repeat baseline source/output measurements and exact comparisons using the same numeric thresholds; restored geometry, cells and associations must recover the baseline."
+    ],
+    "evidence": {
+      "measured": [
+        {
+          "file": "re/solidworks/WriterResearch/ConfigTables.md",
+          "section": "Native field owners; Pinned comparison",
+          "claim": "Existing pinned comparison reports saved configuration-level table definitions and native owner paths; it does not establish authored table instances, live associations or conversion acceptance."
+        }
+      ],
+      "proposed": [
+        "All recipe bounds, feasibility, expected table values and responses are hypotheses; no native capture, conversion, held-out or application measurement was performed for this draft.",
+        "Record outputs and refuted hypotheses with source/output hashes, tool revisions, application build, units and healthy-control measurements. Bounded alpha is separate from strict lossless qualification; never silently drop unsupported fields."
+      ]
+    },
+    "unresolved_questions": [
+      "How do configurations, subassemblies, grouping, sorting, numbering and formulas affect the table?",
+      "API member unresolved: which documented authoring and read-back operations cover this native table and release?",
+      "Which row, column, formula, anchor, association, item-number, configuration and sorting options apply, and what are their actual legal combinations and limits?",
+      "Which native owners, reference identities, constraints, units, precision, version gates and derived caches must be decoded and generated for lossless conversion?",
+      "Can proposed bounds, geometry, anchor and edit/suppression response be reproduced with healthy controls, and which diagnostics distinguish rejection from repair?",
+      "Does the held-out input have independent lineage and remain unseen until the rule and comparison are frozen?"
+    ]
+  },
+  "family:tables:hole-table": {
+    "status": "unverified",
+    "name": "Hole table",
+    "prerequisites": [
+      "family:drawing",
+      "family:properties",
+      "family:drawing",
+      "family:properties"
+    ],
+    "setup": [
+      "Start a new local source document and independently authored 700 by 600 mm drawing sheet, in millimetres and degrees. Sheet origin is lower-left; request the table top-left at (anchor_x_mm, 560 mm). Record actual placement and constraints.",
+      "In this recipe N means hole_count, D means hole_pitch_mm, and i is an integer index. Create a 500 by 80 by 8 mm block with N separate 5 mm through-holes, centres (15+i*D,20) mm for i=0..N-1. Dimension and constrain the sketch; create a top drawing view, pick the lower-left part corner as origin, and request a table of tag, X, Y and diameter with grouping disabled. Give each hole its own independently editable driving Y dimension and feature; record the tag-to-feature mapping and X/Y coordinates.",
+      "Use a table style authored for the experiment, not vendor-saved template bytes in conversion. Specify row/column order, configuration, sorting, anchor and associations where the native type permits; record unavailable options.",
+      "Save and close source files; retain source SHA-256 hashes, revision, feature scope, dependency hashes and application build. Conversion must run offline without CAD runtime, vendor kernel, network or donor bytes; retain output hashes and scope."
+    ],
+    "controls": [
+      {
+        "name": "hole_count",
+        "unit": "count",
+        "min": 2,
+        "max": 9,
+        "default": 2,
+        "notes": "Proposed fixture count of independent hole features, not a proven vendor limit; if aggregation changes displayed row counts, record both source count and actual rows."
+      },
+      {
+        "name": "hole_pitch_mm",
+        "unit": "mm",
+        "min": 12,
+        "max": 60,
+        "default": 17,
+        "notes": "Proposed fixture dimension, not a proven vendor limit; record requested and measured values."
+      },
+      {
+        "name": "anchor_x_mm",
+        "unit": "mm",
+        "min": 10,
+        "max": 70,
+        "default": 19,
+        "notes": "Proposed top-left sheet coordinate; record actual position and native anchor mode or clamp."
+      }
+    ],
+    "examples": [
+      {
+        "id": "hole-table-a",
+        "values": {
+          "hole_count": 2,
+          "hole_pitch_mm": 17,
+          "anchor_x_mm": 19
+        },
+        "why_distinctive": "Small baseline with two independent hole features."
+      },
+      {
+        "id": "hole-table-b",
+        "values": {
+          "hole_count": 4,
+          "hole_pitch_mm": 29,
+          "anchor_x_mm": 31
+        },
+        "why_distinctive": "Four entities, a different dimension and shifted anchor exercise count and placement."
+      },
+      {
+        "id": "hole-table-c",
+        "values": {
+          "hole_count": 7,
+          "hole_pitch_mm": 41,
+          "anchor_x_mm": 47
+        },
+        "why_distinctive": "Seven entities, larger dimension and different anchor exercise scaling and identity."
+      }
+    ],
+    "holdout": {
+      "id": "hole-table-held-out",
+      "values": {
+        "hole_count": 5,
+        "hole_pitch_mm": 37,
+        "anchor_x_mm": 23
+      },
+      "why_independent": "The proposed separately reserved combination (5, 37 mm, 23 mm) differs from every corresponding example value, is not an example midpoint and does not continue the dimension ladder. An independent author reserves the source and manifest before rule derivation; freeze rules and comparison protocol before inspecting it. Distinct values alone do not establish independent lineage."
+    },
+    "invalid": {
+      "id": "hole-table-invalid",
+      "values": {
+        "hole_count": 0,
+        "hole_pitch_mm": 17,
+        "anchor_x_mm": 19
+      },
+      "why_invalid": "Zero independent hole features is outside the proposed fixture domain [2,9]; do not infer the vendor's own legal minimum."
+    },
+    "expected_refusal": "The fixture or conversion validator must reject hole_count=0 with a scope-specific diagnostic and no successful partial output; an otherwise identical healthy 2-count control must pass. Native rejection or acceptance of zero is an independent question.",
+    "saved_observations": [
+      "Proposed: inspect the saved native Hole table or creation diagnostic, owning sheet/view/model, actual cells, row/column counts, evaluated and literal content, identifiers, placement, anchor, units, sort/group settings and references. Missing objects or diagnostics fail against the healthy control.",
+      "Proposed: inventory source feature tree, dimensional constraints, suppression states, referenced-document hashes, geometry or domain values, and rebuild warnings; record requested and actual values with unit conversions.",
+      "At baseline compare source and output counts, ordered text, identities, associations, configurations and suppression states exactly. Compare lengths, positions, bounding-box coordinates and centre-of-mass components within 0.01 mm, angles within 0.01 degrees, volume within max(0.001 mm^3, 1e-6 relative to source), and surface area within max(0.01 mm^2, 1e-6 relative to source). Record actual units and precision; compare unrounded read-back values.",
+      "These are proposed thresholds, not proof of losslessness. If bracketing controls cannot establish the stated precision mark the result inconclusive instead of relaxing them. For model bodies record body count, volume, surface area, centre of mass, bounding box, feature tree and rebuild diagnostics."
+    ],
+    "reopened_observations": [
+      "Proposed: inspect source in its application and converted output in fresh target processes, bracketed by known-good control measurements. Discard the batch if either control is unhealthy; capture all load/rebuild dialogs and diagnostics.",
+      "Proposed: compare the reopened Hole table owner, tree node, links, domain values, applicable geometry, configuration, units, placement and row identities with source. Empty or disconnected tables, repair dialogs, changed values or missing references fail even if the file opens.",
+      "Repeat the saved-state comparisons after close/reopen: exact counts, ordered text, identities, associations, configurations and suppression; 0.01 mm lengths, positions and centre-of-mass components; 0.01 degrees angles; max(0.001 mm^3, 1e-6 relative) volume; max(0.01 mm^2, 1e-6 relative) surface area. If controls cannot establish precision, mark inconclusive."
+    ],
+    "driving_edit": [
+      "Set the first hole's driving Y dimension 20 -> 27 mm without moving X; suppress the separate last hole feature.",
+      "Record before/after values, references, feature-tree suppression state, observable cells and diagnostics; do not assume an update occurred."
+    ],
+    "recompute": [
+      "Rebuild the model and update the drawing/table, then save, close and reopen.",
+      "Proposed: first hole Y is 27 mm (baseline 20), X stays 15 mm, and its active tag identifies that hole. The suppressed last hole has no active row; compare remaining tag-to-feature associations and coordinates exactly for identities and within 0.01 mm for positions. Record native renumbering rather than assuming stable tag text.",
+      "Compare body count, volume and centre of mass for model-bearing examples when meaningful and table-domain measurements for drawing-only semantics; record numeric deltas and tolerances.",
+      "At the edited state compare the expected values and source/output measurements using the saved-state numeric thresholds and exact counts, ordered text, identities, links and suppression. Record all differences and diagnostics."
+    ],
+    "restore": [
+      "Unsuppress the last hole and set first driving Y 27 -> 20 mm. Compare every hole-to-tag association, active row, X/Y coordinate and origin with baseline; coordinates within 0.01 mm and associations and counts exactly.",
+      "Save, close and reopen; compare baseline links, cells, dimensions, configuration and feature-tree suppression states and check for new diagnostics. Mismatch or stale values fail.",
+      "After restore and reopen repeat baseline source/output measurements and exact comparisons using the same numeric thresholds; restored geometry, cells and associations must recover the baseline."
+    ],
+    "evidence": {
+      "measured": [
+        {
+          "file": "re/solidworks/WriterResearch/ConfigTables.md",
+          "section": "Native field owners; Pinned comparison",
+          "claim": "Existing pinned comparison reports saved configuration-level table definitions and native owner paths; it does not establish authored table instances, live associations or conversion acceptance."
+        }
+      ],
+      "proposed": [
+        "All recipe bounds, feasibility, expected table values and responses are hypotheses; no native capture, conversion, held-out or application measurement was performed for this draft.",
+        "Record outputs and refuted hypotheses with source/output hashes, tool revisions, application build, units and healthy-control measurements. Bounded alpha is separate from strict lossless qualification; never silently drop unsupported fields."
+      ]
+    },
+    "unresolved_questions": [
+      "What are the native origin, precision, grouping, tag reassignment and configuration rules?",
+      "API member unresolved: which documented authoring and read-back operations cover this native table and release?",
+      "Which row, column, formula, anchor, association, item-number, configuration and sorting options apply, and what are their actual legal combinations and limits?",
+      "Which native owners, reference identities, constraints, units, precision, version gates and derived caches must be decoded and generated for lossless conversion?",
+      "Can proposed bounds, geometry, anchor and edit/suppression response be reproduced with healthy controls, and which diagnostics distinguish rejection from repair?",
+      "Does the held-out input have independent lineage and remain unseen until the rule and comparison are frozen?"
+    ]
+  },
+  "family:tables:revision-table": {
+    "status": "unverified",
+    "name": "Revision table",
+    "prerequisites": [
+      "family:drawing",
+      "family:properties",
+      "family:drawing",
+      "family:properties"
+    ],
+    "setup": [
+      "Start a new local source document and independently authored 700 by 600 mm drawing sheet, in millimetres and degrees. Sheet origin is lower-left; request the table top-left at (anchor_x_mm, 560 mm). Record actual placement and constraints.",
+      "In this recipe N means revision_rows, D means row_height_mm, and i is an integer index. Create a 40 by 20 mm constrained rectangle with driving extrusion depth 10 mm. Create Original and Alternate configurations with the extrusion initially unsuppressed in both; associate the drawing view with Original and save with Original active. Insert a revision table with N ordered entries R01 onward, dates 2026-01-01 onward and descriptions Change-01 onward. Request each body row height D; record actual heights and any clamp.",
+      "Use a table style authored for the experiment, not vendor-saved template bytes in conversion. Specify row/column order, configuration, sorting, anchor and associations where the native type permits; record unavailable options.",
+      "Save and close source files; retain source SHA-256 hashes, revision, feature scope, dependency hashes and application build. Conversion must run offline without CAD runtime, vendor kernel, network or donor bytes; retain output hashes and scope."
+    ],
+    "controls": [
+      {
+        "name": "revision_rows",
+        "unit": "count",
+        "min": 2,
+        "max": 9,
+        "default": 2,
+        "notes": "Proposed fixture count of authored revision entries, not a proven vendor limit; if aggregation changes displayed row counts, record both source count and actual rows."
+      },
+      {
+        "name": "row_height_mm",
+        "unit": "mm",
+        "min": 12,
+        "max": 60,
+        "default": 17,
+        "notes": "Proposed fixture dimension, not a proven vendor limit; record requested and measured values."
+      },
+      {
+        "name": "anchor_x_mm",
+        "unit": "mm",
+        "min": 10,
+        "max": 70,
+        "default": 19,
+        "notes": "Proposed top-left sheet coordinate; record actual position and native anchor mode or clamp."
+      }
+    ],
+    "examples": [
+      {
+        "id": "revision-table-a",
+        "values": {
+          "revision_rows": 2,
+          "row_height_mm": 17,
+          "anchor_x_mm": 19
+        },
+        "why_distinctive": "Small baseline with two authored revision entries."
+      },
+      {
+        "id": "revision-table-b",
+        "values": {
+          "revision_rows": 4,
+          "row_height_mm": 29,
+          "anchor_x_mm": 31
+        },
+        "why_distinctive": "Four entities, a different dimension and shifted anchor exercise count and placement."
+      },
+      {
+        "id": "revision-table-c",
+        "values": {
+          "revision_rows": 7,
+          "row_height_mm": 41,
+          "anchor_x_mm": 47
+        },
+        "why_distinctive": "Seven entities, larger dimension and different anchor exercise scaling and identity."
+      }
+    ],
+    "holdout": {
+      "id": "revision-table-held-out",
+      "values": {
+        "revision_rows": 5,
+        "row_height_mm": 37,
+        "anchor_x_mm": 23
+      },
+      "why_independent": "The proposed separately reserved combination (5, 37 mm, 23 mm) differs from every corresponding example value, is not an example midpoint and does not continue the dimension ladder. An independent author reserves the source and manifest before rule derivation; freeze rules and comparison protocol before inspecting it. Distinct values alone do not establish independent lineage."
+    },
+    "invalid": {
+      "id": "revision-table-invalid",
+      "values": {
+        "revision_rows": 0,
+        "row_height_mm": 17,
+        "anchor_x_mm": 19
+      },
+      "why_invalid": "Zero authored revision entries is outside the proposed fixture domain [2,9]; do not infer the vendor's own legal minimum."
+    },
+    "expected_refusal": "The fixture or conversion validator must reject revision_rows=0 with a scope-specific diagnostic and no successful partial output; an otherwise identical healthy 2-count control must pass. Native rejection or acceptance of zero is an independent question.",
+    "saved_observations": [
+      "Proposed: inspect the saved native Revision table or creation diagnostic, owning sheet/view/model, actual cells, row/column counts, evaluated and literal content, identifiers, placement, anchor, units, sort/group settings and references. Missing objects or diagnostics fail against the healthy control.",
+      "Proposed: inventory source feature tree, dimensional constraints, suppression states, referenced-document hashes, geometry or domain values, and rebuild warnings; record requested and actual values with unit conversions.",
+      "At baseline compare source and output counts, ordered text, identities, associations, configurations and suppression states exactly. Compare lengths, positions, bounding-box coordinates and centre-of-mass components within 0.01 mm, angles within 0.01 degrees, volume within max(0.001 mm^3, 1e-6 relative to source), and surface area within max(0.01 mm^2, 1e-6 relative to source). Record actual units and precision; compare unrounded read-back values.",
+      "These are proposed thresholds, not proof of losslessness. If bracketing controls cannot establish the stated precision mark the result inconclusive instead of relaxing them. For model bodies record body count, volume, surface area, centre of mass, bounding box, feature tree and rebuild diagnostics."
+    ],
+    "reopened_observations": [
+      "Proposed: inspect source in its application and converted output in fresh target processes, bracketed by known-good control measurements. Discard the batch if either control is unhealthy; capture all load/rebuild dialogs and diagnostics.",
+      "Proposed: compare the reopened Revision table owner, tree node, links, domain values, applicable geometry, configuration, units, placement and row identities with source. Empty or disconnected tables, repair dialogs, changed values or missing references fail even if the file opens.",
+      "Repeat the saved-state comparisons after close/reopen: exact counts, ordered text, identities, associations, configurations and suppression; 0.01 mm lengths, positions and centre-of-mass components; 0.01 degrees angles; max(0.001 mm^3, 1e-6 relative) volume; max(0.01 mm^2, 1e-6 relative) surface area. If controls cannot establish precision, mark inconclusive."
+    ],
+    "driving_edit": [
+      "In Original change driving extrusion depth 10 -> 17 mm and first revision description Change-01 -> Edited-01. Suppress the extrusion only in Alternate, then reactivate Original before saving.",
+      "Record driving dimension, active configuration, body/feature state, ordered row labels, dates and descriptions, row count and each height before and after."
+    ],
+    "recompute": [
+      "Rebuild the model and update the drawing/table, then save, close and reopen.",
+      "Proposed: Original depth 17 mm and volume 13600 mm^3 instead of 10 mm and 8000 mm^3; Alternate extrusion suppressed. Exactly N ordered entries remain; first description is Edited-01 and all other labels, dates and descriptions match baseline exactly. Compare each actual row height to baseline within 0.01 mm; do not assume a geometry-to-revision association.",
+      "Compare body count, volume and centre of mass for model-bearing examples when meaningful and table-domain measurements for drawing-only semantics; record numeric deltas and tolerances.",
+      "At the edited state compare the expected values and source/output measurements using the saved-state numeric thresholds and exact counts, ordered text, identities, links and suppression. Record all differences and diagnostics."
+    ],
+    "restore": [
+      "In Original restore depth 17 -> 10 mm and description Edited-01 -> Change-01; in Alternate unsuppress the extrusion, reactivate Original and save. Verify depth 10 mm, volume 8000 mm^3, exact N-row ordered text and baseline row heights within 0.01 mm.",
+      "Save, close and reopen; compare baseline links, cells, dimensions, configuration and feature-tree suppression states and check for new diagnostics. Mismatch or stale values fail.",
+      "After restore and reopen repeat baseline source/output measurements and exact comparisons using the same numeric thresholds; restored geometry, cells and associations must recover the baseline."
+    ],
+    "evidence": {
+      "measured": [
+        {
+          "file": "re/solidworks/WriterResearch/ConfigTables.md",
+          "section": "Native field owners; Pinned comparison",
+          "claim": "Existing pinned comparison reports saved configuration-level table definitions and native owner paths; it does not establish authored table instances, live associations or conversion acceptance."
+        }
+      ],
+      "proposed": [
+        "All recipe bounds, feasibility, expected table values and responses are hypotheses; no native capture, conversion, held-out or application measurement was performed for this draft.",
+        "Record outputs and refuted hypotheses with source/output hashes, tool revisions, application build, units and healthy-control measurements. Bounded alpha is separate from strict lossless qualification; never silently drop unsupported fields."
+      ]
+    },
+    "unresolved_questions": [
+      "Are revisions sheet- or document-owned, and how do symbols, multiple sheets, identifiers and row heights work?",
+      "API member unresolved: which documented authoring and read-back operations cover this native table and release?",
+      "Which row, column, formula, anchor, association, item-number, configuration and sorting options apply, and what are their actual legal combinations and limits?",
+      "Which native owners, reference identities, constraints, units, precision, version gates and derived caches must be decoded and generated for lossless conversion?",
+      "Can proposed bounds, geometry, anchor and edit/suppression response be reproduced with healthy controls, and which diagnostics distinguish rejection from repair?",
+      "Does the held-out input have independent lineage and remain unseen until the rule and comparison are frozen?"
+    ]
+  },
+  "family:tables:general-table": {
+    "status": "unverified",
+    "name": "General table",
+    "prerequisites": [
+      "family:drawing",
+      "family:properties",
+      "family:drawing",
+      "family:properties"
+    ],
+    "setup": [
+      "Start a new local source document and independently authored 700 by 600 mm drawing sheet, in millimetres and degrees. Sheet origin is lower-left; request the table top-left at (anchor_x_mm, 560 mm). Record actual placement and constraints.",
+      "In this recipe N means data_rows, D means row_height_mm, and i is an integer index. Create a 40 by 20 mm constrained rectangle with driving extrusion depth 10 mm and Original and Alternate configurations, initially unsuppressed in both. Set model property TableNote to Note-1; associate the drawing view with Original and save with Original active. Insert a general table with one header, N body rows and three columns. Label body row i Row-i, quantity i and Note-i. Request height D and record any clamp. If supported, link first note cell to TableNote; otherwise record unsupported linking.",
+      "Use a table style authored for the experiment, not vendor-saved template bytes in conversion. Specify row/column order, configuration, sorting, anchor and associations where the native type permits; record unavailable options.",
+      "Save and close source files; retain source SHA-256 hashes, revision, feature scope, dependency hashes and application build. Conversion must run offline without CAD runtime, vendor kernel, network or donor bytes; retain output hashes and scope."
+    ],
+    "controls": [
+      {
+        "name": "data_rows",
+        "unit": "count",
+        "min": 2,
+        "max": 9,
+        "default": 2,
+        "notes": "Proposed fixture count of authored body rows, not a proven vendor limit; if aggregation changes displayed row counts, record both source count and actual rows."
+      },
+      {
+        "name": "row_height_mm",
+        "unit": "mm",
+        "min": 12,
+        "max": 60,
+        "default": 17,
+        "notes": "Proposed fixture dimension, not a proven vendor limit; record requested and measured values."
+      },
+      {
+        "name": "anchor_x_mm",
+        "unit": "mm",
+        "min": 10,
+        "max": 70,
+        "default": 19,
+        "notes": "Proposed top-left sheet coordinate; record actual position and native anchor mode or clamp."
+      }
+    ],
+    "examples": [
+      {
+        "id": "general-table-a",
+        "values": {
+          "data_rows": 2,
+          "row_height_mm": 17,
+          "anchor_x_mm": 19
+        },
+        "why_distinctive": "Small baseline with two authored body rows."
+      },
+      {
+        "id": "general-table-b",
+        "values": {
+          "data_rows": 4,
+          "row_height_mm": 29,
+          "anchor_x_mm": 31
+        },
+        "why_distinctive": "Four entities, a different dimension and shifted anchor exercise count and placement."
+      },
+      {
+        "id": "general-table-c",
+        "values": {
+          "data_rows": 7,
+          "row_height_mm": 41,
+          "anchor_x_mm": 47
+        },
+        "why_distinctive": "Seven entities, larger dimension and different anchor exercise scaling and identity."
+      }
+    ],
+    "holdout": {
+      "id": "general-table-held-out",
+      "values": {
+        "data_rows": 5,
+        "row_height_mm": 37,
+        "anchor_x_mm": 23
+      },
+      "why_independent": "The proposed separately reserved combination (5, 37 mm, 23 mm) differs from every corresponding example value, is not an example midpoint and does not continue the dimension ladder. An independent author reserves the source and manifest before rule derivation; freeze rules and comparison protocol before inspecting it. Distinct values alone do not establish independent lineage."
+    },
+    "invalid": {
+      "id": "general-table-invalid",
+      "values": {
+        "data_rows": 0,
+        "row_height_mm": 17,
+        "anchor_x_mm": 19
+      },
+      "why_invalid": "Zero authored body rows is outside the proposed fixture domain [2,9]; do not infer the vendor's own legal minimum."
+    },
+    "expected_refusal": "The fixture or conversion validator must reject data_rows=0 with a scope-specific diagnostic and no successful partial output; an otherwise identical healthy 2-count control must pass. Native rejection or acceptance of zero is an independent question.",
+    "saved_observations": [
+      "Proposed: inspect the saved native General table or creation diagnostic, owning sheet/view/model, actual cells, row/column counts, evaluated and literal content, identifiers, placement, anchor, units, sort/group settings and references. Missing objects or diagnostics fail against the healthy control.",
+      "Proposed: inventory source feature tree, dimensional constraints, suppression states, referenced-document hashes, geometry or domain values, and rebuild warnings; record requested and actual values with unit conversions.",
+      "At baseline compare source and output counts, ordered text, identities, associations, configurations and suppression states exactly. Compare lengths, positions, bounding-box coordinates and centre-of-mass components within 0.01 mm, angles within 0.01 degrees, volume within max(0.001 mm^3, 1e-6 relative to source), and surface area within max(0.01 mm^2, 1e-6 relative to source). Record actual units and precision; compare unrounded read-back values.",
+      "These are proposed thresholds, not proof of losslessness. If bracketing controls cannot establish the stated precision mark the result inconclusive instead of relaxing them. For model bodies record body count, volume, surface area, centre of mass, bounding box, feature tree and rebuild diagnostics."
+    ],
+    "reopened_observations": [
+      "Proposed: inspect source in its application and converted output in fresh target processes, bracketed by known-good control measurements. Discard the batch if either control is unhealthy; capture all load/rebuild dialogs and diagnostics.",
+      "Proposed: compare the reopened General table owner, tree node, links, domain values, applicable geometry, configuration, units, placement and row identities with source. Empty or disconnected tables, repair dialogs, changed values or missing references fail even if the file opens.",
+      "Repeat the saved-state comparisons after close/reopen: exact counts, ordered text, identities, associations, configurations and suppression; 0.01 mm lengths, positions and centre-of-mass components; 0.01 degrees angles; max(0.001 mm^3, 1e-6 relative) volume; max(0.01 mm^2, 1e-6 relative) surface area. If controls cannot establish precision, mark inconclusive."
+    ],
+    "driving_edit": [
+      "In Original change driving depth 10 -> 17 mm, first row quantity 1 -> 13 and, if linked, TableNote Note-1 -> Edited-1. Suppress only Alternate's extrusion, then reactivate Original before saving.",
+      "Record configuration, dimensions, body and suppression, ordered row text, row count, heights and any property link before and after."
+    ],
+    "recompute": [
+      "Rebuild the model and update the drawing/table, then save, close and reopen.",
+      "Proposed: Original depth 17 mm and volume 13600 mm^3 instead of 10 mm and 8000 mm^3; Alternate extrusion suppressed. Exactly N ordered body rows remain; quantity 13 and any supported linked note Edited-1 appear in row 1 and all other text stays exact. Compare each height to baseline within 0.01 mm; unsupported property links remain unresolved.",
+      "Compare body count, volume and centre of mass for model-bearing examples when meaningful and table-domain measurements for drawing-only semantics; record numeric deltas and tolerances.",
+      "At the edited state compare the expected values and source/output measurements using the saved-state numeric thresholds and exact counts, ordered text, identities, links and suppression. Record all differences and diagnostics."
+    ],
+    "restore": [
+      "In Original restore depth 17 -> 10 mm, quantity 13 -> 1 and any linked TableNote Edited-1 -> Note-1; in Alternate unsuppress the extrusion, reactivate Original and save. Verify depth 10 mm, volume 8000 mm^3, exact ordered N rows and links and heights within 0.01 mm.",
+      "Save, close and reopen; compare baseline links, cells, dimensions, configuration and feature-tree suppression states and check for new diagnostics. Mismatch or stale values fail.",
+      "After restore and reopen repeat baseline source/output measurements and exact comparisons using the same numeric thresholds; restored geometry, cells and associations must recover the baseline."
+    ],
+    "evidence": {
+      "measured": [
+        {
+          "file": "re/solidworks/WriterResearch/ConfigTables.md",
+          "section": "Native field owners; Pinned comparison",
+          "claim": "Existing pinned comparison reports saved configuration-level table definitions and native owner paths; it does not establish authored table instances, live associations or conversion acceptance."
+        }
+      ],
+      "proposed": [
+        "All recipe bounds, feasibility, expected table values and responses are hypotheses; no native capture, conversion, held-out or application measurement was performed for this draft.",
+        "Record outputs and refuted hypotheses with source/output hashes, tool revisions, application build, units and healthy-control measurements. Bounded alpha is separate from strict lossless qualification; never silently drop unsupported fields."
+      ]
+    },
+    "unresolved_questions": [
+      "Which cells support formulas, property links, merging, sorting and row height, and what does suppression mean for an unassociated table?",
+      "API member unresolved: which documented authoring and read-back operations cover this native table and release?",
+      "Which row, column, formula, anchor, association, item-number, configuration and sorting options apply, and what are their actual legal combinations and limits?",
+      "Which native owners, reference identities, constraints, units, precision, version gates and derived caches must be decoded and generated for lossless conversion?",
+      "Can proposed bounds, geometry, anchor and edit/suppression response be reproduced with healthy controls, and which diagnostics distinguish rejection from repair?",
+      "Does the held-out input have independent lineage and remain unseen until the rule and comparison are frozen?"
+    ]
+  },
+  "family:tables:weldment-cut-list-table": {
+    "status": "unverified",
+    "name": "Weldment cut list table",
+    "prerequisites": [
+      "family:drawing",
+      "family:properties",
+      "family:drawing",
+      "family:properties"
+    ],
+    "setup": [
+      "Start a new local source document and independently authored 700 by 600 mm drawing sheet, in millimetres and degrees. Sheet origin is lower-left; request the table top-left at (anchor_x_mm, 560 mm). Record actual placement and constraints.",
+      "In this recipe N means member_count, D means member_length_mm, and i is an integer index. Build N separate 10 by 10 mm square members from independently constrained nonintersecting parallel sketch lines, with independent driving lengths D+i mm for i=1..N and at least 20 mm transverse centre spacing. Name each feature and body. Update the cut list and record each body's group identity and length. Make a drawing view and cut-list table with item, length and quantity, requesting no group merging; record actual grouping.",
+      "Use a table style authored for the experiment, not vendor-saved template bytes in conversion. Specify row/column order, configuration, sorting, anchor and associations where the native type permits; record unavailable options.",
+      "Save and close source files; retain source SHA-256 hashes, revision, feature scope, dependency hashes and application build. Conversion must run offline without CAD runtime, vendor kernel, network or donor bytes; retain output hashes and scope."
+    ],
+    "controls": [
+      {
+        "name": "member_count",
+        "unit": "count",
+        "min": 2,
+        "max": 9,
+        "default": 2,
+        "notes": "Proposed fixture count of distinct unmerged structural members, not a proven vendor limit; if aggregation changes displayed row counts, record both source count and actual rows."
+      },
+      {
+        "name": "member_length_mm",
+        "unit": "mm",
+        "min": 12,
+        "max": 60,
+        "default": 17,
+        "notes": "Proposed fixture dimension, not a proven vendor limit; record requested and measured values."
+      },
+      {
+        "name": "anchor_x_mm",
+        "unit": "mm",
+        "min": 10,
+        "max": 70,
+        "default": 19,
+        "notes": "Proposed top-left sheet coordinate; record actual position and native anchor mode or clamp."
+      }
+    ],
+    "examples": [
+      {
+        "id": "weldment-cut-list-table-a",
+        "values": {
+          "member_count": 2,
+          "member_length_mm": 17,
+          "anchor_x_mm": 19
+        },
+        "why_distinctive": "Small baseline with two distinct unmerged structural members."
+      },
+      {
+        "id": "weldment-cut-list-table-b",
+        "values": {
+          "member_count": 4,
+          "member_length_mm": 29,
+          "anchor_x_mm": 31
+        },
+        "why_distinctive": "Four entities, a different dimension and shifted anchor exercise count and placement."
+      },
+      {
+        "id": "weldment-cut-list-table-c",
+        "values": {
+          "member_count": 7,
+          "member_length_mm": 41,
+          "anchor_x_mm": 47
+        },
+        "why_distinctive": "Seven entities, larger dimension and different anchor exercise scaling and identity."
+      }
+    ],
+    "holdout": {
+      "id": "weldment-cut-list-table-held-out",
+      "values": {
+        "member_count": 5,
+        "member_length_mm": 37,
+        "anchor_x_mm": 23
+      },
+      "why_independent": "The proposed separately reserved combination (5, 37 mm, 23 mm) differs from every corresponding example value, is not an example midpoint and does not continue the dimension ladder. An independent author reserves the source and manifest before rule derivation; freeze rules and comparison protocol before inspecting it. Distinct values alone do not establish independent lineage."
+    },
+    "invalid": {
+      "id": "weldment-cut-list-table-invalid",
+      "values": {
+        "member_count": 0,
+        "member_length_mm": 17,
+        "anchor_x_mm": 19
+      },
+      "why_invalid": "Zero distinct unmerged structural members is outside the proposed fixture domain [2,9]; do not infer the vendor's own legal minimum."
+    },
+    "expected_refusal": "The fixture or conversion validator must reject member_count=0 with a scope-specific diagnostic and no successful partial output; an otherwise identical healthy 2-count control must pass. Native rejection or acceptance of zero is an independent question.",
+    "saved_observations": [
+      "Proposed: inspect the saved native Weldment cut list table or creation diagnostic, owning sheet/view/model, actual cells, row/column counts, evaluated and literal content, identifiers, placement, anchor, units, sort/group settings and references. Missing objects or diagnostics fail against the healthy control.",
+      "Proposed: inventory source feature tree, dimensional constraints, suppression states, referenced-document hashes, geometry or domain values, and rebuild warnings; record requested and actual values with unit conversions.",
+      "At baseline compare source and output counts, ordered text, identities, associations, configurations and suppression states exactly. Compare lengths, positions, bounding-box coordinates and centre-of-mass components within 0.01 mm, angles within 0.01 degrees, volume within max(0.001 mm^3, 1e-6 relative to source), and surface area within max(0.01 mm^2, 1e-6 relative to source). Record actual units and precision; compare unrounded read-back values.",
+      "These are proposed thresholds, not proof of losslessness. If bracketing controls cannot establish the stated precision mark the result inconclusive instead of relaxing them. For model bodies record body count, volume, surface area, centre of mass, bounding box, feature tree and rebuild diagnostics."
+    ],
+    "reopened_observations": [
+      "Proposed: inspect source in its application and converted output in fresh target processes, bracketed by known-good control measurements. Discard the batch if either control is unhealthy; capture all load/rebuild dialogs and diagnostics.",
+      "Proposed: compare the reopened Weldment cut list table owner, tree node, links, domain values, applicable geometry, configuration, units, placement and row identities with source. Empty or disconnected tables, repair dialogs, changed values or missing references fail even if the file opens.",
+      "Repeat the saved-state comparisons after close/reopen: exact counts, ordered text, identities, associations, configurations and suppression; 0.01 mm lengths, positions and centre-of-mass components; 0.01 degrees angles; max(0.001 mm^3, 1e-6 relative) volume; max(0.01 mm^2, 1e-6 relative) surface area. If controls cannot establish precision, mark inconclusive."
+    ],
+    "driving_edit": [
+      "Change first member's independent driving line length D+1 -> D+13 mm (+12 mm), update the cut list and suppress the separate last member. D+13 differs from all other baseline lengths D+2 through D+9, including the nine-member case.",
+      "Record each body-to-group-to-row mapping, driving length, cut length, quantity and suppression before and after; do not assume group IDs or rows stay stable."
+    ],
+    "recompute": [
+      "Rebuild the model and update the drawing/table, then save, close and reopen.",
+      "Proposed: first body cut length D+13 mm rather than D+1 mm; last member suppressed and excluded. Measure each remaining body's cut length within 0.01 mm and compare actual body-to-group-to-row associations, quantities and active bodies exactly to the expected mapping. Record and explain native regrouping or renumbering.",
+      "Compare body count, volume and centre of mass for model-bearing examples when meaningful and table-domain measurements for drawing-only semantics; record numeric deltas and tolerances.",
+      "At the edited state compare the expected values and source/output measurements using the saved-state numeric thresholds and exact counts, ordered text, identities, links and suppression. Record all differences and diagnostics."
+    ],
+    "restore": [
+      "Restore first driving length D+13 -> D+1 mm, unsuppress last member and update cut list. Compare every restored body-to-group-to-row mapping and quantity exactly with baseline, and each length within 0.01 mm.",
+      "Save, close and reopen; compare baseline links, cells, dimensions, configuration and feature-tree suppression states and check for new diagnostics. Mismatch or stale values fail.",
+      "After restore and reopen repeat baseline source/output measurements and exact comparisons using the same numeric thresholds; restored geometry, cells and associations must recover the baseline."
+    ],
+    "evidence": {
+      "measured": [],
+      "proposed": [
+        "All recipe bounds, feasibility, expected table values and responses are hypotheses; no native capture, conversion, held-out or application measurement was performed for this draft.",
+        "Record outputs and refuted hypotheses with source/output hashes, tool revisions, application build, units and healthy-control measurements. Bounded alpha is separate from strict lossless qualification; never silently drop unsupported fields."
+      ]
+    },
+    "unresolved_questions": [
+      "Which regrouping and renumbering rules follow updates or suppression; does displayed length include trimming or allowances?",
+      "API member unresolved: which documented authoring and read-back operations cover this native table and release?",
+      "Which row, column, formula, anchor, association, item-number, configuration and sorting options apply, and what are their actual legal combinations and limits?",
+      "Which native owners, reference identities, constraints, units, precision, version gates and derived caches must be decoded and generated for lossless conversion?",
+      "Can proposed bounds, geometry, anchor and edit/suppression response be reproduced with healthy controls, and which diagnostics distinguish rejection from repair?",
+      "Does the held-out input have independent lineage and remain unseen until the rule and comparison are frozen?"
+    ]
+  },
+  "family:tables:bend-table": {
+    "status": "unverified",
+    "name": "Bend table",
+    "prerequisites": [
+      "family:drawing",
+      "family:properties",
+      "family:drawing",
+      "family:properties"
+    ],
+    "setup": [
+      "Start a new local source document and independently authored 700 by 600 mm drawing sheet, in millimetres and degrees. Sheet origin is lower-left; request the table top-left at (anchor_x_mm, 560 mm). Record actual placement and constraints.",
+      "In this recipe N means bend_count, D means flange_length_mm, and i is an integer index. Create a 1 mm thick sheet-metal base within a 400 by 200 mm envelope with up to nine 20 mm wide separated outer tabs along one long side, each on its own straight edge and with at least 20 mm clearance to adjacent tabs. Create one independently editable flange on each of N tab edges, inside radius 1 mm and length D; record topology and actual feasible extents. Define the physical inside angle between base and flange faces as 90 degrees initially (flat is 180 degrees). Record native feature and table conventions independently; if the table uses bend change rather than inside angle compare its converted value. Create a flat-pattern view and associated bend table. If topology or convention cannot be authored or read, record unresolved rather than substitute geometry.",
+      "Use a table style authored for the experiment, not vendor-saved template bytes in conversion. Specify row/column order, configuration, sorting, anchor and associations where the native type permits; record unavailable options.",
+      "Save and close source files; retain source SHA-256 hashes, revision, feature scope, dependency hashes and application build. Conversion must run offline without CAD runtime, vendor kernel, network or donor bytes; retain output hashes and scope."
+    ],
+    "controls": [
+      {
+        "name": "bend_count",
+        "unit": "count",
+        "min": 2,
+        "max": 9,
+        "default": 2,
+        "notes": "Proposed fixture count of sheet-metal bends, not a proven vendor limit; if aggregation changes displayed row counts, record both source count and actual rows."
+      },
+      {
+        "name": "flange_length_mm",
+        "unit": "mm",
+        "min": 12,
+        "max": 60,
+        "default": 17,
+        "notes": "Proposed fixture dimension, not a proven vendor limit; record requested and measured values."
+      },
+      {
+        "name": "anchor_x_mm",
+        "unit": "mm",
+        "min": 10,
+        "max": 70,
+        "default": 19,
+        "notes": "Proposed top-left sheet coordinate; record actual position and native anchor mode or clamp."
+      }
+    ],
+    "examples": [
+      {
+        "id": "bend-table-a",
+        "values": {
+          "bend_count": 2,
+          "flange_length_mm": 17,
+          "anchor_x_mm": 19
+        },
+        "why_distinctive": "Small baseline with two sheet-metal bends."
+      },
+      {
+        "id": "bend-table-b",
+        "values": {
+          "bend_count": 4,
+          "flange_length_mm": 29,
+          "anchor_x_mm": 31
+        },
+        "why_distinctive": "Four entities, a different dimension and shifted anchor exercise count and placement."
+      },
+      {
+        "id": "bend-table-c",
+        "values": {
+          "bend_count": 7,
+          "flange_length_mm": 41,
+          "anchor_x_mm": 47
+        },
+        "why_distinctive": "Seven entities, larger dimension and different anchor exercise scaling and identity."
+      }
+    ],
+    "holdout": {
+      "id": "bend-table-held-out",
+      "values": {
+        "bend_count": 5,
+        "flange_length_mm": 37,
+        "anchor_x_mm": 23
+      },
+      "why_independent": "The proposed separately reserved combination (5, 37 mm, 23 mm) differs from every corresponding example value, is not an example midpoint and does not continue the dimension ladder. An independent author reserves the source and manifest before rule derivation; freeze rules and comparison protocol before inspecting it. Distinct values alone do not establish independent lineage."
+    },
+    "invalid": {
+      "id": "bend-table-invalid",
+      "values": {
+        "bend_count": 0,
+        "flange_length_mm": 17,
+        "anchor_x_mm": 19
+      },
+      "why_invalid": "Zero sheet-metal bends is outside the proposed fixture domain [2,9]; do not infer the vendor's own legal minimum."
+    },
+    "expected_refusal": "The fixture or conversion validator must reject bend_count=0 with a scope-specific diagnostic and no successful partial output; an otherwise identical healthy 2-count control must pass. Native rejection or acceptance of zero is an independent question.",
+    "saved_observations": [
+      "Proposed: inspect the saved native Bend table or creation diagnostic, owning sheet/view/model, actual cells, row/column counts, evaluated and literal content, identifiers, placement, anchor, units, sort/group settings and references. Missing objects or diagnostics fail against the healthy control.",
+      "Proposed: inventory source feature tree, dimensional constraints, suppression states, referenced-document hashes, geometry or domain values, and rebuild warnings; record requested and actual values with unit conversions.",
+      "At baseline compare source and output counts, ordered text, identities, associations, configurations and suppression states exactly. Compare lengths, positions, bounding-box coordinates and centre-of-mass components within 0.01 mm, angles within 0.01 degrees, volume within max(0.001 mm^3, 1e-6 relative to source), and surface area within max(0.01 mm^2, 1e-6 relative to source). Record actual units and precision; compare unrounded read-back values.",
+      "These are proposed thresholds, not proof of losslessness. If bracketing controls cannot establish the stated precision mark the result inconclusive instead of relaxing them. For model bodies record body count, volume, surface area, centre of mass, bounding box, feature tree and rebuild diagnostics."
+    ],
+    "reopened_observations": [
+      "Proposed: inspect source in its application and converted output in fresh target processes, bracketed by known-good control measurements. Discard the batch if either control is unhealthy; capture all load/rebuild dialogs and diagnostics.",
+      "Proposed: compare the reopened Bend table owner, tree node, links, domain values, applicable geometry, configuration, units, placement and row identities with source. Empty or disconnected tables, repair dialogs, changed values or missing references fail even if the file opens.",
+      "Repeat the saved-state comparisons after close/reopen: exact counts, ordered text, identities, associations, configurations and suppression; 0.01 mm lengths, positions and centre-of-mass components; 0.01 degrees angles; max(0.001 mm^3, 1e-6 relative) volume; max(0.01 mm^2, 1e-6 relative) surface area. If controls cannot establish precision, mark inconclusive."
+    ],
+    "driving_edit": [
+      "Edit only the first flange's independent physical inside angle 90 -> 75 degrees, and suppress the separate last flange. Record the native parameter expression, physical angle and each feature-to-bend-row identity."
+    ],
+    "recompute": [
+      "Rebuild the model and update the drawing/table, then save, close and reopen.",
+      "Proposed: first physical inside angle is 75 degrees instead of 90; compare the displayed angle after applying its established convention within 0.01 degrees, and compare each active bend identity and row association exactly. Last bend is inactive while suppressed; do not assume native tag numbers remain unchanged.",
+      "Compare body count, volume and centre of mass for model-bearing examples when meaningful and table-domain measurements for drawing-only semantics; record numeric deltas and tolerances.",
+      "At the edited state compare the expected values and source/output measurements using the saved-state numeric thresholds and exact counts, ordered text, identities, links and suppression. Record all differences and diagnostics."
+    ],
+    "restore": [
+      "Restore first physical inside angle 75 -> 90 degrees, unsuppress last flange and regenerate flat pattern. Compare 90-degree physical angle and converted table value within 0.01 degrees and all baseline active feature-to-bend-row associations exactly.",
+      "Save, close and reopen; compare baseline links, cells, dimensions, configuration and feature-tree suppression states and check for new diagnostics. Mismatch or stale values fail.",
+      "After restore and reopen repeat baseline source/output measurements and exact comparisons using the same numeric thresholds; restored geometry, cells and associations must recover the baseline."
+    ],
+    "evidence": {
+      "measured": [
+        {
+          "file": "re/solidworks/WriterResearch/ConfigTables.md",
+          "section": "Native field owners; Pinned comparison",
+          "claim": "Existing pinned comparison reports saved configuration-level table definitions and native owner paths; it does not establish authored table instances, live associations or conversion acceptance."
+        }
+      ],
+      "proposed": [
+        "All recipe bounds, feasibility, expected table values and responses are hypotheses; no native capture, conversion, held-out or application measurement was performed for this draft.",
+        "Record outputs and refuted hypotheses with source/output hashes, tool revisions, application build, units and healthy-control measurements. Bounded alpha is separate from strict lossless qualification; never silently drop unsupported fields."
+      ]
+    },
+    "unresolved_questions": [
+      "Can this topology support nine bends without interference? How are bend sequence, direction, sign and flat-pattern configuration reported?",
+      "API member unresolved: which documented authoring and read-back operations cover this native table and release?",
+      "Which row, column, formula, anchor, association, item-number, configuration and sorting options apply, and what are their actual legal combinations and limits?",
+      "Which native owners, reference identities, constraints, units, precision, version gates and derived caches must be decoded and generated for lossless conversion?",
+      "Can proposed bounds, geometry, anchor and edit/suppression response be reproduced with healthy controls, and which diagnostics distinguish rejection from repair?",
+      "Does the held-out input have independent lineage and remain unseen until the rule and comparison are frozen?"
+    ]
+  },
+  "family:tables:punch-table": {
+    "status": "unverified",
+    "name": "Punch table",
+    "prerequisites": [
+      "family:drawing",
+      "family:properties",
+      "family:drawing",
+      "family:properties"
+    ],
+    "setup": [
+      "Start a new local source document and independently authored 700 by 600 mm drawing sheet, in millimetres and degrees. Sheet origin is lower-left; request the table top-left at (anchor_x_mm, 560 mm). Record actual placement and constraints.",
+      "In this recipe N means punch_count, D means punch_pitch_mm, and i is an integer index. Create a 500 by 80 mm, 1 mm thick sheet-metal part and N independently placed forming-tool features on the same face at (15+i*D,20) mm for i=0..N-1. Give the tool a unique authored designation and record geometry and orientation. Create a flat-pattern view, set its origin and request a punch table with tag, tool identity, X and Y. Give each punch its own editable driving position; record the origin and tag-to-feature mapping, and ensure the tool footprint fits the sheet at all requested centres and after the edit.",
+      "Use a table style authored for the experiment, not vendor-saved template bytes in conversion. Specify row/column order, configuration, sorting, anchor and associations where the native type permits; record unavailable options.",
+      "Save and close source files; retain source SHA-256 hashes, revision, feature scope, dependency hashes and application build. Conversion must run offline without CAD runtime, vendor kernel, network or donor bytes; retain output hashes and scope."
+    ],
+    "controls": [
+      {
+        "name": "punch_count",
+        "unit": "count",
+        "min": 2,
+        "max": 9,
+        "default": 2,
+        "notes": "Proposed fixture count of independent forming-tool punches, not a proven vendor limit; if aggregation changes displayed row counts, record both source count and actual rows."
+      },
+      {
+        "name": "punch_pitch_mm",
+        "unit": "mm",
+        "min": 12,
+        "max": 60,
+        "default": 17,
+        "notes": "Proposed fixture dimension, not a proven vendor limit; record requested and measured values."
+      },
+      {
+        "name": "anchor_x_mm",
+        "unit": "mm",
+        "min": 10,
+        "max": 70,
+        "default": 19,
+        "notes": "Proposed top-left sheet coordinate; record actual position and native anchor mode or clamp."
+      }
+    ],
+    "examples": [
+      {
+        "id": "punch-table-a",
+        "values": {
+          "punch_count": 2,
+          "punch_pitch_mm": 17,
+          "anchor_x_mm": 19
+        },
+        "why_distinctive": "Small baseline with two independent forming-tool punches."
+      },
+      {
+        "id": "punch-table-b",
+        "values": {
+          "punch_count": 4,
+          "punch_pitch_mm": 29,
+          "anchor_x_mm": 31
+        },
+        "why_distinctive": "Four entities, a different dimension and shifted anchor exercise count and placement."
+      },
+      {
+        "id": "punch-table-c",
+        "values": {
+          "punch_count": 7,
+          "punch_pitch_mm": 41,
+          "anchor_x_mm": 47
+        },
+        "why_distinctive": "Seven entities, larger dimension and different anchor exercise scaling and identity."
+      }
+    ],
+    "holdout": {
+      "id": "punch-table-held-out",
+      "values": {
+        "punch_count": 5,
+        "punch_pitch_mm": 37,
+        "anchor_x_mm": 23
+      },
+      "why_independent": "The proposed separately reserved combination (5, 37 mm, 23 mm) differs from every corresponding example value, is not an example midpoint and does not continue the dimension ladder. An independent author reserves the source and manifest before rule derivation; freeze rules and comparison protocol before inspecting it. Distinct values alone do not establish independent lineage."
+    },
+    "invalid": {
+      "id": "punch-table-invalid",
+      "values": {
+        "punch_count": 0,
+        "punch_pitch_mm": 17,
+        "anchor_x_mm": 19
+      },
+      "why_invalid": "Zero independent forming-tool punches is outside the proposed fixture domain [2,9]; do not infer the vendor's own legal minimum."
+    },
+    "expected_refusal": "The fixture or conversion validator must reject punch_count=0 with a scope-specific diagnostic and no successful partial output; an otherwise identical healthy 2-count control must pass. Native rejection or acceptance of zero is an independent question.",
+    "saved_observations": [
+      "Proposed: inspect the saved native Punch table or creation diagnostic, owning sheet/view/model, actual cells, row/column counts, evaluated and literal content, identifiers, placement, anchor, units, sort/group settings and references. Missing objects or diagnostics fail against the healthy control.",
+      "Proposed: inventory source feature tree, dimensional constraints, suppression states, referenced-document hashes, geometry or domain values, and rebuild warnings; record requested and actual values with unit conversions.",
+      "At baseline compare source and output counts, ordered text, identities, associations, configurations and suppression states exactly. Compare lengths, positions, bounding-box coordinates and centre-of-mass components within 0.01 mm, angles within 0.01 degrees, volume within max(0.001 mm^3, 1e-6 relative to source), and surface area within max(0.01 mm^2, 1e-6 relative to source). Record actual units and precision; compare unrounded read-back values.",
+      "These are proposed thresholds, not proof of losslessness. If bracketing controls cannot establish the stated precision mark the result inconclusive instead of relaxing them. For model bodies record body count, volume, surface area, centre of mass, bounding box, feature tree and rebuild diagnostics."
+    ],
+    "reopened_observations": [
+      "Proposed: inspect source in its application and converted output in fresh target processes, bracketed by known-good control measurements. Discard the batch if either control is unhealthy; capture all load/rebuild dialogs and diagnostics.",
+      "Proposed: compare the reopened Punch table owner, tree node, links, domain values, applicable geometry, configuration, units, placement and row identities with source. Empty or disconnected tables, repair dialogs, changed values or missing references fail even if the file opens.",
+      "Repeat the saved-state comparisons after close/reopen: exact counts, ordered text, identities, associations, configurations and suppression; 0.01 mm lengths, positions and centre-of-mass components; 0.01 degrees angles; max(0.001 mm^3, 1e-6 relative) volume; max(0.01 mm^2, 1e-6 relative) surface area. If controls cannot establish precision, mark inconclusive."
+    ],
+    "driving_edit": [
+      "Set first punch's driving Y position 20 -> 27 mm without moving X; suppress the separate last punch feature.",
+      "Record before/after values, references, feature-tree suppression state, observable cells and diagnostics; do not assume an update occurred."
+    ],
+    "recompute": [
+      "Rebuild the model and update the drawing/table, then save, close and reopen.",
+      "Proposed: first punch Y is 27 mm (baseline 20), X stays 15 mm, and its active tag identifies that punch. The suppressed last punch has no active row; compare remaining tag-to-feature associations and coordinates exactly for identities and within 0.01 mm for positions. Record native renumbering rather than assuming stable tag text.",
+      "Compare body count, volume and centre of mass for model-bearing examples when meaningful and table-domain measurements for drawing-only semantics; record numeric deltas and tolerances.",
+      "At the edited state compare the expected values and source/output measurements using the saved-state numeric thresholds and exact counts, ordered text, identities, links and suppression. Record all differences and diagnostics."
+    ],
+    "restore": [
+      "Unsuppress last punch and restore first driving Y 27 -> 20 mm. Compare every punch-to-tag association, active row, X/Y coordinate and origin with baseline; coordinates within 0.01 mm and associations and counts exactly.",
+      "Save, close and reopen; compare baseline links, cells, dimensions, configuration and feature-tree suppression states and check for new diagnostics. Mismatch or stale values fail.",
+      "After restore and reopen repeat baseline source/output measurements and exact comparisons using the same numeric thresholds; restored geometry, cells and associations must recover the baseline."
+    ],
+    "evidence": {
+      "measured": [
+        {
+          "file": "re/solidworks/WriterResearch/ConfigTables.md",
+          "section": "Native field owners; Pinned comparison",
+          "claim": "Existing pinned comparison reports saved configuration-level table definitions and native owner paths; it does not establish authored table instances, live associations or conversion acceptance."
+        }
+      ],
+      "proposed": [
+        "All recipe bounds, feasibility, expected table values and responses are hypotheses; no native capture, conversion, held-out or application measurement was performed for this draft.",
+        "Record outputs and refuted hypotheses with source/output hashes, tool revisions, application build, units and healthy-control measurements. Bounded alpha is separate from strict lossless qualification; never silently drop unsupported fields."
+      ]
+    },
+    "unresolved_questions": [
+      "Which forming-tool setup creates native punch-table entries, and do repeated tools group rows or renumber tags?",
+      "API member unresolved: which documented authoring and read-back operations cover this native table and release?",
+      "Which row, column, formula, anchor, association, item-number, configuration and sorting options apply, and what are their actual legal combinations and limits?",
+      "Which native owners, reference identities, constraints, units, precision, version gates and derived caches must be decoded and generated for lossless conversion?",
+      "Can proposed bounds, geometry, anchor and edit/suppression response be reproduced with healthy controls, and which diagnostics distinguish rejection from repair?",
+      "Does the held-out input have independent lineage and remain unseen until the rule and comparison are frozen?"
+    ]
+  },
+  "family:tables:weld-table": {
+    "status": "unverified",
+    "name": "Weld table",
+    "prerequisites": [
+      "family:drawing",
+      "family:properties",
+      "family:drawing",
+      "family:properties"
+    ],
+    "setup": [
+      "Start a new local source document and independently authored 700 by 600 mm drawing sheet, in millimetres and degrees. Sheet origin is lower-left; request the table top-left at (anchor_x_mm, 560 mm). Record actual placement and constraints.",
+      "In this recipe N means weld_count, D means weld_length_mm, and i is an integer index. Create N separated, independently identified lap joints, each with two 100 mm long members of 10 by 10 mm square section and a straight shared 100 mm seam. Define a distinguishable weld on each seam with independently editable start offset 10 mm and driving span D mm; D ranges 12..60 mm and edited D+7 ends at 77 mm or earlier, within the seam. Record actual bead and symbol identities, edge references, configuration and table-to-weld association. Create a drawing view and request a native weld table with identifier, size, length and quantity; do not substitute a general table. If the release lacks an editable span or linked cell, mark the association unresolved and do not claim a live response.",
+      "Use a table style authored for the experiment, not vendor-saved template bytes in conversion. Specify row/column order, configuration, sorting, anchor and associations where the native type permits; record unavailable options.",
+      "Save and close source files; retain source SHA-256 hashes, revision, feature scope, dependency hashes and application build. Conversion must run offline without CAD runtime, vendor kernel, network or donor bytes; retain output hashes and scope."
+    ],
+    "controls": [
+      {
+        "name": "weld_count",
+        "unit": "count",
+        "min": 2,
+        "max": 9,
+        "default": 2,
+        "notes": "Proposed fixture count of separate weld definitions, not a proven vendor limit; if aggregation changes displayed row counts, record both source count and actual rows."
+      },
+      {
+        "name": "weld_length_mm",
+        "unit": "mm",
+        "min": 12,
+        "max": 60,
+        "default": 17,
+        "notes": "Proposed fixture dimension, not a proven vendor limit; record requested and measured values."
+      },
+      {
+        "name": "anchor_x_mm",
+        "unit": "mm",
+        "min": 10,
+        "max": 70,
+        "default": 19,
+        "notes": "Proposed top-left sheet coordinate; record actual position and native anchor mode or clamp."
+      }
+    ],
+    "examples": [
+      {
+        "id": "weld-table-a",
+        "values": {
+          "weld_count": 2,
+          "weld_length_mm": 17,
+          "anchor_x_mm": 19
+        },
+        "why_distinctive": "Small baseline with two separate weld definitions."
+      },
+      {
+        "id": "weld-table-b",
+        "values": {
+          "weld_count": 4,
+          "weld_length_mm": 29,
+          "anchor_x_mm": 31
+        },
+        "why_distinctive": "Four entities, a different dimension and shifted anchor exercise count and placement."
+      },
+      {
+        "id": "weld-table-c",
+        "values": {
+          "weld_count": 7,
+          "weld_length_mm": 41,
+          "anchor_x_mm": 47
+        },
+        "why_distinctive": "Seven entities, larger dimension and different anchor exercise scaling and identity."
+      }
+    ],
+    "holdout": {
+      "id": "weld-table-held-out",
+      "values": {
+        "weld_count": 5,
+        "weld_length_mm": 37,
+        "anchor_x_mm": 23
+      },
+      "why_independent": "The proposed separately reserved combination (5, 37 mm, 23 mm) differs from every corresponding example value, is not an example midpoint and does not continue the dimension ladder. An independent author reserves the source and manifest before rule derivation; freeze rules and comparison protocol before inspecting it. Distinct values alone do not establish independent lineage."
+    },
+    "invalid": {
+      "id": "weld-table-invalid",
+      "values": {
+        "weld_count": 0,
+        "weld_length_mm": 17,
+        "anchor_x_mm": 19
+      },
+      "why_invalid": "Zero separate weld definitions is outside the proposed fixture domain [2,9]; do not infer the vendor's own legal minimum."
+    },
+    "expected_refusal": "The fixture or conversion validator must reject weld_count=0 with a scope-specific diagnostic and no successful partial output; an otherwise identical healthy 2-count control must pass. Native rejection or acceptance of zero is an independent question.",
+    "saved_observations": [
+      "Proposed: inspect the saved native Weld table or creation diagnostic, owning sheet/view/model, actual cells, row/column counts, evaluated and literal content, identifiers, placement, anchor, units, sort/group settings and references. Missing objects or diagnostics fail against the healthy control.",
+      "Proposed: inventory source feature tree, dimensional constraints, suppression states, referenced-document hashes, geometry or domain values, and rebuild warnings; record requested and actual values with unit conversions.",
+      "At baseline compare source and output counts, ordered text, identities, associations, configurations and suppression states exactly. Compare lengths, positions, bounding-box coordinates and centre-of-mass components within 0.01 mm, angles within 0.01 degrees, volume within max(0.001 mm^3, 1e-6 relative to source), and surface area within max(0.01 mm^2, 1e-6 relative to source). Record actual units and precision; compare unrounded read-back values.",
+      "These are proposed thresholds, not proof of losslessness. If bracketing controls cannot establish the stated precision mark the result inconclusive instead of relaxing them. For model bodies record body count, volume, surface area, centre of mass, bounding box, feature tree and rebuild diagnostics."
+    ],
+    "reopened_observations": [
+      "Proposed: inspect source in its application and converted output in fresh target processes, bracketed by known-good control measurements. Discard the batch if either control is unhealthy; capture all load/rebuild dialogs and diagnostics.",
+      "Proposed: compare the reopened Weld table owner, tree node, links, domain values, applicable geometry, configuration, units, placement and row identities with source. Empty or disconnected tables, repair dialogs, changed values or missing references fail even if the file opens.",
+      "Repeat the saved-state comparisons after close/reopen: exact counts, ordered text, identities, associations, configurations and suppression; 0.01 mm lengths, positions and centre-of-mass components; 0.01 degrees angles; max(0.001 mm^3, 1e-6 relative) volume; max(0.01 mm^2, 1e-6 relative) surface area. If controls cannot establish precision, mark inconclusive."
+    ],
+    "driving_edit": [
+      "Where supported, change first weld's driving span D -> D+7 mm with start fixed and suppress the independently identified last weld; record actual geometry and native associations before and after. If editing the span or linking it to the native table is unsupported, record an unresolved capability and do not assert the response."
+    ],
+    "recompute": [
+      "Rebuild the model and update the drawing/table, then save, close and reopen.",
+      "For an established linked association, proposed first weld length D+7 mm rather than D and last weld inactive: compare feature-to-row identity and remaining weld identities exactly and linked lengths within 0.01 mm. Record grouping, renumbering and diagnostics. An unsupported or unverified association is unresolved, not a passing live-update result.",
+      "Compare body count, volume and centre of mass for model-bearing examples when meaningful and table-domain measurements for drawing-only semantics; record numeric deltas and tolerances.",
+      "At the edited state compare the expected values and source/output measurements using the saved-state numeric thresholds and exact counts, ordered text, identities, links and suppression. Record all differences and diagnostics."
+    ],
+    "restore": [
+      "Restore first editable span D+7 -> D mm and unsuppress last weld; compare baseline weld identities, row associations and active count exactly and linked lengths within 0.01 mm. If edit or association was unsupported, restoration is not established.",
+      "Save, close and reopen; compare baseline links, cells, dimensions, configuration and feature-tree suppression states and check for new diagnostics. Mismatch or stale values fail.",
+      "After restore and reopen repeat baseline source/output measurements and exact comparisons using the same numeric thresholds; restored geometry, cells and associations must recover the baseline."
+    ],
+    "evidence": {
+      "measured": [
+        {
+          "file": "re/solidworks/WriterResearch/ConfigTables.md",
+          "section": "Native field owners; Pinned comparison",
+          "claim": "Existing pinned comparison reports saved configuration-level table definitions and native owner paths; it does not establish authored table instances, live associations or conversion acceptance."
+        }
+      ],
+      "proposed": [
+        "All recipe bounds, feasibility, expected table values and responses are hypotheses; no native capture, conversion, held-out or application measurement was performed for this draft.",
+        "Record outputs and refuted hypotheses with source/output hashes, tool revisions, application build, units and healthy-control measurements. Bounded alpha is separate from strict lossless qualification; never silently drop unsupported fields."
+      ]
+    },
+    "unresolved_questions": [
+      "Does this release expose a weld table for these features, and is length linked to beads, symbols or manually authored properties?",
+      "API member unresolved: which documented authoring and read-back operations cover this native table and release?",
+      "Which row, column, formula, anchor, association, item-number, configuration and sorting options apply, and what are their actual legal combinations and limits?",
+      "Which native owners, reference identities, constraints, units, precision, version gates and derived caches must be decoded and generated for lossless conversion?",
+      "Can proposed bounds, geometry, anchor and edit/suppression response be reproduced with healthy controls, and which diagnostics distinguish rejection from repair?",
+      "Does the held-out input have independent lineage and remain unseen until the rule and comparison are frozen?"
+    ]
+  },
+  "family:tables:title-block-table": {
+    "status": "unverified",
+    "name": "Title block table",
+    "prerequisites": [
+      "family:drawing",
+      "family:properties",
+      "family:drawing",
+      "family:properties"
+    ],
+    "setup": [
+      "Start a new local source document and independently authored 700 by 600 mm drawing sheet, in millimetres and degrees. Sheet origin is lower-left; request the table top-left at (anchor_x_mm, 560 mm). Record actual placement and constraints.",
+      "In this recipe N means field_count, D means cell_width_mm, and i is an integer index. Create a 40 by 20 mm constrained rectangle with driving extrusion depth 10 mm and named Original and Alternate configurations, initially unsuppressed in both. Initialize model property DrawingTitle to Original-01. Create a drawing sheet format with a native title-block table of N cells in one row, each requested at width D; label fields Field-01 onward, bind Field-01 to DrawingTitle, give remaining fields unique text and associate drawing view with Original. Save with Original active and record actual widths and links.",
+      "Use a table style authored for the experiment, not vendor-saved template bytes in conversion. Specify row/column order, configuration, sorting, anchor and associations where the native type permits; record unavailable options.",
+      "Save and close source files; retain source SHA-256 hashes, revision, feature scope, dependency hashes and application build. Conversion must run offline without CAD runtime, vendor kernel, network or donor bytes; retain output hashes and scope."
+    ],
+    "controls": [
+      {
+        "name": "field_count",
+        "unit": "count",
+        "min": 2,
+        "max": 9,
+        "default": 2,
+        "notes": "Proposed fixture count of title block fields, not a proven vendor limit; if aggregation changes displayed row counts, record both source count and actual rows."
+      },
+      {
+        "name": "cell_width_mm",
+        "unit": "mm",
+        "min": 12,
+        "max": 60,
+        "default": 17,
+        "notes": "Proposed fixture dimension, not a proven vendor limit; record requested and measured values."
+      },
+      {
+        "name": "anchor_x_mm",
+        "unit": "mm",
+        "min": 10,
+        "max": 70,
+        "default": 19,
+        "notes": "Proposed top-left sheet coordinate; record actual position and native anchor mode or clamp."
+      }
+    ],
+    "examples": [
+      {
+        "id": "title-block-table-a",
+        "values": {
+          "field_count": 2,
+          "cell_width_mm": 17,
+          "anchor_x_mm": 19
+        },
+        "why_distinctive": "Small baseline with two title block fields."
+      },
+      {
+        "id": "title-block-table-b",
+        "values": {
+          "field_count": 4,
+          "cell_width_mm": 29,
+          "anchor_x_mm": 31
+        },
+        "why_distinctive": "Four entities, a different dimension and shifted anchor exercise count and placement."
+      },
+      {
+        "id": "title-block-table-c",
+        "values": {
+          "field_count": 7,
+          "cell_width_mm": 41,
+          "anchor_x_mm": 47
+        },
+        "why_distinctive": "Seven entities, larger dimension and different anchor exercise scaling and identity."
+      }
+    ],
+    "holdout": {
+      "id": "title-block-table-held-out",
+      "values": {
+        "field_count": 5,
+        "cell_width_mm": 37,
+        "anchor_x_mm": 23
+      },
+      "why_independent": "The proposed separately reserved combination (5, 37 mm, 23 mm) differs from every corresponding example value, is not an example midpoint and does not continue the dimension ladder. An independent author reserves the source and manifest before rule derivation; freeze rules and comparison protocol before inspecting it. Distinct values alone do not establish independent lineage."
+    },
+    "invalid": {
+      "id": "title-block-table-invalid",
+      "values": {
+        "field_count": 0,
+        "cell_width_mm": 17,
+        "anchor_x_mm": 19
+      },
+      "why_invalid": "Zero title block fields is outside the proposed fixture domain [2,9]; do not infer the vendor's own legal minimum."
+    },
+    "expected_refusal": "The fixture or conversion validator must reject field_count=0 with a scope-specific diagnostic and no successful partial output; an otherwise identical healthy 2-count control must pass. Native rejection or acceptance of zero is an independent question.",
+    "saved_observations": [
+      "Proposed: inspect the saved native Title block table or creation diagnostic, owning sheet/view/model, actual cells, row/column counts, evaluated and literal content, identifiers, placement, anchor, units, sort/group settings and references. Missing objects or diagnostics fail against the healthy control.",
+      "Proposed: inventory source feature tree, dimensional constraints, suppression states, referenced-document hashes, geometry or domain values, and rebuild warnings; record requested and actual values with unit conversions.",
+      "At baseline compare source and output counts, ordered text, identities, associations, configurations and suppression states exactly. Compare lengths, positions, bounding-box coordinates and centre-of-mass components within 0.01 mm, angles within 0.01 degrees, volume within max(0.001 mm^3, 1e-6 relative to source), and surface area within max(0.01 mm^2, 1e-6 relative to source). Record actual units and precision; compare unrounded read-back values.",
+      "These are proposed thresholds, not proof of losslessness. If bracketing controls cannot establish the stated precision mark the result inconclusive instead of relaxing them. For model bodies record body count, volume, surface area, centre of mass, bounding box, feature tree and rebuild diagnostics."
+    ],
+    "reopened_observations": [
+      "Proposed: inspect source in its application and converted output in fresh target processes, bracketed by known-good control measurements. Discard the batch if either control is unhealthy; capture all load/rebuild dialogs and diagnostics.",
+      "Proposed: compare the reopened Title block table owner, tree node, links, domain values, applicable geometry, configuration, units, placement and row identities with source. Empty or disconnected tables, repair dialogs, changed values or missing references fail even if the file opens.",
+      "Repeat the saved-state comparisons after close/reopen: exact counts, ordered text, identities, associations, configurations and suppression; 0.01 mm lengths, positions and centre-of-mass components; 0.01 degrees angles; max(0.001 mm^3, 1e-6 relative) volume; max(0.01 mm^2, 1e-6 relative) surface area. If controls cannot establish precision, mark inconclusive."
+    ],
+    "driving_edit": [
+      "In Original change driving extrusion depth 10 -> 17 mm and DrawingTitle Original-01 -> Edited-01. Suppress the extrusion only in Alternate, then reactivate Original before saving.",
+      "Record active configuration, dimensions, body and suppression states, linked and literal text, ordered field identities, actual widths and property association before and after."
+    ],
+    "recompute": [
+      "Rebuild the model and update the drawing/table, then save, close and reopen.",
+      "Proposed: Original depth 17 mm and volume 13600 mm^3 instead of 10 mm and 8000 mm^3; Alternate extrusion suppressed. Linked title exactly Edited-01, other fields and links exactly unchanged, and each measured field width matches baseline within 0.01 mm.",
+      "Compare body count, volume and centre of mass for model-bearing examples when meaningful and table-domain measurements for drawing-only semantics; record numeric deltas and tolerances.",
+      "At the edited state compare the expected values and source/output measurements using the saved-state numeric thresholds and exact counts, ordered text, identities, links and suppression. Record all differences and diagnostics."
+    ],
+    "restore": [
+      "In Original restore depth 17 -> 10 mm and DrawingTitle Edited-01 -> Original-01; in Alternate unsuppress extrusion, reactivate Original and save. Verify depth 10 mm, volume 8000 mm^3, exact ordered field text and links, and baseline widths within 0.01 mm.",
+      "Save, close and reopen; compare baseline links, cells, dimensions, configuration and feature-tree suppression states and check for new diagnostics. Mismatch or stale values fail.",
+      "After restore and reopen repeat baseline source/output measurements and exact comparisons using the same numeric thresholds; restored geometry, cells and associations must recover the baseline."
+    ],
+    "evidence": {
+      "measured": [
+        {
+          "file": "re/solidworks/WriterResearch/ConfigTables.md",
+          "section": "Native field owners; Pinned comparison",
+          "claim": "Existing pinned comparison reports saved configuration-level table definitions and native owner paths; it does not establish authored table instances, live associations or conversion acceptance."
+        }
+      ],
+      "proposed": [
+        "All recipe bounds, feasibility, expected table values and responses are hypotheses; no native capture, conversion, held-out or application measurement was performed for this draft.",
+        "Record outputs and refuted hypotheses with source/output hashes, tool revisions, application build, units and healthy-control measurements. Bounded alpha is separate from strict lossless qualification; never silently drop unsupported fields."
+      ]
+    },
+    "unresolved_questions": [
+      "Is the title block a native table or sheet-format notes, and which cells, links and widths are supported?",
+      "API member unresolved: which documented authoring and read-back operations cover this native table and release?",
+      "Which row, column, formula, anchor, association, item-number, configuration and sorting options apply, and what are their actual legal combinations and limits?",
+      "Which native owners, reference identities, constraints, units, precision, version gates and derived caches must be decoded and generated for lossless conversion?",
+      "Can proposed bounds, geometry, anchor and edit/suppression response be reproduced with healthy controls, and which diagnostics distinguish rejection from repair?",
+      "Does the held-out input have independent lineage and remain unseen until the rule and comparison are frozen?"
+    ]
+  },
+  "family:tables:design-table-display": {
+    "status": "unverified",
+    "name": "Design table display",
+    "prerequisites": [
+      "family:drawing",
+      "family:properties",
+      "family:drawing",
+      "family:properties"
+    ],
+    "setup": [
+      "Start a new local source document and independently authored 700 by 600 mm drawing sheet, in millimetres and degrees. Sheet origin is lower-left; request the table top-left at (anchor_x_mm, 560 mm). Record actual placement and constraints.",
+      "In this recipe N means configuration_count, D means base_width_mm, and i is an integer index. Create a part with a constrained 20 by 15 mm rectangle and driving extrusion depth. Create N named configurations C01 onward with depths D+i mm for i=1..N, extrusion initially unsuppressed in all. Author an embedded design table containing the driving dimension and configuration rows, then insert its native display in an associated drawing with C01 active. Record spreadsheet software required for authoring or inspection; save with C01 active.",
+      "Use a table style authored for the experiment, not vendor-saved template bytes in conversion. Specify row/column order, configuration, sorting, anchor and associations where the native type permits; record unavailable options.",
+      "Save and close source files; retain source SHA-256 hashes, revision, feature scope, dependency hashes and application build. Conversion must run offline without CAD runtime, vendor kernel, network or donor bytes; retain output hashes and scope."
+    ],
+    "controls": [
+      {
+        "name": "configuration_count",
+        "unit": "count",
+        "min": 2,
+        "max": 9,
+        "default": 2,
+        "notes": "Proposed fixture count of named configurations, not a proven vendor limit; if aggregation changes displayed row counts, record both source count and actual rows."
+      },
+      {
+        "name": "base_width_mm",
+        "unit": "mm",
+        "min": 12,
+        "max": 60,
+        "default": 17,
+        "notes": "Proposed fixture dimension, not a proven vendor limit; record requested and measured values."
+      },
+      {
+        "name": "anchor_x_mm",
+        "unit": "mm",
+        "min": 10,
+        "max": 70,
+        "default": 19,
+        "notes": "Proposed top-left sheet coordinate; record actual position and native anchor mode or clamp."
+      }
+    ],
+    "examples": [
+      {
+        "id": "design-table-display-a",
+        "values": {
+          "configuration_count": 2,
+          "base_width_mm": 17,
+          "anchor_x_mm": 19
+        },
+        "why_distinctive": "Small baseline with two named configurations."
+      },
+      {
+        "id": "design-table-display-b",
+        "values": {
+          "configuration_count": 4,
+          "base_width_mm": 29,
+          "anchor_x_mm": 31
+        },
+        "why_distinctive": "Four entities, a different dimension and shifted anchor exercise count and placement."
+      },
+      {
+        "id": "design-table-display-c",
+        "values": {
+          "configuration_count": 7,
+          "base_width_mm": 41,
+          "anchor_x_mm": 47
+        },
+        "why_distinctive": "Seven entities, larger dimension and different anchor exercise scaling and identity."
+      }
+    ],
+    "holdout": {
+      "id": "design-table-display-held-out",
+      "values": {
+        "configuration_count": 5,
+        "base_width_mm": 37,
+        "anchor_x_mm": 23
+      },
+      "why_independent": "The proposed separately reserved combination (5, 37 mm, 23 mm) differs from every corresponding example value, is not an example midpoint and does not continue the dimension ladder. An independent author reserves the source and manifest before rule derivation; freeze rules and comparison protocol before inspecting it. Distinct values alone do not establish independent lineage."
+    },
+    "invalid": {
+      "id": "design-table-display-invalid",
+      "values": {
+        "configuration_count": 0,
+        "base_width_mm": 17,
+        "anchor_x_mm": 19
+      },
+      "why_invalid": "Zero named configurations is outside the proposed fixture domain [2,9]; do not infer the vendor's own legal minimum."
+    },
+    "expected_refusal": "The fixture or conversion validator must reject configuration_count=0 with a scope-specific diagnostic and no successful partial output; an otherwise identical healthy 2-count control must pass. Native rejection or acceptance of zero is an independent question.",
+    "saved_observations": [
+      "Proposed: inspect the saved native Design table display or creation diagnostic, owning sheet/view/model, actual cells, row/column counts, evaluated and literal content, identifiers, placement, anchor, units, sort/group settings and references. Missing objects or diagnostics fail against the healthy control.",
+      "Proposed: inventory source feature tree, dimensional constraints, suppression states, referenced-document hashes, geometry or domain values, and rebuild warnings; record requested and actual values with unit conversions.",
+      "At baseline compare source and output counts, ordered text, identities, associations, configurations and suppression states exactly. Compare lengths, positions, bounding-box coordinates and centre-of-mass components within 0.01 mm, angles within 0.01 degrees, volume within max(0.001 mm^3, 1e-6 relative to source), and surface area within max(0.01 mm^2, 1e-6 relative to source). Record actual units and precision; compare unrounded read-back values.",
+      "These are proposed thresholds, not proof of losslessness. If bracketing controls cannot establish the stated precision mark the result inconclusive instead of relaxing them. For model bodies record body count, volume, surface area, centre of mass, bounding box, feature tree and rebuild diagnostics."
+    ],
+    "reopened_observations": [
+      "Proposed: inspect source in its application and converted output in fresh target processes, bracketed by known-good control measurements. Discard the batch if either control is unhealthy; capture all load/rebuild dialogs and diagnostics.",
+      "Proposed: compare the reopened Design table display owner, tree node, links, domain values, applicable geometry, configuration, units, placement and row identities with source. Empty or disconnected tables, repair dialogs, changed values or missing references fail even if the file opens.",
+      "Repeat the saved-state comparisons after close/reopen: exact counts, ordered text, identities, associations, configurations and suppression; 0.01 mm lengths, positions and centre-of-mass components; 0.01 degrees angles; max(0.001 mm^3, 1e-6 relative) volume; max(0.01 mm^2, 1e-6 relative) surface area. If controls cannot establish precision, mark inconclusive."
+    ],
+    "driving_edit": [
+      "Through the design table change C01 driving extrusion depth D+1 -> D+8 mm. In C02 suppress the extrusion, inspect its separate empty-body state and supported table cell, then reactivate C01 before saving or reopening.",
+      "Record C01 depth, body count and volume, each configuration-to-row association, C02 suppression and active saved configuration at each stage."
+    ],
+    "recompute": [
+      "Rebuild the model and update the drawing/table, then save, close and reopen.",
+      "Proposed C01 sequence: depth D+1 -> D+8 mm and volume 300(D+1) -> 300(D+8) mm^3 for the 20 by 15 mm section; C01 remains active and has one body when saved and reopened. C02 is inspected separately with extrusion suppressed. Compare C01 displayed value and measured depth within 0.01 mm, volume under the stated threshold, and configuration-to-row links and suppression exactly.",
+      "Compare body count, volume and centre of mass for model-bearing examples when meaningful and table-domain measurements for drawing-only semantics; record numeric deltas and tolerances.",
+      "At the edited state compare the expected values and source/output measurements using the saved-state numeric thresholds and exact counts, ordered text, identities, links and suppression. Record all differences and diagnostics."
+    ],
+    "restore": [
+      "Through the design table restore C01 depth D+8 -> D+1 mm and volume 300(D+8) -> 300(D+1) mm^3; unsuppress C02 and reactivate C01 before saving and reopening. Compare C01 depth and volume and all configuration-to-row mappings with baseline, and confirm saved active configuration C01.",
+      "Save, close and reopen; compare baseline links, cells, dimensions, configuration and feature-tree suppression states and check for new diagnostics. Mismatch or stale values fail.",
+      "After restore and reopen repeat baseline source/output measurements and exact comparisons using the same numeric thresholds; restored geometry, cells and associations must recover the baseline."
+    ],
+    "evidence": {
+      "measured": [],
+      "proposed": [
+        "All recipe bounds, feasibility, expected table values and responses are hypotheses; no native capture, conversion, held-out or application measurement was performed for this draft.",
+        "Record outputs and refuted hypotheses with source/output hashes, tool revisions, application build, units and healthy-control measurements. Bounded alpha is separate from strict lossless qualification; never silently drop unsupported fields."
+      ]
+    },
+    "unresolved_questions": [
+      "Can this edition display the embedded design table on a drawing, and what are the edit, spreadsheet, suppression and refresh dependencies?",
+      "API member unresolved: which documented authoring and read-back operations cover this native table and release?",
+      "Which row, column, formula, anchor, association, item-number, configuration and sorting options apply, and what are their actual legal combinations and limits?",
+      "Which native owners, reference identities, constraints, units, precision, version gates and derived caches must be decoded and generated for lossless conversion?",
+      "Can proposed bounds, geometry, anchor and edit/suppression response be reproduced with healthy controls, and which diagnostics distinguish rejection from repair?",
+      "Does the held-out input have independent lineage and remain unseen until the rule and comparison are frozen?"
+    ]
+  }
+}

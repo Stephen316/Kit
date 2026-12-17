@@ -1,0 +1,874 @@
+{
+  "_meta": {
+    "family": "family:assemblypattern",
+    "scope_ids": [
+      "family:assemblypattern:linear-component-pattern",
+      "family:assemblypattern:circular-component-pattern",
+      "family:assemblypattern:curve-component-pattern",
+      "family:assemblypattern:sketch-component-pattern",
+      "family:assemblypattern:pattern-driven-component-pattern",
+      "family:assemblypattern:chain-component-pattern",
+      "family:assemblypattern:mirror-components"
+    ],
+    "inspected_revision": "218701b09e38ac8832d59273a0183dc17b3a5c55",
+    "assignment_revision": "24c199271b374723ea1ac8c442b90b725a9340ca",
+    "catalogue_sha256_live": "4df47bdadbf583e8507d2746b4ffdc9e248d43116b1a74cb9c2fd74aae1448b1",
+    "catalogue_sha256_assignment": "05dec6e1... (brief prefix only; inconsistent with checked assignment commit)",
+    "generated_by": "assemblypattern recipe drafter",
+    "notes": [
+      "Offline proposals only: no CAD capture, decoder or writer acceptance is claimed. Ranges and geometry are hypotheses, not measured vendor limits.",
+      "The brief states assignment catalogue SHA-256 prefix 05dec6e1, but git show of the named assignment commit and the inspected revision both produce SHA-256 4df47bdadbf583e8507d2746b4ffdc9e248d43116b1a74cb9c2fd74aae1448b1 and the same Git blob. Investigate this discrepancy before using the assignment hash as a pin.",
+      "Catalogue options are exploratory axes, not a claim that each feature supports every axis or combination. Repeated family/subfeature dependencies are deduplicated.",
+      "No exact-scope recipe was found in the checked-in recipe registry or identified open PRs, and no exact scope appears in planning links. PR 644 is discovery tooling; PR 236 is rigid assembly publication and PRs 654 and 665 are bounded assembly research reads, not pattern acceptance.",
+      "The handoff draft schema is not the executable checked-in recipe registry schema."
+    ]
+  },
+  "family:assemblypattern:linear-component-pattern": {
+    "status": "unverified",
+    "name": "Linear component pattern",
+    "prerequisites": [
+      "family:assembly",
+      "family:reference"
+    ],
+    "setup": [
+      "All cases are proposals, not captures. Later use a licensed vendor environment with exclusive ownership, healthy before-and-after controls, documented build and locale, timeouts and fresh processes for risky cases.",
+      "Resolve and hash every dependent document. Record document ownership, configuration, placement, constraints and references. Use mm and degrees in the UI and record native metres and radians where reported.",
+      "Create and save one asymmetric solid part with a visible local orientation marker; fix its insertion origin at (0,0,0) mm in a new assembly. Record its source hash, configuration, volume and local centre of mass.",
+      "Create an assembly axis along +X through the origin. Create a one-direction linear component pattern using the seed and axis, the case count including the seed, case spacing, no skips and unchanged orientation.",
+      "Record exact reference and seed selections, entered values and accepted readback. Rebuild and save a healthy baseline; if the application does not support an option or proposed example, record the refusal without silently substituting a mode.",
+      "Separately probe reverse direction, a non-seed skip and each offered alignment; record selected instance IDs, transforms, suppression and diagnostics."
+    ],
+    "controls": [
+      {
+        "name": "count",
+        "unit": "occurrences",
+        "min": 2,
+        "max": 10,
+        "default": 4,
+        "notes": "Proposed integer study range; count includes the seed only if confirmed. For sketch and pattern-driven cases this is upstream point or hole count."
+      },
+      {
+        "name": "spacing",
+        "unit": "mm",
+        "min": 5,
+        "max": 50,
+        "default": 23,
+        "notes": "Proposed study range, not vendor limits. For sketch and pattern-driven cases this is upstream pitch, not necessarily a downstream parameter."
+      }
+    ],
+    "examples": [
+      {
+        "id": "linear-component-pattern-case-1",
+        "values": {
+          "count": 2,
+          "spacing": 13
+        },
+        "why_distinctive": "Small count or size and non-round values expose seed and reference behavior."
+      },
+      {
+        "id": "linear-component-pattern-case-2",
+        "values": {
+          "count": 4,
+          "spacing": 23
+        },
+        "why_distinctive": "Intermediate non-round values distinguish spacing or placement from the first case."
+      },
+      {
+        "id": "linear-component-pattern-case-3",
+        "values": {
+          "count": 7,
+          "spacing": 41
+        },
+        "why_distinctive": "Larger count or size with non-round values stresses repetition or reflected ownership."
+      }
+    ],
+    "holdout": {
+      "id": "linear-component-pattern-holdout",
+      "values": {
+        "count": 9,
+        "spacing": 31
+      },
+      "why_independent": "Every value differs from all examples and is not a midpoint of any example pair. Freeze this combination before analysis; capture separately and do not fit rules to it."
+    },
+    "invalid": {
+      "id": "linear-component-pattern-missing-reference",
+      "values": {
+        "count": 4,
+        "spacing": 23,
+        "reference": null
+      },
+      "why_invalid": "Structurally impossible: the required straight assembly reference axis along +X is absent, while numeric inputs match a healthy example."
+    },
+    "expected_refusal": "Proposed: absent required reference must cause a visible authoring refusal or failed feature with diagnostic, not a silently successful equivalent pattern. Record the exact UI/rebuild result and confirm the same values with the valid reference still build and reopen; actual behavior is unverified.",
+    "saved_observations": [
+      "Record tree node type and name, feature owner, parent/reference identities, seed document paths and hashes, configurations, all input and read-back values with units, instance identities, suppression and rebuild diagnostics. A missing feature, unresolved source or unexpected suppression is not healthy.",
+      "Measure every component transform and orientation marker, source resolution, solid/body counts, total assembly volume, centre of mass and bounding box. Compare with independent expectations and controls using declared tolerances. A cached display mesh does not prove its source resolved.",
+      "Save the assembly and every owned source; close all documents before hashing. Retain source and output hashes separately, exact implementation revision, version/build, measurements and any error dialogs.",
+      "Proposed: for N occurrences including the seed and no skips, occurrence i has insertion origin (i × spacing,0,0) mm for i=0..N−1, and retains the seed orientation. The span between first and last origins is (N−1) × spacing; compare all transforms, volume and centroid."
+    ],
+    "reopened_observations": [
+      "Reopen the root assembly with its exact hashed dependent files in a fresh process. Check every external source resolves; read back the tree, reference ownership, case values and all component transforms.",
+      "Rebuild and compare suppression, diagnostics, counts, source configurations, volume, centre of mass and bounds with saved observations and independent expectations. A missing dependency, changed reference, rebuild error or shifted placement fails even if the display looks intact."
+    ],
+    "driving_edit": [
+      "From a freshly reopened healthy example, record baseline values and references.",
+      "Change the pattern spacing to 37 mm while keeping its axis and count.",
+      "Rebuild and record entered and read-back values, tree, instances, transforms, sources, dimensions, measurements, units and diagnostics."
+    ],
+    "recompute": [
+      "Rebuild the assembly and dependent documents. Confirm no feature errors and that affected transforms or reflection follow the edited driver while unaffected identities and references remain stable.",
+      "Save and fresh-reopen, repeat quantitative placement, volume, centroid, source and suppression checks, and retain hashes. Separately suppress and unsuppress the pattern, recording actual instance visibility and diagnostics; do not assume suppression deletes source components."
+    ],
+    "restore": [
+      "Restore the original driving value and rebuild.",
+      "Compare feature/source references, instance transforms, orientations, suppression, volume, centroid, bounds and diagnostics with baseline within declared tolerance; save, close, hash and fresh-reopen to verify restoration."
+    ],
+    "evidence": {
+      "measured": [],
+      "proposed": [
+        "Proposed: for N occurrences including the seed and no skips, occurrence i has insertion origin (i × spacing,0,0) mm for i=0..N−1, and retains the seed orientation. The span between first and last origins is (N−1) × spacing; compare all transforms, volume and centroid.",
+        "Catalogue research axes, with applicability unverified: seed occurrences, reference pattern, spacing, count, skips, opposite hand configuration, alignment.",
+        "Catalogue acceptance to retain: Revision-bound source and output hashes and explicit scope. Preserve owners, references, units, placement, constraints and live dependencies. Three distinctive cases plus held-out and invalid cases where meaningful. Offline conversion without CAD runtime, vendor kernel, network or donor bytes. Target application checks with healthy controls, feature tree and geometry or domain semantics. Driving edit, recompute and restore, including suppression and diagnostics. Bounded alpha and strict lossless qualification remain separate.",
+        "No checked-in scope-specific measurements found. re/Playbook/ShapeCatalog.md § Tier 5 — assemblies lists generic component patterns; Documentation/Changes/Research/Controller/FeatureRecipeSpecs.md § Scope excludes assembly recipes. Neither is a measurement of this scope.",
+        "No exact-scope link was found in Documentation/Planning/Links.json. Open PR 644 is discovery tooling; PR 236 is bounded rigid assembly publication and PRs 654/665 are bounded assembly reads, not pattern evidence.",
+        "Documentation/Gotchas/Conversion/UnboundPatternDimensions.md records angle-unit provenance risk; Documentation/Gotchas/Conversion/SolidworksAssemblyResolution.md explains why cached meshes do not prove source resolution. Neither measures this recipe."
+      ]
+    },
+    "unresolved_questions": [
+      "Which exact vendor UI choices and API member names author and read back this feature on the target version? API member unresolved until supported by a checkout citation and controlled capture.",
+      "What legal ranges, units, normalization, seed inclusion and combinations apply, and what actual diagnostic results from the missing required reference?",
+      "Which catalogue axes—seed occurrences, reference pattern, spacing, count, skips, opposite-hand configuration and alignment—apply independently to this feature and in which modes?",
+      "What component IDs, owners, constraints, configurations, suppression, source-resolution state and topology references persist through save, fresh reopen, edit, recompute and restore?",
+      "How do open PR 644 discovery and PRs 236, 654 and 665 bounded assembly publication/read work interact with this exact recipe, without implying pattern coverage or native acceptance?",
+      "Where are revision-bound controlled captures, held-out and invalid results, native geometry measurements, offline no-donor conversion evidence, and independent bounded-alpha versus strict-lossless qualification? None was found for this scope."
+    ]
+  },
+  "family:assemblypattern:circular-component-pattern": {
+    "status": "unverified",
+    "name": "Circular component pattern",
+    "prerequisites": [
+      "family:assembly",
+      "family:reference"
+    ],
+    "setup": [
+      "All cases are proposals, not captures. Later use a licensed vendor environment with exclusive ownership, healthy before-and-after controls, documented build and locale, timeouts and fresh processes for risky cases.",
+      "Resolve and hash every dependent document. Record document ownership, configuration, placement, constraints and references. Use mm and degrees in the UI and record native metres and radians where reported.",
+      "Create and save an asymmetric solid seed with a visible orientation marker; fix its insertion origin at (100,0,0) mm in a new assembly. Record its source hash, configuration, volume and local centre of mass.",
+      "Create an assembly axis through the origin along +Z. Create a circular component pattern with this axis, the seed, the case count including the seed, the case angular increment, rotating orientation and no skips.",
+      "Record exact reference and seed selections, entered values and accepted readback. Rebuild and save a healthy baseline; if the application does not support an option or proposed example, record the refusal without silently substituting a mode.",
+      "Separately probe reversed direction, a non-seed skip, fixed versus rotating alignment and opposite-hand configuration only if offered. Verify the orientation marker, not just the radius."
+    ],
+    "controls": [
+      {
+        "name": "count",
+        "unit": "occurrences",
+        "min": 2,
+        "max": 10,
+        "default": 4,
+        "notes": "Proposed integer study range; count includes the seed only if confirmed. For sketch and pattern-driven cases this is upstream point or hole count."
+      },
+      {
+        "name": "spacing",
+        "unit": "degrees",
+        "min": 5,
+        "max": 45,
+        "default": 23,
+        "notes": "Proposed angular increment, not total sweep or vendor limit; only combinations with (count−1) × spacing < 360 degrees are selected."
+      }
+    ],
+    "examples": [
+      {
+        "id": "circular-component-pattern-case-1",
+        "values": {
+          "count": 2,
+          "spacing": 13
+        },
+        "why_distinctive": "Small count or size and non-round values expose seed and reference behavior."
+      },
+      {
+        "id": "circular-component-pattern-case-2",
+        "values": {
+          "count": 4,
+          "spacing": 23
+        },
+        "why_distinctive": "Intermediate non-round values distinguish spacing or placement from the first case."
+      },
+      {
+        "id": "circular-component-pattern-case-3",
+        "values": {
+          "count": 7,
+          "spacing": 41
+        },
+        "why_distinctive": "Larger count or size with non-round values stresses repetition or reflected ownership."
+      }
+    ],
+    "holdout": {
+      "id": "circular-component-pattern-holdout",
+      "values": {
+        "count": 9,
+        "spacing": 31
+      },
+      "why_independent": "Every value differs from all examples and is not a midpoint of any example pair. Freeze this combination before analysis; capture separately and do not fit rules to it."
+    },
+    "invalid": {
+      "id": "circular-component-pattern-missing-reference",
+      "values": {
+        "count": 4,
+        "spacing": 23,
+        "reference": null
+      },
+      "why_invalid": "Structurally impossible: the required rotation axis through the origin parallel to +Z is absent, while numeric inputs match a healthy example."
+    },
+    "expected_refusal": "Proposed: absent required reference must cause a visible authoring refusal or failed feature with diagnostic, not a silently successful equivalent pattern. Record the exact UI/rebuild result and confirm the same values with the valid reference still build and reopen; actual behavior is unverified.",
+    "saved_observations": [
+      "Record tree node type and name, feature owner, parent/reference identities, seed document paths and hashes, configurations, all input and read-back values with units, instance identities, suppression and rebuild diagnostics. A missing feature, unresolved source or unexpected suppression is not healthy.",
+      "Measure every component transform and orientation marker, source resolution, solid/body counts, total assembly volume, centre of mass and bounding box. Compare with independent expectations and controls using declared tolerances. A cached display mesh does not prove its source resolved.",
+      "Save the assembly and every owned source; close all documents before hashing. Retain source and output hashes separately, exact implementation revision, version/build, measurements and any error dialogs.",
+      "Proposed: occurrence origins lie on a 100 mm radius circle at angles i × spacing degrees for i=0..N−1; with rotating orientation each marker rotates by the same angle. Measure each transform, angle in degrees and radians, radius, assembly volume and centroid; selected cases do not wrap through 360 degrees."
+    ],
+    "reopened_observations": [
+      "Reopen the root assembly with its exact hashed dependent files in a fresh process. Check every external source resolves; read back the tree, reference ownership, case values and all component transforms.",
+      "Rebuild and compare suppression, diagnostics, counts, source configurations, volume, centre of mass and bounds with saved observations and independent expectations. A missing dependency, changed reference, rebuild error or shifted placement fails even if the display looks intact."
+    ],
+    "driving_edit": [
+      "From a freshly reopened healthy example, record baseline values and references.",
+      "Change the angular increment to 37 degrees while keeping the axis and count.",
+      "Rebuild and record entered and read-back values, tree, instances, transforms, sources, dimensions, measurements, units and diagnostics."
+    ],
+    "recompute": [
+      "Rebuild the assembly and dependent documents. Confirm no feature errors and that affected transforms or reflection follow the edited driver while unaffected identities and references remain stable.",
+      "Save and fresh-reopen, repeat quantitative placement, volume, centroid, source and suppression checks, and retain hashes. Separately suppress and unsuppress the pattern, recording actual instance visibility and diagnostics; do not assume suppression deletes source components."
+    ],
+    "restore": [
+      "Restore the original driving value and rebuild.",
+      "Compare feature/source references, instance transforms, orientations, suppression, volume, centroid, bounds and diagnostics with baseline within declared tolerance; save, close, hash and fresh-reopen to verify restoration."
+    ],
+    "evidence": {
+      "measured": [],
+      "proposed": [
+        "Proposed: occurrence origins lie on a 100 mm radius circle at angles i × spacing degrees for i=0..N−1; with rotating orientation each marker rotates by the same angle. Measure each transform, angle in degrees and radians, radius, assembly volume and centroid; selected cases do not wrap through 360 degrees.",
+        "Catalogue research axes, with applicability unverified: seed occurrences, reference pattern, spacing, count, skips, opposite hand configuration, alignment.",
+        "Catalogue acceptance to retain: Revision-bound source and output hashes and explicit scope. Preserve owners, references, units, placement, constraints and live dependencies. Three distinctive cases plus held-out and invalid cases where meaningful. Offline conversion without CAD runtime, vendor kernel, network or donor bytes. Target application checks with healthy controls, feature tree and geometry or domain semantics. Driving edit, recompute and restore, including suppression and diagnostics. Bounded alpha and strict lossless qualification remain separate.",
+        "No checked-in scope-specific measurements found. re/Playbook/ShapeCatalog.md § Tier 5 — assemblies lists generic component patterns; Documentation/Changes/Research/Controller/FeatureRecipeSpecs.md § Scope excludes assembly recipes. Neither is a measurement of this scope.",
+        "No exact-scope link was found in Documentation/Planning/Links.json. Open PR 644 is discovery tooling; PR 236 is bounded rigid assembly publication and PRs 654/665 are bounded assembly reads, not pattern evidence.",
+        "Documentation/Gotchas/Conversion/UnboundPatternDimensions.md records angle-unit provenance risk; Documentation/Gotchas/Conversion/SolidworksAssemblyResolution.md explains why cached meshes do not prove source resolution. Neither measures this recipe."
+      ]
+    },
+    "unresolved_questions": [
+      "Which exact vendor UI choices and API member names author and read back this feature on the target version? API member unresolved until supported by a checkout citation and controlled capture.",
+      "What legal ranges, units, normalization, seed inclusion and combinations apply, and what actual diagnostic results from the missing required reference?",
+      "Which catalogue axes—seed occurrences, reference pattern, spacing, count, skips, opposite-hand configuration and alignment—apply independently to this feature and in which modes?",
+      "What component IDs, owners, constraints, configurations, suppression, source-resolution state and topology references persist through save, fresh reopen, edit, recompute and restore?",
+      "How do open PR 644 discovery and PRs 236, 654 and 665 bounded assembly publication/read work interact with this exact recipe, without implying pattern coverage or native acceptance?",
+      "Where are revision-bound controlled captures, held-out and invalid results, native geometry measurements, offline no-donor conversion evidence, and independent bounded-alpha versus strict-lossless qualification? None was found for this scope.",
+      "Does spacing mean incremental angle or total sweep in each mode, and how do rotating versus fixed orientation and native angle units behave?"
+    ]
+  },
+  "family:assemblypattern:curve-component-pattern": {
+    "status": "unverified",
+    "name": "Curve component pattern",
+    "prerequisites": [
+      "family:assembly",
+      "family:reference"
+    ],
+    "setup": [
+      "All cases are proposals, not captures. Later use a licensed vendor environment with exclusive ownership, healthy before-and-after controls, documented build and locale, timeouts and fresh processes for risky cases.",
+      "Resolve and hash every dependent document. Record document ownership, configuration, placement, constraints and references. Use mm and degrees in the UI and record native metres and radians where reported.",
+      "Create and save one asymmetric solid seed with orientation marker; fix its insertion origin at (0,0,0) mm in a new assembly. Record its source hash, configuration, volume and local centre of mass.",
+      "Create an assembly sketch segment from (0,0,0) to (500,0,0) mm. Create a curve-driven component pattern selecting the seed and segment, the case count including the seed and case spacing, no skips and constant orientation.",
+      "Record exact reference and seed selections, entered values and accepted readback. Rebuild and save a healthy baseline; if the application does not support an option or proposed example, record the refusal without silently substituting a mode.",
+      "Separately repeat with a dimensioned non-self-intersecting arc, tangent-following versus constant alignment and a non-seed skip if offered. Measure curve parameters and orientations without assuming equal Cartesian spacing."
+    ],
+    "controls": [
+      {
+        "name": "count",
+        "unit": "occurrences",
+        "min": 2,
+        "max": 10,
+        "default": 4,
+        "notes": "Proposed integer study range; count includes the seed only if confirmed. For sketch and pattern-driven cases this is upstream point or hole count."
+      },
+      {
+        "name": "spacing",
+        "unit": "mm",
+        "min": 5,
+        "max": 50,
+        "default": 23,
+        "notes": "Proposed study range, not vendor limits. For sketch and pattern-driven cases this is upstream pitch, not necessarily a downstream parameter."
+      }
+    ],
+    "examples": [
+      {
+        "id": "curve-component-pattern-case-1",
+        "values": {
+          "count": 2,
+          "spacing": 13
+        },
+        "why_distinctive": "Small count or size and non-round values expose seed and reference behavior."
+      },
+      {
+        "id": "curve-component-pattern-case-2",
+        "values": {
+          "count": 4,
+          "spacing": 23
+        },
+        "why_distinctive": "Intermediate non-round values distinguish spacing or placement from the first case."
+      },
+      {
+        "id": "curve-component-pattern-case-3",
+        "values": {
+          "count": 7,
+          "spacing": 41
+        },
+        "why_distinctive": "Larger count or size with non-round values stresses repetition or reflected ownership."
+      }
+    ],
+    "holdout": {
+      "id": "curve-component-pattern-holdout",
+      "values": {
+        "count": 9,
+        "spacing": 31
+      },
+      "why_independent": "Every value differs from all examples and is not a midpoint of any example pair. Freeze this combination before analysis; capture separately and do not fit rules to it."
+    },
+    "invalid": {
+      "id": "curve-component-pattern-missing-reference",
+      "values": {
+        "count": 4,
+        "spacing": 23,
+        "reference": null
+      },
+      "why_invalid": "Structurally impossible: the required straight 500 mm assembly-sketch segment beginning at the seed is absent, while numeric inputs match a healthy example."
+    },
+    "expected_refusal": "Proposed: absent required reference must cause a visible authoring refusal or failed feature with diagnostic, not a silently successful equivalent pattern. Record the exact UI/rebuild result and confirm the same values with the valid reference still build and reopen; actual behavior is unverified.",
+    "saved_observations": [
+      "Record tree node type and name, feature owner, parent/reference identities, seed document paths and hashes, configurations, all input and read-back values with units, instance identities, suppression and rebuild diagnostics. A missing feature, unresolved source or unexpected suppression is not healthy.",
+      "Measure every component transform and orientation marker, source resolution, solid/body counts, total assembly volume, centre of mass and bounding box. Compare with independent expectations and controls using declared tolerances. A cached display mesh does not prove its source resolved.",
+      "Save the assembly and every owned source; close all documents before hashing. Retain source and output hashes separately, exact implementation revision, version/build, measurements and any error dialogs.",
+      "Proposed for this straight-path baseline: insertion origins are (i × spacing,0,0) mm for i=0..N−1, within the segment; orientation remains constant. Compare reference, transforms, body count, volume and centroid. This baseline does not establish curved-path behavior."
+    ],
+    "reopened_observations": [
+      "Reopen the root assembly with its exact hashed dependent files in a fresh process. Check every external source resolves; read back the tree, reference ownership, case values and all component transforms.",
+      "Rebuild and compare suppression, diagnostics, counts, source configurations, volume, centre of mass and bounds with saved observations and independent expectations. A missing dependency, changed reference, rebuild error or shifted placement fails even if the display looks intact."
+    ],
+    "driving_edit": [
+      "From a freshly reopened healthy example, record baseline values and references.",
+      "Change the curve-pattern spacing to 37 mm while retaining its path and count.",
+      "Rebuild and record entered and read-back values, tree, instances, transforms, sources, dimensions, measurements, units and diagnostics."
+    ],
+    "recompute": [
+      "Rebuild the assembly and dependent documents. Confirm no feature errors and that affected transforms or reflection follow the edited driver while unaffected identities and references remain stable.",
+      "Save and fresh-reopen, repeat quantitative placement, volume, centroid, source and suppression checks, and retain hashes. Separately suppress and unsuppress the pattern, recording actual instance visibility and diagnostics; do not assume suppression deletes source components."
+    ],
+    "restore": [
+      "Restore the original driving value and rebuild.",
+      "Compare feature/source references, instance transforms, orientations, suppression, volume, centroid, bounds and diagnostics with baseline within declared tolerance; save, close, hash and fresh-reopen to verify restoration."
+    ],
+    "evidence": {
+      "measured": [],
+      "proposed": [
+        "Proposed for this straight-path baseline: insertion origins are (i × spacing,0,0) mm for i=0..N−1, within the segment; orientation remains constant. Compare reference, transforms, body count, volume and centroid. This baseline does not establish curved-path behavior.",
+        "Catalogue research axes, with applicability unverified: seed occurrences, reference pattern, spacing, count, skips, opposite hand configuration, alignment.",
+        "Catalogue acceptance to retain: Revision-bound source and output hashes and explicit scope. Preserve owners, references, units, placement, constraints and live dependencies. Three distinctive cases plus held-out and invalid cases where meaningful. Offline conversion without CAD runtime, vendor kernel, network or donor bytes. Target application checks with healthy controls, feature tree and geometry or domain semantics. Driving edit, recompute and restore, including suppression and diagnostics. Bounded alpha and strict lossless qualification remain separate.",
+        "No checked-in scope-specific measurements found. re/Playbook/ShapeCatalog.md § Tier 5 — assemblies lists generic component patterns; Documentation/Changes/Research/Controller/FeatureRecipeSpecs.md § Scope excludes assembly recipes. Neither is a measurement of this scope.",
+        "No exact-scope link was found in Documentation/Planning/Links.json. Open PR 644 is discovery tooling; PR 236 is bounded rigid assembly publication and PRs 654/665 are bounded assembly reads, not pattern evidence.",
+        "Documentation/Gotchas/Conversion/UnboundPatternDimensions.md records angle-unit provenance risk; Documentation/Gotchas/Conversion/SolidworksAssemblyResolution.md explains why cached meshes do not prove source resolution. Neither measures this recipe."
+      ]
+    },
+    "unresolved_questions": [
+      "Which exact vendor UI choices and API member names author and read back this feature on the target version? API member unresolved until supported by a checkout citation and controlled capture.",
+      "What legal ranges, units, normalization, seed inclusion and combinations apply, and what actual diagnostic results from the missing required reference?",
+      "Which catalogue axes—seed occurrences, reference pattern, spacing, count, skips, opposite-hand configuration and alignment—apply independently to this feature and in which modes?",
+      "What component IDs, owners, constraints, configurations, suppression, source-resolution state and topology references persist through save, fresh reopen, edit, recompute and restore?",
+      "How do open PR 644 discovery and PRs 236, 654 and 665 bounded assembly publication/read work interact with this exact recipe, without implying pattern coverage or native acceptance?",
+      "Where are revision-bound controlled captures, held-out and invalid results, native geometry measurements, offline no-donor conversion evidence, and independent bounded-alpha versus strict-lossless qualification? None was found for this scope.",
+      "Which curves, endpoints, arc-length rules and tangent-orientation policies are supported, and do straight and curved paths preserve the same ownership?"
+    ]
+  },
+  "family:assemblypattern:sketch-component-pattern": {
+    "status": "unverified",
+    "name": "Sketch component pattern",
+    "prerequisites": [
+      "family:assembly",
+      "family:reference"
+    ],
+    "setup": [
+      "All cases are proposals, not captures. Later use a licensed vendor environment with exclusive ownership, healthy before-and-after controls, documented build and locale, timeouts and fresh processes for risky cases.",
+      "Resolve and hash every dependent document. Record document ownership, configuration, placement, constraints and references. Use mm and degrees in the UI and record native metres and radians where reported.",
+      "Create and save an asymmetric solid seed with a visible orientation marker; fix its insertion origin at (0,0,0) mm in a new assembly. Record its source hash, configuration, volume and local centre of mass.",
+      "Create a fully constrained assembly sketch on XY containing N distinct points at (i × spacing,0,0) mm for i=0..N−1. Create a sketch-driven component pattern selecting the points and seed at the origin, with no skipped points and constant orientation.",
+      "Record exact reference and seed selections, entered values and accepted readback. Rebuild and save a healthy baseline; if the application does not support an option or proposed example, record the refusal without silently substituting a mode.",
+      "Separately move or delete a non-seed point, change point order, and try an offered skip or alignment mode; record placement references and suppression. Do not assume separate component-pattern spacing or count fields exist."
+    ],
+    "controls": [
+      {
+        "name": "count",
+        "unit": "occurrences",
+        "min": 2,
+        "max": 10,
+        "default": 4,
+        "notes": "Proposed integer study range; count includes the seed only if confirmed. For sketch and pattern-driven cases this is upstream point or hole count."
+      },
+      {
+        "name": "spacing",
+        "unit": "mm",
+        "min": 5,
+        "max": 50,
+        "default": 23,
+        "notes": "Proposed study range, not vendor limits. For sketch and pattern-driven cases this is upstream pitch, not necessarily a downstream parameter."
+      }
+    ],
+    "examples": [
+      {
+        "id": "sketch-component-pattern-case-1",
+        "values": {
+          "count": 2,
+          "spacing": 13
+        },
+        "why_distinctive": "Small count or size and non-round values expose seed and reference behavior."
+      },
+      {
+        "id": "sketch-component-pattern-case-2",
+        "values": {
+          "count": 4,
+          "spacing": 23
+        },
+        "why_distinctive": "Intermediate non-round values distinguish spacing or placement from the first case."
+      },
+      {
+        "id": "sketch-component-pattern-case-3",
+        "values": {
+          "count": 7,
+          "spacing": 41
+        },
+        "why_distinctive": "Larger count or size with non-round values stresses repetition or reflected ownership."
+      }
+    ],
+    "holdout": {
+      "id": "sketch-component-pattern-holdout",
+      "values": {
+        "count": 9,
+        "spacing": 31
+      },
+      "why_independent": "Every value differs from all examples and is not a midpoint of any example pair. Freeze this combination before analysis; capture separately and do not fit rules to it."
+    },
+    "invalid": {
+      "id": "sketch-component-pattern-missing-reference",
+      "values": {
+        "count": 4,
+        "spacing": 23,
+        "reference": null
+      },
+      "why_invalid": "Structurally impossible: the required assembly sketch containing distinct points including the seed origin is absent, while numeric inputs match a healthy example."
+    },
+    "expected_refusal": "Proposed: absent required reference must cause a visible authoring refusal or failed feature with diagnostic, not a silently successful equivalent pattern. Record the exact UI/rebuild result and confirm the same values with the valid reference still build and reopen; actual behavior is unverified.",
+    "saved_observations": [
+      "Record tree node type and name, feature owner, parent/reference identities, seed document paths and hashes, configurations, all input and read-back values with units, instance identities, suppression and rebuild diagnostics. A missing feature, unresolved source or unexpected suppression is not healthy.",
+      "Measure every component transform and orientation marker, source resolution, solid/body counts, total assembly volume, centre of mass and bounding box. Compare with independent expectations and controls using declared tolerances. A cached display mesh does not prove its source resolved.",
+      "Save the assembly and every owned source; close all documents before hashing. Retain source and output hashes separately, exact implementation revision, version/build, measurements and any error dialogs.",
+      "Proposed: each sketch point maps to one component origin including the seed at the origin, yielding N origins at (i × spacing,0,0) mm. Compare point references and instance transforms, orientation, volume and centroid; verify whether the application's seed-point convention actually includes the origin."
+    ],
+    "reopened_observations": [
+      "Reopen the root assembly with its exact hashed dependent files in a fresh process. Check every external source resolves; read back the tree, reference ownership, case values and all component transforms.",
+      "Rebuild and compare suppression, diagnostics, counts, source configurations, volume, centre of mass and bounds with saved observations and independent expectations. A missing dependency, changed reference, rebuild error or shifted placement fails even if the display looks intact."
+    ],
+    "driving_edit": [
+      "From a freshly reopened healthy example, record baseline values and references.",
+      "Change the sketch point spacing dimension to 37 mm while retaining the seed and sketch references.",
+      "Rebuild and record entered and read-back values, tree, instances, transforms, sources, dimensions, measurements, units and diagnostics."
+    ],
+    "recompute": [
+      "Rebuild the assembly and dependent documents. Confirm no feature errors and that affected transforms or reflection follow the edited driver while unaffected identities and references remain stable.",
+      "Save and fresh-reopen, repeat quantitative placement, volume, centroid, source and suppression checks, and retain hashes. Separately suppress and unsuppress the pattern, recording actual instance visibility and diagnostics; do not assume suppression deletes source components."
+    ],
+    "restore": [
+      "Restore the original driving value and rebuild.",
+      "Compare feature/source references, instance transforms, orientations, suppression, volume, centroid, bounds and diagnostics with baseline within declared tolerance; save, close, hash and fresh-reopen to verify restoration."
+    ],
+    "evidence": {
+      "measured": [],
+      "proposed": [
+        "Proposed: each sketch point maps to one component origin including the seed at the origin, yielding N origins at (i × spacing,0,0) mm. Compare point references and instance transforms, orientation, volume and centroid; verify whether the application's seed-point convention actually includes the origin.",
+        "Catalogue research axes, with applicability unverified: seed occurrences, reference pattern, spacing, count, skips, opposite hand configuration, alignment.",
+        "Catalogue acceptance to retain: Revision-bound source and output hashes and explicit scope. Preserve owners, references, units, placement, constraints and live dependencies. Three distinctive cases plus held-out and invalid cases where meaningful. Offline conversion without CAD runtime, vendor kernel, network or donor bytes. Target application checks with healthy controls, feature tree and geometry or domain semantics. Driving edit, recompute and restore, including suppression and diagnostics. Bounded alpha and strict lossless qualification remain separate.",
+        "No checked-in scope-specific measurements found. re/Playbook/ShapeCatalog.md § Tier 5 — assemblies lists generic component patterns; Documentation/Changes/Research/Controller/FeatureRecipeSpecs.md § Scope excludes assembly recipes. Neither is a measurement of this scope.",
+        "No exact-scope link was found in Documentation/Planning/Links.json. Open PR 644 is discovery tooling; PR 236 is bounded rigid assembly publication and PRs 654/665 are bounded assembly reads, not pattern evidence.",
+        "Documentation/Gotchas/Conversion/UnboundPatternDimensions.md records angle-unit provenance risk; Documentation/Gotchas/Conversion/SolidworksAssemblyResolution.md explains why cached meshes do not prove source resolution. Neither measures this recipe."
+      ]
+    },
+    "unresolved_questions": [
+      "Which exact vendor UI choices and API member names author and read back this feature on the target version? API member unresolved until supported by a checkout citation and controlled capture.",
+      "What legal ranges, units, normalization, seed inclusion and combinations apply, and what actual diagnostic results from the missing required reference?",
+      "Which catalogue axes—seed occurrences, reference pattern, spacing, count, skips, opposite-hand configuration and alignment—apply independently to this feature and in which modes?",
+      "What component IDs, owners, constraints, configurations, suppression, source-resolution state and topology references persist through save, fresh reopen, edit, recompute and restore?",
+      "How do open PR 644 discovery and PRs 236, 654 and 665 bounded assembly publication/read work interact with this exact recipe, without implying pattern coverage or native acceptance?",
+      "Where are revision-bound controlled captures, held-out and invalid results, native geometry measurements, offline no-donor conversion evidence, and independent bounded-alpha versus strict-lossless qualification? None was found for this scope.",
+      "Does a sketch point at the seed location count as the original, and how do point identity, order and deletion map to instances?"
+    ]
+  },
+  "family:assemblypattern:pattern-driven-component-pattern": {
+    "status": "unverified",
+    "name": "Pattern driven component pattern",
+    "prerequisites": [
+      "family:assembly",
+      "family:reference"
+    ],
+    "setup": [
+      "All cases are proposals, not captures. Later use a licensed vendor environment with exclusive ownership, healthy before-and-after controls, documented build and locale, timeouts and fresh processes for risky cases.",
+      "Resolve and hash every dependent document. Record document ownership, configuration, placement, constraints and references. Use mm and degrees in the UI and record native metres and radians where reported.",
+      "Make and save a 500 × 40 × 6 mm carrier with N identical through holes along +X, first hole centred at (20,20) mm and subsequent holes at the case pitch. Select a hole diameter larger than the fastener, with every hole inside the carrier.",
+      "In a new assembly fix the carrier and locate a separately saved asymmetric fastener at the first hole. Record both source hashes, configurations, the seed orientation, carrier hole identities and component transforms.",
+      "Create a pattern-driven component pattern by selecting the fastener seed and the carrier's upstream hole-pattern feature. Baseline has no component skip or alternate alignment. Count and spacing are controlled upstream.",
+      "Record exact reference and seed selections, entered values and accepted readback. Rebuild and save a healthy baseline; if the application does not support an option or proposed example, record the refusal without silently substituting a mode.",
+      "Separately edit the upstream count, suppress an upstream hole instance and attempt a component skip if offered. Record whether each downstream instance follows, suppresses or errors."
+    ],
+    "controls": [
+      {
+        "name": "count",
+        "unit": "occurrences",
+        "min": 2,
+        "max": 10,
+        "default": 4,
+        "notes": "Proposed integer study range; count includes the seed only if confirmed. For sketch and pattern-driven cases this is upstream point or hole count."
+      },
+      {
+        "name": "spacing",
+        "unit": "mm",
+        "min": 5,
+        "max": 50,
+        "default": 23,
+        "notes": "Proposed study range, not vendor limits. For sketch and pattern-driven cases this is upstream pitch, not necessarily a downstream parameter."
+      }
+    ],
+    "examples": [
+      {
+        "id": "pattern-driven-component-pattern-case-1",
+        "values": {
+          "count": 2,
+          "spacing": 13
+        },
+        "why_distinctive": "Small count or size and non-round values expose seed and reference behavior."
+      },
+      {
+        "id": "pattern-driven-component-pattern-case-2",
+        "values": {
+          "count": 4,
+          "spacing": 23
+        },
+        "why_distinctive": "Intermediate non-round values distinguish spacing or placement from the first case."
+      },
+      {
+        "id": "pattern-driven-component-pattern-case-3",
+        "values": {
+          "count": 7,
+          "spacing": 41
+        },
+        "why_distinctive": "Larger count or size with non-round values stresses repetition or reflected ownership."
+      }
+    ],
+    "holdout": {
+      "id": "pattern-driven-component-pattern-holdout",
+      "values": {
+        "count": 9,
+        "spacing": 31
+      },
+      "why_independent": "Every value differs from all examples and is not a midpoint of any example pair. Freeze this combination before analysis; capture separately and do not fit rules to it."
+    },
+    "invalid": {
+      "id": "pattern-driven-component-pattern-missing-reference",
+      "values": {
+        "count": 4,
+        "spacing": 23,
+        "reference": null
+      },
+      "why_invalid": "Structurally impossible: the required upstream carrier-part linear hole-pattern feature is absent, while numeric inputs match a healthy example."
+    },
+    "expected_refusal": "Proposed: absent required reference must cause a visible authoring refusal or failed feature with diagnostic, not a silently successful equivalent pattern. Record the exact UI/rebuild result and confirm the same values with the valid reference still build and reopen; actual behavior is unverified.",
+    "saved_observations": [
+      "Record tree node type and name, feature owner, parent/reference identities, seed document paths and hashes, configurations, all input and read-back values with units, instance identities, suppression and rebuild diagnostics. A missing feature, unresolved source or unexpected suppression is not healthy.",
+      "Measure every component transform and orientation marker, source resolution, solid/body counts, total assembly volume, centre of mass and bounding box. Compare with independent expectations and controls using declared tolerances. A cached display mesh does not prove its source resolved.",
+      "Save the assembly and every owned source; close all documents before hashing. Retain source and output hashes separately, exact implementation revision, version/build, measurements and any error dialogs.",
+      "Proposed: N fastener axes coincide with carrier hole axes at x=20+i × spacing mm and y=20 mm, including the seed. Measure all axes, fastener transforms and source identities; carrier contributes to assembly volume and centroid."
+    ],
+    "reopened_observations": [
+      "Reopen the root assembly with its exact hashed dependent files in a fresh process. Check every external source resolves; read back the tree, reference ownership, case values and all component transforms.",
+      "Rebuild and compare suppression, diagnostics, counts, source configurations, volume, centre of mass and bounds with saved observations and independent expectations. A missing dependency, changed reference, rebuild error or shifted placement fails even if the display looks intact."
+    ],
+    "driving_edit": [
+      "From a freshly reopened healthy example, record baseline values and references.",
+      "Change the upstream carrier hole-pattern pitch to 37 mm without changing the component-pattern reference.",
+      "Rebuild and record entered and read-back values, tree, instances, transforms, sources, dimensions, measurements, units and diagnostics."
+    ],
+    "recompute": [
+      "Rebuild the assembly and dependent documents. Confirm no feature errors and that affected transforms or reflection follow the edited driver while unaffected identities and references remain stable.",
+      "Save and fresh-reopen, repeat quantitative placement, volume, centroid, source and suppression checks, and retain hashes. Separately suppress and unsuppress the pattern, recording actual instance visibility and diagnostics; do not assume suppression deletes source components."
+    ],
+    "restore": [
+      "Restore the original driving value and rebuild.",
+      "Compare feature/source references, instance transforms, orientations, suppression, volume, centroid, bounds and diagnostics with baseline within declared tolerance; save, close, hash and fresh-reopen to verify restoration."
+    ],
+    "evidence": {
+      "measured": [],
+      "proposed": [
+        "Proposed: N fastener axes coincide with carrier hole axes at x=20+i × spacing mm and y=20 mm, including the seed. Measure all axes, fastener transforms and source identities; carrier contributes to assembly volume and centroid.",
+        "Catalogue research axes, with applicability unverified: seed occurrences, reference pattern, spacing, count, skips, opposite hand configuration, alignment.",
+        "Catalogue acceptance to retain: Revision-bound source and output hashes and explicit scope. Preserve owners, references, units, placement, constraints and live dependencies. Three distinctive cases plus held-out and invalid cases where meaningful. Offline conversion without CAD runtime, vendor kernel, network or donor bytes. Target application checks with healthy controls, feature tree and geometry or domain semantics. Driving edit, recompute and restore, including suppression and diagnostics. Bounded alpha and strict lossless qualification remain separate.",
+        "No checked-in scope-specific measurements found. re/Playbook/ShapeCatalog.md § Tier 5 — assemblies lists generic component patterns; Documentation/Changes/Research/Controller/FeatureRecipeSpecs.md § Scope excludes assembly recipes. Neither is a measurement of this scope.",
+        "No exact-scope link was found in Documentation/Planning/Links.json. Open PR 644 is discovery tooling; PR 236 is bounded rigid assembly publication and PRs 654/665 are bounded assembly reads, not pattern evidence.",
+        "Documentation/Gotchas/Conversion/UnboundPatternDimensions.md records angle-unit provenance risk; Documentation/Gotchas/Conversion/SolidworksAssemblyResolution.md explains why cached meshes do not prove source resolution. Neither measures this recipe."
+      ]
+    },
+    "unresolved_questions": [
+      "Which exact vendor UI choices and API member names author and read back this feature on the target version? API member unresolved until supported by a checkout citation and controlled capture.",
+      "What legal ranges, units, normalization, seed inclusion and combinations apply, and what actual diagnostic results from the missing required reference?",
+      "Which catalogue axes—seed occurrences, reference pattern, spacing, count, skips, opposite-hand configuration and alignment—apply independently to this feature and in which modes?",
+      "What component IDs, owners, constraints, configurations, suppression, source-resolution state and topology references persist through save, fresh reopen, edit, recompute and restore?",
+      "How do open PR 644 discovery and PRs 236, 654 and 665 bounded assembly publication/read work interact with this exact recipe, without implying pattern coverage or native acceptance?",
+      "Where are revision-bound controlled captures, held-out and invalid results, native geometry measurements, offline no-donor conversion evidence, and independent bounded-alpha versus strict-lossless qualification? None was found for this scope.",
+      "Which upstream patterns are supported, and how are suppressed or missing upstream instances and seed-to-hole associations mapped downstream?"
+    ]
+  },
+  "family:assemblypattern:chain-component-pattern": {
+    "status": "unverified",
+    "name": "Chain component pattern",
+    "prerequisites": [
+      "family:assembly",
+      "family:reference"
+    ],
+    "setup": [
+      "All cases are proposals, not captures. Later use a licensed vendor environment with exclusive ownership, healthy before-and-after controls, documented build and locale, timeouts and fresh processes for risky cases.",
+      "Resolve and hash every dependent document. Record document ownership, configuration, placement, constraints and references. Use mm and degrees in the UI and record native metres and radians where reported.",
+      "Create a fully constrained closed racetrack sketch with two straight runs of the case straight_run length and semicircular ends of 37 mm radius. Its proposed length is 2 × straight_run + 74π mm.",
+      "Create and save link-shaped seed components scaled to the case connector pitch, place connector references on the first straight section and record source hashes, connector positions, orientation and configurations.",
+      "If the selected chain mode requires two alternating seed links, provide two distinct seeds; otherwise record its actual seed requirements. Select the closed path and offered pitch or spacing control to create the chain pattern without intentionally skipped links.",
+      "Record exact reference and seed selections, entered values and accepted readback. Rebuild and save a healthy baseline; if the application does not support an option or proposed example, record the refusal without silently substituting a mode.",
+      "Independently probe a curvature change, alternating seed mode, skip and alignment if available, and record failure or changed connector distances. Independent count and opposite-hand options remain unverified."
+    ],
+    "controls": [
+      {
+        "name": "link_pitch",
+        "unit": "mm",
+        "min": 5,
+        "max": 50,
+        "default": 23,
+        "notes": "Proposed connector spacing; interpretation and independent control depend on chain mode."
+      },
+      {
+        "name": "straight_run",
+        "unit": "mm",
+        "min": 100,
+        "max": 400,
+        "default": 239,
+        "notes": "Proposed length of each straight racetrack segment; end radius is fixed at 37 mm."
+      }
+    ],
+    "examples": [
+      {
+        "id": "chain-component-pattern-case-1",
+        "values": {
+          "link_pitch": 13,
+          "straight_run": 173
+        },
+        "why_distinctive": "Small count or size and non-round values expose seed and reference behavior."
+      },
+      {
+        "id": "chain-component-pattern-case-2",
+        "values": {
+          "link_pitch": 23,
+          "straight_run": 239
+        },
+        "why_distinctive": "Intermediate non-round values distinguish spacing or placement from the first case."
+      },
+      {
+        "id": "chain-component-pattern-case-3",
+        "values": {
+          "link_pitch": 41,
+          "straight_run": 367
+        },
+        "why_distinctive": "Larger count or size with non-round values stresses repetition or reflected ownership."
+      }
+    ],
+    "holdout": {
+      "id": "chain-component-pattern-holdout",
+      "values": {
+        "link_pitch": 31,
+        "straight_run": 283
+      },
+      "why_independent": "Every value differs from all examples and is not a midpoint of any example pair. Freeze this combination before analysis; capture separately and do not fit rules to it."
+    },
+    "invalid": {
+      "id": "chain-component-pattern-missing-reference",
+      "values": {
+        "link_pitch": 23,
+        "straight_run": 239,
+        "reference": null
+      },
+      "why_invalid": "Structurally impossible: the required closed planar racetrack path with two straight segments and semicircular ends is absent, while numeric inputs match a healthy example."
+    },
+    "expected_refusal": "Proposed: absent required reference must cause a visible authoring refusal or failed feature with diagnostic, not a silently successful equivalent pattern. Record the exact UI/rebuild result and confirm the same values with the valid reference still build and reopen; actual behavior is unverified.",
+    "saved_observations": [
+      "Record tree node type and name, feature owner, parent/reference identities, seed document paths and hashes, configurations, all input and read-back values with units, instance identities, suppression and rebuild diagnostics. A missing feature, unresolved source or unexpected suppression is not healthy.",
+      "Measure every component transform and orientation marker, source resolution, solid/body counts, total assembly volume, centre of mass and bounding box. Compare with independent expectations and controls using declared tolerances. A cached display mesh does not prove its source resolved.",
+      "Save the assembly and every owned source; close all documents before hashing. Retain source and output hashes separately, exact implementation revision, version/build, measurements and any error dialogs.",
+      "Proposed: healthy instances follow the selected closed path and preserve connector and component identities. Measure path length, each connector transform, nearest-neighbour separation, closure residual, count, volume and centroid. Do not assume count equals path length divided by pitch: fit, closure, mates and permitted gaps are unverified."
+    ],
+    "reopened_observations": [
+      "Reopen the root assembly with its exact hashed dependent files in a fresh process. Check every external source resolves; read back the tree, reference ownership, case values and all component transforms.",
+      "Rebuild and compare suppression, diagnostics, counts, source configurations, volume, centre of mass and bounds with saved observations and independent expectations. A missing dependency, changed reference, rebuild error or shifted placement fails even if the display looks intact."
+    ],
+    "driving_edit": [
+      "From a freshly reopened healthy example, record baseline values and references.",
+      "Change each straight-run dimension to 317 mm while retaining seed references and connector pitch.",
+      "Rebuild and record entered and read-back values, tree, instances, transforms, sources, dimensions, measurements, units and diagnostics."
+    ],
+    "recompute": [
+      "Rebuild the assembly and dependent documents. Confirm no feature errors and that affected transforms or reflection follow the edited driver while unaffected identities and references remain stable.",
+      "Save and fresh-reopen, repeat quantitative placement, volume, centroid, source and suppression checks, and retain hashes. Separately suppress and unsuppress the pattern, recording actual instance visibility and diagnostics; do not assume suppression deletes source components."
+    ],
+    "restore": [
+      "Restore the original driving value and rebuild.",
+      "Compare feature/source references, instance transforms, orientations, suppression, volume, centroid, bounds and diagnostics with baseline within declared tolerance; save, close, hash and fresh-reopen to verify restoration."
+    ],
+    "evidence": {
+      "measured": [],
+      "proposed": [
+        "Proposed: healthy instances follow the selected closed path and preserve connector and component identities. Measure path length, each connector transform, nearest-neighbour separation, closure residual, count, volume and centroid. Do not assume count equals path length divided by pitch: fit, closure, mates and permitted gaps are unverified.",
+        "Catalogue research axes, with applicability unverified: seed occurrences, reference pattern, spacing, count, skips, opposite hand configuration, alignment.",
+        "Catalogue acceptance to retain: Revision-bound source and output hashes and explicit scope. Preserve owners, references, units, placement, constraints and live dependencies. Three distinctive cases plus held-out and invalid cases where meaningful. Offline conversion without CAD runtime, vendor kernel, network or donor bytes. Target application checks with healthy controls, feature tree and geometry or domain semantics. Driving edit, recompute and restore, including suppression and diagnostics. Bounded alpha and strict lossless qualification remain separate.",
+        "No checked-in scope-specific measurements found. re/Playbook/ShapeCatalog.md § Tier 5 — assemblies lists generic component patterns; Documentation/Changes/Research/Controller/FeatureRecipeSpecs.md § Scope excludes assembly recipes. Neither is a measurement of this scope.",
+        "No exact-scope link was found in Documentation/Planning/Links.json. Open PR 644 is discovery tooling; PR 236 is bounded rigid assembly publication and PRs 654/665 are bounded assembly reads, not pattern evidence.",
+        "Documentation/Gotchas/Conversion/UnboundPatternDimensions.md records angle-unit provenance risk; Documentation/Gotchas/Conversion/SolidworksAssemblyResolution.md explains why cached meshes do not prove source resolution. Neither measures this recipe."
+      ]
+    },
+    "unresolved_questions": [
+      "Which exact vendor UI choices and API member names author and read back this feature on the target version? API member unresolved until supported by a checkout citation and controlled capture.",
+      "What legal ranges, units, normalization, seed inclusion and combinations apply, and what actual diagnostic results from the missing required reference?",
+      "Which catalogue axes—seed occurrences, reference pattern, spacing, count, skips, opposite-hand configuration and alignment—apply independently to this feature and in which modes?",
+      "What component IDs, owners, constraints, configurations, suppression, source-resolution state and topology references persist through save, fresh reopen, edit, recompute and restore?",
+      "How do open PR 644 discovery and PRs 236, 654 and 665 bounded assembly publication/read work interact with this exact recipe, without implying pattern coverage or native acceptance?",
+      "Where are revision-bound controlled captures, held-out and invalid results, native geometry measurements, offline no-donor conversion evidence, and independent bounded-alpha versus strict-lossless qualification? None was found for this scope.",
+      "Which chain mode, path topology, number of seed components, connector references, closure rules and allowed gaps admit these racetrack values? Some proposals may be refused."
+    ]
+  },
+  "family:assemblypattern:mirror-components": {
+    "status": "unverified",
+    "name": "Mirror components",
+    "prerequisites": [
+      "family:assembly",
+      "family:reference"
+    ],
+    "setup": [
+      "All cases are proposals, not captures. Later use a licensed vendor environment with exclusive ownership, healthy before-and-after controls, documented build and locale, timeouts and fresh processes for risky cases.",
+      "Resolve and hash every dependent document. Record document ownership, configuration, placement, constraints and references. Use mm and degrees in the UI and record native metres and radians where reported.",
+      "Create and separately save an asymmetric chiral solid seed with a visible off-centre marker; fix its insertion origin at (seed_x,0,0) mm in a new assembly. Record the source hash, configuration, shape, marker, volume and local centre of mass.",
+      "Create a plane parallel to YZ at x=plane_x mm. Mirror the seed about this plane, requesting an opposite-hand version where offered; record whether the result is a new document or configuration and its owner. Use one seed and no deliberate suppression.",
+      "Record exact reference and seed selections, entered values and accepted readback. Rebuild and save a healthy baseline; if the application does not support an option or proposed example, record the refusal without silently substituting a mode.",
+      "Compare opposite-hand creation with same-hand reuse if offered, recording output document or configuration ownership and orientation. Independent spacing, count, skips, reference-pattern and alignment applicability are unverified."
+    ],
+    "controls": [
+      {
+        "name": "plane_x",
+        "unit": "mm",
+        "min": 5,
+        "max": 50,
+        "default": 23,
+        "notes": "Proposed X offset of assembly mirror plane."
+      },
+      {
+        "name": "seed_x",
+        "unit": "mm",
+        "min": 60,
+        "max": 120,
+        "default": 79,
+        "notes": "Proposed fixed insertion-origin coordinate; every chosen seed lies strictly on positive-X side of the plane."
+      }
+    ],
+    "examples": [
+      {
+        "id": "mirror-components-case-1",
+        "values": {
+          "plane_x": 11,
+          "seed_x": 67
+        },
+        "why_distinctive": "Small count or size and non-round values expose seed and reference behavior."
+      },
+      {
+        "id": "mirror-components-case-2",
+        "values": {
+          "plane_x": 23,
+          "seed_x": 79
+        },
+        "why_distinctive": "Intermediate non-round values distinguish spacing or placement from the first case."
+      },
+      {
+        "id": "mirror-components-case-3",
+        "values": {
+          "plane_x": 37,
+          "seed_x": 101
+        },
+        "why_distinctive": "Larger count or size with non-round values stresses repetition or reflected ownership."
+      }
+    ],
+    "holdout": {
+      "id": "mirror-components-holdout",
+      "values": {
+        "plane_x": 31,
+        "seed_x": 89
+      },
+      "why_independent": "Every value differs from all examples and is not a midpoint of any example pair. Freeze this combination before analysis; capture separately and do not fit rules to it."
+    },
+    "invalid": {
+      "id": "mirror-components-missing-reference",
+      "values": {
+        "plane_x": 23,
+        "seed_x": 79,
+        "reference": null
+      },
+      "why_invalid": "Structurally impossible: the required assembly reference plane parallel to YZ at the case plane_x is absent, while numeric inputs match a healthy example."
+    },
+    "expected_refusal": "Proposed: absent required reference must cause a visible authoring refusal or failed feature with diagnostic, not a silently successful equivalent pattern. Record the exact UI/rebuild result and confirm the same values with the valid reference still build and reopen; actual behavior is unverified.",
+    "saved_observations": [
+      "Record tree node type and name, feature owner, parent/reference identities, seed document paths and hashes, configurations, all input and read-back values with units, instance identities, suppression and rebuild diagnostics. A missing feature, unresolved source or unexpected suppression is not healthy.",
+      "Measure every component transform and orientation marker, source resolution, solid/body counts, total assembly volume, centre of mass and bounding box. Compare with independent expectations and controls using declared tolerances. A cached display mesh does not prove its source resolved.",
+      "Save the assembly and every owned source; close all documents before hashing. Retain source and output hashes separately, exact implementation revision, version/build, measurements and any error dialogs.",
+      "Proposed for a genuine opposite-hand geometric reflection: each measured seed point (x,y,z) maps to (2 × plane_x − x,y,z), including its centre of mass, and the insertion origin maps to (2 × plane_x − seed_x,0,0). Compare handedness marker, geometry, source/configuration identity, volume and total centroid; a rotated same-hand reuse does not establish reflected geometry."
+    ],
+    "reopened_observations": [
+      "Reopen the root assembly with its exact hashed dependent files in a fresh process. Check every external source resolves; read back the tree, reference ownership, case values and all component transforms.",
+      "Rebuild and compare suppression, diagnostics, counts, source configurations, volume, centre of mass and bounds with saved observations and independent expectations. A missing dependency, changed reference, rebuild error or shifted placement fails even if the display looks intact."
+    ],
+    "driving_edit": [
+      "From a freshly reopened healthy example, record baseline values and references.",
+      "Change the mirror-plane offset to 43 mm while leaving the seed fixed.",
+      "Rebuild and record entered and read-back values, tree, instances, transforms, sources, dimensions, measurements, units and diagnostics."
+    ],
+    "recompute": [
+      "Rebuild the assembly and dependent documents. Confirm no feature errors and that affected transforms or reflection follow the edited driver while unaffected identities and references remain stable.",
+      "Save and fresh-reopen, repeat quantitative placement, volume, centroid, source and suppression checks, and retain hashes. Separately suppress and unsuppress the pattern, recording actual instance visibility and diagnostics; do not assume suppression deletes source components."
+    ],
+    "restore": [
+      "Restore the original driving value and rebuild.",
+      "Compare feature/source references, instance transforms, orientations, suppression, volume, centroid, bounds and diagnostics with baseline within declared tolerance; save, close, hash and fresh-reopen to verify restoration."
+    ],
+    "evidence": {
+      "measured": [],
+      "proposed": [
+        "Proposed for a genuine opposite-hand geometric reflection: each measured seed point (x,y,z) maps to (2 × plane_x − x,y,z), including its centre of mass, and the insertion origin maps to (2 × plane_x − seed_x,0,0). Compare handedness marker, geometry, source/configuration identity, volume and total centroid; a rotated same-hand reuse does not establish reflected geometry.",
+        "Catalogue research axes, with applicability unverified: seed occurrences, reference pattern, spacing, count, skips, opposite hand configuration, alignment.",
+        "Catalogue acceptance to retain: Revision-bound source and output hashes and explicit scope. Preserve owners, references, units, placement, constraints and live dependencies. Three distinctive cases plus held-out and invalid cases where meaningful. Offline conversion without CAD runtime, vendor kernel, network or donor bytes. Target application checks with healthy controls, feature tree and geometry or domain semantics. Driving edit, recompute and restore, including suppression and diagnostics. Bounded alpha and strict lossless qualification remain separate.",
+        "No checked-in scope-specific measurements found. re/Playbook/ShapeCatalog.md § Tier 5 — assemblies lists generic component patterns; Documentation/Changes/Research/Controller/FeatureRecipeSpecs.md § Scope excludes assembly recipes. Neither is a measurement of this scope.",
+        "No exact-scope link was found in Documentation/Planning/Links.json. Open PR 644 is discovery tooling; PR 236 is bounded rigid assembly publication and PRs 654/665 are bounded assembly reads, not pattern evidence.",
+        "Documentation/Gotchas/Conversion/UnboundPatternDimensions.md records angle-unit provenance risk; Documentation/Gotchas/Conversion/SolidworksAssemblyResolution.md explains why cached meshes do not prove source resolution. Neither measures this recipe."
+      ]
+    },
+    "unresolved_questions": [
+      "Which exact vendor UI choices and API member names author and read back this feature on the target version? API member unresolved until supported by a checkout citation and controlled capture.",
+      "What legal ranges, units, normalization, seed inclusion and combinations apply, and what actual diagnostic results from the missing required reference?",
+      "Which catalogue axes—seed occurrences, reference pattern, spacing, count, skips, opposite-hand configuration and alignment—apply independently to this feature and in which modes?",
+      "What component IDs, owners, constraints, configurations, suppression, source-resolution state and topology references persist through save, fresh reopen, edit, recompute and restore?",
+      "How do open PR 644 discovery and PRs 236, 654 and 665 bounded assembly publication/read work interact with this exact recipe, without implying pattern coverage or native acceptance?",
+      "Where are revision-bound controlled captures, held-out and invalid results, native geometry measurements, offline no-donor conversion evidence, and independent bounded-alpha versus strict-lossless qualification? None was found for this scope.",
+      "When is true opposite-hand geometry a separate file versus configuration, and how do reuse and reflection differ on reopen?"
+    ]
+  }
+}
