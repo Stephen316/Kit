@@ -1,0 +1,344 @@
+{
+  "_meta": {
+    "family": "family:assembly",
+    "source_revision": "ddce20e475d8ab5e8ac26a227211acb5f09fd1c5",
+    "author": "Hoplite"
+  },
+  "family:assembly:component-instance": {
+    "controls": {
+      "instance_count": {
+        "type": "integer",
+        "min": 1,
+        "max": 7,
+        "unit": "count"
+      }
+    },
+    "base": {
+      "instance_count": 1
+    },
+    "constraints": [],
+    "fixed": {
+      "block_mm": [
+        20,
+        13,
+        9
+      ],
+      "boss_mm": [
+        6,
+        4,
+        10
+      ],
+      "boss_origin_mm": [
+        2,
+        3
+      ],
+      "occurrence_pitch_x_mm": 20,
+      "state": "floating"
+    },
+    "variation_controls": [
+      "instance_count"
+    ],
+    "notes": "Proposed research-domain bounds, not verified vendor limits. Fixture settings and additional authoring requirements are in the draft setup. This seven-value integer domain cannot supply eight distinct variations plus two distinct held-outs without widening the draft bounds."
+  },
+  "family:assembly:subassembly": {
+    "controls": {
+      "nested_depth": {
+        "type": "integer",
+        "min": 1,
+        "max": 7,
+        "unit": "count"
+      }
+    },
+    "base": {
+      "nested_depth": 1
+    },
+    "constraints": [],
+    "fixed": {
+      "block_mm": [
+        20,
+        13,
+        9
+      ],
+      "boss_mm": [
+        6,
+        4,
+        10
+      ],
+      "boss_origin_mm": [
+        2,
+        3
+      ],
+      "link_translation_mm": [
+        20,
+        3,
+        5
+      ],
+      "orientation": "identity",
+      "state": "rigid, resolved, unsuppressed; no mates"
+    },
+    "variation_controls": [
+      "nested_depth"
+    ],
+    "notes": "Proposed research-domain bounds, not verified vendor limits. Fixture settings and additional authoring requirements are in the draft setup. This seven-value integer domain cannot supply eight distinct variations plus two distinct held-outs without widening the draft bounds."
+  },
+  "family:assembly:virtual-component": {
+    "controls": {
+      "initial_x_mm": {
+        "type": "real",
+        "min": -80,
+        "max": 80,
+        "unit": "mm"
+      }
+    },
+    "base": {
+      "initial_x_mm": 11
+    },
+    "constraints": [],
+    "fixed": {
+      "block_mm": [
+        20,
+        13,
+        9
+      ],
+      "boss_mm": [
+        6,
+        4,
+        10
+      ],
+      "boss_origin_mm": [
+        2,
+        3
+      ],
+      "storage": "virtual"
+    },
+    "variation_controls": [
+      "initial_x_mm"
+    ],
+    "notes": "Proposed research-domain bounds, not verified vendor limits. Fixture settings and additional authoring requirements are in the draft setup."
+  },
+  "family:assembly:flexible-subassembly": {
+    "controls": {
+      "slide_mm": {
+        "type": "real",
+        "min": 1,
+        "max": 80,
+        "unit": "mm"
+      }
+    },
+    "base": {
+      "slide_mm": 11
+    },
+    "constraints": [],
+    "fixed": {
+      "slider_block_mm": [
+        20,
+        13,
+        9
+      ],
+      "guide_mm": [
+        1,
+        87
+      ],
+      "flexible_occurrences": 2,
+      "second_slider_mm": 5,
+      "comparison": "separate rigid occurrence"
+    },
+    "variation_controls": [
+      "slide_mm"
+    ],
+    "notes": "Proposed research-domain bounds, not verified vendor limits. Fixture settings and additional authoring requirements are in the draft setup."
+  },
+  "family:assembly:fixed-component": {
+    "controls": {
+      "initial_x_mm": {
+        "type": "real",
+        "min": -80,
+        "max": 80,
+        "unit": "mm"
+      }
+    },
+    "base": {
+      "initial_x_mm": 11
+    },
+    "constraints": [],
+    "fixed": {
+      "block_mm": [
+        20,
+        13,
+        9
+      ],
+      "boss_mm": [
+        6,
+        4,
+        10
+      ],
+      "boss_origin_mm": [
+        2,
+        3
+      ],
+      "state": "fixed"
+    },
+    "variation_controls": [
+      "initial_x_mm"
+    ],
+    "notes": "Proposed research-domain bounds, not verified vendor limits. Fixture settings and additional authoring requirements are in the draft setup."
+  },
+  "family:assembly:floating-component": {
+    "controls": {
+      "initial_x_mm": {
+        "type": "real",
+        "min": -80,
+        "max": 80,
+        "unit": "mm"
+      }
+    },
+    "base": {
+      "initial_x_mm": 11
+    },
+    "constraints": [],
+    "fixed": {
+      "block_mm": [
+        20,
+        13,
+        9
+      ],
+      "boss_mm": [
+        6,
+        4,
+        10
+      ],
+      "boss_origin_mm": [
+        2,
+        3
+      ],
+      "state": "floating; no mates"
+    },
+    "variation_controls": [
+      "initial_x_mm"
+    ],
+    "notes": "Proposed research-domain bounds, not verified vendor limits. Fixture settings and additional authoring requirements are in the draft setup."
+  },
+  "family:assembly:referenced-configuration": {
+    "controls": {
+      "alternate_boss_depth_mm": {
+        "type": "real",
+        "min": 1,
+        "max": 80,
+        "unit": "mm"
+      }
+    },
+    "base": {
+      "alternate_boss_depth_mm": 11
+    },
+    "constraints": [],
+    "fixed": {
+      "block_mm": [
+        20,
+        13,
+        9
+      ],
+      "boss_profile_mm": [
+        6,
+        4
+      ],
+      "boss_origin_mm": [
+        2,
+        3
+      ],
+      "baseline_boss_depth_mm": 5,
+      "occurrences": 2
+    },
+    "variation_controls": [
+      "alternate_boss_depth_mm"
+    ],
+    "notes": "Proposed research-domain bounds, not verified vendor limits. Fixture settings and additional authoring requirements are in the draft setup."
+  },
+  "family:assembly:component-transform": {
+    "controls": {
+      "translation_x_mm": {
+        "type": "real",
+        "min": -80,
+        "max": 80,
+        "unit": "mm"
+      }
+    },
+    "base": {
+      "translation_x_mm": 11
+    },
+    "constraints": [],
+    "fixed": {
+      "block_mm": [
+        20,
+        13,
+        9
+      ],
+      "boss_mm": [
+        6,
+        4,
+        10
+      ],
+      "boss_origin_mm": [
+        2,
+        3
+      ],
+      "child_yz_mm": [
+        -13,
+        19
+      ],
+      "child_z_rotation_degrees": 37,
+      "parent_translation_mm": [
+        29,
+        -17,
+        11
+      ],
+      "parent_z_rotation_degrees": 31,
+      "state": "floating; no mates"
+    },
+    "variation_controls": [
+      "translation_x_mm"
+    ],
+    "notes": "Proposed research-domain bounds, not verified vendor limits. Fixture settings and additional authoring requirements are in the draft setup."
+  },
+  "family:assembly:envelope-component": {
+    "controls": {
+      "initial_x_mm": {
+        "type": "real",
+        "min": -80,
+        "max": 80,
+        "unit": "mm"
+      }
+    },
+    "base": {
+      "initial_x_mm": 11
+    },
+    "constraints": [],
+    "fixed": {
+      "block_mm": [
+        20,
+        13,
+        9
+      ],
+      "boss_mm": [
+        6,
+        4,
+        10
+      ],
+      "boss_origin_mm": [
+        2,
+        3
+      ],
+      "density_g_per_cm3": 1,
+      "ordinary_position_mm": [
+        -200,
+        0,
+        0
+      ],
+      "ordinary_state": "fixed, included in mass and BOM",
+      "envelope_state": "floating, excluded from mass and BOM"
+    },
+    "variation_controls": [
+      "initial_x_mm"
+    ],
+    "notes": "Proposed research-domain bounds, not verified vendor limits. Fixture settings and additional authoring requirements are in the draft setup."
+  }
+}
