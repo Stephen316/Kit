@@ -194,6 +194,14 @@ def QualifyCutPair(proposal_path, proposal_sha256, config_path, config_sha256, d
             if sample["application"] == "solidworks" and sample["case"]["recipe"] == "P04":
                 excluded.update(CutTokens(sample["case"]))
     result = CompareCutCases(cases, build=build, excluded_tokens=excluded)
+    from ProjectCut import InspectCut
+
+    scopes = []
+    for case, observation in zip(cases, result["cases"], strict=True):
+        for sample, value in zip(case["samples"], observation["saves"], strict=True):
+            scope = InspectCut(sample["raw"], measured=value)["scope"]
+            if scope not in scopes:
+                scopes.append(scope)
     CheckFrozen(record)
     Clean(ROOT, revision)
     for root, pin in sorted(roots):
@@ -203,6 +211,6 @@ def QualifyCutPair(proposal_path, proposal_sha256, config_path, config_sha256, d
             and ReadBytes(proposal_path) == raw and db.execute("pragma data_version").fetchone() == version
             and all(sha256(ReadBytes(Path(case["path"]))).hexdigest() == case["report"] for case in cases),
             "cut evidence changed while qualifying the pair")
-    return dict(result, status="qualified_conditional_cut", exposure="fresh_independent_pair",
+    return dict(result, status="qualified_conditional_cut", exposure="fresh_independent_pair", scopes=scopes,
                 revision=revision, snapshot=snapshot, baseline=baseline, proposal_sha256=proposal_sha256,
                 report_sha256=[case["report"] for case in cases])
