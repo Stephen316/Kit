@@ -10,6 +10,10 @@
 KSketchTargets = {
     "center-rectangle": "family:sketchlines:center-rectangle",
     "polygon": "family:sketchlines:polygon",
+    "centerpoint-arc-slot": "family:sketchslots:centerpoint-arc-slot",
+    "centerpoint-straight-slot": "family:sketchslots:centerpoint-straight-slot",
+    "straight-slot": "family:sketchslots:straight-slot",
+    "three-point-arc-slot": "family:sketchslots:three-point-arc-slot",
     "line": "family:sketchlines:line",
     "midpoint-line": "family:sketchlines:midpoint-line",
     "sketch-point": "family:sketchlines:point",
