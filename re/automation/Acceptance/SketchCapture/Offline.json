@@ -2,7 +2,7 @@
   "schema_version": 1,
   "task": "SW-AUTO-PIPELINE-SketchCapture",
   "delivery_pr": "https://github.com/TryUniCAD/Kit/pull/657",
-  "source_revision": "c9b6124b7157eac2cede556d7738435ebfef2854",
+  "source_revision": "8f5ae6a7dc5a8484e719552065d0bd6dd4ac61b1",
   "base_revision": "9b85cab40aee21cc0565127e44352662ab29ae31",
   "python_version": "3.14.6",
   "native_executed": false,
@@ -95,9 +95,9 @@
     "failures": 0,
     "errors": 0,
     "skipped": 0,
-    "seconds": 156.92,
+    "seconds": 148.802,
     "report": "ProcessReport.xml",
-    "sha256": "5d99c2cc6f0017769d02f606acad5c6762d3720295c0e0098b65777b99fdd002"
+    "sha256": "6744d5d74cf8ee2f6a2dfe0e2e33552ff96792b85346cea64419929fd1b1cc1e"
   },
   "source_pins": [
     {
@@ -154,15 +154,15 @@
     },
     {
       "path": "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/SketchBuild.cs",
-      "sha256": "926a1f3663c99c85f9d4a65eb892f8b5b9dc9856f28a3cdc2929e3305e89d004"
+      "sha256": "49582a512f1aad37009507aa4295ef82a10c27d807c48563ddc5e9b226d2d255"
     },
     {
       "path": "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/SketchContract.cs",
-      "sha256": "b92b0039030c8e90d9b8f2041758ffc7318dc375f74288f76f354a657fa61ee6"
+      "sha256": "a20f8b5b737444afd266e2ee16ed036b25e9416146d7c5c764e13679d88cf3f3"
     },
     {
       "path": "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/SketchMeasure.cs",
-      "sha256": "9913579390c06ba49653ad26356c2f960e1d673b1b0a5241e5b03dded7bfd735"
+      "sha256": "63c1e8c289d524638b2d5ebc4ea27dd805a30449ef9c2c897c77857043ca66ae"
     },
     {
       "path": "tests/Research/Inference/Authoring/Recipes/RegistryProcessTests.py",

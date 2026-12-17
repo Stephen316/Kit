@@ -31,7 +31,7 @@ public sealed partial class SolidWorksCapture
 
     ISketchSegment SketchLine(IModelDoc2 Document,double X1,double Y1,double X2,double Y2,bool Construction=false)
     {
-        var Segment=(ISketchSegment)Document.SketchManager.CreateLine(X1*.001,Y1*.001,0,X2*.001,Y2*.001,0);
+        var Segment=Document.SketchManager.CreateLine(X1*.001,Y1*.001,0,X2*.001,Y2*.001,0);
         Check(Segment!=null,"Create native recipe line");
         Segment.ConstructionGeometry=Construction;
         return Segment;
@@ -54,7 +54,7 @@ public sealed partial class SolidWorksCapture
         double X=(A*(Second[1]-Third[1])+B*(Third[1]-First[1])+C*(First[1]-Second[1]))/Denominator;
         double Y=(A*(Third[0]-Second[0])+B*(First[0]-Third[0])+C*(Second[0]-First[0]))/Denominator;
         double Radius=Math.Sqrt((First[0]-X)*(First[0]-X)+(First[1]-Y)*(First[1]-Y));
-        return (ISketchSegment)Manager.CreateCircleByRadius(X*.001,Y*.001,0,Radius*.001);
+        return Manager.CreateCircleByRadius(X*.001,Y*.001,0,Radius*.001);
     }
 
     void SketchBuild(IModelDoc2 Document,Dictionary<string,object> Program)
@@ -71,7 +71,7 @@ public sealed partial class SolidWorksCapture
                 var Segment=SketchLine(Document,0,0,.6*Length,.8*Length);
                 var Guide=SketchLine(Document,0,0,10,0,true);
                 SketchRelation(Document,"sgFIXED",Guide);
-                SketchAnchor(Document,((ISketchLine)Segment).IGetStartPoint2());
+                SketchAnchor(Document,SketchInterface<ISketchLine>(Segment).IGetStartPoint2());
                 Document.ClearSelection2(true);
                 Check(Document.Extension.SelectByID2("","SKETCHSEGMENT",.005,0,0,false,0,null,0),"Select angle reference at a known interior point");
                 Check(Document.Extension.SelectByID2("","SKETCHSEGMENT",.3*Length*.001,.4*Length*.001,0,true,0,null,0),"Select dimensioned line at a known interior point");
@@ -84,15 +84,15 @@ public sealed partial class SolidWorksCapture
                 Document.ClearSelection2(true); Origin(Document); Select(Segment,true); Document.SketchAddConstraints("sgATMIDDLE");
                 EdgeDimension(Document,Segment,"length_mm",Length*.001);
             } else if(Recipe=="sketch-point") {
-                var Point=(ISketchPoint)Manager.CreatePoint(Millimetres(Params,"x_mm"),Millimetres(Params,"y_mm"),0);
+                var Point=Manager.CreatePoint(Millimetres(Params,"x_mm"),Millimetres(Params,"y_mm"),0);
                 Check(Point!=null,"Create native dimensioned sketch point");
                 OriginDimension(Document,Sketch,Point,"XY",0,"x_mm",Millimetres(Params,"x_mm"));
                 OriginDimension(Document,Sketch,Point,"XY",1,"y_mm",Millimetres(Params,"y_mm"));
             } else if(Recipe=="centerpoint-arc") {
                 double Radius=Millimetres(Params,"radius_mm");
-                var Segment=(ISketchSegment)Manager.CreateArc(0,0,0,Radius,0,0,0,Radius,0,1);
+                var Segment=Manager.CreateArc(0,0,0,Radius,0,0,0,Radius,0,1);
                 Check(Segment!=null,"Create native centerpoint arc");
-                var Arc=(ISketchArc)Segment;
+                var Arc=SketchInterface<ISketchArc>(Segment);
                 SketchAnchor(Document,Arc.IGetCenterPoint2());
                 SketchRelation(Document,"sgHORIZPOINTS",Arc.IGetCenterPoint2(),Arc.IGetStartPoint2());
                 SketchRelation(Document,"sgVERTPOINTS",Arc.IGetCenterPoint2(),Arc.IGetEndPoint2());
@@ -101,10 +101,10 @@ public sealed partial class SolidWorksCapture
             } else if(Recipe=="tangent-arc") {
                 var Line=SketchLine(Document,0,0,20,0);
                 SketchRelation(Document,"sgFIXED",Line);
-                var Segment=(ISketchSegment)Manager.CreateArc(.02,.01,0,.02,0,0,.03,.01,0,1);
+                var Segment=Manager.CreateArc(.02,.01,0,.02,0,0,.03,.01,0,1);
                 Check(Segment!=null,"Create native tangent arc");
-                var Arc=(ISketchArc)Segment;
-                SketchRelation(Document,"sgCOINCIDENT",((ISketchLine)Line).IGetEndPoint2(),Arc.IGetStartPoint2());
+                var Arc=SketchInterface<ISketchArc>(Segment);
+                SketchRelation(Document,"sgCOINCIDENT",SketchInterface<ISketchLine>(Line).IGetEndPoint2(),Arc.IGetStartPoint2());
                 SketchRelation(Document,"sgTANGENT",Line,Segment);
                 SketchRelation(Document,"sgHORIZPOINTS",Arc.IGetCenterPoint2(),Arc.IGetEndPoint2());
                 Document.ClearSelection2(true); Select(Segment);
@@ -112,7 +112,7 @@ public sealed partial class SolidWorksCapture
             } else if(Recipe=="perimeter-circle" || Recipe=="three-point-arc") {
                 var Segment=Recipe=="perimeter-circle"
                     ? SketchPerimeter(Manager,new[]{10.0,0.0},new[]{0.0,10.0},new[]{-10.0,0.0})
-                    : (ISketchSegment)Manager.Create3PointArc(-.01,0,0,.01,0,0,0,.01,0);
+                    : Manager.Create3PointArc(-.01,0,0,.01,0,0,0,.01,0);
                 Check(Segment!=null,"Create native three-point conic");
                 SketchRelation(Document,"sgFIXED",Segment);
             } else if(Recipe=="centerline") {

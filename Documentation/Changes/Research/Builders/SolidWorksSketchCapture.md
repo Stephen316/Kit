@@ -44,7 +44,7 @@ These records do not promote decoder fields or bypass source-pinned acceptance.
 
 ## Offline verification
 
-Python 3.14.6 passed all 24 selected process checks on code revision `c9b6124b7157eac2cede556d7738435ebfef2854`.
+Python 3.14.6 passed all 24 selected process checks on code revision `8f5ae6a7dc5a8484e719552065d0bd6dd4ac61b1`.
 These include three new planner mode checks and two installed-interop host compilation batches.
 The host batches accepted all 15 configured recipes through the real compile-only launcher without starting SOLIDWORKS.
 The final combined run includes the existing registry and planner compatibility checks.
@@ -52,3 +52,8 @@ The [offline receipt](../../../../re/automation/Acceptance/SketchCapture/Offline
 The first compiler failure and correction are described in the [perimeter-circle API gotcha](../../../Gotchas/Research/Authoring/PerimeterCircleApi.md).
 Native authoring and reopened observations were not executed in this offline batch.
 No vendor-loadable, application-usable, decoder qualification or merge-queue acceptance claim is made.
+
+The interop revision checks required COM interfaces at runtime, accepts
+optional line and arc interfaces only where appropriate, and refuses a
+missing section result before accessing its area. The section status and
+finite driver values still require exact equality.
