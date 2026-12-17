@@ -248,7 +248,7 @@
         "pointer": "/family:interchange:step-import-export/driving_edit/1"
       },
       "reasons": [
-        "The width edit is piecewise (w+3 when w <= 57, otherwise w-3); the expression evaluator has no conditional. A missing retained driver makes this phase unavailable, not a pass."
+        "The conditional width is extracted; a missing retained driver, separate before/after readings, and other quantities in this passage still require reconciliation and must not be treated as a pass."
       ]
     },
     {
@@ -259,7 +259,7 @@
         "pointer": "/family:interchange:step-import-export/recompute/0"
       },
       "reasons": [
-        "The width edit is piecewise (w+3 when w <= 57, otherwise w-3); the expression evaluator has no conditional. A missing retained driver makes this phase unavailable, not a pass."
+        "The conditional width is extracted; a missing retained driver, separate before/after readings, and other quantities in this passage still require reconciliation and must not be treated as a pass."
       ]
     },
     {
@@ -303,7 +303,7 @@
         "pointer": "/family:interchange:iges-import-export/driving_edit/1"
       },
       "reasons": [
-        "The width edit is piecewise (w+3 when w <= 57, otherwise w-3); the expression evaluator has no conditional. A missing retained driver makes this phase unavailable, not a pass."
+        "The conditional width is extracted; a missing retained driver, separate before/after readings, and other quantities in this passage still require reconciliation and must not be treated as a pass."
       ]
     },
     {
@@ -314,7 +314,7 @@
         "pointer": "/family:interchange:iges-import-export/recompute/0"
       },
       "reasons": [
-        "The width edit is piecewise (w+3 when w <= 57, otherwise w-3); the expression evaluator has no conditional. A missing retained driver makes this phase unavailable, not a pass."
+        "The conditional width is extracted; a missing retained driver, separate before/after readings, and other quantities in this passage still require reconciliation and must not be treated as a pass."
       ]
     },
     {
@@ -358,7 +358,7 @@
         "pointer": "/family:interchange:parasolid-import-export/driving_edit/1"
       },
       "reasons": [
-        "The width edit is piecewise (w+3 when w <= 57, otherwise w-3); the expression evaluator has no conditional. A missing retained driver makes this phase unavailable, not a pass."
+        "The conditional width is extracted; a missing retained driver, separate before/after readings, and other quantities in this passage still require reconciliation and must not be treated as a pass."
       ]
     },
     {
@@ -369,7 +369,7 @@
         "pointer": "/family:interchange:parasolid-import-export/recompute/0"
       },
       "reasons": [
-        "The width edit is piecewise (w+3 when w <= 57, otherwise w-3); the expression evaluator has no conditional. A missing retained driver makes this phase unavailable, not a pass."
+        "The conditional width is extracted; a missing retained driver, separate before/after readings, and other quantities in this passage still require reconciliation and must not be treated as a pass."
       ]
     },
     {
@@ -413,7 +413,7 @@
         "pointer": "/family:interchange:acis-import-export/driving_edit/1"
       },
       "reasons": [
-        "The width edit is piecewise (w+3 when w <= 57, otherwise w-3); the expression evaluator has no conditional. A missing retained driver makes this phase unavailable, not a pass."
+        "The conditional width is extracted; a missing retained driver, separate before/after readings, and other quantities in this passage still require reconciliation and must not be treated as a pass."
       ]
     },
     {
@@ -424,7 +424,7 @@
         "pointer": "/family:interchange:acis-import-export/recompute/0"
       },
       "reasons": [
-        "The width edit is piecewise (w+3 when w <= 57, otherwise w-3); the expression evaluator has no conditional. A missing retained driver makes this phase unavailable, not a pass."
+        "The conditional width is extracted; a missing retained driver, separate before/after readings, and other quantities in this passage still require reconciliation and must not be treated as a pass."
       ]
     },
     {
@@ -468,7 +468,7 @@
         "pointer": "/family:interchange:three-dimensional-interconnect/driving_edit/1"
       },
       "reasons": [
-        "The width edit is piecewise (w+3 when w <= 57, otherwise w-3); the expression evaluator has no conditional. A missing retained driver makes this phase unavailable, not a pass."
+        "The conditional width is extracted; a missing retained driver, separate before/after readings, and other quantities in this passage still require reconciliation and must not be treated as a pass."
       ]
     },
     {
@@ -479,7 +479,7 @@
         "pointer": "/family:interchange:three-dimensional-interconnect/recompute/0"
       },
       "reasons": [
-        "The width edit is piecewise (w+3 when w <= 57, otherwise w-3); the expression evaluator has no conditional. A missing retained driver makes this phase unavailable, not a pass."
+        "The conditional width is extracted; a missing retained driver, separate before/after readings, and other quantities in this passage still require reconciliation and must not be treated as a pass."
       ]
     },
     {
@@ -523,7 +523,7 @@
         "pointer": "/family:interchange:dxf-dwg-import-export/driving_edit/1"
       },
       "reasons": [
-        "The width edit is piecewise (w+3 when w <= 57, otherwise w-3); the expression evaluator has no conditional. A missing retained driver makes this phase unavailable, not a pass."
+        "The conditional width is extracted; a missing retained driver, separate before/after readings, and other quantities in this passage still require reconciliation and must not be treated as a pass."
       ]
     },
     {
@@ -534,7 +534,7 @@
         "pointer": "/family:interchange:dxf-dwg-import-export/recompute/0"
       },
       "reasons": [
-        "The width edit is piecewise (w+3 when w <= 57, otherwise w-3); the expression evaluator has no conditional. A missing retained driver makes this phase unavailable, not a pass."
+        "The conditional width is extracted; a missing retained driver, separate before/after readings, and other quantities in this passage still require reconciliation and must not be treated as a pass."
       ]
     },
     {
@@ -578,7 +578,7 @@
         "pointer": "/family:interchange:stl-import-export/driving_edit/1"
       },
       "reasons": [
-        "The width edit is piecewise (w+3 when w <= 57, otherwise w-3); the expression evaluator has no conditional. A missing retained driver makes this phase unavailable, not a pass."
+        "The conditional width is extracted; a missing retained driver, separate before/after readings, and other quantities in this passage still require reconciliation and must not be treated as a pass."
       ]
     },
     {
@@ -589,7 +589,7 @@
         "pointer": "/family:interchange:stl-import-export/recompute/0"
       },
       "reasons": [
-        "The width edit is piecewise (w+3 when w <= 57, otherwise w-3); the expression evaluator has no conditional. A missing retained driver makes this phase unavailable, not a pass."
+        "The conditional width is extracted; a missing retained driver, separate before/after readings, and other quantities in this passage still require reconciliation and must not be treated as a pass."
       ]
     },
     {
@@ -633,7 +633,7 @@
         "pointer": "/family:interchange:obj-import/driving_edit/1"
       },
       "reasons": [
-        "The width edit is piecewise (w+3 when w <= 57, otherwise w-3); the expression evaluator has no conditional. A missing retained driver makes this phase unavailable, not a pass."
+        "The conditional width is extracted; a missing retained driver, separate before/after readings, and other quantities in this passage still require reconciliation and must not be treated as a pass."
       ]
     },
     {
@@ -644,7 +644,7 @@
         "pointer": "/family:interchange:obj-import/recompute/0"
       },
       "reasons": [
-        "The width edit is piecewise (w+3 when w <= 57, otherwise w-3); the expression evaluator has no conditional. A missing retained driver makes this phase unavailable, not a pass."
+        "The conditional width is extracted; a missing retained driver, separate before/after readings, and other quantities in this passage still require reconciliation and must not be treated as a pass."
       ]
     },
     {
@@ -688,7 +688,7 @@
         "pointer": "/family:interchange:ply-import-export/driving_edit/1"
       },
       "reasons": [
-        "The width edit is piecewise (w+3 when w <= 57, otherwise w-3); the expression evaluator has no conditional. A missing retained driver makes this phase unavailable, not a pass."
+        "The conditional width is extracted; a missing retained driver, separate before/after readings, and other quantities in this passage still require reconciliation and must not be treated as a pass."
       ]
     },
     {
@@ -699,7 +699,7 @@
         "pointer": "/family:interchange:ply-import-export/recompute/0"
       },
       "reasons": [
-        "The width edit is piecewise (w+3 when w <= 57, otherwise w-3); the expression evaluator has no conditional. A missing retained driver makes this phase unavailable, not a pass."
+        "The conditional width is extracted; a missing retained driver, separate before/after readings, and other quantities in this passage still require reconciliation and must not be treated as a pass."
       ]
     },
     {
@@ -743,7 +743,7 @@
         "pointer": "/family:interchange:three-mf-import-export/driving_edit/1"
       },
       "reasons": [
-        "The width edit is piecewise (w+3 when w <= 57, otherwise w-3); the expression evaluator has no conditional. A missing retained driver makes this phase unavailable, not a pass."
+        "The conditional width is extracted; a missing retained driver, separate before/after readings, and other quantities in this passage still require reconciliation and must not be treated as a pass."
       ]
     },
     {
@@ -754,7 +754,7 @@
         "pointer": "/family:interchange:three-mf-import-export/recompute/0"
       },
       "reasons": [
-        "The width edit is piecewise (w+3 when w <= 57, otherwise w-3); the expression evaluator has no conditional. A missing retained driver makes this phase unavailable, not a pass."
+        "The conditional width is extracted; a missing retained driver, separate before/after readings, and other quantities in this passage still require reconciliation and must not be treated as a pass."
       ]
     },
     {
@@ -798,7 +798,7 @@
         "pointer": "/family:interchange:ifc-export/driving_edit/1"
       },
       "reasons": [
-        "The width edit is piecewise (w+3 when w <= 57, otherwise w-3); the expression evaluator has no conditional. A missing retained driver makes this phase unavailable, not a pass."
+        "The conditional width is extracted; a missing retained driver, separate before/after readings, and other quantities in this passage still require reconciliation and must not be treated as a pass."
       ]
     },
     {
@@ -809,7 +809,7 @@
         "pointer": "/family:interchange:ifc-export/recompute/0"
       },
       "reasons": [
-        "The width edit is piecewise (w+3 when w <= 57, otherwise w-3); the expression evaluator has no conditional. A missing retained driver makes this phase unavailable, not a pass."
+        "The conditional width is extracted; a missing retained driver, separate before/after readings, and other quantities in this passage still require reconciliation and must not be treated as a pass."
       ]
     },
     {
@@ -864,7 +864,7 @@
         "pointer": "/family:interchange:pdf-export/driving_edit/1"
       },
       "reasons": [
-        "The width edit is piecewise (w+3 when w <= 57, otherwise w-3); the expression evaluator has no conditional. A missing retained driver makes this phase unavailable, not a pass."
+        "The conditional width is extracted; a missing retained driver, separate before/after readings, and other quantities in this passage still require reconciliation and must not be treated as a pass."
       ]
     },
     {
@@ -875,7 +875,7 @@
         "pointer": "/family:interchange:pdf-export/recompute/0"
       },
       "reasons": [
-        "The width edit is piecewise (w+3 when w <= 57, otherwise w-3); the expression evaluator has no conditional. A missing retained driver makes this phase unavailable, not a pass."
+        "The conditional width is extracted; a missing retained driver, separate before/after readings, and other quantities in this passage still require reconciliation and must not be treated as a pass."
       ]
     },
     {
@@ -919,7 +919,7 @@
         "pointer": "/family:interchange:edrawings-publication/driving_edit/1"
       },
       "reasons": [
-        "The width edit is piecewise (w+3 when w <= 57, otherwise w-3); the expression evaluator has no conditional. A missing retained driver makes this phase unavailable, not a pass."
+        "The conditional width is extracted; a missing retained driver, separate before/after readings, and other quantities in this passage still require reconciliation and must not be treated as a pass."
       ]
     },
     {
@@ -930,7 +930,7 @@
         "pointer": "/family:interchange:edrawings-publication/recompute/0"
       },
       "reasons": [
-        "The width edit is piecewise (w+3 when w <= 57, otherwise w-3); the expression evaluator has no conditional. A missing retained driver makes this phase unavailable, not a pass."
+        "The conditional width is extracted; a missing retained driver, separate before/after readings, and other quantities in this passage still require reconciliation and must not be treated as a pass."
       ]
     },
     {
@@ -974,7 +974,7 @@
         "pointer": "/family:interchange:foreign-cad-import/driving_edit/1"
       },
       "reasons": [
-        "The width edit is piecewise (w+3 when w <= 57, otherwise w-3); the expression evaluator has no conditional. A missing retained driver makes this phase unavailable, not a pass."
+        "The conditional width is extracted; a missing retained driver, separate before/after readings, and other quantities in this passage still require reconciliation and must not be treated as a pass."
       ]
     },
     {
@@ -985,7 +985,7 @@
         "pointer": "/family:interchange:foreign-cad-import/recompute/0"
       },
       "reasons": [
-        "The width edit is piecewise (w+3 when w <= 57, otherwise w-3); the expression evaluator has no conditional. A missing retained driver makes this phase unavailable, not a pass."
+        "The conditional width is extracted; a missing retained driver, separate before/after readings, and other quantities in this passage still require reconciliation and must not be treated as a pass."
       ]
     },
     {
@@ -1029,7 +1029,7 @@
         "pointer": "/family:interchange:imported-feature/driving_edit/1"
       },
       "reasons": [
-        "The width edit is piecewise (w+3 when w <= 57, otherwise w-3); the expression evaluator has no conditional. A missing retained driver makes this phase unavailable, not a pass."
+        "The conditional width is extracted; a missing retained driver, separate before/after readings, and other quantities in this passage still require reconciliation and must not be treated as a pass."
       ]
     },
     {
@@ -1040,7 +1040,7 @@
         "pointer": "/family:interchange:imported-feature/recompute/0"
       },
       "reasons": [
-        "The width edit is piecewise (w+3 when w <= 57, otherwise w-3); the expression evaluator has no conditional. A missing retained driver makes this phase unavailable, not a pass."
+        "The conditional width is extracted; a missing retained driver, separate before/after readings, and other quantities in this passage still require reconciliation and must not be treated as a pass."
       ]
     },
     {
@@ -1084,7 +1084,7 @@
         "pointer": "/family:interchange:external-import-link/driving_edit/1"
       },
       "reasons": [
-        "The width edit is piecewise (w+3 when w <= 57, otherwise w-3); the expression evaluator has no conditional. A missing retained driver makes this phase unavailable, not a pass."
+        "The conditional width is extracted; a missing retained driver, separate before/after readings, and other quantities in this passage still require reconciliation and must not be treated as a pass."
       ]
     },
     {
@@ -1095,7 +1095,7 @@
         "pointer": "/family:interchange:external-import-link/recompute/0"
       },
       "reasons": [
-        "The width edit is piecewise (w+3 when w <= 57, otherwise w-3); the expression evaluator has no conditional. A missing retained driver makes this phase unavailable, not a pass."
+        "The conditional width is extracted; a missing retained driver, separate before/after readings, and other quantities in this passage still require reconciliation and must not be treated as a pass."
       ]
     },
     {
@@ -1193,7 +1193,7 @@
         "expression": "143*width_mm"
       },
       "comparison": "relative",
-      "tolerance": 0.000001,
+      "tolerance": 1e-06,
       "source": {
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
         "pointer": "/family:interchange:step-import-export/saved_observations/4"
@@ -1282,7 +1282,7 @@
         "expression": "143*width_mm"
       },
       "comparison": "relative",
-      "tolerance": 0.000001,
+      "tolerance": 1e-06,
       "source": {
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
         "pointer": "/family:interchange:step-import-export/reopened_observations/2"
@@ -1388,7 +1388,7 @@
         "expression": "143*width_mm"
       },
       "comparison": "relative",
-      "tolerance": 0.000001,
+      "tolerance": 1e-06,
       "source": {
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
         "pointer": "/family:interchange:iges-import-export/saved_observations/4"
@@ -1477,7 +1477,7 @@
         "expression": "143*width_mm"
       },
       "comparison": "relative",
-      "tolerance": 0.000001,
+      "tolerance": 1e-06,
       "source": {
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
         "pointer": "/family:interchange:iges-import-export/reopened_observations/2"
@@ -1583,7 +1583,7 @@
         "expression": "143*width_mm"
       },
       "comparison": "relative",
-      "tolerance": 0.000001,
+      "tolerance": 1e-06,
       "source": {
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
         "pointer": "/family:interchange:parasolid-import-export/saved_observations/4"
@@ -1672,7 +1672,7 @@
         "expression": "143*width_mm"
       },
       "comparison": "relative",
-      "tolerance": 0.000001,
+      "tolerance": 1e-06,
       "source": {
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
         "pointer": "/family:interchange:parasolid-import-export/reopened_observations/2"
@@ -1778,7 +1778,7 @@
         "expression": "143*width_mm"
       },
       "comparison": "relative",
-      "tolerance": 0.000001,
+      "tolerance": 1e-06,
       "source": {
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
         "pointer": "/family:interchange:acis-import-export/saved_observations/4"
@@ -1867,7 +1867,7 @@
         "expression": "143*width_mm"
       },
       "comparison": "relative",
-      "tolerance": 0.000001,
+      "tolerance": 1e-06,
       "source": {
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
         "pointer": "/family:interchange:acis-import-export/reopened_observations/2"
@@ -1973,7 +1973,7 @@
         "expression": "143*width_mm"
       },
       "comparison": "relative",
-      "tolerance": 0.000001,
+      "tolerance": 1e-06,
       "source": {
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
         "pointer": "/family:interchange:three-dimensional-interconnect/saved_observations/4"
@@ -2062,7 +2062,7 @@
         "expression": "143*width_mm"
       },
       "comparison": "relative",
-      "tolerance": 0.000001,
+      "tolerance": 1e-06,
       "source": {
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
         "pointer": "/family:interchange:three-dimensional-interconnect/reopened_observations/2"
@@ -3395,7 +3395,7 @@
         "expression": "143*width_mm"
       },
       "comparison": "relative",
-      "tolerance": 0.000001,
+      "tolerance": 1e-06,
       "source": {
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
         "pointer": "/family:interchange:foreign-cad-import/saved_observations/4"
@@ -3484,7 +3484,7 @@
         "expression": "143*width_mm"
       },
       "comparison": "relative",
-      "tolerance": 0.000001,
+      "tolerance": 1e-06,
       "source": {
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
         "pointer": "/family:interchange:foreign-cad-import/reopened_observations/2"
@@ -3590,7 +3590,7 @@
         "expression": "143*width_mm"
       },
       "comparison": "relative",
-      "tolerance": 0.000001,
+      "tolerance": 1e-06,
       "source": {
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
         "pointer": "/family:interchange:imported-feature/saved_observations/4"
@@ -3679,7 +3679,7 @@
         "expression": "143*width_mm"
       },
       "comparison": "relative",
-      "tolerance": 0.000001,
+      "tolerance": 1e-06,
       "source": {
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
         "pointer": "/family:interchange:imported-feature/reopened_observations/2"
@@ -3785,7 +3785,7 @@
         "expression": "143*width_mm"
       },
       "comparison": "relative",
-      "tolerance": 0.000001,
+      "tolerance": 1e-06,
       "source": {
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
         "pointer": "/family:interchange:external-import-link/saved_observations/4"
@@ -3874,7 +3874,7 @@
         "expression": "143*width_mm"
       },
       "comparison": "relative",
-      "tolerance": 0.000001,
+      "tolerance": 1e-06,
       "source": {
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
         "pointer": "/family:interchange:external-import-link/reopened_observations/2"
@@ -3929,6 +3929,550 @@
       "source": {
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
         "pointer": "/family:interchange:pdf-export/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:interchange:step-import-export",
+      "observation_id": "normalised-edited-conditional-width",
+      "phase": "edited",
+      "quantity": "retained_driver_width",
+      "unit": "mm",
+      "expected": {
+        "expression": "width_mm + 3 if width_mm <= 57 else width_mm - 3"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+        "pointer": "/family:interchange:step-import-export/driving_edit/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:interchange:step-import-export",
+      "observation_id": "normalised-recomputed-conditional-width",
+      "phase": "recomputed",
+      "quantity": "retained_driver_width",
+      "unit": "mm",
+      "expected": {
+        "expression": "width_mm + 3 if width_mm <= 57 else width_mm - 3"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+        "pointer": "/family:interchange:step-import-export/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:interchange:iges-import-export",
+      "observation_id": "normalised-edited-conditional-width",
+      "phase": "edited",
+      "quantity": "retained_driver_width",
+      "unit": "mm",
+      "expected": {
+        "expression": "width_mm + 3 if width_mm <= 57 else width_mm - 3"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+        "pointer": "/family:interchange:iges-import-export/driving_edit/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:interchange:iges-import-export",
+      "observation_id": "normalised-recomputed-conditional-width",
+      "phase": "recomputed",
+      "quantity": "retained_driver_width",
+      "unit": "mm",
+      "expected": {
+        "expression": "width_mm + 3 if width_mm <= 57 else width_mm - 3"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+        "pointer": "/family:interchange:iges-import-export/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:interchange:parasolid-import-export",
+      "observation_id": "normalised-edited-conditional-width",
+      "phase": "edited",
+      "quantity": "retained_driver_width",
+      "unit": "mm",
+      "expected": {
+        "expression": "width_mm + 3 if width_mm <= 57 else width_mm - 3"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+        "pointer": "/family:interchange:parasolid-import-export/driving_edit/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:interchange:parasolid-import-export",
+      "observation_id": "normalised-recomputed-conditional-width",
+      "phase": "recomputed",
+      "quantity": "retained_driver_width",
+      "unit": "mm",
+      "expected": {
+        "expression": "width_mm + 3 if width_mm <= 57 else width_mm - 3"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+        "pointer": "/family:interchange:parasolid-import-export/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:interchange:acis-import-export",
+      "observation_id": "normalised-edited-conditional-width",
+      "phase": "edited",
+      "quantity": "retained_driver_width",
+      "unit": "mm",
+      "expected": {
+        "expression": "width_mm + 3 if width_mm <= 57 else width_mm - 3"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+        "pointer": "/family:interchange:acis-import-export/driving_edit/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:interchange:acis-import-export",
+      "observation_id": "normalised-recomputed-conditional-width",
+      "phase": "recomputed",
+      "quantity": "retained_driver_width",
+      "unit": "mm",
+      "expected": {
+        "expression": "width_mm + 3 if width_mm <= 57 else width_mm - 3"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+        "pointer": "/family:interchange:acis-import-export/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:interchange:three-dimensional-interconnect",
+      "observation_id": "normalised-edited-conditional-width",
+      "phase": "edited",
+      "quantity": "retained_driver_width",
+      "unit": "mm",
+      "expected": {
+        "expression": "width_mm + 3 if width_mm <= 57 else width_mm - 3"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+        "pointer": "/family:interchange:three-dimensional-interconnect/driving_edit/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:interchange:three-dimensional-interconnect",
+      "observation_id": "normalised-recomputed-conditional-width",
+      "phase": "recomputed",
+      "quantity": "retained_driver_width",
+      "unit": "mm",
+      "expected": {
+        "expression": "width_mm + 3 if width_mm <= 57 else width_mm - 3"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+        "pointer": "/family:interchange:three-dimensional-interconnect/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:interchange:dxf-dwg-import-export",
+      "observation_id": "normalised-edited-conditional-width",
+      "phase": "edited",
+      "quantity": "retained_driver_width",
+      "unit": "mm",
+      "expected": {
+        "expression": "width_mm + 3 if width_mm <= 57 else width_mm - 3"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+        "pointer": "/family:interchange:dxf-dwg-import-export/driving_edit/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:interchange:dxf-dwg-import-export",
+      "observation_id": "normalised-recomputed-conditional-width",
+      "phase": "recomputed",
+      "quantity": "retained_driver_width",
+      "unit": "mm",
+      "expected": {
+        "expression": "width_mm + 3 if width_mm <= 57 else width_mm - 3"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+        "pointer": "/family:interchange:dxf-dwg-import-export/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:interchange:stl-import-export",
+      "observation_id": "normalised-edited-conditional-width",
+      "phase": "edited",
+      "quantity": "retained_driver_width",
+      "unit": "mm",
+      "expected": {
+        "expression": "width_mm + 3 if width_mm <= 57 else width_mm - 3"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+        "pointer": "/family:interchange:stl-import-export/driving_edit/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:interchange:stl-import-export",
+      "observation_id": "normalised-recomputed-conditional-width",
+      "phase": "recomputed",
+      "quantity": "retained_driver_width",
+      "unit": "mm",
+      "expected": {
+        "expression": "width_mm + 3 if width_mm <= 57 else width_mm - 3"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+        "pointer": "/family:interchange:stl-import-export/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:interchange:obj-import",
+      "observation_id": "normalised-edited-conditional-width",
+      "phase": "edited",
+      "quantity": "retained_driver_width",
+      "unit": "mm",
+      "expected": {
+        "expression": "width_mm + 3 if width_mm <= 57 else width_mm - 3"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+        "pointer": "/family:interchange:obj-import/driving_edit/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:interchange:obj-import",
+      "observation_id": "normalised-recomputed-conditional-width",
+      "phase": "recomputed",
+      "quantity": "retained_driver_width",
+      "unit": "mm",
+      "expected": {
+        "expression": "width_mm + 3 if width_mm <= 57 else width_mm - 3"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+        "pointer": "/family:interchange:obj-import/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:interchange:ply-import-export",
+      "observation_id": "normalised-edited-conditional-width",
+      "phase": "edited",
+      "quantity": "retained_driver_width",
+      "unit": "mm",
+      "expected": {
+        "expression": "width_mm + 3 if width_mm <= 57 else width_mm - 3"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+        "pointer": "/family:interchange:ply-import-export/driving_edit/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:interchange:ply-import-export",
+      "observation_id": "normalised-recomputed-conditional-width",
+      "phase": "recomputed",
+      "quantity": "retained_driver_width",
+      "unit": "mm",
+      "expected": {
+        "expression": "width_mm + 3 if width_mm <= 57 else width_mm - 3"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+        "pointer": "/family:interchange:ply-import-export/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:interchange:three-mf-import-export",
+      "observation_id": "normalised-edited-conditional-width",
+      "phase": "edited",
+      "quantity": "retained_driver_width",
+      "unit": "mm",
+      "expected": {
+        "expression": "width_mm + 3 if width_mm <= 57 else width_mm - 3"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+        "pointer": "/family:interchange:three-mf-import-export/driving_edit/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:interchange:three-mf-import-export",
+      "observation_id": "normalised-recomputed-conditional-width",
+      "phase": "recomputed",
+      "quantity": "retained_driver_width",
+      "unit": "mm",
+      "expected": {
+        "expression": "width_mm + 3 if width_mm <= 57 else width_mm - 3"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+        "pointer": "/family:interchange:three-mf-import-export/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:interchange:ifc-export",
+      "observation_id": "normalised-edited-conditional-width",
+      "phase": "edited",
+      "quantity": "retained_driver_width",
+      "unit": "mm",
+      "expected": {
+        "expression": "width_mm + 3 if width_mm <= 57 else width_mm - 3"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+        "pointer": "/family:interchange:ifc-export/driving_edit/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:interchange:ifc-export",
+      "observation_id": "normalised-recomputed-conditional-width",
+      "phase": "recomputed",
+      "quantity": "retained_driver_width",
+      "unit": "mm",
+      "expected": {
+        "expression": "width_mm + 3 if width_mm <= 57 else width_mm - 3"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+        "pointer": "/family:interchange:ifc-export/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:interchange:pdf-export",
+      "observation_id": "normalised-edited-conditional-width",
+      "phase": "edited",
+      "quantity": "retained_driver_width",
+      "unit": "mm",
+      "expected": {
+        "expression": "width_mm + 3 if width_mm <= 57 else width_mm - 3"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+        "pointer": "/family:interchange:pdf-export/driving_edit/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:interchange:pdf-export",
+      "observation_id": "normalised-recomputed-conditional-width",
+      "phase": "recomputed",
+      "quantity": "retained_driver_width",
+      "unit": "mm",
+      "expected": {
+        "expression": "width_mm + 3 if width_mm <= 57 else width_mm - 3"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+        "pointer": "/family:interchange:pdf-export/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:interchange:edrawings-publication",
+      "observation_id": "normalised-edited-conditional-width",
+      "phase": "edited",
+      "quantity": "retained_driver_width",
+      "unit": "mm",
+      "expected": {
+        "expression": "width_mm + 3 if width_mm <= 57 else width_mm - 3"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+        "pointer": "/family:interchange:edrawings-publication/driving_edit/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:interchange:edrawings-publication",
+      "observation_id": "normalised-recomputed-conditional-width",
+      "phase": "recomputed",
+      "quantity": "retained_driver_width",
+      "unit": "mm",
+      "expected": {
+        "expression": "width_mm + 3 if width_mm <= 57 else width_mm - 3"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+        "pointer": "/family:interchange:edrawings-publication/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:interchange:foreign-cad-import",
+      "observation_id": "normalised-edited-conditional-width",
+      "phase": "edited",
+      "quantity": "retained_driver_width",
+      "unit": "mm",
+      "expected": {
+        "expression": "width_mm + 3 if width_mm <= 57 else width_mm - 3"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+        "pointer": "/family:interchange:foreign-cad-import/driving_edit/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:interchange:foreign-cad-import",
+      "observation_id": "normalised-recomputed-conditional-width",
+      "phase": "recomputed",
+      "quantity": "retained_driver_width",
+      "unit": "mm",
+      "expected": {
+        "expression": "width_mm + 3 if width_mm <= 57 else width_mm - 3"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+        "pointer": "/family:interchange:foreign-cad-import/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:interchange:imported-feature",
+      "observation_id": "normalised-edited-conditional-width",
+      "phase": "edited",
+      "quantity": "retained_driver_width",
+      "unit": "mm",
+      "expected": {
+        "expression": "width_mm + 3 if width_mm <= 57 else width_mm - 3"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+        "pointer": "/family:interchange:imported-feature/driving_edit/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:interchange:imported-feature",
+      "observation_id": "normalised-recomputed-conditional-width",
+      "phase": "recomputed",
+      "quantity": "retained_driver_width",
+      "unit": "mm",
+      "expected": {
+        "expression": "width_mm + 3 if width_mm <= 57 else width_mm - 3"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+        "pointer": "/family:interchange:imported-feature/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:interchange:external-import-link",
+      "observation_id": "normalised-edited-conditional-width",
+      "phase": "edited",
+      "quantity": "retained_driver_width",
+      "unit": "mm",
+      "expected": {
+        "expression": "width_mm + 3 if width_mm <= 57 else width_mm - 3"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+        "pointer": "/family:interchange:external-import-link/driving_edit/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:interchange:external-import-link",
+      "observation_id": "normalised-recomputed-conditional-width",
+      "phase": "recomputed",
+      "quantity": "retained_driver_width",
+      "unit": "mm",
+      "expected": {
+        "expression": "width_mm + 3 if width_mm <= 57 else width_mm - 3"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+        "pointer": "/family:interchange:external-import-link/recompute/0"
       },
       "status": "unverified"
     }

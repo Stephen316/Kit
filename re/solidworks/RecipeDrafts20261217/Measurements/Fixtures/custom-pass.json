@@ -1,1 +1,69 @@
-{"synthetic": true, "scope_id": "family:custom:library-feature", "phase": "saved", "observations": [{"observation_id": "saved_observations-4-0", "unit": "count", "value": 1}]}
+{
+  "synthetic": true,
+  "scope_id": "family:custom:library-feature",
+  "phase": "saved",
+  "observations": [
+    {
+      "observation_id": "saved_observations-4-0",
+      "unit": "count",
+      "value": 1
+    },
+    {
+      "observation_id": "normalised-saved-cut_radius",
+      "unit": "mm",
+      "value": 3
+    },
+    {
+      "observation_id": "normalised-saved-source_identity_and_owner_mismatch_count",
+      "unit": "count",
+      "value": 0
+    },
+    {
+      "observation_id": "normalised-saved-additional_load_rebuild_error_count",
+      "unit": "count",
+      "value": 0
+    },
+    {
+      "observation_id": "normalised-saved-feature_depth",
+      "unit": "mm",
+      "value": 4
+    },
+    {
+      "observation_id": "normalised-saved-volume",
+      "unit": "mm^3",
+      "value": 15886.902664470768
+    },
+    {
+      "observation_id": "normalised-saved-surface_area",
+      "unit": "mm^2",
+      "value": 4875.398223686155
+    },
+    {
+      "observation_id": "normalised-saved-center_of_mass",
+      "unit": "mm",
+      "value": [
+        20,
+        20,
+        4.978643287886034
+      ]
+    },
+    {
+      "observation_id": "normalised-saved-bounding_box_min",
+      "unit": "mm",
+      "value": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "observation_id": "normalised-saved-bounding_box_max",
+      "unit": "mm",
+      "value": [
+        40,
+        40,
+        10
+      ]
+    }
+  ]
+}

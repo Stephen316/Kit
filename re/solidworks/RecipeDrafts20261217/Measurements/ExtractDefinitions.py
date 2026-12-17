@@ -27,7 +27,7 @@ def resolve_pointer(document, pointer):
     return value
 
 
-def merge_normalised(scopes):
+def merge_normalised(scopes, gaps):
     for path in sorted((HERE / 'Normalised').glob('*.json')):
         data = json.loads(path.read_text(encoding='utf-8'))
         draft_path = ROOT / data['draft']
@@ -49,6 +49,24 @@ def merge_normalised(scopes):
             if any(item['observation_id'] == definition['observation_id'] for item in scopes[scope]):
                 raise ValueError(f'{path}: duplicate observation ID for {scope}')
             scopes[scope].append(definition)
+        for gap in data.get('gaps', []):
+            scope = gap['scope_id']
+            source = gap['source']
+            if scope not in scopes or scope not in draft:
+                raise ValueError(f'{path}: unknown gap scope {scope}')
+            if source['path'] != data['draft'] or not source['pointer'].startswith('/' + scope.replace('~', '~0').replace('/', '~1') + '/'):
+                raise ValueError(f'{path}: gap source belongs to another scope or draft')
+            if not isinstance(resolve_pointer(draft, source['pointer']), str):
+                raise ValueError(f'{path}: gap source must point to draft text')
+            if not isinstance(gap.get('reasons'), list) or not gap['reasons'] or any(not isinstance(reason, str) or not reason.strip() for reason in gap['reasons']):
+                raise ValueError(f'{path}: gap requires specific reasons')
+            gap = dict(gap)
+            field = source['pointer'].split('/')[2]
+            if 'phase' not in gap and field in FIELDS:
+                gap['phase'] = FIELDS[field]
+            if 'phase' in gap and gap['phase'] not in FIELDS.values():
+                raise ValueError(f'{path}: unknown gap phase {gap["phase"]}')
+            gaps.append(gap)
 
 
 def main():
@@ -137,7 +155,7 @@ def main():
                 reasons.append('review suggestions need reconciliation with revised draft expectations and lifecycle phase')
                 gaps.append({'scope_id': scope, 'source': {'path': path.relative_to(ROOT).as_posix(),
                              'pointer': '/' + scope + '/measurement_definitions/' + str(index)}, 'reasons': reasons})
-    merge_normalised(scopes)
+    merge_normalised(scopes, gaps)
     write(HERE / 'Definitions.json', {'schema_version': 1, 'scopes': scopes})
     rows = [json.dumps(gap, ensure_ascii=False, allow_nan=False) for gap in gaps]
     (HERE / 'Gaps.json').write_text('{\n  "schema_version": 1,\n  "gaps": [\n    ' +
