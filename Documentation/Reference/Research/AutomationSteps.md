@@ -2147,3 +2147,5 @@ The [retained evidence](../../../re/automation/Acceptance/IndependentRules/Retai
 records 38,811 identities per worker and identical code-3 verifier outcomes.
 All 12 registered projections matched exposed native baselines; zero rules
 qualified independently. Two disjoint native cases per rule remain required.
+
+SW-AUTO-PIPELINE ? codex/sw-component-parity above #744 ? Assembly readback requires consistent active configurations and translation-only transforms. Native capture and independent qualification remain open.

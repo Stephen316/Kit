@@ -96,7 +96,8 @@ public sealed partial class SolidWorksCapture
             double[] Position={Data[9]*1000,Data[10]*1000,Data[11]*1000};
             double ExpectedX=Name=="first_component"?0:NumberValue(Parameters,"offset_mm");
             Check(Math.Abs(Position[0]-ExpectedX)<1e-5 && Math.Abs(Position[1])<1e-5 && Math.Abs(Position[2])<1e-5,"Assembly component position differs");
-            Rows.Add(Row("parameter",Name,"sha256",Hash(Expected),"position_mm",Position));
+            Rows.Add(Row("parameter",Name,"sha256",Hash(Expected),"position_mm",Position,
+                "configuration",Component.ReferencedConfiguration,"rotation",Data.Take(9).ToArray(),"scale",Data[12]));
         }
         CheckPrerequisites(ConfigurationPath);
         return Row("label",Label,"document_kind","assembly","components",Rows);

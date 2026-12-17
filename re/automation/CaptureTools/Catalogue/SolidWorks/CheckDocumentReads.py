@@ -99,11 +99,28 @@ def CheckRoster(case, observed):
     pins = case["prerequisites"]
     program = case["options"]["program"]
     baseline = Expected(kind, pins, case["parameters"], program)
+    configurations = {}
+
+    def CheckReading(reading, target, phase):
+        if kind == "assembly":
+            rows = []
+            for item in reading["components"]:
+                row = dict(item)
+                configuration = row.pop("configuration")
+                Require(isinstance(configuration, str) and configuration.strip(), phase + " configuration")
+                Require(configurations.setdefault(row["sha256"], configuration) == configuration,
+                        phase + " changed configuration")
+                Compare(row.pop("rotation"), [1,0,0,0,1,0,0,0,1], phase + " rotation")
+                Compare(row.pop("scale"), 1, phase + " scale")
+                rows.append(row)
+            reading = dict(reading, components=rows)
+        Compare(reading, target, phase)
+
     for name in ("baseline", "unchanged_rebuild"):
-        Compare(observed[name], baseline, name)
+        CheckReading(observed[name], baseline, name)
     clean = {"errors": 0, "warnings": 0}
     Compare(observed["fresh_reopen"]["open_status"], clean, "baseline diagnostics")
-    Compare(observed["fresh_reopen"]["measurements"], baseline, "baseline reopen")
+    CheckReading(observed["fresh_reopen"]["measurements"], baseline, "baseline reopen")
     Require(observed["variants"] == program["variants"] == [], "unexpected variant")
     files = {prefix + "baseline-" + letter + suffix: baseline for letter in ("a", "b")}
     edits = {row["parameter"]: row for row in program["edits"]}
@@ -118,8 +135,8 @@ def CheckRoster(case, observed):
         Compare(row["value"], edit["value"], "edit value")
         changed = Expected(kind, pins, edit["parameters"], edit["program"])
         Require(changed != baseline, "ineffective edit")
-        Compare(row["edited"], changed, "edited " + name)
-        Compare(row["restored"], baseline, "restored " + name)
+        CheckReading(row["edited"], changed, "edited " + name)
+        CheckReading(row["restored"], baseline, "restored " + name)
         file = row["saved_file"]
         Require(
             file == prefix + "edit-" + name + "-changed" + suffix and file not in files,
@@ -133,5 +150,5 @@ def CheckRoster(case, observed):
     for file, target in files.items():
         reading = dict(observed["reopened_files"][file])
         Compare(reading.pop("open_status"), clean, file + " diagnostics")
-        Compare(reading, target, file)
+        CheckReading(reading, target, file)
     return set(files)

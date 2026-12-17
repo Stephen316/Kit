@@ -478,3 +478,5 @@ the frozen blind-depth rule held.
 covers the discovery, qualification and document routes. Use a version 2
 freeze for independent checks. Preserve all prior reservations. Older field
 receipts cannot substitute for qualification on the new baseline.
+
+Assembly demonstrator jobs require fresh component configuration, rotation and scale measurements. Earlier position-only receipts fail closed. See [component parity](../../Changes/Research/Workers/SolidWorks/Documents/AssemblyComponentParity.md).

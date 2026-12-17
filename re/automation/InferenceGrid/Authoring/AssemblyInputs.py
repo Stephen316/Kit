@@ -131,6 +131,7 @@ def LinkedDocument(content, files, components):
                 pin = part.source.sha256
                 if (definition.source_sha256 != pin or definition.source_path != labels[pin][0]
                         or definition.source_format_id != part.source.format_id
+                        or definition.configuration_name != expected[pin]["configuration"]
                         or (definition.configuration_name and not any(
                             c.active and c.name == definition.configuration_name for c in part.configurations))):
                     raise ValueError("unresolved component identity or configuration")
@@ -142,6 +143,11 @@ def LinkedDocument(content, files, components):
             if instance.suppressed or instance.owner_definition_id != graph.root_definition_id or instance.definition_id not in linked:
                 raise ValueError("unexpected nested component")
             pin = linked[instance.definition_id]
+            if instance.configuration_name != expected[pin]["configuration"]:
+                raise ValueError("assembly instance configuration differs from native readback")
+            matrix = instance.transform.values
+            Compare([matrix[i] for i in (0,1,2,4,5,6,8,9,10)], expected[pin]["rotation"], "component basis")
+            Compare(list(matrix[12:]), [0,0,0,1], "component homogeneous row")
             if pin in seen:
                 raise ValueError("duplicate assembly instance")
             seen.add(pin)

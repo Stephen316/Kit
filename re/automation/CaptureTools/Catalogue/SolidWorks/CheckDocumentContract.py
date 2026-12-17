@@ -30,11 +30,13 @@ def observation(kind, pins, edit=None):
                 dict(
                     parameter="first_component",
                     sha256=pins["extrude-thin" if edit == "first_component" else "P03"],
+                    configuration="Default", rotation=[1,0,0,0,1,0,0,0,1], scale=1,
                     position_mm=[0, 0, 0],
                 ),
                 dict(
                     parameter="second_component",
                     sha256=pins["extrude-midplane"],
+                    configuration="Default", rotation=[1,0,0,0,1,0,0,0,1], scale=1,
                     position_mm=[60 if edit == "offset_mm" else 50, 0, 0],
                 ),
             ],
@@ -109,6 +111,17 @@ def verify(case):
     observed = readback(case)
     files = CheckSolidReads(case, observed)
     assert files == set(observed["reopened_files"])
+    if case["document_kind"] == "assembly":
+        for key, value in (("configuration", "Other"), ("configuration", ""),
+                           ("rotation", [0,-1,0,1,0,0,0,0,1]), ("scale", 2)):
+            changed = json.loads(json.dumps(observed))
+            changed["fresh_reopen"]["measurements"]["components"][0][key] = value
+            try:
+                CheckSolidReads(case, changed)
+            except ValueError:
+                continue
+            raise AssertionError(key)
+        print("assembly configuration and transform refusals", 4)
     for index in range(8):
         changed = json.loads(json.dumps(observed))
         row = changed["edits"][0]
