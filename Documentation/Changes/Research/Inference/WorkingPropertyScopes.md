@@ -1,0 +1,5 @@
+# Working property scopes
+
+The strict working reader now populates document_summary, custom_properties and configuration custom_properties when the separate archive reader proves all three literal maps empty. Inspect solidworks.research_property_scopes for the source hash, configuration owner, native manager and scope boundary. The original SDK warning, unsupported profile and native acceptance limits remain. A failed attachment keeps the separate evidence in the receipt and records a finding. No inference about nonempty fields or an absent cut list is permitted.
+
+At ad7f1aaa5345f89c70d9d201f1b52176e769ecd4 five isolated reads round-tripped through CadDocument.from_json with all three maps, matching source digest, Default owner and original warning. Fillet, mirror-body and scale-body had a keyed empty manager. P01 and P02 supported only file and configuration properties. These results establish research document serialization only. The fillet still lacks a unique route among the four generic scalar learners.

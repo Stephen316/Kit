@@ -594,3 +594,5 @@ For pinned dependency lookup and child receipts see [working component libraries
 For working SOLIDWORKS assemblies, inspect the [placement receipt](../../Changes/Research/Inference/WorkingAssemblyPlacementReceipt.md) beside the document. The command compares saved transforms and reports selector counts. Missing selectors leave mate topology unresolved even when both placements and component metadata agree.
 
 For typed fillets, see [working tangent challenges](../../Changes/Research/Inference/WorkingTangentChallenges.md). The working command selects opposite switch settings independently of radius learning and leaves capture ownership with the supervisor.
+
+For strict working parts, [working property scopes](../../Changes/Research/Inference/WorkingPropertyScopes.md) explains how to distinguish decoded empty fields from missing fields. Check property_read.attached before consuming these scopes.
