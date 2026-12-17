@@ -16,6 +16,7 @@ from pytest import mark as CaseMark
 from tests.Research.SupervisorClient import KRepoRoot
 from tests.Research.Inference.Authoring.Recipes.CompileCases import (
     KCompileCases,
+    KFixedOperations,
     KInvalidCases,
 )
 from tests.Research.Inference.Authoring.Recipes.RunProbe import RunProbe
@@ -49,15 +50,19 @@ def CheckCompile(TmpPath: FilePath, RecipeKey: str, Params: dict[str, float]) ->
         "scale-body": "scale_body",
         "move-body": "move_body",
         "mirror-body": "mirror_body",
-        "copy-body": "body_operation",
-        "delete-body": "body_operation",
+        **KFixedOperations,
     }.get(RecipeKey, RecipeKey.split("-", 1)[0])
     if RecipeKey == "shell":
         assert Program["operation"]["thin"] is None
         assert Program["operation"]["thickness_mm"] == Params["thickness_mm"]
         assert Program["operation"]["outward"] is False
     assert set(Program["bindings"]) == set(Compiled["parameters"])
-    assert Program["edits"]
+    if RecipeKey in KFixedOperations:
+        assert Compiled["parameters"] == {}
+        assert Program["edits"] == []
+        assert Program["seed"]["source_sha256"]
+    else:
+        assert Program["edits"]
     Repeated = RunProbe(TmpPath, "compile", Compiled)
     assert Repeated.returncode == 0, Repeated.stderr
     assert DecodeJson(Repeated.stdout) == Compiled

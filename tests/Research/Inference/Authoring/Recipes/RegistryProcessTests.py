@@ -13,6 +13,7 @@ from pathlib import Path as FilePath
 from pytest import mark as CaseMark
 
 from tests.Research.SupervisorClient import KRepoRoot
+from tests.Research.Inference.Authoring.Recipes.CompileCases import KFixedOperations
 from tests.Research.Inference.Authoring.Recipes.LegacyCases import KLegacyCases
 from tests.Research.Inference.Authoring.Recipes.RecipeTargets import KRecipeTargets
 from tests.Research.Inference.Authoring.Recipes.SketchTargets import KSketchTargets
@@ -35,8 +36,7 @@ def CheckRegistry(TmpPath: FilePath) -> None:
         | set(KSketchTargets)
         | set(KRefTargets)
         | set(KRelationTargets)
-        | {"combine-add", "combine-subtract", "combine-common"}
-        | {"copy-body", "delete-body"}
+        | set(KFixedOperations)
     )
     Written = DecodeJson(
         (KRepoRoot / "re/automation/FeatureRecipeSpecs.json").read_bytes()
@@ -59,11 +59,7 @@ def CheckRegistry(TmpPath: FilePath) -> None:
                 *KSketchTargets,
                 *KRefTargets,
                 *KRelationTargets,
-                "combine-add",
-                "combine-subtract",
-                "combine-common",
-                "copy-body",
-                "delete-body",
+                *KFixedOperations,
                 "fillet-constant",
                 "chamfer-angle-distance",
                 "hole-simple",

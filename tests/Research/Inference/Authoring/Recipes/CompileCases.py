@@ -6,13 +6,22 @@
 # the PolyForm Strict License 1.0.0 and voids all licenses granted
 # to you under it immediately and permanently.
 
-# distinct overrides exercise every registered primitive without treating defaults as independent acceptance evidence
+# fixed native operations must validate their seeds without introducing fictitious controls
+KFixedOperations = {
+    "combine-add": "combine",
+    "combine-common": "combine",
+    "combine-subtract": "combine",
+    "copy-body": "body_operation",
+    "delete-body": "body_operation",
+    "chamfer-distance-distance": "fixed_chamfer",
+    "chamfer-vertex": "fixed_chamfer",
+    "chamfer-offset-face": "fixed_chamfer",
+    "chamfer-face-face": "fixed_chamfer",
+}
+
+# fixed seeds and distinct overrides exercise the registered operation contracts
 KCompileCases: tuple[tuple[str, dict[str, float]], ...] = (
-    ("combine-add", {}),
-    ("combine-common", {}),
-    ("combine-subtract", {}),
-    ("copy-body", {}),
-    ("delete-body", {}),
+    *((RecipeKey, {}) for RecipeKey in KFixedOperations),
     ("mirror-body", {"seed_width_mm": 32}),
     ("mirror-body", {"seed_width_mm": 40}),
     ("mirror-body", {"seed_width_mm": 43.5}),
