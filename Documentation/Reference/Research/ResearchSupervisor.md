@@ -380,3 +380,7 @@ plan leaves capture holds, exposure and budgets unchanged.
 Use [conditional cut replay](../../Changes/Research/Supervisor/Catalogue/Integration/ConditionalCut.md)
 for P04 bundles with both blind and through-all terminations. The research
 comparison keeps the original registry admission unchanged.
+
+Use [conditional cut challenge planning](../../Changes/Research/Supervisor/Catalogue/Integration/CutChallenges.md)
+to test new P04 inputs against the measured conditional contract while keeping
+the frozen blind-depth rule held.

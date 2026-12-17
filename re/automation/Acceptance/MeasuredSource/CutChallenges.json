@@ -1,0 +1,126 @@
+{
+  "baseline": "45bb1e41f156d262972dc761d37b8bd7bea0671f01c5b7372670aadec123fc93",
+  "capture_authorized": false,
+  "capture_revision": "3d6f8f40a9668cae963b901f21a0d6f6f3556509",
+  "conditional_proposals": {
+    "P04": {
+      "cases": [
+        {
+          "capture_plan_digest": "72412aca90d3e9ce68e54a97e645b58518986d5484857468fdc6d84a27823268",
+          "identity": "solidworks:4442911591764b6d",
+          "mode": "discovery",
+          "override": {
+            "application": "solidworks",
+            "feature": "family:extrude:cut-extrude",
+            "options": {
+              "basis": "XY",
+              "direction": 1,
+              "termination": "blind"
+            },
+            "parameters": {
+              "cut_depth_mm": 1.40625,
+              "cut_height_mm": 8.0,
+              "cut_width_mm": 10.0,
+              "depth_mm": 10.0,
+              "height_mm": 20.0,
+              "width_mm": 178.125
+            }
+          },
+          "selection": {
+            "application": "solidworks",
+            "case": {
+              "id": "4442911591764b6d",
+              "options": {
+                "basis": "XY",
+                "direction": 1,
+                "termination": "blind"
+              },
+              "parameters": {
+                "cut_depth_mm": 1.40625,
+                "cut_height_mm": 8.0,
+                "cut_width_mm": 10.0,
+                "depth_mm": 10.0,
+                "height_mm": 20.0,
+                "width_mm": 178.125
+              },
+              "recipe": "P04"
+            },
+            "feature": "family:extrude:cut-extrude"
+          },
+          "tokens": [
+            "case:989a5020bb6ad252edbee15e34924f61e586e1bb0f54f6c34aafd30bf28a5096",
+            "case:d1bba649364c57828675a7cdc7c915045644b23302790d75d8b97d2ca8d1929b"
+          ],
+          "prepare_only_sha256": "f8805c50ae10e82c836b571a82322a6c2c58a3fff1377dbbb438e58b07ba49d5"
+        },
+        {
+          "capture_plan_digest": "2372da3e4a9665081cde3c8bf22fb7a0f8d02717e560f74ddea93d3b1b3afe34",
+          "identity": "solidworks:ac511b9d83c73b00",
+          "mode": "discovery",
+          "override": {
+            "application": "solidworks",
+            "feature": "family:extrude:cut-extrude",
+            "options": {
+              "basis": "XY",
+              "direction": 1,
+              "termination": "blind"
+            },
+            "parameters": {
+              "cut_depth_mm": 1.5625,
+              "cut_height_mm": 8.0,
+              "cut_width_mm": 10.0,
+              "depth_mm": 10.0,
+              "height_mm": 20.0,
+              "width_mm": 178.25
+            }
+          },
+          "selection": {
+            "application": "solidworks",
+            "case": {
+              "id": "ac511b9d83c73b00",
+              "options": {
+                "basis": "XY",
+                "direction": 1,
+                "termination": "blind"
+              },
+              "parameters": {
+                "cut_depth_mm": 1.5625,
+                "cut_height_mm": 8.0,
+                "cut_width_mm": 10.0,
+                "depth_mm": 10.0,
+                "height_mm": 20.0,
+                "width_mm": 178.25
+              },
+              "recipe": "P04"
+            },
+            "feature": "family:extrude:cut-extrude"
+          },
+          "tokens": [
+            "case:aa33510cfd3e10600e3edabd0243b1b9931eb90852136c408cc63bfc97675e04",
+            "case:b62aedff5385013a22fff2e4484f953e4759df2c622c1aa03a2edcf7a67b3b2b"
+          ],
+          "prepare_only_sha256": "1dd386d04487f33bade27e66c7fbc7ae48f23dab74be18aff294224f112b2060"
+        }
+      ],
+      "contract": "conditional-cut",
+      "counts": {
+        "0": 650,
+        "1": 65
+      },
+      "feature": "family:extrude:cut-extrude",
+      "observation": "blind requires exact depth, through-all requires absent depth",
+      "reason": "native scope remains held: family:extrude:cut-extrude",
+      "reference_revision": "06c41b0385a5685df62060b89e9851e163e96cde",
+      "reference_sha256": "0351879b5321c0bc047fb878c9cf71a893c0d444619a78c6450461550841559f",
+      "registry_admission": false,
+      "replay_revision": "cf4305b3653b86e97a7bddcca99523d9a75b911b",
+      "replay_sha256": "cf1ae6ae9899c484ee4ad5fc52d5e85dd2fe4b97df19b43852415a3aa9d1de62",
+      "stop": "one explicit case only, re-evaluate after return or refusal"
+    }
+  },
+  "native_acceptance": "not_established",
+  "revision": "cf4305b3653b86e97a7bddcca99523d9a75b911b",
+  "snapshot": "4a0bdd64abbba8659c31f9ebca841cb93c6e5f2c7ee7912316c593f4e1d96f8a",
+  "validation": "2380e0a116ef65f4c251ea771564b8e3b07860abd95dcd049ca256802b2a06a5",
+  "report_sha256": "fcceee395ff229fb7d9c4f841b1ec943d06cabe00ce433e4cd6dd40d9f241ab5"
+}
