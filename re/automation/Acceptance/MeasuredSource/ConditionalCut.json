@@ -1,0 +1,125 @@
+{
+  "baseline": "45bb1e41f156d262972dc761d37b8bd7bea0671f01c5b7372670aadec123fc93",
+  "challenges": {
+    "222f4b95d9084b0b2d29ab68264112f2ca6189b996d0be3997c13a46db670b6d": [
+      "count",
+      "direction",
+      "opposite",
+      "second",
+      "tail",
+      "unknown"
+    ],
+    "67dc65488a7bcdfbd1be45b6cc282b84e29e039ae4cc74f063fa17a7fc34d4ec": [
+      "count",
+      "depth",
+      "direction",
+      "endpoint",
+      "opposite",
+      "second",
+      "tail",
+      "unknown"
+    ],
+    "6ace5aa8f477a42e48dee1d3d8c415dd0cb65645ab624a5329f48c850275f3cf": [
+      "count",
+      "depth",
+      "direction",
+      "endpoint",
+      "opposite",
+      "second",
+      "tail",
+      "unknown"
+    ],
+    "7a1a17fdab511eda10fa7caffb56a6b7e6cd9924b42d76dda65ee949c2929d42": [
+      "count",
+      "depth",
+      "direction",
+      "endpoint",
+      "opposite",
+      "second",
+      "tail",
+      "unknown"
+    ],
+    "8d6e46a4e0bd0b4fc47e201c1b3f425d333c21550484a8401f6ac8761808732c": [
+      "count",
+      "direction",
+      "opposite",
+      "second",
+      "tail",
+      "unknown"
+    ],
+    "96440616a00779aeef386dfec2584abfa82a7d816519ca1c7ed7c5984f2a37dc": [
+      "count",
+      "depth",
+      "direction",
+      "endpoint",
+      "opposite",
+      "second",
+      "tail",
+      "unknown"
+    ],
+    "a0a7c6b7e2cc4733a54a6f522b9acd9de08a275d872b68fdb81857db01f913c0": [
+      "count",
+      "depth",
+      "direction",
+      "endpoint",
+      "opposite",
+      "second",
+      "tail",
+      "unknown"
+    ],
+    "d232f57b47daccc3b67a33f203e8df44a974014740d5004b727b11c0fe79d106": [
+      "count",
+      "depth",
+      "direction",
+      "endpoint",
+      "opposite",
+      "second",
+      "tail",
+      "unknown"
+    ],
+    "e8f670cf70afc8bf789bba4c70d3a50dfa99251f90c1308f729d750350b919d3": [
+      "count",
+      "direction",
+      "opposite",
+      "second",
+      "tail",
+      "unknown"
+    ]
+  },
+  "counts": {
+    "0": 650,
+    "1": 65
+  },
+  "held": [],
+  "native_acceptance": "not_established",
+  "registry_admission": false,
+  "revision": "06c41b0385a5685df62060b89e9851e163e96cde",
+  "sha256": "0351879b5321c0bc047fb878c9cf71a893c0d444619a78c6450461550841559f",
+  "cases": 65,
+  "examples": [
+    {
+      "checkpoint": "289d8f4801737f190360a39d811f2bb686e77f1f46d397b626cd3905f5404df2",
+      "depth_m": 0.004,
+      "depth_offset": 15110,
+      "end_condition": 0,
+      "native": "497e84a17744f609688ba62afb09dd57bc726d41e024ebaeef83346cf75d4d29",
+      "owner": 46,
+      "profile": 35,
+      "source": "96440616a00779aeef386dfec2584abfa82a7d816519ca1c7ed7c5984f2a37dc",
+      "stream": "Contents/Config-0-ResolvedFeatures",
+      "termination_offset": 14375
+    },
+    {
+      "checkpoint": "289d8f4801737f190360a39d811f2bb686e77f1f46d397b626cd3905f5404df2",
+      "depth_m": null,
+      "depth_offset": null,
+      "end_condition": 1,
+      "native": "bd90779b6e6ced47ad3796cf8d2980554e07ff44fdd5e9c8c5cac3d0eadb012c",
+      "owner": 46,
+      "profile": 35,
+      "source": "8d6e46a4e0bd0b4fc47e201c1b3f425d333c21550484a8401f6ac8761808732c",
+      "stream": "Contents/Config-0-ResolvedFeatures",
+      "termination_offset": 14346
+    }
+  ]
+}
