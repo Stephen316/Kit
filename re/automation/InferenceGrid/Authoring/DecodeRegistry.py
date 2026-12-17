@@ -239,16 +239,20 @@ def Restore(output, identity, plans):
     return tasks, receipts, counts, coverage
 
 
-def Run(config, output, resume=False, typed_offset=None):
+def Run(config, output, resume=False, typed_offset=None, typed_only=False):
     output.mkdir(exist_ok=resume)
     Require(output.resolve() == output.absolute(), "redirected replay directory")
     with closing(sqlite3.connect(output / "Owner.sqlite3", timeout=0)) as owner:
         owner.execute("BEGIN EXCLUSIVE")
-        return Execute(config, output, typed_offset)
+        return Execute(config, output, typed_offset, typed_only)
 
 
-def Execute(config, output, typed_offset=None):
+def Execute(config, output, typed_offset=None, typed_only=False):
     identity, plans, reader, settings, registry, operations = Prepare(config, typed_offset)
+    if typed_only:
+        Require(typed_offset is not None, "typed-only scope requires pinned reader")
+        plans = [p for p in plans if p[1] == "typed-offset"]
+        identity["scope"] = "typed-offset-only"
     guard = config.parent
     index = Path(settings["output"]) / "Rules.json"
     revision, sdk, pins, unsupported = (identity[k] for k in ("revision","reader","sources","unsupported"))
@@ -297,8 +301,9 @@ if __name__ == "__main__":
     parser.add_argument("--resume", action="store_true")
     parser.add_argument("--typed-offset-reader", type=Path)
     parser.add_argument("--typed-offset-revision")
+    parser.add_argument("--typed-offset-only", action="store_true")
     args = parser.parse_args()
     Require(bool(args.typed_offset_reader) == bool(args.typed_offset_revision), "typed reader requires exact revision")
     typed = ((args.typed_offset_reader.resolve(strict=True), args.typed_offset_revision)
              if args.typed_offset_reader else None)
-    sys.exit(Run(args.config.resolve(strict=True), args.output, args.resume, typed))
+    sys.exit(Run(args.config.resolve(strict=True), args.output, args.resume, typed, args.typed_offset_only))
