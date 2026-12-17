@@ -80,3 +80,10 @@ requires accepted fresh reopen measurements and preserves unqualified status.
 Inspect edit_differentials in the completed catalogue.decode records for
 stable byte ranges and exact numeric matches. A needs_independent_counterexample
 result requires more evidence. See [edit comparison and offline replay](../../Changes/Research/Workers/SolidWorks/Documents/EditDifferentials.md).
+
+## Selecting retained challenges
+
+Only discovery part batches collect edit differentials. Inspect edit_contrasts
+in CatalogueResult.json for retained exclusions, conflicting evidence and
+the next required experiment. [Selection rules](../../Changes/Research/Workers/SolidWorks/Documents/EditContrasts.md)
+describe the limits. No selection promotes a decoder rule.
