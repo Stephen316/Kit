@@ -18,6 +18,7 @@ def challenge(raw,value):
     edits={"opposite":(pos,1-value["end_condition"]),"unknown":(pos,7),
         "second":(pos+4,1),"direction":(pos-6,1),"count":(pos-14,0),"tail":(pos+8,12345)}
     if value["depth_offset"] is not None:
+        edits["endpoint"]=(value["depth_offset"]+56,0x12345678)
         edits["depth"]=(value["depth_offset"],0x12345678)
     for name,(offset,n) in edits.items():
         changed=bytearray(data)
@@ -69,7 +70,7 @@ def run(args,db):
             held.append(dict(source=case["source"],reason=str(error)))
             print(i,str(error),flush=True)
             continue
-        if i in (0,59):
+        if i in (0,59,60):
             for j in (0,1,len(values)-1):
                 probes[values[j]["source"]]=challenge(case["samples"][j]["raw"],values[j])
         results.append(dict(case=case["source"],saves=values))

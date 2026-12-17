@@ -62,7 +62,11 @@ def streams(words,data,display):
                 "conflicting depth owner")
         copies=DepthCopies(data,offset)
         require(len(copies)==6 and copies[0].offset==offset and copies[-1].offset+8<=feature.native_end
-            and all(unpack_from("<d",data,c.offset)[0]==depth for c in (copies[0],*copies[-2:])),
+            and unpack_from("<d",data,copies[-1].offset)[0]==depth,
             "inconsistent blind scalar")
+        start=unpack_from("<d",data,offset+32)[0]
+        finish=unpack_from("<d",data,offset+56)[0]
+        require(isfinite(start) and start>depth and finish==start-depth and
+            unpack_from("<d",data,copies[-2].offset)[0]==start-finish,"wrong cut endpoints")
     return dict(owner=cut.object_id,profile=cut.profile_id,end_condition=end.termination_code,
         depth_m=depth,termination_offset=end.offset+18,depth_offset=offset,stream=STREAM)
