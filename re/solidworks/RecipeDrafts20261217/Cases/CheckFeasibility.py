@@ -91,15 +91,11 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--source-revision", default=DEFAULT_REVISION)
     parser.add_argument("--variations", type=int, default=8)
-    parser.add_argument("--output", type=Path, default=Path(__file__).with_name("Feasibility.json"))
     args = parser.parse_args()
     if not re.fullmatch(r"[0-9a-f]{40}", args.source_revision) or args.variations < 1:
         parser.error("source revision must be a full lowercase git SHA and variations must be positive")
     report = build_report(args.source_revision, args.variations)
-    args.output.write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-    print(f"{sum(x['scopes'] for x in report['families'].values())} scopes; "
-          f"{sum(x['audited_scopes'] for x in report['families'].values())} with audited integer controls; "
-          f"{len(report['blocked'])} proven blocked")
+    print(json.dumps(report, indent=2, ensure_ascii=False))
 
 
 if __name__ == "__main__":
