@@ -3067,3 +3067,5 @@ The [assembly source placement and mate audit](../../Changes/Research/Inference/
 The opt-in [working assembly placement receipt](../../Changes/Research/Inference/WorkingAssemblyPlacementReceipt.md) binds that audit to a strict working read without changing holds or acceptance.
 
 The [centre rectangle and hexagon catalogue builders](../../Changes/Research/Inference/CenterRectanglePolygonCatalogue.md) compile standalone sketch controls with independent edit and reopen checks; their native behavior remains unverified until captured.
+
+The four [standalone sketch slot catalogue builders](../../Changes/Research/Inference/StandaloneSketchSlotCatalogue.md) include source-pinned recipes and independent arc-midpoint checks; native slot behavior still needs capture.

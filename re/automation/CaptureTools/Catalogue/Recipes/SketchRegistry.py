@@ -7,6 +7,34 @@
 # to you under it immediately and permanently.
 
 KSketchBuilders = {
+    "straight-slot": {
+        "applications": ("solidworks",), "modes": ("qualification",), "profile": "sketch_geometry",
+        "operation": "sketch", "extent": "none", "effect": "none", "seed": None,
+        "defaults": {"width_mm": 10}, "units": {"width_mm": "mm"}, "domains": {"width_mm": (1.0, 1000.0)}, "native_fields": {"width_mm": ("RecipeProfile", "profile.width_mm")},
+        "basis": ("XY",), "direction": (1,), "supported_variants": ("units-inch",), "unsupported_variants": (),
+        "written_edit": ("width_mm", 6), "written_recipe_sha256": "639bf137da45b4f07f4732aed788a689ad55ea84705e9863da36157e3610d595",
+    },
+    "centerpoint-straight-slot": {
+        "applications": ("solidworks",), "modes": ("qualification",), "profile": "sketch_geometry",
+        "operation": "sketch", "extent": "none", "effect": "none", "seed": None,
+        "defaults": {}, "units": {}, "domains": {}, "native_fields": {},
+        "basis": ("XY",), "direction": (1,), "supported_variants": ("units-inch",), "unsupported_variants": (),
+        "written_edit": None, "written_recipe_sha256": "87c89dff20d7560cdb1d1d1c2e86e70c0c35079b0fe353e8c30a821d27b3a4f3",
+    },
+    "three-point-arc-slot": {
+        "applications": ("solidworks",), "modes": ("qualification",), "profile": "sketch_geometry",
+        "operation": "sketch", "extent": "none", "effect": "none", "seed": None,
+        "defaults": {}, "units": {}, "domains": {}, "native_fields": {},
+        "basis": ("XY",), "direction": (1,), "supported_variants": ("units-inch",), "unsupported_variants": (),
+        "written_edit": None, "written_recipe_sha256": "77702805266ac0ef821feaa49b5b0a8dfeb5b89d8fb4a9c46105abeaa0bd5833",
+    },
+    "centerpoint-arc-slot": {
+        "applications": ("solidworks",), "modes": ("qualification",), "profile": "sketch_geometry",
+        "operation": "sketch", "extent": "none", "effect": "none", "seed": None,
+        "defaults": {}, "units": {}, "domains": {}, "native_fields": {},
+        "basis": ("XY",), "direction": (1,), "supported_variants": ("units-inch",), "unsupported_variants": (),
+        "written_edit": None, "written_recipe_sha256": "e8dfb35685c13525a567223a9f5e5e6015f8f76cd424973187c881e734d6b98f",
+    },
     "center-rectangle": {
         "applications": ("solidworks",), "modes": ("qualification",),
         "profile": "sketch_geometry", "operation": "sketch", "extent": "none", "effect": "none", "seed": None,

@@ -53,6 +53,10 @@ public sealed partial class SolidWorksCapture
                     if(Arc.IsCircle()==0) {
                         Entity["start_mm"]=Scale(Transform(V(Arc.IGetStartPoint2()),Inverse),1000);
                         Entity["end_mm"]=Scale(Transform(V(Arc.IGetEndPoint2()),Inverse),1000);
+                        var Centre=Arc.IGetCenterPoint2(); var Start=Arc.IGetStartPoint2();
+                        int Direction=Arc.GetRotationDir(); Check(Direction==1 || Direction==-1,"Invalid sketch arc direction");
+                        double Angle=Math.Atan2(Start.Y-Centre.Y,Start.X-Centre.X)+Direction*Segment.GetLength()/(2*Arc.GetRadius());
+                        Entity["midpoint_mm"]=Scale(Transform(new[]{Centre.X+Arc.GetRadius()*Math.Cos(Angle),Centre.Y+Arc.GetRadius()*Math.Sin(Angle),Centre.Z},Inverse),1000);
                     }
                 }
                 Entities.Add(Entity);

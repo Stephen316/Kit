@@ -13,6 +13,10 @@ using System.Linq;
 public sealed partial class SolidWorksCapture
 {
     static readonly Dictionary<string,string[]> SketchParameters=new Dictionary<string,string[]> {
+        {"straight-slot",new[]{"width_mm"}},
+        {"centerpoint-straight-slot",new string[0]},
+        {"three-point-arc-slot",new string[0]},
+        {"centerpoint-arc-slot",new string[0]},
         {"center-rectangle",new[]{"width_mm","height_mm"}},
         {"polygon",new[]{"diameter_mm"}},
         {"line",new[]{"length_mm"}},
@@ -32,6 +36,10 @@ public sealed partial class SolidWorksCapture
         {"tangent-arc",new string[0]},
     };
     static readonly Dictionary<string,string> SketchPins=new Dictionary<string,string> {
+        {"straight-slot","639bf137da45b4f07f4732aed788a689ad55ea84705e9863da36157e3610d595"},
+        {"centerpoint-straight-slot","87c89dff20d7560cdb1d1d1c2e86e70c0c35079b0fe353e8c30a821d27b3a4f3"},
+        {"three-point-arc-slot","77702805266ac0ef821feaa49b5b0a8dfeb5b89d8fb4a9c46105abeaa0bd5833"},
+        {"centerpoint-arc-slot","e8dfb35685c13525a567223a9f5e5e6015f8f76cd424973187c881e734d6b98f"},
         {"center-rectangle","d0ebd83fd10627069b2508af2019434f3a5afafe9eb8fac59e08fff4bf7b5f9d"},
         {"polygon","38f2758a053b031210ebcaf6674d90552a6d782827eb447cf0324b416fe78633"},
         {"line","4a83e501e289c2a2e1a51cfd475bdd8a1ad57b3d6bf4e3470cf27c14adef2194"},

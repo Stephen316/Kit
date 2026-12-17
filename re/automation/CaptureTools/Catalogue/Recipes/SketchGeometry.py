@@ -42,7 +42,39 @@ def SketchGeometry(Recipe, Params):
 
     Area, Regions = None, 0
     Points = []
-    if Recipe == "center-rectangle":
+    if Recipe in ("straight-slot", "centerpoint-straight-slot"):
+        Left, Right = (0, 30) if Recipe == "straight-slot" else (-15, 15)
+        Radius = Params.get("width_mm", 10) / 2
+        Line((Left,-Radius), (Right,-Radius))
+        Line((Right,Radius), (Left,Radius))
+        Arc((Left,0), (Left,-Radius), (Left,Radius), Radius, pi)
+        Entities[-1]["midpoint_mm"] = [Left-Radius,0,0]
+        Arc((Right,0), (Right,-Radius), (Right,Radius), Radius, pi)
+        Entities[-1]["midpoint_mm"] = [Right+Radius,0,0]
+        Line((Left,0), (Right,0), True)
+        Area, Regions = (Right-Left)*2*Radius + pi*Radius*Radius, 1
+    elif Recipe in ("three-point-arc-slot", "centerpoint-arc-slot"):
+        Radius, HalfWidth = 20, 3
+        if Recipe == "three-point-arc-slot":
+            Start, End, Sweep = (-1,0), (1,0), pi
+            Mid = (0,1)
+            CapMid = ((-20,-3), (20,-3))
+        else:
+            Start, End, Sweep = (1,0), (0,1), pi/2
+            Mid = (2**-0.5, 2**-0.5)
+            CapMid = ((20,-3), (-3,20))
+        Scale = lambda Point, R: (Point[0]*R,Point[1]*R)
+        for R in (Radius-HalfWidth,Radius+HalfWidth):
+            Arc((0,0),Scale(Start,R),Scale(End,R),R,Sweep)
+            Entities[-1]["midpoint_mm"] = [*Scale(Mid,R),0]
+        for Point, Outer in zip((Start,End), CapMid):
+            Center = Scale(Point, Radius)
+            Arc(Center,Scale(Point,Radius-HalfWidth),Scale(Point,Radius+HalfWidth),HalfWidth,pi)
+            Entities[-1]["midpoint_mm"] = [*Outer,0]
+        Arc((0,0),Scale(Start,Radius),Scale(End,Radius),Radius,Sweep,Construction=True)
+        Entities[-1]["midpoint_mm"] = [*Scale(Mid,Radius),0]
+        Area, Regions = Radius*Sweep*2*HalfWidth + pi*HalfWidth**2, 1
+    elif Recipe == "center-rectangle":
         Width, Height = Params["width_mm"], Params["height_mm"]
         PointsValue = [(-Width/2, -Height/2), (Width/2, -Height/2),
                        (Width/2, Height/2), (-Width/2, Height/2)]

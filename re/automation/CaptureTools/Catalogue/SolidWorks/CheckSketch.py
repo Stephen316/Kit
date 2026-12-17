@@ -48,6 +48,8 @@ def MatchEntity(Actual, Expected):
         return False
     if Expected["kind"] == "circle":
         return True
+    if "midpoint_mm" in Expected and not VectorNear(Actual.get("midpoint_mm"), Expected["midpoint_mm"]):
+        return False
     return (
         VectorNear(Actual["start_mm"], Expected["start_mm"])
         and VectorNear(Actual["end_mm"], Expected["end_mm"])

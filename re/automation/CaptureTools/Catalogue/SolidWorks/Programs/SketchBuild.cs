@@ -66,7 +66,28 @@ public sealed partial class SolidWorksCapture
         bool Previous=Manager.AddToDB;
         Manager.AddToDB=true;
         try {
-            if(Recipe=="center-rectangle") {
+            if(Recipe=="straight-slot" || Recipe=="centerpoint-straight-slot" || Recipe=="three-point-arc-slot" || Recipe=="centerpoint-arc-slot") {
+                int Kind=Recipe=="straight-slot"?0:Recipe=="centerpoint-straight-slot"?1:Recipe=="centerpoint-arc-slot"?2:3;
+                double Width=Recipe=="straight-slot"?Millimetres(Params,"width_mm"):Kind==1?.010:.006;
+                double X1=Kind==3?-.020:0, Y1=0;
+                double X2=Kind==0?.030:Kind==1?.015:.020, Y2=0;
+                double X3=Kind==0?.030:Kind==1?.015:0, Y3=Kind<=1?Width/2:.020;
+                Manager.AddToDB=false;
+                var Slot=Manager.CreateSketchSlot(Kind,0,Width,X1,Y1,0,X2,Y2,0,X3,Y3,0,1,false);
+                Check(Slot!=null && Slot.CreationType==Kind && Math.Abs(Slot.Width-Width)<1e-8,"Create requested native slot");
+                var Segments=Array(Sketch.GetSketchSegments()).Cast<ISketchSegment>().ToArray();
+                Check(Segments.Length==5 && Segments.Count(Segment=>Segment.ConstructionGeometry)==1,"Native slot entity roster differs");
+                if(Kind==0) {
+                    var Centre=Segments.Single(Segment=>Segment.ConstructionGeometry);
+                    SketchRelation(Document,"sgFIXED",Centre);
+                    var Caps=Segments.Where(Segment=>!Segment.ConstructionGeometry && OptionalSketchInterface<ISketchArc>(Segment)!=null).ToArray();
+                    Check(Caps.Length==2,"Straight slot requires two arc caps");
+                    Document.ClearSelection2(true); Select(Caps[0]);
+                    SetName(Document.IAddDiameterDimension2(.04,.02,0),"width_mm",Width);
+                } else {
+                    foreach(var Segment in Segments) SketchRelation(Document,"sgFIXED",Segment);
+                }
+            } else if(Recipe=="center-rectangle") {
                 double Width=Millimetres(Params,"width_mm"), Height=Millimetres(Params,"height_mm");
                 Manager.AddToDB=false;
                 var Segments=Array(Manager.CreateCenterRectangle(0,0,0,Width/2,Height/2,0)).Cast<ISketchSegment>().ToArray();
