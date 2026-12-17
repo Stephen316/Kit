@@ -74,6 +74,9 @@ def Transfer(kind,spec,targets,held):
                     Require(item["source"]==pin and item["build"]==target["build"] and
                             item["program_sha256"]==frozen["sha256"] and
                             sha256(ReadBytes(Path(target["path"]))).hexdigest()==pin,"working sketch projection changed")
+                    Require(target["evidence"] and all(e["source"]==pin and e["build"]==item["build"]
+                            and e["provenance"] in ("owner_report","retained") and e["checkpoint"] and e["native"]
+                            for e in target["evidence"]),"missing matching native build evidence")
                     item["build_basis"]="source_attestation"
                     item["build_evidence"]=target["evidence"]
             result["targets"].update(projected)
