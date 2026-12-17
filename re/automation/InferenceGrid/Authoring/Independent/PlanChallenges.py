@@ -28,7 +28,7 @@ def observed(case,slots,record):
             values[name]=sorted(readings)
     return values,missing
 
-def choose(row,used):
+def choose(row,used,cut=False):
     from InferenceGrid.Authoring.ReadCases import MakeCase
     from CaptureTools.Catalogue.Recipes.RecipeRegistry import KRecipeBuilders
     from CaptureTools.Catalogue.Recipes.RecipeEdits import RecipeEdits
@@ -42,12 +42,17 @@ def choose(row,used):
         params={k:round(v*4)/4 for k,v in base["parameters"].items()}
         key=next(k for k in ("width_mm","length_mm","diameter_mm") if k in params)
         params[key]=round(params[key])+i/8
+        if cut:
+            params["cut_depth_mm"]=params["depth_mm"]*(8+i)/64
         override=dict(application="solidworks",feature=item["feature"],options=options,parameters=params)
         try:
             selection=MakeCase("solidworks",item["feature"],override,mode,Required=True)
             case=selection["case"]
             Require(case["recipe"]==recipe,"recipe alias")
             tokens={CaseToken(case)}
+            if cut:
+                alternative=dict(recipe=recipe,parameters=params,options=dict(options,termination="through_all"))
+                tokens.add(CaseToken(alternative))
             if recipe in KRecipeBuilders:
                 edits=RecipeEdits({k:v for k,v in case.items() if k!="id"},KRecipeBuilders[recipe])
                 for edit in edits:
@@ -97,11 +102,16 @@ def run(args,db):
             and gap["required_cases"]==2 and gap["reason"]=="new disjoint native validation cases required","unsupported gap")
         recipes.setdefault(slot.removeprefix("switch/"),[]).append(slot)
     proposals={}
+    conditional_proposals={}
     for recipe,targets in recipes.items():
         row=next(r for group in groups.values() for r in group if r[2]["case"]["recipe"]==recipe)
         control=CaseEvidence(row)
         values,missing=observed(control,targets,record)
-        cases=[] if missing else choose(row,used)
+        alternate=None
+        if args.conditional_cut and recipe=="P04" and targets==["P04"] and missing:
+            from ConditionalChallenge import conditional
+            alternate=conditional(args,baseline,control,missing)
+        cases=[] if missing and not alternate else choose(row,used,cut=bool(alternate))
         feature=row[2]["feature"]
         try:
             Guard(supervisor,snapshot,feature,recipe)
@@ -114,8 +124,12 @@ def run(args,db):
             Require(all(CaseKey(case)!=CaseKey(c) for c in claimed),"claimed case")
         proposals[recipe]=dict(slots=targets,feature=feature,control=control["source"],observed=values,missing=missing,
             cases=cases,reason=reason,stop="one explicit case only, re-evaluate after return or refusal")
+        if alternate:
+            proposals[recipe]["cases"]=[]
+            conditional_proposals[recipe]=dict(alternate,feature=feature,cases=cases,reason=reason,
+                stop="one explicit case only, re-evaluate after return or refusal")
         print(recipe,len(cases),reason,flush=True)
-    cases=[c for p in proposals.values() for c in p["cases"]]
+    cases=[c for p in (*proposals.values(),*conditional_proposals.values()) for c in p["cases"]]
     helper=Path(__file__).resolve().with_name("ReplayChallenges.py")
     hashes=json.loads(subprocess.check_output([sys.executable,"-I","-B",helper],cwd=capture,
         input=json.dumps(dict(revision=state["source_pin"],cases=cases)).encode()))
@@ -127,6 +141,9 @@ def run(args,db):
         and db.execute("pragma data_version").fetchone()==args.version,"changed evidence")
     result=dict(baseline=baseline,validation=args.validation_sha256,revision=args.revision,capture_revision=state["source_pin"],
         snapshot=snapshot,proposals=proposals,capture_authorized=False,native_acceptance="not_established")
+    if args.conditional_cut:
+        Require("P04" in conditional_proposals,"no conditional cut gap")
+        result["conditional_proposals"]=conditional_proposals
     with args.output.open("x",encoding="utf-8") as f:json.dump(result,f,indent=2,sort_keys=True)
     return 3
 
@@ -134,6 +151,7 @@ if __name__=="__main__":
     parser=argparse.ArgumentParser(allow_abbrev=False)
     for name in ("store","validation","output"):parser.add_argument("--"+name,type=Path,required=True)
     for name in ("validation-sha256","revision"):parser.add_argument("--"+name,required=True)
+    parser.add_argument("--conditional-cut",action="store_true")
     args=parser.parse_args()
     Clean(ROOT,args.revision)
     path=args.store.resolve(strict=True)/"Exposure.sqlite3"
