@@ -6,13 +6,17 @@ import struct
 from OperationFields import Require
 
 
-def ReadOffsetOwner(raw, name, span):
+def ReadOffsetOwner(raw, name, span, *, owner_id=None):
     from convert.adapters.solidworks import SldprtArchive
-    from convert.adapters.solidworks.Container.Archive import ArchiveError
+    from convert.adapters.solidworks.Container.Archive import ArchiveError, ContainerMo
+    from convert.adapters.solidworks.Container.Format import KitResolvedStream
     from convert.adapters.solidworks.Resolved.RectanglePart import ReadRectPart
 
     archive = SldprtArchive.from_bytes(raw)
     streams = archive.streams
+    if owner_id is not None:
+        Require(archive.format_version == 4 and ContainerMo(streams) == 19000
+                and KitResolvedStream not in streams, "unsupported working offset archive generation")
     resolved = streams["Contents/Config-0-ResolvedFeatures"]
     try:
         part = ReadRectPart(streams["Contents/Config-0"], resolved, 19000,
@@ -22,6 +26,7 @@ def ReadOffsetOwner(raw, name, span):
     boss = part.Boss
     if boss is None or boss["name"] != name or boss["start_mode"] != 5:
         return None
+    Require(owner_id is None or boss["native_feature_id"] == owner_id, "typed offset belongs to another native object")
     Require(boss["offset"] == span.offset and boss["end"] == span.offset + span.length,
             "typed offset owner differs from feature provenance")
     display = boss["start_display"]
