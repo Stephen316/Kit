@@ -52,6 +52,8 @@ else:
 rows = [f"{len(data['documents'])} research documents, {len(data['holds'])} holds. Native conversion unqualified.", "", "Documents"]
 for source, item in data["documents"].items():
     rows.append(f"{source} -> {dest / item['directory'] / 'document.json'}")
+    for edge in item.get("components",[]):
+        rows.append("  component " + edge["status"] + " " + edge["path"])
     if item.get("property_read"):
         rows.append("  property inspection " + item["property_read"]["status"])
     if "mass_cache" in item:

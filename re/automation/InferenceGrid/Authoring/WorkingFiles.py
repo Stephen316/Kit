@@ -25,9 +25,15 @@ def ReadOne(source, search, target, strict, expected):
     raw = doc.to_json(indent=None)
     target.write_text(raw, encoding="utf-8")
     findings = [dict(code=d.code, message=d.message, severity=d.severity.value) for d in doc.diagnostics]
+    components=[]
     if doc.assembly:
         for item in doc.assembly.definitions:
-            if item.id != doc.assembly.root_definition_id and not item.document_id:
+            if item.id==doc.assembly.root_definition_id:
+                continue
+            if item.document_id and item.source_sha256:
+                components.append(dict(definition=item.id,document_id=item.document_id,
+                    configuration=item.configuration_name,path=item.source_path,sha256=item.source_sha256))
+            else:
                 findings.append(dict(code="missing_component", message=item.source_path, severity="warning"))
     owners = [step.id for step in doc.feature_timeline if step.attributes.get("native_type")=="Fillet"] if strict and source.suffix.lower()==".sldprt" else []
     sweeps=[s.id for s in doc.feature_timeline if s.attributes.get("native_type")=="Revolve"] if strict and source.suffix.lower()==".sldprt" else []
@@ -39,7 +45,7 @@ def ReadOne(source, search, target, strict, expected):
             properties=Properties(doc,source,expected)
         except (ValueError,TypeError,SyntaxError,KeyError,OSError) as exc:
             properties=dict(status="held",reason=str(exc)[:240])
-    print(json.dumps({"property_read":properties,"diagnostics":len(findings),"findings":findings,"fillet_owners":owners,"revolve_owners":sweeps}))
+    print(json.dumps({"components":components,"property_read":properties,"diagnostics":len(findings),"findings":findings,"fillet_owners":owners,"revolve_owners":sweeps}))
 
 
 def Save(path, value):
@@ -88,13 +94,18 @@ def Run(inputs, run, reader, learning=None):
     report = dict(documents=documents, holds=errors, reader=reader, state="running",
                   portable_complete=False, native_acceptance="not_established")
     Save(index, report)
-    for number, (path, search) in enumerate(sorted(files.items(), key=lambda pair: pair[0].suffix.lower() == ".sldasm"), 1):
+    from WorkingComponents import Enqueue,Reconcile
+    expected={}
+    queue=sorted(files.items(),key=lambda pair:pair[0].suffix.lower()==".sldasm")
+    for number,(path,search) in enumerate(queue,1):
         key = str(path)
         print(f"[{number}/{len(files)}] {key}", flush=True)
         try:
             if path.suffix.lower() not in (".sldprt",".sldasm"):
                 raise ValueError("unsupported document type")
             pin = Hash(path)
+            if path in expected and expected[path]!=pin:
+                raise ValueError("assembly component changed before read")
             folder = output / hashlib.sha256(key.encode()).hexdigest()
             folder.mkdir(exist_ok=True)
             receipt = folder / "receipt.json"
@@ -121,6 +132,7 @@ def Run(inputs, run, reader, learning=None):
                 entry = dict(source=key, sha256=pin, revision=revision, document=Hash(target),
                              directory=folder.name, strict=strict, errors=failures, portable_complete=False,
                              native_acceptance="not_established", **metadata)
+                Enqueue(entry,search,files,queue,expected,Hash)
                 properties=entry.get("property_read") or {}
                 if learning and properties.get("mass_record"):
                     requests.setdefault("mass_cache",{})[pin]=properties
@@ -248,6 +260,7 @@ def Run(inputs, run, reader, learning=None):
                                      for name,row in batch["experiments"].items()}
         except (ValueError, OSError, subprocess.SubprocessError) as exc:
             errors["challenge planning"] = str(exc)
+    Reconcile(documents,errors,output,Hash,Save)
     report["state"] = "held" if errors else "research"
     Save(index, report)
     Save(run / "Retry.json", [{"source": key, "reason": reason, "findings": documents.get(key, {}).get("findings", [])}
