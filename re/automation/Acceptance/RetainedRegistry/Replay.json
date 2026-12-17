@@ -1,0 +1,140 @@
+{
+  "counts": {
+    "compared": 2640,
+    "fields": 27805,
+    "projections": 17501
+  },
+  "coverage": {
+    "P03": {
+      "compared": 63,
+      "fields": 1512,
+      "projections": 504
+    },
+    "P04": {
+      "compared": 65,
+      "fields": 4225,
+      "projections": 715
+    },
+    "dimensions/P01": {
+      "compared": 74,
+      "fields": 888,
+      "projections": 444
+    },
+    "dimensions/P02": {
+      "compared": 1046,
+      "fields": 5230,
+      "projections": 5230
+    },
+    "extrude-offset-start": {
+      "compared": 58,
+      "fields": 1160,
+      "projections": 580
+    },
+    "hole-simple": {
+      "compared": 17,
+      "fields": 85,
+      "projections": 85
+    },
+    "move-body": {
+      "compared": 31,
+      "fields": 124,
+      "projections": 124
+    },
+    "operation/chamfer-angle-distance": {
+      "compared": 17,
+      "fields": 68,
+      "projections": 68
+    },
+    "operation/draft-neutral": {
+      "compared": 44,
+      "fields": 176,
+      "projections": 176
+    },
+    "operation/extrude-midplane": {
+      "compared": 57,
+      "fields": 456,
+      "projections": 456
+    },
+    "operation/extrude-thin": {
+      "compared": 60,
+      "fields": 1200,
+      "projections": 600
+    },
+    "operation/extrude-two-direction": {
+      "compared": 61,
+      "fields": 1220,
+      "projections": 610
+    },
+    "operation/fillet-constant": {
+      "compared": 17,
+      "fields": 85,
+      "projections": 85
+    },
+    "operation/mirror-body": {
+      "compared": 18,
+      "fields": 1080,
+      "projections": 72
+    },
+    "operation/revolve-midplane": {
+      "compared": 314,
+      "fields": 2198,
+      "projections": 2198
+    },
+    "operation/shell": {
+      "compared": 34,
+      "fields": 136,
+      "projections": 136
+    },
+    "revolve-two-direction": {
+      "compared": 318,
+      "fields": 5088,
+      "projections": 2544
+    },
+    "scale-body": {
+      "compared": 38,
+      "fields": 152,
+      "projections": 152
+    },
+    "switch/P03": {
+      "compared": 63,
+      "fields": 504,
+      "projections": 504
+    },
+    "switch/extrude-offset-start": {
+      "compared": 58,
+      "fields": 580,
+      "projections": 580
+    },
+    "switch/extrude-thin": {
+      "compared": 60,
+      "fields": 600,
+      "projections": 600
+    },
+    "switch/extrude-two-direction": {
+      "compared": 61,
+      "fields": 610,
+      "projections": 610
+    },
+    "switch/extrude-up-to": {
+      "compared": 49,
+      "fields": 343,
+      "projections": 343
+    },
+    "switch/fillet-constant": {
+      "compared": 17,
+      "fields": 85,
+      "projections": 85
+    }
+  },
+  "missing": [],
+  "native_acceptance": "not_established",
+  "operations": "e280500f923d6bdb0ea07573c9089ef136513c36251a27a9d5057811d362a725",
+  "progress_sha256": "97c6ac10670d2d0b70cb14cb1f5756359c2d0234ea9a565d94ee5c309b6ecacd",
+  "reader": "4a5b2156bb94a93b696080f55a1436f877cd62a3",
+  "receipt_roster_sha256": "5c30445d9d5c7c5d714387807c12b5ae71225cd707415a855993e7e36a60bcf3",
+  "recipes": 19,
+  "registry": "e9c654355dfce16889be8d3cd737c814896683322d245c0c90801246ea501386",
+  "revision": "3f419f27d311c01f1d2badd15f50f8b8199c75f3",
+  "status": "drained",
+  "unsupported": []
+}
