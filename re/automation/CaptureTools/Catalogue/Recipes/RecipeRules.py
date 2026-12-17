@@ -7,6 +7,7 @@
 # to you under it immediately and permanently.
 
 from math import isfinite
+from pathlib import PurePosixPath, PureWindowsPath
 import re
 
 from CaptureTools.Catalogue.Recipes.RecipeRegistry import KRecipeBuilders, KDocumentBuilders
@@ -138,12 +139,24 @@ def DocumentRules(CaseValue):
     for Name, Spec in Specs.items():
         if Spec["type"] == "document" and Parameters[Name]["value"] not in Prerequisites:
             Prerequisites.append(Parameters[Name]["value"].copy())
+    for Name, Spec in Specs.items():
+        if Spec["type"] == "document" and "edit" in Spec:
+            Edited = TypedValue(Name, Spec, Spec["edit"])
+            if Edited != Parameters[Name] and Edited["value"] not in Prerequisites:
+                Prerequisites.append(Edited["value"].copy())
     Supplied = CaseValue.get("prerequisites", Prerequisites)
     if not isinstance(Supplied, list) or len(Supplied) != len(Prerequisites):
         raise ValueError("document prerequisites do not match parameters")
     for Expected, Actual in zip(Prerequisites, Supplied):
         if not isinstance(Actual, dict) or set(Actual) not in (set(Expected), set(Expected) | {"file", "sha256"}) or any(Actual.get(Key) != Value for Key, Value in Expected.items()):
             raise ValueError("document prerequisites do not match parameters")
-        if "file" in Actual and (not isinstance(Actual["file"], str) or not Actual["file"] or not isinstance(Actual["sha256"], str) or not re.fullmatch(r"[0-9a-f]{64}", Actual["sha256"])):
-            raise ValueError("invalid resolved document prerequisite")
+        if "file" in Actual:
+            File = Actual["file"]
+            Digest = Actual["sha256"]
+            if (not isinstance(File, str) or not File or not isinstance(Digest, str)
+                or not re.fullmatch(r"[0-9a-f]{64}", Digest)
+                or PurePosixPath(File).is_absolute() or PureWindowsPath(File).is_absolute()
+                or PureWindowsPath(File).drive or ".." in PurePosixPath(File).parts
+                or ".." in PureWindowsPath(File).parts):
+                raise ValueError("invalid resolved document prerequisite")
     return {"recipe": CaseValue["recipe"], "document_kind": Kind, "parameters": Parameters, "prerequisites": Supplied, "options": {}}, Descriptor
