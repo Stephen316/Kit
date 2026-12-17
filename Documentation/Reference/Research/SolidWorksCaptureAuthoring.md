@@ -100,6 +100,8 @@ The [working tangent fixture bridge](../../Changes/Research/Inference/WorkingTan
 
 [Boss direction state](../../Changes/Research/Workers/SolidWorks/Extrusions/BossDirectionState.md) reads the native two-direction switch on a typed source owner and preserves the single-direction midplane mode.
 
+[Working start-offset reversal](../../Changes/Research/Inference/WorkingOffsetSwitch.md) records the typed start switch alongside the independently saved extrusion direction in a strict working read.
+
 For tied draft angles the discovery worker consults the retained operation
 reader. Inspect operation_field and reader_location alongside remaining
 candidates in edit_contrasts. [Projection evidence](../../Changes/Research/Workers/SolidWorks/Documents/RetainedEditProjection.md)
