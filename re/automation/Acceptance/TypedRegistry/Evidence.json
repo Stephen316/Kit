@@ -1,0 +1,75 @@
+{
+  "absolute_positions": [
+    16734,
+    16806,
+    17118
+  ],
+  "cases": 58,
+  "checkpoints": 58,
+  "counts": {
+    "compared": 58,
+    "fields": 1740,
+    "projections": 580
+  },
+  "depth_report_sha256": "79ac1af2ae64a2dd1e8cd2d59be770a92399481c8cd7b0d3b222bc307ac73c19",
+  "discovery_cases": 2,
+  "files": 580,
+  "native_acceptance": "not_established",
+  "native_calls": 0,
+  "offset_report_sha256": "93d4019a536fbb7e1ce54b36de740829ebc621292023db9b43ca182ec1ecf647",
+  "phases": {
+    "discovery": 20,
+    "independent": 560
+  },
+  "progress_sha256": "c3c17b979cf89830576d7de5548d2b3f4c5f1a8813f5b5607c8c8a8a721a6234",
+  "reader": "4a5b2156bb94a93b696080f55a1436f877cd62a3",
+  "receipts": "0f1d7b9174d2fec8b2cd57070754f749aacfea75df4bc71a2b717a1b07de4516",
+  "registry": "9b39fc7d70dcd953f593302c130bed12cf2bba0fbdce74cee88be6d72be83c70",
+  "revision": "e071cc555ab15d9ce2d710f5b4d920d055943a19",
+  "scope": "typed-offset-only",
+  "sources": {
+    "Run03": "d935da08f879a7132322c1ee9427d671728153a0996e713f3080bea0cab07aa1",
+    "Run04": "c6925b92d58729ee921ccac1814b762b70092118b5ccc0dbe16a4d9b15bca306",
+    "Run06": "6f00c21c9a318a5199888114e51d0f5b87f3f7014d28e73ae684315fe8a5d8cb",
+    "Run07": "fa2bf89bb94ee081e5122ceed16fe5fa8cd998add48968641dd290a2e46876f2",
+    "Run08": "489887ce2bfab891d6fe696bce15e5429aa10aa6a218bcea2deebeca274459b0",
+    "Run09": "b49134aaf9af96332f9f730039b16a94966b533f1a2681286c551e048c2dd93b",
+    "Run10": "5f518f98a9de4f0a0754071c76b7178d419793ee041cf6fa22141da0656abe2f",
+    "Run11": "6a8f49dbaf3010093914fd01a593f538c4000c4142e72aa417fa944fadc81acd",
+    "Run12": "c6d5fb98c286f458e3537ba9d4bbfb06461e487bf0a3d3e0fc62053f5e2e83c9",
+    "Run13": "41b704b2ad638cb2bd5b271ee4b28801034e0434a5f2073a5dd1f76abcccc336",
+    "Run14": "36b2c186da1d8636303c255c33c5ed80cc653e75fa6662e63dfaa29900e5f15d",
+    "Run15": "83bf2cb99eb84c44da4426bab03b8c5de59180b0c93db6299b65b698e4d56cfa",
+    "Run17": "48f6a6d582d73624fcd32ce14e53fa03c2ec99a80e1f982b7a7c6c32c476fa27",
+    "Run18": "ec79d0be5997a86d94d1e816f8ed3b4395f87f22ef4def08e0301e45663c6131",
+    "Run19": "464c9ddf39524f4ac55923744acd246eeb75993fae0e686aea0dfe04c87c9ca5",
+    "Run20": "e6b9e72d67bc3dd5a76da23cc3b67c1d06735391eb5424d70d3f7fe48f268691",
+    "Run21": "6a1f3ec663756b8053de3a5b0f36ff3211658276f222af8305cab8c3888bc556",
+    "Run22": "b6d2dcd74d7fa937fd7e7d4b8c419730356ca7b85f28794f1cf5443372895a5c",
+    "Run23": "67233bb78ec27d2aa2fa05ced10a257a74eef517eb0adb200895eb72bc0541a3",
+    "Run24": "09ee6d6cf1d452b12184ef2dca064b2c0e0596cefb499465bffa1092ba35c91a",
+    "Run25": "f6f29a173363f9a535b75678fb7e5587b6032be3b69eef59f7f6c04128decd5a",
+    "Run26": "09233d5afd91c4b98f886bf52ac46618c3e80c6b78fd24577ad5e35aa0637c71",
+    "Run27": "3da88031529cb6bbb4773ec918695378b9e03c0406e28cb0ff05f2bcd48d3c93",
+    "Run28": "3018dbe57420c1566080193489eaa03d415a1beb17c45b3b4a476a59896293c2",
+    "Run29": "6bff384401a7e2aba06c9ea7d583373c9aa5047f1b25c24c9fb4eaf362c59ec2",
+    "Run30": "9a22dfaaf55d89e2c1f13f61dc8e27193610a4159c92690ef457912f5c7b14b8",
+    "Run31": "abea6961b2a6159ff995ffa7499ad38130f26e1655589a5b46071311913fe80e",
+    "Run32": "6cda4e7e3e168d3d6c0e43aed7803fce8a60ecceaf56814253075287a572785b",
+    "Run33": "1227f210378e7efd5c0ec868495ceb3e07600f50ccbbfd52e7e7326456e92d7b",
+    "Run34": "73c192ca0b1bd8b51c96d10dfebb0cf40f41b1fb3c424f16d9f86a06a3a72e4e",
+    "Run35": "0c0c98ff679557c11ae8a0df657e405f26827148796d8e5fe8dcc9222a9cb510",
+    "Run36": "44e642cf22151349e464e28495658cb1568456fb1a7d960a0bc8a8c72d693c54",
+    "Run37": "56b1d78b9f19c18c84eb454c8c01fc512d1e086e3beef9b3ad48b509b2dee607"
+  },
+  "task": "A08b-AutoResolve-TypedRegistry",
+  "typed_offset": {
+    "reader": "e6f0959f93286507dbe687a89ccab652448fb58b",
+    "rule": "a9f8cda4c049916a5e7722e46417c6f533fc147db791483f55de4108c90f0b34"
+  },
+  "unsupported_registry_recipes": [
+    "P03",
+    "P04",
+    "extrude-up-to"
+  ]
+}

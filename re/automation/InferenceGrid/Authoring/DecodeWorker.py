@@ -61,22 +61,36 @@ def RunDecode(SessionPath, ResultPath=None):
                     raise ValueError(
                         "replay job differs from its sealed capture bundle"
                     )
-        Sources = ReadNative(SessionPath, PacketValue)
+        parts, reopened = None, {}
+        if "assembly.report" in PacketValue["inputs"]:
+            from InferenceGrid.Authoring.AssemblyInputs import AssemblyInputs
+            if JobValue["options"]["application"] != "solidworks":
+                raise ValueError("assembly dependencies require SOLIDWORKS")
+            assembly_packet = dict(PacketValue, inputs={k: v for k, v in PacketValue["inputs"].items() if k != "native.report"})
+            Sources, parts, reopened = AssemblyInputs(SessionPath, assembly_packet)
+        else:
+            Sources = ReadNative(SessionPath, PacketValue)
+        from InferenceGrid.Authoring.EditDifferentials import CollectRecords, CompareRecords, BoundCase
+        from InferenceGrid.Authoring.EditContrasts import RULE
+        pool = {}
         NativeEvidence = ReadNativeEvidence(SessionPath, PacketValue, Sources)
         Cache = DecodeCache(Path(__file__).resolve().parents[4], Recovery)
         RecordsValue, Artifacts = [], {}
         for IndexValue, (NameValue, Content) in enumerate(sorted(Sources.items())):
-            ReportValue, Neutral = Cache.decode(
-                Content,
-                JobValue["options"]["application"],
-                NameValue,
-                NativeEvidence.get(NameValue),
-                {
-                    "job": JobValue["id"],
-                    "fingerprint": PacketValue["fingerprint"],
-                    "file": NameValue,
-                },
-            )
+            if parts is not None or NameValue.lower().endswith((".sldasm", ".slddrw")):
+                ReportValue, Neutral = DecodeCapture(
+                    Content, JobValue["options"]["application"], NameValue,
+                    NativeEvidence.get(NameValue), parts=parts,
+                    components=reopened[NameValue]["components"] if parts is not None else None,
+                )
+            else:
+                ReportValue, Neutral = Cache.decode(
+                    Content, JobValue["options"]["application"], NameValue,
+                    NativeEvidence.get(NameValue),
+                    {"job": JobValue["id"], "fingerprint": PacketValue["fingerprint"], "file": NameValue},
+                )
+            if JobValue["options"]["application"] == "solidworks" and JobValue["rule_version"] == RULE:
+                CollectRecords(pool, ReportValue, Neutral)
             RecordsValue.append(ReportValue)
             if Neutral is not None:
                 Relative = f"Neutral{IndexValue}.json"
@@ -110,6 +124,12 @@ def RunDecode(SessionPath, ResultPath=None):
                     "sha256": sha256(RawValue).hexdigest(),
                     "size_bytes": len(RawValue),
                 }
+        differentials = []
+        if pool:
+            from InferenceGrid.Authoring.ProjectEdits import ProjectDraft
+            differentials = list(CompareRecords(pool, BoundCase(SessionPath, PacketValue)))
+            for row in differentials:
+                ProjectDraft(row, pool[row["recipe"]], Sources)
         Cache.check()
         write_private(
             SessionPath / "result.json" if ResultPath is None else ResultPath,
@@ -123,6 +143,7 @@ def RunDecode(SessionPath, ResultPath=None):
                         else "decode_unresolved"
                     ),
                     "samples": RecordsValue,
+                    **({"edit_differentials": differentials} if pool else {}),
                     "execution": Execution,
                     "portable_complete": False,
                     "failure_cache": Cache.stats,

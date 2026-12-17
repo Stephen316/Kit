@@ -2342,3 +2342,258 @@ and [gotcha](../../Gotchas/Research/Supervisor/Investigator/SparseRuntimeFingerp
 ## ResearchStackUnion
 
 Owner: Codex. Status: In Progress. Scope: integrate pinned PRs #536, #538, #539, #540, #541, #543, #545, #548, #554, #557 and #561 without changing their individual feature owners or acceptance exits. Dependencies: source histories and current main. Delivery: [PR #600](https://github.com/TryUniCAD/Kit/pull/600). Exit: verified inclusive replacement, source supersession with traceability, current-head CI and configured review; native qualification remains separate. After source-head and ancestry readback, all eleven source PRs were closed unmerged as superseded by PR #600; their branches and original task evidence remain intact. Seven identified project records retain the replacement and closure readback without changing native status. Project relationships for #536, #543, #554 and #561 remain unverified; their original PR bodies and these owning records retain the exact replacement and unfinished exits. [Integration record](../../Changes/Research/Integration/ResearchStackUnion.md).
+## A08b-EvidenceRefill
+
+Status is checking. Stephen316 / Codex owns the bounded SOLIDWORKS refill selector on
+`codex/catalogue-evidence-refill`, project item `PVTI_lADOFJcHKs4BtfoKzhSB0zk`
+(In Progress). Delivery [PR #616](https://github.com/TryUniCAD/Kit/pull/616). Dependencies are the pinned catalogue,
+existing controller, retained case identities and owner-controlled native host.
+Exit requires reproducible admission of unseen bounded cases, exclusion of
+repeated native rejection without successful counterevidence, and exhaustion
+without padding or relaunch. Reader semantics and native qualification remain
+separate open requirements.
+
+Use the [bounded selector and offline check](../../Changes/Research/Supervisor/Catalogue/Scheduling/EvidenceRefill.md)
+for this guard. Job totals cannot authorize another case after the recipe grid is exhausted.
+
+## A08b-RetainedFirst
+
+Status is active. Stephen316 / Codex owns replay and automatic capture admission
+on `codex/retained-first`, project item `PVTI_lADOFJcHKs4BtfoKzhSDbbY`
+verified In Progress. Delivery [PR #624](https://github.com/TryUniCAD/Kit/pull/624). Builds on [PR #616](https://github.com/TryUniCAD/Kit/pull/616)
+and requires original controller receipts and sealed plans. Exit requires
+coverage of all available retained families, changed-input refusal and
+a demonstrated stop before the next unstarted repeat cohort. Existing
+supervisors keep ownership of launched work. The
+[retained replay guide](../../Changes/Research/Supervisor/Catalogue/Scheduling/RetainedFirst.md)
+describes the separate investigation and qualification steps.
+
+Stephen316 / Codex owns the [default retained cycle](../../Changes/Research/Supervisor/Catalogue/Scheduling/DefaultRetainedCycle.md)
+on `codex/default-retained-cycle` under the same In Progress item. It depends
+on #636 and the strict #632 verifier. Exit requires resuming without repeats
+and measured readback under the existing capture holds. Qualification remains open.
+
+Stephen316 / Codex owns A08b-OperationFields on `codex/closed-research-cycle`
+under this same In Progress item. Depends on #639, the #630 native owner
+and the isolated integrated reader. Across 318 retained two-direction revolve
+cases only height varied at baseline. The existing edits vary one angle at
+a time. Freeze the dimension order before testing a new crossed pair where
+the second angle exceeds the first. This distinguishes positional binding
+from magnitude order. Admit at most one fresh case, stop after one result
+or refusal and keep all other capture holds. Exit requires independent
+agreement with the reopened operation on disjoint cases and a refused
+swapped mapping. No native conversion qualification is implied.
+
+The square-profile crossed-angle attempt stopped during baseline authoring
+because a profile binding was not driving. Its owner exited before any save.
+A single revised challenge reuses a retained, independently reopened non-square
+profile height and changes both angles. It tests the same positional mapping
+with the accidental equal-length constraint removed. Preserve the refusal,
+do not repeat either request and stop after this separate comparison.
+
+## A08b-AutonomousResearch
+
+Stephen316 / Codex owns `codex/autonomous-research` on In Progress item
+`PVTI_lADOFJcHKs4BtfoKzhSDbbY`. It extends #640 and the #630 native owner.
+The 314 midplane revolve cases vary height at a 90 degree baseline. Their
+single-angle edits do not distinguish full precision from two-decimal
+display recovery on a different starting angle. Test a non-square profile
+at 73.1234 degrees. Only after a confirmed gain, test the two-direction
+mapping beyond the 318 retained cases and the earlier crossed profile.
+Use distinct angles that round to the same display to falsify label-only
+binding. Stop each discriminator after one attempt. A refusal cannot fund
+another capture. Keep Run37 holds, admission receipts and prior failures.
+Exit requires independent comparisons, unseen-case rule validation and an
+unchanged-input stop. Research projections alone cannot qualify conversion.
+
+[Supervised research](../../Changes/Research/Supervisor/Catalogue/Scheduling/AutonomousResearch.md)
+verified both challenges across 15 saves. Re-entry made zero captures.
+Move and scale projections matched 268 independent files. Draft repair
+uses the withdrawn case and all retained controls. Production remains open.
+
+## A08b-AdaptiveControls
+
+Stephen316 / Codex owns `codex/adaptive-controls` on In Progress item
+`PVTI_lADOFJcHKs4BtfoKzhSDbbY` after #641. Retain all Run37 holds.
+Investigate lost offset-start precision and learn the circular sketch
+driver from reopened simple holes. The 314 and 318 retained revolve cases,
+crossed controls and both fractional challenges leave the major arc
+indistinguishable from a folded minor arc. Generate one greater-than-pi
+test per untested direction from the verified fractional controls.
+Require the reopened angle and its owned read to agree. Stop on refusal
+or after all three fields, with no second attempt per control. Exit needs
+independent measurements and unchanged-input suppression.
+
+[Adaptive controls](../../Changes/Research/Supervisor/Catalogue/Scheduling/AdaptiveControls.md)
+passed 23 new native saves, 80 non-training hole reads and 580 offset-start
+file checks. Default startup preserved the capture claims. P01 through P04
+remain under measurement. Mirror and up-to target identity remain open.
+
+## A08b-AutoResolve
+
+Stephen316 / Codex owns `codex/auto-resolve` on In Progress item
+`PVTI_lADOFJcHKs4BtfoKzhSDbbY` after #642. Resolve withdrawn dimensions,
+infer operation switches, and recheck candidates against independent files.
+The earlier major-arc and display controls leave both revolve directions
+numerically distinct. Inspect retained baselines and edits first. Only if
+they lack an exactly equal pair and the previous gain revalidates, admit
+one equal pair and edit each direction independently. Require two distinct
+owned offsets, native values and rejection of swapped bindings. Stop on
+any refusal, prior admission or verified outcome. Retain all other holds.
+Exit requires independent holdouts, automatic withdrawal on contradiction,
+and an unchanged-input stop. Production qualification stays separate.
+
+### A08b-AutoResolve evidence
+
+[Automatic resolution](../../Changes/Research/Supervisor/Catalogue/Scheduling/AutomaticResolution.md)
+ran on `cdbd03e0d`. Both dimension holds cleared. Eight equal-angle
+saves and 24 previous controls passed. The second launch kept six claims.
+Tangent propagation and offset reversal still require discriminating
+evidence. Recipe coverage, native qualification and production deployment
+remain open. Delivery branch is `codex/auto-resolve` above #642.
+
+### SW-AUTO-PIPELINE
+
+Codex owns the combined branch `codex/sw-unified-discovery` above #702,
+including #693, #743, #661, #660 and #662. [Integration evidence](../../Changes/Research/Workers/SolidWorks/Documents/UnifiedDiscoveryValidation.md)
+records the version 2 exposure gate. Twelve rules remain held. Exit requires
+independent qualification and complete part and assembly acceptance.
+
+Codex owns unattended recipe selection, capture refill, inference and
+independent qualification on top of [#643](https://github.com/TryUniCAD/Kit/pull/643).
+[Recipe discovery](https://github.com/TryUniCAD/Kit/pull/644) supplies executable
+cases for supported builders. Branch `codex/sw-auto-integration` adds
+[challenge readback](../../Changes/Research/Supervisor/Catalogue/Scheduling/ChallengeReadback.md).
+Keep this work in progress until fresh independent cases pass the pinned
+readers and all remaining unsupported scopes have executable coverage.
+
+[Retained registry reads](../../Changes/Research/Supervisor/Catalogue/Scheduling/RetainedRegistryReads.md)
+apply the registered rules across retained saves under SW-AUTO-PIPELINE.
+A projection is an individual field comparison. Complete semantic coverage
+and independent qualification remain open.
+
+[Retained operation reads](../../Changes/Research/Supervisor/Catalogue/Scheduling/RetainedOperationReads.md)
+include active field plans and fillet and draft repairs. Check the unsupported
+recipe list alongside the held results before using any count.
+
+### A08b-SwitchChallengeAuthoring
+
+Stephen316 / Codex owns [PR #647](https://github.com/TryUniCAD/Kit/pull/647)
+on `codex/sw-auto-refill`, stacked on #643,
+under the same In Progress item `PVTI_lADOFJcHKs4BtfoKzhSDbbY`.
+Scope: expose the existing typed fillet tangent variant and independent signed
+offset/direction controls through ProgressCapture, with offline process planning.
+Dependencies: #643, reviewed recipe builders, pinned source and the existing owner guards.
+No native resource is claimed. Native calls and supervisor changes are excluded.
+Exit: real preparation processes preserve independent controls and reject unsupported
+requests; current-head CI and configured review remain delivery gates.
+Native switch evidence, decoder promotion and production acceptance remain open.
+The [source-bound offline receipt](../../../re/automation/Acceptance/SwitchChallenge/Offline.json)
+records 16 passing process checks on Python 3.14.6: six switch cases and ten refusals.
+The pre-existing EvidenceRefill.py edit remains outside this delivery.
+
+[SW-AUTO-PIPELINE tangent readback](../../Changes/Research/Supervisor/Catalogue/Scheduling/TangentSwitchReadback.md)
+combines #646 and #647 with the retained comparison stack through #649.
+Offset reversal remains held by the Run37 scope restriction. Do not treat
+that restriction as a successful comparison.
+
+[Registered tangent readback](../../Changes/Research/Supervisor/Catalogue/Scheduling/RegisteredTangentReadback.md)
+extends SW-AUTO-PIPELINE after #651. Use the independent native operation
+measurement for every saved variation.
+
+## SW-AUTO-PIPELINE-MirrorBody
+
+Owner: Codex mirror worker on `codex/sw-auto-mirror`, above [PR #643](https://github.com/TryUniCAD/Kit/pull/643).
+Parent: `SW-AUTO-PIPELINE`, In Progress under the existing owner.
+Scope: offline source-only decoding of the 18 retained unmerged mirror-body cases selected by `ReplayRetained.Candidates`.
+Dependencies: the pinned FieldCycle SDK, immutable native receipts, prior exact-build mirror loader findings, and the isolated research grammar.
+Exit evidence: 72 deterministic archive comparisons, 17 held-out cases, source ownership checks, and altered-source refusal checks.
+[Task and delivery record](../../../re/automation/Acceptance/RetainedMirrorBody/Task.json) retains the current PR, evidence hashes, and synchronization limits.
+The [change entry](../../Changes/Research/Readers/SolidWorks/Mirror/RetainedMirrorBodyDecoder.md) describes the callable and actual verification.
+The broader mirror-family task and native conversion acceptance remain open.
+
+## SW-AUTO-PIPELINE retained comparison recovery
+
+Codex owns `codex/sw-replay-recovery` on top of #653 and #652.
+[Supervised registry replay](../../Changes/Research/Supervisor/Catalogue/Scheduling/SupervisedRegistryReplay.md)
+uses the pinned SDK and registered readers after capture settles. An isolated
+restart preserved the first 32 comparisons, reached 64 and refused altered
+evidence. The full retained roster, fresh native qualification and complete
+catalogue acceptance remain in progress. Assembly research reads are in
+[#654](https://github.com/TryUniCAD/Kit/pull/654).
+
+## SW-AUTO-PIPELINE independent native qualification
+
+In Progress under the pipeline owner on codex/sw-qualified-cohort above
+[#655](https://github.com/TryUniCAD/Kit/pull/655). Uses the frozen evidence
+gate from #650 and precision-preserving selection from #661. The
+[run record](../../Changes/Research/Supervisor/Catalogue/Scheduling/IndependentCohort.md)
+records the qualified subset. Exit requires fresh disjoint validation for
+every registered rule, automatic publication and complete source coverage.
+Held rules and assembly dependencies remain open.
+
+## SW-AUTO-PIPELINE supervised typed replay
+
+In Progress under the pipeline owner on codex/sw-integrated-typed-replay.
+Combines #664 and #667 above #666. The [measured replay](../../Changes/Research/Supervisor/Catalogue/Scheduling/SupervisedTypedReplay.md)
+reproduced all 2,698 original and typed comparisons. Exit still requires
+independent qualification for the eight held rules and full catalogue coverage.
+
+## SW-AUTO-PIPELINE mixed source supervision
+
+In Progress under the pipeline owner on codex/sw-mixed-supervision above
+#668 with the isolated #665 CLI reader and #667 part path.
+[Measured mixed run](../../Changes/Research/Supervisor/Catalogue/Scheduling/MixedAssemblyReads.md)
+covers five assembly documents and four part projections. Exit requires
+the missing turbo source, complete semantics, independent evidence and
+full catalogue acceptance.
+
+## SW-AUTO-PIPELINE part discovery
+
+In Progress under the pipeline owner on codex/sw-part-discovery above
+#669 with the #665 offline reader. The [measured roster](../../Changes/Research/Supervisor/Catalogue/Scheduling/PinnedPartDiscovery.md)
+covers all 58 pinned parts and 65 references from five assemblies.
+Exit still requires complete feature semantics, independent native
+qualification, missing dependencies and whole-document acceptance.
+## A08b-DisjointValidation
+
+### A08b-IndependentRefill
+
+Codex owns the offline integration child on `codex/sw-auto-independent-refill`
+above PR #650, including PR #644's recipe discovery implementation.
+`SW-AUTO-PIPELINE` item `PVTI_lADOFJcHKs4BtfoKzhSOnoE` was verified In Progress.
+Scope: select new disjoint executable authoring inputs for frozen learned rules,
+preserving exposure, failed validation slots, parked cohorts and existing allowances.
+Dependencies: #644, #650, the pinned native owner snapshot and its persistent exposure database.
+No vendor session or live guard is owned or changed by this child.
+Delivery: [PR #656](https://github.com/TryUniCAD/Kit/pull/656), targeting PR #650.
+Exit: replayable case files, repeated process equivalence, finite reservation exhaustion,
+failed-slot refusal, unchanged live inputs, current-head CI and actual configured approval.
+The [change entry](../../Changes/Research/Recipes/IndependentEvidenceRefill.md)
+records eight selected cases for four rules, eight held rules and a zero-case stop after 64 reserved cases.
+Fresh native capture, independent rule qualification and production conversion remain open.
+
+### Frozen validation scope
+
+Codex owns `codex/sw-disjoint-validation` above PR #643 for
+`SW-AUTO-PIPELINE`, whose native project status remains In Progress.
+Scope: freeze registered decoder rules and all prior exposure, then compare
+disjoint retained native cases with complete field and edit coverage.
+Dependencies: #643's registry, pinned clean worker/reader checkouts and
+accepted controller captures with fresh-process native measurements.
+No vendor session or live supervisor is owned by this child.
+Delivery: [PR #650](https://github.com/TryUniCAD/Kit/pull/650). Exit: revision-bound process verification,
+two disjoint native cases per qualified rule, current-head CI and actual
+configured approval. Missing independent evidence remains held; broader
+native conversion and programme completion remain open.
+See [disjoint rule validation](../../Changes/Research/Supervisor/Catalogue/Scheduling/DisjointRuleValidation.md).
+The [retained evidence](../../../re/automation/Acceptance/IndependentRules/RetainedEvidence.md)
+records 38,811 identities per worker and identical code-3 verifier outcomes.
+All 12 registered projections matched exposed native baselines; zero rules
+qualified independently. Two disjoint native cases per rule remain required.
+
+SW-AUTO-PIPELINE ? codex/sw-component-parity above #744 ? Assembly readback requires consistent active configurations and translation-only transforms. Native capture and independent qualification remain open.
+
+SW-AUTO-PIPELINE - codex/sw-unattended-fields above #745 - Prioritize one-command
+SOLIDWORKS automation first. The pinned corpus launcher and supervised field
+expansion keep partial results separate from completion. Eight rules remain held.

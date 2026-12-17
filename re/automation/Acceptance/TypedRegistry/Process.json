@@ -1,0 +1,14 @@
+{
+  "missing_pin": {
+    "exit": 1,
+    "reason": "typed reader requires exact revision"
+  },
+  "wrong_pin": {
+    "exit": 1,
+    "reason": "untrusted or changed revision"
+  },
+  "stale_resume": {
+    "exit": 1,
+    "reason": "stale retained replay"
+  }
+}

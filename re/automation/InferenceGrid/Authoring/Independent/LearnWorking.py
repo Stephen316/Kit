@@ -1,0 +1,108 @@
+# SPDX-License-Identifier: MIT
+"""Learn missing scalar bindings on demand using the independent evidence store."""
+import json, sqlite3, sys
+from contextlib import closing
+from hashlib import sha256
+from pathlib import Path
+from types import SimpleNamespace
+
+here = Path(__file__).resolve().parent
+sys.path[:0] = [str(here), str(here.parent), str(here.parents[2])]
+from QualifiedRead import LoadProof, CheckFrozen, ReadBytes, Candidates, Require, digest, CheckOwners, Project
+from MeasuredSource import FrozenSource, ConfirmSource
+from CaseEvidence import CaseEvidence
+from ExtendFields import Learn, Decode
+from functools import partial
+from WorkingOwner import WorkingMove
+from LearnAngles import LearnAngles, ProjectAngles
+from SelectQualified import Shape, Training
+from RetainedCycle import Publish, Clean, ROOT, Pin
+
+
+def Apply(spec, source, pin, home):
+    revision = Pin(ROOT)
+    Clean(ROOT, revision)
+    args = SimpleNamespace(source=source, baseline=spec["baseline"], validation=Path(spec["validation"]))
+    proof = ReadBytes(args.validation)
+    Require(sha256(proof).hexdigest()==spec["validation_sha256"], "changed validation")
+    report = json.loads(proof)
+    Require(report["baseline"]==args.baseline, "different learning baseline")
+    path = Path(spec["store"]).resolve(strict=True) / "Exposure.sqlite3"
+    with closing(sqlite3.connect(path.as_uri()+"?mode=ro", uri=True, isolation_level=None)) as db:
+        raw = ReadBytes(source)
+        Require(sha256(raw).hexdigest()==pin, "working input changed")
+        slots = [k for k,v in report["qualified"].items() if v["worker"] in ("learning","diameter","collision")]
+        Require(slots, "no independent scalar evidence")
+        record = LoadProof(db,args.baseline,slots[0])
+        settings = CheckFrozen(record)
+        sys.path.insert(0,str(Path(record["reader"])/"src"))
+        shape = Shape(raw)
+        guard = Path(record["supervisor"]).parent/"Status.json"
+        groups,_,_ = Candidates(json.loads(ReadBytes(guard)),None)
+        matches = []
+        for slot in slots:
+            build = spec["build"]
+            signatures,_ = Training(db,record,groups,slot,build)
+            if shape in signatures:
+                matches.append(slot)
+        Require(len(matches)==1, "no unique scalar training route")
+        slot = args.slot = matches[0]
+        item = LoadProof(db,args.baseline,slot)["registry"]["rules"][slot]
+        worker = item["worker"]
+        Require(slot in {"learning":("move-body","scale-body"),"diameter":("hole-simple",),
+                         "collision":("revolve-two-direction",)}[worker], "unsupported learner")
+        angles = worker == "collision"
+        decode = ProjectAngles if angles else partial(Decode, working_move=WorkingMove)
+        folder = home / digest([args.baseline, revision, slot, spec["validation_sha256"]])
+        folder.mkdir(parents=True,exist_ok=True)
+        with closing(sqlite3.connect(folder/"Owner.sqlite3",timeout=0)) as owner:
+            owner.execute("BEGIN EXCLUSIVE")
+            cache = folder/"Rule.json"
+            if cache.exists():
+                rule = json.loads(ReadBytes(cache))
+                state = "reused"
+            else:
+                rows = [r for g in groups.values() for r in g if r[2]["case"]["recipe"]==slot][:6]
+                cases = []
+                for row in rows:
+                    case = CaseEvidence(row)
+                    cases.append(case)
+                    CheckOwners(db,worker,[("training",case["tokens"])])
+                result = LearnAngles(cases,settings,slot,item,build) if angles else Learn(slot,rows,folder)
+                Require(result["status"]=="active",result.get("reason","insufficient controls"))
+                rule = result["rule"]
+                state = "learned"
+            Require(digest(rule)==item["rule"] and (rule["plan"] if angles else rule)["build"]==build, "candidate needs fresh independent evidence")
+            matches = [(case, file) for case in report["qualified"][slot]["evidence"]
+                       for file in case["files"] if file["source"] == pin]
+            if matches:
+                Require(len(matches)==1, "ambiguous validation source")
+                case, file = matches[0]
+                args.build = build
+                # Project reopens each checkpoint, verifies ownership and checks the measured build.
+                projection = Project(args,db)
+                Require(projection["fields"] == file["fields"], "different validation projection")
+                projection["measured_source"] = dict(checkpoint=file["checkpoint"],source=case["source"],
+                    native=file["native"],build=build,archive=pin,fields=sorted(projection["fields"]),
+                    exposure="validation_replay")
+            elif db.execute("SELECT 1 FROM exposure WHERE worker=? AND token=? AND owner='training'",
+                            (item["worker"],"archive:"+pin)).fetchone():
+                retained = FrozenSource(args,db)
+                args.build = retained[-1]["build"]
+                projection = Project(args,db)
+                ConfirmSource(args,db,retained,projection)
+            else:
+                candidate = decode(rule, raw, build)
+                Publish(folder/(pin+".proposal.json"), dict(source=pin, assumed_build=build,
+                        fields=candidate, status="held", reason="independent build identity required"))
+                raise ValueError("unverified source build, candidate retained for investigation")
+            Require(decode(rule,raw,args.build)==projection["fields"],"learned and registered fields differ")
+            Require(ReadBytes(args.validation)==proof and ReadBytes(source)==raw,"changed evidence")
+            if not cache.exists():
+                Publish(cache,rule)
+            return dict(projection, learning=state, shape=shape)
+
+
+if __name__=="__main__":
+    spec,source,pin,home,target=sys.argv[1:]
+    Publish(Path(target), Apply(json.loads(spec),Path(source),pin,Path(home)))

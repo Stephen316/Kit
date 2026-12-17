@@ -1,0 +1,102 @@
+{
+  "assemblies": [
+    {
+      "counts": {
+        "definitions": 12,
+        "documents": 5,
+        "instances": 119,
+        "mate_entities": 480,
+        "mate_groups": 0,
+        "mates": 240
+      },
+      "document": "8f9501c06a4d20804abd89f588cbcccd9df8614dd824457c371df5fac9269b46",
+      "native_acceptance": "not_established",
+      "portable_complete": false,
+      "receipt": "d3ee550d5182b49ba3dbba88f87a65beca0ea9a91572f4ad5fd2c158df933e76",
+      "source": "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/Cylinder Head Assy 1.SLDASM",
+      "unresolved": 707
+    },
+    {
+      "counts": {
+        "definitions": 3,
+        "documents": 2,
+        "instances": 2,
+        "mate_entities": 6,
+        "mate_groups": 0,
+        "mates": 3
+      },
+      "document": "a3a79c801bc50389650de9ffc4a4d3b32440705cffdf0eb21874d12fcd8eb892",
+      "native_acceptance": "not_established",
+      "portable_complete": false,
+      "receipt": "f08904e74e2ae66f9764b7409725e45dcfecf44cfea7f2cfba0917104e517207",
+      "source": "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/ENSAMBLAJE DE SEGURO DE ARBOL DE LEVAS.SLDASM",
+      "unresolved": 54
+    },
+    {
+      "counts": {
+        "definitions": 13,
+        "documents": 7,
+        "instances": 113,
+        "mate_entities": 288,
+        "mate_groups": 0,
+        "mates": 124
+      },
+      "document": "643bf1de60de613d3fc6ad8ef6421666b46c4b1f31bd44dd78290a36486e4a31",
+      "native_acceptance": "not_established",
+      "portable_complete": false,
+      "receipt": "89990b5f898e1bf57068098430233cf069ca0103476ddc31ec4bc0d0a632c234",
+      "source": "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/ENSAMBLE 3_IZQUIERDO.SLDASM",
+      "unresolved": 328
+    },
+    {
+      "counts": {
+        "definitions": 63,
+        "documents": 45,
+        "instances": 441,
+        "mate_entities": 1584,
+        "mate_groups": 0,
+        "mates": 772
+      },
+      "document": "2bb05e1f2d2f244bf8dd183e51eeb5ee3314ab63f9d2b5ff69e4232b586d6492",
+      "native_acceptance": "not_established",
+      "portable_complete": false,
+      "receipt": "b6bf44eefeaebf568d4e46f080b0bd390c497df583a25e022102ab6ee8ec319d",
+      "source": "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/Engine Assy KF EDIT 2.SLDASM",
+      "unresolved": 1323
+    },
+    {
+      "counts": {
+        "definitions": 13,
+        "documents": 11,
+        "instances": 30,
+        "mate_entities": 130,
+        "mate_groups": 0,
+        "mates": 65
+      },
+      "document": "29bd11c2dec7054f7b7353ab3b0819538c451d18d4ee7e32de45a7c60a0f17a6",
+      "native_acceptance": "not_established",
+      "portable_complete": false,
+      "receipt": "bba4105917c92c3d943aaad26e5aa7d45411b72e67da18b92eb806e15b189ac3",
+      "source": "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/Turbo Assy KF.SLDASM",
+      "unresolved": 214
+    }
+  ],
+  "field_reader": "2cdb98c367588b35ad4c211311c0bc1803bc4d95",
+  "field_receipts": {
+    "hole-simple": "7ff1e105104ca0141bbc9f9224aae44de514303a1f3103565a53931a6b017112",
+    "move-body": "15fbd4074e32bc431e88c132f932e91c871d1868ff395bf19c4566b630631321",
+    "revolve-two-direction": "32e59f967e8dbe5d30ebc1740f27b85d970ace7d74eb99ea44afcec3687184f6",
+    "scale-body": "4fe1eb18074abb13dfbfd5d29cc350c84a496b6294516c4badac4e5f808269d8"
+  },
+  "held": [
+    "ENSAMBLAJE DE MOTOR V8.SLDASM missing ENSAMBLAJE TURBO.SLDASM",
+    "changed part source digest"
+  ],
+  "manifest_sha256": "905b547f47e6b649b190bee11964067ce8dfa81ec8d43fd15e1c37f8d6eda05c",
+  "native_acceptance": "not_established",
+  "portable_complete": false,
+  "reader": "bc6cfe46627172514da0bace9fc6bd4f11e634d3",
+  "recovery_revision": "2432b411c9",
+  "supervisor": "0fe3ecc95078c5cdec609707f6a61a0cd53e28c7",
+  "validation_sha256": "2380e0a116ef65f4c251ea771564b8e3b07860abd95dcd049ca256802b2a06a5"
+}

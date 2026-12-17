@@ -29,7 +29,9 @@ public sealed partial class SolidWorksCapture
     static Dictionary<string, object> Configuration(string path)
     {
         var value=Json.Deserialize<Dictionary<string, object>>(File.ReadAllText(path));
-        Check(value != null && value.Count == 3 && value.ContainsKey("recipe")
+        Check(value != null, "Invalid configured authoring fields");
+        if (value.ContainsKey("document_kind")) { CheckDocumentConfiguration(value); return value; }
+        Check(value.Count == 3 && value.ContainsKey("recipe")
             && value.ContainsKey("parameters") && value.ContainsKey("options"), "Invalid configured authoring fields");
         var parameters=value["parameters"] as Dictionary<string, object>;
         var options=value["options"] as Dictionary<string, object>;
@@ -37,6 +39,12 @@ public sealed partial class SolidWorksCapture
         object programValue;
         if(options!=null && options.TryGetValue("program",out programValue)) {
             string written=value["recipe"] as string;
+            if(IsReferenceProgram(MapValue(programValue))) { CheckReferenceCase(value); return value; }
+            if(IsRelationProgram(MapValue(programValue))) { CheckRelationCase(value); return value; }
+            if(IsSketchProgram(MapValue(programValue))) {
+                CheckSketchCase(value);
+                return value;
+            }
             Check(new[]{"extrude-two-direction","extrude-midplane","extrude-offset-start","extrude-thin","extrude-up-to",
                 "revolve-two-direction","revolve-midplane","revolve-thin","revolve-cut","move-body","scale-body","fillet-constant","chamfer-angle-distance","hole-simple","shell","draft-neutral","mirror-body"}.Contains(written),"Unsupported written native recipe");
             Check(options.Count==4 && options.ContainsKey("basis") && options.ContainsKey("direction")
@@ -142,7 +150,7 @@ public sealed partial class SolidWorksCapture
         return value;
     }
 
-    public static void CheckConfigured(string path) { Configuration(path); }
+    public static void CheckConfigured(string path) { CheckPrerequisites(path); Configuration(path); }
 
     Dictionary<string, object> ConfiguredRecipe(string recipe)
     {
@@ -174,12 +182,16 @@ public sealed partial class SolidWorksCapture
             return;
         }
         Check(phase=="first" || phase=="second", "Configured authoring requires first or second phase");
+        CheckPrerequisites(configuration);
         var configured=Configuration(configuration);
+        bool document=configured.ContainsKey("document_kind");
+        if(document) Check(!DesktopRetain && !RoutineReadback, "Document fixtures require fresh owned processes");
         var owned=application as ISldWorks;
         Check(owned!=null && (DesktopRetain ? owned.GetDocumentCount()==DesktopRetained.Count : owned.GetDocumentCount()==0), "Configured authoring requires an empty owned application");
         var run=new SolidWorksCapture(owned,repo,output);
         run.StageProcessId=owned.GetProcessID();
         run.configuredCase=configured;
+        run.documentConfigurationPath=configuration;
         run.configuredParams=(Dictionary<string,object>)configured["parameters"];
         run.configuredOptions=(Dictionary<string,object>)configured["options"];
         string recipe=(string)configured["recipe"], pin=Hash(configuration);
@@ -196,15 +208,15 @@ public sealed partial class SolidWorksCapture
         Exception failure=null;
         run.MarkStage("preparation");
         try {
-            var specification=run.IsProgram()?null:run.ConfiguredRecipe(recipe);
+            var specification=(document || run.IsProgram())?null:run.ConfiguredRecipe(recipe);
             if(phase=="first") {
-                if(run.IsProgram()) run.ProgramFirst(); else run.First(specification);
+                if(document) run.DocumentFirst(); else if(run.IsProgram()) run.ProgramFirst(); else run.First(specification);
                 var first=Json.Deserialize<Dictionary<string,object>>(File.ReadAllText(firstPath));
                 first["configuration_sha256"]=pin;
                 first["configured_case"]=configured;
                 Write(firstPath,first);
             } else {
-                if(run.IsProgram()) run.ProgramSecond(); else run.Second(specification);
+                if(document) run.DocumentSecond(); else if(run.IsProgram()) run.ProgramSecond(); else run.Second(specification);
                 string measurements=Path.Combine(directory,"measurements.json"), receipt=Path.Combine(directory,"receipt.json");
                 var report=Json.Deserialize<Dictionary<string,object>>(File.ReadAllText(measurements));
                 report["configuration_sha256"]=pin;
@@ -215,7 +227,7 @@ public sealed partial class SolidWorksCapture
                     observed["document_reopen"]=observed["fresh_reopen"];
                     observed.Remove("fresh_reopen");
                 }
-                report["authoring_origin"]=run.IsProgram()?"Independently authored through typed native operations from the source pinned written recipe"
+                report["authoring_origin"]=document?"Independently authored through typed native document operations":run.IsProgram()?"Independently authored through typed native operations from the source pinned written recipe"
                     :"Independently authored through the SOLIDWORKS API from the configured paired recipe";
                 Write(measurements,report);
                 var received=Json.Deserialize<Dictionary<string,object>>(File.ReadAllText(receipt));
@@ -224,6 +236,7 @@ public sealed partial class SolidWorksCapture
                 Write(receipt,received);
             }
             Check(Hash(configuration)==pin, "Configured authoring input changed during execution");
+            CheckPrerequisites(configuration);
             completed=true;
         } catch(Exception error) {
             failure=error;

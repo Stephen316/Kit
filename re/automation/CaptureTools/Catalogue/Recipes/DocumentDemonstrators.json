@@ -1,0 +1,4 @@
+[
+  {"document_kind": "assembly", "case": {"recipe": "assembly-demonstrator"}},
+  {"document_kind": "drawing", "case": {"recipe": "drawing-demonstrator"}}
+]

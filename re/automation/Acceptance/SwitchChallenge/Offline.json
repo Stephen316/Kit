@@ -1,0 +1,36 @@
+{
+  "base_revision": "f336665b163eb1f28090d6436c1aa3c98e74cbe4",
+  "command": "python -B -m pytest -q tests/Research/Inference/Authoring/Progress",
+  "git_source_sha256": {
+    "re/automation/InferenceGrid/Authoring/ProgressCapture.py": "78f35715dcff69ac875ae9fe64251e42e7da5c2b2e03929a8b4d76b2858a9ead",
+    "tests/Research/Inference/Authoring/Progress/OffsetTests.py": "8ed2e18333330926c85d1371c585afcf926b19d0b654fa04cda2b8623657bd41",
+    "tests/Research/Inference/Authoring/Progress/RefusalTests.py": "bfc73a58bb07b2ab462d0c5a268814b70a95ff02f3d8940b80dd9e2f4afe8384",
+    "tests/Research/Inference/Authoring/Progress/TangentTests.py": "74a720d650774c1036c253cc33d8cbbac5a50bf631672878df8ce3ace11030e7",
+    "tests/Research/Inference/Authoring/RunProgress.py": "058cff9b961a228c10c3cb2bc9847494703fb9559315283f4b461009164a5f09"
+  },
+  "limits": [
+    "offline compiler and catalogue preparation only",
+    "native switch discrimination and production acceptance remain open"
+  ],
+  "python": "3.14.6",
+  "result": {
+    "cases": {
+      "fillet_states": 2,
+      "offset_sign_direction_pairs": 4,
+      "refused_requests": 10
+    },
+    "elapsed_seconds": 59.49,
+    "native_calls": 0,
+    "passed": 16
+  },
+  "schema_version": 1,
+  "source_comparison": "index and tested working bytes match after CRLF to LF normalization",
+  "task": "A08b-SwitchChallengeAuthoring",
+  "working_source_sha256": {
+    "re/automation/InferenceGrid/Authoring/ProgressCapture.py": "78f35715dcff69ac875ae9fe64251e42e7da5c2b2e03929a8b4d76b2858a9ead",
+    "tests/Research/Inference/Authoring/Progress/OffsetTests.py": "50bf34b5cd11b0eaab0c8e92e4aa548d174fe18b65f70a48b6b241be584c4618",
+    "tests/Research/Inference/Authoring/Progress/RefusalTests.py": "d6c4b41d6617c88e7a8d34754b4d88e5ca82d23e6a950a3701f494c825d92b27",
+    "tests/Research/Inference/Authoring/Progress/TangentTests.py": "0e8f1d9a27d93973b3e05090d2daa68bfdbbfee59d1d9da0b814b60db49734dc",
+    "tests/Research/Inference/Authoring/RunProgress.py": "058cff9b961a228c10c3cb2bc9847494703fb9559315283f4b461009164a5f09"
+  }
+}

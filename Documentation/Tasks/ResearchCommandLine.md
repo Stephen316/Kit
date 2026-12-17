@@ -49,6 +49,11 @@ Receipt attachment writes a separate bound receipt; the format's measured SDK pu
 
 ## Before you start
 
+For bounded standalone SOLIDWORKS sketches, use the
+[sketch capture builders](../Changes/Research/Builders/SolidWorksSketchCapture.md)
+through the existing feature catalogue planner in qualification mode.
+These builders require native authoring and reopen measurements before qualification.
+
 Install a CLI revision from its source checkout with `uv tool install .`.
 Use `uv tool install --python 3.14 .` when Fusion research is required.
 The launcher uses the interpreter running `kit` and does not silently select another environment.
@@ -108,6 +113,10 @@ Declare the actual geometry units. Use `--left-unit` and `--right-unit` instead 
 The command reads existing decoded JSON and reports every pair.
 It copies the first folder's original JSON to `NewComparison/unified/` for each pair that compares equal at zero tolerance with no unresolved issues.
 See the [comparison procedure](CompareDecodedDocuments.md) for pairing rules, reports and exit codes.
+
+The [SOLIDWORKS radial operand check](../Changes/Research/Readers/SolidWorks/Readback/RadialOperandEvidence.md)
+uses the typed circle binding to distinguish an interpreted operand from
+its retained raw token in offline reader evidence.
 
 ## Keep a reader alive across requests
 
@@ -882,3 +891,16 @@ Change only `controller_revision`; keep decoder source, native pins, evidence, l
 The controller retains earlier source proposals and the existing native owner.
 
 Progressive execution now has separate, source-pinned checkpoint publication and investigator admissions. `EncoderRoundTrip/ProgressiveEvidence.py` publishes verified discovery groups to the existing decoder pool before a whole native batch finishes. `EncoderRoundTrip/InvestigationFeed.py` preflights the bounded caught-property guard and admits only a new semantic question to `InvestigationPool`; it preserves the original repair proposal, consent and cumulative ledger. `replay_rejection` exposes allowlisted guard facts only after unchanged neutral replay and independently verified discovery capture. Equivalent custody snapshots reuse one retry reservation. See [checkpoint publication](../Changes/Research/Investigator/ProgressiveCheckpointEvidence.md), [guard acquisition](../Changes/Research/Investigator/FirstGuardDiagnostics.md), and [independent pool](../Changes/Research/Investigator/IndependentInvestigationPool.md). These are research workflow contracts, not CAD format acceptance.
+## Inspect retained mirror-body source fields
+
+Use the [retained mirror decoder](../Changes/Research/Readers/SolidWorks/Mirror/RetainedMirrorBodyDecoder.md) for the bounded offline body-mirror recipe.
+Its research callable follows the source body's atom ownership and the actual datum reference.
+The separate verifier compares all 18 retained cases through the existing receipt and bundle checks.
+Native conversion acceptance remains unestablished.
+
+## Qualification-only sketch relations
+
+Select the [16 written relation cases](../../re/automation/Acceptance/RelationCapture/Cases.json) through `--authoring-cases` with `--capture-mode qualification --authoring-grid baseline`.
+Use `--prepare-only` for offline planning. Native execution requires the existing owner's authorized host.
+The [relation capture entry](../Changes/Research/Builders/SolidWorksRelationCapture.md) describes native operand and solved-geometry verification.
+These fixtures have no exposed driving parameters. Native authoring and reopened observations remain unqualified until controlled capture completes.

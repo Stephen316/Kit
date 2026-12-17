@@ -14,6 +14,9 @@ from CaptureTools.Catalogue.SolidWorks.ValidateSolid import ValidateSolid
 # every saved edit and variant needs an independently measured native reopen
 def CheckSolidReads(CaseValue, Observed):
     CaseValue = ValidateSolid(CaseValue)
+    if CaseValue.get("document_kind", "part") != "part":
+        from CaptureTools.Catalogue.SolidWorks.CheckDocumentReads import CheckDocumentReads
+        return CheckDocumentReads(CaseValue, Observed)
     if "program" in CaseValue["options"]:
         return CheckProgramReads(CaseValue, Observed)
     RecipeKey = CaseValue["recipe"]

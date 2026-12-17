@@ -1,0 +1,33 @@
+{
+  "confidence": "confirmed for retained recipe only",
+  "integer_array_module_sha256": "74b975941f288d9244c7968fb7bc7963ec15a56a20bc78d569df7ae6e1efc798",
+  "model_build": "34.4.1.1011",
+  "model_module_sha256": "2201734ebe0106efde5a93e306067b4b5e2fdb0ba70bf38ce9a59242b283cb99",
+  "native_calls": 0,
+  "prior_findings_sha256": "d63fedb254e0377c84cc89cfa2435720c00d3e5ca9af8ff69996e251b24a3543",
+  "private_artifact_sha256": {
+    "AtomScript.log": "e0c3e62241ecbe8fd10d2591dbe154767a3f0d72052ee1277172ffc025b10843",
+    "MfcScript.log": "68d6be91d09c6c4d91633483fb2e8f9d24d34f39a6d87fe049260fefe058a0af",
+    "MirrorBaseProbe.java": "ed36ebfbf24c95b4a2bf5e74aed8519a67a4c9cfc835f5676b913ac64634dd7d",
+    "MirrorMfcProbe.java": "17805d20b0a590fad8cc2d7f48461d428562b70fe44a458fbd941959346089b6",
+    "NamesBScript.log": "576cc5067994903f6f3ccbb68f7ce0cb665c4da955024ba24ddf101d5d8fd4dd",
+    "OwnersBScript.log": "ebb711f21145f7707290e0546b8fe9a58db8965f3534fddf438819218d85eb95",
+    "PlaneSerializeScript.log": "49fcdb407c910c72a0ec7a7d15a3939b0fafa432d31aef08696f78fdac4791a5",
+    "Private3b761050.c": "d57a764b4ff7fb7490c47452c97169f14d72858038eb1d27de43267feb88074d",
+    "Private4b284c50.c": "d7b04fdb5fa4fe58f0f68fd3757f51546937903c015af999eccfac7aa8b55eac",
+    "Private4b2899d0.c": "3574d557788a0c64974ff3dbe2b5617962899d6a2c667ff3d8c6a8f382e3477d",
+    "Private4b3957e0.c": "fbf4b541b7aabb8b7509be28af33d30127087515ad027c945b105d18cc108872",
+    "Private4b3957f0.c": "482a757911dac7fdd61e89c68886820978a6c5f289c24c5954d85ab3394dd6ff",
+    "Private4bb0a3b0.c": "8338c0620d21d563d574b6e9b1beed002d25e0a735ccf696824ba16a7e9a6ba4",
+    "Private4bb0c750.c": "4c8eafe9bfb8f6b64ffc8b9d9ac8ac96fbb7594e452774f6cb1f6e4ff21019ad",
+    "Private4bba5da0.c": "7665098974c22cce835d596751c78445e502ef9161a2207032ae7bdc3c431497",
+    "Private4bce9450.c": "0b09cce3d37616607e348c63e6b75d98c5de457f0c2f27489825275602f1f64e",
+    "Private4bce9ba0.c": "1c6206da7225aef0297c0c77b86688d34bc06f01f11a0117c8b777713bb72353",
+    "Private4bceabc0.c": "8f02783d3db99db986e56f41fd7d29018adaa480906952deb6a5b5e0d63cf67f",
+    "Private4c271fa0.c": "606118d17a2f057757af91a00a7b900d0fdc426d6bf8eba63f0d47804ffe8338",
+    "Private4c3055a0.c": "8732130d3d8e532f25c2e4da11eb88009972b3e243360b17f46a38d1bc3ee529"
+  },
+  "rea_cli": "offline npm cache missing ENOENT; exact-build retained Ghidra used",
+  "tool": "Ghidra 12.1.2",
+  "vendor_listings_distributed": false
+}

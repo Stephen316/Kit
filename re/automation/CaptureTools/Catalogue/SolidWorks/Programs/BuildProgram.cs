@@ -15,10 +15,17 @@ public sealed partial class SolidWorksCapture
 {
     IModelDoc2 BuildProgram(Dictionary<string,object> Program,string BasisName,bool Reverse)
     {
+        if(IsReferenceProgram(Program)) return BuildReference(ReferenceProgramCase(Program));
         var Document=(IModelDoc2)app.INewDocument2(template,0,0,0);
         Check(Document!=null,"Create typed recipe part");
         try {
             Units(Document,5);
+            if(IsRelationProgram(Program)) { RelationBuild(Document,Program); Rebuild(Document); return Document; }
+            if(IsSketchProgram(Program)) {
+                SketchBuild(Document,Program);
+                Rebuild(Document);
+                return Document;
+            }
             var Operation=MapValue(Program["operation"]);
             bool Revolving=TextValue(Operation,"kind")=="revolve";
             if(Program["seed"]!=null) ProgramSeed(Document,MapValue(Program["seed"]),Revolving?"XY":BasisName);

@@ -7,7 +7,15 @@
 # to you under it immediately and permanently.
 
 # reviewed descriptors bind written identities to reusable typed operations and explicit native controls
+from CaptureTools.Catalogue.Recipes.SketchRegistry import KSketchBuilders
+
+from CaptureTools.Catalogue.Recipes.RelationRegistry import KRelationBuilders
+from CaptureTools.Catalogue.Recipes.ReferenceRegistry import KReferenceBuilders
+
 KRecipeBuilders = {
+    **KReferenceBuilders,
+    **KRelationBuilders,
+    **KSketchBuilders,
     "mirror-body": {'applications': ('solidworks',), 'modes': ('qualification',), 'profile': 'rectangle', 'operation': 'mirror_body', 'extent': 'mirror_plane', 'effect': 'adds', 'seed': 'block', 'defaults': {'seed_width_mm': 40}, 'units': {'seed_width_mm': 'mm'}, 'domains': {'seed_width_mm': (32, 48)}, 'native_fields': {'seed_width_mm': ('SeedProfile', 'seed_width_mm')}, 'basis': ('XY',), 'direction': (1,), 'supported_variants': ('units-inch',), 'unsupported_variants': ('merge-result', 'feature-mirror', 'other-planes'), 'written_edit': None, 'written_recipe_sha256': '717a00e18847828fa737ab061aa261ce53f3789d392134e4499369c5f08f52f7'},
 
     "draft-neutral": {'applications': ('solidworks',),
@@ -463,5 +471,27 @@ KRecipeBuilders = {
         "unsupported_variants": (),
         "written_edit": None,
         "written_recipe_sha256": "490c2cbed4d109944a3c9fc8b11769c5ed2ffd03ec0917e16930b5269b563410",
+    },
+}
+
+# These research fixtures exercise document references without adding catalogue routes.
+KDocumentBuilders = {
+    "assembly-demonstrator": {
+        "document_kind": "assembly",
+        "parameters": {
+            "first_component": {"type": "document", "role": "component", "kind": "part", "default": {"recipe": "P03", "case": "127a95ceb3d5a43d", "role": "component", "kind": "part"}, "edit": {"recipe": "extrude-thin", "case": "29c1e59beb3cb368", "role": "component", "kind": "part"}},
+            "second_component": {"type": "document", "role": "component", "kind": "part", "default": {"recipe": "extrude-midplane", "case": "71a85157bb787e35", "role": "component", "kind": "part"}},
+            "offset_mm": {"type": "real", "default": 50, "domain": [1, 1000], "edit": 60},
+        },
+    },
+    "drawing-demonstrator": {
+        "document_kind": "drawing",
+        "parameters": {
+            "model": {"type": "document", "role": "model", "kind": "part", "default": {"recipe": "P03", "case": "127a95ceb3d5a43d", "role": "model", "kind": "part"}, "edit": {"recipe": "extrude-midplane", "case": "71a85157bb787e35", "role": "model", "kind": "part"}},
+            "sheet_name": {"type": "text", "default": "Sheet1", "edit": "Sheet2"},
+            "orientation": {"type": "enum", "choices": ["third_angle", "first_angle"], "default": "third_angle", "edit": "first_angle"},
+            "show_hidden": {"type": "boolean", "default": False, "edit": True},
+            "scale": {"type": "integer", "default": 1, "domain": [1, 10], "edit": 2},
+        },
     },
 }

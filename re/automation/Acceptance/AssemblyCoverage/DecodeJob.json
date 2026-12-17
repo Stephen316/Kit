@@ -1,0 +1,57 @@
+{
+  "config": "2efaebb9ac53737f9d5ca68fca88cb39a58902c1954d124991822c06a76758b4",
+  "documents": {
+    "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/CUBIERTA DE SOPORTE DE ARBOL DE LEVAS.SLDPRT": {
+      "directory": "Part-46d45a2153bb18e3621d6ec09e67f77bfeba1c9e8a149db69592e0d41ce47cf6/First",
+      "sha256": {
+        "document.json": "58afa14d338fac48fea8449e8677a80390650199e53368d88d33810781d7af67",
+        "receipt.json": "97096a0835cd3f1d7686ba023f8e516435c36498b77a9df6ecebd2bc6b629292"
+      },
+      "unresolved": 196
+    },
+    "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/ENSAMBLAJE DE SEGURO DE ARBOL DE LEVAS.SLDASM": {
+      "directory": "Assembly-03ab89ad8b19905075cb43b9c886436da0d61d079a2c9a67bfaa38d8d8bee82b",
+      "sha256": {
+        "document.json": "db0036d6cf14a3e8f423e4317d88dd289a5c120d5de579617015db6ece19a1b6",
+        "receipt.json": "c122a4eead5de283bc2564f71130aa04fe0f81494adc661352cd5470f7600281"
+      },
+      "unresolved": 54
+    },
+    "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/SOPORTE DE ARBOL DE LEVAS.SLDPRT": {
+      "directory": "Part-8a5c503ff85674c1aa4b2f79ed319cdaf67b47408d9732e7c65293f5e6556c2d/First",
+      "sha256": {
+        "document.json": "54638aad499c2d56b5104448e12fcecb917827b688df62c8400624f4926636ee",
+        "receipt.json": "3b9fa1a172a0b71c431a633d07967058f649640aa89c416a9826fef4ab986980"
+      },
+      "unresolved": 333
+    }
+  },
+  "exit_codes": [
+    3,
+    3
+  ],
+  "holds": {
+    "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/CUBIERTA DE SOPORTE DE ARBOL DE LEVAS.SLDPRT": "196 unresolved reader findings",
+    "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/ENSAMBLAJE DE SEGURO DE ARBOL DE LEVAS.SLDASM": "54 unresolved reader findings",
+    "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/SOPORTE DE ARBOL DE LEVAS.SLDPRT": "333 unresolved reader findings"
+  },
+  "implementation": "bafd9d1297a2a901e4b179645404be1a0c8733af",
+  "initial_and_resume_sha256": "0e238c4fb2e19ddd5b02c82d2cf8d1a811932cf74c57a1aee4ff1477bd3b1461",
+  "manifest": "905b547f47e6b649b190bee11964067ce8dfa81ec8d43fd15e1c37f8d6eda05c",
+  "matched_links": 2,
+  "native_acceptance": "not_established",
+  "negative": [
+    "snapshot",
+    "manifest",
+    "reader revision",
+    "unknown source",
+    "second document mutation during collection"
+  ],
+  "reader": "9a69314af94f9a928fee8829eb5d3a48f636e751",
+  "reports": {
+    "ComponentChecks.json": "df1171ceb913f817532a84ba032a0443575cffea40eabce7a96c0fea22e7abd3",
+    "Dependencies.json": "b5c16981dc63ed563491c16fb85bfac453fcb667f26d1f193bf09a4f228cdce8",
+    "Parts.json": "69ad6b1dd5e99c8ec119e8f438bd2313086fe1937359ed96f25f51b49576c8fd"
+  },
+  "snapshot": "4a0bdd64abbba8659c31f9ebca841cb93c6e5f2c7ee7912316c593f4e1d96f8a"
+}

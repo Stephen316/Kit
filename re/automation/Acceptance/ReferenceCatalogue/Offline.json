@@ -1,0 +1,152 @@
+{
+  "schema_version": 1,
+  "task": "SW-AUTO-PIPELINE-References",
+  "owner": "Codex implementation child",
+  "parent_task_status": "In Progress per delegation",
+  "parent_owns": [
+    "live oracle",
+    "project cards",
+    "shared register"
+  ],
+  "source_revision": "fcee1cbcda06532c1e9e7c0b8ea10e44d9b0c332",
+  "base_revision": "86073ce86a36dc50adfc8b1dd278d0114c0eb061",
+  "delivery_pr": "https://github.com/TryUniCAD/Kit/pull/660",
+  "python_version": "3.14.6",
+  "interop_build": "34.4.1.1011",
+  "interop_sha256": "423c0fd109006a13700a7b4703b56200ccde38552c96c327af371921408d7477",
+  "native_executed": false,
+  "native_qualification": false,
+  "decode_qualified": false,
+  "conversion_qualified": false,
+  "merge_group_acceptance": "not_run",
+  "process_report": {
+    "path": "ProcessReport.xml",
+    "tests": 33,
+    "failures": 0,
+    "skipped": 0,
+    "seconds": 109.86
+  },
+  "source_pin_checks": {
+    "status": "passed",
+    "tests": 5,
+    "failures": 0,
+    "skipped": 0,
+    "seconds": 213.58,
+    "report": "SourceReport.xml",
+    "working_bytes": "exact committed LF bytes",
+    "checked_code_revision": "fcee1cbcda06532c1e9e7c0b8ea10e44d9b0c332"
+  },
+  "initial_source_pin_failure": {
+    "tests": 5,
+    "reason": "task written CRLF bytes differed from committed LF bytes",
+    "source_code_changed": false,
+    "resolution": "replace task local bytes only when LF normalization exactly matches committed blob"
+  },
+  "source_pins": [
+    {
+      "path": "re/automation/CaptureTools/Catalogue/Recipes/ExpectedRecipe.py",
+      "sha256": "7312fde86ffc0be81f34c64969f105629d9586103e6b62e0a346f605d6a526de"
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/Recipes/RecipeProgram.py",
+      "sha256": "6af6707d84226cba2fe494d35808d9484660914ed4ecbf51318afd113cb58f9c"
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/Recipes/RecipeRegistry.py",
+      "sha256": "0e473479a915707e842cbedb3cba550b013b3b93ef1ed5719f0211ff277908bc"
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/Recipes/ReferenceProgram.py",
+      "sha256": "3e9dbe7c41f9b6c8b6e09c9e2164cf4f79877550f46e52b8d905158690b3e1c4"
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/Recipes/ReferenceRegistry.py",
+      "sha256": "bf14d5ec0caf07f9e97059e048924a6081c5b0b9bc2593930cd93ca8313bd014"
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/SolidWorks/CheckProgramShape.py",
+      "sha256": "338e99dfae190e297ecd318d581b7c32f6e898464cb3c8227ef1b5e6329d3515"
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/SolidWorks/ConfiguredCapture.cs",
+      "sha256": "5637eb6b1269aa1457cc67444e418fbd0f62d0897fc2026949ee5f4d857c883d"
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/BuildProgram.cs",
+      "sha256": "2b14587e5736531dd2ed343dc8fa0d652b6d2887a4c9517ce14f89a3d6641515"
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/ProgramData.cs",
+      "sha256": "e997e65e23c1feb4e89cea5405fd16ab46938075300dece81475244d1e47dd91"
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/ProgramEdit.cs",
+      "sha256": "c05db71f9e27b9c25ea75ec59584326e3b479f9c1f7c0668574550f47de28c6a"
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/ProgramMeasure.cs",
+      "sha256": "12864cc96fc58e895ad600de088522c0c6a151fd3587f1715438051a1a079b03"
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/ReferenceContract.cs",
+      "sha256": "dd636ead3c928f28397018df3351a1902e3c8a1d0d90bcd28322b28499ffa521"
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/ReferenceEdit.cs",
+      "sha256": "00dc70892b0698e5e7858ad5590d36ddf55ab3247c0731f88ef14e2b7707c5e3"
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/ReferenceMeasure.cs",
+      "sha256": "764d7d66a99b11e41f04c70dffdea3e57fb165361acc3b227926950c40d1c0e5"
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/SolidWorks/Reference/CheckReference.py",
+      "sha256": "87e89834633f0ae3ea8c480c2cb8b0667d364e8ac43d61cc520fab03b631d124"
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/SolidWorks/Reference/ReferenceBuild.cs",
+      "sha256": "b9d4ac21434eb5da8be4d4876c700b1e338b9e3edcb5ed26abfaf07548c4dc04"
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/SolidWorks/Reference/ReferenceProbe.py",
+      "sha256": "e2ac57f940e8f7b341a0ae3e50c731f8f4960441aaccc791957637f4dbcc2bd4"
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/SolidWorks/RunSolidWorks.ps1",
+      "sha256": "ea6eaebdbeeda1e036f53d7ef3b5959e72550bdbb28a5b4c515f6c8eb8d4a79e"
+    },
+    {
+      "path": "tests/Research/Inference/Authoring/Recipes/Reference/ReferenceGuardTests.py",
+      "sha256": "4fcb35a316570fe72a4bfd16309e356d535f4d5bf3b92929bee3189152c085e3"
+    },
+    {
+      "path": "tests/Research/Inference/Authoring/Recipes/Reference/ReferenceHostTests.py",
+      "sha256": "c2c90e71166cf07483caca498e65065b1c6cb7d372ef1f225c4557b83ff6de63"
+    },
+    {
+      "path": "tests/Research/Inference/Authoring/Recipes/Reference/ReferencePlanTests.py",
+      "sha256": "2d716bd852bf1845c165c4212b5e9d81e07b4ac9ff7073aa3a741cc9323c3eff"
+    },
+    {
+      "path": "tests/Research/Inference/Authoring/Recipes/Reference/ReferenceReadTests.py",
+      "sha256": "2cc95846c894a286609214be9ab1dd886be02ee40b78cb76bc9681b974592b46"
+    },
+    {
+      "path": "tests/Research/Inference/Authoring/Recipes/Reference/ReferenceTargets.py",
+      "sha256": "4b4bfe854cbf22d4d0abb3b3996b84444885ea8fa7068b25ae40af3189929d8f"
+    },
+    {
+      "path": "tests/Research/Inference/Authoring/Recipes/RegistryProcessTests.py",
+      "sha256": "572b23a796e4067ec9b0543aee93b37b35014fc6222f0810b99a9b1612b8e43b"
+    }
+  ],
+  "limits": [
+    "ref-com remains unavailable due documented IRefPoint failure",
+    "fixed written block and cylinder seeds",
+    "qualification mode only",
+    "positive offset domain only",
+    "other written variations remain unsupported"
+  ],
+  "exit_condition": "offline compiler process and source integrity evidence plus published scoped PR; native acceptance and parent programme remain open",
+  "total_final_checks": 38
+}

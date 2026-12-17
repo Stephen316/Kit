@@ -1,0 +1,178 @@
+# SPDX-License-Identifier: LicenseRef-PolyForm-Strict-1.0.0
+# SPDX-FileCopyrightText: Copyright (c) 2026 Odin Glynn-Martin, Stephen Harcourt, James Harcourt
+#
+# This SPDX license identifier and copyright notice must not be
+# removed, altered, or obscured. Doing so is a material breach of
+# the PolyForm Strict License 1.0.0 and voids all licenses granted
+# to you under it immediately and permanently.
+
+from math import isclose, isfinite
+
+from CaptureTools.Catalogue.Recipes.SketchGeometry import SketchGeometry
+
+
+def Near(Actual, Expected):
+    return (
+        type(Actual) in (int, float)
+        and isfinite(Actual)
+        and isclose(Actual, Expected, rel_tol=1e-9, abs_tol=1e-6)
+    )
+
+
+def VectorNear(Actual, Expected):
+    return (
+        isinstance(Actual, list)
+        and len(Actual) == len(Expected)
+        and all(Near(A, B) for A, B in zip(Actual, Expected))
+    )
+
+
+def MatchEntity(Actual, Expected):
+    if (
+        Actual["kind"] != Expected["kind"]
+        or Actual["construction"] is not Expected["construction"]
+        or not Near(Actual["length_mm"], Expected["length_mm"])
+    ):
+        return False
+    if Expected["kind"] == "line":
+        return (
+            VectorNear(Actual["start_mm"], Expected["start_mm"])
+            and VectorNear(Actual["end_mm"], Expected["end_mm"])
+        ) or (
+            VectorNear(Actual["end_mm"], Expected["start_mm"])
+            and VectorNear(Actual["start_mm"], Expected["end_mm"])
+        )
+    if not VectorNear(Actual["center_mm"], Expected["center_mm"]) or not Near(
+        Actual["radius_mm"], Expected["radius_mm"]
+    ):
+        return False
+    if Expected["kind"] == "circle":
+        return True
+    return (
+        VectorNear(Actual["start_mm"], Expected["start_mm"])
+        and VectorNear(Actual["end_mm"], Expected["end_mm"])
+    ) or (
+        VectorNear(Actual["end_mm"], Expected["start_mm"])
+        and VectorNear(Actual["start_mm"], Expected["end_mm"])
+    )
+
+
+def CheckSketch(CaseValue, Observed):
+    Expected = SketchGeometry(CaseValue["recipe"], CaseValue["parameters"])
+    if (
+        Observed["body_count"] != 0
+        or Observed["surface_body_count"] != 0
+        or Observed["volume_mm3"] is not None
+        or Observed["center_of_mass_mm"] is not None
+    ):
+        raise ValueError("standalone sketch unexpectedly contains bodies or mass")
+    Features = Observed["feature_tree"]
+    Names = [Feature["name"] for Feature in Features]
+    if len(Names) != len(set(Names)) or not {
+        "Origin",
+        "Front Plane",
+        "Top Plane",
+        "Right Plane",
+        "RecipeProfile",
+    } <= set(Names):
+        raise ValueError("standalone sketch lacks its native document owners")
+    if any(
+        Feature["suppressed"] is not False
+        or Feature["error_code"] != 0
+        or Feature["warning"] is not False
+        for Feature in Features
+    ):
+        raise ValueError("standalone sketch has native feature diagnostics")
+    if len(Observed["sketches"]) != 1:
+        raise ValueError("standalone sketch owner is ambiguous")
+    Sketch = Observed["sketches"][0]
+    if (
+        Sketch["name"] != "RecipeProfile"
+        or Sketch["support_name"] != "Front Plane"
+        or Sketch["fully_defined"] is not True
+        or Sketch["constraint_status"] != 3
+    ):
+        raise ValueError("standalone sketch support or constraint state differs")
+    if (
+        Sketch["region_count"] != Expected["region_count"]
+        or (Expected["area_mm2"] is None and Sketch["section_area_mm2"] is not None)
+        or (
+            Expected["area_mm2"] is not None
+            and not Near(Sketch["section_area_mm2"], Expected["area_mm2"])
+        )
+    ):
+        raise ValueError("standalone sketch profile regions or area differ")
+    Remaining = list(Sketch["entities"])
+    for Entity in Expected["entities"]:
+        Matches = [
+            Index
+            for Index, Actual in enumerate(Remaining)
+            if MatchEntity(Actual, Entity)
+        ]
+        if len(Matches) != 1:
+            raise ValueError("standalone sketch geometry differs or repeats")
+        Remaining.pop(Matches[0])
+    if Remaining:
+        raise ValueError("standalone sketch contains unexpected geometry")
+    if Expected["points_mm"]:
+        if len(Sketch["points_mm"]) != len(Expected["points_mm"]) or not all(
+            any(VectorNear(Point, Actual) for Actual in Sketch["points_mm"])
+            for Point in Expected["points_mm"]
+        ):
+            raise ValueError("standalone sketch point positions differ")
+    if not Sketch["relations"] or any(
+        not Relation["entities"] for Relation in Sketch["relations"]
+    ):
+        raise ValueError("standalone sketch lacks native relation operands")
+    Types = [Relation["type"] for Relation in Sketch["relations"]]
+    Required = {
+        "line": {2, 9, 17},
+        "midpoint-line": {4, 12},
+        "centerpoint-arc": {9, 25, 26},
+        "tangent-arc": {6, 9, 17, 25},
+    }.get(CaseValue["recipe"], set())
+    if not Required <= set(Types):
+        raise ValueError("standalone sketch lost a required native geometric relation")
+    if (
+        not CaseValue["parameters"]
+        and CaseValue["recipe"] != "tangent-arc"
+        and Types.count(17) != len(Expected["entities"])
+    ):
+        raise ValueError("fixed written geometry lost its native fixing constraints")
+    if CaseValue["recipe"] == "tangent-arc":
+        SegmentIds = [Entity["id"] for Entity in Sketch["entities"]]
+        Tangencies = [
+            Relation for Relation in Sketch["relations"] if Relation["type"] == 6
+        ]
+        if len(Tangencies) != 1 or sorted(
+            [
+                Entity["id"]
+                for Entity in Tangencies[0]["entities"]
+                if "segment_type" in Entity
+            ]
+        ) != sorted(SegmentIds):
+            raise ValueError("tangent relation does not own the authored line and arc")
+    Bindings = Observed["parameter_bindings"]
+    if set(Bindings) != set(CaseValue["parameters"]):
+        raise ValueError("standalone sketch driving dimension roster differs")
+    Owner = next(Feature for Feature in Features if Feature["name"] == "RecipeProfile")
+    for Name, Value in CaseValue["parameters"].items():
+        Binding = Bindings[Name]
+        Drivers = [
+            Dimension for Dimension in Owner["dimensions"] if Dimension["name"] == Name
+        ]
+        if (
+            Binding["owner"] != "RecipeProfile"
+            or Binding["field"] != "profile." + Name
+            or Binding["driven_state"] != 2
+            or not Near(Binding["value"], Value)
+            or len(Drivers) != 1
+            or Drivers[0]["driven_state"] != 2
+            or not Near(Drivers[0]["system_value"] * 1000, Value)
+            or Drivers[0]["full_name"] != Binding["full_name"]
+        ):
+            raise ValueError("standalone sketch lost an owned driving dimension")
+    if Observed["units_code"] != (
+        3 if CaseValue["options"]["variant"] == "units-inch" else 5
+    ):
+        raise ValueError("standalone sketch display units differ")

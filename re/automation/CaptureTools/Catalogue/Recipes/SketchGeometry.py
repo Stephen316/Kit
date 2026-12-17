@@ -1,0 +1,103 @@
+# SPDX-License-Identifier: LicenseRef-PolyForm-Strict-1.0.0
+# SPDX-FileCopyrightText: Copyright (c) 2026 Odin Glynn-Martin, Stephen Harcourt, James Harcourt
+#
+# This SPDX license identifier and copyright notice must not be
+# removed, altered, or obscured. Doing so is a material breach of
+# the PolyForm Strict License 1.0.0 and voids all licenses granted
+# to you under it immediately and permanently.
+
+from math import cos, sin, pi, dist
+
+
+def SketchGeometry(Recipe, Params):
+    Entities = []
+
+    def Line(Start, End, Construction=False):
+        Entities.append(
+            dict(
+                kind="line",
+                start_mm=[*Start, 0],
+                end_mm=[*End, 0],
+                construction=Construction,
+                length_mm=dist(Start, End),
+            )
+        )
+
+    def Chain(Points, Closed=False):
+        for First, Second in zip(Points, Points[1:] + (Points[:1] if Closed else [])):
+            Line(First, Second)
+
+    def Arc(Center, Start, End, Radius, Sweep, Circle=False):
+        Entities.append(
+            dict(
+                kind="circle" if Circle else "arc",
+                center_mm=[*Center, 0],
+                start_mm=[*Start, 0],
+                end_mm=[*End, 0],
+                radius_mm=Radius,
+                construction=False,
+                length_mm=Radius * Sweep,
+            )
+        )
+
+    Area, Regions = None, 0
+    Points = []
+    if Recipe == "line":
+        Length = Params["length_mm"]
+        Line((0, 0), (0.6 * Length, 0.8 * Length))
+        Line((0, 0), (10, 0), True)
+    elif Recipe == "midpoint-line":
+        Length = Params["length_mm"]
+        Line((-Length / 2, 0), (Length / 2, 0))
+    elif Recipe == "sketch-point":
+        Points = [[Params["x_mm"], Params["y_mm"], 0]]
+    elif Recipe == "centerline":
+        Line((0, -10), (0, 10), True)
+    elif Recipe == "sketch-open":
+        Chain([(0, 0), (20, 0), (20, 10), (30, 10)])
+    elif Recipe == "sketch-closed":
+        Chain([(0, 0), (30, 0), (30, 10), (10, 10), (10, 20), (0, 20)], True)
+        Area, Regions = 400, 1
+    elif Recipe == "sketch-multi":
+        for Left in (0, 20):
+            Chain([(Left, 0), (Left + 10, 0), (Left + 10, 10), (Left, 10)], True)
+        Area, Regions = 200, 2
+    elif Recipe == "sketch-construction":
+        Chain([(0, 0), (20, 0), (20, 10), (0, 10)], True)
+        Line((0, 0), (20, 10), True)
+        Area, Regions = 200, 1
+    elif Recipe == "three-point-corner-rectangle":
+        Chain([(0, 0), (24, 18), (18, 26), (-6, 8)], True)
+        Area, Regions = 300, 1
+    elif Recipe == "three-point-center-rectangle":
+        Along, Across = (15 * cos(pi / 6), 15 * sin(pi / 6)), (
+            -5 * sin(pi / 6),
+            5 * cos(pi / 6),
+        )
+        Chain(
+            [
+                (A * Along[0] + B * Across[0], A * Along[1] + B * Across[1])
+                for A, B in ((-1, -1), (1, -1), (1, 1), (-1, 1))
+            ],
+            True,
+        )
+        Area, Regions = 300, 1
+    elif Recipe == "parallelogram":
+        Chain([(0, 0), (30, 0), (40, 20), (10, 20)], True)
+        Area, Regions = 600, 1
+    elif Recipe == "perimeter-circle":
+        Arc((0, 0), (10, 0), (10, 0), 10, 2 * pi, True)
+        Area, Regions = 100 * pi, 1
+    elif Recipe == "centerpoint-arc":
+        Radius = Params["radius_mm"]
+        Arc((0, 0), (Radius, 0), (0, Radius), Radius, pi / 2)
+    elif Recipe == "three-point-arc":
+        Arc((0, 0), (-10, 0), (10, 0), 10, pi)
+    elif Recipe == "tangent-arc":
+        Line((0, 0), (20, 0))
+        Arc((20, 10), (20, 0), (30, 10), 10, pi / 2)
+    else:
+        raise ValueError("unbound sketch geometry recipe")
+    return dict(
+        entities=Entities, points_mm=Points, area_mm2=Area, region_count=Regions
+    )

@@ -1,0 +1,134 @@
+{
+  "assemblies": {
+    "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/Cylinder Head Assy 1.SLDASM": {
+      "matched": 11,
+      "missing": [],
+      "published": true,
+      "receipt": "4a8ece605cb323728bdb6c36e7d0c334ad405434d257c98721b17c24431b3d2f",
+      "root": 2,
+      "total": 11
+    },
+    "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/ENSAMBLAJE DE MOTOR V8.SLDASM": {
+      "missing": [
+        {
+          "configuration": "B18.2.3.2M - Formed hex screw, M6 x 1.0 x 12 --12WN",
+          "id": 363,
+          "kind": "PART",
+          "name": "formed hex screw_am.sldprt",
+          "source": null
+        },
+        {
+          "configuration": "ISO 4015 - M8 x 30 x 22-N",
+          "id": 380,
+          "kind": "PART",
+          "name": "hex bolt gradeb_iso.sldprt",
+          "source": null
+        },
+        {
+          "configuration": "Predeterminado",
+          "id": 334,
+          "kind": "ASSEMBLY",
+          "name": "ENSAMBLAJE TURBO.SLDASM",
+          "source": null
+        },
+        {
+          "configuration": "Predeterminado",
+          "id": 456,
+          "kind": "PART",
+          "name": "TORNILLO CABEZA HEXAGONAL_ENGRANE DE ARBOL DE LEVAS.SLDPRT",
+          "source": null
+        },
+        {
+          "configuration": "Predeterminado",
+          "id": 462,
+          "kind": "PART",
+          "name": "TORNILLO CABEZA HEXAGONAL_ENGRANE DE ARBOL DE CIG\u00dcE\u00d1AL.SLDPRT",
+          "source": null
+        },
+        {
+          "configuration": "Predeterminado",
+          "id": 485,
+          "kind": "PART",
+          "name": "RECOLECTOR DE GASES DE ESCAPE.SLDPRT",
+          "source": null
+        }
+      ],
+      "published": false,
+      "reason": "assembly reader refused source, see Assembly-35400e986bef107b41416425ca8de25d217ed5a5b07f745e9807ac1b49c61b22.log",
+      "root": 2,
+      "total": 55
+    },
+    "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/ENSAMBLAJE DE SEGURO DE ARBOL DE LEVAS.SLDASM": {
+      "matched": 2,
+      "missing": [],
+      "published": true,
+      "receipt": "c122a4eead5de283bc2564f71130aa04fe0f81494adc661352cd5470f7600281",
+      "root": 2,
+      "total": 2
+    },
+    "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/ENSAMBLE 3_IZQUIERDO.SLDASM": {
+      "matched": 12,
+      "missing": [],
+      "published": true,
+      "receipt": "596784a802ada7843a619d9678012b12a36d05e45cf6f026d120ef39e57af3d6",
+      "root": 2,
+      "total": 12
+    },
+    "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/Engine Assy KF EDIT 2.SLDASM": {
+      "matched": 61,
+      "missing": [
+        {
+          "configuration": "ISO 4015 - M8 x 30 x 22-N",
+          "id": 471,
+          "kind": "PART",
+          "name": "hex bolt gradeb_iso.sldprt",
+          "source": null
+        }
+      ],
+      "published": true,
+      "receipt": "8ced8376d000f179d03cf0c3b0f07b5236bdb606c6415dc01bbe7af6bcbc6088",
+      "root": 2,
+      "total": 62
+    },
+    "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/Turbo Assy KF.SLDASM": {
+      "matched": 11,
+      "missing": [
+        {
+          "configuration": "ISO 4015 - M8 x 30 x 22-N",
+          "id": 37,
+          "kind": "PART",
+          "name": "hex bolt gradeb_iso.sldprt",
+          "source": null
+        }
+      ],
+      "published": true,
+      "receipt": "243e7956c5c0d7a9dcfb875463a31e5cb77776e84fd0da987451a05bafa7940f",
+      "root": 2,
+      "total": 12
+    }
+  },
+  "audit_revision": "8451067e89d27645b7489c3e7c70b6d8c57bdb3d",
+  "config": "4549cf7baa9a3ae2fc1dc85e4302f7f292916c445cd8fa14dedb13d02db3ab5b",
+  "counts": {
+    "available_unpublished": 49,
+    "definitions": 154,
+    "held": 1,
+    "matched": 97,
+    "missing": 8
+  },
+  "manifest": "905b547f47e6b649b190bee11964067ce8dfa81ec8d43fd15e1c37f8d6eda05c",
+  "native_acceptance": "not_established",
+  "portable_complete": false,
+  "revision": "9a69314af94f9a928fee8829eb5d3a48f636e751",
+  "sha256": "ac2aaa19fa460fb479ceb15b7d14db794dc96341291810a0f932a7aae7b7be9b",
+  "smoke": {
+    "counts": {
+      "available_unpublished": 49,
+      "definitions": 57,
+      "held": 1,
+      "matched": 2,
+      "missing": 6
+    },
+    "sha256": "70fe49b567f1c110ab22be87af293e0b12a7c81cdf9b757c016c7773e679f5bf"
+  }
+}

@@ -36,6 +36,24 @@ def ReadOverrides(CasePath, Catalogues, ModeValue):
     if CasePath is None:
         return None
     RecordValue = read_record(CasePath)
+    if type(RecordValue.get("schema_version")) is int and RecordValue["schema_version"] == 2:
+        from InferenceGrid.Authoring.DocumentJobs import DocumentSamples
+        from CaptureTools.Catalogue.Recipes.RecipeRegistry import KRecipeBuilders
+        names = RecordValue.get("document_demonstrators")
+        if (set(RecordValue) != {"schema_version", "document_demonstrators"}
+                or ModeValue != "discovery" or set(Catalogues) != {"solidworks"}
+                or not isinstance(names, list) or not 1 <= len(names) <= 2
+                or any(name not in ("assembly", "drawing") for name in names)
+                or len(set(names)) != len(names)):
+            raise ValueError("invalid SOLIDWORKS discovery document request")
+        selections = DocumentSamples([{"recipe": name + "-demonstrator"} for name in sorted(names)])
+        for selection in selections.values():
+            case = selection["case"]
+            recipe = case["recipe"]
+            if (case.get("document_kind", "part") == "part" and recipe not in KRecipeModes[ModeValue]
+                    and ModeValue not in KRecipeBuilders.get(recipe, {}).get("modes", ())):
+                raise ValueError("reserved prerequisite recipe")
+        return list(selections.values())
     if (
         set(RecordValue) != {"schema_version", "cases"}
         or type(RecordValue["schema_version"]) is not int
@@ -50,7 +68,7 @@ def ReadOverrides(CasePath, Catalogues, ModeValue):
         if (
             not isinstance(CaseValue, dict)
             or not {"application", "feature"} <= set(CaseValue)
-            or set(CaseValue) - {"application", "feature", "parameters", "options"}
+            or set(CaseValue) - {"application", "feature", "parameters", "options", "document_kind"}
         ):
             raise ValueError("invalid catalogue authoring case fields")
         Application = CaseValue["application"]
@@ -79,9 +97,13 @@ def MakeCase(Application, FeatureKey, Overrides, ModeValue, *, Required=False):
 
         Inputs = {
             "recipe": Written["id"],
+            **({"document_kind": Overrides["document_kind"]} if "document_kind" in Overrides else {}),
             "parameters": Overrides.get("parameters", {}),
             "options": Overrides.get("options", {}),
         }
+        if Application == "fusion" and "document_kind" in Inputs:
+            if Inputs.pop("document_kind") != "part":
+                raise ValueError("recipe input refused: Fusion recipes require part document kind")
         CaseValue = (
             NormalizeCase(Application, Inputs)
             if Application == "fusion"
@@ -98,6 +120,8 @@ def MakeCase(Application, FeatureKey, Overrides, ModeValue, *, Required=False):
                 "feature has no executable authoring recipe in the selected capture mode"
             )
         return None
+    if Overrides.get("document_kind", "part") != "part":
+        raise ValueError("recipe input refused: paired recipes require part document kind")
     CaseValue = NormalizeCase(
         Application,
         {

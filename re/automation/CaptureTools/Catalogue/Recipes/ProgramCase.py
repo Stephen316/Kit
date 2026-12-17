@@ -12,9 +12,9 @@ from CaptureTools.Catalogue.Recipes.CompileRecipe import CompileRecipe
 # editing a case must discard the old derived program and recompute every geometry witness
 def ProgramCase(CaseValue, Parameters=None, Options=None):
     if Parameters is not None and not isinstance(Parameters, dict):
-        raise ValueError("recipe edit parameters must be a record")
+        raise ValueError("recipe input refused: edit parameters must be a record")
     if Options is not None and not isinstance(Options, dict):
-        raise ValueError("recipe edit options must be a record")
+        raise ValueError("recipe input refused: edit options must be a record")
     Controls = {
         Key: Value
         for Key, Value in CaseValue.get("options", {}).items()
@@ -23,6 +23,7 @@ def ProgramCase(CaseValue, Parameters=None, Options=None):
     return CompileRecipe(
         {
             "recipe": CaseValue["recipe"],
+            **({"document_kind": CaseValue["document_kind"]} if "document_kind" in CaseValue else {}),
             "parameters": {**CaseValue.get("parameters", {}), **(Parameters or {})},
             "options": {**Controls, **(Options or {})},
         }

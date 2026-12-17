@@ -1,0 +1,55 @@
+{
+  "baseline": "45bb1e41f156d262972dc761d37b8bd7bea0671f01c5b7372670aadec123fc93",
+  "build": "34.4.1",
+  "coverage_sha256": "beacae4e09463610f6f1cbec71718db9566e1d0300a50cc60293484e0fa06431",
+  "held": [],
+  "native_acceptance": "not_established",
+  "portable_complete": false,
+  "revision": "d622b2c627bbcb29d7598b09da57549a2ad3d789",
+  "unqualified": [
+    "P03",
+    "P04",
+    "extrude-offset-start",
+    "switch/P03",
+    "switch/extrude-offset-start",
+    "switch/extrude-thin",
+    "switch/extrude-two-direction",
+    "switch/extrude-up-to"
+  ],
+  "report_sha256": "9b2d59d95e6271b58ada304c94caf6263f3f05e43c22a226f678156088c40b77",
+  "slots": {
+    "hole-simple": {
+      "saves": 85,
+      "checkpoints": 17,
+      "fields": {
+        "diameter_m": 85
+      },
+      "sha256": "eb13e5cee8e3dbadff74854b5ef5d88e19373b3e88369e0fe83f7520563a9533"
+    },
+    "move-body": {
+      "saves": 124,
+      "checkpoints": 31,
+      "fields": {
+        "translation_x_m": 124
+      },
+      "sha256": "a7f6d4f3ec60d55f100a1ac22afd5733a4f443fee5ba2d531b5ba862c20ce2f1"
+    },
+    "revolve-two-direction": {
+      "saves": 2544,
+      "checkpoints": 318,
+      "fields": {
+        "angle1_rad": 2544,
+        "angle2_rad": 2544
+      },
+      "sha256": "7e159b79d0e8ec832bec27c4c55c593298a9320ef2edad8580b2d396714f75c2"
+    },
+    "scale-body": {
+      "saves": 152,
+      "checkpoints": 38,
+      "fields": {
+        "factor": 152
+      },
+      "sha256": "809fadc4380f289c873dff5eb7392c2952c17fe5b79cddd097a576959b970030"
+    }
+  }
+}

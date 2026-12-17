@@ -1,0 +1,81 @@
+{
+  "config": "7f063921c05059569a7864ffe6f9f578a6b7cec7e91cbbe413b1f5c7100f7242",
+  "projection": {
+    "baseline": "45bb1e41f156d262972dc761d37b8bd7bea0671f01c5b7372670aadec123fc93",
+    "build": "34.4.1",
+    "fields": {
+      "translation_x_m": {
+        "offsets": [
+          15816,
+          15908,
+          17010,
+          17594
+        ],
+        "owner": "sldprt:feature:39",
+        "stream": "Contents/Config-0-ResolvedFeatures",
+        "unit": "m",
+        "value": 0.007
+      }
+    },
+    "independent_cases": 3,
+    "native_acceptance": "not_established",
+    "portable_complete": false,
+    "revision": "3c62750fbd29e2b2e2fd0850c6bb2454b4d1bb8d",
+    "rule": "935b2cc28e5f5121abded3b3c649150671668e7fdbe1067aec550403bcf155f8",
+    "scope": "registered_fields_only",
+    "selection": {
+      "shape": "24dbbb4a40d4126316c2ee12586686e0a808f7a4e4df4d8426329100e66cbf78",
+      "source": "7543f2f809dda1044ca18c43a622c14ef2fdc18c9532d9f8096925d3862c1698",
+      "training": {
+        "hole-simple": {
+          "cases": [
+            "37968b5fbb603635353e00816d007d92c08cba9b8f68a4b4b464231d5364a137",
+            "474ae64c1de48286fbb38d2892b693055a45a212d98d65474eb573ee2230f8d3"
+          ],
+          "shapes": [
+            "2fe3825508d5fd0ee4efc6a1a281802cd4e5148910c9e340973c5a924e125dee",
+            "32dfe244fe796e935d82194507207057f2efe84620bccb5743849863917ef176"
+          ]
+        },
+        "move-body": {
+          "cases": [
+            "fac13b6b7aead1080434b9cf7ef3bb074b6d7faf977a4ba16228f9c95ca2b1f9",
+            "d206c63381baad2246d63e0081388ad7291d051daba2c125a8872e449f273383"
+          ],
+          "shapes": [
+            "24dbbb4a40d4126316c2ee12586686e0a808f7a4e4df4d8426329100e66cbf78"
+          ]
+        },
+        "revolve-two-direction": {
+          "cases": [
+            "b286db203fd793a856445736e369ba2024390d7f98a7cf92414800d68b5fc010",
+            "aeebc63cd9459aa83fd8da325b9799ee69beacdc8bb83b3843fb272fe16a5d0b"
+          ],
+          "shapes": [
+            "375c1dbb056cf96f31ce40d5bc7be7954b4687c8d1c8cd18580dc8c184af9018"
+          ]
+        },
+        "scale-body": {
+          "cases": [
+            "5559f4f8a5fb7482db715d20d31d72e7c4deb93901b4bf8990cd70297eb4f727",
+            "e4945eb069104a8022f8bdb18f5513f9f6ff741fff421d2db9b748fe3e0c15ba"
+          ],
+          "shapes": [
+            "3775a35810852f95e1fc162d0208b08de4e43e56199261876e53e2ad49cd3eee"
+          ]
+        }
+      },
+      "validation_sha256": "2380e0a116ef65f4c251ea771564b8e3b07860abd95dcd049ca256802b2a06a5"
+    },
+    "slot": "move-body",
+    "source": "7543f2f809dda1044ca18c43a622c14ef2fdc18c9532d9f8096925d3862c1698",
+    "validation_sha256": "2380e0a116ef65f4c251ea771564b8e3b07860abd95dcd049ca256802b2a06a5"
+  },
+  "reader": "3c62750fbd29e2b2e2fd0850c6bb2454b4d1bb8d",
+  "receipt_sha256": "0601f534a05a5fbd9567901918ca2766f50845b133b2a3b089c8b3ab382cacf9",
+  "refusals": [
+    "changed part source",
+    "no unique qualified feature structure"
+  ],
+  "supervisor": "7007abca9a26f4a7bd2cfa9501f01f2ab626116c"
+}

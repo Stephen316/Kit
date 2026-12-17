@@ -1,0 +1,41 @@
+{
+  "catalogue_sha256": "4df47bdadbf583e8507d2746b4ffdc9e248d43116b1a74cb9c2fd74aae1448b1",
+  "modes": {
+    "discovery": {
+      "inventory": {
+        "missing_executable_builder": 235,
+        "missing_written_recipe": 325,
+        "ready": 10,
+        "reserved_capture_mode": 15
+      },
+      "samples": 62
+    },
+    "holdout": {
+      "inventory": {
+        "missing_executable_builder": 235,
+        "missing_written_recipe": 325,
+        "ready": 5,
+        "reserved_capture_mode": 20
+      },
+      "samples": 47
+    },
+    "qualification": {
+      "inventory": {
+        "missing_executable_builder": 235,
+        "missing_written_recipe": 325,
+        "ready": 10,
+        "reserved_capture_mode": 15
+      },
+      "samples": 27
+    }
+  },
+  "native_acceptance": "not_established",
+  "refusals": 6,
+  "scheduling_revision": "f336665b163eb1f28090d6436c1aa3c98e74cbe4",
+  "schema_version": 1,
+  "source_trees": {
+    "discovery": "dc18811ede1c47e078ce8899dae7321ffe6a4484437b3ba1c43dbc241ff5aa29",
+    "holdout": "dc18811ede1c47e078ce8899dae7321ffe6a4484437b3ba1c43dbc241ff5aa29",
+    "qualification": "dc18811ede1c47e078ce8899dae7321ffe6a4484437b3ba1c43dbc241ff5aa29"
+  }
+}

@@ -9,6 +9,20 @@
 
 # native consumers receive explicit typed geometry extents owners and references instead of recipe switches
 def RecipeProgram(CaseValue, Descriptor):
+    if "document_kind" in Descriptor:
+        return DocumentProgram(CaseValue, Descriptor)
+    if Descriptor["operation"] == "reference":
+        from CaptureTools.Catalogue.Recipes.ReferenceProgram import ReferenceProgram
+
+        return ReferenceProgram(CaseValue, Descriptor)
+    if Descriptor["operation"] == "sketch_relation":
+        from CaptureTools.Catalogue.Recipes.RelationProgram import RelationProgram
+
+        return RelationProgram(CaseValue, Descriptor)
+    if Descriptor["operation"] == "sketch":
+        from CaptureTools.Catalogue.Recipes.SketchProgram import SketchProgram
+
+        return SketchProgram(CaseValue, Descriptor)
     Parameters, Options = CaseValue["parameters"], CaseValue["options"]
     Profile = {
         "kind": Descriptor["profile"],
@@ -145,3 +159,22 @@ def RecipeProgram(CaseValue, Descriptor):
         "operation": Operation,
         "bindings": Bindings,
     }
+
+
+def DocumentProgram(CaseValue, Descriptor):
+    Parameters = CaseValue["parameters"]
+    Kind = Descriptor["document_kind"]
+    if Kind == "assembly":
+        return {"schema": 1, "document_kind": Kind, "components": [
+            {"parameter": "first_component", "position_mm": [0.0, 0.0, 0.0]},
+            {"parameter": "second_component", "position_mm": [Parameters["offset_mm"], 0.0, 0.0]},
+        ]}
+    FirstAngle = Parameters["orientation"]["value"] == "first_angle"
+    return {"schema": 1, "document_kind": Kind, "model_parameter": "model", "sheets": [{
+        "name": Parameters["sheet_name"]["value"], "width_m": 0.297, "height_m": 0.210,
+        "scale": Parameters["scale"], "projection": Parameters["orientation"]["value"],
+        "show_hidden": Parameters["show_hidden"]["value"], "views": [
+            {"name": "Front", "orientation": "front", "position_m": [0.08, 0.12]},
+            {"name": "Top", "orientation": "top", "position_m": [0.08, 0.19 if FirstAngle else 0.05]},
+            {"name": "Right", "orientation": "right", "position_m": [0.02 if FirstAngle else 0.19, 0.12]},
+        ]}] }

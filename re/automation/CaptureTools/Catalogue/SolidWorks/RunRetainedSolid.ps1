@@ -24,7 +24,7 @@ $WebExtensions=Join-Path ([Runtime.InteropServices.RuntimeEnvironment]::GetRunti
 Add-Type -Path $Interop.FullName
 $ProgramSources=@(Get-ChildItem -LiteralPath (Join-Path $PSScriptRoot 'Programs') -Filter '*.cs' -File -Recurse | Sort-Object FullName | ForEach-Object FullName)
 Add-Type -Path (@((Join-Path $PSScriptRoot '../../SolidWorksAuthoring/SolidWorksCapture.cs'),
-    (Join-Path $PSScriptRoot 'ConfiguredCapture.cs'),(Join-Path $PSScriptRoot 'SolidOwner.cs')) + $ProgramSources) -ReferencedAssemblies @($Interop.FullName,'System.Core.dll',$WebExtensions)
+    (Join-Path $PSScriptRoot 'ConfiguredCapture.cs'),(Join-Path $PSScriptRoot 'SolidOwner.cs')) + $ProgramSources + @((Join-Path $PSScriptRoot 'Reference/ReferenceBuild.cs'), (Join-Path $PSScriptRoot 'Reference/ReferenceRead.cs'))) -ReferencedAssemblies @($Interop.FullName,'System.Core.dll',$WebExtensions)
 $Application=$null
 try {
     if ($Native.HasExited -or $Native.StartTime.ToUniversalTime().ToFileTimeUtc() -ne $OwnedCreated) { throw "Owned application lifetime changed before attachment" }

@@ -1,0 +1,87 @@
+// SPDX-License-Identifier: LicenseRef-PolyForm-Strict-1.0.0
+// SPDX-FileCopyrightText: Copyright (c) 2026 Odin Glynn-Martin, Stephen Harcourt, James Harcourt
+//
+// This SPDX license identifier and copyright notice must not be
+// removed, altered, or obscured. Doing so is a material breach of
+// the PolyForm Strict License 1.0.0 and voids all licenses granted
+// to you under it immediately and permanently.
+
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using SolidWorks.Interop.sldworks;
+
+public sealed partial class SolidWorksCapture
+{
+    static T SketchInterface<T>(object Value) where T:class
+    {
+        var Result=Value as T;
+        if(Result==null) throw new InvalidOperationException("Missing native sketch interface "+typeof(T).Name);
+        return Result;
+    }
+
+    static T OptionalSketchInterface<T>(object Value) where T:class
+    {
+        return Value as T;
+    }
+
+    Dictionary<string,object> SketchMeasure(IModelDoc2 Document,string Label,Dictionary<string,object> Program)
+    {
+        var Reading=Measure(Document,Label,false);
+        Reading["surface_body_count"]=Array(SketchInterface<IPartDoc>(Document).GetBodies2(1,false)).Length;
+        var Tree=new List<object>(); var Sketches=new List<object>();
+        foreach(var Feature in Features(Document)) {
+            bool Warning=false; int Error=Feature.GetErrorCode2(out Warning);
+            Tree.Add(Row("name",Feature.Name,"type",Feature.GetTypeName2(),"suppressed",Feature.IsSuppressed(),
+                "error_code",Error,"warning",Warning,"parents",Array(Feature.GetParents()).Cast<IFeature>().Select(Parent=>Parent.Name).ToArray(),
+                "dimensions",Dimensions(Feature).Select(Dimension=>Row("name",Dimension.Name,"full_name",Dimension.FullName,
+                "driven_state",Dimension.DrivenState,"system_value",Dimension.SystemValue)).ToArray()));
+            if(Feature.GetTypeName2()!="ProfileFeature") continue;
+            var Sketch=SketchInterface<ISketch>(Feature.GetSpecificFeature2()); var Inverse=Sketch.ModelToSketchTransform.IInverse();
+            var Entities=new List<object>();
+            foreach(var Segment in Array(Sketch.GetSketchSegments()).Cast<ISketchSegment>()) {
+                var Line=OptionalSketchInterface<ISketchLine>(Segment); var Arc=OptionalSketchInterface<ISketchArc>(Segment);
+                Check(Line!=null || Arc!=null,"Unexpected native sketch entity type");
+                var Entity=Row("kind",Line!=null?"line":Arc.IsCircle()!=0?"circle":"arc","id",Segment.GetID(),
+                    "type",Segment.GetType(),"construction",Segment.ConstructionGeometry,"length_mm",Segment.GetLength()*1000);
+                if(Line!=null) {
+                    Entity["start_mm"]=Scale(Transform(V(Line.IGetStartPoint2()),Inverse),1000);
+                    Entity["end_mm"]=Scale(Transform(V(Line.IGetEndPoint2()),Inverse),1000);
+                } else {
+                    Entity["center_mm"]=Scale(Transform(V(Arc.IGetCenterPoint2()),Inverse),1000);
+                    Entity["radius_mm"]=Arc.GetRadius()*1000;
+                    if(Arc.IsCircle()==0) {
+                        Entity["start_mm"]=Scale(Transform(V(Arc.IGetStartPoint2()),Inverse),1000);
+                        Entity["end_mm"]=Scale(Transform(V(Arc.IGetEndPoint2()),Inverse),1000);
+                    }
+                }
+                Entities.Add(Entity);
+            }
+            int SupportType=0; var Support=OptionalSketchInterface<IFeature>(Sketch.GetReferenceEntity(ref SupportType));
+            int Regions=Sketch.GetSketchRegionCount(); object Area=null;
+            if(Regions>0) {
+                Document.ClearSelection2(true); Check(Feature.Select2(false,0),"Select closed sketch for section measurement");
+                var Section=Document.Extension.GetSectionProperties2(new object[]{Feature}) as double[];
+                if(Section==null || Section.Length<2 || !Section[0].Equals(0.0))
+                    throw new InvalidOperationException("Native closed sketch section measurement failed");
+                Area=Section[1]*1e6; Document.ClearSelection2(true);
+            }
+            Sketches.Add(Row("name",Feature.Name,"support_type",SupportType,"support_name",Support==null?null:Support.Name,
+                "model_to_sketch_transform",Sketch.ModelToSketchTransform.ArrayData,"constraint_status",Sketch.GetConstrainedStatus(),
+                "fully_defined",Sketch.GetConstrainedStatus()==3,"region_count",Regions,"section_area_mm2",Area,"entities",Entities,
+                "points_mm",Array(Sketch.GetSketchPoints2()).Cast<ISketchPoint>().Select(Point=>Scale(Transform(V(Point),Inverse),1000)).ToArray(),
+                "relations",Array(Sketch.RelationManager.GetRelations(0)).Cast<ISketchRelation>().Select(Relation=>Row("type",Relation.GetRelationType(),
+                "entity_types",Relation.GetEntitiesType(),"entities",Array(Relation.GetEntities()).Select(DescribeEntity).ToArray())).ToArray()));
+        }
+        Reading["feature_tree"]=Tree; Reading["sketches"]=Sketches;
+        var Owner=Features(Document).Single(Feature=>Feature.Name=="RecipeProfile");
+        var Bindings=new Dictionary<string,object>();
+        foreach(var Binding in MapValue(Program["bindings"])) {
+            var Driver=Dimensions(Owner).Single(Dimension=>Dimension.Name==Binding.Key);
+            Bindings[Binding.Key]=Row("owner",Owner.Name,"field",TextValue(MapValue(Binding.Value),"field"),
+                "name",Driver.Name,"full_name",Driver.FullName,"driven_state",Driver.DrivenState,"value",Driver.SystemValue*1000);
+        }
+        Reading["parameter_bindings"]=Bindings;
+        return Reading;
+    }
+}

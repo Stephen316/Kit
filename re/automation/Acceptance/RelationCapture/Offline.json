@@ -1,0 +1,224 @@
+{
+  "schema_version": 1,
+  "task": "SW-AUTO-PIPELINE-SketchRelations",
+  "owner": "Codex",
+  "delivery_pr": "https://github.com/TryUniCAD/Kit/pull/662",
+  "source_revision": "ec8a3423cd11296ee67fb4bdd0b115c0df225471",
+  "base_revision": "86073ce86a36dc50adfc8b1dd278d0114c0eb061",
+  "python_version": "3.14.6",
+  "native_executed": false,
+  "native_qualification": "not_established",
+  "conversion_qualified": false,
+  "supervisor_changed": false,
+  "ledger_changed": false,
+  "shared_planning_changed": false,
+  "subagents_used": false,
+  "project_status": "In Progress parent owned",
+  "interop": {
+    "file": "SolidWorks.Interop.sldworks.dll",
+    "sha256": "423c0fd109006a13700a7b4703b56200ccde38552c96c327af371921408d7477",
+    "executable": "SLDWORKS.exe"
+  },
+  "recipes": [
+    {
+      "recipe": "rel-coincident",
+      "feature": "family:sketchrelations:coincident-relation",
+      "written_recipe_sha256": "486e356fcc935dc8de652bcf9ed3ac025373aecc6e5457192c5eb9a6423fe981"
+    },
+    {
+      "recipe": "rel-horizontal",
+      "feature": "family:sketchrelations:horizontal-relation",
+      "written_recipe_sha256": "262b1407b161f2053f566fe6729a0783400abbe5907081272160e20bab62ffdf"
+    },
+    {
+      "recipe": "rel-vertical",
+      "feature": "family:sketchrelations:vertical-relation",
+      "written_recipe_sha256": "37f451a89c5a6f6eaca01a37cf448a935feb0281c1c4c83e46fcfef63e741e39"
+    },
+    {
+      "recipe": "rel-parallel",
+      "feature": "family:sketchrelations:parallel-relation",
+      "written_recipe_sha256": "7a6bfd69e2b3b89bcc9a4a8ddb6e5cf30702280079335b092599117ef3296a07"
+    },
+    {
+      "recipe": "rel-perpendicular",
+      "feature": "family:sketchrelations:perpendicular-relation",
+      "written_recipe_sha256": "79ba636bc76d3fc40272f0bb927337a2eb81d0a699c784b5f9bd92be2c91da45"
+    },
+    {
+      "recipe": "rel-tangent",
+      "feature": "family:sketchrelations:tangent-relation",
+      "written_recipe_sha256": "653360b3fc290ceccc37ee3d9a11bb28bb47e2248756f4be619eae16dfca11c1"
+    },
+    {
+      "recipe": "rel-concentric",
+      "feature": "family:sketchrelations:concentric-relation",
+      "written_recipe_sha256": "0dcc355ebe1025430327e2100a5dcf1e4ec772fa383bce7c110d8e8d24eb97ba"
+    },
+    {
+      "recipe": "rel-equal",
+      "feature": "family:sketchrelations:equal-relation",
+      "written_recipe_sha256": "cc4ff2c8b1d1980ca6e15716f3bfdf99ba74ba9b70c7a5fd4e9ce11a61018233"
+    },
+    {
+      "recipe": "rel-collinear",
+      "feature": "family:sketchrelations:collinear-relation",
+      "written_recipe_sha256": "87e5f27e1931953fc13bb92c714fd934d7e9570387028b3d7bc6c3ce219b1194"
+    },
+    {
+      "recipe": "rel-midpoint",
+      "feature": "family:sketchrelations:midpoint-relation",
+      "written_recipe_sha256": "2fd28d5da6648cbbc86c57e6b01aa2e4031b9c697d512fd34a2e00641bef6c24"
+    },
+    {
+      "recipe": "rel-symmetric",
+      "feature": "family:sketchrelations:symmetric-relation",
+      "written_recipe_sha256": "dbc99a12dec124fc0842ba836db88a556678ba0e1ea53a5363759e966bfe80d8"
+    },
+    {
+      "recipe": "rel-fixed",
+      "feature": "family:sketchrelations:fixed-relation",
+      "written_recipe_sha256": "f02918c45abc480c53e04697f267b092f8061351596a8e979c24d0970082b8a3"
+    },
+    {
+      "recipe": "rel-pierce",
+      "feature": "family:sketchrelations:pierce-relation",
+      "written_recipe_sha256": "506b39f073cd538e8f0b588e2f972b6095ec2b656f1247a4f9c837ca43fd04d2"
+    },
+    {
+      "recipe": "rel-normal",
+      "feature": "family:sketchrelations:normal-relation",
+      "written_recipe_sha256": "272ce038b7301930b21bcce8ec7f2258bed1105ff5e8965cd6ecfac6e09f1921"
+    },
+    {
+      "recipe": "rel-equal-curvature",
+      "feature": "family:sketchrelations:equal-curvature-relation",
+      "written_recipe_sha256": "f27833c809162ba951ff736468f10e3e274a801fa399607aba56aa338131f1cb"
+    },
+    {
+      "recipe": "rel-along-axis",
+      "feature": "family:sketchrelations:along-axis-relation",
+      "written_recipe_sha256": "696e15d9b20e4b0eba4953486846768057cc5bdb7603cf9cd6155e2e452f64d8"
+    }
+  ],
+  "verification": {
+    "tests": 226,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "seconds": 553.499,
+    "report": "ProcessReport.xml",
+    "sha256": "3753fc7ae9778b58f8b331f024deea54fcda87cbe24e7bc4b84c3daa6d27031f"
+  },
+  "canonical_host_replay": {
+    "tests": 2,
+    "failures": 0,
+    "configured_recipes": 16,
+    "native_started": false,
+    "report": "CanonicalHost.xml",
+    "sha256": "114aee041a53a7d9cbb031b97af96701f4b7bc44bf47b844a5a15b6e7068c0b7",
+    "reason": "Repeat real interop preflight against exact committed LF source bytes after Windows text normalization"
+  },
+  "source_pins": [
+    {
+      "path": "re/automation/CaptureTools/Catalogue/Recipes/ExpectedRecipe.py",
+      "sha256": "237e96ca8560fe7c8c534403f7e5993b364052f240f88cb70271dfd4b6fb930a"
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/Recipes/ExpectedRelation.py",
+      "sha256": "34a25010ff3919e10767903bf0e5f12abbaaae42cfcd09e54b99d0df979dfbf6"
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/Recipes/RecipeProgram.py",
+      "sha256": "56c4d6bb78e0b4c32fb95c663d1790390a0b2e6734fa63168f997f25d76fa7aa"
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/Recipes/RecipeRegistry.py",
+      "sha256": "c2ff506554524711424d2d74978a69161306c312cf0eeebe28acfabcfaf099bf"
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/Recipes/RelationKinds.py",
+      "sha256": "4d8a1e988eaf44edc55c9f820a4bcf47a8061cd77a63fd111bbe5d0f35622313"
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/Recipes/RelationPins.py",
+      "sha256": "729e34448e477c55964a22bdba7dd15f37ed4c0dd48148f6c73f29e1956a522f"
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/Recipes/RelationProgram.py",
+      "sha256": "4d606e69335df8d821db8771ceec4ea6fa342d597ef9b75dfebe6c332851735e"
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/Recipes/RelationRegistry.py",
+      "sha256": "7eedd0da1c373296815c01357a69f2ffd62afc9b5d5bba4f23fb4bddb88a7441"
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/SolidWorks/CheckProgramShape.py",
+      "sha256": "47ec90b48c738da830f788a49059b0795a01e2716fba3a080a77d5317e566074"
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/SolidWorks/CheckRelation.py",
+      "sha256": "f65ccbbb6d1e268b5f21007c2654504813d681b5fba30dd3ec4ca2cf43f13210"
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/SolidWorks/ConfiguredCapture.cs",
+      "sha256": "aa900efcd06247f7874b6bd321e01ffa41845eb2f6c7c129693140cafb778455"
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/BuildProgram.cs",
+      "sha256": "056ae3db555594ac15f28e52586b6b0d46c3d7f0fb7e3941de9750ebfc2b6405"
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/ProgramData.cs",
+      "sha256": "f021f7a7b342752002304df769cd91e59e84efb5da07163423a8ce0aef32a9b5"
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/ProgramMeasure.cs",
+      "sha256": "ba55c8831dc354bb8eda270611d30ecca34d2d043b426fe57aa91cc6378b20f2"
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/RelationBuild.cs",
+      "sha256": "419a1ed08fe1791feea02c5228b5dd227dd816635eceed5d2c09472c2d0400cd"
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/RelationContract.cs",
+      "sha256": "de04e9fdc39b9d7672a82c9f2f102b0c351298e9aa17a504dc73eeb4e73b7962"
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/RelationEntity.cs",
+      "sha256": "a50a7171db99b8c7d6caff64c4760d8084cc414284b051419396abcadab014fb"
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/RelationMeasure.cs",
+      "sha256": "0b6d290ae1fd3c40e77961118b3c5bee7c82349c6741b54c720019cbe3777d8f"
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/SolidWorks/RelationGeometry.py",
+      "sha256": "0a773f8d17664e31b2105ecb67ad46766954dc4b5fe0b6675eedec4438be742f"
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/SolidWorks/RelationSupports.py",
+      "sha256": "18f5a76fb4ba0b428feef3380becbe2e2b3a449e79ac55c428c4231aaedef2ac"
+    },
+    {
+      "path": "tests/Research/Inference/Authoring/Recipes/RegistryProcessTests.py",
+      "sha256": "02af5e1cdef733566b8464e3bf95d78a2c4f56fab34d03b2344cb5bd3eaaece2"
+    },
+    {
+      "path": "tests/Research/Inference/Authoring/Recipes/RelationGateTests.py",
+      "sha256": "03a4ddc685c7f996a6af7531edade0bc74fbcf0514c2372db0749e2112a2033c"
+    },
+    {
+      "path": "tests/Research/Inference/Authoring/Recipes/RelationHostTests.py",
+      "sha256": "585886f275d759ce49d39c523a49b56812180c48b8dbb8fa5e59aad99c41f5bd"
+    },
+    {
+      "path": "tests/Research/Inference/Authoring/Recipes/RelationPlanTests.py",
+      "sha256": "ba5da3d2f699f9b21e7105a52a4f1956e3b4f4eb1f071cc17217b7a8a5d987c0"
+    },
+    {
+      "path": "tests/Research/Inference/Authoring/Recipes/RelationTargets.py",
+      "sha256": "decf5bde7e1605ae140a1e43b8c554a7bf1084f8d7e105b37cf4ac0398677004"
+    }
+  ]
+}

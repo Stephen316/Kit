@@ -8,9 +8,12 @@
 
 from json import loads as DecodeJson
 from pathlib import Path as FilePath
+from subprocess import run as RunProcess
+from sys import executable as PythonExe
 
 from pytest import mark as CaseMark
 
+from tests.Research.SupervisorClient import KRepoRoot
 from tests.Research.Inference.Authoring.Recipes.CompileCases import (
     KCompileCases,
     KInvalidCases,
@@ -96,3 +99,38 @@ def CheckProgramPin(TmpPath: FilePath, Fault: str) -> None:
     Repeated = RunProbe(TmpPath, "compile", Compiled)
     assert Repeated.returncode != 0
     assert "exact recipe recomputation" in Repeated.stderr
+
+
+# exercise compiled dependencies and both document readback rosters in the shared process suite
+def CheckDocuments(TmpPath: FilePath) -> None:
+    Script = (
+        KRepoRoot
+        / "re/automation/CaptureTools/Catalogue/SolidWorks/CheckDocumentContract.py"
+    )
+    Result = RunProcess(
+        [PythonExe, "-I", "-B", str(Script)],
+        cwd=TmpPath,
+        capture_output=True,
+        text=True,
+        check=False,
+        timeout=60,
+    )
+    assert Result.returncode == 0, Result.stderr
+    assert "assembly-demonstrator 4 archive checks and 8 refusals" in Result.stdout
+    assert "drawing-demonstrator 7 archive checks and 8 refusals" in Result.stdout
+
+
+# controller replay must isolate a rejected prerequisite from the independent drawing
+def CheckDocJobs(TmpPath: FilePath) -> None:
+    Script = KRepoRoot / "re/automation/InferenceGrid/Authoring/CheckDocumentJobs.py"
+    Result = RunProcess(
+        [PythonExe, "-I", "-B", str(Script)],
+        cwd=TmpPath,
+        capture_output=True,
+        text=True,
+        check=False,
+        timeout=120,
+    )
+    assert Result.returncode == 0, Result.stderr
+    assert "prepared ['drawing']" in Result.stdout
+    assert "assembly" in Result.stdout

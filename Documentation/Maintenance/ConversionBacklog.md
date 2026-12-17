@@ -27,6 +27,15 @@ It adds independent native capture and repair scheduling on unmerged PR #536 thr
 The [owning register](../Reference/Research/AutomationSteps.md#a08-capturepriority) records dependencies and exit conditions.
 The [change entry](../Changes/Research/Supervisor/Catalogue/Scheduling/CapturePriorityScheduling.md) describes the operational boundary.
 This work does not complete B13 or change the roadmap's production support boundary. The consolidated delivery is [PR #600](https://github.com/TryUniCAD/Kit/pull/600).
+`A08b-DisjointValidation` is active under the
+[automation register](../Reference/Research/AutomationSteps.md#a08b-disjointvalidation).
+Codex owns [PR #650](https://github.com/TryUniCAD/Kit/pull/650) on
+`codex/sw-disjoint-validation`, stacked on PR #643. Its frozen
+exposure gate validates registered decoder rules against disjoint retained
+native cases. The `SW-AUTO-PIPELINE` project remains In Progress. Missing
+disjoint evidence and all broader production qualification remain open.
+Both retained verifier runs held all 12 rules; 12 exposed native projection
+smoke checks matched. The owning register retains exact revision evidence.
 
 `A08c-SolidWorksFailureDiagnostics` is checking in [PR #478](https://github.com/TryUniCAD/Kit/pull/478).
 The [automation register](../Reference/Research/AutomationSteps.md#status-and-ownership) owns its configured capture diagnostic scope and remaining native evidence.

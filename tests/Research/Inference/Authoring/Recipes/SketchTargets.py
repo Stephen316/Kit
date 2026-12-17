@@ -1,0 +1,26 @@
+# SPDX-License-Identifier: LicenseRef-PolyForm-Strict-1.0.0
+# SPDX-FileCopyrightText: Copyright (c) 2026 Odin Glynn-Martin, Stephen Harcourt, James Harcourt
+#
+# This SPDX license identifier and copyright notice must not be
+# removed, altered, or obscured. Doing so is a material breach of
+# the PolyForm Strict License 1.0.0 and voids all licenses granted
+# to you under it immediately and permanently.
+
+# written sketch scopes remain explicit independently of the executable registry
+KSketchTargets = {
+    "line": "family:sketchlines:line",
+    "midpoint-line": "family:sketchlines:midpoint-line",
+    "sketch-point": "family:sketchlines:point",
+    "centerpoint-arc": "family:sketchconics:centerpoint-arc",
+    "centerline": "family:sketchlines:centerline",
+    "sketch-open": "family:sketch:open-contour",
+    "sketch-closed": "family:sketch:closed-contour",
+    "sketch-multi": "family:sketch:multiple-contours",
+    "sketch-construction": "family:sketch:construction-geometry",
+    "three-point-corner-rectangle": "family:sketchlines:three-point-corner-rectangle",
+    "three-point-center-rectangle": "family:sketchlines:three-point-center-rectangle",
+    "parallelogram": "family:sketchlines:parallelogram",
+    "perimeter-circle": "family:sketchconics:perimeter-circle",
+    "three-point-arc": "family:sketchconics:three-point-arc",
+    "tangent-arc": "family:sketchconics:tangent-arc",
+}
