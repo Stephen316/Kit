@@ -3103,3 +3103,5 @@ Qualification-only 3d polyline and spline builders are described in [3d polyline
 The qualification-only editable split-body builder is described in [Editable split-body qualification](../../Changes/Research/Inference/EditableSplitBodyCatalogue.md).
 
 The qualification-only feature-mirror builder is described in [Feature mirror pattern qualification](../../Changes/Research/Inference/FeatureMirrorPatternCatalogue.md).
+
+Qualification-only move and offset face builders are described in [Move and offset face qualification](../../Changes/Research/Inference/MoveAndOffsetFaceCatalogue.md).

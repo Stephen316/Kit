@@ -34,6 +34,9 @@ def ExpectedRecipe(CaseValue):
     Options = Normal["options"]
     Program = Options["program"]
     Operation = Program["operation"]
+    if Operation["kind"] == "face_edit":
+        from CaptureTools.Catalogue.Recipes.ExpectedFaceEdit import ExpectedFaceEdit
+        return ExpectedFaceEdit(Normal)
     if Operation["kind"] == "feature_pattern":
         from CaptureTools.Catalogue.Recipes.ExpectedPattern import ExpectedPattern
         return ExpectedPattern(Normal)

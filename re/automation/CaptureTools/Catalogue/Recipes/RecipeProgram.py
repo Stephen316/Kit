@@ -11,6 +11,9 @@
 def RecipeProgram(CaseValue, Descriptor):
     if "document_kind" in Descriptor:
         return DocumentProgram(CaseValue, Descriptor)
+    if Descriptor["operation"] == "face_edit":
+        from CaptureTools.Catalogue.Recipes.FaceEditProgram import FaceEditProgram
+        return FaceEditProgram(CaseValue, Descriptor)
     if Descriptor["operation"] == "feature_pattern":
         from CaptureTools.Catalogue.Recipes.PatternProgram import PatternProgram
         return PatternProgram(CaseValue, Descriptor)
