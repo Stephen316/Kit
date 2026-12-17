@@ -1,0 +1,411 @@
+{
+  "baseline": "45bb1e41f156d262972dc761d37b8bd7bea0671f01c5b7372670aadec123fc93",
+  "capture_authorized": false,
+  "capture_revision": "3d6f8f40a9668cae963b901f21a0d6f6f3556509",
+  "native_acceptance": "not_established",
+  "proposals": {
+    "P03": {
+      "cases": [
+        {
+          "capture_plan_digest": "1bdfb0d902bf003cc320cdbc13ae1966a0d7cd2d223745e188e8b082db2e6841",
+          "identity": "solidworks:703923e2575be7ba",
+          "mode": "discovery",
+          "override": {
+            "application": "solidworks",
+            "feature": "family:extrude:boss-base-extrude",
+            "options": {
+              "basis": "XY",
+              "direction": 1,
+              "termination": "blind"
+            },
+            "parameters": {
+              "depth_mm": 10.0,
+              "height_mm": 20.0,
+              "width_mm": 178.125
+            }
+          },
+          "tokens": [
+            "case:953ce548c5725b5fe80331dcc1eef75b218f6f945f12c6b976add1660bcaf432"
+          ]
+        },
+        {
+          "capture_plan_digest": "bf60e58343b372dd5f3c574e153bb9d3d252d13181e09ec92705361d4287e7a1",
+          "identity": "solidworks:220f2fcb2380fb36",
+          "mode": "discovery",
+          "override": {
+            "application": "solidworks",
+            "feature": "family:extrude:boss-base-extrude",
+            "options": {
+              "basis": "XY",
+              "direction": 1,
+              "termination": "blind"
+            },
+            "parameters": {
+              "depth_mm": 10.0,
+              "height_mm": 20.0,
+              "width_mm": 178.25
+            }
+          },
+          "tokens": [
+            "case:12f0ece26354d8bef4d0c0a5294ddc050b5e2f3d1efaf45ac45b515b06e9b3f0"
+          ]
+        }
+      ],
+      "control": [
+        "solidworks:0f985fbf269ba2e8",
+        "d0eac1455fdccfb9040315af13de46f70d288e1d8fb051f84dfee8a135008b96",
+        "3eeab7c329210b7e79fffdf72ac944d6efae9a95b29521ff31ccdf7e13553be4"
+      ],
+      "feature": "family:extrude:boss-base-extrude",
+      "missing": [],
+      "observed": {
+        "depth_mm@BlindBoss": [
+          0.01,
+          0.011
+        ],
+        "reverse_direction@BlindBoss": [
+          false,
+          true
+        ]
+      },
+      "reason": "native scope remains held: family:extrude:boss-base-extrude",
+      "slots": [
+        "P03",
+        "switch/P03"
+      ],
+      "stop": "one explicit case only, re-evaluate after return or refusal"
+    },
+    "P04": {
+      "cases": [],
+      "control": [
+        "solidworks:0c7863d7642192a1",
+        "d0eac1455fdccfb9040315af13de46f70d288e1d8fb051f84dfee8a135008b96",
+        "c709bad9dd577038ce98850894d52502f1a1fd7ee7731a5d198fc6eb57ebda85"
+      ],
+      "feature": "family:extrude:cut-extrude",
+      "missing": [
+        {
+          "field": "cut_depth_mm@BlindCut",
+          "reason": "missing active native owner",
+          "source": "8d6e46a4e0bd0b4fc47e201c1b3f425d333c21550484a8401f6ac8761808732c"
+        }
+      ],
+      "observed": {
+        "cut_depth_mm@BlindCut": [
+          0.004,
+          0.007
+        ]
+      },
+      "reason": "native scope remains held: family:extrude:cut-extrude",
+      "slots": [
+        "P04"
+      ],
+      "stop": "one explicit case only, re-evaluate after return or refusal"
+    },
+    "extrude-offset-start": {
+      "cases": [
+        {
+          "capture_plan_digest": "4cbb0cba8cabc7fd76c6b9fd285cf57de7b04f1bb73601628e9cb75aa28d99d7",
+          "identity": "solidworks:382067ed3a35ce33",
+          "mode": "discovery",
+          "override": {
+            "application": "solidworks",
+            "feature": "family:extrude:offset-start-extrude",
+            "options": {
+              "basis": "XY",
+              "direction": 1,
+              "variant": "baseline"
+            },
+            "parameters": {
+              "depth_mm": 10.0,
+              "height_mm": 20.0,
+              "offset_mm": 5.0,
+              "width_mm": 178.125
+            }
+          },
+          "tokens": [
+            "case:4e991b543f36e2feb4614ddff12a481d99c2df285ee241cc087779bc535f2db6",
+            "case:6c607d6d8305d85182e741587fd04f158a220e319aea8e55bfcca83047f1ae4f",
+            "case:b25e30b37249d87cd8d88c89427847bfa98c78daac31f3e61cc034f0ff43b945",
+            "case:c464e4a2d6363b752915e95a859b376fc98b4558bb5222ff6f08dfe0216a98a1",
+            "case:f7edbb183f195ea0296b451d60469aa189c6e94152d0c4654bb51abe0e650cf5"
+          ]
+        },
+        {
+          "capture_plan_digest": "b567f66e56910de9c5f5e0d4d0860379397eca77d4133fba09ad87283d31652d",
+          "identity": "solidworks:266937e6b7608cab",
+          "mode": "discovery",
+          "override": {
+            "application": "solidworks",
+            "feature": "family:extrude:offset-start-extrude",
+            "options": {
+              "basis": "XY",
+              "direction": 1,
+              "variant": "baseline"
+            },
+            "parameters": {
+              "depth_mm": 10.0,
+              "height_mm": 20.0,
+              "offset_mm": 5.0,
+              "width_mm": 178.25
+            }
+          },
+          "tokens": [
+            "case:0936c7ec96f5bc699d7ca0964ac2999bad83d5b43946cbae0a39dd9f8fbac7e0",
+            "case:674ef254f0cb2254d786a9d6fa58c3e54c08b0e6c0df28a29b334a630ba6515e",
+            "case:a88837642d3e5272908d1a335b86c268a9e204dafc96c16005bd4597d963bc5a",
+            "case:c92c6e3b7889d9a084bbe5458c9951188c7bd32a8559ff5e45e14999d0993547",
+            "case:e29c5944091059a1e557189c2538701b19fbe1d39bc8c28f515e1e56bf15d393"
+          ]
+        }
+      ],
+      "control": [
+        "solidworks:0e6e61cff196259d",
+        "d0eac1455fdccfb9040315af13de46f70d288e1d8fb051f84dfee8a135008b96",
+        "a9f57658070ef8f248875610e618a7d2dc5a4d2f54127cdbdf4176607a0af3ea"
+      ],
+      "feature": "family:extrude:offset-start-extrude",
+      "missing": [],
+      "observed": {
+        "depth1_m": [
+          0.01,
+          0.0105
+        ],
+        "offset_m": [
+          0.005,
+          0.008
+        ],
+        "reverse_direction@RecipeFeature": [
+          false,
+          true
+        ]
+      },
+      "reason": "native scope remains held: family:extrude:offset-start-extrude",
+      "slots": [
+        "extrude-offset-start",
+        "switch/extrude-offset-start"
+      ],
+      "stop": "one explicit case only, re-evaluate after return or refusal"
+    },
+    "extrude-thin": {
+      "cases": [
+        {
+          "capture_plan_digest": "8a7e02dbaa6e463e301e398471c995cc08ec853990eca39f787989ef59228c41",
+          "identity": "solidworks:8bf69c38a709fbc5",
+          "mode": "discovery",
+          "override": {
+            "application": "solidworks",
+            "feature": "family:extrude:thin-extrude",
+            "options": {
+              "basis": "XY",
+              "direction": 1,
+              "variant": "baseline"
+            },
+            "parameters": {
+              "depth_mm": 10.0,
+              "length_mm": 177.125,
+              "thickness_mm": 2.0
+            }
+          },
+          "tokens": [
+            "case:7ca4e327f21a2f3ccd54bf050259878ab38545d40a16db4567388d7ac629a641",
+            "case:9ec2649aa6cc4bef323e2a87e486c99dabf50867e33cf4c34f102441be8202c9",
+            "case:e2cca84ab6b4fe3e9160f8f709fcd210c7ed9a426cface64a47b1be526d9852a",
+            "case:eee441555b550c60da12e2822d45e5e600d6469469119598f90814affc251142"
+          ]
+        },
+        {
+          "capture_plan_digest": "4c0faacdbd0ebf736140cdbbeaf78e783dcea0b74e4ab73a6d3e767d8e73103f",
+          "identity": "solidworks:1a6ef68e53435677",
+          "mode": "discovery",
+          "override": {
+            "application": "solidworks",
+            "feature": "family:extrude:thin-extrude",
+            "options": {
+              "basis": "XY",
+              "direction": 1,
+              "variant": "baseline"
+            },
+            "parameters": {
+              "depth_mm": 10.0,
+              "length_mm": 177.25,
+              "thickness_mm": 2.0
+            }
+          },
+          "tokens": [
+            "case:085b4dd8434f4c818a3383320fad4209639ad3387d831d946dcca3ce4195eeda",
+            "case:1bad5cd04dcdb4a6eefc95d51d75107c586396a757a8dedef3c70cc1ef39d42b",
+            "case:5fe9571f262fb12102c25fde6accc235dea190f8b25af67fef5d7a35f65ffcc6",
+            "case:cba76d94f4d3159e8407f857babdd95c83b2581e33e8b910676904161c780104"
+          ]
+        }
+      ],
+      "control": [
+        "solidworks:2c2aaee8b681fee2",
+        "2bca86e9103cb91b627d9e2d9619e201af136adcc12a4ed91a9ebaa1028507d7",
+        "49f7efda7a80962e2be7708f6e49c5115efe3b510050bd941b90e94d3712cb14"
+      ],
+      "feature": "family:extrude:thin-extrude",
+      "missing": [],
+      "observed": {
+        "reverse_direction@RecipeFeature": [
+          false,
+          true
+        ]
+      },
+      "reason": "native scope remains held: family:extrude:thin-extrude",
+      "slots": [
+        "switch/extrude-thin"
+      ],
+      "stop": "one explicit case only, re-evaluate after return or refusal"
+    },
+    "extrude-two-direction": {
+      "cases": [
+        {
+          "capture_plan_digest": "f7901fa45498ee62ebac29cb43096180b711904f94f287a1d8d56857b2aba4a0",
+          "identity": "solidworks:959e139b4dbd94a3",
+          "mode": "discovery",
+          "override": {
+            "application": "solidworks",
+            "feature": "family:extrude:two-direction-extrude",
+            "options": {
+              "basis": "XY",
+              "direction": 1,
+              "variant": "baseline"
+            },
+            "parameters": {
+              "depth1_mm": 10.0,
+              "depth2_mm": 5.0,
+              "height_mm": 20.0,
+              "width_mm": 179.125
+            }
+          },
+          "tokens": [
+            "case:3a7cd4317014c83e523a78029cd2a719158bcc761b419bb04d287cbc1c3ccf98",
+            "case:4e363901073a22824bf9afb15a2b2538d59d9be4cbab055fb90508fd81728419",
+            "case:8a1e8c966df4b55bba4237dfd5fccd3d51e5019f35a7bbaf22fbcc2fb6e06b74",
+            "case:d3ea9d9e829c07f16d40c2542c35570ad995524ac7fbb2e6132d2ac74c88423d",
+            "case:f2b4294541653f60a03f23019b4915bbfce51bd59eca6a2ff69a8ad3b6eea8dd"
+          ]
+        },
+        {
+          "capture_plan_digest": "f34806a99a212bcf15f2b3a7ad7860a3780a009e3d5315fbe0c999db8fdbb35f",
+          "identity": "solidworks:d2631ff4b95ed360",
+          "mode": "discovery",
+          "override": {
+            "application": "solidworks",
+            "feature": "family:extrude:two-direction-extrude",
+            "options": {
+              "basis": "XY",
+              "direction": 1,
+              "variant": "baseline"
+            },
+            "parameters": {
+              "depth1_mm": 10.0,
+              "depth2_mm": 5.0,
+              "height_mm": 20.0,
+              "width_mm": 179.25
+            }
+          },
+          "tokens": [
+            "case:112c1da2ab37e11ff4cf073851565ebb4b189c9885215c004501ae698a2061c5",
+            "case:432172e1e9ea0ff188bef955cea41dc27ec430ed3733efe3c7d35ed5902a1e3e",
+            "case:525dbb1dee4d045478ba94a97d10f7a053dd1ab5b30a5023183798126a2c7dfa",
+            "case:65afced9489fc6c5c3387813d8e08c90b911d61fbedbfda54b25aab1be07e04d",
+            "case:e36c1b219bc50876753e9631adc0510dfbfbbbff980234346159ba6d6b896fc2"
+          ]
+        }
+      ],
+      "control": [
+        "solidworks:3c93bddccc030548",
+        "6b338ff211c5e06eab415742b8c34f0cb13fbaf025b1d6d918e244bf5cf28e9f",
+        "fa4de1397ef9016ac4affb4af6f94595160c3cf569e3bd363b0a5c67c437021c"
+      ],
+      "feature": "family:extrude:two-direction-extrude",
+      "missing": [],
+      "observed": {
+        "reverse_direction@RecipeFeature": [
+          false,
+          true
+        ]
+      },
+      "reason": "native scope remains held: family:extrude:two-direction-extrude",
+      "slots": [
+        "switch/extrude-two-direction"
+      ],
+      "stop": "one explicit case only, re-evaluate after return or refusal"
+    },
+    "extrude-up-to": {
+      "cases": [
+        {
+          "capture_plan_digest": "33a177d62728b1c2607c7afdd41be14d9a747ea3a91c81321b0a3d00f88b5a94",
+          "identity": "solidworks:b5eca2b3a79bd695",
+          "mode": "discovery",
+          "override": {
+            "application": "solidworks",
+            "feature": "family:extrude:up-to-geometry-extrude",
+            "options": {
+              "basis": "XY",
+              "direction": 1,
+              "variant": "baseline"
+            },
+            "parameters": {
+              "diameter_mm": 17.125,
+              "plane_z_mm": 30.0
+            }
+          },
+          "tokens": [
+            "case:680b9d143b00dce20db3b70691de1932ea7d5a465e70bab9dcd894800dd8ff1b",
+            "case:6b92b8cd735e5b7d8d42ae2972eaac9d74d59f46aa4a1e7ef8b70e57b0e10967",
+            "case:df5dd9bb7432b31667de58c1b4fddcd8ac6d8952efa4d9444373b1bb8bc422a1"
+          ]
+        },
+        {
+          "capture_plan_digest": "f8c3485b7489365f4a484c3518a47d96d7bb843e04f1e3193cd6f2452d29cbe0",
+          "identity": "solidworks:cebc3378b586b21b",
+          "mode": "discovery",
+          "override": {
+            "application": "solidworks",
+            "feature": "family:extrude:up-to-geometry-extrude",
+            "options": {
+              "basis": "XY",
+              "direction": 1,
+              "variant": "baseline"
+            },
+            "parameters": {
+              "diameter_mm": 17.25,
+              "plane_z_mm": 30.0
+            }
+          },
+          "tokens": [
+            "case:82e6e879176562537ec4a864f6f3500c398aaf4075e26ac65f5cca8e0daec5f8",
+            "case:b1b074dcd3f42cf20a64b35f7790f373050f8c7dec9faf50664be84a5e13cfc4",
+            "case:cfef9f359d1e706887f8f2bf7b463e43da223f768a4e3e7a38db5896b1f983ab"
+          ]
+        }
+      ],
+      "control": [
+        "solidworks:0d74e6d77875625e",
+        "7d1a350494d9b7da6995543d7c8f393e5d588d9b92a9b896dab1f17282bf3d15",
+        "882543fce8e52112d2b95f11e4aa6b8b7792cfe8be7bdb3af725ffadc09d2c83"
+      ],
+      "feature": "family:extrude:up-to-geometry-extrude",
+      "missing": [],
+      "observed": {
+        "reverse_direction@SeedFeature": [
+          false,
+          true
+        ]
+      },
+      "reason": "native scope remains held: family:extrude:up-to-geometry-extrude",
+      "slots": [
+        "switch/extrude-up-to"
+      ],
+      "stop": "one explicit case only, re-evaluate after return or refusal"
+    }
+  },
+  "revision": "72b5379ed7e05164d61e6726558d4430e333194a",
+  "snapshot": "4a0bdd64abbba8659c31f9ebca841cb93c6e5f2c7ee7912316c593f4e1d96f8a",
+  "validation": "2380e0a116ef65f4c251ea771564b8e3b07860abd95dcd049ca256802b2a06a5",
+  "report_sha256": "4cac6e3a3c649d903494cf2bfd532b49f96587bbb7f7f7fd4c414d3f86160eca"
+}

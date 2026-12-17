@@ -372,3 +372,7 @@ and unqualified rules before interpreting the result.
 After the default supervised run, use [paired field replay](../../Changes/Research/Supervisor/Catalogue/Integration/PairedFieldBatch.md)
 to check every retained training save against the same independently validated
 rules. Preserve the original coverage hash and field receipts together.
+
+For held rules with no independent cases, [prepare disjoint challenges](../../Changes/Research/Supervisor/Catalogue/Integration/DisjointChallenges.md)
+to check native variation and replay proposed inputs offline. A successful
+plan leaves capture holds, exposure and budgets unchanged.
