@@ -32,6 +32,7 @@ KSourceFiles = (
     "re/automation/InferenceInputs.py",
     "re/automation/InferenceSession.py",
     "re/automation/Sessions.py",
+    "re/automation/SolidworksCatalogueChunk.py",
     "re/automation/Processes.py",
     "re/automation/WindowsApi.py",
     "re/automation/WindowsCpuLoad.py",

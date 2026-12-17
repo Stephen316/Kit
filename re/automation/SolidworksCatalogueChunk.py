@@ -54,7 +54,7 @@ def select_cases(submissions, statuses, limit):
     return cases, sorted(jobs)
 
 
-def prepare_gate(store, submissions):
+def prepare_gate(store, submissions, *, document_stages=False):
     path, gate = read_gate(store)
     if gate is None:
         return
@@ -63,5 +63,11 @@ def prepare_gate(store, submissions):
 
     with Ledger(store) as ledger:
         statuses = dict(ledger.db.execute("SELECT id,state FROM jobs").fetchall())
+    if document_stages:
+        submissions = [
+            entry for entry in submissions
+            if any(statuses[job] not in TERMINAL | {"waiting_evidence"}
+                   for job in [*entry["capture"], entry["decode"]])
+        ]
     cases, jobs = select_cases(submissions, statuses, gate["case_limit"])
     write_private(path, {**gate, "cases": cases, "jobs": jobs})

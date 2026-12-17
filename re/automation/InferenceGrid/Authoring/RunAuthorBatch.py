@@ -176,7 +176,7 @@ def FinishAuthor(
             SubmitFusion(Directory, PlanValue, (Path(Native[0]), Native[1], Native[2]))
         )
     write_private(Directory / "AuthoringSubmissions.json", {"submissions": Submissions})
-    prepare_gate(Directory / "Store", Submissions)
+    prepare_gate(Directory / "Store", Submissions, document_stages=PlanValue.get("document_demonstrators", False))
     if NativeReady:
         with Ledger(Directory / "Store") as StateValue:
             for Resource in RunValue["resources"].values():

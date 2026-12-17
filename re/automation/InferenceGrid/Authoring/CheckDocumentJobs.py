@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: MIT
 """Offline controller integration exercise. All inputs are synthetic and ephemeral."""
 from pathlib import Path
-import tempfile,sys,json
+import tempfile,sys,json,os
 from copy import deepcopy
 from hashlib import sha256
 
@@ -110,6 +110,21 @@ def check(root,reject=None):
         assert not first["job"]["depends_on"]
         synthetic(root,db,first,pins,reject)
     assert SubmitSolid(root,plan,"solidworks")==subs
+    from SolidworksCatalogueChunk import prepare_gate, ENVIRONMENT
+    gate=root/"Gate.json"
+    previous=os.environ.get(ENVIRONMENT)
+    try:
+        # Keep all native work offline. The gate only sees synthetic controller states.
+        gate.write_text(json.dumps({"store":str(root/"Store"),"case_limit":5}))
+        os.environ[ENVIRONMENT]=str(gate)
+        prepare_gate(root/"Store",subs,document_stages=True)
+        picked=json.loads(gate.read_bytes())["cases"]
+        expected=[key for key,selection in plan["samples"].items()
+                  if not reject or selection["case"]["recipe"] not in (reject,"assembly-demonstrator")]
+        assert sorted(picked)==sorted(expected),(picked,expected)
+    finally:
+        if previous is None:os.environ.pop(ENVIRONMENT,None)
+        else:os.environ[ENVIRONMENT]=previous
     ready=[]
     with Ledger(root/"Store") as db:
         for i in range(10):
