@@ -14,3 +14,8 @@ typed construction line, while the former leaves the retained training cases
 opaque. [Revolve sketch dimension learning](../../../Changes/Research/SketchRevolveDimensionBindings.md)
 therefore holds construction and axis linkage until the representation is
 compared against source-bound native evidence under the same reader.
+
+A [working-reader construction candidate](../../../Changes/Research/SketchRevolveWorkingConstruction.md)
+now compares the typed line with retained native sketch segment receipts using
+separately pinned SDKs. Those receipts do not identify the feature's selected
+axis, so the construction-to-revolve-axis link is still held.
