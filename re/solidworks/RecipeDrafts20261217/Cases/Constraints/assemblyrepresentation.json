@@ -1,0 +1,505 @@
+{
+  "_meta": {
+    "family": "family:assemblyrepresentation",
+    "source_revision": "ddce20e475d8ab5e8ac26a227211acb5f09fd1c5",
+    "author": "Hoplite"
+  },
+  "family:assemblyrepresentation:resolved-component": {
+    "controls": {
+      "config_index": {
+        "type": "integer",
+        "min": 0,
+        "max": 3,
+        "unit": "index"
+      },
+      "travel": {
+        "type": "real",
+        "min": 7,
+        "max": 61,
+        "unit": "mm"
+      },
+      "excluded_count": {
+        "type": "integer",
+        "min": 0,
+        "max": 8,
+        "unit": "components"
+      },
+      "hidden_count": {
+        "type": "integer",
+        "min": 0,
+        "max": 8,
+        "unit": "components"
+      }
+    },
+    "base": {
+      "config_index": 0,
+      "travel": 7,
+      "excluded_count": 0,
+      "hidden_count": 0
+    },
+    "constraints": [
+      {
+        "expr": "excluded_count + hidden_count <= 16",
+        "source": "/family:assemblyrepresentation:resolved-component/setup/2"
+      }
+    ],
+    "fixed": {
+      "c1_profile_mm": [
+        13,
+        17
+      ],
+      "c1_configuration_heights_mm": [
+        5,
+        7,
+        11,
+        13
+      ],
+      "fixed_part_mm": [
+        13,
+        17,
+        5
+      ],
+      "density_g_per_mm3": 0.001,
+      "fixed_occurrences": "base and C2..C18",
+      "rotations": "identity",
+      "c1_x_mm": 40,
+      "fixed_occurrence_pitch_x_mm": 40,
+      "representation": "requested resolved open mode"
+    },
+    "variation_controls": [
+      "config_index",
+      "travel",
+      "excluded_count",
+      "hidden_count"
+    ],
+    "notes": "Proposed research-domain bounds, not verified vendor limits. Fixture settings and additional authoring requirements are in the draft setup. The sum bound is implied by the sixteen occurrences C3..C18 available for disjoint suppression and hiding; individual ranges already ensure it. Selection order, editable configurations and mode availability require native observation."
+  },
+  "family:assemblyrepresentation:lightweight-component": {
+    "controls": {
+      "config_index": {
+        "type": "integer",
+        "min": 0,
+        "max": 3,
+        "unit": "index"
+      },
+      "travel": {
+        "type": "real",
+        "min": 7,
+        "max": 61,
+        "unit": "mm"
+      },
+      "excluded_count": {
+        "type": "integer",
+        "min": 0,
+        "max": 8,
+        "unit": "components"
+      },
+      "hidden_count": {
+        "type": "integer",
+        "min": 0,
+        "max": 8,
+        "unit": "components"
+      }
+    },
+    "base": {
+      "config_index": 0,
+      "travel": 7,
+      "excluded_count": 0,
+      "hidden_count": 0
+    },
+    "constraints": [
+      {
+        "expr": "excluded_count + hidden_count <= 16",
+        "source": "/family:assemblyrepresentation:lightweight-component/setup/2"
+      }
+    ],
+    "fixed": {
+      "c1_profile_mm": [
+        13,
+        17
+      ],
+      "c1_configuration_heights_mm": [
+        5,
+        7,
+        11,
+        13
+      ],
+      "fixed_part_mm": [
+        13,
+        17,
+        5
+      ],
+      "density_g_per_mm3": 0.001,
+      "fixed_occurrences": "base and C2..C18",
+      "rotations": "identity",
+      "c1_x_mm": 40,
+      "fixed_occurrence_pitch_x_mm": 40,
+      "representation": "requested lightweight open option for C1"
+    },
+    "variation_controls": [
+      "config_index",
+      "travel",
+      "excluded_count",
+      "hidden_count"
+    ],
+    "notes": "Proposed research-domain bounds, not verified vendor limits. Fixture settings and additional authoring requirements are in the draft setup. The sum bound is implied by the sixteen occurrences C3..C18 available for disjoint suppression and hiding; individual ranges already ensure it. Selection order, editable configurations and mode availability require native observation."
+  },
+  "family:assemblyrepresentation:speedpak": {
+    "controls": {
+      "config_index": {
+        "type": "integer",
+        "min": 0,
+        "max": 3,
+        "unit": "index"
+      },
+      "travel": {
+        "type": "real",
+        "min": 7,
+        "max": 61,
+        "unit": "mm"
+      },
+      "excluded_count": {
+        "type": "integer",
+        "min": 0,
+        "max": 8,
+        "unit": "components"
+      },
+      "hidden_count": {
+        "type": "integer",
+        "min": 0,
+        "max": 8,
+        "unit": "components"
+      },
+      "selected_face_count": {
+        "type": "integer",
+        "min": 1,
+        "max": 6,
+        "unit": "faces"
+      }
+    },
+    "base": {
+      "config_index": 0,
+      "travel": 7,
+      "excluded_count": 0,
+      "hidden_count": 0,
+      "selected_face_count": 1
+    },
+    "constraints": [
+      {
+        "expr": "excluded_count + hidden_count <= 16",
+        "source": "/family:assemblyrepresentation:speedpak/setup/2"
+      }
+    ],
+    "fixed": {
+      "c1_profile_mm": [
+        13,
+        17
+      ],
+      "c1_configuration_heights_mm": [
+        5,
+        7,
+        11,
+        13
+      ],
+      "fixed_part_mm": [
+        13,
+        17,
+        5
+      ],
+      "density_g_per_mm3": 0.001,
+      "fixed_occurrences": "base and C2..C18",
+      "rotations": "identity",
+      "c1_x_mm": 40,
+      "fixed_occurrence_pitch_x_mm": 40,
+      "representation": "SpeedPak derived from selected parent configuration, embedded in outer assembly with identity placement"
+    },
+    "variation_controls": [
+      "config_index",
+      "travel",
+      "excluded_count",
+      "hidden_count",
+      "selected_face_count"
+    ],
+    "notes": "Proposed research-domain bounds, not verified vendor limits. Fixture settings and additional authoring requirements are in the draft setup. The sum bound is implied by the sixteen occurrences C3..C18 available for disjoint suppression and hiding; individual ranges already ensure it. Selection order, editable configurations and mode availability require native observation."
+  },
+  "family:assemblyrepresentation:large-design-review": {
+    "controls": {
+      "config_index": {
+        "type": "integer",
+        "min": 0,
+        "max": 3,
+        "unit": "index"
+      },
+      "travel": {
+        "type": "real",
+        "min": 7,
+        "max": 61,
+        "unit": "mm"
+      },
+      "excluded_count": {
+        "type": "integer",
+        "min": 0,
+        "max": 8,
+        "unit": "components"
+      },
+      "hidden_count": {
+        "type": "integer",
+        "min": 0,
+        "max": 8,
+        "unit": "components"
+      }
+    },
+    "base": {
+      "config_index": 0,
+      "travel": 7,
+      "excluded_count": 0,
+      "hidden_count": 0
+    },
+    "constraints": [
+      {
+        "expr": "excluded_count + hidden_count <= 16",
+        "source": "/family:assemblyrepresentation:large-design-review/setup/2"
+      }
+    ],
+    "fixed": {
+      "c1_profile_mm": [
+        13,
+        17
+      ],
+      "c1_configuration_heights_mm": [
+        5,
+        7,
+        11,
+        13
+      ],
+      "fixed_part_mm": [
+        13,
+        17,
+        5
+      ],
+      "density_g_per_mm3": 0.001,
+      "fixed_occurrences": "base and C2..C18",
+      "rotations": "identity",
+      "c1_x_mm": 40,
+      "fixed_occurrence_pitch_x_mm": 40,
+      "representation": "requested review-mode settings with prepared graphics"
+    },
+    "variation_controls": [
+      "config_index",
+      "travel",
+      "excluded_count",
+      "hidden_count"
+    ],
+    "notes": "Proposed research-domain bounds, not verified vendor limits. Fixture settings and additional authoring requirements are in the draft setup. The sum bound is implied by the sixteen occurrences C3..C18 available for disjoint suppression and hiding; individual ranges already ensure it. Selection order, editable configurations and mode availability require native observation."
+  },
+  "family:assemblyrepresentation:simplified-configuration": {
+    "controls": {
+      "config_index": {
+        "type": "integer",
+        "min": 0,
+        "max": 3,
+        "unit": "index"
+      },
+      "travel": {
+        "type": "real",
+        "min": 7,
+        "max": 61,
+        "unit": "mm"
+      },
+      "excluded_count": {
+        "type": "integer",
+        "min": 0,
+        "max": 8,
+        "unit": "components"
+      },
+      "hidden_count": {
+        "type": "integer",
+        "min": 0,
+        "max": 8,
+        "unit": "components"
+      }
+    },
+    "base": {
+      "config_index": 0,
+      "travel": 7,
+      "excluded_count": 0,
+      "hidden_count": 0
+    },
+    "constraints": [
+      {
+        "expr": "excluded_count + hidden_count <= 16",
+        "source": "/family:assemblyrepresentation:simplified-configuration/setup/2"
+      }
+    ],
+    "fixed": {
+      "c1_profile_mm": [
+        13,
+        17
+      ],
+      "c1_configuration_heights_mm": [
+        5,
+        7,
+        11,
+        13
+      ],
+      "fixed_part_mm": [
+        13,
+        17,
+        5
+      ],
+      "density_g_per_mm3": 0.001,
+      "fixed_occurrences": "base and C2..C18",
+      "rotations": "identity",
+      "c1_x_mm": 40,
+      "fixed_occurrence_pitch_x_mm": 40,
+      "representation": "matched full and candidate simplified configurations; distinct representation indicator unverified"
+    },
+    "variation_controls": [
+      "config_index",
+      "travel",
+      "excluded_count",
+      "hidden_count"
+    ],
+    "notes": "Proposed research-domain bounds, not verified vendor limits. Fixture settings and additional authoring requirements are in the draft setup. The sum bound is implied by the sixteen occurrences C3..C18 available for disjoint suppression and hiding; individual ranges already ensure it. Selection order, editable configurations and mode availability require native observation."
+  },
+  "family:assemblyrepresentation:display-state": {
+    "controls": {
+      "config_index": {
+        "type": "integer",
+        "min": 0,
+        "max": 3,
+        "unit": "index"
+      },
+      "travel": {
+        "type": "real",
+        "min": 7,
+        "max": 61,
+        "unit": "mm"
+      },
+      "excluded_count": {
+        "type": "integer",
+        "min": 0,
+        "max": 8,
+        "unit": "components"
+      },
+      "hidden_count": {
+        "type": "integer",
+        "min": 0,
+        "max": 8,
+        "unit": "components"
+      }
+    },
+    "base": {
+      "config_index": 0,
+      "travel": 7,
+      "excluded_count": 0,
+      "hidden_count": 0
+    },
+    "constraints": [
+      {
+        "expr": "excluded_count + hidden_count <= 16",
+        "source": "/family:assemblyrepresentation:display-state/setup/2"
+      }
+    ],
+    "fixed": {
+      "c1_profile_mm": [
+        13,
+        17
+      ],
+      "c1_configuration_heights_mm": [
+        5,
+        7,
+        11,
+        13
+      ],
+      "fixed_part_mm": [
+        13,
+        17,
+        5
+      ],
+      "density_g_per_mm3": 0.001,
+      "fixed_occurrences": "base and C2..C18",
+      "rotations": "identity",
+      "c1_x_mm": 40,
+      "fixed_occurrence_pitch_x_mm": 40,
+      "representation": "candidate and all-shown display states in the selected configuration"
+    },
+    "variation_controls": [
+      "config_index",
+      "travel",
+      "excluded_count",
+      "hidden_count"
+    ],
+    "notes": "Proposed research-domain bounds, not verified vendor limits. Fixture settings and additional authoring requirements are in the draft setup. The sum bound is implied by the sixteen occurrences C3..C18 available for disjoint suppression and hiding; individual ranges already ensure it. Selection order, editable configurations and mode availability require native observation."
+  },
+  "family:assemblyrepresentation:alternate-position": {
+    "controls": {
+      "config_index": {
+        "type": "integer",
+        "min": 0,
+        "max": 3,
+        "unit": "index"
+      },
+      "travel": {
+        "type": "real",
+        "min": 7,
+        "max": 61,
+        "unit": "mm"
+      },
+      "excluded_count": {
+        "type": "integer",
+        "min": 0,
+        "max": 8,
+        "unit": "components"
+      },
+      "hidden_count": {
+        "type": "integer",
+        "min": 0,
+        "max": 8,
+        "unit": "components"
+      }
+    },
+    "base": {
+      "config_index": 0,
+      "travel": 7,
+      "excluded_count": 0,
+      "hidden_count": 0
+    },
+    "constraints": [
+      {
+        "expr": "excluded_count + hidden_count <= 16",
+        "source": "/family:assemblyrepresentation:alternate-position/setup/2"
+      }
+    ],
+    "fixed": {
+      "c1_profile_mm": [
+        13,
+        17
+      ],
+      "c1_configuration_heights_mm": [
+        5,
+        7,
+        11,
+        13
+      ],
+      "fixed_part_mm": [
+        13,
+        17,
+        5
+      ],
+      "density_g_per_mm3": 0.001,
+      "fixed_occurrences": "base and C2..C18",
+      "rotations": "identity",
+      "c1_x_mm": 40,
+      "fixed_occurrence_pitch_x_mm": 40,
+      "representation": "paired A and B positions with the same configuration, links, suppression and visibility"
+    },
+    "variation_controls": [
+      "config_index",
+      "travel",
+      "excluded_count",
+      "hidden_count"
+    ],
+    "notes": "Proposed research-domain bounds, not verified vendor limits. Fixture settings and additional authoring requirements are in the draft setup. The sum bound is implied by the sixteen occurrences C3..C18 available for disjoint suppression and hiding; individual ranges already ensure it. Selection order, editable configurations and mode availability require native observation."
+  }
+}
