@@ -87,3 +87,10 @@ Only discovery part batches collect edit differentials. Inspect edit_contrasts
 in CatalogueResult.json for retained exclusions, conflicting evidence and
 the next required experiment. [Selection rules](../../Changes/Research/Workers/SolidWorks/Documents/EditContrasts.md)
 describe the limits. No selection promotes a decoder rule.
+
+## Existing operation projections
+
+For tied draft angles the discovery worker consults the retained operation
+reader. Inspect operation_field and reader_location alongside remaining
+candidates in edit_contrasts. [Projection evidence](../../Changes/Research/Workers/SolidWorks/Documents/RetainedEditProjection.md)
+covers the already exposed controls only.
