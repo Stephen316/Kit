@@ -27,6 +27,10 @@ readbacks at absolute byte positions 16734, 16806, and 17118. A changed
 source pin and a shifted feature span refused transfer. An ordinary blind
 Boss emitted no observation.
 
+The [crossed-offset challenge](WorkingOffsetChallenge.md) prepares the
+missing reversed-offset, forward-extrusion control when a strict working
+offset read supplies typed evidence.
+
 All 95 alternatives from the held counterexample result also agreed with
 this sample. None begins at the typed field's actual feature-relative byte
 4744. The retained result SHA-256 stayed
