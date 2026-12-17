@@ -6,7 +6,7 @@
 # the PolyForm Strict License 1.0.0 and voids all licenses granted
 # to you under it immediately and permanently.
 
-from math import cos, sin, pi, dist
+from math import cos, sin, pi, dist, sqrt, asinh
 
 
 def SketchGeometry(Recipe, Params):
@@ -42,7 +42,25 @@ def SketchGeometry(Recipe, Params):
 
     Area, Regions = None, 0
     Points = []
-    if Recipe in ("straight-slot", "centerpoint-straight-slot"):
+    if Recipe in ("ellipse", "partial-ellipse"):
+        Major = Params.get("major_mm", 20)
+        Minor = Params.get("minor_mm", 10)
+        Count = 2048
+        Step = pi / (2 * Count)
+        Speed = lambda T: sqrt((Major*sin(T))**2 + (Minor*cos(T))**2)
+        Quarter = Step / 3 * (Speed(0) + Speed(pi/2) + sum(
+            (4 if i % 2 else 2) * Speed(i*Step) for i in range(1, Count)))
+        Full = Recipe == "ellipse"
+        Entity = dict(kind="ellipse", construction=False, center_mm=[0,0,0],
+                      major_mm=[Major,0,0], minor_mm=[0,Minor,0], length_mm=Quarter*(4 if Full else 1))
+        if not Full:
+            Entity.update(start_mm=[Major,0,0], end_mm=[0,Minor,0])
+        Entities.append(Entity)
+        Area, Regions = (pi*Major*Minor, 1) if Full else (None, 0)
+    elif Recipe == "parabola":
+        Entities.append(dict(kind="parabola",construction=False,apex_mm=[0,0,0],focus_mm=[0,5,0],
+                             start_mm=[-10,5,0],end_mm=[10,5,0],length_mm=10*(sqrt(2)+asinh(1))))
+    elif Recipe in ("straight-slot", "centerpoint-straight-slot"):
         Left, Right = (0, 30) if Recipe == "straight-slot" else (-15, 15)
         Radius = Params.get("width_mm", 10) / 2
         Line((Left,-Radius), (Right,-Radius))

@@ -66,7 +66,28 @@ public sealed partial class SolidWorksCapture
         bool Previous=Manager.AddToDB;
         Manager.AddToDB=true;
         try {
-            if(Recipe=="straight-slot" || Recipe=="centerpoint-straight-slot" || Recipe=="three-point-arc-slot" || Recipe=="centerpoint-arc-slot") {
+            if(Recipe=="ellipse" || Recipe=="partial-ellipse" || Recipe=="parabola") {
+                ISketchSegment Segment;
+                if(Recipe=="parabola") {
+                    Segment=Manager.CreateParabola(0,.005,0,0,0,0,-.010,.005,0,.010,.005,0);
+                } else {
+                    double Major=Recipe=="ellipse"?Millimetres(Params,"major_mm"):.020;
+                    double Minor=Recipe=="ellipse"?Millimetres(Params,"minor_mm"):.010;
+                    Check(Minor<Major,"Ellipse axes must remain strictly ordered");
+                    Segment=Recipe=="ellipse" ? Manager.CreateEllipse(0,0,0,Major,0,0,0,Minor,0)
+                        : Manager.CreateEllipticalArc(0,0,0,Major,0,0,0,Minor,0,Major,0,0,0,Minor,0,1);
+                }
+                Check(Segment!=null,"Create native conic segment");
+                if(Recipe=="ellipse") {
+                    var Ellipse=SketchInterface<ISketchEllipse>(Segment);
+                    var Center=Ellipse.IGetCenterPoint2(); var MajorPoint=Ellipse.IGetMajorPoint2(); var MinorPoint=Ellipse.IGetMinorPoint2();
+                    SketchAnchor(Document,Center);
+                    SketchRelation(Document,"sgHORIZPOINTS",Center,MajorPoint);
+                    SketchRelation(Document,"sgVERTPOINTS",Center,MinorPoint);
+                    OriginDimension(Document,Sketch,MajorPoint,"XY",0,"major_mm",Millimetres(Params,"major_mm"));
+                    OriginDimension(Document,Sketch,MinorPoint,"XY",1,"minor_mm",Millimetres(Params,"minor_mm"));
+                } else SketchRelation(Document,"sgFIXED",Segment);
+            } else if(Recipe=="straight-slot" || Recipe=="centerpoint-straight-slot" || Recipe=="three-point-arc-slot" || Recipe=="centerpoint-arc-slot") {
                 int Kind=Recipe=="straight-slot"?0:Recipe=="centerpoint-straight-slot"?1:Recipe=="centerpoint-arc-slot"?2:3;
                 double Width=Recipe=="straight-slot"?Millimetres(Params,"width_mm"):Kind==1?.010:.006;
                 double X1=Kind==3?-.020:0, Y1=0;

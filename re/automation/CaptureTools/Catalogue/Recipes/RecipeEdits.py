@@ -16,7 +16,11 @@ from CaptureTools.Catalogue.Recipes.RecipeRules import RecipeRules
 def EditValue(ParamName, Parameters, Descriptor):
     Current = Parameters[ParamName]
     Lower, Upper = Descriptor["domains"][ParamName]
-    if ParamName == "inner_radius_mm":
+    if ParamName == "minor_mm":
+        Upper = min(Upper, nextafter(Parameters["major_mm"], Lower))
+    elif ParamName == "major_mm":
+        Lower = max(Lower, nextafter(Parameters["minor_mm"], Upper))
+    elif ParamName == "inner_radius_mm":
         Upper = min(Upper, nextafter(Parameters["outer_radius_mm"], Lower))
     elif ParamName == "outer_radius_mm":
         Lower = max(Lower, nextafter(Parameters["inner_radius_mm"], Upper))

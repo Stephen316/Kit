@@ -70,6 +70,8 @@ def RecipeRules(CaseValue):
         or (Variant == "through-all" and RecipeKey != "hole-simple")
     ):
         raise ValueError("reusable recipe does not implement the selected variant")
+    if "minor_mm" in Parameters and Parameters["minor_mm"] >= Parameters["major_mm"]:
+        raise ValueError("ellipse minor radius must be below major radius")
     if (
         "inner_radius_mm" in Parameters
         and Parameters["inner_radius_mm"] >= Parameters["outer_radius_mm"]

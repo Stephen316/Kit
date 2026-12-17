@@ -3069,3 +3069,5 @@ The opt-in [working assembly placement receipt](../../Changes/Research/Inference
 The [centre rectangle and hexagon catalogue builders](../../Changes/Research/Inference/CenterRectanglePolygonCatalogue.md) compile standalone sketch controls with independent edit and reopen checks; their native behavior remains unverified until captured.
 
 The four [standalone sketch slot catalogue builders](../../Changes/Research/Inference/StandaloneSketchSlotCatalogue.md) include source-pinned recipes and independent arc-midpoint checks; native slot behavior still needs capture.
+
+The [ellipse and parabola sketch builders](../../Changes/Research/Inference/EllipseParabolaSketchCatalogue.md) include source-pinned conic geometry and edit checks; the rho-based conic remains held.

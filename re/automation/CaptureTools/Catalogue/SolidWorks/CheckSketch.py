@@ -34,6 +34,14 @@ def MatchEntity(Actual, Expected):
         or not Near(Actual["length_mm"], Expected["length_mm"])
     ):
         return False
+    if Expected["kind"] in ("ellipse", "parabola"):
+        Fields = ("center_mm", "major_mm", "minor_mm") if Expected["kind"] == "ellipse" else ("apex_mm", "focus_mm")
+        if not all(VectorNear(Actual.get(Name), Expected[Name]) for Name in Fields):
+            return False
+        if "start_mm" not in Expected:
+            return True
+        return (VectorNear(Actual.get("start_mm"), Expected["start_mm"]) and VectorNear(Actual.get("end_mm"), Expected["end_mm"])) or (
+            VectorNear(Actual.get("end_mm"), Expected["start_mm"]) and VectorNear(Actual.get("start_mm"), Expected["end_mm"]))
     if Expected["kind"] == "line":
         return (
             VectorNear(Actual["start_mm"], Expected["start_mm"])

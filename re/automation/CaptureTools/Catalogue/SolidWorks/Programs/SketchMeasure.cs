@@ -41,12 +41,27 @@ public sealed partial class SolidWorksCapture
             var Entities=new List<object>();
             foreach(var Segment in Array(Sketch.GetSketchSegments()).Cast<ISketchSegment>()) {
                 var Line=OptionalSketchInterface<ISketchLine>(Segment); var Arc=OptionalSketchInterface<ISketchArc>(Segment);
-                Check(Line!=null || Arc!=null,"Unexpected native sketch entity type");
-                var Entity=Row("kind",Line!=null?"line":Arc.IsCircle()!=0?"circle":"arc","id",Segment.GetID(),
+                var Ellipse=OptionalSketchInterface<ISketchEllipse>(Segment); var Parabola=OptionalSketchInterface<ISketchParabola>(Segment);
+                Check(Line!=null || Arc!=null || Ellipse!=null || Parabola!=null,"Unexpected native sketch entity type");
+                var Entity=Row("kind",Line!=null?"line":Arc!=null?(Arc.IsCircle()!=0?"circle":"arc"):Ellipse!=null?"ellipse":"parabola","id",Segment.GetID(),
                     "type",Segment.GetType(),"construction",Segment.ConstructionGeometry,"length_mm",Segment.GetLength()*1000);
                 if(Line!=null) {
                     Entity["start_mm"]=Scale(Transform(V(Line.IGetStartPoint2()),Inverse),1000);
                     Entity["end_mm"]=Scale(Transform(V(Line.IGetEndPoint2()),Inverse),1000);
+                } else if(Ellipse!=null) {
+                    Entity["center_mm"]=Scale(Transform(V(Ellipse.IGetCenterPoint2()),Inverse),1000);
+                    Entity["major_mm"]=Scale(Transform(V(Ellipse.IGetMajorPoint2()),Inverse),1000);
+                    Entity["minor_mm"]=Scale(Transform(V(Ellipse.IGetMinorPoint2()),Inverse),1000);
+                    var Start=Ellipse.IGetStartPoint2(); var End=Ellipse.IGetEndPoint2();
+                    if(Start!=null && End!=null) {
+                        Entity["start_mm"]=Scale(Transform(V(Start),Inverse),1000);
+                        Entity["end_mm"]=Scale(Transform(V(End),Inverse),1000);
+                    }
+                } else if(Parabola!=null) {
+                    Entity["apex_mm"]=Scale(Transform(V(Parabola.IGetApexPoint2()),Inverse),1000);
+                    Entity["focus_mm"]=Scale(Transform(V(Parabola.IGetFocalPoint2()),Inverse),1000);
+                    Entity["start_mm"]=Scale(Transform(V(Parabola.IGetStartPoint2()),Inverse),1000);
+                    Entity["end_mm"]=Scale(Transform(V(Parabola.IGetEndPoint2()),Inverse),1000);
                 } else {
                     Entity["center_mm"]=Scale(Transform(V(Arc.IGetCenterPoint2()),Inverse),1000);
                     Entity["radius_mm"]=Arc.GetRadius()*1000;

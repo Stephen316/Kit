@@ -7,6 +7,27 @@
 # to you under it immediately and permanently.
 
 KSketchBuilders = {
+    "ellipse": {
+        "applications": ("solidworks",), "modes": ("qualification",), "profile": "sketch_geometry",
+        "operation": "sketch", "extent": "none", "effect": "none", "seed": None,
+        "defaults": {"major_mm": 20, "minor_mm": 10}, "units": {"major_mm": "mm", "minor_mm": "mm"}, "domains": {"major_mm": (1.0, 1000.0), "minor_mm": (1.0, 1000.0)}, "native_fields": {"major_mm": ("RecipeProfile", "profile.major_mm"), "minor_mm": ("RecipeProfile", "profile.minor_mm")},
+        "basis": ("XY",), "direction": (1,), "supported_variants": ("units-inch",), "unsupported_variants": (),
+        "written_edit": ("minor_mm", 15), "written_recipe_sha256": "0bbab1ced3578ac30be7afd1bf7a774da184c5ae0fc8d88d48f5a812fa4998e8",
+    },
+    "partial-ellipse": {
+        "applications": ("solidworks",), "modes": ("qualification",), "profile": "sketch_geometry",
+        "operation": "sketch", "extent": "none", "effect": "none", "seed": None,
+        "defaults": {}, "units": {}, "domains": {}, "native_fields": {},
+        "basis": ("XY",), "direction": (1,), "supported_variants": ("units-inch",), "unsupported_variants": (),
+        "written_edit": None, "written_recipe_sha256": "300e421c9ffbd78058a044339e8e259a1d5d787c0521229e61da33934b7a2808",
+    },
+    "parabola": {
+        "applications": ("solidworks",), "modes": ("qualification",), "profile": "sketch_geometry",
+        "operation": "sketch", "extent": "none", "effect": "none", "seed": None,
+        "defaults": {}, "units": {}, "domains": {}, "native_fields": {},
+        "basis": ("XY",), "direction": (1,), "supported_variants": ("units-inch",), "unsupported_variants": (),
+        "written_edit": None, "written_recipe_sha256": "76a8752669f3add96884e4dff9bc1d352653325d9e16f74584c4991bada9ca48",
+    },
     "straight-slot": {
         "applications": ("solidworks",), "modes": ("qualification",), "profile": "sketch_geometry",
         "operation": "sketch", "extent": "none", "effect": "none", "seed": None,
