@@ -35,7 +35,7 @@ STREAM = CONFIG + "-ResolvedFeatures"
 GENERATION = 19000
 
 
-def EndNode(archive, data, stop, start, end):
+def OpenTypedPrefix(archive, data, stop):
     header = ReadHeaderGraph(archive.require(CONFIG + "-ModelHeader"), GENERATION)
     config = ReadConfigMut(archive.require(CONFIG), GENERATION, header)
     manager = ReadCmgrMut(archive.require("Contents/CMgr"), GENERATION)
@@ -46,9 +46,14 @@ def EndNode(archive, data, stop, start, end):
     Require(base == config.MapValue.CounterValue, "resolved map differs from its configuration")
     count, cursor = ReadCount(data, 4, LimitValue=stop)
     reader = GraphReader(BinaryReader(data, cursor, stop), ArchiveMaps(base, config.MapValue), body)
+    return reader, NormalizeCount(count, ""), FindModelRoot(config.MapValue)
+
+
+def EndNode(archive, data, stop, start, end):
+    reader, count, part = OpenTypedPrefix(archive, data, stop)
     tag = ReadTag(data, start)
     Require(tag.kind == KClassRefKind and tag.size == 2, "unsupported end specification tag")
-    for _ in range(NormalizeCount(count, "")):
+    for _ in range(count):
         Require(reader.Cursor.GetRemaining() > 0, "end specification class is absent from the typed prefix")
         ReadNodeMut(reader)
         slot = reader.MapValue.EntryMap.get(tag.index)
@@ -60,13 +65,13 @@ def EndNode(archive, data, stop, start, end):
         raise ValueError("end specification class is absent from the typed prefix")
     # This window contains no prior allocations from the skipped records. Allocate beyond
     # the maximum possible archive slot count to avoid resolving such links locally.
-    isolated_base = base + len(data) + 1
+    isolated_base = reader.MapValue.BaseValue + len(data) + 1
     snapshot = MapSnapshot(isolated_base, reader.MapValue.Snapshot().EntriesValue)
-    local = GraphReader(BinaryReader(data, start, end), ArchiveMaps(isolated_base, snapshot), body)
+    local = GraphReader(BinaryReader(data, start, end), ArchiveMaps(isolated_base, snapshot), reader.BodyReader)
     specification = ReadNodeMut(local)
     Require(specification is not None and specification.StartOffset == start
             and specification.EndOffset <= end, "end specification escaped its feature")
-    return specification, FindModelRoot(config.MapValue)
+    return specification, part
 
 
 def Extract(raw, owner_id):
