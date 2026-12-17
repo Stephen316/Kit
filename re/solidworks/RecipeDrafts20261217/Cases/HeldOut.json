@@ -1,0 +1,1783 @@
+{
+  "family_counts": {
+    "configuration": {
+      "blocked": 0,
+      "provisional": 2,
+      "total": 10,
+      "unresolved": 8
+    },
+    "document": {
+      "blocked": 0,
+      "provisional": 5,
+      "total": 8,
+      "unresolved": 3
+    },
+    "family:advancedmate": {
+      "blocked": 0,
+      "provisional": 0,
+      "total": 7,
+      "unresolved": 7
+    },
+    "family:annotation": {
+      "blocked": 0,
+      "provisional": 0,
+      "total": 12,
+      "unresolved": 12
+    },
+    "family:appearance": {
+      "blocked": 0,
+      "provisional": 0,
+      "total": 10,
+      "unresolved": 10
+    },
+    "family:assembly": {
+      "blocked": 2,
+      "provisional": 7,
+      "total": 9,
+      "unresolved": 0
+    },
+    "family:assemblyfeatures": {
+      "blocked": 0,
+      "provisional": 10,
+      "total": 10,
+      "unresolved": 0
+    },
+    "family:assemblypattern": {
+      "blocked": 0,
+      "provisional": 0,
+      "total": 7,
+      "unresolved": 7
+    },
+    "family:assemblyrefs": {
+      "blocked": 0,
+      "provisional": 0,
+      "total": 7,
+      "unresolved": 7
+    },
+    "family:assemblyrepresentation": {
+      "blocked": 0,
+      "provisional": 0,
+      "total": 7,
+      "unresolved": 7
+    },
+    "family:baseview": {
+      "blocked": 0,
+      "provisional": 0,
+      "total": 7,
+      "unresolved": 7
+    },
+    "family:custom": {
+      "blocked": 0,
+      "provisional": 8,
+      "total": 8,
+      "unresolved": 0
+    },
+    "family:cutlist": {
+      "blocked": 0,
+      "provisional": 0,
+      "total": 6,
+      "unresolved": 6
+    },
+    "family:drawing": {
+      "blocked": 4,
+      "provisional": 3,
+      "total": 10,
+      "unresolved": 3
+    },
+    "family:extended": {
+      "blocked": 0,
+      "provisional": 1,
+      "total": 11,
+      "unresolved": 10
+    },
+    "family:interchange": {
+      "blocked": 0,
+      "provisional": 16,
+      "total": 16,
+      "unresolved": 0
+    },
+    "family:mbd": {
+      "blocked": 0,
+      "provisional": 0,
+      "total": 10,
+      "unresolved": 10
+    },
+    "family:mechanicalmate": {
+      "blocked": 0,
+      "provisional": 0,
+      "total": 8,
+      "unresolved": 8
+    },
+    "family:mesh": {
+      "blocked": 0,
+      "provisional": 0,
+      "total": 10,
+      "unresolved": 10
+    },
+    "family:mold": {
+      "blocked": 0,
+      "provisional": 8,
+      "total": 8,
+      "unresolved": 0
+    },
+    "family:motion": {
+      "blocked": 0,
+      "provisional": 0,
+      "total": 12,
+      "unresolved": 12
+    },
+    "family:routing": {
+      "blocked": 0,
+      "provisional": 0,
+      "total": 15,
+      "unresolved": 15
+    },
+    "family:scantothree": {
+      "blocked": 0,
+      "provisional": 0,
+      "total": 5,
+      "unresolved": 5
+    },
+    "family:selection": {
+      "blocked": 0,
+      "provisional": 0,
+      "total": 8,
+      "unresolved": 8
+    },
+    "family:simulation": {
+      "blocked": 1,
+      "provisional": 14,
+      "total": 16,
+      "unresolved": 1
+    },
+    "family:standardmate": {
+      "blocked": 0,
+      "provisional": 0,
+      "total": 8,
+      "unresolved": 8
+    },
+    "family:state": {
+      "blocked": 0,
+      "provisional": 0,
+      "total": 8,
+      "unresolved": 8
+    },
+    "family:strictdata": {
+      "blocked": 1,
+      "provisional": 4,
+      "total": 10,
+      "unresolved": 5
+    },
+    "family:structure": {
+      "blocked": 0,
+      "provisional": 0,
+      "total": 7,
+      "unresolved": 7
+    },
+    "family:symbols": {
+      "blocked": 0,
+      "provisional": 8,
+      "total": 9,
+      "unresolved": 1
+    },
+    "family:viewderived": {
+      "blocked": 0,
+      "provisional": 9,
+      "total": 9,
+      "unresolved": 0
+    },
+    "family:viewdisplay": {
+      "blocked": 0,
+      "provisional": 9,
+      "total": 9,
+      "unresolved": 0
+    },
+    "family:weldment": {
+      "blocked": 3,
+      "provisional": 0,
+      "total": 9,
+      "unresolved": 6
+    },
+    "properties": {
+      "blocked": 0,
+      "provisional": 5,
+      "total": 9,
+      "unresolved": 4
+    },
+    "tables": {
+      "blocked": 0,
+      "provisional": 0,
+      "total": 10,
+      "unresolved": 10
+    }
+  },
+  "input_sha256": {
+    "advancedmate.draft.json": "82e21f3d62e166912d4ee5083cb8d22f1920ae895f5774621ab498a85e98726b",
+    "annotation.draft.json": "c823d1f3d96c1a62955aa342cbe89f3d9e3473a5744796e43b0dfd7aa13065f4",
+    "appearance.draft.json": "5fa93d152fe6d479939a5ed812cbeb1d482237423dc8afb905bd87b3dc40b210",
+    "assembly.draft.json": "db2770c371e351b259b2680edc6360d87cf371a8e56767168cfc3857a3a4647e",
+    "assemblyfeatures.draft.json": "5c7b00ff5f7c30ec30af57b5d1358c98a22126b0d31636c15e61a23f4e70f2ad",
+    "assemblypattern.draft.json": "0ecbe694f8bbe563ff85a8e4424d3a1a76270115c8feab053ac29adf2365576b",
+    "assemblyrefs.draft.json": "e54cf74e5300732dff9903f5918d5cf9531ccd17621aef1231eb3d06358fdc65",
+    "assemblyrepresentation.draft.json": "0d43ef7907446956cfeb11ff54e210c33eb959505ba3e4630d580c852c0f11cb",
+    "baseview.draft.json": "b375ab20c4066f81ff1c44d0a1203ff923fe44fc59df116d02de52e7e093b169",
+    "configuration.draft.json": "ba8ab29cb360538c896481d4fe9068028ffad2540b32af03e65b27e382a60b8a",
+    "custom.draft.json": "5e7551ee3972d484d6a28ba960186f7dba387b56b88715b57098592f421b9cf2",
+    "cutlist.draft.json": "c5eab853810d98bf92aaa76869b009ce00f090749df91fa30f65488abc61b4b1",
+    "document.draft.json": "69e4e70eb74e657a16aa5870581146d8241878fc60fb32b0c5947bde6db1eab2",
+    "drawing.draft.json": "f145b169f48045072715dc7a976b7950c78c988e6560a18da10b8f0ba4f4f050",
+    "extended.draft.json": "88c7373e6a3ab281d67b9ce930506a528b97fee78514f81ecc05faeed3a8c58c",
+    "interchange.draft.json": "eb9b7dddf254449575c348a1bc0e8752b2b332438a4ef50bbc1fda2cffa64133",
+    "mbd.draft.json": "d92eb452d41aaeffe3ff5cdc890c151020c2653b2be8597cc96647c3fe5136a9",
+    "mechanicalmate.draft.json": "9e861b6b59b39cadb99e1d87f5efed4c166917fec2ff00ebce88439c7d5baa0b",
+    "mesh.draft.json": "eeb5bc6a774db565a200561c1ba19ab4623d64de25fff31e4001cd0773a7f7f2",
+    "mold.draft.json": "d9f6a7daafe84afec6475013ffd6d9ece758f5c0d147f1cf02e8edd35a2478c4",
+    "motion.draft.json": "1920c726205d07ace8380d92f243382786473f05053eca7fb03a52f13db8ef74",
+    "properties.draft.json": "7b05007ffef413f33f5a6d77887cf0c4cf260b26498177c13c358a3525a365c2",
+    "routing.draft.json": "3eb2c1d64a9f25abea19f1cd1b199c191665d5cddca391f6b8ba24b32c8d6ee3",
+    "scantothree.draft.json": "41d6fae417ddb3c9ca485098f76eb80d7c368a997154b0a7afc462e2ac4b2038",
+    "selection.draft.json": "a23212c4db86112f87c69ef38244fee6fff1d21216bd184cefebda1ab39a8014",
+    "simulation.draft.json": "3907d17fe63c7ef36035bbd769a1a1719e84521bf6534016868c95495205a114",
+    "standardmate.draft.json": "7f9aefd2715d0f0cef37ace7dfb9b952278a9b408f9baa99ade1001527498d47",
+    "state.draft.json": "282f9e6f726d079e461ce4cbfe7d050732af7534e2b3a7d62f3a7f549fecb5bb",
+    "strictdata.draft.json": "cd2c873e88de7cbe71a21c75d81fd9b164606e84195ea2be8fb898d82e388fd7",
+    "structure.draft.json": "c3ee0acf5ef0cb707eb76d27639bc42e41b7ff04a0780bda6ad3fdd86aa7b8fa",
+    "symbols.draft.json": "07eeb2763986b0c93149f099d635cc9fd2969e7314e75e27115ea9c53c475b17",
+    "tables.draft.json": "51628d0f64a87c0430111d3194d0971471a44e0d81e38541852bfe5dc5a252a1",
+    "viewderived.draft.json": "ccee83a13ea77abf4869589802057f964c0fc02155b44411496479c8fae3f7f6",
+    "viewdisplay.draft.json": "b47b302756ae58c7305201ac46f62816aed7d0dde4c25a1e3abe8bbc369160ba",
+    "weldment.draft.json": "8ea778364332f8659a136c65c489863e448523d45a660df230382b9a9c1c904f"
+  },
+  "schema": "kit-offline-draft-cases/partial-1",
+  "scopes": {
+    "family:assembly:component-transform": {
+      "cases": [
+        {
+          "translation_x_mm": -68.77696
+        },
+        {
+          "translation_x_mm": 37.57008
+        }
+      ],
+      "control": "translation_x_mm",
+      "numeric_kind": "real",
+      "sha256": "0bf6dfd72378cc805537e354a9e47cc1d07c541cd410f5a0c9ad6813fa90e998",
+      "unit": "mm"
+    },
+    "family:assembly:envelope-component": {
+      "cases": [
+        {
+          "initial_x_mm": -35.98016
+        },
+        {
+          "initial_x_mm": -51.2896
+        }
+      ],
+      "control": "initial_x_mm",
+      "numeric_kind": "real",
+      "sha256": "3d541ef9b425c2842393b8311fcfb398c1f0a9fe26a173367b85c0201276795d",
+      "unit": "mm"
+    },
+    "family:assembly:fixed-component": {
+      "cases": [
+        {
+          "initial_x_mm": 51.48672
+        },
+        {
+          "initial_x_mm": -14.89776
+        }
+      ],
+      "control": "initial_x_mm",
+      "numeric_kind": "real",
+      "sha256": "f0d32f4467cbcc613c8391079b2d19fc8b98f8bf26a6c54bdb5b0da76988b6f5",
+      "unit": "mm"
+    },
+    "family:assembly:flexible-subassembly": {
+      "cases": [
+        {
+          "slide_mm": 39.64759
+        },
+        {
+          "slide_mm": 6.794492
+        }
+      ],
+      "control": "slide_mm",
+      "numeric_kind": "real",
+      "sha256": "86d3edbf5973ad92a2f68c2c2ac764a88ac163404a69f7fe4c480896ef3c86c1",
+      "unit": "mm"
+    },
+    "family:assembly:floating-component": {
+      "cases": [
+        {
+          "initial_x_mm": -74.90048
+        },
+        {
+          "initial_x_mm": -29.1632
+        }
+      ],
+      "control": "initial_x_mm",
+      "numeric_kind": "real",
+      "sha256": "a1b4bb3b76fe8b9af9da727d4e8b17e07737efe2a52a4c9a6a7df7b4f9e84cad",
+      "unit": "mm"
+    },
+    "family:assembly:referenced-configuration": {
+      "cases": [
+        {
+          "alternate_boss_depth_mm": 20.548076
+        },
+        {
+          "alternate_boss_depth_mm": 78.060392
+        }
+      ],
+      "control": "alternate_boss_depth_mm",
+      "numeric_kind": "real",
+      "sha256": "e98822025cca031692a3eb152760d15380efaead9ee8787ef63f80d668b0b8a1",
+      "unit": "mm"
+    },
+    "family:assembly:virtual-component": {
+      "cases": [
+        {
+          "initial_x_mm": 36.71568
+        },
+        {
+          "initial_x_mm": 22.43488
+        }
+      ],
+      "control": "initial_x_mm",
+      "numeric_kind": "real",
+      "sha256": "9f0fe0b982a88635ce2b669b3a9af3dd23ce96638076ce5beda2af9506ca6e5c",
+      "unit": "mm"
+    },
+    "family:assemblyfeatures:assembly-chamfer": {
+      "cases": [
+        {
+          "distance": 3.26267125
+        },
+        {
+          "distance": 2.86249
+        }
+      ],
+      "control": "distance",
+      "numeric_kind": "real",
+      "sha256": "e1fb23e1e04c3f29fa2374ccf9e7c263c6ed307d1435344c3f075d3fdddb6c56",
+      "unit": "mm"
+    },
+    "family:assemblyfeatures:assembly-cut": {
+      "cases": [
+        {
+          "width": 7.795712
+        },
+        {
+          "width": 4.225985
+        }
+      ],
+      "control": "width",
+      "numeric_kind": "real",
+      "sha256": "4d04f946b0c2e0e3fba6c91b929f6999df14b84e4746549cfe6e0921d3d2b77e",
+      "unit": "mm"
+    },
+    "family:assemblyfeatures:assembly-fillet": {
+      "cases": [
+        {
+          "radius": 1.14030625
+        },
+        {
+          "radius": 3.4093525
+        }
+      ],
+      "control": "radius",
+      "numeric_kind": "real",
+      "sha256": "54758b90840a10e4ad03d3466deffbdcb721442a6ba8e83d1e5f2ae74b80790e",
+      "unit": "mm"
+    },
+    "family:assemblyfeatures:assembly-hole": {
+      "cases": [
+        {
+          "diameter": 2.854489
+        },
+        {
+          "diameter": 4.657339
+        }
+      ],
+      "control": "diameter",
+      "numeric_kind": "real",
+      "sha256": "ed511e8519aab77a26f623197bef7c85072abb856a66839f162cff5ca21f87a0",
+      "unit": "mm"
+    },
+    "family:assemblyfeatures:assembly-hole-series": {
+      "cases": [
+        {
+          "nominal_diameter": 4.76894
+        },
+        {
+          "nominal_diameter": 3.56781
+        }
+      ],
+      "control": "nominal_diameter",
+      "numeric_kind": "real",
+      "sha256": "6f313f30c814725b9dbab4e25ae633c0e13e812439d7333d65ca7f7dd47f134a",
+      "unit": "mm"
+    },
+    "family:assemblyfeatures:assembly-weld-bead": {
+      "cases": [
+        {
+          "bead_size": 2.878943
+        },
+        {
+          "bead_size": 2.729318
+        }
+      ],
+      "control": "bead_size",
+      "numeric_kind": "real",
+      "sha256": "b6548aed03ace6d9db6e79fdeb47e371a8cca73a4ffc9457ebe1a08ebb74551d",
+      "unit": "mm"
+    },
+    "family:assemblyfeatures:clearance-verification": {
+      "cases": [
+        {
+          "gap": 0.6373625
+        },
+        {
+          "gap": 3.8632925
+        }
+      ],
+      "control": "gap",
+      "numeric_kind": "real",
+      "sha256": "f6593b59008b98ec534a4b523a1616459edeb06868136c04f19be5ffe5bf3d10",
+      "unit": "mm"
+    },
+    "family:assemblyfeatures:explode-line-sketch": {
+      "cases": [
+        {
+          "line_length": 13.306606
+        },
+        {
+          "line_length": 24.146968
+        }
+      ],
+      "control": "line_length",
+      "numeric_kind": "real",
+      "sha256": "b2f4f7573f5cceef2510d52422bdd52f23d4b91fc0da9d49eb429e106babfa5f",
+      "unit": "mm"
+    },
+    "family:assemblyfeatures:exploded-view": {
+      "cases": [
+        {
+          "distance": 21.480421
+        },
+        {
+          "distance": 14.967889
+        }
+      ],
+      "control": "distance",
+      "numeric_kind": "real",
+      "sha256": "8910a361ce71869ce8c9bbaec844fb42dc2955a6fe6adf6eb9a326903bacbe8c",
+      "unit": "mm"
+    },
+    "family:assemblyfeatures:interference-detection": {
+      "cases": [
+        {
+          "overlap": 4.3304375
+        },
+        {
+          "overlap": 1.59011
+        }
+      ],
+      "control": "overlap",
+      "numeric_kind": "real",
+      "sha256": "5897d89ec3c515c958a66185af4360f166ae8ee401991bcfb7672018193a2824",
+      "unit": "mm"
+    },
+    "family:configuration:dimension-link": {
+      "cases": [
+        {
+          "width": 78.53712
+        },
+        {
+          "width": 80.41944
+        }
+      ],
+      "control": "width",
+      "numeric_kind": "real",
+      "sha256": "3b98fe55f3314e584a892824a07aacb2ff132d283d2ad2eab038e8fbf1a00284",
+      "unit": "mm"
+    },
+    "family:configuration:global-variable": {
+      "cases": [
+        {
+          "width": 37.80224
+        },
+        {
+          "width": 59.63088
+        }
+      ],
+      "control": "width",
+      "numeric_kind": "real",
+      "sha256": "d802ee1555a91ed4aff7a03397142cd5e3c15c89647213fbfef7f405698f1cbd",
+      "unit": "mm"
+    },
+    "family:custom:add-in-command": {
+      "cases": [
+        {
+          "value": 16
+        },
+        {
+          "value": 14
+        }
+      ],
+      "control": "value",
+      "numeric_kind": "integer",
+      "sha256": "4d8e908b99ae4b7ca6ccbf462b22e5c5e6918c9955c9e7e368c4f55b847d0f2f",
+      "unit": "integer"
+    },
+    "family:custom:custom-attribute": {
+      "cases": [
+        {
+          "value": 17
+        },
+        {
+          "value": 14
+        }
+      ],
+      "control": "value",
+      "numeric_kind": "integer",
+      "sha256": "b994cc719547898d8b47c5483c40e85a966c64fe797cf90152981ff4e35694a4",
+      "unit": "integer"
+    },
+    "family:custom:custom-property-page": {
+      "cases": [
+        {
+          "value": 14
+        },
+        {
+          "value": 16
+        }
+      ],
+      "control": "value",
+      "numeric_kind": "integer",
+      "sha256": "4c9e95d30fdac31720357437c0fd4cbfea875099b851ad332ea6f634698ad664",
+      "unit": "integer"
+    },
+    "family:custom:embedded-object": {
+      "cases": [
+        {
+          "payload_length": 17
+        },
+        {
+          "payload_length": 14
+        }
+      ],
+      "control": "payload_length",
+      "numeric_kind": "integer",
+      "sha256": "6b601317b154aca8a654dd34fe53f58b02dce20e78ebfdf3c22fa3e401182ad6",
+      "unit": "bytes"
+    },
+    "family:custom:library-feature": {
+      "cases": [
+        {
+          "radius_mm": 8.01766
+        },
+        {
+          "radius_mm": 7.028128
+        }
+      ],
+      "control": "radius_mm",
+      "numeric_kind": "real",
+      "sha256": "100637a8623078a51a3419b74d471ff72ada6f1f33d9d9c9cd6f0d8a6cbbb700",
+      "unit": "mm"
+    },
+    "family:custom:macro-feature": {
+      "cases": [
+        {
+          "radius_mm": 6.590638
+        },
+        {
+          "radius_mm": 6.349906
+        }
+      ],
+      "control": "radius_mm",
+      "numeric_kind": "real",
+      "sha256": "5f6f7ffdaca1dfacf7037c81fac2b32858be223039641a1454a97f27ef08e74d",
+      "unit": "mm"
+    },
+    "family:custom:third-party-feature": {
+      "cases": [
+        {
+          "radius_mm": 7.474222
+        },
+        {
+          "radius_mm": 6.931018
+        }
+      ],
+      "control": "radius_mm",
+      "numeric_kind": "real",
+      "sha256": "7a4fdc5612753d6d130f1190480d7a77663c8d30676f238b9be16ca52225325e",
+      "unit": "mm"
+    },
+    "family:custom:third-party-storage": {
+      "cases": [
+        {
+          "payload_length": 14
+        },
+        {
+          "payload_length": 17
+        }
+      ],
+      "control": "payload_length",
+      "numeric_kind": "integer",
+      "sha256": "756288cdf4edab2290b10c7af128f599a9c453894fde601950e5823d78720be4",
+      "unit": "bytes"
+    },
+    "family:document:assembly-document": {
+      "cases": [
+        {
+          "offset_mm": 192.14348
+        },
+        {
+          "offset_mm": 121.536887
+        }
+      ],
+      "control": "offset_mm",
+      "numeric_kind": "real",
+      "sha256": "06940bc418a167be3b9763c5c39b1d7b2d221d1e58110f8adb038870887148cb",
+      "unit": "mm"
+    },
+    "family:document:document-properties": {
+      "cases": [
+        {
+          "revision_number": 978
+        },
+        {
+          "revision_number": 139
+        }
+      ],
+      "control": "revision_number",
+      "numeric_kind": "integer",
+      "sha256": "7665c2b53929945f2e6824dbf0c3f5794a9a109427c0a3fbe05fe24a339d45a0",
+      "unit": "integer"
+    },
+    "family:document:document-tolerances": {
+      "cases": [
+        {
+          "tolerance_mm": 0.599255146
+        },
+        {
+          "tolerance_mm": 0.270957772
+        }
+      ],
+      "control": "tolerance_mm",
+      "numeric_kind": "real",
+      "sha256": "3a9b5016f18a2f7264d22e3cf82bc74e6e2e22e72368a0caf26e4ee4126666aa",
+      "unit": "mm"
+    },
+    "family:document:drawing-document": {
+      "cases": [
+        {
+          "view_scale": 0.1751146
+        },
+        {
+          "view_scale": 0.4676614
+        }
+      ],
+      "control": "view_scale",
+      "numeric_kind": "real",
+      "sha256": "d94258ccb1114713a23b87cabae9b7c431bda48667027dfb1e9414b16f0e1449",
+      "unit": "ratio"
+    },
+    "family:document:part-document": {
+      "cases": [
+        {
+          "width_mm": 12.087307
+        },
+        {
+          "width_mm": 91.190386
+        }
+      ],
+      "control": "width_mm",
+      "numeric_kind": "real",
+      "sha256": "5e39adbc6906b24cc7a29ed9f711ab2521cbd54dcad09473d87e9bac7f596e3b",
+      "unit": "mm"
+    },
+    "family:drawing:detached-drawing": {
+      "cases": [
+        {
+          "model_width_mm": 83.61024
+        },
+        {
+          "model_width_mm": 31.51832
+        }
+      ],
+      "control": "model_width_mm",
+      "numeric_kind": "real",
+      "sha256": "260056c8a640f55276396e797a24ad2c62e66aef9046651028d0b6dedae2ea93",
+      "unit": "mm"
+    },
+    "family:drawing:sheet-format": {
+      "cases": [
+        {
+          "marker_x_mm": 22.938436
+        },
+        {
+          "marker_x_mm": 10.197916
+        }
+      ],
+      "control": "marker_x_mm",
+      "numeric_kind": "real",
+      "sha256": "a7f0ff678dbf60e49290cd9f95edb83beb04178f2fda1510102090cf1e8394ed",
+      "unit": "mm"
+    },
+    "family:drawing:sheet-size": {
+      "cases": [
+        {
+          "width_mm": 202.6188
+        },
+        {
+          "width_mm": 370.2108
+        }
+      ],
+      "control": "width_mm",
+      "numeric_kind": "real",
+      "sha256": "edb647f4473968c9439bb2a91ae97f301c0d4b179142ddb50060585911501be7",
+      "unit": "mm"
+    },
+    "family:extended:toolbox": {
+      "cases": [
+        {
+          "nominal_diameter": 11.829486
+        },
+        {
+          "nominal_diameter": 3.45981
+        }
+      ],
+      "control": "nominal_diameter",
+      "numeric_kind": "real",
+      "sha256": "532a51945223b890acbdfc31eef0e28aaa78d6afac7c346717d3bde99d7a30e1",
+      "unit": "mm"
+    },
+    "family:interchange:acis-import-export": {
+      "cases": [
+        {
+          "width_mm": 21.2824
+        },
+        {
+          "width_mm": 44.5883
+        }
+      ],
+      "control": "width_mm",
+      "numeric_kind": "real",
+      "sha256": "9207aee9e895409df71f1ac9e9f0dc21b94c6457b5206f0bd23f96f531f2d364",
+      "unit": "mm"
+    },
+    "family:interchange:dxf-dwg-import-export": {
+      "cases": [
+        {
+          "width_mm": 48.30845
+        },
+        {
+          "width_mm": 57.6514
+        }
+      ],
+      "control": "width_mm",
+      "numeric_kind": "real",
+      "sha256": "d8efb08767d518abc68b27362f72c1a6f697543b60434cba5e93095345efd96c",
+      "unit": "mm"
+    },
+    "family:interchange:edrawings-publication": {
+      "cases": [
+        {
+          "width_mm": 38.9851
+        },
+        {
+          "width_mm": 14.74065
+        }
+      ],
+      "control": "width_mm",
+      "numeric_kind": "real",
+      "sha256": "4faa9f41e1851aa222bd60e0d36c2942260d4cb59848b0688e970c9e5a3dc522",
+      "unit": "mm"
+    },
+    "family:interchange:external-import-link": {
+      "cases": [
+        {
+          "width_mm": 41.6931
+        },
+        {
+          "width_mm": 21.28345
+        }
+      ],
+      "control": "width_mm",
+      "numeric_kind": "real",
+      "sha256": "75fd8f20e233ca7d1a76c366a7e3cd9a31bfbc24d46edd4a81e6fff9fdace297",
+      "unit": "mm"
+    },
+    "family:interchange:foreign-cad-import": {
+      "cases": [
+        {
+          "width_mm": 16.7486
+        },
+        {
+          "width_mm": 54.14605
+        }
+      ],
+      "control": "width_mm",
+      "numeric_kind": "real",
+      "sha256": "db5a47adf225470e814808bd951e8355170ce356ed4d07a75b7bbf77d8aca740",
+      "unit": "mm"
+    },
+    "family:interchange:ifc-export": {
+      "cases": [
+        {
+          "width_mm": 29.4535
+        },
+        {
+          "width_mm": 54.8758
+        }
+      ],
+      "control": "width_mm",
+      "numeric_kind": "real",
+      "sha256": "57579c338b599d588bebad126a860dfb5bd1bf305deaadf9298df09101ae7380",
+      "unit": "mm"
+    },
+    "family:interchange:iges-import-export": {
+      "cases": [
+        {
+          "width_mm": 24.03145
+        },
+        {
+          "width_mm": 24.4683
+        }
+      ],
+      "control": "width_mm",
+      "numeric_kind": "real",
+      "sha256": "8b8a1b2ad08bfa9aea254d628630a134acd6651f3baba598cbb7657a421be7c3",
+      "unit": "mm"
+    },
+    "family:interchange:imported-feature": {
+      "cases": [
+        {
+          "width_mm": 12.5183
+        },
+        {
+          "width_mm": 32.30835
+        }
+      ],
+      "control": "width_mm",
+      "numeric_kind": "real",
+      "sha256": "bff48f7c4ff63334d219377565f2d6afa1bf1682f5d765a5497ab74fde5635b3",
+      "unit": "mm"
+    },
+    "family:interchange:obj-import": {
+      "cases": [
+        {
+          "width_mm": 22.2485
+        },
+        {
+          "width_mm": 50.49845
+        }
+      ],
+      "control": "width_mm",
+      "numeric_kind": "real",
+      "sha256": "766e6b95e31b4fc0bf22d3ffacccfd4c528b221073ea0199249ffb6be732196e",
+      "unit": "mm"
+    },
+    "family:interchange:parasolid-import-export": {
+      "cases": [
+        {
+          "width_mm": 14.88885
+        },
+        {
+          "width_mm": 11.13035
+        }
+      ],
+      "control": "width_mm",
+      "numeric_kind": "real",
+      "sha256": "0927f96a7e7d06ec930618b434e2907bcc0d3d3a1a4c8f32ad09784fcded6b94",
+      "unit": "mm"
+    },
+    "family:interchange:pdf-export": {
+      "cases": [
+        {
+          "width_mm": 52.9428
+        },
+        {
+          "width_mm": 58.484
+        }
+      ],
+      "control": "width_mm",
+      "numeric_kind": "real",
+      "sha256": "1207826074fb96cc47ca64386a1cd82f82a50359a2810a5d1c33e90c8701b011",
+      "unit": "mm"
+    },
+    "family:interchange:ply-import-export": {
+      "cases": [
+        {
+          "width_mm": 36.8739
+        },
+        {
+          "width_mm": 35.74915
+        }
+      ],
+      "control": "width_mm",
+      "numeric_kind": "real",
+      "sha256": "7279ecaaafd6a5f07bbd4aa25d243b1d057e108030f16ddcbb1373501cabb0c0",
+      "unit": "mm"
+    },
+    "family:interchange:step-import-export": {
+      "cases": [
+        {
+          "width_mm": 43.4842
+        },
+        {
+          "width_mm": 14.96715
+        }
+      ],
+      "control": "width_mm",
+      "numeric_kind": "real",
+      "sha256": "6b7106962c8845d67b07add74510bffd8f9d18c4e3a39af19a424b3fa71e8558",
+      "unit": "mm"
+    },
+    "family:interchange:stl-import-export": {
+      "cases": [
+        {
+          "width_mm": 44.7803
+        },
+        {
+          "width_mm": 52.7615
+        }
+      ],
+      "control": "width_mm",
+      "numeric_kind": "real",
+      "sha256": "be1841c6a2f0ebdbcd5f0d671bcea1ca37c54d09ad587245b20125da792372d3",
+      "unit": "mm"
+    },
+    "family:interchange:three-dimensional-interconnect": {
+      "cases": [
+        {
+          "width_mm": 28.04245
+        },
+        {
+          "width_mm": 10.6944
+        }
+      ],
+      "control": "width_mm",
+      "numeric_kind": "real",
+      "sha256": "f9683e923f00d8f048ee4cea5741227686a1210c0cd2c3b6b74461e7e74408ea",
+      "unit": "mm"
+    },
+    "family:interchange:three-mf-import-export": {
+      "cases": [
+        {
+          "width_mm": 31.9794
+        },
+        {
+          "width_mm": 20.17765
+        }
+      ],
+      "control": "width_mm",
+      "numeric_kind": "real",
+      "sha256": "163769f8064368ef3707cb4ade1d3c3a2b2dcd941f28bdb027e83888b6ec8198",
+      "unit": "mm"
+    },
+    "family:mold:cavity": {
+      "cases": [
+        {
+          "shrink_percent": 2.44733
+        },
+        {
+          "shrink_percent": 4.096085
+        }
+      ],
+      "control": "shrink_percent",
+      "numeric_kind": "real",
+      "sha256": "1f24ebbe7af4afb83ac9cfcf94a973879bbb134954ad52186a382072d94a8169",
+      "unit": "percent"
+    },
+    "family:mold:core": {
+      "cases": [
+        {
+          "core_depth": 13.196716
+        },
+        {
+          "core_depth": 9.844024
+        }
+      ],
+      "control": "core_depth",
+      "numeric_kind": "real",
+      "sha256": "7cdffa9b4364081e0412c16d673f60d6ec428fed862276eda1e87e739c8ee32f",
+      "unit": "mm"
+    },
+    "family:mold:interlock-surface": {
+      "cases": [
+        {
+          "interlock_depth": 4.38466
+        },
+        {
+          "interlock_depth": 11.80494
+        }
+      ],
+      "control": "interlock_depth",
+      "numeric_kind": "real",
+      "sha256": "7238f1e61c358211252ae9a31de2246a4214c09158f6eb57b69b8e4373cbef30",
+      "unit": "mm"
+    },
+    "family:mold:mold-folders": {
+      "cases": [
+        {
+          "opening_diameter": 6.42797
+        },
+        {
+          "opening_diameter": 11.88931
+        }
+      ],
+      "control": "opening_diameter",
+      "numeric_kind": "real",
+      "sha256": "b1db6b4b3d16e8d221c05f9f57fc468d56a6472400bd508571ad8845fe64ce11",
+      "unit": "mm"
+    },
+    "family:mold:parting-line": {
+      "cases": [
+        {
+          "draft_angle": 0.9922025
+        },
+        {
+          "draft_angle": 3.5920325
+        }
+      ],
+      "control": "draft_angle",
+      "numeric_kind": "real",
+      "sha256": "9ab6a36634399431b9c5ae2b3efc0eeee70ac84e9523ae46819a983570b1babd",
+      "unit": "degrees"
+    },
+    "family:mold:parting-surface": {
+      "cases": [
+        {
+          "extension_width": 12.300224
+        },
+        {
+          "extension_width": 8.406576
+        }
+      ],
+      "control": "extension_width",
+      "numeric_kind": "real",
+      "sha256": "54de81000d03939dc9e56b3adf709591c0dd033d7fcb161f070d2fca8d29ca5b",
+      "unit": "mm"
+    },
+    "family:mold:shut-off-surface": {
+      "cases": [
+        {
+          "opening_diameter": 8.64157
+        },
+        {
+          "opening_diameter": 6.28517
+        }
+      ],
+      "control": "opening_diameter",
+      "numeric_kind": "real",
+      "sha256": "93696fe628eea6040dc006f5d5e3396e2fac1c122b0aeceeb1c5d610afe610f4",
+      "unit": "mm"
+    },
+    "family:mold:tooling-split": {
+      "cases": [
+        {
+          "block_depth": 26.731028
+        },
+        {
+          "block_depth": 26.942876
+        }
+      ],
+      "control": "block_depth",
+      "numeric_kind": "real",
+      "sha256": "5439adc950bfdb495d282d1d843a4b10a9691b651fd5c7d5188b67177d180fc6",
+      "unit": "mm"
+    },
+    "family:properties:attribute": {
+      "cases": [
+        {
+          "integer_value": 1350
+        },
+        {
+          "integer_value": 740
+        }
+      ],
+      "control": "integer_value",
+      "numeric_kind": "integer",
+      "sha256": "575e066ba39910f81dc83edb0e230d0904f1c9f2fe3f885eed51d558e0505610",
+      "unit": "integer"
+    },
+    "family:properties:density": {
+      "cases": [
+        {
+          "density_kg_m3": 11353.3107
+        },
+        {
+          "density_kg_m3": 9385.2803
+        }
+      ],
+      "control": "density_kg_m3",
+      "numeric_kind": "real",
+      "sha256": "b42e52c15e4572e3909dff7ba7a5a7e34c47ba4d518eb0e1fc9ae4679fe56b77",
+      "unit": "kg/m³"
+    },
+    "family:properties:linked-property": {
+      "cases": [
+        {
+          "width_mm": 15.597345
+        },
+        {
+          "width_mm": 74.663025
+        }
+      ],
+      "control": "width_mm",
+      "numeric_kind": "real",
+      "sha256": "59e1d9a0c8641a0a6524aca56d484a999b85b6ed3658148bb7affc24ca433cdd",
+      "unit": "mm"
+    },
+    "family:properties:mass-override": {
+      "cases": [
+        {
+          "override_mass_kg": 2.912638807
+        },
+        {
+          "override_mass_kg": 1.49025106
+        }
+      ],
+      "control": "override_mass_kg",
+      "numeric_kind": "real",
+      "sha256": "3f5184207e11f6a8f8b7997664190d99855f9190ee8700d960b8032402610565",
+      "unit": "kg"
+    },
+    "family:properties:sensor": {
+      "cases": [
+        {
+          "threshold_g": 317.350333
+        },
+        {
+          "threshold_g": 789.142069
+        }
+      ],
+      "control": "threshold_g",
+      "numeric_kind": "real",
+      "sha256": "2b0e693f65def56cac427e1523691b077a4c4dd5592b833ecbd82921a2bbe87d",
+      "unit": "g"
+    },
+    "family:simulation:buckling-study": {
+      "cases": [
+        {
+          "compressive_force_N": 39.520405
+        },
+        {
+          "compressive_force_N": 90.609652
+        }
+      ],
+      "control": "compressive_force_N",
+      "numeric_kind": "real",
+      "sha256": "5ed42e9180a9f6a0f362946b919ff6e57e41ecf0413d43abda4575dc3f090c7a",
+      "unit": "N"
+    },
+    "family:simulation:connector": {
+      "cases": [
+        {
+          "bolt_diameter_mm": 7.73859
+        },
+        {
+          "bolt_diameter_mm": 5.4512
+        }
+      ],
+      "control": "bolt_diameter_mm",
+      "numeric_kind": "real",
+      "sha256": "b16e14bd3c0977024b8a1c6ae4ce72541fba0c635567816a1f9d7bf9a753025d",
+      "unit": "mm"
+    },
+    "family:simulation:contact-set": {
+      "cases": [
+        {
+          "friction_coefficient": 0.3303725
+        },
+        {
+          "friction_coefficient": 0.395498
+        }
+      ],
+      "control": "friction_coefficient",
+      "numeric_kind": "real",
+      "sha256": "07169bc6200415ea6e0892dd18eb4194ff8690306f92c83b2ee690ef81bfba32",
+      "unit": "dimensionless"
+    },
+    "family:simulation:design-study": {
+      "cases": [
+        {
+          "upper_width_mm": 28.501782
+        },
+        {
+          "upper_width_mm": 26.023449
+        }
+      ],
+      "control": "upper_width_mm",
+      "numeric_kind": "real",
+      "sha256": "c857b7ee173c543eaa614f02d4475aff5bc6e6fe9b060df09c18f50d60b53c39",
+      "unit": "mm"
+    },
+    "family:simulation:drop-test-study": {
+      "cases": [
+        {
+          "drop_height_mm": 178.4647
+        },
+        {
+          "drop_height_mm": 501.5407
+        }
+      ],
+      "control": "drop_height_mm",
+      "numeric_kind": "real",
+      "sha256": "b63ad4a48089bbf2f47f5cce16e01f5c67d61848343098c4ed7700358df9620a",
+      "unit": "mm"
+    },
+    "family:simulation:dynamic-study": {
+      "cases": [
+        {
+          "peak_force_N": 57.931633
+        },
+        {
+          "peak_force_N": 19.147888
+        }
+      ],
+      "control": "peak_force_N",
+      "numeric_kind": "real",
+      "sha256": "f79330af81bd9f51dca5c5cac2363be7d5eaa0428ff55530446392892d6775b5",
+      "unit": "N"
+    },
+    "family:simulation:fatigue-study": {
+      "cases": [
+        {
+          "cycles": 44527
+        },
+        {
+          "cycles": 92990
+        }
+      ],
+      "control": "cycles",
+      "numeric_kind": "integer",
+      "sha256": "c304bfa695743386c44dc0791489616cb012aaf452f98d67d8c2a974ccf8c156",
+      "unit": "cycles"
+    },
+    "family:simulation:load": {
+      "cases": [
+        {
+          "force_N": 46.938178
+        },
+        {
+          "force_N": 55.120627
+        }
+      ],
+      "control": "force_N",
+      "numeric_kind": "real",
+      "sha256": "e54f699f1404cdb3fd01c527daaf07468c9bcf288d43f767fe91d7c5fda5947a",
+      "unit": "N"
+    },
+    "family:simulation:mesh-definition": {
+      "cases": [
+        {
+          "element_size_mm": 4.989084
+        },
+        {
+          "element_size_mm": 2.957813
+        }
+      ],
+      "control": "element_size_mm",
+      "numeric_kind": "real",
+      "sha256": "6ea626cc94905da4c0b32c09851f5b14bd1c1e9d4dd8b2b0ac739493db11da58",
+      "unit": "mm"
+    },
+    "family:simulation:nonlinear-study": {
+      "cases": [
+        {
+          "final_displacement_mm": 3.9559183
+        },
+        {
+          "final_displacement_mm": 0.5443114
+        }
+      ],
+      "control": "final_displacement_mm",
+      "numeric_kind": "real",
+      "sha256": "1a478d9994b7499c7c62bc788cc9a55872e0161119987972ade3998ac60fba6b",
+      "unit": "mm"
+    },
+    "family:simulation:result-plot": {
+      "cases": [
+        {
+          "legend_max_MPa": 7.300855
+        },
+        {
+          "legend_max_MPa": 9.400744
+        }
+      ],
+      "control": "legend_max_MPa",
+      "numeric_kind": "real",
+      "sha256": "a9e1255e0ee4f08196930e1c6d003513a8558deabafde685e963bb723fd3df5a",
+      "unit": "MPa"
+    },
+    "family:simulation:static-study": {
+      "cases": [
+        {
+          "force_N": 32.898097
+        },
+        {
+          "force_N": 95.796757
+        }
+      ],
+      "control": "force_N",
+      "numeric_kind": "real",
+      "sha256": "fa8105af9245450e49e8c3c0e2b7590e85cd4605cebe51b0fdca9f7a3e44b9be",
+      "unit": "N"
+    },
+    "family:simulation:thermal-study": {
+      "cases": [
+        {
+          "hot_temperature_C": 64.74702
+        },
+        {
+          "hot_temperature_C": 55.95366
+        }
+      ],
+      "control": "hot_temperature_C",
+      "numeric_kind": "real",
+      "sha256": "3c104628aeb3de7f6c8a4c08ab47926934c1091c8eac8001d19b62be61fa4616",
+      "unit": "°C"
+    },
+    "family:simulation:topology-study": {
+      "cases": [
+        {
+          "target_volume_percent": 48.00006
+        },
+        {
+          "target_volume_percent": 57.5713
+        }
+      ],
+      "control": "target_volume_percent",
+      "numeric_kind": "real",
+      "sha256": "6e7e39d941d0434482bceb5e0635ac7c0297326f57e6dc0d9d9eb29ab213055d",
+      "unit": "%"
+    },
+    "family:strictdata:alternate-configuration-cache": {
+      "cases": [
+        {
+          "alternate_width_mm": 27.69873
+        },
+        {
+          "alternate_width_mm": 76.22553
+        }
+      ],
+      "control": "alternate_width_mm",
+      "numeric_kind": "real",
+      "sha256": "366437784684615e3054b71437f4e3bd9d22ec811e7b5eb90d55900f0b916acc",
+      "unit": "mm"
+    },
+    "family:strictdata:annotation-layout": {
+      "cases": [
+        {
+          "offset_mm": 6.123576
+        },
+        {
+          "offset_mm": 14.340945
+        }
+      ],
+      "control": "offset_mm",
+      "numeric_kind": "real",
+      "sha256": "f42764998997de9136279e63a8493694f6bf1a2c86dccedb370d8aefd95a7d6a",
+      "unit": "mm"
+    },
+    "family:strictdata:display-tessellation": {
+      "cases": [
+        {
+          "width_mm": 25.37781
+        },
+        {
+          "width_mm": 22.99095
+        }
+      ],
+      "control": "width_mm",
+      "numeric_kind": "real",
+      "sha256": "2af3efa032b6dc23fd83779fb6ccd151da7ae7b2190afc42fc3a196a7716ab77",
+      "unit": "mm"
+    },
+    "family:strictdata:thumbnail": {
+      "cases": [
+        {
+          "width_mm": 69.10415
+        },
+        {
+          "width_mm": 60.20533
+        }
+      ],
+      "control": "width_mm",
+      "numeric_kind": "real",
+      "sha256": "86a92c383e36c9eecf5eef36bdbab648919dd8da9102eed7e522430c8d5ec1ed",
+      "unit": "mm"
+    },
+    "family:symbols:area-hatch": {
+      "cases": [
+        {
+          "hatch_angle": 119.42343
+        },
+        {
+          "hatch_angle": 131.362551
+        }
+      ],
+      "control": "hatch_angle",
+      "numeric_kind": "real",
+      "sha256": "bbdfde0dc6c2b632aa91f4f91247d3115033969697d035eebf005e913d0aac59",
+      "unit": "degree"
+    },
+    "family:symbols:datum-target": {
+      "cases": [
+        {
+          "target_number": 16
+        },
+        {
+          "target_number": 18
+        }
+      ],
+      "control": "target_number",
+      "numeric_kind": "integer",
+      "sha256": "b9b8b2273c545139899cc035198f4d795d2bbfa40b19a5b3454f031c9c61b98a",
+      "unit": "integer"
+    },
+    "family:symbols:dowel-symbol": {
+      "cases": [
+        {
+          "hole_diameter": 13.861748
+        },
+        {
+          "hole_diameter": 5.775086
+        }
+      ],
+      "control": "hole_diameter",
+      "numeric_kind": "real",
+      "sha256": "d40b2078e929abb055568481280450d6e6bb3a03711f3ec73a47f06632b58ac7",
+      "unit": "mm"
+    },
+    "family:symbols:geometric-tolerance": {
+      "cases": [
+        {
+          "position_tolerance": 0.10669132
+        },
+        {
+          "position_tolerance": 0.22991068
+        }
+      ],
+      "control": "position_tolerance",
+      "numeric_kind": "real",
+      "sha256": "469087444217a56babd58c56b66cb013c09af01a6a9e0dff0c749dd06d487bfa",
+      "unit": "mm"
+    },
+    "family:symbols:location-label": {
+      "cases": [
+        {
+          "target_view_x": 34.18274
+        },
+        {
+          "target_view_x": 253.67201
+        }
+      ],
+      "control": "target_view_x",
+      "numeric_kind": "real",
+      "sha256": "739df1288dbd05bc9fa77ed5f73d0504b22f467f3a098988115deb0c781ef49d",
+      "unit": "mm on sheet"
+    },
+    "family:symbols:revision-cloud": {
+      "cases": [
+        {
+          "cloud_width": 13.93008
+        },
+        {
+          "cloud_width": 119.75074
+        }
+      ],
+      "control": "cloud_width",
+      "numeric_kind": "real",
+      "sha256": "3abacef64f3cacc33b701e7b86f74d5f1b5dbb2528c6f549663d19d4a1d1fa19",
+      "unit": "mm on sheet"
+    },
+    "family:symbols:surface-finish": {
+      "cases": [
+        {
+          "roughness_ra": 2.5616746
+        },
+        {
+          "roughness_ra": 9.2212858
+        }
+      ],
+      "control": "roughness_ra",
+      "numeric_kind": "real",
+      "sha256": "09593cb4d3e57edf2320e33d07deff7b62ac9b5c7de1b1013774235d59f0b85f",
+      "unit": "µm"
+    },
+    "family:symbols:weld-symbol": {
+      "cases": [
+        {
+          "fillet_leg": 3.521358
+        },
+        {
+          "fillet_leg": 10.19751
+        }
+      ],
+      "control": "fillet_leg",
+      "numeric_kind": "real",
+      "sha256": "0a6184152ed108731f2029e2b1efe4746e013110d1539f30314e673a32427a9f",
+      "unit": "mm"
+    },
+    "family:viewderived:aligned-section-view": {
+      "cases": [
+        {
+          "bend_angle": 37.856672
+        },
+        {
+          "bend_angle": 14.460288
+        }
+      ],
+      "control": "bend_angle",
+      "numeric_kind": "real",
+      "sha256": "6d1b4855fd93399ca35b8aea357bc8dfabc9c6b6b7c4ab012987f969eeaaa0d1",
+      "unit": "degree"
+    },
+    "family:viewderived:alternate-position-view": {
+      "cases": [
+        {
+          "angle": 17.507008
+        },
+        {
+          "angle": 32.195968
+        }
+      ],
+      "control": "angle",
+      "numeric_kind": "real",
+      "sha256": "07fd494d237282f9f1efe96116874fc61cb06018f3417db2f4f050239f5c066c",
+      "unit": "degree"
+    },
+    "family:viewderived:auxiliary-view": {
+      "cases": [
+        {
+          "edge_angle": 11.144352
+        },
+        {
+          "edge_angle": 41.926816
+        }
+      ],
+      "control": "edge_angle",
+      "numeric_kind": "real",
+      "sha256": "773efc00edb51802410a746b9aac25af3eb0a3de51576eaf57e33f6118165bda",
+      "unit": "degree"
+    },
+    "family:viewderived:break-view": {
+      "cases": [
+        {
+          "removed_length": 25.713266
+        },
+        {
+          "removed_length": 12.236924
+        }
+      ],
+      "control": "removed_length",
+      "numeric_kind": "real",
+      "sha256": "b981a92875977bf1e6b101e0fc94c4a237f89772e24bb22695a2ef8bf98dc19d",
+      "unit": "mm"
+    },
+    "family:viewderived:broken-out-section": {
+      "cases": [
+        {
+          "depth": 12.00853
+        },
+        {
+          "depth": 12.831745
+        }
+      ],
+      "control": "depth",
+      "numeric_kind": "real",
+      "sha256": "42167960c2c9fa592f148711db8d5fc6f5b58811fd48331d9c877c084e8e0a36",
+      "unit": "mm"
+    },
+    "family:viewderived:crop-view": {
+      "cases": [
+        {
+          "radius": 12.775001
+        },
+        {
+          "radius": 11.782537
+        }
+      ],
+      "control": "radius",
+      "numeric_kind": "real",
+      "sha256": "8419d615af6e4d75bf9331d5a70feedf83c477f0ca5d408e6b241fdc87b81cc3",
+      "unit": "mm"
+    },
+    "family:viewderived:detail-view": {
+      "cases": [
+        {
+          "radius": 17.354301
+        },
+        {
+          "radius": 16.339749
+        }
+      ],
+      "control": "radius",
+      "numeric_kind": "real",
+      "sha256": "7a447abc69cc2e776c8cbcbbeb6d12d4c26fc917f04fd663117e36316649e2a3",
+      "unit": "mm"
+    },
+    "family:viewderived:projected-view": {
+      "cases": [
+        {
+          "offset": 102.37621
+        },
+        {
+          "offset": 111.86968
+        }
+      ],
+      "control": "offset",
+      "numeric_kind": "real",
+      "sha256": "336695d726388269ea4d6db045825779e0d27f633bc71c906d71a5f6352ca872",
+      "unit": "mm"
+    },
+    "family:viewderived:section-view": {
+      "cases": [
+        {
+          "cut_x": 30.848632
+        },
+        {
+          "cut_x": 36.523336
+        }
+      ],
+      "control": "cut_x",
+      "numeric_kind": "real",
+      "sha256": "398b812fb08b19fccfe7232c95adc4c33b81c13f152037380dddca6bf5b1024b",
+      "unit": "mm"
+    },
+    "family:viewdisplay:hidden-lines-removed-view": {
+      "cases": [
+        {
+          "block_length_mm": 114.95128
+        },
+        {
+          "block_length_mm": 53.86504
+        }
+      ],
+      "control": "block_length_mm",
+      "numeric_kind": "real",
+      "sha256": "376e0cba79f8fe6f9afe3596823083ee51fed246fb5ab53586fff5da88fd1903",
+      "unit": "mm"
+    },
+    "family:viewdisplay:hidden-lines-visible-view": {
+      "cases": [
+        {
+          "block_length_mm": 73.69024
+        },
+        {
+          "block_length_mm": 64.62624
+        }
+      ],
+      "control": "block_length_mm",
+      "numeric_kind": "real",
+      "sha256": "9a06b37426334004c164399a11409a06f8137476568a0c03c9ce9d4365c683dd",
+      "unit": "mm"
+    },
+    "family:viewdisplay:model-break-view": {
+      "cases": [
+        {
+          "block_length_mm": 53.53512
+        },
+        {
+          "block_length_mm": 45.54224
+        }
+      ],
+      "control": "block_length_mm",
+      "numeric_kind": "real",
+      "sha256": "fb66d6a1d09c15d1fd1fcc76a696bdce48d3c387b28149db0d6886c1ab380232",
+      "unit": "mm"
+    },
+    "family:viewdisplay:shaded-view": {
+      "cases": [
+        {
+          "block_length_mm": 111.31888
+        },
+        {
+          "block_length_mm": 114.65448
+        }
+      ],
+      "control": "block_length_mm",
+      "numeric_kind": "real",
+      "sha256": "4c245de5211e78f6f865c0419a3148e85e124bac27937dabef2ced83e785d0b7",
+      "unit": "mm"
+    },
+    "family:viewdisplay:tangent-edges": {
+      "cases": [
+        {
+          "block_length_mm": 83.56464
+        },
+        {
+          "block_length_mm": 93.73856
+        }
+      ],
+      "control": "block_length_mm",
+      "numeric_kind": "real",
+      "sha256": "c181dde2a15bf958a816d8735577637448ca010fb4cfdd79cf058cccc16b0cd9",
+      "unit": "mm"
+    },
+    "family:viewdisplay:view-alignment": {
+      "cases": [
+        {
+          "block_length_mm": 59.25896
+        },
+        {
+          "block_length_mm": 45.74136
+        }
+      ],
+      "control": "block_length_mm",
+      "numeric_kind": "real",
+      "sha256": "e7f85e1958dee376bfee0e1f9cfff59c8f6186a00800a7f95af89139f1b01aec",
+      "unit": "mm"
+    },
+    "family:viewdisplay:view-focus": {
+      "cases": [
+        {
+          "block_length_mm": 46.97272
+        },
+        {
+          "block_length_mm": 118.39592
+        }
+      ],
+      "control": "block_length_mm",
+      "numeric_kind": "real",
+      "sha256": "1d4516ab168b964c5082e7ebb4aa22d69fc08061203729e2984257870d5cfd0d",
+      "unit": "mm"
+    },
+    "family:viewdisplay:view-labels": {
+      "cases": [
+        {
+          "block_length_mm": 95.67488
+        },
+        {
+          "block_length_mm": 90.25824
+        }
+      ],
+      "control": "block_length_mm",
+      "numeric_kind": "real",
+      "sha256": "4c80ef323db069f0cef37c590681deba5fd0942955743db438983d042d453c0e",
+      "unit": "mm"
+    },
+    "family:viewdisplay:view-lock": {
+      "cases": [
+        {
+          "block_length_mm": 86.85768
+        },
+        {
+          "block_length_mm": 40.61888
+        }
+      ],
+      "control": "block_length_mm",
+      "numeric_kind": "real",
+      "sha256": "c3d8720df65b7a1612493292f366005fbc7315c60ce3a673b8bd9d7645f29a23",
+      "unit": "mm"
+    }
+  },
+  "seed": 20261217,
+  "sha256": "2d899d7938dc661254f6d02cb7e503801713e4aa36766075fb8244aaa8cfcd14",
+  "source_revision": "aeccd708818bce5b566d24926e7d8e5df073d6c1"
+}

@@ -1,0 +1,489 @@
+{
+  "family_counts": {
+    "configuration": {
+      "blocked": 0,
+      "provisional": 2,
+      "total": 10,
+      "unresolved": 8
+    },
+    "document": {
+      "blocked": 0,
+      "provisional": 5,
+      "total": 8,
+      "unresolved": 3
+    },
+    "family:advancedmate": {
+      "blocked": 0,
+      "provisional": 0,
+      "total": 7,
+      "unresolved": 7
+    },
+    "family:annotation": {
+      "blocked": 0,
+      "provisional": 0,
+      "total": 12,
+      "unresolved": 12
+    },
+    "family:appearance": {
+      "blocked": 0,
+      "provisional": 0,
+      "total": 10,
+      "unresolved": 10
+    },
+    "family:assembly": {
+      "blocked": 2,
+      "provisional": 7,
+      "total": 9,
+      "unresolved": 0
+    },
+    "family:assemblyfeatures": {
+      "blocked": 0,
+      "provisional": 10,
+      "total": 10,
+      "unresolved": 0
+    },
+    "family:assemblypattern": {
+      "blocked": 0,
+      "provisional": 0,
+      "total": 7,
+      "unresolved": 7
+    },
+    "family:assemblyrefs": {
+      "blocked": 0,
+      "provisional": 0,
+      "total": 7,
+      "unresolved": 7
+    },
+    "family:assemblyrepresentation": {
+      "blocked": 0,
+      "provisional": 0,
+      "total": 7,
+      "unresolved": 7
+    },
+    "family:baseview": {
+      "blocked": 0,
+      "provisional": 0,
+      "total": 7,
+      "unresolved": 7
+    },
+    "family:custom": {
+      "blocked": 0,
+      "provisional": 8,
+      "total": 8,
+      "unresolved": 0
+    },
+    "family:cutlist": {
+      "blocked": 0,
+      "provisional": 0,
+      "total": 6,
+      "unresolved": 6
+    },
+    "family:drawing": {
+      "blocked": 4,
+      "provisional": 3,
+      "total": 10,
+      "unresolved": 3
+    },
+    "family:extended": {
+      "blocked": 0,
+      "provisional": 1,
+      "total": 11,
+      "unresolved": 10
+    },
+    "family:interchange": {
+      "blocked": 0,
+      "provisional": 16,
+      "total": 16,
+      "unresolved": 0
+    },
+    "family:mbd": {
+      "blocked": 0,
+      "provisional": 0,
+      "total": 10,
+      "unresolved": 10
+    },
+    "family:mechanicalmate": {
+      "blocked": 0,
+      "provisional": 0,
+      "total": 8,
+      "unresolved": 8
+    },
+    "family:mesh": {
+      "blocked": 0,
+      "provisional": 0,
+      "total": 10,
+      "unresolved": 10
+    },
+    "family:mold": {
+      "blocked": 0,
+      "provisional": 8,
+      "total": 8,
+      "unresolved": 0
+    },
+    "family:motion": {
+      "blocked": 0,
+      "provisional": 0,
+      "total": 12,
+      "unresolved": 12
+    },
+    "family:routing": {
+      "blocked": 0,
+      "provisional": 0,
+      "total": 15,
+      "unresolved": 15
+    },
+    "family:scantothree": {
+      "blocked": 0,
+      "provisional": 0,
+      "total": 5,
+      "unresolved": 5
+    },
+    "family:selection": {
+      "blocked": 0,
+      "provisional": 0,
+      "total": 8,
+      "unresolved": 8
+    },
+    "family:simulation": {
+      "blocked": 1,
+      "provisional": 14,
+      "total": 16,
+      "unresolved": 1
+    },
+    "family:standardmate": {
+      "blocked": 0,
+      "provisional": 0,
+      "total": 8,
+      "unresolved": 8
+    },
+    "family:state": {
+      "blocked": 0,
+      "provisional": 0,
+      "total": 8,
+      "unresolved": 8
+    },
+    "family:strictdata": {
+      "blocked": 1,
+      "provisional": 4,
+      "total": 10,
+      "unresolved": 5
+    },
+    "family:structure": {
+      "blocked": 0,
+      "provisional": 0,
+      "total": 7,
+      "unresolved": 7
+    },
+    "family:symbols": {
+      "blocked": 0,
+      "provisional": 8,
+      "total": 9,
+      "unresolved": 1
+    },
+    "family:viewderived": {
+      "blocked": 0,
+      "provisional": 9,
+      "total": 9,
+      "unresolved": 0
+    },
+    "family:viewdisplay": {
+      "blocked": 0,
+      "provisional": 9,
+      "total": 9,
+      "unresolved": 0
+    },
+    "family:weldment": {
+      "blocked": 3,
+      "provisional": 0,
+      "total": 9,
+      "unresolved": 6
+    },
+    "properties": {
+      "blocked": 0,
+      "provisional": 5,
+      "total": 9,
+      "unresolved": 4
+    },
+    "tables": {
+      "blocked": 0,
+      "provisional": 0,
+      "total": 10,
+      "unresolved": 10
+    }
+  },
+  "input_sha256": {
+    "advancedmate.draft.json": "82e21f3d62e166912d4ee5083cb8d22f1920ae895f5774621ab498a85e98726b",
+    "annotation.draft.json": "c823d1f3d96c1a62955aa342cbe89f3d9e3473a5744796e43b0dfd7aa13065f4",
+    "appearance.draft.json": "5fa93d152fe6d479939a5ed812cbeb1d482237423dc8afb905bd87b3dc40b210",
+    "assembly.draft.json": "db2770c371e351b259b2680edc6360d87cf371a8e56767168cfc3857a3a4647e",
+    "assemblyfeatures.draft.json": "5c7b00ff5f7c30ec30af57b5d1358c98a22126b0d31636c15e61a23f4e70f2ad",
+    "assemblypattern.draft.json": "0ecbe694f8bbe563ff85a8e4424d3a1a76270115c8feab053ac29adf2365576b",
+    "assemblyrefs.draft.json": "e54cf74e5300732dff9903f5918d5cf9531ccd17621aef1231eb3d06358fdc65",
+    "assemblyrepresentation.draft.json": "0d43ef7907446956cfeb11ff54e210c33eb959505ba3e4630d580c852c0f11cb",
+    "baseview.draft.json": "b375ab20c4066f81ff1c44d0a1203ff923fe44fc59df116d02de52e7e093b169",
+    "configuration.draft.json": "ba8ab29cb360538c896481d4fe9068028ffad2540b32af03e65b27e382a60b8a",
+    "custom.draft.json": "5e7551ee3972d484d6a28ba960186f7dba387b56b88715b57098592f421b9cf2",
+    "cutlist.draft.json": "c5eab853810d98bf92aaa76869b009ce00f090749df91fa30f65488abc61b4b1",
+    "document.draft.json": "69e4e70eb74e657a16aa5870581146d8241878fc60fb32b0c5947bde6db1eab2",
+    "drawing.draft.json": "f145b169f48045072715dc7a976b7950c78c988e6560a18da10b8f0ba4f4f050",
+    "extended.draft.json": "88c7373e6a3ab281d67b9ce930506a528b97fee78514f81ecc05faeed3a8c58c",
+    "interchange.draft.json": "eb9b7dddf254449575c348a1bc0e8752b2b332438a4ef50bbc1fda2cffa64133",
+    "mbd.draft.json": "d92eb452d41aaeffe3ff5cdc890c151020c2653b2be8597cc96647c3fe5136a9",
+    "mechanicalmate.draft.json": "9e861b6b59b39cadb99e1d87f5efed4c166917fec2ff00ebce88439c7d5baa0b",
+    "mesh.draft.json": "eeb5bc6a774db565a200561c1ba19ab4623d64de25fff31e4001cd0773a7f7f2",
+    "mold.draft.json": "d9f6a7daafe84afec6475013ffd6d9ece758f5c0d147f1cf02e8edd35a2478c4",
+    "motion.draft.json": "1920c726205d07ace8380d92f243382786473f05053eca7fb03a52f13db8ef74",
+    "properties.draft.json": "7b05007ffef413f33f5a6d77887cf0c4cf260b26498177c13c358a3525a365c2",
+    "routing.draft.json": "3eb2c1d64a9f25abea19f1cd1b199c191665d5cddca391f6b8ba24b32c8d6ee3",
+    "scantothree.draft.json": "41d6fae417ddb3c9ca485098f76eb80d7c368a997154b0a7afc462e2ac4b2038",
+    "selection.draft.json": "a23212c4db86112f87c69ef38244fee6fff1d21216bd184cefebda1ab39a8014",
+    "simulation.draft.json": "3907d17fe63c7ef36035bbd769a1a1719e84521bf6534016868c95495205a114",
+    "standardmate.draft.json": "7f9aefd2715d0f0cef37ace7dfb9b952278a9b408f9baa99ade1001527498d47",
+    "state.draft.json": "282f9e6f726d079e461ce4cbfe7d050732af7534e2b3a7d62f3a7f549fecb5bb",
+    "strictdata.draft.json": "cd2c873e88de7cbe71a21c75d81fd9b164606e84195ea2be8fb898d82e388fd7",
+    "structure.draft.json": "c3ee0acf5ef0cb707eb76d27639bc42e41b7ff04a0780bda6ad3fdd86aa7b8fa",
+    "symbols.draft.json": "07eeb2763986b0c93149f099d635cc9fd2969e7314e75e27115ea9c53c475b17",
+    "tables.draft.json": "51628d0f64a87c0430111d3194d0971471a44e0d81e38541852bfe5dc5a252a1",
+    "viewderived.draft.json": "ccee83a13ea77abf4869589802057f964c0fc02155b44411496479c8fae3f7f6",
+    "viewdisplay.draft.json": "b47b302756ae58c7305201ac46f62816aed7d0dde4c25a1e3abe8bbc369160ba",
+    "weldment.draft.json": "8ea778364332f8659a136c65c489863e448523d45a660df230382b9a9c1c904f"
+  },
+  "schema": "kit-offline-draft-cases/partial-1",
+  "scopes": {
+    "family:assembly:component-instance": {
+      "controls": [
+        {
+          "control": "instance_count",
+          "eligible_count_upper_bound": 1,
+          "examples": [
+            1,
+            3,
+            7
+          ],
+          "excluded_in_domain": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            7
+          ],
+          "maximum": 7,
+          "minimum": 1,
+          "unit": "count"
+        }
+      ],
+      "draft": "Drafts/assembly.draft.json",
+      "pointer": "/family:assembly:component-instance",
+      "reasons": [
+        "domain cannot contain distinct variations and two disjoint held-out cases",
+        "fewer than two distinct held-out cases remain"
+      ],
+      "scope": "family:assembly:component-instance"
+    },
+    "family:assembly:subassembly": {
+      "controls": [
+        {
+          "control": "nested_depth",
+          "eligible_count_upper_bound": 1,
+          "examples": [
+            1,
+            3,
+            7
+          ],
+          "excluded_in_domain": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            7
+          ],
+          "maximum": 7,
+          "minimum": 1,
+          "unit": "count"
+        }
+      ],
+      "draft": "Drafts/assembly.draft.json",
+      "pointer": "/family:assembly:subassembly",
+      "reasons": [
+        "domain cannot contain distinct variations and two disjoint held-out cases",
+        "fewer than two distinct held-out cases remain"
+      ],
+      "scope": "family:assembly:subassembly"
+    },
+    "family:drawing:detailing-mode": {
+      "draft": "Drafts/drawing.draft.json",
+      "pointer": "/family:drawing:detailing-mode",
+      "proof": {
+        "control": "note_count",
+        "domain_size": 8,
+        "maximum": 8,
+        "minimum": 1,
+        "required_distinct_values": 10,
+        "unit": "notes"
+      },
+      "reasons": [
+        "fewer than ten values in the integer domain for eight distinct variations and two disjoint held-out cases"
+      ],
+      "scope": "family:drawing:detailing-mode"
+    },
+    "family:drawing:drawing-blocks": {
+      "draft": "Drafts/drawing.draft.json",
+      "pointer": "/family:drawing:drawing-blocks",
+      "proof": {
+        "control": "instance_count",
+        "domain_size": 8,
+        "maximum": 8,
+        "minimum": 1,
+        "required_distinct_values": 10,
+        "unit": "instances"
+      },
+      "reasons": [
+        "fewer than ten values in the integer domain for eight distinct variations and two disjoint held-out cases"
+      ],
+      "scope": "family:drawing:drawing-blocks"
+    },
+    "family:drawing:drawing-sheet": {
+      "draft": "Drafts/drawing.draft.json",
+      "pointer": "/family:drawing:drawing-sheet",
+      "proof": {
+        "control": "sheet_count",
+        "domain_size": 8,
+        "maximum": 8,
+        "minimum": 1,
+        "required_distinct_values": 10,
+        "unit": "sheets"
+      },
+      "reasons": [
+        "fewer than ten values in the integer domain for eight distinct variations and two disjoint held-out cases"
+      ],
+      "scope": "family:drawing:drawing-sheet"
+    },
+    "family:drawing:layers": {
+      "draft": "Drafts/drawing.draft.json",
+      "pointer": "/family:drawing:layers",
+      "proof": {
+        "control": "layer_count",
+        "domain_size": 8,
+        "maximum": 8,
+        "minimum": 1,
+        "required_distinct_values": 10,
+        "unit": "layers"
+      },
+      "reasons": [
+        "fewer than ten values in the integer domain for eight distinct variations and two disjoint held-out cases"
+      ],
+      "scope": "family:drawing:layers"
+    },
+    "family:simulation:fixture": {
+      "draft": "Drafts/simulation.draft.json",
+      "pointer": "/family:simulation:fixture",
+      "proof": {
+        "control": "fixed_face_count",
+        "domain_size": 6,
+        "maximum": 6,
+        "minimum": 1,
+        "required_distinct_values": 10,
+        "unit": "faces"
+      },
+      "reasons": [
+        "fewer than ten values in the integer domain for eight distinct variations and two disjoint held-out cases"
+      ],
+      "scope": "family:simulation:fixture"
+    },
+    "family:strictdata:precision-and-formatting": {
+      "draft": "Drafts/strictdata.draft.json",
+      "pointer": "/family:strictdata:precision-and-formatting",
+      "proof": {
+        "control": "decimal_places",
+        "domain_size": 9,
+        "maximum": 8,
+        "minimum": 0,
+        "required_distinct_values": 10,
+        "unit": "places"
+      },
+      "reasons": [
+        "fewer than ten values in the integer domain for eight distinct variations and two disjoint held-out cases"
+      ],
+      "scope": "family:strictdata:precision-and-formatting"
+    },
+    "family:weldment:groove-bead": {
+      "controls": [
+        {
+          "control": "groove_face_selection_count",
+          "eligible_count_upper_bound": 0,
+          "examples": [
+            2,
+            2,
+            2
+          ],
+          "excluded_in_domain": [
+            2
+          ],
+          "maximum": 2,
+          "minimum": 2,
+          "unit": "count"
+        }
+      ],
+      "draft": "Drafts/weldment.draft.json",
+      "pointer": "/family:weldment:groove-bead",
+      "reasons": [
+        "no numeric value remains after example exclusions"
+      ],
+      "scope": "family:weldment:groove-bead"
+    },
+    "family:weldment:trim-extend": {
+      "controls": [
+        {
+          "control": "boundary_selection_count",
+          "eligible_count_upper_bound": 0,
+          "examples": [
+            1,
+            1,
+            1
+          ],
+          "excluded_in_domain": [
+            1
+          ],
+          "maximum": 1,
+          "minimum": 1,
+          "unit": "count"
+        }
+      ],
+      "draft": "Drafts/weldment.draft.json",
+      "pointer": "/family:weldment:trim-extend",
+      "reasons": [
+        "no numeric value remains after example exclusions"
+      ],
+      "scope": "family:weldment:trim-extend"
+    },
+    "family:weldment:weld-bead": {
+      "controls": [
+        {
+          "control": "seam_selection_count",
+          "eligible_count_upper_bound": 0,
+          "examples": [
+            1,
+            1,
+            1
+          ],
+          "excluded_in_domain": [
+            1
+          ],
+          "maximum": 1,
+          "minimum": 1,
+          "unit": "count"
+        }
+      ],
+      "draft": "Drafts/weldment.draft.json",
+      "pointer": "/family:weldment:weld-bead",
+      "reasons": [
+        "no numeric value remains after example exclusions"
+      ],
+      "scope": "family:weldment:weld-bead"
+    }
+  },
+  "seed": 20261217,
+  "source_revision": "aeccd708818bce5b566d24926e7d8e5df073d6c1"
+}
