@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Extract only mechanically unambiguous proposed checks; retain everything else as gaps."""
+import hashlib
 import json
 import re
 from pathlib import Path
@@ -16,6 +17,38 @@ COUNT = 'record solid body count (count, tolerance 0, expected 1)'
 
 def write(path, data):
     path.write_text(json.dumps(data, indent=2, ensure_ascii=False, allow_nan=False) + '\n', encoding='utf-8')
+
+
+def resolve_pointer(document, pointer):
+    value = document
+    for token in pointer[1:].split('/'):
+        token = token.replace('~1', '/').replace('~0', '~')
+        value = value[int(token)] if isinstance(value, list) else value[token]
+    return value
+
+
+def merge_normalised(scopes):
+    for path in sorted((HERE / 'Normalised').glob('*.json')):
+        data = json.loads(path.read_text(encoding='utf-8'))
+        draft_path = ROOT / data['draft']
+        if draft_path.parent != DRAFTS or not draft_path.is_file():
+            raise ValueError(f'{path}: invalid draft path')
+        draft = json.loads(draft_path.read_text(encoding='utf-8'))
+        for pointer, expected_digest in data['source_hashes'].items():
+            value = resolve_pointer(draft, pointer)
+            if not isinstance(value, str) or hashlib.sha256(value.encode('utf-8')).hexdigest() != expected_digest:
+                raise ValueError(f'{path}: source changed at {pointer}; review normalisation')
+        for definition in data['definitions']:
+            scope = definition['scope_id']
+            if scope not in scopes or scope not in draft:
+                raise ValueError(f'{path}: unknown scope {scope}')
+            if definition['source']['path'] != data['draft'] or definition['source']['pointer'] not in data['source_hashes']:
+                raise ValueError(f'{path}: definition source is not checked')
+            if not definition['source']['pointer'].startswith('/' + scope.replace('~', '~0').replace('/', '~1') + '/'):
+                raise ValueError(f'{path}: definition source belongs to another scope')
+            if any(item['observation_id'] == definition['observation_id'] for item in scopes[scope]):
+                raise ValueError(f'{path}: duplicate observation ID for {scope}')
+            scopes[scope].append(definition)
 
 
 def main():
@@ -64,12 +97,31 @@ def main():
                         reasons.append('other quantities in this narrative require manual interpretation')
                     gaps.append({'scope_id': scope, 'phase': phase, 'source': source, 'reasons': reasons})
             for index, item in enumerate(entry.get('measurement_definitions', [])):
+                body_protocol = next((i for i, text in enumerate(entry['saved_observations']) if
+                                      'At source save, source reopen, converted reopen, each rebuilt edited state, restoration and restored reopen record solid body count (count, tolerance 0, expected 1)' in text), None)
+                if (item.get('quantity') == 'solid bodies' and item.get('unit') == 'count' and
+                        item.get('expected') == 1 and item.get('tolerance') == 0 and body_protocol is not None):
+                    for phase in ('reopened', 'recomputed', 'restored'):
+                        definitions.append({'scope_id': scope, 'observation_id': f'structured-{index}-{phase}',
+                                            'phase': phase, 'quantity': 'body_count', 'unit': 'count',
+                                            'expected': {'value': 1}, 'comparison': 'absolute', 'tolerance': 0,
+                                            'source': {'path': path.relative_to(ROOT).as_posix(),
+                                                       'pointer': f'/{scope}/saved_observations/{body_protocol}'},
+                                            'status': 'unverified'})
+                    continue
                 reasons = []
                 if not item.get('quantity'): reasons.append('missing quantity')
                 if item.get('tolerance') is None: reasons.append('missing tolerance')
                 reasons.append('structured narrative does not independently bind an executable expected value to a lifecycle phase')
                 gaps.append({'scope_id': scope, 'source': {'path': path.relative_to(ROOT).as_posix(),
                              'pointer': '/' + scope + '/measurement_definitions/' + str(index)}, 'reasons': reasons})
+        for scope, items in draft.get('_meta', {}).get('measurement_definitions', {}).items():
+            if scope not in scopes or not isinstance(items, list):
+                raise ValueError(f'{path}: invalid metadata measurement scope {scope}')
+            for index, item in enumerate(items):
+                gaps.append({'scope_id': scope, 'source': {'path': path.relative_to(ROOT).as_posix(),
+                             'pointer': '/_meta/measurement_definitions/' + scope.replace('~', '~0').replace('/', '~1') + '/' + str(index)},
+                             'reasons': ['metadata definition requires reconciliation of its quantities, expected values and lifecycle phases']})
     for path in sorted((HERE.parent / 'Audits').glob('review-*.json')):
         review = json.loads(path.read_text(encoding='utf-8'))
         for scope, item in sorted(review.items()):
@@ -85,6 +137,7 @@ def main():
                 reasons.append('review suggestions need reconciliation with revised draft expectations and lifecycle phase')
                 gaps.append({'scope_id': scope, 'source': {'path': path.relative_to(ROOT).as_posix(),
                              'pointer': '/' + scope + '/measurement_definitions/' + str(index)}, 'reasons': reasons})
+    merge_normalised(scopes)
     write(HERE / 'Definitions.json', {'schema_version': 1, 'scopes': scopes})
     rows = [json.dumps(gap, ensure_ascii=False, allow_nan=False) for gap in gaps]
     (HERE / 'Gaps.json').write_text('{\n  "schema_version": 1,\n  "gaps": [\n    ' +

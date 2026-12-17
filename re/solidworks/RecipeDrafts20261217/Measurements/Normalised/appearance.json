@@ -1,0 +1,5467 @@
+{
+  "draft": "re/solidworks/RecipeDrafts20261217/Drafts/appearance.draft.json",
+  "source_hashes": {
+    "/family:appearance:appearance/saved_observations/1": "c0422055d4b63d5f5dcb578f8d735e41a0f78571e94196f89688d8a88bdb130b",
+    "/family:appearance:appearance/reopened_observations/0": "1e73845c1b9247a99f1688e987bff45781f7da2f935471182630d2ccf6bef9e9",
+    "/family:appearance:appearance/driving_edit/1": "d96992f6c21d812353eb25b2d0a98a3bf6b406a549944106c6cf6474c254445e",
+    "/family:appearance:appearance/recompute/0": "eba82b1b3b8d96b0b45c7a97006202c703165bfe14e36dd721f2c51c79ab5221",
+    "/family:appearance:appearance/restore/1": "b7041033a2c8e862fb1b9ee3d03a61c5cc301f8efe3349a7b265a40a8ec4dffd",
+    "/family:appearance:camera/saved_observations/1": "ade8d9263a52f78176a6b2845b80582159c7c798f8fb0d37fbf7e20a5b433d07",
+    "/family:appearance:camera/reopened_observations/0": "1e73845c1b9247a99f1688e987bff45781f7da2f935471182630d2ccf6bef9e9",
+    "/family:appearance:camera/driving_edit/1": "d96992f6c21d812353eb25b2d0a98a3bf6b406a549944106c6cf6474c254445e",
+    "/family:appearance:camera/recompute/0": "eba82b1b3b8d96b0b45c7a97006202c703165bfe14e36dd721f2c51c79ab5221",
+    "/family:appearance:camera/restore/1": "b7041033a2c8e862fb1b9ee3d03a61c5cc301f8efe3349a7b265a40a8ec4dffd",
+    "/family:appearance:color/saved_observations/1": "e8283f1c17649894472dcb35a4491ed4120b77923af6885f877df3504ea49cc3",
+    "/family:appearance:color/reopened_observations/0": "1e73845c1b9247a99f1688e987bff45781f7da2f935471182630d2ccf6bef9e9",
+    "/family:appearance:color/driving_edit/1": "d96992f6c21d812353eb25b2d0a98a3bf6b406a549944106c6cf6474c254445e",
+    "/family:appearance:color/recompute/0": "eba82b1b3b8d96b0b45c7a97006202c703165bfe14e36dd721f2c51c79ab5221",
+    "/family:appearance:color/restore/1": "b7041033a2c8e862fb1b9ee3d03a61c5cc301f8efe3349a7b265a40a8ec4dffd",
+    "/family:appearance:decal/saved_observations/1": "a7d65cc247459f080b0f1a3a60d567892d33d1196efca874340336515c162a8d",
+    "/family:appearance:decal/reopened_observations/0": "1e73845c1b9247a99f1688e987bff45781f7da2f935471182630d2ccf6bef9e9",
+    "/family:appearance:decal/driving_edit/1": "d96992f6c21d812353eb25b2d0a98a3bf6b406a549944106c6cf6474c254445e",
+    "/family:appearance:decal/recompute/0": "eba82b1b3b8d96b0b45c7a97006202c703165bfe14e36dd721f2c51c79ab5221",
+    "/family:appearance:decal/restore/1": "b7041033a2c8e862fb1b9ee3d03a61c5cc301f8efe3349a7b265a40a8ec4dffd",
+    "/family:appearance:display-mode/saved_observations/1": "b6224374830b8dcf8b7507007d467432d9f32da3abe3a5776b9badb547c256c0",
+    "/family:appearance:display-mode/reopened_observations/0": "1e73845c1b9247a99f1688e987bff45781f7da2f935471182630d2ccf6bef9e9",
+    "/family:appearance:display-mode/driving_edit/1": "d96992f6c21d812353eb25b2d0a98a3bf6b406a549944106c6cf6474c254445e",
+    "/family:appearance:display-mode/recompute/0": "eba82b1b3b8d96b0b45c7a97006202c703165bfe14e36dd721f2c51c79ab5221",
+    "/family:appearance:display-mode/restore/1": "b7041033a2c8e862fb1b9ee3d03a61c5cc301f8efe3349a7b265a40a8ec4dffd",
+    "/family:appearance:light/saved_observations/1": "179e4f70bcafd98c3ddf14b7aca42047cbe5c9a9763d3ef36018eae2bc45eb42",
+    "/family:appearance:light/reopened_observations/0": "1e73845c1b9247a99f1688e987bff45781f7da2f935471182630d2ccf6bef9e9",
+    "/family:appearance:light/driving_edit/1": "d96992f6c21d812353eb25b2d0a98a3bf6b406a549944106c6cf6474c254445e",
+    "/family:appearance:light/recompute/0": "eba82b1b3b8d96b0b45c7a97006202c703165bfe14e36dd721f2c51c79ab5221",
+    "/family:appearance:light/restore/1": "b7041033a2c8e862fb1b9ee3d03a61c5cc301f8efe3349a7b265a40a8ec4dffd",
+    "/family:appearance:named-view/saved_observations/1": "d6a70588e94fd53eb2049c1187b3e39945aef4c1adb0f6415ba833d43503139a",
+    "/family:appearance:named-view/reopened_observations/0": "1e73845c1b9247a99f1688e987bff45781f7da2f935471182630d2ccf6bef9e9",
+    "/family:appearance:named-view/driving_edit/1": "d96992f6c21d812353eb25b2d0a98a3bf6b406a549944106c6cf6474c254445e",
+    "/family:appearance:named-view/recompute/0": "eba82b1b3b8d96b0b45c7a97006202c703165bfe14e36dd721f2c51c79ab5221",
+    "/family:appearance:named-view/restore/1": "b7041033a2c8e862fb1b9ee3d03a61c5cc301f8efe3349a7b265a40a8ec4dffd",
+    "/family:appearance:scene/saved_observations/1": "f45bb2601943aea64ae08b014ef4f223f12cfbb1383f601f7357de4f6c2c2293",
+    "/family:appearance:scene/reopened_observations/0": "1e73845c1b9247a99f1688e987bff45781f7da2f935471182630d2ccf6bef9e9",
+    "/family:appearance:scene/driving_edit/1": "d96992f6c21d812353eb25b2d0a98a3bf6b406a549944106c6cf6474c254445e",
+    "/family:appearance:scene/recompute/0": "eba82b1b3b8d96b0b45c7a97006202c703165bfe14e36dd721f2c51c79ab5221",
+    "/family:appearance:scene/restore/1": "b7041033a2c8e862fb1b9ee3d03a61c5cc301f8efe3349a7b265a40a8ec4dffd",
+    "/family:appearance:texture/saved_observations/1": "3dca5dcacd9da995f6772bca680ae7ded9c2d2ea0bf514b6ed6399fefb0d2578",
+    "/family:appearance:texture/reopened_observations/0": "1e73845c1b9247a99f1688e987bff45781f7da2f935471182630d2ccf6bef9e9",
+    "/family:appearance:texture/driving_edit/1": "d96992f6c21d812353eb25b2d0a98a3bf6b406a549944106c6cf6474c254445e",
+    "/family:appearance:texture/recompute/0": "eba82b1b3b8d96b0b45c7a97006202c703165bfe14e36dd721f2c51c79ab5221",
+    "/family:appearance:texture/restore/1": "b7041033a2c8e862fb1b9ee3d03a61c5cc301f8efe3349a7b265a40a8ec4dffd",
+    "/family:appearance:transparency/saved_observations/1": "0a46c40b9205eff61d70cd733d3740944b838e85390152d596bc00e0ffe46506",
+    "/family:appearance:transparency/reopened_observations/0": "1e73845c1b9247a99f1688e987bff45781f7da2f935471182630d2ccf6bef9e9",
+    "/family:appearance:transparency/driving_edit/1": "d96992f6c21d812353eb25b2d0a98a3bf6b406a549944106c6cf6474c254445e",
+    "/family:appearance:transparency/recompute/0": "eba82b1b3b8d96b0b45c7a97006202c703165bfe14e36dd721f2c51c79ab5221",
+    "/family:appearance:transparency/restore/1": "b7041033a2c8e862fb1b9ee3d03a61c5cc301f8efe3349a7b265a40a8ec4dffd"
+  },
+  "definitions": [
+    {
+      "scope_id": "family:appearance:appearance",
+      "observation_id": "normalised-saved-body_count",
+      "phase": "saved",
+      "quantity": "body_count",
+      "unit": "count",
+      "expected": {
+        "value": 2
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/appearance.draft.json",
+        "pointer": "/family:appearance:appearance/saved_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:appearance:appearance",
+      "observation_id": "normalised-saved-seed_depth",
+      "phase": "saved",
+      "quantity": "seed_depth",
+      "unit": "mm",
+      "expected": {
+        "value": 10
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/appearance.draft.json",
+        "pointer": "/family:appearance:appearance/saved_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:appearance:appearance",
+      "observation_id": "normalised-saved-total_volume",
+      "phase": "saved",
+      "quantity": "total_volume",
+      "unit": "mm^3",
+      "expected": {
+        "value": 14000
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/appearance.draft.json",
+        "pointer": "/family:appearance:appearance/saved_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:appearance:appearance",
+      "observation_id": "normalised-saved-surface_area",
+      "phase": "saved",
+      "quantity": "surface_area",
+      "unit": "mm^2",
+      "expected": {
+        "value": 5000
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/appearance.draft.json",
+        "pointer": "/family:appearance:appearance/saved_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:appearance:appearance",
+      "observation_id": "normalised-saved-center_of_mass",
+      "phase": "saved",
+      "quantity": "center_of_mass",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          43.571428571,
+          10,
+          5
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/appearance.draft.json",
+        "pointer": "/family:appearance:appearance/saved_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:appearance:appearance",
+      "observation_id": "normalised-saved-bounding_box_min",
+      "phase": "saved",
+      "quantity": "bounding_box_min",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/appearance.draft.json",
+        "pointer": "/family:appearance:appearance/saved_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:appearance:appearance",
+      "observation_id": "normalised-saved-bounding_box_max",
+      "phase": "saved",
+      "quantity": "bounding_box_max",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          90,
+          20,
+          10
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/appearance.draft.json",
+        "pointer": "/family:appearance:appearance/saved_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:appearance:appearance",
+      "observation_id": "normalised-reopened-body_count",
+      "phase": "reopened",
+      "quantity": "body_count",
+      "unit": "count",
+      "expected": {
+        "value": 2
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/appearance.draft.json",
+        "pointer": "/family:appearance:appearance/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:appearance:appearance",
+      "observation_id": "normalised-reopened-seed_depth",
+      "phase": "reopened",
+      "quantity": "seed_depth",
+      "unit": "mm",
+      "expected": {
+        "value": 10
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/appearance.draft.json",
+        "pointer": "/family:appearance:appearance/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:appearance:appearance",
+      "observation_id": "normalised-reopened-total_volume",
+      "phase": "reopened",
+      "quantity": "total_volume",
+      "unit": "mm^3",
+      "expected": {
+        "value": 14000
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/appearance.draft.json",
+        "pointer": "/family:appearance:appearance/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:appearance:appearance",
+      "observation_id": "normalised-reopened-surface_area",
+      "phase": "reopened",
+      "quantity": "surface_area",
+      "unit": "mm^2",
+      "expected": {
+        "value": 5000
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/appearance.draft.json",
+        "pointer": "/family:appearance:appearance/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:appearance:appearance",
+      "observation_id": "normalised-reopened-center_of_mass",
+      "phase": "reopened",
+      "quantity": "center_of_mass",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          43.571428571,
+          10,
+          5
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/appearance.draft.json",
+        "pointer": "/family:appearance:appearance/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:appearance:appearance",
+      "observation_id": "normalised-reopened-bounding_box_min",
+      "phase": "reopened",
+      "quantity": "bounding_box_min",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/appearance.draft.json",
+        "pointer": "/family:appearance:appearance/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:appearance:appearance",
+      "observation_id": "normalised-reopened-bounding_box_max",
+      "phase": "reopened",
+      "quantity": "bounding_box_max",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          90,
+          20,
+          10
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/appearance.draft.json",
+        "pointer": "/family:appearance:appearance/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:appearance:appearance",
+      "observation_id": "normalised-edited-seed_depth",
+      "phase": "edited",
+      "quantity": "seed_depth",
+      "unit": "mm",
+      "expected": {
+        "value": 14
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/appearance.draft.json",
+        "pointer": "/family:appearance:appearance/driving_edit/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:appearance:appearance",
+      "observation_id": "normalised-recomputed-body_count",
+      "phase": "recomputed",
+      "quantity": "body_count",
+      "unit": "count",
+      "expected": {
+        "value": 2
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/appearance.draft.json",
+        "pointer": "/family:appearance:appearance/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:appearance:appearance",
+      "observation_id": "normalised-recomputed-seed_depth",
+      "phase": "recomputed",
+      "quantity": "seed_depth",
+      "unit": "mm",
+      "expected": {
+        "value": 14
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/appearance.draft.json",
+        "pointer": "/family:appearance:appearance/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:appearance:appearance",
+      "observation_id": "normalised-recomputed-total_volume",
+      "phase": "recomputed",
+      "quantity": "total_volume",
+      "unit": "mm^3",
+      "expected": {
+        "value": 17200
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/appearance.draft.json",
+        "pointer": "/family:appearance:appearance/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:appearance:appearance",
+      "observation_id": "normalised-recomputed-surface_area",
+      "phase": "recomputed",
+      "quantity": "surface_area",
+      "unit": "mm^2",
+      "expected": {
+        "value": 5480
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/appearance.draft.json",
+        "pointer": "/family:appearance:appearance/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:appearance:appearance",
+      "observation_id": "normalised-recomputed-center_of_mass",
+      "phase": "recomputed",
+      "quantity": "center_of_mass",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          39.186046512,
+          10,
+          6.302325581
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/appearance.draft.json",
+        "pointer": "/family:appearance:appearance/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:appearance:appearance",
+      "observation_id": "normalised-recomputed-bounding_box_min",
+      "phase": "recomputed",
+      "quantity": "bounding_box_min",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/appearance.draft.json",
+        "pointer": "/family:appearance:appearance/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:appearance:appearance",
+      "observation_id": "normalised-recomputed-bounding_box_max",
+      "phase": "recomputed",
+      "quantity": "bounding_box_max",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          90,
+          20,
+          14
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/appearance.draft.json",
+        "pointer": "/family:appearance:appearance/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:appearance:appearance",
+      "observation_id": "normalised-restored-body_count",
+      "phase": "restored",
+      "quantity": "body_count",
+      "unit": "count",
+      "expected": {
+        "value": 2
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/appearance.draft.json",
+        "pointer": "/family:appearance:appearance/restore/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:appearance:appearance",
+      "observation_id": "normalised-restored-seed_depth",
+      "phase": "restored",
+      "quantity": "seed_depth",
+      "unit": "mm",
+      "expected": {
+        "value": 10
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/appearance.draft.json",
+        "pointer": "/family:appearance:appearance/restore/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:appearance:appearance",
+      "observation_id": "normalised-restored-total_volume",
+      "phase": "restored",
+      "quantity": "total_volume",
+      "unit": "mm^3",
+      "expected": {
+        "value": 14000
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/appearance.draft.json",
+        "pointer": "/family:appearance:appearance/restore/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:appearance:appearance",
+      "observation_id": "normalised-restored-surface_area",
+      "phase": "restored",
+      "quantity": "surface_area",
+      "unit": "mm^2",
+      "expected": {
+        "value": 5000
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/appearance.draft.json",
+        "pointer": "/family:appearance:appearance/restore/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:appearance:appearance",
+      "observation_id": "normalised-restored-center_of_mass",
+      "phase": "restored",
+      "quantity": "center_of_mass",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          43.571428571,
+          10,
+          5
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/appearance.draft.json",
+        "pointer": "/family:appearance:appearance/restore/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:appearance:appearance",
+      "observation_id": "normalised-restored-bounding_box_min",
+      "phase": "restored",
+      "quantity": "bounding_box_min",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/appearance.draft.json",
+        "pointer": "/family:appearance:appearance/restore/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:appearance:appearance",
+      "observation_id": "normalised-restored-bounding_box_max",
+      "phase": "restored",
+      "quantity": "bounding_box_max",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          90,
+          20,
+          10
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/appearance.draft.json",
+        "pointer": "/family:appearance:appearance/restore/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:appearance:camera",
+      "observation_id": "normalised-saved-body_count",
+      "phase": "saved",
+      "quantity": "body_count",
+      "unit": "count",
+      "expected": {
+        "value": 2
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/appearance.draft.json",
+        "pointer": "/family:appearance:camera/saved_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:appearance:camera",
+      "observation_id": "normalised-saved-seed_depth",
+      "phase": "saved",
+      "quantity": "seed_depth",
+      "unit": "mm",
+      "expected": {
+        "value": 10
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/appearance.draft.json",
+        "pointer": "/family:appearance:camera/saved_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:appearance:camera",
+      "observation_id": "normalised-saved-total_volume",
+      "phase": "saved",
+      "quantity": "total_volume",
+      "unit": "mm^3",
+      "expected": {
+        "value": 14000
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/appearance.draft.json",
+        "pointer": "/family:appearance:camera/saved_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:appearance:camera",
+      "observation_id": "normalised-saved-surface_area",
+      "phase": "saved",
+      "quantity": "surface_area",
+      "unit": "mm^2",
+      "expected": {
+        "value": 5000
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/appearance.draft.json",
+        "pointer": "/family:appearance:camera/saved_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:appearance:camera",
+      "observation_id": "normalised-saved-center_of_mass",
+      "phase": "saved",
+      "quantity": "center_of_mass",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          43.571428571,
+          10,
+          5
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/appearance.draft.json",
+        "pointer": "/family:appearance:camera/saved_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:appearance:camera",
+      "observation_id": "normalised-saved-bounding_box_min",
+      "phase": "saved",
+      "quantity": "bounding_box_min",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/appearance.draft.json",
+        "pointer": "/family:appearance:camera/saved_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:appearance:camera",
+      "observation_id": "normalised-saved-bounding_box_max",
+      "phase": "saved",
+      "quantity": "bounding_box_max",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          90,
+          20,
+          10
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/appearance.draft.json",
+        "pointer": "/family:appearance:camera/saved_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:appearance:camera",
+      "observation_id": "normalised-reopened-body_count",
+      "phase": "reopened",
+      "quantity": "body_count",
+      "unit": "count",
+      "expected": {
+        "value": 2
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/appearance.draft.json",
+        "pointer": "/family:appearance:camera/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:appearance:camera",
+      "observation_id": "normalised-reopened-seed_depth",
+      "phase": "reopened",
+      "quantity": "seed_depth",
+      "unit": "mm",
+      "expected": {
+        "value": 10
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/appearance.draft.json",
+        "pointer": "/family:appearance:camera/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:appearance:camera",
+      "observation_id": "normalised-reopened-total_volume",
+      "phase": "reopened",
+      "quantity": "total_volume",
+      "unit": "mm^3",
+      "expected": {
+        "value": 14000
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/appearance.draft.json",
+        "pointer": "/family:appearance:camera/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:appearance:camera",
+      "observation_id": "normalised-reopened-surface_area",
+      "phase": "reopened",
+      "quantity": "surface_area",
+      "unit": "mm^2",
+      "expected": {
+        "value": 5000
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/appearance.draft.json",
+        "pointer": "/family:appearance:camera/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:appearance:camera",
+      "observation_id": "normalised-reopened-center_of_mass",
+      "phase": "reopened",
+      "quantity": "center_of_mass",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          43.571428571,
+          10,
+          5
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/appearance.draft.json",
+        "pointer": "/family:appearance:camera/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:appearance:camera",
+      "observation_id": "normalised-reopened-bounding_box_min",
+      "phase": "reopened",
+      "quantity": "bounding_box_min",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/appearance.draft.json",
+        "pointer": "/family:appearance:camera/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:appearance:camera",
+      "observation_id": "normalised-reopened-bounding_box_max",
+      "phase": "reopened",
+      "quantity": "bounding_box_max",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          90,
+          20,
+          10
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/appearance.draft.json",
+        "pointer": "/family:appearance:camera/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:appearance:camera",
+      "observation_id": "normalised-edited-seed_depth",
+      "phase": "edited",
+      "quantity": "seed_depth",
+      "unit": "mm",
+      "expected": {
+        "value": 14
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/appearance.draft.json",
+        "pointer": "/family:appearance:camera/driving_edit/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:appearance:camera",
+      "observation_id": "normalised-recomputed-body_count",
+      "phase": "recomputed",
+      "quantity": "body_count",
+      "unit": "count",
+      "expected": {
+        "value": 2
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/appearance.draft.json",
+        "pointer": "/family:appearance:camera/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:appearance:camera",
+      "observation_id": "normalised-recomputed-seed_depth",
+      "phase": "recomputed",
+      "quantity": "seed_depth",
+      "unit": "mm",
+      "expected": {
+        "value": 14
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/appearance.draft.json",
+        "pointer": "/family:appearance:camera/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:appearance:camera",
+      "observation_id": "normalised-recomputed-total_volume",
+      "phase": "recomputed",
+      "quantity": "total_volume",
+      "unit": "mm^3",
+      "expected": {
+        "value": 17200
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/appearance.draft.json",
+        "pointer": "/family:appearance:camera/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:appearance:camera",
+      "observation_id": "normalised-recomputed-surface_area",
+      "phase": "recomputed",
+      "quantity": "surface_area",
+      "unit": "mm^2",
+      "expected": {
+        "value": 5480
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/appearance.draft.json",
+        "pointer": "/family:appearance:camera/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:appearance:camera",
+      "observation_id": "normalised-recomputed-center_of_mass",
+      "phase": "recomputed",
+      "quantity": "center_of_mass",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          39.186046512,
+          10,
+          6.302325581
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/appearance.draft.json",
+        "pointer": "/family:appearance:camera/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:appearance:camera",
+      "observation_id": "normalised-recomputed-bounding_box_min",
+      "phase": "recomputed",
+      "quantity": "bounding_box_min",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/appearance.draft.json",
+        "pointer": "/family:appearance:camera/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:appearance:camera",
+      "observation_id": "normalised-recomputed-bounding_box_max",
+      "phase": "recomputed",
+      "quantity": "bounding_box_max",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          90,
+          20,
+          14
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/appearance.draft.json",
+        "pointer": "/family:appearance:camera/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:appearance:camera",
+      "observation_id": "normalised-restored-body_count",
+      "phase": "restored",
+      "quantity": "body_count",
+      "unit": "count",
+      "expected": {
+        "value": 2
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/appearance.draft.json",
+        "pointer": "/family:appearance:camera/restore/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:appearance:camera",
+      "observation_id": "normalised-restored-seed_depth",
+      "phase": "restored",
+      "quantity": "seed_depth",
+      "unit": "mm",
+      "expected": {
+        "value": 10
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/appearance.draft.json",
+        "pointer": "/family:appearance:camera/restore/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:appearance:camera",
+      "observation_id": "normalised-restored-total_volume",
+      "phase": "restored",
+      "quantity": "total_volume",
+      "unit": "mm^3",
+      "expected": {
+        "value": 14000
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/appearance.draft.json",
+        "pointer": "/family:appearance:camera/restore/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:appearance:camera",
+      "observation_id": "normalised-restored-surface_area",
+      "phase": "restored",
+      "quantity": "surface_area",
+      "unit": "mm^2",
+      "expected": {
+        "value": 5000
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/appearance.draft.json",
+        "pointer": "/family:appearance:camera/restore/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:appearance:camera",
+      "observation_id": "normalised-restored-center_of_mass",
+      "phase": "restored",
+      "quantity": "center_of_mass",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          43.571428571,
+          10,
+          5
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/appearance.draft.json",
+        "pointer": "/family:appearance:camera/restore/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:appearance:camera",
+      "observation_id": "normalised-restored-bounding_box_min",
+      "phase": "restored",
+      "quantity": "bounding_box_min",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/appearance.draft.json",
+        "pointer": "/family:appearance:camera/restore/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:appearance:camera",
+      "observation_id": "normalised-restored-bounding_box_max",
+      "phase": "restored",
+      "quantity": "bounding_box_max",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          90,
+          20,
+          10
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/appearance.draft.json",
+        "pointer": "/family:appearance:camera/restore/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:appearance:color",
+      "observation_id": "normalised-saved-body_count",
+      "phase": "saved",
+      "quantity": "body_count",
+      "unit": "count",
+      "expected": {
+        "value": 2
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/appearance.draft.json",
+        "pointer": "/family:appearance:color/saved_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:appearance:color",
+      "observation_id": "normalised-saved-seed_depth",
+      "phase": "saved",
+      "quantity": "seed_depth",
+      "unit": "mm",
+      "expected": {
+        "value": 10
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/appearance.draft.json",
+        "pointer": "/family:appearance:color/saved_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:appearance:color",
+      "observation_id": "normalised-saved-total_volume",
+      "phase": "saved",
+      "quantity": "total_volume",
+      "unit": "mm^3",
+      "expected": {
+        "value": 14000
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/appearance.draft.json",
+        "pointer": "/family:appearance:color/saved_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:appearance:color",
+      "observation_id": "normalised-saved-surface_area",
+      "phase": "saved",
+      "quantity": "surface_area",
+      "unit": "mm^2",
+      "expected": {
+        "value": 5000
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/appearance.draft.json",
+        "pointer": "/family:appearance:color/saved_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:appearance:color",
+      "observation_id": "normalised-saved-center_of_mass",
+      "phase": "saved",
+      "quantity": "center_of_mass",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          43.571428571,
+          10,
+          5
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/appearance.draft.json",
+        "pointer": "/family:appearance:color/saved_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:appearance:color",
+      "observation_id": "normalised-saved-bounding_box_min",
+      "phase": "saved",
+      "quantity": "bounding_box_min",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/appearance.draft.json",
+        "pointer": "/family:appearance:color/saved_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:appearance:color",
+      "observation_id": "normalised-saved-bounding_box_max",
+      "phase": "saved",
+      "quantity": "bounding_box_max",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          90,
+          20,
+          10
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/appearance.draft.json",
+        "pointer": "/family:appearance:color/saved_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:appearance:color",
+      "observation_id": "normalised-reopened-body_count",
+      "phase": "reopened",
+      "quantity": "body_count",
+      "unit": "count",
+      "expected": {
+        "value": 2
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/appearance.draft.json",
+        "pointer": "/family:appearance:color/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:appearance:color",
+      "observation_id": "normalised-reopened-seed_depth",
+      "phase": "reopened",
+      "quantity": "seed_depth",
+      "unit": "mm",
+      "expected": {
+        "value": 10
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/appearance.draft.json",
+        "pointer": "/family:appearance:color/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:appearance:color",
+      "observation_id": "normalised-reopened-total_volume",
+      "phase": "reopened",
+      "quantity": "total_volume",
+      "unit": "mm^3",
+      "expected": {
+        "value": 14000
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/appearance.draft.json",
+        "pointer": "/family:appearance:color/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:appearance:color",
+      "observation_id": "normalised-reopened-surface_area",
+      "phase": "reopened",
+      "quantity": "surface_area",
+      "unit": "mm^2",
+      "expected": {
+        "value": 5000
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/appearance.draft.json",
+        "pointer": "/family:appearance:color/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:appearance:color",
+      "observation_id": "normalised-reopened-center_of_mass",
+      "phase": "reopened",
+      "quantity": "center_of_mass",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          43.571428571,
+          10,
+          5
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/appearance.draft.json",
+        "pointer": "/family:appearance:color/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:appearance:color",
+      "observation_id": "normalised-reopened-bounding_box_min",
+      "phase": "reopened",
+      "quantity": "bounding_box_min",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/appearance.draft.json",
+        "pointer": "/family:appearance:color/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:appearance:color",
+      "observation_id": "normalised-reopened-bounding_box_max",
+      "phase": "reopened",
+      "quantity": "bounding_box_max",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          90,
+          20,
+          10
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/appearance.draft.json",
+        "pointer": "/family:appearance:color/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:appearance:color",
+      "observation_id": "normalised-edited-seed_depth",
+      "phase": "edited",
+      "quantity": "seed_depth",
+      "unit": "mm",
+      "expected": {
+        "value": 14
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/appearance.draft.json",
+        "pointer": "/family:appearance:color/driving_edit/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:appearance:color",
+      "observation_id": "normalised-recomputed-body_count",
+      "phase": "recomputed",
+      "quantity": "body_count",
+      "unit": "count",
+      "expected": {
+        "value": 2
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/appearance.draft.json",
+        "pointer": "/family:appearance:color/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:appearance:color",
+      "observation_id": "normalised-recomputed-seed_depth",
+      "phase": "recomputed",
+      "quantity": "seed_depth",
+      "unit": "mm",
+      "expected": {
+        "value": 14
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/appearance.draft.json",
+        "pointer": "/family:appearance:color/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:appearance:color",
+      "observation_id": "normalised-recomputed-total_volume",
+      "phase": "recomputed",
+      "quantity": "total_volume",
+      "unit": "mm^3",
+      "expected": {
+        "value": 17200
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/appearance.draft.json",
+        "pointer": "/family:appearance:color/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:appearance:color",
+      "observation_id": "normalised-recomputed-surface_area",
+      "phase": "recomputed",
+      "quantity": "surface_area",
+      "unit": "mm^2",
+      "expected": {
+        "value": 5480
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/appearance.draft.json",
+        "pointer": "/family:appearance:color/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:appearance:color",
+      "observation_id": "normalised-recomputed-center_of_mass",
+      "phase": "recomputed",
+      "quantity": "center_of_mass",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          39.186046512,
+          10,
+          6.302325581
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/appearance.draft.json",
+        "pointer": "/family:appearance:color/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:appearance:color",
+      "observation_id": "normalised-recomputed-bounding_box_min",
+      "phase": "recomputed",
+      "quantity": "bounding_box_min",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/appearance.draft.json",
+        "pointer": "/family:appearance:color/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:appearance:color",
+      "observation_id": "normalised-recomputed-bounding_box_max",
+      "phase": "recomputed",
+      "quantity": "bounding_box_max",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          90,
+          20,
+          14
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/appearance.draft.json",
+        "pointer": "/family:appearance:color/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:appearance:color",
+      "observation_id": "normalised-restored-body_count",
+      "phase": "restored",
+      "quantity": "body_count",
+      "unit": "count",
+      "expected": {
+        "value": 2
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/appearance.draft.json",
+        "pointer": "/family:appearance:color/restore/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:appearance:color",
+      "observation_id": "normalised-restored-seed_depth",
+      "phase": "restored",
+      "quantity": "seed_depth",
+      "unit": "mm",
+      "expected": {
+        "value": 10
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/appearance.draft.json",
+        "pointer": "/family:appearance:color/restore/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:appearance:color",
+      "observation_id": "normalised-restored-total_volume",
+      "phase": "restored",
+      "quantity": "total_volume",
+      "unit": "mm^3",
+      "expected": {
+        "value": 14000
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/appearance.draft.json",
+        "pointer": "/family:appearance:color/restore/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:appearance:color",
+      "observation_id": "normalised-restored-surface_area",
+      "phase": "restored",
+      "quantity": "surface_area",
+      "unit": "mm^2",
+      "expected": {
+        "value": 5000
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/appearance.draft.json",
+        "pointer": "/family:appearance:color/restore/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:appearance:color",
+      "observation_id": "normalised-restored-center_of_mass",
+      "phase": "restored",
+      "quantity": "center_of_mass",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          43.571428571,
+          10,
+          5
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/appearance.draft.json",
+        "pointer": "/family:appearance:color/restore/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:appearance:color",
+      "observation_id": "normalised-restored-bounding_box_min",
+      "phase": "restored",
+      "quantity": "bounding_box_min",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/appearance.draft.json",
+        "pointer": "/family:appearance:color/restore/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:appearance:color",
+      "observation_id": "normalised-restored-bounding_box_max",
+      "phase": "restored",
+      "quantity": "bounding_box_max",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          90,
+          20,
+          10
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/appearance.draft.json",
+        "pointer": "/family:appearance:color/restore/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:appearance:decal",
+      "observation_id": "normalised-saved-body_count",
+      "phase": "saved",
+      "quantity": "body_count",
+      "unit": "count",
+      "expected": {
+        "value": 2
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/appearance.draft.json",
+        "pointer": "/family:appearance:decal/saved_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:appearance:decal",
+      "observation_id": "normalised-saved-seed_depth",
+      "phase": "saved",
+      "quantity": "seed_depth",
+      "unit": "mm",
+      "expected": {
+        "value": 10
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/appearance.draft.json",
+        "pointer": "/family:appearance:decal/saved_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:appearance:decal",
+      "observation_id": "normalised-saved-total_volume",
+      "phase": "saved",
+      "quantity": "total_volume",
+      "unit": "mm^3",
+      "expected": {
+        "value": 14000
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/appearance.draft.json",
+        "pointer": "/family:appearance:decal/saved_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:appearance:decal",
+      "observation_id": "normalised-saved-surface_area",
+      "phase": "saved",
+      "quantity": "surface_area",
+      "unit": "mm^2",
+      "expected": {
+        "value": 5000
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/appearance.draft.json",
+        "pointer": "/family:appearance:decal/saved_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:appearance:decal",
+      "observation_id": "normalised-saved-center_of_mass",
+      "phase": "saved",
+      "quantity": "center_of_mass",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          43.571428571,
+          10,
+          5
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/appearance.draft.json",
+        "pointer": "/family:appearance:decal/saved_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:appearance:decal",
+      "observation_id": "normalised-saved-bounding_box_min",
+      "phase": "saved",
+      "quantity": "bounding_box_min",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/appearance.draft.json",
+        "pointer": "/family:appearance:decal/saved_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:appearance:decal",
+      "observation_id": "normalised-saved-bounding_box_max",
+      "phase": "saved",
+      "quantity": "bounding_box_max",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          90,
+          20,
+          10
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/appearance.draft.json",
+        "pointer": "/family:appearance:decal/saved_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:appearance:decal",
+      "observation_id": "normalised-reopened-body_count",
+      "phase": "reopened",
+      "quantity": "body_count",
+      "unit": "count",
+      "expected": {
+        "value": 2
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/appearance.draft.json",
+        "pointer": "/family:appearance:decal/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:appearance:decal",
+      "observation_id": "normalised-reopened-seed_depth",
+      "phase": "reopened",
+      "quantity": "seed_depth",
+      "unit": "mm",
+      "expected": {
+        "value": 10
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/appearance.draft.json",
+        "pointer": "/family:appearance:decal/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:appearance:decal",
+      "observation_id": "normalised-reopened-total_volume",
+      "phase": "reopened",
+      "quantity": "total_volume",
+      "unit": "mm^3",
+      "expected": {
+        "value": 14000
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/appearance.draft.json",
+        "pointer": "/family:appearance:decal/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:appearance:decal",
+      "observation_id": "normalised-reopened-surface_area",
+      "phase": "reopened",
+      "quantity": "surface_area",
+      "unit": "mm^2",
+      "expected": {
+        "value": 5000
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/appearance.draft.json",
+        "pointer": "/family:appearance:decal/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:appearance:decal",
+      "observation_id": "normalised-reopened-center_of_mass",
+      "phase": "reopened",
+      "quantity": "center_of_mass",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          43.571428571,
+          10,
+          5
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/appearance.draft.json",
+        "pointer": "/family:appearance:decal/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:appearance:decal",
+      "observation_id": "normalised-reopened-bounding_box_min",
+      "phase": "reopened",
+      "quantity": "bounding_box_min",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/appearance.draft.json",
+        "pointer": "/family:appearance:decal/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:appearance:decal",
+      "observation_id": "normalised-reopened-bounding_box_max",
+      "phase": "reopened",
+      "quantity": "bounding_box_max",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          90,
+          20,
+          10
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/appearance.draft.json",
+        "pointer": "/family:appearance:decal/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:appearance:decal",
+      "observation_id": "normalised-edited-seed_depth",
+      "phase": "edited",
+      "quantity": "seed_depth",
+      "unit": "mm",
+      "expected": {
+        "value": 14
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/appearance.draft.json",
+        "pointer": "/family:appearance:decal/driving_edit/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:appearance:decal",
+      "observation_id": "normalised-recomputed-body_count",
+      "phase": "recomputed",
+      "quantity": "body_count",
+      "unit": "count",
+      "expected": {
+        "value": 2
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/appearance.draft.json",
+        "pointer": "/family:appearance:decal/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:appearance:decal",
+      "observation_id": "normalised-recomputed-seed_depth",
+      "phase": "recomputed",
+      "quantity": "seed_depth",
+      "unit": "mm",
+      "expected": {
+        "value": 14
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/appearance.draft.json",
+        "pointer": "/family:appearance:decal/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:appearance:decal",
+      "observation_id": "normalised-recomputed-total_volume",
+      "phase": "recomputed",
+      "quantity": "total_volume",
+      "unit": "mm^3",
+      "expected": {
+        "value": 17200
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/appearance.draft.json",
+        "pointer": "/family:appearance:decal/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:appearance:decal",
+      "observation_id": "normalised-recomputed-surface_area",
+      "phase": "recomputed",
+      "quantity": "surface_area",
+      "unit": "mm^2",
+      "expected": {
+        "value": 5480
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/appearance.draft.json",
+        "pointer": "/family:appearance:decal/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:appearance:decal",
+      "observation_id": "normalised-recomputed-center_of_mass",
+      "phase": "recomputed",
+      "quantity": "center_of_mass",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          39.186046512,
+          10,
+          6.302325581
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/appearance.draft.json",
+        "pointer": "/family:appearance:decal/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:appearance:decal",
+      "observation_id": "normalised-recomputed-bounding_box_min",
+      "phase": "recomputed",
+      "quantity": "bounding_box_min",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/appearance.draft.json",
+        "pointer": "/family:appearance:decal/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:appearance:decal",
+      "observation_id": "normalised-recomputed-bounding_box_max",
+      "phase": "recomputed",
+      "quantity": "bounding_box_max",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          90,
+          20,
+          14
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/appearance.draft.json",
+        "pointer": "/family:appearance:decal/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:appearance:decal",
+      "observation_id": "normalised-restored-body_count",
+      "phase": "restored",
+      "quantity": "body_count",
+      "unit": "count",
+      "expected": {
+        "value": 2
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/appearance.draft.json",
+        "pointer": "/family:appearance:decal/restore/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:appearance:decal",
+      "observation_id": "normalised-restored-seed_depth",
+      "phase": "restored",
+      "quantity": "seed_depth",
+      "unit": "mm",
+      "expected": {
+        "value": 10
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/appearance.draft.json",
+        "pointer": "/family:appearance:decal/restore/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:appearance:decal",
+      "observation_id": "normalised-restored-total_volume",
+      "phase": "restored",
+      "quantity": "total_volume",
+      "unit": "mm^3",
+      "expected": {
+        "value": 14000
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/appearance.draft.json",
+        "pointer": "/family:appearance:decal/restore/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:appearance:decal",
+      "observation_id": "normalised-restored-surface_area",
+      "phase": "restored",
+      "quantity": "surface_area",
+      "unit": "mm^2",
+      "expected": {
+        "value": 5000
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/appearance.draft.json",
+        "pointer": "/family:appearance:decal/restore/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:appearance:decal",
+      "observation_id": "normalised-restored-center_of_mass",
+      "phase": "restored",
+      "quantity": "center_of_mass",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          43.571428571,
+          10,
+          5
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/appearance.draft.json",
+        "pointer": "/family:appearance:decal/restore/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:appearance:decal",
+      "observation_id": "normalised-restored-bounding_box_min",
+      "phase": "restored",
+      "quantity": "bounding_box_min",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/appearance.draft.json",
+        "pointer": "/family:appearance:decal/restore/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:appearance:decal",
+      "observation_id": "normalised-restored-bounding_box_max",
+      "phase": "restored",
+      "quantity": "bounding_box_max",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          90,
+          20,
+          10
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/appearance.draft.json",
+        "pointer": "/family:appearance:decal/restore/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:appearance:display-mode",
+      "observation_id": "normalised-saved-body_count",
+      "phase": "saved",
+      "quantity": "body_count",
+      "unit": "count",
+      "expected": {
+        "value": 2
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/appearance.draft.json",
+        "pointer": "/family:appearance:display-mode/saved_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:appearance:display-mode",
+      "observation_id": "normalised-saved-seed_depth",
+      "phase": "saved",
+      "quantity": "seed_depth",
+      "unit": "mm",
+      "expected": {
+        "value": 10
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/appearance.draft.json",
+        "pointer": "/family:appearance:display-mode/saved_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:appearance:display-mode",
+      "observation_id": "normalised-saved-total_volume",
+      "phase": "saved",
+      "quantity": "total_volume",
+      "unit": "mm^3",
+      "expected": {
+        "value": 14000
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/appearance.draft.json",
+        "pointer": "/family:appearance:display-mode/saved_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:appearance:display-mode",
+      "observation_id": "normalised-saved-surface_area",
+      "phase": "saved",
+      "quantity": "surface_area",
+      "unit": "mm^2",
+      "expected": {
+        "value": 5000
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/appearance.draft.json",
+        "pointer": "/family:appearance:display-mode/saved_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:appearance:display-mode",
+      "observation_id": "normalised-saved-center_of_mass",
+      "phase": "saved",
+      "quantity": "center_of_mass",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          43.571428571,
+          10,
+          5
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/appearance.draft.json",
+        "pointer": "/family:appearance:display-mode/saved_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:appearance:display-mode",
+      "observation_id": "normalised-saved-bounding_box_min",
+      "phase": "saved",
+      "quantity": "bounding_box_min",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/appearance.draft.json",
+        "pointer": "/family:appearance:display-mode/saved_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:appearance:display-mode",
+      "observation_id": "normalised-saved-bounding_box_max",
+      "phase": "saved",
+      "quantity": "bounding_box_max",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          90,
+          20,
+          10
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/appearance.draft.json",
+        "pointer": "/family:appearance:display-mode/saved_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:appearance:display-mode",
+      "observation_id": "normalised-reopened-body_count",
+      "phase": "reopened",
+      "quantity": "body_count",
+      "unit": "count",
+      "expected": {
+        "value": 2
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/appearance.draft.json",
+        "pointer": "/family:appearance:display-mode/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:appearance:display-mode",
+      "observation_id": "normalised-reopened-seed_depth",
+      "phase": "reopened",
+      "quantity": "seed_depth",
+      "unit": "mm",
+      "expected": {
+        "value": 10
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/appearance.draft.json",
+        "pointer": "/family:appearance:display-mode/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:appearance:display-mode",
+      "observation_id": "normalised-reopened-total_volume",
+      "phase": "reopened",
+      "quantity": "total_volume",
+      "unit": "mm^3",
+      "expected": {
+        "value": 14000
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/appearance.draft.json",
+        "pointer": "/family:appearance:display-mode/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:appearance:display-mode",
+      "observation_id": "normalised-reopened-surface_area",
+      "phase": "reopened",
+      "quantity": "surface_area",
+      "unit": "mm^2",
+      "expected": {
+        "value": 5000
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/appearance.draft.json",
+        "pointer": "/family:appearance:display-mode/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:appearance:display-mode",
+      "observation_id": "normalised-reopened-center_of_mass",
+      "phase": "reopened",
+      "quantity": "center_of_mass",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          43.571428571,
+          10,
+          5
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/appearance.draft.json",
+        "pointer": "/family:appearance:display-mode/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:appearance:display-mode",
+      "observation_id": "normalised-reopened-bounding_box_min",
+      "phase": "reopened",
+      "quantity": "bounding_box_min",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/appearance.draft.json",
+        "pointer": "/family:appearance:display-mode/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:appearance:display-mode",
+      "observation_id": "normalised-reopened-bounding_box_max",
+      "phase": "reopened",
+      "quantity": "bounding_box_max",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          90,
+          20,
+          10
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/appearance.draft.json",
+        "pointer": "/family:appearance:display-mode/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:appearance:display-mode",
+      "observation_id": "normalised-edited-seed_depth",
+      "phase": "edited",
+      "quantity": "seed_depth",
+      "unit": "mm",
+      "expected": {
+        "value": 14
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/appearance.draft.json",
+        "pointer": "/family:appearance:display-mode/driving_edit/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:appearance:display-mode",
+      "observation_id": "normalised-recomputed-body_count",
+      "phase": "recomputed",
+      "quantity": "body_count",
+      "unit": "count",
+      "expected": {
+        "value": 2
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/appearance.draft.json",
+        "pointer": "/family:appearance:display-mode/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:appearance:display-mode",
+      "observation_id": "normalised-recomputed-seed_depth",
+      "phase": "recomputed",
+      "quantity": "seed_depth",
+      "unit": "mm",
+      "expected": {
+        "value": 14
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/appearance.draft.json",
+        "pointer": "/family:appearance:display-mode/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:appearance:display-mode",
+      "observation_id": "normalised-recomputed-total_volume",
+      "phase": "recomputed",
+      "quantity": "total_volume",
+      "unit": "mm^3",
+      "expected": {
+        "value": 17200
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/appearance.draft.json",
+        "pointer": "/family:appearance:display-mode/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:appearance:display-mode",
+      "observation_id": "normalised-recomputed-surface_area",
+      "phase": "recomputed",
+      "quantity": "surface_area",
+      "unit": "mm^2",
+      "expected": {
+        "value": 5480
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/appearance.draft.json",
+        "pointer": "/family:appearance:display-mode/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:appearance:display-mode",
+      "observation_id": "normalised-recomputed-center_of_mass",
+      "phase": "recomputed",
+      "quantity": "center_of_mass",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          39.186046512,
+          10,
+          6.302325581
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/appearance.draft.json",
+        "pointer": "/family:appearance:display-mode/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:appearance:display-mode",
+      "observation_id": "normalised-recomputed-bounding_box_min",
+      "phase": "recomputed",
+      "quantity": "bounding_box_min",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/appearance.draft.json",
+        "pointer": "/family:appearance:display-mode/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:appearance:display-mode",
+      "observation_id": "normalised-recomputed-bounding_box_max",
+      "phase": "recomputed",
+      "quantity": "bounding_box_max",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          90,
+          20,
+          14
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/appearance.draft.json",
+        "pointer": "/family:appearance:display-mode/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:appearance:display-mode",
+      "observation_id": "normalised-restored-body_count",
+      "phase": "restored",
+      "quantity": "body_count",
+      "unit": "count",
+      "expected": {
+        "value": 2
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/appearance.draft.json",
+        "pointer": "/family:appearance:display-mode/restore/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:appearance:display-mode",
+      "observation_id": "normalised-restored-seed_depth",
+      "phase": "restored",
+      "quantity": "seed_depth",
+      "unit": "mm",
+      "expected": {
+        "value": 10
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/appearance.draft.json",
+        "pointer": "/family:appearance:display-mode/restore/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:appearance:display-mode",
+      "observation_id": "normalised-restored-total_volume",
+      "phase": "restored",
+      "quantity": "total_volume",
+      "unit": "mm^3",
+      "expected": {
+        "value": 14000
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/appearance.draft.json",
+        "pointer": "/family:appearance:display-mode/restore/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:appearance:display-mode",
+      "observation_id": "normalised-restored-surface_area",
+      "phase": "restored",
+      "quantity": "surface_area",
+      "unit": "mm^2",
+      "expected": {
+        "value": 5000
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/appearance.draft.json",
+        "pointer": "/family:appearance:display-mode/restore/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:appearance:display-mode",
+      "observation_id": "normalised-restored-center_of_mass",
+      "phase": "restored",
+      "quantity": "center_of_mass",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          43.571428571,
+          10,
+          5
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/appearance.draft.json",
+        "pointer": "/family:appearance:display-mode/restore/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:appearance:display-mode",
+      "observation_id": "normalised-restored-bounding_box_min",
+      "phase": "restored",
+      "quantity": "bounding_box_min",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/appearance.draft.json",
+        "pointer": "/family:appearance:display-mode/restore/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:appearance:display-mode",
+      "observation_id": "normalised-restored-bounding_box_max",
+      "phase": "restored",
+      "quantity": "bounding_box_max",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          90,
+          20,
+          10
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/appearance.draft.json",
+        "pointer": "/family:appearance:display-mode/restore/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:appearance:light",
+      "observation_id": "normalised-saved-body_count",
+      "phase": "saved",
+      "quantity": "body_count",
+      "unit": "count",
+      "expected": {
+        "value": 2
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/appearance.draft.json",
+        "pointer": "/family:appearance:light/saved_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:appearance:light",
+      "observation_id": "normalised-saved-seed_depth",
+      "phase": "saved",
+      "quantity": "seed_depth",
+      "unit": "mm",
+      "expected": {
+        "value": 10
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/appearance.draft.json",
+        "pointer": "/family:appearance:light/saved_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:appearance:light",
+      "observation_id": "normalised-saved-total_volume",
+      "phase": "saved",
+      "quantity": "total_volume",
+      "unit": "mm^3",
+      "expected": {
+        "value": 14000
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/appearance.draft.json",
+        "pointer": "/family:appearance:light/saved_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:appearance:light",
+      "observation_id": "normalised-saved-surface_area",
+      "phase": "saved",
+      "quantity": "surface_area",
+      "unit": "mm^2",
+      "expected": {
+        "value": 5000
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/appearance.draft.json",
+        "pointer": "/family:appearance:light/saved_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:appearance:light",
+      "observation_id": "normalised-saved-center_of_mass",
+      "phase": "saved",
+      "quantity": "center_of_mass",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          43.571428571,
+          10,
+          5
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/appearance.draft.json",
+        "pointer": "/family:appearance:light/saved_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:appearance:light",
+      "observation_id": "normalised-saved-bounding_box_min",
+      "phase": "saved",
+      "quantity": "bounding_box_min",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/appearance.draft.json",
+        "pointer": "/family:appearance:light/saved_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:appearance:light",
+      "observation_id": "normalised-saved-bounding_box_max",
+      "phase": "saved",
+      "quantity": "bounding_box_max",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          90,
+          20,
+          10
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/appearance.draft.json",
+        "pointer": "/family:appearance:light/saved_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:appearance:light",
+      "observation_id": "normalised-reopened-body_count",
+      "phase": "reopened",
+      "quantity": "body_count",
+      "unit": "count",
+      "expected": {
+        "value": 2
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/appearance.draft.json",
+        "pointer": "/family:appearance:light/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:appearance:light",
+      "observation_id": "normalised-reopened-seed_depth",
+      "phase": "reopened",
+      "quantity": "seed_depth",
+      "unit": "mm",
+      "expected": {
+        "value": 10
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/appearance.draft.json",
+        "pointer": "/family:appearance:light/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:appearance:light",
+      "observation_id": "normalised-reopened-total_volume",
+      "phase": "reopened",
+      "quantity": "total_volume",
+      "unit": "mm^3",
+      "expected": {
+        "value": 14000
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/appearance.draft.json",
+        "pointer": "/family:appearance:light/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:appearance:light",
+      "observation_id": "normalised-reopened-surface_area",
+      "phase": "reopened",
+      "quantity": "surface_area",
+      "unit": "mm^2",
+      "expected": {
+        "value": 5000
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/appearance.draft.json",
+        "pointer": "/family:appearance:light/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:appearance:light",
+      "observation_id": "normalised-reopened-center_of_mass",
+      "phase": "reopened",
+      "quantity": "center_of_mass",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          43.571428571,
+          10,
+          5
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/appearance.draft.json",
+        "pointer": "/family:appearance:light/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:appearance:light",
+      "observation_id": "normalised-reopened-bounding_box_min",
+      "phase": "reopened",
+      "quantity": "bounding_box_min",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/appearance.draft.json",
+        "pointer": "/family:appearance:light/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:appearance:light",
+      "observation_id": "normalised-reopened-bounding_box_max",
+      "phase": "reopened",
+      "quantity": "bounding_box_max",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          90,
+          20,
+          10
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/appearance.draft.json",
+        "pointer": "/family:appearance:light/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:appearance:light",
+      "observation_id": "normalised-edited-seed_depth",
+      "phase": "edited",
+      "quantity": "seed_depth",
+      "unit": "mm",
+      "expected": {
+        "value": 14
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/appearance.draft.json",
+        "pointer": "/family:appearance:light/driving_edit/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:appearance:light",
+      "observation_id": "normalised-recomputed-body_count",
+      "phase": "recomputed",
+      "quantity": "body_count",
+      "unit": "count",
+      "expected": {
+        "value": 2
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/appearance.draft.json",
+        "pointer": "/family:appearance:light/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:appearance:light",
+      "observation_id": "normalised-recomputed-seed_depth",
+      "phase": "recomputed",
+      "quantity": "seed_depth",
+      "unit": "mm",
+      "expected": {
+        "value": 14
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/appearance.draft.json",
+        "pointer": "/family:appearance:light/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:appearance:light",
+      "observation_id": "normalised-recomputed-total_volume",
+      "phase": "recomputed",
+      "quantity": "total_volume",
+      "unit": "mm^3",
+      "expected": {
+        "value": 17200
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/appearance.draft.json",
+        "pointer": "/family:appearance:light/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:appearance:light",
+      "observation_id": "normalised-recomputed-surface_area",
+      "phase": "recomputed",
+      "quantity": "surface_area",
+      "unit": "mm^2",
+      "expected": {
+        "value": 5480
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/appearance.draft.json",
+        "pointer": "/family:appearance:light/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:appearance:light",
+      "observation_id": "normalised-recomputed-center_of_mass",
+      "phase": "recomputed",
+      "quantity": "center_of_mass",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          39.186046512,
+          10,
+          6.302325581
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/appearance.draft.json",
+        "pointer": "/family:appearance:light/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:appearance:light",
+      "observation_id": "normalised-recomputed-bounding_box_min",
+      "phase": "recomputed",
+      "quantity": "bounding_box_min",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/appearance.draft.json",
+        "pointer": "/family:appearance:light/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:appearance:light",
+      "observation_id": "normalised-recomputed-bounding_box_max",
+      "phase": "recomputed",
+      "quantity": "bounding_box_max",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          90,
+          20,
+          14
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/appearance.draft.json",
+        "pointer": "/family:appearance:light/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:appearance:light",
+      "observation_id": "normalised-restored-body_count",
+      "phase": "restored",
+      "quantity": "body_count",
+      "unit": "count",
+      "expected": {
+        "value": 2
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/appearance.draft.json",
+        "pointer": "/family:appearance:light/restore/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:appearance:light",
+      "observation_id": "normalised-restored-seed_depth",
+      "phase": "restored",
+      "quantity": "seed_depth",
+      "unit": "mm",
+      "expected": {
+        "value": 10
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/appearance.draft.json",
+        "pointer": "/family:appearance:light/restore/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:appearance:light",
+      "observation_id": "normalised-restored-total_volume",
+      "phase": "restored",
+      "quantity": "total_volume",
+      "unit": "mm^3",
+      "expected": {
+        "value": 14000
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/appearance.draft.json",
+        "pointer": "/family:appearance:light/restore/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:appearance:light",
+      "observation_id": "normalised-restored-surface_area",
+      "phase": "restored",
+      "quantity": "surface_area",
+      "unit": "mm^2",
+      "expected": {
+        "value": 5000
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/appearance.draft.json",
+        "pointer": "/family:appearance:light/restore/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:appearance:light",
+      "observation_id": "normalised-restored-center_of_mass",
+      "phase": "restored",
+      "quantity": "center_of_mass",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          43.571428571,
+          10,
+          5
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/appearance.draft.json",
+        "pointer": "/family:appearance:light/restore/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:appearance:light",
+      "observation_id": "normalised-restored-bounding_box_min",
+      "phase": "restored",
+      "quantity": "bounding_box_min",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/appearance.draft.json",
+        "pointer": "/family:appearance:light/restore/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:appearance:light",
+      "observation_id": "normalised-restored-bounding_box_max",
+      "phase": "restored",
+      "quantity": "bounding_box_max",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          90,
+          20,
+          10
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/appearance.draft.json",
+        "pointer": "/family:appearance:light/restore/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:appearance:named-view",
+      "observation_id": "normalised-saved-body_count",
+      "phase": "saved",
+      "quantity": "body_count",
+      "unit": "count",
+      "expected": {
+        "value": 2
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/appearance.draft.json",
+        "pointer": "/family:appearance:named-view/saved_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:appearance:named-view",
+      "observation_id": "normalised-saved-seed_depth",
+      "phase": "saved",
+      "quantity": "seed_depth",
+      "unit": "mm",
+      "expected": {
+        "value": 10
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/appearance.draft.json",
+        "pointer": "/family:appearance:named-view/saved_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:appearance:named-view",
+      "observation_id": "normalised-saved-total_volume",
+      "phase": "saved",
+      "quantity": "total_volume",
+      "unit": "mm^3",
+      "expected": {
+        "value": 14000
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/appearance.draft.json",
+        "pointer": "/family:appearance:named-view/saved_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:appearance:named-view",
+      "observation_id": "normalised-saved-surface_area",
+      "phase": "saved",
+      "quantity": "surface_area",
+      "unit": "mm^2",
+      "expected": {
+        "value": 5000
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/appearance.draft.json",
+        "pointer": "/family:appearance:named-view/saved_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:appearance:named-view",
+      "observation_id": "normalised-saved-center_of_mass",
+      "phase": "saved",
+      "quantity": "center_of_mass",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          43.571428571,
+          10,
+          5
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/appearance.draft.json",
+        "pointer": "/family:appearance:named-view/saved_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:appearance:named-view",
+      "observation_id": "normalised-saved-bounding_box_min",
+      "phase": "saved",
+      "quantity": "bounding_box_min",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/appearance.draft.json",
+        "pointer": "/family:appearance:named-view/saved_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:appearance:named-view",
+      "observation_id": "normalised-saved-bounding_box_max",
+      "phase": "saved",
+      "quantity": "bounding_box_max",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          90,
+          20,
+          10
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/appearance.draft.json",
+        "pointer": "/family:appearance:named-view/saved_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:appearance:named-view",
+      "observation_id": "normalised-reopened-body_count",
+      "phase": "reopened",
+      "quantity": "body_count",
+      "unit": "count",
+      "expected": {
+        "value": 2
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/appearance.draft.json",
+        "pointer": "/family:appearance:named-view/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:appearance:named-view",
+      "observation_id": "normalised-reopened-seed_depth",
+      "phase": "reopened",
+      "quantity": "seed_depth",
+      "unit": "mm",
+      "expected": {
+        "value": 10
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/appearance.draft.json",
+        "pointer": "/family:appearance:named-view/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:appearance:named-view",
+      "observation_id": "normalised-reopened-total_volume",
+      "phase": "reopened",
+      "quantity": "total_volume",
+      "unit": "mm^3",
+      "expected": {
+        "value": 14000
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/appearance.draft.json",
+        "pointer": "/family:appearance:named-view/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:appearance:named-view",
+      "observation_id": "normalised-reopened-surface_area",
+      "phase": "reopened",
+      "quantity": "surface_area",
+      "unit": "mm^2",
+      "expected": {
+        "value": 5000
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/appearance.draft.json",
+        "pointer": "/family:appearance:named-view/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:appearance:named-view",
+      "observation_id": "normalised-reopened-center_of_mass",
+      "phase": "reopened",
+      "quantity": "center_of_mass",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          43.571428571,
+          10,
+          5
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/appearance.draft.json",
+        "pointer": "/family:appearance:named-view/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:appearance:named-view",
+      "observation_id": "normalised-reopened-bounding_box_min",
+      "phase": "reopened",
+      "quantity": "bounding_box_min",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/appearance.draft.json",
+        "pointer": "/family:appearance:named-view/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:appearance:named-view",
+      "observation_id": "normalised-reopened-bounding_box_max",
+      "phase": "reopened",
+      "quantity": "bounding_box_max",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          90,
+          20,
+          10
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/appearance.draft.json",
+        "pointer": "/family:appearance:named-view/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:appearance:named-view",
+      "observation_id": "normalised-edited-seed_depth",
+      "phase": "edited",
+      "quantity": "seed_depth",
+      "unit": "mm",
+      "expected": {
+        "value": 14
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/appearance.draft.json",
+        "pointer": "/family:appearance:named-view/driving_edit/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:appearance:named-view",
+      "observation_id": "normalised-recomputed-body_count",
+      "phase": "recomputed",
+      "quantity": "body_count",
+      "unit": "count",
+      "expected": {
+        "value": 2
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/appearance.draft.json",
+        "pointer": "/family:appearance:named-view/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:appearance:named-view",
+      "observation_id": "normalised-recomputed-seed_depth",
+      "phase": "recomputed",
+      "quantity": "seed_depth",
+      "unit": "mm",
+      "expected": {
+        "value": 14
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/appearance.draft.json",
+        "pointer": "/family:appearance:named-view/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:appearance:named-view",
+      "observation_id": "normalised-recomputed-total_volume",
+      "phase": "recomputed",
+      "quantity": "total_volume",
+      "unit": "mm^3",
+      "expected": {
+        "value": 17200
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/appearance.draft.json",
+        "pointer": "/family:appearance:named-view/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:appearance:named-view",
+      "observation_id": "normalised-recomputed-surface_area",
+      "phase": "recomputed",
+      "quantity": "surface_area",
+      "unit": "mm^2",
+      "expected": {
+        "value": 5480
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/appearance.draft.json",
+        "pointer": "/family:appearance:named-view/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:appearance:named-view",
+      "observation_id": "normalised-recomputed-center_of_mass",
+      "phase": "recomputed",
+      "quantity": "center_of_mass",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          39.186046512,
+          10,
+          6.302325581
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/appearance.draft.json",
+        "pointer": "/family:appearance:named-view/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:appearance:named-view",
+      "observation_id": "normalised-recomputed-bounding_box_min",
+      "phase": "recomputed",
+      "quantity": "bounding_box_min",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/appearance.draft.json",
+        "pointer": "/family:appearance:named-view/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:appearance:named-view",
+      "observation_id": "normalised-recomputed-bounding_box_max",
+      "phase": "recomputed",
+      "quantity": "bounding_box_max",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          90,
+          20,
+          14
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/appearance.draft.json",
+        "pointer": "/family:appearance:named-view/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:appearance:named-view",
+      "observation_id": "normalised-restored-body_count",
+      "phase": "restored",
+      "quantity": "body_count",
+      "unit": "count",
+      "expected": {
+        "value": 2
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/appearance.draft.json",
+        "pointer": "/family:appearance:named-view/restore/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:appearance:named-view",
+      "observation_id": "normalised-restored-seed_depth",
+      "phase": "restored",
+      "quantity": "seed_depth",
+      "unit": "mm",
+      "expected": {
+        "value": 10
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/appearance.draft.json",
+        "pointer": "/family:appearance:named-view/restore/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:appearance:named-view",
+      "observation_id": "normalised-restored-total_volume",
+      "phase": "restored",
+      "quantity": "total_volume",
+      "unit": "mm^3",
+      "expected": {
+        "value": 14000
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/appearance.draft.json",
+        "pointer": "/family:appearance:named-view/restore/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:appearance:named-view",
+      "observation_id": "normalised-restored-surface_area",
+      "phase": "restored",
+      "quantity": "surface_area",
+      "unit": "mm^2",
+      "expected": {
+        "value": 5000
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/appearance.draft.json",
+        "pointer": "/family:appearance:named-view/restore/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:appearance:named-view",
+      "observation_id": "normalised-restored-center_of_mass",
+      "phase": "restored",
+      "quantity": "center_of_mass",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          43.571428571,
+          10,
+          5
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/appearance.draft.json",
+        "pointer": "/family:appearance:named-view/restore/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:appearance:named-view",
+      "observation_id": "normalised-restored-bounding_box_min",
+      "phase": "restored",
+      "quantity": "bounding_box_min",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/appearance.draft.json",
+        "pointer": "/family:appearance:named-view/restore/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:appearance:named-view",
+      "observation_id": "normalised-restored-bounding_box_max",
+      "phase": "restored",
+      "quantity": "bounding_box_max",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          90,
+          20,
+          10
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/appearance.draft.json",
+        "pointer": "/family:appearance:named-view/restore/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:appearance:scene",
+      "observation_id": "normalised-saved-body_count",
+      "phase": "saved",
+      "quantity": "body_count",
+      "unit": "count",
+      "expected": {
+        "value": 2
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/appearance.draft.json",
+        "pointer": "/family:appearance:scene/saved_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:appearance:scene",
+      "observation_id": "normalised-saved-seed_depth",
+      "phase": "saved",
+      "quantity": "seed_depth",
+      "unit": "mm",
+      "expected": {
+        "value": 10
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/appearance.draft.json",
+        "pointer": "/family:appearance:scene/saved_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:appearance:scene",
+      "observation_id": "normalised-saved-total_volume",
+      "phase": "saved",
+      "quantity": "total_volume",
+      "unit": "mm^3",
+      "expected": {
+        "value": 14000
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/appearance.draft.json",
+        "pointer": "/family:appearance:scene/saved_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:appearance:scene",
+      "observation_id": "normalised-saved-surface_area",
+      "phase": "saved",
+      "quantity": "surface_area",
+      "unit": "mm^2",
+      "expected": {
+        "value": 5000
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/appearance.draft.json",
+        "pointer": "/family:appearance:scene/saved_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:appearance:scene",
+      "observation_id": "normalised-saved-center_of_mass",
+      "phase": "saved",
+      "quantity": "center_of_mass",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          43.571428571,
+          10,
+          5
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/appearance.draft.json",
+        "pointer": "/family:appearance:scene/saved_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:appearance:scene",
+      "observation_id": "normalised-saved-bounding_box_min",
+      "phase": "saved",
+      "quantity": "bounding_box_min",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/appearance.draft.json",
+        "pointer": "/family:appearance:scene/saved_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:appearance:scene",
+      "observation_id": "normalised-saved-bounding_box_max",
+      "phase": "saved",
+      "quantity": "bounding_box_max",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          90,
+          20,
+          10
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/appearance.draft.json",
+        "pointer": "/family:appearance:scene/saved_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:appearance:scene",
+      "observation_id": "normalised-reopened-body_count",
+      "phase": "reopened",
+      "quantity": "body_count",
+      "unit": "count",
+      "expected": {
+        "value": 2
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/appearance.draft.json",
+        "pointer": "/family:appearance:scene/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:appearance:scene",
+      "observation_id": "normalised-reopened-seed_depth",
+      "phase": "reopened",
+      "quantity": "seed_depth",
+      "unit": "mm",
+      "expected": {
+        "value": 10
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/appearance.draft.json",
+        "pointer": "/family:appearance:scene/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:appearance:scene",
+      "observation_id": "normalised-reopened-total_volume",
+      "phase": "reopened",
+      "quantity": "total_volume",
+      "unit": "mm^3",
+      "expected": {
+        "value": 14000
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/appearance.draft.json",
+        "pointer": "/family:appearance:scene/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:appearance:scene",
+      "observation_id": "normalised-reopened-surface_area",
+      "phase": "reopened",
+      "quantity": "surface_area",
+      "unit": "mm^2",
+      "expected": {
+        "value": 5000
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/appearance.draft.json",
+        "pointer": "/family:appearance:scene/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:appearance:scene",
+      "observation_id": "normalised-reopened-center_of_mass",
+      "phase": "reopened",
+      "quantity": "center_of_mass",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          43.571428571,
+          10,
+          5
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/appearance.draft.json",
+        "pointer": "/family:appearance:scene/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:appearance:scene",
+      "observation_id": "normalised-reopened-bounding_box_min",
+      "phase": "reopened",
+      "quantity": "bounding_box_min",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/appearance.draft.json",
+        "pointer": "/family:appearance:scene/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:appearance:scene",
+      "observation_id": "normalised-reopened-bounding_box_max",
+      "phase": "reopened",
+      "quantity": "bounding_box_max",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          90,
+          20,
+          10
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/appearance.draft.json",
+        "pointer": "/family:appearance:scene/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:appearance:scene",
+      "observation_id": "normalised-edited-seed_depth",
+      "phase": "edited",
+      "quantity": "seed_depth",
+      "unit": "mm",
+      "expected": {
+        "value": 14
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/appearance.draft.json",
+        "pointer": "/family:appearance:scene/driving_edit/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:appearance:scene",
+      "observation_id": "normalised-recomputed-body_count",
+      "phase": "recomputed",
+      "quantity": "body_count",
+      "unit": "count",
+      "expected": {
+        "value": 2
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/appearance.draft.json",
+        "pointer": "/family:appearance:scene/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:appearance:scene",
+      "observation_id": "normalised-recomputed-seed_depth",
+      "phase": "recomputed",
+      "quantity": "seed_depth",
+      "unit": "mm",
+      "expected": {
+        "value": 14
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/appearance.draft.json",
+        "pointer": "/family:appearance:scene/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:appearance:scene",
+      "observation_id": "normalised-recomputed-total_volume",
+      "phase": "recomputed",
+      "quantity": "total_volume",
+      "unit": "mm^3",
+      "expected": {
+        "value": 17200
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/appearance.draft.json",
+        "pointer": "/family:appearance:scene/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:appearance:scene",
+      "observation_id": "normalised-recomputed-surface_area",
+      "phase": "recomputed",
+      "quantity": "surface_area",
+      "unit": "mm^2",
+      "expected": {
+        "value": 5480
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/appearance.draft.json",
+        "pointer": "/family:appearance:scene/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:appearance:scene",
+      "observation_id": "normalised-recomputed-center_of_mass",
+      "phase": "recomputed",
+      "quantity": "center_of_mass",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          39.186046512,
+          10,
+          6.302325581
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/appearance.draft.json",
+        "pointer": "/family:appearance:scene/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:appearance:scene",
+      "observation_id": "normalised-recomputed-bounding_box_min",
+      "phase": "recomputed",
+      "quantity": "bounding_box_min",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/appearance.draft.json",
+        "pointer": "/family:appearance:scene/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:appearance:scene",
+      "observation_id": "normalised-recomputed-bounding_box_max",
+      "phase": "recomputed",
+      "quantity": "bounding_box_max",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          90,
+          20,
+          14
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/appearance.draft.json",
+        "pointer": "/family:appearance:scene/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:appearance:scene",
+      "observation_id": "normalised-restored-body_count",
+      "phase": "restored",
+      "quantity": "body_count",
+      "unit": "count",
+      "expected": {
+        "value": 2
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/appearance.draft.json",
+        "pointer": "/family:appearance:scene/restore/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:appearance:scene",
+      "observation_id": "normalised-restored-seed_depth",
+      "phase": "restored",
+      "quantity": "seed_depth",
+      "unit": "mm",
+      "expected": {
+        "value": 10
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/appearance.draft.json",
+        "pointer": "/family:appearance:scene/restore/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:appearance:scene",
+      "observation_id": "normalised-restored-total_volume",
+      "phase": "restored",
+      "quantity": "total_volume",
+      "unit": "mm^3",
+      "expected": {
+        "value": 14000
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/appearance.draft.json",
+        "pointer": "/family:appearance:scene/restore/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:appearance:scene",
+      "observation_id": "normalised-restored-surface_area",
+      "phase": "restored",
+      "quantity": "surface_area",
+      "unit": "mm^2",
+      "expected": {
+        "value": 5000
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/appearance.draft.json",
+        "pointer": "/family:appearance:scene/restore/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:appearance:scene",
+      "observation_id": "normalised-restored-center_of_mass",
+      "phase": "restored",
+      "quantity": "center_of_mass",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          43.571428571,
+          10,
+          5
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/appearance.draft.json",
+        "pointer": "/family:appearance:scene/restore/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:appearance:scene",
+      "observation_id": "normalised-restored-bounding_box_min",
+      "phase": "restored",
+      "quantity": "bounding_box_min",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/appearance.draft.json",
+        "pointer": "/family:appearance:scene/restore/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:appearance:scene",
+      "observation_id": "normalised-restored-bounding_box_max",
+      "phase": "restored",
+      "quantity": "bounding_box_max",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          90,
+          20,
+          10
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/appearance.draft.json",
+        "pointer": "/family:appearance:scene/restore/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:appearance:texture",
+      "observation_id": "normalised-saved-body_count",
+      "phase": "saved",
+      "quantity": "body_count",
+      "unit": "count",
+      "expected": {
+        "value": 2
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/appearance.draft.json",
+        "pointer": "/family:appearance:texture/saved_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:appearance:texture",
+      "observation_id": "normalised-saved-seed_depth",
+      "phase": "saved",
+      "quantity": "seed_depth",
+      "unit": "mm",
+      "expected": {
+        "value": 10
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/appearance.draft.json",
+        "pointer": "/family:appearance:texture/saved_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:appearance:texture",
+      "observation_id": "normalised-saved-total_volume",
+      "phase": "saved",
+      "quantity": "total_volume",
+      "unit": "mm^3",
+      "expected": {
+        "value": 14000
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/appearance.draft.json",
+        "pointer": "/family:appearance:texture/saved_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:appearance:texture",
+      "observation_id": "normalised-saved-surface_area",
+      "phase": "saved",
+      "quantity": "surface_area",
+      "unit": "mm^2",
+      "expected": {
+        "value": 5000
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/appearance.draft.json",
+        "pointer": "/family:appearance:texture/saved_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:appearance:texture",
+      "observation_id": "normalised-saved-center_of_mass",
+      "phase": "saved",
+      "quantity": "center_of_mass",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          43.571428571,
+          10,
+          5
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/appearance.draft.json",
+        "pointer": "/family:appearance:texture/saved_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:appearance:texture",
+      "observation_id": "normalised-saved-bounding_box_min",
+      "phase": "saved",
+      "quantity": "bounding_box_min",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/appearance.draft.json",
+        "pointer": "/family:appearance:texture/saved_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:appearance:texture",
+      "observation_id": "normalised-saved-bounding_box_max",
+      "phase": "saved",
+      "quantity": "bounding_box_max",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          90,
+          20,
+          10
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/appearance.draft.json",
+        "pointer": "/family:appearance:texture/saved_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:appearance:texture",
+      "observation_id": "normalised-reopened-body_count",
+      "phase": "reopened",
+      "quantity": "body_count",
+      "unit": "count",
+      "expected": {
+        "value": 2
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/appearance.draft.json",
+        "pointer": "/family:appearance:texture/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:appearance:texture",
+      "observation_id": "normalised-reopened-seed_depth",
+      "phase": "reopened",
+      "quantity": "seed_depth",
+      "unit": "mm",
+      "expected": {
+        "value": 10
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/appearance.draft.json",
+        "pointer": "/family:appearance:texture/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:appearance:texture",
+      "observation_id": "normalised-reopened-total_volume",
+      "phase": "reopened",
+      "quantity": "total_volume",
+      "unit": "mm^3",
+      "expected": {
+        "value": 14000
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/appearance.draft.json",
+        "pointer": "/family:appearance:texture/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:appearance:texture",
+      "observation_id": "normalised-reopened-surface_area",
+      "phase": "reopened",
+      "quantity": "surface_area",
+      "unit": "mm^2",
+      "expected": {
+        "value": 5000
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/appearance.draft.json",
+        "pointer": "/family:appearance:texture/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:appearance:texture",
+      "observation_id": "normalised-reopened-center_of_mass",
+      "phase": "reopened",
+      "quantity": "center_of_mass",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          43.571428571,
+          10,
+          5
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/appearance.draft.json",
+        "pointer": "/family:appearance:texture/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:appearance:texture",
+      "observation_id": "normalised-reopened-bounding_box_min",
+      "phase": "reopened",
+      "quantity": "bounding_box_min",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/appearance.draft.json",
+        "pointer": "/family:appearance:texture/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:appearance:texture",
+      "observation_id": "normalised-reopened-bounding_box_max",
+      "phase": "reopened",
+      "quantity": "bounding_box_max",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          90,
+          20,
+          10
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/appearance.draft.json",
+        "pointer": "/family:appearance:texture/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:appearance:texture",
+      "observation_id": "normalised-edited-seed_depth",
+      "phase": "edited",
+      "quantity": "seed_depth",
+      "unit": "mm",
+      "expected": {
+        "value": 14
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/appearance.draft.json",
+        "pointer": "/family:appearance:texture/driving_edit/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:appearance:texture",
+      "observation_id": "normalised-recomputed-body_count",
+      "phase": "recomputed",
+      "quantity": "body_count",
+      "unit": "count",
+      "expected": {
+        "value": 2
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/appearance.draft.json",
+        "pointer": "/family:appearance:texture/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:appearance:texture",
+      "observation_id": "normalised-recomputed-seed_depth",
+      "phase": "recomputed",
+      "quantity": "seed_depth",
+      "unit": "mm",
+      "expected": {
+        "value": 14
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/appearance.draft.json",
+        "pointer": "/family:appearance:texture/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:appearance:texture",
+      "observation_id": "normalised-recomputed-total_volume",
+      "phase": "recomputed",
+      "quantity": "total_volume",
+      "unit": "mm^3",
+      "expected": {
+        "value": 17200
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/appearance.draft.json",
+        "pointer": "/family:appearance:texture/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:appearance:texture",
+      "observation_id": "normalised-recomputed-surface_area",
+      "phase": "recomputed",
+      "quantity": "surface_area",
+      "unit": "mm^2",
+      "expected": {
+        "value": 5480
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/appearance.draft.json",
+        "pointer": "/family:appearance:texture/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:appearance:texture",
+      "observation_id": "normalised-recomputed-center_of_mass",
+      "phase": "recomputed",
+      "quantity": "center_of_mass",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          39.186046512,
+          10,
+          6.302325581
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/appearance.draft.json",
+        "pointer": "/family:appearance:texture/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:appearance:texture",
+      "observation_id": "normalised-recomputed-bounding_box_min",
+      "phase": "recomputed",
+      "quantity": "bounding_box_min",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/appearance.draft.json",
+        "pointer": "/family:appearance:texture/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:appearance:texture",
+      "observation_id": "normalised-recomputed-bounding_box_max",
+      "phase": "recomputed",
+      "quantity": "bounding_box_max",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          90,
+          20,
+          14
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/appearance.draft.json",
+        "pointer": "/family:appearance:texture/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:appearance:texture",
+      "observation_id": "normalised-restored-body_count",
+      "phase": "restored",
+      "quantity": "body_count",
+      "unit": "count",
+      "expected": {
+        "value": 2
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/appearance.draft.json",
+        "pointer": "/family:appearance:texture/restore/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:appearance:texture",
+      "observation_id": "normalised-restored-seed_depth",
+      "phase": "restored",
+      "quantity": "seed_depth",
+      "unit": "mm",
+      "expected": {
+        "value": 10
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/appearance.draft.json",
+        "pointer": "/family:appearance:texture/restore/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:appearance:texture",
+      "observation_id": "normalised-restored-total_volume",
+      "phase": "restored",
+      "quantity": "total_volume",
+      "unit": "mm^3",
+      "expected": {
+        "value": 14000
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/appearance.draft.json",
+        "pointer": "/family:appearance:texture/restore/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:appearance:texture",
+      "observation_id": "normalised-restored-surface_area",
+      "phase": "restored",
+      "quantity": "surface_area",
+      "unit": "mm^2",
+      "expected": {
+        "value": 5000
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/appearance.draft.json",
+        "pointer": "/family:appearance:texture/restore/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:appearance:texture",
+      "observation_id": "normalised-restored-center_of_mass",
+      "phase": "restored",
+      "quantity": "center_of_mass",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          43.571428571,
+          10,
+          5
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/appearance.draft.json",
+        "pointer": "/family:appearance:texture/restore/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:appearance:texture",
+      "observation_id": "normalised-restored-bounding_box_min",
+      "phase": "restored",
+      "quantity": "bounding_box_min",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/appearance.draft.json",
+        "pointer": "/family:appearance:texture/restore/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:appearance:texture",
+      "observation_id": "normalised-restored-bounding_box_max",
+      "phase": "restored",
+      "quantity": "bounding_box_max",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          90,
+          20,
+          10
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/appearance.draft.json",
+        "pointer": "/family:appearance:texture/restore/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:appearance:transparency",
+      "observation_id": "normalised-saved-body_count",
+      "phase": "saved",
+      "quantity": "body_count",
+      "unit": "count",
+      "expected": {
+        "value": 2
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/appearance.draft.json",
+        "pointer": "/family:appearance:transparency/saved_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:appearance:transparency",
+      "observation_id": "normalised-saved-seed_depth",
+      "phase": "saved",
+      "quantity": "seed_depth",
+      "unit": "mm",
+      "expected": {
+        "value": 10
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/appearance.draft.json",
+        "pointer": "/family:appearance:transparency/saved_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:appearance:transparency",
+      "observation_id": "normalised-saved-total_volume",
+      "phase": "saved",
+      "quantity": "total_volume",
+      "unit": "mm^3",
+      "expected": {
+        "value": 14000
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/appearance.draft.json",
+        "pointer": "/family:appearance:transparency/saved_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:appearance:transparency",
+      "observation_id": "normalised-saved-surface_area",
+      "phase": "saved",
+      "quantity": "surface_area",
+      "unit": "mm^2",
+      "expected": {
+        "value": 5000
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/appearance.draft.json",
+        "pointer": "/family:appearance:transparency/saved_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:appearance:transparency",
+      "observation_id": "normalised-saved-center_of_mass",
+      "phase": "saved",
+      "quantity": "center_of_mass",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          43.571428571,
+          10,
+          5
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/appearance.draft.json",
+        "pointer": "/family:appearance:transparency/saved_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:appearance:transparency",
+      "observation_id": "normalised-saved-bounding_box_min",
+      "phase": "saved",
+      "quantity": "bounding_box_min",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/appearance.draft.json",
+        "pointer": "/family:appearance:transparency/saved_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:appearance:transparency",
+      "observation_id": "normalised-saved-bounding_box_max",
+      "phase": "saved",
+      "quantity": "bounding_box_max",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          90,
+          20,
+          10
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/appearance.draft.json",
+        "pointer": "/family:appearance:transparency/saved_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:appearance:transparency",
+      "observation_id": "normalised-reopened-body_count",
+      "phase": "reopened",
+      "quantity": "body_count",
+      "unit": "count",
+      "expected": {
+        "value": 2
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/appearance.draft.json",
+        "pointer": "/family:appearance:transparency/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:appearance:transparency",
+      "observation_id": "normalised-reopened-seed_depth",
+      "phase": "reopened",
+      "quantity": "seed_depth",
+      "unit": "mm",
+      "expected": {
+        "value": 10
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/appearance.draft.json",
+        "pointer": "/family:appearance:transparency/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:appearance:transparency",
+      "observation_id": "normalised-reopened-total_volume",
+      "phase": "reopened",
+      "quantity": "total_volume",
+      "unit": "mm^3",
+      "expected": {
+        "value": 14000
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/appearance.draft.json",
+        "pointer": "/family:appearance:transparency/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:appearance:transparency",
+      "observation_id": "normalised-reopened-surface_area",
+      "phase": "reopened",
+      "quantity": "surface_area",
+      "unit": "mm^2",
+      "expected": {
+        "value": 5000
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/appearance.draft.json",
+        "pointer": "/family:appearance:transparency/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:appearance:transparency",
+      "observation_id": "normalised-reopened-center_of_mass",
+      "phase": "reopened",
+      "quantity": "center_of_mass",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          43.571428571,
+          10,
+          5
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/appearance.draft.json",
+        "pointer": "/family:appearance:transparency/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:appearance:transparency",
+      "observation_id": "normalised-reopened-bounding_box_min",
+      "phase": "reopened",
+      "quantity": "bounding_box_min",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/appearance.draft.json",
+        "pointer": "/family:appearance:transparency/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:appearance:transparency",
+      "observation_id": "normalised-reopened-bounding_box_max",
+      "phase": "reopened",
+      "quantity": "bounding_box_max",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          90,
+          20,
+          10
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/appearance.draft.json",
+        "pointer": "/family:appearance:transparency/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:appearance:transparency",
+      "observation_id": "normalised-edited-seed_depth",
+      "phase": "edited",
+      "quantity": "seed_depth",
+      "unit": "mm",
+      "expected": {
+        "value": 14
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/appearance.draft.json",
+        "pointer": "/family:appearance:transparency/driving_edit/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:appearance:transparency",
+      "observation_id": "normalised-recomputed-body_count",
+      "phase": "recomputed",
+      "quantity": "body_count",
+      "unit": "count",
+      "expected": {
+        "value": 2
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/appearance.draft.json",
+        "pointer": "/family:appearance:transparency/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:appearance:transparency",
+      "observation_id": "normalised-recomputed-seed_depth",
+      "phase": "recomputed",
+      "quantity": "seed_depth",
+      "unit": "mm",
+      "expected": {
+        "value": 14
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/appearance.draft.json",
+        "pointer": "/family:appearance:transparency/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:appearance:transparency",
+      "observation_id": "normalised-recomputed-total_volume",
+      "phase": "recomputed",
+      "quantity": "total_volume",
+      "unit": "mm^3",
+      "expected": {
+        "value": 17200
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/appearance.draft.json",
+        "pointer": "/family:appearance:transparency/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:appearance:transparency",
+      "observation_id": "normalised-recomputed-surface_area",
+      "phase": "recomputed",
+      "quantity": "surface_area",
+      "unit": "mm^2",
+      "expected": {
+        "value": 5480
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/appearance.draft.json",
+        "pointer": "/family:appearance:transparency/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:appearance:transparency",
+      "observation_id": "normalised-recomputed-center_of_mass",
+      "phase": "recomputed",
+      "quantity": "center_of_mass",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          39.186046512,
+          10,
+          6.302325581
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/appearance.draft.json",
+        "pointer": "/family:appearance:transparency/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:appearance:transparency",
+      "observation_id": "normalised-recomputed-bounding_box_min",
+      "phase": "recomputed",
+      "quantity": "bounding_box_min",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/appearance.draft.json",
+        "pointer": "/family:appearance:transparency/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:appearance:transparency",
+      "observation_id": "normalised-recomputed-bounding_box_max",
+      "phase": "recomputed",
+      "quantity": "bounding_box_max",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          90,
+          20,
+          14
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/appearance.draft.json",
+        "pointer": "/family:appearance:transparency/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:appearance:transparency",
+      "observation_id": "normalised-restored-body_count",
+      "phase": "restored",
+      "quantity": "body_count",
+      "unit": "count",
+      "expected": {
+        "value": 2
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/appearance.draft.json",
+        "pointer": "/family:appearance:transparency/restore/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:appearance:transparency",
+      "observation_id": "normalised-restored-seed_depth",
+      "phase": "restored",
+      "quantity": "seed_depth",
+      "unit": "mm",
+      "expected": {
+        "value": 10
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/appearance.draft.json",
+        "pointer": "/family:appearance:transparency/restore/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:appearance:transparency",
+      "observation_id": "normalised-restored-total_volume",
+      "phase": "restored",
+      "quantity": "total_volume",
+      "unit": "mm^3",
+      "expected": {
+        "value": 14000
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/appearance.draft.json",
+        "pointer": "/family:appearance:transparency/restore/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:appearance:transparency",
+      "observation_id": "normalised-restored-surface_area",
+      "phase": "restored",
+      "quantity": "surface_area",
+      "unit": "mm^2",
+      "expected": {
+        "value": 5000
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/appearance.draft.json",
+        "pointer": "/family:appearance:transparency/restore/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:appearance:transparency",
+      "observation_id": "normalised-restored-center_of_mass",
+      "phase": "restored",
+      "quantity": "center_of_mass",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          43.571428571,
+          10,
+          5
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/appearance.draft.json",
+        "pointer": "/family:appearance:transparency/restore/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:appearance:transparency",
+      "observation_id": "normalised-restored-bounding_box_min",
+      "phase": "restored",
+      "quantity": "bounding_box_min",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/appearance.draft.json",
+        "pointer": "/family:appearance:transparency/restore/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:appearance:transparency",
+      "observation_id": "normalised-restored-bounding_box_max",
+      "phase": "restored",
+      "quantity": "bounding_box_max",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          90,
+          20,
+          10
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/appearance.draft.json",
+        "pointer": "/family:appearance:transparency/restore/1"
+      },
+      "status": "unverified"
+    }
+  ]
+}
