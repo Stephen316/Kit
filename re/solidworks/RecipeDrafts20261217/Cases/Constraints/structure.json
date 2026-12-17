@@ -1,0 +1,770 @@
+{
+  "_meta": {
+    "family": "family:structure",
+    "source_revision": "aeccd708818bce5b566d24926e7d8e5df073d6c1",
+    "author": "Hoplite"
+  },
+  "family:structure:primary-member": {
+    "controls": {
+      "profile": {
+        "type": "enum",
+        "values": [
+          "40x20x2",
+          "50x30x3",
+          "60x40x4",
+          "67x37x2.5"
+        ]
+      },
+      "member references": {
+        "type": "enum",
+        "values": [
+          "P0-P1,P0-P2",
+          "P2-P0,P2-P3",
+          "P3-P2,P3-P1",
+          "P1-P3,P1-P0"
+        ]
+      },
+      "corner trim order": {
+        "type": "enum",
+        "values": [
+          "P0-P1 > P0-P2",
+          "P0-P2 > P0-P1",
+          "P2-P0 > P2-P3",
+          "P2-P3 > P2-P0",
+          "P3-P2 > P3-P1",
+          "P3-P1 > P3-P2",
+          "P1-P3 > P1-P0",
+          "P1-P0 > P1-P3"
+        ]
+      },
+      "pierce point": {
+        "type": "enum",
+        "values": [
+          "center",
+          "lower-left",
+          "upper-right",
+          "upper-left"
+        ]
+      },
+      "alignment": {
+        "type": "real",
+        "min": 0,
+        "max": 270,
+        "unit": "degrees"
+      },
+      "connection selection": {
+        "type": "enum",
+        "values": [
+          "P0",
+          "P1",
+          "P2",
+          "P3"
+        ]
+      },
+      "span": {
+        "type": "real",
+        "min": 400,
+        "max": 900,
+        "unit": "mm"
+      },
+      "width": {
+        "type": "real",
+        "min": 200,
+        "max": 450,
+        "unit": "mm"
+      },
+      "offset": {
+        "type": "real",
+        "min": 0,
+        "max": 12,
+        "unit": "mm"
+      }
+    },
+    "base": {
+      "profile": "40x20x2",
+      "member references": "P0-P1,P0-P2",
+      "corner trim order": "P0-P1 > P0-P2",
+      "pierce point": "center",
+      "alignment": 0,
+      "connection selection": "P0",
+      "span": 400,
+      "width": 200,
+      "offset": 0
+    },
+    "constraints": [],
+    "fixed": {
+      "member references": "P0-P1,P0-P2",
+      "corner trim order": "P0-P1 > P0-P2",
+      "connection selection": "P0",
+      "fixture_setup": [
+        "Proposed offline corpus only: create a fresh millimetre part with a weldment and structure-system environment and an independently authored hollow rectangular profile. Do not use donor data.",
+        "On XY create dimensioned references P0=(0,0,0), P1=(span,0,0), P2=(0,width,0), P3=(span,width,0) and straight perimeter guide edges. Fix the chosen connection vertex and record reference identities and constraints.",
+        "Create one untrimmed primary member on the first directed guide; the second is rectangle context only. Do not claim a corner connection or priority exists.",
+        "Check applicability of each catalogue axis. In single-member and parallel-only fixtures do not apply or assert corner priority or connection selection; they are fixture metadata. Vary them separately in a two-member corner fixture. Record unavailable axes, never silently substitute."
+      ]
+    },
+    "variation_controls": [
+      "profile",
+      "pierce point",
+      "alignment",
+      "span",
+      "width",
+      "offset"
+    ],
+    "notes": "Ranges and domains are proposed research inputs, not verified native limits; fixture availability and operation success require native checks. Reference-pair, trim-order and connection-vertex compatibility cannot be expressed with space-containing control names in the grammar; hold those controls at the base tuple. Corner priority and connection may be metadata, not feature settings, in single-member or parallel-only fixtures. Other controls remain candidate settings."
+  },
+  "family:structure:secondary-member": {
+    "controls": {
+      "profile": {
+        "type": "enum",
+        "values": [
+          "40x20x2",
+          "50x30x3",
+          "60x40x4",
+          "67x37x2.5"
+        ]
+      },
+      "member references": {
+        "type": "enum",
+        "values": [
+          "P0-P1,P0-P2",
+          "P2-P0,P2-P3",
+          "P3-P2,P3-P1",
+          "P1-P3,P1-P0"
+        ]
+      },
+      "corner trim order": {
+        "type": "enum",
+        "values": [
+          "P0-P1 > P0-P2",
+          "P0-P2 > P0-P1",
+          "P2-P0 > P2-P3",
+          "P2-P3 > P2-P0",
+          "P3-P2 > P3-P1",
+          "P3-P1 > P3-P2",
+          "P1-P3 > P1-P0",
+          "P1-P0 > P1-P3"
+        ]
+      },
+      "pierce point": {
+        "type": "enum",
+        "values": [
+          "center",
+          "lower-left",
+          "upper-right",
+          "upper-left"
+        ]
+      },
+      "alignment": {
+        "type": "real",
+        "min": 0,
+        "max": 270,
+        "unit": "degrees"
+      },
+      "connection selection": {
+        "type": "enum",
+        "values": [
+          "P0",
+          "P1",
+          "P2",
+          "P3"
+        ]
+      },
+      "span": {
+        "type": "real",
+        "min": 400,
+        "max": 900,
+        "unit": "mm"
+      },
+      "width": {
+        "type": "real",
+        "min": 200,
+        "max": 450,
+        "unit": "mm"
+      },
+      "station": {
+        "type": "real",
+        "min": 0.2,
+        "max": 0.8,
+        "unit": "fraction"
+      }
+    },
+    "base": {
+      "profile": "40x20x2",
+      "member references": "P0-P1,P0-P2",
+      "corner trim order": "P0-P1 > P0-P2",
+      "pierce point": "center",
+      "alignment": 0,
+      "connection selection": "P0",
+      "span": 400,
+      "width": 200,
+      "station": 0.2
+    },
+    "constraints": [],
+    "fixed": {
+      "member references": "P0-P1,P0-P2",
+      "corner trim order": "P0-P1 > P0-P2",
+      "connection selection": "P0",
+      "fixture_setup": [
+        "Proposed offline corpus only: create a fresh millimetre part with a weldment and structure-system environment and an independently authored hollow rectangular profile. Do not use donor data.",
+        "On XY create dimensioned references P0=(0,0,0), P1=(span,0,0), P2=(0,width,0), P3=(span,width,0) and straight perimeter guide edges. Fix the chosen connection vertex and record reference identities and constraints.",
+        "Create two parallel primary supports: for first guide P0-P1 use opposite P2-P3; P2-P0 use P3-P1; P3-P2 use P1-P0; P1-P3 use P0-P2. On each guide measure the same station fraction from its named start toward its named end and connect the points by an untrimmed secondary axis. The second edge is rectangle context, not a corner connection.",
+        "Check applicability of each catalogue axis. In single-member and parallel-only fixtures do not apply or assert corner priority or connection selection; they are fixture metadata. Vary them separately in a two-member corner fixture. Record unavailable axes, never silently substitute."
+      ]
+    },
+    "variation_controls": [
+      "profile",
+      "pierce point",
+      "alignment",
+      "span",
+      "width",
+      "station"
+    ],
+    "notes": "Ranges and domains are proposed research inputs, not verified native limits; fixture availability and operation success require native checks. Reference-pair, trim-order and connection-vertex compatibility cannot be expressed with space-containing control names in the grammar; hold those controls at the base tuple. Corner priority and connection may be metadata, not feature settings, in single-member or parallel-only fixtures. Other controls remain candidate settings."
+  },
+  "family:structure:corner-management": {
+    "controls": {
+      "profile": {
+        "type": "enum",
+        "values": [
+          "40x20x2",
+          "50x30x3",
+          "60x40x4",
+          "67x37x2.5"
+        ]
+      },
+      "member references": {
+        "type": "enum",
+        "values": [
+          "P0-P1,P0-P2",
+          "P2-P0,P2-P3",
+          "P3-P2,P3-P1",
+          "P1-P3,P1-P0"
+        ]
+      },
+      "corner trim order": {
+        "type": "enum",
+        "values": [
+          "P0-P1 > P0-P2",
+          "P0-P2 > P0-P1",
+          "P2-P0 > P2-P3",
+          "P2-P3 > P2-P0",
+          "P3-P2 > P3-P1",
+          "P3-P1 > P3-P2",
+          "P1-P3 > P1-P0",
+          "P1-P0 > P1-P3"
+        ]
+      },
+      "pierce point": {
+        "type": "enum",
+        "values": [
+          "center",
+          "lower-left",
+          "upper-right",
+          "upper-left"
+        ]
+      },
+      "alignment": {
+        "type": "real",
+        "min": 0,
+        "max": 270,
+        "unit": "degrees"
+      },
+      "connection selection": {
+        "type": "enum",
+        "values": [
+          "P0",
+          "P1",
+          "P2",
+          "P3"
+        ]
+      },
+      "span": {
+        "type": "real",
+        "min": 400,
+        "max": 900,
+        "unit": "mm"
+      },
+      "width": {
+        "type": "real",
+        "min": 200,
+        "max": 450,
+        "unit": "mm"
+      },
+      "gap": {
+        "type": "real",
+        "min": 0,
+        "max": 8,
+        "unit": "mm"
+      }
+    },
+    "base": {
+      "profile": "40x20x2",
+      "member references": "P0-P1,P0-P2",
+      "corner trim order": "P0-P1 > P0-P2",
+      "pierce point": "center",
+      "alignment": 0,
+      "connection selection": "P0",
+      "span": 400,
+      "width": 200,
+      "gap": 0
+    },
+    "constraints": [],
+    "fixed": {
+      "member references": "P0-P1,P0-P2",
+      "corner trim order": "P0-P1 > P0-P2",
+      "connection selection": "P0",
+      "fixture_setup": [
+        "Proposed offline corpus only: create a fresh millimetre part with a weldment and structure-system environment and an independently authored hollow rectangular profile. Do not use donor data.",
+        "On XY create dimensioned references P0=(0,0,0), P1=(span,0,0), P2=(0,width,0), P3=(span,width,0) and straight perimeter guide edges. Fix the chosen connection vertex and record reference identities and constraints.",
+        "Create two primary members on adjoining directed guides. If supported select a butt trim: one member is continuous and the lower-priority member has a planar end face parallel to the confronting side face of the continuous member. Identify these two faces and normals and apply the proposed normal gap. Other trim modes remain unverified.",
+        "Check applicability of each catalogue axis. In single-member and parallel-only fixtures do not apply or assert corner priority or connection selection; they are fixture metadata. Vary them separately in a two-member corner fixture. Record unavailable axes, never silently substitute."
+      ]
+    },
+    "variation_controls": [
+      "profile",
+      "pierce point",
+      "alignment",
+      "span",
+      "width",
+      "gap"
+    ],
+    "notes": "Ranges and domains are proposed research inputs, not verified native limits; fixture availability and operation success require native checks. Reference-pair, trim-order and connection-vertex compatibility cannot be expressed with space-containing control names in the grammar; hold those controls at the base tuple. Corner priority and connection may be metadata, not feature settings, in single-member or parallel-only fixtures. Other controls remain candidate settings."
+  },
+  "family:structure:member-split": {
+    "controls": {
+      "profile": {
+        "type": "enum",
+        "values": [
+          "40x20x2",
+          "50x30x3",
+          "60x40x4",
+          "67x37x2.5"
+        ]
+      },
+      "member references": {
+        "type": "enum",
+        "values": [
+          "P0-P1,P0-P2",
+          "P2-P0,P2-P3",
+          "P3-P2,P3-P1",
+          "P1-P3,P1-P0"
+        ]
+      },
+      "corner trim order": {
+        "type": "enum",
+        "values": [
+          "P0-P1 > P0-P2",
+          "P0-P2 > P0-P1",
+          "P2-P0 > P2-P3",
+          "P2-P3 > P2-P0",
+          "P3-P2 > P3-P1",
+          "P3-P1 > P3-P2",
+          "P1-P3 > P1-P0",
+          "P1-P0 > P1-P3"
+        ]
+      },
+      "pierce point": {
+        "type": "enum",
+        "values": [
+          "center",
+          "lower-left",
+          "upper-right",
+          "upper-left"
+        ]
+      },
+      "alignment": {
+        "type": "real",
+        "min": 0,
+        "max": 270,
+        "unit": "degrees"
+      },
+      "connection selection": {
+        "type": "enum",
+        "values": [
+          "P0",
+          "P1",
+          "P2",
+          "P3"
+        ]
+      },
+      "span": {
+        "type": "real",
+        "min": 400,
+        "max": 900,
+        "unit": "mm"
+      },
+      "width": {
+        "type": "real",
+        "min": 200,
+        "max": 450,
+        "unit": "mm"
+      },
+      "split fraction": {
+        "type": "real",
+        "min": 0.2,
+        "max": 0.8,
+        "unit": "fraction"
+      }
+    },
+    "base": {
+      "profile": "40x20x2",
+      "member references": "P0-P1,P0-P2",
+      "corner trim order": "P0-P1 > P0-P2",
+      "pierce point": "center",
+      "alignment": 0,
+      "connection selection": "P0",
+      "span": 400,
+      "width": 200,
+      "split fraction": 0.25
+    },
+    "constraints": [],
+    "fixed": {
+      "member references": "P0-P1,P0-P2",
+      "corner trim order": "P0-P1 > P0-P2",
+      "connection selection": "P0",
+      "fixture_setup": [
+        "Proposed offline corpus only: create a fresh millimetre part with a weldment and structure-system environment and an independently authored hollow rectangular profile. Do not use donor data.",
+        "On XY create dimensioned references P0=(0,0,0), P1=(span,0,0), P2=(0,width,0), P3=(span,width,0) and straight perimeter guide edges. Fix the chosen connection vertex and record reference identities and constraints.",
+        "Create one untrimmed straight primary on the first directed guide. Put a perpendicular zero-gap split reference at the fraction from the guide's named start toward its named end, including reversed guides. Corner priority and connection are inapplicable.",
+        "Check applicability of each catalogue axis. In single-member and parallel-only fixtures do not apply or assert corner priority or connection selection; they are fixture metadata. Vary them separately in a two-member corner fixture. Record unavailable axes, never silently substitute."
+      ]
+    },
+    "variation_controls": [
+      "profile",
+      "pierce point",
+      "alignment",
+      "span",
+      "width",
+      "split fraction"
+    ],
+    "notes": "Ranges and domains are proposed research inputs, not verified native limits; fixture availability and operation success require native checks. Reference-pair, trim-order and connection-vertex compatibility cannot be expressed with space-containing control names in the grammar; hold those controls at the base tuple. Corner priority and connection may be metadata, not feature settings, in single-member or parallel-only fixtures. Other controls remain candidate settings."
+  },
+  "family:structure:member-pattern": {
+    "controls": {
+      "profile": {
+        "type": "enum",
+        "values": [
+          "40x20x2",
+          "50x30x3",
+          "60x40x4",
+          "67x37x2.5"
+        ]
+      },
+      "member references": {
+        "type": "enum",
+        "values": [
+          "P0-P1,P0-P2",
+          "P2-P0,P2-P3",
+          "P3-P2,P3-P1",
+          "P1-P3,P1-P0"
+        ]
+      },
+      "corner trim order": {
+        "type": "enum",
+        "values": [
+          "P0-P1 > P0-P2",
+          "P0-P2 > P0-P1",
+          "P2-P0 > P2-P3",
+          "P2-P3 > P2-P0",
+          "P3-P2 > P3-P1",
+          "P3-P1 > P3-P2",
+          "P1-P3 > P1-P0",
+          "P1-P0 > P1-P3"
+        ]
+      },
+      "pierce point": {
+        "type": "enum",
+        "values": [
+          "center",
+          "lower-left",
+          "upper-right",
+          "upper-left"
+        ]
+      },
+      "alignment": {
+        "type": "real",
+        "min": 0,
+        "max": 270,
+        "unit": "degrees"
+      },
+      "connection selection": {
+        "type": "enum",
+        "values": [
+          "P0",
+          "P1",
+          "P2",
+          "P3"
+        ]
+      },
+      "span": {
+        "type": "real",
+        "min": 400,
+        "max": 900,
+        "unit": "mm"
+      },
+      "width": {
+        "type": "real",
+        "min": 200,
+        "max": 450,
+        "unit": "mm"
+      },
+      "instance count": {
+        "type": "integer",
+        "min": 2,
+        "max": 7,
+        "unit": "count"
+      }
+    },
+    "base": {
+      "profile": "40x20x2",
+      "member references": "P0-P1,P0-P2",
+      "corner trim order": "P0-P1 > P0-P2",
+      "pierce point": "center",
+      "alignment": 0,
+      "connection selection": "P0",
+      "span": 400,
+      "width": 200,
+      "instance count": 2
+    },
+    "constraints": [],
+    "fixed": {
+      "member references": "P0-P1,P0-P2",
+      "corner trim order": "P0-P1 > P0-P2",
+      "connection selection": "P0",
+      "fixture_setup": [
+        "Proposed offline corpus only: create a fresh millimetre part with a weldment and structure-system environment and an independently authored hollow rectangular profile. Do not use donor data.",
+        "On XY create dimensioned references P0=(0,0,0), P1=(span,0,0), P2=(0,width,0), P3=(span,width,0) and straight perimeter guide edges. Fix the chosen connection vertex and record reference identities and constraints.",
+        "Create a straight seed on the first directed guide. Pattern toward the opposite parallel guide along the second guide direction, normal to the seed in the rectangle plane. Propose a live pitch expression equal to the perpendicular edge length divided by eight, retained through edits. Count includes seed; up to seven instances at offsets k/8 are interior. If expression or count semantics is unavailable record unverified.",
+        "Check applicability of each catalogue axis. In single-member and parallel-only fixtures do not apply or assert corner priority or connection selection; they are fixture metadata. Vary them separately in a two-member corner fixture. Record unavailable axes, never silently substitute."
+      ]
+    },
+    "variation_controls": [
+      "profile",
+      "pierce point",
+      "alignment",
+      "span",
+      "width",
+      "instance count"
+    ],
+    "notes": "Ranges and domains are proposed research inputs, not verified native limits; fixture availability and operation success require native checks. Reference-pair, trim-order and connection-vertex compatibility cannot be expressed with space-containing control names in the grammar; hold those controls at the base tuple. Corner priority and connection may be metadata, not feature settings, in single-member or parallel-only fixtures. Other controls remain candidate settings."
+  },
+  "family:structure:connection-element": {
+    "controls": {
+      "profile": {
+        "type": "enum",
+        "values": [
+          "40x20x2",
+          "50x30x3",
+          "60x40x4",
+          "67x37x2.5"
+        ]
+      },
+      "member references": {
+        "type": "enum",
+        "values": [
+          "P0-P1,P0-P2",
+          "P2-P0,P2-P3",
+          "P3-P2,P3-P1",
+          "P1-P3,P1-P0"
+        ]
+      },
+      "corner trim order": {
+        "type": "enum",
+        "values": [
+          "P0-P1 > P0-P2",
+          "P0-P2 > P0-P1",
+          "P2-P0 > P2-P3",
+          "P2-P3 > P2-P0",
+          "P3-P2 > P3-P1",
+          "P3-P1 > P3-P2",
+          "P1-P3 > P1-P0",
+          "P1-P0 > P1-P3"
+        ]
+      },
+      "pierce point": {
+        "type": "enum",
+        "values": [
+          "center",
+          "lower-left",
+          "upper-right",
+          "upper-left"
+        ]
+      },
+      "alignment": {
+        "type": "real",
+        "min": 0,
+        "max": 270,
+        "unit": "degrees"
+      },
+      "connection selection": {
+        "type": "enum",
+        "values": [
+          "P0",
+          "P1",
+          "P2",
+          "P3"
+        ]
+      },
+      "span": {
+        "type": "real",
+        "min": 400,
+        "max": 900,
+        "unit": "mm"
+      },
+      "width": {
+        "type": "real",
+        "min": 200,
+        "max": 450,
+        "unit": "mm"
+      },
+      "thickness": {
+        "type": "real",
+        "min": 2,
+        "max": 10,
+        "unit": "mm"
+      }
+    },
+    "base": {
+      "profile": "40x20x2",
+      "member references": "P0-P1,P0-P2",
+      "corner trim order": "P0-P1 > P0-P2",
+      "pierce point": "center",
+      "alignment": 0,
+      "connection selection": "P0",
+      "span": 400,
+      "width": 200,
+      "thickness": 2
+    },
+    "constraints": [],
+    "fixed": {
+      "member references": "P0-P1,P0-P2",
+      "corner trim order": "P0-P1 > P0-P2",
+      "connection selection": "P0",
+      "fixture_setup": [
+        "Proposed offline corpus only: create a fresh millimetre part with a weldment and structure-system environment and an independently authored hollow rectangular profile. Do not use donor data.",
+        "On XY create dimensioned references P0=(0,0,0), P1=(span,0,0), P2=(0,width,0), P3=(span,width,0) and straight perimeter guide edges. Fix the chosen connection vertex and record reference identities and constraints.",
+        "Create two primary members on adjoining selected edges. Hypothesize a native 30 mm square thickness-controlled plate connection centered at the joint and normal to the rectangle plane. Establish native connection identity and both member references from the native feature tree and definition; a generic solid is not the scoped feature. If unavailable mark unverified, never substitute a generic plate.",
+        "Check applicability of each catalogue axis. In single-member and parallel-only fixtures do not apply or assert corner priority or connection selection; they are fixture metadata. Vary them separately in a two-member corner fixture. Record unavailable axes, never silently substitute."
+      ]
+    },
+    "variation_controls": [
+      "profile",
+      "pierce point",
+      "alignment",
+      "span",
+      "width",
+      "thickness"
+    ],
+    "notes": "Ranges and domains are proposed research inputs, not verified native limits; fixture availability and operation success require native checks. Reference-pair, trim-order and connection-vertex compatibility cannot be expressed with space-containing control names in the grammar; hold those controls at the base tuple. Corner priority and connection may be metadata, not feature settings, in single-member or parallel-only fixtures. Other controls remain candidate settings."
+  },
+  "family:structure:structure-system-folder": {
+    "controls": {
+      "profile": {
+        "type": "enum",
+        "values": [
+          "40x20x2",
+          "50x30x3",
+          "60x40x4",
+          "67x37x2.5"
+        ]
+      },
+      "member references": {
+        "type": "enum",
+        "values": [
+          "P0-P1,P0-P2",
+          "P2-P0,P2-P3",
+          "P3-P2,P3-P1",
+          "P1-P3,P1-P0"
+        ]
+      },
+      "corner trim order": {
+        "type": "enum",
+        "values": [
+          "P0-P1 > P0-P2",
+          "P0-P2 > P0-P1",
+          "P2-P0 > P2-P3",
+          "P2-P3 > P2-P0",
+          "P3-P2 > P3-P1",
+          "P3-P1 > P3-P2",
+          "P1-P3 > P1-P0",
+          "P1-P0 > P1-P3"
+        ]
+      },
+      "pierce point": {
+        "type": "enum",
+        "values": [
+          "center",
+          "lower-left",
+          "upper-right",
+          "upper-left"
+        ]
+      },
+      "alignment": {
+        "type": "real",
+        "min": 0,
+        "max": 270,
+        "unit": "degrees"
+      },
+      "connection selection": {
+        "type": "enum",
+        "values": [
+          "P0",
+          "P1",
+          "P2",
+          "P3"
+        ]
+      },
+      "span": {
+        "type": "real",
+        "min": 400,
+        "max": 900,
+        "unit": "mm"
+      },
+      "width": {
+        "type": "real",
+        "min": 200,
+        "max": 450,
+        "unit": "mm"
+      },
+      "member count": {
+        "type": "integer",
+        "min": 1,
+        "max": 6,
+        "unit": "count"
+      }
+    },
+    "base": {
+      "profile": "40x20x2",
+      "member references": "P0-P1,P0-P2",
+      "corner trim order": "P0-P1 > P0-P2",
+      "pierce point": "center",
+      "alignment": 0,
+      "connection selection": "P0",
+      "span": 400,
+      "width": 200,
+      "member count": 1
+    },
+    "constraints": [],
+    "fixed": {
+      "member references": "P0-P1,P0-P2",
+      "corner trim order": "P0-P1 > P0-P2",
+      "connection selection": "P0",
+      "fixture_setup": [
+        "Proposed offline corpus only: create a fresh millimetre part with a weldment and structure-system environment and an independently authored hollow rectangular profile. Do not use donor data.",
+        "On XY create dimensioned references P0=(0,0,0), P1=(span,0,0), P2=(0,width,0), P3=(span,width,0) and straight perimeter guide edges. Fix the chosen connection vertex and record reference identities and constraints.",
+        "Create the requested distinct parallel primaries: first selected guide is the seed, with independent dimensioned parallel guides at evenly spaced interior stations for other children. The second edge is orientation context. Parallel-only fixtures have no corner priority or connection; exercise those separately in a two-member corner fixture. Keep the selected guide length independent of other guides.",
+        "Check applicability of each catalogue axis. In single-member and parallel-only fixtures do not apply or assert corner priority or connection selection; they are fixture metadata. Vary them separately in a two-member corner fixture. Record unavailable axes, never silently substitute."
+      ]
+    },
+    "variation_controls": [
+      "profile",
+      "pierce point",
+      "alignment",
+      "span",
+      "width",
+      "member count"
+    ],
+    "notes": "Ranges and domains are proposed research inputs, not verified native limits; fixture availability and operation success require native checks. Reference-pair, trim-order and connection-vertex compatibility cannot be expressed with space-containing control names in the grammar; hold those controls at the base tuple. Corner priority and connection may be metadata, not feature settings, in single-member or parallel-only fixtures. Other controls remain candidate settings."
+  }
+}
