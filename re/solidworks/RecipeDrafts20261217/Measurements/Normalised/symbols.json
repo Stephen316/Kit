@@ -1,0 +1,4998 @@
+{
+  "draft": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+  "source_hashes": {
+    "/family:symbols:geometric-tolerance/setup/0": "9e9029ff891bb73cc16fa29a8033711b183ee12e64f9156c27a6d2ab70d95447",
+    "/family:symbols:geometric-tolerance/setup/1": "308056a2364916b34ffc03b99366e72205e2d9f6c396f5aeb61a04ac84173023",
+    "/family:symbols:geometric-tolerance/setup/2": "14b552d652992e44a4b7c65157bade0f1723da53355eb1e3731cc8b8d28cb5c4",
+    "/family:symbols:geometric-tolerance/setup/3": "3f354e992fae32500354ee76c3ec3fb68cc93de263e4af75b67f30b0cc5c4f44",
+    "/family:symbols:geometric-tolerance/setup/4": "40e574de38ddaaf6e036bb563922d040581aadbc4682da48b5a22cac133bf63d",
+    "/family:symbols:geometric-tolerance/saved_observations/0": "a6be22f7fdbbdb176dfd5bee02ec61aa9b1dba06ff4a6fa7d010b8693f0edb95",
+    "/family:symbols:geometric-tolerance/saved_observations/1": "448c24165de00359e8db7c74a57344e8557ee77bbd21e414e14e9339448d735e",
+    "/family:symbols:geometric-tolerance/saved_observations/2": "7cb714350d1c9648d93a3300f5229f572d94aba2782872660f8d23d8d7f47b7d",
+    "/family:symbols:geometric-tolerance/saved_observations/3": "73cf807c85777ca305c5d2bcc2575900ff3fa8e9789bdd86e62ad24a8486cb12",
+    "/family:symbols:geometric-tolerance/saved_observations/4": "24d1ea03120d296b838949cae62e125a0716bac73b46cdcba96b07cc606e2bb5",
+    "/family:symbols:geometric-tolerance/saved_observations/5": "5a277246159cb60a18da630f816987b8b50171cee08329c785fb5cd2447e4db4",
+    "/family:symbols:geometric-tolerance/reopened_observations/0": "7c3ca015cc1a5d67700021aaf8ac4987c2da60fac33f8f904cdeda5b1ef49442",
+    "/family:symbols:geometric-tolerance/reopened_observations/1": "538278e7a6529a92396d0dd62cc11aa8aba80c5d8bf54166c76d61dcb452a65b",
+    "/family:symbols:geometric-tolerance/reopened_observations/2": "f4be50c63bde7649c23f6cfee5289e200b2d4429343955fd75ded5982dab157a",
+    "/family:symbols:geometric-tolerance/reopened_observations/3": "b47b014e5f0d691d189d2376a4e24229ceac1459a2ece971d28c57720b5eb608",
+    "/family:symbols:geometric-tolerance/driving_edit/0": "9617419ac4a07591d8effa04ed2f845f63a331ef9e3118c97474045091a80965",
+    "/family:symbols:geometric-tolerance/driving_edit/1": "a87b88244a4b2b08c8290507af8e866d5bfd00c52ddd1510f0be2f4f76950ed9",
+    "/family:symbols:geometric-tolerance/driving_edit/2": "b9b44e1102d92bd75a7f4830c23d59162d054d6099fcf09ba99904b24838757b",
+    "/family:symbols:geometric-tolerance/driving_edit/3": "0c869061a03b67397fefdf97cb9f8d2e011ab53c5620bac43f9ad91581648120",
+    "/family:symbols:geometric-tolerance/recompute/0": "9689999c3c6217c0aa2c0dc9d606a6b402d7fe1572b19ac3a4346cf431fff10e",
+    "/family:symbols:geometric-tolerance/recompute/1": "376ee076146351b261a9140ad1be7ad924846f4d4cb597be8b48b1a818b8d8cb",
+    "/family:symbols:geometric-tolerance/recompute/2": "fa9919911204b95fc12070aae88e0bdd2e0623c8502d615c60dd7c156fae135d",
+    "/family:symbols:geometric-tolerance/restore/0": "fc38e1c5481e0b48414380f862ac179b521f501f30f366b3d4108d49d15c9439",
+    "/family:symbols:geometric-tolerance/restore/1": "f1e31ac29fff38f04b472ca9310a0264f6cf5f2fbf35d77449802fb1d1172821",
+    "/family:symbols:geometric-tolerance/restore/2": "6725f0f4faf60afb952743d09bd5e75c04a06c4fba758dae8a5ad3d67f4eccf8",
+    "/family:symbols:datum-feature-symbol/setup/0": "9e9029ff891bb73cc16fa29a8033711b183ee12e64f9156c27a6d2ab70d95447",
+    "/family:symbols:datum-feature-symbol/setup/1": "308056a2364916b34ffc03b99366e72205e2d9f6c396f5aeb61a04ac84173023",
+    "/family:symbols:datum-feature-symbol/setup/2": "543c6f43b4551ff30fa32608fda844fbad044e9eee4297b552d348f6c3c703a7",
+    "/family:symbols:datum-feature-symbol/setup/3": "3f354e992fae32500354ee76c3ec3fb68cc93de263e4af75b67f30b0cc5c4f44",
+    "/family:symbols:datum-feature-symbol/setup/4": "40e574de38ddaaf6e036bb563922d040581aadbc4682da48b5a22cac133bf63d",
+    "/family:symbols:datum-feature-symbol/saved_observations/0": "498f35750c09e7d92c6e102e2bc1e3afa8c10db91995ff3eb0dc1b0a581efdd4",
+    "/family:symbols:datum-feature-symbol/saved_observations/1": "448c24165de00359e8db7c74a57344e8557ee77bbd21e414e14e9339448d735e",
+    "/family:symbols:datum-feature-symbol/saved_observations/2": "7cb714350d1c9648d93a3300f5229f572d94aba2782872660f8d23d8d7f47b7d",
+    "/family:symbols:datum-feature-symbol/saved_observations/3": "5e32996a90109840e999a2d4677526c1618a3664d05b694aba7bbac08f97f318",
+    "/family:symbols:datum-feature-symbol/saved_observations/4": "24d1ea03120d296b838949cae62e125a0716bac73b46cdcba96b07cc606e2bb5",
+    "/family:symbols:datum-feature-symbol/saved_observations/5": "5a277246159cb60a18da630f816987b8b50171cee08329c785fb5cd2447e4db4",
+    "/family:symbols:datum-feature-symbol/reopened_observations/0": "7c3ca015cc1a5d67700021aaf8ac4987c2da60fac33f8f904cdeda5b1ef49442",
+    "/family:symbols:datum-feature-symbol/reopened_observations/1": "538278e7a6529a92396d0dd62cc11aa8aba80c5d8bf54166c76d61dcb452a65b",
+    "/family:symbols:datum-feature-symbol/reopened_observations/2": "f4be50c63bde7649c23f6cfee5289e200b2d4429343955fd75ded5982dab157a",
+    "/family:symbols:datum-feature-symbol/reopened_observations/3": "b47b014e5f0d691d189d2376a4e24229ceac1459a2ece971d28c57720b5eb608",
+    "/family:symbols:datum-feature-symbol/driving_edit/0": "9617419ac4a07591d8effa04ed2f845f63a331ef9e3118c97474045091a80965",
+    "/family:symbols:datum-feature-symbol/driving_edit/1": "81c37dd3a09d72ca558056dcf9473a0520ffe3762249f8e26462d2e32356aff2",
+    "/family:symbols:datum-feature-symbol/driving_edit/2": "b9b44e1102d92bd75a7f4830c23d59162d054d6099fcf09ba99904b24838757b",
+    "/family:symbols:datum-feature-symbol/driving_edit/3": "d48724a93b9b9bc5b417a2878eb42bd74f3a22daf203d665c71f39379eb17f07",
+    "/family:symbols:datum-feature-symbol/recompute/0": "6610f80fffbbeb8ee4a1ba1e4c267bb3079b9b59f8f8c7954ded85746da8c075",
+    "/family:symbols:datum-feature-symbol/recompute/1": "376ee076146351b261a9140ad1be7ad924846f4d4cb597be8b48b1a818b8d8cb",
+    "/family:symbols:datum-feature-symbol/recompute/2": "fa9919911204b95fc12070aae88e0bdd2e0623c8502d615c60dd7c156fae135d",
+    "/family:symbols:datum-feature-symbol/restore/0": "cf58ed9cb99ee2ef70fd393a5bfc421fa0f5f4cfff26e8a5dbfcaad17eee74c6",
+    "/family:symbols:datum-feature-symbol/restore/1": "f1e31ac29fff38f04b472ca9310a0264f6cf5f2fbf35d77449802fb1d1172821",
+    "/family:symbols:datum-feature-symbol/restore/2": "6725f0f4faf60afb952743d09bd5e75c04a06c4fba758dae8a5ad3d67f4eccf8",
+    "/family:symbols:datum-target/setup/0": "9e9029ff891bb73cc16fa29a8033711b183ee12e64f9156c27a6d2ab70d95447",
+    "/family:symbols:datum-target/setup/1": "308056a2364916b34ffc03b99366e72205e2d9f6c396f5aeb61a04ac84173023",
+    "/family:symbols:datum-target/setup/2": "9525b7fbd74ec002f9fb99ab63d56e2bc671a4a889d5291dd6cc7c5891d8bcda",
+    "/family:symbols:datum-target/setup/3": "3f354e992fae32500354ee76c3ec3fb68cc93de263e4af75b67f30b0cc5c4f44",
+    "/family:symbols:datum-target/setup/4": "40e574de38ddaaf6e036bb563922d040581aadbc4682da48b5a22cac133bf63d",
+    "/family:symbols:datum-target/saved_observations/0": "70b08d5f51074d7633d3c19b88d836995f90b09fb8a262f4c3ebb0984dbd9aeb",
+    "/family:symbols:datum-target/saved_observations/1": "448c24165de00359e8db7c74a57344e8557ee77bbd21e414e14e9339448d735e",
+    "/family:symbols:datum-target/saved_observations/2": "7cb714350d1c9648d93a3300f5229f572d94aba2782872660f8d23d8d7f47b7d",
+    "/family:symbols:datum-target/saved_observations/3": "56e58571a6a3ddcd1d0fea6071ceb7d5f3399c10d6709181372a4b1121d2fe5d",
+    "/family:symbols:datum-target/saved_observations/4": "24d1ea03120d296b838949cae62e125a0716bac73b46cdcba96b07cc606e2bb5",
+    "/family:symbols:datum-target/saved_observations/5": "5a277246159cb60a18da630f816987b8b50171cee08329c785fb5cd2447e4db4",
+    "/family:symbols:datum-target/reopened_observations/0": "7c3ca015cc1a5d67700021aaf8ac4987c2da60fac33f8f904cdeda5b1ef49442",
+    "/family:symbols:datum-target/reopened_observations/1": "538278e7a6529a92396d0dd62cc11aa8aba80c5d8bf54166c76d61dcb452a65b",
+    "/family:symbols:datum-target/reopened_observations/2": "f4be50c63bde7649c23f6cfee5289e200b2d4429343955fd75ded5982dab157a",
+    "/family:symbols:datum-target/reopened_observations/3": "b47b014e5f0d691d189d2376a4e24229ceac1459a2ece971d28c57720b5eb608",
+    "/family:symbols:datum-target/driving_edit/0": "9617419ac4a07591d8effa04ed2f845f63a331ef9e3118c97474045091a80965",
+    "/family:symbols:datum-target/driving_edit/1": "c947b09608cef75acf37c1b3c92d510b698c074ebdb71d022589d8e44b438b35",
+    "/family:symbols:datum-target/driving_edit/2": "b9b44e1102d92bd75a7f4830c23d59162d054d6099fcf09ba99904b24838757b",
+    "/family:symbols:datum-target/driving_edit/3": "1b4161af2f45f4504f2bad09d0ec123d2673c7a63b0431b0fc8efdf641183769",
+    "/family:symbols:datum-target/recompute/0": "4adfa332a8e183523702890e46ef2f89884b5c4a86d5c7d247444d9e4ee370a5",
+    "/family:symbols:datum-target/recompute/1": "376ee076146351b261a9140ad1be7ad924846f4d4cb597be8b48b1a818b8d8cb",
+    "/family:symbols:datum-target/recompute/2": "fa9919911204b95fc12070aae88e0bdd2e0623c8502d615c60dd7c156fae135d",
+    "/family:symbols:datum-target/restore/0": "9bfd7f82b7a71c067ad6ffe1df24f7abe69ee9a980b49872b046a0cb9be9d28e",
+    "/family:symbols:datum-target/restore/1": "f1e31ac29fff38f04b472ca9310a0264f6cf5f2fbf35d77449802fb1d1172821",
+    "/family:symbols:datum-target/restore/2": "6725f0f4faf60afb952743d09bd5e75c04a06c4fba758dae8a5ad3d67f4eccf8",
+    "/family:symbols:surface-finish/setup/0": "9e9029ff891bb73cc16fa29a8033711b183ee12e64f9156c27a6d2ab70d95447",
+    "/family:symbols:surface-finish/setup/1": "308056a2364916b34ffc03b99366e72205e2d9f6c396f5aeb61a04ac84173023",
+    "/family:symbols:surface-finish/setup/2": "0712102180fee8ee5047386c0a6f58891d9bc36bcff80ca2933270e48d57eaed",
+    "/family:symbols:surface-finish/setup/3": "3f354e992fae32500354ee76c3ec3fb68cc93de263e4af75b67f30b0cc5c4f44",
+    "/family:symbols:surface-finish/setup/4": "40e574de38ddaaf6e036bb563922d040581aadbc4682da48b5a22cac133bf63d",
+    "/family:symbols:surface-finish/saved_observations/0": "c01531e8169b1d09edfccbf84ce18e840baf960d41f524ae0643e1bea4960102",
+    "/family:symbols:surface-finish/saved_observations/1": "448c24165de00359e8db7c74a57344e8557ee77bbd21e414e14e9339448d735e",
+    "/family:symbols:surface-finish/saved_observations/2": "7cb714350d1c9648d93a3300f5229f572d94aba2782872660f8d23d8d7f47b7d",
+    "/family:symbols:surface-finish/saved_observations/3": "736f40756358b8a48a61bfeb3c4050779309bab9ca938fb9a178093c760a4708",
+    "/family:symbols:surface-finish/saved_observations/4": "24d1ea03120d296b838949cae62e125a0716bac73b46cdcba96b07cc606e2bb5",
+    "/family:symbols:surface-finish/saved_observations/5": "5a277246159cb60a18da630f816987b8b50171cee08329c785fb5cd2447e4db4",
+    "/family:symbols:surface-finish/reopened_observations/0": "7c3ca015cc1a5d67700021aaf8ac4987c2da60fac33f8f904cdeda5b1ef49442",
+    "/family:symbols:surface-finish/reopened_observations/1": "538278e7a6529a92396d0dd62cc11aa8aba80c5d8bf54166c76d61dcb452a65b",
+    "/family:symbols:surface-finish/reopened_observations/2": "f4be50c63bde7649c23f6cfee5289e200b2d4429343955fd75ded5982dab157a",
+    "/family:symbols:surface-finish/reopened_observations/3": "b47b014e5f0d691d189d2376a4e24229ceac1459a2ece971d28c57720b5eb608",
+    "/family:symbols:surface-finish/driving_edit/0": "9617419ac4a07591d8effa04ed2f845f63a331ef9e3118c97474045091a80965",
+    "/family:symbols:surface-finish/driving_edit/1": "1f902feaf2aef7a2b5a391ec91ffcca7056e3e927dfa3de687419bd64125ff26",
+    "/family:symbols:surface-finish/driving_edit/2": "b9b44e1102d92bd75a7f4830c23d59162d054d6099fcf09ba99904b24838757b",
+    "/family:symbols:surface-finish/driving_edit/3": "09ecd78d614535f1f3c907343f7d8efef731ad73517e030dc82832b262207f8a",
+    "/family:symbols:surface-finish/recompute/0": "85c02e890976495e58cbe86b44ee157f17f7a872a690d128d16f22ec31e03738",
+    "/family:symbols:surface-finish/recompute/1": "376ee076146351b261a9140ad1be7ad924846f4d4cb597be8b48b1a818b8d8cb",
+    "/family:symbols:surface-finish/recompute/2": "fa9919911204b95fc12070aae88e0bdd2e0623c8502d615c60dd7c156fae135d",
+    "/family:symbols:surface-finish/restore/0": "ba4be1ba59eed064e58eb01e3206bf92f82fc95a0af17dac91e5409db19ff929",
+    "/family:symbols:surface-finish/restore/1": "f1e31ac29fff38f04b472ca9310a0264f6cf5f2fbf35d77449802fb1d1172821",
+    "/family:symbols:surface-finish/restore/2": "6725f0f4faf60afb952743d09bd5e75c04a06c4fba758dae8a5ad3d67f4eccf8",
+    "/family:symbols:weld-symbol/setup/0": "9e9029ff891bb73cc16fa29a8033711b183ee12e64f9156c27a6d2ab70d95447",
+    "/family:symbols:weld-symbol/setup/1": "308056a2364916b34ffc03b99366e72205e2d9f6c396f5aeb61a04ac84173023",
+    "/family:symbols:weld-symbol/setup/2": "9dab70a6477c33c11d2a58a92603b300740912e2ca3716109b360eb2eb39f13c",
+    "/family:symbols:weld-symbol/setup/3": "3f354e992fae32500354ee76c3ec3fb68cc93de263e4af75b67f30b0cc5c4f44",
+    "/family:symbols:weld-symbol/setup/4": "40e574de38ddaaf6e036bb563922d040581aadbc4682da48b5a22cac133bf63d",
+    "/family:symbols:weld-symbol/setup/5": "18c3e3ade9b667e49cb803991b1aacb46d81653be5a8f1351c3a205705ef0644",
+    "/family:symbols:weld-symbol/saved_observations/0": "a7cb699859362a936cfa97ff7e422a7e27c09fdfa62d4fe882e571b0616cea2e",
+    "/family:symbols:weld-symbol/saved_observations/1": "448c24165de00359e8db7c74a57344e8557ee77bbd21e414e14e9339448d735e",
+    "/family:symbols:weld-symbol/saved_observations/2": "7cb714350d1c9648d93a3300f5229f572d94aba2782872660f8d23d8d7f47b7d",
+    "/family:symbols:weld-symbol/saved_observations/3": "e133e8b3aa085d0d549da878eb0c5d6c19aa44d8f46cc1284ce7d0e6a0eb80ea",
+    "/family:symbols:weld-symbol/saved_observations/4": "24d1ea03120d296b838949cae62e125a0716bac73b46cdcba96b07cc606e2bb5",
+    "/family:symbols:weld-symbol/saved_observations/5": "5a277246159cb60a18da630f816987b8b50171cee08329c785fb5cd2447e4db4",
+    "/family:symbols:weld-symbol/reopened_observations/0": "7c3ca015cc1a5d67700021aaf8ac4987c2da60fac33f8f904cdeda5b1ef49442",
+    "/family:symbols:weld-symbol/reopened_observations/1": "538278e7a6529a92396d0dd62cc11aa8aba80c5d8bf54166c76d61dcb452a65b",
+    "/family:symbols:weld-symbol/reopened_observations/2": "f4be50c63bde7649c23f6cfee5289e200b2d4429343955fd75ded5982dab157a",
+    "/family:symbols:weld-symbol/reopened_observations/3": "b47b014e5f0d691d189d2376a4e24229ceac1459a2ece971d28c57720b5eb608",
+    "/family:symbols:weld-symbol/driving_edit/0": "cd09ad7a3436a540e090f64f3df1c210a6262832bfab357fcd0d8707e51ba1ad",
+    "/family:symbols:weld-symbol/driving_edit/1": "2c17cb7a4a071b9a4686e14bb1286970fc85ef33a7c9128ddd6429ac99209330",
+    "/family:symbols:weld-symbol/driving_edit/2": "4b0ad53c0125f6509829039cd36b57fe11b36f5003e83ae4105e4bb2954a5772",
+    "/family:symbols:weld-symbol/driving_edit/3": "c495bccbbe37257755bfe7063200854172b462eee771c4195d5a8e590f65d932",
+    "/family:symbols:weld-symbol/recompute/0": "3363a5450e5cf0ec7a749541b5562e16ea006c9f97c44ece1bafa7a74782af1a",
+    "/family:symbols:weld-symbol/recompute/1": "376ee076146351b261a9140ad1be7ad924846f4d4cb597be8b48b1a818b8d8cb",
+    "/family:symbols:weld-symbol/recompute/2": "fa9919911204b95fc12070aae88e0bdd2e0623c8502d615c60dd7c156fae135d",
+    "/family:symbols:weld-symbol/restore/0": "27783c1b96084bdb8802609740d90c1c7e1e97265d83b8aa72db2365abf9fbe9",
+    "/family:symbols:weld-symbol/restore/1": "ac092d96515df8075e6375a934ac3547f89f46e0910745837aead576087aa6f0",
+    "/family:symbols:weld-symbol/restore/2": "6725f0f4faf60afb952743d09bd5e75c04a06c4fba758dae8a5ad3d67f4eccf8",
+    "/family:symbols:area-hatch/setup/0": "9e9029ff891bb73cc16fa29a8033711b183ee12e64f9156c27a6d2ab70d95447",
+    "/family:symbols:area-hatch/setup/1": "308056a2364916b34ffc03b99366e72205e2d9f6c396f5aeb61a04ac84173023",
+    "/family:symbols:area-hatch/setup/2": "34660494e52f6f959f70d883f492cef2e96221b4f135eefdd20948dfb81b1673",
+    "/family:symbols:area-hatch/setup/3": "3f354e992fae32500354ee76c3ec3fb68cc93de263e4af75b67f30b0cc5c4f44",
+    "/family:symbols:area-hatch/setup/4": "40e574de38ddaaf6e036bb563922d040581aadbc4682da48b5a22cac133bf63d",
+    "/family:symbols:area-hatch/saved_observations/0": "6794b71681db1d1304bc2c18a5b320a9ca1337181596fec9020efd2f22ffaefe",
+    "/family:symbols:area-hatch/saved_observations/1": "448c24165de00359e8db7c74a57344e8557ee77bbd21e414e14e9339448d735e",
+    "/family:symbols:area-hatch/saved_observations/2": "7cb714350d1c9648d93a3300f5229f572d94aba2782872660f8d23d8d7f47b7d",
+    "/family:symbols:area-hatch/saved_observations/3": "51224f65d3fe18de2c20d9404c45cff1c553c2d630066768f356d2de5d402731",
+    "/family:symbols:area-hatch/saved_observations/4": "24d1ea03120d296b838949cae62e125a0716bac73b46cdcba96b07cc606e2bb5",
+    "/family:symbols:area-hatch/saved_observations/5": "5a277246159cb60a18da630f816987b8b50171cee08329c785fb5cd2447e4db4",
+    "/family:symbols:area-hatch/reopened_observations/0": "7c3ca015cc1a5d67700021aaf8ac4987c2da60fac33f8f904cdeda5b1ef49442",
+    "/family:symbols:area-hatch/reopened_observations/1": "538278e7a6529a92396d0dd62cc11aa8aba80c5d8bf54166c76d61dcb452a65b",
+    "/family:symbols:area-hatch/reopened_observations/2": "f4be50c63bde7649c23f6cfee5289e200b2d4429343955fd75ded5982dab157a",
+    "/family:symbols:area-hatch/reopened_observations/3": "b47b014e5f0d691d189d2376a4e24229ceac1459a2ece971d28c57720b5eb608",
+    "/family:symbols:area-hatch/driving_edit/0": "9617419ac4a07591d8effa04ed2f845f63a331ef9e3118c97474045091a80965",
+    "/family:symbols:area-hatch/driving_edit/1": "2d9d51c511dd37d76777b366a720baa58db835cebab24f52e49a0b0b15e3ce9c",
+    "/family:symbols:area-hatch/driving_edit/2": "b9b44e1102d92bd75a7f4830c23d59162d054d6099fcf09ba99904b24838757b",
+    "/family:symbols:area-hatch/driving_edit/3": "1ef44e9066aef08209dc2800cde71d8c57db8473fccbeb40f4f2dbd662964254",
+    "/family:symbols:area-hatch/recompute/0": "5c137dcca61266ca482df99df0493871f813875b81be19290ce5a5eec751a95e",
+    "/family:symbols:area-hatch/recompute/1": "376ee076146351b261a9140ad1be7ad924846f4d4cb597be8b48b1a818b8d8cb",
+    "/family:symbols:area-hatch/recompute/2": "fa9919911204b95fc12070aae88e0bdd2e0623c8502d615c60dd7c156fae135d",
+    "/family:symbols:area-hatch/restore/0": "b8a607886f015197ef1f986ab74a26d82240f0178f8cfbb4675c008212c629db",
+    "/family:symbols:area-hatch/restore/1": "f1e31ac29fff38f04b472ca9310a0264f6cf5f2fbf35d77449802fb1d1172821",
+    "/family:symbols:area-hatch/restore/2": "6725f0f4faf60afb952743d09bd5e75c04a06c4fba758dae8a5ad3d67f4eccf8",
+    "/family:symbols:revision-cloud/setup/0": "9e9029ff891bb73cc16fa29a8033711b183ee12e64f9156c27a6d2ab70d95447",
+    "/family:symbols:revision-cloud/setup/1": "308056a2364916b34ffc03b99366e72205e2d9f6c396f5aeb61a04ac84173023",
+    "/family:symbols:revision-cloud/setup/2": "91ee4693184c90f605890e4c2873f9b34ff678a3d26e1f2e8279cdc109cf3041",
+    "/family:symbols:revision-cloud/setup/3": "3f354e992fae32500354ee76c3ec3fb68cc93de263e4af75b67f30b0cc5c4f44",
+    "/family:symbols:revision-cloud/setup/4": "40e574de38ddaaf6e036bb563922d040581aadbc4682da48b5a22cac133bf63d",
+    "/family:symbols:revision-cloud/saved_observations/0": "656fbac46720244691eeaf290602279d4bfec53cabf79255e763dd96938d5ffc",
+    "/family:symbols:revision-cloud/saved_observations/1": "448c24165de00359e8db7c74a57344e8557ee77bbd21e414e14e9339448d735e",
+    "/family:symbols:revision-cloud/saved_observations/2": "7cb714350d1c9648d93a3300f5229f572d94aba2782872660f8d23d8d7f47b7d",
+    "/family:symbols:revision-cloud/saved_observations/3": "5b0e242155893813e8da53151c1caae3d8d1d07d1c9fce3dbc9825038450a0fe",
+    "/family:symbols:revision-cloud/saved_observations/4": "24d1ea03120d296b838949cae62e125a0716bac73b46cdcba96b07cc606e2bb5",
+    "/family:symbols:revision-cloud/saved_observations/5": "5a277246159cb60a18da630f816987b8b50171cee08329c785fb5cd2447e4db4",
+    "/family:symbols:revision-cloud/reopened_observations/0": "7c3ca015cc1a5d67700021aaf8ac4987c2da60fac33f8f904cdeda5b1ef49442",
+    "/family:symbols:revision-cloud/reopened_observations/1": "538278e7a6529a92396d0dd62cc11aa8aba80c5d8bf54166c76d61dcb452a65b",
+    "/family:symbols:revision-cloud/reopened_observations/2": "f4be50c63bde7649c23f6cfee5289e200b2d4429343955fd75ded5982dab157a",
+    "/family:symbols:revision-cloud/reopened_observations/3": "b47b014e5f0d691d189d2376a4e24229ceac1459a2ece971d28c57720b5eb608",
+    "/family:symbols:revision-cloud/driving_edit/0": "9617419ac4a07591d8effa04ed2f845f63a331ef9e3118c97474045091a80965",
+    "/family:symbols:revision-cloud/driving_edit/1": "75408a7ebfebfdb7eac8d7792784adb4adf462c63fd96e5b9508ec3842328690",
+    "/family:symbols:revision-cloud/driving_edit/2": "b9b44e1102d92bd75a7f4830c23d59162d054d6099fcf09ba99904b24838757b",
+    "/family:symbols:revision-cloud/driving_edit/3": "aa7ac6b2ccacb7a721076392400f4c19ef003219fc7f5bff9c0ab6ed61f0cfd9",
+    "/family:symbols:revision-cloud/recompute/0": "50c62ecd9175083c35f4f7623d2c9675ff4154175821bd4ccb3d31d6be6a0a56",
+    "/family:symbols:revision-cloud/recompute/1": "376ee076146351b261a9140ad1be7ad924846f4d4cb597be8b48b1a818b8d8cb",
+    "/family:symbols:revision-cloud/recompute/2": "fa9919911204b95fc12070aae88e0bdd2e0623c8502d615c60dd7c156fae135d",
+    "/family:symbols:revision-cloud/restore/0": "9122ec44032d622e48234cb7a5b35851bd0639e569c7fcfae57f00b749d60271",
+    "/family:symbols:revision-cloud/restore/1": "f1e31ac29fff38f04b472ca9310a0264f6cf5f2fbf35d77449802fb1d1172821",
+    "/family:symbols:revision-cloud/restore/2": "6725f0f4faf60afb952743d09bd5e75c04a06c4fba758dae8a5ad3d67f4eccf8",
+    "/family:symbols:dowel-symbol/setup/0": "9e9029ff891bb73cc16fa29a8033711b183ee12e64f9156c27a6d2ab70d95447",
+    "/family:symbols:dowel-symbol/setup/1": "308056a2364916b34ffc03b99366e72205e2d9f6c396f5aeb61a04ac84173023",
+    "/family:symbols:dowel-symbol/setup/2": "7f8cf7b09be2e6ae4f8fa7e8c4eefea143f2444cc30cc89b837106cc854a4653",
+    "/family:symbols:dowel-symbol/setup/3": "3f354e992fae32500354ee76c3ec3fb68cc93de263e4af75b67f30b0cc5c4f44",
+    "/family:symbols:dowel-symbol/setup/4": "40e574de38ddaaf6e036bb563922d040581aadbc4682da48b5a22cac133bf63d",
+    "/family:symbols:dowel-symbol/saved_observations/0": "0f7e6266858a59d7aee39f1549cb67054d4465da7c8f51e4328ad5df99514d22",
+    "/family:symbols:dowel-symbol/saved_observations/1": "448c24165de00359e8db7c74a57344e8557ee77bbd21e414e14e9339448d735e",
+    "/family:symbols:dowel-symbol/saved_observations/2": "7cb714350d1c9648d93a3300f5229f572d94aba2782872660f8d23d8d7f47b7d",
+    "/family:symbols:dowel-symbol/saved_observations/3": "456e84e785f6331408717e8aaecef139337dbd8c03702ca1d49bd31543946078",
+    "/family:symbols:dowel-symbol/saved_observations/4": "24d1ea03120d296b838949cae62e125a0716bac73b46cdcba96b07cc606e2bb5",
+    "/family:symbols:dowel-symbol/saved_observations/5": "5a277246159cb60a18da630f816987b8b50171cee08329c785fb5cd2447e4db4",
+    "/family:symbols:dowel-symbol/reopened_observations/0": "7c3ca015cc1a5d67700021aaf8ac4987c2da60fac33f8f904cdeda5b1ef49442",
+    "/family:symbols:dowel-symbol/reopened_observations/1": "538278e7a6529a92396d0dd62cc11aa8aba80c5d8bf54166c76d61dcb452a65b",
+    "/family:symbols:dowel-symbol/reopened_observations/2": "f4be50c63bde7649c23f6cfee5289e200b2d4429343955fd75ded5982dab157a",
+    "/family:symbols:dowel-symbol/reopened_observations/3": "b47b014e5f0d691d189d2376a4e24229ceac1459a2ece971d28c57720b5eb608",
+    "/family:symbols:dowel-symbol/driving_edit/0": "d7a84b669af7ff9b8fe8d64a58484239c50e2f5e0955468aa5e90e293b5f9987",
+    "/family:symbols:dowel-symbol/driving_edit/1": "a5a5e6bc69b55af55fac104fc9c12760612fd9f886a2c1012713536b80fab399",
+    "/family:symbols:dowel-symbol/driving_edit/2": "644ece19dfd1262891fce2ad17a0f9d98d0476183ec332e435af775e7bfd48df",
+    "/family:symbols:dowel-symbol/driving_edit/3": "acf59d55c6f39279a3ecbe8afdb9c8786f6155007f0455229773344e95f86933",
+    "/family:symbols:dowel-symbol/recompute/0": "98636a9f036a90c3cb290f519567bd207863ccd2a4d440dacc05a5c183122023",
+    "/family:symbols:dowel-symbol/recompute/1": "376ee076146351b261a9140ad1be7ad924846f4d4cb597be8b48b1a818b8d8cb",
+    "/family:symbols:dowel-symbol/recompute/2": "fa9919911204b95fc12070aae88e0bdd2e0623c8502d615c60dd7c156fae135d",
+    "/family:symbols:dowel-symbol/restore/0": "35431093887b9aab4a5e67a590c0477e4898b22c7a303cbecbe7b856560e2d27",
+    "/family:symbols:dowel-symbol/restore/1": "b04fce4c6663699453799e95e7a2f3b47c624f10277e149140e72df53f3304c0",
+    "/family:symbols:dowel-symbol/restore/2": "6725f0f4faf60afb952743d09bd5e75c04a06c4fba758dae8a5ad3d67f4eccf8",
+    "/family:symbols:location-label/setup/0": "9e9029ff891bb73cc16fa29a8033711b183ee12e64f9156c27a6d2ab70d95447",
+    "/family:symbols:location-label/setup/1": "308056a2364916b34ffc03b99366e72205e2d9f6c396f5aeb61a04ac84173023",
+    "/family:symbols:location-label/setup/2": "5f51f42b7d5723925a6531b4443730e6d1c8b8bcfa8d0f093cfffd69d13f16b4",
+    "/family:symbols:location-label/setup/3": "3f354e992fae32500354ee76c3ec3fb68cc93de263e4af75b67f30b0cc5c4f44",
+    "/family:symbols:location-label/setup/4": "40e574de38ddaaf6e036bb563922d040581aadbc4682da48b5a22cac133bf63d",
+    "/family:symbols:location-label/saved_observations/0": "d000c55797f11e4d6ba1dd269595fe9625a0be88139e0e766ef5e752202d1f1e",
+    "/family:symbols:location-label/saved_observations/1": "448c24165de00359e8db7c74a57344e8557ee77bbd21e414e14e9339448d735e",
+    "/family:symbols:location-label/saved_observations/2": "7cb714350d1c9648d93a3300f5229f572d94aba2782872660f8d23d8d7f47b7d",
+    "/family:symbols:location-label/saved_observations/3": "0810ae6347e1010ad7c56d27bd8f9a44573d07d0ddb9b45772e23634fb163f7e",
+    "/family:symbols:location-label/saved_observations/4": "24d1ea03120d296b838949cae62e125a0716bac73b46cdcba96b07cc606e2bb5",
+    "/family:symbols:location-label/saved_observations/5": "5a277246159cb60a18da630f816987b8b50171cee08329c785fb5cd2447e4db4",
+    "/family:symbols:location-label/reopened_observations/0": "7c3ca015cc1a5d67700021aaf8ac4987c2da60fac33f8f904cdeda5b1ef49442",
+    "/family:symbols:location-label/reopened_observations/1": "538278e7a6529a92396d0dd62cc11aa8aba80c5d8bf54166c76d61dcb452a65b",
+    "/family:symbols:location-label/reopened_observations/2": "f4be50c63bde7649c23f6cfee5289e200b2d4429343955fd75ded5982dab157a",
+    "/family:symbols:location-label/reopened_observations/3": "b47b014e5f0d691d189d2376a4e24229ceac1459a2ece971d28c57720b5eb608",
+    "/family:symbols:location-label/driving_edit/0": "9617419ac4a07591d8effa04ed2f845f63a331ef9e3118c97474045091a80965",
+    "/family:symbols:location-label/driving_edit/1": "47122029cf65420e1feef09b586b6dc87693dac5a6840f514bee52787a334e85",
+    "/family:symbols:location-label/driving_edit/2": "b9b44e1102d92bd75a7f4830c23d59162d054d6099fcf09ba99904b24838757b",
+    "/family:symbols:location-label/driving_edit/3": "d6e53a4de1cc3cdea0d929475a09c29ab18b26ae37203fe8d9af878ffb983cf2",
+    "/family:symbols:location-label/recompute/0": "d06e7e708359edaf0a4ebd9ad0d3a23e8de652affb44bfa4354f9395e1102e7d",
+    "/family:symbols:location-label/recompute/1": "376ee076146351b261a9140ad1be7ad924846f4d4cb597be8b48b1a818b8d8cb",
+    "/family:symbols:location-label/recompute/2": "fa9919911204b95fc12070aae88e0bdd2e0623c8502d615c60dd7c156fae135d",
+    "/family:symbols:location-label/restore/0": "b07463835911fcb04fa5610774b9d22517fcb1d8049fe939989a994fe37df780",
+    "/family:symbols:location-label/restore/1": "f1e31ac29fff38f04b472ca9310a0264f6cf5f2fbf35d77449802fb1d1172821",
+    "/family:symbols:location-label/restore/2": "6725f0f4faf60afb952743d09bd5e75c04a06c4fba758dae8a5ad3d67f4eccf8"
+  },
+  "definitions": [
+    {
+      "scope_id": "family:symbols:geometric-tolerance",
+      "observation_id": "normalised-saved-position_tolerance",
+      "phase": "saved",
+      "quantity": "position_tolerance",
+      "unit": "mm",
+      "expected": {
+        "expression": "position_tolerance"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:geometric-tolerance/saved_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:symbols:geometric-tolerance",
+      "observation_id": "normalised-saved-datum_identifier",
+      "phase": "saved",
+      "quantity": "datum_identifier",
+      "unit": "text",
+      "expected": {
+        "value": "A"
+      },
+      "comparison": "exact",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:geometric-tolerance/saved_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:symbols:geometric-tolerance",
+      "observation_id": "normalised-saved-hole_diameter",
+      "phase": "saved",
+      "quantity": "hole_diameter",
+      "unit": "mm",
+      "expected": {
+        "value": 8
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:geometric-tolerance/saved_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:symbols:geometric-tolerance",
+      "observation_id": "normalised-saved-source_body_count_difference",
+      "phase": "saved",
+      "quantity": "source_body_count_difference",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:geometric-tolerance/saved_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:symbols:geometric-tolerance",
+      "observation_id": "normalised-saved-source_volume_difference",
+      "phase": "saved",
+      "quantity": "source_volume_difference",
+      "unit": "mm^3",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.1,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:geometric-tolerance/saved_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:symbols:geometric-tolerance",
+      "observation_id": "normalised-saved-source_center_of_mass_difference",
+      "phase": "saved",
+      "quantity": "source_center_of_mass_difference",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:geometric-tolerance/saved_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:symbols:geometric-tolerance",
+      "observation_id": "normalised-saved-source_symbol_reference_mismatch_count",
+      "phase": "saved",
+      "quantity": "source_symbol_reference_mismatch_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:geometric-tolerance/saved_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:symbols:geometric-tolerance",
+      "observation_id": "normalised-reopened-position_tolerance",
+      "phase": "reopened",
+      "quantity": "position_tolerance",
+      "unit": "mm",
+      "expected": {
+        "expression": "position_tolerance"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:geometric-tolerance/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:symbols:geometric-tolerance",
+      "observation_id": "normalised-reopened-datum_identifier",
+      "phase": "reopened",
+      "quantity": "datum_identifier",
+      "unit": "text",
+      "expected": {
+        "value": "A"
+      },
+      "comparison": "exact",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:geometric-tolerance/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:symbols:geometric-tolerance",
+      "observation_id": "normalised-reopened-hole_diameter",
+      "phase": "reopened",
+      "quantity": "hole_diameter",
+      "unit": "mm",
+      "expected": {
+        "value": 8
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:geometric-tolerance/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:symbols:geometric-tolerance",
+      "observation_id": "normalised-reopened-source_body_count_difference",
+      "phase": "reopened",
+      "quantity": "source_body_count_difference",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:geometric-tolerance/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:symbols:geometric-tolerance",
+      "observation_id": "normalised-reopened-source_volume_difference",
+      "phase": "reopened",
+      "quantity": "source_volume_difference",
+      "unit": "mm^3",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.1,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:geometric-tolerance/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:symbols:geometric-tolerance",
+      "observation_id": "normalised-reopened-source_center_of_mass_difference",
+      "phase": "reopened",
+      "quantity": "source_center_of_mass_difference",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:geometric-tolerance/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:symbols:geometric-tolerance",
+      "observation_id": "normalised-reopened-source_symbol_reference_mismatch_count",
+      "phase": "reopened",
+      "quantity": "source_symbol_reference_mismatch_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:geometric-tolerance/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:symbols:geometric-tolerance",
+      "observation_id": "normalised-edited-position_tolerance",
+      "phase": "edited",
+      "quantity": "position_tolerance",
+      "unit": "mm",
+      "expected": {
+        "value": 0.91
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:geometric-tolerance/driving_edit/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:symbols:geometric-tolerance",
+      "observation_id": "normalised-edited-datum_identifier",
+      "phase": "edited",
+      "quantity": "datum_identifier",
+      "unit": "text",
+      "expected": {
+        "value": "A"
+      },
+      "comparison": "exact",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:geometric-tolerance/driving_edit/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:symbols:geometric-tolerance",
+      "observation_id": "normalised-edited-hole_diameter",
+      "phase": "edited",
+      "quantity": "hole_diameter",
+      "unit": "mm",
+      "expected": {
+        "value": 10
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:geometric-tolerance/driving_edit/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:symbols:geometric-tolerance",
+      "observation_id": "normalised-recomputed-position_tolerance",
+      "phase": "recomputed",
+      "quantity": "position_tolerance",
+      "unit": "mm",
+      "expected": {
+        "value": 0.91
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:geometric-tolerance/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:symbols:geometric-tolerance",
+      "observation_id": "normalised-recomputed-datum_identifier",
+      "phase": "recomputed",
+      "quantity": "datum_identifier",
+      "unit": "text",
+      "expected": {
+        "value": "A"
+      },
+      "comparison": "exact",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:geometric-tolerance/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:symbols:geometric-tolerance",
+      "observation_id": "normalised-recomputed-hole_diameter",
+      "phase": "recomputed",
+      "quantity": "hole_diameter",
+      "unit": "mm",
+      "expected": {
+        "value": 10
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:geometric-tolerance/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:symbols:geometric-tolerance",
+      "observation_id": "normalised-recomputed-source_body_count_difference",
+      "phase": "recomputed",
+      "quantity": "source_body_count_difference",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:geometric-tolerance/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:symbols:geometric-tolerance",
+      "observation_id": "normalised-recomputed-source_volume_difference",
+      "phase": "recomputed",
+      "quantity": "source_volume_difference",
+      "unit": "mm^3",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.1,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:geometric-tolerance/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:symbols:geometric-tolerance",
+      "observation_id": "normalised-recomputed-source_center_of_mass_difference",
+      "phase": "recomputed",
+      "quantity": "source_center_of_mass_difference",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:geometric-tolerance/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:symbols:geometric-tolerance",
+      "observation_id": "normalised-recomputed-source_symbol_reference_mismatch_count",
+      "phase": "recomputed",
+      "quantity": "source_symbol_reference_mismatch_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:geometric-tolerance/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:symbols:geometric-tolerance",
+      "observation_id": "normalised-restored-position_tolerance",
+      "phase": "restored",
+      "quantity": "position_tolerance",
+      "unit": "mm",
+      "expected": {
+        "expression": "position_tolerance"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:geometric-tolerance/restore/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:symbols:geometric-tolerance",
+      "observation_id": "normalised-restored-datum_identifier",
+      "phase": "restored",
+      "quantity": "datum_identifier",
+      "unit": "text",
+      "expected": {
+        "value": "A"
+      },
+      "comparison": "exact",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:geometric-tolerance/restore/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:symbols:geometric-tolerance",
+      "observation_id": "normalised-restored-hole_diameter",
+      "phase": "restored",
+      "quantity": "hole_diameter",
+      "unit": "mm",
+      "expected": {
+        "value": 8
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:geometric-tolerance/restore/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:symbols:geometric-tolerance",
+      "observation_id": "normalised-restored-source_body_count_difference",
+      "phase": "restored",
+      "quantity": "source_body_count_difference",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:geometric-tolerance/restore/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:symbols:geometric-tolerance",
+      "observation_id": "normalised-restored-source_volume_difference",
+      "phase": "restored",
+      "quantity": "source_volume_difference",
+      "unit": "mm^3",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.1,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:geometric-tolerance/restore/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:symbols:geometric-tolerance",
+      "observation_id": "normalised-restored-source_center_of_mass_difference",
+      "phase": "restored",
+      "quantity": "source_center_of_mass_difference",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:geometric-tolerance/restore/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:symbols:geometric-tolerance",
+      "observation_id": "normalised-restored-source_symbol_reference_mismatch_count",
+      "phase": "restored",
+      "quantity": "source_symbol_reference_mismatch_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:geometric-tolerance/restore/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:symbols:datum-feature-symbol",
+      "observation_id": "normalised-saved-hole_diameter",
+      "phase": "saved",
+      "quantity": "hole_diameter",
+      "unit": "mm",
+      "expected": {
+        "value": 8
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:datum-feature-symbol/saved_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:symbols:datum-feature-symbol",
+      "observation_id": "normalised-saved-source_body_count_difference",
+      "phase": "saved",
+      "quantity": "source_body_count_difference",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:datum-feature-symbol/saved_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:symbols:datum-feature-symbol",
+      "observation_id": "normalised-saved-source_volume_difference",
+      "phase": "saved",
+      "quantity": "source_volume_difference",
+      "unit": "mm^3",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.1,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:datum-feature-symbol/saved_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:symbols:datum-feature-symbol",
+      "observation_id": "normalised-saved-source_center_of_mass_difference",
+      "phase": "saved",
+      "quantity": "source_center_of_mass_difference",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:datum-feature-symbol/saved_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:symbols:datum-feature-symbol",
+      "observation_id": "normalised-saved-source_symbol_reference_mismatch_count",
+      "phase": "saved",
+      "quantity": "source_symbol_reference_mismatch_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:datum-feature-symbol/saved_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:symbols:datum-feature-symbol",
+      "observation_id": "normalised-reopened-hole_diameter",
+      "phase": "reopened",
+      "quantity": "hole_diameter",
+      "unit": "mm",
+      "expected": {
+        "value": 8
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:datum-feature-symbol/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:symbols:datum-feature-symbol",
+      "observation_id": "normalised-reopened-source_body_count_difference",
+      "phase": "reopened",
+      "quantity": "source_body_count_difference",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:datum-feature-symbol/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:symbols:datum-feature-symbol",
+      "observation_id": "normalised-reopened-source_volume_difference",
+      "phase": "reopened",
+      "quantity": "source_volume_difference",
+      "unit": "mm^3",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.1,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:datum-feature-symbol/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:symbols:datum-feature-symbol",
+      "observation_id": "normalised-reopened-source_center_of_mass_difference",
+      "phase": "reopened",
+      "quantity": "source_center_of_mass_difference",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:datum-feature-symbol/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:symbols:datum-feature-symbol",
+      "observation_id": "normalised-reopened-source_symbol_reference_mismatch_count",
+      "phase": "reopened",
+      "quantity": "source_symbol_reference_mismatch_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:datum-feature-symbol/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:symbols:datum-feature-symbol",
+      "observation_id": "normalised-edited-datum_identifier",
+      "phase": "edited",
+      "quantity": "datum_identifier",
+      "unit": "text",
+      "expected": {
+        "value": "K"
+      },
+      "comparison": "exact",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:datum-feature-symbol/driving_edit/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:symbols:datum-feature-symbol",
+      "observation_id": "normalised-edited-hole_diameter",
+      "phase": "edited",
+      "quantity": "hole_diameter",
+      "unit": "mm",
+      "expected": {
+        "value": 10
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:datum-feature-symbol/driving_edit/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:symbols:datum-feature-symbol",
+      "observation_id": "normalised-recomputed-datum_identifier",
+      "phase": "recomputed",
+      "quantity": "datum_identifier",
+      "unit": "text",
+      "expected": {
+        "value": "K"
+      },
+      "comparison": "exact",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:datum-feature-symbol/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:symbols:datum-feature-symbol",
+      "observation_id": "normalised-recomputed-hole_diameter",
+      "phase": "recomputed",
+      "quantity": "hole_diameter",
+      "unit": "mm",
+      "expected": {
+        "value": 10
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:datum-feature-symbol/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:symbols:datum-feature-symbol",
+      "observation_id": "normalised-recomputed-source_body_count_difference",
+      "phase": "recomputed",
+      "quantity": "source_body_count_difference",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:datum-feature-symbol/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:symbols:datum-feature-symbol",
+      "observation_id": "normalised-recomputed-source_volume_difference",
+      "phase": "recomputed",
+      "quantity": "source_volume_difference",
+      "unit": "mm^3",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.1,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:datum-feature-symbol/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:symbols:datum-feature-symbol",
+      "observation_id": "normalised-recomputed-source_center_of_mass_difference",
+      "phase": "recomputed",
+      "quantity": "source_center_of_mass_difference",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:datum-feature-symbol/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:symbols:datum-feature-symbol",
+      "observation_id": "normalised-recomputed-source_symbol_reference_mismatch_count",
+      "phase": "recomputed",
+      "quantity": "source_symbol_reference_mismatch_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:datum-feature-symbol/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:symbols:datum-feature-symbol",
+      "observation_id": "normalised-restored-hole_diameter",
+      "phase": "restored",
+      "quantity": "hole_diameter",
+      "unit": "mm",
+      "expected": {
+        "value": 8
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:datum-feature-symbol/restore/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:symbols:datum-feature-symbol",
+      "observation_id": "normalised-restored-source_body_count_difference",
+      "phase": "restored",
+      "quantity": "source_body_count_difference",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:datum-feature-symbol/restore/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:symbols:datum-feature-symbol",
+      "observation_id": "normalised-restored-source_volume_difference",
+      "phase": "restored",
+      "quantity": "source_volume_difference",
+      "unit": "mm^3",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.1,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:datum-feature-symbol/restore/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:symbols:datum-feature-symbol",
+      "observation_id": "normalised-restored-source_center_of_mass_difference",
+      "phase": "restored",
+      "quantity": "source_center_of_mass_difference",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:datum-feature-symbol/restore/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:symbols:datum-feature-symbol",
+      "observation_id": "normalised-restored-source_symbol_reference_mismatch_count",
+      "phase": "restored",
+      "quantity": "source_symbol_reference_mismatch_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:datum-feature-symbol/restore/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:symbols:datum-target",
+      "observation_id": "normalised-saved-target_number",
+      "phase": "saved",
+      "quantity": "target_number",
+      "unit": "count",
+      "expected": {
+        "expression": "target_number"
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:datum-target/saved_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:symbols:datum-target",
+      "observation_id": "normalised-saved-datum_identifier",
+      "phase": "saved",
+      "quantity": "datum_identifier",
+      "unit": "text",
+      "expected": {
+        "value": "A"
+      },
+      "comparison": "exact",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:datum-target/saved_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:symbols:datum-target",
+      "observation_id": "normalised-saved-hole_diameter",
+      "phase": "saved",
+      "quantity": "hole_diameter",
+      "unit": "mm",
+      "expected": {
+        "value": 8
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:datum-target/saved_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:symbols:datum-target",
+      "observation_id": "normalised-saved-source_body_count_difference",
+      "phase": "saved",
+      "quantity": "source_body_count_difference",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:datum-target/saved_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:symbols:datum-target",
+      "observation_id": "normalised-saved-source_volume_difference",
+      "phase": "saved",
+      "quantity": "source_volume_difference",
+      "unit": "mm^3",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.1,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:datum-target/saved_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:symbols:datum-target",
+      "observation_id": "normalised-saved-source_center_of_mass_difference",
+      "phase": "saved",
+      "quantity": "source_center_of_mass_difference",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:datum-target/saved_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:symbols:datum-target",
+      "observation_id": "normalised-saved-source_symbol_reference_mismatch_count",
+      "phase": "saved",
+      "quantity": "source_symbol_reference_mismatch_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:datum-target/saved_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:symbols:datum-target",
+      "observation_id": "normalised-reopened-target_number",
+      "phase": "reopened",
+      "quantity": "target_number",
+      "unit": "count",
+      "expected": {
+        "expression": "target_number"
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:datum-target/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:symbols:datum-target",
+      "observation_id": "normalised-reopened-datum_identifier",
+      "phase": "reopened",
+      "quantity": "datum_identifier",
+      "unit": "text",
+      "expected": {
+        "value": "A"
+      },
+      "comparison": "exact",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:datum-target/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:symbols:datum-target",
+      "observation_id": "normalised-reopened-hole_diameter",
+      "phase": "reopened",
+      "quantity": "hole_diameter",
+      "unit": "mm",
+      "expected": {
+        "value": 8
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:datum-target/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:symbols:datum-target",
+      "observation_id": "normalised-reopened-source_body_count_difference",
+      "phase": "reopened",
+      "quantity": "source_body_count_difference",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:datum-target/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:symbols:datum-target",
+      "observation_id": "normalised-reopened-source_volume_difference",
+      "phase": "reopened",
+      "quantity": "source_volume_difference",
+      "unit": "mm^3",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.1,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:datum-target/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:symbols:datum-target",
+      "observation_id": "normalised-reopened-source_center_of_mass_difference",
+      "phase": "reopened",
+      "quantity": "source_center_of_mass_difference",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:datum-target/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:symbols:datum-target",
+      "observation_id": "normalised-reopened-source_symbol_reference_mismatch_count",
+      "phase": "reopened",
+      "quantity": "source_symbol_reference_mismatch_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:datum-target/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:symbols:datum-target",
+      "observation_id": "normalised-edited-target_number",
+      "phase": "edited",
+      "quantity": "target_number",
+      "unit": "count",
+      "expected": {
+        "value": 17
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:datum-target/driving_edit/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:symbols:datum-target",
+      "observation_id": "normalised-edited-datum_identifier",
+      "phase": "edited",
+      "quantity": "datum_identifier",
+      "unit": "text",
+      "expected": {
+        "value": "A"
+      },
+      "comparison": "exact",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:datum-target/driving_edit/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:symbols:datum-target",
+      "observation_id": "normalised-edited-hole_diameter",
+      "phase": "edited",
+      "quantity": "hole_diameter",
+      "unit": "mm",
+      "expected": {
+        "value": 10
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:datum-target/driving_edit/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:symbols:datum-target",
+      "observation_id": "normalised-recomputed-target_number",
+      "phase": "recomputed",
+      "quantity": "target_number",
+      "unit": "count",
+      "expected": {
+        "value": 17
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:datum-target/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:symbols:datum-target",
+      "observation_id": "normalised-recomputed-datum_identifier",
+      "phase": "recomputed",
+      "quantity": "datum_identifier",
+      "unit": "text",
+      "expected": {
+        "value": "A"
+      },
+      "comparison": "exact",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:datum-target/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:symbols:datum-target",
+      "observation_id": "normalised-recomputed-hole_diameter",
+      "phase": "recomputed",
+      "quantity": "hole_diameter",
+      "unit": "mm",
+      "expected": {
+        "value": 10
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:datum-target/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:symbols:datum-target",
+      "observation_id": "normalised-recomputed-source_body_count_difference",
+      "phase": "recomputed",
+      "quantity": "source_body_count_difference",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:datum-target/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:symbols:datum-target",
+      "observation_id": "normalised-recomputed-source_volume_difference",
+      "phase": "recomputed",
+      "quantity": "source_volume_difference",
+      "unit": "mm^3",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.1,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:datum-target/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:symbols:datum-target",
+      "observation_id": "normalised-recomputed-source_center_of_mass_difference",
+      "phase": "recomputed",
+      "quantity": "source_center_of_mass_difference",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:datum-target/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:symbols:datum-target",
+      "observation_id": "normalised-recomputed-source_symbol_reference_mismatch_count",
+      "phase": "recomputed",
+      "quantity": "source_symbol_reference_mismatch_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:datum-target/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:symbols:datum-target",
+      "observation_id": "normalised-restored-target_number",
+      "phase": "restored",
+      "quantity": "target_number",
+      "unit": "count",
+      "expected": {
+        "expression": "target_number"
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:datum-target/restore/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:symbols:datum-target",
+      "observation_id": "normalised-restored-datum_identifier",
+      "phase": "restored",
+      "quantity": "datum_identifier",
+      "unit": "text",
+      "expected": {
+        "value": "A"
+      },
+      "comparison": "exact",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:datum-target/restore/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:symbols:datum-target",
+      "observation_id": "normalised-restored-hole_diameter",
+      "phase": "restored",
+      "quantity": "hole_diameter",
+      "unit": "mm",
+      "expected": {
+        "value": 8
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:datum-target/restore/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:symbols:datum-target",
+      "observation_id": "normalised-restored-source_body_count_difference",
+      "phase": "restored",
+      "quantity": "source_body_count_difference",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:datum-target/restore/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:symbols:datum-target",
+      "observation_id": "normalised-restored-source_volume_difference",
+      "phase": "restored",
+      "quantity": "source_volume_difference",
+      "unit": "mm^3",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.1,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:datum-target/restore/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:symbols:datum-target",
+      "observation_id": "normalised-restored-source_center_of_mass_difference",
+      "phase": "restored",
+      "quantity": "source_center_of_mass_difference",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:datum-target/restore/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:symbols:datum-target",
+      "observation_id": "normalised-restored-source_symbol_reference_mismatch_count",
+      "phase": "restored",
+      "quantity": "source_symbol_reference_mismatch_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:datum-target/restore/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:symbols:surface-finish",
+      "observation_id": "normalised-saved-roughness_ra",
+      "phase": "saved",
+      "quantity": "roughness_ra",
+      "unit": "µm",
+      "expected": {
+        "expression": "roughness_ra"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:surface-finish/saved_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:symbols:surface-finish",
+      "observation_id": "normalised-saved-hole_diameter",
+      "phase": "saved",
+      "quantity": "hole_diameter",
+      "unit": "mm",
+      "expected": {
+        "value": 8
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:surface-finish/saved_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:symbols:surface-finish",
+      "observation_id": "normalised-saved-source_body_count_difference",
+      "phase": "saved",
+      "quantity": "source_body_count_difference",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:surface-finish/saved_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:symbols:surface-finish",
+      "observation_id": "normalised-saved-source_volume_difference",
+      "phase": "saved",
+      "quantity": "source_volume_difference",
+      "unit": "mm^3",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.1,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:surface-finish/saved_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:symbols:surface-finish",
+      "observation_id": "normalised-saved-source_center_of_mass_difference",
+      "phase": "saved",
+      "quantity": "source_center_of_mass_difference",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:surface-finish/saved_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:symbols:surface-finish",
+      "observation_id": "normalised-saved-source_symbol_reference_mismatch_count",
+      "phase": "saved",
+      "quantity": "source_symbol_reference_mismatch_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:surface-finish/saved_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:symbols:surface-finish",
+      "observation_id": "normalised-reopened-roughness_ra",
+      "phase": "reopened",
+      "quantity": "roughness_ra",
+      "unit": "µm",
+      "expected": {
+        "expression": "roughness_ra"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:surface-finish/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:symbols:surface-finish",
+      "observation_id": "normalised-reopened-hole_diameter",
+      "phase": "reopened",
+      "quantity": "hole_diameter",
+      "unit": "mm",
+      "expected": {
+        "value": 8
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:surface-finish/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:symbols:surface-finish",
+      "observation_id": "normalised-reopened-source_body_count_difference",
+      "phase": "reopened",
+      "quantity": "source_body_count_difference",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:surface-finish/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:symbols:surface-finish",
+      "observation_id": "normalised-reopened-source_volume_difference",
+      "phase": "reopened",
+      "quantity": "source_volume_difference",
+      "unit": "mm^3",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.1,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:surface-finish/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:symbols:surface-finish",
+      "observation_id": "normalised-reopened-source_center_of_mass_difference",
+      "phase": "reopened",
+      "quantity": "source_center_of_mass_difference",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:surface-finish/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:symbols:surface-finish",
+      "observation_id": "normalised-reopened-source_symbol_reference_mismatch_count",
+      "phase": "reopened",
+      "quantity": "source_symbol_reference_mismatch_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:surface-finish/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:symbols:surface-finish",
+      "observation_id": "normalised-edited-roughness_ra",
+      "phase": "edited",
+      "quantity": "roughness_ra",
+      "unit": "µm",
+      "expected": {
+        "value": 8.1
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:surface-finish/driving_edit/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:symbols:surface-finish",
+      "observation_id": "normalised-edited-hole_diameter",
+      "phase": "edited",
+      "quantity": "hole_diameter",
+      "unit": "mm",
+      "expected": {
+        "value": 10
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:surface-finish/driving_edit/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:symbols:surface-finish",
+      "observation_id": "normalised-recomputed-roughness_ra",
+      "phase": "recomputed",
+      "quantity": "roughness_ra",
+      "unit": "µm",
+      "expected": {
+        "value": 8.1
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:surface-finish/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:symbols:surface-finish",
+      "observation_id": "normalised-recomputed-hole_diameter",
+      "phase": "recomputed",
+      "quantity": "hole_diameter",
+      "unit": "mm",
+      "expected": {
+        "value": 10
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:surface-finish/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:symbols:surface-finish",
+      "observation_id": "normalised-recomputed-source_body_count_difference",
+      "phase": "recomputed",
+      "quantity": "source_body_count_difference",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:surface-finish/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:symbols:surface-finish",
+      "observation_id": "normalised-recomputed-source_volume_difference",
+      "phase": "recomputed",
+      "quantity": "source_volume_difference",
+      "unit": "mm^3",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.1,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:surface-finish/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:symbols:surface-finish",
+      "observation_id": "normalised-recomputed-source_center_of_mass_difference",
+      "phase": "recomputed",
+      "quantity": "source_center_of_mass_difference",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:surface-finish/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:symbols:surface-finish",
+      "observation_id": "normalised-recomputed-source_symbol_reference_mismatch_count",
+      "phase": "recomputed",
+      "quantity": "source_symbol_reference_mismatch_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:surface-finish/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:symbols:surface-finish",
+      "observation_id": "normalised-restored-roughness_ra",
+      "phase": "restored",
+      "quantity": "roughness_ra",
+      "unit": "µm",
+      "expected": {
+        "expression": "roughness_ra"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:surface-finish/restore/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:symbols:surface-finish",
+      "observation_id": "normalised-restored-hole_diameter",
+      "phase": "restored",
+      "quantity": "hole_diameter",
+      "unit": "mm",
+      "expected": {
+        "value": 8
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:surface-finish/restore/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:symbols:surface-finish",
+      "observation_id": "normalised-restored-source_body_count_difference",
+      "phase": "restored",
+      "quantity": "source_body_count_difference",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:surface-finish/restore/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:symbols:surface-finish",
+      "observation_id": "normalised-restored-source_volume_difference",
+      "phase": "restored",
+      "quantity": "source_volume_difference",
+      "unit": "mm^3",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.1,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:surface-finish/restore/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:symbols:surface-finish",
+      "observation_id": "normalised-restored-source_center_of_mass_difference",
+      "phase": "restored",
+      "quantity": "source_center_of_mass_difference",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:surface-finish/restore/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:symbols:surface-finish",
+      "observation_id": "normalised-restored-source_symbol_reference_mismatch_count",
+      "phase": "restored",
+      "quantity": "source_symbol_reference_mismatch_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:surface-finish/restore/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:symbols:weld-symbol",
+      "observation_id": "normalised-saved-fillet_leg",
+      "phase": "saved",
+      "quantity": "fillet_leg",
+      "unit": "mm",
+      "expected": {
+        "expression": "fillet_leg"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:weld-symbol/saved_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:symbols:weld-symbol",
+      "observation_id": "normalised-saved-joint_plate_length",
+      "phase": "saved",
+      "quantity": "joint_plate_length",
+      "unit": "mm",
+      "expected": {
+        "value": 50
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:weld-symbol/saved_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:symbols:weld-symbol",
+      "observation_id": "normalised-saved-source_body_count_difference",
+      "phase": "saved",
+      "quantity": "source_body_count_difference",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:weld-symbol/saved_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:symbols:weld-symbol",
+      "observation_id": "normalised-saved-source_volume_difference",
+      "phase": "saved",
+      "quantity": "source_volume_difference",
+      "unit": "mm^3",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.1,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:weld-symbol/saved_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:symbols:weld-symbol",
+      "observation_id": "normalised-saved-source_center_of_mass_difference",
+      "phase": "saved",
+      "quantity": "source_center_of_mass_difference",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:weld-symbol/saved_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:symbols:weld-symbol",
+      "observation_id": "normalised-saved-source_symbol_reference_mismatch_count",
+      "phase": "saved",
+      "quantity": "source_symbol_reference_mismatch_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:weld-symbol/saved_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:symbols:weld-symbol",
+      "observation_id": "normalised-reopened-fillet_leg",
+      "phase": "reopened",
+      "quantity": "fillet_leg",
+      "unit": "mm",
+      "expected": {
+        "expression": "fillet_leg"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:weld-symbol/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:symbols:weld-symbol",
+      "observation_id": "normalised-reopened-joint_plate_length",
+      "phase": "reopened",
+      "quantity": "joint_plate_length",
+      "unit": "mm",
+      "expected": {
+        "value": 50
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:weld-symbol/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:symbols:weld-symbol",
+      "observation_id": "normalised-reopened-source_body_count_difference",
+      "phase": "reopened",
+      "quantity": "source_body_count_difference",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:weld-symbol/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:symbols:weld-symbol",
+      "observation_id": "normalised-reopened-source_volume_difference",
+      "phase": "reopened",
+      "quantity": "source_volume_difference",
+      "unit": "mm^3",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.1,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:weld-symbol/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:symbols:weld-symbol",
+      "observation_id": "normalised-reopened-source_center_of_mass_difference",
+      "phase": "reopened",
+      "quantity": "source_center_of_mass_difference",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:weld-symbol/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:symbols:weld-symbol",
+      "observation_id": "normalised-reopened-source_symbol_reference_mismatch_count",
+      "phase": "reopened",
+      "quantity": "source_symbol_reference_mismatch_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:weld-symbol/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:symbols:weld-symbol",
+      "observation_id": "normalised-edited-fillet_leg",
+      "phase": "edited",
+      "quantity": "fillet_leg",
+      "unit": "mm",
+      "expected": {
+        "value": 13
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:weld-symbol/driving_edit/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:symbols:weld-symbol",
+      "observation_id": "normalised-edited-joint_plate_length",
+      "phase": "edited",
+      "quantity": "joint_plate_length",
+      "unit": "mm",
+      "expected": {
+        "value": 55
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:weld-symbol/driving_edit/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:symbols:weld-symbol",
+      "observation_id": "normalised-recomputed-fillet_leg",
+      "phase": "recomputed",
+      "quantity": "fillet_leg",
+      "unit": "mm",
+      "expected": {
+        "value": 13
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:weld-symbol/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:symbols:weld-symbol",
+      "observation_id": "normalised-recomputed-joint_plate_length",
+      "phase": "recomputed",
+      "quantity": "joint_plate_length",
+      "unit": "mm",
+      "expected": {
+        "value": 55
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:weld-symbol/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:symbols:weld-symbol",
+      "observation_id": "normalised-recomputed-source_body_count_difference",
+      "phase": "recomputed",
+      "quantity": "source_body_count_difference",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:weld-symbol/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:symbols:weld-symbol",
+      "observation_id": "normalised-recomputed-source_volume_difference",
+      "phase": "recomputed",
+      "quantity": "source_volume_difference",
+      "unit": "mm^3",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.1,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:weld-symbol/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:symbols:weld-symbol",
+      "observation_id": "normalised-recomputed-source_center_of_mass_difference",
+      "phase": "recomputed",
+      "quantity": "source_center_of_mass_difference",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:weld-symbol/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:symbols:weld-symbol",
+      "observation_id": "normalised-recomputed-source_symbol_reference_mismatch_count",
+      "phase": "recomputed",
+      "quantity": "source_symbol_reference_mismatch_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:weld-symbol/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:symbols:weld-symbol",
+      "observation_id": "normalised-restored-fillet_leg",
+      "phase": "restored",
+      "quantity": "fillet_leg",
+      "unit": "mm",
+      "expected": {
+        "expression": "fillet_leg"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:weld-symbol/restore/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:symbols:weld-symbol",
+      "observation_id": "normalised-restored-joint_plate_length",
+      "phase": "restored",
+      "quantity": "joint_plate_length",
+      "unit": "mm",
+      "expected": {
+        "value": 50
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:weld-symbol/restore/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:symbols:weld-symbol",
+      "observation_id": "normalised-restored-source_body_count_difference",
+      "phase": "restored",
+      "quantity": "source_body_count_difference",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:weld-symbol/restore/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:symbols:weld-symbol",
+      "observation_id": "normalised-restored-source_volume_difference",
+      "phase": "restored",
+      "quantity": "source_volume_difference",
+      "unit": "mm^3",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.1,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:weld-symbol/restore/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:symbols:weld-symbol",
+      "observation_id": "normalised-restored-source_center_of_mass_difference",
+      "phase": "restored",
+      "quantity": "source_center_of_mass_difference",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:weld-symbol/restore/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:symbols:weld-symbol",
+      "observation_id": "normalised-restored-source_symbol_reference_mismatch_count",
+      "phase": "restored",
+      "quantity": "source_symbol_reference_mismatch_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:weld-symbol/restore/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:symbols:area-hatch",
+      "observation_id": "normalised-saved-hatch_angle",
+      "phase": "saved",
+      "quantity": "hatch_angle",
+      "unit": "degree",
+      "expected": {
+        "expression": "hatch_angle"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.1,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:area-hatch/saved_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:symbols:area-hatch",
+      "observation_id": "normalised-saved-hole_diameter",
+      "phase": "saved",
+      "quantity": "hole_diameter",
+      "unit": "mm",
+      "expected": {
+        "value": 8
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:area-hatch/saved_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:symbols:area-hatch",
+      "observation_id": "normalised-saved-source_body_count_difference",
+      "phase": "saved",
+      "quantity": "source_body_count_difference",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:area-hatch/saved_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:symbols:area-hatch",
+      "observation_id": "normalised-saved-source_volume_difference",
+      "phase": "saved",
+      "quantity": "source_volume_difference",
+      "unit": "mm^3",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.1,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:area-hatch/saved_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:symbols:area-hatch",
+      "observation_id": "normalised-saved-source_center_of_mass_difference",
+      "phase": "saved",
+      "quantity": "source_center_of_mass_difference",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:area-hatch/saved_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:symbols:area-hatch",
+      "observation_id": "normalised-saved-source_symbol_reference_mismatch_count",
+      "phase": "saved",
+      "quantity": "source_symbol_reference_mismatch_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:area-hatch/saved_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:symbols:area-hatch",
+      "observation_id": "normalised-reopened-hatch_angle",
+      "phase": "reopened",
+      "quantity": "hatch_angle",
+      "unit": "degree",
+      "expected": {
+        "expression": "hatch_angle"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.1,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:area-hatch/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:symbols:area-hatch",
+      "observation_id": "normalised-reopened-hole_diameter",
+      "phase": "reopened",
+      "quantity": "hole_diameter",
+      "unit": "mm",
+      "expected": {
+        "value": 8
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:area-hatch/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:symbols:area-hatch",
+      "observation_id": "normalised-reopened-source_body_count_difference",
+      "phase": "reopened",
+      "quantity": "source_body_count_difference",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:area-hatch/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:symbols:area-hatch",
+      "observation_id": "normalised-reopened-source_volume_difference",
+      "phase": "reopened",
+      "quantity": "source_volume_difference",
+      "unit": "mm^3",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.1,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:area-hatch/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:symbols:area-hatch",
+      "observation_id": "normalised-reopened-source_center_of_mass_difference",
+      "phase": "reopened",
+      "quantity": "source_center_of_mass_difference",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:area-hatch/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:symbols:area-hatch",
+      "observation_id": "normalised-reopened-source_symbol_reference_mismatch_count",
+      "phase": "reopened",
+      "quantity": "source_symbol_reference_mismatch_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:area-hatch/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:symbols:area-hatch",
+      "observation_id": "normalised-edited-hatch_angle",
+      "phase": "edited",
+      "quantity": "hatch_angle",
+      "unit": "degree",
+      "expected": {
+        "value": 117
+      },
+      "comparison": "absolute",
+      "tolerance": 0.1,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:area-hatch/driving_edit/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:symbols:area-hatch",
+      "observation_id": "normalised-edited-hole_diameter",
+      "phase": "edited",
+      "quantity": "hole_diameter",
+      "unit": "mm",
+      "expected": {
+        "value": 10
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:area-hatch/driving_edit/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:symbols:area-hatch",
+      "observation_id": "normalised-recomputed-hatch_angle",
+      "phase": "recomputed",
+      "quantity": "hatch_angle",
+      "unit": "degree",
+      "expected": {
+        "value": 117
+      },
+      "comparison": "absolute",
+      "tolerance": 0.1,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:area-hatch/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:symbols:area-hatch",
+      "observation_id": "normalised-recomputed-hole_diameter",
+      "phase": "recomputed",
+      "quantity": "hole_diameter",
+      "unit": "mm",
+      "expected": {
+        "value": 10
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:area-hatch/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:symbols:area-hatch",
+      "observation_id": "normalised-recomputed-source_body_count_difference",
+      "phase": "recomputed",
+      "quantity": "source_body_count_difference",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:area-hatch/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:symbols:area-hatch",
+      "observation_id": "normalised-recomputed-source_volume_difference",
+      "phase": "recomputed",
+      "quantity": "source_volume_difference",
+      "unit": "mm^3",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.1,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:area-hatch/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:symbols:area-hatch",
+      "observation_id": "normalised-recomputed-source_center_of_mass_difference",
+      "phase": "recomputed",
+      "quantity": "source_center_of_mass_difference",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:area-hatch/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:symbols:area-hatch",
+      "observation_id": "normalised-recomputed-source_symbol_reference_mismatch_count",
+      "phase": "recomputed",
+      "quantity": "source_symbol_reference_mismatch_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:area-hatch/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:symbols:area-hatch",
+      "observation_id": "normalised-restored-hatch_angle",
+      "phase": "restored",
+      "quantity": "hatch_angle",
+      "unit": "degree",
+      "expected": {
+        "expression": "hatch_angle"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.1,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:area-hatch/restore/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:symbols:area-hatch",
+      "observation_id": "normalised-restored-hole_diameter",
+      "phase": "restored",
+      "quantity": "hole_diameter",
+      "unit": "mm",
+      "expected": {
+        "value": 8
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:area-hatch/restore/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:symbols:area-hatch",
+      "observation_id": "normalised-restored-source_body_count_difference",
+      "phase": "restored",
+      "quantity": "source_body_count_difference",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:area-hatch/restore/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:symbols:area-hatch",
+      "observation_id": "normalised-restored-source_volume_difference",
+      "phase": "restored",
+      "quantity": "source_volume_difference",
+      "unit": "mm^3",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.1,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:area-hatch/restore/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:symbols:area-hatch",
+      "observation_id": "normalised-restored-source_center_of_mass_difference",
+      "phase": "restored",
+      "quantity": "source_center_of_mass_difference",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:area-hatch/restore/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:symbols:area-hatch",
+      "observation_id": "normalised-restored-source_symbol_reference_mismatch_count",
+      "phase": "restored",
+      "quantity": "source_symbol_reference_mismatch_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:area-hatch/restore/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:symbols:revision-cloud",
+      "observation_id": "normalised-saved-cloud_width",
+      "phase": "saved",
+      "quantity": "cloud_width",
+      "unit": "mm",
+      "expected": {
+        "expression": "cloud_width"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.05,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:revision-cloud/saved_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:symbols:revision-cloud",
+      "observation_id": "normalised-saved-cloud_rectangle_height",
+      "phase": "saved",
+      "quantity": "cloud_rectangle_height",
+      "unit": "mm",
+      "expected": {
+        "value": 30
+      },
+      "comparison": "absolute",
+      "tolerance": 0.05,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:revision-cloud/saved_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:symbols:revision-cloud",
+      "observation_id": "normalised-saved-cloud_rectangle_origin",
+      "phase": "saved",
+      "quantity": "cloud_rectangle_origin",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          30,
+          100
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.05,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:revision-cloud/saved_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:symbols:revision-cloud",
+      "observation_id": "normalised-saved-cloud_closure_gap",
+      "phase": "saved",
+      "quantity": "cloud_closure_gap",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.05,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:revision-cloud/saved_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:symbols:revision-cloud",
+      "observation_id": "normalised-saved-hole_diameter",
+      "phase": "saved",
+      "quantity": "hole_diameter",
+      "unit": "mm",
+      "expected": {
+        "value": 8
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:revision-cloud/saved_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:symbols:revision-cloud",
+      "observation_id": "normalised-saved-source_body_count_difference",
+      "phase": "saved",
+      "quantity": "source_body_count_difference",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:revision-cloud/saved_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:symbols:revision-cloud",
+      "observation_id": "normalised-saved-source_volume_difference",
+      "phase": "saved",
+      "quantity": "source_volume_difference",
+      "unit": "mm^3",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.1,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:revision-cloud/saved_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:symbols:revision-cloud",
+      "observation_id": "normalised-saved-source_center_of_mass_difference",
+      "phase": "saved",
+      "quantity": "source_center_of_mass_difference",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:revision-cloud/saved_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:symbols:revision-cloud",
+      "observation_id": "normalised-saved-source_symbol_reference_mismatch_count",
+      "phase": "saved",
+      "quantity": "source_symbol_reference_mismatch_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:revision-cloud/saved_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:symbols:revision-cloud",
+      "observation_id": "normalised-reopened-cloud_width",
+      "phase": "reopened",
+      "quantity": "cloud_width",
+      "unit": "mm",
+      "expected": {
+        "expression": "cloud_width"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.05,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:revision-cloud/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:symbols:revision-cloud",
+      "observation_id": "normalised-reopened-cloud_rectangle_height",
+      "phase": "reopened",
+      "quantity": "cloud_rectangle_height",
+      "unit": "mm",
+      "expected": {
+        "value": 30
+      },
+      "comparison": "absolute",
+      "tolerance": 0.05,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:revision-cloud/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:symbols:revision-cloud",
+      "observation_id": "normalised-reopened-cloud_rectangle_origin",
+      "phase": "reopened",
+      "quantity": "cloud_rectangle_origin",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          30,
+          100
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.05,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:revision-cloud/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:symbols:revision-cloud",
+      "observation_id": "normalised-reopened-cloud_closure_gap",
+      "phase": "reopened",
+      "quantity": "cloud_closure_gap",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.05,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:revision-cloud/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:symbols:revision-cloud",
+      "observation_id": "normalised-reopened-hole_diameter",
+      "phase": "reopened",
+      "quantity": "hole_diameter",
+      "unit": "mm",
+      "expected": {
+        "value": 8
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:revision-cloud/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:symbols:revision-cloud",
+      "observation_id": "normalised-reopened-source_body_count_difference",
+      "phase": "reopened",
+      "quantity": "source_body_count_difference",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:revision-cloud/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:symbols:revision-cloud",
+      "observation_id": "normalised-reopened-source_volume_difference",
+      "phase": "reopened",
+      "quantity": "source_volume_difference",
+      "unit": "mm^3",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.1,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:revision-cloud/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:symbols:revision-cloud",
+      "observation_id": "normalised-reopened-source_center_of_mass_difference",
+      "phase": "reopened",
+      "quantity": "source_center_of_mass_difference",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:revision-cloud/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:symbols:revision-cloud",
+      "observation_id": "normalised-reopened-source_symbol_reference_mismatch_count",
+      "phase": "reopened",
+      "quantity": "source_symbol_reference_mismatch_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:revision-cloud/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:symbols:revision-cloud",
+      "observation_id": "normalised-edited-cloud_width",
+      "phase": "edited",
+      "quantity": "cloud_width",
+      "unit": "mm",
+      "expected": {
+        "value": 101
+      },
+      "comparison": "absolute",
+      "tolerance": 0.05,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:revision-cloud/driving_edit/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:symbols:revision-cloud",
+      "observation_id": "normalised-edited-cloud_rectangle_height",
+      "phase": "edited",
+      "quantity": "cloud_rectangle_height",
+      "unit": "mm",
+      "expected": {
+        "value": 30
+      },
+      "comparison": "absolute",
+      "tolerance": 0.05,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:revision-cloud/driving_edit/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:symbols:revision-cloud",
+      "observation_id": "normalised-edited-cloud_rectangle_origin",
+      "phase": "edited",
+      "quantity": "cloud_rectangle_origin",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          30,
+          100
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.05,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:revision-cloud/driving_edit/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:symbols:revision-cloud",
+      "observation_id": "normalised-edited-cloud_closure_gap",
+      "phase": "edited",
+      "quantity": "cloud_closure_gap",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.05,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:revision-cloud/driving_edit/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:symbols:revision-cloud",
+      "observation_id": "normalised-edited-hole_diameter",
+      "phase": "edited",
+      "quantity": "hole_diameter",
+      "unit": "mm",
+      "expected": {
+        "value": 10
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:revision-cloud/driving_edit/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:symbols:revision-cloud",
+      "observation_id": "normalised-recomputed-cloud_width",
+      "phase": "recomputed",
+      "quantity": "cloud_width",
+      "unit": "mm",
+      "expected": {
+        "value": 101
+      },
+      "comparison": "absolute",
+      "tolerance": 0.05,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:revision-cloud/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:symbols:revision-cloud",
+      "observation_id": "normalised-recomputed-cloud_rectangle_height",
+      "phase": "recomputed",
+      "quantity": "cloud_rectangle_height",
+      "unit": "mm",
+      "expected": {
+        "value": 30
+      },
+      "comparison": "absolute",
+      "tolerance": 0.05,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:revision-cloud/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:symbols:revision-cloud",
+      "observation_id": "normalised-recomputed-cloud_rectangle_origin",
+      "phase": "recomputed",
+      "quantity": "cloud_rectangle_origin",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          30,
+          100
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.05,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:revision-cloud/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:symbols:revision-cloud",
+      "observation_id": "normalised-recomputed-cloud_closure_gap",
+      "phase": "recomputed",
+      "quantity": "cloud_closure_gap",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.05,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:revision-cloud/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:symbols:revision-cloud",
+      "observation_id": "normalised-recomputed-hole_diameter",
+      "phase": "recomputed",
+      "quantity": "hole_diameter",
+      "unit": "mm",
+      "expected": {
+        "value": 10
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:revision-cloud/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:symbols:revision-cloud",
+      "observation_id": "normalised-recomputed-source_body_count_difference",
+      "phase": "recomputed",
+      "quantity": "source_body_count_difference",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:revision-cloud/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:symbols:revision-cloud",
+      "observation_id": "normalised-recomputed-source_volume_difference",
+      "phase": "recomputed",
+      "quantity": "source_volume_difference",
+      "unit": "mm^3",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.1,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:revision-cloud/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:symbols:revision-cloud",
+      "observation_id": "normalised-recomputed-source_center_of_mass_difference",
+      "phase": "recomputed",
+      "quantity": "source_center_of_mass_difference",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:revision-cloud/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:symbols:revision-cloud",
+      "observation_id": "normalised-recomputed-source_symbol_reference_mismatch_count",
+      "phase": "recomputed",
+      "quantity": "source_symbol_reference_mismatch_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:revision-cloud/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:symbols:revision-cloud",
+      "observation_id": "normalised-restored-cloud_width",
+      "phase": "restored",
+      "quantity": "cloud_width",
+      "unit": "mm",
+      "expected": {
+        "expression": "cloud_width"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.05,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:revision-cloud/restore/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:symbols:revision-cloud",
+      "observation_id": "normalised-restored-cloud_rectangle_height",
+      "phase": "restored",
+      "quantity": "cloud_rectangle_height",
+      "unit": "mm",
+      "expected": {
+        "value": 30
+      },
+      "comparison": "absolute",
+      "tolerance": 0.05,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:revision-cloud/restore/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:symbols:revision-cloud",
+      "observation_id": "normalised-restored-cloud_rectangle_origin",
+      "phase": "restored",
+      "quantity": "cloud_rectangle_origin",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          30,
+          100
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.05,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:revision-cloud/restore/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:symbols:revision-cloud",
+      "observation_id": "normalised-restored-cloud_closure_gap",
+      "phase": "restored",
+      "quantity": "cloud_closure_gap",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.05,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:revision-cloud/restore/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:symbols:revision-cloud",
+      "observation_id": "normalised-restored-hole_diameter",
+      "phase": "restored",
+      "quantity": "hole_diameter",
+      "unit": "mm",
+      "expected": {
+        "value": 8
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:revision-cloud/restore/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:symbols:revision-cloud",
+      "observation_id": "normalised-restored-source_body_count_difference",
+      "phase": "restored",
+      "quantity": "source_body_count_difference",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:revision-cloud/restore/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:symbols:revision-cloud",
+      "observation_id": "normalised-restored-source_volume_difference",
+      "phase": "restored",
+      "quantity": "source_volume_difference",
+      "unit": "mm^3",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.1,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:revision-cloud/restore/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:symbols:revision-cloud",
+      "observation_id": "normalised-restored-source_center_of_mass_difference",
+      "phase": "restored",
+      "quantity": "source_center_of_mass_difference",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:revision-cloud/restore/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:symbols:revision-cloud",
+      "observation_id": "normalised-restored-source_symbol_reference_mismatch_count",
+      "phase": "restored",
+      "quantity": "source_symbol_reference_mismatch_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:revision-cloud/restore/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:symbols:dowel-symbol",
+      "observation_id": "normalised-saved-hole_diameter",
+      "phase": "saved",
+      "quantity": "hole_diameter",
+      "unit": "mm",
+      "expected": {
+        "expression": "hole_diameter"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:dowel-symbol/saved_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:symbols:dowel-symbol",
+      "observation_id": "normalised-saved-source_body_count_difference",
+      "phase": "saved",
+      "quantity": "source_body_count_difference",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:dowel-symbol/saved_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:symbols:dowel-symbol",
+      "observation_id": "normalised-saved-source_volume_difference",
+      "phase": "saved",
+      "quantity": "source_volume_difference",
+      "unit": "mm^3",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.1,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:dowel-symbol/saved_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:symbols:dowel-symbol",
+      "observation_id": "normalised-saved-source_center_of_mass_difference",
+      "phase": "saved",
+      "quantity": "source_center_of_mass_difference",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:dowel-symbol/saved_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:symbols:dowel-symbol",
+      "observation_id": "normalised-saved-source_symbol_reference_mismatch_count",
+      "phase": "saved",
+      "quantity": "source_symbol_reference_mismatch_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:dowel-symbol/saved_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:symbols:dowel-symbol",
+      "observation_id": "normalised-reopened-hole_diameter",
+      "phase": "reopened",
+      "quantity": "hole_diameter",
+      "unit": "mm",
+      "expected": {
+        "expression": "hole_diameter"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:dowel-symbol/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:symbols:dowel-symbol",
+      "observation_id": "normalised-reopened-source_body_count_difference",
+      "phase": "reopened",
+      "quantity": "source_body_count_difference",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:dowel-symbol/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:symbols:dowel-symbol",
+      "observation_id": "normalised-reopened-source_volume_difference",
+      "phase": "reopened",
+      "quantity": "source_volume_difference",
+      "unit": "mm^3",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.1,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:dowel-symbol/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:symbols:dowel-symbol",
+      "observation_id": "normalised-reopened-source_center_of_mass_difference",
+      "phase": "reopened",
+      "quantity": "source_center_of_mass_difference",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:dowel-symbol/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:symbols:dowel-symbol",
+      "observation_id": "normalised-reopened-source_symbol_reference_mismatch_count",
+      "phase": "reopened",
+      "quantity": "source_symbol_reference_mismatch_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:dowel-symbol/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:symbols:dowel-symbol",
+      "observation_id": "normalised-edited-hole_diameter",
+      "phase": "edited",
+      "quantity": "hole_diameter",
+      "unit": "mm",
+      "expected": {
+        "value": 18
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:dowel-symbol/driving_edit/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:symbols:dowel-symbol",
+      "observation_id": "normalised-recomputed-hole_diameter",
+      "phase": "recomputed",
+      "quantity": "hole_diameter",
+      "unit": "mm",
+      "expected": {
+        "value": 18
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:dowel-symbol/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:symbols:dowel-symbol",
+      "observation_id": "normalised-recomputed-source_body_count_difference",
+      "phase": "recomputed",
+      "quantity": "source_body_count_difference",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:dowel-symbol/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:symbols:dowel-symbol",
+      "observation_id": "normalised-recomputed-source_volume_difference",
+      "phase": "recomputed",
+      "quantity": "source_volume_difference",
+      "unit": "mm^3",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.1,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:dowel-symbol/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:symbols:dowel-symbol",
+      "observation_id": "normalised-recomputed-source_center_of_mass_difference",
+      "phase": "recomputed",
+      "quantity": "source_center_of_mass_difference",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:dowel-symbol/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:symbols:dowel-symbol",
+      "observation_id": "normalised-recomputed-source_symbol_reference_mismatch_count",
+      "phase": "recomputed",
+      "quantity": "source_symbol_reference_mismatch_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:dowel-symbol/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:symbols:dowel-symbol",
+      "observation_id": "normalised-restored-hole_diameter",
+      "phase": "restored",
+      "quantity": "hole_diameter",
+      "unit": "mm",
+      "expected": {
+        "expression": "hole_diameter"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:dowel-symbol/restore/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:symbols:dowel-symbol",
+      "observation_id": "normalised-restored-source_body_count_difference",
+      "phase": "restored",
+      "quantity": "source_body_count_difference",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:dowel-symbol/restore/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:symbols:dowel-symbol",
+      "observation_id": "normalised-restored-source_volume_difference",
+      "phase": "restored",
+      "quantity": "source_volume_difference",
+      "unit": "mm^3",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.1,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:dowel-symbol/restore/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:symbols:dowel-symbol",
+      "observation_id": "normalised-restored-source_center_of_mass_difference",
+      "phase": "restored",
+      "quantity": "source_center_of_mass_difference",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:dowel-symbol/restore/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:symbols:dowel-symbol",
+      "observation_id": "normalised-restored-source_symbol_reference_mismatch_count",
+      "phase": "restored",
+      "quantity": "source_symbol_reference_mismatch_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:dowel-symbol/restore/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:symbols:location-label",
+      "observation_id": "normalised-saved-target_view_center",
+      "phase": "saved",
+      "quantity": "target_view_center",
+      "unit": "mm",
+      "expected": {
+        "expression": "[target_view_x,180]"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.05,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:location-label/saved_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:symbols:location-label",
+      "observation_id": "normalised-saved-hole_diameter",
+      "phase": "saved",
+      "quantity": "hole_diameter",
+      "unit": "mm",
+      "expected": {
+        "value": 8
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:location-label/saved_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:symbols:location-label",
+      "observation_id": "normalised-saved-source_body_count_difference",
+      "phase": "saved",
+      "quantity": "source_body_count_difference",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:location-label/saved_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:symbols:location-label",
+      "observation_id": "normalised-saved-source_volume_difference",
+      "phase": "saved",
+      "quantity": "source_volume_difference",
+      "unit": "mm^3",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.1,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:location-label/saved_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:symbols:location-label",
+      "observation_id": "normalised-saved-source_center_of_mass_difference",
+      "phase": "saved",
+      "quantity": "source_center_of_mass_difference",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:location-label/saved_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:symbols:location-label",
+      "observation_id": "normalised-saved-source_symbol_reference_mismatch_count",
+      "phase": "saved",
+      "quantity": "source_symbol_reference_mismatch_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:location-label/saved_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:symbols:location-label",
+      "observation_id": "normalised-reopened-target_view_center",
+      "phase": "reopened",
+      "quantity": "target_view_center",
+      "unit": "mm",
+      "expected": {
+        "expression": "[target_view_x,180]"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.05,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:location-label/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:symbols:location-label",
+      "observation_id": "normalised-reopened-hole_diameter",
+      "phase": "reopened",
+      "quantity": "hole_diameter",
+      "unit": "mm",
+      "expected": {
+        "value": 8
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:location-label/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:symbols:location-label",
+      "observation_id": "normalised-reopened-source_body_count_difference",
+      "phase": "reopened",
+      "quantity": "source_body_count_difference",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:location-label/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:symbols:location-label",
+      "observation_id": "normalised-reopened-source_volume_difference",
+      "phase": "reopened",
+      "quantity": "source_volume_difference",
+      "unit": "mm^3",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.1,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:location-label/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:symbols:location-label",
+      "observation_id": "normalised-reopened-source_center_of_mass_difference",
+      "phase": "reopened",
+      "quantity": "source_center_of_mass_difference",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:location-label/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:symbols:location-label",
+      "observation_id": "normalised-reopened-source_symbol_reference_mismatch_count",
+      "phase": "reopened",
+      "quantity": "source_symbol_reference_mismatch_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:location-label/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:symbols:location-label",
+      "observation_id": "normalised-edited-target_view_center",
+      "phase": "edited",
+      "quantity": "target_view_center",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          245,
+          180
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.05,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:location-label/driving_edit/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:symbols:location-label",
+      "observation_id": "normalised-edited-target_zone",
+      "phase": "edited",
+      "quantity": "target_zone",
+      "unit": "text",
+      "expected": {
+        "value": "B4"
+      },
+      "comparison": "exact",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:location-label/driving_edit/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:symbols:location-label",
+      "observation_id": "normalised-edited-hole_diameter",
+      "phase": "edited",
+      "quantity": "hole_diameter",
+      "unit": "mm",
+      "expected": {
+        "value": 10
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:location-label/driving_edit/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:symbols:location-label",
+      "observation_id": "normalised-recomputed-target_view_center",
+      "phase": "recomputed",
+      "quantity": "target_view_center",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          245,
+          180
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.05,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:location-label/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:symbols:location-label",
+      "observation_id": "normalised-recomputed-target_zone",
+      "phase": "recomputed",
+      "quantity": "target_zone",
+      "unit": "text",
+      "expected": {
+        "value": "B4"
+      },
+      "comparison": "exact",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:location-label/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:symbols:location-label",
+      "observation_id": "normalised-recomputed-hole_diameter",
+      "phase": "recomputed",
+      "quantity": "hole_diameter",
+      "unit": "mm",
+      "expected": {
+        "value": 10
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:location-label/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:symbols:location-label",
+      "observation_id": "normalised-recomputed-source_body_count_difference",
+      "phase": "recomputed",
+      "quantity": "source_body_count_difference",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:location-label/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:symbols:location-label",
+      "observation_id": "normalised-recomputed-source_volume_difference",
+      "phase": "recomputed",
+      "quantity": "source_volume_difference",
+      "unit": "mm^3",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.1,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:location-label/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:symbols:location-label",
+      "observation_id": "normalised-recomputed-source_center_of_mass_difference",
+      "phase": "recomputed",
+      "quantity": "source_center_of_mass_difference",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:location-label/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:symbols:location-label",
+      "observation_id": "normalised-recomputed-source_symbol_reference_mismatch_count",
+      "phase": "recomputed",
+      "quantity": "source_symbol_reference_mismatch_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:location-label/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:symbols:location-label",
+      "observation_id": "normalised-restored-target_view_center",
+      "phase": "restored",
+      "quantity": "target_view_center",
+      "unit": "mm",
+      "expected": {
+        "expression": "[target_view_x,180]"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.05,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:location-label/restore/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:symbols:location-label",
+      "observation_id": "normalised-restored-hole_diameter",
+      "phase": "restored",
+      "quantity": "hole_diameter",
+      "unit": "mm",
+      "expected": {
+        "value": 8
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:location-label/restore/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:symbols:location-label",
+      "observation_id": "normalised-restored-source_body_count_difference",
+      "phase": "restored",
+      "quantity": "source_body_count_difference",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:location-label/restore/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:symbols:location-label",
+      "observation_id": "normalised-restored-source_volume_difference",
+      "phase": "restored",
+      "quantity": "source_volume_difference",
+      "unit": "mm^3",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.1,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:location-label/restore/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:symbols:location-label",
+      "observation_id": "normalised-restored-source_center_of_mass_difference",
+      "phase": "restored",
+      "quantity": "source_center_of_mass_difference",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:location-label/restore/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:symbols:location-label",
+      "observation_id": "normalised-restored-source_symbol_reference_mismatch_count",
+      "phase": "restored",
+      "quantity": "source_symbol_reference_mismatch_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:location-label/restore/1"
+      },
+      "status": "unverified"
+    }
+  ],
+  "gaps": [
+    {
+      "scope_id": "family:symbols:geometric-tolerance",
+      "phase": "reopened",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:geometric-tolerance/reopened_observations/0"
+      },
+      "reasons": [
+        "Native-source identities, tree, references, diagnostics and measurements without fixed expected values need paired observations, which numeric expressions cannot represent."
+      ]
+    },
+    {
+      "scope_id": "family:symbols:geometric-tolerance",
+      "phase": "recomputed",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:geometric-tolerance/recompute/2"
+      },
+      "reasons": [
+        "The separate suppression probe requires observed native behavior and is not a healthy-state pass criterion."
+      ]
+    },
+    {
+      "scope_id": "family:symbols:geometric-tolerance",
+      "phase": "saved",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:geometric-tolerance/saved_observations/0"
+      },
+      "reasons": [
+        "Sheet placement and source-specific owners, styles and geometry require paired native observations; string controls and conditional zone lookup cannot be evaluated as numeric expressions."
+      ]
+    },
+    {
+      "scope_id": "family:symbols:datum-feature-symbol",
+      "phase": "reopened",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:datum-feature-symbol/reopened_observations/0"
+      },
+      "reasons": [
+        "Native-source identities, tree, references, diagnostics and measurements without fixed expected values need paired observations, which numeric expressions cannot represent."
+      ]
+    },
+    {
+      "scope_id": "family:symbols:datum-feature-symbol",
+      "phase": "recomputed",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:datum-feature-symbol/recompute/2"
+      },
+      "reasons": [
+        "The separate suppression probe requires observed native behavior and is not a healthy-state pass criterion."
+      ]
+    },
+    {
+      "scope_id": "family:symbols:datum-feature-symbol",
+      "phase": "saved",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:datum-feature-symbol/saved_observations/0"
+      },
+      "reasons": [
+        "Sheet placement and source-specific owners, styles and geometry require paired native observations; string controls and conditional zone lookup cannot be evaluated as numeric expressions."
+      ]
+    },
+    {
+      "scope_id": "family:symbols:datum-target",
+      "phase": "reopened",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:datum-target/reopened_observations/0"
+      },
+      "reasons": [
+        "Native-source identities, tree, references, diagnostics and measurements without fixed expected values need paired observations, which numeric expressions cannot represent."
+      ]
+    },
+    {
+      "scope_id": "family:symbols:datum-target",
+      "phase": "recomputed",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:datum-target/recompute/2"
+      },
+      "reasons": [
+        "The separate suppression probe requires observed native behavior and is not a healthy-state pass criterion."
+      ]
+    },
+    {
+      "scope_id": "family:symbols:datum-target",
+      "phase": "saved",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:datum-target/saved_observations/0"
+      },
+      "reasons": [
+        "Sheet placement and source-specific owners, styles and geometry require paired native observations; string controls and conditional zone lookup cannot be evaluated as numeric expressions."
+      ]
+    },
+    {
+      "scope_id": "family:symbols:surface-finish",
+      "phase": "reopened",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:surface-finish/reopened_observations/0"
+      },
+      "reasons": [
+        "Native-source identities, tree, references, diagnostics and measurements without fixed expected values need paired observations, which numeric expressions cannot represent."
+      ]
+    },
+    {
+      "scope_id": "family:symbols:surface-finish",
+      "phase": "recomputed",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:surface-finish/recompute/2"
+      },
+      "reasons": [
+        "The separate suppression probe requires observed native behavior and is not a healthy-state pass criterion."
+      ]
+    },
+    {
+      "scope_id": "family:symbols:surface-finish",
+      "phase": "saved",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:surface-finish/saved_observations/0"
+      },
+      "reasons": [
+        "Sheet placement and source-specific owners, styles and geometry require paired native observations; string controls and conditional zone lookup cannot be evaluated as numeric expressions."
+      ]
+    },
+    {
+      "scope_id": "family:symbols:weld-symbol",
+      "phase": "reopened",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:weld-symbol/reopened_observations/0"
+      },
+      "reasons": [
+        "Native-source identities, tree, references, diagnostics and measurements without fixed expected values need paired observations, which numeric expressions cannot represent."
+      ]
+    },
+    {
+      "scope_id": "family:symbols:weld-symbol",
+      "phase": "recomputed",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:weld-symbol/recompute/2"
+      },
+      "reasons": [
+        "The separate suppression probe requires observed native behavior and is not a healthy-state pass criterion."
+      ]
+    },
+    {
+      "scope_id": "family:symbols:weld-symbol",
+      "phase": "saved",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:weld-symbol/saved_observations/0"
+      },
+      "reasons": [
+        "Sheet placement and source-specific owners, styles and geometry require paired native observations; string controls and conditional zone lookup cannot be evaluated as numeric expressions."
+      ]
+    },
+    {
+      "scope_id": "family:symbols:area-hatch",
+      "phase": "reopened",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:area-hatch/reopened_observations/0"
+      },
+      "reasons": [
+        "Native-source identities, tree, references, diagnostics and measurements without fixed expected values need paired observations, which numeric expressions cannot represent."
+      ]
+    },
+    {
+      "scope_id": "family:symbols:area-hatch",
+      "phase": "recomputed",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:area-hatch/recompute/2"
+      },
+      "reasons": [
+        "The separate suppression probe requires observed native behavior and is not a healthy-state pass criterion."
+      ]
+    },
+    {
+      "scope_id": "family:symbols:area-hatch",
+      "phase": "saved",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:area-hatch/saved_observations/0"
+      },
+      "reasons": [
+        "Sheet placement and source-specific owners, styles and geometry require paired native observations; string controls and conditional zone lookup cannot be evaluated as numeric expressions."
+      ]
+    },
+    {
+      "scope_id": "family:symbols:revision-cloud",
+      "phase": "reopened",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:revision-cloud/reopened_observations/0"
+      },
+      "reasons": [
+        "Native-source identities, tree, references, diagnostics and measurements without fixed expected values need paired observations, which numeric expressions cannot represent."
+      ]
+    },
+    {
+      "scope_id": "family:symbols:revision-cloud",
+      "phase": "recomputed",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:revision-cloud/recompute/2"
+      },
+      "reasons": [
+        "The separate suppression probe requires observed native behavior and is not a healthy-state pass criterion."
+      ]
+    },
+    {
+      "scope_id": "family:symbols:revision-cloud",
+      "phase": "saved",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:revision-cloud/saved_observations/0"
+      },
+      "reasons": [
+        "Sheet placement and source-specific owners, styles and geometry require paired native observations; string controls and conditional zone lookup cannot be evaluated as numeric expressions."
+      ]
+    },
+    {
+      "scope_id": "family:symbols:dowel-symbol",
+      "phase": "reopened",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:dowel-symbol/reopened_observations/0"
+      },
+      "reasons": [
+        "Native-source identities, tree, references, diagnostics and measurements without fixed expected values need paired observations, which numeric expressions cannot represent."
+      ]
+    },
+    {
+      "scope_id": "family:symbols:dowel-symbol",
+      "phase": "recomputed",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:dowel-symbol/recompute/2"
+      },
+      "reasons": [
+        "The separate suppression probe requires observed native behavior and is not a healthy-state pass criterion."
+      ]
+    },
+    {
+      "scope_id": "family:symbols:dowel-symbol",
+      "phase": "saved",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:dowel-symbol/saved_observations/0"
+      },
+      "reasons": [
+        "Sheet placement and source-specific owners, styles and geometry require paired native observations; string controls and conditional zone lookup cannot be evaluated as numeric expressions."
+      ]
+    },
+    {
+      "scope_id": "family:symbols:location-label",
+      "phase": "reopened",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:location-label/reopened_observations/0"
+      },
+      "reasons": [
+        "Native-source identities, tree, references, diagnostics and measurements without fixed expected values need paired observations, which numeric expressions cannot represent."
+      ]
+    },
+    {
+      "scope_id": "family:symbols:location-label",
+      "phase": "recomputed",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:location-label/recompute/2"
+      },
+      "reasons": [
+        "The separate suppression probe requires observed native behavior and is not a healthy-state pass criterion."
+      ]
+    },
+    {
+      "scope_id": "family:symbols:location-label",
+      "phase": "saved",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/symbols.draft.json",
+        "pointer": "/family:symbols:location-label/saved_observations/0"
+      },
+      "reasons": [
+        "Sheet placement and source-specific owners, styles and geometry require paired native observations; string controls and conditional zone lookup cannot be evaluated as numeric expressions."
+      ]
+    }
+  ]
+}

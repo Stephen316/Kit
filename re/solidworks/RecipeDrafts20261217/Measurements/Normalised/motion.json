@@ -1,0 +1,5413 @@
+{
+  "draft": "re/solidworks/RecipeDrafts20261217/Drafts/motion.draft.json",
+  "source_hashes": {
+    "/family:motion:animation/saved_observations/0": "9db6b06e05abba1ada01a2fa53eef22bb52c5a277ccf9d03d267ebe40026705f",
+    "/family:motion:animation/reopened_observations/1": "cbee431457d1fb00b32213c35077e9425a44f4c16934db6b989c43c474caf04b",
+    "/family:motion:animation/recompute/0": "9114f888f6cd366736edacadba9ce16c59817c0d9d118040593c7619beace1fd",
+    "/family:motion:animation/restore/0": "c4416505e82364e0d51907d080e743022cc0a64934069153d0f8a36c2e125a4e",
+    "/family:motion:animation/driving_edit/1": "97348700f7894ec523751ae48730172aa7f1485ad49fe81beee04946ff30c4fe",
+    "/family:motion:basic-motion/saved_observations/0": "c2c81722c1db9dd9d42f41d6bff66d468516f03d61c9de4c20a8dc4bded75e02",
+    "/family:motion:basic-motion/reopened_observations/1": "a165ac4cbc4b80075bd91ad022ffc25d88a91cbb3575e786a901fb50210400a1",
+    "/family:motion:basic-motion/recompute/0": "375d72289c4dc0877859bee0ac0b91e103a265112f6075094f22bf2eb3cfdc4a",
+    "/family:motion:basic-motion/restore/0": "d1720451d9679136431b76dcd374c22095e35fee53261ccdbadb4691ddd4aae8",
+    "/family:motion:basic-motion/driving_edit/1": "1a6a00d734eb35e01f9bb926ecd678652dbe2b47003ff1d8381ca153f15d09ba",
+    "/family:motion:motion-analysis/saved_observations/0": "ac64fdddcd31d641910db8ed5f6a624f5ad7b894ddf01e4879de6b135f5eaeb6",
+    "/family:motion:motion-analysis/reopened_observations/1": "e3c9facb8658f9d8f7e45c300cf14f0ca614b2af0bcf63516762ea70b5941220",
+    "/family:motion:motion-analysis/recompute/0": "4677845b4e1bf5406fa81f0fb9f0f4f5d49f56f924a3167b33d196b870e41cb9",
+    "/family:motion:motion-analysis/restore/0": "f1fea02887b52e2f72760cc6c105ca2b09e38bd89892ff2c1bfb9c2d5a723cf3",
+    "/family:motion:motion-analysis/driving_edit/1": "fb0a6ec8f68561c779f2eddbded5f419f36a5f92c5469bd84102eeab02adb733",
+    "/family:motion:mate-controller/saved_observations/0": "38d47708dab55bf0d1c55cfd117108a55f33110ec81167095b6f663a2312f84c",
+    "/family:motion:mate-controller/reopened_observations/1": "41cf66503bf79388caa4b6a218d4903acee10d03555632c3bd2f443d8a2e2ecc",
+    "/family:motion:mate-controller/recompute/0": "1cafeac1a46942e5312d9d8f75025745d00cc33407984547f8979876e1768b01",
+    "/family:motion:mate-controller/restore/0": "1e321f830c3c6b46ca2974d40bcb0717202be50e6b9a35c2bb131741cead4617",
+    "/family:motion:mate-controller/driving_edit/1": "577ca8280a5063d392cba3657f880caa0203255b0cbccc16cd5b62bd266deda9",
+    "/family:motion:motor/saved_observations/0": "b6659bc3b6c123b2a335ca02e295649c4fad7ff2f7615b9aa06c13ad3388cfc9",
+    "/family:motion:motor/reopened_observations/1": "5ff773f6c74141ee60400dbaa4f09e45b75b5297cc3a917b956061ba66f0f630",
+    "/family:motion:motor/recompute/0": "4cb18f555c7161652390aed961e468c62d75e91b862c96e9d47ea120dd7d81c1",
+    "/family:motion:motor/restore/0": "6d86d0346c8924300983023ccd361a64dcae2575d6c87f730a438b6a17ea0966",
+    "/family:motion:motor/driving_edit/1": "3328e986d5343a9768e10f111f23119ef26b40c50f9e790c68e06fc3590843d4",
+    "/family:motion:spring/saved_observations/0": "9d87f1adc326841ab582ecb4679a2e5abc295fe8f9d94c226500992e3282de12",
+    "/family:motion:spring/reopened_observations/1": "845bd5484d29bef650c71fa070865712daaed4d183a68e604b82b1dbadb70c2d",
+    "/family:motion:spring/recompute/0": "eb2a13e690fa83e2cef1ed91dc98a05b3abeacdf80448a0a729c6b801c0d4543",
+    "/family:motion:spring/restore/0": "5032f9dc760034769a2385e239a630e64d369676ec89eac06fba0f0c797841ae",
+    "/family:motion:spring/driving_edit/1": "87607d5bed49c9ceabca4bd4517722b53aefb92263b7781180ec698e786b84c2",
+    "/family:motion:damper/saved_observations/0": "afcf6d56f91ab4478f49f22a5a537377f94f65b62c229457948a56a1b216f3b3",
+    "/family:motion:damper/reopened_observations/1": "cbbc704d878add7c5d8529ef38bf44c017aad9dcd1d3de8c0fc2059772d01f8d",
+    "/family:motion:damper/recompute/0": "4d2ff55465826aceb31b70cdc2d5671972ef0f3d88b9f2b9d15357098db822d6",
+    "/family:motion:damper/restore/0": "20a2fa75123c72ddf0e96c1c6c5b86821cf8ee743c84c0df983b19e04ed40dc8",
+    "/family:motion:damper/driving_edit/1": "df3cc35fdb10d0de58c22267d3523b90b5a9758727721c9c217e8153252dabd4",
+    "/family:motion:force/saved_observations/0": "ac64fdddcd31d641910db8ed5f6a624f5ad7b894ddf01e4879de6b135f5eaeb6",
+    "/family:motion:force/reopened_observations/1": "e3c9facb8658f9d8f7e45c300cf14f0ca614b2af0bcf63516762ea70b5941220",
+    "/family:motion:force/recompute/0": "4677845b4e1bf5406fa81f0fb9f0f4f5d49f56f924a3167b33d196b870e41cb9",
+    "/family:motion:force/restore/0": "f1fea02887b52e2f72760cc6c105ca2b09e38bd89892ff2c1bfb9c2d5a723cf3",
+    "/family:motion:force/driving_edit/1": "fb0a6ec8f68561c779f2eddbded5f419f36a5f92c5469bd84102eeab02adb733",
+    "/family:motion:torque/saved_observations/0": "ec3bd4e778ba098b673851444b9d96f70aa7bd993af7c609a59213fde65ed430",
+    "/family:motion:torque/reopened_observations/1": "b1d6e6e332ae15513522f8e4c1002dc6b13eb99221d74e53de75fd595107cea8",
+    "/family:motion:torque/recompute/0": "98779b985187c25b14268c8a99e8c403400cccd18a5483478daf04d481f8f3b2",
+    "/family:motion:torque/restore/0": "30cc0ae442d31a23d6d630227b3b49b6d1b9040fb7049a1455de3733c3151e24",
+    "/family:motion:torque/driving_edit/1": "29038bba026877f68ce21cdb98e61cf41bc04680b5576d46fc3df39365c5e6cf",
+    "/family:motion:gravity/saved_observations/0": "1ab42a63b4baf651aee06be3d88265e9bf5daecefd7f169276f05395aa9de6f6",
+    "/family:motion:gravity/reopened_observations/1": "3a38366b53c6d3fb8700908eaf04edce6148b901de0913df6cb0db4c6607c111",
+    "/family:motion:gravity/recompute/0": "05d2d15a78dc068af2659b010d392a6c5fc724d99b6f20a1e7db3a3954f1f205",
+    "/family:motion:gravity/restore/0": "a34e0be2975517fbda2c3f398cb78e50910d01270aca4e94da21c019eaa1dd0f",
+    "/family:motion:gravity/driving_edit/1": "2866a374285e5ca0fcbd43ef1b42c45cd59b6a8354af30f6442ea5614484e9aa",
+    "/family:motion:contact/saved_observations/0": "98eb89cf195f5f71f302dfeb6212676bbc268201429945597beb7c99156e2457",
+    "/family:motion:contact/reopened_observations/1": "adc3c9e4d2323f92722e00637911faa1f9205c51141238762d716814ee14e8bb",
+    "/family:motion:contact/recompute/0": "b1d5e15ed1022a5721a00c6e3b9e09db6fea6ba0870cfbd491fd41e9757807b7",
+    "/family:motion:contact/restore/0": "a9a810c5e0e8c905232d83cca9aee26b1f67feddc7c75fd44388cc41464ba480",
+    "/family:motion:contact/driving_edit/1": "043d0ee671a9433ba9a4a34ef83838b1261e2a630ec9e1d3b254d6aacf8fd401",
+    "/family:motion:motion-plot/saved_observations/0": "2a8d924b6d60877eafffaa2d98a9274d9d9fc84dfbef378a9df3dedc2fa19390",
+    "/family:motion:motion-plot/reopened_observations/1": "b0fd6f7e6427015b47c783e7452d07b7ca2ae61c14ed61055057411ce6ed98b2",
+    "/family:motion:motion-plot/recompute/0": "375d72289c4dc0877859bee0ac0b91e103a265112f6075094f22bf2eb3cfdc4a",
+    "/family:motion:motion-plot/restore/0": "d1720451d9679136431b76dcd374c22095e35fee53261ccdbadb4691ddd4aae8",
+    "/family:motion:motion-plot/driving_edit/1": "1a6a00d734eb35e01f9bb926ecd678652dbe2b47003ff1d8381ca153f15d09ba"
+  },
+  "gaps": [
+    {
+      "scope_id": "family:motion:animation",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/motion.draft.json",
+        "pointer": "/family:motion:animation/saved_observations/0"
+      },
+      "reasons": [
+        "Response difference is at each specified sample versus the independently measured matching control; persistence, contact state and max absolute/relative volume tolerance remain separate. Edited and restored values are the explicit example-1 sequence."
+      ]
+    },
+    {
+      "scope_id": "family:motion:basic-motion",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/motion.draft.json",
+        "pointer": "/family:motion:basic-motion/saved_observations/0"
+      },
+      "reasons": [
+        "Response difference is at each specified sample versus the independently measured matching control; persistence, contact state and max absolute/relative volume tolerance remain separate. Edited and restored values are the explicit example-1 sequence."
+      ]
+    },
+    {
+      "scope_id": "family:motion:motion-analysis",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/motion.draft.json",
+        "pointer": "/family:motion:motion-analysis/saved_observations/0"
+      },
+      "reasons": [
+        "Response difference is at each specified sample versus the independently measured matching control; persistence, contact state and max absolute/relative volume tolerance remain separate. Edited and restored values are the explicit example-1 sequence."
+      ]
+    },
+    {
+      "scope_id": "family:motion:mate-controller",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/motion.draft.json",
+        "pointer": "/family:motion:mate-controller/saved_observations/0"
+      },
+      "reasons": [
+        "Response difference is at each specified sample versus the independently measured matching control; persistence, contact state and max absolute/relative volume tolerance remain separate. Edited and restored values are the explicit example-1 sequence."
+      ]
+    },
+    {
+      "scope_id": "family:motion:motor",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/motion.draft.json",
+        "pointer": "/family:motion:motor/saved_observations/0"
+      },
+      "reasons": [
+        "Response difference is at each specified sample versus the independently measured matching control; persistence, contact state and max absolute/relative volume tolerance remain separate. Edited and restored values are the explicit example-1 sequence."
+      ]
+    },
+    {
+      "scope_id": "family:motion:spring",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/motion.draft.json",
+        "pointer": "/family:motion:spring/saved_observations/0"
+      },
+      "reasons": [
+        "Response difference is at each specified sample versus the independently measured matching control; persistence, contact state and max absolute/relative volume tolerance remain separate. Edited and restored values are the explicit example-1 sequence."
+      ]
+    },
+    {
+      "scope_id": "family:motion:damper",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/motion.draft.json",
+        "pointer": "/family:motion:damper/saved_observations/0"
+      },
+      "reasons": [
+        "Response difference is at each specified sample versus the independently measured matching control; persistence, contact state and max absolute/relative volume tolerance remain separate. Edited and restored values are the explicit example-1 sequence."
+      ]
+    },
+    {
+      "scope_id": "family:motion:force",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/motion.draft.json",
+        "pointer": "/family:motion:force/saved_observations/0"
+      },
+      "reasons": [
+        "Response difference is at each specified sample versus the independently measured matching control; persistence, contact state and max absolute/relative volume tolerance remain separate. Edited and restored values are the explicit example-1 sequence."
+      ]
+    },
+    {
+      "scope_id": "family:motion:torque",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/motion.draft.json",
+        "pointer": "/family:motion:torque/saved_observations/0"
+      },
+      "reasons": [
+        "Response difference is at each specified sample versus the independently measured matching control; persistence, contact state and max absolute/relative volume tolerance remain separate. Edited and restored values are the explicit example-1 sequence."
+      ]
+    },
+    {
+      "scope_id": "family:motion:gravity",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/motion.draft.json",
+        "pointer": "/family:motion:gravity/saved_observations/0"
+      },
+      "reasons": [
+        "Response difference is at each specified sample versus the independently measured matching control; persistence, contact state and max absolute/relative volume tolerance remain separate. Edited and restored values are the explicit example-1 sequence."
+      ]
+    },
+    {
+      "scope_id": "family:motion:contact",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/motion.draft.json",
+        "pointer": "/family:motion:contact/saved_observations/0"
+      },
+      "reasons": [
+        "Response difference is at each specified sample versus the independently measured matching control; persistence, contact state and max absolute/relative volume tolerance remain separate. Edited and restored values are the explicit example-1 sequence."
+      ]
+    },
+    {
+      "scope_id": "family:motion:motion-plot",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/motion.draft.json",
+        "pointer": "/family:motion:motion-plot/saved_observations/0"
+      },
+      "reasons": [
+        "Response difference is at each specified sample versus the independently measured matching control; persistence, contact state and max absolute/relative volume tolerance remain separate. Edited and restored values are the explicit example-1 sequence."
+      ]
+    }
+  ],
+  "definitions": [
+    {
+      "scope_id": "family:motion:animation",
+      "observation_id": "normalised-saved-parameter_readback",
+      "phase": "saved",
+      "quantity": "parameter_readback",
+      "unit": "mm",
+      "expected": {
+        "expression": "end_displacement"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/motion.draft.json",
+        "pointer": "/family:motion:animation/saved_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:motion:animation",
+      "observation_id": "normalised-saved-duration_readback",
+      "phase": "saved",
+      "quantity": "duration_readback",
+      "unit": "s",
+      "expected": {
+        "expression": "duration"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/motion.draft.json",
+        "pointer": "/family:motion:animation/saved_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:motion:animation",
+      "observation_id": "normalised-saved-source_output_body_count_difference",
+      "phase": "saved",
+      "quantity": "source_output_body_count_difference",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/motion.draft.json",
+        "pointer": "/family:motion:animation/saved_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:motion:animation",
+      "observation_id": "normalised-saved-source_output_center_of_mass_difference",
+      "phase": "saved",
+      "quantity": "source_output_center_of_mass_difference",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/motion.draft.json",
+        "pointer": "/family:motion:animation/saved_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:motion:animation",
+      "observation_id": "normalised-saved-slider_position_or_displacement_difference_at_0_s",
+      "phase": "saved",
+      "quantity": "slider_position_or_displacement_difference_at_0_s",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/motion.draft.json",
+        "pointer": "/family:motion:animation/saved_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:motion:animation",
+      "observation_id": "normalised-saved-slider_position_or_displacement_difference_at_duration",
+      "phase": "saved",
+      "quantity": "slider_position_or_displacement_difference_at_duration",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/motion.draft.json",
+        "pointer": "/family:motion:animation/saved_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:motion:animation",
+      "observation_id": "normalised-reopened-parameter_readback",
+      "phase": "reopened",
+      "quantity": "parameter_readback",
+      "unit": "mm",
+      "expected": {
+        "expression": "end_displacement"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/motion.draft.json",
+        "pointer": "/family:motion:animation/reopened_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:motion:animation",
+      "observation_id": "normalised-reopened-duration_readback",
+      "phase": "reopened",
+      "quantity": "duration_readback",
+      "unit": "s",
+      "expected": {
+        "expression": "duration"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/motion.draft.json",
+        "pointer": "/family:motion:animation/reopened_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:motion:animation",
+      "observation_id": "normalised-reopened-source_output_body_count_difference",
+      "phase": "reopened",
+      "quantity": "source_output_body_count_difference",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/motion.draft.json",
+        "pointer": "/family:motion:animation/reopened_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:motion:animation",
+      "observation_id": "normalised-reopened-source_output_center_of_mass_difference",
+      "phase": "reopened",
+      "quantity": "source_output_center_of_mass_difference",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/motion.draft.json",
+        "pointer": "/family:motion:animation/reopened_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:motion:animation",
+      "observation_id": "normalised-reopened-slider_position_or_displacement_difference_at_0_s",
+      "phase": "reopened",
+      "quantity": "slider_position_or_displacement_difference_at_0_s",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/motion.draft.json",
+        "pointer": "/family:motion:animation/reopened_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:motion:animation",
+      "observation_id": "normalised-reopened-slider_position_or_displacement_difference_at_duration",
+      "phase": "reopened",
+      "quantity": "slider_position_or_displacement_difference_at_duration",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/motion.draft.json",
+        "pointer": "/family:motion:animation/reopened_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:motion:animation",
+      "observation_id": "normalised-recomputed-parameter_readback",
+      "phase": "recomputed",
+      "quantity": "parameter_readback",
+      "unit": "mm",
+      "expected": {
+        "value": 23
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/motion.draft.json",
+        "pointer": "/family:motion:animation/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:motion:animation",
+      "observation_id": "normalised-recomputed-duration_readback",
+      "phase": "recomputed",
+      "quantity": "duration_readback",
+      "unit": "s",
+      "expected": {
+        "value": 2.3
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/motion.draft.json",
+        "pointer": "/family:motion:animation/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:motion:animation",
+      "observation_id": "normalised-recomputed-source_output_body_count_difference",
+      "phase": "recomputed",
+      "quantity": "source_output_body_count_difference",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/motion.draft.json",
+        "pointer": "/family:motion:animation/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:motion:animation",
+      "observation_id": "normalised-recomputed-source_output_center_of_mass_difference",
+      "phase": "recomputed",
+      "quantity": "source_output_center_of_mass_difference",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/motion.draft.json",
+        "pointer": "/family:motion:animation/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:motion:animation",
+      "observation_id": "normalised-recomputed-slider_position_or_displacement_difference_at_0_s",
+      "phase": "recomputed",
+      "quantity": "slider_position_or_displacement_difference_at_0_s",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/motion.draft.json",
+        "pointer": "/family:motion:animation/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:motion:animation",
+      "observation_id": "normalised-recomputed-slider_position_or_displacement_difference_at_duration",
+      "phase": "recomputed",
+      "quantity": "slider_position_or_displacement_difference_at_duration",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/motion.draft.json",
+        "pointer": "/family:motion:animation/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:motion:animation",
+      "observation_id": "normalised-restored-parameter_readback",
+      "phase": "restored",
+      "quantity": "parameter_readback",
+      "unit": "mm",
+      "expected": {
+        "value": 11
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/motion.draft.json",
+        "pointer": "/family:motion:animation/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:motion:animation",
+      "observation_id": "normalised-restored-duration_readback",
+      "phase": "restored",
+      "quantity": "duration_readback",
+      "unit": "s",
+      "expected": {
+        "value": 2.3
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/motion.draft.json",
+        "pointer": "/family:motion:animation/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:motion:animation",
+      "observation_id": "normalised-restored-source_output_body_count_difference",
+      "phase": "restored",
+      "quantity": "source_output_body_count_difference",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/motion.draft.json",
+        "pointer": "/family:motion:animation/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:motion:animation",
+      "observation_id": "normalised-restored-source_output_center_of_mass_difference",
+      "phase": "restored",
+      "quantity": "source_output_center_of_mass_difference",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/motion.draft.json",
+        "pointer": "/family:motion:animation/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:motion:animation",
+      "observation_id": "normalised-restored-slider_position_or_displacement_difference_at_0_s",
+      "phase": "restored",
+      "quantity": "slider_position_or_displacement_difference_at_0_s",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/motion.draft.json",
+        "pointer": "/family:motion:animation/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:motion:animation",
+      "observation_id": "normalised-restored-slider_position_or_displacement_difference_at_duration",
+      "phase": "restored",
+      "quantity": "slider_position_or_displacement_difference_at_duration",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/motion.draft.json",
+        "pointer": "/family:motion:animation/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:motion:animation",
+      "observation_id": "normalised-edited-parameter_readback",
+      "phase": "edited",
+      "quantity": "parameter_readback",
+      "unit": "mm",
+      "expected": {
+        "value": 23
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/motion.draft.json",
+        "pointer": "/family:motion:animation/driving_edit/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:motion:basic-motion",
+      "observation_id": "normalised-saved-parameter_readback",
+      "phase": "saved",
+      "quantity": "parameter_readback",
+      "unit": "mm/s",
+      "expected": {
+        "expression": "linear_speed"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/motion.draft.json",
+        "pointer": "/family:motion:basic-motion/saved_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:motion:basic-motion",
+      "observation_id": "normalised-saved-duration_readback",
+      "phase": "saved",
+      "quantity": "duration_readback",
+      "unit": "s",
+      "expected": {
+        "expression": "duration"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/motion.draft.json",
+        "pointer": "/family:motion:basic-motion/saved_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:motion:basic-motion",
+      "observation_id": "normalised-saved-source_output_body_count_difference",
+      "phase": "saved",
+      "quantity": "source_output_body_count_difference",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/motion.draft.json",
+        "pointer": "/family:motion:basic-motion/saved_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:motion:basic-motion",
+      "observation_id": "normalised-saved-source_output_center_of_mass_difference",
+      "phase": "saved",
+      "quantity": "source_output_center_of_mass_difference",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/motion.draft.json",
+        "pointer": "/family:motion:basic-motion/saved_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:motion:basic-motion",
+      "observation_id": "normalised-saved-slider_position_or_displacement_difference_at_0_05_s",
+      "phase": "saved",
+      "quantity": "slider_position_or_displacement_difference_at_0_05_s",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/motion.draft.json",
+        "pointer": "/family:motion:basic-motion/saved_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:motion:basic-motion",
+      "observation_id": "normalised-saved-slider_position_or_displacement_difference_at_duration",
+      "phase": "saved",
+      "quantity": "slider_position_or_displacement_difference_at_duration",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/motion.draft.json",
+        "pointer": "/family:motion:basic-motion/saved_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:motion:basic-motion",
+      "observation_id": "normalised-reopened-parameter_readback",
+      "phase": "reopened",
+      "quantity": "parameter_readback",
+      "unit": "mm/s",
+      "expected": {
+        "expression": "linear_speed"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/motion.draft.json",
+        "pointer": "/family:motion:basic-motion/reopened_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:motion:basic-motion",
+      "observation_id": "normalised-reopened-duration_readback",
+      "phase": "reopened",
+      "quantity": "duration_readback",
+      "unit": "s",
+      "expected": {
+        "expression": "duration"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/motion.draft.json",
+        "pointer": "/family:motion:basic-motion/reopened_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:motion:basic-motion",
+      "observation_id": "normalised-reopened-source_output_body_count_difference",
+      "phase": "reopened",
+      "quantity": "source_output_body_count_difference",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/motion.draft.json",
+        "pointer": "/family:motion:basic-motion/reopened_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:motion:basic-motion",
+      "observation_id": "normalised-reopened-source_output_center_of_mass_difference",
+      "phase": "reopened",
+      "quantity": "source_output_center_of_mass_difference",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/motion.draft.json",
+        "pointer": "/family:motion:basic-motion/reopened_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:motion:basic-motion",
+      "observation_id": "normalised-reopened-slider_position_or_displacement_difference_at_0_05_s",
+      "phase": "reopened",
+      "quantity": "slider_position_or_displacement_difference_at_0_05_s",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/motion.draft.json",
+        "pointer": "/family:motion:basic-motion/reopened_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:motion:basic-motion",
+      "observation_id": "normalised-reopened-slider_position_or_displacement_difference_at_duration",
+      "phase": "reopened",
+      "quantity": "slider_position_or_displacement_difference_at_duration",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/motion.draft.json",
+        "pointer": "/family:motion:basic-motion/reopened_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:motion:basic-motion",
+      "observation_id": "normalised-recomputed-parameter_readback",
+      "phase": "recomputed",
+      "quantity": "parameter_readback",
+      "unit": "mm/s",
+      "expected": {
+        "value": 23
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/motion.draft.json",
+        "pointer": "/family:motion:basic-motion/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:motion:basic-motion",
+      "observation_id": "normalised-recomputed-duration_readback",
+      "phase": "recomputed",
+      "quantity": "duration_readback",
+      "unit": "s",
+      "expected": {
+        "value": 2.3
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/motion.draft.json",
+        "pointer": "/family:motion:basic-motion/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:motion:basic-motion",
+      "observation_id": "normalised-recomputed-source_output_body_count_difference",
+      "phase": "recomputed",
+      "quantity": "source_output_body_count_difference",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/motion.draft.json",
+        "pointer": "/family:motion:basic-motion/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:motion:basic-motion",
+      "observation_id": "normalised-recomputed-source_output_center_of_mass_difference",
+      "phase": "recomputed",
+      "quantity": "source_output_center_of_mass_difference",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/motion.draft.json",
+        "pointer": "/family:motion:basic-motion/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:motion:basic-motion",
+      "observation_id": "normalised-recomputed-slider_position_or_displacement_difference_at_0_05_s",
+      "phase": "recomputed",
+      "quantity": "slider_position_or_displacement_difference_at_0_05_s",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/motion.draft.json",
+        "pointer": "/family:motion:basic-motion/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:motion:basic-motion",
+      "observation_id": "normalised-recomputed-slider_position_or_displacement_difference_at_duration",
+      "phase": "recomputed",
+      "quantity": "slider_position_or_displacement_difference_at_duration",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/motion.draft.json",
+        "pointer": "/family:motion:basic-motion/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:motion:basic-motion",
+      "observation_id": "normalised-restored-parameter_readback",
+      "phase": "restored",
+      "quantity": "parameter_readback",
+      "unit": "mm/s",
+      "expected": {
+        "value": 11
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/motion.draft.json",
+        "pointer": "/family:motion:basic-motion/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:motion:basic-motion",
+      "observation_id": "normalised-restored-duration_readback",
+      "phase": "restored",
+      "quantity": "duration_readback",
+      "unit": "s",
+      "expected": {
+        "value": 2.3
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/motion.draft.json",
+        "pointer": "/family:motion:basic-motion/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:motion:basic-motion",
+      "observation_id": "normalised-restored-source_output_body_count_difference",
+      "phase": "restored",
+      "quantity": "source_output_body_count_difference",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/motion.draft.json",
+        "pointer": "/family:motion:basic-motion/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:motion:basic-motion",
+      "observation_id": "normalised-restored-source_output_center_of_mass_difference",
+      "phase": "restored",
+      "quantity": "source_output_center_of_mass_difference",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/motion.draft.json",
+        "pointer": "/family:motion:basic-motion/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:motion:basic-motion",
+      "observation_id": "normalised-restored-slider_position_or_displacement_difference_at_0_05_s",
+      "phase": "restored",
+      "quantity": "slider_position_or_displacement_difference_at_0_05_s",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/motion.draft.json",
+        "pointer": "/family:motion:basic-motion/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:motion:basic-motion",
+      "observation_id": "normalised-restored-slider_position_or_displacement_difference_at_duration",
+      "phase": "restored",
+      "quantity": "slider_position_or_displacement_difference_at_duration",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/motion.draft.json",
+        "pointer": "/family:motion:basic-motion/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:motion:basic-motion",
+      "observation_id": "normalised-edited-parameter_readback",
+      "phase": "edited",
+      "quantity": "parameter_readback",
+      "unit": "mm/s",
+      "expected": {
+        "value": 23
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/motion.draft.json",
+        "pointer": "/family:motion:basic-motion/driving_edit/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:motion:motion-analysis",
+      "observation_id": "normalised-saved-parameter_readback",
+      "phase": "saved",
+      "quantity": "parameter_readback",
+      "unit": "N",
+      "expected": {
+        "expression": "force_magnitude"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/motion.draft.json",
+        "pointer": "/family:motion:motion-analysis/saved_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:motion:motion-analysis",
+      "observation_id": "normalised-saved-duration_readback",
+      "phase": "saved",
+      "quantity": "duration_readback",
+      "unit": "s",
+      "expected": {
+        "expression": "duration"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/motion.draft.json",
+        "pointer": "/family:motion:motion-analysis/saved_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:motion:motion-analysis",
+      "observation_id": "normalised-saved-source_output_body_count_difference",
+      "phase": "saved",
+      "quantity": "source_output_body_count_difference",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/motion.draft.json",
+        "pointer": "/family:motion:motion-analysis/saved_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:motion:motion-analysis",
+      "observation_id": "normalised-saved-source_output_center_of_mass_difference",
+      "phase": "saved",
+      "quantity": "source_output_center_of_mass_difference",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/motion.draft.json",
+        "pointer": "/family:motion:motion-analysis/saved_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:motion:motion-analysis",
+      "observation_id": "normalised-saved-slider_position_or_displacement_difference_at_0_05_s",
+      "phase": "saved",
+      "quantity": "slider_position_or_displacement_difference_at_0_05_s",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/motion.draft.json",
+        "pointer": "/family:motion:motion-analysis/saved_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:motion:motion-analysis",
+      "observation_id": "normalised-saved-slider_position_or_displacement_difference_at_duration",
+      "phase": "saved",
+      "quantity": "slider_position_or_displacement_difference_at_duration",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/motion.draft.json",
+        "pointer": "/family:motion:motion-analysis/saved_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:motion:motion-analysis",
+      "observation_id": "normalised-reopened-parameter_readback",
+      "phase": "reopened",
+      "quantity": "parameter_readback",
+      "unit": "N",
+      "expected": {
+        "expression": "force_magnitude"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/motion.draft.json",
+        "pointer": "/family:motion:motion-analysis/reopened_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:motion:motion-analysis",
+      "observation_id": "normalised-reopened-duration_readback",
+      "phase": "reopened",
+      "quantity": "duration_readback",
+      "unit": "s",
+      "expected": {
+        "expression": "duration"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/motion.draft.json",
+        "pointer": "/family:motion:motion-analysis/reopened_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:motion:motion-analysis",
+      "observation_id": "normalised-reopened-source_output_body_count_difference",
+      "phase": "reopened",
+      "quantity": "source_output_body_count_difference",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/motion.draft.json",
+        "pointer": "/family:motion:motion-analysis/reopened_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:motion:motion-analysis",
+      "observation_id": "normalised-reopened-source_output_center_of_mass_difference",
+      "phase": "reopened",
+      "quantity": "source_output_center_of_mass_difference",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/motion.draft.json",
+        "pointer": "/family:motion:motion-analysis/reopened_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:motion:motion-analysis",
+      "observation_id": "normalised-reopened-slider_position_or_displacement_difference_at_0_05_s",
+      "phase": "reopened",
+      "quantity": "slider_position_or_displacement_difference_at_0_05_s",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/motion.draft.json",
+        "pointer": "/family:motion:motion-analysis/reopened_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:motion:motion-analysis",
+      "observation_id": "normalised-reopened-slider_position_or_displacement_difference_at_duration",
+      "phase": "reopened",
+      "quantity": "slider_position_or_displacement_difference_at_duration",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/motion.draft.json",
+        "pointer": "/family:motion:motion-analysis/reopened_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:motion:motion-analysis",
+      "observation_id": "normalised-recomputed-parameter_readback",
+      "phase": "recomputed",
+      "quantity": "parameter_readback",
+      "unit": "N",
+      "expected": {
+        "value": 23
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/motion.draft.json",
+        "pointer": "/family:motion:motion-analysis/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:motion:motion-analysis",
+      "observation_id": "normalised-recomputed-duration_readback",
+      "phase": "recomputed",
+      "quantity": "duration_readback",
+      "unit": "s",
+      "expected": {
+        "value": 2.3
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/motion.draft.json",
+        "pointer": "/family:motion:motion-analysis/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:motion:motion-analysis",
+      "observation_id": "normalised-recomputed-source_output_body_count_difference",
+      "phase": "recomputed",
+      "quantity": "source_output_body_count_difference",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/motion.draft.json",
+        "pointer": "/family:motion:motion-analysis/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:motion:motion-analysis",
+      "observation_id": "normalised-recomputed-source_output_center_of_mass_difference",
+      "phase": "recomputed",
+      "quantity": "source_output_center_of_mass_difference",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/motion.draft.json",
+        "pointer": "/family:motion:motion-analysis/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:motion:motion-analysis",
+      "observation_id": "normalised-recomputed-slider_position_or_displacement_difference_at_0_05_s",
+      "phase": "recomputed",
+      "quantity": "slider_position_or_displacement_difference_at_0_05_s",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/motion.draft.json",
+        "pointer": "/family:motion:motion-analysis/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:motion:motion-analysis",
+      "observation_id": "normalised-recomputed-slider_position_or_displacement_difference_at_duration",
+      "phase": "recomputed",
+      "quantity": "slider_position_or_displacement_difference_at_duration",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/motion.draft.json",
+        "pointer": "/family:motion:motion-analysis/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:motion:motion-analysis",
+      "observation_id": "normalised-restored-parameter_readback",
+      "phase": "restored",
+      "quantity": "parameter_readback",
+      "unit": "N",
+      "expected": {
+        "value": 11
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/motion.draft.json",
+        "pointer": "/family:motion:motion-analysis/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:motion:motion-analysis",
+      "observation_id": "normalised-restored-duration_readback",
+      "phase": "restored",
+      "quantity": "duration_readback",
+      "unit": "s",
+      "expected": {
+        "value": 2.3
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/motion.draft.json",
+        "pointer": "/family:motion:motion-analysis/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:motion:motion-analysis",
+      "observation_id": "normalised-restored-source_output_body_count_difference",
+      "phase": "restored",
+      "quantity": "source_output_body_count_difference",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/motion.draft.json",
+        "pointer": "/family:motion:motion-analysis/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:motion:motion-analysis",
+      "observation_id": "normalised-restored-source_output_center_of_mass_difference",
+      "phase": "restored",
+      "quantity": "source_output_center_of_mass_difference",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/motion.draft.json",
+        "pointer": "/family:motion:motion-analysis/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:motion:motion-analysis",
+      "observation_id": "normalised-restored-slider_position_or_displacement_difference_at_0_05_s",
+      "phase": "restored",
+      "quantity": "slider_position_or_displacement_difference_at_0_05_s",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/motion.draft.json",
+        "pointer": "/family:motion:motion-analysis/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:motion:motion-analysis",
+      "observation_id": "normalised-restored-slider_position_or_displacement_difference_at_duration",
+      "phase": "restored",
+      "quantity": "slider_position_or_displacement_difference_at_duration",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/motion.draft.json",
+        "pointer": "/family:motion:motion-analysis/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:motion:motion-analysis",
+      "observation_id": "normalised-edited-parameter_readback",
+      "phase": "edited",
+      "quantity": "parameter_readback",
+      "unit": "N",
+      "expected": {
+        "value": 23
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/motion.draft.json",
+        "pointer": "/family:motion:motion-analysis/driving_edit/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:motion:mate-controller",
+      "observation_id": "normalised-saved-parameter_readback",
+      "phase": "saved",
+      "quantity": "parameter_readback",
+      "unit": "mm",
+      "expected": {
+        "expression": "target_distance"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/motion.draft.json",
+        "pointer": "/family:motion:mate-controller/saved_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:motion:mate-controller",
+      "observation_id": "normalised-saved-duration_readback",
+      "phase": "saved",
+      "quantity": "duration_readback",
+      "unit": "s",
+      "expected": {
+        "expression": "duration"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/motion.draft.json",
+        "pointer": "/family:motion:mate-controller/saved_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:motion:mate-controller",
+      "observation_id": "normalised-saved-source_output_body_count_difference",
+      "phase": "saved",
+      "quantity": "source_output_body_count_difference",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/motion.draft.json",
+        "pointer": "/family:motion:mate-controller/saved_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:motion:mate-controller",
+      "observation_id": "normalised-saved-source_output_center_of_mass_difference",
+      "phase": "saved",
+      "quantity": "source_output_center_of_mass_difference",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/motion.draft.json",
+        "pointer": "/family:motion:mate-controller/saved_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:motion:mate-controller",
+      "observation_id": "normalised-saved-slider_position_or_displacement_difference_at_0_s",
+      "phase": "saved",
+      "quantity": "slider_position_or_displacement_difference_at_0_s",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/motion.draft.json",
+        "pointer": "/family:motion:mate-controller/saved_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:motion:mate-controller",
+      "observation_id": "normalised-saved-slider_position_or_displacement_difference_at_duration",
+      "phase": "saved",
+      "quantity": "slider_position_or_displacement_difference_at_duration",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/motion.draft.json",
+        "pointer": "/family:motion:mate-controller/saved_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:motion:mate-controller",
+      "observation_id": "normalised-reopened-parameter_readback",
+      "phase": "reopened",
+      "quantity": "parameter_readback",
+      "unit": "mm",
+      "expected": {
+        "expression": "target_distance"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/motion.draft.json",
+        "pointer": "/family:motion:mate-controller/reopened_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:motion:mate-controller",
+      "observation_id": "normalised-reopened-duration_readback",
+      "phase": "reopened",
+      "quantity": "duration_readback",
+      "unit": "s",
+      "expected": {
+        "expression": "duration"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/motion.draft.json",
+        "pointer": "/family:motion:mate-controller/reopened_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:motion:mate-controller",
+      "observation_id": "normalised-reopened-source_output_body_count_difference",
+      "phase": "reopened",
+      "quantity": "source_output_body_count_difference",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/motion.draft.json",
+        "pointer": "/family:motion:mate-controller/reopened_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:motion:mate-controller",
+      "observation_id": "normalised-reopened-source_output_center_of_mass_difference",
+      "phase": "reopened",
+      "quantity": "source_output_center_of_mass_difference",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/motion.draft.json",
+        "pointer": "/family:motion:mate-controller/reopened_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:motion:mate-controller",
+      "observation_id": "normalised-reopened-slider_position_or_displacement_difference_at_0_s",
+      "phase": "reopened",
+      "quantity": "slider_position_or_displacement_difference_at_0_s",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/motion.draft.json",
+        "pointer": "/family:motion:mate-controller/reopened_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:motion:mate-controller",
+      "observation_id": "normalised-reopened-slider_position_or_displacement_difference_at_duration",
+      "phase": "reopened",
+      "quantity": "slider_position_or_displacement_difference_at_duration",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/motion.draft.json",
+        "pointer": "/family:motion:mate-controller/reopened_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:motion:mate-controller",
+      "observation_id": "normalised-recomputed-parameter_readback",
+      "phase": "recomputed",
+      "quantity": "parameter_readback",
+      "unit": "mm",
+      "expected": {
+        "value": 23
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/motion.draft.json",
+        "pointer": "/family:motion:mate-controller/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:motion:mate-controller",
+      "observation_id": "normalised-recomputed-duration_readback",
+      "phase": "recomputed",
+      "quantity": "duration_readback",
+      "unit": "s",
+      "expected": {
+        "value": 2.3
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/motion.draft.json",
+        "pointer": "/family:motion:mate-controller/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:motion:mate-controller",
+      "observation_id": "normalised-recomputed-source_output_body_count_difference",
+      "phase": "recomputed",
+      "quantity": "source_output_body_count_difference",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/motion.draft.json",
+        "pointer": "/family:motion:mate-controller/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:motion:mate-controller",
+      "observation_id": "normalised-recomputed-source_output_center_of_mass_difference",
+      "phase": "recomputed",
+      "quantity": "source_output_center_of_mass_difference",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/motion.draft.json",
+        "pointer": "/family:motion:mate-controller/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:motion:mate-controller",
+      "observation_id": "normalised-recomputed-slider_position_or_displacement_difference_at_0_s",
+      "phase": "recomputed",
+      "quantity": "slider_position_or_displacement_difference_at_0_s",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/motion.draft.json",
+        "pointer": "/family:motion:mate-controller/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:motion:mate-controller",
+      "observation_id": "normalised-recomputed-slider_position_or_displacement_difference_at_duration",
+      "phase": "recomputed",
+      "quantity": "slider_position_or_displacement_difference_at_duration",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/motion.draft.json",
+        "pointer": "/family:motion:mate-controller/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:motion:mate-controller",
+      "observation_id": "normalised-restored-parameter_readback",
+      "phase": "restored",
+      "quantity": "parameter_readback",
+      "unit": "mm",
+      "expected": {
+        "value": 11
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/motion.draft.json",
+        "pointer": "/family:motion:mate-controller/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:motion:mate-controller",
+      "observation_id": "normalised-restored-duration_readback",
+      "phase": "restored",
+      "quantity": "duration_readback",
+      "unit": "s",
+      "expected": {
+        "value": 2.3
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/motion.draft.json",
+        "pointer": "/family:motion:mate-controller/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:motion:mate-controller",
+      "observation_id": "normalised-restored-source_output_body_count_difference",
+      "phase": "restored",
+      "quantity": "source_output_body_count_difference",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/motion.draft.json",
+        "pointer": "/family:motion:mate-controller/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:motion:mate-controller",
+      "observation_id": "normalised-restored-source_output_center_of_mass_difference",
+      "phase": "restored",
+      "quantity": "source_output_center_of_mass_difference",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/motion.draft.json",
+        "pointer": "/family:motion:mate-controller/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:motion:mate-controller",
+      "observation_id": "normalised-restored-slider_position_or_displacement_difference_at_0_s",
+      "phase": "restored",
+      "quantity": "slider_position_or_displacement_difference_at_0_s",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/motion.draft.json",
+        "pointer": "/family:motion:mate-controller/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:motion:mate-controller",
+      "observation_id": "normalised-restored-slider_position_or_displacement_difference_at_duration",
+      "phase": "restored",
+      "quantity": "slider_position_or_displacement_difference_at_duration",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/motion.draft.json",
+        "pointer": "/family:motion:mate-controller/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:motion:mate-controller",
+      "observation_id": "normalised-edited-parameter_readback",
+      "phase": "edited",
+      "quantity": "parameter_readback",
+      "unit": "mm",
+      "expected": {
+        "value": 23
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/motion.draft.json",
+        "pointer": "/family:motion:mate-controller/driving_edit/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:motion:motor",
+      "observation_id": "normalised-saved-parameter_readback",
+      "phase": "saved",
+      "quantity": "parameter_readback",
+      "unit": "rpm",
+      "expected": {
+        "expression": "rotational_speed"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/motion.draft.json",
+        "pointer": "/family:motion:motor/saved_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:motion:motor",
+      "observation_id": "normalised-saved-duration_readback",
+      "phase": "saved",
+      "quantity": "duration_readback",
+      "unit": "s",
+      "expected": {
+        "expression": "duration"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/motion.draft.json",
+        "pointer": "/family:motion:motor/saved_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:motion:motor",
+      "observation_id": "normalised-saved-source_output_body_count_difference",
+      "phase": "saved",
+      "quantity": "source_output_body_count_difference",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/motion.draft.json",
+        "pointer": "/family:motion:motor/saved_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:motion:motor",
+      "observation_id": "normalised-saved-source_output_center_of_mass_difference",
+      "phase": "saved",
+      "quantity": "source_output_center_of_mass_difference",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/motion.draft.json",
+        "pointer": "/family:motion:motor/saved_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:motion:motor",
+      "observation_id": "normalised-saved-unwrapped_shaft_angle_difference_at_0_05_s",
+      "phase": "saved",
+      "quantity": "unwrapped_shaft_angle_difference_at_0_05_s",
+      "unit": "degree",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.1,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/motion.draft.json",
+        "pointer": "/family:motion:motor/saved_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:motion:motor",
+      "observation_id": "normalised-saved-unwrapped_shaft_angle_difference_at_duration",
+      "phase": "saved",
+      "quantity": "unwrapped_shaft_angle_difference_at_duration",
+      "unit": "degree",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.1,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/motion.draft.json",
+        "pointer": "/family:motion:motor/saved_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:motion:motor",
+      "observation_id": "normalised-reopened-parameter_readback",
+      "phase": "reopened",
+      "quantity": "parameter_readback",
+      "unit": "rpm",
+      "expected": {
+        "expression": "rotational_speed"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/motion.draft.json",
+        "pointer": "/family:motion:motor/reopened_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:motion:motor",
+      "observation_id": "normalised-reopened-duration_readback",
+      "phase": "reopened",
+      "quantity": "duration_readback",
+      "unit": "s",
+      "expected": {
+        "expression": "duration"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/motion.draft.json",
+        "pointer": "/family:motion:motor/reopened_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:motion:motor",
+      "observation_id": "normalised-reopened-source_output_body_count_difference",
+      "phase": "reopened",
+      "quantity": "source_output_body_count_difference",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/motion.draft.json",
+        "pointer": "/family:motion:motor/reopened_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:motion:motor",
+      "observation_id": "normalised-reopened-source_output_center_of_mass_difference",
+      "phase": "reopened",
+      "quantity": "source_output_center_of_mass_difference",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/motion.draft.json",
+        "pointer": "/family:motion:motor/reopened_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:motion:motor",
+      "observation_id": "normalised-reopened-unwrapped_shaft_angle_difference_at_0_05_s",
+      "phase": "reopened",
+      "quantity": "unwrapped_shaft_angle_difference_at_0_05_s",
+      "unit": "degree",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.1,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/motion.draft.json",
+        "pointer": "/family:motion:motor/reopened_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:motion:motor",
+      "observation_id": "normalised-reopened-unwrapped_shaft_angle_difference_at_duration",
+      "phase": "reopened",
+      "quantity": "unwrapped_shaft_angle_difference_at_duration",
+      "unit": "degree",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.1,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/motion.draft.json",
+        "pointer": "/family:motion:motor/reopened_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:motion:motor",
+      "observation_id": "normalised-recomputed-parameter_readback",
+      "phase": "recomputed",
+      "quantity": "parameter_readback",
+      "unit": "rpm",
+      "expected": {
+        "value": 23
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/motion.draft.json",
+        "pointer": "/family:motion:motor/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:motion:motor",
+      "observation_id": "normalised-recomputed-duration_readback",
+      "phase": "recomputed",
+      "quantity": "duration_readback",
+      "unit": "s",
+      "expected": {
+        "value": 2.3
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/motion.draft.json",
+        "pointer": "/family:motion:motor/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:motion:motor",
+      "observation_id": "normalised-recomputed-source_output_body_count_difference",
+      "phase": "recomputed",
+      "quantity": "source_output_body_count_difference",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/motion.draft.json",
+        "pointer": "/family:motion:motor/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:motion:motor",
+      "observation_id": "normalised-recomputed-source_output_center_of_mass_difference",
+      "phase": "recomputed",
+      "quantity": "source_output_center_of_mass_difference",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/motion.draft.json",
+        "pointer": "/family:motion:motor/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:motion:motor",
+      "observation_id": "normalised-recomputed-unwrapped_shaft_angle_difference_at_0_05_s",
+      "phase": "recomputed",
+      "quantity": "unwrapped_shaft_angle_difference_at_0_05_s",
+      "unit": "degree",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.1,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/motion.draft.json",
+        "pointer": "/family:motion:motor/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:motion:motor",
+      "observation_id": "normalised-recomputed-unwrapped_shaft_angle_difference_at_duration",
+      "phase": "recomputed",
+      "quantity": "unwrapped_shaft_angle_difference_at_duration",
+      "unit": "degree",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.1,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/motion.draft.json",
+        "pointer": "/family:motion:motor/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:motion:motor",
+      "observation_id": "normalised-restored-parameter_readback",
+      "phase": "restored",
+      "quantity": "parameter_readback",
+      "unit": "rpm",
+      "expected": {
+        "value": 11
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/motion.draft.json",
+        "pointer": "/family:motion:motor/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:motion:motor",
+      "observation_id": "normalised-restored-duration_readback",
+      "phase": "restored",
+      "quantity": "duration_readback",
+      "unit": "s",
+      "expected": {
+        "value": 2.3
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/motion.draft.json",
+        "pointer": "/family:motion:motor/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:motion:motor",
+      "observation_id": "normalised-restored-source_output_body_count_difference",
+      "phase": "restored",
+      "quantity": "source_output_body_count_difference",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/motion.draft.json",
+        "pointer": "/family:motion:motor/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:motion:motor",
+      "observation_id": "normalised-restored-source_output_center_of_mass_difference",
+      "phase": "restored",
+      "quantity": "source_output_center_of_mass_difference",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/motion.draft.json",
+        "pointer": "/family:motion:motor/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:motion:motor",
+      "observation_id": "normalised-restored-unwrapped_shaft_angle_difference_at_0_05_s",
+      "phase": "restored",
+      "quantity": "unwrapped_shaft_angle_difference_at_0_05_s",
+      "unit": "degree",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.1,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/motion.draft.json",
+        "pointer": "/family:motion:motor/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:motion:motor",
+      "observation_id": "normalised-restored-unwrapped_shaft_angle_difference_at_duration",
+      "phase": "restored",
+      "quantity": "unwrapped_shaft_angle_difference_at_duration",
+      "unit": "degree",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.1,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/motion.draft.json",
+        "pointer": "/family:motion:motor/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:motion:motor",
+      "observation_id": "normalised-edited-parameter_readback",
+      "phase": "edited",
+      "quantity": "parameter_readback",
+      "unit": "rpm",
+      "expected": {
+        "value": 23
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/motion.draft.json",
+        "pointer": "/family:motion:motor/driving_edit/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:motion:spring",
+      "observation_id": "normalised-saved-parameter_readback",
+      "phase": "saved",
+      "quantity": "parameter_readback",
+      "unit": "N/m",
+      "expected": {
+        "expression": "stiffness"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/motion.draft.json",
+        "pointer": "/family:motion:spring/saved_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:motion:spring",
+      "observation_id": "normalised-saved-duration_readback",
+      "phase": "saved",
+      "quantity": "duration_readback",
+      "unit": "s",
+      "expected": {
+        "expression": "duration"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/motion.draft.json",
+        "pointer": "/family:motion:spring/saved_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:motion:spring",
+      "observation_id": "normalised-saved-source_output_body_count_difference",
+      "phase": "saved",
+      "quantity": "source_output_body_count_difference",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/motion.draft.json",
+        "pointer": "/family:motion:spring/saved_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:motion:spring",
+      "observation_id": "normalised-saved-source_output_center_of_mass_difference",
+      "phase": "saved",
+      "quantity": "source_output_center_of_mass_difference",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/motion.draft.json",
+        "pointer": "/family:motion:spring/saved_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:motion:spring",
+      "observation_id": "normalised-saved-slider_position_or_displacement_difference_at_0_05_s",
+      "phase": "saved",
+      "quantity": "slider_position_or_displacement_difference_at_0_05_s",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/motion.draft.json",
+        "pointer": "/family:motion:spring/saved_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:motion:spring",
+      "observation_id": "normalised-saved-slider_position_or_displacement_difference_at_duration",
+      "phase": "saved",
+      "quantity": "slider_position_or_displacement_difference_at_duration",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/motion.draft.json",
+        "pointer": "/family:motion:spring/saved_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:motion:spring",
+      "observation_id": "normalised-reopened-parameter_readback",
+      "phase": "reopened",
+      "quantity": "parameter_readback",
+      "unit": "N/m",
+      "expected": {
+        "expression": "stiffness"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/motion.draft.json",
+        "pointer": "/family:motion:spring/reopened_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:motion:spring",
+      "observation_id": "normalised-reopened-duration_readback",
+      "phase": "reopened",
+      "quantity": "duration_readback",
+      "unit": "s",
+      "expected": {
+        "expression": "duration"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/motion.draft.json",
+        "pointer": "/family:motion:spring/reopened_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:motion:spring",
+      "observation_id": "normalised-reopened-source_output_body_count_difference",
+      "phase": "reopened",
+      "quantity": "source_output_body_count_difference",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/motion.draft.json",
+        "pointer": "/family:motion:spring/reopened_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:motion:spring",
+      "observation_id": "normalised-reopened-source_output_center_of_mass_difference",
+      "phase": "reopened",
+      "quantity": "source_output_center_of_mass_difference",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/motion.draft.json",
+        "pointer": "/family:motion:spring/reopened_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:motion:spring",
+      "observation_id": "normalised-reopened-slider_position_or_displacement_difference_at_0_05_s",
+      "phase": "reopened",
+      "quantity": "slider_position_or_displacement_difference_at_0_05_s",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/motion.draft.json",
+        "pointer": "/family:motion:spring/reopened_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:motion:spring",
+      "observation_id": "normalised-reopened-slider_position_or_displacement_difference_at_duration",
+      "phase": "reopened",
+      "quantity": "slider_position_or_displacement_difference_at_duration",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/motion.draft.json",
+        "pointer": "/family:motion:spring/reopened_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:motion:spring",
+      "observation_id": "normalised-recomputed-parameter_readback",
+      "phase": "recomputed",
+      "quantity": "parameter_readback",
+      "unit": "N/m",
+      "expected": {
+        "value": 23
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/motion.draft.json",
+        "pointer": "/family:motion:spring/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:motion:spring",
+      "observation_id": "normalised-recomputed-duration_readback",
+      "phase": "recomputed",
+      "quantity": "duration_readback",
+      "unit": "s",
+      "expected": {
+        "value": 2.3
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/motion.draft.json",
+        "pointer": "/family:motion:spring/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:motion:spring",
+      "observation_id": "normalised-recomputed-source_output_body_count_difference",
+      "phase": "recomputed",
+      "quantity": "source_output_body_count_difference",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/motion.draft.json",
+        "pointer": "/family:motion:spring/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:motion:spring",
+      "observation_id": "normalised-recomputed-source_output_center_of_mass_difference",
+      "phase": "recomputed",
+      "quantity": "source_output_center_of_mass_difference",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/motion.draft.json",
+        "pointer": "/family:motion:spring/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:motion:spring",
+      "observation_id": "normalised-recomputed-slider_position_or_displacement_difference_at_0_05_s",
+      "phase": "recomputed",
+      "quantity": "slider_position_or_displacement_difference_at_0_05_s",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/motion.draft.json",
+        "pointer": "/family:motion:spring/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:motion:spring",
+      "observation_id": "normalised-recomputed-slider_position_or_displacement_difference_at_duration",
+      "phase": "recomputed",
+      "quantity": "slider_position_or_displacement_difference_at_duration",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/motion.draft.json",
+        "pointer": "/family:motion:spring/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:motion:spring",
+      "observation_id": "normalised-restored-parameter_readback",
+      "phase": "restored",
+      "quantity": "parameter_readback",
+      "unit": "N/m",
+      "expected": {
+        "value": 11
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/motion.draft.json",
+        "pointer": "/family:motion:spring/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:motion:spring",
+      "observation_id": "normalised-restored-duration_readback",
+      "phase": "restored",
+      "quantity": "duration_readback",
+      "unit": "s",
+      "expected": {
+        "value": 2.3
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/motion.draft.json",
+        "pointer": "/family:motion:spring/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:motion:spring",
+      "observation_id": "normalised-restored-source_output_body_count_difference",
+      "phase": "restored",
+      "quantity": "source_output_body_count_difference",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/motion.draft.json",
+        "pointer": "/family:motion:spring/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:motion:spring",
+      "observation_id": "normalised-restored-source_output_center_of_mass_difference",
+      "phase": "restored",
+      "quantity": "source_output_center_of_mass_difference",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/motion.draft.json",
+        "pointer": "/family:motion:spring/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:motion:spring",
+      "observation_id": "normalised-restored-slider_position_or_displacement_difference_at_0_05_s",
+      "phase": "restored",
+      "quantity": "slider_position_or_displacement_difference_at_0_05_s",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/motion.draft.json",
+        "pointer": "/family:motion:spring/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:motion:spring",
+      "observation_id": "normalised-restored-slider_position_or_displacement_difference_at_duration",
+      "phase": "restored",
+      "quantity": "slider_position_or_displacement_difference_at_duration",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/motion.draft.json",
+        "pointer": "/family:motion:spring/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:motion:spring",
+      "observation_id": "normalised-edited-parameter_readback",
+      "phase": "edited",
+      "quantity": "parameter_readback",
+      "unit": "N/m",
+      "expected": {
+        "value": 23
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/motion.draft.json",
+        "pointer": "/family:motion:spring/driving_edit/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:motion:damper",
+      "observation_id": "normalised-saved-parameter_readback",
+      "phase": "saved",
+      "quantity": "parameter_readback",
+      "unit": "N*s/m",
+      "expected": {
+        "expression": "damping_coefficient"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/motion.draft.json",
+        "pointer": "/family:motion:damper/saved_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:motion:damper",
+      "observation_id": "normalised-saved-duration_readback",
+      "phase": "saved",
+      "quantity": "duration_readback",
+      "unit": "s",
+      "expected": {
+        "expression": "duration"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/motion.draft.json",
+        "pointer": "/family:motion:damper/saved_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:motion:damper",
+      "observation_id": "normalised-saved-source_output_body_count_difference",
+      "phase": "saved",
+      "quantity": "source_output_body_count_difference",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/motion.draft.json",
+        "pointer": "/family:motion:damper/saved_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:motion:damper",
+      "observation_id": "normalised-saved-source_output_center_of_mass_difference",
+      "phase": "saved",
+      "quantity": "source_output_center_of_mass_difference",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/motion.draft.json",
+        "pointer": "/family:motion:damper/saved_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:motion:damper",
+      "observation_id": "normalised-saved-signed_slider_velocity_difference_at_0_05_s",
+      "phase": "saved",
+      "quantity": "signed_slider_velocity_difference_at_0_05_s",
+      "unit": "mm/s",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/motion.draft.json",
+        "pointer": "/family:motion:damper/saved_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:motion:damper",
+      "observation_id": "normalised-saved-signed_slider_velocity_difference_at_duration",
+      "phase": "saved",
+      "quantity": "signed_slider_velocity_difference_at_duration",
+      "unit": "mm/s",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/motion.draft.json",
+        "pointer": "/family:motion:damper/saved_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:motion:damper",
+      "observation_id": "normalised-reopened-parameter_readback",
+      "phase": "reopened",
+      "quantity": "parameter_readback",
+      "unit": "N*s/m",
+      "expected": {
+        "expression": "damping_coefficient"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/motion.draft.json",
+        "pointer": "/family:motion:damper/reopened_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:motion:damper",
+      "observation_id": "normalised-reopened-duration_readback",
+      "phase": "reopened",
+      "quantity": "duration_readback",
+      "unit": "s",
+      "expected": {
+        "expression": "duration"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/motion.draft.json",
+        "pointer": "/family:motion:damper/reopened_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:motion:damper",
+      "observation_id": "normalised-reopened-source_output_body_count_difference",
+      "phase": "reopened",
+      "quantity": "source_output_body_count_difference",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/motion.draft.json",
+        "pointer": "/family:motion:damper/reopened_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:motion:damper",
+      "observation_id": "normalised-reopened-source_output_center_of_mass_difference",
+      "phase": "reopened",
+      "quantity": "source_output_center_of_mass_difference",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/motion.draft.json",
+        "pointer": "/family:motion:damper/reopened_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:motion:damper",
+      "observation_id": "normalised-reopened-signed_slider_velocity_difference_at_0_05_s",
+      "phase": "reopened",
+      "quantity": "signed_slider_velocity_difference_at_0_05_s",
+      "unit": "mm/s",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/motion.draft.json",
+        "pointer": "/family:motion:damper/reopened_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:motion:damper",
+      "observation_id": "normalised-reopened-signed_slider_velocity_difference_at_duration",
+      "phase": "reopened",
+      "quantity": "signed_slider_velocity_difference_at_duration",
+      "unit": "mm/s",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/motion.draft.json",
+        "pointer": "/family:motion:damper/reopened_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:motion:damper",
+      "observation_id": "normalised-recomputed-parameter_readback",
+      "phase": "recomputed",
+      "quantity": "parameter_readback",
+      "unit": "N*s/m",
+      "expected": {
+        "value": 23
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/motion.draft.json",
+        "pointer": "/family:motion:damper/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:motion:damper",
+      "observation_id": "normalised-recomputed-duration_readback",
+      "phase": "recomputed",
+      "quantity": "duration_readback",
+      "unit": "s",
+      "expected": {
+        "value": 2.3
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/motion.draft.json",
+        "pointer": "/family:motion:damper/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:motion:damper",
+      "observation_id": "normalised-recomputed-source_output_body_count_difference",
+      "phase": "recomputed",
+      "quantity": "source_output_body_count_difference",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/motion.draft.json",
+        "pointer": "/family:motion:damper/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:motion:damper",
+      "observation_id": "normalised-recomputed-source_output_center_of_mass_difference",
+      "phase": "recomputed",
+      "quantity": "source_output_center_of_mass_difference",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/motion.draft.json",
+        "pointer": "/family:motion:damper/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:motion:damper",
+      "observation_id": "normalised-recomputed-signed_slider_velocity_difference_at_0_05_s",
+      "phase": "recomputed",
+      "quantity": "signed_slider_velocity_difference_at_0_05_s",
+      "unit": "mm/s",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/motion.draft.json",
+        "pointer": "/family:motion:damper/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:motion:damper",
+      "observation_id": "normalised-recomputed-signed_slider_velocity_difference_at_duration",
+      "phase": "recomputed",
+      "quantity": "signed_slider_velocity_difference_at_duration",
+      "unit": "mm/s",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/motion.draft.json",
+        "pointer": "/family:motion:damper/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:motion:damper",
+      "observation_id": "normalised-restored-parameter_readback",
+      "phase": "restored",
+      "quantity": "parameter_readback",
+      "unit": "N*s/m",
+      "expected": {
+        "value": 11
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/motion.draft.json",
+        "pointer": "/family:motion:damper/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:motion:damper",
+      "observation_id": "normalised-restored-duration_readback",
+      "phase": "restored",
+      "quantity": "duration_readback",
+      "unit": "s",
+      "expected": {
+        "value": 2.3
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/motion.draft.json",
+        "pointer": "/family:motion:damper/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:motion:damper",
+      "observation_id": "normalised-restored-source_output_body_count_difference",
+      "phase": "restored",
+      "quantity": "source_output_body_count_difference",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/motion.draft.json",
+        "pointer": "/family:motion:damper/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:motion:damper",
+      "observation_id": "normalised-restored-source_output_center_of_mass_difference",
+      "phase": "restored",
+      "quantity": "source_output_center_of_mass_difference",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/motion.draft.json",
+        "pointer": "/family:motion:damper/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:motion:damper",
+      "observation_id": "normalised-restored-signed_slider_velocity_difference_at_0_05_s",
+      "phase": "restored",
+      "quantity": "signed_slider_velocity_difference_at_0_05_s",
+      "unit": "mm/s",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/motion.draft.json",
+        "pointer": "/family:motion:damper/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:motion:damper",
+      "observation_id": "normalised-restored-signed_slider_velocity_difference_at_duration",
+      "phase": "restored",
+      "quantity": "signed_slider_velocity_difference_at_duration",
+      "unit": "mm/s",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/motion.draft.json",
+        "pointer": "/family:motion:damper/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:motion:damper",
+      "observation_id": "normalised-edited-parameter_readback",
+      "phase": "edited",
+      "quantity": "parameter_readback",
+      "unit": "N*s/m",
+      "expected": {
+        "value": 23
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/motion.draft.json",
+        "pointer": "/family:motion:damper/driving_edit/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:motion:force",
+      "observation_id": "normalised-saved-parameter_readback",
+      "phase": "saved",
+      "quantity": "parameter_readback",
+      "unit": "N",
+      "expected": {
+        "expression": "force_magnitude"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/motion.draft.json",
+        "pointer": "/family:motion:force/saved_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:motion:force",
+      "observation_id": "normalised-saved-duration_readback",
+      "phase": "saved",
+      "quantity": "duration_readback",
+      "unit": "s",
+      "expected": {
+        "expression": "duration"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/motion.draft.json",
+        "pointer": "/family:motion:force/saved_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:motion:force",
+      "observation_id": "normalised-saved-source_output_body_count_difference",
+      "phase": "saved",
+      "quantity": "source_output_body_count_difference",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/motion.draft.json",
+        "pointer": "/family:motion:force/saved_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:motion:force",
+      "observation_id": "normalised-saved-source_output_center_of_mass_difference",
+      "phase": "saved",
+      "quantity": "source_output_center_of_mass_difference",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/motion.draft.json",
+        "pointer": "/family:motion:force/saved_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:motion:force",
+      "observation_id": "normalised-saved-slider_position_or_displacement_difference_at_0_05_s",
+      "phase": "saved",
+      "quantity": "slider_position_or_displacement_difference_at_0_05_s",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/motion.draft.json",
+        "pointer": "/family:motion:force/saved_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:motion:force",
+      "observation_id": "normalised-saved-slider_position_or_displacement_difference_at_duration",
+      "phase": "saved",
+      "quantity": "slider_position_or_displacement_difference_at_duration",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/motion.draft.json",
+        "pointer": "/family:motion:force/saved_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:motion:force",
+      "observation_id": "normalised-reopened-parameter_readback",
+      "phase": "reopened",
+      "quantity": "parameter_readback",
+      "unit": "N",
+      "expected": {
+        "expression": "force_magnitude"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/motion.draft.json",
+        "pointer": "/family:motion:force/reopened_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:motion:force",
+      "observation_id": "normalised-reopened-duration_readback",
+      "phase": "reopened",
+      "quantity": "duration_readback",
+      "unit": "s",
+      "expected": {
+        "expression": "duration"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/motion.draft.json",
+        "pointer": "/family:motion:force/reopened_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:motion:force",
+      "observation_id": "normalised-reopened-source_output_body_count_difference",
+      "phase": "reopened",
+      "quantity": "source_output_body_count_difference",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/motion.draft.json",
+        "pointer": "/family:motion:force/reopened_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:motion:force",
+      "observation_id": "normalised-reopened-source_output_center_of_mass_difference",
+      "phase": "reopened",
+      "quantity": "source_output_center_of_mass_difference",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/motion.draft.json",
+        "pointer": "/family:motion:force/reopened_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:motion:force",
+      "observation_id": "normalised-reopened-slider_position_or_displacement_difference_at_0_05_s",
+      "phase": "reopened",
+      "quantity": "slider_position_or_displacement_difference_at_0_05_s",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/motion.draft.json",
+        "pointer": "/family:motion:force/reopened_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:motion:force",
+      "observation_id": "normalised-reopened-slider_position_or_displacement_difference_at_duration",
+      "phase": "reopened",
+      "quantity": "slider_position_or_displacement_difference_at_duration",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/motion.draft.json",
+        "pointer": "/family:motion:force/reopened_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:motion:force",
+      "observation_id": "normalised-recomputed-parameter_readback",
+      "phase": "recomputed",
+      "quantity": "parameter_readback",
+      "unit": "N",
+      "expected": {
+        "value": 23
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/motion.draft.json",
+        "pointer": "/family:motion:force/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:motion:force",
+      "observation_id": "normalised-recomputed-duration_readback",
+      "phase": "recomputed",
+      "quantity": "duration_readback",
+      "unit": "s",
+      "expected": {
+        "value": 2.3
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/motion.draft.json",
+        "pointer": "/family:motion:force/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:motion:force",
+      "observation_id": "normalised-recomputed-source_output_body_count_difference",
+      "phase": "recomputed",
+      "quantity": "source_output_body_count_difference",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/motion.draft.json",
+        "pointer": "/family:motion:force/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:motion:force",
+      "observation_id": "normalised-recomputed-source_output_center_of_mass_difference",
+      "phase": "recomputed",
+      "quantity": "source_output_center_of_mass_difference",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/motion.draft.json",
+        "pointer": "/family:motion:force/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:motion:force",
+      "observation_id": "normalised-recomputed-slider_position_or_displacement_difference_at_0_05_s",
+      "phase": "recomputed",
+      "quantity": "slider_position_or_displacement_difference_at_0_05_s",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/motion.draft.json",
+        "pointer": "/family:motion:force/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:motion:force",
+      "observation_id": "normalised-recomputed-slider_position_or_displacement_difference_at_duration",
+      "phase": "recomputed",
+      "quantity": "slider_position_or_displacement_difference_at_duration",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/motion.draft.json",
+        "pointer": "/family:motion:force/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:motion:force",
+      "observation_id": "normalised-restored-parameter_readback",
+      "phase": "restored",
+      "quantity": "parameter_readback",
+      "unit": "N",
+      "expected": {
+        "value": 11
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/motion.draft.json",
+        "pointer": "/family:motion:force/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:motion:force",
+      "observation_id": "normalised-restored-duration_readback",
+      "phase": "restored",
+      "quantity": "duration_readback",
+      "unit": "s",
+      "expected": {
+        "value": 2.3
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/motion.draft.json",
+        "pointer": "/family:motion:force/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:motion:force",
+      "observation_id": "normalised-restored-source_output_body_count_difference",
+      "phase": "restored",
+      "quantity": "source_output_body_count_difference",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/motion.draft.json",
+        "pointer": "/family:motion:force/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:motion:force",
+      "observation_id": "normalised-restored-source_output_center_of_mass_difference",
+      "phase": "restored",
+      "quantity": "source_output_center_of_mass_difference",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/motion.draft.json",
+        "pointer": "/family:motion:force/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:motion:force",
+      "observation_id": "normalised-restored-slider_position_or_displacement_difference_at_0_05_s",
+      "phase": "restored",
+      "quantity": "slider_position_or_displacement_difference_at_0_05_s",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/motion.draft.json",
+        "pointer": "/family:motion:force/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:motion:force",
+      "observation_id": "normalised-restored-slider_position_or_displacement_difference_at_duration",
+      "phase": "restored",
+      "quantity": "slider_position_or_displacement_difference_at_duration",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/motion.draft.json",
+        "pointer": "/family:motion:force/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:motion:force",
+      "observation_id": "normalised-edited-parameter_readback",
+      "phase": "edited",
+      "quantity": "parameter_readback",
+      "unit": "N",
+      "expected": {
+        "value": 23
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/motion.draft.json",
+        "pointer": "/family:motion:force/driving_edit/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:motion:torque",
+      "observation_id": "normalised-saved-parameter_readback",
+      "phase": "saved",
+      "quantity": "parameter_readback",
+      "unit": "N*m",
+      "expected": {
+        "expression": "torque_magnitude"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/motion.draft.json",
+        "pointer": "/family:motion:torque/saved_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:motion:torque",
+      "observation_id": "normalised-saved-duration_readback",
+      "phase": "saved",
+      "quantity": "duration_readback",
+      "unit": "s",
+      "expected": {
+        "expression": "duration"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/motion.draft.json",
+        "pointer": "/family:motion:torque/saved_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:motion:torque",
+      "observation_id": "normalised-saved-source_output_body_count_difference",
+      "phase": "saved",
+      "quantity": "source_output_body_count_difference",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/motion.draft.json",
+        "pointer": "/family:motion:torque/saved_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:motion:torque",
+      "observation_id": "normalised-saved-source_output_center_of_mass_difference",
+      "phase": "saved",
+      "quantity": "source_output_center_of_mass_difference",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/motion.draft.json",
+        "pointer": "/family:motion:torque/saved_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:motion:torque",
+      "observation_id": "normalised-saved-unwrapped_shaft_angle_difference_at_0_05_s",
+      "phase": "saved",
+      "quantity": "unwrapped_shaft_angle_difference_at_0_05_s",
+      "unit": "degree",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.1,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/motion.draft.json",
+        "pointer": "/family:motion:torque/saved_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:motion:torque",
+      "observation_id": "normalised-saved-unwrapped_shaft_angle_difference_at_duration",
+      "phase": "saved",
+      "quantity": "unwrapped_shaft_angle_difference_at_duration",
+      "unit": "degree",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.1,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/motion.draft.json",
+        "pointer": "/family:motion:torque/saved_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:motion:torque",
+      "observation_id": "normalised-reopened-parameter_readback",
+      "phase": "reopened",
+      "quantity": "parameter_readback",
+      "unit": "N*m",
+      "expected": {
+        "expression": "torque_magnitude"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/motion.draft.json",
+        "pointer": "/family:motion:torque/reopened_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:motion:torque",
+      "observation_id": "normalised-reopened-duration_readback",
+      "phase": "reopened",
+      "quantity": "duration_readback",
+      "unit": "s",
+      "expected": {
+        "expression": "duration"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/motion.draft.json",
+        "pointer": "/family:motion:torque/reopened_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:motion:torque",
+      "observation_id": "normalised-reopened-source_output_body_count_difference",
+      "phase": "reopened",
+      "quantity": "source_output_body_count_difference",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/motion.draft.json",
+        "pointer": "/family:motion:torque/reopened_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:motion:torque",
+      "observation_id": "normalised-reopened-source_output_center_of_mass_difference",
+      "phase": "reopened",
+      "quantity": "source_output_center_of_mass_difference",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/motion.draft.json",
+        "pointer": "/family:motion:torque/reopened_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:motion:torque",
+      "observation_id": "normalised-reopened-unwrapped_shaft_angle_difference_at_0_05_s",
+      "phase": "reopened",
+      "quantity": "unwrapped_shaft_angle_difference_at_0_05_s",
+      "unit": "degree",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.1,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/motion.draft.json",
+        "pointer": "/family:motion:torque/reopened_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:motion:torque",
+      "observation_id": "normalised-reopened-unwrapped_shaft_angle_difference_at_duration",
+      "phase": "reopened",
+      "quantity": "unwrapped_shaft_angle_difference_at_duration",
+      "unit": "degree",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.1,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/motion.draft.json",
+        "pointer": "/family:motion:torque/reopened_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:motion:torque",
+      "observation_id": "normalised-recomputed-parameter_readback",
+      "phase": "recomputed",
+      "quantity": "parameter_readback",
+      "unit": "N*m",
+      "expected": {
+        "value": 23
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/motion.draft.json",
+        "pointer": "/family:motion:torque/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:motion:torque",
+      "observation_id": "normalised-recomputed-duration_readback",
+      "phase": "recomputed",
+      "quantity": "duration_readback",
+      "unit": "s",
+      "expected": {
+        "value": 2.3
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/motion.draft.json",
+        "pointer": "/family:motion:torque/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:motion:torque",
+      "observation_id": "normalised-recomputed-source_output_body_count_difference",
+      "phase": "recomputed",
+      "quantity": "source_output_body_count_difference",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/motion.draft.json",
+        "pointer": "/family:motion:torque/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:motion:torque",
+      "observation_id": "normalised-recomputed-source_output_center_of_mass_difference",
+      "phase": "recomputed",
+      "quantity": "source_output_center_of_mass_difference",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/motion.draft.json",
+        "pointer": "/family:motion:torque/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:motion:torque",
+      "observation_id": "normalised-recomputed-unwrapped_shaft_angle_difference_at_0_05_s",
+      "phase": "recomputed",
+      "quantity": "unwrapped_shaft_angle_difference_at_0_05_s",
+      "unit": "degree",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.1,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/motion.draft.json",
+        "pointer": "/family:motion:torque/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:motion:torque",
+      "observation_id": "normalised-recomputed-unwrapped_shaft_angle_difference_at_duration",
+      "phase": "recomputed",
+      "quantity": "unwrapped_shaft_angle_difference_at_duration",
+      "unit": "degree",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.1,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/motion.draft.json",
+        "pointer": "/family:motion:torque/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:motion:torque",
+      "observation_id": "normalised-restored-parameter_readback",
+      "phase": "restored",
+      "quantity": "parameter_readback",
+      "unit": "N*m",
+      "expected": {
+        "value": 11
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/motion.draft.json",
+        "pointer": "/family:motion:torque/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:motion:torque",
+      "observation_id": "normalised-restored-duration_readback",
+      "phase": "restored",
+      "quantity": "duration_readback",
+      "unit": "s",
+      "expected": {
+        "value": 2.3
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/motion.draft.json",
+        "pointer": "/family:motion:torque/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:motion:torque",
+      "observation_id": "normalised-restored-source_output_body_count_difference",
+      "phase": "restored",
+      "quantity": "source_output_body_count_difference",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/motion.draft.json",
+        "pointer": "/family:motion:torque/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:motion:torque",
+      "observation_id": "normalised-restored-source_output_center_of_mass_difference",
+      "phase": "restored",
+      "quantity": "source_output_center_of_mass_difference",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/motion.draft.json",
+        "pointer": "/family:motion:torque/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:motion:torque",
+      "observation_id": "normalised-restored-unwrapped_shaft_angle_difference_at_0_05_s",
+      "phase": "restored",
+      "quantity": "unwrapped_shaft_angle_difference_at_0_05_s",
+      "unit": "degree",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.1,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/motion.draft.json",
+        "pointer": "/family:motion:torque/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:motion:torque",
+      "observation_id": "normalised-restored-unwrapped_shaft_angle_difference_at_duration",
+      "phase": "restored",
+      "quantity": "unwrapped_shaft_angle_difference_at_duration",
+      "unit": "degree",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.1,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/motion.draft.json",
+        "pointer": "/family:motion:torque/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:motion:torque",
+      "observation_id": "normalised-edited-parameter_readback",
+      "phase": "edited",
+      "quantity": "parameter_readback",
+      "unit": "N*m",
+      "expected": {
+        "value": 23
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/motion.draft.json",
+        "pointer": "/family:motion:torque/driving_edit/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:motion:gravity",
+      "observation_id": "normalised-saved-parameter_readback",
+      "phase": "saved",
+      "quantity": "parameter_readback",
+      "unit": "m/s^2",
+      "expected": {
+        "expression": "gravity_acceleration"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/motion.draft.json",
+        "pointer": "/family:motion:gravity/saved_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:motion:gravity",
+      "observation_id": "normalised-saved-duration_readback",
+      "phase": "saved",
+      "quantity": "duration_readback",
+      "unit": "s",
+      "expected": {
+        "expression": "duration"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/motion.draft.json",
+        "pointer": "/family:motion:gravity/saved_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:motion:gravity",
+      "observation_id": "normalised-saved-source_output_body_count_difference",
+      "phase": "saved",
+      "quantity": "source_output_body_count_difference",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/motion.draft.json",
+        "pointer": "/family:motion:gravity/saved_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:motion:gravity",
+      "observation_id": "normalised-saved-source_output_center_of_mass_difference",
+      "phase": "saved",
+      "quantity": "source_output_center_of_mass_difference",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/motion.draft.json",
+        "pointer": "/family:motion:gravity/saved_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:motion:gravity",
+      "observation_id": "normalised-saved-slider_position_or_displacement_difference_at_0_05_s",
+      "phase": "saved",
+      "quantity": "slider_position_or_displacement_difference_at_0_05_s",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/motion.draft.json",
+        "pointer": "/family:motion:gravity/saved_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:motion:gravity",
+      "observation_id": "normalised-saved-slider_position_or_displacement_difference_at_duration",
+      "phase": "saved",
+      "quantity": "slider_position_or_displacement_difference_at_duration",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/motion.draft.json",
+        "pointer": "/family:motion:gravity/saved_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:motion:gravity",
+      "observation_id": "normalised-reopened-parameter_readback",
+      "phase": "reopened",
+      "quantity": "parameter_readback",
+      "unit": "m/s^2",
+      "expected": {
+        "expression": "gravity_acceleration"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/motion.draft.json",
+        "pointer": "/family:motion:gravity/reopened_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:motion:gravity",
+      "observation_id": "normalised-reopened-duration_readback",
+      "phase": "reopened",
+      "quantity": "duration_readback",
+      "unit": "s",
+      "expected": {
+        "expression": "duration"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/motion.draft.json",
+        "pointer": "/family:motion:gravity/reopened_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:motion:gravity",
+      "observation_id": "normalised-reopened-source_output_body_count_difference",
+      "phase": "reopened",
+      "quantity": "source_output_body_count_difference",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/motion.draft.json",
+        "pointer": "/family:motion:gravity/reopened_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:motion:gravity",
+      "observation_id": "normalised-reopened-source_output_center_of_mass_difference",
+      "phase": "reopened",
+      "quantity": "source_output_center_of_mass_difference",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/motion.draft.json",
+        "pointer": "/family:motion:gravity/reopened_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:motion:gravity",
+      "observation_id": "normalised-reopened-slider_position_or_displacement_difference_at_0_05_s",
+      "phase": "reopened",
+      "quantity": "slider_position_or_displacement_difference_at_0_05_s",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/motion.draft.json",
+        "pointer": "/family:motion:gravity/reopened_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:motion:gravity",
+      "observation_id": "normalised-reopened-slider_position_or_displacement_difference_at_duration",
+      "phase": "reopened",
+      "quantity": "slider_position_or_displacement_difference_at_duration",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/motion.draft.json",
+        "pointer": "/family:motion:gravity/reopened_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:motion:gravity",
+      "observation_id": "normalised-recomputed-parameter_readback",
+      "phase": "recomputed",
+      "quantity": "parameter_readback",
+      "unit": "m/s^2",
+      "expected": {
+        "value": 23
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/motion.draft.json",
+        "pointer": "/family:motion:gravity/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:motion:gravity",
+      "observation_id": "normalised-recomputed-duration_readback",
+      "phase": "recomputed",
+      "quantity": "duration_readback",
+      "unit": "s",
+      "expected": {
+        "value": 2.3
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/motion.draft.json",
+        "pointer": "/family:motion:gravity/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:motion:gravity",
+      "observation_id": "normalised-recomputed-source_output_body_count_difference",
+      "phase": "recomputed",
+      "quantity": "source_output_body_count_difference",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/motion.draft.json",
+        "pointer": "/family:motion:gravity/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:motion:gravity",
+      "observation_id": "normalised-recomputed-source_output_center_of_mass_difference",
+      "phase": "recomputed",
+      "quantity": "source_output_center_of_mass_difference",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/motion.draft.json",
+        "pointer": "/family:motion:gravity/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:motion:gravity",
+      "observation_id": "normalised-recomputed-slider_position_or_displacement_difference_at_0_05_s",
+      "phase": "recomputed",
+      "quantity": "slider_position_or_displacement_difference_at_0_05_s",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/motion.draft.json",
+        "pointer": "/family:motion:gravity/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:motion:gravity",
+      "observation_id": "normalised-recomputed-slider_position_or_displacement_difference_at_duration",
+      "phase": "recomputed",
+      "quantity": "slider_position_or_displacement_difference_at_duration",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/motion.draft.json",
+        "pointer": "/family:motion:gravity/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:motion:gravity",
+      "observation_id": "normalised-restored-parameter_readback",
+      "phase": "restored",
+      "quantity": "parameter_readback",
+      "unit": "m/s^2",
+      "expected": {
+        "value": 11
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/motion.draft.json",
+        "pointer": "/family:motion:gravity/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:motion:gravity",
+      "observation_id": "normalised-restored-duration_readback",
+      "phase": "restored",
+      "quantity": "duration_readback",
+      "unit": "s",
+      "expected": {
+        "value": 2.3
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/motion.draft.json",
+        "pointer": "/family:motion:gravity/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:motion:gravity",
+      "observation_id": "normalised-restored-source_output_body_count_difference",
+      "phase": "restored",
+      "quantity": "source_output_body_count_difference",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/motion.draft.json",
+        "pointer": "/family:motion:gravity/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:motion:gravity",
+      "observation_id": "normalised-restored-source_output_center_of_mass_difference",
+      "phase": "restored",
+      "quantity": "source_output_center_of_mass_difference",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/motion.draft.json",
+        "pointer": "/family:motion:gravity/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:motion:gravity",
+      "observation_id": "normalised-restored-slider_position_or_displacement_difference_at_0_05_s",
+      "phase": "restored",
+      "quantity": "slider_position_or_displacement_difference_at_0_05_s",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/motion.draft.json",
+        "pointer": "/family:motion:gravity/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:motion:gravity",
+      "observation_id": "normalised-restored-slider_position_or_displacement_difference_at_duration",
+      "phase": "restored",
+      "quantity": "slider_position_or_displacement_difference_at_duration",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/motion.draft.json",
+        "pointer": "/family:motion:gravity/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:motion:gravity",
+      "observation_id": "normalised-edited-parameter_readback",
+      "phase": "edited",
+      "quantity": "parameter_readback",
+      "unit": "m/s^2",
+      "expected": {
+        "value": 23
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/motion.draft.json",
+        "pointer": "/family:motion:gravity/driving_edit/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:motion:contact",
+      "observation_id": "normalised-saved-parameter_readback",
+      "phase": "saved",
+      "quantity": "parameter_readback",
+      "unit": "dimensionless",
+      "expected": {
+        "expression": "friction_coefficient"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/motion.draft.json",
+        "pointer": "/family:motion:contact/saved_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:motion:contact",
+      "observation_id": "normalised-saved-duration_readback",
+      "phase": "saved",
+      "quantity": "duration_readback",
+      "unit": "s",
+      "expected": {
+        "expression": "duration"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/motion.draft.json",
+        "pointer": "/family:motion:contact/saved_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:motion:contact",
+      "observation_id": "normalised-saved-source_output_body_count_difference",
+      "phase": "saved",
+      "quantity": "source_output_body_count_difference",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/motion.draft.json",
+        "pointer": "/family:motion:contact/saved_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:motion:contact",
+      "observation_id": "normalised-saved-source_output_center_of_mass_difference",
+      "phase": "saved",
+      "quantity": "source_output_center_of_mass_difference",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/motion.draft.json",
+        "pointer": "/family:motion:contact/saved_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:motion:contact",
+      "observation_id": "normalised-saved-tangential_friction_force_difference_at_0_05_s",
+      "phase": "saved",
+      "quantity": "tangential_friction_force_difference_at_0_05_s",
+      "unit": "N",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/motion.draft.json",
+        "pointer": "/family:motion:contact/saved_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:motion:contact",
+      "observation_id": "normalised-saved-tangential_friction_force_difference_at_duration",
+      "phase": "saved",
+      "quantity": "tangential_friction_force_difference_at_duration",
+      "unit": "N",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/motion.draft.json",
+        "pointer": "/family:motion:contact/saved_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:motion:contact",
+      "observation_id": "normalised-reopened-parameter_readback",
+      "phase": "reopened",
+      "quantity": "parameter_readback",
+      "unit": "dimensionless",
+      "expected": {
+        "expression": "friction_coefficient"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/motion.draft.json",
+        "pointer": "/family:motion:contact/reopened_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:motion:contact",
+      "observation_id": "normalised-reopened-duration_readback",
+      "phase": "reopened",
+      "quantity": "duration_readback",
+      "unit": "s",
+      "expected": {
+        "expression": "duration"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/motion.draft.json",
+        "pointer": "/family:motion:contact/reopened_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:motion:contact",
+      "observation_id": "normalised-reopened-source_output_body_count_difference",
+      "phase": "reopened",
+      "quantity": "source_output_body_count_difference",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/motion.draft.json",
+        "pointer": "/family:motion:contact/reopened_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:motion:contact",
+      "observation_id": "normalised-reopened-source_output_center_of_mass_difference",
+      "phase": "reopened",
+      "quantity": "source_output_center_of_mass_difference",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/motion.draft.json",
+        "pointer": "/family:motion:contact/reopened_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:motion:contact",
+      "observation_id": "normalised-reopened-tangential_friction_force_difference_at_0_05_s",
+      "phase": "reopened",
+      "quantity": "tangential_friction_force_difference_at_0_05_s",
+      "unit": "N",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/motion.draft.json",
+        "pointer": "/family:motion:contact/reopened_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:motion:contact",
+      "observation_id": "normalised-reopened-tangential_friction_force_difference_at_duration",
+      "phase": "reopened",
+      "quantity": "tangential_friction_force_difference_at_duration",
+      "unit": "N",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/motion.draft.json",
+        "pointer": "/family:motion:contact/reopened_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:motion:contact",
+      "observation_id": "normalised-recomputed-parameter_readback",
+      "phase": "recomputed",
+      "quantity": "parameter_readback",
+      "unit": "dimensionless",
+      "expected": {
+        "value": 0.23
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/motion.draft.json",
+        "pointer": "/family:motion:contact/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:motion:contact",
+      "observation_id": "normalised-recomputed-duration_readback",
+      "phase": "recomputed",
+      "quantity": "duration_readback",
+      "unit": "s",
+      "expected": {
+        "value": 2.3
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/motion.draft.json",
+        "pointer": "/family:motion:contact/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:motion:contact",
+      "observation_id": "normalised-recomputed-source_output_body_count_difference",
+      "phase": "recomputed",
+      "quantity": "source_output_body_count_difference",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/motion.draft.json",
+        "pointer": "/family:motion:contact/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:motion:contact",
+      "observation_id": "normalised-recomputed-source_output_center_of_mass_difference",
+      "phase": "recomputed",
+      "quantity": "source_output_center_of_mass_difference",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/motion.draft.json",
+        "pointer": "/family:motion:contact/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:motion:contact",
+      "observation_id": "normalised-recomputed-tangential_friction_force_difference_at_0_05_s",
+      "phase": "recomputed",
+      "quantity": "tangential_friction_force_difference_at_0_05_s",
+      "unit": "N",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/motion.draft.json",
+        "pointer": "/family:motion:contact/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:motion:contact",
+      "observation_id": "normalised-recomputed-tangential_friction_force_difference_at_duration",
+      "phase": "recomputed",
+      "quantity": "tangential_friction_force_difference_at_duration",
+      "unit": "N",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/motion.draft.json",
+        "pointer": "/family:motion:contact/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:motion:contact",
+      "observation_id": "normalised-restored-parameter_readback",
+      "phase": "restored",
+      "quantity": "parameter_readback",
+      "unit": "dimensionless",
+      "expected": {
+        "value": 0.11
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/motion.draft.json",
+        "pointer": "/family:motion:contact/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:motion:contact",
+      "observation_id": "normalised-restored-duration_readback",
+      "phase": "restored",
+      "quantity": "duration_readback",
+      "unit": "s",
+      "expected": {
+        "value": 2.3
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/motion.draft.json",
+        "pointer": "/family:motion:contact/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:motion:contact",
+      "observation_id": "normalised-restored-source_output_body_count_difference",
+      "phase": "restored",
+      "quantity": "source_output_body_count_difference",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/motion.draft.json",
+        "pointer": "/family:motion:contact/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:motion:contact",
+      "observation_id": "normalised-restored-source_output_center_of_mass_difference",
+      "phase": "restored",
+      "quantity": "source_output_center_of_mass_difference",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/motion.draft.json",
+        "pointer": "/family:motion:contact/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:motion:contact",
+      "observation_id": "normalised-restored-tangential_friction_force_difference_at_0_05_s",
+      "phase": "restored",
+      "quantity": "tangential_friction_force_difference_at_0_05_s",
+      "unit": "N",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/motion.draft.json",
+        "pointer": "/family:motion:contact/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:motion:contact",
+      "observation_id": "normalised-restored-tangential_friction_force_difference_at_duration",
+      "phase": "restored",
+      "quantity": "tangential_friction_force_difference_at_duration",
+      "unit": "N",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/motion.draft.json",
+        "pointer": "/family:motion:contact/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:motion:contact",
+      "observation_id": "normalised-edited-parameter_readback",
+      "phase": "edited",
+      "quantity": "parameter_readback",
+      "unit": "dimensionless",
+      "expected": {
+        "value": 0.23
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/motion.draft.json",
+        "pointer": "/family:motion:contact/driving_edit/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:motion:motion-plot",
+      "observation_id": "normalised-saved-parameter_readback",
+      "phase": "saved",
+      "quantity": "parameter_readback",
+      "unit": "mm/s",
+      "expected": {
+        "expression": "linear_speed"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/motion.draft.json",
+        "pointer": "/family:motion:motion-plot/saved_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:motion:motion-plot",
+      "observation_id": "normalised-saved-duration_readback",
+      "phase": "saved",
+      "quantity": "duration_readback",
+      "unit": "s",
+      "expected": {
+        "expression": "duration"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/motion.draft.json",
+        "pointer": "/family:motion:motion-plot/saved_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:motion:motion-plot",
+      "observation_id": "normalised-saved-source_output_body_count_difference",
+      "phase": "saved",
+      "quantity": "source_output_body_count_difference",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/motion.draft.json",
+        "pointer": "/family:motion:motion-plot/saved_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:motion:motion-plot",
+      "observation_id": "normalised-saved-source_output_center_of_mass_difference",
+      "phase": "saved",
+      "quantity": "source_output_center_of_mass_difference",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/motion.draft.json",
+        "pointer": "/family:motion:motion-plot/saved_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:motion:motion-plot",
+      "observation_id": "normalised-saved-slider_position_or_displacement_difference_at_0_37_s",
+      "phase": "saved",
+      "quantity": "slider_position_or_displacement_difference_at_0_37_s",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/motion.draft.json",
+        "pointer": "/family:motion:motion-plot/saved_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:motion:motion-plot",
+      "observation_id": "normalised-reopened-parameter_readback",
+      "phase": "reopened",
+      "quantity": "parameter_readback",
+      "unit": "mm/s",
+      "expected": {
+        "expression": "linear_speed"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/motion.draft.json",
+        "pointer": "/family:motion:motion-plot/reopened_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:motion:motion-plot",
+      "observation_id": "normalised-reopened-duration_readback",
+      "phase": "reopened",
+      "quantity": "duration_readback",
+      "unit": "s",
+      "expected": {
+        "expression": "duration"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/motion.draft.json",
+        "pointer": "/family:motion:motion-plot/reopened_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:motion:motion-plot",
+      "observation_id": "normalised-reopened-source_output_body_count_difference",
+      "phase": "reopened",
+      "quantity": "source_output_body_count_difference",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/motion.draft.json",
+        "pointer": "/family:motion:motion-plot/reopened_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:motion:motion-plot",
+      "observation_id": "normalised-reopened-source_output_center_of_mass_difference",
+      "phase": "reopened",
+      "quantity": "source_output_center_of_mass_difference",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/motion.draft.json",
+        "pointer": "/family:motion:motion-plot/reopened_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:motion:motion-plot",
+      "observation_id": "normalised-reopened-slider_position_or_displacement_difference_at_0_37_s",
+      "phase": "reopened",
+      "quantity": "slider_position_or_displacement_difference_at_0_37_s",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/motion.draft.json",
+        "pointer": "/family:motion:motion-plot/reopened_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:motion:motion-plot",
+      "observation_id": "normalised-recomputed-parameter_readback",
+      "phase": "recomputed",
+      "quantity": "parameter_readback",
+      "unit": "mm/s",
+      "expected": {
+        "value": 23
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/motion.draft.json",
+        "pointer": "/family:motion:motion-plot/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:motion:motion-plot",
+      "observation_id": "normalised-recomputed-duration_readback",
+      "phase": "recomputed",
+      "quantity": "duration_readback",
+      "unit": "s",
+      "expected": {
+        "value": 2.3
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/motion.draft.json",
+        "pointer": "/family:motion:motion-plot/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:motion:motion-plot",
+      "observation_id": "normalised-recomputed-source_output_body_count_difference",
+      "phase": "recomputed",
+      "quantity": "source_output_body_count_difference",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/motion.draft.json",
+        "pointer": "/family:motion:motion-plot/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:motion:motion-plot",
+      "observation_id": "normalised-recomputed-source_output_center_of_mass_difference",
+      "phase": "recomputed",
+      "quantity": "source_output_center_of_mass_difference",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/motion.draft.json",
+        "pointer": "/family:motion:motion-plot/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:motion:motion-plot",
+      "observation_id": "normalised-recomputed-slider_position_or_displacement_difference_at_0_37_s",
+      "phase": "recomputed",
+      "quantity": "slider_position_or_displacement_difference_at_0_37_s",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/motion.draft.json",
+        "pointer": "/family:motion:motion-plot/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:motion:motion-plot",
+      "observation_id": "normalised-restored-parameter_readback",
+      "phase": "restored",
+      "quantity": "parameter_readback",
+      "unit": "mm/s",
+      "expected": {
+        "value": 11
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/motion.draft.json",
+        "pointer": "/family:motion:motion-plot/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:motion:motion-plot",
+      "observation_id": "normalised-restored-duration_readback",
+      "phase": "restored",
+      "quantity": "duration_readback",
+      "unit": "s",
+      "expected": {
+        "value": 2.3
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/motion.draft.json",
+        "pointer": "/family:motion:motion-plot/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:motion:motion-plot",
+      "observation_id": "normalised-restored-source_output_body_count_difference",
+      "phase": "restored",
+      "quantity": "source_output_body_count_difference",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/motion.draft.json",
+        "pointer": "/family:motion:motion-plot/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:motion:motion-plot",
+      "observation_id": "normalised-restored-source_output_center_of_mass_difference",
+      "phase": "restored",
+      "quantity": "source_output_center_of_mass_difference",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/motion.draft.json",
+        "pointer": "/family:motion:motion-plot/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:motion:motion-plot",
+      "observation_id": "normalised-restored-slider_position_or_displacement_difference_at_0_37_s",
+      "phase": "restored",
+      "quantity": "slider_position_or_displacement_difference_at_0_37_s",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/motion.draft.json",
+        "pointer": "/family:motion:motion-plot/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:motion:motion-plot",
+      "observation_id": "normalised-edited-parameter_readback",
+      "phase": "edited",
+      "quantity": "parameter_readback",
+      "unit": "mm/s",
+      "expected": {
+        "value": 23
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/motion.draft.json",
+        "pointer": "/family:motion:motion-plot/driving_edit/1"
+      },
+      "status": "unverified"
+    }
+  ]
+}

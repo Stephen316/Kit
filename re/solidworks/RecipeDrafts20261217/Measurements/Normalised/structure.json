@@ -1,0 +1,2429 @@
+{
+  "draft": "re/solidworks/RecipeDrafts20261217/Drafts/structure.draft.json",
+  "source_hashes": {
+    "/family:structure:primary-member/saved_observations/0": "2c758218662e0355e875c610283c1a844240bca599a69f763c3c4b01632f527b",
+    "/family:structure:primary-member/saved_observations/1": "2893a33f13e46da05b0179c3e38ed093ad02eb1c1121974cc4c5dce749843465",
+    "/family:structure:primary-member/saved_observations/2": "e41c4ac9f827db4780ca256251575168fa97edbf90390c4526aac3f09516f9ea",
+    "/family:structure:primary-member/saved_observations/3": "7237c9a4b1271e49d5dfd9f3210579e37fb53e4668235c24d47d5d7357733466",
+    "/family:structure:primary-member/reopened_observations/0": "e26f80436e636bf486beb0803a2ca3410171096c236102b5a7535b2e79ae5905",
+    "/family:structure:primary-member/reopened_observations/1": "2c758218662e0355e875c610283c1a844240bca599a69f763c3c4b01632f527b",
+    "/family:structure:primary-member/reopened_observations/2": "ad4b94aa3b6a8613dac96f98ebe6abea74dbcfdbd6b37d8b45b529fa1a256f34",
+    "/family:structure:primary-member/driving_edit/0": "bbdefd5726358df2036695dd821b17d5e5889eb5b06e41b70bde8a69f0a42495",
+    "/family:structure:primary-member/driving_edit/1": "8e52d15537189df9ec6643a60af218d07afd81be71890eb607c189d0816d7055",
+    "/family:structure:primary-member/driving_edit/2": "886b28a93712e970287f5c68992568e634b0118a567d0c7adaff31b3b800a15c",
+    "/family:structure:primary-member/recompute/0": "b9027956e3175c4022e5f04c7a8161e5faca08916d1fede84eaa1f75083fe06c",
+    "/family:structure:primary-member/recompute/1": "c020a779a16ee928feac43af58caff165c97ab80a6c24fcdad845a1791243f45",
+    "/family:structure:primary-member/recompute/2": "9808f88efda608f222ae2369c9e496da75915fc145d211f9d44443e17dff460f",
+    "/family:structure:primary-member/restore/0": "686dd79c4c7b7c83788684e7bab36ad5d716d6b6d1a688a9b216ff3c0404ff57",
+    "/family:structure:primary-member/restore/1": "a7619790b15d5e5d51179766863b6008fab3c3a7c02de592c96b26725234ab70",
+    "/family:structure:primary-member/restore/2": "7bb6b1251dd41bd9f14e04ba0cee7a361d6f49ae6bc490b7702e88bbf91bcf9e",
+    "/family:structure:primary-member/restore/3": "12d2773002be5a19f2b14c792ac5aa76fee0e5a1c1ed69a009f1ec1b9447f251",
+    "/family:structure:secondary-member/saved_observations/0": "a4bfbc37061d81173cf3166a5ce08c10bfe1236b56b779e296c2281ac17aa556",
+    "/family:structure:secondary-member/saved_observations/1": "2893a33f13e46da05b0179c3e38ed093ad02eb1c1121974cc4c5dce749843465",
+    "/family:structure:secondary-member/saved_observations/2": "e41c4ac9f827db4780ca256251575168fa97edbf90390c4526aac3f09516f9ea",
+    "/family:structure:secondary-member/saved_observations/3": "7237c9a4b1271e49d5dfd9f3210579e37fb53e4668235c24d47d5d7357733466",
+    "/family:structure:secondary-member/reopened_observations/0": "e26f80436e636bf486beb0803a2ca3410171096c236102b5a7535b2e79ae5905",
+    "/family:structure:secondary-member/reopened_observations/1": "a4bfbc37061d81173cf3166a5ce08c10bfe1236b56b779e296c2281ac17aa556",
+    "/family:structure:secondary-member/reopened_observations/2": "ad4b94aa3b6a8613dac96f98ebe6abea74dbcfdbd6b37d8b45b529fa1a256f34",
+    "/family:structure:secondary-member/driving_edit/0": "bbdefd5726358df2036695dd821b17d5e5889eb5b06e41b70bde8a69f0a42495",
+    "/family:structure:secondary-member/driving_edit/1": "963a92bf2a04a3358760b945e0daf853fa1f642858b967523c9e8f54c1ed331f",
+    "/family:structure:secondary-member/driving_edit/2": "886b28a93712e970287f5c68992568e634b0118a567d0c7adaff31b3b800a15c",
+    "/family:structure:secondary-member/recompute/0": "b9027956e3175c4022e5f04c7a8161e5faca08916d1fede84eaa1f75083fe06c",
+    "/family:structure:secondary-member/recompute/1": "7ba86e463bc70ee8791094c6d6935d35bb4ec3c50c6034f3e48a3a16c3352695",
+    "/family:structure:secondary-member/recompute/2": "9808f88efda608f222ae2369c9e496da75915fc145d211f9d44443e17dff460f",
+    "/family:structure:secondary-member/restore/0": "686dd79c4c7b7c83788684e7bab36ad5d716d6b6d1a688a9b216ff3c0404ff57",
+    "/family:structure:secondary-member/restore/1": "c76e44f5682817c0530ddde198ef2a081a958f5139912f72bedc7edbf982a500",
+    "/family:structure:secondary-member/restore/2": "7bb6b1251dd41bd9f14e04ba0cee7a361d6f49ae6bc490b7702e88bbf91bcf9e",
+    "/family:structure:secondary-member/restore/3": "12d2773002be5a19f2b14c792ac5aa76fee0e5a1c1ed69a009f1ec1b9447f251",
+    "/family:structure:corner-management/saved_observations/0": "58082d30a119096658d7b96516bc0a94d04dbeb66a6829250c7a09b0cb79b219",
+    "/family:structure:corner-management/saved_observations/1": "2893a33f13e46da05b0179c3e38ed093ad02eb1c1121974cc4c5dce749843465",
+    "/family:structure:corner-management/saved_observations/2": "e41c4ac9f827db4780ca256251575168fa97edbf90390c4526aac3f09516f9ea",
+    "/family:structure:corner-management/saved_observations/3": "7237c9a4b1271e49d5dfd9f3210579e37fb53e4668235c24d47d5d7357733466",
+    "/family:structure:corner-management/saved_observations/4": "c4526499d8ea85a6fff0b93f5c21f1d9b174a1b5598c02b536af478e6d461882",
+    "/family:structure:corner-management/reopened_observations/0": "e26f80436e636bf486beb0803a2ca3410171096c236102b5a7535b2e79ae5905",
+    "/family:structure:corner-management/reopened_observations/1": "58082d30a119096658d7b96516bc0a94d04dbeb66a6829250c7a09b0cb79b219",
+    "/family:structure:corner-management/reopened_observations/2": "ad4b94aa3b6a8613dac96f98ebe6abea74dbcfdbd6b37d8b45b529fa1a256f34",
+    "/family:structure:corner-management/driving_edit/0": "bbdefd5726358df2036695dd821b17d5e5889eb5b06e41b70bde8a69f0a42495",
+    "/family:structure:corner-management/driving_edit/1": "22c5827c76f73b39a96cb495a363f0f100877ceba11da4bc7067355c3a30178e",
+    "/family:structure:corner-management/driving_edit/2": "886b28a93712e970287f5c68992568e634b0118a567d0c7adaff31b3b800a15c",
+    "/family:structure:corner-management/recompute/0": "b9027956e3175c4022e5f04c7a8161e5faca08916d1fede84eaa1f75083fe06c",
+    "/family:structure:corner-management/recompute/1": "bd782d2181d0995e580cfa4e5c277b4741f4e95cf436da7c986a1cc2510bdb47",
+    "/family:structure:corner-management/recompute/2": "9808f88efda608f222ae2369c9e496da75915fc145d211f9d44443e17dff460f",
+    "/family:structure:corner-management/restore/0": "686dd79c4c7b7c83788684e7bab36ad5d716d6b6d1a688a9b216ff3c0404ff57",
+    "/family:structure:corner-management/restore/1": "1e5bb4ef3493b79c861cb13d1375f741bd087316eabbc8bd233648142fdadfac",
+    "/family:structure:corner-management/restore/2": "7bb6b1251dd41bd9f14e04ba0cee7a361d6f49ae6bc490b7702e88bbf91bcf9e",
+    "/family:structure:corner-management/restore/3": "12d2773002be5a19f2b14c792ac5aa76fee0e5a1c1ed69a009f1ec1b9447f251",
+    "/family:structure:member-split/saved_observations/0": "92cf70e990300a58353cf058454eadc0c242220dcbe59faf230599082180f6a1",
+    "/family:structure:member-split/saved_observations/1": "2893a33f13e46da05b0179c3e38ed093ad02eb1c1121974cc4c5dce749843465",
+    "/family:structure:member-split/saved_observations/2": "e41c4ac9f827db4780ca256251575168fa97edbf90390c4526aac3f09516f9ea",
+    "/family:structure:member-split/saved_observations/3": "7237c9a4b1271e49d5dfd9f3210579e37fb53e4668235c24d47d5d7357733466",
+    "/family:structure:member-split/reopened_observations/0": "e26f80436e636bf486beb0803a2ca3410171096c236102b5a7535b2e79ae5905",
+    "/family:structure:member-split/reopened_observations/1": "92cf70e990300a58353cf058454eadc0c242220dcbe59faf230599082180f6a1",
+    "/family:structure:member-split/reopened_observations/2": "ad4b94aa3b6a8613dac96f98ebe6abea74dbcfdbd6b37d8b45b529fa1a256f34",
+    "/family:structure:member-split/driving_edit/0": "bbdefd5726358df2036695dd821b17d5e5889eb5b06e41b70bde8a69f0a42495",
+    "/family:structure:member-split/driving_edit/1": "8d40af289574aacfdce56b4b572fad6473dfc6aef50c9ae1c6eed56482586028",
+    "/family:structure:member-split/driving_edit/2": "886b28a93712e970287f5c68992568e634b0118a567d0c7adaff31b3b800a15c",
+    "/family:structure:member-split/recompute/0": "b9027956e3175c4022e5f04c7a8161e5faca08916d1fede84eaa1f75083fe06c",
+    "/family:structure:member-split/recompute/1": "bc516aac4a292ae3c9b068f3e16a72e8b5b9e44f99d52678f82f48d7f58d7630",
+    "/family:structure:member-split/recompute/2": "9808f88efda608f222ae2369c9e496da75915fc145d211f9d44443e17dff460f",
+    "/family:structure:member-split/restore/0": "686dd79c4c7b7c83788684e7bab36ad5d716d6b6d1a688a9b216ff3c0404ff57",
+    "/family:structure:member-split/restore/1": "0682098a51af9b4019ab896578dfa8360f7e9665c77d129518a7f75f5e8baf84",
+    "/family:structure:member-split/restore/2": "7bb6b1251dd41bd9f14e04ba0cee7a361d6f49ae6bc490b7702e88bbf91bcf9e",
+    "/family:structure:member-split/restore/3": "12d2773002be5a19f2b14c792ac5aa76fee0e5a1c1ed69a009f1ec1b9447f251",
+    "/family:structure:member-pattern/saved_observations/0": "1daee6d3ebb1403b061b2f3e68aad7dc6afa73fcaa7f39021ca935d23417c757",
+    "/family:structure:member-pattern/saved_observations/1": "2893a33f13e46da05b0179c3e38ed093ad02eb1c1121974cc4c5dce749843465",
+    "/family:structure:member-pattern/saved_observations/2": "e41c4ac9f827db4780ca256251575168fa97edbf90390c4526aac3f09516f9ea",
+    "/family:structure:member-pattern/saved_observations/3": "7237c9a4b1271e49d5dfd9f3210579e37fb53e4668235c24d47d5d7357733466",
+    "/family:structure:member-pattern/reopened_observations/0": "e26f80436e636bf486beb0803a2ca3410171096c236102b5a7535b2e79ae5905",
+    "/family:structure:member-pattern/reopened_observations/1": "1daee6d3ebb1403b061b2f3e68aad7dc6afa73fcaa7f39021ca935d23417c757",
+    "/family:structure:member-pattern/reopened_observations/2": "ad4b94aa3b6a8613dac96f98ebe6abea74dbcfdbd6b37d8b45b529fa1a256f34",
+    "/family:structure:member-pattern/driving_edit/0": "bbdefd5726358df2036695dd821b17d5e5889eb5b06e41b70bde8a69f0a42495",
+    "/family:structure:member-pattern/driving_edit/1": "6d59c75ab9a171832699d03aaaa59e5b9fa6e7f69c5c1daafbe2a84122fc084a",
+    "/family:structure:member-pattern/driving_edit/2": "886b28a93712e970287f5c68992568e634b0118a567d0c7adaff31b3b800a15c",
+    "/family:structure:member-pattern/recompute/0": "b9027956e3175c4022e5f04c7a8161e5faca08916d1fede84eaa1f75083fe06c",
+    "/family:structure:member-pattern/recompute/1": "253964778307b1e2656884e0b6c3d5c4244e78b150b6a1beeb309bcbb602992a",
+    "/family:structure:member-pattern/recompute/2": "9808f88efda608f222ae2369c9e496da75915fc145d211f9d44443e17dff460f",
+    "/family:structure:member-pattern/restore/0": "686dd79c4c7b7c83788684e7bab36ad5d716d6b6d1a688a9b216ff3c0404ff57",
+    "/family:structure:member-pattern/restore/1": "3f82437c550f9a0a9bdd3e81e09a4f909e30789b94b55d1430b60f2e053a6755",
+    "/family:structure:member-pattern/restore/2": "7bb6b1251dd41bd9f14e04ba0cee7a361d6f49ae6bc490b7702e88bbf91bcf9e",
+    "/family:structure:member-pattern/restore/3": "12d2773002be5a19f2b14c792ac5aa76fee0e5a1c1ed69a009f1ec1b9447f251",
+    "/family:structure:connection-element/saved_observations/0": "f4da2fc38baa87461c3577164a3b497757b3b404fd3b1f95e9912ab7e0c52c23",
+    "/family:structure:connection-element/saved_observations/1": "2893a33f13e46da05b0179c3e38ed093ad02eb1c1121974cc4c5dce749843465",
+    "/family:structure:connection-element/saved_observations/2": "e41c4ac9f827db4780ca256251575168fa97edbf90390c4526aac3f09516f9ea",
+    "/family:structure:connection-element/saved_observations/3": "7237c9a4b1271e49d5dfd9f3210579e37fb53e4668235c24d47d5d7357733466",
+    "/family:structure:connection-element/reopened_observations/0": "e26f80436e636bf486beb0803a2ca3410171096c236102b5a7535b2e79ae5905",
+    "/family:structure:connection-element/reopened_observations/1": "f4da2fc38baa87461c3577164a3b497757b3b404fd3b1f95e9912ab7e0c52c23",
+    "/family:structure:connection-element/reopened_observations/2": "ad4b94aa3b6a8613dac96f98ebe6abea74dbcfdbd6b37d8b45b529fa1a256f34",
+    "/family:structure:connection-element/driving_edit/0": "bbdefd5726358df2036695dd821b17d5e5889eb5b06e41b70bde8a69f0a42495",
+    "/family:structure:connection-element/driving_edit/1": "6c1f664faaf1b90875b88044d3a9bcc9ab51a24711295413e346e70f89df5f86",
+    "/family:structure:connection-element/driving_edit/2": "886b28a93712e970287f5c68992568e634b0118a567d0c7adaff31b3b800a15c",
+    "/family:structure:connection-element/recompute/0": "b9027956e3175c4022e5f04c7a8161e5faca08916d1fede84eaa1f75083fe06c",
+    "/family:structure:connection-element/recompute/1": "ea5e4207f915c72ca4d0c5cf7487ff3e7158d86b7e627bf4c898e197aa77d1f9",
+    "/family:structure:connection-element/recompute/2": "9808f88efda608f222ae2369c9e496da75915fc145d211f9d44443e17dff460f",
+    "/family:structure:connection-element/restore/0": "686dd79c4c7b7c83788684e7bab36ad5d716d6b6d1a688a9b216ff3c0404ff57",
+    "/family:structure:connection-element/restore/1": "df4348055bb10f53d63ab8a9e5816775f0c6b8c995efc7658fbfe9fe84d46644",
+    "/family:structure:connection-element/restore/2": "7bb6b1251dd41bd9f14e04ba0cee7a361d6f49ae6bc490b7702e88bbf91bcf9e",
+    "/family:structure:connection-element/restore/3": "12d2773002be5a19f2b14c792ac5aa76fee0e5a1c1ed69a009f1ec1b9447f251",
+    "/family:structure:structure-system-folder/saved_observations/0": "f911feb784a019cbb28d6a0140993c30ff969258c18ebf7a471b916f3d0f8b3e",
+    "/family:structure:structure-system-folder/saved_observations/1": "2893a33f13e46da05b0179c3e38ed093ad02eb1c1121974cc4c5dce749843465",
+    "/family:structure:structure-system-folder/saved_observations/2": "e41c4ac9f827db4780ca256251575168fa97edbf90390c4526aac3f09516f9ea",
+    "/family:structure:structure-system-folder/saved_observations/3": "7237c9a4b1271e49d5dfd9f3210579e37fb53e4668235c24d47d5d7357733466",
+    "/family:structure:structure-system-folder/saved_observations/4": "6cfa027797059a86696419e22c2b28e5a968bcedc5d58e06d84d6e0186a70dfd",
+    "/family:structure:structure-system-folder/reopened_observations/0": "e26f80436e636bf486beb0803a2ca3410171096c236102b5a7535b2e79ae5905",
+    "/family:structure:structure-system-folder/reopened_observations/1": "f911feb784a019cbb28d6a0140993c30ff969258c18ebf7a471b916f3d0f8b3e",
+    "/family:structure:structure-system-folder/reopened_observations/2": "ad4b94aa3b6a8613dac96f98ebe6abea74dbcfdbd6b37d8b45b529fa1a256f34",
+    "/family:structure:structure-system-folder/driving_edit/0": "bbdefd5726358df2036695dd821b17d5e5889eb5b06e41b70bde8a69f0a42495",
+    "/family:structure:structure-system-folder/driving_edit/1": "5715092dda29e50b5e2fc45f053ec250675485800672196a4da5e4b8d122dad0",
+    "/family:structure:structure-system-folder/driving_edit/2": "886b28a93712e970287f5c68992568e634b0118a567d0c7adaff31b3b800a15c",
+    "/family:structure:structure-system-folder/recompute/0": "b9027956e3175c4022e5f04c7a8161e5faca08916d1fede84eaa1f75083fe06c",
+    "/family:structure:structure-system-folder/recompute/1": "a0aa7ac0103b40eb98308de3557736dd4132cd79cb3cdc8871486b99496f731f",
+    "/family:structure:structure-system-folder/recompute/2": "9808f88efda608f222ae2369c9e496da75915fc145d211f9d44443e17dff460f",
+    "/family:structure:structure-system-folder/restore/0": "686dd79c4c7b7c83788684e7bab36ad5d716d6b6d1a688a9b216ff3c0404ff57",
+    "/family:structure:structure-system-folder/restore/1": "f7ce156917a48c2ff1b321df3a3addb05905236f24bfc29706838299750e6a3e",
+    "/family:structure:structure-system-folder/restore/2": "7bb6b1251dd41bd9f14e04ba0cee7a361d6f49ae6bc490b7702e88bbf91bcf9e",
+    "/family:structure:structure-system-folder/restore/3": "12d2773002be5a19f2b14c792ac5aa76fee0e5a1c1ed69a009f1ec1b9447f251"
+  },
+  "definitions": [
+    {
+      "scope_id": "family:structure:primary-member",
+      "observation_id": "normalised-saved-body_count_difference_vs_matching_native",
+      "phase": "saved",
+      "quantity": "body_count_difference_vs_matching_native",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "exact",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/structure.draft.json",
+        "pointer": "/family:structure:primary-member/saved_observations/3"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:structure:primary-member",
+      "observation_id": "normalised-saved-tree_reference_suppression_mismatch_count_vs_matching_native",
+      "phase": "saved",
+      "quantity": "tree_reference_suppression_mismatch_count_vs_matching_native",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "exact",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/structure.draft.json",
+        "pointer": "/family:structure:primary-member/saved_observations/3"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:structure:primary-member",
+      "observation_id": "normalised-saved-max_abs_bbox_coordinate_difference_vs_matching_native",
+      "phase": "saved",
+      "quantity": "max_abs_bbox_coordinate_difference_vs_matching_native",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/structure.draft.json",
+        "pointer": "/family:structure:primary-member/saved_observations/3"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:structure:primary-member",
+      "observation_id": "normalised-saved-max_abs_center_of_mass_coordinate_difference_vs_matching_native",
+      "phase": "saved",
+      "quantity": "max_abs_center_of_mass_coordinate_difference_vs_matching_native",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/structure.draft.json",
+        "pointer": "/family:structure:primary-member/saved_observations/3"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:structure:primary-member",
+      "observation_id": "normalised-reopened-body_count_difference_vs_matching_native",
+      "phase": "reopened",
+      "quantity": "body_count_difference_vs_matching_native",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "exact",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/structure.draft.json",
+        "pointer": "/family:structure:primary-member/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:structure:primary-member",
+      "observation_id": "normalised-reopened-tree_reference_suppression_mismatch_count_vs_matching_native",
+      "phase": "reopened",
+      "quantity": "tree_reference_suppression_mismatch_count_vs_matching_native",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "exact",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/structure.draft.json",
+        "pointer": "/family:structure:primary-member/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:structure:primary-member",
+      "observation_id": "normalised-reopened-max_abs_bbox_coordinate_difference_vs_matching_native",
+      "phase": "reopened",
+      "quantity": "max_abs_bbox_coordinate_difference_vs_matching_native",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/structure.draft.json",
+        "pointer": "/family:structure:primary-member/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:structure:primary-member",
+      "observation_id": "normalised-reopened-max_abs_center_of_mass_coordinate_difference_vs_matching_native",
+      "phase": "reopened",
+      "quantity": "max_abs_center_of_mass_coordinate_difference_vs_matching_native",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/structure.draft.json",
+        "pointer": "/family:structure:primary-member/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:structure:primary-member",
+      "observation_id": "normalised-recomputed-body_count_difference_vs_matching_native",
+      "phase": "recomputed",
+      "quantity": "body_count_difference_vs_matching_native",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "exact",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/structure.draft.json",
+        "pointer": "/family:structure:primary-member/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:structure:primary-member",
+      "observation_id": "normalised-recomputed-tree_reference_suppression_mismatch_count_vs_matching_native",
+      "phase": "recomputed",
+      "quantity": "tree_reference_suppression_mismatch_count_vs_matching_native",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "exact",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/structure.draft.json",
+        "pointer": "/family:structure:primary-member/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:structure:primary-member",
+      "observation_id": "normalised-recomputed-max_abs_bbox_coordinate_difference_vs_matching_native",
+      "phase": "recomputed",
+      "quantity": "max_abs_bbox_coordinate_difference_vs_matching_native",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/structure.draft.json",
+        "pointer": "/family:structure:primary-member/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:structure:primary-member",
+      "observation_id": "normalised-recomputed-max_abs_center_of_mass_coordinate_difference_vs_matching_native",
+      "phase": "recomputed",
+      "quantity": "max_abs_center_of_mass_coordinate_difference_vs_matching_native",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/structure.draft.json",
+        "pointer": "/family:structure:primary-member/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:structure:primary-member",
+      "observation_id": "normalised-restored-body_count_difference_vs_matching_native",
+      "phase": "restored",
+      "quantity": "body_count_difference_vs_matching_native",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "exact",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/structure.draft.json",
+        "pointer": "/family:structure:primary-member/restore/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:structure:primary-member",
+      "observation_id": "normalised-restored-tree_reference_suppression_mismatch_count_vs_matching_native",
+      "phase": "restored",
+      "quantity": "tree_reference_suppression_mismatch_count_vs_matching_native",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "exact",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/structure.draft.json",
+        "pointer": "/family:structure:primary-member/restore/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:structure:primary-member",
+      "observation_id": "normalised-restored-max_abs_bbox_coordinate_difference_vs_matching_native",
+      "phase": "restored",
+      "quantity": "max_abs_bbox_coordinate_difference_vs_matching_native",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/structure.draft.json",
+        "pointer": "/family:structure:primary-member/restore/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:structure:primary-member",
+      "observation_id": "normalised-restored-max_abs_center_of_mass_coordinate_difference_vs_matching_native",
+      "phase": "restored",
+      "quantity": "max_abs_center_of_mass_coordinate_difference_vs_matching_native",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/structure.draft.json",
+        "pointer": "/family:structure:primary-member/restore/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:structure:primary-member",
+      "observation_id": "normalised-edited-first_guide_length_change",
+      "phase": "edited",
+      "quantity": "first_guide_length_change",
+      "unit": "mm",
+      "expected": {
+        "value": 20
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/structure.draft.json",
+        "pointer": "/family:structure:primary-member/driving_edit/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:structure:primary-member",
+      "observation_id": "normalised-recomputed-untrimmed_axis_length_change",
+      "phase": "recomputed",
+      "quantity": "untrimmed_axis_length_change",
+      "unit": "mm",
+      "expected": {
+        "value": 20
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/structure.draft.json",
+        "pointer": "/family:structure:primary-member/recompute/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:structure:secondary-member",
+      "observation_id": "normalised-saved-body_count_difference_vs_matching_native",
+      "phase": "saved",
+      "quantity": "body_count_difference_vs_matching_native",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "exact",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/structure.draft.json",
+        "pointer": "/family:structure:secondary-member/saved_observations/3"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:structure:secondary-member",
+      "observation_id": "normalised-saved-tree_reference_suppression_mismatch_count_vs_matching_native",
+      "phase": "saved",
+      "quantity": "tree_reference_suppression_mismatch_count_vs_matching_native",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "exact",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/structure.draft.json",
+        "pointer": "/family:structure:secondary-member/saved_observations/3"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:structure:secondary-member",
+      "observation_id": "normalised-saved-max_abs_bbox_coordinate_difference_vs_matching_native",
+      "phase": "saved",
+      "quantity": "max_abs_bbox_coordinate_difference_vs_matching_native",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/structure.draft.json",
+        "pointer": "/family:structure:secondary-member/saved_observations/3"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:structure:secondary-member",
+      "observation_id": "normalised-saved-max_abs_center_of_mass_coordinate_difference_vs_matching_native",
+      "phase": "saved",
+      "quantity": "max_abs_center_of_mass_coordinate_difference_vs_matching_native",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/structure.draft.json",
+        "pointer": "/family:structure:secondary-member/saved_observations/3"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:structure:secondary-member",
+      "observation_id": "normalised-reopened-body_count_difference_vs_matching_native",
+      "phase": "reopened",
+      "quantity": "body_count_difference_vs_matching_native",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "exact",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/structure.draft.json",
+        "pointer": "/family:structure:secondary-member/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:structure:secondary-member",
+      "observation_id": "normalised-reopened-tree_reference_suppression_mismatch_count_vs_matching_native",
+      "phase": "reopened",
+      "quantity": "tree_reference_suppression_mismatch_count_vs_matching_native",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "exact",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/structure.draft.json",
+        "pointer": "/family:structure:secondary-member/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:structure:secondary-member",
+      "observation_id": "normalised-reopened-max_abs_bbox_coordinate_difference_vs_matching_native",
+      "phase": "reopened",
+      "quantity": "max_abs_bbox_coordinate_difference_vs_matching_native",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/structure.draft.json",
+        "pointer": "/family:structure:secondary-member/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:structure:secondary-member",
+      "observation_id": "normalised-reopened-max_abs_center_of_mass_coordinate_difference_vs_matching_native",
+      "phase": "reopened",
+      "quantity": "max_abs_center_of_mass_coordinate_difference_vs_matching_native",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/structure.draft.json",
+        "pointer": "/family:structure:secondary-member/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:structure:secondary-member",
+      "observation_id": "normalised-recomputed-body_count_difference_vs_matching_native",
+      "phase": "recomputed",
+      "quantity": "body_count_difference_vs_matching_native",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "exact",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/structure.draft.json",
+        "pointer": "/family:structure:secondary-member/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:structure:secondary-member",
+      "observation_id": "normalised-recomputed-tree_reference_suppression_mismatch_count_vs_matching_native",
+      "phase": "recomputed",
+      "quantity": "tree_reference_suppression_mismatch_count_vs_matching_native",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "exact",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/structure.draft.json",
+        "pointer": "/family:structure:secondary-member/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:structure:secondary-member",
+      "observation_id": "normalised-recomputed-max_abs_bbox_coordinate_difference_vs_matching_native",
+      "phase": "recomputed",
+      "quantity": "max_abs_bbox_coordinate_difference_vs_matching_native",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/structure.draft.json",
+        "pointer": "/family:structure:secondary-member/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:structure:secondary-member",
+      "observation_id": "normalised-recomputed-max_abs_center_of_mass_coordinate_difference_vs_matching_native",
+      "phase": "recomputed",
+      "quantity": "max_abs_center_of_mass_coordinate_difference_vs_matching_native",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/structure.draft.json",
+        "pointer": "/family:structure:secondary-member/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:structure:secondary-member",
+      "observation_id": "normalised-restored-body_count_difference_vs_matching_native",
+      "phase": "restored",
+      "quantity": "body_count_difference_vs_matching_native",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "exact",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/structure.draft.json",
+        "pointer": "/family:structure:secondary-member/restore/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:structure:secondary-member",
+      "observation_id": "normalised-restored-tree_reference_suppression_mismatch_count_vs_matching_native",
+      "phase": "restored",
+      "quantity": "tree_reference_suppression_mismatch_count_vs_matching_native",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "exact",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/structure.draft.json",
+        "pointer": "/family:structure:secondary-member/restore/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:structure:secondary-member",
+      "observation_id": "normalised-restored-max_abs_bbox_coordinate_difference_vs_matching_native",
+      "phase": "restored",
+      "quantity": "max_abs_bbox_coordinate_difference_vs_matching_native",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/structure.draft.json",
+        "pointer": "/family:structure:secondary-member/restore/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:structure:secondary-member",
+      "observation_id": "normalised-restored-max_abs_center_of_mass_coordinate_difference_vs_matching_native",
+      "phase": "restored",
+      "quantity": "max_abs_center_of_mass_coordinate_difference_vs_matching_native",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/structure.draft.json",
+        "pointer": "/family:structure:secondary-member/restore/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:structure:secondary-member",
+      "observation_id": "normalised-edited-support_axis_spacing_change",
+      "phase": "edited",
+      "quantity": "support_axis_spacing_change",
+      "unit": "mm",
+      "expected": {
+        "value": 20
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/structure.draft.json",
+        "pointer": "/family:structure:secondary-member/driving_edit/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:structure:secondary-member",
+      "observation_id": "normalised-recomputed-secondary_axis_length_change",
+      "phase": "recomputed",
+      "quantity": "secondary_axis_length_change",
+      "unit": "mm",
+      "expected": {
+        "value": 20
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/structure.draft.json",
+        "pointer": "/family:structure:secondary-member/recompute/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:structure:corner-management",
+      "observation_id": "normalised-saved-body_count_difference_vs_matching_native",
+      "phase": "saved",
+      "quantity": "body_count_difference_vs_matching_native",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "exact",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/structure.draft.json",
+        "pointer": "/family:structure:corner-management/saved_observations/3"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:structure:corner-management",
+      "observation_id": "normalised-saved-tree_reference_suppression_mismatch_count_vs_matching_native",
+      "phase": "saved",
+      "quantity": "tree_reference_suppression_mismatch_count_vs_matching_native",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "exact",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/structure.draft.json",
+        "pointer": "/family:structure:corner-management/saved_observations/3"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:structure:corner-management",
+      "observation_id": "normalised-saved-max_abs_bbox_coordinate_difference_vs_matching_native",
+      "phase": "saved",
+      "quantity": "max_abs_bbox_coordinate_difference_vs_matching_native",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/structure.draft.json",
+        "pointer": "/family:structure:corner-management/saved_observations/3"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:structure:corner-management",
+      "observation_id": "normalised-saved-max_abs_center_of_mass_coordinate_difference_vs_matching_native",
+      "phase": "saved",
+      "quantity": "max_abs_center_of_mass_coordinate_difference_vs_matching_native",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/structure.draft.json",
+        "pointer": "/family:structure:corner-management/saved_observations/3"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:structure:corner-management",
+      "observation_id": "normalised-reopened-body_count_difference_vs_matching_native",
+      "phase": "reopened",
+      "quantity": "body_count_difference_vs_matching_native",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "exact",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/structure.draft.json",
+        "pointer": "/family:structure:corner-management/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:structure:corner-management",
+      "observation_id": "normalised-reopened-tree_reference_suppression_mismatch_count_vs_matching_native",
+      "phase": "reopened",
+      "quantity": "tree_reference_suppression_mismatch_count_vs_matching_native",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "exact",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/structure.draft.json",
+        "pointer": "/family:structure:corner-management/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:structure:corner-management",
+      "observation_id": "normalised-reopened-max_abs_bbox_coordinate_difference_vs_matching_native",
+      "phase": "reopened",
+      "quantity": "max_abs_bbox_coordinate_difference_vs_matching_native",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/structure.draft.json",
+        "pointer": "/family:structure:corner-management/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:structure:corner-management",
+      "observation_id": "normalised-reopened-max_abs_center_of_mass_coordinate_difference_vs_matching_native",
+      "phase": "reopened",
+      "quantity": "max_abs_center_of_mass_coordinate_difference_vs_matching_native",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/structure.draft.json",
+        "pointer": "/family:structure:corner-management/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:structure:corner-management",
+      "observation_id": "normalised-recomputed-body_count_difference_vs_matching_native",
+      "phase": "recomputed",
+      "quantity": "body_count_difference_vs_matching_native",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "exact",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/structure.draft.json",
+        "pointer": "/family:structure:corner-management/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:structure:corner-management",
+      "observation_id": "normalised-recomputed-tree_reference_suppression_mismatch_count_vs_matching_native",
+      "phase": "recomputed",
+      "quantity": "tree_reference_suppression_mismatch_count_vs_matching_native",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "exact",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/structure.draft.json",
+        "pointer": "/family:structure:corner-management/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:structure:corner-management",
+      "observation_id": "normalised-recomputed-max_abs_bbox_coordinate_difference_vs_matching_native",
+      "phase": "recomputed",
+      "quantity": "max_abs_bbox_coordinate_difference_vs_matching_native",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/structure.draft.json",
+        "pointer": "/family:structure:corner-management/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:structure:corner-management",
+      "observation_id": "normalised-recomputed-max_abs_center_of_mass_coordinate_difference_vs_matching_native",
+      "phase": "recomputed",
+      "quantity": "max_abs_center_of_mass_coordinate_difference_vs_matching_native",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/structure.draft.json",
+        "pointer": "/family:structure:corner-management/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:structure:corner-management",
+      "observation_id": "normalised-restored-body_count_difference_vs_matching_native",
+      "phase": "restored",
+      "quantity": "body_count_difference_vs_matching_native",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "exact",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/structure.draft.json",
+        "pointer": "/family:structure:corner-management/restore/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:structure:corner-management",
+      "observation_id": "normalised-restored-tree_reference_suppression_mismatch_count_vs_matching_native",
+      "phase": "restored",
+      "quantity": "tree_reference_suppression_mismatch_count_vs_matching_native",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "exact",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/structure.draft.json",
+        "pointer": "/family:structure:corner-management/restore/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:structure:corner-management",
+      "observation_id": "normalised-restored-max_abs_bbox_coordinate_difference_vs_matching_native",
+      "phase": "restored",
+      "quantity": "max_abs_bbox_coordinate_difference_vs_matching_native",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/structure.draft.json",
+        "pointer": "/family:structure:corner-management/restore/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:structure:corner-management",
+      "observation_id": "normalised-restored-max_abs_center_of_mass_coordinate_difference_vs_matching_native",
+      "phase": "restored",
+      "quantity": "max_abs_center_of_mass_coordinate_difference_vs_matching_native",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/structure.draft.json",
+        "pointer": "/family:structure:corner-management/restore/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:structure:corner-management",
+      "observation_id": "normalised-edited-planar_butt_trim_nominal_gap_change",
+      "phase": "edited",
+      "quantity": "planar_butt_trim_nominal_gap_change",
+      "unit": "mm",
+      "expected": {
+        "value": 1
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/structure.draft.json",
+        "pointer": "/family:structure:corner-management/driving_edit/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:structure:corner-management",
+      "observation_id": "normalised-recomputed-supported_face_pair_normal_separation_change",
+      "phase": "recomputed",
+      "quantity": "supported_face_pair_normal_separation_change",
+      "unit": "mm",
+      "expected": {
+        "value": 1
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/structure.draft.json",
+        "pointer": "/family:structure:corner-management/recompute/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:structure:member-split",
+      "observation_id": "normalised-saved-body_count_difference_vs_matching_native",
+      "phase": "saved",
+      "quantity": "body_count_difference_vs_matching_native",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "exact",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/structure.draft.json",
+        "pointer": "/family:structure:member-split/saved_observations/3"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:structure:member-split",
+      "observation_id": "normalised-saved-tree_reference_suppression_mismatch_count_vs_matching_native",
+      "phase": "saved",
+      "quantity": "tree_reference_suppression_mismatch_count_vs_matching_native",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "exact",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/structure.draft.json",
+        "pointer": "/family:structure:member-split/saved_observations/3"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:structure:member-split",
+      "observation_id": "normalised-saved-max_abs_bbox_coordinate_difference_vs_matching_native",
+      "phase": "saved",
+      "quantity": "max_abs_bbox_coordinate_difference_vs_matching_native",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/structure.draft.json",
+        "pointer": "/family:structure:member-split/saved_observations/3"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:structure:member-split",
+      "observation_id": "normalised-saved-max_abs_center_of_mass_coordinate_difference_vs_matching_native",
+      "phase": "saved",
+      "quantity": "max_abs_center_of_mass_coordinate_difference_vs_matching_native",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/structure.draft.json",
+        "pointer": "/family:structure:member-split/saved_observations/3"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:structure:member-split",
+      "observation_id": "normalised-reopened-body_count_difference_vs_matching_native",
+      "phase": "reopened",
+      "quantity": "body_count_difference_vs_matching_native",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "exact",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/structure.draft.json",
+        "pointer": "/family:structure:member-split/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:structure:member-split",
+      "observation_id": "normalised-reopened-tree_reference_suppression_mismatch_count_vs_matching_native",
+      "phase": "reopened",
+      "quantity": "tree_reference_suppression_mismatch_count_vs_matching_native",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "exact",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/structure.draft.json",
+        "pointer": "/family:structure:member-split/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:structure:member-split",
+      "observation_id": "normalised-reopened-max_abs_bbox_coordinate_difference_vs_matching_native",
+      "phase": "reopened",
+      "quantity": "max_abs_bbox_coordinate_difference_vs_matching_native",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/structure.draft.json",
+        "pointer": "/family:structure:member-split/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:structure:member-split",
+      "observation_id": "normalised-reopened-max_abs_center_of_mass_coordinate_difference_vs_matching_native",
+      "phase": "reopened",
+      "quantity": "max_abs_center_of_mass_coordinate_difference_vs_matching_native",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/structure.draft.json",
+        "pointer": "/family:structure:member-split/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:structure:member-split",
+      "observation_id": "normalised-recomputed-body_count_difference_vs_matching_native",
+      "phase": "recomputed",
+      "quantity": "body_count_difference_vs_matching_native",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "exact",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/structure.draft.json",
+        "pointer": "/family:structure:member-split/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:structure:member-split",
+      "observation_id": "normalised-recomputed-tree_reference_suppression_mismatch_count_vs_matching_native",
+      "phase": "recomputed",
+      "quantity": "tree_reference_suppression_mismatch_count_vs_matching_native",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "exact",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/structure.draft.json",
+        "pointer": "/family:structure:member-split/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:structure:member-split",
+      "observation_id": "normalised-recomputed-max_abs_bbox_coordinate_difference_vs_matching_native",
+      "phase": "recomputed",
+      "quantity": "max_abs_bbox_coordinate_difference_vs_matching_native",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/structure.draft.json",
+        "pointer": "/family:structure:member-split/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:structure:member-split",
+      "observation_id": "normalised-recomputed-max_abs_center_of_mass_coordinate_difference_vs_matching_native",
+      "phase": "recomputed",
+      "quantity": "max_abs_center_of_mass_coordinate_difference_vs_matching_native",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/structure.draft.json",
+        "pointer": "/family:structure:member-split/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:structure:member-split",
+      "observation_id": "normalised-restored-body_count_difference_vs_matching_native",
+      "phase": "restored",
+      "quantity": "body_count_difference_vs_matching_native",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "exact",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/structure.draft.json",
+        "pointer": "/family:structure:member-split/restore/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:structure:member-split",
+      "observation_id": "normalised-restored-tree_reference_suppression_mismatch_count_vs_matching_native",
+      "phase": "restored",
+      "quantity": "tree_reference_suppression_mismatch_count_vs_matching_native",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "exact",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/structure.draft.json",
+        "pointer": "/family:structure:member-split/restore/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:structure:member-split",
+      "observation_id": "normalised-restored-max_abs_bbox_coordinate_difference_vs_matching_native",
+      "phase": "restored",
+      "quantity": "max_abs_bbox_coordinate_difference_vs_matching_native",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/structure.draft.json",
+        "pointer": "/family:structure:member-split/restore/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:structure:member-split",
+      "observation_id": "normalised-restored-max_abs_center_of_mass_coordinate_difference_vs_matching_native",
+      "phase": "restored",
+      "quantity": "max_abs_center_of_mass_coordinate_difference_vs_matching_native",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/structure.draft.json",
+        "pointer": "/family:structure:member-split/restore/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:structure:member-split",
+      "observation_id": "normalised-edited-split_reference_displacement",
+      "phase": "edited",
+      "quantity": "split_reference_displacement",
+      "unit": "mm",
+      "expected": {
+        "value": 10
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/structure.draft.json",
+        "pointer": "/family:structure:member-split/driving_edit/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:structure:member-split",
+      "observation_id": "normalised-recomputed-start_side_segment_length_change",
+      "phase": "recomputed",
+      "quantity": "start_side_segment_length_change",
+      "unit": "mm",
+      "expected": {
+        "value": 10
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/structure.draft.json",
+        "pointer": "/family:structure:member-split/recompute/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:structure:member-split",
+      "observation_id": "normalised-recomputed-end_side_segment_length_change",
+      "phase": "recomputed",
+      "quantity": "end_side_segment_length_change",
+      "unit": "mm",
+      "expected": {
+        "value": -10
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/structure.draft.json",
+        "pointer": "/family:structure:member-split/recompute/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:structure:member-pattern",
+      "observation_id": "normalised-saved-body_count_difference_vs_matching_native",
+      "phase": "saved",
+      "quantity": "body_count_difference_vs_matching_native",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "exact",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/structure.draft.json",
+        "pointer": "/family:structure:member-pattern/saved_observations/3"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:structure:member-pattern",
+      "observation_id": "normalised-saved-tree_reference_suppression_mismatch_count_vs_matching_native",
+      "phase": "saved",
+      "quantity": "tree_reference_suppression_mismatch_count_vs_matching_native",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "exact",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/structure.draft.json",
+        "pointer": "/family:structure:member-pattern/saved_observations/3"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:structure:member-pattern",
+      "observation_id": "normalised-saved-max_abs_bbox_coordinate_difference_vs_matching_native",
+      "phase": "saved",
+      "quantity": "max_abs_bbox_coordinate_difference_vs_matching_native",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/structure.draft.json",
+        "pointer": "/family:structure:member-pattern/saved_observations/3"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:structure:member-pattern",
+      "observation_id": "normalised-saved-max_abs_center_of_mass_coordinate_difference_vs_matching_native",
+      "phase": "saved",
+      "quantity": "max_abs_center_of_mass_coordinate_difference_vs_matching_native",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/structure.draft.json",
+        "pointer": "/family:structure:member-pattern/saved_observations/3"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:structure:member-pattern",
+      "observation_id": "normalised-reopened-body_count_difference_vs_matching_native",
+      "phase": "reopened",
+      "quantity": "body_count_difference_vs_matching_native",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "exact",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/structure.draft.json",
+        "pointer": "/family:structure:member-pattern/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:structure:member-pattern",
+      "observation_id": "normalised-reopened-tree_reference_suppression_mismatch_count_vs_matching_native",
+      "phase": "reopened",
+      "quantity": "tree_reference_suppression_mismatch_count_vs_matching_native",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "exact",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/structure.draft.json",
+        "pointer": "/family:structure:member-pattern/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:structure:member-pattern",
+      "observation_id": "normalised-reopened-max_abs_bbox_coordinate_difference_vs_matching_native",
+      "phase": "reopened",
+      "quantity": "max_abs_bbox_coordinate_difference_vs_matching_native",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/structure.draft.json",
+        "pointer": "/family:structure:member-pattern/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:structure:member-pattern",
+      "observation_id": "normalised-reopened-max_abs_center_of_mass_coordinate_difference_vs_matching_native",
+      "phase": "reopened",
+      "quantity": "max_abs_center_of_mass_coordinate_difference_vs_matching_native",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/structure.draft.json",
+        "pointer": "/family:structure:member-pattern/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:structure:member-pattern",
+      "observation_id": "normalised-recomputed-body_count_difference_vs_matching_native",
+      "phase": "recomputed",
+      "quantity": "body_count_difference_vs_matching_native",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "exact",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/structure.draft.json",
+        "pointer": "/family:structure:member-pattern/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:structure:member-pattern",
+      "observation_id": "normalised-recomputed-tree_reference_suppression_mismatch_count_vs_matching_native",
+      "phase": "recomputed",
+      "quantity": "tree_reference_suppression_mismatch_count_vs_matching_native",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "exact",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/structure.draft.json",
+        "pointer": "/family:structure:member-pattern/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:structure:member-pattern",
+      "observation_id": "normalised-recomputed-max_abs_bbox_coordinate_difference_vs_matching_native",
+      "phase": "recomputed",
+      "quantity": "max_abs_bbox_coordinate_difference_vs_matching_native",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/structure.draft.json",
+        "pointer": "/family:structure:member-pattern/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:structure:member-pattern",
+      "observation_id": "normalised-recomputed-max_abs_center_of_mass_coordinate_difference_vs_matching_native",
+      "phase": "recomputed",
+      "quantity": "max_abs_center_of_mass_coordinate_difference_vs_matching_native",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/structure.draft.json",
+        "pointer": "/family:structure:member-pattern/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:structure:member-pattern",
+      "observation_id": "normalised-restored-body_count_difference_vs_matching_native",
+      "phase": "restored",
+      "quantity": "body_count_difference_vs_matching_native",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "exact",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/structure.draft.json",
+        "pointer": "/family:structure:member-pattern/restore/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:structure:member-pattern",
+      "observation_id": "normalised-restored-tree_reference_suppression_mismatch_count_vs_matching_native",
+      "phase": "restored",
+      "quantity": "tree_reference_suppression_mismatch_count_vs_matching_native",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "exact",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/structure.draft.json",
+        "pointer": "/family:structure:member-pattern/restore/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:structure:member-pattern",
+      "observation_id": "normalised-restored-max_abs_bbox_coordinate_difference_vs_matching_native",
+      "phase": "restored",
+      "quantity": "max_abs_bbox_coordinate_difference_vs_matching_native",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/structure.draft.json",
+        "pointer": "/family:structure:member-pattern/restore/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:structure:member-pattern",
+      "observation_id": "normalised-restored-max_abs_center_of_mass_coordinate_difference_vs_matching_native",
+      "phase": "restored",
+      "quantity": "max_abs_center_of_mass_coordinate_difference_vs_matching_native",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/structure.draft.json",
+        "pointer": "/family:structure:member-pattern/restore/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:structure:member-pattern",
+      "observation_id": "normalised-edited-perpendicular_edge_length_change",
+      "phase": "edited",
+      "quantity": "perpendicular_edge_length_change",
+      "unit": "mm",
+      "expected": {
+        "value": 20
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/structure.draft.json",
+        "pointer": "/family:structure:member-pattern/driving_edit/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:structure:member-pattern",
+      "observation_id": "normalised-recomputed-pattern_pitch_change",
+      "phase": "recomputed",
+      "quantity": "pattern_pitch_change",
+      "unit": "mm",
+      "expected": {
+        "value": 2.5
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/structure.draft.json",
+        "pointer": "/family:structure:member-pattern/recompute/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:structure:connection-element",
+      "observation_id": "normalised-saved-body_count_difference_vs_matching_native",
+      "phase": "saved",
+      "quantity": "body_count_difference_vs_matching_native",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "exact",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/structure.draft.json",
+        "pointer": "/family:structure:connection-element/saved_observations/3"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:structure:connection-element",
+      "observation_id": "normalised-saved-tree_reference_suppression_mismatch_count_vs_matching_native",
+      "phase": "saved",
+      "quantity": "tree_reference_suppression_mismatch_count_vs_matching_native",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "exact",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/structure.draft.json",
+        "pointer": "/family:structure:connection-element/saved_observations/3"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:structure:connection-element",
+      "observation_id": "normalised-saved-max_abs_bbox_coordinate_difference_vs_matching_native",
+      "phase": "saved",
+      "quantity": "max_abs_bbox_coordinate_difference_vs_matching_native",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/structure.draft.json",
+        "pointer": "/family:structure:connection-element/saved_observations/3"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:structure:connection-element",
+      "observation_id": "normalised-saved-max_abs_center_of_mass_coordinate_difference_vs_matching_native",
+      "phase": "saved",
+      "quantity": "max_abs_center_of_mass_coordinate_difference_vs_matching_native",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/structure.draft.json",
+        "pointer": "/family:structure:connection-element/saved_observations/3"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:structure:connection-element",
+      "observation_id": "normalised-reopened-body_count_difference_vs_matching_native",
+      "phase": "reopened",
+      "quantity": "body_count_difference_vs_matching_native",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "exact",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/structure.draft.json",
+        "pointer": "/family:structure:connection-element/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:structure:connection-element",
+      "observation_id": "normalised-reopened-tree_reference_suppression_mismatch_count_vs_matching_native",
+      "phase": "reopened",
+      "quantity": "tree_reference_suppression_mismatch_count_vs_matching_native",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "exact",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/structure.draft.json",
+        "pointer": "/family:structure:connection-element/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:structure:connection-element",
+      "observation_id": "normalised-reopened-max_abs_bbox_coordinate_difference_vs_matching_native",
+      "phase": "reopened",
+      "quantity": "max_abs_bbox_coordinate_difference_vs_matching_native",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/structure.draft.json",
+        "pointer": "/family:structure:connection-element/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:structure:connection-element",
+      "observation_id": "normalised-reopened-max_abs_center_of_mass_coordinate_difference_vs_matching_native",
+      "phase": "reopened",
+      "quantity": "max_abs_center_of_mass_coordinate_difference_vs_matching_native",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/structure.draft.json",
+        "pointer": "/family:structure:connection-element/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:structure:connection-element",
+      "observation_id": "normalised-recomputed-body_count_difference_vs_matching_native",
+      "phase": "recomputed",
+      "quantity": "body_count_difference_vs_matching_native",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "exact",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/structure.draft.json",
+        "pointer": "/family:structure:connection-element/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:structure:connection-element",
+      "observation_id": "normalised-recomputed-tree_reference_suppression_mismatch_count_vs_matching_native",
+      "phase": "recomputed",
+      "quantity": "tree_reference_suppression_mismatch_count_vs_matching_native",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "exact",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/structure.draft.json",
+        "pointer": "/family:structure:connection-element/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:structure:connection-element",
+      "observation_id": "normalised-recomputed-max_abs_bbox_coordinate_difference_vs_matching_native",
+      "phase": "recomputed",
+      "quantity": "max_abs_bbox_coordinate_difference_vs_matching_native",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/structure.draft.json",
+        "pointer": "/family:structure:connection-element/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:structure:connection-element",
+      "observation_id": "normalised-recomputed-max_abs_center_of_mass_coordinate_difference_vs_matching_native",
+      "phase": "recomputed",
+      "quantity": "max_abs_center_of_mass_coordinate_difference_vs_matching_native",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/structure.draft.json",
+        "pointer": "/family:structure:connection-element/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:structure:connection-element",
+      "observation_id": "normalised-restored-body_count_difference_vs_matching_native",
+      "phase": "restored",
+      "quantity": "body_count_difference_vs_matching_native",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "exact",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/structure.draft.json",
+        "pointer": "/family:structure:connection-element/restore/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:structure:connection-element",
+      "observation_id": "normalised-restored-tree_reference_suppression_mismatch_count_vs_matching_native",
+      "phase": "restored",
+      "quantity": "tree_reference_suppression_mismatch_count_vs_matching_native",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "exact",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/structure.draft.json",
+        "pointer": "/family:structure:connection-element/restore/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:structure:connection-element",
+      "observation_id": "normalised-restored-max_abs_bbox_coordinate_difference_vs_matching_native",
+      "phase": "restored",
+      "quantity": "max_abs_bbox_coordinate_difference_vs_matching_native",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/structure.draft.json",
+        "pointer": "/family:structure:connection-element/restore/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:structure:connection-element",
+      "observation_id": "normalised-restored-max_abs_center_of_mass_coordinate_difference_vs_matching_native",
+      "phase": "restored",
+      "quantity": "max_abs_center_of_mass_coordinate_difference_vs_matching_native",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/structure.draft.json",
+        "pointer": "/family:structure:connection-element/restore/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:structure:connection-element",
+      "observation_id": "normalised-edited-connection_plate_thickness_change",
+      "phase": "edited",
+      "quantity": "connection_plate_thickness_change",
+      "unit": "mm",
+      "expected": {
+        "value": 1
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/structure.draft.json",
+        "pointer": "/family:structure:connection-element/driving_edit/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:structure:connection-element",
+      "observation_id": "normalised-recomputed-connection_plate_thickness_change",
+      "phase": "recomputed",
+      "quantity": "connection_plate_thickness_change",
+      "unit": "mm",
+      "expected": {
+        "value": 1
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/structure.draft.json",
+        "pointer": "/family:structure:connection-element/recompute/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:structure:structure-system-folder",
+      "observation_id": "normalised-saved-body_count_difference_vs_matching_native",
+      "phase": "saved",
+      "quantity": "body_count_difference_vs_matching_native",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "exact",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/structure.draft.json",
+        "pointer": "/family:structure:structure-system-folder/saved_observations/3"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:structure:structure-system-folder",
+      "observation_id": "normalised-saved-tree_reference_suppression_mismatch_count_vs_matching_native",
+      "phase": "saved",
+      "quantity": "tree_reference_suppression_mismatch_count_vs_matching_native",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "exact",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/structure.draft.json",
+        "pointer": "/family:structure:structure-system-folder/saved_observations/3"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:structure:structure-system-folder",
+      "observation_id": "normalised-saved-max_abs_bbox_coordinate_difference_vs_matching_native",
+      "phase": "saved",
+      "quantity": "max_abs_bbox_coordinate_difference_vs_matching_native",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/structure.draft.json",
+        "pointer": "/family:structure:structure-system-folder/saved_observations/3"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:structure:structure-system-folder",
+      "observation_id": "normalised-saved-max_abs_center_of_mass_coordinate_difference_vs_matching_native",
+      "phase": "saved",
+      "quantity": "max_abs_center_of_mass_coordinate_difference_vs_matching_native",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/structure.draft.json",
+        "pointer": "/family:structure:structure-system-folder/saved_observations/3"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:structure:structure-system-folder",
+      "observation_id": "normalised-reopened-body_count_difference_vs_matching_native",
+      "phase": "reopened",
+      "quantity": "body_count_difference_vs_matching_native",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "exact",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/structure.draft.json",
+        "pointer": "/family:structure:structure-system-folder/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:structure:structure-system-folder",
+      "observation_id": "normalised-reopened-tree_reference_suppression_mismatch_count_vs_matching_native",
+      "phase": "reopened",
+      "quantity": "tree_reference_suppression_mismatch_count_vs_matching_native",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "exact",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/structure.draft.json",
+        "pointer": "/family:structure:structure-system-folder/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:structure:structure-system-folder",
+      "observation_id": "normalised-reopened-max_abs_bbox_coordinate_difference_vs_matching_native",
+      "phase": "reopened",
+      "quantity": "max_abs_bbox_coordinate_difference_vs_matching_native",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/structure.draft.json",
+        "pointer": "/family:structure:structure-system-folder/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:structure:structure-system-folder",
+      "observation_id": "normalised-reopened-max_abs_center_of_mass_coordinate_difference_vs_matching_native",
+      "phase": "reopened",
+      "quantity": "max_abs_center_of_mass_coordinate_difference_vs_matching_native",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/structure.draft.json",
+        "pointer": "/family:structure:structure-system-folder/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:structure:structure-system-folder",
+      "observation_id": "normalised-recomputed-body_count_difference_vs_matching_native",
+      "phase": "recomputed",
+      "quantity": "body_count_difference_vs_matching_native",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "exact",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/structure.draft.json",
+        "pointer": "/family:structure:structure-system-folder/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:structure:structure-system-folder",
+      "observation_id": "normalised-recomputed-tree_reference_suppression_mismatch_count_vs_matching_native",
+      "phase": "recomputed",
+      "quantity": "tree_reference_suppression_mismatch_count_vs_matching_native",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "exact",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/structure.draft.json",
+        "pointer": "/family:structure:structure-system-folder/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:structure:structure-system-folder",
+      "observation_id": "normalised-recomputed-max_abs_bbox_coordinate_difference_vs_matching_native",
+      "phase": "recomputed",
+      "quantity": "max_abs_bbox_coordinate_difference_vs_matching_native",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/structure.draft.json",
+        "pointer": "/family:structure:structure-system-folder/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:structure:structure-system-folder",
+      "observation_id": "normalised-recomputed-max_abs_center_of_mass_coordinate_difference_vs_matching_native",
+      "phase": "recomputed",
+      "quantity": "max_abs_center_of_mass_coordinate_difference_vs_matching_native",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/structure.draft.json",
+        "pointer": "/family:structure:structure-system-folder/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:structure:structure-system-folder",
+      "observation_id": "normalised-restored-body_count_difference_vs_matching_native",
+      "phase": "restored",
+      "quantity": "body_count_difference_vs_matching_native",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "exact",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/structure.draft.json",
+        "pointer": "/family:structure:structure-system-folder/restore/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:structure:structure-system-folder",
+      "observation_id": "normalised-restored-tree_reference_suppression_mismatch_count_vs_matching_native",
+      "phase": "restored",
+      "quantity": "tree_reference_suppression_mismatch_count_vs_matching_native",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "exact",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/structure.draft.json",
+        "pointer": "/family:structure:structure-system-folder/restore/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:structure:structure-system-folder",
+      "observation_id": "normalised-restored-max_abs_bbox_coordinate_difference_vs_matching_native",
+      "phase": "restored",
+      "quantity": "max_abs_bbox_coordinate_difference_vs_matching_native",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/structure.draft.json",
+        "pointer": "/family:structure:structure-system-folder/restore/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:structure:structure-system-folder",
+      "observation_id": "normalised-restored-max_abs_center_of_mass_coordinate_difference_vs_matching_native",
+      "phase": "restored",
+      "quantity": "max_abs_center_of_mass_coordinate_difference_vs_matching_native",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/structure.draft.json",
+        "pointer": "/family:structure:structure-system-folder/restore/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:structure:structure-system-folder",
+      "observation_id": "normalised-edited-selected_child_guide_length_change",
+      "phase": "edited",
+      "quantity": "selected_child_guide_length_change",
+      "unit": "mm",
+      "expected": {
+        "value": 20
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/structure.draft.json",
+        "pointer": "/family:structure:structure-system-folder/driving_edit/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:structure:structure-system-folder",
+      "observation_id": "normalised-recomputed-selected_child_length_change",
+      "phase": "recomputed",
+      "quantity": "selected_child_length_change",
+      "unit": "mm",
+      "expected": {
+        "value": 20
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/structure.draft.json",
+        "pointer": "/family:structure:structure-system-folder/recompute/1"
+      },
+      "status": "unverified"
+    }
+  ],
+  "gaps": [
+    {
+      "scope_id": "family:structure:primary-member",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/structure.draft.json",
+        "pointer": "/family:structure:primary-member/saved_observations/3"
+      },
+      "reasons": [
+        "Volume tolerance is max(absolute, relative), which the comparator cannot express; conditional fixture measurements need matching native data."
+      ]
+    },
+    {
+      "scope_id": "family:structure:primary-member",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/structure.draft.json",
+        "pointer": "/family:structure:primary-member/driving_edit/1"
+      },
+      "reasons": [
+        "The edit applies only to the specified supported feature and references; absent editable parameters remain unverified."
+      ]
+    },
+    {
+      "scope_id": "family:structure:secondary-member",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/structure.draft.json",
+        "pointer": "/family:structure:secondary-member/saved_observations/3"
+      },
+      "reasons": [
+        "Volume tolerance is max(absolute, relative), which the comparator cannot express; conditional fixture measurements need matching native data."
+      ]
+    },
+    {
+      "scope_id": "family:structure:secondary-member",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/structure.draft.json",
+        "pointer": "/family:structure:secondary-member/driving_edit/1"
+      },
+      "reasons": [
+        "The edit applies only to the specified supported feature and references; absent editable parameters remain unverified."
+      ]
+    },
+    {
+      "scope_id": "family:structure:corner-management",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/structure.draft.json",
+        "pointer": "/family:structure:corner-management/saved_observations/3"
+      },
+      "reasons": [
+        "Volume tolerance is max(absolute, relative), which the comparator cannot express; conditional fixture measurements need matching native data."
+      ]
+    },
+    {
+      "scope_id": "family:structure:corner-management",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/structure.draft.json",
+        "pointer": "/family:structure:corner-management/driving_edit/1"
+      },
+      "reasons": [
+        "The edit applies only to the specified supported feature and references; absent editable parameters remain unverified."
+      ]
+    },
+    {
+      "scope_id": "family:structure:member-split",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/structure.draft.json",
+        "pointer": "/family:structure:member-split/saved_observations/3"
+      },
+      "reasons": [
+        "Volume tolerance is max(absolute, relative), which the comparator cannot express; conditional fixture measurements need matching native data."
+      ]
+    },
+    {
+      "scope_id": "family:structure:member-split",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/structure.draft.json",
+        "pointer": "/family:structure:member-split/driving_edit/1"
+      },
+      "reasons": [
+        "The edit applies only to the specified supported feature and references; absent editable parameters remain unverified."
+      ]
+    },
+    {
+      "scope_id": "family:structure:member-pattern",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/structure.draft.json",
+        "pointer": "/family:structure:member-pattern/saved_observations/3"
+      },
+      "reasons": [
+        "Volume tolerance is max(absolute, relative), which the comparator cannot express; conditional fixture measurements need matching native data."
+      ]
+    },
+    {
+      "scope_id": "family:structure:member-pattern",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/structure.draft.json",
+        "pointer": "/family:structure:member-pattern/driving_edit/1"
+      },
+      "reasons": [
+        "The edit applies only to the specified supported feature and references; absent editable parameters remain unverified."
+      ]
+    },
+    {
+      "scope_id": "family:structure:connection-element",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/structure.draft.json",
+        "pointer": "/family:structure:connection-element/saved_observations/3"
+      },
+      "reasons": [
+        "Volume tolerance is max(absolute, relative), which the comparator cannot express; conditional fixture measurements need matching native data."
+      ]
+    },
+    {
+      "scope_id": "family:structure:connection-element",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/structure.draft.json",
+        "pointer": "/family:structure:connection-element/driving_edit/1"
+      },
+      "reasons": [
+        "The edit applies only to the specified supported feature and references; absent editable parameters remain unverified."
+      ]
+    },
+    {
+      "scope_id": "family:structure:structure-system-folder",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/structure.draft.json",
+        "pointer": "/family:structure:structure-system-folder/saved_observations/3"
+      },
+      "reasons": [
+        "Volume tolerance is max(absolute, relative), which the comparator cannot express; conditional fixture measurements need matching native data."
+      ]
+    },
+    {
+      "scope_id": "family:structure:structure-system-folder",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/structure.draft.json",
+        "pointer": "/family:structure:structure-system-folder/driving_edit/1"
+      },
+      "reasons": [
+        "The edit applies only to the specified supported feature and references; absent editable parameters remain unverified."
+      ]
+    }
+  ]
+}

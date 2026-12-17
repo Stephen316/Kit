@@ -1,0 +1,2535 @@
+{
+  "draft": "re/solidworks/RecipeDrafts20261217/Drafts/mesh.draft.json",
+  "source_hashes": {
+    "/family:mesh:imported-mesh-body/saved_observations/0": "e824cd2b4ad2d4a6d219e76e7245c374e74a64e0e22a4594b8c1adf0bd08f963",
+    "/family:mesh:imported-mesh-body/saved_observations/1": "445a14f0d3f2400c9e129910cf6104f6ba99377ab9eeb39059f42a2bce71efcd",
+    "/family:mesh:imported-mesh-body/saved_observations/2": "d06317b79c51aecf69fc2c319be5b9300e7bfc54031a53618a2a6d4931e0ded4",
+    "/family:mesh:imported-mesh-body/saved_observations/3": "96d46494063a324bfd92307808c413148e59de40ba755defbdbf42785cf6382b",
+    "/family:mesh:imported-mesh-body/saved_observations/4": "422ba6210fa945d47c6345b97988d424cad6cac38277f1c988994579a6af030d",
+    "/family:mesh:imported-mesh-body/saved_observations/5": "0f74de97ad92e6b4e95da815da6ad0988421ca101f3514ab9314c0c9d3b66e4a",
+    "/family:mesh:imported-mesh-body/saved_observations/6": "ee283d254bf6e3bdb752c9f77115ae1f7f2b4aaafc73a2a38c7a5e5c882929db",
+    "/family:mesh:imported-mesh-body/saved_observations/7": "a7a44022103d1405807ce486d1075d7e0e8c713dbc7d1f6896634d9c635eff9f",
+    "/family:mesh:imported-mesh-body/saved_observations/8": "801ed5fc728d9ef36de54036783637a384d1608b1df12ee9cdb717ccd69da67a",
+    "/family:mesh:imported-mesh-body/reopened_observations/0": "207bfd2c25ab0b91aa8a9123073b3ddb7a388e2be64ef6ff166c16da4f0a7007",
+    "/family:mesh:imported-mesh-body/reopened_observations/1": "729a82fb260c55045ce39719384d19d80a400c7465f79dd71fff2ef9243fbd69",
+    "/family:mesh:imported-mesh-body/driving_edit/0": "7ed9503ca194c1b3b2962d08cd95c0d5186da9f69784bc2695feb60d1dd7f371",
+    "/family:mesh:imported-mesh-body/driving_edit/1": "94110cb8a91fc4138279fccf7ee57cd42f1f56355df7c649c92d7aa4a86ad50a",
+    "/family:mesh:imported-mesh-body/driving_edit/2": "80199576eb061210795821ffe679fc4dec4f002b1cb0140894e8cc2c4f86233d",
+    "/family:mesh:imported-mesh-body/recompute/0": "b8a34d2c992e925bd8ca8d607a5e3b19b576c3d00671bed99d9a7eb8071f9fb0",
+    "/family:mesh:imported-mesh-body/recompute/1": "c2bfc2738af6007b3508c870dc19deee608c9592ef8edf223ff8b4fe42facbd5",
+    "/family:mesh:imported-mesh-body/restore/0": "d9366119283e5a7ece90afd7ad73034edf2c14f0bfc1e18e40790fce724c13d9",
+    "/family:mesh:imported-mesh-body/restore/1": "5a0844555e676663d4a6a821ea973e0956bf0ac56974cb67c0a5fb143ef221da",
+    "/family:mesh:graphics-body/saved_observations/0": "bdbb4728688a8465401b3fa644c5512ade6c1636d5fc00ad6bf41a336125d09e",
+    "/family:mesh:graphics-body/saved_observations/1": "445a14f0d3f2400c9e129910cf6104f6ba99377ab9eeb39059f42a2bce71efcd",
+    "/family:mesh:graphics-body/saved_observations/2": "d06317b79c51aecf69fc2c319be5b9300e7bfc54031a53618a2a6d4931e0ded4",
+    "/family:mesh:graphics-body/saved_observations/3": "96d46494063a324bfd92307808c413148e59de40ba755defbdbf42785cf6382b",
+    "/family:mesh:graphics-body/saved_observations/4": "422ba6210fa945d47c6345b97988d424cad6cac38277f1c988994579a6af030d",
+    "/family:mesh:graphics-body/saved_observations/5": "0f74de97ad92e6b4e95da815da6ad0988421ca101f3514ab9314c0c9d3b66e4a",
+    "/family:mesh:graphics-body/saved_observations/6": "ee283d254bf6e3bdb752c9f77115ae1f7f2b4aaafc73a2a38c7a5e5c882929db",
+    "/family:mesh:graphics-body/saved_observations/7": "a7a44022103d1405807ce486d1075d7e0e8c713dbc7d1f6896634d9c635eff9f",
+    "/family:mesh:graphics-body/saved_observations/8": "801ed5fc728d9ef36de54036783637a384d1608b1df12ee9cdb717ccd69da67a",
+    "/family:mesh:graphics-body/saved_observations/9": "aa1749db23f9c4f142d757513983fbd26cd22ef8404ba5098ea2bb0f7de05716",
+    "/family:mesh:graphics-body/reopened_observations/0": "207bfd2c25ab0b91aa8a9123073b3ddb7a388e2be64ef6ff166c16da4f0a7007",
+    "/family:mesh:graphics-body/reopened_observations/1": "729a82fb260c55045ce39719384d19d80a400c7465f79dd71fff2ef9243fbd69",
+    "/family:mesh:graphics-body/reopened_observations/2": "c83eb424d81930fe3bcacf156914353ebd585a04ff37392bf1716b204b83fa0f",
+    "/family:mesh:graphics-body/driving_edit/0": "7ed9503ca194c1b3b2962d08cd95c0d5186da9f69784bc2695feb60d1dd7f371",
+    "/family:mesh:graphics-body/driving_edit/1": "c89a6466651950b32af070c6bd1f4d4cdc8ae4a28db49e2f5ecf6aaee23b6731",
+    "/family:mesh:graphics-body/driving_edit/2": "80199576eb061210795821ffe679fc4dec4f002b1cb0140894e8cc2c4f86233d",
+    "/family:mesh:graphics-body/recompute/0": "b8a34d2c992e925bd8ca8d607a5e3b19b576c3d00671bed99d9a7eb8071f9fb0",
+    "/family:mesh:graphics-body/recompute/1": "c2bfc2738af6007b3508c870dc19deee608c9592ef8edf223ff8b4fe42facbd5",
+    "/family:mesh:graphics-body/restore/0": "d9366119283e5a7ece90afd7ad73034edf2c14f0bfc1e18e40790fce724c13d9",
+    "/family:mesh:graphics-body/restore/1": "5a0844555e676663d4a6a821ea973e0956bf0ac56974cb67c0a5fb143ef221da",
+    "/family:mesh:mesh-brep-body/saved_observations/0": "379cce8492c79f04c88ccca53c33619fcac5354fd22ef4f41d2267d91c0734f5",
+    "/family:mesh:mesh-brep-body/saved_observations/1": "445a14f0d3f2400c9e129910cf6104f6ba99377ab9eeb39059f42a2bce71efcd",
+    "/family:mesh:mesh-brep-body/saved_observations/2": "d06317b79c51aecf69fc2c319be5b9300e7bfc54031a53618a2a6d4931e0ded4",
+    "/family:mesh:mesh-brep-body/saved_observations/3": "96d46494063a324bfd92307808c413148e59de40ba755defbdbf42785cf6382b",
+    "/family:mesh:mesh-brep-body/saved_observations/4": "422ba6210fa945d47c6345b97988d424cad6cac38277f1c988994579a6af030d",
+    "/family:mesh:mesh-brep-body/saved_observations/5": "0f74de97ad92e6b4e95da815da6ad0988421ca101f3514ab9314c0c9d3b66e4a",
+    "/family:mesh:mesh-brep-body/saved_observations/6": "ee283d254bf6e3bdb752c9f77115ae1f7f2b4aaafc73a2a38c7a5e5c882929db",
+    "/family:mesh:mesh-brep-body/saved_observations/7": "a7a44022103d1405807ce486d1075d7e0e8c713dbc7d1f6896634d9c635eff9f",
+    "/family:mesh:mesh-brep-body/saved_observations/8": "801ed5fc728d9ef36de54036783637a384d1608b1df12ee9cdb717ccd69da67a",
+    "/family:mesh:mesh-brep-body/reopened_observations/0": "207bfd2c25ab0b91aa8a9123073b3ddb7a388e2be64ef6ff166c16da4f0a7007",
+    "/family:mesh:mesh-brep-body/reopened_observations/1": "729a82fb260c55045ce39719384d19d80a400c7465f79dd71fff2ef9243fbd69",
+    "/family:mesh:mesh-brep-body/driving_edit/0": "7ed9503ca194c1b3b2962d08cd95c0d5186da9f69784bc2695feb60d1dd7f371",
+    "/family:mesh:mesh-brep-body/driving_edit/1": "4db6ddcaac38b187c8f2410428297a071449ddc072b050d3fe3eca6a73d4159f",
+    "/family:mesh:mesh-brep-body/driving_edit/2": "80199576eb061210795821ffe679fc4dec4f002b1cb0140894e8cc2c4f86233d",
+    "/family:mesh:mesh-brep-body/recompute/0": "b8a34d2c992e925bd8ca8d607a5e3b19b576c3d00671bed99d9a7eb8071f9fb0",
+    "/family:mesh:mesh-brep-body/recompute/1": "c2bfc2738af6007b3508c870dc19deee608c9592ef8edf223ff8b4fe42facbd5",
+    "/family:mesh:mesh-brep-body/restore/0": "d9366119283e5a7ece90afd7ad73034edf2c14f0bfc1e18e40790fce724c13d9",
+    "/family:mesh:mesh-brep-body/restore/1": "5a0844555e676663d4a6a821ea973e0956bf0ac56974cb67c0a5fb143ef221da",
+    "/family:mesh:hybrid-body/saved_observations/0": "b6d5d6309708f89bbab08e0ef590c4d59fcea914f5980515244997c14d908b13",
+    "/family:mesh:hybrid-body/saved_observations/1": "445a14f0d3f2400c9e129910cf6104f6ba99377ab9eeb39059f42a2bce71efcd",
+    "/family:mesh:hybrid-body/saved_observations/2": "d06317b79c51aecf69fc2c319be5b9300e7bfc54031a53618a2a6d4931e0ded4",
+    "/family:mesh:hybrid-body/saved_observations/3": "96d46494063a324bfd92307808c413148e59de40ba755defbdbf42785cf6382b",
+    "/family:mesh:hybrid-body/saved_observations/4": "422ba6210fa945d47c6345b97988d424cad6cac38277f1c988994579a6af030d",
+    "/family:mesh:hybrid-body/saved_observations/5": "0f74de97ad92e6b4e95da815da6ad0988421ca101f3514ab9314c0c9d3b66e4a",
+    "/family:mesh:hybrid-body/saved_observations/6": "ee283d254bf6e3bdb752c9f77115ae1f7f2b4aaafc73a2a38c7a5e5c882929db",
+    "/family:mesh:hybrid-body/saved_observations/7": "a7a44022103d1405807ce486d1075d7e0e8c713dbc7d1f6896634d9c635eff9f",
+    "/family:mesh:hybrid-body/saved_observations/8": "801ed5fc728d9ef36de54036783637a384d1608b1df12ee9cdb717ccd69da67a",
+    "/family:mesh:hybrid-body/reopened_observations/0": "207bfd2c25ab0b91aa8a9123073b3ddb7a388e2be64ef6ff166c16da4f0a7007",
+    "/family:mesh:hybrid-body/reopened_observations/1": "729a82fb260c55045ce39719384d19d80a400c7465f79dd71fff2ef9243fbd69",
+    "/family:mesh:hybrid-body/driving_edit/0": "7ed9503ca194c1b3b2962d08cd95c0d5186da9f69784bc2695feb60d1dd7f371",
+    "/family:mesh:hybrid-body/driving_edit/1": "b2cc96fab0b5ec279ea03fcb58c0e9f73b00b8f9634c3d21432789e4474e10da",
+    "/family:mesh:hybrid-body/driving_edit/2": "80199576eb061210795821ffe679fc4dec4f002b1cb0140894e8cc2c4f86233d",
+    "/family:mesh:hybrid-body/recompute/0": "b8a34d2c992e925bd8ca8d607a5e3b19b576c3d00671bed99d9a7eb8071f9fb0",
+    "/family:mesh:hybrid-body/recompute/1": "c2bfc2738af6007b3508c870dc19deee608c9592ef8edf223ff8b4fe42facbd5",
+    "/family:mesh:hybrid-body/restore/0": "d9366119283e5a7ece90afd7ad73034edf2c14f0bfc1e18e40790fce724c13d9",
+    "/family:mesh:hybrid-body/restore/1": "5a0844555e676663d4a6a821ea973e0956bf0ac56974cb67c0a5fb143ef221da",
+    "/family:mesh:convert-to-mesh-body/saved_observations/0": "a2e1713b99fc6fb159dc48366ffa53036cf73be686ed2217175085eed1fbdb10",
+    "/family:mesh:convert-to-mesh-body/saved_observations/1": "445a14f0d3f2400c9e129910cf6104f6ba99377ab9eeb39059f42a2bce71efcd",
+    "/family:mesh:convert-to-mesh-body/saved_observations/2": "d06317b79c51aecf69fc2c319be5b9300e7bfc54031a53618a2a6d4931e0ded4",
+    "/family:mesh:convert-to-mesh-body/saved_observations/3": "96d46494063a324bfd92307808c413148e59de40ba755defbdbf42785cf6382b",
+    "/family:mesh:convert-to-mesh-body/saved_observations/4": "422ba6210fa945d47c6345b97988d424cad6cac38277f1c988994579a6af030d",
+    "/family:mesh:convert-to-mesh-body/saved_observations/5": "0f74de97ad92e6b4e95da815da6ad0988421ca101f3514ab9314c0c9d3b66e4a",
+    "/family:mesh:convert-to-mesh-body/saved_observations/6": "ee283d254bf6e3bdb752c9f77115ae1f7f2b4aaafc73a2a38c7a5e5c882929db",
+    "/family:mesh:convert-to-mesh-body/saved_observations/7": "a7a44022103d1405807ce486d1075d7e0e8c713dbc7d1f6896634d9c635eff9f",
+    "/family:mesh:convert-to-mesh-body/saved_observations/8": "801ed5fc728d9ef36de54036783637a384d1608b1df12ee9cdb717ccd69da67a",
+    "/family:mesh:convert-to-mesh-body/reopened_observations/0": "207bfd2c25ab0b91aa8a9123073b3ddb7a388e2be64ef6ff166c16da4f0a7007",
+    "/family:mesh:convert-to-mesh-body/reopened_observations/1": "729a82fb260c55045ce39719384d19d80a400c7465f79dd71fff2ef9243fbd69",
+    "/family:mesh:convert-to-mesh-body/driving_edit/0": "7ed9503ca194c1b3b2962d08cd95c0d5186da9f69784bc2695feb60d1dd7f371",
+    "/family:mesh:convert-to-mesh-body/driving_edit/1": "997e69f051bdd6c7f8f144ce7835a7c3c362fd44dcc6b586f56f05df20922462",
+    "/family:mesh:convert-to-mesh-body/driving_edit/2": "80199576eb061210795821ffe679fc4dec4f002b1cb0140894e8cc2c4f86233d",
+    "/family:mesh:convert-to-mesh-body/recompute/0": "b8a34d2c992e925bd8ca8d607a5e3b19b576c3d00671bed99d9a7eb8071f9fb0",
+    "/family:mesh:convert-to-mesh-body/recompute/1": "c2bfc2738af6007b3508c870dc19deee608c9592ef8edf223ff8b4fe42facbd5",
+    "/family:mesh:convert-to-mesh-body/restore/0": "d9366119283e5a7ece90afd7ad73034edf2c14f0bfc1e18e40790fce724c13d9",
+    "/family:mesh:convert-to-mesh-body/restore/1": "5a0844555e676663d4a6a821ea973e0956bf0ac56974cb67c0a5fb143ef221da",
+    "/family:mesh:segment-mesh/saved_observations/0": "a01ac2a9d2804879ae23c2116393b898906fa7d095a9273a9dbee300679d229e",
+    "/family:mesh:segment-mesh/saved_observations/1": "445a14f0d3f2400c9e129910cf6104f6ba99377ab9eeb39059f42a2bce71efcd",
+    "/family:mesh:segment-mesh/saved_observations/2": "d06317b79c51aecf69fc2c319be5b9300e7bfc54031a53618a2a6d4931e0ded4",
+    "/family:mesh:segment-mesh/saved_observations/3": "96d46494063a324bfd92307808c413148e59de40ba755defbdbf42785cf6382b",
+    "/family:mesh:segment-mesh/saved_observations/4": "422ba6210fa945d47c6345b97988d424cad6cac38277f1c988994579a6af030d",
+    "/family:mesh:segment-mesh/saved_observations/5": "0f74de97ad92e6b4e95da815da6ad0988421ca101f3514ab9314c0c9d3b66e4a",
+    "/family:mesh:segment-mesh/saved_observations/6": "ee283d254bf6e3bdb752c9f77115ae1f7f2b4aaafc73a2a38c7a5e5c882929db",
+    "/family:mesh:segment-mesh/saved_observations/7": "a7a44022103d1405807ce486d1075d7e0e8c713dbc7d1f6896634d9c635eff9f",
+    "/family:mesh:segment-mesh/saved_observations/8": "801ed5fc728d9ef36de54036783637a384d1608b1df12ee9cdb717ccd69da67a",
+    "/family:mesh:segment-mesh/saved_observations/9": "92b27026d2a0830bb1b9c33c525b537ad876a10e011c51e84c923462d88c923b",
+    "/family:mesh:segment-mesh/reopened_observations/0": "207bfd2c25ab0b91aa8a9123073b3ddb7a388e2be64ef6ff166c16da4f0a7007",
+    "/family:mesh:segment-mesh/reopened_observations/1": "729a82fb260c55045ce39719384d19d80a400c7465f79dd71fff2ef9243fbd69",
+    "/family:mesh:segment-mesh/driving_edit/0": "7ed9503ca194c1b3b2962d08cd95c0d5186da9f69784bc2695feb60d1dd7f371",
+    "/family:mesh:segment-mesh/driving_edit/1": "d89490045652246927308673b8f36939669c67b50c66701e003740c6eef88c2c",
+    "/family:mesh:segment-mesh/driving_edit/2": "80199576eb061210795821ffe679fc4dec4f002b1cb0140894e8cc2c4f86233d",
+    "/family:mesh:segment-mesh/recompute/0": "b8a34d2c992e925bd8ca8d607a5e3b19b576c3d00671bed99d9a7eb8071f9fb0",
+    "/family:mesh:segment-mesh/recompute/1": "c2bfc2738af6007b3508c870dc19deee608c9592ef8edf223ff8b4fe42facbd5",
+    "/family:mesh:segment-mesh/restore/0": "d9366119283e5a7ece90afd7ad73034edf2c14f0bfc1e18e40790fce724c13d9",
+    "/family:mesh:segment-mesh/restore/1": "5a0844555e676663d4a6a821ea973e0956bf0ac56974cb67c0a5fb143ef221da",
+    "/family:mesh:decimate-mesh/saved_observations/0": "9aca9dbada1d9854846da9e73ef05469b9dcc2de7c831e4c3e6e29d896e64f8b",
+    "/family:mesh:decimate-mesh/saved_observations/1": "445a14f0d3f2400c9e129910cf6104f6ba99377ab9eeb39059f42a2bce71efcd",
+    "/family:mesh:decimate-mesh/saved_observations/2": "d06317b79c51aecf69fc2c319be5b9300e7bfc54031a53618a2a6d4931e0ded4",
+    "/family:mesh:decimate-mesh/saved_observations/3": "96d46494063a324bfd92307808c413148e59de40ba755defbdbf42785cf6382b",
+    "/family:mesh:decimate-mesh/saved_observations/4": "422ba6210fa945d47c6345b97988d424cad6cac38277f1c988994579a6af030d",
+    "/family:mesh:decimate-mesh/saved_observations/5": "0f74de97ad92e6b4e95da815da6ad0988421ca101f3514ab9314c0c9d3b66e4a",
+    "/family:mesh:decimate-mesh/saved_observations/6": "ee283d254bf6e3bdb752c9f77115ae1f7f2b4aaafc73a2a38c7a5e5c882929db",
+    "/family:mesh:decimate-mesh/saved_observations/7": "a7a44022103d1405807ce486d1075d7e0e8c713dbc7d1f6896634d9c635eff9f",
+    "/family:mesh:decimate-mesh/saved_observations/8": "801ed5fc728d9ef36de54036783637a384d1608b1df12ee9cdb717ccd69da67a",
+    "/family:mesh:decimate-mesh/reopened_observations/0": "207bfd2c25ab0b91aa8a9123073b3ddb7a388e2be64ef6ff166c16da4f0a7007",
+    "/family:mesh:decimate-mesh/reopened_observations/1": "729a82fb260c55045ce39719384d19d80a400c7465f79dd71fff2ef9243fbd69",
+    "/family:mesh:decimate-mesh/driving_edit/0": "7ed9503ca194c1b3b2962d08cd95c0d5186da9f69784bc2695feb60d1dd7f371",
+    "/family:mesh:decimate-mesh/driving_edit/1": "cc6731316272a2b9a268f7801311d4a5edcea03e9fed7fa2929a722c24a5da16",
+    "/family:mesh:decimate-mesh/driving_edit/2": "80199576eb061210795821ffe679fc4dec4f002b1cb0140894e8cc2c4f86233d",
+    "/family:mesh:decimate-mesh/recompute/0": "b8a34d2c992e925bd8ca8d607a5e3b19b576c3d00671bed99d9a7eb8071f9fb0",
+    "/family:mesh:decimate-mesh/recompute/1": "c2bfc2738af6007b3508c870dc19deee608c9592ef8edf223ff8b4fe42facbd5",
+    "/family:mesh:decimate-mesh/restore/0": "d9366119283e5a7ece90afd7ad73034edf2c14f0bfc1e18e40790fce724c13d9",
+    "/family:mesh:decimate-mesh/restore/1": "5a0844555e676663d4a6a821ea973e0956bf0ac56974cb67c0a5fb143ef221da",
+    "/family:mesh:convert-mesh-to-standard-brep/saved_observations/0": "3e3b48b0d21c3547b0a9be814bc16723c4adf685fcb91f8cb78619eee552bdc5",
+    "/family:mesh:convert-mesh-to-standard-brep/saved_observations/1": "445a14f0d3f2400c9e129910cf6104f6ba99377ab9eeb39059f42a2bce71efcd",
+    "/family:mesh:convert-mesh-to-standard-brep/saved_observations/2": "d06317b79c51aecf69fc2c319be5b9300e7bfc54031a53618a2a6d4931e0ded4",
+    "/family:mesh:convert-mesh-to-standard-brep/saved_observations/3": "96d46494063a324bfd92307808c413148e59de40ba755defbdbf42785cf6382b",
+    "/family:mesh:convert-mesh-to-standard-brep/saved_observations/4": "422ba6210fa945d47c6345b97988d424cad6cac38277f1c988994579a6af030d",
+    "/family:mesh:convert-mesh-to-standard-brep/saved_observations/5": "0f74de97ad92e6b4e95da815da6ad0988421ca101f3514ab9314c0c9d3b66e4a",
+    "/family:mesh:convert-mesh-to-standard-brep/saved_observations/6": "ee283d254bf6e3bdb752c9f77115ae1f7f2b4aaafc73a2a38c7a5e5c882929db",
+    "/family:mesh:convert-mesh-to-standard-brep/saved_observations/7": "a7a44022103d1405807ce486d1075d7e0e8c713dbc7d1f6896634d9c635eff9f",
+    "/family:mesh:convert-mesh-to-standard-brep/saved_observations/8": "801ed5fc728d9ef36de54036783637a384d1608b1df12ee9cdb717ccd69da67a",
+    "/family:mesh:convert-mesh-to-standard-brep/reopened_observations/0": "207bfd2c25ab0b91aa8a9123073b3ddb7a388e2be64ef6ff166c16da4f0a7007",
+    "/family:mesh:convert-mesh-to-standard-brep/reopened_observations/1": "729a82fb260c55045ce39719384d19d80a400c7465f79dd71fff2ef9243fbd69",
+    "/family:mesh:convert-mesh-to-standard-brep/driving_edit/0": "7ed9503ca194c1b3b2962d08cd95c0d5186da9f69784bc2695feb60d1dd7f371",
+    "/family:mesh:convert-mesh-to-standard-brep/driving_edit/1": "74ca250cf765a2f0fb5f34fd87e1aed0bb806d808a5e0f5517d097bb31b7b288",
+    "/family:mesh:convert-mesh-to-standard-brep/driving_edit/2": "80199576eb061210795821ffe679fc4dec4f002b1cb0140894e8cc2c4f86233d",
+    "/family:mesh:convert-mesh-to-standard-brep/recompute/0": "b8a34d2c992e925bd8ca8d607a5e3b19b576c3d00671bed99d9a7eb8071f9fb0",
+    "/family:mesh:convert-mesh-to-standard-brep/recompute/1": "c2bfc2738af6007b3508c870dc19deee608c9592ef8edf223ff8b4fe42facbd5",
+    "/family:mesh:convert-mesh-to-standard-brep/restore/0": "d9366119283e5a7ece90afd7ad73034edf2c14f0bfc1e18e40790fce724c13d9",
+    "/family:mesh:convert-mesh-to-standard-brep/restore/1": "5a0844555e676663d4a6a821ea973e0956bf0ac56974cb67c0a5fb143ef221da",
+    "/family:mesh:surface-from-mesh/saved_observations/0": "0f814caeefdc576ba063890af04aa93330e5fcd04a19ee41c44f23447114889d",
+    "/family:mesh:surface-from-mesh/saved_observations/1": "445a14f0d3f2400c9e129910cf6104f6ba99377ab9eeb39059f42a2bce71efcd",
+    "/family:mesh:surface-from-mesh/saved_observations/2": "d06317b79c51aecf69fc2c319be5b9300e7bfc54031a53618a2a6d4931e0ded4",
+    "/family:mesh:surface-from-mesh/saved_observations/3": "96d46494063a324bfd92307808c413148e59de40ba755defbdbf42785cf6382b",
+    "/family:mesh:surface-from-mesh/saved_observations/4": "422ba6210fa945d47c6345b97988d424cad6cac38277f1c988994579a6af030d",
+    "/family:mesh:surface-from-mesh/saved_observations/5": "0f74de97ad92e6b4e95da815da6ad0988421ca101f3514ab9314c0c9d3b66e4a",
+    "/family:mesh:surface-from-mesh/saved_observations/6": "ee283d254bf6e3bdb752c9f77115ae1f7f2b4aaafc73a2a38c7a5e5c882929db",
+    "/family:mesh:surface-from-mesh/saved_observations/7": "a7a44022103d1405807ce486d1075d7e0e8c713dbc7d1f6896634d9c635eff9f",
+    "/family:mesh:surface-from-mesh/saved_observations/8": "801ed5fc728d9ef36de54036783637a384d1608b1df12ee9cdb717ccd69da67a",
+    "/family:mesh:surface-from-mesh/reopened_observations/0": "207bfd2c25ab0b91aa8a9123073b3ddb7a388e2be64ef6ff166c16da4f0a7007",
+    "/family:mesh:surface-from-mesh/reopened_observations/1": "729a82fb260c55045ce39719384d19d80a400c7465f79dd71fff2ef9243fbd69",
+    "/family:mesh:surface-from-mesh/driving_edit/0": "7ed9503ca194c1b3b2962d08cd95c0d5186da9f69784bc2695feb60d1dd7f371",
+    "/family:mesh:surface-from-mesh/driving_edit/1": "7b980615b49efc43c6423c1a60fa4b118185d14e47cd992039e94e46410d5b9e",
+    "/family:mesh:surface-from-mesh/driving_edit/2": "80199576eb061210795821ffe679fc4dec4f002b1cb0140894e8cc2c4f86233d",
+    "/family:mesh:surface-from-mesh/recompute/0": "b8a34d2c992e925bd8ca8d607a5e3b19b576c3d00671bed99d9a7eb8071f9fb0",
+    "/family:mesh:surface-from-mesh/recompute/1": "c2bfc2738af6007b3508c870dc19deee608c9592ef8edf223ff8b4fe42facbd5",
+    "/family:mesh:surface-from-mesh/restore/0": "d9366119283e5a7ece90afd7ad73034edf2c14f0bfc1e18e40790fce724c13d9",
+    "/family:mesh:surface-from-mesh/restore/1": "5a0844555e676663d4a6a821ea973e0956bf0ac56974cb67c0a5fb143ef221da",
+    "/family:mesh:three-dimensional-texture/saved_observations/0": "03521dc6aad98d0c3d90f4c7f6b22c60fa0715753f6d85f5cb4f68893803684d",
+    "/family:mesh:three-dimensional-texture/saved_observations/1": "445a14f0d3f2400c9e129910cf6104f6ba99377ab9eeb39059f42a2bce71efcd",
+    "/family:mesh:three-dimensional-texture/saved_observations/2": "d06317b79c51aecf69fc2c319be5b9300e7bfc54031a53618a2a6d4931e0ded4",
+    "/family:mesh:three-dimensional-texture/saved_observations/3": "96d46494063a324bfd92307808c413148e59de40ba755defbdbf42785cf6382b",
+    "/family:mesh:three-dimensional-texture/saved_observations/4": "422ba6210fa945d47c6345b97988d424cad6cac38277f1c988994579a6af030d",
+    "/family:mesh:three-dimensional-texture/saved_observations/5": "0f74de97ad92e6b4e95da815da6ad0988421ca101f3514ab9314c0c9d3b66e4a",
+    "/family:mesh:three-dimensional-texture/saved_observations/6": "ee283d254bf6e3bdb752c9f77115ae1f7f2b4aaafc73a2a38c7a5e5c882929db",
+    "/family:mesh:three-dimensional-texture/saved_observations/7": "a7a44022103d1405807ce486d1075d7e0e8c713dbc7d1f6896634d9c635eff9f",
+    "/family:mesh:three-dimensional-texture/saved_observations/8": "801ed5fc728d9ef36de54036783637a384d1608b1df12ee9cdb717ccd69da67a",
+    "/family:mesh:three-dimensional-texture/saved_observations/9": "ab2a07f20b914f4f6c239070721ba83da279c4e033fbc9298c1cea91d7014c20",
+    "/family:mesh:three-dimensional-texture/reopened_observations/0": "207bfd2c25ab0b91aa8a9123073b3ddb7a388e2be64ef6ff166c16da4f0a7007",
+    "/family:mesh:three-dimensional-texture/reopened_observations/1": "729a82fb260c55045ce39719384d19d80a400c7465f79dd71fff2ef9243fbd69",
+    "/family:mesh:three-dimensional-texture/driving_edit/0": "7ed9503ca194c1b3b2962d08cd95c0d5186da9f69784bc2695feb60d1dd7f371",
+    "/family:mesh:three-dimensional-texture/driving_edit/1": "7e4778828cea68cacb984afe8c1781d991d708cd0eb35841bd8700c40b80bf8c",
+    "/family:mesh:three-dimensional-texture/driving_edit/2": "80199576eb061210795821ffe679fc4dec4f002b1cb0140894e8cc2c4f86233d",
+    "/family:mesh:three-dimensional-texture/recompute/0": "b8a34d2c992e925bd8ca8d607a5e3b19b576c3d00671bed99d9a7eb8071f9fb0",
+    "/family:mesh:three-dimensional-texture/recompute/1": "c2bfc2738af6007b3508c870dc19deee608c9592ef8edf223ff8b4fe42facbd5",
+    "/family:mesh:three-dimensional-texture/restore/0": "d9366119283e5a7ece90afd7ad73034edf2c14f0bfc1e18e40790fce724c13d9",
+    "/family:mesh:three-dimensional-texture/restore/1": "5a0844555e676663d4a6a821ea973e0956bf0ac56974cb67c0a5fb143ef221da"
+  },
+  "definitions": [
+    {
+      "scope_id": "family:mesh:imported-mesh-body",
+      "observation_id": "normalised-saved-example_width",
+      "phase": "saved",
+      "quantity": "example_width",
+      "unit": "mm",
+      "expected": {
+        "expression": "width"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mesh.draft.json",
+        "pointer": "/family:mesh:imported-mesh-body/saved_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mesh:imported-mesh-body",
+      "observation_id": "normalised-reopened-example_width",
+      "phase": "reopened",
+      "quantity": "example_width",
+      "unit": "mm",
+      "expected": {
+        "expression": "width"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mesh.draft.json",
+        "pointer": "/family:mesh:imported-mesh-body/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mesh:imported-mesh-body",
+      "observation_id": "normalised-edited-example_width",
+      "phase": "edited",
+      "quantity": "example_width",
+      "unit": "mm",
+      "expected": {
+        "value": 15
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mesh.draft.json",
+        "pointer": "/family:mesh:imported-mesh-body/driving_edit/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mesh:imported-mesh-body",
+      "observation_id": "normalised-recomputed-example_width",
+      "phase": "recomputed",
+      "quantity": "example_width",
+      "unit": "mm",
+      "expected": {
+        "value": 15
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mesh.draft.json",
+        "pointer": "/family:mesh:imported-mesh-body/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mesh:imported-mesh-body",
+      "observation_id": "normalised-restored-example_width",
+      "phase": "restored",
+      "quantity": "example_width",
+      "unit": "mm",
+      "expected": {
+        "expression": "width"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mesh.draft.json",
+        "pointer": "/family:mesh:imported-mesh-body/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mesh:imported-mesh-body",
+      "observation_id": "normalised-saved-semantic_state_mismatch_count_vs_matching_reference",
+      "phase": "saved",
+      "quantity": "semantic_state_mismatch_count_vs_matching_reference",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "exact",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mesh.draft.json",
+        "pointer": "/family:mesh:imported-mesh-body/saved_observations/5"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mesh:imported-mesh-body",
+      "observation_id": "normalised-saved-max_abs_bbox_extremum_difference_vs_matching_reference",
+      "phase": "saved",
+      "quantity": "max_abs_bbox_extremum_difference_vs_matching_reference",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mesh.draft.json",
+        "pointer": "/family:mesh:imported-mesh-body/saved_observations/5"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mesh:imported-mesh-body",
+      "observation_id": "normalised-reopened-semantic_state_mismatch_count_vs_matching_reference",
+      "phase": "reopened",
+      "quantity": "semantic_state_mismatch_count_vs_matching_reference",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "exact",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mesh.draft.json",
+        "pointer": "/family:mesh:imported-mesh-body/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mesh:imported-mesh-body",
+      "observation_id": "normalised-reopened-max_abs_bbox_extremum_difference_vs_matching_reference",
+      "phase": "reopened",
+      "quantity": "max_abs_bbox_extremum_difference_vs_matching_reference",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mesh.draft.json",
+        "pointer": "/family:mesh:imported-mesh-body/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mesh:imported-mesh-body",
+      "observation_id": "normalised-recomputed-semantic_state_mismatch_count_vs_matching_reference",
+      "phase": "recomputed",
+      "quantity": "semantic_state_mismatch_count_vs_matching_reference",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "exact",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mesh.draft.json",
+        "pointer": "/family:mesh:imported-mesh-body/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mesh:imported-mesh-body",
+      "observation_id": "normalised-recomputed-max_abs_bbox_extremum_difference_vs_matching_reference",
+      "phase": "recomputed",
+      "quantity": "max_abs_bbox_extremum_difference_vs_matching_reference",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mesh.draft.json",
+        "pointer": "/family:mesh:imported-mesh-body/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mesh:imported-mesh-body",
+      "observation_id": "normalised-restored-semantic_state_mismatch_count_vs_matching_reference",
+      "phase": "restored",
+      "quantity": "semantic_state_mismatch_count_vs_matching_reference",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "exact",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mesh.draft.json",
+        "pointer": "/family:mesh:imported-mesh-body/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mesh:imported-mesh-body",
+      "observation_id": "normalised-restored-max_abs_bbox_extremum_difference_vs_matching_reference",
+      "phase": "restored",
+      "quantity": "max_abs_bbox_extremum_difference_vs_matching_reference",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mesh.draft.json",
+        "pointer": "/family:mesh:imported-mesh-body/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mesh:graphics-body",
+      "observation_id": "normalised-saved-example_width",
+      "phase": "saved",
+      "quantity": "example_width",
+      "unit": "mm",
+      "expected": {
+        "expression": "width"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mesh.draft.json",
+        "pointer": "/family:mesh:graphics-body/saved_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mesh:graphics-body",
+      "observation_id": "normalised-reopened-example_width",
+      "phase": "reopened",
+      "quantity": "example_width",
+      "unit": "mm",
+      "expected": {
+        "expression": "width"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mesh.draft.json",
+        "pointer": "/family:mesh:graphics-body/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mesh:graphics-body",
+      "observation_id": "normalised-edited-example_width",
+      "phase": "edited",
+      "quantity": "example_width",
+      "unit": "mm",
+      "expected": {
+        "value": 15
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mesh.draft.json",
+        "pointer": "/family:mesh:graphics-body/driving_edit/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mesh:graphics-body",
+      "observation_id": "normalised-recomputed-example_width",
+      "phase": "recomputed",
+      "quantity": "example_width",
+      "unit": "mm",
+      "expected": {
+        "value": 15
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mesh.draft.json",
+        "pointer": "/family:mesh:graphics-body/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mesh:graphics-body",
+      "observation_id": "normalised-restored-example_width",
+      "phase": "restored",
+      "quantity": "example_width",
+      "unit": "mm",
+      "expected": {
+        "expression": "width"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mesh.draft.json",
+        "pointer": "/family:mesh:graphics-body/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mesh:graphics-body",
+      "observation_id": "normalised-saved-semantic_state_mismatch_count_vs_matching_reference",
+      "phase": "saved",
+      "quantity": "semantic_state_mismatch_count_vs_matching_reference",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "exact",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mesh.draft.json",
+        "pointer": "/family:mesh:graphics-body/saved_observations/5"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mesh:graphics-body",
+      "observation_id": "normalised-reopened-semantic_state_mismatch_count_vs_matching_reference",
+      "phase": "reopened",
+      "quantity": "semantic_state_mismatch_count_vs_matching_reference",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "exact",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mesh.draft.json",
+        "pointer": "/family:mesh:graphics-body/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mesh:graphics-body",
+      "observation_id": "normalised-recomputed-semantic_state_mismatch_count_vs_matching_reference",
+      "phase": "recomputed",
+      "quantity": "semantic_state_mismatch_count_vs_matching_reference",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "exact",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mesh.draft.json",
+        "pointer": "/family:mesh:graphics-body/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mesh:graphics-body",
+      "observation_id": "normalised-restored-semantic_state_mismatch_count_vs_matching_reference",
+      "phase": "restored",
+      "quantity": "semantic_state_mismatch_count_vs_matching_reference",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "exact",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mesh.draft.json",
+        "pointer": "/family:mesh:graphics-body/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mesh:mesh-brep-body",
+      "observation_id": "normalised-saved-example_width",
+      "phase": "saved",
+      "quantity": "example_width",
+      "unit": "mm",
+      "expected": {
+        "expression": "width"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mesh.draft.json",
+        "pointer": "/family:mesh:mesh-brep-body/saved_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mesh:mesh-brep-body",
+      "observation_id": "normalised-reopened-example_width",
+      "phase": "reopened",
+      "quantity": "example_width",
+      "unit": "mm",
+      "expected": {
+        "expression": "width"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mesh.draft.json",
+        "pointer": "/family:mesh:mesh-brep-body/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mesh:mesh-brep-body",
+      "observation_id": "normalised-edited-example_width",
+      "phase": "edited",
+      "quantity": "example_width",
+      "unit": "mm",
+      "expected": {
+        "value": 15
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mesh.draft.json",
+        "pointer": "/family:mesh:mesh-brep-body/driving_edit/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mesh:mesh-brep-body",
+      "observation_id": "normalised-recomputed-example_width",
+      "phase": "recomputed",
+      "quantity": "example_width",
+      "unit": "mm",
+      "expected": {
+        "value": 15
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mesh.draft.json",
+        "pointer": "/family:mesh:mesh-brep-body/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mesh:mesh-brep-body",
+      "observation_id": "normalised-restored-example_width",
+      "phase": "restored",
+      "quantity": "example_width",
+      "unit": "mm",
+      "expected": {
+        "expression": "width"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mesh.draft.json",
+        "pointer": "/family:mesh:mesh-brep-body/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mesh:mesh-brep-body",
+      "observation_id": "normalised-saved-semantic_state_mismatch_count_vs_matching_reference",
+      "phase": "saved",
+      "quantity": "semantic_state_mismatch_count_vs_matching_reference",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "exact",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mesh.draft.json",
+        "pointer": "/family:mesh:mesh-brep-body/saved_observations/5"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mesh:mesh-brep-body",
+      "observation_id": "normalised-saved-max_abs_bbox_extremum_difference_vs_matching_reference",
+      "phase": "saved",
+      "quantity": "max_abs_bbox_extremum_difference_vs_matching_reference",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mesh.draft.json",
+        "pointer": "/family:mesh:mesh-brep-body/saved_observations/5"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mesh:mesh-brep-body",
+      "observation_id": "normalised-reopened-semantic_state_mismatch_count_vs_matching_reference",
+      "phase": "reopened",
+      "quantity": "semantic_state_mismatch_count_vs_matching_reference",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "exact",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mesh.draft.json",
+        "pointer": "/family:mesh:mesh-brep-body/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mesh:mesh-brep-body",
+      "observation_id": "normalised-reopened-max_abs_bbox_extremum_difference_vs_matching_reference",
+      "phase": "reopened",
+      "quantity": "max_abs_bbox_extremum_difference_vs_matching_reference",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mesh.draft.json",
+        "pointer": "/family:mesh:mesh-brep-body/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mesh:mesh-brep-body",
+      "observation_id": "normalised-recomputed-semantic_state_mismatch_count_vs_matching_reference",
+      "phase": "recomputed",
+      "quantity": "semantic_state_mismatch_count_vs_matching_reference",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "exact",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mesh.draft.json",
+        "pointer": "/family:mesh:mesh-brep-body/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mesh:mesh-brep-body",
+      "observation_id": "normalised-recomputed-max_abs_bbox_extremum_difference_vs_matching_reference",
+      "phase": "recomputed",
+      "quantity": "max_abs_bbox_extremum_difference_vs_matching_reference",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mesh.draft.json",
+        "pointer": "/family:mesh:mesh-brep-body/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mesh:mesh-brep-body",
+      "observation_id": "normalised-restored-semantic_state_mismatch_count_vs_matching_reference",
+      "phase": "restored",
+      "quantity": "semantic_state_mismatch_count_vs_matching_reference",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "exact",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mesh.draft.json",
+        "pointer": "/family:mesh:mesh-brep-body/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mesh:mesh-brep-body",
+      "observation_id": "normalised-restored-max_abs_bbox_extremum_difference_vs_matching_reference",
+      "phase": "restored",
+      "quantity": "max_abs_bbox_extremum_difference_vs_matching_reference",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mesh.draft.json",
+        "pointer": "/family:mesh:mesh-brep-body/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mesh:hybrid-body",
+      "observation_id": "normalised-saved-example_boss_diameter",
+      "phase": "saved",
+      "quantity": "example_boss_diameter",
+      "unit": "mm",
+      "expected": {
+        "value": 3
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mesh.draft.json",
+        "pointer": "/family:mesh:hybrid-body/saved_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mesh:hybrid-body",
+      "observation_id": "normalised-reopened-example_boss_diameter",
+      "phase": "reopened",
+      "quantity": "example_boss_diameter",
+      "unit": "mm",
+      "expected": {
+        "value": 3
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mesh.draft.json",
+        "pointer": "/family:mesh:hybrid-body/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mesh:hybrid-body",
+      "observation_id": "normalised-edited-example_boss_diameter",
+      "phase": "edited",
+      "quantity": "example_boss_diameter",
+      "unit": "mm",
+      "expected": {
+        "value": 4
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mesh.draft.json",
+        "pointer": "/family:mesh:hybrid-body/driving_edit/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mesh:hybrid-body",
+      "observation_id": "normalised-recomputed-example_boss_diameter",
+      "phase": "recomputed",
+      "quantity": "example_boss_diameter",
+      "unit": "mm",
+      "expected": {
+        "value": 4
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mesh.draft.json",
+        "pointer": "/family:mesh:hybrid-body/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mesh:hybrid-body",
+      "observation_id": "normalised-restored-example_boss_diameter",
+      "phase": "restored",
+      "quantity": "example_boss_diameter",
+      "unit": "mm",
+      "expected": {
+        "value": 3
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mesh.draft.json",
+        "pointer": "/family:mesh:hybrid-body/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mesh:hybrid-body",
+      "observation_id": "normalised-saved-semantic_state_mismatch_count_vs_matching_reference",
+      "phase": "saved",
+      "quantity": "semantic_state_mismatch_count_vs_matching_reference",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "exact",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mesh.draft.json",
+        "pointer": "/family:mesh:hybrid-body/saved_observations/5"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mesh:hybrid-body",
+      "observation_id": "normalised-saved-max_abs_bbox_extremum_difference_vs_matching_reference",
+      "phase": "saved",
+      "quantity": "max_abs_bbox_extremum_difference_vs_matching_reference",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mesh.draft.json",
+        "pointer": "/family:mesh:hybrid-body/saved_observations/5"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mesh:hybrid-body",
+      "observation_id": "normalised-reopened-semantic_state_mismatch_count_vs_matching_reference",
+      "phase": "reopened",
+      "quantity": "semantic_state_mismatch_count_vs_matching_reference",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "exact",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mesh.draft.json",
+        "pointer": "/family:mesh:hybrid-body/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mesh:hybrid-body",
+      "observation_id": "normalised-reopened-max_abs_bbox_extremum_difference_vs_matching_reference",
+      "phase": "reopened",
+      "quantity": "max_abs_bbox_extremum_difference_vs_matching_reference",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mesh.draft.json",
+        "pointer": "/family:mesh:hybrid-body/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mesh:hybrid-body",
+      "observation_id": "normalised-recomputed-semantic_state_mismatch_count_vs_matching_reference",
+      "phase": "recomputed",
+      "quantity": "semantic_state_mismatch_count_vs_matching_reference",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "exact",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mesh.draft.json",
+        "pointer": "/family:mesh:hybrid-body/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mesh:hybrid-body",
+      "observation_id": "normalised-recomputed-max_abs_bbox_extremum_difference_vs_matching_reference",
+      "phase": "recomputed",
+      "quantity": "max_abs_bbox_extremum_difference_vs_matching_reference",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mesh.draft.json",
+        "pointer": "/family:mesh:hybrid-body/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mesh:hybrid-body",
+      "observation_id": "normalised-restored-semantic_state_mismatch_count_vs_matching_reference",
+      "phase": "restored",
+      "quantity": "semantic_state_mismatch_count_vs_matching_reference",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "exact",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mesh.draft.json",
+        "pointer": "/family:mesh:hybrid-body/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mesh:hybrid-body",
+      "observation_id": "normalised-restored-max_abs_bbox_extremum_difference_vs_matching_reference",
+      "phase": "restored",
+      "quantity": "max_abs_bbox_extremum_difference_vs_matching_reference",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mesh.draft.json",
+        "pointer": "/family:mesh:hybrid-body/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mesh:convert-to-mesh-body",
+      "observation_id": "normalised-saved-example_seed_width",
+      "phase": "saved",
+      "quantity": "example_seed_width",
+      "unit": "mm",
+      "expected": {
+        "expression": "width"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mesh.draft.json",
+        "pointer": "/family:mesh:convert-to-mesh-body/saved_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mesh:convert-to-mesh-body",
+      "observation_id": "normalised-reopened-example_seed_width",
+      "phase": "reopened",
+      "quantity": "example_seed_width",
+      "unit": "mm",
+      "expected": {
+        "expression": "width"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mesh.draft.json",
+        "pointer": "/family:mesh:convert-to-mesh-body/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mesh:convert-to-mesh-body",
+      "observation_id": "normalised-edited-example_seed_width",
+      "phase": "edited",
+      "quantity": "example_seed_width",
+      "unit": "mm",
+      "expected": {
+        "value": 13.2
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mesh.draft.json",
+        "pointer": "/family:mesh:convert-to-mesh-body/driving_edit/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mesh:convert-to-mesh-body",
+      "observation_id": "normalised-recomputed-example_seed_width",
+      "phase": "recomputed",
+      "quantity": "example_seed_width",
+      "unit": "mm",
+      "expected": {
+        "value": 13.2
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mesh.draft.json",
+        "pointer": "/family:mesh:convert-to-mesh-body/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mesh:convert-to-mesh-body",
+      "observation_id": "normalised-restored-example_seed_width",
+      "phase": "restored",
+      "quantity": "example_seed_width",
+      "unit": "mm",
+      "expected": {
+        "expression": "width"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mesh.draft.json",
+        "pointer": "/family:mesh:convert-to-mesh-body/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mesh:convert-to-mesh-body",
+      "observation_id": "normalised-saved-semantic_state_mismatch_count_vs_matching_reference",
+      "phase": "saved",
+      "quantity": "semantic_state_mismatch_count_vs_matching_reference",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "exact",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mesh.draft.json",
+        "pointer": "/family:mesh:convert-to-mesh-body/saved_observations/5"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mesh:convert-to-mesh-body",
+      "observation_id": "normalised-saved-max_abs_bbox_extremum_difference_vs_matching_reference",
+      "phase": "saved",
+      "quantity": "max_abs_bbox_extremum_difference_vs_matching_reference",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mesh.draft.json",
+        "pointer": "/family:mesh:convert-to-mesh-body/saved_observations/5"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mesh:convert-to-mesh-body",
+      "observation_id": "normalised-reopened-semantic_state_mismatch_count_vs_matching_reference",
+      "phase": "reopened",
+      "quantity": "semantic_state_mismatch_count_vs_matching_reference",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "exact",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mesh.draft.json",
+        "pointer": "/family:mesh:convert-to-mesh-body/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mesh:convert-to-mesh-body",
+      "observation_id": "normalised-reopened-max_abs_bbox_extremum_difference_vs_matching_reference",
+      "phase": "reopened",
+      "quantity": "max_abs_bbox_extremum_difference_vs_matching_reference",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mesh.draft.json",
+        "pointer": "/family:mesh:convert-to-mesh-body/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mesh:convert-to-mesh-body",
+      "observation_id": "normalised-recomputed-semantic_state_mismatch_count_vs_matching_reference",
+      "phase": "recomputed",
+      "quantity": "semantic_state_mismatch_count_vs_matching_reference",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "exact",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mesh.draft.json",
+        "pointer": "/family:mesh:convert-to-mesh-body/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mesh:convert-to-mesh-body",
+      "observation_id": "normalised-recomputed-max_abs_bbox_extremum_difference_vs_matching_reference",
+      "phase": "recomputed",
+      "quantity": "max_abs_bbox_extremum_difference_vs_matching_reference",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mesh.draft.json",
+        "pointer": "/family:mesh:convert-to-mesh-body/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mesh:convert-to-mesh-body",
+      "observation_id": "normalised-restored-semantic_state_mismatch_count_vs_matching_reference",
+      "phase": "restored",
+      "quantity": "semantic_state_mismatch_count_vs_matching_reference",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "exact",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mesh.draft.json",
+        "pointer": "/family:mesh:convert-to-mesh-body/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mesh:convert-to-mesh-body",
+      "observation_id": "normalised-restored-max_abs_bbox_extremum_difference_vs_matching_reference",
+      "phase": "restored",
+      "quantity": "max_abs_bbox_extremum_difference_vs_matching_reference",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mesh.draft.json",
+        "pointer": "/family:mesh:convert-to-mesh-body/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mesh:segment-mesh",
+      "observation_id": "normalised-saved-example_segmentation_threshold",
+      "phase": "saved",
+      "quantity": "example_segmentation_threshold",
+      "unit": "degrees",
+      "expected": {
+        "expression": "threshold"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mesh.draft.json",
+        "pointer": "/family:mesh:segment-mesh/saved_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mesh:segment-mesh",
+      "observation_id": "normalised-reopened-example_segmentation_threshold",
+      "phase": "reopened",
+      "quantity": "example_segmentation_threshold",
+      "unit": "degrees",
+      "expected": {
+        "expression": "threshold"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mesh.draft.json",
+        "pointer": "/family:mesh:segment-mesh/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mesh:segment-mesh",
+      "observation_id": "normalised-edited-example_segmentation_threshold",
+      "phase": "edited",
+      "quantity": "example_segmentation_threshold",
+      "unit": "degrees",
+      "expected": {
+        "value": 105
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mesh.draft.json",
+        "pointer": "/family:mesh:segment-mesh/driving_edit/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mesh:segment-mesh",
+      "observation_id": "normalised-recomputed-example_segmentation_threshold",
+      "phase": "recomputed",
+      "quantity": "example_segmentation_threshold",
+      "unit": "degrees",
+      "expected": {
+        "value": 105
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mesh.draft.json",
+        "pointer": "/family:mesh:segment-mesh/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mesh:segment-mesh",
+      "observation_id": "normalised-restored-example_segmentation_threshold",
+      "phase": "restored",
+      "quantity": "example_segmentation_threshold",
+      "unit": "degrees",
+      "expected": {
+        "expression": "threshold"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mesh.draft.json",
+        "pointer": "/family:mesh:segment-mesh/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mesh:segment-mesh",
+      "observation_id": "normalised-saved-semantic_state_mismatch_count_vs_matching_reference",
+      "phase": "saved",
+      "quantity": "semantic_state_mismatch_count_vs_matching_reference",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "exact",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mesh.draft.json",
+        "pointer": "/family:mesh:segment-mesh/saved_observations/5"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mesh:segment-mesh",
+      "observation_id": "normalised-saved-max_abs_bbox_extremum_difference_vs_matching_reference",
+      "phase": "saved",
+      "quantity": "max_abs_bbox_extremum_difference_vs_matching_reference",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mesh.draft.json",
+        "pointer": "/family:mesh:segment-mesh/saved_observations/5"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mesh:segment-mesh",
+      "observation_id": "normalised-reopened-semantic_state_mismatch_count_vs_matching_reference",
+      "phase": "reopened",
+      "quantity": "semantic_state_mismatch_count_vs_matching_reference",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "exact",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mesh.draft.json",
+        "pointer": "/family:mesh:segment-mesh/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mesh:segment-mesh",
+      "observation_id": "normalised-reopened-max_abs_bbox_extremum_difference_vs_matching_reference",
+      "phase": "reopened",
+      "quantity": "max_abs_bbox_extremum_difference_vs_matching_reference",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mesh.draft.json",
+        "pointer": "/family:mesh:segment-mesh/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mesh:segment-mesh",
+      "observation_id": "normalised-recomputed-semantic_state_mismatch_count_vs_matching_reference",
+      "phase": "recomputed",
+      "quantity": "semantic_state_mismatch_count_vs_matching_reference",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "exact",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mesh.draft.json",
+        "pointer": "/family:mesh:segment-mesh/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mesh:segment-mesh",
+      "observation_id": "normalised-recomputed-max_abs_bbox_extremum_difference_vs_matching_reference",
+      "phase": "recomputed",
+      "quantity": "max_abs_bbox_extremum_difference_vs_matching_reference",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mesh.draft.json",
+        "pointer": "/family:mesh:segment-mesh/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mesh:segment-mesh",
+      "observation_id": "normalised-restored-semantic_state_mismatch_count_vs_matching_reference",
+      "phase": "restored",
+      "quantity": "semantic_state_mismatch_count_vs_matching_reference",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "exact",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mesh.draft.json",
+        "pointer": "/family:mesh:segment-mesh/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mesh:segment-mesh",
+      "observation_id": "normalised-restored-max_abs_bbox_extremum_difference_vs_matching_reference",
+      "phase": "restored",
+      "quantity": "max_abs_bbox_extremum_difference_vs_matching_reference",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mesh.draft.json",
+        "pointer": "/family:mesh:segment-mesh/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mesh:decimate-mesh",
+      "observation_id": "normalised-saved-example_reduction",
+      "phase": "saved",
+      "quantity": "example_reduction",
+      "unit": "percent",
+      "expected": {
+        "expression": "reduction"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mesh.draft.json",
+        "pointer": "/family:mesh:decimate-mesh/saved_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mesh:decimate-mesh",
+      "observation_id": "normalised-reopened-example_reduction",
+      "phase": "reopened",
+      "quantity": "example_reduction",
+      "unit": "percent",
+      "expected": {
+        "expression": "reduction"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mesh.draft.json",
+        "pointer": "/family:mesh:decimate-mesh/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mesh:decimate-mesh",
+      "observation_id": "normalised-edited-example_reduction",
+      "phase": "edited",
+      "quantity": "example_reduction",
+      "unit": "percent",
+      "expected": {
+        "value": 45
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mesh.draft.json",
+        "pointer": "/family:mesh:decimate-mesh/driving_edit/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mesh:decimate-mesh",
+      "observation_id": "normalised-recomputed-example_reduction",
+      "phase": "recomputed",
+      "quantity": "example_reduction",
+      "unit": "percent",
+      "expected": {
+        "value": 45
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mesh.draft.json",
+        "pointer": "/family:mesh:decimate-mesh/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mesh:decimate-mesh",
+      "observation_id": "normalised-restored-example_reduction",
+      "phase": "restored",
+      "quantity": "example_reduction",
+      "unit": "percent",
+      "expected": {
+        "expression": "reduction"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mesh.draft.json",
+        "pointer": "/family:mesh:decimate-mesh/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mesh:decimate-mesh",
+      "observation_id": "normalised-saved-semantic_state_mismatch_count_vs_matching_reference",
+      "phase": "saved",
+      "quantity": "semantic_state_mismatch_count_vs_matching_reference",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "exact",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mesh.draft.json",
+        "pointer": "/family:mesh:decimate-mesh/saved_observations/5"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mesh:decimate-mesh",
+      "observation_id": "normalised-saved-max_abs_bbox_extremum_difference_vs_matching_reference",
+      "phase": "saved",
+      "quantity": "max_abs_bbox_extremum_difference_vs_matching_reference",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mesh.draft.json",
+        "pointer": "/family:mesh:decimate-mesh/saved_observations/5"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mesh:decimate-mesh",
+      "observation_id": "normalised-reopened-semantic_state_mismatch_count_vs_matching_reference",
+      "phase": "reopened",
+      "quantity": "semantic_state_mismatch_count_vs_matching_reference",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "exact",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mesh.draft.json",
+        "pointer": "/family:mesh:decimate-mesh/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mesh:decimate-mesh",
+      "observation_id": "normalised-reopened-max_abs_bbox_extremum_difference_vs_matching_reference",
+      "phase": "reopened",
+      "quantity": "max_abs_bbox_extremum_difference_vs_matching_reference",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mesh.draft.json",
+        "pointer": "/family:mesh:decimate-mesh/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mesh:decimate-mesh",
+      "observation_id": "normalised-recomputed-semantic_state_mismatch_count_vs_matching_reference",
+      "phase": "recomputed",
+      "quantity": "semantic_state_mismatch_count_vs_matching_reference",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "exact",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mesh.draft.json",
+        "pointer": "/family:mesh:decimate-mesh/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mesh:decimate-mesh",
+      "observation_id": "normalised-recomputed-max_abs_bbox_extremum_difference_vs_matching_reference",
+      "phase": "recomputed",
+      "quantity": "max_abs_bbox_extremum_difference_vs_matching_reference",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mesh.draft.json",
+        "pointer": "/family:mesh:decimate-mesh/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mesh:decimate-mesh",
+      "observation_id": "normalised-restored-semantic_state_mismatch_count_vs_matching_reference",
+      "phase": "restored",
+      "quantity": "semantic_state_mismatch_count_vs_matching_reference",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "exact",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mesh.draft.json",
+        "pointer": "/family:mesh:decimate-mesh/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mesh:decimate-mesh",
+      "observation_id": "normalised-restored-max_abs_bbox_extremum_difference_vs_matching_reference",
+      "phase": "restored",
+      "quantity": "max_abs_bbox_extremum_difference_vs_matching_reference",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mesh.draft.json",
+        "pointer": "/family:mesh:decimate-mesh/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mesh:convert-mesh-to-standard-brep",
+      "observation_id": "normalised-saved-example_seed_width",
+      "phase": "saved",
+      "quantity": "example_seed_width",
+      "unit": "mm",
+      "expected": {
+        "expression": "width"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mesh.draft.json",
+        "pointer": "/family:mesh:convert-mesh-to-standard-brep/saved_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mesh:convert-mesh-to-standard-brep",
+      "observation_id": "normalised-reopened-example_seed_width",
+      "phase": "reopened",
+      "quantity": "example_seed_width",
+      "unit": "mm",
+      "expected": {
+        "expression": "width"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mesh.draft.json",
+        "pointer": "/family:mesh:convert-mesh-to-standard-brep/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mesh:convert-mesh-to-standard-brep",
+      "observation_id": "normalised-edited-example_seed_width",
+      "phase": "edited",
+      "quantity": "example_seed_width",
+      "unit": "mm",
+      "expected": {
+        "value": 15
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mesh.draft.json",
+        "pointer": "/family:mesh:convert-mesh-to-standard-brep/driving_edit/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mesh:convert-mesh-to-standard-brep",
+      "observation_id": "normalised-recomputed-example_seed_width",
+      "phase": "recomputed",
+      "quantity": "example_seed_width",
+      "unit": "mm",
+      "expected": {
+        "value": 15
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mesh.draft.json",
+        "pointer": "/family:mesh:convert-mesh-to-standard-brep/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mesh:convert-mesh-to-standard-brep",
+      "observation_id": "normalised-restored-example_seed_width",
+      "phase": "restored",
+      "quantity": "example_seed_width",
+      "unit": "mm",
+      "expected": {
+        "expression": "width"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mesh.draft.json",
+        "pointer": "/family:mesh:convert-mesh-to-standard-brep/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mesh:convert-mesh-to-standard-brep",
+      "observation_id": "normalised-saved-semantic_state_mismatch_count_vs_matching_reference",
+      "phase": "saved",
+      "quantity": "semantic_state_mismatch_count_vs_matching_reference",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "exact",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mesh.draft.json",
+        "pointer": "/family:mesh:convert-mesh-to-standard-brep/saved_observations/5"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mesh:convert-mesh-to-standard-brep",
+      "observation_id": "normalised-saved-max_abs_bbox_extremum_difference_vs_matching_reference",
+      "phase": "saved",
+      "quantity": "max_abs_bbox_extremum_difference_vs_matching_reference",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mesh.draft.json",
+        "pointer": "/family:mesh:convert-mesh-to-standard-brep/saved_observations/5"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mesh:convert-mesh-to-standard-brep",
+      "observation_id": "normalised-reopened-semantic_state_mismatch_count_vs_matching_reference",
+      "phase": "reopened",
+      "quantity": "semantic_state_mismatch_count_vs_matching_reference",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "exact",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mesh.draft.json",
+        "pointer": "/family:mesh:convert-mesh-to-standard-brep/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mesh:convert-mesh-to-standard-brep",
+      "observation_id": "normalised-reopened-max_abs_bbox_extremum_difference_vs_matching_reference",
+      "phase": "reopened",
+      "quantity": "max_abs_bbox_extremum_difference_vs_matching_reference",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mesh.draft.json",
+        "pointer": "/family:mesh:convert-mesh-to-standard-brep/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mesh:convert-mesh-to-standard-brep",
+      "observation_id": "normalised-recomputed-semantic_state_mismatch_count_vs_matching_reference",
+      "phase": "recomputed",
+      "quantity": "semantic_state_mismatch_count_vs_matching_reference",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "exact",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mesh.draft.json",
+        "pointer": "/family:mesh:convert-mesh-to-standard-brep/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mesh:convert-mesh-to-standard-brep",
+      "observation_id": "normalised-recomputed-max_abs_bbox_extremum_difference_vs_matching_reference",
+      "phase": "recomputed",
+      "quantity": "max_abs_bbox_extremum_difference_vs_matching_reference",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mesh.draft.json",
+        "pointer": "/family:mesh:convert-mesh-to-standard-brep/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mesh:convert-mesh-to-standard-brep",
+      "observation_id": "normalised-restored-semantic_state_mismatch_count_vs_matching_reference",
+      "phase": "restored",
+      "quantity": "semantic_state_mismatch_count_vs_matching_reference",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "exact",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mesh.draft.json",
+        "pointer": "/family:mesh:convert-mesh-to-standard-brep/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mesh:convert-mesh-to-standard-brep",
+      "observation_id": "normalised-restored-max_abs_bbox_extremum_difference_vs_matching_reference",
+      "phase": "restored",
+      "quantity": "max_abs_bbox_extremum_difference_vs_matching_reference",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mesh.draft.json",
+        "pointer": "/family:mesh:convert-mesh-to-standard-brep/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mesh:surface-from-mesh",
+      "observation_id": "normalised-saved-example_mesh_width",
+      "phase": "saved",
+      "quantity": "example_mesh_width",
+      "unit": "mm",
+      "expected": {
+        "expression": "width"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mesh.draft.json",
+        "pointer": "/family:mesh:surface-from-mesh/saved_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mesh:surface-from-mesh",
+      "observation_id": "normalised-reopened-example_mesh_width",
+      "phase": "reopened",
+      "quantity": "example_mesh_width",
+      "unit": "mm",
+      "expected": {
+        "expression": "width"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mesh.draft.json",
+        "pointer": "/family:mesh:surface-from-mesh/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mesh:surface-from-mesh",
+      "observation_id": "normalised-edited-example_mesh_width",
+      "phase": "edited",
+      "quantity": "example_mesh_width",
+      "unit": "mm",
+      "expected": {
+        "value": 15
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mesh.draft.json",
+        "pointer": "/family:mesh:surface-from-mesh/driving_edit/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mesh:surface-from-mesh",
+      "observation_id": "normalised-recomputed-example_mesh_width",
+      "phase": "recomputed",
+      "quantity": "example_mesh_width",
+      "unit": "mm",
+      "expected": {
+        "value": 15
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mesh.draft.json",
+        "pointer": "/family:mesh:surface-from-mesh/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mesh:surface-from-mesh",
+      "observation_id": "normalised-restored-example_mesh_width",
+      "phase": "restored",
+      "quantity": "example_mesh_width",
+      "unit": "mm",
+      "expected": {
+        "expression": "width"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mesh.draft.json",
+        "pointer": "/family:mesh:surface-from-mesh/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mesh:surface-from-mesh",
+      "observation_id": "normalised-saved-semantic_state_mismatch_count_vs_matching_reference",
+      "phase": "saved",
+      "quantity": "semantic_state_mismatch_count_vs_matching_reference",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "exact",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mesh.draft.json",
+        "pointer": "/family:mesh:surface-from-mesh/saved_observations/5"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mesh:surface-from-mesh",
+      "observation_id": "normalised-saved-max_abs_bbox_extremum_difference_vs_matching_reference",
+      "phase": "saved",
+      "quantity": "max_abs_bbox_extremum_difference_vs_matching_reference",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mesh.draft.json",
+        "pointer": "/family:mesh:surface-from-mesh/saved_observations/5"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mesh:surface-from-mesh",
+      "observation_id": "normalised-reopened-semantic_state_mismatch_count_vs_matching_reference",
+      "phase": "reopened",
+      "quantity": "semantic_state_mismatch_count_vs_matching_reference",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "exact",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mesh.draft.json",
+        "pointer": "/family:mesh:surface-from-mesh/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mesh:surface-from-mesh",
+      "observation_id": "normalised-reopened-max_abs_bbox_extremum_difference_vs_matching_reference",
+      "phase": "reopened",
+      "quantity": "max_abs_bbox_extremum_difference_vs_matching_reference",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mesh.draft.json",
+        "pointer": "/family:mesh:surface-from-mesh/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mesh:surface-from-mesh",
+      "observation_id": "normalised-recomputed-semantic_state_mismatch_count_vs_matching_reference",
+      "phase": "recomputed",
+      "quantity": "semantic_state_mismatch_count_vs_matching_reference",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "exact",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mesh.draft.json",
+        "pointer": "/family:mesh:surface-from-mesh/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mesh:surface-from-mesh",
+      "observation_id": "normalised-recomputed-max_abs_bbox_extremum_difference_vs_matching_reference",
+      "phase": "recomputed",
+      "quantity": "max_abs_bbox_extremum_difference_vs_matching_reference",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mesh.draft.json",
+        "pointer": "/family:mesh:surface-from-mesh/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mesh:surface-from-mesh",
+      "observation_id": "normalised-restored-semantic_state_mismatch_count_vs_matching_reference",
+      "phase": "restored",
+      "quantity": "semantic_state_mismatch_count_vs_matching_reference",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "exact",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mesh.draft.json",
+        "pointer": "/family:mesh:surface-from-mesh/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mesh:surface-from-mesh",
+      "observation_id": "normalised-restored-max_abs_bbox_extremum_difference_vs_matching_reference",
+      "phase": "restored",
+      "quantity": "max_abs_bbox_extremum_difference_vs_matching_reference",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mesh.draft.json",
+        "pointer": "/family:mesh:surface-from-mesh/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mesh:three-dimensional-texture",
+      "observation_id": "normalised-saved-example_relief_depth",
+      "phase": "saved",
+      "quantity": "example_relief_depth",
+      "unit": "mm",
+      "expected": {
+        "expression": "relief_depth"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mesh.draft.json",
+        "pointer": "/family:mesh:three-dimensional-texture/saved_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mesh:three-dimensional-texture",
+      "observation_id": "normalised-reopened-example_relief_depth",
+      "phase": "reopened",
+      "quantity": "example_relief_depth",
+      "unit": "mm",
+      "expected": {
+        "expression": "relief_depth"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mesh.draft.json",
+        "pointer": "/family:mesh:three-dimensional-texture/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mesh:three-dimensional-texture",
+      "observation_id": "normalised-edited-example_relief_depth",
+      "phase": "edited",
+      "quantity": "example_relief_depth",
+      "unit": "mm",
+      "expected": {
+        "value": 0.3
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mesh.draft.json",
+        "pointer": "/family:mesh:three-dimensional-texture/driving_edit/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mesh:three-dimensional-texture",
+      "observation_id": "normalised-recomputed-example_relief_depth",
+      "phase": "recomputed",
+      "quantity": "example_relief_depth",
+      "unit": "mm",
+      "expected": {
+        "value": 0.3
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mesh.draft.json",
+        "pointer": "/family:mesh:three-dimensional-texture/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mesh:three-dimensional-texture",
+      "observation_id": "normalised-restored-example_relief_depth",
+      "phase": "restored",
+      "quantity": "example_relief_depth",
+      "unit": "mm",
+      "expected": {
+        "expression": "relief_depth"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mesh.draft.json",
+        "pointer": "/family:mesh:three-dimensional-texture/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mesh:three-dimensional-texture",
+      "observation_id": "normalised-saved-semantic_state_mismatch_count_vs_matching_reference",
+      "phase": "saved",
+      "quantity": "semantic_state_mismatch_count_vs_matching_reference",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "exact",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mesh.draft.json",
+        "pointer": "/family:mesh:three-dimensional-texture/saved_observations/5"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mesh:three-dimensional-texture",
+      "observation_id": "normalised-saved-max_abs_bbox_extremum_difference_vs_matching_reference",
+      "phase": "saved",
+      "quantity": "max_abs_bbox_extremum_difference_vs_matching_reference",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mesh.draft.json",
+        "pointer": "/family:mesh:three-dimensional-texture/saved_observations/5"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mesh:three-dimensional-texture",
+      "observation_id": "normalised-reopened-semantic_state_mismatch_count_vs_matching_reference",
+      "phase": "reopened",
+      "quantity": "semantic_state_mismatch_count_vs_matching_reference",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "exact",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mesh.draft.json",
+        "pointer": "/family:mesh:three-dimensional-texture/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mesh:three-dimensional-texture",
+      "observation_id": "normalised-reopened-max_abs_bbox_extremum_difference_vs_matching_reference",
+      "phase": "reopened",
+      "quantity": "max_abs_bbox_extremum_difference_vs_matching_reference",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mesh.draft.json",
+        "pointer": "/family:mesh:three-dimensional-texture/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mesh:three-dimensional-texture",
+      "observation_id": "normalised-recomputed-semantic_state_mismatch_count_vs_matching_reference",
+      "phase": "recomputed",
+      "quantity": "semantic_state_mismatch_count_vs_matching_reference",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "exact",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mesh.draft.json",
+        "pointer": "/family:mesh:three-dimensional-texture/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mesh:three-dimensional-texture",
+      "observation_id": "normalised-recomputed-max_abs_bbox_extremum_difference_vs_matching_reference",
+      "phase": "recomputed",
+      "quantity": "max_abs_bbox_extremum_difference_vs_matching_reference",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mesh.draft.json",
+        "pointer": "/family:mesh:three-dimensional-texture/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mesh:three-dimensional-texture",
+      "observation_id": "normalised-restored-semantic_state_mismatch_count_vs_matching_reference",
+      "phase": "restored",
+      "quantity": "semantic_state_mismatch_count_vs_matching_reference",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "exact",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mesh.draft.json",
+        "pointer": "/family:mesh:three-dimensional-texture/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mesh:three-dimensional-texture",
+      "observation_id": "normalised-restored-max_abs_bbox_extremum_difference_vs_matching_reference",
+      "phase": "restored",
+      "quantity": "max_abs_bbox_extremum_difference_vs_matching_reference",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mesh.draft.json",
+        "pointer": "/family:mesh:three-dimensional-texture/restore/0"
+      },
+      "status": "unverified"
+    }
+  ],
+  "gaps": [
+    {
+      "scope_id": "family:mesh:imported-mesh-body",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mesh.draft.json",
+        "pointer": "/family:mesh:imported-mesh-body/saved_observations/3"
+      },
+      "reasons": [
+        "Area and volume use a maximum of absolute and relative tolerances, unsupported by this comparator; compare to independently measured corresponding state."
+      ]
+    },
+    {
+      "scope_id": "family:mesh:imported-mesh-body",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mesh.draft.json",
+        "pointer": "/family:mesh:imported-mesh-body/driving_edit/1"
+      },
+      "reasons": [
+        "Driver values are for the described baseline example; inability to edit, unsupported semantics and unavailable graphics measurements are not passes."
+      ]
+    },
+    {
+      "scope_id": "family:mesh:graphics-body",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mesh.draft.json",
+        "pointer": "/family:mesh:graphics-body/saved_observations/3"
+      },
+      "reasons": [
+        "Area and volume use a maximum of absolute and relative tolerances, unsupported by this comparator; compare to independently measured corresponding state."
+      ]
+    },
+    {
+      "scope_id": "family:mesh:graphics-body",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mesh.draft.json",
+        "pointer": "/family:mesh:graphics-body/driving_edit/1"
+      },
+      "reasons": [
+        "Driver values are for the described baseline example; inability to edit, unsupported semantics and unavailable graphics measurements are not passes."
+      ]
+    },
+    {
+      "scope_id": "family:mesh:mesh-brep-body",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mesh.draft.json",
+        "pointer": "/family:mesh:mesh-brep-body/saved_observations/3"
+      },
+      "reasons": [
+        "Area and volume use a maximum of absolute and relative tolerances, unsupported by this comparator; compare to independently measured corresponding state."
+      ]
+    },
+    {
+      "scope_id": "family:mesh:mesh-brep-body",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mesh.draft.json",
+        "pointer": "/family:mesh:mesh-brep-body/driving_edit/1"
+      },
+      "reasons": [
+        "Driver values are for the described baseline example; inability to edit, unsupported semantics and unavailable graphics measurements are not passes."
+      ]
+    },
+    {
+      "scope_id": "family:mesh:hybrid-body",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mesh.draft.json",
+        "pointer": "/family:mesh:hybrid-body/saved_observations/3"
+      },
+      "reasons": [
+        "Area and volume use a maximum of absolute and relative tolerances, unsupported by this comparator; compare to independently measured corresponding state."
+      ]
+    },
+    {
+      "scope_id": "family:mesh:hybrid-body",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mesh.draft.json",
+        "pointer": "/family:mesh:hybrid-body/driving_edit/1"
+      },
+      "reasons": [
+        "Driver values are for the described baseline example; inability to edit, unsupported semantics and unavailable graphics measurements are not passes."
+      ]
+    },
+    {
+      "scope_id": "family:mesh:convert-to-mesh-body",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mesh.draft.json",
+        "pointer": "/family:mesh:convert-to-mesh-body/saved_observations/3"
+      },
+      "reasons": [
+        "Area and volume use a maximum of absolute and relative tolerances, unsupported by this comparator; compare to independently measured corresponding state."
+      ]
+    },
+    {
+      "scope_id": "family:mesh:convert-to-mesh-body",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mesh.draft.json",
+        "pointer": "/family:mesh:convert-to-mesh-body/driving_edit/1"
+      },
+      "reasons": [
+        "Driver values are for the described baseline example; inability to edit, unsupported semantics and unavailable graphics measurements are not passes."
+      ]
+    },
+    {
+      "scope_id": "family:mesh:segment-mesh",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mesh.draft.json",
+        "pointer": "/family:mesh:segment-mesh/saved_observations/3"
+      },
+      "reasons": [
+        "Area and volume use a maximum of absolute and relative tolerances, unsupported by this comparator; compare to independently measured corresponding state."
+      ]
+    },
+    {
+      "scope_id": "family:mesh:segment-mesh",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mesh.draft.json",
+        "pointer": "/family:mesh:segment-mesh/driving_edit/1"
+      },
+      "reasons": [
+        "Driver values are for the described baseline example; inability to edit, unsupported semantics and unavailable graphics measurements are not passes."
+      ]
+    },
+    {
+      "scope_id": "family:mesh:decimate-mesh",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mesh.draft.json",
+        "pointer": "/family:mesh:decimate-mesh/saved_observations/3"
+      },
+      "reasons": [
+        "Area and volume use a maximum of absolute and relative tolerances, unsupported by this comparator; compare to independently measured corresponding state."
+      ]
+    },
+    {
+      "scope_id": "family:mesh:decimate-mesh",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mesh.draft.json",
+        "pointer": "/family:mesh:decimate-mesh/driving_edit/1"
+      },
+      "reasons": [
+        "Driver values are for the described baseline example; inability to edit, unsupported semantics and unavailable graphics measurements are not passes."
+      ]
+    },
+    {
+      "scope_id": "family:mesh:convert-mesh-to-standard-brep",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mesh.draft.json",
+        "pointer": "/family:mesh:convert-mesh-to-standard-brep/saved_observations/3"
+      },
+      "reasons": [
+        "Area and volume use a maximum of absolute and relative tolerances, unsupported by this comparator; compare to independently measured corresponding state."
+      ]
+    },
+    {
+      "scope_id": "family:mesh:convert-mesh-to-standard-brep",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mesh.draft.json",
+        "pointer": "/family:mesh:convert-mesh-to-standard-brep/driving_edit/1"
+      },
+      "reasons": [
+        "Driver values are for the described baseline example; inability to edit, unsupported semantics and unavailable graphics measurements are not passes."
+      ]
+    },
+    {
+      "scope_id": "family:mesh:surface-from-mesh",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mesh.draft.json",
+        "pointer": "/family:mesh:surface-from-mesh/saved_observations/3"
+      },
+      "reasons": [
+        "Area and volume use a maximum of absolute and relative tolerances, unsupported by this comparator; compare to independently measured corresponding state."
+      ]
+    },
+    {
+      "scope_id": "family:mesh:surface-from-mesh",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mesh.draft.json",
+        "pointer": "/family:mesh:surface-from-mesh/driving_edit/1"
+      },
+      "reasons": [
+        "Driver values are for the described baseline example; inability to edit, unsupported semantics and unavailable graphics measurements are not passes."
+      ]
+    },
+    {
+      "scope_id": "family:mesh:three-dimensional-texture",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mesh.draft.json",
+        "pointer": "/family:mesh:three-dimensional-texture/saved_observations/3"
+      },
+      "reasons": [
+        "Area and volume use a maximum of absolute and relative tolerances, unsupported by this comparator; compare to independently measured corresponding state."
+      ]
+    },
+    {
+      "scope_id": "family:mesh:three-dimensional-texture",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mesh.draft.json",
+        "pointer": "/family:mesh:three-dimensional-texture/driving_edit/1"
+      },
+      "reasons": [
+        "Driver values are for the described baseline example; inability to edit, unsupported semantics and unavailable graphics measurements are not passes."
+      ]
+    }
+  ]
+}

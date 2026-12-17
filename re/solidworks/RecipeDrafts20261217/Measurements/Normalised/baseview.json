@@ -1,0 +1,3210 @@
+{
+  "draft": "re/solidworks/RecipeDrafts20261217/Drafts/baseview.draft.json",
+  "source_hashes": {
+    "/family:baseview:model-view/saved_observations/1": "c74814f002372930f54ef7f7b4d9d3dbdedf2a2280227debd948316399a28777",
+    "/family:baseview:model-view/reopened_observations/1": "9b45cab04d137da1c4ccaa390921f16f791299cbbeffdabf7d647b5270a23bf0",
+    "/family:baseview:model-view/driving_edit/1": "cff8226363360f3c17346df7d425781bce5c654af5aec3949b85aa7d5eaac74d",
+    "/family:baseview:model-view/recompute/0": "8d01a77587160050b3f29d31eaf70aef8e957ab3c65f7d167c0bb1c112e79ba1",
+    "/family:baseview:model-view/restore/0": "e12c0ff5ce1919d58b8b6e881a2a4272dd6d798e0362526614eaca0090dee62c",
+    "/family:baseview:model-view/saved_observations/0": "d5f80d2cfcd9636626493577d6dd6f7b03895c398c6928e1e4b69bad91b2b13d",
+    "/family:baseview:model-view/reopened_observations/0": "fb0807f9a7485c391f94df3af0435fa186f3cc18cbd28c883fd4149b3aa52c01",
+    "/family:baseview:model-view/saved_observations/3": "59f126599665f74c0dc1445230eafc1965b0b0a1e597d993c9d026c97726bd5c",
+    "/family:baseview:model-view/reopened_observations/2": "532a1fb3e262e21691cbe5e5f014aa3d6764c9cc104c077fc0bfe7b97d3c09d2",
+    "/family:baseview:model-view/saved_observations/2": "3366e41bfeb1b1e6a6ad162ff2efe08bead66bfd6d1741b61f239c66596debd8",
+    "/family:baseview:model-view/saved_observations/4": "8028f4fd794f906f2b43649fbf0e59df6fd39bbfc0023f882353b5453a6f9176",
+    "/family:baseview:model-view/driving_edit/0": "df61b09ea72004b0989a49d155f8da6dd114c7ba04c8b4cd540b7bb2d182831f",
+    "/family:baseview:model-view/recompute/1": "1903840bb64d404ce19349582aab925fa56b9424f889eca425cc399eb76cb932",
+    "/family:baseview:model-view/restore/1": "48ccc1f533cb1477469bf7639405ffb083c621b4075ed3ee6e13f13bb619862c",
+    "/family:baseview:standard-three-view/saved_observations/1": "c74814f002372930f54ef7f7b4d9d3dbdedf2a2280227debd948316399a28777",
+    "/family:baseview:standard-three-view/reopened_observations/1": "9b45cab04d137da1c4ccaa390921f16f791299cbbeffdabf7d647b5270a23bf0",
+    "/family:baseview:standard-three-view/driving_edit/1": "cff8226363360f3c17346df7d425781bce5c654af5aec3949b85aa7d5eaac74d",
+    "/family:baseview:standard-three-view/recompute/0": "8d01a77587160050b3f29d31eaf70aef8e957ab3c65f7d167c0bb1c112e79ba1",
+    "/family:baseview:standard-three-view/restore/0": "e12c0ff5ce1919d58b8b6e881a2a4272dd6d798e0362526614eaca0090dee62c",
+    "/family:baseview:standard-three-view/saved_observations/0": "e1925c9f3c541898b9c3264c1ee0a55c869fbfdbac4718c5e4840d6f31df6842",
+    "/family:baseview:standard-three-view/reopened_observations/0": "fb0807f9a7485c391f94df3af0435fa186f3cc18cbd28c883fd4149b3aa52c01",
+    "/family:baseview:standard-three-view/saved_observations/3": "59f126599665f74c0dc1445230eafc1965b0b0a1e597d993c9d026c97726bd5c",
+    "/family:baseview:standard-three-view/reopened_observations/2": "532a1fb3e262e21691cbe5e5f014aa3d6764c9cc104c077fc0bfe7b97d3c09d2",
+    "/family:baseview:standard-three-view/saved_observations/2": "3366e41bfeb1b1e6a6ad162ff2efe08bead66bfd6d1741b61f239c66596debd8",
+    "/family:baseview:standard-three-view/saved_observations/4": "8028f4fd794f906f2b43649fbf0e59df6fd39bbfc0023f882353b5453a6f9176",
+    "/family:baseview:standard-three-view/driving_edit/0": "df61b09ea72004b0989a49d155f8da6dd114c7ba04c8b4cd540b7bb2d182831f",
+    "/family:baseview:standard-three-view/recompute/1": "1903840bb64d404ce19349582aab925fa56b9424f889eca425cc399eb76cb932",
+    "/family:baseview:standard-three-view/restore/1": "48ccc1f533cb1477469bf7639405ffb083c621b4075ed3ee6e13f13bb619862c",
+    "/family:baseview:relative-view/saved_observations/1": "6471a57595f797e3add1e63ff3850ece4655c580fb92ba47ff5fda4a2600050d",
+    "/family:baseview:relative-view/reopened_observations/1": "9b45cab04d137da1c4ccaa390921f16f791299cbbeffdabf7d647b5270a23bf0",
+    "/family:baseview:relative-view/driving_edit/1": "cff8226363360f3c17346df7d425781bce5c654af5aec3949b85aa7d5eaac74d",
+    "/family:baseview:relative-view/recompute/0": "8d01a77587160050b3f29d31eaf70aef8e957ab3c65f7d167c0bb1c112e79ba1",
+    "/family:baseview:relative-view/restore/0": "e12c0ff5ce1919d58b8b6e881a2a4272dd6d798e0362526614eaca0090dee62c",
+    "/family:baseview:relative-view/reopened_observations/0": "fb0807f9a7485c391f94df3af0435fa186f3cc18cbd28c883fd4149b3aa52c01",
+    "/family:baseview:relative-view/saved_observations/3": "59f126599665f74c0dc1445230eafc1965b0b0a1e597d993c9d026c97726bd5c",
+    "/family:baseview:relative-view/reopened_observations/2": "532a1fb3e262e21691cbe5e5f014aa3d6764c9cc104c077fc0bfe7b97d3c09d2",
+    "/family:baseview:relative-view/saved_observations/0": "e0123d76e00c04b19466cb1e0d0c1a6fabd67fa7f75c998c401c647ab44354f7",
+    "/family:baseview:relative-view/saved_observations/2": "3366e41bfeb1b1e6a6ad162ff2efe08bead66bfd6d1741b61f239c66596debd8",
+    "/family:baseview:relative-view/saved_observations/4": "8028f4fd794f906f2b43649fbf0e59df6fd39bbfc0023f882353b5453a6f9176",
+    "/family:baseview:relative-view/driving_edit/0": "df61b09ea72004b0989a49d155f8da6dd114c7ba04c8b4cd540b7bb2d182831f",
+    "/family:baseview:relative-view/recompute/1": "1903840bb64d404ce19349582aab925fa56b9424f889eca425cc399eb76cb932",
+    "/family:baseview:relative-view/restore/1": "48ccc1f533cb1477469bf7639405ffb083c621b4075ed3ee6e13f13bb619862c",
+    "/family:baseview:predefined-view/saved_observations/1": "c74814f002372930f54ef7f7b4d9d3dbdedf2a2280227debd948316399a28777",
+    "/family:baseview:predefined-view/reopened_observations/1": "9b45cab04d137da1c4ccaa390921f16f791299cbbeffdabf7d647b5270a23bf0",
+    "/family:baseview:predefined-view/driving_edit/1": "df61b09ea72004b0989a49d155f8da6dd114c7ba04c8b4cd540b7bb2d182831f",
+    "/family:baseview:predefined-view/recompute/0": "8d01a77587160050b3f29d31eaf70aef8e957ab3c65f7d167c0bb1c112e79ba1",
+    "/family:baseview:predefined-view/restore/0": "e12c0ff5ce1919d58b8b6e881a2a4272dd6d798e0362526614eaca0090dee62c",
+    "/family:baseview:predefined-view/reopened_observations/0": "fb0807f9a7485c391f94df3af0435fa186f3cc18cbd28c883fd4149b3aa52c01",
+    "/family:baseview:predefined-view/saved_observations/3": "59f126599665f74c0dc1445230eafc1965b0b0a1e597d993c9d026c97726bd5c",
+    "/family:baseview:predefined-view/reopened_observations/2": "532a1fb3e262e21691cbe5e5f014aa3d6764c9cc104c077fc0bfe7b97d3c09d2",
+    "/family:baseview:predefined-view/saved_observations/0": "bc162f167b08ff4a8ff6f5b6e03b8a6608458383e21dad6704241ed88f9aaef2",
+    "/family:baseview:predefined-view/saved_observations/2": "3366e41bfeb1b1e6a6ad162ff2efe08bead66bfd6d1741b61f239c66596debd8",
+    "/family:baseview:predefined-view/saved_observations/4": "8028f4fd794f906f2b43649fbf0e59df6fd39bbfc0023f882353b5453a6f9176",
+    "/family:baseview:predefined-view/saved_observations/5": "c90621dd0bf81b6ab9d0e6f17a3975ef2ebe03317dad8ce792bdb893c090c8e5",
+    "/family:baseview:predefined-view/reopened_observations/3": "a0010413c13be68d9464d57e4daa5fdf959ddbc93bf163a724d81643e7fff2bd",
+    "/family:baseview:predefined-view/driving_edit/0": "e13e4d196659731cad244a71d0e8ae2666a358de4829a019157ed4f28978a14d",
+    "/family:baseview:predefined-view/driving_edit/2": "cff8226363360f3c17346df7d425781bce5c654af5aec3949b85aa7d5eaac74d",
+    "/family:baseview:predefined-view/recompute/1": "1903840bb64d404ce19349582aab925fa56b9424f889eca425cc399eb76cb932",
+    "/family:baseview:predefined-view/restore/1": "48ccc1f533cb1477469bf7639405ffb083c621b4075ed3ee6e13f13bb619862c",
+    "/family:baseview:empty-view/saved_observations/1": "7940a285e2e5024eee2eb9f1b007c3c54cd3fdeb9ab6d17000bec1ce576e0fa2",
+    "/family:baseview:empty-view/reopened_observations/1": "5f28dcb55f2c98941cf3cc8b79e1ed0a215809b6f49cc6a2264bdeb9cb5758a6",
+    "/family:baseview:empty-view/driving_edit/1": "3b6546a7ce297ff47ee1adc0bb593d5acf94e6f6df865edb134d1dd13ab71f4b",
+    "/family:baseview:empty-view/recompute/0": "991416386122ed8c0193c85135fb67101603dcba4a475fe2ec12ab965143c171",
+    "/family:baseview:empty-view/restore/0": "af674ceb253d5221617f7c4f019d7199fcd05652f058aab5fed3a1050f307459",
+    "/family:baseview:empty-view/saved_observations/4": "d71b474af044358835030d858ba7c26993370fa825815e59504eadc842362846",
+    "/family:baseview:empty-view/reopened_observations/3": "0c2f90b2fd7c341f9229ee5c34414240b911dc7fd2ffc62fabd15e476972aed9",
+    "/family:baseview:empty-view/reopened_observations/0": "21f3c738ea2879716279298e06f8d0ca542d7202cb9b0193c956b7ce780a4cb5",
+    "/family:baseview:empty-view/saved_observations/2": "59f126599665f74c0dc1445230eafc1965b0b0a1e597d993c9d026c97726bd5c",
+    "/family:baseview:empty-view/reopened_observations/2": "532a1fb3e262e21691cbe5e5f014aa3d6764c9cc104c077fc0bfe7b97d3c09d2",
+    "/family:baseview:empty-view/saved_observations/0": "92261b6405471a5de45921695ce432414a72680c04119be071bd5e22eabd172b",
+    "/family:baseview:empty-view/saved_observations/3": "8028f4fd794f906f2b43649fbf0e59df6fd39bbfc0023f882353b5453a6f9176",
+    "/family:baseview:empty-view/driving_edit/0": "8ec3ceee1efe886660eaf1fd5984b10d472649e5dd71cf6b0b26e9f831fcd45c",
+    "/family:baseview:empty-view/recompute/1": "668b167c77be657b8e6222276c5b35e8a0b17770dfa968147e218fd4bf43d05d",
+    "/family:baseview:empty-view/restore/1": "80337cfe2e453b9cd024d6e39ec996f15223b458d492e84e893c6980dd040f16",
+    "/family:baseview:flat-pattern-view/saved_observations/1": "56b2bd55115fc86e5a98042947cbf084385745182e48fe74e4ce11eb1187a9d8",
+    "/family:baseview:flat-pattern-view/reopened_observations/1": "9b45cab04d137da1c4ccaa390921f16f791299cbbeffdabf7d647b5270a23bf0",
+    "/family:baseview:flat-pattern-view/driving_edit/1": "cff8226363360f3c17346df7d425781bce5c654af5aec3949b85aa7d5eaac74d",
+    "/family:baseview:flat-pattern-view/recompute/0": "8d01a77587160050b3f29d31eaf70aef8e957ab3c65f7d167c0bb1c112e79ba1",
+    "/family:baseview:flat-pattern-view/restore/0": "e12c0ff5ce1919d58b8b6e881a2a4272dd6d798e0362526614eaca0090dee62c",
+    "/family:baseview:flat-pattern-view/reopened_observations/0": "fb0807f9a7485c391f94df3af0435fa186f3cc18cbd28c883fd4149b3aa52c01",
+    "/family:baseview:flat-pattern-view/saved_observations/3": "59f126599665f74c0dc1445230eafc1965b0b0a1e597d993c9d026c97726bd5c",
+    "/family:baseview:flat-pattern-view/reopened_observations/2": "532a1fb3e262e21691cbe5e5f014aa3d6764c9cc104c077fc0bfe7b97d3c09d2",
+    "/family:baseview:flat-pattern-view/saved_observations/0": "87f94890f153ce6aef7a6780cc026689087b571d79a97e07c7ca0733c951a81a",
+    "/family:baseview:flat-pattern-view/saved_observations/2": "3366e41bfeb1b1e6a6ad162ff2efe08bead66bfd6d1741b61f239c66596debd8",
+    "/family:baseview:flat-pattern-view/saved_observations/4": "8028f4fd794f906f2b43649fbf0e59df6fd39bbfc0023f882353b5453a6f9176",
+    "/family:baseview:flat-pattern-view/reopened_observations/3": "ce91533ce4be258220a5f2617eaa9f9ec036461c60cfb21ea03324663dcea3d8",
+    "/family:baseview:flat-pattern-view/driving_edit/0": "df61b09ea72004b0989a49d155f8da6dd114c7ba04c8b4cd540b7bb2d182831f",
+    "/family:baseview:flat-pattern-view/recompute/1": "1903840bb64d404ce19349582aab925fa56b9424f889eca425cc399eb76cb932",
+    "/family:baseview:flat-pattern-view/recompute/2": "6669eae23a52e75f74ebdd4aae3929e91ae8b682055af29700a1cdbf8f77f35f",
+    "/family:baseview:flat-pattern-view/restore/1": "48ccc1f533cb1477469bf7639405ffb083c621b4075ed3ee6e13f13bb619862c",
+    "/family:baseview:named-orientation-view/saved_observations/1": "6471a57595f797e3add1e63ff3850ece4655c580fb92ba47ff5fda4a2600050d",
+    "/family:baseview:named-orientation-view/reopened_observations/1": "9b45cab04d137da1c4ccaa390921f16f791299cbbeffdabf7d647b5270a23bf0",
+    "/family:baseview:named-orientation-view/driving_edit/1": "cff8226363360f3c17346df7d425781bce5c654af5aec3949b85aa7d5eaac74d",
+    "/family:baseview:named-orientation-view/recompute/0": "8d01a77587160050b3f29d31eaf70aef8e957ab3c65f7d167c0bb1c112e79ba1",
+    "/family:baseview:named-orientation-view/restore/0": "e12c0ff5ce1919d58b8b6e881a2a4272dd6d798e0362526614eaca0090dee62c",
+    "/family:baseview:named-orientation-view/reopened_observations/0": "fb0807f9a7485c391f94df3af0435fa186f3cc18cbd28c883fd4149b3aa52c01",
+    "/family:baseview:named-orientation-view/saved_observations/3": "59f126599665f74c0dc1445230eafc1965b0b0a1e597d993c9d026c97726bd5c",
+    "/family:baseview:named-orientation-view/reopened_observations/2": "532a1fb3e262e21691cbe5e5f014aa3d6764c9cc104c077fc0bfe7b97d3c09d2",
+    "/family:baseview:named-orientation-view/saved_observations/0": "efb4d5fec3a9d2e4e7e4a3858beed18df8d6245c3b85caaf7750fa5ef6342c29",
+    "/family:baseview:named-orientation-view/saved_observations/2": "3366e41bfeb1b1e6a6ad162ff2efe08bead66bfd6d1741b61f239c66596debd8",
+    "/family:baseview:named-orientation-view/saved_observations/4": "8028f4fd794f906f2b43649fbf0e59df6fd39bbfc0023f882353b5453a6f9176",
+    "/family:baseview:named-orientation-view/driving_edit/0": "df61b09ea72004b0989a49d155f8da6dd114c7ba04c8b4cd540b7bb2d182831f",
+    "/family:baseview:named-orientation-view/recompute/1": "1903840bb64d404ce19349582aab925fa56b9424f889eca425cc399eb76cb932",
+    "/family:baseview:named-orientation-view/restore/1": "48ccc1f533cb1477469bf7639405ffb083c621b4075ed3ee6e13f13bb619862c"
+  },
+  "definitions": [
+    {
+      "scope_id": "family:baseview:model-view",
+      "observation_id": "normalised-saved-model_width",
+      "phase": "saved",
+      "quantity": "model_width",
+      "unit": "mm",
+      "expected": {
+        "expression": "span_mm"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/baseview.draft.json",
+        "pointer": "/family:baseview:model-view/saved_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:baseview:model-view",
+      "observation_id": "normalised-reopened-model_width",
+      "phase": "reopened",
+      "quantity": "model_width",
+      "unit": "mm",
+      "expected": {
+        "expression": "span_mm"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/baseview.draft.json",
+        "pointer": "/family:baseview:model-view/reopened_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:baseview:model-view",
+      "observation_id": "normalised-edited-model_width",
+      "phase": "edited",
+      "quantity": "model_width",
+      "unit": "mm",
+      "expected": {
+        "expression": "span_mm+7"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/baseview.draft.json",
+        "pointer": "/family:baseview:model-view/driving_edit/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:baseview:model-view",
+      "observation_id": "normalised-recomputed-model_width",
+      "phase": "recomputed",
+      "quantity": "model_width",
+      "unit": "mm",
+      "expected": {
+        "expression": "span_mm+7"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/baseview.draft.json",
+        "pointer": "/family:baseview:model-view/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:baseview:model-view",
+      "observation_id": "normalised-restored-model_width",
+      "phase": "restored",
+      "quantity": "model_width",
+      "unit": "mm",
+      "expected": {
+        "expression": "span_mm"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/baseview.draft.json",
+        "pointer": "/family:baseview:model-view/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:baseview:model-view",
+      "observation_id": "normalised-saved-view_node_count",
+      "phase": "saved",
+      "quantity": "view_node_count",
+      "unit": "count",
+      "expected": {
+        "value": 1
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/baseview.draft.json",
+        "pointer": "/family:baseview:model-view/saved_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:baseview:model-view",
+      "observation_id": "normalised-saved-view_reference_position",
+      "phase": "saved",
+      "quantity": "view_reference_position",
+      "unit": "mm",
+      "expected": {
+        "expression": "[position_x_mm,position_y_mm]"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/baseview.draft.json",
+        "pointer": "/family:baseview:model-view/saved_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:baseview:model-view",
+      "observation_id": "normalised-reopened-view_reference_position",
+      "phase": "reopened",
+      "quantity": "view_reference_position",
+      "unit": "mm",
+      "expected": {
+        "expression": "[position_x_mm,position_y_mm]"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/baseview.draft.json",
+        "pointer": "/family:baseview:model-view/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:baseview:model-view",
+      "observation_id": "normalised-recomputed-view_reference_position",
+      "phase": "recomputed",
+      "quantity": "view_reference_position",
+      "unit": "mm",
+      "expected": {
+        "expression": "[position_x_mm,position_y_mm]"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/baseview.draft.json",
+        "pointer": "/family:baseview:model-view/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:baseview:model-view",
+      "observation_id": "normalised-restored-view_reference_position",
+      "phase": "restored",
+      "quantity": "view_reference_position",
+      "unit": "mm",
+      "expected": {
+        "expression": "[position_x_mm,position_y_mm]"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/baseview.draft.json",
+        "pointer": "/family:baseview:model-view/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:baseview:model-view",
+      "observation_id": "normalised-saved-projected_envelope_control_difference",
+      "phase": "saved",
+      "quantity": "projected_envelope_control_difference",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/baseview.draft.json",
+        "pointer": "/family:baseview:model-view/saved_observations/3"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:baseview:model-view",
+      "observation_id": "normalised-saved-ownership_reference_mismatch_count",
+      "phase": "saved",
+      "quantity": "ownership_reference_mismatch_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/baseview.draft.json",
+        "pointer": "/family:baseview:model-view/saved_observations/3"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:baseview:model-view",
+      "observation_id": "normalised-reopened-projected_envelope_control_difference",
+      "phase": "reopened",
+      "quantity": "projected_envelope_control_difference",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/baseview.draft.json",
+        "pointer": "/family:baseview:model-view/reopened_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:baseview:model-view",
+      "observation_id": "normalised-reopened-ownership_reference_mismatch_count",
+      "phase": "reopened",
+      "quantity": "ownership_reference_mismatch_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/baseview.draft.json",
+        "pointer": "/family:baseview:model-view/reopened_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:baseview:model-view",
+      "observation_id": "normalised-recomputed-projected_envelope_control_difference",
+      "phase": "recomputed",
+      "quantity": "projected_envelope_control_difference",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/baseview.draft.json",
+        "pointer": "/family:baseview:model-view/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:baseview:model-view",
+      "observation_id": "normalised-recomputed-ownership_reference_mismatch_count",
+      "phase": "recomputed",
+      "quantity": "ownership_reference_mismatch_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/baseview.draft.json",
+        "pointer": "/family:baseview:model-view/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:baseview:model-view",
+      "observation_id": "normalised-restored-projected_envelope_control_difference",
+      "phase": "restored",
+      "quantity": "projected_envelope_control_difference",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/baseview.draft.json",
+        "pointer": "/family:baseview:model-view/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:baseview:model-view",
+      "observation_id": "normalised-restored-ownership_reference_mismatch_count",
+      "phase": "restored",
+      "quantity": "ownership_reference_mismatch_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/baseview.draft.json",
+        "pointer": "/family:baseview:model-view/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:baseview:standard-three-view",
+      "observation_id": "normalised-saved-model_width",
+      "phase": "saved",
+      "quantity": "model_width",
+      "unit": "mm",
+      "expected": {
+        "expression": "span_mm"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/baseview.draft.json",
+        "pointer": "/family:baseview:standard-three-view/saved_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:baseview:standard-three-view",
+      "observation_id": "normalised-reopened-model_width",
+      "phase": "reopened",
+      "quantity": "model_width",
+      "unit": "mm",
+      "expected": {
+        "expression": "span_mm"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/baseview.draft.json",
+        "pointer": "/family:baseview:standard-three-view/reopened_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:baseview:standard-three-view",
+      "observation_id": "normalised-edited-model_width",
+      "phase": "edited",
+      "quantity": "model_width",
+      "unit": "mm",
+      "expected": {
+        "expression": "span_mm+7"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/baseview.draft.json",
+        "pointer": "/family:baseview:standard-three-view/driving_edit/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:baseview:standard-three-view",
+      "observation_id": "normalised-recomputed-model_width",
+      "phase": "recomputed",
+      "quantity": "model_width",
+      "unit": "mm",
+      "expected": {
+        "expression": "span_mm+7"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/baseview.draft.json",
+        "pointer": "/family:baseview:standard-three-view/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:baseview:standard-three-view",
+      "observation_id": "normalised-restored-model_width",
+      "phase": "restored",
+      "quantity": "model_width",
+      "unit": "mm",
+      "expected": {
+        "expression": "span_mm"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/baseview.draft.json",
+        "pointer": "/family:baseview:standard-three-view/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:baseview:standard-three-view",
+      "observation_id": "normalised-saved-view_node_count",
+      "phase": "saved",
+      "quantity": "view_node_count",
+      "unit": "count",
+      "expected": {
+        "value": 3
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/baseview.draft.json",
+        "pointer": "/family:baseview:standard-three-view/saved_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:baseview:standard-three-view",
+      "observation_id": "normalised-saved-view_reference_position",
+      "phase": "saved",
+      "quantity": "view_reference_position",
+      "unit": "mm",
+      "expected": {
+        "expression": "[position_x_mm,position_y_mm]"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/baseview.draft.json",
+        "pointer": "/family:baseview:standard-three-view/saved_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:baseview:standard-three-view",
+      "observation_id": "normalised-reopened-view_reference_position",
+      "phase": "reopened",
+      "quantity": "view_reference_position",
+      "unit": "mm",
+      "expected": {
+        "expression": "[position_x_mm,position_y_mm]"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/baseview.draft.json",
+        "pointer": "/family:baseview:standard-three-view/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:baseview:standard-three-view",
+      "observation_id": "normalised-recomputed-view_reference_position",
+      "phase": "recomputed",
+      "quantity": "view_reference_position",
+      "unit": "mm",
+      "expected": {
+        "expression": "[position_x_mm,position_y_mm]"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/baseview.draft.json",
+        "pointer": "/family:baseview:standard-three-view/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:baseview:standard-three-view",
+      "observation_id": "normalised-restored-view_reference_position",
+      "phase": "restored",
+      "quantity": "view_reference_position",
+      "unit": "mm",
+      "expected": {
+        "expression": "[position_x_mm,position_y_mm]"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/baseview.draft.json",
+        "pointer": "/family:baseview:standard-three-view/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:baseview:standard-three-view",
+      "observation_id": "normalised-saved-projected_envelope_control_difference",
+      "phase": "saved",
+      "quantity": "projected_envelope_control_difference",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/baseview.draft.json",
+        "pointer": "/family:baseview:standard-three-view/saved_observations/3"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:baseview:standard-three-view",
+      "observation_id": "normalised-saved-ownership_reference_mismatch_count",
+      "phase": "saved",
+      "quantity": "ownership_reference_mismatch_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/baseview.draft.json",
+        "pointer": "/family:baseview:standard-three-view/saved_observations/3"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:baseview:standard-three-view",
+      "observation_id": "normalised-reopened-projected_envelope_control_difference",
+      "phase": "reopened",
+      "quantity": "projected_envelope_control_difference",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/baseview.draft.json",
+        "pointer": "/family:baseview:standard-three-view/reopened_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:baseview:standard-three-view",
+      "observation_id": "normalised-reopened-ownership_reference_mismatch_count",
+      "phase": "reopened",
+      "quantity": "ownership_reference_mismatch_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/baseview.draft.json",
+        "pointer": "/family:baseview:standard-three-view/reopened_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:baseview:standard-three-view",
+      "observation_id": "normalised-recomputed-projected_envelope_control_difference",
+      "phase": "recomputed",
+      "quantity": "projected_envelope_control_difference",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/baseview.draft.json",
+        "pointer": "/family:baseview:standard-three-view/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:baseview:standard-three-view",
+      "observation_id": "normalised-recomputed-ownership_reference_mismatch_count",
+      "phase": "recomputed",
+      "quantity": "ownership_reference_mismatch_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/baseview.draft.json",
+        "pointer": "/family:baseview:standard-three-view/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:baseview:standard-three-view",
+      "observation_id": "normalised-restored-projected_envelope_control_difference",
+      "phase": "restored",
+      "quantity": "projected_envelope_control_difference",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/baseview.draft.json",
+        "pointer": "/family:baseview:standard-three-view/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:baseview:standard-three-view",
+      "observation_id": "normalised-restored-ownership_reference_mismatch_count",
+      "phase": "restored",
+      "quantity": "ownership_reference_mismatch_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/baseview.draft.json",
+        "pointer": "/family:baseview:standard-three-view/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:baseview:relative-view",
+      "observation_id": "normalised-saved-model_width",
+      "phase": "saved",
+      "quantity": "model_width",
+      "unit": "mm",
+      "expected": {
+        "expression": "span_mm"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/baseview.draft.json",
+        "pointer": "/family:baseview:relative-view/saved_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:baseview:relative-view",
+      "observation_id": "normalised-reopened-model_width",
+      "phase": "reopened",
+      "quantity": "model_width",
+      "unit": "mm",
+      "expected": {
+        "expression": "span_mm"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/baseview.draft.json",
+        "pointer": "/family:baseview:relative-view/reopened_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:baseview:relative-view",
+      "observation_id": "normalised-edited-model_width",
+      "phase": "edited",
+      "quantity": "model_width",
+      "unit": "mm",
+      "expected": {
+        "expression": "span_mm+7"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/baseview.draft.json",
+        "pointer": "/family:baseview:relative-view/driving_edit/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:baseview:relative-view",
+      "observation_id": "normalised-recomputed-model_width",
+      "phase": "recomputed",
+      "quantity": "model_width",
+      "unit": "mm",
+      "expected": {
+        "expression": "span_mm+7"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/baseview.draft.json",
+        "pointer": "/family:baseview:relative-view/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:baseview:relative-view",
+      "observation_id": "normalised-restored-model_width",
+      "phase": "restored",
+      "quantity": "model_width",
+      "unit": "mm",
+      "expected": {
+        "expression": "span_mm"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/baseview.draft.json",
+        "pointer": "/family:baseview:relative-view/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:baseview:relative-view",
+      "observation_id": "normalised-saved-view_reference_position",
+      "phase": "saved",
+      "quantity": "view_reference_position",
+      "unit": "mm",
+      "expected": {
+        "expression": "[position_x_mm,position_y_mm]"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/baseview.draft.json",
+        "pointer": "/family:baseview:relative-view/saved_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:baseview:relative-view",
+      "observation_id": "normalised-reopened-view_reference_position",
+      "phase": "reopened",
+      "quantity": "view_reference_position",
+      "unit": "mm",
+      "expected": {
+        "expression": "[position_x_mm,position_y_mm]"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/baseview.draft.json",
+        "pointer": "/family:baseview:relative-view/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:baseview:relative-view",
+      "observation_id": "normalised-recomputed-view_reference_position",
+      "phase": "recomputed",
+      "quantity": "view_reference_position",
+      "unit": "mm",
+      "expected": {
+        "expression": "[position_x_mm,position_y_mm]"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/baseview.draft.json",
+        "pointer": "/family:baseview:relative-view/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:baseview:relative-view",
+      "observation_id": "normalised-restored-view_reference_position",
+      "phase": "restored",
+      "quantity": "view_reference_position",
+      "unit": "mm",
+      "expected": {
+        "expression": "[position_x_mm,position_y_mm]"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/baseview.draft.json",
+        "pointer": "/family:baseview:relative-view/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:baseview:relative-view",
+      "observation_id": "normalised-saved-projected_envelope_control_difference",
+      "phase": "saved",
+      "quantity": "projected_envelope_control_difference",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/baseview.draft.json",
+        "pointer": "/family:baseview:relative-view/saved_observations/3"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:baseview:relative-view",
+      "observation_id": "normalised-saved-ownership_reference_mismatch_count",
+      "phase": "saved",
+      "quantity": "ownership_reference_mismatch_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/baseview.draft.json",
+        "pointer": "/family:baseview:relative-view/saved_observations/3"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:baseview:relative-view",
+      "observation_id": "normalised-reopened-projected_envelope_control_difference",
+      "phase": "reopened",
+      "quantity": "projected_envelope_control_difference",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/baseview.draft.json",
+        "pointer": "/family:baseview:relative-view/reopened_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:baseview:relative-view",
+      "observation_id": "normalised-reopened-ownership_reference_mismatch_count",
+      "phase": "reopened",
+      "quantity": "ownership_reference_mismatch_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/baseview.draft.json",
+        "pointer": "/family:baseview:relative-view/reopened_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:baseview:relative-view",
+      "observation_id": "normalised-recomputed-projected_envelope_control_difference",
+      "phase": "recomputed",
+      "quantity": "projected_envelope_control_difference",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/baseview.draft.json",
+        "pointer": "/family:baseview:relative-view/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:baseview:relative-view",
+      "observation_id": "normalised-recomputed-ownership_reference_mismatch_count",
+      "phase": "recomputed",
+      "quantity": "ownership_reference_mismatch_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/baseview.draft.json",
+        "pointer": "/family:baseview:relative-view/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:baseview:relative-view",
+      "observation_id": "normalised-restored-projected_envelope_control_difference",
+      "phase": "restored",
+      "quantity": "projected_envelope_control_difference",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/baseview.draft.json",
+        "pointer": "/family:baseview:relative-view/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:baseview:relative-view",
+      "observation_id": "normalised-restored-ownership_reference_mismatch_count",
+      "phase": "restored",
+      "quantity": "ownership_reference_mismatch_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/baseview.draft.json",
+        "pointer": "/family:baseview:relative-view/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:baseview:predefined-view",
+      "observation_id": "normalised-saved-model_width",
+      "phase": "saved",
+      "quantity": "model_width",
+      "unit": "mm",
+      "expected": {
+        "expression": "span_mm"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/baseview.draft.json",
+        "pointer": "/family:baseview:predefined-view/saved_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:baseview:predefined-view",
+      "observation_id": "normalised-reopened-model_width",
+      "phase": "reopened",
+      "quantity": "model_width",
+      "unit": "mm",
+      "expected": {
+        "expression": "span_mm"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/baseview.draft.json",
+        "pointer": "/family:baseview:predefined-view/reopened_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:baseview:predefined-view",
+      "observation_id": "normalised-edited-model_width",
+      "phase": "edited",
+      "quantity": "model_width",
+      "unit": "mm",
+      "expected": {
+        "expression": "span_mm+7"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/baseview.draft.json",
+        "pointer": "/family:baseview:predefined-view/driving_edit/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:baseview:predefined-view",
+      "observation_id": "normalised-recomputed-model_width",
+      "phase": "recomputed",
+      "quantity": "model_width",
+      "unit": "mm",
+      "expected": {
+        "expression": "span_mm+7"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/baseview.draft.json",
+        "pointer": "/family:baseview:predefined-view/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:baseview:predefined-view",
+      "observation_id": "normalised-restored-model_width",
+      "phase": "restored",
+      "quantity": "model_width",
+      "unit": "mm",
+      "expected": {
+        "expression": "span_mm"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/baseview.draft.json",
+        "pointer": "/family:baseview:predefined-view/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:baseview:predefined-view",
+      "observation_id": "normalised-saved-view_reference_position",
+      "phase": "saved",
+      "quantity": "view_reference_position",
+      "unit": "mm",
+      "expected": {
+        "expression": "[position_x_mm,position_y_mm]"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/baseview.draft.json",
+        "pointer": "/family:baseview:predefined-view/saved_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:baseview:predefined-view",
+      "observation_id": "normalised-reopened-view_reference_position",
+      "phase": "reopened",
+      "quantity": "view_reference_position",
+      "unit": "mm",
+      "expected": {
+        "expression": "[position_x_mm,position_y_mm]"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/baseview.draft.json",
+        "pointer": "/family:baseview:predefined-view/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:baseview:predefined-view",
+      "observation_id": "normalised-recomputed-view_reference_position",
+      "phase": "recomputed",
+      "quantity": "view_reference_position",
+      "unit": "mm",
+      "expected": {
+        "expression": "[position_x_mm,position_y_mm]"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/baseview.draft.json",
+        "pointer": "/family:baseview:predefined-view/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:baseview:predefined-view",
+      "observation_id": "normalised-restored-view_reference_position",
+      "phase": "restored",
+      "quantity": "view_reference_position",
+      "unit": "mm",
+      "expected": {
+        "expression": "[position_x_mm,position_y_mm]"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/baseview.draft.json",
+        "pointer": "/family:baseview:predefined-view/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:baseview:predefined-view",
+      "observation_id": "normalised-saved-projected_envelope_control_difference",
+      "phase": "saved",
+      "quantity": "projected_envelope_control_difference",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/baseview.draft.json",
+        "pointer": "/family:baseview:predefined-view/saved_observations/3"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:baseview:predefined-view",
+      "observation_id": "normalised-saved-ownership_reference_mismatch_count",
+      "phase": "saved",
+      "quantity": "ownership_reference_mismatch_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/baseview.draft.json",
+        "pointer": "/family:baseview:predefined-view/saved_observations/3"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:baseview:predefined-view",
+      "observation_id": "normalised-reopened-projected_envelope_control_difference",
+      "phase": "reopened",
+      "quantity": "projected_envelope_control_difference",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/baseview.draft.json",
+        "pointer": "/family:baseview:predefined-view/reopened_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:baseview:predefined-view",
+      "observation_id": "normalised-reopened-ownership_reference_mismatch_count",
+      "phase": "reopened",
+      "quantity": "ownership_reference_mismatch_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/baseview.draft.json",
+        "pointer": "/family:baseview:predefined-view/reopened_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:baseview:predefined-view",
+      "observation_id": "normalised-recomputed-projected_envelope_control_difference",
+      "phase": "recomputed",
+      "quantity": "projected_envelope_control_difference",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/baseview.draft.json",
+        "pointer": "/family:baseview:predefined-view/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:baseview:predefined-view",
+      "observation_id": "normalised-recomputed-ownership_reference_mismatch_count",
+      "phase": "recomputed",
+      "quantity": "ownership_reference_mismatch_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/baseview.draft.json",
+        "pointer": "/family:baseview:predefined-view/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:baseview:predefined-view",
+      "observation_id": "normalised-restored-projected_envelope_control_difference",
+      "phase": "restored",
+      "quantity": "projected_envelope_control_difference",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/baseview.draft.json",
+        "pointer": "/family:baseview:predefined-view/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:baseview:predefined-view",
+      "observation_id": "normalised-restored-ownership_reference_mismatch_count",
+      "phase": "restored",
+      "quantity": "ownership_reference_mismatch_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/baseview.draft.json",
+        "pointer": "/family:baseview:predefined-view/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:baseview:empty-view",
+      "observation_id": "normalised-saved-sketch_line_length",
+      "phase": "saved",
+      "quantity": "sketch_line_length",
+      "unit": "mm",
+      "expected": {
+        "expression": "segment_length_mm"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/baseview.draft.json",
+        "pointer": "/family:baseview:empty-view/saved_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:baseview:empty-view",
+      "observation_id": "normalised-reopened-sketch_line_length",
+      "phase": "reopened",
+      "quantity": "sketch_line_length",
+      "unit": "mm",
+      "expected": {
+        "expression": "segment_length_mm"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/baseview.draft.json",
+        "pointer": "/family:baseview:empty-view/reopened_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:baseview:empty-view",
+      "observation_id": "normalised-edited-sketch_line_length",
+      "phase": "edited",
+      "quantity": "sketch_line_length",
+      "unit": "mm",
+      "expected": {
+        "expression": "segment_length_mm+7"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/baseview.draft.json",
+        "pointer": "/family:baseview:empty-view/driving_edit/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:baseview:empty-view",
+      "observation_id": "normalised-recomputed-sketch_line_length",
+      "phase": "recomputed",
+      "quantity": "sketch_line_length",
+      "unit": "mm",
+      "expected": {
+        "expression": "segment_length_mm+7"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/baseview.draft.json",
+        "pointer": "/family:baseview:empty-view/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:baseview:empty-view",
+      "observation_id": "normalised-recomputed-model_reference_count",
+      "phase": "recomputed",
+      "quantity": "model_reference_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/baseview.draft.json",
+        "pointer": "/family:baseview:empty-view/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:baseview:empty-view",
+      "observation_id": "normalised-restored-sketch_line_length",
+      "phase": "restored",
+      "quantity": "sketch_line_length",
+      "unit": "mm",
+      "expected": {
+        "expression": "segment_length_mm"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/baseview.draft.json",
+        "pointer": "/family:baseview:empty-view/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:baseview:empty-view",
+      "observation_id": "normalised-restored-model_reference_count",
+      "phase": "restored",
+      "quantity": "model_reference_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/baseview.draft.json",
+        "pointer": "/family:baseview:empty-view/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:baseview:empty-view",
+      "observation_id": "normalised-saved-model_reference_count",
+      "phase": "saved",
+      "quantity": "model_reference_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/baseview.draft.json",
+        "pointer": "/family:baseview:empty-view/saved_observations/4"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:baseview:empty-view",
+      "observation_id": "normalised-reopened-model_reference_count",
+      "phase": "reopened",
+      "quantity": "model_reference_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/baseview.draft.json",
+        "pointer": "/family:baseview:empty-view/reopened_observations/3"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:baseview:empty-view",
+      "observation_id": "normalised-saved-view_reference_position",
+      "phase": "saved",
+      "quantity": "view_reference_position",
+      "unit": "mm",
+      "expected": {
+        "expression": "[position_x_mm,position_y_mm]"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/baseview.draft.json",
+        "pointer": "/family:baseview:empty-view/saved_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:baseview:empty-view",
+      "observation_id": "normalised-reopened-view_reference_position",
+      "phase": "reopened",
+      "quantity": "view_reference_position",
+      "unit": "mm",
+      "expected": {
+        "expression": "[position_x_mm,position_y_mm]"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/baseview.draft.json",
+        "pointer": "/family:baseview:empty-view/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:baseview:empty-view",
+      "observation_id": "normalised-recomputed-view_reference_position",
+      "phase": "recomputed",
+      "quantity": "view_reference_position",
+      "unit": "mm",
+      "expected": {
+        "expression": "[position_x_mm,position_y_mm]"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/baseview.draft.json",
+        "pointer": "/family:baseview:empty-view/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:baseview:empty-view",
+      "observation_id": "normalised-restored-view_reference_position",
+      "phase": "restored",
+      "quantity": "view_reference_position",
+      "unit": "mm",
+      "expected": {
+        "expression": "[position_x_mm,position_y_mm]"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/baseview.draft.json",
+        "pointer": "/family:baseview:empty-view/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:baseview:empty-view",
+      "observation_id": "normalised-saved-ownership_reference_mismatch_count",
+      "phase": "saved",
+      "quantity": "ownership_reference_mismatch_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/baseview.draft.json",
+        "pointer": "/family:baseview:empty-view/saved_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:baseview:empty-view",
+      "observation_id": "normalised-reopened-ownership_reference_mismatch_count",
+      "phase": "reopened",
+      "quantity": "ownership_reference_mismatch_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/baseview.draft.json",
+        "pointer": "/family:baseview:empty-view/reopened_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:baseview:empty-view",
+      "observation_id": "normalised-recomputed-ownership_reference_mismatch_count",
+      "phase": "recomputed",
+      "quantity": "ownership_reference_mismatch_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/baseview.draft.json",
+        "pointer": "/family:baseview:empty-view/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:baseview:empty-view",
+      "observation_id": "normalised-restored-ownership_reference_mismatch_count",
+      "phase": "restored",
+      "quantity": "ownership_reference_mismatch_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/baseview.draft.json",
+        "pointer": "/family:baseview:empty-view/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:baseview:flat-pattern-view",
+      "observation_id": "normalised-saved-model_width",
+      "phase": "saved",
+      "quantity": "model_width",
+      "unit": "mm",
+      "expected": {
+        "expression": "span_mm"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/baseview.draft.json",
+        "pointer": "/family:baseview:flat-pattern-view/saved_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:baseview:flat-pattern-view",
+      "observation_id": "normalised-reopened-model_width",
+      "phase": "reopened",
+      "quantity": "model_width",
+      "unit": "mm",
+      "expected": {
+        "expression": "span_mm"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/baseview.draft.json",
+        "pointer": "/family:baseview:flat-pattern-view/reopened_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:baseview:flat-pattern-view",
+      "observation_id": "normalised-edited-model_width",
+      "phase": "edited",
+      "quantity": "model_width",
+      "unit": "mm",
+      "expected": {
+        "expression": "span_mm+7"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/baseview.draft.json",
+        "pointer": "/family:baseview:flat-pattern-view/driving_edit/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:baseview:flat-pattern-view",
+      "observation_id": "normalised-recomputed-model_width",
+      "phase": "recomputed",
+      "quantity": "model_width",
+      "unit": "mm",
+      "expected": {
+        "expression": "span_mm+7"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/baseview.draft.json",
+        "pointer": "/family:baseview:flat-pattern-view/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:baseview:flat-pattern-view",
+      "observation_id": "normalised-restored-model_width",
+      "phase": "restored",
+      "quantity": "model_width",
+      "unit": "mm",
+      "expected": {
+        "expression": "span_mm"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/baseview.draft.json",
+        "pointer": "/family:baseview:flat-pattern-view/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:baseview:flat-pattern-view",
+      "observation_id": "normalised-saved-view_reference_position",
+      "phase": "saved",
+      "quantity": "view_reference_position",
+      "unit": "mm",
+      "expected": {
+        "expression": "[position_x_mm,position_y_mm]"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/baseview.draft.json",
+        "pointer": "/family:baseview:flat-pattern-view/saved_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:baseview:flat-pattern-view",
+      "observation_id": "normalised-reopened-view_reference_position",
+      "phase": "reopened",
+      "quantity": "view_reference_position",
+      "unit": "mm",
+      "expected": {
+        "expression": "[position_x_mm,position_y_mm]"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/baseview.draft.json",
+        "pointer": "/family:baseview:flat-pattern-view/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:baseview:flat-pattern-view",
+      "observation_id": "normalised-recomputed-view_reference_position",
+      "phase": "recomputed",
+      "quantity": "view_reference_position",
+      "unit": "mm",
+      "expected": {
+        "expression": "[position_x_mm,position_y_mm]"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/baseview.draft.json",
+        "pointer": "/family:baseview:flat-pattern-view/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:baseview:flat-pattern-view",
+      "observation_id": "normalised-restored-view_reference_position",
+      "phase": "restored",
+      "quantity": "view_reference_position",
+      "unit": "mm",
+      "expected": {
+        "expression": "[position_x_mm,position_y_mm]"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/baseview.draft.json",
+        "pointer": "/family:baseview:flat-pattern-view/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:baseview:flat-pattern-view",
+      "observation_id": "normalised-saved-projected_envelope_control_difference",
+      "phase": "saved",
+      "quantity": "projected_envelope_control_difference",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/baseview.draft.json",
+        "pointer": "/family:baseview:flat-pattern-view/saved_observations/3"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:baseview:flat-pattern-view",
+      "observation_id": "normalised-saved-ownership_reference_mismatch_count",
+      "phase": "saved",
+      "quantity": "ownership_reference_mismatch_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/baseview.draft.json",
+        "pointer": "/family:baseview:flat-pattern-view/saved_observations/3"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:baseview:flat-pattern-view",
+      "observation_id": "normalised-reopened-projected_envelope_control_difference",
+      "phase": "reopened",
+      "quantity": "projected_envelope_control_difference",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/baseview.draft.json",
+        "pointer": "/family:baseview:flat-pattern-view/reopened_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:baseview:flat-pattern-view",
+      "observation_id": "normalised-reopened-ownership_reference_mismatch_count",
+      "phase": "reopened",
+      "quantity": "ownership_reference_mismatch_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/baseview.draft.json",
+        "pointer": "/family:baseview:flat-pattern-view/reopened_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:baseview:flat-pattern-view",
+      "observation_id": "normalised-recomputed-projected_envelope_control_difference",
+      "phase": "recomputed",
+      "quantity": "projected_envelope_control_difference",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/baseview.draft.json",
+        "pointer": "/family:baseview:flat-pattern-view/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:baseview:flat-pattern-view",
+      "observation_id": "normalised-recomputed-ownership_reference_mismatch_count",
+      "phase": "recomputed",
+      "quantity": "ownership_reference_mismatch_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/baseview.draft.json",
+        "pointer": "/family:baseview:flat-pattern-view/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:baseview:flat-pattern-view",
+      "observation_id": "normalised-restored-projected_envelope_control_difference",
+      "phase": "restored",
+      "quantity": "projected_envelope_control_difference",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/baseview.draft.json",
+        "pointer": "/family:baseview:flat-pattern-view/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:baseview:flat-pattern-view",
+      "observation_id": "normalised-restored-ownership_reference_mismatch_count",
+      "phase": "restored",
+      "quantity": "ownership_reference_mismatch_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/baseview.draft.json",
+        "pointer": "/family:baseview:flat-pattern-view/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:baseview:named-orientation-view",
+      "observation_id": "normalised-saved-model_width",
+      "phase": "saved",
+      "quantity": "model_width",
+      "unit": "mm",
+      "expected": {
+        "expression": "span_mm"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/baseview.draft.json",
+        "pointer": "/family:baseview:named-orientation-view/saved_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:baseview:named-orientation-view",
+      "observation_id": "normalised-reopened-model_width",
+      "phase": "reopened",
+      "quantity": "model_width",
+      "unit": "mm",
+      "expected": {
+        "expression": "span_mm"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/baseview.draft.json",
+        "pointer": "/family:baseview:named-orientation-view/reopened_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:baseview:named-orientation-view",
+      "observation_id": "normalised-edited-model_width",
+      "phase": "edited",
+      "quantity": "model_width",
+      "unit": "mm",
+      "expected": {
+        "expression": "span_mm+7"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/baseview.draft.json",
+        "pointer": "/family:baseview:named-orientation-view/driving_edit/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:baseview:named-orientation-view",
+      "observation_id": "normalised-recomputed-model_width",
+      "phase": "recomputed",
+      "quantity": "model_width",
+      "unit": "mm",
+      "expected": {
+        "expression": "span_mm+7"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/baseview.draft.json",
+        "pointer": "/family:baseview:named-orientation-view/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:baseview:named-orientation-view",
+      "observation_id": "normalised-restored-model_width",
+      "phase": "restored",
+      "quantity": "model_width",
+      "unit": "mm",
+      "expected": {
+        "expression": "span_mm"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/baseview.draft.json",
+        "pointer": "/family:baseview:named-orientation-view/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:baseview:named-orientation-view",
+      "observation_id": "normalised-saved-view_reference_position",
+      "phase": "saved",
+      "quantity": "view_reference_position",
+      "unit": "mm",
+      "expected": {
+        "expression": "[position_x_mm,position_y_mm]"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/baseview.draft.json",
+        "pointer": "/family:baseview:named-orientation-view/saved_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:baseview:named-orientation-view",
+      "observation_id": "normalised-reopened-view_reference_position",
+      "phase": "reopened",
+      "quantity": "view_reference_position",
+      "unit": "mm",
+      "expected": {
+        "expression": "[position_x_mm,position_y_mm]"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/baseview.draft.json",
+        "pointer": "/family:baseview:named-orientation-view/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:baseview:named-orientation-view",
+      "observation_id": "normalised-recomputed-view_reference_position",
+      "phase": "recomputed",
+      "quantity": "view_reference_position",
+      "unit": "mm",
+      "expected": {
+        "expression": "[position_x_mm,position_y_mm]"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/baseview.draft.json",
+        "pointer": "/family:baseview:named-orientation-view/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:baseview:named-orientation-view",
+      "observation_id": "normalised-restored-view_reference_position",
+      "phase": "restored",
+      "quantity": "view_reference_position",
+      "unit": "mm",
+      "expected": {
+        "expression": "[position_x_mm,position_y_mm]"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/baseview.draft.json",
+        "pointer": "/family:baseview:named-orientation-view/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:baseview:named-orientation-view",
+      "observation_id": "normalised-saved-projected_envelope_control_difference",
+      "phase": "saved",
+      "quantity": "projected_envelope_control_difference",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/baseview.draft.json",
+        "pointer": "/family:baseview:named-orientation-view/saved_observations/3"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:baseview:named-orientation-view",
+      "observation_id": "normalised-saved-ownership_reference_mismatch_count",
+      "phase": "saved",
+      "quantity": "ownership_reference_mismatch_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/baseview.draft.json",
+        "pointer": "/family:baseview:named-orientation-view/saved_observations/3"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:baseview:named-orientation-view",
+      "observation_id": "normalised-reopened-projected_envelope_control_difference",
+      "phase": "reopened",
+      "quantity": "projected_envelope_control_difference",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/baseview.draft.json",
+        "pointer": "/family:baseview:named-orientation-view/reopened_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:baseview:named-orientation-view",
+      "observation_id": "normalised-reopened-ownership_reference_mismatch_count",
+      "phase": "reopened",
+      "quantity": "ownership_reference_mismatch_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/baseview.draft.json",
+        "pointer": "/family:baseview:named-orientation-view/reopened_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:baseview:named-orientation-view",
+      "observation_id": "normalised-recomputed-projected_envelope_control_difference",
+      "phase": "recomputed",
+      "quantity": "projected_envelope_control_difference",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/baseview.draft.json",
+        "pointer": "/family:baseview:named-orientation-view/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:baseview:named-orientation-view",
+      "observation_id": "normalised-recomputed-ownership_reference_mismatch_count",
+      "phase": "recomputed",
+      "quantity": "ownership_reference_mismatch_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/baseview.draft.json",
+        "pointer": "/family:baseview:named-orientation-view/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:baseview:named-orientation-view",
+      "observation_id": "normalised-restored-projected_envelope_control_difference",
+      "phase": "restored",
+      "quantity": "projected_envelope_control_difference",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/baseview.draft.json",
+        "pointer": "/family:baseview:named-orientation-view/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:baseview:named-orientation-view",
+      "observation_id": "normalised-restored-ownership_reference_mismatch_count",
+      "phase": "restored",
+      "quantity": "ownership_reference_mismatch_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/baseview.draft.json",
+        "pointer": "/family:baseview:named-orientation-view/restore/0"
+      },
+      "status": "unverified"
+    }
+  ],
+  "gaps": [
+    {
+      "scope_id": "family:baseview:model-view",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/baseview.draft.json",
+        "pointer": "/family:baseview:model-view/saved_observations/0"
+      },
+      "reasons": [
+        "Passage includes control-dependent, conditional, transient, diagnostic or identity observations not fully captured by this subset; reconcile them separately against the specified control."
+      ]
+    },
+    {
+      "scope_id": "family:baseview:model-view",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/baseview.draft.json",
+        "pointer": "/family:baseview:model-view/saved_observations/1"
+      },
+      "reasons": [
+        "Passage includes control-dependent, conditional, transient, diagnostic or identity observations not fully captured by this subset; reconcile them separately against the specified control."
+      ]
+    },
+    {
+      "scope_id": "family:baseview:model-view",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/baseview.draft.json",
+        "pointer": "/family:baseview:model-view/saved_observations/2"
+      },
+      "reasons": [
+        "Passage includes control-dependent, conditional, transient, diagnostic or identity observations not fully captured by this subset; reconcile them separately against the specified control."
+      ]
+    },
+    {
+      "scope_id": "family:baseview:model-view",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/baseview.draft.json",
+        "pointer": "/family:baseview:model-view/saved_observations/3"
+      },
+      "reasons": [
+        "Passage includes control-dependent, conditional, transient, diagnostic or identity observations not fully captured by this subset; reconcile them separately against the specified control."
+      ]
+    },
+    {
+      "scope_id": "family:baseview:model-view",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/baseview.draft.json",
+        "pointer": "/family:baseview:model-view/saved_observations/4"
+      },
+      "reasons": [
+        "Passage includes control-dependent, conditional, transient, diagnostic or identity observations not fully captured by this subset; reconcile them separately against the specified control."
+      ]
+    },
+    {
+      "scope_id": "family:baseview:model-view",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/baseview.draft.json",
+        "pointer": "/family:baseview:model-view/reopened_observations/0"
+      },
+      "reasons": [
+        "Passage includes control-dependent, conditional, transient, diagnostic or identity observations not fully captured by this subset; reconcile them separately against the specified control."
+      ]
+    },
+    {
+      "scope_id": "family:baseview:model-view",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/baseview.draft.json",
+        "pointer": "/family:baseview:model-view/reopened_observations/1"
+      },
+      "reasons": [
+        "Passage includes control-dependent, conditional, transient, diagnostic or identity observations not fully captured by this subset; reconcile them separately against the specified control."
+      ]
+    },
+    {
+      "scope_id": "family:baseview:model-view",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/baseview.draft.json",
+        "pointer": "/family:baseview:model-view/reopened_observations/2"
+      },
+      "reasons": [
+        "Passage includes control-dependent, conditional, transient, diagnostic or identity observations not fully captured by this subset; reconcile them separately against the specified control."
+      ]
+    },
+    {
+      "scope_id": "family:baseview:model-view",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/baseview.draft.json",
+        "pointer": "/family:baseview:model-view/driving_edit/0"
+      },
+      "reasons": [
+        "Passage includes control-dependent, conditional, transient, diagnostic or identity observations not fully captured by this subset; reconcile them separately against the specified control."
+      ]
+    },
+    {
+      "scope_id": "family:baseview:model-view",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/baseview.draft.json",
+        "pointer": "/family:baseview:model-view/driving_edit/1"
+      },
+      "reasons": [
+        "Passage includes control-dependent, conditional, transient, diagnostic or identity observations not fully captured by this subset; reconcile them separately against the specified control."
+      ]
+    },
+    {
+      "scope_id": "family:baseview:model-view",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/baseview.draft.json",
+        "pointer": "/family:baseview:model-view/recompute/0"
+      },
+      "reasons": [
+        "Passage includes control-dependent, conditional, transient, diagnostic or identity observations not fully captured by this subset; reconcile them separately against the specified control."
+      ]
+    },
+    {
+      "scope_id": "family:baseview:model-view",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/baseview.draft.json",
+        "pointer": "/family:baseview:model-view/recompute/1"
+      },
+      "reasons": [
+        "Passage includes control-dependent, conditional, transient, diagnostic or identity observations not fully captured by this subset; reconcile them separately against the specified control."
+      ]
+    },
+    {
+      "scope_id": "family:baseview:model-view",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/baseview.draft.json",
+        "pointer": "/family:baseview:model-view/restore/0"
+      },
+      "reasons": [
+        "Passage includes control-dependent, conditional, transient, diagnostic or identity observations not fully captured by this subset; reconcile them separately against the specified control."
+      ]
+    },
+    {
+      "scope_id": "family:baseview:model-view",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/baseview.draft.json",
+        "pointer": "/family:baseview:model-view/restore/1"
+      },
+      "reasons": [
+        "Passage includes control-dependent, conditional, transient, diagnostic or identity observations not fully captured by this subset; reconcile them separately against the specified control."
+      ]
+    },
+    {
+      "scope_id": "family:baseview:standard-three-view",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/baseview.draft.json",
+        "pointer": "/family:baseview:standard-three-view/saved_observations/0"
+      },
+      "reasons": [
+        "Passage includes control-dependent, conditional, transient, diagnostic or identity observations not fully captured by this subset; reconcile them separately against the specified control."
+      ]
+    },
+    {
+      "scope_id": "family:baseview:standard-three-view",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/baseview.draft.json",
+        "pointer": "/family:baseview:standard-three-view/saved_observations/1"
+      },
+      "reasons": [
+        "Passage includes control-dependent, conditional, transient, diagnostic or identity observations not fully captured by this subset; reconcile them separately against the specified control."
+      ]
+    },
+    {
+      "scope_id": "family:baseview:standard-three-view",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/baseview.draft.json",
+        "pointer": "/family:baseview:standard-three-view/saved_observations/2"
+      },
+      "reasons": [
+        "Passage includes control-dependent, conditional, transient, diagnostic or identity observations not fully captured by this subset; reconcile them separately against the specified control."
+      ]
+    },
+    {
+      "scope_id": "family:baseview:standard-three-view",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/baseview.draft.json",
+        "pointer": "/family:baseview:standard-three-view/saved_observations/3"
+      },
+      "reasons": [
+        "Passage includes control-dependent, conditional, transient, diagnostic or identity observations not fully captured by this subset; reconcile them separately against the specified control."
+      ]
+    },
+    {
+      "scope_id": "family:baseview:standard-three-view",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/baseview.draft.json",
+        "pointer": "/family:baseview:standard-three-view/saved_observations/4"
+      },
+      "reasons": [
+        "Passage includes control-dependent, conditional, transient, diagnostic or identity observations not fully captured by this subset; reconcile them separately against the specified control."
+      ]
+    },
+    {
+      "scope_id": "family:baseview:standard-three-view",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/baseview.draft.json",
+        "pointer": "/family:baseview:standard-three-view/reopened_observations/0"
+      },
+      "reasons": [
+        "Passage includes control-dependent, conditional, transient, diagnostic or identity observations not fully captured by this subset; reconcile them separately against the specified control."
+      ]
+    },
+    {
+      "scope_id": "family:baseview:standard-three-view",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/baseview.draft.json",
+        "pointer": "/family:baseview:standard-three-view/reopened_observations/1"
+      },
+      "reasons": [
+        "Passage includes control-dependent, conditional, transient, diagnostic or identity observations not fully captured by this subset; reconcile them separately against the specified control."
+      ]
+    },
+    {
+      "scope_id": "family:baseview:standard-three-view",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/baseview.draft.json",
+        "pointer": "/family:baseview:standard-three-view/reopened_observations/2"
+      },
+      "reasons": [
+        "Passage includes control-dependent, conditional, transient, diagnostic or identity observations not fully captured by this subset; reconcile them separately against the specified control."
+      ]
+    },
+    {
+      "scope_id": "family:baseview:standard-three-view",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/baseview.draft.json",
+        "pointer": "/family:baseview:standard-three-view/driving_edit/0"
+      },
+      "reasons": [
+        "Passage includes control-dependent, conditional, transient, diagnostic or identity observations not fully captured by this subset; reconcile them separately against the specified control."
+      ]
+    },
+    {
+      "scope_id": "family:baseview:standard-three-view",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/baseview.draft.json",
+        "pointer": "/family:baseview:standard-three-view/driving_edit/1"
+      },
+      "reasons": [
+        "Passage includes control-dependent, conditional, transient, diagnostic or identity observations not fully captured by this subset; reconcile them separately against the specified control."
+      ]
+    },
+    {
+      "scope_id": "family:baseview:standard-three-view",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/baseview.draft.json",
+        "pointer": "/family:baseview:standard-three-view/recompute/0"
+      },
+      "reasons": [
+        "Passage includes control-dependent, conditional, transient, diagnostic or identity observations not fully captured by this subset; reconcile them separately against the specified control."
+      ]
+    },
+    {
+      "scope_id": "family:baseview:standard-three-view",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/baseview.draft.json",
+        "pointer": "/family:baseview:standard-three-view/recompute/1"
+      },
+      "reasons": [
+        "Passage includes control-dependent, conditional, transient, diagnostic or identity observations not fully captured by this subset; reconcile them separately against the specified control."
+      ]
+    },
+    {
+      "scope_id": "family:baseview:standard-three-view",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/baseview.draft.json",
+        "pointer": "/family:baseview:standard-three-view/restore/0"
+      },
+      "reasons": [
+        "Passage includes control-dependent, conditional, transient, diagnostic or identity observations not fully captured by this subset; reconcile them separately against the specified control."
+      ]
+    },
+    {
+      "scope_id": "family:baseview:standard-three-view",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/baseview.draft.json",
+        "pointer": "/family:baseview:standard-three-view/restore/1"
+      },
+      "reasons": [
+        "Passage includes control-dependent, conditional, transient, diagnostic or identity observations not fully captured by this subset; reconcile them separately against the specified control."
+      ]
+    },
+    {
+      "scope_id": "family:baseview:relative-view",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/baseview.draft.json",
+        "pointer": "/family:baseview:relative-view/saved_observations/0"
+      },
+      "reasons": [
+        "Passage includes control-dependent, conditional, transient, diagnostic or identity observations not fully captured by this subset; reconcile them separately against the specified control."
+      ]
+    },
+    {
+      "scope_id": "family:baseview:relative-view",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/baseview.draft.json",
+        "pointer": "/family:baseview:relative-view/saved_observations/1"
+      },
+      "reasons": [
+        "Passage includes control-dependent, conditional, transient, diagnostic or identity observations not fully captured by this subset; reconcile them separately against the specified control."
+      ]
+    },
+    {
+      "scope_id": "family:baseview:relative-view",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/baseview.draft.json",
+        "pointer": "/family:baseview:relative-view/saved_observations/2"
+      },
+      "reasons": [
+        "Passage includes control-dependent, conditional, transient, diagnostic or identity observations not fully captured by this subset; reconcile them separately against the specified control."
+      ]
+    },
+    {
+      "scope_id": "family:baseview:relative-view",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/baseview.draft.json",
+        "pointer": "/family:baseview:relative-view/saved_observations/3"
+      },
+      "reasons": [
+        "Passage includes control-dependent, conditional, transient, diagnostic or identity observations not fully captured by this subset; reconcile them separately against the specified control."
+      ]
+    },
+    {
+      "scope_id": "family:baseview:relative-view",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/baseview.draft.json",
+        "pointer": "/family:baseview:relative-view/saved_observations/4"
+      },
+      "reasons": [
+        "Passage includes control-dependent, conditional, transient, diagnostic or identity observations not fully captured by this subset; reconcile them separately against the specified control."
+      ]
+    },
+    {
+      "scope_id": "family:baseview:relative-view",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/baseview.draft.json",
+        "pointer": "/family:baseview:relative-view/reopened_observations/0"
+      },
+      "reasons": [
+        "Passage includes control-dependent, conditional, transient, diagnostic or identity observations not fully captured by this subset; reconcile them separately against the specified control."
+      ]
+    },
+    {
+      "scope_id": "family:baseview:relative-view",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/baseview.draft.json",
+        "pointer": "/family:baseview:relative-view/reopened_observations/1"
+      },
+      "reasons": [
+        "Passage includes control-dependent, conditional, transient, diagnostic or identity observations not fully captured by this subset; reconcile them separately against the specified control."
+      ]
+    },
+    {
+      "scope_id": "family:baseview:relative-view",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/baseview.draft.json",
+        "pointer": "/family:baseview:relative-view/reopened_observations/2"
+      },
+      "reasons": [
+        "Passage includes control-dependent, conditional, transient, diagnostic or identity observations not fully captured by this subset; reconcile them separately against the specified control."
+      ]
+    },
+    {
+      "scope_id": "family:baseview:relative-view",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/baseview.draft.json",
+        "pointer": "/family:baseview:relative-view/driving_edit/0"
+      },
+      "reasons": [
+        "Passage includes control-dependent, conditional, transient, diagnostic or identity observations not fully captured by this subset; reconcile them separately against the specified control."
+      ]
+    },
+    {
+      "scope_id": "family:baseview:relative-view",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/baseview.draft.json",
+        "pointer": "/family:baseview:relative-view/driving_edit/1"
+      },
+      "reasons": [
+        "Passage includes control-dependent, conditional, transient, diagnostic or identity observations not fully captured by this subset; reconcile them separately against the specified control."
+      ]
+    },
+    {
+      "scope_id": "family:baseview:relative-view",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/baseview.draft.json",
+        "pointer": "/family:baseview:relative-view/recompute/0"
+      },
+      "reasons": [
+        "Passage includes control-dependent, conditional, transient, diagnostic or identity observations not fully captured by this subset; reconcile them separately against the specified control."
+      ]
+    },
+    {
+      "scope_id": "family:baseview:relative-view",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/baseview.draft.json",
+        "pointer": "/family:baseview:relative-view/recompute/1"
+      },
+      "reasons": [
+        "Passage includes control-dependent, conditional, transient, diagnostic or identity observations not fully captured by this subset; reconcile them separately against the specified control."
+      ]
+    },
+    {
+      "scope_id": "family:baseview:relative-view",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/baseview.draft.json",
+        "pointer": "/family:baseview:relative-view/restore/0"
+      },
+      "reasons": [
+        "Passage includes control-dependent, conditional, transient, diagnostic or identity observations not fully captured by this subset; reconcile them separately against the specified control."
+      ]
+    },
+    {
+      "scope_id": "family:baseview:relative-view",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/baseview.draft.json",
+        "pointer": "/family:baseview:relative-view/restore/1"
+      },
+      "reasons": [
+        "Passage includes control-dependent, conditional, transient, diagnostic or identity observations not fully captured by this subset; reconcile them separately against the specified control."
+      ]
+    },
+    {
+      "scope_id": "family:baseview:predefined-view",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/baseview.draft.json",
+        "pointer": "/family:baseview:predefined-view/saved_observations/0"
+      },
+      "reasons": [
+        "Passage includes control-dependent, conditional, transient, diagnostic or identity observations not fully captured by this subset; reconcile them separately against the specified control."
+      ]
+    },
+    {
+      "scope_id": "family:baseview:predefined-view",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/baseview.draft.json",
+        "pointer": "/family:baseview:predefined-view/saved_observations/1"
+      },
+      "reasons": [
+        "Passage includes control-dependent, conditional, transient, diagnostic or identity observations not fully captured by this subset; reconcile them separately against the specified control."
+      ]
+    },
+    {
+      "scope_id": "family:baseview:predefined-view",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/baseview.draft.json",
+        "pointer": "/family:baseview:predefined-view/saved_observations/2"
+      },
+      "reasons": [
+        "Passage includes control-dependent, conditional, transient, diagnostic or identity observations not fully captured by this subset; reconcile them separately against the specified control."
+      ]
+    },
+    {
+      "scope_id": "family:baseview:predefined-view",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/baseview.draft.json",
+        "pointer": "/family:baseview:predefined-view/saved_observations/3"
+      },
+      "reasons": [
+        "Passage includes control-dependent, conditional, transient, diagnostic or identity observations not fully captured by this subset; reconcile them separately against the specified control."
+      ]
+    },
+    {
+      "scope_id": "family:baseview:predefined-view",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/baseview.draft.json",
+        "pointer": "/family:baseview:predefined-view/saved_observations/4"
+      },
+      "reasons": [
+        "Passage includes control-dependent, conditional, transient, diagnostic or identity observations not fully captured by this subset; reconcile them separately against the specified control."
+      ]
+    },
+    {
+      "scope_id": "family:baseview:predefined-view",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/baseview.draft.json",
+        "pointer": "/family:baseview:predefined-view/saved_observations/5"
+      },
+      "reasons": [
+        "Passage includes control-dependent, conditional, transient, diagnostic or identity observations not fully captured by this subset; reconcile them separately against the specified control."
+      ]
+    },
+    {
+      "scope_id": "family:baseview:predefined-view",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/baseview.draft.json",
+        "pointer": "/family:baseview:predefined-view/reopened_observations/0"
+      },
+      "reasons": [
+        "Passage includes control-dependent, conditional, transient, diagnostic or identity observations not fully captured by this subset; reconcile them separately against the specified control."
+      ]
+    },
+    {
+      "scope_id": "family:baseview:predefined-view",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/baseview.draft.json",
+        "pointer": "/family:baseview:predefined-view/reopened_observations/1"
+      },
+      "reasons": [
+        "Passage includes control-dependent, conditional, transient, diagnostic or identity observations not fully captured by this subset; reconcile them separately against the specified control."
+      ]
+    },
+    {
+      "scope_id": "family:baseview:predefined-view",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/baseview.draft.json",
+        "pointer": "/family:baseview:predefined-view/reopened_observations/2"
+      },
+      "reasons": [
+        "Passage includes control-dependent, conditional, transient, diagnostic or identity observations not fully captured by this subset; reconcile them separately against the specified control."
+      ]
+    },
+    {
+      "scope_id": "family:baseview:predefined-view",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/baseview.draft.json",
+        "pointer": "/family:baseview:predefined-view/reopened_observations/3"
+      },
+      "reasons": [
+        "Passage includes control-dependent, conditional, transient, diagnostic or identity observations not fully captured by this subset; reconcile them separately against the specified control."
+      ]
+    },
+    {
+      "scope_id": "family:baseview:predefined-view",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/baseview.draft.json",
+        "pointer": "/family:baseview:predefined-view/driving_edit/0"
+      },
+      "reasons": [
+        "Passage includes control-dependent, conditional, transient, diagnostic or identity observations not fully captured by this subset; reconcile them separately against the specified control."
+      ]
+    },
+    {
+      "scope_id": "family:baseview:predefined-view",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/baseview.draft.json",
+        "pointer": "/family:baseview:predefined-view/driving_edit/1"
+      },
+      "reasons": [
+        "Passage includes control-dependent, conditional, transient, diagnostic or identity observations not fully captured by this subset; reconcile them separately against the specified control."
+      ]
+    },
+    {
+      "scope_id": "family:baseview:predefined-view",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/baseview.draft.json",
+        "pointer": "/family:baseview:predefined-view/driving_edit/2"
+      },
+      "reasons": [
+        "Passage includes control-dependent, conditional, transient, diagnostic or identity observations not fully captured by this subset; reconcile them separately against the specified control."
+      ]
+    },
+    {
+      "scope_id": "family:baseview:predefined-view",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/baseview.draft.json",
+        "pointer": "/family:baseview:predefined-view/recompute/0"
+      },
+      "reasons": [
+        "Passage includes control-dependent, conditional, transient, diagnostic or identity observations not fully captured by this subset; reconcile them separately against the specified control."
+      ]
+    },
+    {
+      "scope_id": "family:baseview:predefined-view",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/baseview.draft.json",
+        "pointer": "/family:baseview:predefined-view/recompute/1"
+      },
+      "reasons": [
+        "Passage includes control-dependent, conditional, transient, diagnostic or identity observations not fully captured by this subset; reconcile them separately against the specified control."
+      ]
+    },
+    {
+      "scope_id": "family:baseview:predefined-view",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/baseview.draft.json",
+        "pointer": "/family:baseview:predefined-view/restore/0"
+      },
+      "reasons": [
+        "Passage includes control-dependent, conditional, transient, diagnostic or identity observations not fully captured by this subset; reconcile them separately against the specified control."
+      ]
+    },
+    {
+      "scope_id": "family:baseview:predefined-view",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/baseview.draft.json",
+        "pointer": "/family:baseview:predefined-view/restore/1"
+      },
+      "reasons": [
+        "Passage includes control-dependent, conditional, transient, diagnostic or identity observations not fully captured by this subset; reconcile them separately against the specified control."
+      ]
+    },
+    {
+      "scope_id": "family:baseview:empty-view",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/baseview.draft.json",
+        "pointer": "/family:baseview:empty-view/saved_observations/0"
+      },
+      "reasons": [
+        "Passage includes control-dependent, conditional, transient, diagnostic or identity observations not fully captured by this subset; reconcile them separately against the specified control."
+      ]
+    },
+    {
+      "scope_id": "family:baseview:empty-view",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/baseview.draft.json",
+        "pointer": "/family:baseview:empty-view/saved_observations/1"
+      },
+      "reasons": [
+        "Passage includes control-dependent, conditional, transient, diagnostic or identity observations not fully captured by this subset; reconcile them separately against the specified control."
+      ]
+    },
+    {
+      "scope_id": "family:baseview:empty-view",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/baseview.draft.json",
+        "pointer": "/family:baseview:empty-view/saved_observations/2"
+      },
+      "reasons": [
+        "Passage includes control-dependent, conditional, transient, diagnostic or identity observations not fully captured by this subset; reconcile them separately against the specified control."
+      ]
+    },
+    {
+      "scope_id": "family:baseview:empty-view",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/baseview.draft.json",
+        "pointer": "/family:baseview:empty-view/saved_observations/3"
+      },
+      "reasons": [
+        "Passage includes control-dependent, conditional, transient, diagnostic or identity observations not fully captured by this subset; reconcile them separately against the specified control."
+      ]
+    },
+    {
+      "scope_id": "family:baseview:empty-view",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/baseview.draft.json",
+        "pointer": "/family:baseview:empty-view/saved_observations/4"
+      },
+      "reasons": [
+        "Passage includes control-dependent, conditional, transient, diagnostic or identity observations not fully captured by this subset; reconcile them separately against the specified control."
+      ]
+    },
+    {
+      "scope_id": "family:baseview:empty-view",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/baseview.draft.json",
+        "pointer": "/family:baseview:empty-view/reopened_observations/0"
+      },
+      "reasons": [
+        "Passage includes control-dependent, conditional, transient, diagnostic or identity observations not fully captured by this subset; reconcile them separately against the specified control."
+      ]
+    },
+    {
+      "scope_id": "family:baseview:empty-view",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/baseview.draft.json",
+        "pointer": "/family:baseview:empty-view/reopened_observations/1"
+      },
+      "reasons": [
+        "Passage includes control-dependent, conditional, transient, diagnostic or identity observations not fully captured by this subset; reconcile them separately against the specified control."
+      ]
+    },
+    {
+      "scope_id": "family:baseview:empty-view",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/baseview.draft.json",
+        "pointer": "/family:baseview:empty-view/reopened_observations/2"
+      },
+      "reasons": [
+        "Passage includes control-dependent, conditional, transient, diagnostic or identity observations not fully captured by this subset; reconcile them separately against the specified control."
+      ]
+    },
+    {
+      "scope_id": "family:baseview:empty-view",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/baseview.draft.json",
+        "pointer": "/family:baseview:empty-view/reopened_observations/3"
+      },
+      "reasons": [
+        "Passage includes control-dependent, conditional, transient, diagnostic or identity observations not fully captured by this subset; reconcile them separately against the specified control."
+      ]
+    },
+    {
+      "scope_id": "family:baseview:empty-view",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/baseview.draft.json",
+        "pointer": "/family:baseview:empty-view/driving_edit/0"
+      },
+      "reasons": [
+        "Passage includes control-dependent, conditional, transient, diagnostic or identity observations not fully captured by this subset; reconcile them separately against the specified control."
+      ]
+    },
+    {
+      "scope_id": "family:baseview:empty-view",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/baseview.draft.json",
+        "pointer": "/family:baseview:empty-view/driving_edit/1"
+      },
+      "reasons": [
+        "Passage includes control-dependent, conditional, transient, diagnostic or identity observations not fully captured by this subset; reconcile them separately against the specified control."
+      ]
+    },
+    {
+      "scope_id": "family:baseview:empty-view",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/baseview.draft.json",
+        "pointer": "/family:baseview:empty-view/recompute/0"
+      },
+      "reasons": [
+        "Passage includes control-dependent, conditional, transient, diagnostic or identity observations not fully captured by this subset; reconcile them separately against the specified control."
+      ]
+    },
+    {
+      "scope_id": "family:baseview:empty-view",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/baseview.draft.json",
+        "pointer": "/family:baseview:empty-view/recompute/1"
+      },
+      "reasons": [
+        "Passage includes control-dependent, conditional, transient, diagnostic or identity observations not fully captured by this subset; reconcile them separately against the specified control."
+      ]
+    },
+    {
+      "scope_id": "family:baseview:empty-view",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/baseview.draft.json",
+        "pointer": "/family:baseview:empty-view/restore/0"
+      },
+      "reasons": [
+        "Passage includes control-dependent, conditional, transient, diagnostic or identity observations not fully captured by this subset; reconcile them separately against the specified control."
+      ]
+    },
+    {
+      "scope_id": "family:baseview:empty-view",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/baseview.draft.json",
+        "pointer": "/family:baseview:empty-view/restore/1"
+      },
+      "reasons": [
+        "Passage includes control-dependent, conditional, transient, diagnostic or identity observations not fully captured by this subset; reconcile them separately against the specified control."
+      ]
+    },
+    {
+      "scope_id": "family:baseview:flat-pattern-view",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/baseview.draft.json",
+        "pointer": "/family:baseview:flat-pattern-view/saved_observations/0"
+      },
+      "reasons": [
+        "Passage includes control-dependent, conditional, transient, diagnostic or identity observations not fully captured by this subset; reconcile them separately against the specified control."
+      ]
+    },
+    {
+      "scope_id": "family:baseview:flat-pattern-view",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/baseview.draft.json",
+        "pointer": "/family:baseview:flat-pattern-view/saved_observations/1"
+      },
+      "reasons": [
+        "Passage includes control-dependent, conditional, transient, diagnostic or identity observations not fully captured by this subset; reconcile them separately against the specified control."
+      ]
+    },
+    {
+      "scope_id": "family:baseview:flat-pattern-view",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/baseview.draft.json",
+        "pointer": "/family:baseview:flat-pattern-view/saved_observations/2"
+      },
+      "reasons": [
+        "Passage includes control-dependent, conditional, transient, diagnostic or identity observations not fully captured by this subset; reconcile them separately against the specified control."
+      ]
+    },
+    {
+      "scope_id": "family:baseview:flat-pattern-view",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/baseview.draft.json",
+        "pointer": "/family:baseview:flat-pattern-view/saved_observations/3"
+      },
+      "reasons": [
+        "Passage includes control-dependent, conditional, transient, diagnostic or identity observations not fully captured by this subset; reconcile them separately against the specified control."
+      ]
+    },
+    {
+      "scope_id": "family:baseview:flat-pattern-view",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/baseview.draft.json",
+        "pointer": "/family:baseview:flat-pattern-view/saved_observations/4"
+      },
+      "reasons": [
+        "Passage includes control-dependent, conditional, transient, diagnostic or identity observations not fully captured by this subset; reconcile them separately against the specified control."
+      ]
+    },
+    {
+      "scope_id": "family:baseview:flat-pattern-view",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/baseview.draft.json",
+        "pointer": "/family:baseview:flat-pattern-view/reopened_observations/0"
+      },
+      "reasons": [
+        "Passage includes control-dependent, conditional, transient, diagnostic or identity observations not fully captured by this subset; reconcile them separately against the specified control."
+      ]
+    },
+    {
+      "scope_id": "family:baseview:flat-pattern-view",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/baseview.draft.json",
+        "pointer": "/family:baseview:flat-pattern-view/reopened_observations/1"
+      },
+      "reasons": [
+        "Passage includes control-dependent, conditional, transient, diagnostic or identity observations not fully captured by this subset; reconcile them separately against the specified control."
+      ]
+    },
+    {
+      "scope_id": "family:baseview:flat-pattern-view",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/baseview.draft.json",
+        "pointer": "/family:baseview:flat-pattern-view/reopened_observations/2"
+      },
+      "reasons": [
+        "Passage includes control-dependent, conditional, transient, diagnostic or identity observations not fully captured by this subset; reconcile them separately against the specified control."
+      ]
+    },
+    {
+      "scope_id": "family:baseview:flat-pattern-view",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/baseview.draft.json",
+        "pointer": "/family:baseview:flat-pattern-view/reopened_observations/3"
+      },
+      "reasons": [
+        "Passage includes control-dependent, conditional, transient, diagnostic or identity observations not fully captured by this subset; reconcile them separately against the specified control."
+      ]
+    },
+    {
+      "scope_id": "family:baseview:flat-pattern-view",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/baseview.draft.json",
+        "pointer": "/family:baseview:flat-pattern-view/driving_edit/0"
+      },
+      "reasons": [
+        "Passage includes control-dependent, conditional, transient, diagnostic or identity observations not fully captured by this subset; reconcile them separately against the specified control."
+      ]
+    },
+    {
+      "scope_id": "family:baseview:flat-pattern-view",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/baseview.draft.json",
+        "pointer": "/family:baseview:flat-pattern-view/driving_edit/1"
+      },
+      "reasons": [
+        "Passage includes control-dependent, conditional, transient, diagnostic or identity observations not fully captured by this subset; reconcile them separately against the specified control."
+      ]
+    },
+    {
+      "scope_id": "family:baseview:flat-pattern-view",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/baseview.draft.json",
+        "pointer": "/family:baseview:flat-pattern-view/recompute/0"
+      },
+      "reasons": [
+        "Passage includes control-dependent, conditional, transient, diagnostic or identity observations not fully captured by this subset; reconcile them separately against the specified control."
+      ]
+    },
+    {
+      "scope_id": "family:baseview:flat-pattern-view",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/baseview.draft.json",
+        "pointer": "/family:baseview:flat-pattern-view/recompute/1"
+      },
+      "reasons": [
+        "Passage includes control-dependent, conditional, transient, diagnostic or identity observations not fully captured by this subset; reconcile them separately against the specified control."
+      ]
+    },
+    {
+      "scope_id": "family:baseview:flat-pattern-view",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/baseview.draft.json",
+        "pointer": "/family:baseview:flat-pattern-view/recompute/2"
+      },
+      "reasons": [
+        "Passage includes control-dependent, conditional, transient, diagnostic or identity observations not fully captured by this subset; reconcile them separately against the specified control."
+      ]
+    },
+    {
+      "scope_id": "family:baseview:flat-pattern-view",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/baseview.draft.json",
+        "pointer": "/family:baseview:flat-pattern-view/restore/0"
+      },
+      "reasons": [
+        "Passage includes control-dependent, conditional, transient, diagnostic or identity observations not fully captured by this subset; reconcile them separately against the specified control."
+      ]
+    },
+    {
+      "scope_id": "family:baseview:flat-pattern-view",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/baseview.draft.json",
+        "pointer": "/family:baseview:flat-pattern-view/restore/1"
+      },
+      "reasons": [
+        "Passage includes control-dependent, conditional, transient, diagnostic or identity observations not fully captured by this subset; reconcile them separately against the specified control."
+      ]
+    },
+    {
+      "scope_id": "family:baseview:named-orientation-view",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/baseview.draft.json",
+        "pointer": "/family:baseview:named-orientation-view/saved_observations/0"
+      },
+      "reasons": [
+        "Passage includes control-dependent, conditional, transient, diagnostic or identity observations not fully captured by this subset; reconcile them separately against the specified control."
+      ]
+    },
+    {
+      "scope_id": "family:baseview:named-orientation-view",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/baseview.draft.json",
+        "pointer": "/family:baseview:named-orientation-view/saved_observations/1"
+      },
+      "reasons": [
+        "Passage includes control-dependent, conditional, transient, diagnostic or identity observations not fully captured by this subset; reconcile them separately against the specified control."
+      ]
+    },
+    {
+      "scope_id": "family:baseview:named-orientation-view",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/baseview.draft.json",
+        "pointer": "/family:baseview:named-orientation-view/saved_observations/2"
+      },
+      "reasons": [
+        "Passage includes control-dependent, conditional, transient, diagnostic or identity observations not fully captured by this subset; reconcile them separately against the specified control."
+      ]
+    },
+    {
+      "scope_id": "family:baseview:named-orientation-view",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/baseview.draft.json",
+        "pointer": "/family:baseview:named-orientation-view/saved_observations/3"
+      },
+      "reasons": [
+        "Passage includes control-dependent, conditional, transient, diagnostic or identity observations not fully captured by this subset; reconcile them separately against the specified control."
+      ]
+    },
+    {
+      "scope_id": "family:baseview:named-orientation-view",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/baseview.draft.json",
+        "pointer": "/family:baseview:named-orientation-view/saved_observations/4"
+      },
+      "reasons": [
+        "Passage includes control-dependent, conditional, transient, diagnostic or identity observations not fully captured by this subset; reconcile them separately against the specified control."
+      ]
+    },
+    {
+      "scope_id": "family:baseview:named-orientation-view",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/baseview.draft.json",
+        "pointer": "/family:baseview:named-orientation-view/reopened_observations/0"
+      },
+      "reasons": [
+        "Passage includes control-dependent, conditional, transient, diagnostic or identity observations not fully captured by this subset; reconcile them separately against the specified control."
+      ]
+    },
+    {
+      "scope_id": "family:baseview:named-orientation-view",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/baseview.draft.json",
+        "pointer": "/family:baseview:named-orientation-view/reopened_observations/1"
+      },
+      "reasons": [
+        "Passage includes control-dependent, conditional, transient, diagnostic or identity observations not fully captured by this subset; reconcile them separately against the specified control."
+      ]
+    },
+    {
+      "scope_id": "family:baseview:named-orientation-view",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/baseview.draft.json",
+        "pointer": "/family:baseview:named-orientation-view/reopened_observations/2"
+      },
+      "reasons": [
+        "Passage includes control-dependent, conditional, transient, diagnostic or identity observations not fully captured by this subset; reconcile them separately against the specified control."
+      ]
+    },
+    {
+      "scope_id": "family:baseview:named-orientation-view",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/baseview.draft.json",
+        "pointer": "/family:baseview:named-orientation-view/driving_edit/0"
+      },
+      "reasons": [
+        "Passage includes control-dependent, conditional, transient, diagnostic or identity observations not fully captured by this subset; reconcile them separately against the specified control."
+      ]
+    },
+    {
+      "scope_id": "family:baseview:named-orientation-view",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/baseview.draft.json",
+        "pointer": "/family:baseview:named-orientation-view/driving_edit/1"
+      },
+      "reasons": [
+        "Passage includes control-dependent, conditional, transient, diagnostic or identity observations not fully captured by this subset; reconcile them separately against the specified control."
+      ]
+    },
+    {
+      "scope_id": "family:baseview:named-orientation-view",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/baseview.draft.json",
+        "pointer": "/family:baseview:named-orientation-view/recompute/0"
+      },
+      "reasons": [
+        "Passage includes control-dependent, conditional, transient, diagnostic or identity observations not fully captured by this subset; reconcile them separately against the specified control."
+      ]
+    },
+    {
+      "scope_id": "family:baseview:named-orientation-view",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/baseview.draft.json",
+        "pointer": "/family:baseview:named-orientation-view/recompute/1"
+      },
+      "reasons": [
+        "Passage includes control-dependent, conditional, transient, diagnostic or identity observations not fully captured by this subset; reconcile them separately against the specified control."
+      ]
+    },
+    {
+      "scope_id": "family:baseview:named-orientation-view",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/baseview.draft.json",
+        "pointer": "/family:baseview:named-orientation-view/restore/0"
+      },
+      "reasons": [
+        "Passage includes control-dependent, conditional, transient, diagnostic or identity observations not fully captured by this subset; reconcile them separately against the specified control."
+      ]
+    },
+    {
+      "scope_id": "family:baseview:named-orientation-view",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/baseview.draft.json",
+        "pointer": "/family:baseview:named-orientation-view/restore/1"
+      },
+      "reasons": [
+        "Passage includes control-dependent, conditional, transient, diagnostic or identity observations not fully captured by this subset; reconcile them separately against the specified control."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,2095 @@
+{
+  "draft": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyfeatures.draft.json",
+  "source_hashes": {
+    "/family:assemblyfeatures:assembly-cut/saved_observations/3": "73972a267e61d532f0f5e5edfc4786b06c5c8831b98832d2ee265a2654885afe",
+    "/family:assemblyfeatures:assembly-cut/reopened_observations/0": "a37bb2f5485c02e337053042101dd68d8428f4315bf7e69e2e0f01d385b100d6",
+    "/family:assemblyfeatures:assembly-cut/restore/2": "da11c40b2dc192f33327949ae9421722a3cc5d2ddbeb4e49acd67239b6129599",
+    "/family:assemblyfeatures:assembly-cut/driving_edit/1": "6d7665cdd05cd696c0a7566917ff5c83a00366923674e6816f0195f991b8caa5",
+    "/family:assemblyfeatures:assembly-cut/recompute/1": "a070875207520ca43ece20f737a1568c20f7e81716b37527f58a0a7a80bc16dd",
+    "/family:assemblyfeatures:assembly-hole/saved_observations/3": "0a762e5d5c6143bfce100dd2969ed04ed122cbf8d82a45ae7da47d1a22181a2a",
+    "/family:assemblyfeatures:assembly-hole/reopened_observations/0": "3b56fc161ac9f36ff97162f1884ac7737c0b569ea4c57de9f021eaae8d376474",
+    "/family:assemblyfeatures:assembly-hole/restore/2": "da11c40b2dc192f33327949ae9421722a3cc5d2ddbeb4e49acd67239b6129599",
+    "/family:assemblyfeatures:assembly-hole/driving_edit/1": "b0dbc56735045c870a6654a68ed8f8ad91e075a9b9cea11132759027ba1ff2e6",
+    "/family:assemblyfeatures:assembly-hole/recompute/1": "3c3b471c1d9b2a7f8b762b6dcefb480c83d2b5b445664824a878c31044b725d8",
+    "/family:assemblyfeatures:assembly-hole-series/saved_observations/3": "f584025443da9e953debea2bb1daace25dd407540ea9650451f189aaf3876e01",
+    "/family:assemblyfeatures:assembly-hole-series/reopened_observations/0": "20f8d74075480e1778895733cff0b530a74891e305423c17e056373fc85f6284",
+    "/family:assemblyfeatures:assembly-hole-series/restore/2": "da11c40b2dc192f33327949ae9421722a3cc5d2ddbeb4e49acd67239b6129599",
+    "/family:assemblyfeatures:assembly-hole-series/driving_edit/1": "64b009e6669be4acd8f1346ccb6437d62101609914dd44a5fcf85b193df1015b",
+    "/family:assemblyfeatures:assembly-hole-series/recompute/1": "c5471e9a6c457bb4e18305ba1cbe6f28898857b9b2fea54cb31a8d2c0024980d",
+    "/family:assemblyfeatures:assembly-fillet/saved_observations/3": "abaf33eacfa3bfcf0bb6243521443a1482d08b6c23e7b870f19544b365853a6c",
+    "/family:assemblyfeatures:assembly-fillet/reopened_observations/0": "12691661784c552940ed969b594a06411e5585c5d0deb9004f2b2f66d91161f7",
+    "/family:assemblyfeatures:assembly-fillet/restore/2": "da11c40b2dc192f33327949ae9421722a3cc5d2ddbeb4e49acd67239b6129599",
+    "/family:assemblyfeatures:assembly-fillet/driving_edit/1": "e87ebb2f96d1a6b381c91e28bc619fbe6da253cf97a6ae2a746bd759aa2a1518",
+    "/family:assemblyfeatures:assembly-fillet/recompute/1": "ba1066977ee2587669e354bb68ad20e503b1263d89a0b8c043642664367fc57f",
+    "/family:assemblyfeatures:assembly-chamfer/saved_observations/3": "d85bc719e0e5e07adfcf5abb2e880d2de57dc01adceb320c98b3dcf478401267",
+    "/family:assemblyfeatures:assembly-chamfer/reopened_observations/0": "18ee5c8e92d82c126224300ebdd1754ede89f975e3577dbd039cc87f2dfa7cc0",
+    "/family:assemblyfeatures:assembly-chamfer/restore/2": "da11c40b2dc192f33327949ae9421722a3cc5d2ddbeb4e49acd67239b6129599",
+    "/family:assemblyfeatures:assembly-chamfer/driving_edit/1": "0b0e571f60a3231b38dbd0e94443b468c5b4a170828e4e95ca865e4027897cca",
+    "/family:assemblyfeatures:assembly-chamfer/recompute/1": "09bcf0ecfab75e21a311d3a8d8078604f626b7b1d4b204afd5a598d058771ce4",
+    "/family:assemblyfeatures:assembly-weld-bead/saved_observations/3": "996418c31e38f91ef7b9d5fbebdbadde43c52e5994bbdcc814b85e2799a7988d",
+    "/family:assemblyfeatures:assembly-weld-bead/reopened_observations/0": "ffd5c25e8ec3158f74900b865df646ea053fa8148ba3a318280ba5bbfbe21715",
+    "/family:assemblyfeatures:assembly-weld-bead/restore/2": "da11c40b2dc192f33327949ae9421722a3cc5d2ddbeb4e49acd67239b6129599",
+    "/family:assemblyfeatures:assembly-weld-bead/driving_edit/1": "33127c7934178ba06710fbb0827494e5d990d1bbe829f0c05afd030e62d5b65b",
+    "/family:assemblyfeatures:assembly-weld-bead/recompute/1": "b3cfa0decab734315440d5c7a977c8544ca643f83afa624936d38d5703c121a6",
+    "/family:assemblyfeatures:assembly-weld-bead/saved_observations/1": "1719c84fb2d97d5694c3f6be452600c5c28e0e29cda0424825471c3d45c1eafc",
+    "/family:assemblyfeatures:exploded-view/saved_observations/3": "d2736da93750992857f0d4ed5670dc48c8209e7c3bbbf887d7d5f52e383a23d3",
+    "/family:assemblyfeatures:exploded-view/reopened_observations/0": "f1f86a263402e9cfea0c881a40da5521d2f964973f64b7d2e9b95913e7201852",
+    "/family:assemblyfeatures:exploded-view/restore/2": "da11c40b2dc192f33327949ae9421722a3cc5d2ddbeb4e49acd67239b6129599",
+    "/family:assemblyfeatures:exploded-view/driving_edit/1": "5238acecaa274d51dc44b275606b49d9aa6e4c7014de2f18a5de88bcea881404",
+    "/family:assemblyfeatures:exploded-view/recompute/1": "ef43c9fd2ff5d102608ac0517c27398880edeb8fce9a15d73f4b3e2c494705df",
+    "/family:assemblyfeatures:explode-line-sketch/saved_observations/3": "7b2fe84d01928c10c070e157ff687ac30f5351843ec04208d9da0ac16fd437b0",
+    "/family:assemblyfeatures:explode-line-sketch/reopened_observations/0": "444b66f1cbc010ca06a210782b5b550aba7f7b5c06db169ca2ab1c1b2d6e2afe",
+    "/family:assemblyfeatures:explode-line-sketch/restore/2": "da11c40b2dc192f33327949ae9421722a3cc5d2ddbeb4e49acd67239b6129599",
+    "/family:assemblyfeatures:explode-line-sketch/driving_edit/1": "d7cc6774ff23aa8ef3acc8e35a3c81b4955768f516026bd5aae998bc5666f393",
+    "/family:assemblyfeatures:explode-line-sketch/recompute/1": "ba3bdcc21c6959de69b01a271330f90a981f7d9530b2bfc8bb7d32074175d5f7",
+    "/family:assemblyfeatures:interference-detection/saved_observations/3": "429a816b5c9755f90caee64f286d9b5bf0927c8bd9bb699485d8d5d636cf9c2a",
+    "/family:assemblyfeatures:interference-detection/reopened_observations/0": "983e26b7f8d095d212404e22171bb7904be0d7298c5e7cf7cfc1f4a9ae9f89b6",
+    "/family:assemblyfeatures:interference-detection/restore/2": "da11c40b2dc192f33327949ae9421722a3cc5d2ddbeb4e49acd67239b6129599",
+    "/family:assemblyfeatures:interference-detection/driving_edit/1": "931c9fde80576d72ff485af182fca2ce127316163e43c8f09b8017e0910d0ace",
+    "/family:assemblyfeatures:interference-detection/recompute/1": "3bae763f436295214f4b9c692d07f67fc240778271b13f9edc8679765a39a4b3",
+    "/family:assemblyfeatures:clearance-verification/saved_observations/3": "2e6caad308f7c7fd770d3e01184d8450ce2b556322c5b1eeb6b25a83b194ced2",
+    "/family:assemblyfeatures:clearance-verification/reopened_observations/0": "c066653bc6f4b5e4a623a44ac382f3874ad267bfe454cda1b83b3b9cb4362715",
+    "/family:assemblyfeatures:clearance-verification/restore/2": "da11c40b2dc192f33327949ae9421722a3cc5d2ddbeb4e49acd67239b6129599",
+    "/family:assemblyfeatures:clearance-verification/driving_edit/1": "586894ae2dc081f304cb4ef18501ba5a31f661fb750c18dc8e49f8f5610cc887",
+    "/family:assemblyfeatures:clearance-verification/recompute/0": "0153908d4743e973d09ed35106503b0bf480118a8b04ea1ff7aa148aca021464",
+    "/family:assemblyfeatures:clearance-verification/saved_observations/1": "265248fd17d385e2c1b9e75535fd9a7f041621c2f70d6f9737ae09f202fd26ac"
+  },
+  "definitions": [
+    {
+      "scope_id": "family:assemblyfeatures:assembly-cut",
+      "observation_id": "normalised-saved-width",
+      "phase": "saved",
+      "quantity": "width",
+      "unit": "mm",
+      "expected": {
+        "expression": "width"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.0001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyfeatures.draft.json",
+        "pointer": "/family:assemblyfeatures:assembly-cut/saved_observations/3"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyfeatures:assembly-cut",
+      "observation_id": "normalised-saved-selected_occurrence_volume",
+      "phase": "saved",
+      "quantity": "selected_occurrence_volume",
+      "unit": "mm^3",
+      "expected": {
+        "expression": "12000-60*width"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyfeatures.draft.json",
+        "pointer": "/family:assemblyfeatures:assembly-cut/saved_observations/3"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyfeatures:assembly-cut",
+      "observation_id": "normalised-saved-unselected_occurrence_volume",
+      "phase": "saved",
+      "quantity": "unselected_occurrence_volume",
+      "unit": "mm^3",
+      "expected": {
+        "value": 12000
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyfeatures.draft.json",
+        "pointer": "/family:assemblyfeatures:assembly-cut/saved_observations/3"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyfeatures:assembly-cut",
+      "observation_id": "normalised-reopened-width",
+      "phase": "reopened",
+      "quantity": "width",
+      "unit": "mm",
+      "expected": {
+        "expression": "width"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.0001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyfeatures.draft.json",
+        "pointer": "/family:assemblyfeatures:assembly-cut/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyfeatures:assembly-cut",
+      "observation_id": "normalised-reopened-selected_occurrence_volume",
+      "phase": "reopened",
+      "quantity": "selected_occurrence_volume",
+      "unit": "mm^3",
+      "expected": {
+        "expression": "12000-60*width"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyfeatures.draft.json",
+        "pointer": "/family:assemblyfeatures:assembly-cut/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyfeatures:assembly-cut",
+      "observation_id": "normalised-reopened-unselected_occurrence_volume",
+      "phase": "reopened",
+      "quantity": "unselected_occurrence_volume",
+      "unit": "mm^3",
+      "expected": {
+        "value": 12000
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyfeatures.draft.json",
+        "pointer": "/family:assemblyfeatures:assembly-cut/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyfeatures:assembly-cut",
+      "observation_id": "normalised-restored-width",
+      "phase": "restored",
+      "quantity": "width",
+      "unit": "mm",
+      "expected": {
+        "expression": "width"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.0001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyfeatures.draft.json",
+        "pointer": "/family:assemblyfeatures:assembly-cut/restore/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyfeatures:assembly-cut",
+      "observation_id": "normalised-restored-selected_occurrence_volume",
+      "phase": "restored",
+      "quantity": "selected_occurrence_volume",
+      "unit": "mm^3",
+      "expected": {
+        "expression": "12000-60*width"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyfeatures.draft.json",
+        "pointer": "/family:assemblyfeatures:assembly-cut/restore/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyfeatures:assembly-cut",
+      "observation_id": "normalised-restored-unselected_occurrence_volume",
+      "phase": "restored",
+      "quantity": "unselected_occurrence_volume",
+      "unit": "mm^3",
+      "expected": {
+        "value": 12000
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyfeatures.draft.json",
+        "pointer": "/family:assemblyfeatures:assembly-cut/restore/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyfeatures:assembly-cut",
+      "observation_id": "normalised-edited-width",
+      "phase": "edited",
+      "quantity": "width",
+      "unit": "mm",
+      "expected": {
+        "value": 6.1
+      },
+      "comparison": "absolute",
+      "tolerance": 0.0001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyfeatures.draft.json",
+        "pointer": "/family:assemblyfeatures:assembly-cut/driving_edit/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyfeatures:assembly-cut",
+      "observation_id": "normalised-recomputed-width",
+      "phase": "recomputed",
+      "quantity": "width",
+      "unit": "mm",
+      "expected": {
+        "value": 6.1
+      },
+      "comparison": "absolute",
+      "tolerance": 0.0001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyfeatures.draft.json",
+        "pointer": "/family:assemblyfeatures:assembly-cut/recompute/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyfeatures:assembly-cut",
+      "observation_id": "normalised-recomputed-selected_occurrence_volume",
+      "phase": "recomputed",
+      "quantity": "selected_occurrence_volume",
+      "unit": "mm^3",
+      "expected": {
+        "expression": "12000-60*6.1"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyfeatures.draft.json",
+        "pointer": "/family:assemblyfeatures:assembly-cut/recompute/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyfeatures:assembly-cut",
+      "observation_id": "normalised-recomputed-unselected_occurrence_volume",
+      "phase": "recomputed",
+      "quantity": "unselected_occurrence_volume",
+      "unit": "mm^3",
+      "expected": {
+        "value": 12000
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyfeatures.draft.json",
+        "pointer": "/family:assemblyfeatures:assembly-cut/recompute/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyfeatures:assembly-hole",
+      "observation_id": "normalised-saved-diameter",
+      "phase": "saved",
+      "quantity": "diameter",
+      "unit": "mm",
+      "expected": {
+        "expression": "diameter"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.0001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyfeatures.draft.json",
+        "pointer": "/family:assemblyfeatures:assembly-hole/saved_observations/3"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyfeatures:assembly-hole",
+      "observation_id": "normalised-saved-selected_occurrence_volume",
+      "phase": "saved",
+      "quantity": "selected_occurrence_volume",
+      "unit": "mm^3",
+      "expected": {
+        "expression": "12000-2.5*3.141592653589793*diameter*diameter"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyfeatures.draft.json",
+        "pointer": "/family:assemblyfeatures:assembly-hole/saved_observations/3"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyfeatures:assembly-hole",
+      "observation_id": "normalised-saved-unselected_occurrence_volume",
+      "phase": "saved",
+      "quantity": "unselected_occurrence_volume",
+      "unit": "mm^3",
+      "expected": {
+        "value": 12000
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyfeatures.draft.json",
+        "pointer": "/family:assemblyfeatures:assembly-hole/saved_observations/3"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyfeatures:assembly-hole",
+      "observation_id": "normalised-reopened-diameter",
+      "phase": "reopened",
+      "quantity": "diameter",
+      "unit": "mm",
+      "expected": {
+        "expression": "diameter"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.0001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyfeatures.draft.json",
+        "pointer": "/family:assemblyfeatures:assembly-hole/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyfeatures:assembly-hole",
+      "observation_id": "normalised-reopened-selected_occurrence_volume",
+      "phase": "reopened",
+      "quantity": "selected_occurrence_volume",
+      "unit": "mm^3",
+      "expected": {
+        "expression": "12000-2.5*3.141592653589793*diameter*diameter"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyfeatures.draft.json",
+        "pointer": "/family:assemblyfeatures:assembly-hole/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyfeatures:assembly-hole",
+      "observation_id": "normalised-reopened-unselected_occurrence_volume",
+      "phase": "reopened",
+      "quantity": "unselected_occurrence_volume",
+      "unit": "mm^3",
+      "expected": {
+        "value": 12000
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyfeatures.draft.json",
+        "pointer": "/family:assemblyfeatures:assembly-hole/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyfeatures:assembly-hole",
+      "observation_id": "normalised-restored-diameter",
+      "phase": "restored",
+      "quantity": "diameter",
+      "unit": "mm",
+      "expected": {
+        "expression": "diameter"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.0001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyfeatures.draft.json",
+        "pointer": "/family:assemblyfeatures:assembly-hole/restore/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyfeatures:assembly-hole",
+      "observation_id": "normalised-restored-selected_occurrence_volume",
+      "phase": "restored",
+      "quantity": "selected_occurrence_volume",
+      "unit": "mm^3",
+      "expected": {
+        "expression": "12000-2.5*3.141592653589793*diameter*diameter"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyfeatures.draft.json",
+        "pointer": "/family:assemblyfeatures:assembly-hole/restore/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyfeatures:assembly-hole",
+      "observation_id": "normalised-restored-unselected_occurrence_volume",
+      "phase": "restored",
+      "quantity": "unselected_occurrence_volume",
+      "unit": "mm^3",
+      "expected": {
+        "value": 12000
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyfeatures.draft.json",
+        "pointer": "/family:assemblyfeatures:assembly-hole/restore/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyfeatures:assembly-hole",
+      "observation_id": "normalised-edited-diameter",
+      "phase": "edited",
+      "quantity": "diameter",
+      "unit": "mm",
+      "expected": {
+        "value": 6.1
+      },
+      "comparison": "absolute",
+      "tolerance": 0.0001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyfeatures.draft.json",
+        "pointer": "/family:assemblyfeatures:assembly-hole/driving_edit/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyfeatures:assembly-hole",
+      "observation_id": "normalised-recomputed-diameter",
+      "phase": "recomputed",
+      "quantity": "diameter",
+      "unit": "mm",
+      "expected": {
+        "value": 6.1
+      },
+      "comparison": "absolute",
+      "tolerance": 0.0001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyfeatures.draft.json",
+        "pointer": "/family:assemblyfeatures:assembly-hole/recompute/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyfeatures:assembly-hole",
+      "observation_id": "normalised-recomputed-selected_occurrence_volume",
+      "phase": "recomputed",
+      "quantity": "selected_occurrence_volume",
+      "unit": "mm^3",
+      "expected": {
+        "expression": "12000-2.5*3.141592653589793*6.1*6.1"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyfeatures.draft.json",
+        "pointer": "/family:assemblyfeatures:assembly-hole/recompute/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyfeatures:assembly-hole",
+      "observation_id": "normalised-recomputed-unselected_occurrence_volume",
+      "phase": "recomputed",
+      "quantity": "unselected_occurrence_volume",
+      "unit": "mm^3",
+      "expected": {
+        "value": 12000
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyfeatures.draft.json",
+        "pointer": "/family:assemblyfeatures:assembly-hole/recompute/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyfeatures:assembly-hole-series",
+      "observation_id": "normalised-saved-nominal_diameter",
+      "phase": "saved",
+      "quantity": "nominal_diameter",
+      "unit": "mm",
+      "expected": {
+        "expression": "nominal_diameter"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.0001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyfeatures.draft.json",
+        "pointer": "/family:assemblyfeatures:assembly-hole-series/saved_observations/3"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyfeatures:assembly-hole-series",
+      "observation_id": "normalised-saved-selected_occurrence_volume",
+      "phase": "saved",
+      "quantity": "selected_occurrence_volume",
+      "unit": "mm^3",
+      "expected": {
+        "expression": "12000-2.5*3.141592653589793*nominal_diameter*nominal_diameter"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyfeatures.draft.json",
+        "pointer": "/family:assemblyfeatures:assembly-hole-series/saved_observations/3"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyfeatures:assembly-hole-series",
+      "observation_id": "normalised-saved-unselected_occurrence_volume",
+      "phase": "saved",
+      "quantity": "unselected_occurrence_volume",
+      "unit": "mm^3",
+      "expected": {
+        "value": 12000
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyfeatures.draft.json",
+        "pointer": "/family:assemblyfeatures:assembly-hole-series/saved_observations/3"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyfeatures:assembly-hole-series",
+      "observation_id": "normalised-saved-member_depth",
+      "phase": "saved",
+      "quantity": "member_depth",
+      "unit": "mm",
+      "expected": {
+        "value": 10
+      },
+      "comparison": "absolute",
+      "tolerance": 0.0001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyfeatures.draft.json",
+        "pointer": "/family:assemblyfeatures:assembly-hole-series/saved_observations/3"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyfeatures:assembly-hole-series",
+      "observation_id": "normalised-reopened-nominal_diameter",
+      "phase": "reopened",
+      "quantity": "nominal_diameter",
+      "unit": "mm",
+      "expected": {
+        "expression": "nominal_diameter"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.0001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyfeatures.draft.json",
+        "pointer": "/family:assemblyfeatures:assembly-hole-series/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyfeatures:assembly-hole-series",
+      "observation_id": "normalised-reopened-selected_occurrence_volume",
+      "phase": "reopened",
+      "quantity": "selected_occurrence_volume",
+      "unit": "mm^3",
+      "expected": {
+        "expression": "12000-2.5*3.141592653589793*nominal_diameter*nominal_diameter"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyfeatures.draft.json",
+        "pointer": "/family:assemblyfeatures:assembly-hole-series/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyfeatures:assembly-hole-series",
+      "observation_id": "normalised-reopened-unselected_occurrence_volume",
+      "phase": "reopened",
+      "quantity": "unselected_occurrence_volume",
+      "unit": "mm^3",
+      "expected": {
+        "value": 12000
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyfeatures.draft.json",
+        "pointer": "/family:assemblyfeatures:assembly-hole-series/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyfeatures:assembly-hole-series",
+      "observation_id": "normalised-reopened-member_depth",
+      "phase": "reopened",
+      "quantity": "member_depth",
+      "unit": "mm",
+      "expected": {
+        "value": 10
+      },
+      "comparison": "absolute",
+      "tolerance": 0.0001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyfeatures.draft.json",
+        "pointer": "/family:assemblyfeatures:assembly-hole-series/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyfeatures:assembly-hole-series",
+      "observation_id": "normalised-restored-nominal_diameter",
+      "phase": "restored",
+      "quantity": "nominal_diameter",
+      "unit": "mm",
+      "expected": {
+        "expression": "nominal_diameter"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.0001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyfeatures.draft.json",
+        "pointer": "/family:assemblyfeatures:assembly-hole-series/restore/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyfeatures:assembly-hole-series",
+      "observation_id": "normalised-restored-selected_occurrence_volume",
+      "phase": "restored",
+      "quantity": "selected_occurrence_volume",
+      "unit": "mm^3",
+      "expected": {
+        "expression": "12000-2.5*3.141592653589793*nominal_diameter*nominal_diameter"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyfeatures.draft.json",
+        "pointer": "/family:assemblyfeatures:assembly-hole-series/restore/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyfeatures:assembly-hole-series",
+      "observation_id": "normalised-restored-unselected_occurrence_volume",
+      "phase": "restored",
+      "quantity": "unselected_occurrence_volume",
+      "unit": "mm^3",
+      "expected": {
+        "value": 12000
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyfeatures.draft.json",
+        "pointer": "/family:assemblyfeatures:assembly-hole-series/restore/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyfeatures:assembly-hole-series",
+      "observation_id": "normalised-restored-member_depth",
+      "phase": "restored",
+      "quantity": "member_depth",
+      "unit": "mm",
+      "expected": {
+        "value": 10
+      },
+      "comparison": "absolute",
+      "tolerance": 0.0001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyfeatures.draft.json",
+        "pointer": "/family:assemblyfeatures:assembly-hole-series/restore/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyfeatures:assembly-hole-series",
+      "observation_id": "normalised-edited-nominal_diameter",
+      "phase": "edited",
+      "quantity": "nominal_diameter",
+      "unit": "mm",
+      "expected": {
+        "value": 6.1
+      },
+      "comparison": "absolute",
+      "tolerance": 0.0001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyfeatures.draft.json",
+        "pointer": "/family:assemblyfeatures:assembly-hole-series/driving_edit/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyfeatures:assembly-hole-series",
+      "observation_id": "normalised-recomputed-nominal_diameter",
+      "phase": "recomputed",
+      "quantity": "nominal_diameter",
+      "unit": "mm",
+      "expected": {
+        "value": 6.1
+      },
+      "comparison": "absolute",
+      "tolerance": 0.0001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyfeatures.draft.json",
+        "pointer": "/family:assemblyfeatures:assembly-hole-series/recompute/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyfeatures:assembly-hole-series",
+      "observation_id": "normalised-recomputed-selected_occurrence_volume",
+      "phase": "recomputed",
+      "quantity": "selected_occurrence_volume",
+      "unit": "mm^3",
+      "expected": {
+        "expression": "12000-2.5*3.141592653589793*6.1*6.1"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyfeatures.draft.json",
+        "pointer": "/family:assemblyfeatures:assembly-hole-series/recompute/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyfeatures:assembly-hole-series",
+      "observation_id": "normalised-recomputed-unselected_occurrence_volume",
+      "phase": "recomputed",
+      "quantity": "unselected_occurrence_volume",
+      "unit": "mm^3",
+      "expected": {
+        "value": 12000
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyfeatures.draft.json",
+        "pointer": "/family:assemblyfeatures:assembly-hole-series/recompute/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyfeatures:assembly-fillet",
+      "observation_id": "normalised-saved-radius",
+      "phase": "saved",
+      "quantity": "radius",
+      "unit": "mm",
+      "expected": {
+        "expression": "radius"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.0001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyfeatures.draft.json",
+        "pointer": "/family:assemblyfeatures:assembly-fillet/saved_observations/3"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyfeatures:assembly-fillet",
+      "observation_id": "normalised-saved-selected_occurrence_volume",
+      "phase": "saved",
+      "quantity": "selected_occurrence_volume",
+      "unit": "mm^3",
+      "expected": {
+        "expression": "12000-40*(1-3.141592653589793/4)*radius*radius"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyfeatures.draft.json",
+        "pointer": "/family:assemblyfeatures:assembly-fillet/saved_observations/3"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyfeatures:assembly-fillet",
+      "observation_id": "normalised-saved-unselected_occurrence_volume",
+      "phase": "saved",
+      "quantity": "unselected_occurrence_volume",
+      "unit": "mm^3",
+      "expected": {
+        "value": 12000
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyfeatures.draft.json",
+        "pointer": "/family:assemblyfeatures:assembly-fillet/saved_observations/3"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyfeatures:assembly-fillet",
+      "observation_id": "normalised-reopened-radius",
+      "phase": "reopened",
+      "quantity": "radius",
+      "unit": "mm",
+      "expected": {
+        "expression": "radius"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.0001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyfeatures.draft.json",
+        "pointer": "/family:assemblyfeatures:assembly-fillet/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyfeatures:assembly-fillet",
+      "observation_id": "normalised-reopened-selected_occurrence_volume",
+      "phase": "reopened",
+      "quantity": "selected_occurrence_volume",
+      "unit": "mm^3",
+      "expected": {
+        "expression": "12000-40*(1-3.141592653589793/4)*radius*radius"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyfeatures.draft.json",
+        "pointer": "/family:assemblyfeatures:assembly-fillet/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyfeatures:assembly-fillet",
+      "observation_id": "normalised-reopened-unselected_occurrence_volume",
+      "phase": "reopened",
+      "quantity": "unselected_occurrence_volume",
+      "unit": "mm^3",
+      "expected": {
+        "value": 12000
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyfeatures.draft.json",
+        "pointer": "/family:assemblyfeatures:assembly-fillet/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyfeatures:assembly-fillet",
+      "observation_id": "normalised-restored-radius",
+      "phase": "restored",
+      "quantity": "radius",
+      "unit": "mm",
+      "expected": {
+        "expression": "radius"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.0001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyfeatures.draft.json",
+        "pointer": "/family:assemblyfeatures:assembly-fillet/restore/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyfeatures:assembly-fillet",
+      "observation_id": "normalised-restored-selected_occurrence_volume",
+      "phase": "restored",
+      "quantity": "selected_occurrence_volume",
+      "unit": "mm^3",
+      "expected": {
+        "expression": "12000-40*(1-3.141592653589793/4)*radius*radius"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyfeatures.draft.json",
+        "pointer": "/family:assemblyfeatures:assembly-fillet/restore/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyfeatures:assembly-fillet",
+      "observation_id": "normalised-restored-unselected_occurrence_volume",
+      "phase": "restored",
+      "quantity": "unselected_occurrence_volume",
+      "unit": "mm^3",
+      "expected": {
+        "value": 12000
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyfeatures.draft.json",
+        "pointer": "/family:assemblyfeatures:assembly-fillet/restore/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyfeatures:assembly-fillet",
+      "observation_id": "normalised-edited-radius",
+      "phase": "edited",
+      "quantity": "radius",
+      "unit": "mm",
+      "expected": {
+        "value": 2.7
+      },
+      "comparison": "absolute",
+      "tolerance": 0.0001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyfeatures.draft.json",
+        "pointer": "/family:assemblyfeatures:assembly-fillet/driving_edit/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyfeatures:assembly-fillet",
+      "observation_id": "normalised-recomputed-radius",
+      "phase": "recomputed",
+      "quantity": "radius",
+      "unit": "mm",
+      "expected": {
+        "value": 2.7
+      },
+      "comparison": "absolute",
+      "tolerance": 0.0001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyfeatures.draft.json",
+        "pointer": "/family:assemblyfeatures:assembly-fillet/recompute/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyfeatures:assembly-fillet",
+      "observation_id": "normalised-recomputed-selected_occurrence_volume",
+      "phase": "recomputed",
+      "quantity": "selected_occurrence_volume",
+      "unit": "mm^3",
+      "expected": {
+        "expression": "12000-40*(1-3.141592653589793/4)*2.7*2.7"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyfeatures.draft.json",
+        "pointer": "/family:assemblyfeatures:assembly-fillet/recompute/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyfeatures:assembly-fillet",
+      "observation_id": "normalised-recomputed-unselected_occurrence_volume",
+      "phase": "recomputed",
+      "quantity": "unselected_occurrence_volume",
+      "unit": "mm^3",
+      "expected": {
+        "value": 12000
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyfeatures.draft.json",
+        "pointer": "/family:assemblyfeatures:assembly-fillet/recompute/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyfeatures:assembly-chamfer",
+      "observation_id": "normalised-saved-distance",
+      "phase": "saved",
+      "quantity": "distance",
+      "unit": "mm",
+      "expected": {
+        "expression": "distance"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.0001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyfeatures.draft.json",
+        "pointer": "/family:assemblyfeatures:assembly-chamfer/saved_observations/3"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyfeatures:assembly-chamfer",
+      "observation_id": "normalised-saved-selected_occurrence_volume",
+      "phase": "saved",
+      "quantity": "selected_occurrence_volume",
+      "unit": "mm^3",
+      "expected": {
+        "expression": "12000-20*distance*distance"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyfeatures.draft.json",
+        "pointer": "/family:assemblyfeatures:assembly-chamfer/saved_observations/3"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyfeatures:assembly-chamfer",
+      "observation_id": "normalised-saved-unselected_occurrence_volume",
+      "phase": "saved",
+      "quantity": "unselected_occurrence_volume",
+      "unit": "mm^3",
+      "expected": {
+        "value": 12000
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyfeatures.draft.json",
+        "pointer": "/family:assemblyfeatures:assembly-chamfer/saved_observations/3"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyfeatures:assembly-chamfer",
+      "observation_id": "normalised-reopened-distance",
+      "phase": "reopened",
+      "quantity": "distance",
+      "unit": "mm",
+      "expected": {
+        "expression": "distance"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.0001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyfeatures.draft.json",
+        "pointer": "/family:assemblyfeatures:assembly-chamfer/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyfeatures:assembly-chamfer",
+      "observation_id": "normalised-reopened-selected_occurrence_volume",
+      "phase": "reopened",
+      "quantity": "selected_occurrence_volume",
+      "unit": "mm^3",
+      "expected": {
+        "expression": "12000-20*distance*distance"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyfeatures.draft.json",
+        "pointer": "/family:assemblyfeatures:assembly-chamfer/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyfeatures:assembly-chamfer",
+      "observation_id": "normalised-reopened-unselected_occurrence_volume",
+      "phase": "reopened",
+      "quantity": "unselected_occurrence_volume",
+      "unit": "mm^3",
+      "expected": {
+        "value": 12000
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyfeatures.draft.json",
+        "pointer": "/family:assemblyfeatures:assembly-chamfer/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyfeatures:assembly-chamfer",
+      "observation_id": "normalised-restored-distance",
+      "phase": "restored",
+      "quantity": "distance",
+      "unit": "mm",
+      "expected": {
+        "expression": "distance"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.0001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyfeatures.draft.json",
+        "pointer": "/family:assemblyfeatures:assembly-chamfer/restore/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyfeatures:assembly-chamfer",
+      "observation_id": "normalised-restored-selected_occurrence_volume",
+      "phase": "restored",
+      "quantity": "selected_occurrence_volume",
+      "unit": "mm^3",
+      "expected": {
+        "expression": "12000-20*distance*distance"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyfeatures.draft.json",
+        "pointer": "/family:assemblyfeatures:assembly-chamfer/restore/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyfeatures:assembly-chamfer",
+      "observation_id": "normalised-restored-unselected_occurrence_volume",
+      "phase": "restored",
+      "quantity": "unselected_occurrence_volume",
+      "unit": "mm^3",
+      "expected": {
+        "value": 12000
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyfeatures.draft.json",
+        "pointer": "/family:assemblyfeatures:assembly-chamfer/restore/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyfeatures:assembly-chamfer",
+      "observation_id": "normalised-edited-distance",
+      "phase": "edited",
+      "quantity": "distance",
+      "unit": "mm",
+      "expected": {
+        "value": 2.7
+      },
+      "comparison": "absolute",
+      "tolerance": 0.0001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyfeatures.draft.json",
+        "pointer": "/family:assemblyfeatures:assembly-chamfer/driving_edit/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyfeatures:assembly-chamfer",
+      "observation_id": "normalised-recomputed-distance",
+      "phase": "recomputed",
+      "quantity": "distance",
+      "unit": "mm",
+      "expected": {
+        "value": 2.7
+      },
+      "comparison": "absolute",
+      "tolerance": 0.0001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyfeatures.draft.json",
+        "pointer": "/family:assemblyfeatures:assembly-chamfer/recompute/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyfeatures:assembly-chamfer",
+      "observation_id": "normalised-recomputed-selected_occurrence_volume",
+      "phase": "recomputed",
+      "quantity": "selected_occurrence_volume",
+      "unit": "mm^3",
+      "expected": {
+        "expression": "12000-20*2.7*2.7"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyfeatures.draft.json",
+        "pointer": "/family:assemblyfeatures:assembly-chamfer/recompute/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyfeatures:assembly-chamfer",
+      "observation_id": "normalised-recomputed-unselected_occurrence_volume",
+      "phase": "recomputed",
+      "quantity": "unselected_occurrence_volume",
+      "unit": "mm^3",
+      "expected": {
+        "value": 12000
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyfeatures.draft.json",
+        "pointer": "/family:assemblyfeatures:assembly-chamfer/recompute/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyfeatures:assembly-weld-bead",
+      "observation_id": "normalised-saved-bead_size",
+      "phase": "saved",
+      "quantity": "bead_size",
+      "unit": "mm",
+      "expected": {
+        "expression": "bead_size"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.0001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyfeatures.draft.json",
+        "pointer": "/family:assemblyfeatures:assembly-weld-bead/saved_observations/3"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyfeatures:assembly-weld-bead",
+      "observation_id": "normalised-saved-seam_length",
+      "phase": "saved",
+      "quantity": "seam_length",
+      "unit": "mm",
+      "expected": {
+        "value": 40
+      },
+      "comparison": "absolute",
+      "tolerance": 0.0001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyfeatures.draft.json",
+        "pointer": "/family:assemblyfeatures:assembly-weld-bead/saved_observations/3"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyfeatures:assembly-weld-bead",
+      "observation_id": "normalised-reopened-bead_size",
+      "phase": "reopened",
+      "quantity": "bead_size",
+      "unit": "mm",
+      "expected": {
+        "expression": "bead_size"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.0001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyfeatures.draft.json",
+        "pointer": "/family:assemblyfeatures:assembly-weld-bead/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyfeatures:assembly-weld-bead",
+      "observation_id": "normalised-reopened-seam_length",
+      "phase": "reopened",
+      "quantity": "seam_length",
+      "unit": "mm",
+      "expected": {
+        "value": 40
+      },
+      "comparison": "absolute",
+      "tolerance": 0.0001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyfeatures.draft.json",
+        "pointer": "/family:assemblyfeatures:assembly-weld-bead/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyfeatures:assembly-weld-bead",
+      "observation_id": "normalised-restored-bead_size",
+      "phase": "restored",
+      "quantity": "bead_size",
+      "unit": "mm",
+      "expected": {
+        "expression": "bead_size"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.0001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyfeatures.draft.json",
+        "pointer": "/family:assemblyfeatures:assembly-weld-bead/restore/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyfeatures:assembly-weld-bead",
+      "observation_id": "normalised-restored-seam_length",
+      "phase": "restored",
+      "quantity": "seam_length",
+      "unit": "mm",
+      "expected": {
+        "value": 40
+      },
+      "comparison": "absolute",
+      "tolerance": 0.0001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyfeatures.draft.json",
+        "pointer": "/family:assemblyfeatures:assembly-weld-bead/restore/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyfeatures:assembly-weld-bead",
+      "observation_id": "normalised-edited-bead_size",
+      "phase": "edited",
+      "quantity": "bead_size",
+      "unit": "mm",
+      "expected": {
+        "value": 2.7
+      },
+      "comparison": "absolute",
+      "tolerance": 0.0001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyfeatures.draft.json",
+        "pointer": "/family:assemblyfeatures:assembly-weld-bead/driving_edit/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyfeatures:assembly-weld-bead",
+      "observation_id": "normalised-recomputed-bead_size",
+      "phase": "recomputed",
+      "quantity": "bead_size",
+      "unit": "mm",
+      "expected": {
+        "value": 2.7
+      },
+      "comparison": "absolute",
+      "tolerance": 0.0001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyfeatures.draft.json",
+        "pointer": "/family:assemblyfeatures:assembly-weld-bead/recompute/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyfeatures:assembly-weld-bead",
+      "observation_id": "normalised-recomputed-seam_length",
+      "phase": "recomputed",
+      "quantity": "seam_length",
+      "unit": "mm",
+      "expected": {
+        "value": 40
+      },
+      "comparison": "absolute",
+      "tolerance": 0.0001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyfeatures.draft.json",
+        "pointer": "/family:assemblyfeatures:assembly-weld-bead/recompute/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyfeatures:exploded-view",
+      "observation_id": "normalised-saved-distance",
+      "phase": "saved",
+      "quantity": "distance",
+      "unit": "mm",
+      "expected": {
+        "expression": "distance"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.0001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyfeatures.draft.json",
+        "pointer": "/family:assemblyfeatures:exploded-view/saved_observations/3"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyfeatures:exploded-view",
+      "observation_id": "normalised-reopened-distance",
+      "phase": "reopened",
+      "quantity": "distance",
+      "unit": "mm",
+      "expected": {
+        "expression": "distance"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.0001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyfeatures.draft.json",
+        "pointer": "/family:assemblyfeatures:exploded-view/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyfeatures:exploded-view",
+      "observation_id": "normalised-restored-distance",
+      "phase": "restored",
+      "quantity": "distance",
+      "unit": "mm",
+      "expected": {
+        "expression": "distance"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.0001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyfeatures.draft.json",
+        "pointer": "/family:assemblyfeatures:exploded-view/restore/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyfeatures:exploded-view",
+      "observation_id": "normalised-edited-distance",
+      "phase": "edited",
+      "quantity": "distance",
+      "unit": "mm",
+      "expected": {
+        "value": 18.7
+      },
+      "comparison": "absolute",
+      "tolerance": 0.0001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyfeatures.draft.json",
+        "pointer": "/family:assemblyfeatures:exploded-view/driving_edit/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyfeatures:exploded-view",
+      "observation_id": "normalised-recomputed-distance",
+      "phase": "recomputed",
+      "quantity": "distance",
+      "unit": "mm",
+      "expected": {
+        "value": 18.7
+      },
+      "comparison": "absolute",
+      "tolerance": 0.0001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyfeatures.draft.json",
+        "pointer": "/family:assemblyfeatures:exploded-view/recompute/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyfeatures:exploded-view",
+      "observation_id": "normalised-saved-selected_expansion_delta",
+      "phase": "saved",
+      "quantity": "selected_expansion_delta",
+      "unit": "mm",
+      "expected": {
+        "expression": "[0,0,distance]"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.0001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyfeatures.draft.json",
+        "pointer": "/family:assemblyfeatures:exploded-view/saved_observations/3"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyfeatures:exploded-view",
+      "observation_id": "normalised-reopened-selected_expansion_delta",
+      "phase": "reopened",
+      "quantity": "selected_expansion_delta",
+      "unit": "mm",
+      "expected": {
+        "expression": "[0,0,distance]"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.0001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyfeatures.draft.json",
+        "pointer": "/family:assemblyfeatures:exploded-view/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyfeatures:exploded-view",
+      "observation_id": "normalised-edited-selected_expansion_delta",
+      "phase": "edited",
+      "quantity": "selected_expansion_delta",
+      "unit": "mm",
+      "expected": {
+        "expression": "[0,0,18.7]"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.0001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyfeatures.draft.json",
+        "pointer": "/family:assemblyfeatures:exploded-view/driving_edit/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyfeatures:exploded-view",
+      "observation_id": "normalised-recomputed-selected_expansion_delta",
+      "phase": "recomputed",
+      "quantity": "selected_expansion_delta",
+      "unit": "mm",
+      "expected": {
+        "expression": "[0,0,18.7]"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.0001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyfeatures.draft.json",
+        "pointer": "/family:assemblyfeatures:exploded-view/recompute/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyfeatures:exploded-view",
+      "observation_id": "normalised-restored-selected_expansion_delta",
+      "phase": "restored",
+      "quantity": "selected_expansion_delta",
+      "unit": "mm",
+      "expected": {
+        "expression": "[0,0,distance]"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.0001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyfeatures.draft.json",
+        "pointer": "/family:assemblyfeatures:exploded-view/restore/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyfeatures:explode-line-sketch",
+      "observation_id": "normalised-saved-line_length",
+      "phase": "saved",
+      "quantity": "line_length",
+      "unit": "mm",
+      "expected": {
+        "expression": "line_length"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.0001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyfeatures.draft.json",
+        "pointer": "/family:assemblyfeatures:explode-line-sketch/saved_observations/3"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyfeatures:explode-line-sketch",
+      "observation_id": "normalised-reopened-line_length",
+      "phase": "reopened",
+      "quantity": "line_length",
+      "unit": "mm",
+      "expected": {
+        "expression": "line_length"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.0001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyfeatures.draft.json",
+        "pointer": "/family:assemblyfeatures:explode-line-sketch/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyfeatures:explode-line-sketch",
+      "observation_id": "normalised-restored-line_length",
+      "phase": "restored",
+      "quantity": "line_length",
+      "unit": "mm",
+      "expected": {
+        "expression": "line_length"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.0001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyfeatures.draft.json",
+        "pointer": "/family:assemblyfeatures:explode-line-sketch/restore/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyfeatures:explode-line-sketch",
+      "observation_id": "normalised-edited-exploded_gap",
+      "phase": "edited",
+      "quantity": "exploded_gap",
+      "unit": "mm",
+      "expected": {
+        "value": 18.7
+      },
+      "comparison": "absolute",
+      "tolerance": 0.0001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyfeatures.draft.json",
+        "pointer": "/family:assemblyfeatures:explode-line-sketch/driving_edit/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyfeatures:explode-line-sketch",
+      "observation_id": "normalised-recomputed-exploded_gap",
+      "phase": "recomputed",
+      "quantity": "exploded_gap",
+      "unit": "mm",
+      "expected": {
+        "value": 18.7
+      },
+      "comparison": "absolute",
+      "tolerance": 0.0001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyfeatures.draft.json",
+        "pointer": "/family:assemblyfeatures:explode-line-sketch/recompute/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyfeatures:interference-detection",
+      "observation_id": "normalised-saved-overlap",
+      "phase": "saved",
+      "quantity": "overlap",
+      "unit": "mm",
+      "expected": {
+        "expression": "overlap"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.0001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyfeatures.draft.json",
+        "pointer": "/family:assemblyfeatures:interference-detection/saved_observations/3"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyfeatures:interference-detection",
+      "observation_id": "normalised-saved-intersection_volume",
+      "phase": "saved",
+      "quantity": "intersection_volume",
+      "unit": "mm^3",
+      "expected": {
+        "expression": "200*overlap"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyfeatures.draft.json",
+        "pointer": "/family:assemblyfeatures:interference-detection/saved_observations/3"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyfeatures:interference-detection",
+      "observation_id": "normalised-saved-interference_pair_count",
+      "phase": "saved",
+      "quantity": "interference_pair_count",
+      "unit": "count",
+      "expected": {
+        "value": 1
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyfeatures.draft.json",
+        "pointer": "/family:assemblyfeatures:interference-detection/saved_observations/3"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyfeatures:interference-detection",
+      "observation_id": "normalised-reopened-overlap",
+      "phase": "reopened",
+      "quantity": "overlap",
+      "unit": "mm",
+      "expected": {
+        "expression": "overlap"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.0001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyfeatures.draft.json",
+        "pointer": "/family:assemblyfeatures:interference-detection/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyfeatures:interference-detection",
+      "observation_id": "normalised-reopened-intersection_volume",
+      "phase": "reopened",
+      "quantity": "intersection_volume",
+      "unit": "mm^3",
+      "expected": {
+        "expression": "200*overlap"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyfeatures.draft.json",
+        "pointer": "/family:assemblyfeatures:interference-detection/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyfeatures:interference-detection",
+      "observation_id": "normalised-reopened-interference_pair_count",
+      "phase": "reopened",
+      "quantity": "interference_pair_count",
+      "unit": "count",
+      "expected": {
+        "value": 1
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyfeatures.draft.json",
+        "pointer": "/family:assemblyfeatures:interference-detection/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyfeatures:interference-detection",
+      "observation_id": "normalised-restored-overlap",
+      "phase": "restored",
+      "quantity": "overlap",
+      "unit": "mm",
+      "expected": {
+        "expression": "overlap"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.0001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyfeatures.draft.json",
+        "pointer": "/family:assemblyfeatures:interference-detection/restore/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyfeatures:interference-detection",
+      "observation_id": "normalised-restored-intersection_volume",
+      "phase": "restored",
+      "quantity": "intersection_volume",
+      "unit": "mm^3",
+      "expected": {
+        "expression": "200*overlap"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyfeatures.draft.json",
+        "pointer": "/family:assemblyfeatures:interference-detection/restore/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyfeatures:interference-detection",
+      "observation_id": "normalised-restored-interference_pair_count",
+      "phase": "restored",
+      "quantity": "interference_pair_count",
+      "unit": "count",
+      "expected": {
+        "value": 1
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyfeatures.draft.json",
+        "pointer": "/family:assemblyfeatures:interference-detection/restore/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyfeatures:interference-detection",
+      "observation_id": "normalised-edited-overlap",
+      "phase": "edited",
+      "quantity": "overlap",
+      "unit": "mm",
+      "expected": {
+        "value": 4.3
+      },
+      "comparison": "absolute",
+      "tolerance": 0.0001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyfeatures.draft.json",
+        "pointer": "/family:assemblyfeatures:interference-detection/driving_edit/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyfeatures:interference-detection",
+      "observation_id": "normalised-recomputed-overlap",
+      "phase": "recomputed",
+      "quantity": "overlap",
+      "unit": "mm",
+      "expected": {
+        "value": 4.3
+      },
+      "comparison": "absolute",
+      "tolerance": 0.0001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyfeatures.draft.json",
+        "pointer": "/family:assemblyfeatures:interference-detection/recompute/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyfeatures:interference-detection",
+      "observation_id": "normalised-recomputed-intersection_volume",
+      "phase": "recomputed",
+      "quantity": "intersection_volume",
+      "unit": "mm^3",
+      "expected": {
+        "expression": "200*4.3"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyfeatures.draft.json",
+        "pointer": "/family:assemblyfeatures:interference-detection/recompute/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyfeatures:interference-detection",
+      "observation_id": "normalised-recomputed-interference_pair_count",
+      "phase": "recomputed",
+      "quantity": "interference_pair_count",
+      "unit": "count",
+      "expected": {
+        "value": 1
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyfeatures.draft.json",
+        "pointer": "/family:assemblyfeatures:interference-detection/recompute/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyfeatures:clearance-verification",
+      "observation_id": "normalised-saved-gap",
+      "phase": "saved",
+      "quantity": "gap",
+      "unit": "mm",
+      "expected": {
+        "expression": "gap"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.0001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyfeatures.draft.json",
+        "pointer": "/family:assemblyfeatures:clearance-verification/saved_observations/3"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyfeatures:clearance-verification",
+      "observation_id": "normalised-reopened-gap",
+      "phase": "reopened",
+      "quantity": "gap",
+      "unit": "mm",
+      "expected": {
+        "expression": "gap"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.0001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyfeatures.draft.json",
+        "pointer": "/family:assemblyfeatures:clearance-verification/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyfeatures:clearance-verification",
+      "observation_id": "normalised-restored-gap",
+      "phase": "restored",
+      "quantity": "gap",
+      "unit": "mm",
+      "expected": {
+        "expression": "gap"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.0001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyfeatures.draft.json",
+        "pointer": "/family:assemblyfeatures:clearance-verification/restore/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyfeatures:clearance-verification",
+      "observation_id": "normalised-edited-first_edited_gap",
+      "phase": "edited",
+      "quantity": "first_edited_gap",
+      "unit": "mm",
+      "expected": {
+        "value": 1.3
+      },
+      "comparison": "absolute",
+      "tolerance": 0.0001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyfeatures.draft.json",
+        "pointer": "/family:assemblyfeatures:clearance-verification/driving_edit/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyfeatures:clearance-verification",
+      "observation_id": "normalised-edited-second_edited_gap",
+      "phase": "edited",
+      "quantity": "second_edited_gap",
+      "unit": "mm",
+      "expected": {
+        "value": 4.3
+      },
+      "comparison": "absolute",
+      "tolerance": 0.0001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyfeatures.draft.json",
+        "pointer": "/family:assemblyfeatures:clearance-verification/driving_edit/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyfeatures:clearance-verification",
+      "observation_id": "normalised-recomputed-first_edited_gap",
+      "phase": "recomputed",
+      "quantity": "first_edited_gap",
+      "unit": "mm",
+      "expected": {
+        "value": 1.3
+      },
+      "comparison": "absolute",
+      "tolerance": 0.0001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyfeatures.draft.json",
+        "pointer": "/family:assemblyfeatures:clearance-verification/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyfeatures:clearance-verification",
+      "observation_id": "normalised-recomputed-second_edited_gap",
+      "phase": "recomputed",
+      "quantity": "second_edited_gap",
+      "unit": "mm",
+      "expected": {
+        "value": 4.3
+      },
+      "comparison": "absolute",
+      "tolerance": 0.0001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyfeatures.draft.json",
+        "pointer": "/family:assemblyfeatures:clearance-verification/recompute/0"
+      },
+      "status": "unverified"
+    }
+  ],
+  "gaps": [
+    {
+      "scope_id": "family:assemblyfeatures:assembly-cut",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyfeatures.draft.json",
+        "pointer": "/family:assemblyfeatures:assembly-cut/saved_observations/3"
+      },
+      "reasons": [
+        "Component identities, centroids, state and diagnostics require independent control observations; count expectations not stated cannot be inferred."
+      ]
+    },
+    {
+      "scope_id": "family:assemblyfeatures:assembly-hole",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyfeatures.draft.json",
+        "pointer": "/family:assemblyfeatures:assembly-hole/saved_observations/3"
+      },
+      "reasons": [
+        "Component identities, centroids, state and diagnostics require independent control observations; count expectations not stated cannot be inferred."
+      ]
+    },
+    {
+      "scope_id": "family:assemblyfeatures:assembly-hole-series",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyfeatures.draft.json",
+        "pointer": "/family:assemblyfeatures:assembly-hole-series/saved_observations/3"
+      },
+      "reasons": [
+        "Component identities, centroids, state and diagnostics require independent control observations; count expectations not stated cannot be inferred."
+      ]
+    },
+    {
+      "scope_id": "family:assemblyfeatures:assembly-fillet",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyfeatures.draft.json",
+        "pointer": "/family:assemblyfeatures:assembly-fillet/saved_observations/3"
+      },
+      "reasons": [
+        "Component identities, centroids, state and diagnostics require independent control observations; count expectations not stated cannot be inferred."
+      ]
+    },
+    {
+      "scope_id": "family:assemblyfeatures:assembly-chamfer",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyfeatures.draft.json",
+        "pointer": "/family:assemblyfeatures:assembly-chamfer/saved_observations/3"
+      },
+      "reasons": [
+        "Component identities, centroids, state and diagnostics require independent control observations; count expectations not stated cannot be inferred."
+      ]
+    },
+    {
+      "scope_id": "family:assemblyfeatures:assembly-weld-bead",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyfeatures.draft.json",
+        "pointer": "/family:assemblyfeatures:assembly-weld-bead/saved_observations/3"
+      },
+      "reasons": [
+        "Component identities, centroids, state and diagnostics require independent control observations; count expectations not stated cannot be inferred."
+      ]
+    },
+    {
+      "scope_id": "family:assemblyfeatures:assembly-weld-bead",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyfeatures.draft.json",
+        "pointer": "/family:assemblyfeatures:assembly-weld-bead/saved_observations/1"
+      },
+      "reasons": [
+        "The bead representation and added physical volume remain unresolved."
+      ]
+    },
+    {
+      "scope_id": "family:assemblyfeatures:exploded-view",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyfeatures.draft.json",
+        "pointer": "/family:assemblyfeatures:exploded-view/saved_observations/3"
+      },
+      "reasons": [
+        "Component identities, centroids, state and diagnostics require independent control observations; count expectations not stated cannot be inferred."
+      ]
+    },
+    {
+      "scope_id": "family:assemblyfeatures:explode-line-sketch",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyfeatures.draft.json",
+        "pointer": "/family:assemblyfeatures:explode-line-sketch/saved_observations/3"
+      },
+      "reasons": [
+        "Component identities, centroids, state and diagnostics require independent control observations; count expectations not stated cannot be inferred."
+      ]
+    },
+    {
+      "scope_id": "family:assemblyfeatures:explode-line-sketch",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyfeatures.draft.json",
+        "pointer": "/family:assemblyfeatures:explode-line-sketch/recompute/1"
+      },
+      "reasons": [
+        "Edited line length of 18.7 mm is conditional on confirming association, which the definition format cannot express."
+      ]
+    },
+    {
+      "scope_id": "family:assemblyfeatures:interference-detection",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyfeatures.draft.json",
+        "pointer": "/family:assemblyfeatures:interference-detection/saved_observations/3"
+      },
+      "reasons": [
+        "Component identities, centroids, state and diagnostics require independent control observations; count expectations not stated cannot be inferred."
+      ]
+    },
+    {
+      "scope_id": "family:assemblyfeatures:clearance-verification",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyfeatures.draft.json",
+        "pointer": "/family:assemblyfeatures:clearance-verification/saved_observations/3"
+      },
+      "reasons": [
+        "Component identities, centroids, state and diagnostics require independent control observations; count expectations not stated cannot be inferred."
+      ]
+    },
+    {
+      "scope_id": "family:assemblyfeatures:clearance-verification",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyfeatures.draft.json",
+        "pointer": "/family:assemblyfeatures:clearance-verification/saved_observations/1"
+      },
+      "reasons": [
+        "Flagged-pair expectations require confirmed threshold semantics and conditional comparison unsupported by the evaluator."
+      ]
+    }
+  ]
+}

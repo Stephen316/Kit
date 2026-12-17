@@ -1,0 +1,3200 @@
+{
+  "draft": "re/solidworks/RecipeDrafts20261217/Drafts/mechanicalmate.draft.json",
+  "source_hashes": {
+    "/family:mechanicalmate:cam-mate/saved_observations/0": "1ebcdf1609cfa878c8bbf54ebc3866361fe0c9ea9a7b5115c976ff2850931449",
+    "/family:mechanicalmate:cam-mate/saved_observations/1": "704bfa4171ffb25f21eb0a87ddb9123c9b00559cf6d6bc60e5fa50bb997f093e",
+    "/family:mechanicalmate:cam-mate/reopened_observations/1": "627e0950f19e4f83a191f4ac181ecb57b0b73cd974b60337069e0410a43e71ad",
+    "/family:mechanicalmate:cam-mate/recompute/0": "7070ceb861276103d5fa58d2055982f8c6c4a3ce0848fb4d96e131478fe474cb",
+    "/family:mechanicalmate:cam-mate/restore/1": "040eb3ec4e2602b85cd9cd546abd6532e236e940f756982f1bc38f8a679dfe3f",
+    "/family:mechanicalmate:cam-mate/driving_edit/2": "a210f06c3e2317a7101322a3382df784bc4931f8e37c1bab8e74a0a011cabd3c",
+    "/family:mechanicalmate:cam-mate/driving_edit/1": "19ad1d175013e8da98116c2487d4661820cda539d6313aeb44dd4b27c5e176d9",
+    "/family:mechanicalmate:slot-mate/saved_observations/0": "7fe1735c6bb37a9bab31ffa10b4fed67d00ad39b5edd92ce204dacaf89028ab1",
+    "/family:mechanicalmate:slot-mate/saved_observations/1": "704bfa4171ffb25f21eb0a87ddb9123c9b00559cf6d6bc60e5fa50bb997f093e",
+    "/family:mechanicalmate:slot-mate/reopened_observations/1": "627e0950f19e4f83a191f4ac181ecb57b0b73cd974b60337069e0410a43e71ad",
+    "/family:mechanicalmate:slot-mate/recompute/0": "7070ceb861276103d5fa58d2055982f8c6c4a3ce0848fb4d96e131478fe474cb",
+    "/family:mechanicalmate:slot-mate/restore/1": "040eb3ec4e2602b85cd9cd546abd6532e236e940f756982f1bc38f8a679dfe3f",
+    "/family:mechanicalmate:slot-mate/driving_edit/2": "1db29412a138b34d0ddd9382a0fb07d9aaa6f55ecf2681a8c04df25d95731d4b",
+    "/family:mechanicalmate:slot-mate/driving_edit/1": "d789a1afe1b8d76865370d3c403205115353d986581e48ed1dccbf1b9f746b0e",
+    "/family:mechanicalmate:gear-mate/saved_observations/0": "7ef23876a4270e1d042fb0c2cfe9fa04bccf691dac032fdecb36eca07cdce981",
+    "/family:mechanicalmate:gear-mate/saved_observations/1": "704bfa4171ffb25f21eb0a87ddb9123c9b00559cf6d6bc60e5fa50bb997f093e",
+    "/family:mechanicalmate:gear-mate/reopened_observations/1": "627e0950f19e4f83a191f4ac181ecb57b0b73cd974b60337069e0410a43e71ad",
+    "/family:mechanicalmate:gear-mate/recompute/0": "7070ceb861276103d5fa58d2055982f8c6c4a3ce0848fb4d96e131478fe474cb",
+    "/family:mechanicalmate:gear-mate/restore/1": "040eb3ec4e2602b85cd9cd546abd6532e236e940f756982f1bc38f8a679dfe3f",
+    "/family:mechanicalmate:gear-mate/driving_edit/2": "6543e919b5ae0a360cb91a9c962158c5ca61990e765a1edac433ba0661d4b59e",
+    "/family:mechanicalmate:gear-mate/driving_edit/1": "c8945f01f59a720188e7ad936eeb89d895091dbbd8afa9ec8422171eddfcbd03",
+    "/family:mechanicalmate:rack-and-pinion-mate/saved_observations/0": "9194cba03d03f930f3f3a94dfbaa97001201b16e28ddc2904b6bc420674c3b49",
+    "/family:mechanicalmate:rack-and-pinion-mate/saved_observations/1": "704bfa4171ffb25f21eb0a87ddb9123c9b00559cf6d6bc60e5fa50bb997f093e",
+    "/family:mechanicalmate:rack-and-pinion-mate/reopened_observations/1": "627e0950f19e4f83a191f4ac181ecb57b0b73cd974b60337069e0410a43e71ad",
+    "/family:mechanicalmate:rack-and-pinion-mate/recompute/0": "7070ceb861276103d5fa58d2055982f8c6c4a3ce0848fb4d96e131478fe474cb",
+    "/family:mechanicalmate:rack-and-pinion-mate/restore/1": "040eb3ec4e2602b85cd9cd546abd6532e236e940f756982f1bc38f8a679dfe3f",
+    "/family:mechanicalmate:rack-and-pinion-mate/driving_edit/2": "c47f1e8b7789f30cb843e1c19a5d84460a875ea4928f508d6f9b668ca5fa8000",
+    "/family:mechanicalmate:rack-and-pinion-mate/driving_edit/1": "242ce88e11bafac70f17b363cd3b6edbcc84ab5a25536b01b3915d864da23f40",
+    "/family:mechanicalmate:screw-mate/saved_observations/0": "ddf0d087afe17ac95376c9626d6f935216932b28080fae8aeeae6ddfc0db4bd0",
+    "/family:mechanicalmate:screw-mate/saved_observations/1": "704bfa4171ffb25f21eb0a87ddb9123c9b00559cf6d6bc60e5fa50bb997f093e",
+    "/family:mechanicalmate:screw-mate/reopened_observations/1": "627e0950f19e4f83a191f4ac181ecb57b0b73cd974b60337069e0410a43e71ad",
+    "/family:mechanicalmate:screw-mate/recompute/0": "7070ceb861276103d5fa58d2055982f8c6c4a3ce0848fb4d96e131478fe474cb",
+    "/family:mechanicalmate:screw-mate/restore/1": "040eb3ec4e2602b85cd9cd546abd6532e236e940f756982f1bc38f8a679dfe3f",
+    "/family:mechanicalmate:screw-mate/driving_edit/2": "c5699948a37cb0b962e4a1f18d703e0e15eddf504abb761cf05ea19fd827da5f",
+    "/family:mechanicalmate:screw-mate/driving_edit/1": "58eebf85d5ae7307ca7190075084f5cc75ed9bf51d09ae0585e8c3e9210dfe9b",
+    "/family:mechanicalmate:universal-joint-mate/saved_observations/0": "16ddb4b47e68a827ff8afbb7ad9eb1fece8eb3729ff1cc487c338e5cb15b3c76",
+    "/family:mechanicalmate:universal-joint-mate/saved_observations/1": "704bfa4171ffb25f21eb0a87ddb9123c9b00559cf6d6bc60e5fa50bb997f093e",
+    "/family:mechanicalmate:universal-joint-mate/reopened_observations/1": "627e0950f19e4f83a191f4ac181ecb57b0b73cd974b60337069e0410a43e71ad",
+    "/family:mechanicalmate:universal-joint-mate/recompute/0": "7070ceb861276103d5fa58d2055982f8c6c4a3ce0848fb4d96e131478fe474cb",
+    "/family:mechanicalmate:universal-joint-mate/restore/1": "040eb3ec4e2602b85cd9cd546abd6532e236e940f756982f1bc38f8a679dfe3f",
+    "/family:mechanicalmate:universal-joint-mate/driving_edit/1": "977cb09a4cdec097f83564e28e08c59fa3f56e6d347737e0454b68f36312b83e",
+    "/family:mechanicalmate:universal-joint-mate/driving_edit/2": "8d2cd140c031c0772c1d9ca5c9927505a1964e018bb8bd7ccd12a25eeb8be62b",
+    "/family:mechanicalmate:hinge-mate/saved_observations/0": "f2932f32abdc9edd82b76c00d595da5b82eb5ca8eecb5b89645f10b079bccd3a",
+    "/family:mechanicalmate:hinge-mate/saved_observations/1": "704bfa4171ffb25f21eb0a87ddb9123c9b00559cf6d6bc60e5fa50bb997f093e",
+    "/family:mechanicalmate:hinge-mate/reopened_observations/1": "627e0950f19e4f83a191f4ac181ecb57b0b73cd974b60337069e0410a43e71ad",
+    "/family:mechanicalmate:hinge-mate/recompute/0": "7070ceb861276103d5fa58d2055982f8c6c4a3ce0848fb4d96e131478fe474cb",
+    "/family:mechanicalmate:hinge-mate/restore/1": "040eb3ec4e2602b85cd9cd546abd6532e236e940f756982f1bc38f8a679dfe3f",
+    "/family:mechanicalmate:hinge-mate/driving_edit/2": "8751a00eefdc4caba58fb0797726e423291497a46a78ce5ebf7097d26ef545ff",
+    "/family:mechanicalmate:hinge-mate/driving_edit/1": "1e31a195471e9814792180bc1c6e0a3d24714ed3472b0b761cd1a8b62c8b61fb",
+    "/family:mechanicalmate:belt-chain-feature/saved_observations/0": "5e66e2ff90c39f0f6b56dc7708669749a05d5f25eca32d1a6f4cad247e89756e",
+    "/family:mechanicalmate:belt-chain-feature/saved_observations/1": "704bfa4171ffb25f21eb0a87ddb9123c9b00559cf6d6bc60e5fa50bb997f093e",
+    "/family:mechanicalmate:belt-chain-feature/reopened_observations/1": "627e0950f19e4f83a191f4ac181ecb57b0b73cd974b60337069e0410a43e71ad",
+    "/family:mechanicalmate:belt-chain-feature/recompute/0": "7070ceb861276103d5fa58d2055982f8c6c4a3ce0848fb4d96e131478fe474cb",
+    "/family:mechanicalmate:belt-chain-feature/restore/1": "040eb3ec4e2602b85cd9cd546abd6532e236e940f756982f1bc38f8a679dfe3f",
+    "/family:mechanicalmate:belt-chain-feature/driving_edit/2": "9c5f84cebbf1e820d7598eb84d1e253a5eddd48213969c1e6e3f5cebc1833acf",
+    "/family:mechanicalmate:belt-chain-feature/driving_edit/1": "e6c982c5914d9862c556ddb09fa1461cd346355e00e5db2abed29fa68ab06714"
+  },
+  "gaps": [
+    {
+      "scope_id": "family:mechanicalmate:cam-mate",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mechanicalmate.draft.json",
+        "pointer": "/family:mechanicalmate:cam-mate/saved_observations/1"
+      },
+      "reasons": [
+        "Paired volume uses max(absolute, relative), not expressible in one comparison; identities and diagnostics remain separate. Edited numeric predictions apply to the explicitly specified example sequence only."
+      ]
+    },
+    {
+      "scope_id": "family:mechanicalmate:cam-mate",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mechanicalmate.draft.json",
+        "pointer": "/family:mechanicalmate:cam-mate/saved_observations/0"
+      },
+      "reasons": [
+        "Trigonometric or native-control-dependent branch relations cannot be evaluated by this expression language."
+      ]
+    },
+    {
+      "scope_id": "family:mechanicalmate:slot-mate",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mechanicalmate.draft.json",
+        "pointer": "/family:mechanicalmate:slot-mate/saved_observations/1"
+      },
+      "reasons": [
+        "Paired volume uses max(absolute, relative), not expressible in one comparison; identities and diagnostics remain separate. Edited numeric predictions apply to the explicitly specified example sequence only."
+      ]
+    },
+    {
+      "scope_id": "family:mechanicalmate:gear-mate",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mechanicalmate.draft.json",
+        "pointer": "/family:mechanicalmate:gear-mate/saved_observations/1"
+      },
+      "reasons": [
+        "Paired volume uses max(absolute, relative), not expressible in one comparison; identities and diagnostics remain separate. Edited numeric predictions apply to the explicitly specified example sequence only."
+      ]
+    },
+    {
+      "scope_id": "family:mechanicalmate:rack-and-pinion-mate",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mechanicalmate.draft.json",
+        "pointer": "/family:mechanicalmate:rack-and-pinion-mate/saved_observations/1"
+      },
+      "reasons": [
+        "Paired volume uses max(absolute, relative), not expressible in one comparison; identities and diagnostics remain separate. Edited numeric predictions apply to the explicitly specified example sequence only."
+      ]
+    },
+    {
+      "scope_id": "family:mechanicalmate:screw-mate",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mechanicalmate.draft.json",
+        "pointer": "/family:mechanicalmate:screw-mate/saved_observations/1"
+      },
+      "reasons": [
+        "Paired volume uses max(absolute, relative), not expressible in one comparison; identities and diagnostics remain separate. Edited numeric predictions apply to the explicitly specified example sequence only."
+      ]
+    },
+    {
+      "scope_id": "family:mechanicalmate:universal-joint-mate",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mechanicalmate.draft.json",
+        "pointer": "/family:mechanicalmate:universal-joint-mate/saved_observations/1"
+      },
+      "reasons": [
+        "Paired volume uses max(absolute, relative), not expressible in one comparison; identities and diagnostics remain separate. Edited numeric predictions apply to the explicitly specified example sequence only."
+      ]
+    },
+    {
+      "scope_id": "family:mechanicalmate:universal-joint-mate",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mechanicalmate.draft.json",
+        "pointer": "/family:mechanicalmate:universal-joint-mate/saved_observations/0"
+      },
+      "reasons": [
+        "Trigonometric or native-control-dependent branch relations cannot be evaluated by this expression language."
+      ]
+    },
+    {
+      "scope_id": "family:mechanicalmate:hinge-mate",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mechanicalmate.draft.json",
+        "pointer": "/family:mechanicalmate:hinge-mate/saved_observations/1"
+      },
+      "reasons": [
+        "Paired volume uses max(absolute, relative), not expressible in one comparison; identities and diagnostics remain separate. Edited numeric predictions apply to the explicitly specified example sequence only."
+      ]
+    },
+    {
+      "scope_id": "family:mechanicalmate:belt-chain-feature",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mechanicalmate.draft.json",
+        "pointer": "/family:mechanicalmate:belt-chain-feature/saved_observations/1"
+      },
+      "reasons": [
+        "Paired volume uses max(absolute, relative), not expressible in one comparison; identities and diagnostics remain separate. Edited numeric predictions apply to the explicitly specified example sequence only."
+      ]
+    }
+  ],
+  "definitions": [
+    {
+      "scope_id": "family:mechanicalmate:cam-mate",
+      "observation_id": "normalised-saved-contact_gap",
+      "phase": "saved",
+      "quantity": "contact_gap",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mechanicalmate.draft.json",
+        "pointer": "/family:mechanicalmate:cam-mate/saved_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mechanicalmate:cam-mate",
+      "observation_id": "normalised-saved-source_output_body_count_difference",
+      "phase": "saved",
+      "quantity": "source_output_body_count_difference",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mechanicalmate.draft.json",
+        "pointer": "/family:mechanicalmate:cam-mate/saved_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mechanicalmate:cam-mate",
+      "observation_id": "normalised-saved-source_output_center_of_mass_difference",
+      "phase": "saved",
+      "quantity": "source_output_center_of_mass_difference",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mechanicalmate.draft.json",
+        "pointer": "/family:mechanicalmate:cam-mate/saved_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mechanicalmate:cam-mate",
+      "observation_id": "normalised-saved-input_driver",
+      "phase": "saved",
+      "quantity": "input_driver",
+      "unit": "degree",
+      "expected": {
+        "expression": "input_angle"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mechanicalmate.draft.json",
+        "pointer": "/family:mechanicalmate:cam-mate/saved_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mechanicalmate:cam-mate",
+      "observation_id": "normalised-reopened-contact_gap",
+      "phase": "reopened",
+      "quantity": "contact_gap",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mechanicalmate.draft.json",
+        "pointer": "/family:mechanicalmate:cam-mate/reopened_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mechanicalmate:cam-mate",
+      "observation_id": "normalised-reopened-source_output_body_count_difference",
+      "phase": "reopened",
+      "quantity": "source_output_body_count_difference",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mechanicalmate.draft.json",
+        "pointer": "/family:mechanicalmate:cam-mate/reopened_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mechanicalmate:cam-mate",
+      "observation_id": "normalised-reopened-source_output_center_of_mass_difference",
+      "phase": "reopened",
+      "quantity": "source_output_center_of_mass_difference",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mechanicalmate.draft.json",
+        "pointer": "/family:mechanicalmate:cam-mate/reopened_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mechanicalmate:cam-mate",
+      "observation_id": "normalised-reopened-input_driver",
+      "phase": "reopened",
+      "quantity": "input_driver",
+      "unit": "degree",
+      "expected": {
+        "expression": "input_angle"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mechanicalmate.draft.json",
+        "pointer": "/family:mechanicalmate:cam-mate/reopened_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mechanicalmate:cam-mate",
+      "observation_id": "normalised-recomputed-contact_gap",
+      "phase": "recomputed",
+      "quantity": "contact_gap",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mechanicalmate.draft.json",
+        "pointer": "/family:mechanicalmate:cam-mate/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mechanicalmate:cam-mate",
+      "observation_id": "normalised-recomputed-source_output_body_count_difference",
+      "phase": "recomputed",
+      "quantity": "source_output_body_count_difference",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mechanicalmate.draft.json",
+        "pointer": "/family:mechanicalmate:cam-mate/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mechanicalmate:cam-mate",
+      "observation_id": "normalised-recomputed-source_output_center_of_mass_difference",
+      "phase": "recomputed",
+      "quantity": "source_output_center_of_mass_difference",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mechanicalmate.draft.json",
+        "pointer": "/family:mechanicalmate:cam-mate/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mechanicalmate:cam-mate",
+      "observation_id": "normalised-restored-contact_gap",
+      "phase": "restored",
+      "quantity": "contact_gap",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mechanicalmate.draft.json",
+        "pointer": "/family:mechanicalmate:cam-mate/restore/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mechanicalmate:cam-mate",
+      "observation_id": "normalised-restored-source_output_body_count_difference",
+      "phase": "restored",
+      "quantity": "source_output_body_count_difference",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mechanicalmate.draft.json",
+        "pointer": "/family:mechanicalmate:cam-mate/restore/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mechanicalmate:cam-mate",
+      "observation_id": "normalised-restored-source_output_center_of_mass_difference",
+      "phase": "restored",
+      "quantity": "source_output_center_of_mass_difference",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mechanicalmate.draft.json",
+        "pointer": "/family:mechanicalmate:cam-mate/restore/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mechanicalmate:cam-mate",
+      "observation_id": "normalised-restored-input_driver",
+      "phase": "restored",
+      "quantity": "input_driver",
+      "unit": "degree",
+      "expected": {
+        "expression": "input_angle"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mechanicalmate.draft.json",
+        "pointer": "/family:mechanicalmate:cam-mate/restore/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mechanicalmate:cam-mate",
+      "observation_id": "normalised-edited-roller_y",
+      "phase": "edited",
+      "quantity": "roller_y",
+      "unit": "mm",
+      "expected": {
+        "value": 27.734
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mechanicalmate.draft.json",
+        "pointer": "/family:mechanicalmate:cam-mate/driving_edit/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mechanicalmate:cam-mate",
+      "observation_id": "normalised-recomputed-roller_y",
+      "phase": "recomputed",
+      "quantity": "roller_y",
+      "unit": "mm",
+      "expected": {
+        "value": 27.734
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mechanicalmate.draft.json",
+        "pointer": "/family:mechanicalmate:cam-mate/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mechanicalmate:cam-mate",
+      "observation_id": "normalised-edited-contact_gap",
+      "phase": "edited",
+      "quantity": "contact_gap",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mechanicalmate.draft.json",
+        "pointer": "/family:mechanicalmate:cam-mate/driving_edit/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mechanicalmate:slot-mate",
+      "observation_id": "normalised-saved-pin_y_offset",
+      "phase": "saved",
+      "quantity": "pin_y_offset",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mechanicalmate.draft.json",
+        "pointer": "/family:mechanicalmate:slot-mate/saved_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mechanicalmate:slot-mate",
+      "observation_id": "normalised-saved-axis_to_plate_normal_angle",
+      "phase": "saved",
+      "quantity": "axis_to_plate_normal_angle",
+      "unit": "degree",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mechanicalmate.draft.json",
+        "pointer": "/family:mechanicalmate:slot-mate/saved_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mechanicalmate:slot-mate",
+      "observation_id": "normalised-saved-source_output_body_count_difference",
+      "phase": "saved",
+      "quantity": "source_output_body_count_difference",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mechanicalmate.draft.json",
+        "pointer": "/family:mechanicalmate:slot-mate/saved_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mechanicalmate:slot-mate",
+      "observation_id": "normalised-saved-source_output_center_of_mass_difference",
+      "phase": "saved",
+      "quantity": "source_output_center_of_mass_difference",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mechanicalmate.draft.json",
+        "pointer": "/family:mechanicalmate:slot-mate/saved_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mechanicalmate:slot-mate",
+      "observation_id": "normalised-saved-input_driver",
+      "phase": "saved",
+      "quantity": "input_driver",
+      "unit": "mm",
+      "expected": {
+        "expression": "slot_position"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mechanicalmate.draft.json",
+        "pointer": "/family:mechanicalmate:slot-mate/saved_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mechanicalmate:slot-mate",
+      "observation_id": "normalised-reopened-pin_y_offset",
+      "phase": "reopened",
+      "quantity": "pin_y_offset",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mechanicalmate.draft.json",
+        "pointer": "/family:mechanicalmate:slot-mate/reopened_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mechanicalmate:slot-mate",
+      "observation_id": "normalised-reopened-axis_to_plate_normal_angle",
+      "phase": "reopened",
+      "quantity": "axis_to_plate_normal_angle",
+      "unit": "degree",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mechanicalmate.draft.json",
+        "pointer": "/family:mechanicalmate:slot-mate/reopened_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mechanicalmate:slot-mate",
+      "observation_id": "normalised-reopened-source_output_body_count_difference",
+      "phase": "reopened",
+      "quantity": "source_output_body_count_difference",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mechanicalmate.draft.json",
+        "pointer": "/family:mechanicalmate:slot-mate/reopened_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mechanicalmate:slot-mate",
+      "observation_id": "normalised-reopened-source_output_center_of_mass_difference",
+      "phase": "reopened",
+      "quantity": "source_output_center_of_mass_difference",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mechanicalmate.draft.json",
+        "pointer": "/family:mechanicalmate:slot-mate/reopened_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mechanicalmate:slot-mate",
+      "observation_id": "normalised-reopened-input_driver",
+      "phase": "reopened",
+      "quantity": "input_driver",
+      "unit": "mm",
+      "expected": {
+        "expression": "slot_position"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mechanicalmate.draft.json",
+        "pointer": "/family:mechanicalmate:slot-mate/reopened_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mechanicalmate:slot-mate",
+      "observation_id": "normalised-recomputed-pin_y_offset",
+      "phase": "recomputed",
+      "quantity": "pin_y_offset",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mechanicalmate.draft.json",
+        "pointer": "/family:mechanicalmate:slot-mate/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mechanicalmate:slot-mate",
+      "observation_id": "normalised-recomputed-axis_to_plate_normal_angle",
+      "phase": "recomputed",
+      "quantity": "axis_to_plate_normal_angle",
+      "unit": "degree",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mechanicalmate.draft.json",
+        "pointer": "/family:mechanicalmate:slot-mate/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mechanicalmate:slot-mate",
+      "observation_id": "normalised-recomputed-source_output_body_count_difference",
+      "phase": "recomputed",
+      "quantity": "source_output_body_count_difference",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mechanicalmate.draft.json",
+        "pointer": "/family:mechanicalmate:slot-mate/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mechanicalmate:slot-mate",
+      "observation_id": "normalised-recomputed-source_output_center_of_mass_difference",
+      "phase": "recomputed",
+      "quantity": "source_output_center_of_mass_difference",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mechanicalmate.draft.json",
+        "pointer": "/family:mechanicalmate:slot-mate/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mechanicalmate:slot-mate",
+      "observation_id": "normalised-restored-pin_y_offset",
+      "phase": "restored",
+      "quantity": "pin_y_offset",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mechanicalmate.draft.json",
+        "pointer": "/family:mechanicalmate:slot-mate/restore/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mechanicalmate:slot-mate",
+      "observation_id": "normalised-restored-axis_to_plate_normal_angle",
+      "phase": "restored",
+      "quantity": "axis_to_plate_normal_angle",
+      "unit": "degree",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mechanicalmate.draft.json",
+        "pointer": "/family:mechanicalmate:slot-mate/restore/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mechanicalmate:slot-mate",
+      "observation_id": "normalised-restored-source_output_body_count_difference",
+      "phase": "restored",
+      "quantity": "source_output_body_count_difference",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mechanicalmate.draft.json",
+        "pointer": "/family:mechanicalmate:slot-mate/restore/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mechanicalmate:slot-mate",
+      "observation_id": "normalised-restored-source_output_center_of_mass_difference",
+      "phase": "restored",
+      "quantity": "source_output_center_of_mass_difference",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mechanicalmate.draft.json",
+        "pointer": "/family:mechanicalmate:slot-mate/restore/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mechanicalmate:slot-mate",
+      "observation_id": "normalised-restored-input_driver",
+      "phase": "restored",
+      "quantity": "input_driver",
+      "unit": "mm",
+      "expected": {
+        "expression": "slot_position"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mechanicalmate.draft.json",
+        "pointer": "/family:mechanicalmate:slot-mate/restore/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mechanicalmate:slot-mate",
+      "observation_id": "normalised-edited-pin_x",
+      "phase": "edited",
+      "quantity": "pin_x",
+      "unit": "mm",
+      "expected": {
+        "value": 7
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mechanicalmate.draft.json",
+        "pointer": "/family:mechanicalmate:slot-mate/driving_edit/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mechanicalmate:slot-mate",
+      "observation_id": "normalised-recomputed-pin_x",
+      "phase": "recomputed",
+      "quantity": "pin_x",
+      "unit": "mm",
+      "expected": {
+        "value": 7
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mechanicalmate.draft.json",
+        "pointer": "/family:mechanicalmate:slot-mate/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mechanicalmate:slot-mate",
+      "observation_id": "normalised-edited-pin_y_offset",
+      "phase": "edited",
+      "quantity": "pin_y_offset",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mechanicalmate.draft.json",
+        "pointer": "/family:mechanicalmate:slot-mate/driving_edit/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mechanicalmate:slot-mate",
+      "observation_id": "normalised-edited-axis_to_plate_normal_angle",
+      "phase": "edited",
+      "quantity": "axis_to_plate_normal_angle",
+      "unit": "degree",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mechanicalmate.draft.json",
+        "pointer": "/family:mechanicalmate:slot-mate/driving_edit/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mechanicalmate:gear-mate",
+      "observation_id": "normalised-saved-gear_output_residual",
+      "phase": "saved",
+      "quantity": "gear_output_residual",
+      "unit": "degree",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mechanicalmate.draft.json",
+        "pointer": "/family:mechanicalmate:gear-mate/saved_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mechanicalmate:gear-mate",
+      "observation_id": "normalised-saved-source_output_body_count_difference",
+      "phase": "saved",
+      "quantity": "source_output_body_count_difference",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mechanicalmate.draft.json",
+        "pointer": "/family:mechanicalmate:gear-mate/saved_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mechanicalmate:gear-mate",
+      "observation_id": "normalised-saved-source_output_center_of_mass_difference",
+      "phase": "saved",
+      "quantity": "source_output_center_of_mass_difference",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mechanicalmate.draft.json",
+        "pointer": "/family:mechanicalmate:gear-mate/saved_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mechanicalmate:gear-mate",
+      "observation_id": "normalised-saved-input_driver",
+      "phase": "saved",
+      "quantity": "input_driver",
+      "unit": "degree",
+      "expected": {
+        "expression": "input_angle"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mechanicalmate.draft.json",
+        "pointer": "/family:mechanicalmate:gear-mate/saved_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mechanicalmate:gear-mate",
+      "observation_id": "normalised-saved-output_angle",
+      "phase": "saved",
+      "quantity": "output_angle",
+      "unit": "degree",
+      "expected": {
+        "expression": "-10*input_angle/driven_pitch_radius"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mechanicalmate.draft.json",
+        "pointer": "/family:mechanicalmate:gear-mate/saved_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mechanicalmate:gear-mate",
+      "observation_id": "normalised-saved-shaft_separation",
+      "phase": "saved",
+      "quantity": "shaft_separation",
+      "unit": "mm",
+      "expected": {
+        "expression": "10+driven_pitch_radius"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mechanicalmate.draft.json",
+        "pointer": "/family:mechanicalmate:gear-mate/saved_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mechanicalmate:gear-mate",
+      "observation_id": "normalised-reopened-gear_output_residual",
+      "phase": "reopened",
+      "quantity": "gear_output_residual",
+      "unit": "degree",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mechanicalmate.draft.json",
+        "pointer": "/family:mechanicalmate:gear-mate/reopened_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mechanicalmate:gear-mate",
+      "observation_id": "normalised-reopened-source_output_body_count_difference",
+      "phase": "reopened",
+      "quantity": "source_output_body_count_difference",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mechanicalmate.draft.json",
+        "pointer": "/family:mechanicalmate:gear-mate/reopened_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mechanicalmate:gear-mate",
+      "observation_id": "normalised-reopened-source_output_center_of_mass_difference",
+      "phase": "reopened",
+      "quantity": "source_output_center_of_mass_difference",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mechanicalmate.draft.json",
+        "pointer": "/family:mechanicalmate:gear-mate/reopened_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mechanicalmate:gear-mate",
+      "observation_id": "normalised-reopened-input_driver",
+      "phase": "reopened",
+      "quantity": "input_driver",
+      "unit": "degree",
+      "expected": {
+        "expression": "input_angle"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mechanicalmate.draft.json",
+        "pointer": "/family:mechanicalmate:gear-mate/reopened_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mechanicalmate:gear-mate",
+      "observation_id": "normalised-reopened-output_angle",
+      "phase": "reopened",
+      "quantity": "output_angle",
+      "unit": "degree",
+      "expected": {
+        "expression": "-10*input_angle/driven_pitch_radius"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mechanicalmate.draft.json",
+        "pointer": "/family:mechanicalmate:gear-mate/reopened_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mechanicalmate:gear-mate",
+      "observation_id": "normalised-reopened-shaft_separation",
+      "phase": "reopened",
+      "quantity": "shaft_separation",
+      "unit": "mm",
+      "expected": {
+        "expression": "10+driven_pitch_radius"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mechanicalmate.draft.json",
+        "pointer": "/family:mechanicalmate:gear-mate/reopened_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mechanicalmate:gear-mate",
+      "observation_id": "normalised-recomputed-gear_output_residual",
+      "phase": "recomputed",
+      "quantity": "gear_output_residual",
+      "unit": "degree",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mechanicalmate.draft.json",
+        "pointer": "/family:mechanicalmate:gear-mate/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mechanicalmate:gear-mate",
+      "observation_id": "normalised-recomputed-source_output_body_count_difference",
+      "phase": "recomputed",
+      "quantity": "source_output_body_count_difference",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mechanicalmate.draft.json",
+        "pointer": "/family:mechanicalmate:gear-mate/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mechanicalmate:gear-mate",
+      "observation_id": "normalised-recomputed-source_output_center_of_mass_difference",
+      "phase": "recomputed",
+      "quantity": "source_output_center_of_mass_difference",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mechanicalmate.draft.json",
+        "pointer": "/family:mechanicalmate:gear-mate/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mechanicalmate:gear-mate",
+      "observation_id": "normalised-restored-gear_output_residual",
+      "phase": "restored",
+      "quantity": "gear_output_residual",
+      "unit": "degree",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mechanicalmate.draft.json",
+        "pointer": "/family:mechanicalmate:gear-mate/restore/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mechanicalmate:gear-mate",
+      "observation_id": "normalised-restored-source_output_body_count_difference",
+      "phase": "restored",
+      "quantity": "source_output_body_count_difference",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mechanicalmate.draft.json",
+        "pointer": "/family:mechanicalmate:gear-mate/restore/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mechanicalmate:gear-mate",
+      "observation_id": "normalised-restored-source_output_center_of_mass_difference",
+      "phase": "restored",
+      "quantity": "source_output_center_of_mass_difference",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mechanicalmate.draft.json",
+        "pointer": "/family:mechanicalmate:gear-mate/restore/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mechanicalmate:gear-mate",
+      "observation_id": "normalised-restored-input_driver",
+      "phase": "restored",
+      "quantity": "input_driver",
+      "unit": "degree",
+      "expected": {
+        "expression": "input_angle"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mechanicalmate.draft.json",
+        "pointer": "/family:mechanicalmate:gear-mate/restore/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mechanicalmate:gear-mate",
+      "observation_id": "normalised-restored-output_angle",
+      "phase": "restored",
+      "quantity": "output_angle",
+      "unit": "degree",
+      "expected": {
+        "expression": "-10*input_angle/driven_pitch_radius"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mechanicalmate.draft.json",
+        "pointer": "/family:mechanicalmate:gear-mate/restore/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mechanicalmate:gear-mate",
+      "observation_id": "normalised-restored-shaft_separation",
+      "phase": "restored",
+      "quantity": "shaft_separation",
+      "unit": "mm",
+      "expected": {
+        "expression": "10+driven_pitch_radius"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mechanicalmate.draft.json",
+        "pointer": "/family:mechanicalmate:gear-mate/restore/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mechanicalmate:gear-mate",
+      "observation_id": "normalised-edited-output_marker_angle",
+      "phase": "edited",
+      "quantity": "output_marker_angle",
+      "unit": "degree",
+      "expected": {
+        "value": -10.5
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mechanicalmate.draft.json",
+        "pointer": "/family:mechanicalmate:gear-mate/driving_edit/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mechanicalmate:gear-mate",
+      "observation_id": "normalised-recomputed-output_marker_angle",
+      "phase": "recomputed",
+      "quantity": "output_marker_angle",
+      "unit": "degree",
+      "expected": {
+        "value": -10.5
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mechanicalmate.draft.json",
+        "pointer": "/family:mechanicalmate:gear-mate/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mechanicalmate:rack-and-pinion-mate",
+      "observation_id": "normalised-saved-rack_travel_residual",
+      "phase": "saved",
+      "quantity": "rack_travel_residual",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mechanicalmate.draft.json",
+        "pointer": "/family:mechanicalmate:rack-and-pinion-mate/saved_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mechanicalmate:rack-and-pinion-mate",
+      "observation_id": "normalised-saved-source_output_body_count_difference",
+      "phase": "saved",
+      "quantity": "source_output_body_count_difference",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mechanicalmate.draft.json",
+        "pointer": "/family:mechanicalmate:rack-and-pinion-mate/saved_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mechanicalmate:rack-and-pinion-mate",
+      "observation_id": "normalised-saved-source_output_center_of_mass_difference",
+      "phase": "saved",
+      "quantity": "source_output_center_of_mass_difference",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mechanicalmate.draft.json",
+        "pointer": "/family:mechanicalmate:rack-and-pinion-mate/saved_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mechanicalmate:rack-and-pinion-mate",
+      "observation_id": "normalised-saved-input_driver",
+      "phase": "saved",
+      "quantity": "input_driver",
+      "unit": "degree",
+      "expected": {
+        "expression": "input_angle"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mechanicalmate.draft.json",
+        "pointer": "/family:mechanicalmate:rack-and-pinion-mate/saved_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mechanicalmate:rack-and-pinion-mate",
+      "observation_id": "normalised-saved-rack_travel",
+      "phase": "saved",
+      "quantity": "rack_travel",
+      "unit": "mm",
+      "expected": {
+        "expression": "pinion_pitch_radius*input_angle*3.141592653589793/180"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mechanicalmate.draft.json",
+        "pointer": "/family:mechanicalmate:rack-and-pinion-mate/saved_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mechanicalmate:rack-and-pinion-mate",
+      "observation_id": "normalised-reopened-rack_travel_residual",
+      "phase": "reopened",
+      "quantity": "rack_travel_residual",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mechanicalmate.draft.json",
+        "pointer": "/family:mechanicalmate:rack-and-pinion-mate/reopened_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mechanicalmate:rack-and-pinion-mate",
+      "observation_id": "normalised-reopened-source_output_body_count_difference",
+      "phase": "reopened",
+      "quantity": "source_output_body_count_difference",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mechanicalmate.draft.json",
+        "pointer": "/family:mechanicalmate:rack-and-pinion-mate/reopened_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mechanicalmate:rack-and-pinion-mate",
+      "observation_id": "normalised-reopened-source_output_center_of_mass_difference",
+      "phase": "reopened",
+      "quantity": "source_output_center_of_mass_difference",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mechanicalmate.draft.json",
+        "pointer": "/family:mechanicalmate:rack-and-pinion-mate/reopened_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mechanicalmate:rack-and-pinion-mate",
+      "observation_id": "normalised-reopened-input_driver",
+      "phase": "reopened",
+      "quantity": "input_driver",
+      "unit": "degree",
+      "expected": {
+        "expression": "input_angle"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mechanicalmate.draft.json",
+        "pointer": "/family:mechanicalmate:rack-and-pinion-mate/reopened_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mechanicalmate:rack-and-pinion-mate",
+      "observation_id": "normalised-reopened-rack_travel",
+      "phase": "reopened",
+      "quantity": "rack_travel",
+      "unit": "mm",
+      "expected": {
+        "expression": "pinion_pitch_radius*input_angle*3.141592653589793/180"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mechanicalmate.draft.json",
+        "pointer": "/family:mechanicalmate:rack-and-pinion-mate/reopened_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mechanicalmate:rack-and-pinion-mate",
+      "observation_id": "normalised-recomputed-rack_travel_residual",
+      "phase": "recomputed",
+      "quantity": "rack_travel_residual",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mechanicalmate.draft.json",
+        "pointer": "/family:mechanicalmate:rack-and-pinion-mate/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mechanicalmate:rack-and-pinion-mate",
+      "observation_id": "normalised-recomputed-source_output_body_count_difference",
+      "phase": "recomputed",
+      "quantity": "source_output_body_count_difference",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mechanicalmate.draft.json",
+        "pointer": "/family:mechanicalmate:rack-and-pinion-mate/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mechanicalmate:rack-and-pinion-mate",
+      "observation_id": "normalised-recomputed-source_output_center_of_mass_difference",
+      "phase": "recomputed",
+      "quantity": "source_output_center_of_mass_difference",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mechanicalmate.draft.json",
+        "pointer": "/family:mechanicalmate:rack-and-pinion-mate/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mechanicalmate:rack-and-pinion-mate",
+      "observation_id": "normalised-restored-rack_travel_residual",
+      "phase": "restored",
+      "quantity": "rack_travel_residual",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mechanicalmate.draft.json",
+        "pointer": "/family:mechanicalmate:rack-and-pinion-mate/restore/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mechanicalmate:rack-and-pinion-mate",
+      "observation_id": "normalised-restored-source_output_body_count_difference",
+      "phase": "restored",
+      "quantity": "source_output_body_count_difference",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mechanicalmate.draft.json",
+        "pointer": "/family:mechanicalmate:rack-and-pinion-mate/restore/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mechanicalmate:rack-and-pinion-mate",
+      "observation_id": "normalised-restored-source_output_center_of_mass_difference",
+      "phase": "restored",
+      "quantity": "source_output_center_of_mass_difference",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mechanicalmate.draft.json",
+        "pointer": "/family:mechanicalmate:rack-and-pinion-mate/restore/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mechanicalmate:rack-and-pinion-mate",
+      "observation_id": "normalised-restored-input_driver",
+      "phase": "restored",
+      "quantity": "input_driver",
+      "unit": "degree",
+      "expected": {
+        "expression": "input_angle"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mechanicalmate.draft.json",
+        "pointer": "/family:mechanicalmate:rack-and-pinion-mate/restore/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mechanicalmate:rack-and-pinion-mate",
+      "observation_id": "normalised-restored-rack_travel",
+      "phase": "restored",
+      "quantity": "rack_travel",
+      "unit": "mm",
+      "expected": {
+        "expression": "pinion_pitch_radius*input_angle*3.141592653589793/180"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mechanicalmate.draft.json",
+        "pointer": "/family:mechanicalmate:rack-and-pinion-mate/restore/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mechanicalmate:rack-and-pinion-mate",
+      "observation_id": "normalised-edited-rack_travel",
+      "phase": "edited",
+      "quantity": "rack_travel",
+      "unit": "mm",
+      "expected": {
+        "value": 3.8397
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mechanicalmate.draft.json",
+        "pointer": "/family:mechanicalmate:rack-and-pinion-mate/driving_edit/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mechanicalmate:rack-and-pinion-mate",
+      "observation_id": "normalised-recomputed-rack_travel",
+      "phase": "recomputed",
+      "quantity": "rack_travel",
+      "unit": "mm",
+      "expected": {
+        "value": 3.8397
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mechanicalmate.draft.json",
+        "pointer": "/family:mechanicalmate:rack-and-pinion-mate/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mechanicalmate:screw-mate",
+      "observation_id": "normalised-saved-axial_travel_residual",
+      "phase": "saved",
+      "quantity": "axial_travel_residual",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mechanicalmate.draft.json",
+        "pointer": "/family:mechanicalmate:screw-mate/saved_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mechanicalmate:screw-mate",
+      "observation_id": "normalised-saved-source_output_body_count_difference",
+      "phase": "saved",
+      "quantity": "source_output_body_count_difference",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mechanicalmate.draft.json",
+        "pointer": "/family:mechanicalmate:screw-mate/saved_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mechanicalmate:screw-mate",
+      "observation_id": "normalised-saved-source_output_center_of_mass_difference",
+      "phase": "saved",
+      "quantity": "source_output_center_of_mass_difference",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mechanicalmate.draft.json",
+        "pointer": "/family:mechanicalmate:screw-mate/saved_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mechanicalmate:screw-mate",
+      "observation_id": "normalised-saved-input_driver",
+      "phase": "saved",
+      "quantity": "input_driver",
+      "unit": "degree",
+      "expected": {
+        "expression": "input_angle"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mechanicalmate.draft.json",
+        "pointer": "/family:mechanicalmate:screw-mate/saved_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mechanicalmate:screw-mate",
+      "observation_id": "normalised-saved-axial_travel",
+      "phase": "saved",
+      "quantity": "axial_travel",
+      "unit": "mm",
+      "expected": {
+        "expression": "lead*input_angle/360"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mechanicalmate.draft.json",
+        "pointer": "/family:mechanicalmate:screw-mate/saved_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mechanicalmate:screw-mate",
+      "observation_id": "normalised-reopened-axial_travel_residual",
+      "phase": "reopened",
+      "quantity": "axial_travel_residual",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mechanicalmate.draft.json",
+        "pointer": "/family:mechanicalmate:screw-mate/reopened_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mechanicalmate:screw-mate",
+      "observation_id": "normalised-reopened-source_output_body_count_difference",
+      "phase": "reopened",
+      "quantity": "source_output_body_count_difference",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mechanicalmate.draft.json",
+        "pointer": "/family:mechanicalmate:screw-mate/reopened_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mechanicalmate:screw-mate",
+      "observation_id": "normalised-reopened-source_output_center_of_mass_difference",
+      "phase": "reopened",
+      "quantity": "source_output_center_of_mass_difference",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mechanicalmate.draft.json",
+        "pointer": "/family:mechanicalmate:screw-mate/reopened_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mechanicalmate:screw-mate",
+      "observation_id": "normalised-reopened-input_driver",
+      "phase": "reopened",
+      "quantity": "input_driver",
+      "unit": "degree",
+      "expected": {
+        "expression": "input_angle"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mechanicalmate.draft.json",
+        "pointer": "/family:mechanicalmate:screw-mate/reopened_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mechanicalmate:screw-mate",
+      "observation_id": "normalised-reopened-axial_travel",
+      "phase": "reopened",
+      "quantity": "axial_travel",
+      "unit": "mm",
+      "expected": {
+        "expression": "lead*input_angle/360"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mechanicalmate.draft.json",
+        "pointer": "/family:mechanicalmate:screw-mate/reopened_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mechanicalmate:screw-mate",
+      "observation_id": "normalised-recomputed-axial_travel_residual",
+      "phase": "recomputed",
+      "quantity": "axial_travel_residual",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mechanicalmate.draft.json",
+        "pointer": "/family:mechanicalmate:screw-mate/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mechanicalmate:screw-mate",
+      "observation_id": "normalised-recomputed-source_output_body_count_difference",
+      "phase": "recomputed",
+      "quantity": "source_output_body_count_difference",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mechanicalmate.draft.json",
+        "pointer": "/family:mechanicalmate:screw-mate/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mechanicalmate:screw-mate",
+      "observation_id": "normalised-recomputed-source_output_center_of_mass_difference",
+      "phase": "recomputed",
+      "quantity": "source_output_center_of_mass_difference",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mechanicalmate.draft.json",
+        "pointer": "/family:mechanicalmate:screw-mate/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mechanicalmate:screw-mate",
+      "observation_id": "normalised-restored-axial_travel_residual",
+      "phase": "restored",
+      "quantity": "axial_travel_residual",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mechanicalmate.draft.json",
+        "pointer": "/family:mechanicalmate:screw-mate/restore/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mechanicalmate:screw-mate",
+      "observation_id": "normalised-restored-source_output_body_count_difference",
+      "phase": "restored",
+      "quantity": "source_output_body_count_difference",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mechanicalmate.draft.json",
+        "pointer": "/family:mechanicalmate:screw-mate/restore/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mechanicalmate:screw-mate",
+      "observation_id": "normalised-restored-source_output_center_of_mass_difference",
+      "phase": "restored",
+      "quantity": "source_output_center_of_mass_difference",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mechanicalmate.draft.json",
+        "pointer": "/family:mechanicalmate:screw-mate/restore/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mechanicalmate:screw-mate",
+      "observation_id": "normalised-restored-input_driver",
+      "phase": "restored",
+      "quantity": "input_driver",
+      "unit": "degree",
+      "expected": {
+        "expression": "input_angle"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mechanicalmate.draft.json",
+        "pointer": "/family:mechanicalmate:screw-mate/restore/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mechanicalmate:screw-mate",
+      "observation_id": "normalised-restored-axial_travel",
+      "phase": "restored",
+      "quantity": "axial_travel",
+      "unit": "mm",
+      "expected": {
+        "expression": "lead*input_angle/360"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mechanicalmate.draft.json",
+        "pointer": "/family:mechanicalmate:screw-mate/restore/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mechanicalmate:screw-mate",
+      "observation_id": "normalised-edited-axial_travel",
+      "phase": "edited",
+      "quantity": "axial_travel",
+      "unit": "mm",
+      "expected": {
+        "value": 0.4
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mechanicalmate.draft.json",
+        "pointer": "/family:mechanicalmate:screw-mate/driving_edit/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mechanicalmate:screw-mate",
+      "observation_id": "normalised-recomputed-axial_travel",
+      "phase": "recomputed",
+      "quantity": "axial_travel",
+      "unit": "mm",
+      "expected": {
+        "value": 0.4
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mechanicalmate.draft.json",
+        "pointer": "/family:mechanicalmate:screw-mate/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mechanicalmate:universal-joint-mate",
+      "observation_id": "normalised-saved-shaft_axis_intersection_error",
+      "phase": "saved",
+      "quantity": "shaft_axis_intersection_error",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mechanicalmate.draft.json",
+        "pointer": "/family:mechanicalmate:universal-joint-mate/saved_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mechanicalmate:universal-joint-mate",
+      "observation_id": "normalised-saved-source_output_body_count_difference",
+      "phase": "saved",
+      "quantity": "source_output_body_count_difference",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mechanicalmate.draft.json",
+        "pointer": "/family:mechanicalmate:universal-joint-mate/saved_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mechanicalmate:universal-joint-mate",
+      "observation_id": "normalised-saved-source_output_center_of_mass_difference",
+      "phase": "saved",
+      "quantity": "source_output_center_of_mass_difference",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mechanicalmate.draft.json",
+        "pointer": "/family:mechanicalmate:universal-joint-mate/saved_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mechanicalmate:universal-joint-mate",
+      "observation_id": "normalised-saved-input_driver",
+      "phase": "saved",
+      "quantity": "input_driver",
+      "unit": "degree",
+      "expected": {
+        "expression": "input_angle"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mechanicalmate.draft.json",
+        "pointer": "/family:mechanicalmate:universal-joint-mate/saved_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mechanicalmate:universal-joint-mate",
+      "observation_id": "normalised-saved-shaft_bend_angle",
+      "phase": "saved",
+      "quantity": "shaft_bend_angle",
+      "unit": "degree",
+      "expected": {
+        "expression": "shaft_angle"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mechanicalmate.draft.json",
+        "pointer": "/family:mechanicalmate:universal-joint-mate/saved_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mechanicalmate:universal-joint-mate",
+      "observation_id": "normalised-reopened-shaft_axis_intersection_error",
+      "phase": "reopened",
+      "quantity": "shaft_axis_intersection_error",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mechanicalmate.draft.json",
+        "pointer": "/family:mechanicalmate:universal-joint-mate/reopened_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mechanicalmate:universal-joint-mate",
+      "observation_id": "normalised-reopened-source_output_body_count_difference",
+      "phase": "reopened",
+      "quantity": "source_output_body_count_difference",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mechanicalmate.draft.json",
+        "pointer": "/family:mechanicalmate:universal-joint-mate/reopened_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mechanicalmate:universal-joint-mate",
+      "observation_id": "normalised-reopened-source_output_center_of_mass_difference",
+      "phase": "reopened",
+      "quantity": "source_output_center_of_mass_difference",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mechanicalmate.draft.json",
+        "pointer": "/family:mechanicalmate:universal-joint-mate/reopened_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mechanicalmate:universal-joint-mate",
+      "observation_id": "normalised-reopened-input_driver",
+      "phase": "reopened",
+      "quantity": "input_driver",
+      "unit": "degree",
+      "expected": {
+        "expression": "input_angle"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mechanicalmate.draft.json",
+        "pointer": "/family:mechanicalmate:universal-joint-mate/reopened_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mechanicalmate:universal-joint-mate",
+      "observation_id": "normalised-reopened-shaft_bend_angle",
+      "phase": "reopened",
+      "quantity": "shaft_bend_angle",
+      "unit": "degree",
+      "expected": {
+        "expression": "shaft_angle"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mechanicalmate.draft.json",
+        "pointer": "/family:mechanicalmate:universal-joint-mate/reopened_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mechanicalmate:universal-joint-mate",
+      "observation_id": "normalised-recomputed-shaft_axis_intersection_error",
+      "phase": "recomputed",
+      "quantity": "shaft_axis_intersection_error",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mechanicalmate.draft.json",
+        "pointer": "/family:mechanicalmate:universal-joint-mate/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mechanicalmate:universal-joint-mate",
+      "observation_id": "normalised-recomputed-source_output_body_count_difference",
+      "phase": "recomputed",
+      "quantity": "source_output_body_count_difference",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mechanicalmate.draft.json",
+        "pointer": "/family:mechanicalmate:universal-joint-mate/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mechanicalmate:universal-joint-mate",
+      "observation_id": "normalised-recomputed-source_output_center_of_mass_difference",
+      "phase": "recomputed",
+      "quantity": "source_output_center_of_mass_difference",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mechanicalmate.draft.json",
+        "pointer": "/family:mechanicalmate:universal-joint-mate/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mechanicalmate:universal-joint-mate",
+      "observation_id": "normalised-restored-shaft_axis_intersection_error",
+      "phase": "restored",
+      "quantity": "shaft_axis_intersection_error",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mechanicalmate.draft.json",
+        "pointer": "/family:mechanicalmate:universal-joint-mate/restore/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mechanicalmate:universal-joint-mate",
+      "observation_id": "normalised-restored-source_output_body_count_difference",
+      "phase": "restored",
+      "quantity": "source_output_body_count_difference",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mechanicalmate.draft.json",
+        "pointer": "/family:mechanicalmate:universal-joint-mate/restore/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mechanicalmate:universal-joint-mate",
+      "observation_id": "normalised-restored-source_output_center_of_mass_difference",
+      "phase": "restored",
+      "quantity": "source_output_center_of_mass_difference",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mechanicalmate.draft.json",
+        "pointer": "/family:mechanicalmate:universal-joint-mate/restore/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mechanicalmate:universal-joint-mate",
+      "observation_id": "normalised-restored-input_driver",
+      "phase": "restored",
+      "quantity": "input_driver",
+      "unit": "degree",
+      "expected": {
+        "expression": "input_angle"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mechanicalmate.draft.json",
+        "pointer": "/family:mechanicalmate:universal-joint-mate/restore/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mechanicalmate:universal-joint-mate",
+      "observation_id": "normalised-restored-shaft_bend_angle",
+      "phase": "restored",
+      "quantity": "shaft_bend_angle",
+      "unit": "degree",
+      "expected": {
+        "expression": "shaft_angle"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mechanicalmate.draft.json",
+        "pointer": "/family:mechanicalmate:universal-joint-mate/restore/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mechanicalmate:universal-joint-mate",
+      "observation_id": "normalised-edited-input_angle",
+      "phase": "edited",
+      "quantity": "input_angle",
+      "unit": "degree",
+      "expected": {
+        "value": 20
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mechanicalmate.draft.json",
+        "pointer": "/family:mechanicalmate:universal-joint-mate/driving_edit/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mechanicalmate:hinge-mate",
+      "observation_id": "normalised-saved-coaxial_lateral_separation",
+      "phase": "saved",
+      "quantity": "coaxial_lateral_separation",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mechanicalmate.draft.json",
+        "pointer": "/family:mechanicalmate:hinge-mate/saved_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mechanicalmate:hinge-mate",
+      "observation_id": "normalised-saved-axial_locating_face_gap",
+      "phase": "saved",
+      "quantity": "axial_locating_face_gap",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mechanicalmate.draft.json",
+        "pointer": "/family:mechanicalmate:hinge-mate/saved_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mechanicalmate:hinge-mate",
+      "observation_id": "normalised-saved-axis_misalignment",
+      "phase": "saved",
+      "quantity": "axis_misalignment",
+      "unit": "degree",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mechanicalmate.draft.json",
+        "pointer": "/family:mechanicalmate:hinge-mate/saved_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mechanicalmate:hinge-mate",
+      "observation_id": "normalised-saved-source_output_body_count_difference",
+      "phase": "saved",
+      "quantity": "source_output_body_count_difference",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mechanicalmate.draft.json",
+        "pointer": "/family:mechanicalmate:hinge-mate/saved_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mechanicalmate:hinge-mate",
+      "observation_id": "normalised-saved-source_output_center_of_mass_difference",
+      "phase": "saved",
+      "quantity": "source_output_center_of_mass_difference",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mechanicalmate.draft.json",
+        "pointer": "/family:mechanicalmate:hinge-mate/saved_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mechanicalmate:hinge-mate",
+      "observation_id": "normalised-saved-input_driver",
+      "phase": "saved",
+      "quantity": "input_driver",
+      "unit": "degree",
+      "expected": {
+        "expression": "input_angle"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mechanicalmate.draft.json",
+        "pointer": "/family:mechanicalmate:hinge-mate/saved_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mechanicalmate:hinge-mate",
+      "observation_id": "normalised-reopened-coaxial_lateral_separation",
+      "phase": "reopened",
+      "quantity": "coaxial_lateral_separation",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mechanicalmate.draft.json",
+        "pointer": "/family:mechanicalmate:hinge-mate/reopened_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mechanicalmate:hinge-mate",
+      "observation_id": "normalised-reopened-axial_locating_face_gap",
+      "phase": "reopened",
+      "quantity": "axial_locating_face_gap",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mechanicalmate.draft.json",
+        "pointer": "/family:mechanicalmate:hinge-mate/reopened_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mechanicalmate:hinge-mate",
+      "observation_id": "normalised-reopened-axis_misalignment",
+      "phase": "reopened",
+      "quantity": "axis_misalignment",
+      "unit": "degree",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mechanicalmate.draft.json",
+        "pointer": "/family:mechanicalmate:hinge-mate/reopened_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mechanicalmate:hinge-mate",
+      "observation_id": "normalised-reopened-source_output_body_count_difference",
+      "phase": "reopened",
+      "quantity": "source_output_body_count_difference",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mechanicalmate.draft.json",
+        "pointer": "/family:mechanicalmate:hinge-mate/reopened_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mechanicalmate:hinge-mate",
+      "observation_id": "normalised-reopened-source_output_center_of_mass_difference",
+      "phase": "reopened",
+      "quantity": "source_output_center_of_mass_difference",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mechanicalmate.draft.json",
+        "pointer": "/family:mechanicalmate:hinge-mate/reopened_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mechanicalmate:hinge-mate",
+      "observation_id": "normalised-reopened-input_driver",
+      "phase": "reopened",
+      "quantity": "input_driver",
+      "unit": "degree",
+      "expected": {
+        "expression": "input_angle"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mechanicalmate.draft.json",
+        "pointer": "/family:mechanicalmate:hinge-mate/reopened_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mechanicalmate:hinge-mate",
+      "observation_id": "normalised-recomputed-coaxial_lateral_separation",
+      "phase": "recomputed",
+      "quantity": "coaxial_lateral_separation",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mechanicalmate.draft.json",
+        "pointer": "/family:mechanicalmate:hinge-mate/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mechanicalmate:hinge-mate",
+      "observation_id": "normalised-recomputed-axial_locating_face_gap",
+      "phase": "recomputed",
+      "quantity": "axial_locating_face_gap",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mechanicalmate.draft.json",
+        "pointer": "/family:mechanicalmate:hinge-mate/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mechanicalmate:hinge-mate",
+      "observation_id": "normalised-recomputed-axis_misalignment",
+      "phase": "recomputed",
+      "quantity": "axis_misalignment",
+      "unit": "degree",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mechanicalmate.draft.json",
+        "pointer": "/family:mechanicalmate:hinge-mate/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mechanicalmate:hinge-mate",
+      "observation_id": "normalised-recomputed-source_output_body_count_difference",
+      "phase": "recomputed",
+      "quantity": "source_output_body_count_difference",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mechanicalmate.draft.json",
+        "pointer": "/family:mechanicalmate:hinge-mate/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mechanicalmate:hinge-mate",
+      "observation_id": "normalised-recomputed-source_output_center_of_mass_difference",
+      "phase": "recomputed",
+      "quantity": "source_output_center_of_mass_difference",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mechanicalmate.draft.json",
+        "pointer": "/family:mechanicalmate:hinge-mate/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mechanicalmate:hinge-mate",
+      "observation_id": "normalised-restored-coaxial_lateral_separation",
+      "phase": "restored",
+      "quantity": "coaxial_lateral_separation",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mechanicalmate.draft.json",
+        "pointer": "/family:mechanicalmate:hinge-mate/restore/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mechanicalmate:hinge-mate",
+      "observation_id": "normalised-restored-axial_locating_face_gap",
+      "phase": "restored",
+      "quantity": "axial_locating_face_gap",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mechanicalmate.draft.json",
+        "pointer": "/family:mechanicalmate:hinge-mate/restore/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mechanicalmate:hinge-mate",
+      "observation_id": "normalised-restored-axis_misalignment",
+      "phase": "restored",
+      "quantity": "axis_misalignment",
+      "unit": "degree",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mechanicalmate.draft.json",
+        "pointer": "/family:mechanicalmate:hinge-mate/restore/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mechanicalmate:hinge-mate",
+      "observation_id": "normalised-restored-source_output_body_count_difference",
+      "phase": "restored",
+      "quantity": "source_output_body_count_difference",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mechanicalmate.draft.json",
+        "pointer": "/family:mechanicalmate:hinge-mate/restore/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mechanicalmate:hinge-mate",
+      "observation_id": "normalised-restored-source_output_center_of_mass_difference",
+      "phase": "restored",
+      "quantity": "source_output_center_of_mass_difference",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mechanicalmate.draft.json",
+        "pointer": "/family:mechanicalmate:hinge-mate/restore/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mechanicalmate:hinge-mate",
+      "observation_id": "normalised-restored-input_driver",
+      "phase": "restored",
+      "quantity": "input_driver",
+      "unit": "degree",
+      "expected": {
+        "expression": "input_angle"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mechanicalmate.draft.json",
+        "pointer": "/family:mechanicalmate:hinge-mate/restore/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mechanicalmate:hinge-mate",
+      "observation_id": "normalised-edited-moving_leaf_angle",
+      "phase": "edited",
+      "quantity": "moving_leaf_angle",
+      "unit": "degree",
+      "expected": {
+        "value": 17
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mechanicalmate.draft.json",
+        "pointer": "/family:mechanicalmate:hinge-mate/driving_edit/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mechanicalmate:hinge-mate",
+      "observation_id": "normalised-recomputed-moving_leaf_angle",
+      "phase": "recomputed",
+      "quantity": "moving_leaf_angle",
+      "unit": "degree",
+      "expected": {
+        "value": 17
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mechanicalmate.draft.json",
+        "pointer": "/family:mechanicalmate:hinge-mate/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mechanicalmate:hinge-mate",
+      "observation_id": "normalised-edited-coaxial_lateral_separation",
+      "phase": "edited",
+      "quantity": "coaxial_lateral_separation",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mechanicalmate.draft.json",
+        "pointer": "/family:mechanicalmate:hinge-mate/driving_edit/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mechanicalmate:hinge-mate",
+      "observation_id": "normalised-edited-axial_locating_face_gap",
+      "phase": "edited",
+      "quantity": "axial_locating_face_gap",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mechanicalmate.draft.json",
+        "pointer": "/family:mechanicalmate:hinge-mate/driving_edit/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mechanicalmate:hinge-mate",
+      "observation_id": "normalised-edited-axis_misalignment",
+      "phase": "edited",
+      "quantity": "axis_misalignment",
+      "unit": "degree",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mechanicalmate.draft.json",
+        "pointer": "/family:mechanicalmate:hinge-mate/driving_edit/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mechanicalmate:belt-chain-feature",
+      "observation_id": "normalised-saved-belt_output_angle_residual",
+      "phase": "saved",
+      "quantity": "belt_output_angle_residual",
+      "unit": "degree",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mechanicalmate.draft.json",
+        "pointer": "/family:mechanicalmate:belt-chain-feature/saved_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mechanicalmate:belt-chain-feature",
+      "observation_id": "normalised-saved-source_output_body_count_difference",
+      "phase": "saved",
+      "quantity": "source_output_body_count_difference",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mechanicalmate.draft.json",
+        "pointer": "/family:mechanicalmate:belt-chain-feature/saved_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mechanicalmate:belt-chain-feature",
+      "observation_id": "normalised-saved-source_output_center_of_mass_difference",
+      "phase": "saved",
+      "quantity": "source_output_center_of_mass_difference",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mechanicalmate.draft.json",
+        "pointer": "/family:mechanicalmate:belt-chain-feature/saved_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mechanicalmate:belt-chain-feature",
+      "observation_id": "normalised-saved-input_driver",
+      "phase": "saved",
+      "quantity": "input_driver",
+      "unit": "degree",
+      "expected": {
+        "expression": "input_angle"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mechanicalmate.draft.json",
+        "pointer": "/family:mechanicalmate:belt-chain-feature/saved_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mechanicalmate:belt-chain-feature",
+      "observation_id": "normalised-saved-output_angle",
+      "phase": "saved",
+      "quantity": "output_angle",
+      "unit": "degree",
+      "expected": {
+        "expression": "10*input_angle/driven_pitch_radius"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mechanicalmate.draft.json",
+        "pointer": "/family:mechanicalmate:belt-chain-feature/saved_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mechanicalmate:belt-chain-feature",
+      "observation_id": "normalised-reopened-belt_output_angle_residual",
+      "phase": "reopened",
+      "quantity": "belt_output_angle_residual",
+      "unit": "degree",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mechanicalmate.draft.json",
+        "pointer": "/family:mechanicalmate:belt-chain-feature/reopened_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mechanicalmate:belt-chain-feature",
+      "observation_id": "normalised-reopened-source_output_body_count_difference",
+      "phase": "reopened",
+      "quantity": "source_output_body_count_difference",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mechanicalmate.draft.json",
+        "pointer": "/family:mechanicalmate:belt-chain-feature/reopened_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mechanicalmate:belt-chain-feature",
+      "observation_id": "normalised-reopened-source_output_center_of_mass_difference",
+      "phase": "reopened",
+      "quantity": "source_output_center_of_mass_difference",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mechanicalmate.draft.json",
+        "pointer": "/family:mechanicalmate:belt-chain-feature/reopened_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mechanicalmate:belt-chain-feature",
+      "observation_id": "normalised-reopened-input_driver",
+      "phase": "reopened",
+      "quantity": "input_driver",
+      "unit": "degree",
+      "expected": {
+        "expression": "input_angle"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mechanicalmate.draft.json",
+        "pointer": "/family:mechanicalmate:belt-chain-feature/reopened_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mechanicalmate:belt-chain-feature",
+      "observation_id": "normalised-reopened-output_angle",
+      "phase": "reopened",
+      "quantity": "output_angle",
+      "unit": "degree",
+      "expected": {
+        "expression": "10*input_angle/driven_pitch_radius"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mechanicalmate.draft.json",
+        "pointer": "/family:mechanicalmate:belt-chain-feature/reopened_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mechanicalmate:belt-chain-feature",
+      "observation_id": "normalised-recomputed-belt_output_angle_residual",
+      "phase": "recomputed",
+      "quantity": "belt_output_angle_residual",
+      "unit": "degree",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mechanicalmate.draft.json",
+        "pointer": "/family:mechanicalmate:belt-chain-feature/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mechanicalmate:belt-chain-feature",
+      "observation_id": "normalised-recomputed-source_output_body_count_difference",
+      "phase": "recomputed",
+      "quantity": "source_output_body_count_difference",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mechanicalmate.draft.json",
+        "pointer": "/family:mechanicalmate:belt-chain-feature/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mechanicalmate:belt-chain-feature",
+      "observation_id": "normalised-recomputed-source_output_center_of_mass_difference",
+      "phase": "recomputed",
+      "quantity": "source_output_center_of_mass_difference",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mechanicalmate.draft.json",
+        "pointer": "/family:mechanicalmate:belt-chain-feature/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mechanicalmate:belt-chain-feature",
+      "observation_id": "normalised-restored-belt_output_angle_residual",
+      "phase": "restored",
+      "quantity": "belt_output_angle_residual",
+      "unit": "degree",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mechanicalmate.draft.json",
+        "pointer": "/family:mechanicalmate:belt-chain-feature/restore/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mechanicalmate:belt-chain-feature",
+      "observation_id": "normalised-restored-source_output_body_count_difference",
+      "phase": "restored",
+      "quantity": "source_output_body_count_difference",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mechanicalmate.draft.json",
+        "pointer": "/family:mechanicalmate:belt-chain-feature/restore/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mechanicalmate:belt-chain-feature",
+      "observation_id": "normalised-restored-source_output_center_of_mass_difference",
+      "phase": "restored",
+      "quantity": "source_output_center_of_mass_difference",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mechanicalmate.draft.json",
+        "pointer": "/family:mechanicalmate:belt-chain-feature/restore/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mechanicalmate:belt-chain-feature",
+      "observation_id": "normalised-restored-input_driver",
+      "phase": "restored",
+      "quantity": "input_driver",
+      "unit": "degree",
+      "expected": {
+        "expression": "input_angle"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mechanicalmate.draft.json",
+        "pointer": "/family:mechanicalmate:belt-chain-feature/restore/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mechanicalmate:belt-chain-feature",
+      "observation_id": "normalised-restored-output_angle",
+      "phase": "restored",
+      "quantity": "output_angle",
+      "unit": "degree",
+      "expected": {
+        "expression": "10*input_angle/driven_pitch_radius"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mechanicalmate.draft.json",
+        "pointer": "/family:mechanicalmate:belt-chain-feature/restore/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mechanicalmate:belt-chain-feature",
+      "observation_id": "normalised-edited-output_angle",
+      "phase": "edited",
+      "quantity": "output_angle",
+      "unit": "degree",
+      "expected": {
+        "value": 15.3333
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mechanicalmate.draft.json",
+        "pointer": "/family:mechanicalmate:belt-chain-feature/driving_edit/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mechanicalmate:belt-chain-feature",
+      "observation_id": "normalised-recomputed-output_angle",
+      "phase": "recomputed",
+      "quantity": "output_angle",
+      "unit": "degree",
+      "expected": {
+        "value": 15.3333
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mechanicalmate.draft.json",
+        "pointer": "/family:mechanicalmate:belt-chain-feature/recompute/0"
+      },
+      "status": "unverified"
+    }
+  ]
+}
