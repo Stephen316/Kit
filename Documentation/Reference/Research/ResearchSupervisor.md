@@ -484,3 +484,4 @@ Assembly demonstrator jobs require fresh component configuration, rotation and s
 Use [the SOLIDWORKS launcher and automatic field expansion](../../Changes/Research/Workers/SolidWorks/Documents/UnattendedFields.md)
 for full pinned corpus jobs and paired retained replay after qualification.
 Pass local paths for [working-file intake](../../Changes/Research/Workers/SolidWorks/Documents/WorkingSolidWorks.md).
+Configure [working field learning](../../Changes/Research/Workers/SolidWorks/Documents/WorkingFieldLearning.md) for controlled part inference.
